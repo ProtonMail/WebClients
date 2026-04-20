@@ -3,6 +3,7 @@ extern crate napi_derive;
 
 mod autotypes;
 mod clipboards;
+mod macos;
 mod ssh_agent;
 
 #[cfg(windows)]
@@ -105,6 +106,24 @@ pub mod napi_native_messaging {
             .into_iter()
             .map(BrowserInstallReport::from)
             .collect()
+    }
+}
+
+#[napi]
+pub mod native_macos {
+    #[napi]
+    pub fn index_logins() -> napi::Result<()> {
+        run_if_macos(|| {
+            napi_res!(crate::macos::indexation::index_logins())
+        })
+    }
+
+    #[allow(unused_variables)]
+    fn run_if_macos<R, F>(f: F) -> napi::Result<R> where F: FnOnce() -> napi::Result<R> {
+        #[cfg(target_os = "macos")]
+        { f() }
+        #[cfg(not(target_os = "macos"))]
+        { Err(napi::Error::from_reason("Unsupported OS (macOS expected)")) }
     }
 }
 

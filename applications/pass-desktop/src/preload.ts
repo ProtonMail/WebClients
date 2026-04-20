@@ -94,6 +94,9 @@ const contextBridgeApi: ContextBridgeApi = {
         setKeys: (items) => invoke('sshAgent:setSshKeyItems', items),
         start: () => invoke('sshAgent:start'),
     },
+
+    /* native macOS */
+    nativeMacOsIndexLogins: () => invoke('native-macos:indexLogins'),
 };
 
 contextBridge.exposeInMainWorld('ctxBridge', contextBridgeApi);

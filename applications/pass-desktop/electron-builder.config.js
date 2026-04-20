@@ -18,6 +18,8 @@ module.exports = {
         '!node_modules/**/*', // Exclude node_modules because webpack bundle has everything
         '!.webpack/**/target/**/*', // Exclude Rust build artifacts
         '!.webpack/**/*.map', // Exclude source maps (optional, add back if need for debugging)
+        '!.webpack/**/*.darwin-arm64.node', // Exclude arch-specific macOS binaries (universal binary is used instead)
+        '!.webpack/**/*.darwin-x64.node', // Exclude arch-specific macOS binaries (universal binary is used instead)
     ],
     protocols: [
         {

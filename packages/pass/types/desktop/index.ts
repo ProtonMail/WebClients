@@ -71,6 +71,8 @@ export type ContextBridgeApi = {
         setKeys: (items: SSHKeyItem[]) => Promise<void>;
         start: () => Promise<void>;
     };
+
+    nativeMacOsIndexLogins: () => Promise<void>;
 };
 
 export type DesktopTheme = 'dark' | 'light' | 'system';

@@ -53,6 +53,10 @@ export declare namespace napi_native_messaging {
     ): Promise<Array<BrowserInstallReport>>;
 }
 
+export declare namespace native_macos {
+    export function indexLogins(): void;
+}
+
 export declare namespace ssh_agent_napi {
     export function destroyAgent(): Promise<void>;
     export function getStatus(): Promise<SshAgentStatus>;
