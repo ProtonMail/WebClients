@@ -54,7 +54,11 @@ export declare namespace napi_native_messaging {
 }
 
 export declare namespace native_macos {
-    export function indexLogins(): void;
+    export function canEnableAutofillInApp(): boolean;
+    export function enableAutofill(): void;
+    export function indexLogins(loginsJson: string): void;
+    export function isAutofillEnabled(): boolean;
+    export function isAutofillSupported(): boolean;
 }
 
 export declare namespace ssh_agent_napi {

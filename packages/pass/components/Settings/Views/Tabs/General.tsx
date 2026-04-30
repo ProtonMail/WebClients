@@ -5,6 +5,7 @@ import isTruthy from '@proton/utils/isTruthy';
 import { useFeatureFlag } from '../../../../hooks/useFeatureFlag';
 import { PassFeature } from '../../../../types/api/features';
 import { ApplicationLogs } from '../../ApplicationLogs';
+import { AutoFill } from '../../AutoFill';
 import { Display } from '../../Display';
 import { Locale } from '../../Locale';
 import { Offline } from '../../Offline';
@@ -21,6 +22,7 @@ export const General: FC = () => {
         DESKTOP_BUILD && BUILD_TARGET !== 'linux' && <Update key="desktop-update" />,
         <Locale key="locale" />,
         <Theme key="theme" />,
+        DESKTOP_BUILD && <AutoFill key="autofill" />,
         <Display key="display" />,
         OFFLINE_SUPPORTED && <Offline key="offline" />,
         showSshAgent && <SshAgent key="ssh-agent" />,

@@ -9,10 +9,12 @@ import type {
     NativeMessageResponse,
     NativeMessagingInstallReport,
 } from './extension-unlock-with-desktop';
+import type { NativeAutofillLogin } from './native-autofill';
 import type { UpdateStore } from './update';
 
 export * from './autotype';
 export * from './extension-unlock-with-desktop';
+export * from './native-autofill';
 export * from './update';
 
 export type ContextBridgeApi = {
@@ -72,7 +74,13 @@ export type ContextBridgeApi = {
         start: () => Promise<void>;
     };
 
-    nativeMacOsIndexLogins: () => Promise<void>;
+    nativeMacOsCanEnableAutofillInApp: () => Promise<boolean>;
+    nativeMacOsEnableAutofill: () => Promise<void>;
+    nativeMacOsIndexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;
+    nativeMacOsIsAutofillEnabled: () => Promise<boolean>;
+    nativeMacOsIsMAS: () => Promise<boolean>;
+    nativeMacOsIsAutofillSupported: () => Promise<boolean>;
+    nativeMacOsOpenSystemSettings: () => Promise<void>;
 };
 
 export type DesktopTheme = 'dark' | 'light' | 'system';

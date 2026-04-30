@@ -111,10 +111,40 @@ pub mod napi_native_messaging {
 
 #[napi]
 pub mod native_macos {
+    use crate::macos::*;
+
     #[napi]
-    pub fn index_logins() -> napi::Result<()> {
+    pub fn is_autofill_supported() -> napi::Result<bool> {
         run_if_macos(|| {
-            napi_res!(crate::macos::indexation::index_logins())
+            Ok(activation::is_autofill_supported())
+        })
+    }
+
+    #[napi]
+    pub fn is_autofill_enabled() -> napi::Result<bool> {
+        run_if_macos(|| {
+            Ok(activation::is_autofill_enabled())
+        })
+    }
+
+    #[napi]
+    pub fn can_enable_autofill_in_app() -> napi::Result<bool> {
+        run_if_macos(|| {
+            Ok(activation::can_enable_autofill_in_app())
+        })
+    }
+
+    #[napi]
+    pub fn enable_autofill() -> napi::Result<()> {
+        run_if_macos(|| {
+            napi_res!(activation::enable_autofill())
+        })
+    }
+
+    #[napi]
+    pub fn index_logins(logins_json: String) -> napi::Result<()> {
+        run_if_macos(|| {
+            napi_res!(indexation::index_logins(&logins_json))
         })
     }
 

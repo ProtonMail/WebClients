@@ -96,7 +96,13 @@ const contextBridgeApi: ContextBridgeApi = {
     },
 
     /* native macOS */
-    nativeMacOsIndexLogins: () => invoke('native-macos:indexLogins'),
+    nativeMacOsCanEnableAutofillInApp: () => invoke('native-macos:canEnableAutofillInApp'),
+    nativeMacOsEnableAutofill: () => invoke('native-macos:enableAutofill'),
+    nativeMacOsIndexLogins: (logins) => invoke('native-macos:indexLogins', JSON.stringify(logins)),
+    nativeMacOsIsAutofillEnabled: () => invoke('native-macos:isAutofillEnabled'),
+    nativeMacOsIsMAS: () => invoke('native-macos:isMAS'),
+    nativeMacOsIsAutofillSupported: () => invoke('native-macos:isAutofillSupported'),
+    nativeMacOsOpenSystemSettings: () => invoke('native-macos:openSystemSettings'),
 };
 
 contextBridge.exposeInMainWorld('ctxBridge', contextBridgeApi);
