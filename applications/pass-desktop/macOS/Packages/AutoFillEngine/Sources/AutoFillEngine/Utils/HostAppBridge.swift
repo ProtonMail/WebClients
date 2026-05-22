@@ -1,3 +1,23 @@
+//
+// HostAppBridge.swift
+// Proton Pass - Created on 22/05/2026.
+// Copyright (c) 2026 Proton Technologies AG
+//
+// This file is part of Proton Pass.
+//
+// Proton Pass is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Proton Pass is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Proton Pass. If not, see https://www.gnu.org/licenses/.
+
 import Core
 import Foundation
 import os.log
@@ -11,6 +31,14 @@ protocol HostAppBridgeProtocol: Sendable {
 
     @concurrent
     func requestCredentials(combinedId: String) async throws -> BridgedCredentials
+}
+
+extension HostAppBridgeProtocol {
+    @concurrent
+    func getFavIcon(shareId: String, itemId: String) async -> Data? {
+        try? await Task.sleep(for: .seconds(0.5))
+        return Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAAsQAAALEBxi1JjQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAI1SURBVEiJrdXLShZQEAfwn9JX2qY0MEsXUi3cFLUpKBLcBPUCIT1AWBstpZ6gMmgThPoE0oV2PkBSQbswCakI6WJGpXQhb8XX4ox6/FD7qG9g4Jz/3M6ZMzOH8qgKPfiIKVwo065s6kER/RiIdXelnO/ED9zKsH58R0MlAlzDN2zPsLoIcOVvxlXZuoA27MVvTOIZHmEY50psB3ASx3AAu1CN1xjBYq7ciOdSbtfiO2jN9FsDW09/LHwu0018whFsDm7BYJzkcxg+CC4Gthg3aQmbLTgasuviStCMp3iCheAJ/MQrdOBrpLAt1h0hmw3dBczjMUbRlN/gUgh3W03D4aCIcZwKHg9sNnRyao5gXTlYLzXR3Qxrj5POSI1VQG1wIbCZ0GnP7O7ji9VVR1y5GIbdUn6L6Av5+bjlPDoD6wudxbDpjf3pUudKDIpS/U8HVhuOl2RzqAnZdOguyW7kDqutpir/T7/WE5yxMmPWSlGndPI5nA2sNEUXY99R6nyH1Ae3M2ytR64J3uiR70kFU58HuKxyZdoklWkvK29wWJofkyXKL6QmOiG1/nBwY2AToZPTezwMn8sB3uKQ1KXVkYIWqXr2YQjb4hAjsR4K2VbskcZEjZXh9y6P2igNqEoNu1HpH7EpDKZwEMfjVAvSQ41J43payvsSjUsP/CZOvD8cFvAyUrRuuZbSVenDqcuwemV+OOVQQzjrz7DBCFqRL5NU80Vp9g/GumtDi38M8iG4bOd/AMggx0bY+SmpAAAAAElFTkSuQmCC")
+    }
 }
 
 private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-extension")

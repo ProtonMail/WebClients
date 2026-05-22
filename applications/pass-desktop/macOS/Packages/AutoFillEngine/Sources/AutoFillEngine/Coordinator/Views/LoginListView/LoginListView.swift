@@ -193,11 +193,7 @@ private extension LoginListView {
               columns: {
                   TableColumn("Item", value: \.title) { login in
                       columnContent(for: login) {
-                          ItemRow(thumbnail: {
-                                      SquircleThumbnail(data: .initials(login.title.initials()),
-                                                        tintColor: PassColor.interactionNormMinor2,
-                                                        backgroundColor: PassColor.interactionNormMajor2)
-                                  },
+                          ItemRow(thumbnail: { LoginSquircleThumbnail(login: login) },
                                   title: login.title,
                                   description: login.emailOrUsername,
                                   searchTerm: searchTerm,

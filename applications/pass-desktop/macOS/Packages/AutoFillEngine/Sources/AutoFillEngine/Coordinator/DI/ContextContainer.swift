@@ -49,4 +49,8 @@ extension ContextContainer {
     var hostAppBridge: Factory<any HostAppBridgeProtocol> {
         self { HostAppBridge() }
     }
+
+    var favIconsProvider: Factory<any FavIconsProviderProtocol> {
+        self { FavIconsProvider(bridge: self.hostAppBridge()) }
+    }
 }
