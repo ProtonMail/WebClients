@@ -10,9 +10,19 @@ export type NativeAutofillPasskey = {
 export type NativeAutofillLogin = {
     shareId: string;
     itemId: string;
+    title: string;
     emailOrUsername: string;
-    totpUri: string;
+    hasTotp: boolean;
+    shared: boolean;
     urls: string[];
     passkeys: NativeAutofillPasskey[];
+    createTime: number;
+    modifyTime: number;
     lastUseTime: number;
+};
+
+export type NativeAutofillCredentials = {
+    password: string;
+    totpUri: string;
+    passkeys: NativeAutofillPasskey[];
 };

@@ -18,6 +18,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
+import Core
 import FactoryKit
 import Foundation
 import SwiftUI
@@ -38,19 +39,11 @@ struct LoginCollection: Equatable {
 
 enum LoginListViewState: Equatable {
     case loading
-    case loaded
+    case loaded(isEmpty: Bool)
     case error(String)
 
     var isError: Bool {
         if case .error = self {
-            true
-        } else {
-            false
-        }
-    }
-
-    var isLoaded: Bool {
-        if case .loaded = self {
             true
         } else {
             false
@@ -74,6 +67,18 @@ final class LoginListViewModel {
     @ObservationIgnored
     @LazyInjected(\ContextContainer.passkeyCredentialRequestParams)
     private var passkeyCredentialRequestParams
+
+    @ObservationIgnored
+    @LazyInjected(\ContextContainer.hostAppBridge)
+    private var hostAppBridge
+
+    @ObservationIgnored
+    @LazyInjected(\UseCaseContainer.matchUrls)
+    private var matchUrls
+
+    @ObservationIgnored
+    @LazyInjected(\UseCaseContainer.mapServiceIdentifierToURL)
+    private var mapServiceIdentifierToURL
 
     @ObservationIgnored
     @AppStorage(.sortOption)
@@ -101,7 +106,7 @@ extension LoginListViewModel {
                 state = .loading
             }
             allLogins = try await getAllLogins()
-            state = .loaded
+            state = .loaded(isEmpty: allLogins.isEmpty)
         } catch {
             state = .error(error.localizedDescription)
         }
@@ -118,6 +123,7 @@ extension LoginListViewModel {
                 notMatched.append(login)
             }
         }
+        matched.sort { $0.matchScore > $1.matchScore }
         collection = .init(matched: matched, notMatched: notMatched)
     }
 
@@ -131,10 +137,21 @@ extension LoginListViewModel {
 }
 
 private extension LoginListViewModel {
-    @concurrent
     func getAllLogins() async throws -> [LoginUiModel] {
-        try await Task.sleep(for: .seconds(0.5))
-        return .mock
+        let bridgedLogins = try await hostAppBridge.requestLoginItems()
+        let matchedUrls = serviceIdentifiers.compactMap { mapServiceIdentifierToURL(identifier: $0) }
+        return bridgedLogins.map { bridged in
+            let loginUrls = bridged.urls.compactMap { URL(string: $0) }
+            let score = loginUrls.reduce(0) { best, loginUrl in
+                matchedUrls.reduce(best) { innerBest, matchedUrl in
+                    if case let .matched(score) = matchUrls(loginUrl, with: matchedUrl) {
+                        return max(innerBest, score)
+                    }
+                    return innerBest
+                }
+            }
+            return LoginUiModel(bridged: bridged, matchScore: score)
+        }
     }
 
     func saveSortOption(_ comparator: any SortComparator<LoginUiModel>) {

@@ -1,0 +1,153 @@
+import Foundation
+import os.log
+
+private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-host")
+
+/// C function pointer registered by Rust so Swift can dispatch into the JS event loop.
+private var gItemsDispatchFn: (@convention(c) (UnsafePointer<CChar>?) -> Void)?
+/// C function pointer for credentials requests; the JS side replies via swift_deliver_credentials.
+private var gCredentialsDispatchFn: (@convention(c) (
+    _ requestId: UnsafePointer<CChar>?,
+    _ shareId: UnsafePointer<CChar>?,
+    _ itemId: UnsafePointer<CChar>?
+) -> Void)?
+
+@_cdecl("swift_register_items_dispatch_fn")
+public func registerItemsDispatchFn(
+    _ fn: (@convention(c) (UnsafePointer<CChar>?) -> Void)?
+) {
+    gItemsDispatchFn = fn
+}
+
+@_cdecl("swift_register_credentials_dispatch_fn")
+public func registerCredentialsDispatchFn(
+    _ fn: (@convention(c) (
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?
+    ) -> Void)?
+) {
+    gCredentialsDispatchFn = fn
+}
+
+private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol {
+    static let shared = ElectronCallbackHandler()
+
+    func onItemsRequested(_ requestId: String) {
+        requestId.withCString { rid in
+            gItemsDispatchFn?(rid)
+        }
+    }
+
+    func onCredentialsRequested(_ requestId: String, shareId: String, itemId: String) {
+        requestId.withCString { rid in
+            shareId.withCString { sid in
+                itemId.withCString { iid in
+                    gCredentialsDispatchFn?(rid, sid, iid)
+                }
+            }
+        }
+    }
+}
+
+private final class HostConnectionManager {
+    static let shared = HostConnectionManager()
+    private var connection: NSXPCConnection?
+    private var shouldReconnect = false
+
+    func connect() {
+        shouldReconnect = true
+        guard connection == nil else {
+            os_log("connect() skipped — connection already exists", log: log, type: .info)
+            return
+        }
+        os_log("connect() opening NSXPCConnection(serviceName: %{public}@)", log: log, type: .info, kXPCServiceName)
+        let conn = NSXPCConnection(serviceName: kXPCServiceName)
+        conn.remoteObjectInterface = NSXPCInterface(with: PassXPCServiceProtocol.self)
+        conn.exportedInterface = NSXPCInterface(with: ElectronCallbackProtocol.self)
+        conn.exportedObject = ElectronCallbackHandler.shared
+        conn.interruptionHandler = {
+            os_log("XPC connection interrupted", log: log, type: .error)
+        }
+        conn.invalidationHandler = { [weak self] in
+            os_log("XPC connection invalidated", log: log, type: .error)
+            self?.connection = nil
+            guard self?.shouldReconnect == true else { return }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 1) { self?.connect() }
+        }
+        conn.resume()
+        connection = conn
+        guard let p = proxy(on: conn) else {
+            os_log("proxy() returned nil — protocol cast failed", log: log, type: .error)
+            return
+        }
+        p.registerHost {
+            os_log("registerHost reply received from XPC service", log: log, type: .info)
+        }
+    }
+
+    func disconnect() {
+        os_log("disconnect()", log: log, type: .info)
+        shouldReconnect = false
+        connection?.invalidate()
+        connection = nil
+    }
+
+    func notifyUnlocked(_ isUnlocked: Bool) {
+        guard let conn = connection else {
+            os_log("notifyUnlocked(%{public}@) ignored — no connection", log: log, type: .error, isUnlocked ? "true" : "false")
+            return
+        }
+        os_log("notifyUnlocked(%{public}@) sending", log: log, type: .info, isUnlocked ? "true" : "false")
+        proxy(on: conn)?.notifyHostUnlocked(isUnlocked)
+    }
+
+    func deliverItems(requestId: String, itemsJson: String?) {
+        guard let conn = connection else { return }
+        proxy(on: conn)?.deliverItems(requestId, itemsJson: itemsJson)
+    }
+
+    func deliverCredentials(requestId: String, credentialsJson: String?) {
+        guard let conn = connection else { return }
+        proxy(on: conn)?.deliverCredentials(requestId, credentialsJson: credentialsJson)
+    }
+
+    private func proxy(on conn: NSXPCConnection) -> (any PassXPCServiceProtocol)? {
+        conn.remoteObjectProxyWithErrorHandler { error in
+            os_log("XPC proxy error: %{public}@", log: log, type: .error, error.localizedDescription)
+        } as? any PassXPCServiceProtocol
+    }
+}
+
+@_cdecl("swift_notify_host_running")
+public func notifyHostRunning(_ isRunning: Bool) {
+    os_log("swift_notify_host_running(%{public}@) called", log: log, type: .info, isRunning ? "true" : "false")
+    if isRunning {
+        HostConnectionManager.shared.connect()
+    } else {
+        HostConnectionManager.shared.disconnect()
+    }
+}
+
+@_cdecl("swift_notify_host_unlocked")
+public func notifyHostUnlocked(_ isUnlocked: Bool) {
+    HostConnectionManager.shared.notifyUnlocked(isUnlocked)
+}
+
+@_cdecl("swift_deliver_items")
+public func deliverItems(_ requestId: UnsafePointer<CChar>?, _ itemsJson: UnsafePointer<CChar>?) {
+    guard let requestId else { return }
+    let reqId = String(cString: requestId)
+    let json = itemsJson.map { String(cString: $0) }
+    HostConnectionManager.shared.deliverItems(requestId: reqId, itemsJson: json)
+}
+
+@_cdecl("swift_deliver_credentials")
+public func deliverCredentials(_ requestId: UnsafePointer<CChar>?,
+                               _ credentialsJson: UnsafePointer<CChar>?)
+{
+    guard let requestId else { return }
+    let reqId = String(cString: requestId)
+    let json = credentialsJson.map { String(cString: $0) }
+    HostConnectionManager.shared.deliverCredentials(requestId: reqId, credentialsJson: json)
+}

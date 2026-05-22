@@ -73,6 +73,7 @@ desc "Build and sign the macOS app for App Store"
     # Install provisioning profiles for the host app and its extensions
     install_provisioning_profile(path: "#{MAS_PATH}/MacAppStore.provisionprofile")
     install_provisioning_profile(path: "#{MAS_PATH}/AutoFillAppStore.provisionprofile")
+    install_provisioning_profile(path: "#{MAS_PATH}/XPCServiceAppStore.provisionprofile")
 
     # Add the signing certificates to a separate keychain (don't touch default)
     keychain_password = ENV["KEYCHAIN_PASSWORD"]
@@ -126,7 +127,8 @@ desc "Build and sign the macOS app for App Store"
         signingStyle: "manual",
         provisioningProfiles: {
           "me.proton.pass.electron" => "Proton Pass Electron",
-          "me.proton.pass.electron.autofill" => "Proton Pass Electron AutoFill"
+          "me.proton.pass.electron.autofill" => "Proton Pass Electron AutoFill",
+          "me.proton.pass.electron.xpcservice" => "Proton Pass Electron XPC Service"
         }
       }
     )

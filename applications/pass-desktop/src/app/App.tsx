@@ -49,6 +49,7 @@ import { core } from 'proton-pass-web/lib/core';
 import { i18n } from 'proton-pass-web/lib/i18n';
 import { logStore } from 'proton-pass-web/lib/logger';
 import { monitor } from 'proton-pass-web/lib/monitor';
+import { nativeAutofill } from 'proton-pass-web/lib/native-autofill';
 import { settings } from 'proton-pass-web/lib/settings';
 import { spotlightProxy as spotlight } from 'proton-pass-web/lib/spotlight';
 import { sshAgent } from 'proton-pass-web/lib/ssh-agent';
@@ -86,6 +87,8 @@ connectivity.init();
 
 createNativeMessagingService(authStore, respondToDesktopLockMessage);
 reportNativeMessagingInstallOnBoot();
+
+void nativeAutofill?.init(store.getState);
 
 const getPassCoreProps = (): PassCoreProviderProps => ({
     config: PASS_CONFIG,

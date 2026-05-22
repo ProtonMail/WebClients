@@ -9,7 +9,7 @@ import type {
     NativeMessageResponse,
     NativeMessagingInstallReport,
 } from './extension-unlock-with-desktop';
-import type { NativeAutofillLogin } from './native-autofill';
+import type { NativeAutofillCredentials, NativeAutofillLogin } from './native-autofill';
 import type { UpdateStore } from './update';
 
 export * from './autotype';
@@ -75,11 +75,18 @@ export type ContextBridgeApi = {
     };
 
     nativeMacOsCanEnableAutofillInApp: () => Promise<boolean>;
+    nativeMacOsDeliverCredentials: (requestId: string, credentials: NativeAutofillCredentials) => Promise<void>;
+    nativeMacOsDeliverItems: (requestId: string, items: NativeAutofillLogin[]) => Promise<void>;
     nativeMacOsEnableAutofill: () => Promise<void>;
     nativeMacOsIndexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;
     nativeMacOsIsAutofillEnabled: () => Promise<boolean>;
     nativeMacOsIsMAS: () => Promise<boolean>;
     nativeMacOsIsAutofillSupported: () => Promise<boolean>;
+    nativeMacOsNotifyHostUnlocked: (isUnlocked: boolean) => Promise<void>;
+    nativeMacOsOnCredentialsRequested: (
+        callback: (requestId: string, shareId: string, itemId: string) => void
+    ) => () => void;
+    nativeMacOsOnItemsRequested: (callback: (requestId: string) => void) => () => void;
     nativeMacOsOpenSystemSettings: () => Promise<void>;
 };
 

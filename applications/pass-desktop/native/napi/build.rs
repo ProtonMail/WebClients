@@ -23,7 +23,7 @@ fn compile_swift() {
     let out_dir = env::var("OUT_DIR").unwrap();
 
     let swift_dir = PathBuf::from(&manifest_dir).join("../swift");
-    let swift_sources: Vec<PathBuf> = fs::read_dir(&swift_dir)
+    let mut swift_sources: Vec<PathBuf> = fs::read_dir(&swift_dir)
         .expect("Failed to read ../swift directory")
         .filter_map(|entry| {
             let path = entry.ok()?.path();
@@ -36,6 +36,16 @@ fn compile_swift() {
         .collect();
 
     assert!(!swift_sources.is_empty(), "No .swift files found in ../swift");
+
+    // XPC protocol and model definitions are shared with the macOS Xcode targets via the Core SPM package.
+    // Compile them alongside the bridge sources so all surfaces stay in sync.
+    let core_root = PathBuf::from(&manifest_dir).join("../../macOS/Packages/Core/Sources/Core");
+    let shared_files = ["PassXPCProtocols.swift", "PassXPCModels.swift"];
+    for name in shared_files {
+        let path = core_root.join(name);
+        assert!(path.exists(), "Shared Core file not found at {}", path.display());
+        swift_sources.push(path);
+    }
 
     let swift_obj = PathBuf::from(&out_dir).join("swift_bridge.o");
     let swift_lib = PathBuf::from(&out_dir).join("libswift_bridge.a");

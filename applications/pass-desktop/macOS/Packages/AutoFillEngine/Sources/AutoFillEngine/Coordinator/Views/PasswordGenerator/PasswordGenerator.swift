@@ -116,9 +116,11 @@ struct PasswordGenerator: View {
         .onChange(of: passwordNumberOfCharacters) {
             regeneratePassword()
         }
-        .onChange(of: [passwordSpecialCharacters,
-                       passwordCapitalLetters,
-                       passwordIncludeNumbers]) {
+        .onChange(of: [
+            passwordSpecialCharacters,
+            passwordCapitalLetters,
+            passwordIncludeNumbers
+        ]) {
             regeneratePassword()
         }
         .onChange(of: passphraseNumberOfWords) {

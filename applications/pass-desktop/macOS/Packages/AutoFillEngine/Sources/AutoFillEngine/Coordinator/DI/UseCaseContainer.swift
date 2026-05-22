@@ -30,6 +30,12 @@ final class UseCaseContainer: SharedContainer, AutoRegistering {
     }
 }
 
+private extension UseCaseContainer {
+    var bridge: any HostAppBridgeProtocol {
+        ContextContainer.shared.hostAppBridge()
+    }
+}
+
 extension UseCaseContainer {
     var passwordGenerator: Factory<any RandomPasswordGeneratorProtocol> {
         self { RandomPasswordGenerator() }
@@ -60,10 +66,31 @@ extension UseCaseContainer {
     }
 
     var handleAutoFillAction: Factory<any HandleAutoFillActionUseCase> {
-        self { HandleAutoFillAction() }
+        self { HandleAutoFillAction(bridge: self.bridge) }
     }
 
     var handleCredentialRequest: Factory<any HandleCredentialRequestUseCase> {
-        self { HandleCredentialRequest() }
+        self { HandleCredentialRequest(bridge: self.bridge,
+                                       calculateTotpToken: self.calculateTotpToken()) }
+    }
+
+    var openHostApp: Factory<any OpenHostAppUseCase> {
+        self { OpenHostApp() }
+    }
+
+    var calculateTotpToken: Factory<any CalculateTotpTokenUseCase> {
+        self { CalculateTotpToken() }
+    }
+
+    var getRootDomain: Factory<any GetRootDomainUseCase> {
+        self { GetRootDomain() }
+    }
+
+    var matchUrls: Factory<any MatchUrlsUseCase> {
+        self { MatchUrls(getRootDomain: self.getRootDomain()) }
+    }
+
+    var mapServiceIdentifierToURL: Factory<any MapServiceIdentifierToURLUseCase> {
+        self { MapServiceIdentifierToURL() }
     }
 }

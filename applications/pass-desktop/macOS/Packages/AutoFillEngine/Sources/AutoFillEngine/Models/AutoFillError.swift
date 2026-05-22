@@ -29,6 +29,10 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
     case noMatchedPasskey(combinedId: String,
                           relyingPartyId: String,
                           userName: String)
+    case xpcProtocolCastFailed
+    case notUTF8String(String)
+    case unknownCombinedId(String)
+    case credentialsNotFound(shareId: String, itemId: String)
 
     var debugDescription: String {
         switch self {
@@ -55,6 +59,18 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
 
         case let .noMatchedPasskey(combinedId, relyingPartyId, userName):
             "No passkey combined ID \(combinedId), relying party ID \(relyingPartyId), username \(userName)"
+
+        case .xpcProtocolCastFailed:
+            "XPC protocol cast failed"
+
+        case let .notUTF8String(functionName):
+            "Not UTF8 string (\(functionName)"
+
+        case let .unknownCombinedId(id):
+            "Unknown combined ID \(id)"
+
+        case let .credentialsNotFound(shareId, itemId):
+            "Credentials not found shareID \(shareId), itemID \(itemId)"
         }
     }
 }

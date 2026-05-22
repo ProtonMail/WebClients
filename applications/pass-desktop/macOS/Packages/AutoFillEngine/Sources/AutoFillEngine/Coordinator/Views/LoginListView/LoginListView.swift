@@ -67,8 +67,14 @@ struct LoginListView: View {
                 ProgressView()
                 Spacer()
 
-            case .loaded:
-                loginTable
+            case let .loaded(isEmpty):
+                if isEmpty {
+                    Spacer()
+                    emptyView
+                    Spacer()
+                } else {
+                    loginTable
+                }
 
             case let .error(error):
                 Spacer()
@@ -91,7 +97,6 @@ struct LoginListView: View {
         .animation(.default, value: dateDisplayFormat)
         .task(id: searchTerm) {
             await viewModel.loadLogins()
-            try? await Task.sleep(for: .milliseconds(300))
             viewModel.filterLogins(searchTerm: searchTerm)
         }
         .sheet(item: $sheet) { sheet in
@@ -134,6 +139,19 @@ struct LoginListView: View {
 }
 
 private extension LoginListView {
+    var emptyView: some View {
+        VStack(alignment: .center) {
+            PassIcon.noVaults
+            Text("You don't have any logins yet", bundle: .module)
+                .font(.headline)
+                .foregroundStyle(PassColor.textWeak)
+                .padding(.top, 8)
+                .padding(.bottom, 16)
+            Button("Create", action: { sheet = .createLogin })
+        }
+        .padding()
+    }
+
     var viewWidth: CGFloat {
         var width = ColumnWidth.itemIdeal + 100
         let dateColumnCount =
@@ -148,14 +166,16 @@ private extension LoginListView {
                    label: { Image(systemName: "gear") })
                 .help("Settings")
 
-            if viewModel.state.isLoaded {
+            if case let .loaded(isEmpty) = viewModel.state {
                 Button(action: { sheet = .createLogin },
                        label: { Image(systemName: "plus") })
                     .help("Add new item")
 
-                SearchField(query: $searchTerm,
-                            placeholder: #localized("Search", bundle: .module))
-                    .frame(maxWidth: 250)
+                if !isEmpty {
+                    SearchField(query: $searchTerm,
+                                placeholder: #localized("Search", bundle: .module))
+                        .frame(maxWidth: 250)
+                }
             }
 
             Spacer()

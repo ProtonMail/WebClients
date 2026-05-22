@@ -1,0 +1,38 @@
+import { isActive, isItemShared } from '@proton/pass/lib/items/item.predicates';
+import { intoUserIdentifier } from '@proton/pass/lib/items/item.utils';
+import type {
+    ItemRevision,
+    NativeAutofillCredentials,
+    NativeAutofillLogin,
+    NativeAutofillPasskey,
+} from '@proton/pass/types';
+import { deobfuscate } from '@proton/pass/utils/obfuscate/xor';
+
+const intoNativeAutofillPasskeys = (item: ItemRevision<'login'>): NativeAutofillPasskey[] =>
+    item.data.content.passkeys.map((passkey) => ({
+        rpId: passkey.rpId,
+        userName: passkey.userName,
+        userHandle: passkey.userHandle,
+        credentialId: passkey.credentialId,
+    }));
+
+export const intoNativeAutofillLogins = (items: ItemRevision<'login'>[]): NativeAutofillLogin[] =>
+    items.filter(isActive).map((item) => ({
+        shareId: item.shareId,
+        itemId: item.itemId,
+        title: item.data.metadata.name,
+        emailOrUsername: intoUserIdentifier(item),
+        hasTotp: deobfuscate(item.data.content.totpUri).length > 0,
+        shared: isItemShared(item),
+        urls: item.data.content.urls,
+        passkeys: intoNativeAutofillPasskeys(item),
+        createTime: item.createTime,
+        modifyTime: item.modifyTime,
+        lastUseTime: item.lastUseTime ?? 0,
+    }));
+
+export const intoNativeAutofillCredentials = (item: ItemRevision<'login'>): NativeAutofillCredentials => ({
+    password: deobfuscate(item.data.content.password),
+    totpUri: deobfuscate(item.data.content.totpUri),
+    passkeys: intoNativeAutofillPasskeys(item),
+});

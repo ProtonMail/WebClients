@@ -44,7 +44,7 @@ public extension AutoFillCoordinator {
     }
 
     func provideCredentialWithoutUserInteraction(for credentialRequest: any ASCredentialRequest) {
-        setUpAndStart(mode: .autoFill(credentialRequest))
+        setUpAndStart(mode: .autoFillWithoutInteraction(credentialRequest))
     }
 
     func prepareInterfaceToProvideCredential(for credentialRequest: any ASCredentialRequest) {

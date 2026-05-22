@@ -1,5 +1,5 @@
 //
-// HandleAutoFillActionUseCase.swift
+// HandleAutoFillAction.swift
 // Proton Pass - Created on 09/04/2026.
 // Copyright (c) 2026 Proton Technologies AG
 //
@@ -20,6 +20,8 @@
 //
 
 @preconcurrency import AuthenticationServices
+import Core
+import Foundation
 
 protocol HandleAutoFillActionUseCase: Sendable {
     func callAsFunction(context: ASCredentialProviderExtensionContext,
@@ -27,6 +29,8 @@ protocol HandleAutoFillActionUseCase: Sendable {
 }
 
 struct HandleAutoFillAction: HandleAutoFillActionUseCase {
+    let bridge: any HostAppBridgeProtocol
+
     func callAsFunction(context: ASCredentialProviderExtensionContext,
                         action: AutoFillAction) async throws {
         switch action {
@@ -35,6 +39,7 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
 
         case let .associateAndAutofillPassword(login),
              let .autofillPassword(login):
+            // TODO: Handle association
             let credential = try await credential(for: login)
             await context.perform(request: .autoFill(credential))
         }
@@ -42,9 +47,8 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
 }
 
 private extension HandleAutoFillAction {
-    @concurrent
     func credential(for login: LoginUiModel) async throws -> ASPasswordCredential {
-        try await Task.sleep(for: .seconds(1))
-        return .init(user: login.emailOrUsername, password: "12345")
+        let credentials = try await bridge.requestCredentials(combinedId: login.id)
+        return ASPasswordCredential(user: login.emailOrUsername, password: credentials.password)
     }
 }

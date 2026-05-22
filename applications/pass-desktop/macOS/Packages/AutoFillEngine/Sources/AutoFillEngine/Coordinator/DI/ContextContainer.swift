@@ -45,4 +45,8 @@ extension ContextContainer {
     var passkeyCredentialRequestParams: Factory<ASPasskeyCredentialRequestParameters?> {
         self { nil }
     }
+
+    var hostAppBridge: Factory<any HostAppBridgeProtocol> {
+        self { HostAppBridge() }
+    }
 }

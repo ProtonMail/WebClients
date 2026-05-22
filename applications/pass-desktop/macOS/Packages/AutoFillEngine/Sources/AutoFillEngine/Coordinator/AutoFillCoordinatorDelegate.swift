@@ -31,6 +31,12 @@ public protocol AutoFillCoordinatorDelegate: AnyObject, Sendable {
                title: String,
                cancelTitle: String,
                onCancel: @escaping () -> Void)
+    func alert(title: String,
+               message: String,
+               primaryButtonTitle: String,
+               onPrimary: @escaping () -> Void,
+               cancelTitle: String,
+               onCancel: @escaping () -> Void)
     func showLoadingSpinner()
     func hideLoadingSpinner()
 }

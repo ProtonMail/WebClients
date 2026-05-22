@@ -22,17 +22,16 @@ import AuthenticationServices
 import Core
 import DesignSystem
 import FactoryKit
-@preconcurrency import LocalAuthentication
 import Macro
 import SwiftUI
 
 @MainActor
 public final class AutoFillCoordinator<Delegate: AutoFillCoordinatorDelegate> {
-    @AppStorage(.oneTimeCodeAuthentication) private var oneTimeCodeAuthentication = true
     @LazyInjected(\UseCaseContainer.handleAutoFillAction) private var handleAutoFillAction
     @LazyInjected(\UseCaseContainer.handleCredentialRequest) private var handleCredentialRequest
+    @LazyInjected(\UseCaseContainer.openHostApp) private var openHostApp
+    @LazyInjected(\ContextContainer.hostAppBridge) private var hostAppBridge
 
-    private let laPolicy = LAPolicy.deviceOwnerAuthentication
     private let context: ASCredentialProviderExtensionContext
     public weak var delegate: Delegate?
 
@@ -47,22 +46,26 @@ public extension AutoFillCoordinator {
         case .configuration:
             showConfigurationView()
 
+        case let .autoFillWithoutInteraction(request):
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                await autofillWithoutInteraction(for: request)
+            }
+
         case let .autoFill(request):
-            if #available(macOS 15.0, *),
-               request is ASOneTimeCodeCredentialRequest,
-               oneTimeCodeAuthentication {
-                authenticateAndPerform { [weak self] in
-                    guard let self else { return }
-                    handle(request)
-                }
-            } else {
-                handle(request)
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                await autofill(for: request)
             }
 
         case let .showAllLogins(serviceIdentifiers, passkeyCredentialRequestParams):
             ContextContainer.shared.register(serviceIdentifiers: serviceIdentifiers,
                                              passkeyCredentialRequestParams: passkeyCredentialRequestParams)
-            authenticateAndPerform(showLoginListView)
+
+            showView(HostStatusView(onUnlocked: showLoginListView, onClose: { [weak self] in
+                guard let self else { return }
+                cancelAutoFill()
+            }))
 
         case .passkeyRegistration:
             break
@@ -95,42 +98,11 @@ private extension AutoFillCoordinator {
     }
 
     func showConfigurationView() {
-        let view = ConfigurationView(isLoggedIn: .random()) { [weak self] in
+        let view = ConfigurationView(isLoggedIn: .random(), onClose: { [weak self] in
             guard let self else { return }
-            context.cancel(reason: .userCanceled)
-        }
+            cancelAutoFill()
+        })
         showView(view)
-    }
-
-    func authenticateAndPerform(_ perform: @escaping @MainActor () -> Void) {
-        var error: NSError?
-        let reason = #localized("access information stored in Proton Pass")
-        let laContext = LAContext()
-        guard laContext.canEvaluatePolicy(laPolicy, error: &error) else {
-            context.cancel(reason: .failed)
-            return
-        }
-
-        laContext.evaluatePolicy(laPolicy, localizedReason: reason) { [weak self] authenticated, authError in
-            guard let self else { return }
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                if let authError {
-                    if let laError = authError as? LAError,
-                       laError.code == .userCancel {
-                        context.cancel(reason: .userCanceled)
-                    } else {
-                        handle(authError)
-                    }
-                    return
-                }
-                if authenticated {
-                    perform()
-                } else {
-                    context.cancel(reason: .failed)
-                }
-            }
-        }
     }
 
     func showLoginListView() {
@@ -150,6 +122,58 @@ private extension AutoFillCoordinator {
 // MARK: - AutoFill operations
 
 private extension AutoFillCoordinator {
+    func autofillWithoutInteraction(for request: any ASCredentialRequest) async {
+        await withHostAppState { state in
+            if state.isUnlocked {
+                handle(request)
+            } else {
+                context.cancelRequest(withError: ASExtensionError(.userInteractionRequired))
+            }
+        }
+    }
+
+    func autofill(for request: any ASCredentialRequest) async {
+        await withHostAppState { state in
+            if state.isUnlocked {
+                handle(request)
+            } else {
+                guard let delegate else {
+                    context.cancelRequest(withError: AutoFillError.delegateNotSet)
+                    return
+                }
+
+                let title = state.isRunning
+                    ? #localized("Proton Pass is locked")
+                    : #localized("Proton Pass is not running")
+                let message = state.isRunning
+                    ? #localized("Please unlock Proton Pass to use Proton Pass AutoFill extension.")
+                    : #localized("Please open Proton Pass to use Proton Pass AutoFill extension.")
+                delegate.alert(title: title,
+                               message: message,
+                               primaryButtonTitle: #localized("Open Proton Pass"),
+                               onPrimary: { [weak self] in
+                                   guard let self else { return }
+                                   openHostApp()
+                                   cancelAutoFill()
+                               },
+                               cancelTitle: #localized("Cancel"),
+                               onCancel: { [weak self] in
+                                   guard let self else { return }
+                                   cancelAutoFill()
+                               })
+            }
+        }
+    }
+
+    func withHostAppState(perform: (HostAppState) async throws -> Void) async {
+        do {
+            let state = try await hostAppBridge.getHostState()
+            try await perform(state)
+        } catch {
+            context.cancel(reason: .failed)
+        }
+    }
+
     func handle(_ request: ASCredentialRequest) {
         perform { [weak self] in
             guard let self else { return }
@@ -192,7 +216,11 @@ private extension AutoFillCoordinator {
                        cancelTitle: #localized("Cancel"),
                        onCancel: { [weak self] in
                            guard let self else { return }
-                           context.cancel(reason: .userCanceled)
+                           cancelAutoFill()
                        })
+    }
+
+    func cancelAutoFill() {
+        context.cancel(reason: .userCanceled)
     }
 }

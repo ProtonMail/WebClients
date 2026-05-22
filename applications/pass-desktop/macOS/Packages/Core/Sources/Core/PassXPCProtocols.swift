@@ -1,0 +1,60 @@
+//
+// PassXPCProtocols.swift
+// Proton Pass - Created on 06/05/2026.
+// Copyright (c) 2026 Proton Technologies AG
+//
+// This file is part of Proton Pass.
+//
+// Proton Pass is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Proton Pass is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Proton Pass. If not, see https://www.gnu.org/licenses/.
+
+import Foundation
+
+public let kXPCServiceName = "me.proton.pass.electron.xpcservice"
+
+/// Shared XPC protocol between the host app (Electron) and the AutoFill extension.
+@objc public protocol PassXPCServiceProtocol {
+    /// Electron calls once on startup to register itself as the host.
+    /// The service watches this connection for invalidation to detect host exit/crash.
+    func registerHost(withReply reply: @escaping () -> Void)
+
+    /// Electron calls when the vault locks or unlocks.
+    func notifyHostUnlocked(_ isUnlocked: Bool)
+
+    /// Extension calls to read current host state.
+    func getHostState(withReply reply: @escaping (_ isRunning: Bool, _ isUnlocked: Bool) -> Void)
+
+    /// Extension asks the host to deliver every login it has.
+    /// Blocks until Electron delivers items or the host is unreachable.
+    func requestItems(withReply reply: @escaping (String?) -> Void)
+
+    /// Electron calls to deliver items for a pending requestItems call.
+    func deliverItems(_ requestId: String, itemsJson: String?)
+
+    /// Extension asks the host for the secret material of a single login
+    /// (password / TOTP URI / passkeys), identified by its share + item IDs.
+    /// Blocks until Electron delivers credentials or the host is unreachable.
+    func requestCredentials(_ shareId: String,
+                            itemId: String,
+                            withReply reply: @escaping (String?) -> Void)
+
+    /// Electron calls to deliver credentials for a pending requestCredentials call.
+    func deliverCredentials(_ requestId: String, credentialsJson: String?)
+}
+
+/// Protocol exposed by the Electron process on its XPC connection.
+/// The XPC service calls this to forward item requests from the extension to Electron.
+@objc public protocol ElectronCallbackProtocol {
+    func onItemsRequested(_ requestId: String)
+    func onCredentialsRequested(_ requestId: String, shareId: String, itemId: String)
+}

@@ -8,6 +8,10 @@
 	<array>
 		<string>group.me.proton.pass.electron</string>
 	</array>
+	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
+	<array>
+		<string>me.proton.pass.electron.xpcservice</string>
+	</array>
 	<key>keychain-access-groups</key>
 	<array>
 		<string>$(AppIdentifierPrefix)group.me.proton.pass.electron</string>

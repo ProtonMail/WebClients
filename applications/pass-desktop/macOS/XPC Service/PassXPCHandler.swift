@@ -1,0 +1,86 @@
+//
+// PassXPCHandler.swift
+// Proton Pass - Created on 28/04/2026.
+// Copyright (c) 2026 Proton Technologies AG
+//
+// This file is part of Proton Pass.
+//
+// Proton Pass is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Proton Pass is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Proton Pass. If not, see https://www.gnu.org/licenses/.
+
+import Core
+import Foundation
+import os.log
+
+private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-service")
+
+final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
+    private let service: PassXPCServiceDelegate
+    private weak var connection: NSXPCConnection?
+    var onRegisterHost: (() -> Void)?
+
+    init(service: PassXPCServiceDelegate, connection: NSXPCConnection) {
+        self.service = service
+        self.connection = connection
+    }
+
+    func registerHost(withReply reply: @escaping () -> Void) {
+        os_log("registerHost called", log: log, type: .info)
+        service.setRunning(true)
+        onRegisterHost?()
+        reply()
+    }
+
+    func notifyHostUnlocked(_ isUnlocked: Bool) {
+        os_log("notifyHostUnlocked(%{public}@)", log: log, type: .info, isUnlocked ? "true" : "false")
+        service.setUnlocked(isUnlocked)
+    }
+
+    func getHostState(withReply reply: @escaping (Bool, Bool) -> Void) {
+        let (isRunning, isUnlocked) = service.state
+        os_log("getHostState -> isRunning=%{public}@ isUnlocked=%{public}@",
+               log: log, type: .info,
+               isRunning ? "true" : "false", isUnlocked ? "true" : "false")
+        reply(isRunning, isUnlocked)
+    }
+
+    func requestItems(withReply reply: @escaping (String?) -> Void) {
+        guard let proxy = service.electronProxy() else {
+            reply(nil)
+            return
+        }
+        let requestId = UUID().uuidString
+        service.storePendingReply(requestId, reply: reply)
+        proxy.onItemsRequested(requestId)
+    }
+
+    func deliverItems(_ requestId: String, itemsJson: String?) {
+        service.completePendingReply(requestId, itemsJson: itemsJson)
+    }
+
+    func requestCredentials(_ shareId: String,
+                            itemId: String,
+                            withReply reply: @escaping (String?) -> Void) {
+        guard let proxy = service.electronProxy() else {
+            reply(nil)
+            return
+        }
+        let requestId = UUID().uuidString
+        service.storePendingReply(requestId, reply: reply)
+        proxy.onCredentialsRequested(requestId, shareId: shareId, itemId: itemId)
+    }
+
+    func deliverCredentials(_ requestId: String, credentialsJson: String?) {
+        service.completePendingReply(requestId, itemsJson: credentialsJson)
+    }
+}

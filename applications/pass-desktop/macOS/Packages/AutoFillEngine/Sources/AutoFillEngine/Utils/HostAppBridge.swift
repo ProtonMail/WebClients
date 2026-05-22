@@ -1,0 +1,189 @@
+import Core
+import Foundation
+import os.log
+
+protocol HostAppBridgeProtocol: Sendable {
+    @concurrent
+    func getHostState() async throws -> HostAppState
+
+    @concurrent
+    func requestLoginItems() async throws -> [BridgedLogin]
+
+    @concurrent
+    func requestCredentials(combinedId: String) async throws -> BridgedCredentials
+}
+
+private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-extension")
+
+/// Queries the PassXPCService for host app state and items.
+/// Creates a per-call connection — the extension is short-lived and doesn't need a persistent link.
+final class HostAppBridge: HostAppBridgeProtocol {
+    init() {}
+
+    @concurrent
+    func getHostState() async throws -> HostAppState {
+        try await withCheckedThrowingContinuation { continuation in
+            getHostState { result in
+                switch result {
+                case let .success(object):
+                    continuation.resume(returning: object)
+                case let .failure(error):
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
+
+    @concurrent
+    func requestLoginItems() async throws -> [BridgedLogin] {
+        try await withCheckedThrowingContinuation { continuation in
+            requestItems { result in
+                switch result {
+                case let .success(loginsJson):
+                    guard let loginsJson else {
+                        return continuation.resume(returning: [])
+                    }
+
+                    guard let data = loginsJson.data(using: .utf8) else {
+                        return continuation.resume(throwing: AutoFillError.notUTF8String(#function))
+                    }
+
+                    do {
+                        let logins = try JSONDecoder().decode([BridgedLogin].self, from: data)
+                        continuation.resume(returning: logins)
+                    } catch {
+                        continuation.resume(throwing: error)
+                    }
+
+                case let .failure(error):
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
+
+    @concurrent
+    func requestCredentials(combinedId: String) async throws -> BridgedCredentials {
+        try await withCheckedThrowingContinuation { continuation in
+            let ids = combinedId.components(separatedBy: "::")
+            guard ids.count == 2,
+                  let shareId = ids.first,
+                  let itemId = ids.last else {
+                return continuation.resume(throwing: AutoFillError.unknownCombinedId(combinedId))
+            }
+            requestCredentials(shareId: shareId, itemId: itemId) { result in
+                switch result {
+                case let .success(credsJson):
+                    guard let credsJson else {
+                        let error = AutoFillError.credentialsNotFound(shareId: shareId,
+                                                                      itemId: itemId)
+                        return continuation.resume(throwing: error)
+                    }
+
+                    guard let data = credsJson.data(using: .utf8) else {
+                        continuation.resume(throwing: AutoFillError.notUTF8String(#function))
+                        return
+                    }
+
+                    do {
+                        let credentials = try JSONDecoder().decode(BridgedCredentials.self, from: data)
+                        continuation.resume(returning: credentials)
+                    } catch {
+                        continuation.resume(throwing: error)
+                    }
+
+                case let .failure(error):
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
+}
+
+private extension HostAppBridge {
+    func getHostState(completion: @escaping (Result<HostAppState, any Error>) -> Void) {
+        withProxy(onSuccess: { proxy, finish in
+            proxy.getHostState { isRunning, isUnlocked in
+                completion(.success(.init(isRunning: isRunning, isUnlocked: isUnlocked)))
+                finish()
+            }
+        }, onError: { error in
+            completion(.failure(error))
+        })
+    }
+
+    /// Asks Electron for every login it has and receives a JSON-encoded array back.
+    func requestItems(completion: @escaping (Result<String?, any Error>) -> Void) {
+        withProxy(onSuccess: { proxy, finish in
+            proxy.requestItems { itemsJson in
+                completion(.success(itemsJson))
+                finish()
+            }
+        }, onError: { error in
+            completion(.failure(error))
+        })
+    }
+
+    /// Asks Electron for the secret material of a single login (password / TOTP / passkeys), identified by its
+    /// share + item IDs.
+    func requestCredentials(shareId: String,
+                            itemId: String,
+                            completion: @escaping (Result<String?, any Error>) -> Void) {
+        withProxy(onSuccess: { proxy, finish in
+            proxy.requestCredentials(shareId, itemId: itemId) { json in
+                completion(.success(json))
+                finish()
+            }
+        }, onError: { error in
+            completion(.failure(error))
+        })
+    }
+
+    func withProxy(onSuccess: @escaping (any PassXPCServiceProtocol, _ finish: @escaping () -> Void) -> Void,
+                   onError: @escaping (any Error) -> Void) {
+        os_log("[XPC] Opening connection with machServiceName: %{public}@",
+               log: log, type: .info, kXPCServiceName)
+        let conn = NSXPCConnection(machServiceName: kXPCServiceName)
+        conn.remoteObjectInterface = NSXPCInterface(with: PassXPCServiceProtocol.self)
+
+        let lock = NSLock()
+        var didFinishCleanly = false
+        let finish = {
+            lock.lock()
+            didFinishCleanly = true
+            lock.unlock()
+            conn.invalidate()
+        }
+
+        conn.interruptionHandler = {
+            os_log("[XPC] Connection interrupted", log: log, type: .error)
+        }
+        conn.invalidationHandler = {
+            lock.lock()
+            let clean = didFinishCleanly
+            lock.unlock()
+            if clean {
+                os_log("[XPC] Connection closed", log: log, type: .info)
+            } else {
+                os_log("[XPC] Connection invalidated unexpectedly", log: log, type: .error)
+            }
+        }
+        conn.resume()
+
+        let proxy = conn.remoteObjectProxyWithErrorHandler { error in
+            os_log("[XPC] Proxy error: %{public}@",
+                   log: log, type: .error, error.localizedDescription)
+            onError(error)
+            conn.invalidate()
+        } as? any PassXPCServiceProtocol
+
+        if let proxy {
+            onSuccess(proxy, finish)
+        } else {
+            os_log("[XPC] Protocol cast failed", log: log, type: .error)
+            onError(AutoFillError.xpcProtocolCastFailed)
+            conn.invalidate()
+            finish()
+        }
+    }
+}

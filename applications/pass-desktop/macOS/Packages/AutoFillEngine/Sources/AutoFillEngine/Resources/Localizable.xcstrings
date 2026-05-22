@@ -31,17 +31,6 @@
         }
       }
     },
-    "access information stored in Proton Pass" : {
-      "comment" : "Please make sure to make the phrase start in lowercase because the system will prefix this with “Proton Pass is trying to”. No dot at the end is needed, the system takes care of it.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "access information stored in Proton Pass"
-          }
-        }
-      }
-    },
     "Add" : {
       "localizations" : {
         "en" : {
@@ -248,6 +237,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Click"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
           }
         }
       }
@@ -642,16 +641,6 @@
         }
       }
     },
-    "One-Time Code AutoFill" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One-Time Code AutoFill"
-          }
-        }
-      }
-    },
     "Open Proton Pass" : {
       "localizations" : {
         "en" : {
@@ -692,12 +681,32 @@
         }
       }
     },
+    "Please open Proton Pass to use Proton Pass AutoFill extension." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please open Proton Pass to use Proton Pass AutoFill extension."
+          }
+        }
+      }
+    },
     "Please sign in to use Proton Pass AutoFill extension" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please sign in to use Proton Pass AutoFill extension"
+          }
+        }
+      }
+    },
+    "Please unlock Proton Pass to use Proton Pass AutoFill extension." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please unlock Proton Pass to use Proton Pass AutoFill extension."
           }
         }
       }
@@ -738,6 +747,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prefix must contain only lowercase alphanumeric (a-z, 0-9), dot (.), hyphen (-) & underscore (_)"
+          }
+        }
+      }
+    },
+    "Proton Pass is locked" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Pass is locked"
+          }
+        }
+      }
+    },
+    "Proton Pass is not running" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Pass is not running"
           }
         }
       }
@@ -942,16 +971,6 @@
         }
       }
     },
-    "Verify your identity before filling verification codes in websites and apps" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verify your identity before filling verification codes in websites and apps"
-          }
-        }
-      }
-    },
     "Version %@" : {
       "localizations" : {
         "en" : {
@@ -1038,6 +1057,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Would you want to associate \"%1$@\" with \"%2$@\""
+          }
+        }
+      }
+    },
+    "You don't have any logins yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You don't have any logins yet"
           }
         }
       }

@@ -1,5 +1,5 @@
 //
-// HandleCredentialRequestUseCase.swift
+// HandleCredentialRequest.swift
 // Proton Pass - Created on 09/04/2026.
 // Copyright (c) 2026 Proton Technologies AG
 //
@@ -20,6 +20,8 @@
 //
 
 @preconcurrency import AuthenticationServices
+import Core
+import Foundation
 
 protocol HandleCredentialRequestUseCase: Sendable {
     func callAsFunction(context: ASCredentialProviderExtensionContext,
@@ -27,6 +29,9 @@ protocol HandleCredentialRequestUseCase: Sendable {
 }
 
 struct HandleCredentialRequest: HandleCredentialRequestUseCase {
+    let bridge: any HostAppBridgeProtocol
+    let calculateTotpToken: any CalculateTotpTokenUseCase
+
     func callAsFunction(context: ASCredentialProviderExtensionContext,
                         request: any ASCredentialRequest) async throws {
         let credential = try await credential(for: request)
@@ -35,13 +40,18 @@ struct HandleCredentialRequest: HandleCredentialRequestUseCase {
 }
 
 private extension HandleCredentialRequest {
-    @concurrent
     func credential(for request: ASCredentialRequest) async throws -> any ASAuthorizationCredential {
-        if request is ASPasswordCredentialRequest {
-            return ASPasswordCredential(user: "john.doe", password: "password")
+        guard let combinedId = request.credentialIdentity.recordIdentifier else {
+            throw AutoFillError.recordIdentifierNotFound
+        }
+        let credentials = try await bridge.requestCredentials(combinedId: combinedId)
+        if let passwordRequest = request as? ASPasswordCredentialRequest {
+            return ASPasswordCredential(user: passwordRequest.credentialIdentity.user,
+                                        password: credentials.password)
         }
         if #available(macOS 15.0, *), request is ASOneTimeCodeCredentialRequest {
-            return ASOneTimeCodeCredential(code: "12345")
+            let token = try calculateTotpToken(uri: credentials.totpUri, currentDate: .now)
+            return ASOneTimeCodeCredential(code: token)
         }
         throw AutoFillError.unknownCredentialRequest
     }

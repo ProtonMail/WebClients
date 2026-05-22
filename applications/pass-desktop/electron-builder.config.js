@@ -7,6 +7,10 @@ const AUTOFILL_APPEX_PATH = path.join(
     __dirname,
     'macOS/build/Proton Pass Extensions.app/Contents/PlugIns/Proton Pass AutoFill.appex'
 );
+const XPC_SERVICE_PATH = path.join(
+    __dirname,
+    'macOS/build/Proton Pass Extensions.app/Contents/XPCServices/Proton Pass XPC Service.xpc'
+);
 
 module.exports = {
     appId: 'me.proton.pass.electron',
@@ -39,6 +43,8 @@ module.exports = {
         identity: 'Proton AG (2SB5Z68H26)',
         icon: 'assets/logo.icns',
         asarUnpack: ['**/*.node'],
+        // Prevent electron-builder from re-signing the pre-signed XPC service with wrong entitlements
+        signIgnore: ['Proton Pass XPC Service\\.xpc'],
         extendInfo: {
             ITSEncryptionExportComplianceCode: 'b4d3bec3-97a5-4995-91d5-b6be046c1144',
             ITSAppUsesNonExemptEncryption: true,
@@ -75,5 +81,15 @@ module.exports = {
         await fs.copy(AUTOFILL_APPEX_PATH, appexDest, { overwrite: true });
 
         console.log('AutoFill.appex copied successfully');
+
+        const xpcServicesDir = path.join(appPath, 'Contents', 'XPCServices');
+        const xpcServiceDest = path.join(xpcServicesDir, 'Proton Pass XPC Service.xpc');
+
+        console.log(`Copying pre-signed Proton Pass XPC Service.xpc from ${XPC_SERVICE_PATH} to ${xpcServiceDest}`);
+
+        await fs.ensureDir(xpcServicesDir);
+        await fs.copy(XPC_SERVICE_PATH, xpcServiceDest, { overwrite: true });
+
+        console.log('XPC Service copied successfully');
     },
 };

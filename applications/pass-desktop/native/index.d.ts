@@ -12,6 +12,12 @@ export interface SshKeyData {
     privateKey: string;
 }
 
+export interface CredentialsRequest {
+    requestId: string;
+    shareId: string;
+    itemId: string;
+}
+
 export declare namespace biometric {
     export function canCheckPresence(): Promise<boolean>;
     /**
@@ -55,10 +61,16 @@ export declare namespace napi_native_messaging {
 
 export declare namespace native_macos {
     export function canEnableAutofillInApp(): boolean;
+    export function deliverCredentials(requestId: string, credentialsJson: string): void;
+    export function deliverItems(requestId: string, itemsJson: string): void;
     export function enableAutofill(): void;
     export function indexLogins(loginsJson: string): void;
     export function isAutofillEnabled(): boolean;
     export function isAutofillSupported(): boolean;
+    export function notifyHostRunning(isRunning: boolean): void;
+    export function notifyHostUnlocked(isUnlocked: boolean): void;
+    export function onCredentialsRequested(callback: (err: Error | null, arg: CredentialsRequest) => any): void;
+    export function onItemsRequested(callback: (err: Error | null, arg: string) => any): void;
 }
 
 export declare namespace ssh_agent_napi {

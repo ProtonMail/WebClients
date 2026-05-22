@@ -1,31 +1,8 @@
 import AuthenticationServices
 import Foundation
 
-private struct Passkey: Decodable {
-    let rpId: String
-    let userName: String
-    /// Base64
-    let userHandle: String
-    /// Base64
-    let credentialId: String
-}
-
-private struct Login: Decodable {
-    let shareId: String
-    let itemId: String
-    let emailOrUsername: String
-    let totpUri: String
-    let urls: [String]
-    let passkeys: [Passkey]
-    let lastUseTime: Int
-
-    var id: String {
-        shareId + "::" + itemId
-    }
-}
-
 @available(macOS 14.0, *)
-private extension Login {
+private extension BridgedLogin {
     func toPasswordIdentities() -> [ASPasswordCredentialIdentity] {
         urls.map { url in
             let identifier = ASCredentialServiceIdentifier(identifier: url, type: .URL)
@@ -54,9 +31,9 @@ private extension Login {
 }
 
 @available(macOS 15.0, *)
-private extension Login {
+private extension BridgedLogin {
     func toOtpEntities() -> [ASOneTimeCodeCredentialIdentity] {
-        guard !totpUri.isEmpty else { return [] } 
+        guard hasTotp else { return [] }
         return urls.map { url in
             let identifier = ASCredentialServiceIdentifier(identifier: url, type: .URL)
             let identity = ASOneTimeCodeCredentialIdentity(serviceIdentifier: identifier,
@@ -114,7 +91,7 @@ public func indexLogins(loginsJson: UnsafePointer<CChar>) -> UnsafeMutablePointe
 
     var indexationError: (any Error)?
     do {
-        let logins = try JSONDecoder().decode([Login].self, from: data)
+        let logins = try JSONDecoder().decode([BridgedLogin].self, from: data)
 
         let identities = logins.flatMap { login -> [any ASCredentialIdentity] in
             var ids: [any ASCredentialIdentity] = login.toPasswordIdentities()

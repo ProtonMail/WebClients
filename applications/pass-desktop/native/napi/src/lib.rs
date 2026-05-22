@@ -148,6 +148,64 @@ pub mod native_macos {
         })
     }
 
+    // Call when the host app starts (true) or is about to quit (false).
+    #[napi]
+    pub fn notify_host_running(is_running: bool) -> napi::Result<()> {
+        run_if_macos(|| {
+            xpc::host_state::notify_host_running(is_running);
+            Ok(())
+        })
+    }
+
+    // Call when the vault is unlocked (true) or locked (false).
+    #[napi]
+    pub fn notify_host_unlocked(is_unlocked: bool) -> napi::Result<()> {
+        run_if_macos(|| {
+            xpc::host_state::notify_host_unlocked(is_unlocked);
+            Ok(())
+        })
+    }
+
+    // Register a callback fired when the AutoFill extension requests items.
+    // The host should always reply with the full set of logins it has — the
+    // extension does its own matching against the active service identifiers.
+    #[napi]
+    pub fn on_items_requested(callback: napi::threadsafe_function::ThreadsafeFunction<String>) -> napi::Result<()> {
+        run_if_macos(|| {
+            xpc::items::register_items_callback(callback)
+        })
+    }
+
+    // Deliver items back to a pending extension request.
+    // Call this inside the onItemsRequested callback with the same requestId.
+    #[napi]
+    pub fn deliver_items(request_id: String, items_json: String) -> napi::Result<()> {
+        run_if_macos(|| {
+            napi_res!(xpc::host_state::deliver_items(&request_id, &items_json))
+        })
+    }
+
+    // Register a callback fired when the AutoFill extension asks for the secret
+    // material of a single login (after the user picks it from the list).
+    // Reply via `deliver_credentials` with a JSON-encoded `{ password, totpUri, passkeys }`.
+    #[napi]
+    pub fn on_credentials_requested(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::credentials::CredentialsRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| {
+            xpc::credentials::register_credentials_callback(callback)
+        })
+    }
+
+    // Deliver credentials back to a pending extension request.
+    // Call this inside the onCredentialsRequested callback with the same requestId.
+    #[napi]
+    pub fn deliver_credentials(request_id: String, credentials_json: String) -> napi::Result<()> {
+        run_if_macos(|| {
+            napi_res!(xpc::host_state::deliver_credentials(&request_id, &credentials_json))
+        })
+    }
+
     #[allow(unused_variables)]
     fn run_if_macos<R, F>(f: F) -> napi::Result<R> where F: FnOnce() -> napi::Result<R> {
         #[cfg(target_os = "macos")]

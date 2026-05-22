@@ -32,7 +32,7 @@ export const startup = async (app: Electron.App, ctx: PassElectronContext) => {
     sessionStorage(() => ctx.session);
     client();
     clipboard();
-    if (BUILD_TARGET === 'darwin') nativeMacOS();
+    if (BUILD_TARGET === 'darwin') nativeMacOS(() => ctx.window);
     info();
     theming();
     autotype(() => ctx.window);

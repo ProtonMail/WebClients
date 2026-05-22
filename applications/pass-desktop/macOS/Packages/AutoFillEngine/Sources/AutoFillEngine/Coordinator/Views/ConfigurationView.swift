@@ -19,17 +19,18 @@
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
 import DesignSystem
+import FactoryKit
 import Macro
 import SwiftUI
 
 struct ConfigurationView: View {
     @AppStorage(.autoFillTrigger) private var autoFillTrigger = AutoFillTrigger.ask
-    @AppStorage(.oneTimeCodeAuthentication) private var oneTimeCodeAuthentication = true
     @AppStorage(.copy2FaCode) private var copy2FaCode = true
     @AppStorage(.showLastAutofillDate) private var showLastAutofillDate = true
     @AppStorage(.showModificationDate) private var showModificationDate = true
     @AppStorage(.showCreationDate) private var showCreationDate = false
     @AppStorage(.dateDisplayFormat) private var dateDisplayFormat = DateDisplayFormat.absoluteRelative
+    private let openHostApp = resolve(\UseCaseContainer.openHostApp)
     var bundle: Bundle = .main
     let isLoggedIn: Bool
     let onClose: () -> Void
@@ -41,8 +42,6 @@ struct ConfigurationView: View {
 
                 VStack(spacing: 0) {
                     autoFillTriggerOption
-                    divider
-                    oneTimeCodeAuthenticationOption
                     divider
                     copy2FAOption
                 }
@@ -63,9 +62,7 @@ struct ConfigurationView: View {
 
             HStack {
                 Button("Open Proton Pass") {
-                    if let url = URL(string: "protonpass://") {
-                        NSWorkspace.shared.open(url)
-                    }
+                    openHostApp()
                     onClose()
                 }
 
@@ -77,25 +74,6 @@ struct ConfigurationView: View {
             .padding()
         }
         .frame(width: 450)
-        .task {
-            // TODO: Remove this
-            do {
-                let manager = CredentialManager()
-                try await manager.removeAllCredentials()
-                try await manager.insert(credentials: [
-                    .password(.init(id: "1",
-                                    username: "john.doe@test.com",
-                                    url: "https://www.autofilth.lol",
-                                    lastUseTime: 1)),
-                    .oneTimeCode(.init(id: "2",
-                                       username: "jane.doe@test.com",
-                                       url: "https://www.autofilth.lol",
-                                       lastUseTime: 2))
-                ])
-            } catch {
-                print(error.localizedDescription)
-            }
-        }
     }
 }
 
@@ -154,17 +132,6 @@ private extension ConfigurationView {
             .pickerStyle(.menu)
             .fixedSize()
         }
-        .padding(8)
-    }
-
-    var oneTimeCodeAuthenticationOption: some View {
-        Toggle(isOn: $oneTimeCodeAuthentication) {
-            optionDescription(title: "One-Time Code AutoFill",
-                              // swiftlint:disable:next line_length
-                              description: "Verify your identity before filling verification codes in websites and apps")
-        }
-        .toggleStyle(.switch)
-        .controlSize(.small)
         .padding(8)
     }
 
