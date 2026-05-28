@@ -76,6 +76,7 @@ export type ContextBridgeApi = {
 
     nativeMacOsCanEnableAutofillInApp: () => Promise<boolean>;
     nativeMacOsDeliverCredentials: (requestId: string, credentials: NativeAutofillCredentials) => Promise<void>;
+    nativeMacOsDeliverItemIcon: (requestId: string, dataURL: string) => Promise<void>;
     nativeMacOsDeliverItems: (requestId: string, items: NativeAutofillLogin[]) => Promise<void>;
     nativeMacOsEnableAutofill: () => Promise<void>;
     nativeMacOsIndexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;
@@ -85,6 +86,9 @@ export type ContextBridgeApi = {
     nativeMacOsNotifyHostUnlocked: (isUnlocked: boolean) => Promise<void>;
     nativeMacOsOnCredentialsRequested: (
         callback: (requestId: string, shareId: string, itemId: string) => void
+    ) => () => void;
+    nativeMacOsOnItemIconRequested: (
+        callback: (requestId: string, shareId: string, itemId: string) => Promise<void>
     ) => () => void;
     nativeMacOsOnItemsRequested: (callback: (requestId: string) => void) => () => void;
     nativeMacOsOpenSystemSettings: () => Promise<void>;

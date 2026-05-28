@@ -22,7 +22,7 @@ const createLogin = (overrides: { password?: string; totpUri?: string; name?: st
 
 describe('createNativeAutofillService', () => {
     let bridge: jest.Mocked<ContextBridgeApi>;
-    let datasource: { getItem: jest.Mock; getItems: jest.Mock };
+    let datasource: { getItem: jest.Mock; getItems: jest.Mock; getItemIcon: jest.Mock };
 
     const initTestService = async (options: {
         isMas: boolean;
@@ -30,6 +30,7 @@ describe('createNativeAutofillService', () => {
         service: NativeAutofillService;
         onItemsRequested: (requestId: string) => void;
         onCredsRequested: (requestId: string, shareId: ShareId, itemId: ItemId) => void;
+        onItemIconRequested: (requestId: string, shareId: ShareId, itemId: ItemId) => Promise<void>;
     }> => {
         bridge.nativeMacOsIsMAS.mockResolvedValue(options.isMas);
         const service = createNativeAutofillService({ bridge, datasource });
@@ -39,6 +40,7 @@ describe('createNativeAutofillService', () => {
             service,
             onItemsRequested: bridge.nativeMacOsOnItemsRequested.mock.calls[0]?.[0],
             onCredsRequested: bridge.nativeMacOsOnCredentialsRequested.mock.calls[0]?.[0],
+            onItemIconRequested: bridge.nativeMacOsOnItemIconRequested.mock.calls[0]?.[0],
         };
     };
 
@@ -50,12 +52,14 @@ describe('createNativeAutofillService', () => {
             nativeMacOsNotifyHostUnlocked: jest.fn(),
             nativeMacOsOnItemsRequested: jest.fn(),
             nativeMacOsOnCredentialsRequested: jest.fn(),
+            nativeMacOsOnItemIconRequested: jest.fn(),
             nativeMacOsDeliverItems: jest.fn(),
             nativeMacOsDeliverCredentials: jest.fn(),
+            nativeMacOsDeliverItemIcon: jest.fn(),
             nativeMacOsIndexLogins: jest.fn(),
         } as unknown as jest.Mocked<ContextBridgeApi>;
 
-        datasource = { getItem: jest.fn(), getItems: jest.fn(() => []) };
+        datasource = { getItem: jest.fn(), getItems: jest.fn(() => []), getItemIcon: jest.fn() };
     });
 
     afterEach(() => {
@@ -77,6 +81,7 @@ describe('createNativeAutofillService', () => {
             await initTestService({ isMas: true });
             expect(bridge.nativeMacOsOnItemsRequested).toHaveBeenCalledTimes(1);
             expect(bridge.nativeMacOsOnCredentialsRequested).toHaveBeenCalledTimes(1);
+            expect(bridge.nativeMacOsOnItemIconRequested).toHaveBeenCalledTimes(1);
         });
     });
 
@@ -200,6 +205,46 @@ describe('createNativeAutofillService', () => {
             expect(bridge.nativeMacOsDeliverCredentials).toHaveBeenCalledTimes(1);
             expect(id).toBe(requestId);
             expect(payload).toEqual(EMPTY_CREDENTIALS);
+        });
+    });
+
+    describe('`onItemIconRequested`', () => {
+        test('delivers data URL when item and icon resolve', async () => {
+            const requestId = uniqueId();
+            const item = createLogin();
+            const dataURL = 'data:image/png;base64,iVBORw0KGgo';
+            datasource.getItem.mockReturnValue(item);
+            datasource.getItemIcon.mockResolvedValue(dataURL);
+            const { onItemIconRequested } = await initTestService({ isMas: true });
+
+            await onItemIconRequested(requestId, item.shareId, item.itemId);
+
+            const [id, payload] = bridge.nativeMacOsDeliverItemIcon.mock.calls[0];
+            expect(datasource.getItemIcon).toHaveBeenCalledWith(item);
+            expect(bridge.nativeMacOsDeliverItemIcon).toHaveBeenCalledTimes(1);
+            expect(id).toBe(requestId);
+            expect(payload).toBe(dataURL);
+        });
+
+        test('noops when item not found', async () => {
+            datasource.getItem.mockReturnValue(undefined);
+            const { onItemIconRequested } = await initTestService({ isMas: true });
+
+            await onItemIconRequested(uniqueId(), uniqueId() as ShareId, uniqueId() as ItemId);
+
+            expect(datasource.getItemIcon).not.toHaveBeenCalled();
+            expect(bridge.nativeMacOsDeliverItemIcon).not.toHaveBeenCalled();
+        });
+
+        test('noops when icon resolves empty', async () => {
+            const item = createLogin();
+            datasource.getItem.mockReturnValue(item);
+            datasource.getItemIcon.mockResolvedValue(undefined);
+            const { onItemIconRequested } = await initTestService({ isMas: true });
+
+            await onItemIconRequested(uniqueId(), item.shareId, item.itemId);
+
+            expect(bridge.nativeMacOsDeliverItemIcon).not.toHaveBeenCalled();
         });
     });
 });

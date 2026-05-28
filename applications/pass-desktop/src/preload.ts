@@ -99,6 +99,7 @@ const contextBridgeApi: ContextBridgeApi = {
     nativeMacOsCanEnableAutofillInApp: () => invoke('native-macos:canEnableAutofillInApp'),
     nativeMacOsDeliverCredentials: (requestId, credentials) =>
         invoke('native-macos:deliverCredentials', requestId, JSON.stringify(credentials)),
+    nativeMacOsDeliverItemIcon: async (_requestId, _dataURL) => {},
     nativeMacOsDeliverItems: (requestId, items) =>
         invoke('native-macos:deliverItems', requestId, JSON.stringify(items)),
     nativeMacOsEnableAutofill: () => invoke('native-macos:enableAutofill'),
@@ -108,6 +109,7 @@ const contextBridgeApi: ContextBridgeApi = {
     nativeMacOsIsAutofillSupported: () => invoke('native-macos:isAutofillSupported'),
     nativeMacOsNotifyHostUnlocked: (isUnlocked) => invoke('native-macos:notifyHostUnlocked', isUnlocked),
     nativeMacOsOnCredentialsRequested: (callback) => handler('native-macos:requestCredentials', callback),
+    nativeMacOsOnItemIconRequested: (_callback) => () => {},
     nativeMacOsOnItemsRequested: (callback) => handler('native-macos:requestItems', callback),
     nativeMacOsOpenSystemSettings: () => invoke('native-macos:openSystemSettings'),
 };

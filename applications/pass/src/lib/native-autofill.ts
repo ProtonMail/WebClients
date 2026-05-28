@@ -11,6 +11,7 @@ export const nativeAutofill: MaybeNull<NativeAutofillService> =
               datasource: {
                   getItem: (shareId, itemId) => selectItem<'login'>(shareId, itemId)(store.getState()),
                   getItems: () => selectVisibleLoginItems(store.getState()),
+                  getItemIcon: async () => {},
               },
           })
         : null;

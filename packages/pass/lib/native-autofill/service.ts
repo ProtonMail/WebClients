@@ -13,6 +13,7 @@ type NativeAutofillServiceOptions = {
     datasource: {
         getItem: (shareId: ShareId, itemId: ItemId) => Maybe<LoginItem>;
         getItems: () => LoginItem[];
+        getItemIcon: (item: LoginItem) => Promise<Maybe<string>>;
     };
 };
 
@@ -39,6 +40,13 @@ export const createNativeAutofillService = ({
         void bridge.nativeMacOsDeliverItems(requestId, intoNativeAutofillLogins(logins));
     };
 
+    const onItemIconRequested = async (requestId: string, shareId: ShareId, itemId: ItemId) => {
+        const item = datasource.getItem(shareId, itemId);
+        if (!item) return;
+        const dataURL = await datasource.getItemIcon(item);
+        if (dataURL) void bridge.nativeMacOsDeliverItemIcon(requestId, dataURL);
+    };
+
     const service: NativeAutofillService = {
         init: asyncLock(async () => {
             if (!enabled && (await bridge.nativeMacOsIsMAS())) {
@@ -46,6 +54,7 @@ export const createNativeAutofillService = ({
                 AppStateManager.subscribe((state) => bridge.nativeMacOsNotifyHostUnlocked(clientReady(state.status)));
                 bridge.nativeMacOsOnItemsRequested(onItemsRequested);
                 bridge.nativeMacOsOnCredentialsRequested(onCredentialsRequested);
+                bridge.nativeMacOsOnItemIconRequested(onItemIconRequested);
             }
         }),
 
