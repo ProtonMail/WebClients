@@ -17,6 +17,23 @@ export * from './extension-unlock-with-desktop';
 export * from './native-autofill';
 export * from './update';
 
+export interface MacOSBridge {
+    canEnableAutofillInApp: () => Promise<boolean>;
+    deliverCredentials: (requestId: string, credentials: NativeAutofillCredentials) => Promise<void>;
+    deliverItemIcon: (requestId: string, dataURL: string) => Promise<void>;
+    deliverItems: (requestId: string, items: NativeAutofillLogin[]) => Promise<void>;
+    enableAutofill: () => Promise<void>;
+    indexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;
+    isAutofillEnabled: () => Promise<boolean>;
+    isAutofillSupported: () => Promise<boolean>;
+    isMAS: () => Promise<boolean>;
+    notifyHostUnlocked: (isUnlocked: boolean) => Promise<void>;
+    onCredentialsRequested: (cb: (requestId: string, shareId: string, itemId: string) => void) => () => void;
+    onItemIconRequested: (cb: (requestId: string, shareId: string, itemId: string) => Promise<void>) => () => void;
+    onItemsRequested: (cb: (requestId: string) => void) => () => void;
+    openSystemSettings: () => Promise<void>;
+}
+
 export type ContextBridgeApi = {
     windowShow: () => Promise<void>;
 
@@ -74,24 +91,7 @@ export type ContextBridgeApi = {
         start: () => Promise<void>;
     };
 
-    nativeMacOsCanEnableAutofillInApp: () => Promise<boolean>;
-    nativeMacOsDeliverCredentials: (requestId: string, credentials: NativeAutofillCredentials) => Promise<void>;
-    nativeMacOsDeliverItemIcon: (requestId: string, dataURL: string) => Promise<void>;
-    nativeMacOsDeliverItems: (requestId: string, items: NativeAutofillLogin[]) => Promise<void>;
-    nativeMacOsEnableAutofill: () => Promise<void>;
-    nativeMacOsIndexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;
-    nativeMacOsIsAutofillEnabled: () => Promise<boolean>;
-    nativeMacOsIsMAS: () => Promise<boolean>;
-    nativeMacOsIsAutofillSupported: () => Promise<boolean>;
-    nativeMacOsNotifyHostUnlocked: (isUnlocked: boolean) => Promise<void>;
-    nativeMacOsOnCredentialsRequested: (
-        callback: (requestId: string, shareId: string, itemId: string) => void
-    ) => () => void;
-    nativeMacOsOnItemIconRequested: (
-        callback: (requestId: string, shareId: string, itemId: string) => Promise<void>
-    ) => () => void;
-    nativeMacOsOnItemsRequested: (callback: (requestId: string) => void) => () => void;
-    nativeMacOsOpenSystemSettings: () => Promise<void>;
+    macos: MaybeNull<MacOSBridge>;
 };
 
 export type DesktopTheme = 'dark' | 'light' | 'system';

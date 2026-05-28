@@ -96,22 +96,27 @@ const contextBridgeApi: ContextBridgeApi = {
     },
 
     /* native macOS */
-    nativeMacOsCanEnableAutofillInApp: () => invoke('native-macos:canEnableAutofillInApp'),
-    nativeMacOsDeliverCredentials: (requestId, credentials) =>
-        invoke('native-macos:deliverCredentials', requestId, JSON.stringify(credentials)),
-    nativeMacOsDeliverItemIcon: async (_requestId, _dataURL) => {},
-    nativeMacOsDeliverItems: (requestId, items) =>
-        invoke('native-macos:deliverItems', requestId, JSON.stringify(items)),
-    nativeMacOsEnableAutofill: () => invoke('native-macos:enableAutofill'),
-    nativeMacOsIndexLogins: (logins) => invoke('native-macos:indexLogins', JSON.stringify(logins)),
-    nativeMacOsIsAutofillEnabled: () => invoke('native-macos:isAutofillEnabled'),
-    nativeMacOsIsMAS: () => invoke('native-macos:isMAS'),
-    nativeMacOsIsAutofillSupported: () => invoke('native-macos:isAutofillSupported'),
-    nativeMacOsNotifyHostUnlocked: (isUnlocked) => invoke('native-macos:notifyHostUnlocked', isUnlocked),
-    nativeMacOsOnCredentialsRequested: (callback) => handler('native-macos:requestCredentials', callback),
-    nativeMacOsOnItemIconRequested: (_callback) => () => {},
-    nativeMacOsOnItemsRequested: (callback) => handler('native-macos:requestItems', callback),
-    nativeMacOsOpenSystemSettings: () => invoke('native-macos:openSystemSettings'),
+    macos:
+        BUILD_TARGET === 'darwin'
+            ? {
+                  canEnableAutofillInApp: () => invoke('native-macos:canEnableAutofillInApp'),
+                  deliverCredentials: (requestId, credentials) =>
+                      invoke('native-macos:deliverCredentials', requestId, JSON.stringify(credentials)),
+                  deliverItemIcon: async (_requestId, _dataURL) => {},
+                  deliverItems: (requestId, items) =>
+                      invoke('native-macos:deliverItems', requestId, JSON.stringify(items)),
+                  enableAutofill: () => invoke('native-macos:enableAutofill'),
+                  indexLogins: (logins) => invoke('native-macos:indexLogins', JSON.stringify(logins)),
+                  isAutofillEnabled: () => invoke('native-macos:isAutofillEnabled'),
+                  isAutofillSupported: () => invoke('native-macos:isAutofillSupported'),
+                  isMAS: () => invoke('native-macos:isMAS'),
+                  notifyHostUnlocked: (isUnlocked) => invoke('native-macos:notifyHostUnlocked', isUnlocked),
+                  onCredentialsRequested: (callback) => handler('native-macos:requestCredentials', callback),
+                  onItemIconRequested: (_callback) => () => {},
+                  onItemsRequested: (callback) => handler('native-macos:requestItems', callback),
+                  openSystemSettings: () => invoke('native-macos:openSystemSettings'),
+              }
+            : null,
 };
 
 contextBridge.exposeInMainWorld('ctxBridge', contextBridgeApi);

@@ -18,7 +18,9 @@ type AutoFillState = {
     enabling: boolean;
 };
 
-export const AutoFill: FC = () => {
+export const NativeMacOSAutofill: FC = () => {
+    const macos = window.ctxBridge?.macos;
+
     const { createNotification } = useNotifications();
     const [state, setState] = useState<AutoFillState>({
         loading: true,
@@ -29,43 +31,37 @@ export const AutoFill: FC = () => {
     });
 
     useEffect(() => {
-        const load = async () => {
+        void (async () => {
             try {
-                const mas = (await window.ctxBridge?.nativeMacOsIsMAS()) ?? false;
-                if (!mas) {
+                if (!(macos && (await macos.isMAS()) && (await macos.isAutofillSupported()))) {
                     setState((prev) => ({ ...prev, loading: false }));
                     return;
                 }
-                const supported = (await window.ctxBridge?.nativeMacOsIsAutofillSupported()) ?? false;
-                if (!supported) {
-                    setState((prev) => ({ ...prev, loading: false }));
-                    return;
-                }
+
                 const [canEnableInApp, enabled] = await Promise.all([
-                    window.ctxBridge?.nativeMacOsCanEnableAutofillInApp() ?? false,
-                    window.ctxBridge?.nativeMacOsIsAutofillEnabled() ?? false,
+                    macos.canEnableAutofillInApp(),
+                    macos.isAutofillEnabled(),
                 ]);
-                setState({ loading: false, supported, canEnableInApp, enabled, enabling: false });
+                setState({ loading: false, supported: true, canEnableInApp, enabled, enabling: false });
             } catch {
                 setState((prev) => ({ ...prev, loading: false }));
             }
-        };
-        void load();
+        })();
     }, []);
+
+    if (state.loading || !state.supported || !macos) return null;
 
     const handleEnable = async () => {
         setState((prev) => ({ ...prev, enabling: true }));
         try {
-            await window.ctxBridge?.nativeMacOsEnableAutofill();
-            const enabled = (await window.ctxBridge?.nativeMacOsIsAutofillEnabled()) ?? false;
+            await macos.enableAutofill();
+            const enabled = await macos.isAutofillEnabled();
             setState((prev) => ({ ...prev, enabled, enabling: false }));
         } catch {
             createNotification({ type: 'error', text: c('Error').t`Failed to enable AutoFill. Please try again.` });
             setState((prev) => ({ ...prev, enabling: false }));
         }
     };
-
-    if (state.loading || !state.supported) return null;
 
     return (
         <SettingsPanel title={c('Label').t`AutoFill`}>
@@ -102,11 +98,7 @@ export const AutoFill: FC = () => {
                         {c('Info')
                             .t`To use ${PASS_APP_NAME} for AutoFill, go to System Settings → General → AutoFill & Passwords and select ${PASS_APP_NAME}.`}
                     </span>
-                    <Button
-                        color="norm"
-                        shape="outline"
-                        onClick={() => window.ctxBridge?.nativeMacOsOpenSystemSettings()}
-                    >
+                    <Button color="norm" shape="outline" onClick={() => macos.openSystemSettings()}>
                         {c('Action').t`Open Settings`}
                     </Button>
                 </div>

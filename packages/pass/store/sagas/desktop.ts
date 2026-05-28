@@ -9,7 +9,7 @@ import type { PassSaga, RootSagaOptions } from '../types';
 function* indexLoginsOnSync({ getDesktopBridge }: RootSagaOptions): Generator {
     if (BUILD_TARGET !== 'darwin') return;
     const logins = (yield select(selectAllLoginItems)) as ItemRevision<'login'>[];
-    void getDesktopBridge?.()?.nativeMacOsIndexLogins(intoNativeAutofillLogins(logins));
+    void getDesktopBridge?.()?.macos?.indexLogins(intoNativeAutofillLogins(logins));
 }
 
 export const DESKTOP_SAGAS: PassSaga[] = [

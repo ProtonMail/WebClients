@@ -5,17 +5,17 @@ export declare class Autotype {
     performAutotype(fields: Array<string>, enterAtTheEnd?: boolean | undefined | null): void;
 }
 
+export interface CredentialsRequest {
+    requestId: string;
+    shareId: string;
+    itemId: string;
+}
+
 export interface SshKeyData {
     id: string;
     name: string;
     publicKey: string;
     privateKey: string;
-}
-
-export interface CredentialsRequest {
-    requestId: string;
-    shareId: string;
-    itemId: string;
 }
 
 export declare namespace biometric {
