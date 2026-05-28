@@ -88,7 +88,7 @@ connectivity.init();
 createNativeMessagingService(authStore, respondToDesktopLockMessage);
 reportNativeMessagingInstallOnBoot();
 
-void nativeAutofill?.init(store.getState);
+void nativeAutofill?.init();
 
 const getPassCoreProps = (): PassCoreProviderProps => ({
     config: PASS_CONFIG,

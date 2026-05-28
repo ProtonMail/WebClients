@@ -201,7 +201,7 @@ export const StoreProvider: FC<PropsWithChildren> = ({ children }) => {
                     }
 
                     await sshAgent?.sync();
-                    nativeAutofill?.update(store.getState);
+                    nativeAutofill?.update();
                 },
 
                 onSettingsUpdated: async (update) => {

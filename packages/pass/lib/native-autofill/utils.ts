@@ -36,3 +36,9 @@ export const intoNativeAutofillCredentials = (item: ItemRevision<'login'>): Nati
     totpUri: deobfuscate(item.data.content.totpUri),
     passkeys: intoNativeAutofillPasskeys(item),
 });
+
+export const EMPTY_CREDENTIALS: NativeAutofillCredentials = {
+    password: '',
+    totpUri: '',
+    passkeys: [],
+};
