@@ -7,7 +7,6 @@ import { useServiceWorker } from 'proton-pass-web/app/ServiceWorker/client/Servi
 import type { ServiceWorkerClientMessageHandler } from 'proton-pass-web/app/ServiceWorker/client/client';
 import { B2BEvents } from 'proton-pass-web/lib/b2b';
 import { deletePassDB, getDBCache, writeDBCache } from 'proton-pass-web/lib/database';
-import { nativeAutofill } from 'proton-pass-web/lib/native-autofill';
 import { getPersistedSessions } from 'proton-pass-web/lib/sessions';
 import { settings } from 'proton-pass-web/lib/settings';
 import { spotlight } from 'proton-pass-web/lib/spotlight';
@@ -201,7 +200,8 @@ export const StoreProvider: FC<PropsWithChildren> = ({ children }) => {
                     }
 
                     await sshAgent?.sync();
-                    nativeAutofill?.update();
+
+                    core.nativeAutofill?.update();
                 },
 
                 onSettingsUpdated: async (update) => {

@@ -7,6 +7,7 @@ import type { AuthStore } from '../../lib/auth/store';
 import type { PassCoreProxy } from '../../lib/core/core.types';
 import type { I18nService } from '../../lib/i18n/service';
 import type { MonitorService } from '../../lib/monitor/service';
+import type { NativeAutofillService } from '../../lib/native-autofill/service';
 import type { ConnectivityService } from '../../lib/network/connectivity.service';
 import type { SettingsService } from '../../lib/settings/service';
 import type { SpotlightProxy } from '../../lib/spotlight/service';
@@ -115,6 +116,8 @@ export type PassCoreContextValue = {
     popup?: PopupController;
     /** SSH agent service, only relevant for desktop */
     sshAgent?: MaybeNull<SshAgentService>;
+    /** MacOS desktop-only native autofill service */
+    nativeAutofill?: MaybeNull<NativeAutofillService>;
 };
 
 export type PassCoreProviderProps = PassCoreContextValue & { wasm?: boolean; bridge?: ContextBridgeApi };
