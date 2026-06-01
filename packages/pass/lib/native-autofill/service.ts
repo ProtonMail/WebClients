@@ -42,9 +42,8 @@ export const createNativeAutofillService = ({
 
     const onItemIconRequested = async (requestId: string, shareId: ShareId, itemId: ItemId) => {
         const item = datasource.getItem(shareId, itemId);
-        if (!item) return;
-        const dataURL = await datasource.getItemIcon(item);
-        if (dataURL) void bridge.macos?.deliverItemIcon(requestId, dataURL);
+        const dataURL = item ? await datasource.getItemIcon(item) : null;
+        void bridge.macos?.deliverItemIcon(requestId, dataURL ?? null);
     };
 
     const service: NativeAutofillService = {

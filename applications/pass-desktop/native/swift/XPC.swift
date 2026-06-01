@@ -11,6 +11,12 @@ private var gCredentialsDispatchFn: (@convention(c) (
     _ shareId: UnsafePointer<CChar>?,
     _ itemId: UnsafePointer<CChar>?
 ) -> Void)?
+/// C function pointer for item icon requests; the JS side replies via swift_deliver_item_icon.
+private var gIconDispatchFn: (@convention(c) (
+    _ requestId: UnsafePointer<CChar>?,
+    _ shareId: UnsafePointer<CChar>?,
+    _ itemId: UnsafePointer<CChar>?
+) -> Void)?
 
 @_cdecl("swift_register_items_dispatch_fn")
 public func registerItemsDispatchFn(
@@ -30,6 +36,17 @@ public func registerCredentialsDispatchFn(
     gCredentialsDispatchFn = fn
 }
 
+@_cdecl("swift_register_icon_dispatch_fn")
+public func registerIconDispatchFn(
+    _ fn: (@convention(c) (
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?
+    ) -> Void)?
+) {
+    gIconDispatchFn = fn
+}
+
 private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol {
     static let shared = ElectronCallbackHandler()
 
@@ -44,6 +61,16 @@ private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol 
             shareId.withCString { sid in
                 itemId.withCString { iid in
                     gCredentialsDispatchFn?(rid, sid, iid)
+                }
+            }
+        }
+    }
+
+    func onItemIconRequested(_ requestId: String, shareId: String, itemId: String) {
+        requestId.withCString { rid in
+            shareId.withCString { sid in
+                itemId.withCString { iid in
+                    gIconDispatchFn?(rid, sid, iid)
                 }
             }
         }
@@ -112,6 +139,11 @@ private final class HostConnectionManager {
         proxy(on: conn)?.deliverCredentials(requestId, credentialsJson: credentialsJson)
     }
 
+    func deliverItemIcon(requestId: String, iconDataURL: String?) {
+        guard let conn = connection else { return }
+        proxy(on: conn)?.deliverItemIcon(requestId, iconDataURL: iconDataURL)
+    }
+
     private func proxy(on conn: NSXPCConnection) -> (any PassXPCServiceProtocol)? {
         conn.remoteObjectProxyWithErrorHandler { error in
             os_log("XPC proxy error: %{public}@", log: log, type: .error, error.localizedDescription)
@@ -150,4 +182,14 @@ public func deliverCredentials(_ requestId: UnsafePointer<CChar>?,
     let reqId = String(cString: requestId)
     let json = credentialsJson.map { String(cString: $0) }
     HostConnectionManager.shared.deliverCredentials(requestId: reqId, credentialsJson: json)
+}
+
+@_cdecl("swift_deliver_item_icon")
+public func deliverItemIcon(_ requestId: UnsafePointer<CChar>?,
+                            _ iconDataURL: UnsafePointer<CChar>?)
+{
+    guard let requestId else { return }
+    let reqId = String(cString: requestId)
+    let url = iconDataURL.map { String(cString: $0) }
+    HostConnectionManager.shared.deliverItemIcon(requestId: reqId, iconDataURL: url)
 }

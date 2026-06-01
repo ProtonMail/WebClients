@@ -36,10 +36,11 @@ struct LoginSquircleThumbnail: View {
         SquircleThumbnail(data: thumbnailData,
                           tintColor: PassColor.interactionNormMinor2,
                           backgroundColor: PassColor.interactionNormMajor2)
-        .task {
-            if let data = await provider.getFavIcon(combinedId: login.id) {
-                thumbnailData = .icon(data)
+            .task {
+                if let data = await provider.getFavIcon(combinedId: login.id),
+                   let image = Image(data: data) {
+                    thumbnailData = .icon(image)
+                }
             }
-        }
     }
 }

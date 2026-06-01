@@ -65,7 +65,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func deliverItems(_ requestId: String, itemsJson: String?) {
-        service.completePendingReply(requestId, itemsJson: itemsJson)
+        service.completePendingReply(requestId, payload: itemsJson)
     }
 
     func requestCredentials(_ shareId: String,
@@ -81,6 +81,20 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func deliverCredentials(_ requestId: String, credentialsJson: String?) {
-        service.completePendingReply(requestId, itemsJson: credentialsJson)
+        service.completePendingReply(requestId, payload: credentialsJson)
+    }
+
+    func requestItemIcon(_ shareId: String, itemId: String, withReply reply: @escaping (String?) -> Void) {
+        guard let proxy = service.electronProxy() else {
+            reply(nil)
+            return
+        }
+        let requestId = UUID().uuidString
+        service.storePendingReply(requestId, reply: reply)
+        proxy.onItemIconRequested(requestId, shareId: shareId, itemId: itemId)
+    }
+
+    func deliverItemIcon(_ requestId: String, iconDataURL: String?) {
+        service.completePendingReply(requestId, payload: iconDataURL)
     }
 }

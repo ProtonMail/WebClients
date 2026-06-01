@@ -50,6 +50,13 @@ public let kXPCServiceName = "me.proton.pass.electron.xpcservice"
 
     /// Electron calls to deliver credentials for a pending requestCredentials call.
     func deliverCredentials(_ requestId: String, credentialsJson: String?)
+
+    /// Extension asks the host for the favicon image of a single login item.
+    /// Blocks until Electron delivers the icon or the host is unreachable.
+    func requestItemIcon(_ shareId: String, itemId: String, withReply reply: @escaping (String?) -> Void)
+
+    /// Electron calls to deliver an icon data URL for a pending requestItemIcon call.
+    func deliverItemIcon(_ requestId: String, iconDataURL: String?)
 }
 
 /// Protocol exposed by the Electron process on its XPC connection.
@@ -57,4 +64,5 @@ public let kXPCServiceName = "me.proton.pass.electron.xpcservice"
 @objc public protocol ElectronCallbackProtocol {
     func onItemsRequested(_ requestId: String)
     func onCredentialsRequested(_ requestId: String, shareId: String, itemId: String)
+    func onItemIconRequested(_ requestId: String, shareId: String, itemId: String)
 }

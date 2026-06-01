@@ -20,7 +20,7 @@ export * from './update';
 export interface MacOSBridge {
     canEnableAutofillInApp: () => Promise<boolean>;
     deliverCredentials: (requestId: string, credentials: NativeAutofillCredentials) => Promise<void>;
-    deliverItemIcon: (requestId: string, dataURL: string) => Promise<void>;
+    deliverItemIcon: (requestId: string, dataURL: string | null) => Promise<void>;
     deliverItems: (requestId: string, items: NativeAutofillLogin[]) => Promise<void>;
     enableAutofill: () => Promise<void>;
     indexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;

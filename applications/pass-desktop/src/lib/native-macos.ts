@@ -11,6 +11,7 @@ declare module 'proton-pass-desktop/lib/ipc' {
     interface IPCChannels {
         'native-macos:canEnableAutofillInApp': IPCChannel<[], boolean>;
         'native-macos:deliverCredentials': IPCChannel<[string, string], void>;
+        'native-macos:deliverItemIcon': IPCChannel<[string, string | null], void>;
         'native-macos:deliverItems': IPCChannel<[string, string], void>;
         'native-macos:enableAutofill': IPCChannel<[], void>;
         'native-macos:indexLogins': IPCChannel<[string], void>;
@@ -20,6 +21,7 @@ declare module 'proton-pass-desktop/lib/ipc' {
         'native-macos:notifyHostUnlocked': IPCChannel<[boolean], void>;
         'native-macos:openSystemSettings': IPCChannel<[], void>;
         'native-macos:requestCredentials': IPCChannel<[string, string, string], void>;
+        'native-macos:requestItemIcon': IPCChannel<[string, string, string], void>;
         'native-macos:requestItems': IPCChannel<[string], void>;
     }
 }
@@ -48,6 +50,10 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
 
     setupIpcHandler('native-macos:deliverCredentials', (requestId, credentialsJson) =>
         nativeMacOS.deliverCredentials(requestId, credentialsJson)
+    );
+
+    setupIpcHandler('native-macos:deliverItemIcon', (_, requestId, iconDataURL) =>
+        nativeMacOS.deliverItemIcon(requestId, iconDataURL)
     );
 
     // The AutoFill extension requests items from the XPC service, which forwards
@@ -87,5 +93,23 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
         }
 
         window.webContents.send('native-macos:requestCredentials', req.requestId, req.shareId, req.itemId);
+    });
+
+    // The AutoFill extension requests a favicon for a single login item. Forward
+    // to the renderer which has vault access and can fetch the image. The renderer
+    // replies via `native-macos:deliverItemIcon`.
+    nativeMacOS.onItemIconRequested((err, req) => {
+        if (err) {
+            logger.error('[native-macos] onItemIconRequested failed', err);
+            return;
+        }
+
+        const window = getWindow();
+        if (!window) {
+            logger.warn('[native-macos] no window available — skipping icon request');
+            return;
+        }
+
+        window.webContents.send('native-macos:requestItemIcon', req.requestId, req.shareId, req.itemId);
     });
 };

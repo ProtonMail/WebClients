@@ -206,6 +206,26 @@ pub mod native_macos {
         })
     }
 
+    // Register a callback fired when the AutoFill extension requests the favicon image
+    // for a single login. Respond via `deliver_item_icon` with the same requestId.
+    #[napi]
+    pub fn on_item_icon_requested(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::icon::ItemIconRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| {
+            xpc::icon::register_icon_callback(callback)
+        })
+    }
+
+    // Deliver the favicon image back to a pending extension request.
+    // Pass None/null to signal that no icon is available and unblock the Swift caller.
+    #[napi]
+    pub fn deliver_item_icon(request_id: String, icon_data_url: Option<String>) -> napi::Result<()> {
+        run_if_macos(|| {
+            napi_res!(xpc::host_state::deliver_item_icon(&request_id, icon_data_url.as_deref()))
+        })
+    }
+
     #[allow(unused_variables)]
     fn run_if_macos<R, F>(f: F) -> napi::Result<R> where F: FnOnce() -> napi::Result<R> {
         #[cfg(target_os = "macos")]

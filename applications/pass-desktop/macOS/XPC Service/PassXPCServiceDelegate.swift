@@ -95,9 +95,9 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
         queue.sync { _pendingReplies[requestId] = reply }
     }
 
-    func completePendingReply(_ requestId: String, itemsJson: String?) {
+    func completePendingReply(_ requestId: String, payload: String?) {
         let reply = queue.sync { _pendingReplies.removeValue(forKey: requestId) }
-        reply?(itemsJson)
+        reply?(payload)
     }
 
     func listener(_ listener: NSXPCListener,

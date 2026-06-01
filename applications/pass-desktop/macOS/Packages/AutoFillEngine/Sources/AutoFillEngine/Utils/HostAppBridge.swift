@@ -31,14 +31,9 @@ protocol HostAppBridgeProtocol: Sendable {
 
     @concurrent
     func requestCredentials(combinedId: String) async throws -> BridgedCredentials
-}
 
-extension HostAppBridgeProtocol {
     @concurrent
-    func getFavIcon(shareId: String, itemId: String) async -> Data? {
-        try? await Task.sleep(for: .seconds(0.5))
-        return Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAAsQAAALEBxi1JjQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAI1SURBVEiJrdXLShZQEAfwn9JX2qY0MEsXUi3cFLUpKBLcBPUCIT1AWBstpZ6gMmgThPoE0oV2PkBSQbswCakI6WJGpXQhb8XX4ox6/FD7qG9g4Jz/3M6ZMzOH8qgKPfiIKVwo065s6kER/RiIdXelnO/ED9zKsH58R0MlAlzDN2zPsLoIcOVvxlXZuoA27MVvTOIZHmEY50psB3ASx3AAu1CN1xjBYq7ciOdSbtfiO2jN9FsDW09/LHwu0018whFsDm7BYJzkcxg+CC4Gthg3aQmbLTgasuviStCMp3iCheAJ/MQrdOBrpLAt1h0hmw3dBczjMUbRlN/gUgh3W03D4aCIcZwKHg9sNnRyao5gXTlYLzXR3Qxrj5POSI1VQG1wIbCZ0GnP7O7ji9VVR1y5GIbdUn6L6Av5+bjlPDoD6wudxbDpjf3pUudKDIpS/U8HVhuOl2RzqAnZdOguyW7kDqutpir/T7/WE5yxMmPWSlGndPI5nA2sNEUXY99R6nyH1Ae3M2ytR64J3uiR70kFU58HuKxyZdoklWkvK29wWJofkyXKL6QmOiG1/nBwY2AToZPTezwMn8sB3uKQ1KXVkYIWqXr2YQjb4hAjsR4K2VbskcZEjZXh9y6P2igNqEoNu1HpH7EpDKZwEMfjVAvSQ41J43payvsSjUsP/CZOvD8cFvAyUrRuuZbSVenDqcuwemV+OOVQQzjrz7DBCFqRL5NU80Vp9g/GumtDi38M8iG4bOd/AMggx0bY+SmpAAAAAElFTkSuQmCC")
-    }
+    func getFavIcon(shareId: String, itemId: String) async throws -> Data?
 }
 
 private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-extension")
@@ -126,6 +121,27 @@ final class HostAppBridge: HostAppBridgeProtocol {
             }
         }
     }
+
+    @concurrent
+    func getFavIcon(shareId: String, itemId: String) async throws -> Data? {
+        try await withCheckedThrowingContinuation { continuation in
+            requestItemIcon(shareId: shareId, itemId: itemId) { [weak self] result in
+                guard let self else { return }
+                switch result {
+                case let .success(dataUrl):
+                    do {
+                        let data = try parseBase64ImageUrl(dataUrl, shareId: shareId, itemId: itemId)
+                        continuation.resume(returning: data)
+                    } catch {
+                        continuation.resume(throwing: error)
+                    }
+
+                case let .failure(error):
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
 }
 
 private extension HostAppBridge {
@@ -165,6 +181,31 @@ private extension HostAppBridge {
         }, onError: { error in
             completion(.failure(error))
         })
+    }
+
+    /// Asks Electron for the favicon image of a single login item, identified by its share + item IDs.
+    /// The reply is a data URL string (or nil if unavailable).
+    func requestItemIcon(shareId: String,
+                         itemId: String,
+                         completion: @escaping (Result<String?, any Error>) -> Void) {
+        withProxy(onSuccess: { proxy, finish in
+            proxy.requestItemIcon(shareId, itemId: itemId) { dataUrl in
+                completion(.success(dataUrl))
+                finish()
+            }
+        }, onError: { error in
+            completion(.failure(error))
+        })
+    }
+
+    func parseBase64ImageUrl(_ url: String?, shareId: String, itemId: String) throws -> Data? {
+        guard let url else { return nil }
+        let parseError = AutoFillError.failedToParseBase64ImageUrl(shareId: shareId,
+                                                                   itemId: itemId)
+        guard let range = url.range(of: ";base64,") else { throw parseError }
+        let base64 = String(url[range.upperBound...])
+        guard let data = Data(base64Encoded: base64) else { throw parseError }
+        return data
     }
 
     func withProxy(onSuccess: @escaping (any PassXPCServiceProtocol, _ finish: @escaping () -> Void) -> Void,

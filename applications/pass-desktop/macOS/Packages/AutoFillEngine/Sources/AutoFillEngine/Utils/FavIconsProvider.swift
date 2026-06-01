@@ -62,7 +62,7 @@ private extension FavIconsProvider {
         if components.count == 2,
            let shareId = components.first,
            let itemId = components.last {
-            data = await bridge.getFavIcon(shareId: shareId, itemId: itemId)
+            data = try? await bridge.getFavIcon(shareId: shareId, itemId: itemId)
         }
         cachedIcons[combinedId] = data
         return data
