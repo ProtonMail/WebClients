@@ -100,21 +100,31 @@ const contextBridgeApi: ContextBridgeApi = {
         BUILD_TARGET === 'darwin'
             ? {
                   canEnableAutofillInApp: () => invoke('native-macos:canEnableAutofillInApp'),
-                  deliverCredentials: (requestId, credentials) =>
-                      invoke('native-macos:deliverCredentials', requestId, JSON.stringify(credentials)),
-                  deliverItemIcon: (requestId, dataURL) => invoke('native-macos:deliverItemIcon', requestId, dataURL),
-                  deliverItems: (requestId, items) =>
-                      invoke('native-macos:deliverItems', requestId, JSON.stringify(items)),
                   enableAutofill: () => invoke('native-macos:enableAutofill'),
                   indexLogins: (logins) => invoke('native-macos:indexLogins', JSON.stringify(logins)),
                   isAutofillEnabled: () => invoke('native-macos:isAutofillEnabled'),
                   isAutofillSupported: () => invoke('native-macos:isAutofillSupported'),
                   isMAS: () => invoke('native-macos:isMAS'),
                   notifyHostUnlocked: (isUnlocked) => invoke('native-macos:notifyHostUnlocked', isUnlocked),
-                  onCredentialsRequested: (callback) => handler('native-macos:requestCredentials', callback),
-                  onItemIconRequested: (callback) => handler('native-macos:requestItemIcon', callback),
-                  onItemsRequested: (callback) => handler('native-macos:requestItems', callback),
                   openSystemSettings: () => invoke('native-macos:openSystemSettings'),
+
+                  onItemsRequested: (resolve) =>
+                      handler('native-macos:requestItems', ({ requestId }) => {
+                          const items = JSON.stringify(resolve());
+                          return invoke('native-macos:deliverItems', requestId, items);
+                      }),
+
+                  onCredentialsRequested: (resolve) =>
+                      handler('native-macos:requestCredentials', ({ requestId, shareId, itemId }) => {
+                          const creds = JSON.stringify(resolve(shareId, itemId));
+                          return invoke('native-macos:deliverCredentials', requestId, creds);
+                      }),
+
+                  onItemIconRequested: (resolve) =>
+                      handler('native-macos:requestItemIcon', async ({ requestId, shareId, itemId }) => {
+                          const data = await resolve(shareId, itemId).catch(() => null);
+                          return invoke('native-macos:deliverItemIcon', requestId, data);
+                      }),
               }
             : null,
 };

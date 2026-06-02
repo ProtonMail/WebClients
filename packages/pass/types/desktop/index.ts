@@ -1,3 +1,4 @@
+import type { ItemId, ShareId } from '../crypto/pass-types';
 import type { SSHKeyItem } from '../data/items';
 import type { Maybe, MaybeNull } from '../utils/index';
 import type { AppState } from '../worker/state';
@@ -19,19 +20,20 @@ export * from './update';
 
 export interface MacOSBridge {
     canEnableAutofillInApp: () => Promise<boolean>;
-    deliverCredentials: (requestId: string, credentials: NativeAutofillCredentials) => Promise<void>;
-    deliverItemIcon: (requestId: string, dataURL: string | null) => Promise<void>;
-    deliverItems: (requestId: string, items: NativeAutofillLogin[]) => Promise<void>;
     enableAutofill: () => Promise<void>;
     indexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;
     isAutofillEnabled: () => Promise<boolean>;
     isAutofillSupported: () => Promise<boolean>;
     isMAS: () => Promise<boolean>;
     notifyHostUnlocked: (isUnlocked: boolean) => Promise<void>;
-    onCredentialsRequested: (cb: (requestId: string, shareId: string, itemId: string) => void) => () => void;
-    onItemIconRequested: (cb: (requestId: string, shareId: string, itemId: string) => Promise<void>) => () => void;
-    onItemsRequested: (cb: (requestId: string) => void) => () => void;
     openSystemSettings: () => Promise<void>;
+
+    /** Native extension requests answered from the renderer. `resolve`
+     * returns the data. `preload.ts` owns the `requestId` and replies
+     * back to the native extension via XPC messaging. */
+    onItemsRequested: (resolve: () => NativeAutofillLogin[]) => () => void;
+    onCredentialsRequested: (resolve: (shareId: ShareId, itemId: ItemId) => NativeAutofillCredentials) => () => void;
+    onItemIconRequested: (resolve: (shareId: ShareId, itemId: ItemId) => Promise<MaybeNull<string>>) => () => void;
 }
 
 export type ContextBridgeApi = {

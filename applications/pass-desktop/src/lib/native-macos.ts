@@ -1,115 +1,121 @@
 import { type BrowserWindow, shell } from 'electron';
+import {
+    type CredentialsRequest,
+    type ItemIconRequest,
+    type ItemsRequest,
+    native_macos as nativeMacOS,
+} from 'proton-pass-desktop/native';
+import logger from 'proton-pass-desktop/utils/logger';
+import { isMAS } from 'proton-pass-desktop/utils/platform';
 
 import type { MaybeNull } from '@proton/pass/types';
 
-import { native_macos as nativeMacOS } from '../../native';
-import logger from '../utils/logger';
-import { isMAS } from '../utils/platform';
-import { setupIpcHandler } from './ipc';
+import { type IPCChannels, setupIpcHandler } from './ipc';
+
+/** Each AutoFill request channel (main → renderer) paired with its response
+ * channel (renderer → main → XPC). Single source for the pairing: the response
+ * is derived from the request, so the two can't drift. */
+export const XPC_RESPONSE = {
+    'native-macos:requestItems': 'native-macos:deliverItems',
+    'native-macos:requestCredentials': 'native-macos:deliverCredentials',
+    'native-macos:requestItemIcon': 'native-macos:deliverItemIcon',
+} as const satisfies Partial<Record<keyof IPCChannels, keyof IPCChannels>>;
 
 declare module 'proton-pass-desktop/lib/ipc' {
     interface IPCChannels {
+        /** One-shot: renderer → native */
         'native-macos:canEnableAutofillInApp': IPCChannel<[], boolean>;
-        'native-macos:deliverCredentials': IPCChannel<[string, string], void>;
-        'native-macos:deliverItemIcon': IPCChannel<[string, string | null], void>;
-        'native-macos:deliverItems': IPCChannel<[string, string], void>;
         'native-macos:enableAutofill': IPCChannel<[], void>;
         'native-macos:indexLogins': IPCChannel<[string], void>;
         'native-macos:isAutofillEnabled': IPCChannel<[], boolean>;
-        'native-macos:isMAS': IPCChannel<[], boolean>;
         'native-macos:isAutofillSupported': IPCChannel<[], boolean>;
+        'native-macos:isMAS': IPCChannel<[], boolean>;
         'native-macos:notifyHostUnlocked': IPCChannel<[boolean], void>;
         'native-macos:openSystemSettings': IPCChannel<[], void>;
-        'native-macos:requestCredentials': IPCChannel<[string, string, string], void>;
-        'native-macos:requestItemIcon': IPCChannel<[string, string, string], void>;
-        'native-macos:requestItems': IPCChannel<[string], void>;
+
+        /** Request: main → renderer (forward an inbound XPC request) */
+        'native-macos:requestCredentials': IPCChannel<[CredentialsRequest], void>;
+        'native-macos:requestItemIcon': IPCChannel<[ItemIconRequest], void>;
+        'native-macos:requestItems': IPCChannel<[ItemsRequest], void>;
+
+        /** Response: renderer → main → XPC (null payload = empty/fallback) */
+        'native-macos:deliverCredentials': IPCChannel<[string, MaybeNull<string>], void>;
+        'native-macos:deliverItemIcon': IPCChannel<[string, MaybeNull<string>], void>;
+        'native-macos:deliverItems': IPCChannel<[string, MaybeNull<string>], void>;
     }
 }
 
+type XPCRequest = keyof typeof XPC_RESPONSE;
+
+/** Returns a binder that wires one request/response flow between the AutoFill
+ * XPC service and the renderer (which holds the data). Every request must reach
+ * `deliver` or the XPC continuation hangs: the no-renderer path delivers `null`. */
+const createXPCBinder =
+    (getWindow: () => MaybeNull<BrowserWindow>) =>
+    <Arg extends { requestId: string }, R extends XPCRequest>(
+        register: (cb: (err: MaybeNull<Error>, arg: Arg) => void) => void,
+        config: {
+            request: R;
+            deliver: (requestId: string, payload: MaybeNull<string>) => void;
+        }
+    ) => {
+        /** Renderer's reply (see `preload.ts`) → native `deliver` → XPC */
+        setupIpcHandler(XPC_RESPONSE[config.request], config.deliver);
+
+        /** Inbound XPC request → forward the whole request to the renderer */
+        register((err, arg) => {
+            if (err) {
+                /** NAPI error */
+                logger.error(`[NativeMacOS::XPC] ${config.request} failed`, err);
+                if (arg.requestId) config.deliver(arg.requestId, null);
+                return;
+            }
+
+            const window = getWindow();
+
+            if (!window) {
+                /** no renderer: deliver `null` so the XPC continuation does not hang */
+                logger.warn(`[NativeMacOS::XPC] no window for ${config.request}`);
+                return config.deliver(arg.requestId, null);
+            }
+
+            window.webContents.send(config.request, arg);
+        });
+    };
+
 export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
-    setupIpcHandler('native-macos:canEnableAutofillInApp', () => {
-        if (process.env.MAS_CAN_ENABLE_AUTOFILL_IN_APP === 'false') return false;
-        return nativeMacOS.canEnableAutofillInApp();
-    });
-    setupIpcHandler('native-macos:enableAutofill', () => nativeMacOS.enableAutofill());
-    setupIpcHandler('native-macos:indexLogins', (loginsJson) => nativeMacOS.indexLogins(loginsJson));
-    setupIpcHandler('native-macos:isAutofillEnabled', () => nativeMacOS.isAutofillEnabled());
-    setupIpcHandler('native-macos:isMAS', () => isMAS());
-    setupIpcHandler('native-macos:notifyHostUnlocked', (isUnlocked) => nativeMacOS.notifyHostUnlocked(isUnlocked));
-    setupIpcHandler('native-macos:isAutofillSupported', () => {
-        if (process.env.MAS_AUTOFILL_SUPPORTED === 'false') return false;
-        return nativeMacOS.isAutofillSupported();
-    });
-    setupIpcHandler('native-macos:openSystemSettings', () =>
-        shell.openExternal('x-apple.systempreferences:com.apple.Passwords-Settings.extension')
-    );
+    const MAS_CAN_ENABLE_AUTOFILL_IN_APP = Boolean(process.env.MAS_CAN_ENABLE_AUTOFILL_IN_APP);
+    const MAS_AUTOFILL_SUPPORTED = Boolean(process.env.MAS_AUTOFILL_SUPPORTED);
+    const MAX_AUTOFILL_EXTENSION_URI = 'x-apple.systempreferences:com.apple.Passwords-Settings.extension';
 
-    setupIpcHandler('native-macos:deliverItems', (requestId, itemsJson) =>
-        nativeMacOS.deliverItems(requestId, itemsJson)
-    );
+    const onCheckAutofillEnabled = () => MAS_CAN_ENABLE_AUTOFILL_IN_APP && nativeMacOS.canEnableAutofillInApp();
+    const onCheckAutofillSupported = () => MAS_AUTOFILL_SUPPORTED && nativeMacOS.isAutofillSupported();
+    const onOpenSystemSettings = () => shell.openExternal(MAX_AUTOFILL_EXTENSION_URI);
 
-    setupIpcHandler('native-macos:deliverCredentials', (requestId, credentialsJson) =>
-        nativeMacOS.deliverCredentials(requestId, credentialsJson)
-    );
+    /** renderer → native */
+    setupIpcHandler('native-macos:canEnableAutofillInApp', onCheckAutofillEnabled);
+    setupIpcHandler('native-macos:enableAutofill', nativeMacOS.enableAutofill);
+    setupIpcHandler('native-macos:indexLogins', nativeMacOS.indexLogins);
+    setupIpcHandler('native-macos:isAutofillEnabled', nativeMacOS.isAutofillEnabled);
+    setupIpcHandler('native-macos:isMAS', isMAS);
+    setupIpcHandler('native-macos:notifyHostUnlocked', nativeMacOS.notifyHostUnlocked);
+    setupIpcHandler('native-macos:isAutofillSupported', onCheckAutofillSupported);
+    setupIpcHandler('native-macos:openSystemSettings', onOpenSystemSettings);
 
-    setupIpcHandler('native-macos:deliverItemIcon', (_, requestId, iconDataURL) =>
-        nativeMacOS.deliverItemIcon(requestId, iconDataURL)
-    );
+    const bindXPC = createXPCBinder(getWindow);
 
-    // The AutoFill extension requests items from the XPC service, which forwards
-    // the request here. Hand it off to the renderer (which holds the vault state)
-    // and let the renderer call back through `native-macos:deliverItems` with the
-    // full set of logins. The extension does its own matching.
-    nativeMacOS.onItemsRequested((err, requestId) => {
-        if (err) {
-            logger.error('[native-macos] onItemsRequested failed', err);
-            nativeMacOS.deliverItems(requestId, '[]');
-            return;
-        }
-
-        const window = getWindow();
-        if (!window) {
-            logger.warn('[native-macos] no window available — returning empty items');
-            nativeMacOS.deliverItems(requestId, '[]');
-            return;
-        }
-
-        window.webContents.send('native-macos:requestItems', requestId);
+    bindXPC(nativeMacOS.onItemsRequested, {
+        request: 'native-macos:requestItems',
+        deliver: nativeMacOS.deliverItems,
     });
 
-    // Same flow as items, but for the secret material of a single login that
-    // the user just picked from the AutoFill list.
-    nativeMacOS.onCredentialsRequested((err, req) => {
-        if (err) {
-            logger.error('[native-macos] onCredentialsRequested failed', err);
-            return;
-        }
-
-        const window = getWindow();
-        if (!window) {
-            logger.warn('[native-macos] no window available — returning empty credentials');
-            nativeMacOS.deliverCredentials(req.requestId, '');
-            return;
-        }
-
-        window.webContents.send('native-macos:requestCredentials', req.requestId, req.shareId, req.itemId);
+    bindXPC(nativeMacOS.onCredentialsRequested, {
+        request: 'native-macos:requestCredentials',
+        deliver: nativeMacOS.deliverCredentials,
     });
 
-    // The AutoFill extension requests a favicon for a single login item. Forward
-    // to the renderer which has vault access and can fetch the image. The renderer
-    // replies via `native-macos:deliverItemIcon`.
-    nativeMacOS.onItemIconRequested((err, req) => {
-        if (err) {
-            logger.error('[native-macos] onItemIconRequested failed', err);
-            return;
-        }
-
-        const window = getWindow();
-        if (!window) {
-            logger.warn('[native-macos] no window available — skipping icon request');
-            return;
-        }
-
-        window.webContents.send('native-macos:requestItemIcon', req.requestId, req.shareId, req.itemId);
+    bindXPC(nativeMacOS.onItemIconRequested, {
+        request: 'native-macos:requestItemIcon',
+        deliver: nativeMacOS.deliverItemIcon,
     });
 };
