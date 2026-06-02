@@ -34,6 +34,7 @@ export interface MacOSBridge {
     onItemsRequested: (resolve: () => NativeAutofillLogin[]) => () => void;
     onCredentialsRequested: (resolve: (shareId: ShareId, itemId: ItemId) => NativeAutofillCredentials) => () => void;
     onItemIconRequested: (resolve: (shareId: ShareId, itemId: ItemId) => Promise<MaybeNull<string>>) => () => void;
+    onItemAutofilled: (effect: (shareId: ShareId, itemId: ItemId, url?: MaybeNull<string>) => void) => () => void;
 }
 
 export type ContextBridgeApi = {

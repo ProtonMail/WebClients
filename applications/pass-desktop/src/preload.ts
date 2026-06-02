@@ -125,6 +125,11 @@ const contextBridgeApi: ContextBridgeApi = {
                           const data = await resolve(shareId, itemId).catch(() => null);
                           return invoke('native-macos:deliverItemIcon', requestId, data);
                       }),
+
+                  onItemAutofilled: (effect) =>
+                      handler('native-macos:itemAutofilled', ({ shareId, itemId, url }) =>
+                          effect(shareId, itemId, url)
+                      ),
               }
             : null,
 };

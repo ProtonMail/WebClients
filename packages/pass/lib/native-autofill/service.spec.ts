@@ -1,4 +1,5 @@
 import { AppStateManager } from '@proton/pass/components/Core/AppStateManager';
+import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
 import { itemBuilder } from '@proton/pass/lib/items/item.builder';
 import { createTestItem } from '@proton/pass/lib/items/item.test.utils';
 import {
@@ -6,24 +7,37 @@ import {
     intoNativeAutofillCredentials,
     intoNativeAutofillLogins,
 } from '@proton/pass/lib/native-autofill/utils';
-import type { ContextBridgeApi, ItemId, LoginItem, MacOSBridge, ShareId } from '@proton/pass/types';
+import type { ContextBridgeApi, ItemEditIntent, ItemId, LoginItem, MacOSBridge, ShareId } from '@proton/pass/types';
 import { AppStatus, ItemState } from '@proton/pass/types';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
+import { sanitizeURL } from '@proton/pass/utils/url/sanitize';
 
 import { type NativeAutofillService, createNativeAutofillService } from './service';
 
-const createLogin = (overrides: { password?: string; totpUri?: string; name?: string } = {}): LoginItem => {
+const createLogin = (
+    overrides: { password?: string; totpUri?: string; name?: string; urls?: string[] } = {}
+): LoginItem => {
     const builder = itemBuilder('login');
     builder.get('metadata').set('name', overrides.name ?? 'My Login');
     builder.get('content').set('password', overrides.password ?? 'secret');
     builder.get('content').set('totpUri', overrides.totpUri ?? '');
+    builder.get('content').set('urls', overrides.urls ?? []);
     return createTestItem('login', { data: builder.data });
 };
+
+const intoUpdate = (item: LoginItem, urls: string[]): ItemEditIntent<'login'> => ({
+    shareId: item.shareId,
+    itemId: item.itemId,
+    lastRevision: item.revision,
+    files: fileAttachmentBuilder(),
+    ...item.data,
+    content: { ...item.data.content, urls },
+});
 
 describe('createNativeAutofillService', () => {
     let macos: jest.Mocked<MacOSBridge>;
     let bridge: jest.Mocked<ContextBridgeApi>;
-    let datasource: { getItem: jest.Mock; getItems: jest.Mock; getItemIcon: jest.Mock };
+    let datasource: { getItem: jest.Mock; getItems: jest.Mock; getItemIcon: jest.Mock; onItemAutofilled: jest.Mock };
 
     const initTestService = async (options: {
         isMas: boolean;
@@ -32,6 +46,7 @@ describe('createNativeAutofillService', () => {
         onItemsRequested: Parameters<MacOSBridge['onItemsRequested']>[0];
         onCredsRequested: Parameters<MacOSBridge['onCredentialsRequested']>[0];
         onItemIconRequested: Parameters<MacOSBridge['onItemIconRequested']>[0];
+        onItemAutofilled: Parameters<MacOSBridge['onItemAutofilled']>[0];
     }> => {
         macos.isMAS.mockResolvedValue(options.isMas);
         const service = createNativeAutofillService({ bridge, datasource });
@@ -42,6 +57,7 @@ describe('createNativeAutofillService', () => {
             onItemsRequested: macos.onItemsRequested.mock.calls[0]?.[0],
             onCredsRequested: macos.onCredentialsRequested.mock.calls[0]?.[0],
             onItemIconRequested: macos.onItemIconRequested.mock.calls[0]?.[0],
+            onItemAutofilled: macos.onItemAutofilled.mock.calls[0]?.[0],
         };
     };
 
@@ -54,12 +70,18 @@ describe('createNativeAutofillService', () => {
             onItemsRequested: jest.fn(),
             onCredentialsRequested: jest.fn(),
             onItemIconRequested: jest.fn(),
+            onItemAutofilled: jest.fn(),
             indexLogins: jest.fn(),
         } as unknown as jest.Mocked<MacOSBridge>;
 
         bridge = { macos } as unknown as jest.Mocked<ContextBridgeApi>;
 
-        datasource = { getItem: jest.fn(), getItems: jest.fn(() => []), getItemIcon: jest.fn() };
+        datasource = {
+            getItem: jest.fn(),
+            getItems: jest.fn(() => []),
+            getItemIcon: jest.fn(),
+            onItemAutofilled: jest.fn(),
+        };
     });
 
     afterEach(() => {
@@ -92,6 +114,7 @@ describe('createNativeAutofillService', () => {
             expect(macos.onItemsRequested).toHaveBeenCalledTimes(1);
             expect(macos.onCredentialsRequested).toHaveBeenCalledTimes(1);
             expect(macos.onItemIconRequested).toHaveBeenCalledTimes(1);
+            expect(macos.onItemAutofilled).toHaveBeenCalledTimes(1);
         });
     });
 
@@ -213,6 +236,67 @@ describe('createNativeAutofillService', () => {
             const { onItemIconRequested } = await initTestService({ isMas: true });
 
             expect(await onItemIconRequested(item.shareId, item.itemId)).toBeNull();
+        });
+    });
+
+    describe('`onItemAutofilled`', () => {
+        test('forwards an edit intent appending the sanitized url to the datasource', async () => {
+            const item = createLogin({ urls: [] });
+            const update = intoUpdate(item, ['https://proton.me/']);
+
+            datasource.getItem.mockReturnValue(item);
+            const { onItemAutofilled } = await initTestService({ isMas: true });
+            onItemAutofilled(item.shareId, item.itemId, 'https://proton.me');
+
+            expect(datasource.getItem).toHaveBeenCalledWith(item.shareId, item.itemId);
+            expect(datasource.onItemAutofilled).toHaveBeenCalledWith(item, update);
+        });
+
+        test('appends the sanitized url to the item`s existing urls', async () => {
+            const item = createLogin({ urls: ['https://existing.com/'] });
+            const update = intoUpdate(item, ['https://existing.com/', 'https://proton.me/']);
+
+            datasource.getItem.mockReturnValue(item);
+            const { onItemAutofilled } = await initTestService({ isMas: true });
+            onItemAutofilled(item.shareId, item.itemId, 'https://proton.me');
+
+            expect(datasource.onItemAutofilled).toHaveBeenCalledWith(item, update);
+        });
+
+        test('forwards no edit intent when no url is supplied', async () => {
+            const item = createLogin();
+            datasource.getItem.mockReturnValue(item);
+            const { onItemAutofilled } = await initTestService({ isMas: true });
+            onItemAutofilled(item.shareId, item.itemId);
+
+            expect(datasource.onItemAutofilled).toHaveBeenCalledWith(item, undefined);
+        });
+
+        test('forwards no edit intent when the url is invalid', async () => {
+            const item = createLogin();
+            datasource.getItem.mockReturnValue(item);
+            const { onItemAutofilled } = await initTestService({ isMas: true });
+            onItemAutofilled(item.shareId, item.itemId, 'not a url');
+
+            expect(datasource.onItemAutofilled).toHaveBeenCalledWith(item, undefined);
+        });
+
+        test('forwards no edit intent when the url is already present', async () => {
+            const { url } = sanitizeURL('https://proton.me');
+            const item = createLogin({ urls: [url] });
+            datasource.getItem.mockReturnValue(item);
+            const { onItemAutofilled } = await initTestService({ isMas: true });
+            onItemAutofilled(item.shareId, item.itemId, 'https://proton.me');
+
+            expect(datasource.onItemAutofilled).toHaveBeenCalledWith(item, undefined);
+        });
+
+        test('noops when item not found', async () => {
+            datasource.getItem.mockReturnValue(undefined);
+            const { onItemAutofilled } = await initTestService({ isMas: true });
+            onItemAutofilled(uniqueId(), uniqueId(), 'https://proton.me');
+
+            expect(datasource.onItemAutofilled).not.toHaveBeenCalled();
         });
     });
 });

@@ -1,6 +1,7 @@
 import { type BrowserWindow, shell } from 'electron';
 import {
     type CredentialsRequest,
+    type ItemAutofilledRequest,
     type ItemIconRequest,
     type ItemsRequest,
     native_macos as nativeMacOS,
@@ -9,6 +10,7 @@ import logger from 'proton-pass-desktop/utils/logger';
 import { isMAS } from 'proton-pass-desktop/utils/platform';
 
 import type { MaybeNull } from '@proton/pass/types';
+import noop from '@proton/utils/noop';
 
 import { type IPCChannels, setupIpcHandler } from './ipc';
 
@@ -19,7 +21,8 @@ export const XPC_RESPONSE = {
     'native-macos:requestItems': 'native-macos:deliverItems',
     'native-macos:requestCredentials': 'native-macos:deliverCredentials',
     'native-macos:requestItemIcon': 'native-macos:deliverItemIcon',
-} as const satisfies Partial<Record<keyof IPCChannels, keyof IPCChannels>>;
+    'native-macos:itemAutofilled': undefined,
+} satisfies Partial<Record<keyof IPCChannels, keyof IPCChannels>>;
 
 declare module 'proton-pass-desktop/lib/ipc' {
     interface IPCChannels {
@@ -37,6 +40,7 @@ declare module 'proton-pass-desktop/lib/ipc' {
         'native-macos:requestCredentials': IPCChannel<[CredentialsRequest], void>;
         'native-macos:requestItemIcon': IPCChannel<[ItemIconRequest], void>;
         'native-macos:requestItems': IPCChannel<[ItemsRequest], void>;
+        'native-macos:itemAutofilled': IPCChannel<[ItemAutofilledRequest], void>;
 
         /** Response: renderer → main → XPC (null payload = empty/fallback) */
         'native-macos:deliverCredentials': IPCChannel<[string, MaybeNull<string>], void>;
@@ -60,7 +64,8 @@ const createXPCBinder =
         }
     ) => {
         /** Renderer's reply (see `preload.ts`) → native `deliver` → XPC */
-        setupIpcHandler(XPC_RESPONSE[config.request], config.deliver);
+        const channel = XPC_RESPONSE[config.request];
+        if (channel) setupIpcHandler(channel, config.deliver);
 
         /** Inbound XPC request → forward the whole request to the renderer */
         register((err, arg) => {
@@ -117,5 +122,10 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
     bindXPC(nativeMacOS.onItemIconRequested, {
         request: 'native-macos:requestItemIcon',
         deliver: nativeMacOS.deliverItemIcon,
+    });
+
+    bindXPC(nativeMacOS.onItemAutofilled, {
+        request: 'native-macos:itemAutofilled',
+        deliver: noop /** fire-and-forget */,
     });
 };

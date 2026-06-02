@@ -36,6 +36,7 @@ import { createConnectivityService } from '@proton/pass/lib/network/connectivity
 import { generateTOTPCode } from '@proton/pass/lib/otp/otp';
 import { QA_SERVICE } from '@proton/pass/lib/qa/service';
 import { createTelemetryEvent } from '@proton/pass/lib/telemetry/utils';
+import { itemAutofilled, itemEdit } from '@proton/pass/store/actions';
 import { selectItem, selectVisibleLoginItems } from '@proton/pass/store/selectors/items';
 import { pipe } from '@proton/pass/utils/fp/pipe';
 import { intoDomainImageHostname } from '@proton/pass/utils/url/utils';
@@ -174,6 +175,10 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
                       getItemIcon: async (item) => {
                           const domain = intoDomainImageHostname(item.data.content.urls?.[0] ?? '');
                           if (domain) return getDomainImage(domain);
+                      },
+                      onItemAutofilled: (item, update) => {
+                          store.dispatch(itemAutofilled(item));
+                          if (update) store.dispatch(itemEdit.intent(update));
                       },
                   },
               })

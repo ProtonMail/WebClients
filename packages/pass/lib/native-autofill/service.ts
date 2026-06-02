@@ -1,16 +1,19 @@
 import { AppStateManager } from '@proton/pass/components/Core/AppStateManager';
 import { clientReady } from '@proton/pass/lib/client';
+import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
 import type {
     ContextBridgeApi,
+    ItemEditIntent,
     ItemId,
     NativeAutofillCredentials,
     NativeAutofillLogin,
     ShareId,
 } from '@proton/pass/types';
-import type { LoginItem } from '@proton/pass/types/data/items';
+import type { LoginItem, UniqueItem } from '@proton/pass/types/data/items';
 import type { Maybe, MaybeNull } from '@proton/pass/types/utils';
 import { asyncLock } from '@proton/pass/utils/fp/promises';
 import { logId, logger } from '@proton/pass/utils/logger';
+import { sanitizeURL } from '@proton/pass/utils/url/sanitize';
 
 import { EMPTY_CREDENTIALS, intoNativeAutofillCredentials, intoNativeAutofillLogins } from './utils';
 
@@ -20,6 +23,7 @@ type NativeAutofillServiceOptions = {
         getItem: (shareId: ShareId, itemId: ItemId) => Maybe<LoginItem>;
         getItems: () => LoginItem[];
         getItemIcon: (item: LoginItem) => Promise<Maybe<string>>;
+        onItemAutofilled: (item: UniqueItem, update?: ItemEditIntent<'login'>) => void;
     };
 };
 
@@ -47,6 +51,28 @@ export const createNativeAutofillService = ({
         return item ? ((await datasource.getItemIcon(item)) ?? null) : null;
     };
 
+    const onItemAutofilled = (shareId: ShareId, itemId: ItemId, autofilledUrl?: MaybeNull<string>): void => {
+        const item = datasource.getItem(shareId, itemId);
+        if (!item) return;
+
+        /** Only compute an `ItemEditIntent` if `autofilledUrl` was supplied.
+         * This mimicks autosave capabilities from the native extension. */
+        const update = ((): Maybe<ItemEditIntent<'login'>> => {
+            const sanitized = sanitizeURL(autofilledUrl ?? '');
+            if (!sanitized.valid) return;
+
+            const { data, revision: lastRevision } = item;
+            const urls = Array.from(new Set(data.content.urls.concat(sanitized.url)));
+            if (urls.length === data.content.urls.length) return;
+
+            const update = { ...data, content: { ...data.content, urls } };
+            const files = fileAttachmentBuilder();
+            return { shareId, itemId, lastRevision, files, ...update };
+        })();
+
+        datasource.onItemAutofilled(item, update);
+    };
+
     const service: NativeAutofillService = {
         init: asyncLock(async () => {
             if (!enabled && (await bridge.macos?.isMAS())) {
@@ -55,6 +81,7 @@ export const createNativeAutofillService = ({
                 bridge.macos?.onItemsRequested(onItemsRequested);
                 bridge.macos?.onCredentialsRequested(onCredentialsRequested);
                 bridge.macos?.onItemIconRequested(onItemIconRequested);
+                bridge.macos?.onItemAutofilled(onItemAutofilled);
             }
         }),
 
