@@ -11,6 +11,13 @@ export interface CredentialsRequest {
     itemId: string;
 }
 
+export interface ItemAutofilledRequest {
+    requestId: string;
+    shareId: string;
+    itemId: string;
+    url?: string;
+}
+
 export interface ItemIconRequest {
     requestId: string;
     shareId: string;
@@ -81,6 +88,7 @@ export declare namespace native_macos {
     export function notifyHostRunning(isRunning: boolean): void;
     export function notifyHostUnlocked(isUnlocked: boolean): void;
     export function onCredentialsRequested(callback: (err: Error | null, arg: CredentialsRequest) => any): void;
+    export function onItemAutofilled(callback: (err: Error | null, arg: ItemAutofilledRequest) => any): void;
     export function onItemIconRequested(callback: (err: Error | null, arg: ItemIconRequest) => any): void;
     export function onItemsRequested(callback: (err: Error | null, arg: ItemsRequest) => any): void;
 }

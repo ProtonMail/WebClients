@@ -206,6 +206,15 @@ pub mod native_macos {
         run_if_macos(|| xpc::icon::register_icon_callback(callback))
     }
 
+    // Register a callback fired when the AutoFill extension succesfully autofills.
+    // TODO: hook up to XPC module
+    #[napi]
+    pub fn on_item_autofilled(
+        _callback: napi::threadsafe_function::ThreadsafeFunction<ItemAutofilledRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| Ok(()))
+    }
+
     // Deliver the favicon image back to a pending extension request.
     // Pass None/null to signal that no icon is available and unblock the Swift caller.
     #[napi]
