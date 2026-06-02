@@ -29,9 +29,9 @@ describe('createNativeAutofillService', () => {
         isMas: boolean;
     }): Promise<{
         service: NativeAutofillService;
-        onItemsRequested: (requestId: string) => void;
-        onCredsRequested: (requestId: string, shareId: ShareId, itemId: ItemId) => void;
-        onItemIconRequested: (requestId: string, shareId: ShareId, itemId: ItemId) => Promise<void>;
+        onItemsRequested: Parameters<MacOSBridge['onItemsRequested']>[0];
+        onCredsRequested: Parameters<MacOSBridge['onCredentialsRequested']>[0];
+        onItemIconRequested: Parameters<MacOSBridge['onItemIconRequested']>[0];
     }> => {
         macos.isMAS.mockResolvedValue(options.isMas);
         const service = createNativeAutofillService({ bridge, datasource });
@@ -54,9 +54,6 @@ describe('createNativeAutofillService', () => {
             onItemsRequested: jest.fn(),
             onCredentialsRequested: jest.fn(),
             onItemIconRequested: jest.fn(),
-            deliverItems: jest.fn(),
-            deliverCredentials: jest.fn(),
-            deliverItemIcon: jest.fn(),
             indexLogins: jest.fn(),
         } as unknown as jest.Mocked<MacOSBridge>;
 
@@ -98,10 +95,10 @@ describe('createNativeAutofillService', () => {
         });
     });
 
-    describe('`NativeAutofillService::update`', () => {
+    describe('`NativeAutofillService::sync`', () => {
         test('noops before init', () => {
             datasource.getItems.mockReturnValue([createLogin()]);
-            createNativeAutofillService({ bridge, datasource }).update();
+            createNativeAutofillService({ bridge, datasource }).sync();
             expect(datasource.getItems).not.toHaveBeenCalled();
             expect(macos.indexLogins).not.toHaveBeenCalled();
         });
@@ -109,7 +106,7 @@ describe('createNativeAutofillService', () => {
         test('noops when init ran but not on MAS', async () => {
             datasource.getItems.mockReturnValue([createLogin()]);
             const { service } = await initTestService({ isMas: false });
-            service.update();
+            service.sync();
             expect(datasource.getItems).not.toHaveBeenCalled();
             expect(macos.indexLogins).not.toHaveBeenCalled();
         });
@@ -119,7 +116,7 @@ describe('createNativeAutofillService', () => {
             datasource.getItems.mockReturnValue(items);
             const { service } = await initTestService({ isMas: true });
 
-            service.update();
+            service.sync();
 
             const [payload] = macos.indexLogins.mock.calls[0];
             expect(macos.indexLogins).toHaveBeenCalledTimes(1);
@@ -145,119 +142,77 @@ describe('createNativeAutofillService', () => {
     });
 
     describe('`onItemsRequested`', () => {
-        test('delivers transformed items', async () => {
-            const requestId = uniqueId();
+        test('returns transformed items', async () => {
             const itemA = createLogin({ name: 'A', totpUri: '' });
             const itemB = createLogin({ name: 'B', totpUri: 'otpauth://totp/B' });
             datasource.getItems.mockReturnValue([itemA, itemB]);
             const { onItemsRequested } = await initTestService({ isMas: true });
 
-            onItemsRequested(requestId);
-
-            const [id, payload] = macos.deliverItems.mock.calls[0];
-            expect(macos.deliverItems).toHaveBeenCalledTimes(1);
-            expect(id).toBe(requestId);
-            expect(payload).toEqual(intoNativeAutofillLogins([itemA, itemB]));
+            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([itemA, itemB]));
         });
 
-        test('delivers empty list when no items', async () => {
-            const requestId = uniqueId();
+        test('returns empty list when no items', async () => {
             datasource.getItems.mockReturnValue([]);
             const { onItemsRequested } = await initTestService({ isMas: true });
 
-            onItemsRequested(requestId);
-
-            const [id, payload] = macos.deliverItems.mock.calls[0];
-            expect(macos.deliverItems).toHaveBeenCalledTimes(1);
-            expect(id).toBe(requestId);
-            expect(payload).toEqual([]);
+            expect(onItemsRequested()).toEqual([]);
         });
 
         test('filters out inactive items', async () => {
-            const requestId = uniqueId();
             const active = createLogin({ name: 'active' });
             const trashed: LoginItem = { ...createLogin({ name: 'trashed' }), state: ItemState.Trashed };
             datasource.getItems.mockReturnValue([active, trashed]);
             const { onItemsRequested } = await initTestService({ isMas: true });
 
-            onItemsRequested(requestId);
-
-            const [id, payload] = macos.deliverItems.mock.calls[0];
-            expect(macos.deliverItems).toHaveBeenCalledTimes(1);
-            expect(id).toBe(requestId);
-            expect(payload).toEqual(intoNativeAutofillLogins([active]));
+            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([active]));
         });
     });
 
     describe('`onCredentialsRequested`', () => {
-        test('delivers deobfuscated credentials when found', async () => {
-            const requestId = uniqueId();
+        test('returns deobfuscated credentials when found', async () => {
             const item = createLogin({ password: 'pw', totpUri: 'otpauth://totp/X' });
             datasource.getItem.mockReturnValue(item);
             const { onCredsRequested } = await initTestService({ isMas: true });
 
-            onCredsRequested(requestId, item.shareId, item.itemId);
-
-            const [id, payload] = macos.deliverCredentials.mock.calls[0];
+            expect(onCredsRequested(item.shareId, item.itemId)).toEqual(intoNativeAutofillCredentials(item));
             expect(datasource.getItem).toHaveBeenCalledWith(item.shareId, item.itemId);
-            expect(macos.deliverCredentials).toHaveBeenCalledTimes(1);
-            expect(id).toBe(requestId);
-            expect(payload).toEqual(intoNativeAutofillCredentials(item));
         });
 
-        test('delivers empty credentials when not found', async () => {
-            const requestId = uniqueId();
-            const shareId = uniqueId() as ShareId;
-            const itemId = uniqueId() as ItemId;
+        test('returns empty credentials when not found', async () => {
             datasource.getItem.mockReturnValue(undefined);
             const { onCredsRequested } = await initTestService({ isMas: true });
 
-            onCredsRequested(requestId, shareId, itemId);
-
-            const [id, payload] = macos.deliverCredentials.mock.calls[0];
-            expect(macos.deliverCredentials).toHaveBeenCalledTimes(1);
-            expect(id).toBe(requestId);
-            expect(payload).toEqual(EMPTY_CREDENTIALS);
+            expect(onCredsRequested(uniqueId() as ShareId, uniqueId() as ItemId)).toEqual(EMPTY_CREDENTIALS);
         });
     });
 
     describe('`onItemIconRequested`', () => {
-        test('delivers data URL when item and icon resolve', async () => {
-            const requestId = uniqueId();
+        test('returns the data URL when item and icon resolve', async () => {
             const item = createLogin();
             const dataURL = 'data:image/png;base64,iVBORw0KGgo';
             datasource.getItem.mockReturnValue(item);
             datasource.getItemIcon.mockResolvedValue(dataURL);
             const { onItemIconRequested } = await initTestService({ isMas: true });
 
-            await onItemIconRequested(requestId, item.shareId, item.itemId);
-
-            const [id, payload] = macos.deliverItemIcon.mock.calls[0];
+            expect(await onItemIconRequested(item.shareId, item.itemId)).toBe(dataURL);
             expect(datasource.getItemIcon).toHaveBeenCalledWith(item);
-            expect(macos.deliverItemIcon).toHaveBeenCalledTimes(1);
-            expect(id).toBe(requestId);
-            expect(payload).toBe(dataURL);
         });
 
-        test('noops when item not found', async () => {
+        test('returns null when item not found', async () => {
             datasource.getItem.mockReturnValue(undefined);
             const { onItemIconRequested } = await initTestService({ isMas: true });
 
-            await onItemIconRequested(uniqueId(), uniqueId() as ShareId, uniqueId() as ItemId);
-
+            expect(await onItemIconRequested(uniqueId() as ShareId, uniqueId() as ItemId)).toBeNull();
             expect(datasource.getItemIcon).not.toHaveBeenCalled();
-            expect(macos.deliverItemIcon).not.toHaveBeenCalled();
         });
 
-        test('noops when icon resolves empty', async () => {
+        test('returns null when icon resolves empty', async () => {
             const item = createLogin();
             datasource.getItem.mockReturnValue(item);
             datasource.getItemIcon.mockResolvedValue(undefined);
             const { onItemIconRequested } = await initTestService({ isMas: true });
 
-            await onItemIconRequested(uniqueId(), item.shareId, item.itemId);
-
-            expect(macos.deliverItemIcon).not.toHaveBeenCalled();
+            expect(await onItemIconRequested(item.shareId, item.itemId)).toBeNull();
         });
     });
 });
