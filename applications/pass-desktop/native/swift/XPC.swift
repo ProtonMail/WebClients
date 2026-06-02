@@ -17,6 +17,13 @@ private var gIconDispatchFn: (@convention(c) (
     _ shareId: UnsafePointer<CChar>?,
     _ itemId: UnsafePointer<CChar>?
 ) -> Void)?
+/// C function pointer for item autofilled notifications; fire-and-forget (no reply expected).
+private var gItemAutofilledDispatchFn: (@convention(c) (
+    _ requestId: UnsafePointer<CChar>?,
+    _ shareId: UnsafePointer<CChar>?,
+    _ itemId: UnsafePointer<CChar>?,
+    _ url: UnsafePointer<CChar>?
+) -> Void)?
 
 @_cdecl("swift_register_items_dispatch_fn")
 public func registerItemsDispatchFn(
@@ -47,16 +54,28 @@ public func registerIconDispatchFn(
     gIconDispatchFn = fn
 }
 
+@_cdecl("swift_register_item_autofilled_dispatch_fn")
+public func registerItemAutofilledDispatchFn(
+    _ fn: (@convention(c) (
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?
+    ) -> Void)?
+) {
+    gItemAutofilledDispatchFn = fn
+}
+
 private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol {
     static let shared = ElectronCallbackHandler()
 
-    func onItemsRequested(_ requestId: String) {
+    func onItemsRequested(requestId: String) {
         requestId.withCString { rid in
             gItemsDispatchFn?(rid)
         }
     }
 
-    func onCredentialsRequested(_ requestId: String, shareId: String, itemId: String) {
+    func onCredentialsRequested(requestId: String, shareId: String, itemId: String) {
         requestId.withCString { rid in
             shareId.withCString { sid in
                 itemId.withCString { iid in
@@ -66,11 +85,27 @@ private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol 
         }
     }
 
-    func onItemIconRequested(_ requestId: String, shareId: String, itemId: String) {
+    func onItemIconRequested(requestId: String, shareId: String, itemId: String) {
         requestId.withCString { rid in
             shareId.withCString { sid in
                 itemId.withCString { iid in
                     gIconDispatchFn?(rid, sid, iid)
+                }
+            }
+        }
+    }
+
+    func onItemAutofilled(requestId: String, shareId: String, itemId: String, url: String?) {
+        requestId.withCString { rid in
+            shareId.withCString { sid in
+                itemId.withCString { iid in
+                    if let url {
+                        url.withCString { u in
+                            gItemAutofilledDispatchFn?(rid, sid, iid, u)
+                        }
+                    } else {
+                        gItemAutofilledDispatchFn?(rid, sid, iid, nil)
+                    }
                 }
             }
         }
@@ -131,7 +166,7 @@ private final class HostConnectionManager {
 
     func deliverItems(requestId: String, itemsJson: String?) {
         guard let conn = connection else { return }
-        proxy(on: conn)?.deliverItems(requestId, itemsJson: itemsJson)
+        proxy(on: conn)?.deliverItems(requestId: requestId, itemsJson: itemsJson)
     }
 
     func deliverCredentials(requestId: String, credentialsJson: String?) {
@@ -141,7 +176,7 @@ private final class HostConnectionManager {
 
     func deliverItemIcon(requestId: String, iconDataURL: String?) {
         guard let conn = connection else { return }
-        proxy(on: conn)?.deliverItemIcon(requestId, iconDataURL: iconDataURL)
+        proxy(on: conn)?.deliverItemIcon(requestId: requestId, iconDataURL: iconDataURL)
     }
 
     private func proxy(on conn: NSXPCConnection) -> (any PassXPCServiceProtocol)? {

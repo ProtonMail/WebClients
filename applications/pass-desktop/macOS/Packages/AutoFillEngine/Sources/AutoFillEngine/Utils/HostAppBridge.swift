@@ -34,6 +34,9 @@ protocol HostAppBridgeProtocol: Sendable {
 
     @concurrent
     func getFavIcon(shareId: String, itemId: String) async throws -> Data?
+
+    @concurrent
+    func notifyItemAutofilled(shareId: String, itemId: String, url: String?) async throws
 }
 
 private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-extension")
@@ -123,6 +126,19 @@ final class HostAppBridge: HostAppBridgeProtocol {
     }
 
     @concurrent
+    func notifyItemAutofilled(shareId: String, itemId: String, url: String?) async throws {
+        try await withCheckedThrowingContinuation { continuation in
+            withProxy(onSuccess: { proxy, finish in
+                proxy.notifyItemAutofilled(shareId: shareId, itemId: itemId, url: url)
+                continuation.resume()
+                finish()
+            }, onError: { error in
+                continuation.resume(throwing: error)
+            })
+        }
+    }
+
+    @concurrent
     func getFavIcon(shareId: String, itemId: String) async throws -> Data? {
         try await withCheckedThrowingContinuation { continuation in
             requestItemIcon(shareId: shareId, itemId: itemId) { [weak self] result in
@@ -174,7 +190,7 @@ private extension HostAppBridge {
                             itemId: String,
                             completion: @escaping (Result<String?, any Error>) -> Void) {
         withProxy(onSuccess: { proxy, finish in
-            proxy.requestCredentials(shareId, itemId: itemId) { json in
+            proxy.requestCredentials(shareId: shareId, itemId: itemId) { json in
                 completion(.success(json))
                 finish()
             }
@@ -189,7 +205,7 @@ private extension HostAppBridge {
                          itemId: String,
                          completion: @escaping (Result<String?, any Error>) -> Void) {
         withProxy(onSuccess: { proxy, finish in
-            proxy.requestItemIcon(shareId, itemId: itemId) { dataUrl in
+            proxy.requestItemIcon(shareId: shareId, itemId: itemId) { dataUrl in
                 completion(.success(dataUrl))
                 finish()
             }

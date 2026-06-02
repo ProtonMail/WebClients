@@ -20,6 +20,5 @@
 
 enum AutoFillAction {
     case cancel
-    case autofillPassword(LoginUiModel)
-    case associateAndAutofillPassword(LoginUiModel)
+    case autofillPassword(LoginUiModel, associatedUrl: String?)
 }

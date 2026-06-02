@@ -37,10 +37,13 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
         case .cancel:
             context.cancel(reason: .userCanceled)
 
-        case let .associateAndAutofillPassword(login),
-             let .autofillPassword(login):
-            // TODO: Handle association
+        case let .autofillPassword(login, associatedUrl):
             let credential = try await credential(for: login)
+            try await withTimeout(seconds: 3) {
+                try await bridge.notifyItemAutofilled(shareId: login.shareId,
+                                                      itemId: login.itemId,
+                                                      url: associatedUrl)
+            }
             await context.perform(request: .autoFill(credential))
         }
     }

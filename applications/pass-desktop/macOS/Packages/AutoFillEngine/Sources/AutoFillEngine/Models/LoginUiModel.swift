@@ -33,6 +33,8 @@ private nonisolated(unsafe) let kRelativeDateFormatter = RelativeDateTimeFormatt
 
 struct LoginUiModel: Identifiable, Equatable {
     let id: String
+    let itemId: String
+    let shareId: String
     let title: String
     let emailOrUsername: String
     /// Match score with the current website URL (0 means no match)
@@ -53,7 +55,8 @@ struct LoginUiModel: Identifiable, Equatable {
         matchScore > 0
     }
 
-    init(id: String,
+    init(itemId: String,
+         shareId: String,
          title: String,
          emailOrUsername: String,
          matchScore: Int,
@@ -62,7 +65,9 @@ struct LoginUiModel: Identifiable, Equatable {
          creationDate: Date,
          modificationDate: Date,
          lastAutofilledDate: Date?) {
-        self.id = id
+        self.itemId = itemId
+        self.shareId = shareId
+        self.id = shareId + "::" + itemId
         self.title = title
         self.emailOrUsername = emailOrUsername
         self.matchScore = matchScore
@@ -97,7 +102,8 @@ struct LoginUiModel: Identifiable, Equatable {
 
 extension LoginUiModel {
     init(bridged: BridgedLogin, matchScore: Int) {
-        self.init(id: bridged.id,
+        self.init(itemId: bridged.itemId,
+                  shareId: bridged.shareId,
                   title: bridged.title,
                   emailOrUsername: bridged.emailOrUsername,
                   matchScore: matchScore,

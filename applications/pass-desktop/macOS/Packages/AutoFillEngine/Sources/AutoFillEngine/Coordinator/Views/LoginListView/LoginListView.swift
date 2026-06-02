@@ -112,13 +112,13 @@ struct LoginListView: View {
                actions: {
                    if let selectedLogin {
                        if selectedLogin.matched {
-                           Button(action: { onResult(.success(.autofillPassword(selectedLogin))) },
+                           Button(action: { onResult(.success(.autofillPassword(selectedLogin, associatedUrl: nil))) },
                                   label: { Text("Autofill", bundle: .module) })
                        } else {
-                           Button(action: { onResult(.success(.autofillPassword(selectedLogin))) },
+                           Button(action: { onResult(.success(.autofillPassword(selectedLogin, associatedUrl: nil))) },
                                   label: { Text("Just autofill", bundle: .module) })
 
-                           Button(action: { onResult(.success(.associateAndAutofillPassword(selectedLogin))) },
+                           Button(action: { onResult(.success(.autofillPassword(selectedLogin, associatedUrl: viewModel.url))) },
                                   label: { Text("Associate and autofill", bundle: .module) })
                        }
                    }
@@ -325,7 +325,7 @@ private extension LoginListView {
 
     func askForAssociationOrAutofill(_ login: LoginUiModel) {
         if login.matched {
-            onResult(.success(.autofillPassword(login)))
+            onResult(.success(.autofillPassword(login, associatedUrl: nil)))
         } else {
             selectedLogin = login
         }

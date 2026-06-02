@@ -206,13 +206,12 @@ pub mod native_macos {
         run_if_macos(|| xpc::icon::register_icon_callback(callback))
     }
 
-    // Register a callback fired when the AutoFill extension succesfully autofills.
-    // TODO: hook up to XPC module
+    // Register a callback fired when the AutoFill extension successfully autofills an item.
     #[napi]
     pub fn on_item_autofilled(
-        _callback: napi::threadsafe_function::ThreadsafeFunction<ItemAutofilledRequest>,
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::autofilled::ItemAutofilledRequest>,
     ) -> napi::Result<()> {
-        run_if_macos(|| Ok(()))
+        run_if_macos(|| xpc::autofilled::register_autofilled_callback(callback))
     }
 
     // Deliver the favicon image back to a pending extension request.

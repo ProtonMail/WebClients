@@ -24,4 +24,14 @@ extern "C" {
         >,
     );
     pub fn swift_deliver_item_icon(request_id: *const c_char, icon_data_url: *const c_char);
+    pub fn swift_register_item_autofilled_dispatch_fn(
+        fn_ptr: Option<
+            unsafe extern "C" fn(
+                request_id: *const c_char,
+                share_id: *const c_char,
+                item_id: *const c_char,
+                url: *const c_char,
+            ),
+        >,
+    );
 }

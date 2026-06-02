@@ -61,14 +61,14 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
         }
         let requestId = UUID().uuidString
         service.storePendingReply(requestId, reply: reply)
-        proxy.onItemsRequested(requestId)
+        proxy.onItemsRequested(requestId: requestId)
     }
 
-    func deliverItems(_ requestId: String, itemsJson: String?) {
+    func deliverItems(requestId: String, itemsJson: String?) {
         service.completePendingReply(requestId, payload: itemsJson)
     }
 
-    func requestCredentials(_ shareId: String,
+    func requestCredentials(shareId: String,
                             itemId: String,
                             withReply reply: @escaping (String?) -> Void) {
         guard let proxy = service.electronProxy() else {
@@ -77,24 +77,30 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
         }
         let requestId = UUID().uuidString
         service.storePendingReply(requestId, reply: reply)
-        proxy.onCredentialsRequested(requestId, shareId: shareId, itemId: itemId)
+        proxy.onCredentialsRequested(requestId: requestId, shareId: shareId, itemId: itemId)
     }
 
     func deliverCredentials(_ requestId: String, credentialsJson: String?) {
         service.completePendingReply(requestId, payload: credentialsJson)
     }
 
-    func requestItemIcon(_ shareId: String, itemId: String, withReply reply: @escaping (String?) -> Void) {
+    func requestItemIcon(shareId: String, itemId: String, withReply reply: @escaping (String?) -> Void) {
         guard let proxy = service.electronProxy() else {
             reply(nil)
             return
         }
         let requestId = UUID().uuidString
         service.storePendingReply(requestId, reply: reply)
-        proxy.onItemIconRequested(requestId, shareId: shareId, itemId: itemId)
+        proxy.onItemIconRequested(requestId: requestId, shareId: shareId, itemId: itemId)
     }
 
-    func deliverItemIcon(_ requestId: String, iconDataURL: String?) {
+    func deliverItemIcon(requestId: String, iconDataURL: String?) {
         service.completePendingReply(requestId, payload: iconDataURL)
+    }
+
+    func notifyItemAutofilled(shareId: String, itemId: String, url: String?) {
+        guard let proxy = service.electronProxy() else { return }
+        let requestId = UUID().uuidString
+        proxy.onItemAutofilled(requestId: requestId, shareId: shareId, itemId: itemId, url: url)
     }
 }
