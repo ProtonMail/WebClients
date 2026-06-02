@@ -15,7 +15,7 @@ import { MAX_ITEM_NAME_LENGTH, MAX_ITEM_NOTE_LENGTH } from '../../../constants';
 import { useAliasForLogin } from '../../../hooks/useAliasForLogin';
 import { useDeobfuscatedItem } from '../../../hooks/useDeobfuscatedItem';
 import { useItemDraft } from '../../../hooks/useItemDraft';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { obfuscateExtraFields } from '../../../lib/items/item.obfuscation';
 import { bindOTPSanitizer, getSanitizedUserIdentifiers, sanitizeExtraField } from '../../../lib/items/item.utils';
 import { getSecretOrUri } from '../../../lib/otp/otp';
@@ -68,7 +68,7 @@ export const LoginEdit: FC<ItemEditViewProps<'login'>> = ({ revision, url, share
             aliasPrefix: '',
             aliasSuffix: undefined,
             extraFields,
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
             itemEmail: content.itemEmail,
             itemUsername: content.itemUsername,
             mailboxes: [],

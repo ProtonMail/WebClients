@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useStore } from 'react-redux';
 
-import { filesFormInitializer } from '../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../lib/file-attachments/helpers';
 import { fileRestore } from '../../store/actions/creators/files';
 import { selectItemFilesForRevision } from '../../store/selectors/files';
 import { selectItem } from '../../store/selectors/items';
@@ -49,7 +49,7 @@ export const useFileRevision = ({ shareId, itemId, revision }: SelectedRevision)
                 const state = store.getState();
 
                 const latestRevision = selectItem(shareId, itemId)(state)?.revision;
-                if (!latestRevision) return filesFormInitializer({});
+                if (!latestRevision) return fileAttachmentBuilder({});
 
                 const latestFiles = selectItemFilesForRevision(shareId, itemId, latestRevision)(state);
 
@@ -60,7 +60,7 @@ export const useFileRevision = ({ shareId, itemId, revision }: SelectedRevision)
                 const toRestore = files.filter((file) => !latestFileUIDs.includes(file.fileUID)).map(prop('fileID'));
                 const toRemove = latestFiles.filter((file) => !fileUIDs.includes(file.fileUID)).map(prop('fileID'));
 
-                return filesFormInitializer({ toRemove, toRestore });
+                return fileAttachmentBuilder({ toRemove, toRestore });
             },
         }),
         [files, restoring]

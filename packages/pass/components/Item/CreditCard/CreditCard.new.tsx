@@ -15,7 +15,7 @@ import { useInitialValues } from '../../../hooks/items/useInitialValues';
 import { useFeatureFlag } from '../../../hooks/useFeatureFlag';
 import { useItemDraft } from '../../../hooks/useItemDraft';
 import { usePortal } from '../../../hooks/usePortal';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { obfuscateExtraFields } from '../../../lib/items/item.obfuscation';
 import { bindOTPSanitizer, sanitizeExtraField } from '../../../lib/items/item.utils';
 import { validateCreditCardForm } from '../../../lib/validation/credit-card';
@@ -55,7 +55,7 @@ export const CreditCardNew: FC<ItemNewViewProps<'creditCard'>> = ({ shareId, fol
             cardholderName: clone?.content.cardholderName ?? '',
             expirationDate: clone?.content.expirationDate ? formatExpirationDateMMYY(clone.content.expirationDate) : '',
             extraFields: options?.clone.extraFields ?? [],
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
             name: clone?.metadata.name ?? '',
             note: clone?.metadata.note ?? '',
             number: clone?.content.number ?? '',

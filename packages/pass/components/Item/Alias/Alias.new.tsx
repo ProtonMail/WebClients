@@ -14,7 +14,7 @@ import { useAliasOptions } from '../../../hooks/useAliasOptions';
 import { useItemDraft } from '../../../hooks/useItemDraft';
 import { usePortal } from '../../../hooks/usePortal';
 import { deriveAliasPrefix } from '../../../lib/alias/alias.utils';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { obfuscateExtraFields } from '../../../lib/items/item.obfuscation';
 import { bindOTPSanitizer, sanitizeExtraField } from '../../../lib/items/item.utils';
 import { resolveSubdomain } from '../../../lib/urls/utils/utils';
@@ -82,7 +82,7 @@ export const AliasNew: FC<ItemNewViewProps<'alias'>> = ({ shareId, folderId, url
             folderId,
             aliasPrefix: '',
             aliasSuffix: undefined,
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
             mailboxes: [],
             extraFields: [],
             ...defaults,

@@ -16,7 +16,7 @@ import { useAliasDetails } from '../../../hooks/useAliasDetails';
 import { useAliasOptions } from '../../../hooks/useAliasOptions';
 import { useDeobfuscatedValue } from '../../../hooks/useDeobfuscatedValue';
 import { useItemDraft } from '../../../hooks/useItemDraft';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { deobfuscateExtraFields, obfuscateExtraFields } from '../../../lib/items/item.obfuscation';
 import { bindOTPSanitizer, formatDisplayNameWithEmail, sanitizeExtraField } from '../../../lib/items/item.utils';
 import { createEditAliasFormValidator } from '../../../lib/validation/alias';
@@ -71,7 +71,7 @@ export const AliasEdit: FC<ItemEditViewProps<'alias'>> = ({ share, revision, onC
         initialValues: {
             name: metadata.name,
             note,
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
             mailboxes: [],
             extraFields: deobfuscateExtraFields(item.extraFields),
             shareId,

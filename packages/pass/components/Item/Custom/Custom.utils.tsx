@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { obfuscateExtraFields } from '../../../lib/items/item.obfuscation';
 import type { ShareId } from '../../../types/crypto/pass-types';
 import type { DeobfuscatedItem } from '../../../types/data/items';
@@ -35,7 +35,7 @@ export const getNewCustomInitialValues = <T extends ItemCustomType>({
         folderId,
         sections: clone?.content.sections || [],
         extraFields: template ? customTemplateToFormFields(template) : (clone?.extraFields ?? []),
-        files: filesFormInitializer(),
+        files: fileAttachmentBuilder(),
     };
 
     const values = ((): CustomItemFormValues<ItemCustomType> => {
@@ -79,7 +79,7 @@ export const getEditCustomInitialValues = <T extends ItemCustomType>(
         folderId,
         sections: content.sections,
         extraFields,
-        files: filesFormInitializer(),
+        files: fileAttachmentBuilder(),
     };
 
     const values = ((): CustomItemFormValues<ItemCustomType> => {

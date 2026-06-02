@@ -12,7 +12,7 @@ import { IcUser } from '@proton/icons/icons/IcUser';
 import { MAX_ITEM_NAME_LENGTH, MAX_ITEM_NOTE_LENGTH } from '../../../constants';
 import { useDeobfuscatedItem } from '../../../hooks/useDeobfuscatedItem';
 import { useItemDraft } from '../../../hooks/useItemDraft';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { obfuscateExtraFields } from '../../../lib/items/item.obfuscation';
 import { bindOTPSanitizer, sanitizeExtraField } from '../../../lib/items/item.utils';
 import { validateCreditCardForm } from '../../../lib/validation/credit-card';
@@ -48,7 +48,7 @@ export const CreditCardEdit: FC<ItemEditViewProps<'creditCard'>> = ({ share, rev
             expirationDate: formatExpirationDateMMYY(content.expirationDate),
             name: metadata.name,
             note: metadata.note,
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
             shareId,
             folderId,
             extraFields,
