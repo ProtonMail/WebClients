@@ -1,5 +1,5 @@
-use std::ffi::CString;
 use super::swift_ffi::swift_index_logins;
+use std::ffi::CString;
 
 pub fn index_logins(logins_json: &str) -> Result<(), String> {
     let c_string = CString::new(logins_json).map_err(|e| e.to_string())?;
@@ -7,9 +7,7 @@ pub fn index_logins(logins_json: &str) -> Result<(), String> {
     if result.is_null() {
         Ok(())
     } else {
-        let err = unsafe { CString::from_raw(result) }
-            .to_string_lossy()
-            .into_owned();
+        let err = unsafe { CString::from_raw(result) }.to_string_lossy().into_owned();
         Err(err)
     }
 }

@@ -3,25 +3,30 @@ use napi::threadsafe_function::{ThreadsafeFunction, ThreadsafeFunctionCallMode};
 use std::ffi::CStr;
 use std::sync::Mutex;
 
-type ItemsCallback = ThreadsafeFunction<String>;
+#[napi(object)]
+pub struct ItemsRequest {
+    pub request_id: String,
+}
+
+type ItemsCallback = ThreadsafeFunction<ItemsRequest>;
 static ITEMS_CALLBACK: Mutex<Option<ItemsCallback>> = Mutex::new(None);
 
 /// Called by Swift on the XPC reply thread — dispatches to the Node.js event loop.
 #[no_mangle]
-unsafe extern "C" fn rust_dispatch_items_request(
-    request_id: *const std::os::raw::c_char,
-) {
-    let request_id = CStr::from_ptr(request_id).to_string_lossy().into_owned();
+unsafe extern "C" fn rust_dispatch_items_request(request_id: *const std::os::raw::c_char) {
+    let req = ItemsRequest {
+        request_id: CStr::from_ptr(request_id).to_string_lossy().into_owned(),
+    };
     if let Ok(guard) = ITEMS_CALLBACK.lock() {
         if let Some(ref cb) = *guard {
-            cb.call(Ok(request_id), ThreadsafeFunctionCallMode::NonBlocking);
+            cb.call(Ok(req), ThreadsafeFunctionCallMode::NonBlocking);
         }
     }
 }
 
 /// Registers the JS callback that fires when the extension requests items.
-/// The callback receives (requestId: string).
-pub fn register_items_callback(callback: ThreadsafeFunction<String>) -> napi::Result<()> {
+/// The callback receives an `ItemsRequest` with (requestId).
+pub fn register_items_callback(callback: ThreadsafeFunction<ItemsRequest>) -> napi::Result<()> {
     *ITEMS_CALLBACK.lock().unwrap() = Some(callback);
     unsafe { swift_ffi::swift_register_items_dispatch_fn(Some(rust_dispatch_items_request)) }
     Ok(())

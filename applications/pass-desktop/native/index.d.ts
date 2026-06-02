@@ -17,6 +17,10 @@ export interface ItemIconRequest {
     itemId: string;
 }
 
+export interface ItemsRequest {
+    requestId: string;
+}
+
 export interface SshKeyData {
     id: string;
     name: string;
@@ -67,9 +71,9 @@ export declare namespace napi_native_messaging {
 
 export declare namespace native_macos {
     export function canEnableAutofillInApp(): boolean;
-    export function deliverCredentials(requestId: string, credentialsJson: string): void;
+    export function deliverCredentials(requestId: string, credentialsJson?: string | undefined | null): void;
     export function deliverItemIcon(requestId: string, iconDataUrl?: string | undefined | null): void;
-    export function deliverItems(requestId: string, itemsJson: string): void;
+    export function deliverItems(requestId: string, itemsJson?: string | undefined | null): void;
     export function enableAutofill(): void;
     export function indexLogins(loginsJson: string): void;
     export function isAutofillEnabled(): boolean;
@@ -78,7 +82,7 @@ export declare namespace native_macos {
     export function notifyHostUnlocked(isUnlocked: boolean): void;
     export function onCredentialsRequested(callback: (err: Error | null, arg: CredentialsRequest) => any): void;
     export function onItemIconRequested(callback: (err: Error | null, arg: ItemIconRequest) => any): void;
-    export function onItemsRequested(callback: (err: Error | null, arg: string) => any): void;
+    export function onItemsRequested(callback: (err: Error | null, arg: ItemsRequest) => any): void;
 }
 
 export declare namespace ssh_agent_napi {

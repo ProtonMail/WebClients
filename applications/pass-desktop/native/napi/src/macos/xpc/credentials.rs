@@ -35,9 +35,7 @@ unsafe extern "C" fn rust_dispatch_credentials_request(
 
 /// Registers the JS callback that fires when the extension requests the secret
 /// material for a single login. The callback receives a `CredentialsRequest`.
-pub fn register_credentials_callback(
-    callback: ThreadsafeFunction<CredentialsRequest>,
-) -> napi::Result<()> {
+pub fn register_credentials_callback(callback: ThreadsafeFunction<CredentialsRequest>) -> napi::Result<()> {
     *CREDENTIALS_CALLBACK.lock().unwrap() = Some(callback);
     unsafe { swift_ffi::swift_register_credentials_dispatch_fn(Some(rust_dispatch_credentials_request)) }
     Ok(())

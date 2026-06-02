@@ -115,37 +115,27 @@ pub mod native_macos {
 
     #[napi]
     pub fn is_autofill_supported() -> napi::Result<bool> {
-        run_if_macos(|| {
-            Ok(activation::is_autofill_supported())
-        })
+        run_if_macos(|| Ok(activation::is_autofill_supported()))
     }
 
     #[napi]
     pub fn is_autofill_enabled() -> napi::Result<bool> {
-        run_if_macos(|| {
-            Ok(activation::is_autofill_enabled())
-        })
+        run_if_macos(|| Ok(activation::is_autofill_enabled()))
     }
 
     #[napi]
     pub fn can_enable_autofill_in_app() -> napi::Result<bool> {
-        run_if_macos(|| {
-            Ok(activation::can_enable_autofill_in_app())
-        })
+        run_if_macos(|| Ok(activation::can_enable_autofill_in_app()))
     }
 
     #[napi]
     pub fn enable_autofill() -> napi::Result<()> {
-        run_if_macos(|| {
-            napi_res!(activation::enable_autofill())
-        })
+        run_if_macos(|| napi_res!(activation::enable_autofill()))
     }
 
     #[napi]
     pub fn index_logins(logins_json: String) -> napi::Result<()> {
-        run_if_macos(|| {
-            napi_res!(indexation::index_logins(&logins_json))
-        })
+        run_if_macos(|| napi_res!(indexation::index_logins(&logins_json)))
     }
 
     // Call when the host app starts (true) or is about to quit (false).
@@ -170,19 +160,18 @@ pub mod native_macos {
     // The host should always reply with the full set of logins it has — the
     // extension does its own matching against the active service identifiers.
     #[napi]
-    pub fn on_items_requested(callback: napi::threadsafe_function::ThreadsafeFunction<String>) -> napi::Result<()> {
-        run_if_macos(|| {
-            xpc::items::register_items_callback(callback)
-        })
+    pub fn on_items_requested(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::items::ItemsRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| xpc::items::register_items_callback(callback))
     }
 
     // Deliver items back to a pending extension request.
     // Call this inside the onItemsRequested callback with the same requestId.
+    // Pass None/null to deliver an empty result (the extension receives no items).
     #[napi]
-    pub fn deliver_items(request_id: String, items_json: String) -> napi::Result<()> {
-        run_if_macos(|| {
-            napi_res!(xpc::host_state::deliver_items(&request_id, &items_json))
-        })
+    pub fn deliver_items(request_id: String, items_json: Option<String>) -> napi::Result<()> {
+        run_if_macos(|| napi_res!(xpc::host_state::deliver_items(&request_id, items_json.as_deref())))
     }
 
     // Register a callback fired when the AutoFill extension asks for the secret
@@ -192,17 +181,19 @@ pub mod native_macos {
     pub fn on_credentials_requested(
         callback: napi::threadsafe_function::ThreadsafeFunction<xpc::credentials::CredentialsRequest>,
     ) -> napi::Result<()> {
-        run_if_macos(|| {
-            xpc::credentials::register_credentials_callback(callback)
-        })
+        run_if_macos(|| xpc::credentials::register_credentials_callback(callback))
     }
 
     // Deliver credentials back to a pending extension request.
     // Call this inside the onCredentialsRequested callback with the same requestId.
+    // Pass None/null to deliver an empty result (the extension receives no credentials).
     #[napi]
-    pub fn deliver_credentials(request_id: String, credentials_json: String) -> napi::Result<()> {
+    pub fn deliver_credentials(request_id: String, credentials_json: Option<String>) -> napi::Result<()> {
         run_if_macos(|| {
-            napi_res!(xpc::host_state::deliver_credentials(&request_id, &credentials_json))
+            napi_res!(xpc::host_state::deliver_credentials(
+                &request_id,
+                credentials_json.as_deref()
+            ))
         })
     }
 
@@ -212,9 +203,7 @@ pub mod native_macos {
     pub fn on_item_icon_requested(
         callback: napi::threadsafe_function::ThreadsafeFunction<xpc::icon::ItemIconRequest>,
     ) -> napi::Result<()> {
-        run_if_macos(|| {
-            xpc::icon::register_icon_callback(callback)
-        })
+        run_if_macos(|| xpc::icon::register_icon_callback(callback))
     }
 
     // Deliver the favicon image back to a pending extension request.
@@ -222,16 +211,26 @@ pub mod native_macos {
     #[napi]
     pub fn deliver_item_icon(request_id: String, icon_data_url: Option<String>) -> napi::Result<()> {
         run_if_macos(|| {
-            napi_res!(xpc::host_state::deliver_item_icon(&request_id, icon_data_url.as_deref()))
+            napi_res!(xpc::host_state::deliver_item_icon(
+                &request_id,
+                icon_data_url.as_deref()
+            ))
         })
     }
 
     #[allow(unused_variables)]
-    fn run_if_macos<R, F>(f: F) -> napi::Result<R> where F: FnOnce() -> napi::Result<R> {
+    fn run_if_macos<R, F>(f: F) -> napi::Result<R>
+    where
+        F: FnOnce() -> napi::Result<R>,
+    {
         #[cfg(target_os = "macos")]
-        { f() }
+        {
+            f()
+        }
         #[cfg(not(target_os = "macos"))]
-        { Err(napi::Error::from_reason("Unsupported OS (macOS expected)")) }
+        {
+            Err(napi::Error::from_reason("Unsupported OS (macOS expected)"))
+        }
     }
 }
 

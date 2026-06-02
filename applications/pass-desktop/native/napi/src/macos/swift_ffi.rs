@@ -10,37 +10,18 @@ extern "C" {
     pub fn swift_index_logins(logins_json: *const c_char) -> *mut c_char;
     pub fn swift_notify_host_running(is_running: bool);
     pub fn swift_notify_host_unlocked(is_unlocked: bool);
-    pub fn swift_register_items_dispatch_fn(
-        fn_ptr: Option<unsafe extern "C" fn(request_id: *const c_char)>,
-    );
-    pub fn swift_deliver_items(
-        request_id: *const c_char,
-        items_json: *const c_char,
-    );
+    pub fn swift_register_items_dispatch_fn(fn_ptr: Option<unsafe extern "C" fn(request_id: *const c_char)>);
+    pub fn swift_deliver_items(request_id: *const c_char, items_json: *const c_char);
     pub fn swift_register_credentials_dispatch_fn(
         fn_ptr: Option<
-            unsafe extern "C" fn(
-                request_id: *const c_char,
-                share_id: *const c_char,
-                item_id: *const c_char,
-            ),
+            unsafe extern "C" fn(request_id: *const c_char, share_id: *const c_char, item_id: *const c_char),
         >,
     );
-    pub fn swift_deliver_credentials(
-        request_id: *const c_char,
-        credentials_json: *const c_char,
-    );
+    pub fn swift_deliver_credentials(request_id: *const c_char, credentials_json: *const c_char);
     pub fn swift_register_icon_dispatch_fn(
         fn_ptr: Option<
-            unsafe extern "C" fn(
-                request_id: *const c_char,
-                share_id: *const c_char,
-                item_id: *const c_char,
-            ),
+            unsafe extern "C" fn(request_id: *const c_char, share_id: *const c_char, item_id: *const c_char),
         >,
     );
-    pub fn swift_deliver_item_icon(
-        request_id: *const c_char,
-        icon_data_url: *const c_char,
-    );
+    pub fn swift_deliver_item_icon(request_id: *const c_char, icon_data_url: *const c_char);
 }
