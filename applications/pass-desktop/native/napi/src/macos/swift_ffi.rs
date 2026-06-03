@@ -10,7 +10,9 @@ extern "C" {
     pub fn swift_index_logins(logins_json: *const c_char) -> *mut c_char;
     pub fn swift_notify_host_running(is_running: bool);
     pub fn swift_notify_host_unlocked(is_unlocked: bool);
-    pub fn swift_register_items_dispatch_fn(fn_ptr: Option<unsafe extern "C" fn(request_id: *const c_char)>);
+    pub fn swift_register_items_dispatch_fn(
+        fn_ptr: Option<unsafe extern "C" fn(request_id: *const c_char, with_passkey: bool)>,
+    );
     pub fn swift_deliver_items(request_id: *const c_char, items_json: *const c_char);
     pub fn swift_register_credentials_dispatch_fn(
         fn_ptr: Option<

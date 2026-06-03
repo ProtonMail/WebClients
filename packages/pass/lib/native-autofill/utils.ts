@@ -3,6 +3,7 @@ import { intoUserIdentifier } from '@proton/pass/lib/items/item.utils';
 import type {
     ItemRevision,
     NativeAutofillCredentials,
+    NativeAutofillCredentialsPasskey,
     NativeAutofillLogin,
     NativeAutofillPasskey,
 } from '@proton/pass/types';
@@ -10,10 +11,23 @@ import { deobfuscate } from '@proton/pass/utils/obfuscate/xor';
 
 const intoNativeAutofillPasskeys = (item: ItemRevision<'login'>): NativeAutofillPasskey[] =>
     item.data.content.passkeys.map((passkey) => ({
+        keyId: passkey.keyId,
         rpId: passkey.rpId,
         userName: passkey.userName,
         userHandle: passkey.userHandle,
         credentialId: passkey.credentialId,
+        domain: passkey.domain,
+        createTime: passkey.createTime,
+    }));
+
+const intoNativeAutofillCredentialsPasskeys = (item: ItemRevision<'login'>): NativeAutofillCredentialsPasskey[] =>
+    item.data.content.passkeys.map((passkey) => ({
+        keyId: passkey.keyId,
+        rpId: passkey.rpId,
+        userName: passkey.userName,
+        userHandle: passkey.userHandle,
+        credentialId: passkey.credentialId,
+        content: passkey.content,
     }));
 
 export const intoNativeAutofillLogins = (items: ItemRevision<'login'>[]): NativeAutofillLogin[] =>
@@ -34,7 +48,7 @@ export const intoNativeAutofillLogins = (items: ItemRevision<'login'>[]): Native
 export const intoNativeAutofillCredentials = (item: ItemRevision<'login'>): NativeAutofillCredentials => ({
     password: deobfuscate(item.data.content.password),
     totpUri: deobfuscate(item.data.content.totpUri),
-    passkeys: intoNativeAutofillPasskeys(item),
+    passkeys: intoNativeAutofillCredentialsPasskeys(item),
 });
 
 export const EMPTY_CREDENTIALS: NativeAutofillCredentials = {

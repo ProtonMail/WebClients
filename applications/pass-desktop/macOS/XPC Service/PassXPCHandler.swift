@@ -54,14 +54,14 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
         reply(isRunning, isUnlocked)
     }
 
-    func requestItems(withReply reply: @escaping (String?) -> Void) {
+    func requestItems(passkeysOnly: Bool, withReply reply: @escaping (String?) -> Void) {
         guard let proxy = service.electronProxy() else {
             reply(nil)
             return
         }
         let requestId = UUID().uuidString
         service.storePendingReply(requestId, reply: reply)
-        proxy.onItemsRequested(requestId: requestId)
+        proxy.onItemsRequested(requestId: requestId, passkeysOnly: passkeysOnly)
     }
 
     func deliverItems(requestId: String, itemsJson: String?) {

@@ -22,12 +22,15 @@ import Foundation
 
 /// Wire-format passkey delivered by the Electron host to the AutoFill extension via XPC.
 public struct BridgedPasskey: Decodable, Sendable, Hashable {
+    public let keyId: String
     public let rpId: String
     public let userName: String
     /// Base64
     public let userHandle: String
     /// Base64
     public let credentialId: String
+    public let domain: String
+    public let createTime: Int
 }
 
 /// Wire-format login delivered by the Electron host to the AutoFill extension via XPC.
@@ -52,5 +55,17 @@ public struct BridgedLogin: Decodable, Sendable, Hashable {
 public struct BridgedCredentials: Decodable, Sendable, Hashable {
     public let password: String
     public let totpUri: String
-    public let passkeys: [BridgedPasskey]
+    public let passkeys: [Passkey]
+
+    public struct Passkey: Decodable, Sendable, Hashable {
+        public let keyId: String
+        public let rpId: String
+        public let userName: String
+        /// Base64
+        public let userHandle: String
+        /// Base64
+        public let credentialId: String
+        /// Base64
+        public let content: String
+    }
 }

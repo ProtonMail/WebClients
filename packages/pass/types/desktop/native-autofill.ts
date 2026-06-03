@@ -1,10 +1,27 @@
+/** Lightweight passkey summary — mirrors `BridgedPasskey`. Used in login list items. */
 export type NativeAutofillPasskey = {
+    keyId: string;
     rpId: string;
     userName: string;
     /** Base64-encoded */
     userHandle: string;
     /** Base64-encoded */
     credentialId: string;
+    domain: string;
+    createTime: number;
+};
+
+/** Full passkey credential material — mirrors `BridgedCredentials.Passkey`. */
+export type NativeAutofillCredentialsPasskey = {
+    keyId: string;
+    rpId: string;
+    userName: string;
+    /** Base64-encoded */
+    userHandle: string;
+    /** Base64-encoded */
+    credentialId: string;
+    /** Base64-encoded */
+    content: string;
 };
 
 export type NativeAutofillLogin = {
@@ -24,5 +41,5 @@ export type NativeAutofillLogin = {
 export type NativeAutofillCredentials = {
     password: string;
     totpUri: string;
-    passkeys: NativeAutofillPasskey[];
+    passkeys: NativeAutofillCredentialsPasskey[];
 };

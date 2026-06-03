@@ -44,7 +44,10 @@ export const createNativeAutofillService = ({
         return item ? intoNativeAutofillCredentials(item) : EMPTY_CREDENTIALS;
     };
 
-    const onItemsRequested = (): NativeAutofillLogin[] => intoNativeAutofillLogins(datasource.getItems());
+    const onItemsRequested = (passkeysOnly: boolean): NativeAutofillLogin[] => {
+        const logins = intoNativeAutofillLogins(datasource.getItems());
+        return passkeysOnly ? logins.filter((login) => login.passkeys.length > 0) : logins;
+    };
 
     const onItemIconRequested = async (shareId: ShareId, itemId: ItemId): Promise<MaybeNull<string>> => {
         const item = datasource.getItem(shareId, itemId);

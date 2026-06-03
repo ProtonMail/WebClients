@@ -84,7 +84,10 @@ final class LoginListViewModel {
     @AppStorage(.sortOption)
     private var sortOption = SortOption.default
 
-    var url: String? {
+    var domain: String? {
+        if let passkeyCredentialRequestParams {
+            return passkeyCredentialRequestParams.relyingPartyIdentifier
+        }
         let identifier = serviceIdentifiers.first?.identifier
         if let identifier,
            let url = URL(string: identifier),
@@ -138,7 +141,7 @@ extension LoginListViewModel {
 
 private extension LoginListViewModel {
     func getAllLogins() async throws -> [LoginUiModel] {
-        let bridgedLogins = try await hostAppBridge.requestLoginItems()
+        let bridgedLogins = try await hostAppBridge.requestLoginItems(passkeysOnly: passkeyCredentialRequestParams != nil)
         let matchedUrls = serviceIdentifiers.compactMap { mapServiceIdentifierToURL(identifier: $0) }
         return bridgedLogins.map { bridged in
             let loginUrls = bridged.urls.compactMap { URL(string: $0) }

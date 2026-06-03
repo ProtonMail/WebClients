@@ -102,7 +102,8 @@ struct LoginListView: View {
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .createLogin:
-                CreateLoginView(url: viewModel.url)
+                CreateLoginView(url: viewModel.domain)
+
             case .showSettings:
                 ConfigurationView(isLoggedIn: true, onClose: { self.sheet = nil })
             }
@@ -118,7 +119,7 @@ struct LoginListView: View {
                            Button(action: { onResult(.success(.autofillPassword(selectedLogin, associatedUrl: nil))) },
                                   label: { Text("Just autofill", bundle: .module) })
 
-                           Button(action: { onResult(.success(.autofillPassword(selectedLogin, associatedUrl: viewModel.url))) },
+                           Button(action: { onResult(.success(.autofillPassword(selectedLogin, associatedUrl: viewModel.domain))) },
                                   label: { Text("Associate and autofill", bundle: .module) })
                        }
                    }
@@ -127,12 +128,12 @@ struct LoginListView: View {
                           label: { Text("Cancel", bundle: .module) })
                },
                message: {
-                   let url = viewModel.url ?? ""
+                   let domain = viewModel.domain ?? ""
                    let title = selectedLogin?.title ?? ""
                    if selectedLogin?.matched == true {
-                       Text("Do you want to autofill on \"\(url)\" with \"\(title)\"?", bundle: .module)
+                       Text("Do you want to autofill on \"\(domain)\" with \"\(title)\"?", bundle: .module)
                    } else {
-                       Text("Would you want to associate \"\(url)\" with \"\(title)\"", bundle: .module)
+                       Text("Would you want to associate \"\(domain)\" with \"\(title)\"", bundle: .module)
                    }
                })
     }
@@ -239,11 +240,11 @@ private extension LoginListView {
                           TableRow($0)
                       }
                   }, header: {
-                      if let url = viewModel.url {
+                      if let domain = viewModel.domain {
                           if viewModel.collection.matched.isEmpty, searchTerm.isEmpty {
-                              Text("No guggestions for \(url)", bundle: .module)
+                              Text("No guggestions for \(domain)", bundle: .module)
                           } else {
-                              Text("Suggestions for \(url)", bundle: .module)
+                              Text("Suggestions for \(domain)", bundle: .module)
                           }
                       }
                   })

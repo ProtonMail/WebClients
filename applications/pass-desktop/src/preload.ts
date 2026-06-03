@@ -109,8 +109,8 @@ const contextBridgeApi: ContextBridgeApi = {
                   openSystemSettings: () => invoke('native-macos:openSystemSettings'),
 
                   onItemsRequested: (resolve) =>
-                      handler('native-macos:requestItems', ({ requestId }) => {
-                          const items = JSON.stringify(resolve());
+                      handler('native-macos:requestItems', ({ requestId, passkeysOnly }) => {
+                          const items = JSON.stringify(resolve(passkeysOnly));
                           return invoke('native-macos:deliverItems', requestId, items);
                       }),
 
