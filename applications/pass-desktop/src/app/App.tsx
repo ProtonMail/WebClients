@@ -176,9 +176,9 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
                           const domain = intoDomainImageHostname(item.data.content.urls?.[0] ?? '');
                           if (domain) return getDomainImage(domain);
                       },
-                      onItemAutofilled: (item, update) => {
+                      onItemAutofilled: async (item, update) => {
+                          if (update) await store.asyncDispatch(itemEdit, update);
                           store.dispatch(itemAutofilled(item));
-                          if (update) store.dispatch(itemEdit.intent(update));
                       },
                   },
               })
