@@ -47,11 +47,17 @@ struct LoginListView: View {
     @State private var viewModel = LoginListViewModel()
     private let onResult: (Result<AutoFillAction, any Error>) -> Void
 
-    enum Sheet: String, Identifiable {
-        case createLogin, showSettings
+    enum Sheet: Identifiable {
+        case createLogin
+        case showSettings
+        case selectPasskey(LoginUiModel)
 
         var id: String {
-            rawValue
+            switch self {
+            case .createLogin: "createLogin"
+            case .showSettings: "showSettings"
+            case .selectPasskey: "selectPasskey"
+            }
         }
     }
 
@@ -106,6 +112,15 @@ struct LoginListView: View {
 
             case .showSettings:
                 ConfigurationView(isLoggedIn: true, onClose: { self.sheet = nil })
+
+            case let .selectPasskey(login):
+                PasskeySelectionView(login: login,
+                                     domain: viewModel.domain ?? "",
+                                     onSelect: { passkey in
+                                         self.sheet = nil
+                                         onResult(.success(.authenticatePasskey(login, passkey)))
+                                     },
+                                     onCancel: { self.sheet = nil })
             }
         }
         .alert(selectedLogin?.matched == true ? "Confirm autofill" : "Associate URL?",
@@ -149,6 +164,7 @@ private extension LoginListView {
                 .padding(.top, 8)
                 .padding(.bottom, 16)
             Button("Create", action: { sheet = .createLogin })
+                .hidden() // TODO: Add back later
         }
         .padding()
     }
@@ -171,6 +187,7 @@ private extension LoginListView {
                 Button(action: { sheet = .createLogin },
                        label: { Image(systemName: "plus") })
                     .help("Add new item")
+                    .hidden() // TODO: Add back later
 
                 if !isEmpty {
                     SearchField(query: $searchTerm,
@@ -264,7 +281,11 @@ private extension LoginListView {
                   if let login = viewModel.collection.getLogin(id: newId) {
                       switch autoFillTrigger {
                       case .ask:
-                          self.selectedLogin = login
+                          if viewModel.isPasskeyMode {
+                              handlePasskeySelection(login)
+                          } else {
+                              self.selectedLogin = login
+                          }
 
                       case .click:
                           askForAssociationOrAutofill(login)
@@ -325,10 +346,22 @@ private extension LoginListView {
     }
 
     func askForAssociationOrAutofill(_ login: LoginUiModel) {
+        if viewModel.isPasskeyMode {
+            handlePasskeySelection(login)
+            return
+        }
         if login.matched {
             onResult(.success(.autofillPassword(login, associatedUrl: nil)))
         } else {
             selectedLogin = login
+        }
+    }
+
+    func handlePasskeySelection(_ login: LoginUiModel) {
+        if login.passkeys.count == 1, let passkey = login.passkeys.first {
+            onResult(.success(.authenticatePasskey(login, passkey)))
+        } else if !login.passkeys.isEmpty {
+            sheet = .selectPasskey(login)
         }
     }
 }

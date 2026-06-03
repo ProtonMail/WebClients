@@ -9,6 +9,8 @@ export type NativeAutofillPasskey = {
     credentialId: string;
     domain: string;
     createTime: number;
+    deviceName: string;
+    appVersion: string;
 };
 
 /** Full passkey credential material — mirrors `BridgedCredentials.Passkey`. */

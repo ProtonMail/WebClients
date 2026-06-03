@@ -21,7 +21,7 @@
 import Core
 import Foundation
 
-private let kAbsoluteFormatStyle = Date.FormatStyle.dateTime
+let kAbsoluteFormatStyle = Date.FormatStyle.dateTime
     .day(.twoDigits)
     .month(.abbreviated)
     .year(.extended())
@@ -50,6 +50,7 @@ struct LoginUiModel: Identifiable, Equatable {
     let lastAutofilledDate: Date?
     let lastAutofilledDateString: String?
     let lastAutofilledRelativeDateString: String?
+    let passkeys: [PasskeyUiModel]
 
     var matched: Bool {
         matchScore > 0
@@ -64,7 +65,8 @@ struct LoginUiModel: Identifiable, Equatable {
          shared: Bool,
          creationDate: Date,
          modificationDate: Date,
-         lastAutofilledDate: Date?) {
+         lastAutofilledDate: Date?,
+         passkeys: [PasskeyUiModel]) {
         self.itemId = itemId
         self.shareId = shareId
         self.id = shareId + "::" + itemId
@@ -85,6 +87,8 @@ struct LoginUiModel: Identifiable, Equatable {
         self.lastAutofilledDate = lastAutofilledDate
         lastAutofilledDateString = lastAutofilledDate?.formatted(kAbsoluteFormatStyle)
         lastAutofilledRelativeDateString = kRelativeDateFormatter.string(for: lastAutofilledDate)
+
+        self.passkeys = passkeys
     }
 
     var sortableLastAutofilledDate: Date {
@@ -112,6 +116,7 @@ extension LoginUiModel {
                   creationDate: Date(timeIntervalSince1970: TimeInterval(bridged.createTime)),
                   modificationDate: Date(timeIntervalSince1970: TimeInterval(bridged.modifyTime)),
                   lastAutofilledDate: bridged.lastUseTime > 0 ?
-                      Date(timeIntervalSince1970: TimeInterval(bridged.lastUseTime)) : nil)
+                  Date(timeIntervalSince1970: TimeInterval(bridged.lastUseTime)) : nil,
+                  passkeys: bridged.passkeys.map { PasskeyUiModel(bridged: $0) })
     }
 }

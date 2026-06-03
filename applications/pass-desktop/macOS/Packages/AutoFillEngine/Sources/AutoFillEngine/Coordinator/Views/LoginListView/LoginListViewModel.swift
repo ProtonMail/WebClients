@@ -84,6 +84,10 @@ final class LoginListViewModel {
     @AppStorage(.sortOption)
     private var sortOption = SortOption.default
 
+    var isPasskeyMode: Bool {
+        passkeyCredentialRequestParams != nil
+    }
+
     var domain: String? {
         if let passkeyCredentialRequestParams {
             return passkeyCredentialRequestParams.relyingPartyIdentifier

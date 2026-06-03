@@ -18,6 +18,10 @@ const intoNativeAutofillPasskeys = (item: ItemRevision<'login'>): NativeAutofill
         credentialId: passkey.credentialId,
         domain: passkey.domain,
         createTime: passkey.createTime,
+        deviceName: passkey.creationData
+            ? `${passkey.creationData.osName} ${passkey.creationData.osVersion}`.trim()
+            : '',
+        appVersion: passkey.creationData?.appVersion ?? '',
     }));
 
 const intoNativeAutofillCredentialsPasskeys = (item: ItemRevision<'login'>): NativeAutofillCredentialsPasskey[] =>

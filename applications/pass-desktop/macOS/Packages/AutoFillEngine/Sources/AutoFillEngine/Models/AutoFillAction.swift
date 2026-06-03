@@ -16,9 +16,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Proton Pass. If not, see https://www.gnu.org/licenses/.
+// along with Proton Pass. If not, see https://www.gnu.org/licenses/
+
+import Core
 
 enum AutoFillAction {
     case cancel
     case autofillPassword(LoginUiModel, associatedUrl: String?)
+    case authenticatePasskey(LoginUiModel, PasskeyUiModel)
 }

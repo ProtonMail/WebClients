@@ -45,6 +45,9 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
                                                       url: associatedUrl)
             }
             await context.perform(request: .autoFill(credential))
+
+        case let .authenticatePasskey(login, passkey):
+            break
         }
     }
 }
