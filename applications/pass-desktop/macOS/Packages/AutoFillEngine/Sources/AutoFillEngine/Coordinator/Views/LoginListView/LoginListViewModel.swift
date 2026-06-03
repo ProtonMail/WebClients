@@ -142,15 +142,23 @@ extension LoginListViewModel {
 private extension LoginListViewModel {
     func getAllLogins() async throws -> [LoginUiModel] {
         let bridgedLogins = try await hostAppBridge.requestLoginItems(passkeysOnly: passkeyCredentialRequestParams != nil)
+
+        if let params = passkeyCredentialRequestParams {
+            return bridgedLogins.map { bridged in
+                let score = bridged.passkeys.contains(where: { $0.rpId == params.relyingPartyIdentifier }) ? 1 : 0
+                return LoginUiModel(bridged: bridged, matchScore: score)
+            }
+        }
+
         let matchedUrls = serviceIdentifiers.compactMap { mapServiceIdentifierToURL(identifier: $0) }
         return bridgedLogins.map { bridged in
             let loginUrls = bridged.urls.compactMap { URL(string: $0) }
-            let score = loginUrls.reduce(0) { best, loginUrl in
-                matchedUrls.reduce(best) { innerBest, matchedUrl in
-                    if case let .matched(score) = matchUrls(loginUrl, with: matchedUrl) {
-                        return max(innerBest, score)
+            let score = loginUrls.reduce(0) { total, loginUrl in
+                matchedUrls.reduce(total) { innerTotal, matchedUrl in
+                    if case let .matched(urlScore) = matchUrls(loginUrl, with: matchedUrl) {
+                        return innerTotal + urlScore
                     }
-                    return innerBest
+                    return innerTotal
                 }
             }
             return LoginUiModel(bridged: bridged, matchScore: score)
