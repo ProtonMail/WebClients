@@ -66,7 +66,7 @@ final class LoginListViewModel {
 
     @ObservationIgnored
     @LazyInjected(\ContextContainer.passkeyCredentialRequestParams)
-    private var passkeyCredentialRequestParams
+    var passkeyCredentialRequestParams
 
     @ObservationIgnored
     @LazyInjected(\ContextContainer.hostAppBridge)

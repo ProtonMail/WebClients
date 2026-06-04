@@ -50,7 +50,7 @@ struct LoginListView: View {
     enum Sheet: Identifiable {
         case createLogin
         case showSettings
-        case selectPasskey(LoginUiModel)
+        case selectPasskey(LoginUiModel, ASPasskeyCredentialRequestParameters)
 
         var id: String {
             switch self {
@@ -113,12 +113,12 @@ struct LoginListView: View {
             case .showSettings:
                 ConfigurationView(isLoggedIn: true, onClose: { self.sheet = nil })
 
-            case let .selectPasskey(login):
+            case let .selectPasskey(login, params):
                 PasskeySelectionView(login: login,
                                      domain: viewModel.domain ?? "",
                                      onSelect: { passkey in
                                          self.sheet = nil
-                                         onResult(.success(.authenticatePasskey(login, passkey)))
+                                         onResult(.success(.authenticatePasskey(login, passkey, params)))
                                      },
                                      onCancel: { self.sheet = nil })
             }
@@ -358,10 +358,11 @@ private extension LoginListView {
     }
 
     func handlePasskeySelection(_ login: LoginUiModel) {
+        guard let params = viewModel.passkeyCredentialRequestParams else { return }
         if login.passkeys.count == 1, let passkey = login.passkeys.first {
-            onResult(.success(.authenticatePasskey(login, passkey)))
+            onResult(.success(.authenticatePasskey(login, passkey, params)))
         } else if !login.passkeys.isEmpty {
-            sheet = .selectPasskey(login)
+            sheet = .selectPasskey(login, params)
         }
     }
 }

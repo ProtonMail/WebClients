@@ -30,6 +30,7 @@ protocol HandleAutoFillActionUseCase: Sendable {
 
 struct HandleAutoFillAction: HandleAutoFillActionUseCase {
     let bridge: any HostAppBridgeProtocol
+    let resolvePasskeyChallenge: any ResolvePasskeyChallengeUseCase
 
     func callAsFunction(context: ASCredentialProviderExtensionContext,
                         action: AutoFillAction) async throws {
@@ -38,16 +39,33 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
             context.cancel(reason: .userCanceled)
 
         case let .autofillPassword(login, associatedUrl):
-            let credential = try await credential(for: login)
-            try await withTimeout(seconds: 3) {
-                try await bridge.notifyItemAutofilled(shareId: login.shareId,
-                                                      itemId: login.itemId,
-                                                      url: associatedUrl)
+            try await withCredentials(context: context, login: login) { credentials in
+                try await withTimeout(seconds: 3) {
+                    try await bridge.notifyItemAutofilled(shareId: login.shareId,
+                                                          itemId: login.itemId,
+                                                          url: associatedUrl)
+                }
+                return ASPasswordCredential(user: login.emailOrUsername,
+                                            password: credentials.password)
             }
-            await context.perform(request: .autoFill(credential))
 
-        case let .authenticatePasskey(login, passkey):
-            break
+        case let .authenticatePasskey(login, selectedKey, params):
+            try await withCredentials(context: context, login: login) { credentials in
+                guard let passkey = credentials.passkeys.first(where: { $0.keyId == selectedKey.keyId }),
+                      let keyData = Data(base64Encoded: passkey.content) else {
+                    throw AutoFillError.passkeyNotFound(selectedKey.keyId)
+                }
+
+                let response = try resolvePasskeyChallenge(relyingPartyIdentifier: params.relyingPartyIdentifier,
+                                                           clientDataHash: params.clientDataHash,
+                                                           passkey: keyData)
+                return ASPasskeyAssertionCredential(userHandle: response.userHandle,
+                                                    relyingParty: response.relyingParty,
+                                                    signature: response.signature,
+                                                    clientDataHash: response.clientDataHash,
+                                                    authenticatorData: response.authenticatorData,
+                                                    credentialID: response.credentialId)
+            }
         }
     }
 }
@@ -56,5 +74,13 @@ private extension HandleAutoFillAction {
     func credential(for login: LoginUiModel) async throws -> ASPasswordCredential {
         let credentials = try await bridge.requestCredentials(combinedId: login.id)
         return ASPasswordCredential(user: login.emailOrUsername, password: credentials.password)
+    }
+
+    func withCredentials(context: ASCredentialProviderExtensionContext,
+                         login: LoginUiModel,
+                         perform: (BridgedCredentials) async throws -> any ASAuthorizationCredential) async throws {
+        let credentials = try await bridge.requestCredentials(combinedId: login.id)
+        let authorizationCredential = try await perform(credentials)
+        await context.perform(request: .autoFill(authorizationCredential))
     }
 }

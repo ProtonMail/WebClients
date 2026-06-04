@@ -66,7 +66,8 @@ extension UseCaseContainer {
     }
 
     var handleAutoFillAction: Factory<any HandleAutoFillActionUseCase> {
-        self { HandleAutoFillAction(bridge: self.bridge) }
+        self { HandleAutoFillAction(bridge: self.bridge,
+                                    resolvePasskeyChallenge: self.resolvePasskeyChallenge()) }
     }
 
     var handleCredentialRequest: Factory<any HandleCredentialRequestUseCase> {
@@ -92,5 +93,9 @@ extension UseCaseContainer {
 
     var mapServiceIdentifierToURL: Factory<any MapServiceIdentifierToURLUseCase> {
         self { MapServiceIdentifierToURL() }
+    }
+
+    var resolvePasskeyChallenge: Factory<any ResolvePasskeyChallengeUseCase> {
+        self { ResolvePasskeyChallenge() }
     }
 }

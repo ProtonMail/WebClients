@@ -34,6 +34,7 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
     case unknownCombinedId(String)
     case credentialsNotFound(shareId: String, itemId: String)
     case failedToParseBase64ImageUrl(shareId: String, itemId: String)
+    case passkeyNotFound(String)
 
     var debugDescription: String {
         switch self {
@@ -75,6 +76,9 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
 
         case let .failedToParseBase64ImageUrl(shareId, itemId):
             "Failed to parse Base 64 image URL for shareID \(shareId), itemID \(itemId)"
+
+        case let .passkeyNotFound(keyId):
+            "Passkey not found \(keyId)"
         }
     }
 }
