@@ -128,13 +128,20 @@ struct LoginListView: View {
                actions: {
                    if let selectedLogin {
                        if selectedLogin.matched {
-                           Button(action: { onResult(.success(.autofillPassword(selectedLogin, associatedUrl: nil))) },
+                           Button(action: {
+                                      onResult(.success(.autofillPassword(selectedLogin, associatedUrl: nil)))
+                                  },
                                   label: { Text("Autofill", bundle: .module) })
                        } else {
-                           Button(action: { onResult(.success(.autofillPassword(selectedLogin, associatedUrl: nil))) },
+                           Button(action: {
+                                      onResult(.success(.autofillPassword(selectedLogin, associatedUrl: nil)))
+                                  },
                                   label: { Text("Just autofill", bundle: .module) })
 
-                           Button(action: { onResult(.success(.autofillPassword(selectedLogin, associatedUrl: viewModel.domain))) },
+                           Button(action: {
+                                      onResult(.success(.autofillPassword(selectedLogin,
+                                                                          associatedUrl: viewModel.domain)))
+                                  },
                                   label: { Text("Associate and autofill", bundle: .module) })
                        }
                    }

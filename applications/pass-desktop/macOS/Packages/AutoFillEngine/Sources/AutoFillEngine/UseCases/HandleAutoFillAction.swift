@@ -78,7 +78,8 @@ private extension HandleAutoFillAction {
 
     func withCredentials(context: ASCredentialProviderExtensionContext,
                          login: LoginUiModel,
-                         perform: (BridgedCredentials) async throws -> any ASAuthorizationCredential) async throws {
+                         perform: (BridgedCredentials) async throws
+                             -> any ASAuthorizationCredential) async throws {
         let credentials = try await bridge.requestCredentials(combinedId: login.id)
         let authorizationCredential = try await perform(credentials)
         await context.perform(request: .autoFill(authorizationCredential))

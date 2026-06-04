@@ -21,7 +21,6 @@
 enum AutoFillError: Error, CustomDebugStringConvertible {
     case delegateNotSet
     case canNotCompletePasskeyRegistration
-    case recordIdentifierNotFound
     case unknownCredentialRequest
     case itemNotFound(String)
     case notLoginItem(String)
@@ -43,9 +42,6 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
 
         case .canNotCompletePasskeyRegistration:
             "Can not complete passkey registration"
-
-        case .recordIdentifierNotFound:
-            "Record identifier not found"
 
         case .unknownCredentialRequest:
             "Unknown credential request"

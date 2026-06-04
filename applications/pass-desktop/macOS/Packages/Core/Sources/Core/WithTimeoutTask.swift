@@ -24,10 +24,8 @@ enum AsyncError: Error {
     case timedOut
 }
 
-public func withTimeout<T: Sendable>(
-    seconds: TimeInterval,
-    operation: @escaping @Sendable () async throws -> T
-) async throws -> T {
+public func withTimeout<T: Sendable>(seconds: TimeInterval,
+                                     operation: @escaping @Sendable () async throws -> T) async throws -> T {
     try await withThrowingTaskGroup(of: T.self) { group in
         // 1. Start the actual work
         group.addTask {

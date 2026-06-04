@@ -145,7 +145,7 @@ extension LoginListViewModel {
 
 private extension LoginListViewModel {
     func getAllLogins() async throws -> [LoginUiModel] {
-        let bridgedLogins = try await hostAppBridge.requestLoginItems(passkeysOnly: passkeyCredentialRequestParams != nil)
+        let bridgedLogins = try await hostAppBridge.requestLoginItems(passkeysOnly: isPasskeyMode)
 
         if let params = passkeyCredentialRequestParams {
             return bridgedLogins.map { bridged in

@@ -31,6 +31,7 @@ protocol HandleCredentialRequestUseCase: Sendable {
 struct HandleCredentialRequest: HandleCredentialRequestUseCase {
     let bridge: any HostAppBridgeProtocol
     let calculateTotpToken: any CalculateTotpTokenUseCase
+    let resolvePasskeyChallenge: any ResolvePasskeyChallengeUseCase
 
     func callAsFunction(context: ASCredentialProviderExtensionContext,
                         request: any ASCredentialRequest) async throws {
@@ -42,17 +43,43 @@ struct HandleCredentialRequest: HandleCredentialRequestUseCase {
 private extension HandleCredentialRequest {
     func credential(for request: ASCredentialRequest) async throws -> any ASAuthorizationCredential {
         guard let combinedId = request.credentialIdentity.recordIdentifier else {
-            throw AutoFillError.recordIdentifierNotFound
+            throw ASExtensionError(.credentialIdentityNotFound)
         }
         let credentials = try await bridge.requestCredentials(combinedId: combinedId)
+
         if let passwordRequest = request as? ASPasswordCredentialRequest {
             return ASPasswordCredential(user: passwordRequest.credentialIdentity.user,
                                         password: credentials.password)
         }
+
         if #available(macOS 15.0, *), request is ASOneTimeCodeCredentialRequest {
             let token = try calculateTotpToken(uri: credentials.totpUri, currentDate: .now)
             return ASOneTimeCodeCredential(code: token)
         }
+
+        if #available(macOS 15.0, *),
+           let request = request as? ASPasskeyCredentialRequest,
+           let credentialIdentity = request.credentialIdentity as? ASPasskeyCredentialIdentity {
+            guard let passkey = credentials.passkeys.first(where: {
+                $0.rpId == credentialIdentity.relyingPartyIdentifier &&
+                    $0.userName == credentialIdentity.userName
+            }),
+                let keyData = Data(base64Encoded: passkey.content),
+                let userHandle = Data(base64Encoded: passkey.userHandle) else {
+                throw AutoFillError.passkeyNotFound(combinedId)
+            }
+            let serviceId = credentialIdentity.serviceIdentifier.identifier
+            let response = try resolvePasskeyChallenge(relyingPartyIdentifier: serviceId,
+                                                       clientDataHash: request.clientDataHash,
+                                                       passkey: keyData)
+            return ASPasskeyAssertionCredential(userHandle: userHandle,
+                                                relyingParty: passkey.rpId,
+                                                signature: response.signature,
+                                                clientDataHash: response.clientDataHash,
+                                                authenticatorData: response.authenticatorData,
+                                                credentialID: response.credentialId)
+        }
+
         throw AutoFillError.unknownCredentialRequest
     }
 }

@@ -22,7 +22,9 @@ import Core
 import Foundation
 
 struct PasskeyUiModel: Identifiable, Equatable {
-    var id: String { keyId }
+    var id: String {
+        keyId
+    }
 
     let keyId: String
     let rpId: String

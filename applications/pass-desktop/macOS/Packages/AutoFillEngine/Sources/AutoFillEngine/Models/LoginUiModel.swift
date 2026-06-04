@@ -69,7 +69,7 @@ struct LoginUiModel: Identifiable, Equatable {
          passkeys: [PasskeyUiModel]) {
         self.itemId = itemId
         self.shareId = shareId
-        self.id = shareId + "::" + itemId
+        id = shareId + "::" + itemId
         self.title = title
         self.emailOrUsername = emailOrUsername
         self.matchScore = matchScore
@@ -116,7 +116,7 @@ extension LoginUiModel {
                   creationDate: Date(timeIntervalSince1970: TimeInterval(bridged.createTime)),
                   modificationDate: Date(timeIntervalSince1970: TimeInterval(bridged.modifyTime)),
                   lastAutofilledDate: bridged.lastUseTime > 0 ?
-                  Date(timeIntervalSince1970: TimeInterval(bridged.lastUseTime)) : nil,
+                      Date(timeIntervalSince1970: TimeInterval(bridged.lastUseTime)) : nil,
                   passkeys: bridged.passkeys.map { PasskeyUiModel(bridged: $0) })
     }
 }

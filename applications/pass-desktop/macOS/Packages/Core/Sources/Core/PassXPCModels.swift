@@ -22,7 +22,9 @@ import Foundation
 
 /// Wire-format passkey delivered by the Electron host to the AutoFill extension via XPC.
 public struct BridgedPasskey: Decodable, Sendable, Hashable, Identifiable {
-    public var id: String { keyId }
+    public var id: String {
+        keyId
+    }
 
     public let keyId: String
     public let rpId: String

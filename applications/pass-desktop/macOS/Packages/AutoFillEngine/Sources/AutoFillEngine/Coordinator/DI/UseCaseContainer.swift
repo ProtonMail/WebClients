@@ -72,7 +72,8 @@ extension UseCaseContainer {
 
     var handleCredentialRequest: Factory<any HandleCredentialRequestUseCase> {
         self { HandleCredentialRequest(bridge: self.bridge,
-                                       calculateTotpToken: self.calculateTotpToken()) }
+                                       calculateTotpToken: self.calculateTotpToken(),
+                                       resolvePasskeyChallenge: self.resolvePasskeyChallenge()) }
     }
 
     var openHostApp: Factory<any OpenHostAppUseCase> {

@@ -64,9 +64,9 @@ struct PasskeySelectionView: View {
 
                       TableColumn("Date created") { passkey in
                           Text(verbatim: passkey.creationDateString)
-                          .foregroundStyle(.secondary)
-                          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                          .contentShape(.rect)
+                              .foregroundStyle(.secondary)
+                              .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                              .contentShape(.rect)
                       }
                       .width(min: ColumnWidth.metaMin, max: ColumnWidth.metaMax)
 
@@ -91,11 +91,11 @@ struct PasskeySelectionView: View {
                           TableRow($0)
                       }
                   })
-            .onChange(of: selectedKeyId) { _, newId in
-                guard let newId,
-                      let passkey = login.passkeys.first(where: { $0.id == newId }) else { return }
-                onSelect(passkey)
-            }
+                  .onChange(of: selectedKeyId) { _, newId in
+                      guard let newId,
+                            let passkey = login.passkeys.first(where: { $0.id == newId }) else { return }
+                      onSelect(passkey)
+                  }
 
             Divider()
 
