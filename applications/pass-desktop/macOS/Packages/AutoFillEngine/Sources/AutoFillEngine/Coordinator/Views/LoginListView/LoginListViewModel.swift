@@ -27,6 +27,10 @@ struct LoginCollection: Equatable {
     let matched: [LoginUiModel]
     let notMatched: [LoginUiModel]
 
+    var all: [LoginUiModel] {
+        matched + notMatched
+    }
+
     func getLogin(id: String) -> LoginUiModel? {
         matched.first(where: { $0.id == id }) ?? notMatched.first(where: { $0.id == id })
     }
@@ -69,6 +73,10 @@ final class LoginListViewModel {
     var passkeyCredentialRequestParams
 
     @ObservationIgnored
+    @LazyInjected(\ContextContainer.passkeyRegistrationRequest)
+    var passkeyRegistrationRequest
+
+    @ObservationIgnored
     @LazyInjected(\ContextContainer.hostAppBridge)
     private var hostAppBridge
 
@@ -86,6 +94,10 @@ final class LoginListViewModel {
 
     var isPasskeyMode: Bool {
         passkeyCredentialRequestParams != nil
+    }
+
+    var isPasskeyRegistrationMode: Bool {
+        passkeyRegistrationRequest != nil
     }
 
     var domain: String? {
@@ -152,6 +164,10 @@ private extension LoginListViewModel {
                 let score = bridged.passkeys.contains(where: { $0.rpId == params.relyingPartyIdentifier }) ? 1 : 0
                 return LoginUiModel(bridged: bridged, matchScore: score)
             }
+        }
+
+        if isPasskeyRegistrationMode {
+            return bridgedLogins.map { LoginUiModel(bridged: $0, matchScore: 0) }
         }
 
         let matchedUrls = serviceIdentifiers.compactMap { mapServiceIdentifierToURL(identifier: $0) }

@@ -42,6 +42,7 @@ struct LoginListView: View {
     @State private var sheet: Sheet?
     @State private var selectedLoginId: LoginUiModel.ID?
     @State private var selectedLogin: LoginUiModel?
+    @State private var selectedRegistrationLogin: LoginUiModel?
     @State private var sortOrder: [KeyPathComparator<LoginUiModel>] = []
     @State private var searchTerm = ""
     @State private var viewModel = LoginListViewModel()
@@ -146,7 +147,8 @@ struct LoginListView: View {
                        }
                    }
 
-                   Button(action: { selectedLoginId = nil; selectedLogin = nil },
+                   Button(role: .cancel,
+                          action: { selectedLoginId = nil; selectedLogin = nil },
                           label: { Text("Cancel", bundle: .module) })
                },
                message: {
@@ -157,6 +159,23 @@ struct LoginListView: View {
                    } else {
                        Text("Would you want to associate \"\(domain)\" with \"\(title)\"", bundle: .module)
                    }
+               })
+        .alert("Create passkey",
+               isPresented: $selectedRegistrationLogin.mappedToBool(),
+               actions: {
+                   Button(role: .cancel,
+                          action: { selectedLoginId = nil; selectedRegistrationLogin = nil },
+                          label: { Text("Cancel", bundle: .module) })
+
+                   if let selectedRegistrationLogin, let request = viewModel.passkeyRegistrationRequest {
+                       Button(role: nil,
+                              action: { onResult(.success(.registerPasskey(selectedRegistrationLogin, request))) },
+                              label: { Text("Confirm", bundle: .module) })
+                   }
+               },
+               message: {
+                   let title = selectedRegistrationLogin?.title ?? ""
+                   Text("A passkey will be created for the \"\(title)\" login.", bundle: .module)
                })
     }
 }
@@ -259,28 +278,34 @@ private extension LoginListView {
                   }
               },
               rows: {
-                  Section(content: {
-                      ForEach(viewModel.collection.matched) {
+                  if viewModel.isPasskeyRegistrationMode {
+                      ForEach(viewModel.collection.all) {
                           TableRow($0)
                       }
-                  }, header: {
-                      if let domain = viewModel.domain {
-                          if viewModel.collection.matched.isEmpty, searchTerm.isEmpty {
-                              Text("No guggestions for \(domain)", bundle: .module)
-                          } else {
-                              Text("Suggestions for \(domain)", bundle: .module)
-                          }
-                      }
-                  })
-
-                  if !viewModel.collection.notMatched.isEmpty {
+                  } else {
                       Section(content: {
-                          ForEach(viewModel.collection.notMatched) {
+                          ForEach(viewModel.collection.matched) {
                               TableRow($0)
                           }
                       }, header: {
-                          Text("Other items", bundle: .module)
+                          if let domain = viewModel.domain {
+                              if viewModel.collection.matched.isEmpty, searchTerm.isEmpty {
+                                  Text("No guggestions for \(domain)", bundle: .module)
+                              } else {
+                                  Text("Suggestions for \(domain)", bundle: .module)
+                              }
+                          }
                       })
+
+                      if !viewModel.collection.notMatched.isEmpty {
+                          Section(content: {
+                              ForEach(viewModel.collection.notMatched) {
+                                  TableRow($0)
+                              }
+                          }, header: {
+                              Text("Other items", bundle: .module)
+                          })
+                      }
                   }
               })
               .onChange(of: selectedLoginId) { _, newId in
@@ -288,7 +313,9 @@ private extension LoginListView {
                   if let login = viewModel.collection.getLogin(id: newId) {
                       switch autoFillTrigger {
                       case .ask:
-                          if viewModel.isPasskeyMode {
+                          if viewModel.isPasskeyRegistrationMode {
+                              selectedRegistrationLogin = login
+                          } else if viewModel.isPasskeyMode {
                               handlePasskeySelection(login)
                           } else {
                               self.selectedLogin = login
@@ -353,6 +380,10 @@ private extension LoginListView {
     }
 
     func askForAssociationOrAutofill(_ login: LoginUiModel) {
+        if viewModel.isPasskeyRegistrationMode {
+            selectedRegistrationLogin = login
+            return
+        }
         if viewModel.isPasskeyMode {
             handlePasskeySelection(login)
             return

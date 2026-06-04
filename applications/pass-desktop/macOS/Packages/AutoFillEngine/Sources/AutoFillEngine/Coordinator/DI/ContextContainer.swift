@@ -35,6 +35,10 @@ final class ContextContainer: SharedContainer, AutoRegistering {
         self.serviceIdentifiers.register { serviceIdentifiers }
         self.passkeyCredentialRequestParams.register { passkeyCredentialRequestParams }
     }
+
+    func register(passkeyRegistrationRequest: any ASCredentialRequest) {
+        self.passkeyRegistrationRequest.register { passkeyRegistrationRequest }
+    }
 }
 
 extension ContextContainer {
@@ -43,6 +47,10 @@ extension ContextContainer {
     }
 
     var passkeyCredentialRequestParams: Factory<ASPasskeyCredentialRequestParameters?> {
+        self { nil }
+    }
+
+    var passkeyRegistrationRequest: Factory<(any ASCredentialRequest)?> {
         self { nil }
     }
 

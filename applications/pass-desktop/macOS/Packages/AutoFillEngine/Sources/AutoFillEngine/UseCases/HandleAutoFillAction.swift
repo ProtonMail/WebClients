@@ -66,6 +66,10 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
                                                     authenticatorData: response.authenticatorData,
                                                     credentialID: response.credentialId)
             }
+
+        case .registerPasskey:
+            // TODO: generate passkey from registration challenge and return ASPasskeyRegistrationCredential
+            context.cancel(reason: .failed)
         }
     }
 }

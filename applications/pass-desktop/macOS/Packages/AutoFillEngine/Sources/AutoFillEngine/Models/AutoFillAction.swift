@@ -25,4 +25,5 @@ enum AutoFillAction {
     case cancel
     case autofillPassword(LoginUiModel, associatedUrl: String?)
     case authenticatePasskey(LoginUiModel, PasskeyUiModel, ASPasskeyCredentialRequestParameters)
+    case registerPasskey(LoginUiModel, any ASCredentialRequest)
 }
