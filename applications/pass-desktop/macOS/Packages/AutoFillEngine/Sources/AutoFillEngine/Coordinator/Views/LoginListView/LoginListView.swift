@@ -119,9 +119,13 @@ struct LoginListView: View {
                                      domain: viewModel.domain ?? "",
                                      onSelect: { passkey in
                                          self.sheet = nil
+                                         selectedLoginId = nil
                                          onResult(.success(.authenticatePasskey(login, passkey, params)))
                                      },
-                                     onCancel: { self.sheet = nil })
+                                     onCancel: {
+                                         self.sheet = nil
+                                         selectedLoginId = nil
+                                     })
             }
         }
         .alert(selectedLogin?.matched == true ? "Confirm autofill" : "Associate URL?",
@@ -189,8 +193,8 @@ private extension LoginListView {
                 .foregroundStyle(PassColor.textWeak)
                 .padding(.top, 8)
                 .padding(.bottom, 16)
-            Button("Create", action: { sheet = .createLogin })
-                .hidden() // TODO: Add back later
+            // TODO: Add back later
+//            Button("Create", action: { sheet = .createLogin })
         }
         .padding()
     }
@@ -210,10 +214,10 @@ private extension LoginListView {
                 .help("Settings")
 
             if case let .loaded(isEmpty) = viewModel.state {
-                Button(action: { sheet = .createLogin },
-                       label: { Image(systemName: "plus") })
-                    .help("Add new item")
-                    .hidden() // TODO: Add back later
+                // TODO: Add back later
+//                Button(action: { sheet = .createLogin },
+//                       label: { Image(systemName: "plus") })
+//                    .help("Add new item")
 
                 if !isEmpty {
                     SearchField(query: $searchTerm,
@@ -315,7 +319,7 @@ private extension LoginListView {
                       case .ask:
                           if viewModel.isPasskeyRegistrationMode {
                               selectedRegistrationLogin = login
-                          } else if viewModel.isPasskeyMode {
+                          } else if viewModel.isPasskeyAuthenticationMode {
                               handlePasskeySelection(login)
                           } else {
                               self.selectedLogin = login
@@ -384,7 +388,7 @@ private extension LoginListView {
             selectedRegistrationLogin = login
             return
         }
-        if viewModel.isPasskeyMode {
+        if viewModel.isPasskeyAuthenticationMode {
             handlePasskeySelection(login)
             return
         }

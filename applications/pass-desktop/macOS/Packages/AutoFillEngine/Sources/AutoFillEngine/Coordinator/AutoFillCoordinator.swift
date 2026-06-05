@@ -69,7 +69,7 @@ public extension AutoFillCoordinator {
 
         case let .passkeyRegistration(request):
             ContextContainer.shared.register(passkeyRegistrationRequest: request)
-            showView(HostStatusView(onUnlocked: showPasskeyRegistrationListView,
+            showView(HostStatusView(onUnlocked: showLoginListView,
                                     onClose: { [weak self] in
                                         guard let self else { return }
                                         cancelAutoFill()
@@ -111,19 +111,6 @@ private extension AutoFillCoordinator {
     }
 
     func showLoginListView() {
-        let view = LoginListView(onResult: { [weak self] result in
-            guard let self else { return }
-            switch result {
-            case let .success(action):
-                handle(action)
-            case let .failure(error):
-                handle(error)
-            }
-        })
-        showView(view)
-    }
-
-    func showPasskeyRegistrationListView() {
         let view = LoginListView(onResult: { [weak self] result in
             guard let self else { return }
             switch result {

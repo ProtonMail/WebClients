@@ -62,7 +62,8 @@ private extension HandleCredentialRequest {
            let credentialIdentity = request.credentialIdentity as? ASPasskeyCredentialIdentity {
             guard let passkey = credentials.passkeys.first(where: {
                 $0.rpId == credentialIdentity.relyingPartyIdentifier &&
-                    $0.userName == credentialIdentity.userName
+                    $0.userName == credentialIdentity.userName &&
+                    Data(base64Encoded: $0.credentialId) == credentialIdentity.credentialID
             }),
                 let keyData = Data(base64Encoded: passkey.content),
                 let userHandle = Data(base64Encoded: passkey.userHandle) else {

@@ -62,7 +62,7 @@ struct PasskeySelectionView: View {
                       }
                       .width(min: ColumnWidth.passkeyMin, ideal: ColumnWidth.passkeyIdeal)
 
-                      TableColumn("Date created") { passkey in
+                      TableColumn("Date Created") { passkey in
                           Text(verbatim: passkey.creationDateString)
                               .foregroundStyle(.secondary)
                               .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

@@ -70,11 +70,11 @@ final class LoginListViewModel {
 
     @ObservationIgnored
     @LazyInjected(\ContextContainer.passkeyCredentialRequestParams)
-    var passkeyCredentialRequestParams
+    private(set) var passkeyCredentialRequestParams
 
     @ObservationIgnored
     @LazyInjected(\ContextContainer.passkeyRegistrationRequest)
-    var passkeyRegistrationRequest
+    private(set) var passkeyRegistrationRequest
 
     @ObservationIgnored
     @LazyInjected(\ContextContainer.hostAppBridge)
@@ -92,7 +92,7 @@ final class LoginListViewModel {
     @AppStorage(.sortOption)
     private var sortOption = SortOption.default
 
-    var isPasskeyMode: Bool {
+    var isPasskeyAuthenticationMode: Bool {
         passkeyCredentialRequestParams != nil
     }
 
@@ -157,7 +157,7 @@ extension LoginListViewModel {
 
 private extension LoginListViewModel {
     func getAllLogins() async throws -> [LoginUiModel] {
-        let bridgedLogins = try await hostAppBridge.requestLoginItems(passkeysOnly: isPasskeyMode)
+        let bridgedLogins = try await hostAppBridge.requestLoginItems(passkeysOnly: isPasskeyAuthenticationMode)
 
         if let params = passkeyCredentialRequestParams {
             return bridgedLogins.map { bridged in

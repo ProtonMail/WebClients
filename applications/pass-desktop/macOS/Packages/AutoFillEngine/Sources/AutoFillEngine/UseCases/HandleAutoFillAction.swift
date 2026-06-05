@@ -75,11 +75,6 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
 }
 
 private extension HandleAutoFillAction {
-    func credential(for login: LoginUiModel) async throws -> ASPasswordCredential {
-        let credentials = try await bridge.requestCredentials(combinedId: login.id)
-        return ASPasswordCredential(user: login.emailOrUsername, password: credentials.password)
-    }
-
     func withCredentials(context: ASCredentialProviderExtensionContext,
                          login: LoginUiModel,
                          perform: (BridgedCredentials) async throws
