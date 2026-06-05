@@ -171,14 +171,14 @@ describe('createNativeAutofillService', () => {
             datasource.getItems.mockReturnValue([itemA, itemB]);
             const { onItemsRequested } = await initTestService({ isMas: true });
 
-            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([itemA, itemB]));
+            expect(onItemsRequested(false)).toEqual(intoNativeAutofillLogins([itemA, itemB]));
         });
 
         test('returns empty list when no items', async () => {
             datasource.getItems.mockReturnValue([]);
             const { onItemsRequested } = await initTestService({ isMas: true });
 
-            expect(onItemsRequested()).toEqual([]);
+            expect(onItemsRequested(false)).toEqual([]);
         });
 
         test('filters out inactive items', async () => {
@@ -187,7 +187,7 @@ describe('createNativeAutofillService', () => {
             datasource.getItems.mockReturnValue([active, trashed]);
             const { onItemsRequested } = await initTestService({ isMas: true });
 
-            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([active]));
+            expect(onItemsRequested(false)).toEqual(intoNativeAutofillLogins([active]));
         });
     });
 
