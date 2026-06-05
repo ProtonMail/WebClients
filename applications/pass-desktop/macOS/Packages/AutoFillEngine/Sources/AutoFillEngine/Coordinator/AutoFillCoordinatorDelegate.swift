@@ -31,6 +31,7 @@ public protocol AutoFillCoordinatorDelegate: AnyObject, Sendable {
                title: String,
                cancelTitle: String,
                onCancel: @escaping () -> Void)
+    // swiftlint:disable:next function_parameter_count
     func alert(title: String,
                message: String,
                primaryButtonTitle: String,

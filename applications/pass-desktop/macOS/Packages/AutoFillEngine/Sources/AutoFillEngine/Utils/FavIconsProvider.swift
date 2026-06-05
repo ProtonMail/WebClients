@@ -42,6 +42,7 @@ actor FavIconsProvider: FavIconsProviderProtocol {
         switch cacheResult {
         case let .hit(data):
             return data
+
         case .missed:
             return await requestAndCache(combinedId: combinedId)
         }

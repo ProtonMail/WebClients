@@ -47,7 +47,6 @@ public func withTimeout<T: Sendable>(seconds: TimeInterval,
             // Cancel the other running child task (e.g., stop the timer if work won)
             group.cancelAll()
             return result
-
         } catch {
             // If the timeout task threw AsyncError.timedOut,
             // this cancels the actual work task automatically.

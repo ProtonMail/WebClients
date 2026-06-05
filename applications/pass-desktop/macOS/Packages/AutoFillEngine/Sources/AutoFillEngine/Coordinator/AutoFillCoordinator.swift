@@ -62,18 +62,11 @@ public extension AutoFillCoordinator {
             ContextContainer.shared.register(serviceIdentifiers: serviceIdentifiers,
                                              passkeyCredentialRequestParams: passkeyCredentialRequestParams)
 
-            showView(HostStatusView(onUnlocked: showLoginListView, onClose: { [weak self] in
-                guard let self else { return }
-                cancelAutoFill()
-            }))
+            showLoginListView()
 
         case let .passkeyRegistration(request):
             ContextContainer.shared.register(passkeyRegistrationRequest: request)
-            showView(HostStatusView(onUnlocked: showLoginListView,
-                                    onClose: { [weak self] in
-                                        guard let self else { return }
-                                        cancelAutoFill()
-                                    }))
+            showLoginListView()
 
         case .showOneTimeCodes:
             // Show all login items with 2FA set up to let users manually select and autofill 2FA code
@@ -111,15 +104,24 @@ private extension AutoFillCoordinator {
     }
 
     func showLoginListView() {
-        let view = LoginListView(onResult: { [weak self] result in
-            guard let self else { return }
-            switch result {
-            case let .success(action):
-                handle(action)
-            case let .failure(error):
-                handle(error)
-            }
-        })
+        let view = HostStatusView(onUnlocked: { [weak self] in
+                                      guard let self else { return }
+                                      let view = LoginListView(onResult: { [weak self] result in
+                                          guard let self else { return }
+                                          switch result {
+                                          case let .success(action):
+                                              handle(action)
+
+                                          case let .failure(error):
+                                              handle(error)
+                                          }
+                                      })
+                                      showView(view)
+                                  },
+                                  onClose: { [weak self] in
+                                      guard let self else { return }
+                                      cancelAutoFill()
+                                  })
         showView(view)
     }
 }

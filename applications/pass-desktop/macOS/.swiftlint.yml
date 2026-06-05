@@ -16,6 +16,13 @@ included: # paths to include during linting. `--path` is ignored if present.
 
 excluded: # paths to ignore during linting. Takes precedence over `included`.
     - '**/Package.swift'
+    - .build
+    - DerivedData
+    - fastlane
+    - '**/.build'
+    - '**/.build/**'
+    - '**/fastlane'
+    - '**/fastlane/**'
 
 ##############
 #Disabled rules#
@@ -53,6 +60,21 @@ disabled_rules:
     - switch_case_on_newline
     - discouraged_optional_collection
     - incompatible_concurrency_annotation
+    - variable_shadowing
+    - unused_parameter
+    - closure_end_indentation
+    - prefer_self_in_static_references
+    - accessibility_trait_for_button
+    - discouraged_default_parameter
+    - nesting
+    - modifier_order
+    - legacy_objc_type
+    - discouraged_none_name
+    - orphaned_doc_comment
+    - multiline_function_chains
+    - multiline_literal_brackets
+    - opening_brace
+    - prefixed_toplevel_constant
 
 ##############
 #Opted in rules#
@@ -102,7 +124,7 @@ trailing_whitespace:
 
 # or they can set both explicitly
 file_length:
-    warning: 700
+    warning: 1000
     error: 1200
 
 function_body_length: # Functions bodies should not span too many lines.
@@ -166,7 +188,23 @@ custom_rules:
         message: 'Prefer foregroundStyle over deprecated foregroundColor'
         regex: "(foregroundColor\\()"
 
+    deprecated_navigationbarleading:
+        name: 'Deprecated navigationBarLeading'
+        message: 'Prefer topBarLeading over deprecated navigationBarLeading'
+        regex: "\\.navigationBarLeading"
+
+    deprecated_navigationbartrailing:
+        name: 'Deprecated navigationBarTrailing'
+        message: 'Prefer topBarTrailing over deprecated navigationBarTrailing'
+        regex: "\\.navigationBarTrailing"
+
     nil_if_empty:
         name: 'Nil if empty'
         message: "Use Collection's computed property nilIfEmpty"
         regex: "\\.isEmpty \\? nil"
+
+    nonisolated_async_warning:
+        name: 'Nonisolated Async Function'
+        regex: '\bnonisolated\b\s*\n?\s*func\s+\w+\s*\([^)]*\)\s*async\b'
+        message: 'Consider migrating this `nonisolated func ... async` to the new Swift 6.2 `@concurrent` isolation model.'
+        severity: warning

@@ -30,7 +30,7 @@ unsafe extern "C" fn rust_dispatch_items_request(
 }
 
 /// Registers the JS callback that fires when the extension requests items.
-/// The callback receives an `ItemsRequest` with (requestId, withPasskey).
+/// The callback receives an `ItemsRequest` with (requestId, passkeysOnly).
 pub fn register_items_callback(callback: ThreadsafeFunction<ItemsRequest>) -> napi::Result<()> {
     *ITEMS_CALLBACK.lock().unwrap() = Some(callback);
     unsafe { swift_ffi::swift_register_items_dispatch_fn(Some(rust_dispatch_items_request)) }

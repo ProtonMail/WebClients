@@ -34,7 +34,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
         self.connection = connection
     }
 
-    func registerHost(withReply reply: @escaping () -> Void) {
+    func registerHost(withReply reply: () -> Void) {
         os_log("registerHost called", log: log, type: .info)
         service.setRunning(true)
         onRegisterHost?()
@@ -46,7 +46,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
         service.setUnlocked(isUnlocked)
     }
 
-    func getHostState(withReply reply: @escaping (Bool, Bool) -> Void) {
+    func getHostState(withReply reply: (Bool, Bool) -> Void) {
         let (isRunning, isUnlocked) = service.state
         os_log("getHostState -> isRunning=%{public}@ isUnlocked=%{public}@",
                log: log, type: .info,

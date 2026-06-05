@@ -19,8 +19,10 @@ struct HostStatusView: View {
             switch self {
             case .checking, .error:
                 nil
+
             case .notRunning:
                 "Please open Proton Pass to use Proton Pass AutoFill extension."
+
             case .locked:
                 "Please unlock Proton Pass to use Proton Pass AutoFill extension."
             }
@@ -38,8 +40,10 @@ struct HostStatusView: View {
             switch (lhs, rhs) {
             case (.checking, .checking), (.locked, .locked), (.notRunning, .notRunning):
                 true
+
             case let (.error(lError), .error(rError)):
                 lError.localizedDescription == rError.localizedDescription
+
             default:
                 false
             }

@@ -53,6 +53,7 @@ final class HostAppBridge: HostAppBridgeProtocol {
                 switch result {
                 case let .success(object):
                     continuation.resume(returning: object)
+
                 case let .failure(error):
                     continuation.resume(throwing: error)
                 }
@@ -224,10 +225,12 @@ private extension HostAppBridge {
         return data
     }
 
-    func withProxy(onSuccess: @escaping (any PassXPCServiceProtocol, _ finish: @escaping () -> Void) -> Void,
+    func withProxy(onSuccess: (any PassXPCServiceProtocol, _ finish: @escaping () -> Void) -> Void,
                    onError: @escaping (any Error) -> Void) {
         os_log("[XPC] Opening connection with machServiceName: %{public}@",
-               log: log, type: .info, kXPCServiceName)
+               log: log,
+               type: .info,
+               kXPCServiceName)
         let conn = NSXPCConnection(machServiceName: kXPCServiceName)
         conn.remoteObjectInterface = NSXPCInterface(with: PassXPCServiceProtocol.self)
 
@@ -256,8 +259,7 @@ private extension HostAppBridge {
         conn.resume()
 
         let proxy = conn.remoteObjectProxyWithErrorHandler { error in
-            os_log("[XPC] Proxy error: %{public}@",
-                   log: log, type: .error, error.localizedDescription)
+            os_log("[XPC] Proxy error: %{public}@", log: log, type: .error, error.localizedDescription)
             onError(error)
             conn.invalidate()
         } as? any PassXPCServiceProtocol

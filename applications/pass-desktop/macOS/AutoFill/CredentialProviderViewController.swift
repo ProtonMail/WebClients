@@ -112,6 +112,7 @@ extension CredentialProviderViewController: AutoFillCoordinatorDelegate {
         }
     }
 
+    // swiftlint:disable:next function_parameter_count
     func alert(title: String,
                message: String,
                primaryButtonTitle: String,

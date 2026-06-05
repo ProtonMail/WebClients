@@ -71,11 +71,10 @@ struct MatchUrls: MatchUrlsUseCase {
             matchScore -= rightSubdomains.count
 
             return .matched(matchScore)
-        } else {
-            if leftScheme == rightScheme, leftHost == rightHost {
-                return .matched(1_000)
-            }
-            return .notMatched
         }
+        if leftScheme == rightScheme, leftHost == rightHost {
+            return .matched(1_000)
+        }
+        return .notMatched
     }
 }
