@@ -1,4 +1,5 @@
-/** Lightweight passkey summary — mirrors `BridgedPasskey`. Used in login list items. */
+/** Lightweight passkey summary. Mirrors swift-side
+ * `BridgedPasskey`. Used in login list items. */
 export type NativeAutofillPasskey = {
     keyId: string;
     rpId: string;
@@ -13,7 +14,8 @@ export type NativeAutofillPasskey = {
     appVersion: string;
 };
 
-/** Full passkey credential material — mirrors `BridgedCredentials.Passkey`. */
+/** Full passkey credential material. Mirrors swift-side
+ * `BridgedCredentials.Passkey`. Used during authentication. */
 export type NativeAutofillCredentialsPasskey = {
     keyId: string;
     rpId: string;

@@ -110,7 +110,7 @@ const contextBridgeApi: ContextBridgeApi = {
 
                   onItemsRequested: (resolve) =>
                       handler('native-macos:requestItems', ({ requestId, passkeysOnly }) => {
-                          const items = JSON.stringify(resolve(passkeysOnly));
+                          const items = JSON.stringify(resolve({ passkeys: passkeysOnly }));
                           return invoke('native-macos:deliverItems', requestId, items);
                       }),
 

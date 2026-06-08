@@ -1,6 +1,7 @@
 import { AppStateManager } from '@proton/pass/components/Core/AppStateManager';
 import { clientReady } from '@proton/pass/lib/client';
 import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
+import { hasPasskeys } from '@proton/pass/lib/items/item.predicates';
 import type {
     ContextBridgeApi,
     ItemEditIntent,
@@ -44,9 +45,9 @@ export const createNativeAutofillService = ({
         return item ? intoNativeAutofillCredentials(item) : EMPTY_CREDENTIALS;
     };
 
-    const onItemsRequested = (passkeysOnly: boolean): NativeAutofillLogin[] => {
-        const logins = intoNativeAutofillLogins(datasource.getItems());
-        return passkeysOnly ? logins.filter((login) => login.passkeys.length > 0) : logins;
+    const onItemsRequested = (filter: { passkeys: boolean }): NativeAutofillLogin[] => {
+        const logins = datasource.getItems();
+        return intoNativeAutofillLogins(filter.passkeys ? logins.filter(hasPasskeys) : logins);
     };
 
     const onItemIconRequested = async (shareId: ShareId, itemId: ItemId): Promise<MaybeNull<string>> => {

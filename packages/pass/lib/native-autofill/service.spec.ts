@@ -7,23 +7,36 @@ import {
     intoNativeAutofillCredentials,
     intoNativeAutofillLogins,
 } from '@proton/pass/lib/native-autofill/utils';
-import type { ContextBridgeApi, ItemEditIntent, ItemId, LoginItem, MacOSBridge, ShareId } from '@proton/pass/types';
+import type {
+    ContextBridgeApi,
+    ItemEditIntent,
+    ItemId,
+    LoginItem,
+    MacOSBridge,
+    ShareId,
+    Unpack,
+} from '@proton/pass/types';
 import { AppStatus, ItemState } from '@proton/pass/types';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
 import { sanitizeURL } from '@proton/pass/utils/url/sanitize';
 
 import { type NativeAutofillService, createNativeAutofillService } from './service';
 
+type Passkey = Unpack<LoginItem['data']['content']['passkeys']>;
+
 const createLogin = (
-    overrides: { password?: string; totpUri?: string; name?: string; urls?: string[] } = {}
+    overrides: { password?: string; totpUri?: string; name?: string; urls?: string[]; passkeys?: Passkey[] } = {}
 ): LoginItem => {
     const builder = itemBuilder('login');
     builder.get('metadata').set('name', overrides.name ?? 'My Login');
     builder.get('content').set('password', overrides.password ?? 'secret');
     builder.get('content').set('totpUri', overrides.totpUri ?? '');
     builder.get('content').set('urls', overrides.urls ?? []);
+    builder.get('content').set('passkeys', overrides.passkeys ?? []);
     return createTestItem('login', { data: builder.data });
 };
+
+const passkey = { keyId: 'key-1', rpId: 'proton.me' } as Passkey;
 
 const intoUpdate = (item: LoginItem, urls: string[]): ItemEditIntent<'login'> => ({
     shareId: item.shareId,
@@ -170,15 +183,13 @@ describe('createNativeAutofillService', () => {
             const itemB = createLogin({ name: 'B', totpUri: 'otpauth://totp/B' });
             datasource.getItems.mockReturnValue([itemA, itemB]);
             const { onItemsRequested } = await initTestService({ isMas: true });
-
-            expect(onItemsRequested(false)).toEqual(intoNativeAutofillLogins([itemA, itemB]));
+            expect(onItemsRequested({ passkeys: false })).toEqual(intoNativeAutofillLogins([itemA, itemB]));
         });
 
         test('returns empty list when no items', async () => {
             datasource.getItems.mockReturnValue([]);
             const { onItemsRequested } = await initTestService({ isMas: true });
-
-            expect(onItemsRequested(false)).toEqual([]);
+            expect(onItemsRequested({ passkeys: false })).toEqual([]);
         });
 
         test('filters out inactive items', async () => {
@@ -186,8 +197,21 @@ describe('createNativeAutofillService', () => {
             const trashed: LoginItem = { ...createLogin({ name: 'trashed' }), state: ItemState.Trashed };
             datasource.getItems.mockReturnValue([active, trashed]);
             const { onItemsRequested } = await initTestService({ isMas: true });
+            expect(onItemsRequested({ passkeys: false })).toEqual(intoNativeAutofillLogins([active]));
+        });
 
-            expect(onItemsRequested(false)).toEqual(intoNativeAutofillLogins([active]));
+        test('returns only items with passkeys when filtering by passkeys', async () => {
+            const withPasskey = createLogin({ name: 'with-passkey', passkeys: [passkey] });
+            const withoutPasskey = createLogin({ name: 'without-passkey' });
+            datasource.getItems.mockReturnValue([withPasskey, withoutPasskey]);
+            const { onItemsRequested } = await initTestService({ isMas: true });
+            expect(onItemsRequested({ passkeys: true })).toEqual(intoNativeAutofillLogins([withPasskey]));
+        });
+
+        test('returns empty list when filtering by passkeys and none have any', async () => {
+            datasource.getItems.mockReturnValue([createLogin({ name: 'A' }), createLogin({ name: 'B' })]);
+            const { onItemsRequested } = await initTestService({ isMas: true });
+            expect(onItemsRequested({ passkeys: true })).toEqual([]);
         });
     });
 
