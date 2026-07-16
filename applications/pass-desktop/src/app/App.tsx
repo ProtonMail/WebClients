@@ -169,6 +169,7 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
         BUILD_TARGET === 'darwin'
             ? createNativeAutofillService({
                   bridge: window.ctxBridge!,
+                  config: PASS_CONFIG,
                   datasource: {
                       getItem: (shareId, itemId) => selectItem<'login'>(shareId, itemId)(store.getState()),
                       getItems: () => selectVisibleLoginItems(store.getState()),
@@ -180,6 +181,7 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
                           if (update) await store.asyncDispatch(itemEdit, update);
                           store.dispatch(itemAutofilled(item));
                       },
+                      savePasskey: async (update) => (await store.asyncDispatch(itemEdit, update)).type === 'success',
                   },
               })
             : null,

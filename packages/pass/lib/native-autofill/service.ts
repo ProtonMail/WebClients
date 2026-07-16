@@ -1,4 +1,5 @@
 import { AppStateManager } from '@proton/pass/components/Core/AppStateManager';
+import type { PassConfig } from '@proton/pass/hooks/usePassConfig';
 import { clientReady } from '@proton/pass/lib/client';
 import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
 import { hasPasskeys } from '@proton/pass/lib/items/item.predicates';
@@ -8,6 +9,7 @@ import type {
     ItemId,
     NativeAutofillCredentials,
     NativeAutofillLogin,
+    NativePasskeyCreation,
     ShareId,
 } from '@proton/pass/types';
 import type { LoginItem, UniqueItem } from '@proton/pass/types/data/items';
@@ -16,15 +18,22 @@ import { asyncLock } from '@proton/pass/utils/fp/promises';
 import { logId, logger } from '@proton/pass/utils/logger';
 import { sanitizeURL } from '@proton/pass/utils/url/sanitize';
 
-import { EMPTY_CREDENTIALS, intoNativeAutofillCredentials, intoNativeAutofillLogins } from './utils';
+import {
+    EMPTY_CREDENTIALS,
+    intoNativeAutofillCredentials,
+    intoNativeAutofillLogins,
+    intoSanitizedPasskey,
+} from './utils';
 
 type NativeAutofillServiceOptions = {
     bridge: ContextBridgeApi;
+    config: PassConfig;
     datasource: {
         getItem: (shareId: ShareId, itemId: ItemId) => Maybe<LoginItem>;
         getItems: () => LoginItem[];
         getItemIcon: (item: LoginItem) => Promise<Maybe<string>>;
         onItemAutofilled: (item: UniqueItem, update?: ItemEditIntent<'login'>) => void;
+        savePasskey: (update: ItemEditIntent<'login'>) => Promise<boolean>;
     };
 };
 
@@ -35,6 +44,7 @@ export interface NativeAutofillService {
 
 export const createNativeAutofillService = ({
     bridge,
+    config,
     datasource,
 }: NativeAutofillServiceOptions): NativeAutofillService => {
     let enabled = false;
@@ -77,6 +87,34 @@ export const createNativeAutofillService = ({
         datasource.onItemAutofilled(item, update);
     };
 
+    /** Attaches a passkey created by the native AutoFill extension to the
+     * existing login it targets, and resolves whether the save succeeded so the
+     * native caller can complete (or fail) the registration. */
+    const onPasskeyCreated = async (
+        shareId: ShareId,
+        itemId: ItemId,
+        passkey: NativePasskeyCreation
+    ): Promise<boolean> => {
+        const item = datasource.getItem(shareId, itemId);
+        if (!item) {
+            logger.error(`[NativeAutofill] item ${logId(itemId)} in ${logId(shareId)} not found`);
+            return false;
+        }
+
+        const { data, revision: lastRevision } = item;
+        const passkeys = [...data.content.passkeys, intoSanitizedPasskey(passkey, config)];
+        const update: ItemEditIntent<'login'> = {
+            shareId,
+            itemId,
+            lastRevision,
+            files: fileAttachmentBuilder(),
+            ...data,
+            content: { ...data.content, passkeys },
+        };
+
+        return datasource.savePasskey(update);
+    };
+
     const service: NativeAutofillService = {
         init: asyncLock(async () => {
             if (!enabled && (await bridge.macos?.isMAS())) {
@@ -86,6 +124,7 @@ export const createNativeAutofillService = ({
                 bridge.macos?.onCredentialsRequested(onCredentialsRequested);
                 bridge.macos?.onItemIconRequested(onItemIconRequested);
                 bridge.macos?.onItemAutofilled(onItemAutofilled);
+                bridge.macos?.onPasskeyCreated(onPasskeyCreated);
             }
         }),
 

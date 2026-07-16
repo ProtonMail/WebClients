@@ -67,7 +67,8 @@ extension UseCaseContainer {
 
     var handleAutoFillAction: Factory<any HandleAutoFillActionUseCase> {
         self { HandleAutoFillAction(bridge: self.bridge,
-                                    resolvePasskeyChallenge: self.resolvePasskeyChallenge()) }
+                                    resolvePasskeyChallenge: self.resolvePasskeyChallenge(),
+                                    createPasskey: self.createPasskey()) }
     }
 
     var handleCredentialRequest: Factory<any HandleCredentialRequestUseCase> {
@@ -98,5 +99,9 @@ extension UseCaseContainer {
 
     var resolvePasskeyChallenge: Factory<any ResolvePasskeyChallengeUseCase> {
         self { ResolvePasskeyChallenge() }
+    }
+
+    var createPasskey: Factory<any CreatePasskeyUseCase> {
+        self { CreatePasskey() }
     }
 }

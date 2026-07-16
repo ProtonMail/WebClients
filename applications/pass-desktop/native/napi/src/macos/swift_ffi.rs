@@ -36,4 +36,24 @@ extern "C" {
             ),
         >,
     );
+    pub fn swift_register_passkey_creation_dispatch_fn(
+        fn_ptr: Option<
+            unsafe extern "C" fn(
+                request_id: *const c_char,
+                share_id: *const c_char,
+                item_id: *const c_char,
+                key_id: *const c_char,
+                content: *const c_char,
+                domain: *const c_char,
+                rp_id: *const c_char,
+                rp_name: *const c_char,
+                user_name: *const c_char,
+                user_display_name: *const c_char,
+                user_id: *const c_char,
+                credential_id: *const c_char,
+                user_handle: *const c_char,
+            ),
+        >,
+    );
+    pub fn swift_deliver_passkey_creation_result(request_id: *const c_char, handled: bool);
 }

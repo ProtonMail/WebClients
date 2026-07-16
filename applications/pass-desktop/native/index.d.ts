@@ -29,6 +29,28 @@ export interface ItemsRequest {
     passkeysOnly: boolean;
 }
 
+export interface PasskeyCreationRequest {
+    requestId: string;
+    shareId: string;
+    itemId: string;
+    passkey: PasskeyData;
+}
+
+export interface PasskeyData {
+    keyId: string;
+    /** Base64-encoded passkey content. */
+    content: string;
+    domain: string;
+    rpId: string;
+    rpName: string;
+    userName: string;
+    userDisplayName: string;
+    userId: string;
+    credentialId: string;
+    /** Base64-encoded user handle. */
+    userHandle: string;
+}
+
 export interface SshKeyData {
     id: string;
     name: string;
@@ -82,6 +104,7 @@ export declare namespace native_macos {
     export function deliverCredentials(requestId: string, credentialsJson?: string | undefined | null): void;
     export function deliverItemIcon(requestId: string, iconDataUrl?: string | undefined | null): void;
     export function deliverItems(requestId: string, itemsJson?: string | undefined | null): void;
+    export function deliverPasskeyCreationResult(requestId: string, handled: boolean): void;
     export function enableAutofill(): void;
     export function indexLogins(loginsJson: string): void;
     export function isAutofillEnabled(): boolean;
@@ -92,6 +115,7 @@ export declare namespace native_macos {
     export function onItemAutofilled(callback: (err: Error | null, arg: ItemAutofilledRequest) => any): void;
     export function onItemIconRequested(callback: (err: Error | null, arg: ItemIconRequest) => any): void;
     export function onItemsRequested(callback: (err: Error | null, arg: ItemsRequest) => any): void;
+    export function onPasskeyCreated(callback: (err: Error | null, arg: PasskeyCreationRequest) => any): void;
 }
 
 export declare namespace ssh_agent_napi {

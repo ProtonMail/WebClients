@@ -214,6 +214,27 @@ pub mod native_macos {
         run_if_macos(|| xpc::autofilled::register_autofilled_callback(callback))
     }
 
+    // Register a callback fired when the AutoFill extension creates a new passkey.
+    // The callback receives a `PasskeyCreationRequest` with the full passkey data.
+    // Reply with `deliver_passkey_creation_result` to unblock the Swift caller.
+    #[napi]
+    pub fn on_passkey_created(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::passkey_creation::PasskeyCreationRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| xpc::passkey_creation::register_passkey_creation_callback(callback))
+    }
+
+    // Deliver the passkey creation result back to the waiting Swift caller.
+    // Must be called inside the `onPasskeyCreated` callback with the same requestId.
+    // Pass `true` if the passkey was stored successfully, `false` otherwise.
+    #[napi]
+    pub fn deliver_passkey_creation_result(request_id: String, handled: bool) -> napi::Result<()> {
+        run_if_macos(|| {
+            xpc::passkey_creation::deliver_passkey_creation_result(&request_id, handled);
+            Ok(())
+        })
+    }
+
     // Deliver the favicon image back to a pending extension request.
     // Pass None/null to signal that no icon is available and unblock the Swift caller.
     #[napi]

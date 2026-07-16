@@ -61,6 +61,26 @@ public let kXPCServiceName = "me.proton.pass.electron.xpcservice"
     /// Extension calls to notify the host that it successfully autofilled an item.
     /// Fire-and-forget — no reply is expected.
     func notifyItemAutofilled(shareId: String, itemId: String, url: String?)
+
+    /// Extension calls to notify the host that a new passkey was created.
+    /// Returns whether the host successfully stored the passkey.
+    // swiftlint:disable:next function_parameter_count
+    func notifyPasskeyCreated(shareId: String,
+                              itemId: String,
+                              keyId: String,
+                              content: String,
+                              domain: String,
+                              rpId: String,
+                              rpName: String,
+                              userName: String,
+                              userDisplayName: String,
+                              userId: String,
+                              credentialId: String,
+                              userHandle: String,
+                              withReply reply: @escaping (Bool) -> Void)
+
+    /// Electron calls to deliver the passkey creation result for a pending notifyPasskeyCreated call.
+    func deliverPasskeyCreationResult(requestId: String, handled: Bool)
 }
 
 /// Protocol exposed by the Electron process on its XPC connection.
@@ -70,4 +90,18 @@ public let kXPCServiceName = "me.proton.pass.electron.xpcservice"
     func onCredentialsRequested(requestId: String, shareId: String, itemId: String)
     func onItemIconRequested(requestId: String, shareId: String, itemId: String)
     func onItemAutofilled(requestId: String, shareId: String, itemId: String, url: String?)
+    // swiftlint:disable:next function_parameter_count
+    func onPasskeyCreated(requestId: String,
+                          shareId: String,
+                          itemId: String,
+                          keyId: String,
+                          content: String,
+                          domain: String,
+                          rpId: String,
+                          rpName: String,
+                          userName: String,
+                          userDisplayName: String,
+                          userId: String,
+                          credentialId: String,
+                          userHandle: String)
 }

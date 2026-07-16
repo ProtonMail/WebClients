@@ -61,6 +61,7 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
     private var _isUnlocked = false
     private var _electronProxy: (any ElectronCallbackProtocol)?
     private var _pendingReplies: [String: (String?) -> Void] = [:]
+    private var _pendingBoolReplies: [String: (Bool) -> Void] = [:]
 
     override init() {
         super.init()
@@ -97,6 +98,15 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
 
     func completePendingReply(_ requestId: String, payload: String?) {
         let reply = queue.sync { _pendingReplies.removeValue(forKey: requestId) }
+        reply?(payload)
+    }
+
+    func storePendingBoolReply(_ requestId: String, reply: @escaping (Bool) -> Void) {
+        queue.sync { _pendingBoolReplies[requestId] = reply }
+    }
+
+    func completePendingBoolReply(_ requestId: String, payload: Bool) {
+        let reply = queue.sync { _pendingBoolReplies.removeValue(forKey: requestId) }
         reply?(payload)
     }
 

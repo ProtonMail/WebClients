@@ -10,7 +10,7 @@ import type {
     NativeMessageResponse,
     NativeMessagingInstallReport,
 } from './extension-unlock-with-desktop';
-import type { NativeAutofillCredentials, NativeAutofillLogin } from './native-autofill';
+import type { NativeAutofillCredentials, NativeAutofillLogin, NativePasskeyCreation } from './native-autofill';
 import type { UpdateStore } from './update';
 
 export * from './autotype';
@@ -35,6 +35,9 @@ export interface MacOSBridge {
     onCredentialsRequested: (resolve: (shareId: ShareId, itemId: ItemId) => NativeAutofillCredentials) => () => void;
     onItemIconRequested: (resolve: (shareId: ShareId, itemId: ItemId) => Promise<MaybeNull<string>>) => () => void;
     onItemAutofilled: (effect: (shareId: ShareId, itemId: ItemId, url?: MaybeNull<string>) => void) => () => void;
+    onPasskeyCreated: (
+        resolve: (shareId: ShareId, itemId: ItemId, passkey: NativePasskeyCreation) => Promise<boolean>
+    ) => () => void;
 }
 
 export type ContextBridgeApi = {

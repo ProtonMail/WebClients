@@ -103,4 +103,42 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
         let requestId = UUID().uuidString
         proxy.onItemAutofilled(requestId: requestId, shareId: shareId, itemId: itemId, url: url)
     }
+
+    func notifyPasskeyCreated(shareId: String,
+                              itemId: String,
+                              keyId: String,
+                              content: String,
+                              domain: String,
+                              rpId: String,
+                              rpName: String,
+                              userName: String,
+                              userDisplayName: String,
+                              userId: String,
+                              credentialId: String,
+                              userHandle: String,
+                              withReply reply: @escaping (Bool) -> Void) {
+        guard let proxy = service.electronProxy() else {
+            reply(false)
+            return
+        }
+        let requestId = UUID().uuidString
+        service.storePendingBoolReply(requestId, reply: reply)
+        proxy.onPasskeyCreated(requestId: requestId,
+                               shareId: shareId,
+                               itemId: itemId,
+                               keyId: keyId,
+                               content: content,
+                               domain: domain,
+                               rpId: rpId,
+                               rpName: rpName,
+                               userName: userName,
+                               userDisplayName: userDisplayName,
+                               userId: userId,
+                               credentialId: credentialId,
+                               userHandle: userHandle)
+    }
+
+    func deliverPasskeyCreationResult(requestId: String, handled: Bool) {
+        service.completePendingBoolReply(requestId, payload: handled)
+    }
 }

@@ -130,6 +130,12 @@ const contextBridgeApi: ContextBridgeApi = {
                       handler('native-macos:itemAutofilled', ({ shareId, itemId, url }) =>
                           effect(shareId, itemId, url)
                       ),
+
+                  onPasskeyCreated: (resolve) =>
+                      handler('native-macos:passkeyCreated', async ({ requestId, shareId, itemId, passkey }) => {
+                          const handled = await resolve(shareId, itemId, passkey).catch(() => false);
+                          return invoke('native-macos:deliverPasskeyCreationResult', requestId, handled);
+                      }),
               }
             : null,
 };

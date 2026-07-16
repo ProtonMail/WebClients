@@ -95,3 +95,38 @@ public struct BridgedCredentials: Decodable, Sendable, Hashable {
         public let content: String
     }
 }
+
+public struct Passkey: Encodable, Sendable, Hashable {
+    public let keyId: String
+    public let content: String
+    public let domain: String
+    public let rpId: String
+    public let rpName: String
+    public let userName: String
+    public let userDisplayName: String
+    public let userId: String
+    public let credentialId: String
+    public let userHandle: String
+
+    public init(keyId: String,
+                content: String,
+                domain: String,
+                rpId: String,
+                rpName: String,
+                userName: String,
+                userDisplayName: String,
+                userId: String,
+                credentialId: String,
+                userHandle: String) {
+        self.keyId = keyId
+        self.content = content
+        self.domain = domain
+        self.rpId = rpId
+        self.rpName = rpName
+        self.userName = userName
+        self.userDisplayName = userDisplayName
+        self.userId = userId
+        self.credentialId = credentialId
+        self.userHandle = userHandle
+    }
+}

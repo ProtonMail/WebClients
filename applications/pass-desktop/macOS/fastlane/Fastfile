@@ -110,6 +110,7 @@ desc "Build and sign the macOS app for App Store"
     UI.message("Keychain search list: #{`security list-keychains -d user`}")
 
     sh "../scripts/download_rust_package.sh"
+    sh("rm -rf ~/Library/Developer/Xcode/DerivedData/Proton_Pass_Extensions-*")
 
     gym(
       project: PROJECT_PATH,

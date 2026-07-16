@@ -24,6 +24,23 @@ private var gItemAutofilledDispatchFn: (@convention(c) (
     _ itemId: UnsafePointer<CChar>?,
     _ url: UnsafePointer<CChar>?
 ) -> Void)?
+/// C function pointer for passkey creation notifications; Swift replies with a Bool via
+/// swift_deliver_passkey_creation_result after Electron has processed the passkey.
+private var gPasskeyCreationDispatchFn: (@convention(c) (
+    _ requestId: UnsafePointer<CChar>?,
+    _ shareId: UnsafePointer<CChar>?,
+    _ itemId: UnsafePointer<CChar>?,
+    _ keyId: UnsafePointer<CChar>?,
+    _ content: UnsafePointer<CChar>?,
+    _ domain: UnsafePointer<CChar>?,
+    _ rpId: UnsafePointer<CChar>?,
+    _ rpName: UnsafePointer<CChar>?,
+    _ userName: UnsafePointer<CChar>?,
+    _ userDisplayName: UnsafePointer<CChar>?,
+    _ userId: UnsafePointer<CChar>?,
+    _ credentialId: UnsafePointer<CChar>?,
+    _ userHandle: UnsafePointer<CChar>?
+) -> Void)?
 
 @_cdecl("swift_register_items_dispatch_fn")
 public func registerItemsDispatchFn(
@@ -66,6 +83,27 @@ public func registerItemAutofilledDispatchFn(
     gItemAutofilledDispatchFn = fn
 }
 
+@_cdecl("swift_register_passkey_creation_dispatch_fn")
+public func registerPasskeyCreationDispatchFn(
+    _ fn: (@convention(c) (
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?,
+        UnsafePointer<CChar>?
+    ) -> Void)?
+) {
+    gPasskeyCreationDispatchFn = fn
+}
+
 private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol {
     static let shared = ElectronCallbackHandler()
 
@@ -105,6 +143,51 @@ private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol 
                         }
                     } else {
                         gItemAutofilledDispatchFn?(rid, sid, iid, nil)
+                    }
+                }
+            }
+        }
+    }
+
+    func onPasskeyCreated(requestId: String,
+                          shareId: String,
+                          itemId: String,
+                          keyId: String,
+                          content: String,
+                          domain: String,
+                          rpId: String,
+                          rpName: String,
+                          userName: String,
+                          userDisplayName: String,
+                          userId: String,
+                          credentialId: String,
+                          userHandle: String) {
+        requestId.withCString { rid in
+            shareId.withCString { sid in
+                itemId.withCString { iid in
+                    keyId.withCString { kid in
+                        content.withCString { cnt in
+                            domain.withCString { dom in
+                                rpId.withCString { rpi in
+                                    rpName.withCString { rpn in
+                                        userName.withCString { un in
+                                            userDisplayName.withCString { udn in
+                                                userId.withCString { uid in
+                                                    credentialId.withCString { cid in
+                                                        userHandle.withCString { uh in
+                                                            gPasskeyCreationDispatchFn?(rid, sid, iid,
+                                                                                        kid, cnt, dom,
+                                                                                        rpi, rpn, un,
+                                                                                        udn, uid, cid, uh)
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -179,6 +262,11 @@ private final class HostConnectionManager {
         proxy(on: conn)?.deliverItemIcon(requestId: requestId, iconDataURL: iconDataURL)
     }
 
+    func deliverPasskeyCreationResult(requestId: String, handled: Bool) {
+        guard let conn = connection else { return }
+        proxy(on: conn)?.deliverPasskeyCreationResult(requestId: requestId, handled: handled)
+    }
+
     private func proxy(on conn: NSXPCConnection) -> (any PassXPCServiceProtocol)? {
         conn.remoteObjectProxyWithErrorHandler { error in
             os_log("XPC proxy error: %{public}@", log: log, type: .error, error.localizedDescription)
@@ -227,4 +315,11 @@ public func deliverItemIcon(_ requestId: UnsafePointer<CChar>?,
     let reqId = String(cString: requestId)
     let url = iconDataURL.map { String(cString: $0) }
     HostConnectionManager.shared.deliverItemIcon(requestId: reqId, iconDataURL: url)
+}
+
+@_cdecl("swift_deliver_passkey_creation_result")
+public func deliverPasskeyCreationResult(_ requestId: UnsafePointer<CChar>?, _ handled: Bool) {
+    guard let requestId else { return }
+    HostConnectionManager.shared.deliverPasskeyCreationResult(requestId: String(cString: requestId),
+                                                              handled: handled)
 }

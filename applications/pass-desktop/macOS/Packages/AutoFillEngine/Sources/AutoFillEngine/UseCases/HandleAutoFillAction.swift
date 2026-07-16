@@ -31,6 +31,7 @@ protocol HandleAutoFillActionUseCase: Sendable {
 struct HandleAutoFillAction: HandleAutoFillActionUseCase {
     let bridge: any HostAppBridgeProtocol
     let resolvePasskeyChallenge: any ResolvePasskeyChallengeUseCase
+    let createPasskey: any CreatePasskeyUseCase
 
     func callAsFunction(context: ASCredentialProviderExtensionContext,
                         action: AutoFillAction) async throws {
@@ -67,9 +68,27 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
                                                     credentialID: response.credentialId)
             }
 
-        case .registerPasskey:
-            // TODO: generate passkey from registration challenge and return ASPasskeyRegistrationCredential
-            context.cancel(reason: .failed)
+        case let .registerPasskey(login, request):
+            do {
+                let response = try createPasskey(login: login, request: request)
+                let createdPasskey = try await withTimeout(seconds: 3) {
+                    try await bridge.notifyPasskeyCreated(shareId: login.shareId,
+                                                          itemId: login.itemId,
+                                                          passkey: .init(response))
+                }
+                if createdPasskey {
+                    let credential = ASPasskeyRegistrationCredential(relyingParty: response.rpId ??
+                        response.rpName,
+                        clientDataHash: response.clientDataHash,
+                        credentialID: response.credentialId,
+                        attestationObject: response.attestationObject)
+                    await context.completeRegistrationRequest(using: credential)
+                } else {
+                    context.cancel(reason: .failed)
+                }
+            } catch {
+                context.cancel(reason: .failed)
+            }
         }
     }
 }
@@ -82,5 +101,20 @@ private extension HandleAutoFillAction {
         let credentials = try await bridge.requestCredentials(combinedId: login.id)
         let authorizationCredential = try await perform(credentials)
         await context.perform(request: .autoFill(authorizationCredential))
+    }
+}
+
+private extension Passkey {
+    init(_ response: CreatePasskeyResponse) {
+        self.init(keyId: response.keyId,
+                  content: response.passkey.base64EncodedString(),
+                  domain: response.domain,
+                  rpId: response.rpId ?? "",
+                  rpName: response.rpName,
+                  userName: response.userName,
+                  userDisplayName: response.userDisplayName,
+                  userId: response.userId.base64EncodedString(),
+                  credentialId: response.credentialId.base64EncodedString(),
+                  userHandle: response.userHandle?.base64EncodedString() ?? "")
     }
 }

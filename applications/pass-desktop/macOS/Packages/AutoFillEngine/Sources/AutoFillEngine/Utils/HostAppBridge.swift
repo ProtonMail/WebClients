@@ -37,6 +37,9 @@ protocol HostAppBridgeProtocol: Sendable {
 
     @concurrent
     func notifyItemAutofilled(shareId: String, itemId: String, url: String?) async throws
+
+    @concurrent
+    func notifyPasskeyCreated(shareId: String, itemId: String, passkey: Passkey) async throws -> Bool
 }
 
 private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-extension")
@@ -157,6 +160,31 @@ final class HostAppBridge: HostAppBridgeProtocol {
                     continuation.resume(throwing: error)
                 }
             }
+        }
+    }
+
+    @concurrent
+    func notifyPasskeyCreated(shareId: String, itemId: String, passkey: Passkey) async throws -> Bool {
+        try await withCheckedThrowingContinuation { continuation in
+            withProxy(onSuccess: { proxy, finish in
+                proxy.notifyPasskeyCreated(shareId: shareId,
+                                           itemId: itemId,
+                                           keyId: passkey.keyId,
+                                           content: passkey.content,
+                                           domain: passkey.domain,
+                                           rpId: passkey.rpId,
+                                           rpName: passkey.rpName,
+                                           userName: passkey.userName,
+                                           userDisplayName: passkey.userDisplayName,
+                                           userId: passkey.userId,
+                                           credentialId: passkey.credentialId,
+                                           userHandle: passkey.userHandle) { handled in
+                    continuation.resume(returning: handled)
+                    finish()
+                }
+            }, onError: { error in
+                continuation.resume(throwing: error)
+            })
         }
     }
 }

@@ -1,4 +1,5 @@
 import { AppStateManager } from '@proton/pass/components/Core/AppStateManager';
+import type { PassConfig } from '@proton/pass/hooks/usePassConfig';
 import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
 import { itemBuilder } from '@proton/pass/lib/items/item.builder';
 import { createTestItem } from '@proton/pass/lib/items/item.test.utils';
@@ -6,6 +7,7 @@ import {
     EMPTY_CREDENTIALS,
     intoNativeAutofillCredentials,
     intoNativeAutofillLogins,
+    intoSanitizedPasskey,
 } from '@proton/pass/lib/native-autofill/utils';
 import type {
     ContextBridgeApi,
@@ -13,6 +15,7 @@ import type {
     ItemId,
     LoginItem,
     MacOSBridge,
+    NativePasskeyCreation,
     ShareId,
     Unpack,
 } from '@proton/pass/types';
@@ -38,6 +41,8 @@ const createLogin = (
 
 const passkey = { keyId: 'key-1', rpId: 'proton.me' } as Passkey;
 
+const config = { APP_NAME: 'proton-pass', APP_VERSION: '0.0.1-test' } as PassConfig;
+
 const intoUpdate = (item: LoginItem, urls: string[]): ItemEditIntent<'login'> => ({
     shareId: item.shareId,
     itemId: item.itemId,
@@ -50,7 +55,13 @@ const intoUpdate = (item: LoginItem, urls: string[]): ItemEditIntent<'login'> =>
 describe('createNativeAutofillService', () => {
     let macos: jest.Mocked<MacOSBridge>;
     let bridge: jest.Mocked<ContextBridgeApi>;
-    let datasource: { getItem: jest.Mock; getItems: jest.Mock; getItemIcon: jest.Mock; onItemAutofilled: jest.Mock };
+    let datasource: {
+        getItem: jest.Mock;
+        getItems: jest.Mock;
+        getItemIcon: jest.Mock;
+        onItemAutofilled: jest.Mock;
+        savePasskey: jest.Mock;
+    };
 
     const initTestService = async (options: {
         isMas: boolean;
@@ -60,9 +71,10 @@ describe('createNativeAutofillService', () => {
         onCredsRequested: Parameters<MacOSBridge['onCredentialsRequested']>[0];
         onItemIconRequested: Parameters<MacOSBridge['onItemIconRequested']>[0];
         onItemAutofilled: Parameters<MacOSBridge['onItemAutofilled']>[0];
+        onPasskeyCreated: Parameters<MacOSBridge['onPasskeyCreated']>[0];
     }> => {
         macos.isMAS.mockResolvedValue(options.isMas);
-        const service = createNativeAutofillService({ bridge, datasource });
+        const service = createNativeAutofillService({ bridge, config, datasource });
         await service.init();
 
         return {
@@ -71,6 +83,7 @@ describe('createNativeAutofillService', () => {
             onCredsRequested: macos.onCredentialsRequested.mock.calls[0]?.[0],
             onItemIconRequested: macos.onItemIconRequested.mock.calls[0]?.[0],
             onItemAutofilled: macos.onItemAutofilled.mock.calls[0]?.[0],
+            onPasskeyCreated: macos.onPasskeyCreated.mock.calls[0]?.[0],
         };
     };
 
@@ -84,6 +97,7 @@ describe('createNativeAutofillService', () => {
             onCredentialsRequested: jest.fn(),
             onItemIconRequested: jest.fn(),
             onItemAutofilled: jest.fn(),
+            onPasskeyCreated: jest.fn(),
             indexLogins: jest.fn(),
         } as unknown as jest.Mocked<MacOSBridge>;
 
@@ -94,6 +108,7 @@ describe('createNativeAutofillService', () => {
             getItems: jest.fn(() => []),
             getItemIcon: jest.fn(),
             onItemAutofilled: jest.fn(),
+            savePasskey: jest.fn(),
         };
     });
 
@@ -115,7 +130,7 @@ describe('createNativeAutofillService', () => {
 
         test('noops when `macos` bridge is unavailable', async () => {
             bridge = { macos: null } as unknown as jest.Mocked<ContextBridgeApi>;
-            const service = createNativeAutofillService({ bridge, datasource });
+            const service = createNativeAutofillService({ bridge, config, datasource });
             await service.init();
 
             AppStateManager.setStatus(AppStatus.READY);
@@ -128,13 +143,14 @@ describe('createNativeAutofillService', () => {
             expect(macos.onCredentialsRequested).toHaveBeenCalledTimes(1);
             expect(macos.onItemIconRequested).toHaveBeenCalledTimes(1);
             expect(macos.onItemAutofilled).toHaveBeenCalledTimes(1);
+            expect(macos.onPasskeyCreated).toHaveBeenCalledTimes(1);
         });
     });
 
     describe('`NativeAutofillService::sync`', () => {
         test('noops before init', () => {
             datasource.getItems.mockReturnValue([createLogin()]);
-            createNativeAutofillService({ bridge, datasource }).sync();
+            createNativeAutofillService({ bridge, config, datasource }).sync();
             expect(datasource.getItems).not.toHaveBeenCalled();
             expect(macos.indexLogins).not.toHaveBeenCalled();
         });
@@ -321,6 +337,76 @@ describe('createNativeAutofillService', () => {
             onItemAutofilled(uniqueId(), uniqueId(), 'https://proton.me');
 
             expect(datasource.onItemAutofilled).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('`onPasskeyCreated`', () => {
+        const nativePasskey: NativePasskeyCreation = {
+            keyId: 'key-1',
+            content: 'Y29udGVudA==',
+            domain: 'proton.me',
+            rpId: 'proton.me',
+            rpName: 'Proton',
+            userName: 'user@proton.me',
+            userDisplayName: 'User',
+            userId: 'dXNlci1pZA==',
+            credentialId: 'Y3JlZC1pZA==',
+            userHandle: 'aGFuZGxl',
+        };
+
+        const intoPasskeyUpdate = (item: LoginItem, passkeys: Passkey[]): ItemEditIntent<'login'> => ({
+            shareId: item.shareId,
+            itemId: item.itemId,
+            lastRevision: item.revision,
+            files: fileAttachmentBuilder(),
+            ...item.data,
+            content: { ...item.data.content, passkeys },
+        });
+
+        test('appends the sanitized passkey to an item with none and forwards the edit intent', async () => {
+            const item = createLogin({ passkeys: [] });
+            const sanitized = intoSanitizedPasskey(nativePasskey, config);
+            const update = intoPasskeyUpdate(item, [sanitized]);
+
+            datasource.getItem.mockReturnValue(item);
+            datasource.savePasskey.mockResolvedValue(true);
+            const { onPasskeyCreated } = await initTestService({ isMas: true });
+
+            await expect(onPasskeyCreated(item.shareId, item.itemId, nativePasskey)).resolves.toBe(true);
+            expect(datasource.getItem).toHaveBeenCalledWith(item.shareId, item.itemId);
+            expect(datasource.savePasskey).toHaveBeenCalledWith(update);
+        });
+
+        test('appends to the item`s existing passkeys', async () => {
+            const existing = { keyId: 'existing', rpId: 'proton.me' } as Passkey;
+            const item = createLogin({ passkeys: [existing] });
+            const update = intoPasskeyUpdate(item, [existing, intoSanitizedPasskey(nativePasskey, config)]);
+
+            datasource.getItem.mockReturnValue(item);
+            datasource.savePasskey.mockResolvedValue(true);
+            const { onPasskeyCreated } = await initTestService({ isMas: true });
+
+            await onPasskeyCreated(item.shareId, item.itemId, nativePasskey);
+            expect(datasource.savePasskey).toHaveBeenCalledWith(update);
+        });
+
+        test('forwards the datasource result', async () => {
+            const item = createLogin({ passkeys: [] });
+            datasource.getItem.mockReturnValue(item);
+            datasource.savePasskey.mockResolvedValue(false);
+            const { onPasskeyCreated } = await initTestService({ isMas: true });
+
+            await expect(onPasskeyCreated(item.shareId, item.itemId, nativePasskey)).resolves.toBe(false);
+        });
+
+        test('returns false and skips save when item not found', async () => {
+            datasource.getItem.mockReturnValue(undefined);
+            const { onPasskeyCreated } = await initTestService({ isMas: true });
+
+            await expect(onPasskeyCreated(uniqueId() as ShareId, uniqueId() as ItemId, nativePasskey)).resolves.toBe(
+                false
+            );
+            expect(datasource.savePasskey).not.toHaveBeenCalled();
         });
     });
 });

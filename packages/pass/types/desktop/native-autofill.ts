@@ -47,3 +47,21 @@ export type NativeAutofillCredentials = {
     totpUri: string;
     passkeys: NativeAutofillCredentialsPasskey[];
 };
+
+/** Full passkey data produced during registration. Mirrors swift-side `Passkey`
+ * and the Rust `PasskeyData` NAPI struct. */
+export type NativePasskeyCreation = {
+    keyId: string;
+    /** Base64-encoded passkey content */
+    content: string;
+    domain: string;
+    rpId: string;
+    rpName: string;
+    userName: string;
+    userDisplayName: string;
+    userId: string;
+    /** Base64-encoded */
+    credentialId: string;
+    /** Base64-encoded */
+    userHandle: string;
+};
