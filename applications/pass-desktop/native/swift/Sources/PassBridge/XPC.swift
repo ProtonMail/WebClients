@@ -1,3 +1,4 @@
+import Core
 import Foundation
 import os.log
 
@@ -161,7 +162,8 @@ private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol 
                           userDisplayName: String,
                           userId: String,
                           credentialId: String,
-                          userHandle: String) {
+                          userHandle: String)
+    {
         requestId.withCString { rid in
             shareId.withCString { sid in
                 itemId.withCString { iid in

@@ -12,14 +12,15 @@ export const ARCH = (() => {
 })();
 
 export const PLATFORM_CLIENT_ID = ((): string => {
-    const { clientID, windowsClientID, macosClientID, linuxClientID } = APPS_CONFIGURATION[APPS.PROTONPASS];
+    const { clientID, windowsClientID, macosClientID, macosMASClientID, linuxClientID } =
+        APPS_CONFIGURATION[APPS.PROTONPASS];
     if (typeof process === 'undefined') return clientID;
 
     switch (process.platform) {
         case 'win32':
             return windowsClientID || clientID;
         case 'darwin':
-            return macosClientID || clientID;
+            return ('mas' in process && process.mas === true && macosMASClientID) || macosClientID || clientID;
         case 'linux':
             return linuxClientID || clientID;
         default:

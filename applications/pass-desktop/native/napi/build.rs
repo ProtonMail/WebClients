@@ -1,7 +1,7 @@
 extern crate napi_build;
 use std::env;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 fn main() {
@@ -20,35 +20,15 @@ fn compile_swift() {
     }
 
     let manifest_dir = env::var("CARGO_MANIFEST_DIR").unwrap();
-    let out_dir = env::var("OUT_DIR").unwrap();
 
-    let swift_dir = PathBuf::from(&manifest_dir).join("../swift");
-    let mut swift_sources: Vec<PathBuf> = fs::read_dir(&swift_dir)
-        .expect("Failed to read ../swift directory")
-        .filter_map(|entry| {
-            let path = entry.ok()?.path();
-            if path.extension().and_then(|e| e.to_str()) == Some("swift") {
-                Some(path)
-            } else {
-                None
-            }
-        })
-        .collect();
-
-    assert!(!swift_sources.is_empty(), "No .swift files found in ../swift");
-
-    // XPC protocol and model definitions are shared with the macOS Xcode targets via the Core SPM package.
-    // Compile them alongside the bridge sources so all surfaces stay in sync.
-    let core_root = PathBuf::from(&manifest_dir).join("../../macOS/Packages/Core/Sources/Core");
-    let shared_files = ["PassXPCProtocols.swift", "PassXPCModels.swift"];
-    for name in shared_files {
-        let path = core_root.join(name);
-        assert!(path.exists(), "Shared Core file not found at {}", path.display());
-        swift_sources.push(path);
-    }
-
-    let swift_obj = PathBuf::from(&out_dir).join("swift_bridge.o");
-    let swift_lib = PathBuf::from(&out_dir).join("libswift_bridge.a");
+    // The Swift bridge is a SwiftPM package (`native/swift`) so it can depend on shared
+    // packages (Core, and the full-source Payment Apple SDK — its `PaymentCoreFFI` target is
+    // compiled from source against a static `payment.xcframework`, so no specific Swift
+    // toolchain is required and `import Payment` links cleanly with the default toolchain).
+    // We build it with `swift build` and statically link the resulting archives into this
+    // crate's cdylib. The `@_cdecl` C symbols survive in the archives and are resolved by
+    // the `extern "C"` declarations in `src/macos/swift_ffi.rs`.
+    let package_dir = PathBuf::from(&manifest_dir).join("../swift");
 
     let arch = env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
     let swift_arch = match arch.as_str() {
@@ -56,37 +36,83 @@ fn compile_swift() {
         "x86_64" => "x86_64",
         other => panic!("Unsupported macOS architecture for Swift: {other}"),
     };
-    let deployment_target = env::var("MACOSX_DEPLOYMENT_TARGET").unwrap_or_else(|_| "11.0".to_string());
-    let swift_target = format!("{swift_arch}-apple-macosx{deployment_target}");
 
-    let ok = Command::new("swiftc")
-        .arg("-c")
-        .args(&swift_sources)
-        .args([
-            "-module-name",
-            "Bridge",
-            "-target",
-            &swift_target,
-            "-whole-module-optimization",
-        ])
-        .arg("-o")
-        .arg(&swift_obj)
+    // Build a SINGLE arch matching the cargo target — `native/build.js` builds the .node
+    // once per arch (x86_64 + aarch64) and lipos them with `napi universalize`.
+    let common_args = [
+        "build",
+        "-c",
+        "release",
+        "--arch",
+        swift_arch,
+        "--package-path",
+        package_dir.to_str().unwrap(),
+    ];
+
+    let ok = Command::new("swift")
+        .args(common_args)
         .status()
-        .expect("Failed to run swiftc — is Xcode installed?")
+        .expect("Failed to run `swift build` — is Xcode / the Swift toolchain installed?")
         .success();
+    assert!(ok, "Swift package build failed");
 
-    assert!(ok, "Swift compilation failed");
+    // Ask SwiftPM where it put the products for this configuration/arch.
+    let bin_path_out = Command::new("swift")
+        .args(common_args)
+        .arg("--show-bin-path")
+        .output()
+        .expect("Failed to query swift build bin path");
+    assert!(bin_path_out.status.success(), "`swift build --show-bin-path` failed");
+    let bin_path = String::from_utf8(bin_path_out.stdout)
+        .expect("non-utf8 bin path")
+        .trim()
+        .to_string();
 
-    let ar_status = Command::new("ar")
-        .args(["rcs", swift_lib.to_str().unwrap(), swift_obj.to_str().unwrap()])
-        .status()
-        .expect("Failed to create static library");
+    println!("cargo:rustc-link-search=native={bin_path}");
 
-    assert!(ar_status.success(), "ar failed");
+    // Link every static archive SwiftPM produced (the PassBridge target plus its module
+    // dependencies — Core and the Payment SDK modules + libpayment.a). PassBridge must come
+    // first so the linker pulls its objects before resolving their dependencies.
+    let mut libs = collect_static_libs(Path::new(&bin_path));
+    libs.sort_by_key(|name| if name == "PassBridge" { 0 } else { 1 });
+    assert!(
+        libs.iter().any(|l| l == "PassBridge"),
+        "libPassBridge.a not found in {bin_path}"
+    );
+    for lib in &libs {
+        println!("cargo:rustc-link-lib=static={lib}");
+    }
 
-    println!("cargo:rustc-link-search=native={}", out_dir);
-    println!("cargo:rustc-link-lib=static=swift_bridge");
-    for src in &swift_sources {
-        println!("cargo:rerun-if-changed={}", src.display());
+    // Rebuild when any bridge source, the manifest, or the shared Core sources change.
+    println!("cargo:rerun-if-changed={}", package_dir.join("Package.swift").display());
+    rerun_for_swift_sources(&package_dir.join("Sources"));
+    rerun_for_swift_sources(&PathBuf::from(&manifest_dir).join("../../macOS/Packages/Core/Sources"));
+}
+
+/// Collect the link names (archive file name without the `lib` prefix and `.a` suffix)
+/// of every static archive directly in `dir`.
+fn collect_static_libs(dir: &Path) -> Vec<String> {
+    fs::read_dir(dir)
+        .unwrap_or_else(|e| panic!("Failed to read swift bin path {}: {e}", dir.display()))
+        .filter_map(|entry| {
+            let path = entry.ok()?.path();
+            let name = path.file_name()?.to_str()?;
+            name.strip_prefix("lib")?
+                .strip_suffix(".a")
+                .map(str::to_string)
+        })
+        .collect()
+}
+
+/// Emit `cargo:rerun-if-changed` for every `.swift` file under `root` (recursively).
+fn rerun_for_swift_sources(root: &Path) {
+    let Ok(entries) = fs::read_dir(root) else { return };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            rerun_for_swift_sources(&path);
+        } else if path.extension().and_then(|e| e.to_str()) == Some("swift") {
+            println!("cargo:rerun-if-changed={}", path.display());
+        }
     }
 }

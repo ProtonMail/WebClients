@@ -105,8 +105,14 @@ const contextBridgeApi: ContextBridgeApi = {
                   isAutofillEnabled: () => invoke('native-macos:isAutofillEnabled'),
                   isAutofillSupported: () => invoke('native-macos:isAutofillSupported'),
                   isMAS: () => invoke('native-macos:isMAS'),
+                  fetchIAPPlans: () => invoke('native-macos:fetchPlans'),
+                  purchaseIAPPlan: (productId) => invoke('native-macos:purchasePlan', productId),
                   notifyHostUnlocked: (isUnlocked) => invoke('native-macos:notifyHostUnlocked', isUnlocked),
                   openSystemSettings: () => invoke('native-macos:openSystemSettings'),
+                  setPaymentSessionStateStreaming: (on) => invoke('native-macos:setPaymentSessionStateStreaming', on),
+
+                  onPaymentSessionStateChanged: (effect) =>
+                      handler('native-macos:paymentSessionState', (active) => effect(active)),
 
                   onItemsRequested: (resolve) =>
                       handler('native-macos:requestItems', ({ requestId, passkeysOnly }) => {
@@ -135,6 +141,14 @@ const contextBridgeApi: ContextBridgeApi = {
                       handler('native-macos:passkeyCreated', async ({ requestId, shareId, itemId, passkey }) => {
                           const handled = await resolve(shareId, itemId, passkey).catch(() => false);
                           return invoke('native-macos:deliverPasskeyCreationResult', requestId, handled);
+                      }),
+
+                  onHttpRequested: (resolve) =>
+                      handler('native-macos:requestHttp', async ({ requestId, method, endpoint, body }) => {
+                          const res = await resolve({ method, endpoint, body }).catch((e) => ({
+                              error: e instanceof Error ? e.message : String(e),
+                          }));
+                          return invoke('native-macos:deliverHttpResponse', requestId, JSON.stringify(res));
                       }),
               }
             : null,

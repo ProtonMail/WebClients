@@ -11,6 +11,13 @@ export interface CredentialsRequest {
     itemId: string;
 }
 
+export interface HttpRequest {
+    requestId: string;
+    method: string;
+    endpoint: string;
+    body?: string;
+}
+
 export interface ItemAutofilledRequest {
     requestId: string;
     shareId: string;
@@ -102,20 +109,26 @@ export declare namespace napi_native_messaging {
 export declare namespace native_macos {
     export function canEnableAutofillInApp(): boolean;
     export function deliverCredentials(requestId: string, credentialsJson?: string | undefined | null): void;
+    export function deliverHttpResponse(requestId: string, responseJson: string): void;
     export function deliverItemIcon(requestId: string, iconDataUrl?: string | undefined | null): void;
     export function deliverItems(requestId: string, itemsJson?: string | undefined | null): void;
     export function deliverPasskeyCreationResult(requestId: string, handled: boolean): void;
     export function enableAutofill(): void;
+    export function fetchIapPlans(): Promise<string>;
     export function indexLogins(loginsJson: string): void;
     export function isAutofillEnabled(): boolean;
     export function isAutofillSupported(): boolean;
     export function notifyHostRunning(isRunning: boolean): void;
     export function notifyHostUnlocked(isUnlocked: boolean): void;
     export function onCredentialsRequested(callback: (err: Error | null, arg: CredentialsRequest) => any): void;
+    export function onHttpRequested(callback: (err: Error | null, arg: HttpRequest) => any): void;
     export function onItemAutofilled(callback: (err: Error | null, arg: ItemAutofilledRequest) => any): void;
     export function onItemIconRequested(callback: (err: Error | null, arg: ItemIconRequest) => any): void;
     export function onItemsRequested(callback: (err: Error | null, arg: ItemsRequest) => any): void;
     export function onPasskeyCreated(callback: (err: Error | null, arg: PasskeyCreationRequest) => any): void;
+    export function onPaymentSessionStateChanged(callback: (err: Error | null, arg: boolean) => any): void;
+    export function purchaseIapPlan(productId: string): Promise<string>;
+    export function setPaymentSessionStateStreaming(enabled: boolean): void;
 }
 
 export declare namespace ssh_agent_napi {

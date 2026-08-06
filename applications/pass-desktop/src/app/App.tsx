@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { Router } from 'react-router-dom';
 
 import { createHashHistory } from 'history';
@@ -36,10 +37,11 @@ import { createConnectivityService } from '@proton/pass/lib/network/connectivity
 import { generateTOTPCode } from '@proton/pass/lib/otp/otp';
 import { QA_SERVICE } from '@proton/pass/lib/qa/service';
 import { createTelemetryEvent } from '@proton/pass/lib/telemetry/utils';
+import { getFirstUrl } from '@proton/pass/lib/urls/utils/autofill';
+import { intoDomainImageHostname } from '@proton/pass/lib/urls/utils/utils';
 import { itemAutofilled, itemEdit } from '@proton/pass/store/actions';
 import { selectItem, selectVisibleLoginItems } from '@proton/pass/store/selectors/items';
 import { pipe } from '@proton/pass/utils/fp/pipe';
-import { intoDomainImageHostname } from '@proton/pass/utils/url/utils';
 import createSecureSessionStorage from '@proton/shared/lib/authentication/createSecureSessionStorage';
 import sentry from '@proton/shared/lib/helpers/sentry';
 
@@ -65,6 +67,7 @@ import { PASS_CONFIG, SENTRY_CONFIG } from '../lib/env';
 import { useDesktopContextMenu } from '../lib/hooks/useDesktopContextMenu';
 import { reportNativeMessagingInstallOnBoot } from '../lib/native-messaging/report-install';
 import { installStorageFlush } from '../lib/storage/storage.view';
+import { IAPModal } from './Views/IAPModal/IAPModal';
 import { WelcomeScreen } from './Views/WelcomeScreen/WelcomeScreen';
 import { isFirstLaunch } from './firstLaunch';
 import locales from './locales';
@@ -174,7 +177,7 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
                       getItem: (shareId, itemId) => selectItem<'login'>(shareId, itemId)(store.getState()),
                       getItems: () => selectVisibleLoginItems(store.getState()),
                       getItemIcon: async (item) => {
-                          const domain = intoDomainImageHostname(item.data.content.urls?.[0] ?? '');
+                          const domain = intoDomainImageHostname(getFirstUrl(item.data.content.autofillUrls) ?? '');
                           if (domain) return getDomainImage(domain);
                       },
                       onItemAutofilled: async (item, update) => {
@@ -187,11 +190,40 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
             : null,
 });
 
+const passCoreProps = getPassCoreProps();
+
+const isMASPromise = window.ctxBridge?.macos?.isMAS().catch(() => false) ?? Promise.resolve(false);
+
+const isUpgradeUrl = (url: string): boolean => {
+    try {
+        const u = new URL(url);
+        const sso = new URL(PASS_CONFIG.SSO_URL);
+        return (
+            u.origin === sso.origin &&
+            (u.pathname.includes('/pass/signup') ||
+                u.pathname.includes('/pass/upgrade') ||
+                u.pathname.includes('/pass/dashboard'))
+        );
+    } catch {
+        return false;
+    }
+};
+
 export const App = () => {
     useDesktopContextMenu();
 
+    const [showIAPModal, setShowIAPModal] = useState(false);
+
+    const onLink = useCallback(async (url: string) => {
+        if ((await isMASPromise) && isUpgradeUrl(url)) {
+            setShowIAPModal(true);
+            return;
+        }
+        passCoreProps.onLink(url);
+    }, []);
+
     return (
-        <PassCoreProvider {...getPassCoreProps()} wasm bridge={window.ctxBridge}>
+        <PassCoreProvider {...passCoreProps} onLink={onLink} wasm bridge={window.ctxBridge}>
             <ErrorBoundary component={<StandardErrorPage big />}>
                 <NotificationsProvider>
                     <ModalsProvider>
@@ -208,6 +240,10 @@ export const App = () => {
                                                                 <ClipboardProvider>
                                                                     {showWelcome ? <WelcomeScreen /> : <AppGuard />}
                                                                 </ClipboardProvider>
+                                                                <IAPModal
+                                                                    open={showIAPModal}
+                                                                    onClose={() => setShowIAPModal(false)}
+                                                                />
                                                             </Localized>
                                                             <Portal>
                                                                 <ModalsChildren />

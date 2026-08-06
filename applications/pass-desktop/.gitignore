@@ -97,3 +97,7 @@ xcuserdata/
 */fastlane/report.xml
 tmp/
 macOS/Packages/PassRustCore
+
+# Swift bridge package build artifacts
+native/swift/.build/
+native/swift/.swiftpm/

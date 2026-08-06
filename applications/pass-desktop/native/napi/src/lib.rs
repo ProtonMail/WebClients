@@ -111,6 +111,8 @@ pub mod napi_native_messaging {
 
 #[napi]
 pub mod native_macos {
+    use napi::tokio;
+
     use crate::macos::*;
 
     #[napi]
@@ -247,6 +249,60 @@ pub mod native_macos {
         })
     }
 
+    // Register a callback fired when the Payment SDK needs an authenticated HTTP request
+    // performed. The callback receives an `HttpRequest`; reply via `deliver_http_response`
+    // with the same requestId.
+    #[napi]
+    pub fn on_http_requested(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::http::HttpRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| xpc::http::register_http_callback(callback))
+    }
+
+    // Deliver the HTTP response back to the waiting Swift caller. Must be called inside the
+    // `onHttpRequested` callback with the same requestId. `response_json` is
+    // `{"status":<int>,"body":{...}}` (any status) or `{"error":"..."}` on transport failure.
+    #[napi]
+    pub fn deliver_http_response(request_id: String, response_json: String) -> napi::Result<()> {
+        run_if_macos(|| napi_res!(xpc::http::deliver_http_response(&request_id, &response_json)))
+    }
+
+    #[napi]
+    pub async fn fetch_iap_plans() -> napi::Result<String> {
+        run_if_macos_async(|| async {
+            tokio::task::spawn_blocking(iap::fetch_iap_plans)
+                .await
+                .map_err(|e| napi::Error::from_reason(e.to_string()))
+        })
+        .await
+    }
+
+    #[napi]
+    pub async fn purchase_iap_plan(product_id: String) -> napi::Result<String> {
+        run_if_macos_async(|| async move {
+            tokio::task::spawn_blocking(move || iap::purchase_iap_plan(&product_id))
+                .await
+                .map_err(|e| napi::Error::from_reason(e.to_string()))
+        })
+        .await
+    }
+
+    #[napi]
+    pub fn on_payment_session_state_changed(
+        callback: napi::threadsafe_function::ThreadsafeFunction<bool>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| payment_session_state::register_payment_session_state_callback(callback))
+    }
+
+    // Start (true) or stop (false) streaming Payment SDK session states to the renderer.
+    #[napi]
+    pub fn set_payment_session_state_streaming(enabled: bool) -> napi::Result<()> {
+        run_if_macos(|| {
+            payment_session_state::set_payment_session_state_streaming(enabled);
+            Ok(())
+        })
+    }
+
     #[allow(unused_variables)]
     fn run_if_macos<R, F>(f: F) -> napi::Result<R>
     where
@@ -255,6 +311,22 @@ pub mod native_macos {
         #[cfg(target_os = "macos")]
         {
             f()
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            Err(napi::Error::from_reason("Unsupported OS (macOS expected)"))
+        }
+    }
+
+    #[allow(unused_variables)]
+    async fn run_if_macos_async<R, F, Fut>(f: F) -> napi::Result<R>
+    where
+        F: FnOnce() -> Fut,
+        Fut: std::future::Future<Output = napi::Result<R>>,
+    {
+        #[cfg(target_os = "macos")]
+        {
+            f().await
         }
         #[cfg(not(target_os = "macos"))]
         {

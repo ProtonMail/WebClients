@@ -1,4 +1,5 @@
 import AuthenticationServices
+import Core
 import Foundation
 
 @available(macOS 14.0, *)

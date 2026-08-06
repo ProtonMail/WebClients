@@ -9,6 +9,7 @@ import {
     intoNativeAutofillLogins,
     intoSanitizedPasskey,
 } from '@proton/pass/lib/native-autofill/utils';
+import { sanitizeURL } from '@proton/pass/lib/urls/utils/sanitize';
 import type {
     ContextBridgeApi,
     ItemEditIntent,
@@ -20,8 +21,8 @@ import type {
     Unpack,
 } from '@proton/pass/types';
 import { AppStatus, ItemState } from '@proton/pass/types';
+import { AutofillMode } from '@proton/pass/types/protobuf';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
-import { sanitizeURL } from '@proton/pass/utils/url/sanitize';
 
 import { type NativeAutofillService, createNativeAutofillService } from './service';
 
@@ -34,7 +35,10 @@ const createLogin = (
     builder.get('metadata').set('name', overrides.name ?? 'My Login');
     builder.get('content').set('password', overrides.password ?? 'secret');
     builder.get('content').set('totpUri', overrides.totpUri ?? '');
-    builder.get('content').set('urls', overrides.urls ?? []);
+    builder.get('content').set(
+        'autofillUrls',
+        (overrides.urls ?? []).map((url) => ({ url, mode: AutofillMode.Default }))
+    );
     builder.get('content').set('passkeys', overrides.passkeys ?? []);
     return createTestItem('login', { data: builder.data });
 };
@@ -49,7 +53,7 @@ const intoUpdate = (item: LoginItem, urls: string[]): ItemEditIntent<'login'> =>
     lastRevision: item.revision,
     files: fileAttachmentBuilder(),
     ...item.data,
-    content: { ...item.data.content, urls },
+    content: { ...item.data.content, autofillUrls: urls.map((url) => ({ url, mode: AutofillMode.Default })) },
 });
 
 describe('createNativeAutofillService', () => {
@@ -98,6 +102,7 @@ describe('createNativeAutofillService', () => {
             onItemIconRequested: jest.fn(),
             onItemAutofilled: jest.fn(),
             onPasskeyCreated: jest.fn(),
+            onHttpRequested: jest.fn(),
             indexLogins: jest.fn(),
         } as unknown as jest.Mocked<MacOSBridge>;
 

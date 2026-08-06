@@ -89,16 +89,18 @@ desc "Build and sign the macOS app for App Store"
       add_to_search_list: true
     )
 
+    # Apple Distribution identity — signs the app and its extensions
     import_certificate(
-      certificate_path: "#{MAS_PATH}/installer.p12",
-      certificate_password: ENV["INSTALLER_CERT_PASSWORD"],
+      certificate_path: "#{MAS_PATH}/Apple_distribution.p12",
+      certificate_password: ENV["APPLE_DISTRIBUTION_CERT_PASSWORD"],
       keychain_path: KEYCHAIN_PATH,
       keychain_password: keychain_password
     )
 
+    # Mac Installer Distribution identity — signs the .pkg during exportArchive
     import_certificate(
-      certificate_path: "#{MAS_PATH}/app.p12",
-      certificate_password: ENV["APP_CERT_PASSWORD"],
+      certificate_path: "#{MAS_PATH}/Mac_installer.p12",
+      certificate_password: ENV["MAC_INSTALLER_CERT_PASSWORD"],
       keychain_path: KEYCHAIN_PATH,
       keychain_password: keychain_password
     )

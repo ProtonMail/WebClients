@@ -1,6 +1,7 @@
 import { type BrowserWindow, shell } from 'electron';
 import {
     type CredentialsRequest,
+    type HttpRequest,
     type ItemAutofilledRequest,
     type ItemIconRequest,
     type ItemsRequest,
@@ -24,12 +25,15 @@ export const XPC_RESPONSE = {
     'native-macos:requestItemIcon': 'native-macos:deliverItemIcon',
     'native-macos:itemAutofilled': undefined,
     'native-macos:passkeyCreated': 'native-macos:deliverPasskeyCreationResult',
+    'native-macos:requestHttp': 'native-macos:deliverHttpResponse',
 } satisfies Partial<Record<keyof IPCChannels, keyof IPCChannels>>;
 
 declare module 'proton-pass-desktop/lib/ipc' {
     interface IPCChannels {
         /** One-shot: renderer → native */
         'native-macos:canEnableAutofillInApp': IPCChannel<[], boolean>;
+        'native-macos:fetchPlans': IPCChannel<[], string>;
+        'native-macos:purchasePlan': IPCChannel<[string], string>;
         'native-macos:enableAutofill': IPCChannel<[], void>;
         'native-macos:indexLogins': IPCChannel<[string], void>;
         'native-macos:isAutofillEnabled': IPCChannel<[], boolean>;
@@ -37,6 +41,7 @@ declare module 'proton-pass-desktop/lib/ipc' {
         'native-macos:isMAS': IPCChannel<[], boolean>;
         'native-macos:notifyHostUnlocked': IPCChannel<[boolean], void>;
         'native-macos:openSystemSettings': IPCChannel<[], void>;
+        'native-macos:setPaymentSessionStateStreaming': IPCChannel<[boolean], void>;
 
         /** Request: main → renderer (forward an inbound XPC request) */
         'native-macos:requestCredentials': IPCChannel<[CredentialsRequest], void>;
@@ -44,12 +49,15 @@ declare module 'proton-pass-desktop/lib/ipc' {
         'native-macos:requestItems': IPCChannel<[ItemsRequest], void>;
         'native-macos:itemAutofilled': IPCChannel<[ItemAutofilledRequest], void>;
         'native-macos:passkeyCreated': IPCChannel<[PasskeyCreationRequest], void>;
+        'native-macos:requestHttp': IPCChannel<[HttpRequest], void>;
+        'native-macos:paymentSessionState': IPCChannel<[boolean], void>;
 
         /** Response: renderer → main → XPC (null payload = empty/fallback) */
         'native-macos:deliverCredentials': IPCChannel<[string, MaybeNull<string>], void>;
         'native-macos:deliverItemIcon': IPCChannel<[string, MaybeNull<string>], void>;
         'native-macos:deliverItems': IPCChannel<[string, MaybeNull<string>], void>;
         'native-macos:deliverPasskeyCreationResult': IPCChannel<[string, boolean], void>;
+        'native-macos:deliverHttpResponse': IPCChannel<[string, MaybeNull<string>], void>;
     }
 }
 
@@ -112,6 +120,8 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
 
     /** renderer → native */
     setupIpcHandler('native-macos:canEnableAutofillInApp', onCheckAutofillEnabled);
+    setupIpcHandler('native-macos:fetchPlans', () => nativeMacOS.fetchIapPlans());
+    setupIpcHandler('native-macos:purchasePlan', (productId) => nativeMacOS.purchaseIapPlan(productId));
     setupIpcHandler('native-macos:enableAutofill', nativeMacOS.enableAutofill);
     setupIpcHandler('native-macos:indexLogins', nativeMacOS.indexLogins);
     setupIpcHandler('native-macos:isAutofillEnabled', nativeMacOS.isAutofillEnabled);
@@ -119,6 +129,17 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
     setupIpcHandler('native-macos:notifyHostUnlocked', nativeMacOS.notifyHostUnlocked);
     setupIpcHandler('native-macos:isAutofillSupported', onCheckAutofillSupported);
     setupIpcHandler('native-macos:openSystemSettings', onOpenSystemSettings);
+    setupIpcHandler('native-macos:setPaymentSessionStateStreaming', (on) =>
+        nativeMacOS.setPaymentSessionStateStreaming(on)
+    );
+
+    nativeMacOS.onPaymentSessionStateChanged((err, active) => {
+        if (err) {
+            logger.error('[NativeMacOS] payment session state update failed', err);
+            return;
+        }
+        getWindow()?.webContents.send('native-macos:paymentSessionState', active);
+    });
 
     const bindXPC = createXPCBinder(getWindow);
 
@@ -146,5 +167,11 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
         request: 'native-macos:passkeyCreated',
         deliver: (requestId: string, handled: MaybeNull<boolean>) =>
             nativeMacOS.deliverPasskeyCreationResult(requestId, handled ?? false),
+    });
+
+    bindXPC(nativeMacOS.onHttpRequested, {
+        request: 'native-macos:requestHttp',
+        deliver: (requestId: string, response: MaybeNull<string>) =>
+            nativeMacOS.deliverHttpResponse(requestId, response ?? JSON.stringify({ error: 'No renderer available' })),
     });
 };

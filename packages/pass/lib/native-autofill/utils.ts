@@ -3,6 +3,7 @@ import { isActive, isItemShared } from '@proton/pass/lib/items/item.predicates';
 import { intoUserIdentifier } from '@proton/pass/lib/items/item.utils';
 import type { SanitizedPasskey } from '@proton/pass/lib/passkeys/types';
 import { intoPasskeyCreationData } from '@proton/pass/lib/passkeys/utils';
+import { isAutofillTargetMode } from '@proton/pass/lib/urls/utils/autofill';
 import type {
     ItemRevision,
     NativeAutofillCredentials,
@@ -47,7 +48,7 @@ export const intoNativeAutofillLogins = (items: ItemRevision<'login'>[]): Native
         emailOrUsername: intoUserIdentifier(item),
         hasTotp: deobfuscate(item.data.content.totpUri).length > 0,
         shared: isItemShared(item),
-        urls: item.data.content.urls,
+        urls: item.data.content.autofillUrls.filter(({ mode }) => isAutofillTargetMode(mode)).map(({ url }) => url),
         passkeys: intoNativeAutofillPasskeys(item),
         createTime: item.createTime,
         modifyTime: item.modifyTime,

@@ -1,8 +1,10 @@
 import { AppStateManager } from '@proton/pass/components/Core/AppStateManager';
 import type { PassConfig } from '@proton/pass/hooks/usePassConfig';
+import { api } from '@proton/pass/lib/api/api';
 import { clientReady } from '@proton/pass/lib/client';
 import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
 import { hasPasskeys } from '@proton/pass/lib/items/item.predicates';
+import { sanitizeURL } from '@proton/pass/lib/urls/utils/sanitize';
 import type {
     ContextBridgeApi,
     ItemEditIntent,
@@ -13,10 +15,10 @@ import type {
     ShareId,
 } from '@proton/pass/types';
 import type { LoginItem, UniqueItem } from '@proton/pass/types/data/items';
+import { AutofillMode } from '@proton/pass/types/protobuf';
 import type { Maybe, MaybeNull } from '@proton/pass/types/utils';
 import { asyncLock } from '@proton/pass/utils/fp/promises';
 import { logId, logger } from '@proton/pass/utils/logger';
-import { sanitizeURL } from '@proton/pass/utils/url/sanitize';
 
 import {
     EMPTY_CREDENTIALS,
@@ -76,10 +78,16 @@ export const createNativeAutofillService = ({
             if (!sanitized.valid) return;
 
             const { data, revision: lastRevision } = item;
-            const urls = Array.from(new Set(data.content.urls.concat(sanitized.url)));
-            if (urls.length === data.content.urls.length) return;
+            const { autofillUrls } = data.content;
+            if (autofillUrls.some(({ url }) => url === sanitized.url)) return;
 
-            const update = { ...data, content: { ...data.content, urls } };
+            const update = {
+                ...data,
+                content: {
+                    ...data.content,
+                    autofillUrls: [...autofillUrls, { url: sanitized.url, mode: AutofillMode.Default }],
+                },
+            };
             const files = fileAttachmentBuilder();
             return { shareId, itemId, lastRevision, files, ...update };
         })();
@@ -115,6 +123,35 @@ export const createNativeAutofillService = ({
         return datasource.savePasskey(update);
     };
 
+    // Performs a payment-SDK HTTP request raised from Swift
+    const onHttpRequested = async ({
+        method,
+        endpoint,
+        body,
+    }: {
+        method: string;
+        endpoint: string;
+        body?: string;
+    }): Promise<{ status: number; body: Record<string, any> }> => {
+        /** SDK endpoints are absolute paths relative to `API_URL` (e.g. `/payments/v5/...`); the
+         * api client already targets the `/api` base, so drop the leading slash. */
+        if (!endpoint.startsWith('/')) throw new Error('Invalid SDK endpoint');
+        const url = endpoint.slice(1);
+        try {
+            const res = (await api({
+                url,
+                method: method.toLowerCase() as 'get' | 'post',
+                data: body ? JSON.parse(body) : undefined,
+                output: 'raw',
+            })) as Response;
+
+            return { status: res.status, body: await res.json().catch(() => ({})) };
+        } catch (err: any) {
+            if (typeof err?.status === 'number') return { status: err.status, body: err.data ?? {} };
+            throw err;
+        }
+    };
+
     const service: NativeAutofillService = {
         init: asyncLock(async () => {
             if (!enabled && (await bridge.macos?.isMAS())) {
@@ -125,6 +162,7 @@ export const createNativeAutofillService = ({
                 bridge.macos?.onItemIconRequested(onItemIconRequested);
                 bridge.macos?.onItemAutofilled(onItemAutofilled);
                 bridge.macos?.onPasskeyCreated(onPasskeyCreated);
+                bridge.macos?.onHttpRequested(onHttpRequested);
             }
         }),
 

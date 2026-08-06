@@ -1,6 +1,7 @@
 /* eslint-disable no-console */
 const path = require('path');
 const fs = require('fs-extra');
+const { execSync } = require('child_process');
 
 const BUILD_NUMBER = process.env.BUILD_NUMBER || '1';
 const AUTOFILL_APPEX_PATH = path.join(
@@ -43,8 +44,10 @@ module.exports = {
         identity: 'Proton AG (2SB5Z68H26)',
         icon: 'assets/logo.icns',
         asarUnpack: ['**/*.node'],
-        // Prevent electron-builder from re-signing the pre-signed XPC service with wrong entitlements
-        signIgnore: ['Proton Pass XPC Service\\.xpc'],
+        // Prevent electron-builder from re-signing the pre-signed AutoFill extension and XPC service
+        // with wrong entitlements. They are injected in `afterPack` (before signing), so the outer app
+        // signature seals them without re-signing their pre-signed bundles.
+        signIgnore: ['Proton Pass XPC Service\\.xpc', 'Proton Pass AutoFill\\.appex'],
         extendInfo: {
             ITSEncryptionExportComplianceCode: 'b4d3bec3-97a5-4995-91d5-b6be046c1144',
             ITSAppUsesNonExemptEncryption: true,
@@ -70,7 +73,12 @@ module.exports = {
             );
         }
     },
-    afterSign: async (context) => {
+    afterPack: async (context) => {
+        // For universal builds, electron-builder packs per-arch slices into `*-temp` dirs before
+        // merging. Inject only into the merged universal app so the extension is present at signing
+        // time (electron-builder now builds the .pkg inside the signing step, before `afterSign`).
+        if (context.appOutDir.endsWith('-temp')) return;
+
         const appPath = path.join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`);
         const plugInsDir = path.join(appPath, 'Contents', 'PlugIns');
         const appexDest = path.join(plugInsDir, 'Proton Pass AutoFill.appex');
@@ -91,5 +99,11 @@ module.exports = {
         await fs.copy(XPC_SERVICE_PATH, xpcServiceDest, { overwrite: true });
 
         console.log('XPC Service copied successfully');
+
+        // Xcode can leave copied files mode 600, which App Store validation rejects (error 90255).
+        // `a+rX` adds read for everyone before signing seals the bundle; it never removes bits.
+        console.log(`Normalizing bundle permissions at ${appPath}`);
+        execSync(`chmod -R a+rX "${appPath}"`);
+        console.log('Bundle permissions normalized');
     },
 };
