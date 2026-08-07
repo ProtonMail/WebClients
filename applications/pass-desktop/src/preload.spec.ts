@@ -11,7 +11,7 @@ jest.mock('electron', () => ({
 }));
 
 jest.mock('@proton/shared/lib/desktop/disableMouseNavigation', () => ({ disableMouseNavigation: jest.fn() }));
-jest.mock('proton-pass-desktop/native', () => ({ native_macos: {} }));
+jest.mock('proton-pass-desktop-native', () => ({ native_macos: {} }));
 jest.mock('proton-pass-desktop/utils/logger', () => ({ __esModule: true, default: {} }));
 jest.mock('proton-pass-desktop/utils/platform', () => ({ isMAS: jest.fn() }));
 

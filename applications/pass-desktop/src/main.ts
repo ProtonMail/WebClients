@@ -4,7 +4,7 @@ import { join } from 'path';
 import { getAppVersionHeaders } from '@proton/shared/lib/fetch/headers';
 import { getSecondLevelDomain } from '@proton/shared/lib/helpers/url';
 
-import { native_macos as nativeMacOS } from '../native';
+import { native_macos as nativeMacOS } from 'proton-pass-desktop-native';
 import config from './app/config';
 import { WINDOWS_APP_ID } from './constants';
 import { handleDeepLink, pickDeepLinkFromArgv } from './lib/auth/deep-link';

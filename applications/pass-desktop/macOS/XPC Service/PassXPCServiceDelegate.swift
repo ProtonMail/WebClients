@@ -76,7 +76,9 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
     func setRunning(_ value: Bool) {
         queue.sync {
             _isRunning = value
-            if !value { _isUnlocked = false }
+            if !value {
+                _isUnlocked = false
+            }
         }
     }
 

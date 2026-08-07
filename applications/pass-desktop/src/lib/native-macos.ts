@@ -7,7 +7,7 @@ import {
     type ItemsRequest,
     type PasskeyCreationRequest,
     native_macos as nativeMacOS,
-} from 'proton-pass-desktop/native';
+} from 'proton-pass-desktop-native';
 import logger from 'proton-pass-desktop/utils/logger';
 import { isMAS } from 'proton-pass-desktop/utils/platform';
 

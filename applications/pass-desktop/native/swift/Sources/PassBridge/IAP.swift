@@ -1,8 +1,5 @@
 import Foundation
 import Payment
-import PaymentCoreFFI
-import PaymentPurchase
-import StoreKit
 
 private enum IapPlanType: String, Codable {
     case pass
@@ -54,9 +51,9 @@ private final class PaymentHttpBridge {
     static let shared = PaymentHttpBridge()
 
     private let lock = NSLock()
-    private var pending: [String: CheckedContinuation<HttpResponse, Error>] = [:]
+    private var pending: [String: CheckedContinuation<HTTPResponse, Error>] = [:]
 
-    func perform(method: String, endpoint: String, body: Data?) async throws -> HttpResponse {
+    func perform(method: String, endpoint: String, body: Data?) async throws -> HTTPResponse {
         guard let dispatch = gHttpDispatchFn else {
             throw PaymentBridgeError.bridgeUnavailable
         }
@@ -109,7 +106,7 @@ private final class PaymentHttpBridge {
         let status = (obj["status"] as? Int) ?? 0
         let responseBody = (obj["body"] as? [String: Any]) ?? [:]
         Log.debug("[IAP][HTTP] ← status=\(status)")
-        continuation.resume(returning: HttpResponse(status: status, body: responseBody))
+        continuation.resume(returning: HTTPResponse(status: status, body: responseBody))
     }
 }
 
@@ -124,19 +121,21 @@ private final class PaymentManager {
     func currentPayments() -> Payments {
         lock.lock()
         defer { lock.unlock() }
-        if let payments { return payments }
+        if let payments {
+            return payments
+        }
         let created = Payments.initialize(httpCapability: ProtonHttpCapability())
         payments = created
         return created
     }
 }
 
-private struct ProtonHttpCapability: HttpCapability {
-    func get(endpoint: String) async throws -> HttpResponse {
+private struct ProtonHttpCapability: HTTPCapability {
+    func get(endpoint: String) async throws -> HTTPResponse {
         try await PaymentHttpBridge.shared.perform(method: "GET", endpoint: endpoint, body: nil)
     }
 
-    func post(endpoint: String, body: Data?) async throws -> HttpResponse {
+    func post(endpoint: String, body: Data?) async throws -> HTTPResponse {
         try await PaymentHttpBridge.shared.perform(method: "POST", endpoint: endpoint, body: body)
     }
 }
@@ -170,7 +169,7 @@ public func registerPaymentSessionStateDispatchFn(
     gPaymentSessionStateDispatchFn = fn
 }
 
-private extension PaymentPurchase.SessionState {
+private extension SessionState {
     var isActive: Bool {
         switch self {
         case .idle:
@@ -204,7 +203,9 @@ private final class PaymentSessionStateStreamer {
         let payments = PaymentManager.shared.currentPayments()
         task = Task {
             for await state in await payments.purchase.sessionStates() {
-                if Task.isCancelled { break }
+                if Task.isCancelled {
+                    break
+                }
                 let isActive = state.isActive
                 Log.debug("[IAP][SessionState] active=\(isActive)")
                 gPaymentSessionStateDispatchFn?(isActive)
@@ -229,31 +230,25 @@ public func setPaymentSessionStateStreaming(_ enabled: Bool) {
     }
 }
 
-// TODO: Remove this
-// The Payment SDK maps `Product.offers` as empty, so localized prices come from StoreKit instead,
-// keyed by the same product ids. Any failure yields an empty map and prices fall back to "".
-private func storeKitPrices(for productIds: [String]) async -> [String: String] {
-    guard !productIds.isEmpty else { return [:] }
-    Log.debug("[IAP][StoreKit] price lookup requesting: \(productIds.joined(separator: ", "))")
-    do {
-        let products = try await StoreKit.Product.products(for: productIds)
-        Log.debug("[IAP][StoreKit] price lookup returned \(products.count) product(s)")
-        var prices: [String: String] = [:]
-        for p in products {
-            Log.debug("[IAP][StoreKit]   id=\(p.id) price=\(p.displayPrice)")
-            prices[p.id] = p.displayPrice
+private func displayPrice(for product: Product) -> String {
+    let nonDiscounted = product.offers.compactMap { offer -> NonDiscountedOffer? in
+        if case let .nonDiscounted(offer) = offer {
+            offer
+        } else {
+            nil
         }
-        return prices
-    } catch {
-        Log.debug("[IAP][StoreKit] price lookup FAILED: \(error.localizedDescription)")
-        return [:]
-    }
+    }.first
+    return nonDiscounted?.pricingPeriod.price.localizedAmount ?? ""
 }
 
 private func iapPlanType(for planId: String?) -> IapPlanType? {
     guard let planId else { return nil }
-    if planId.hasPrefix("bundle") { return .bundle }
-    if planId.hasPrefix("pass") { return .pass }
+    if planId.hasPrefix("bundle") {
+        return .bundle
+    }
+    if planId.hasPrefix("pass") {
+        return .pass
+    }
     return nil
 }
 
@@ -286,19 +281,19 @@ private func buildIapPlansJSON(_ payments: Payments) async -> String {
         for product in products {
             Log.debug("""
             [IAP]   product id=\(product.id) \
-            planId=\(String(describing: product.planId)) \
+            planId=\(String(describing: product.planID)) \
             title=\(product.title) \
-            -> mappedType=\(String(describing: iapPlanType(for: product.planId)))
+            price=\(displayPrice(for: product)) \
+            -> mappedType=\(String(describing: iapPlanType(for: product.planID)))
             """)
         }
-        let prices = await storeKitPrices(for: products.map(\.id))
         // Drop products whose plan we don't recognize (renderer expects pass + bundle).
         let plans: [IapPlan] = products.compactMap { product in
-            guard let planType = iapPlanType(for: product.planId) else { return nil }
+            guard let planType = iapPlanType(for: product.planID) else { return nil }
             return IapPlan(
                 id: product.id,
                 displayName: product.title,
-                displayPrice: prices[product.id] ?? product.offers.first ?? "",
+                displayPrice: displayPrice(for: product),
                 planType: planType
             )
         }
@@ -336,13 +331,10 @@ private func encodePurchaseOutcome(status: String, message: String? = nil) -> St
 }
 
 private func isCancellation(_ error: Error) -> Bool {
-    let iapError: PaymentCoreFFI.IapError? = if let paymentError = error as? PaymentError, case let .store(inner) = paymentError {
-        inner as? PaymentCoreFFI.IapError
-    } else {
-        error as? PaymentCoreFFI.IapError
-    }
-    guard let iapError else { return false }
-    return iapError == .Cancelled
+    guard let paymentError = error as? PaymentError,
+          case .store(code: .canceled, _) = paymentError
+    else { return false }
+    return true
 }
 
 private func purchaseOutcome(for error: Error) -> String {
@@ -360,7 +352,7 @@ public func purchaseIAPPlan(_ productIdPtr: UnsafePointer<CChar>) -> UnsafeMutab
     let payments = PaymentManager.shared.currentPayments()
     return strdup(runBlocking(default: encodePurchaseOutcome(status: "error", message: "Unknown purchase error")) {
         do {
-            let terminal = try await payments.purchase.product(id: productId)
+            let terminal = try await payments.purchase.initiate(id: productId)
             if case let .failure(error) = terminal {
                 throw error
             }

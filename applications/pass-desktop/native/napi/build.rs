@@ -22,7 +22,7 @@ fn compile_swift() {
     let manifest_dir = env::var("CARGO_MANIFEST_DIR").unwrap();
 
     // The Swift bridge is a SwiftPM package (`native/swift`) so it can depend on shared
-    // packages (Core, and the full-source Payment Apple SDK — its `PaymentCoreFFI` target is
+    // packages (Core, and the full-source Payment Apple SDK — its `PaymentCore` target is
     // compiled from source against a static `payment.xcframework`, so no specific Swift
     // toolchain is required and `import Payment` links cleanly with the default toolchain).
     // We build it with `swift build` and statically link the resulting archives into this
