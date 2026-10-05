@@ -2,9 +2,10 @@ import { type FC, useEffect, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
-import Icon from '@proton/components/components/icon/Icon';
-import useNotifications from '@proton/components/hooks/useNotifications';
+import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
+import { IcCrossCircleFilled } from '@proton/icons/icons/IcCrossCircleFilled';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
@@ -67,10 +68,11 @@ export const NativeMacOSAutofill: FC = () => {
         <SettingsPanel title={c('Label').t`AutoFill`}>
             {state.canEnableInApp ? (
                 <div className="flex gap-2 flex-row items-start">
-                    <Icon
-                        name={state.enabled ? 'checkmark-circle-filled' : 'cross-circle-filled'}
-                        className={clsx('shrink-0 mt-0.5', state.enabled ? 'color-success' : 'color-warning')}
-                    />
+                    {state.enabled ? (
+                        <IcCheckmarkCircleFilled className="shrink-0 mt-0.5 color-success" />
+                    ) : (
+                        <IcCrossCircleFilled className="shrink-0 mt-0.5 color-warning" />
+                    )}
                     <div className="flex-1 flex gap-3 items-start">
                         <div className="flex-1">
                             <span className={clsx('block', state.enabled ? 'color-success' : '')}>

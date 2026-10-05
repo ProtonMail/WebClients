@@ -1,15 +1,5 @@
-import { AppStateManager } from '@proton/pass/components/Core/AppStateManager';
-import type { PassConfig } from '@proton/pass/hooks/usePassConfig';
-import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
-import { itemBuilder } from '@proton/pass/lib/items/item.builder';
-import { createTestItem } from '@proton/pass/lib/items/item.test.utils';
-import {
-    EMPTY_CREDENTIALS,
-    intoNativeAutofillCredentials,
-    intoNativeAutofillLogins,
-    intoSanitizedPasskey,
-} from '@proton/pass/lib/native-autofill/utils';
-import { sanitizeURL } from '@proton/pass/lib/urls/utils/sanitize';
+import { AppStateManager } from '../../components/Core/AppStateManager';
+import type { PassConfig } from '../../hooks/usePassConfig';
 import type {
     ContextBridgeApi,
     ItemEditIntent,
@@ -19,12 +9,21 @@ import type {
     NativePasskeyCreation,
     ShareId,
     Unpack,
-} from '@proton/pass/types';
-import { AppStatus, ItemState } from '@proton/pass/types';
-import { AutofillMode } from '@proton/pass/types/protobuf';
-import { uniqueId } from '@proton/pass/utils/string/unique-id';
-
+} from '../../types';
+import { AppStatus, ItemState } from '../../types';
+import { AutofillMode } from '../../types/protobuf';
+import { uniqueId } from '../../utils/string/unique-id';
+import { fileAttachmentBuilder } from '../file-attachments/helpers';
+import { itemBuilder } from '../items/item.builder';
+import { createTestItem } from '../items/item.test.utils';
+import { sanitizeURL } from '../urls/utils/sanitize';
 import { type NativeAutofillService, createNativeAutofillService } from './service';
+import {
+    EMPTY_CREDENTIALS,
+    intoNativeAutofillCredentials,
+    intoNativeAutofillLogins,
+    intoSanitizedPasskey,
+} from './utils';
 
 type Passkey = Unpack<LoginItem['data']['content']['passkeys']>;
 

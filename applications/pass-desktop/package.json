@@ -34,10 +34,12 @@
         "update:serve": "node update/serve.mjs"
     },
     "dependencies": {
+        "@proton/app-context": "workspace:^",
         "@proton/atoms": "workspace:^",
         "@proton/components": "workspace:^",
         "@proton/desktop": "workspace:^",
         "@proton/pass": "workspace:^",
+        "@proton/payments": "workspace:^",
         "@proton/shared": "workspace:^",
         "@proton/styles": "workspace:^",
         "@proton/theme": "workspace:^",

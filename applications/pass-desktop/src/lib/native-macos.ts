@@ -1,4 +1,8 @@
 import { type BrowserWindow, shell } from 'electron';
+
+import type { MaybeNull } from '@proton/pass/types';
+import noop from '@proton/utils/noop';
+
 import {
     type CredentialsRequest,
     type HttpRequest,
@@ -8,12 +12,9 @@ import {
     type PasskeyCreationRequest,
     native_macos as nativeMacOS,
 } from 'proton-pass-desktop-native';
-import logger from 'proton-pass-desktop/utils/logger';
-import { isMAS } from 'proton-pass-desktop/utils/platform';
 
-import type { MaybeNull } from '@proton/pass/types';
-import noop from '@proton/utils/noop';
-
+import logger from '../utils/logger';
+import { isMAS } from '../utils/platform';
 import { type IPCChannels, setupIpcHandler } from './ipc';
 
 /** Each AutoFill request channel (main → renderer) paired with its response

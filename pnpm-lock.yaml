@@ -4401,6 +4401,9 @@ importers:
 
   applications/pass-desktop:
     dependencies:
+      '@proton/app-context':
+        specifier: workspace:^
+        version: link:../../packages/app-context
       '@proton/atoms':
         specifier: workspace:^
         version: link:../../packages/atoms
@@ -4413,6 +4416,9 @@ importers:
       '@proton/pass':
         specifier: workspace:^
         version: link:../../packages/pass
+      '@proton/payments':
+        specifier: workspace:^
+        version: link:../../packages/payments
       '@proton/shared':
         specifier: workspace:^
         version: link:../../packages/shared

@@ -1,10 +1,5 @@
-import { AppStateManager } from '@proton/pass/components/Core/AppStateManager';
-import type { PassConfig } from '@proton/pass/hooks/usePassConfig';
-import { api } from '@proton/pass/lib/api/api';
-import { clientReady } from '@proton/pass/lib/client';
-import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
-import { hasPasskeys } from '@proton/pass/lib/items/item.predicates';
-import { sanitizeURL } from '@proton/pass/lib/urls/utils/sanitize';
+import { AppStateManager } from '../../components/Core/AppStateManager';
+import type { PassConfig } from '../../hooks/usePassConfig';
 import type {
     ContextBridgeApi,
     ItemEditIntent,
@@ -13,13 +8,17 @@ import type {
     NativeAutofillLogin,
     NativePasskeyCreation,
     ShareId,
-} from '@proton/pass/types';
-import type { LoginItem, UniqueItem } from '@proton/pass/types/data/items';
-import { AutofillMode } from '@proton/pass/types/protobuf';
-import type { Maybe, MaybeNull } from '@proton/pass/types/utils';
-import { asyncLock } from '@proton/pass/utils/fp/promises';
-import { logId, logger } from '@proton/pass/utils/logger';
-
+} from '../../types';
+import type { LoginItem, UniqueItem } from '../../types/data/items';
+import { AutofillMode } from '../../types/protobuf';
+import type { Maybe, MaybeNull } from '../../types/utils';
+import { asyncLock } from '../../utils/fp/promises';
+import { logId, logger } from '../../utils/logger';
+import { api } from '../api/api';
+import { clientReady } from '../client';
+import { fileAttachmentBuilder } from '../file-attachments/helpers';
+import { hasPasskeys } from '../items/item.predicates';
+import { sanitizeURL } from '../urls/utils/sanitize';
 import {
     EMPTY_CREDENTIALS,
     intoNativeAutofillCredentials,

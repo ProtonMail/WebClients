@@ -1,9 +1,4 @@
-import type { PassConfig } from '@proton/pass/hooks/usePassConfig';
-import { isActive, isItemShared } from '@proton/pass/lib/items/item.predicates';
-import { intoUserIdentifier } from '@proton/pass/lib/items/item.utils';
-import type { SanitizedPasskey } from '@proton/pass/lib/passkeys/types';
-import { intoPasskeyCreationData } from '@proton/pass/lib/passkeys/utils';
-import { isAutofillTargetMode } from '@proton/pass/lib/urls/utils/autofill';
+import type { PassConfig } from '../../hooks/usePassConfig';
 import type {
     ItemRevision,
     NativeAutofillCredentials,
@@ -11,9 +6,14 @@ import type {
     NativeAutofillLogin,
     NativeAutofillPasskey,
     NativePasskeyCreation,
-} from '@proton/pass/types';
-import { deobfuscate } from '@proton/pass/utils/obfuscate/xor';
-import { getEpoch } from '@proton/pass/utils/time/epoch';
+} from '../../types';
+import { deobfuscate } from '../../utils/obfuscate/xor';
+import { getEpoch } from '../../utils/time/epoch';
+import { isActive, isItemShared } from '../items/item.predicates';
+import { intoUserIdentifier } from '../items/item.utils';
+import type { SanitizedPasskey } from '../passkeys/types';
+import { intoPasskeyCreationData } from '../passkeys/utils';
+import { isAutofillTargetMode } from '../urls/utils/autofill';
 
 const intoNativeAutofillPasskeys = (item: ItemRevision<'login'>): NativeAutofillPasskey[] =>
     item.data.content.passkeys.map((passkey) => ({

@@ -1,15 +1,14 @@
 import type { FC } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 
-import { store } from 'proton-pass-web/app/Store/store';
 import { c } from 'ttag';
 
+import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import useNotifications from '@proton/components/hooks/useNotifications';
 import { PassModal } from '@proton/pass/components/Layout/Modal/PassModal';
 import type { IapPlanOverride } from '@proton/pass/components/Onboarding/OnboardingUpgrade';
 import * as OnboardingUpgrade from '@proton/pass/components/Onboarding/OnboardingUpgrade';
@@ -20,6 +19,8 @@ import { getUserAccessIntent } from '@proton/pass/store/actions';
 import { withRevalidate } from '@proton/pass/store/request/enhancers';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import noop from '@proton/utils/noop';
+
+import { store } from 'proton-pass-web/app/Store/store';
 
 const PLAN_TYPE_MAP: Record<string, AvailablePlans> = {
     pass: PLANS.PASS,
