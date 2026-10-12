@@ -96,7 +96,7 @@ private extension AutoFillCoordinator {
     }
 
     func showConfigurationView() {
-        let view = ConfigurationView(isLoggedIn: .random(), onClose: { [weak self] in
+        let view = ConfigurationView(onClose: { [weak self] in
             guard let self else { return }
             cancelAutoFill()
         })

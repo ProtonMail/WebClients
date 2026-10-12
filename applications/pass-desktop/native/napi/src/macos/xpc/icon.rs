@@ -2,7 +2,7 @@ use crate::macos::swift_ffi;
 use napi::threadsafe_function::{ThreadsafeFunction, ThreadsafeFunctionCallMode};
 use std::ffi::CStr;
 use std::os::raw::c_char;
-use std::sync::Mutex;
+use std::sync::{Mutex, PoisonError};
 
 #[napi(object)]
 pub struct ItemIconRequest {
@@ -36,7 +36,7 @@ unsafe extern "C" fn rust_dispatch_icon_request(
 /// Registers the JS callback that fires when the extension requests an item icon.
 /// The callback receives an `ItemIconRequest` with (requestId, shareId, itemId).
 pub fn register_icon_callback(callback: ThreadsafeFunction<ItemIconRequest>) -> napi::Result<()> {
-    *ICON_CALLBACK.lock().unwrap() = Some(callback);
+    *ICON_CALLBACK.lock().unwrap_or_else(PoisonError::into_inner) = Some(callback);
     unsafe { swift_ffi::swift_register_icon_dispatch_fn(Some(rust_dispatch_icon_request)) }
     Ok(())
 }

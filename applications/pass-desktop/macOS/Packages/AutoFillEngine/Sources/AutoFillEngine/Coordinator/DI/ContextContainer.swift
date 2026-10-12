@@ -30,28 +30,26 @@ final class ContextContainer: SharedContainer, AutoRegistering {
         manager.defaultScope = .singleton
     }
 
-    func register(serviceIdentifiers: [ASCredentialServiceIdentifier],
-                  passkeyCredentialRequestParams: ASPasskeyCredentialRequestParameters?) {
+    func register(serviceIdentifiers: [ASCredentialServiceIdentifier] = [],
+                  passkeyCredentialRequestParams: ASPasskeyCredentialRequestParameters? = nil,
+                  passkeyRegistrationRequest: (any ASCredentialRequest)? = nil) {
         self.serviceIdentifiers.register { serviceIdentifiers }
         self.passkeyCredentialRequestParams.register { passkeyCredentialRequestParams }
-    }
-
-    func register(passkeyRegistrationRequest: any ASCredentialRequest) {
         self.passkeyRegistrationRequest.register { passkeyRegistrationRequest }
     }
 }
 
 extension ContextContainer {
     var serviceIdentifiers: Factory<[ASCredentialServiceIdentifier]> {
-        self { [] }
+        self { [] }.unique
     }
 
     var passkeyCredentialRequestParams: Factory<ASPasskeyCredentialRequestParameters?> {
-        self { nil }
+        self { nil }.unique
     }
 
     var passkeyRegistrationRequest: Factory<(any ASCredentialRequest)?> {
-        self { nil }
+        self { nil }.unique
     }
 
     var hostAppBridge: Factory<any HostAppBridgeProtocol> {

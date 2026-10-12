@@ -69,8 +69,8 @@ private extension HandleCredentialRequest {
                 let userHandle = Data(base64Encoded: passkey.userHandle) else {
                 throw AutoFillError.passkeyNotFound(combinedId)
             }
-            let serviceId = credentialIdentity.serviceIdentifier.identifier
-            let response = try resolvePasskeyChallenge(relyingPartyIdentifier: serviceId,
+            let rpId = credentialIdentity.relyingPartyIdentifier
+            let response = try resolvePasskeyChallenge(relyingPartyIdentifier: rpId,
                                                        clientDataHash: request.clientDataHash,
                                                        passkey: keyData)
             return ASPasskeyAssertionCredential(userHandle: userHandle,

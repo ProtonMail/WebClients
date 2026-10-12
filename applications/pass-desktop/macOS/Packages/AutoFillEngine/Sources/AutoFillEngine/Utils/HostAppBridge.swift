@@ -57,6 +57,10 @@ final class HostAppBridge: HostAppBridgeProtocol {
                 case let .success(object):
                     continuation.resume(returning: object)
 
+                case let .failure(error) where error.isXPCConnectionError:
+                    // The host app's mach service isn't reachable, i.e. the host app isn't running
+                    continuation.resume(returning: .init(isRunning: false, isUnlocked: false))
+
                 case let .failure(error):
                     continuation.resume(throwing: error)
                 }
@@ -132,10 +136,9 @@ final class HostAppBridge: HostAppBridgeProtocol {
     @concurrent
     func notifyItemAutofilled(shareId: String, itemId: String, url: String?) async throws {
         try await withCheckedThrowingContinuation { continuation in
-            withProxy(onSuccess: { proxy, finish in
+            withProxy(onSuccess: { proxy, complete in
                 proxy.notifyItemAutofilled(shareId: shareId, itemId: itemId, url: url)
-                continuation.resume()
-                finish()
+                complete { continuation.resume() }
             }, onError: { error in
                 continuation.resume(throwing: error)
             })
@@ -145,12 +148,11 @@ final class HostAppBridge: HostAppBridgeProtocol {
     @concurrent
     func getFavIcon(shareId: String, itemId: String) async throws -> Data? {
         try await withCheckedThrowingContinuation { continuation in
-            requestItemIcon(shareId: shareId, itemId: itemId) { [weak self] result in
-                guard let self else { return }
+            requestItemIcon(shareId: shareId, itemId: itemId) { result in
                 switch result {
                 case let .success(dataUrl):
                     do {
-                        let data = try parseBase64ImageUrl(dataUrl, shareId: shareId, itemId: itemId)
+                        let data = try Self.parseBase64ImageUrl(dataUrl, shareId: shareId, itemId: itemId)
                         continuation.resume(returning: data)
                     } catch {
                         continuation.resume(throwing: error)
@@ -166,7 +168,7 @@ final class HostAppBridge: HostAppBridgeProtocol {
     @concurrent
     func notifyPasskeyCreated(shareId: String, itemId: String, passkey: Passkey) async throws -> Bool {
         try await withCheckedThrowingContinuation { continuation in
-            withProxy(onSuccess: { proxy, finish in
+            withProxy(onSuccess: { proxy, complete in
                 proxy.notifyPasskeyCreated(shareId: shareId,
                                            itemId: itemId,
                                            keyId: passkey.keyId,
@@ -179,8 +181,7 @@ final class HostAppBridge: HostAppBridgeProtocol {
                                            userId: passkey.userId,
                                            credentialId: passkey.credentialId,
                                            userHandle: passkey.userHandle) { handled in
-                    continuation.resume(returning: handled)
-                    finish()
+                    complete { continuation.resume(returning: handled) }
                 }
             }, onError: { error in
                 continuation.resume(throwing: error)
@@ -191,10 +192,9 @@ final class HostAppBridge: HostAppBridgeProtocol {
 
 private extension HostAppBridge {
     func getHostState(completion: @escaping (Result<HostAppState, any Error>) -> Void) {
-        withProxy(onSuccess: { proxy, finish in
+        withProxy(onSuccess: { proxy, complete in
             proxy.getHostState { isRunning, isUnlocked in
-                completion(.success(.init(isRunning: isRunning, isUnlocked: isUnlocked)))
-                finish()
+                complete { completion(.success(.init(isRunning: isRunning, isUnlocked: isUnlocked))) }
             }
         }, onError: { error in
             completion(.failure(error))
@@ -203,10 +203,9 @@ private extension HostAppBridge {
 
     /// Asks Electron for every login it has and receives a JSON-encoded array back.
     func requestItems(passkeysOnly: Bool, completion: @escaping (Result<String?, any Error>) -> Void) {
-        withProxy(onSuccess: { proxy, finish in
+        withProxy(onSuccess: { proxy, complete in
             proxy.requestItems(passkeysOnly: passkeysOnly) { itemsJson in
-                completion(.success(itemsJson))
-                finish()
+                complete { completion(.success(itemsJson)) }
             }
         }, onError: { error in
             completion(.failure(error))
@@ -218,10 +217,9 @@ private extension HostAppBridge {
     func requestCredentials(shareId: String,
                             itemId: String,
                             completion: @escaping (Result<String?, any Error>) -> Void) {
-        withProxy(onSuccess: { proxy, finish in
+        withProxy(onSuccess: { proxy, complete in
             proxy.requestCredentials(shareId: shareId, itemId: itemId) { json in
-                completion(.success(json))
-                finish()
+                complete { completion(.success(json)) }
             }
         }, onError: { error in
             completion(.failure(error))
@@ -233,17 +231,16 @@ private extension HostAppBridge {
     func requestItemIcon(shareId: String,
                          itemId: String,
                          completion: @escaping (Result<String?, any Error>) -> Void) {
-        withProxy(onSuccess: { proxy, finish in
+        withProxy(onSuccess: { proxy, complete in
             proxy.requestItemIcon(shareId: shareId, itemId: itemId) { dataUrl in
-                completion(.success(dataUrl))
-                finish()
+                complete { completion(.success(dataUrl)) }
             }
         }, onError: { error in
             completion(.failure(error))
         })
     }
 
-    func parseBase64ImageUrl(_ url: String?, shareId: String, itemId: String) throws -> Data? {
+    static func parseBase64ImageUrl(_ url: String?, shareId: String, itemId: String) throws -> Data? {
         guard let url else { return nil }
         let parseError = AutoFillError.failedToParseBase64ImageUrl(shareId: shareId,
                                                                    itemId: itemId)
@@ -253,7 +250,11 @@ private extension HostAppBridge {
         return data
     }
 
-    func withProxy(onSuccess: (any PassXPCServiceProtocol, _ finish: @escaping () -> Void) -> Void,
+    /// `complete` must wrap the success completion: the reply block and the proxy error handler are not
+    /// mutually exclusive, so whichever fires first wins and later ones are ignored (avoids resuming a
+    /// continuation twice).
+    func withProxy(onSuccess: (any PassXPCServiceProtocol,
+                               _ complete: @escaping (() -> Void) -> Void) -> Void,
                    onError: @escaping (any Error) -> Void) {
         os_log("[XPC] Opening connection with machServiceName: %{public}@",
                log: log,
@@ -263,11 +264,20 @@ private extension HostAppBridge {
         conn.remoteObjectInterface = NSXPCInterface(with: PassXPCServiceProtocol.self)
 
         let lock = NSLock()
+        var didComplete = false
         var didFinishCleanly = false
-        let finish = {
-            lock.lock()
-            didFinishCleanly = true
-            lock.unlock()
+        // Returns `true` only for the first caller
+        let claimCompletion: (_ cleanly: Bool) -> Bool = { cleanly in
+            lock.withLock {
+                guard !didComplete else { return false }
+                didComplete = true
+                didFinishCleanly = cleanly
+                return true
+            }
+        }
+        let complete: (() -> Void) -> Void = { work in
+            guard claimCompletion(true) else { return }
+            work()
             conn.invalidate()
         }
 
@@ -275,10 +285,7 @@ private extension HostAppBridge {
             os_log("[XPC] Connection interrupted", log: log, type: .error)
         }
         conn.invalidationHandler = {
-            lock.lock()
-            let clean = didFinishCleanly
-            lock.unlock()
-            if clean {
+            if lock.withLock({ didFinishCleanly }) {
                 os_log("[XPC] Connection closed", log: log, type: .info)
             } else {
                 os_log("[XPC] Connection invalidated unexpectedly", log: log, type: .error)
@@ -288,17 +295,26 @@ private extension HostAppBridge {
 
         let proxy = conn.remoteObjectProxyWithErrorHandler { error in
             os_log("[XPC] Proxy error: %{public}@", log: log, type: .error, error.localizedDescription)
+            guard claimCompletion(false) else { return }
             onError(error)
             conn.invalidate()
         } as? any PassXPCServiceProtocol
 
         if let proxy {
-            onSuccess(proxy, finish)
+            onSuccess(proxy, complete)
         } else {
             os_log("[XPC] Protocol cast failed", log: log, type: .error)
+            guard claimCompletion(false) else { return }
             onError(AutoFillError.xpcProtocolCastFailed)
             conn.invalidate()
-            finish()
         }
+    }
+}
+
+private extension Error {
+    var isXPCConnectionError: Bool {
+        let error = self as NSError
+        return error.domain == NSCocoaErrorDomain &&
+            [NSXPCConnectionInvalid, NSXPCConnectionInterrupted].contains(error.code)
     }
 }

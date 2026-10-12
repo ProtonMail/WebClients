@@ -88,6 +88,7 @@ struct LoginListView: View {
                 RetryableErrorView(error: error) {
                     Task {
                         await viewModel.loadLogins()
+                        viewModel.filterLogins(searchTerm: searchTerm)
                     }
                 }
                 Spacer()
@@ -102,9 +103,12 @@ struct LoginListView: View {
         .animation(.default, value: viewModel.collection)
         // Required to make the format changes taken into account. SwiftUI bug?
         .animation(.default, value: dateDisplayFormat)
-        .task(id: searchTerm) {
+        .task {
             await viewModel.loadLogins()
             viewModel.filterLogins(searchTerm: searchTerm)
+        }
+        .onChange(of: searchTerm) { _, newSearchTerm in
+            viewModel.filterLogins(searchTerm: newSearchTerm)
         }
         .sheet(item: $sheet) { sheet in
             switch sheet {
@@ -112,7 +116,7 @@ struct LoginListView: View {
                 CreateLoginView(url: viewModel.domain)
 
             case .showSettings:
-                ConfigurationView(isLoggedIn: true, onClose: { self.sheet = nil })
+                ConfigurationView(onClose: { self.sheet = nil })
 
             case let .selectPasskey(login, params):
                 PasskeySelectionView(login: login,
@@ -294,7 +298,7 @@ private extension LoginListView {
                       }, header: {
                           if let domain = viewModel.domain {
                               if viewModel.collection.matched.isEmpty, searchTerm.isEmpty {
-                                  Text("No guggestions for \(domain)", bundle: .module)
+                                  Text("No suggestions for \(domain)", bundle: .module)
                               } else {
                                   Text("Suggestions for \(domain)", bundle: .module)
                               }

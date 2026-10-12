@@ -1,6 +1,6 @@
 use crate::macos::swift_ffi;
 use napi::threadsafe_function::{ThreadsafeFunction, ThreadsafeFunctionCallMode};
-use std::sync::Mutex;
+use std::sync::{Mutex, PoisonError};
 
 type PaymentSessionStateCallback = ThreadsafeFunction<bool>;
 static PAYMENT_SESSION_STATE_CALLBACK: Mutex<Option<PaymentSessionStateCallback>> = Mutex::new(None);
@@ -21,7 +21,7 @@ unsafe extern "C" fn rust_dispatch_payment_session_state(active: bool) {
 pub fn register_payment_session_state_callback(
     callback: PaymentSessionStateCallback,
 ) -> napi::Result<()> {
-    *PAYMENT_SESSION_STATE_CALLBACK.lock().unwrap() = Some(callback);
+    *PAYMENT_SESSION_STATE_CALLBACK.lock().unwrap_or_else(PoisonError::into_inner) = Some(callback);
     unsafe {
         swift_ffi::swift_register_payment_session_state_dispatch_fn(Some(
             rust_dispatch_payment_session_state,

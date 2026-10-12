@@ -2,7 +2,7 @@ use crate::macos::swift_ffi;
 use napi::threadsafe_function::{ThreadsafeFunction, ThreadsafeFunctionCallMode};
 use std::ffi::CStr;
 use std::os::raw::c_char;
-use std::sync::Mutex;
+use std::sync::{Mutex, PoisonError};
 
 #[napi(object)]
 pub struct CredentialsRequest {
@@ -36,7 +36,7 @@ unsafe extern "C" fn rust_dispatch_credentials_request(
 /// Registers the JS callback that fires when the extension requests the secret
 /// material for a single login. The callback receives a `CredentialsRequest`.
 pub fn register_credentials_callback(callback: ThreadsafeFunction<CredentialsRequest>) -> napi::Result<()> {
-    *CREDENTIALS_CALLBACK.lock().unwrap() = Some(callback);
+    *CREDENTIALS_CALLBACK.lock().unwrap_or_else(PoisonError::into_inner) = Some(callback);
     unsafe { swift_ffi::swift_register_credentials_dispatch_fn(Some(rust_dispatch_credentials_request)) }
     Ok(())
 }

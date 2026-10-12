@@ -2,7 +2,7 @@ use crate::macos::swift_ffi;
 use napi::threadsafe_function::{ThreadsafeFunction, ThreadsafeFunctionCallMode};
 use std::ffi::CStr;
 use std::os::raw::c_char;
-use std::sync::Mutex;
+use std::sync::{Mutex, PoisonError};
 
 #[napi(object)]
 pub struct ItemAutofilledRequest {
@@ -45,7 +45,7 @@ unsafe extern "C" fn rust_dispatch_item_autofilled(
 pub fn register_autofilled_callback(
     callback: ThreadsafeFunction<ItemAutofilledRequest>,
 ) -> napi::Result<()> {
-    *AUTOFILLED_CALLBACK.lock().unwrap() = Some(callback);
+    *AUTOFILLED_CALLBACK.lock().unwrap_or_else(PoisonError::into_inner) = Some(callback);
     unsafe { swift_ffi::swift_register_item_autofilled_dispatch_fn(Some(rust_dispatch_item_autofilled)) }
     Ok(())
 }

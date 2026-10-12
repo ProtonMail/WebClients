@@ -64,7 +64,7 @@ struct HostStatusView: View {
                         PassIcon.passLogo
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 32)
+                            .frame(width: 32, height: 32)
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                         if status.isLocked {
                             Image(systemName: "lock.fill")

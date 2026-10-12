@@ -119,7 +119,9 @@ final class LoginListViewModel {
 
 extension LoginListViewModel {
     func loadLogins() async {
-        guard allLogins.isEmpty || state.isError else { return }
+        if case .loaded = state {
+            return
+        }
         do {
             if state.isError {
                 state = .loading

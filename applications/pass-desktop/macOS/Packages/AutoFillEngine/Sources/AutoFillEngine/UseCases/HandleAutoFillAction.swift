@@ -41,7 +41,8 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
 
         case let .autofillPassword(login, associatedUrl):
             try await withCredentials(context: context, login: login) { credentials in
-                try await withTimeout(seconds: 3) {
+                // Best-effort bookkeeping: a failure here must not abort the autofill
+                try? await withTimeout(seconds: 3) {
                     try await bridge.notifyItemAutofilled(shareId: login.shareId,
                                                           itemId: login.itemId,
                                                           url: associatedUrl)

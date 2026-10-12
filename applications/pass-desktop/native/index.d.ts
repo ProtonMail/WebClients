@@ -113,7 +113,7 @@ export declare namespace native_macos {
     export function deliverItemIcon(requestId: string, iconDataUrl?: string | undefined | null): void;
     export function deliverItems(requestId: string, itemsJson?: string | undefined | null): void;
     export function deliverPasskeyCreationResult(requestId: string, handled: boolean): void;
-    export function enableAutofill(): void;
+    export function enableAutofill(): Promise<void>;
     export function fetchIapPlans(): Promise<string>;
     export function indexLogins(loginsJson: string): void;
     export function isAutofillEnabled(): boolean;

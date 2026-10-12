@@ -25,6 +25,9 @@ import Security
 
 private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-peer")
 
+/// How long a request forwarded to Electron may stay unanswered before the extension gets an empty reply
+private let kPendingReplyTimeout: TimeInterval = 5
+
 private let kAllowedBundleIDs = [
     "me.proton.pass.electron",
     "me.proton.pass.electron.autofill"
@@ -59,6 +62,7 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
     private let queue = DispatchQueue(label: "me.proton.pass.electron.xpcservice.state")
     private var _isRunning = false
     private var _isUnlocked = false
+    private var _hostConnectionId: ObjectIdentifier?
     private var _electronProxy: (any ElectronCallbackProtocol)?
     private var _pendingReplies: [String: (String?) -> Void] = [:]
     private var _pendingBoolReplies: [String: (Bool) -> Void] = [:]
@@ -73,21 +77,46 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
         queue.sync { (_isRunning, _isUnlocked) }
     }
 
-    func setRunning(_ value: Bool) {
+    func registerHost(_ conn: NSXPCConnection) {
+        let connectionId = ObjectIdentifier(conn)
         queue.sync {
-            _isRunning = value
-            if !value {
-                _isUnlocked = false
-            }
+            _hostConnectionId = connectionId
+            _isRunning = true
+            _isUnlocked = false
+            _electronProxy = conn.remoteObjectProxy as? any ElectronCallbackProtocol
+        }
+        conn.invalidationHandler = { [weak self] in
+            self?.unregisterHost(connectionId)
         }
     }
 
-    func setUnlocked(_ value: Bool) {
-        queue.sync { _isUnlocked = value }
+    func setUnlocked(_ value: Bool, from conn: NSXPCConnection?) {
+        let accepted = queue.sync {
+            guard let conn, _hostConnectionId == ObjectIdentifier(conn) else { return false }
+            _isUnlocked = value
+            return true
+        }
+        if !accepted {
+            os_log("Ignoring unlock state from unregistered connection", log: log, type: .error)
+        }
     }
 
-    func setElectronProxy(_ proxy: (any ElectronCallbackProtocol)?) {
-        queue.sync { _electronProxy = proxy }
+    private func unregisterHost(_ connectionId: ObjectIdentifier) {
+        let pending: (replies: [(String?) -> Void], boolReplies: [(Bool) -> Void])? = queue.sync {
+            // An older host connection may be invalidated after a new one registered
+            guard _hostConnectionId == connectionId else { return nil }
+            _hostConnectionId = nil
+            _isRunning = false
+            _isUnlocked = false
+            _electronProxy = nil
+            // Electron is gone, nobody will ever deliver these
+            let pending = (Array(_pendingReplies.values), Array(_pendingBoolReplies.values))
+            _pendingReplies.removeAll()
+            _pendingBoolReplies.removeAll()
+            return pending
+        }
+        pending?.replies.forEach { $0(nil) }
+        pending?.boolReplies.forEach { $0(false) }
     }
 
     func electronProxy() -> (any ElectronCallbackProtocol)? {
@@ -96,6 +125,9 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
 
     func storePendingReply(_ requestId: String, reply: @escaping (String?) -> Void) {
         queue.sync { _pendingReplies[requestId] = reply }
+        scheduleTimeout { [weak self] in
+            self?.completePendingReply(requestId, payload: nil)
+        }
     }
 
     func completePendingReply(_ requestId: String, payload: String?) {
@@ -105,11 +137,19 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
 
     func storePendingBoolReply(_ requestId: String, reply: @escaping (Bool) -> Void) {
         queue.sync { _pendingBoolReplies[requestId] = reply }
+        scheduleTimeout { [weak self] in
+            self?.completePendingBoolReply(requestId, payload: false)
+        }
     }
 
     func completePendingBoolReply(_ requestId: String, payload: Bool) {
         let reply = queue.sync { _pendingBoolReplies.removeValue(forKey: requestId) }
         reply?(payload)
+    }
+
+    /// Completing an already delivered request is a no-op as the reply has been removed by then
+    private func scheduleTimeout(_ onTimeout: @escaping () -> Void) {
+        DispatchQueue.global().asyncAfter(deadline: .now() + kPendingReplyTimeout, execute: onTimeout)
     }
 
     func listener(_ listener: NSXPCListener,
@@ -122,15 +162,6 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
         conn.exportedObject = handler
         // Allow service to call back to Electron on this connection
         conn.remoteObjectInterface = NSXPCInterface(with: ElectronCallbackProtocol.self)
-
-        handler.onRegisterHost = { [weak self, weak conn] in
-            guard let self, let conn else { return }
-            setElectronProxy(conn.remoteObjectProxy as? any ElectronCallbackProtocol)
-            conn.invalidationHandler = { [weak self] in
-                self?.setRunning(false)
-                self?.setElectronProxy(nil)
-            }
-        }
 
         conn.resume()
         return true

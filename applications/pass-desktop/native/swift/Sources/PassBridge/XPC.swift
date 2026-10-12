@@ -201,6 +201,7 @@ private final class HostConnectionManager {
     static let shared = HostConnectionManager()
     private var connection: NSXPCConnection?
     private var shouldReconnect = false
+    private var lastUnlocked: Bool?
 
     func connect() {
         shouldReconnect = true
@@ -231,6 +232,9 @@ private final class HostConnectionManager {
         p.registerHost {
             os_log("registerHost reply received from XPC service", log: log, type: .info)
         }
+        if let lastUnlocked {
+            p.notifyHostUnlocked(lastUnlocked)
+        }
     }
 
     func disconnect() {
@@ -241,6 +245,7 @@ private final class HostConnectionManager {
     }
 
     func notifyUnlocked(_ isUnlocked: Bool) {
+        lastUnlocked = isUnlocked
         guard let conn = connection else {
             os_log("notifyUnlocked(%{public}@) ignored — no connection", log: log, type: .error, isUnlocked ? "true" : "false")
             return

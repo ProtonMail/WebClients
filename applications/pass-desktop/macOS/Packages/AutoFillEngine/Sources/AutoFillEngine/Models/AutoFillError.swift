@@ -62,7 +62,7 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
             "XPC protocol cast failed"
 
         case let .notUTF8String(functionName):
-            "Not UTF8 string (\(functionName)"
+            "Not UTF8 string (\(functionName))"
 
         case let .unknownCombinedId(id):
             "Unknown combined ID \(id)"

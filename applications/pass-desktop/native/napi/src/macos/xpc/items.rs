@@ -1,7 +1,7 @@
 use crate::macos::swift_ffi;
 use napi::threadsafe_function::{ThreadsafeFunction, ThreadsafeFunctionCallMode};
 use std::ffi::CStr;
-use std::sync::Mutex;
+use std::sync::{Mutex, PoisonError};
 
 #[napi(object)]
 pub struct ItemsRequest {
@@ -32,7 +32,7 @@ unsafe extern "C" fn rust_dispatch_items_request(
 /// Registers the JS callback that fires when the extension requests items.
 /// The callback receives an `ItemsRequest` with (requestId, passkeysOnly).
 pub fn register_items_callback(callback: ThreadsafeFunction<ItemsRequest>) -> napi::Result<()> {
-    *ITEMS_CALLBACK.lock().unwrap() = Some(callback);
+    *ITEMS_CALLBACK.lock().unwrap_or_else(PoisonError::into_inner) = Some(callback);
     unsafe { swift_ffi::swift_register_items_dispatch_fn(Some(rust_dispatch_items_request)) }
     Ok(())
 }

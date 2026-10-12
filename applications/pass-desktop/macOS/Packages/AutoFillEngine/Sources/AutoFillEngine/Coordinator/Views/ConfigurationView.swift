@@ -32,31 +32,25 @@ struct ConfigurationView: View {
     @AppStorage(.dateDisplayFormat) private var dateDisplayFormat = DateDisplayFormat.absoluteRelative
     private let openHostApp = resolve(\UseCaseContainer.openHostApp)
     var bundle: Bundle = .main
-    let isLoggedIn: Bool
     let onClose: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
-            if isLoggedIn {
-                titleWith(subtitle: #localized("Version %@", bundle: .module, bundle.fullAppVersion))
+            titleWith(subtitle: #localized("Version %@", bundle: .module, bundle.fullAppVersion))
 
-                VStack(spacing: 0) {
-                    autoFillTriggerOption
-                    divider
-                    copy2FAOption
-                }
-                .groupBoxed(paddingEdges: [.horizontal, .bottom])
-
-                VStack(spacing: 0) {
-                    showDatesOptions
-                    divider
-                    dateDisplayFormatOption
-                }
-                .groupBoxed(paddingEdges: [.horizontal, .bottom])
-            } else {
-                titleWith(subtitle: #localized("Please sign in to use Proton Pass AutoFill extension",
-                                               bundle: .module))
+            VStack(spacing: 0) {
+                autoFillTriggerOption
+                divider
+                copy2FAOption
             }
+            .groupBoxed(paddingEdges: [.horizontal, .bottom])
+
+            VStack(spacing: 0) {
+                showDatesOptions
+                divider
+                dateDisplayFormatOption
+            }
+            .groupBoxed(paddingEdges: [.horizontal, .bottom])
 
             Divider()
 
@@ -88,7 +82,7 @@ private extension ConfigurationView {
             PassIcon.passLogo
                 .resizable()
                 .scaledToFit()
-                .frame(width: 32)
+                .frame(width: 32, height: 32)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading) {
                 Text(verbatim: "Proton Pass")

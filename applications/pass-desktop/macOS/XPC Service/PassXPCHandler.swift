@@ -27,7 +27,6 @@ private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-ser
 final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     private let service: PassXPCServiceDelegate
     private weak var connection: NSXPCConnection?
-    var onRegisterHost: (() -> Void)?
 
     init(service: PassXPCServiceDelegate, connection: NSXPCConnection) {
         self.service = service
@@ -36,14 +35,15 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
 
     func registerHost(withReply reply: () -> Void) {
         os_log("registerHost called", log: log, type: .info)
-        service.setRunning(true)
-        onRegisterHost?()
+        if let connection {
+            service.registerHost(connection)
+        }
         reply()
     }
 
     func notifyHostUnlocked(_ isUnlocked: Bool) {
         os_log("notifyHostUnlocked(%{public}@)", log: log, type: .info, isUnlocked ? "true" : "false")
-        service.setUnlocked(isUnlocked)
+        service.setUnlocked(isUnlocked, from: connection)
     }
 
     func getHostState(withReply reply: (Bool, Bool) -> Void) {

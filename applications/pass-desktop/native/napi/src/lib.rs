@@ -130,9 +130,17 @@ pub mod native_macos {
         run_if_macos(|| Ok(activation::can_enable_autofill_in_app()))
     }
 
+    // Runs off the Electron main thread: the system enable-AutoFill prompt needs the app's
+    // main thread free, and the Swift side blocks until the user answers it.
     #[napi]
-    pub fn enable_autofill() -> napi::Result<()> {
-        run_if_macos(|| napi_res!(activation::enable_autofill()))
+    pub async fn enable_autofill() -> napi::Result<()> {
+        run_if_macos_async(|| async {
+            let result = tokio::task::spawn_blocking(activation::enable_autofill)
+                .await
+                .map_err(|e| napi::Error::from_reason(e.to_string()))?;
+            napi_res!(result)
+        })
+        .await
     }
 
     #[napi]

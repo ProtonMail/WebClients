@@ -2,7 +2,7 @@ use crate::macos::swift_ffi;
 use napi::threadsafe_function::{ThreadsafeFunction, ThreadsafeFunctionCallMode};
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
-use std::sync::Mutex;
+use std::sync::{Mutex, PoisonError};
 
 #[napi(object)]
 pub struct HttpRequest {
@@ -45,7 +45,7 @@ unsafe extern "C" fn rust_dispatch_http_request(
 /// Registers the JS callback that fires when the Payment SDK needs an HTTP request performed.
 /// The callback receives an `HttpRequest`; reply via `deliver_http_response` with the same requestId.
 pub fn register_http_callback(callback: ThreadsafeFunction<HttpRequest>) -> napi::Result<()> {
-    *HTTP_CALLBACK.lock().unwrap() = Some(callback);
+    *HTTP_CALLBACK.lock().unwrap_or_else(PoisonError::into_inner) = Some(callback);
     unsafe { swift_ffi::swift_register_http_dispatch_fn(Some(rust_dispatch_http_request)) }
     Ok(())
 }

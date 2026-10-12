@@ -2,7 +2,7 @@ use crate::macos::swift_ffi;
 use napi::threadsafe_function::{ThreadsafeFunction, ThreadsafeFunctionCallMode};
 use std::ffi::{CStr, CString};
 use std::os::raw::c_char;
-use std::sync::Mutex;
+use std::sync::{Mutex, PoisonError};
 
 #[napi(object)]
 pub struct PasskeyData {
@@ -79,7 +79,7 @@ unsafe extern "C" fn rust_dispatch_passkey_creation(
 pub fn register_passkey_creation_callback(
     callback: ThreadsafeFunction<PasskeyCreationRequest>,
 ) -> napi::Result<()> {
-    *PASSKEY_CREATION_CALLBACK.lock().unwrap() = Some(callback);
+    *PASSKEY_CREATION_CALLBACK.lock().unwrap_or_else(PoisonError::into_inner) = Some(callback);
     unsafe { swift_ffi::swift_register_passkey_creation_dispatch_fn(Some(rust_dispatch_passkey_creation)) }
     Ok(())
 }
