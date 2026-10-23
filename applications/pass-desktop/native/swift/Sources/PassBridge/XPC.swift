@@ -199,32 +199,53 @@ private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol 
 
 private final class HostConnectionManager {
     static let shared = HostConnectionManager()
+    private let lock = NSLock()
     private var connection: NSXPCConnection?
     private var shouldReconnect = false
     private var lastUnlocked: Bool?
 
     func connect() {
-        shouldReconnect = true
-        guard connection == nil else {
+        let conn: NSXPCConnection? = lock.withLock {
+            shouldReconnect = true
+            guard connection == nil else { return nil }
+            let conn = makeConnection()
+            connection = conn
+            return conn
+        }
+        guard let conn else {
             os_log("connect() skipped — connection already exists", log: log, type: .info)
             return
         }
+        conn.resume()
+        registerHost(on: conn)
+    }
+
+    private func makeConnection() -> NSXPCConnection {
         os_log("connect() opening NSXPCConnection(serviceName: %{public}@)", log: log, type: .info, kXPCServiceName)
         let conn = NSXPCConnection(serviceName: kXPCServiceName)
+        let connId = ObjectIdentifier(conn)
         conn.remoteObjectInterface = NSXPCInterface(with: PassXPCServiceProtocol.self)
         conn.exportedInterface = NSXPCInterface(with: ElectronCallbackProtocol.self)
         conn.exportedObject = ElectronCallbackHandler.shared
-        conn.interruptionHandler = {
-            os_log("XPC connection interrupted", log: log, type: .error)
+        conn.interruptionHandler = { [weak self, weak conn] in
+            os_log("XPC connection interrupted — re-registering host", log: log, type: .error)
+            guard let self, let conn, lock.withLock({ self.shouldReconnect }) else { return }
+            registerHost(on: conn)
         }
         conn.invalidationHandler = { [weak self] in
             os_log("XPC connection invalidated", log: log, type: .error)
-            self?.connection = nil
-            guard self?.shouldReconnect == true else { return }
-            DispatchQueue.global().asyncAfter(deadline: .now() + 1) { self?.connect() }
+            guard let self else { return }
+            let reconnect = lock.withLock {
+                if let current = self.connection, ObjectIdentifier(current) == connId { self.connection = nil }
+                return self.shouldReconnect
+            }
+            guard reconnect else { return }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 1) { [weak self] in self?.connect() }
         }
-        conn.resume()
-        connection = conn
+        return conn
+    }
+
+    private func registerHost(on conn: NSXPCConnection) {
         guard let p = proxy(on: conn) else {
             os_log("proxy() returned nil — protocol cast failed", log: log, type: .error)
             return
@@ -232,45 +253,56 @@ private final class HostConnectionManager {
         p.registerHost {
             os_log("registerHost reply received from XPC service", log: log, type: .info)
         }
-        if let lastUnlocked {
-            p.notifyHostUnlocked(lastUnlocked)
+        lock.withLock {
+            if let lastUnlocked {
+                p.notifyHostUnlocked(lastUnlocked)
+            }
         }
     }
 
     func disconnect() {
         os_log("disconnect()", log: log, type: .info)
-        shouldReconnect = false
-        connection?.invalidate()
-        connection = nil
+        let conn = lock.withLock {
+            shouldReconnect = false
+            defer { connection = nil }
+            return connection
+        }
+        conn?.invalidate()
     }
 
     func notifyUnlocked(_ isUnlocked: Bool) {
-        lastUnlocked = isUnlocked
-        guard let conn = connection else {
-            os_log("notifyUnlocked(%{public}@) ignored — no connection", log: log, type: .error, isUnlocked ? "true" : "false")
-            return
+        lock.withLock {
+            lastUnlocked = isUnlocked
+            guard let conn = connection else {
+                os_log("notifyUnlocked(%{public}@) ignored — no connection", log: log, type: .error, isUnlocked ? "true" : "false")
+                return
+            }
+            os_log("notifyUnlocked(%{public}@) sending", log: log, type: .info, isUnlocked ? "true" : "false")
+            proxy(on: conn)?.notifyHostUnlocked(isUnlocked)
         }
-        os_log("notifyUnlocked(%{public}@) sending", log: log, type: .info, isUnlocked ? "true" : "false")
-        proxy(on: conn)?.notifyHostUnlocked(isUnlocked)
+    }
+
+    private var currentConnection: NSXPCConnection? {
+        lock.withLock { connection }
     }
 
     func deliverItems(requestId: String, itemsJson: String?) {
-        guard let conn = connection else { return }
+        guard let conn = currentConnection else { return }
         proxy(on: conn)?.deliverItems(requestId: requestId, itemsJson: itemsJson)
     }
 
     func deliverCredentials(requestId: String, credentialsJson: String?) {
-        guard let conn = connection else { return }
+        guard let conn = currentConnection else { return }
         proxy(on: conn)?.deliverCredentials(requestId, credentialsJson: credentialsJson)
     }
 
     func deliverItemIcon(requestId: String, iconDataURL: String?) {
-        guard let conn = connection else { return }
+        guard let conn = currentConnection else { return }
         proxy(on: conn)?.deliverItemIcon(requestId: requestId, iconDataURL: iconDataURL)
     }
 
     func deliverPasskeyCreationResult(requestId: String, handled: Bool) {
-        guard let conn = connection else { return }
+        guard let conn = currentConnection else { return }
         proxy(on: conn)?.deliverPasskeyCreationResult(requestId: requestId, handled: handled)
     }
 
