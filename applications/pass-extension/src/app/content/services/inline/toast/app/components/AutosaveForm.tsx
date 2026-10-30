@@ -22,11 +22,12 @@ import { useIFrameAppController, useIFrameAppState } from '../../../../../../../
 
 type Props = {
     busy: boolean;
+    disabled?: boolean;
     data: AutosavePayload;
     form: FormikContextType<AutosaveFormValues>;
 };
 
-export const AutosaveForm: FC<Props> = ({ data, busy, form }) => {
+export const AutosaveForm: FC<Props> = ({ data, busy, disabled = false, form }) => {
     const { onTelemetry } = usePassCore();
     const { settings, domain } = useIFrameAppState();
     const controller = useIFrameAppController();
@@ -96,7 +97,14 @@ export const AutosaveForm: FC<Props> = ({ data, busy, form }) => {
                 >
                     {c('Action').t`Not now`}
                 </Button>
-                <Button pill color="norm" type="submit" loading={busy} disabled={busy} className="flex-auto">
+                <Button
+                    pill
+                    color="norm"
+                    type="submit"
+                    loading={busy}
+                    disabled={busy || disabled}
+                    className="flex-auto"
+                >
                     <span className="text-ellipsis">
                         {(() => {
                             const { type } = form.values;

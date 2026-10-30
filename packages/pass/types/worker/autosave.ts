@@ -42,3 +42,7 @@ export type AutosavePayload = (AutosaveCreatePayload | AutosaveUpdatePayload) & 
 type AutosavePromptData = (AutosaveCreate | AutosaveUpdate<AutosaveCandidates>) & { isCurrentProtonAccount: boolean };
 export type AutosavePrompt = { shouldPrompt: false } | { shouldPrompt: true; data: AutosavePromptData };
 export type WithAutosavePrompt<T> = T & { autosave: AutosavePrompt };
+
+export type AutosaveRelatedLoginsRequest = FormCredentials & { iframeUrl?: MaybeNull<string> };
+export type AutosaveRelatedLoginsResult = AutosaveCandidates;
+export type AutosaveAddUrlRequest = SelectedItem & { iframeUrl?: MaybeNull<string> };

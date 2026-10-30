@@ -1,7 +1,9 @@
 import type { MockInstance, MockedFunction } from 'vitest';
 
+import { logger } from '@proton/pass/utils/logger';
+
 import { sendSafariMessage as sendSafari } from './safari';
-import { webauthnFetcher } from './webauthn';
+import { fetchRelatedOrigins, webauthnFetcher } from './webauthn';
 
 vi.mock('./safari');
 
@@ -13,7 +15,7 @@ const ORIGINS = ['https://www.proton.test', 'https://proton.test'];
 const FETCH_OPTIONS = { credentials: 'omit', referrerPolicy: 'no-referrer' };
 
 const fetchResponse = (url: string, json: unknown, status = 200) =>
-    ({ ok: status === 200, status, url, json: async () => json }) as unknown as Response;
+    ({ ok: status === 200, status, url, headers: new Headers(), json: async () => json }) as unknown as Response;
 
 const badJson = async () => {
     throw new SyntaxError('Unexpected token');
@@ -110,5 +112,87 @@ describe('webauthnFetcher', () => {
             sendSafariMessage.mockResolvedValue(nativeResponse({ origins: 'nope' }));
             await expect(webauthnFetcher(WELL_KNOWN)).resolves.toEqual({ origins: [] });
         });
+    });
+});
+
+describe('fetchRelatedOrigins', () => {
+    let fetchSpy: MockInstance;
+    const FACEBOOK_WELL_KNOWN = 'https://facebook.com/.well-known/webauthn';
+
+    beforeAll(() => {
+        fetchSpy = vi.spyOn(globalThis, 'fetch');
+    });
+
+    afterAll(() => fetchSpy.mockRestore());
+
+    beforeEach(() => {
+        fetchSpy.mockReset();
+        setBuildTarget('test');
+    });
+
+    test('should return the origins listed by the domain', async () => {
+        fetchSpy.mockResolvedValue(fetchResponse(FACEBOOK_WELL_KNOWN, { origins: ORIGINS }));
+        await expect(fetchRelatedOrigins('facebook.com')).resolves.toEqual(ORIGINS);
+        expect(fetchSpy).toHaveBeenCalledWith(FACEBOOK_WELL_KNOWN, expect.objectContaining(FETCH_OPTIONS));
+    });
+
+    test('should accept a redirect within the same domain', async () => {
+        fetchSpy.mockResolvedValue(
+            fetchResponse('https://www.facebook.com/.well-known/webauthn', { origins: ORIGINS })
+        );
+        await expect(fetchRelatedOrigins('facebook.com')).resolves.toEqual(ORIGINS);
+    });
+
+    test('should ignore a redirect to http', async () => {
+        fetchSpy.mockResolvedValue(fetchResponse('http://facebook.com/.well-known/webauthn', { origins: ORIGINS }));
+        await expect(fetchRelatedOrigins('facebook.com')).resolves.toEqual([]);
+    });
+
+    test('should ignore a file larger than 64 KB', async () => {
+        const response = fetchResponse(FACEBOOK_WELL_KNOWN, { origins: ORIGINS });
+        Object.assign(response, { headers: new Headers({ 'content-length': String(65 * 1024) }) });
+        fetchSpy.mockResolvedValue(response);
+
+        await expect(fetchRelatedOrigins('facebook.com')).resolves.toEqual([]);
+    });
+
+    test('should cancel the request after 3 seconds', async () => {
+        fetchSpy.mockResolvedValue(fetchResponse(FACEBOOK_WELL_KNOWN, { origins: ORIGINS }));
+        await fetchRelatedOrigins('facebook.com');
+
+        const [, options] = fetchSpy.mock.lastCall!;
+        expect(options.signal).toBeInstanceOf(AbortSignal);
+    });
+
+    test('should ignore a redirect to another domain', async () => {
+        fetchSpy.mockResolvedValue(fetchResponse('https://evil.com/.well-known/webauthn', { origins: ORIGINS }));
+        await expect(fetchRelatedOrigins('facebook.com')).resolves.toEqual([]);
+    });
+
+    test('should return no origins when the request fails', async () => {
+        fetchSpy.mockResolvedValue(fetchResponse(FACEBOOK_WELL_KNOWN, {}, 404));
+        await expect(fetchRelatedOrigins('facebook.com')).resolves.toEqual([]);
+    });
+
+    test('should not log the domain', async () => {
+        const info = vi.spyOn(logger, 'info');
+        const error = vi.spyOn(logger, 'error');
+        fetchSpy.mockRejectedValue(new Error('network'));
+
+        await fetchRelatedOrigins('facebook.com');
+
+        const logged = JSON.stringify([...info.mock.calls, ...error.mock.calls]);
+        expect(logged).not.toContain('facebook');
+    });
+
+    test('should give up after 3 seconds', async () => {
+        vi.useFakeTimers();
+        fetchSpy.mockReturnValue(new Promise(() => {}));
+
+        const origins = fetchRelatedOrigins('facebook.com');
+        await vi.advanceTimersByTimeAsync(3_000);
+
+        await expect(origins).resolves.toEqual([]);
+        vi.useRealTimers();
     });
 });

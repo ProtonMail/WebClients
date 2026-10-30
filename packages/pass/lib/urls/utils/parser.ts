@@ -81,3 +81,8 @@ export const parseUrl = (url?: string, customPrivateDomains?: MaybeNull<Set<stri
         cleanUrl: check.cleanUrl,
     };
 };
+
+export const hasPublicSuffix = (domain: string) => {
+    const { isIp, isIcann, isPrivate } = parse(domain, { allowPrivateDomains: true, detectIp: true });
+    return !isIp && Boolean(isIcann || isPrivate);
+};

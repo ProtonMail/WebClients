@@ -4,14 +4,17 @@ import { filesFormInitializer } from '@proton/pass/lib/file-attachments/helpers'
 import { itemBuilder } from '@proton/pass/lib/items/item.builder';
 import { hasUserIdentifier, matchesLoginPassword } from '@proton/pass/lib/items/item.predicates';
 import { intoLoginItemPreview } from '@proton/pass/lib/items/item.utils';
-import { parseUrl } from '@proton/pass/lib/urls/utils/parser';
+import { getAutofillTargetDomains, getAutofillUrls } from '@proton/pass/lib/urls/utils/autofill';
+import { hasPublicSuffix, parseUrl } from '@proton/pass/lib/urls/utils/parser';
 import { intoDomainWithPort } from '@proton/pass/lib/urls/utils/utils';
 import { itemCreate, itemEdit } from '@proton/pass/store/actions/creators/item';
-import { selectAutosaveCandidate } from '@proton/pass/store/selectors/autosave';
+import { selectAutosaveCandidate, selectLoginsWithCredentials } from '@proton/pass/store/selectors/autosave';
 import { selectNonOptimisticItem } from '@proton/pass/store/selectors/items';
 import { selectVisibleWritableShares } from '@proton/pass/store/selectors/shares';
-import { selectAllAddresses, selectUser } from '@proton/pass/store/selectors/user';
+import { selectAllAddresses, selectFeatureFlag, selectUser } from '@proton/pass/store/selectors/user';
 import type { State } from '@proton/pass/store/types';
+import { PassFeature } from '@proton/pass/types/api/features';
+import type { LoginItem, SelectedItem } from '@proton/pass/types/data/items';
 import { AutofillMode } from '@proton/pass/types/protobuf';
 import type { AutosavePrompt } from '@proton/pass/types/worker/autosave';
 import { AutosaveMode } from '@proton/pass/types/worker/autosave';
@@ -20,10 +23,42 @@ import { prop } from '@proton/pass/utils/fp/lens';
 import { canonicalizeInternalEmail, validateEmailAddress } from '@proton/shared/lib/helpers/email';
 
 import { validateFormCredentials } from '../../../lib/utils/form-entry';
+import { fetchRelatedOrigins } from '../../../lib/utils/webauthn';
 import { WorkerMessageType } from '../../../types/messages';
 import config from '../../config';
 import WorkerMessageBroker from '../channel';
 import { withContext } from '../context/inject';
+import type { WorkerContextInterface } from '../context/types';
+
+const intoAutosaveUrl = (pageUrl?: string) => {
+    const { domain, subdomain, port, protocol } = parseUrl(pageUrl);
+    return intoDomainWithPort({ domain: subdomain ?? domain, port, protocol });
+};
+
+/** Do not unwrap optimistic state during autosave service
+ * updates. We increment revision numbers optimistically but
+ * don't track failed actions in this service (unlike in UI). */
+const editLogin = (
+    ctx: WorkerContextInterface,
+    { shareId, itemId }: SelectedItem,
+    update: (item: ReturnType<typeof itemBuilder<'login'>>) => void
+) => {
+    const currentItem = selectNonOptimisticItem<'login'>(shareId, itemId)(ctx.service.store.getState());
+    if (!currentItem) throw new Error(c('Error').t`Item does not exist`);
+
+    const item = itemBuilder('login', currentItem.data);
+    update(item);
+
+    return ctx.service.store
+        .dispatchAsyncRequest(itemEdit, {
+            ...item.data,
+            lastRevision: currentItem.revision,
+            itemId,
+            shareId,
+            files: filesFormInitializer(),
+        })
+        .then((res) => res.type === 'success');
+};
 
 const isCurrentProtonAccountLogin = (state: State, domain: string, userIdentifier: string): boolean => {
     if (domain !== parseUrl(config.SSO_URL).domain) return false;
@@ -126,12 +161,9 @@ export const createAutoSaveService = () => {
     WorkerMessageBroker.registerMessage(
         WorkerMessageType.AUTOSAVE_REQUEST,
         withContext(async (ctx, { payload }, sender) => {
-            const state = ctx.service.store.getState();
-
             /** - For sub-frame autosaves, we save the login for the iframe URL and not the page embedding it.
              * - Top-frame autosaves have no `iframeUrl` and use `sender.tab.url`. */
-            const { domain, subdomain, port, protocol } = parseUrl(payload.iframeUrl ?? sender.tab?.url);
-            const url = intoDomainWithPort({ domain: subdomain ?? domain, port, protocol });
+            const url = intoAutosaveUrl(payload.iframeUrl ?? sender.tab?.url);
 
             if (payload.type === AutosaveMode.NEW) {
                 const item = itemBuilder('login');
@@ -163,41 +195,89 @@ export const createAutoSaveService = () => {
             }
 
             if (payload.type === AutosaveMode.UPDATE) {
-                const { shareId, itemId } = payload;
-
-                /** Do not unwrap optimistic state during autosave service
-                 * updates. We increment revision numbers optimistically but
-                 * don't track failed actions in this service (unlike in UI).*/
-                const currentItem = selectNonOptimisticItem<'login'>(shareId, itemId)(state);
-                if (!currentItem) throw new Error(c('Error').t`Item does not exist`);
-
-                const item = itemBuilder('login', currentItem.data);
-                const content = item.get('content');
                 const { passkey } = payload;
 
-                item.get('metadata').set('name', payload.name);
+                return editLogin(ctx, payload, (item) => {
+                    item.get('metadata').set('name', payload.name);
 
-                content
-                    .set('password', (password) => (passkey ? password : payload.password))
-                    .set('passkeys', (passkeys) => (passkey ? [...passkeys, passkey] : passkeys));
+                    const content = item.get('content');
+                    content
+                        .set('password', (password) => (passkey ? password : payload.password))
+                        .set('passkeys', (passkeys) => (passkey ? [...passkeys, passkey] : passkeys));
 
-                // TODO: migrate to use Rust's email validation
-                const isEmail = validateEmailAddress(payload.userIdentifier);
-                const userIdKey = isEmail ? 'itemEmail' : 'itemUsername';
-                content.set(userIdKey, (value) => (passkey ? value : payload.userIdentifier));
-
-                return ctx.service.store
-                    .dispatchAsyncRequest(itemEdit, {
-                        ...item.data,
-                        lastRevision: currentItem.revision,
-                        itemId,
-                        shareId,
-                        files: filesFormInitializer(),
-                    })
-                    .then((res) => res.type === 'success');
+                    // TODO: migrate to use Rust's email validation
+                    const isEmail = validateEmailAddress(payload.userIdentifier);
+                    const userIdKey = isEmail ? 'itemEmail' : 'itemUsername';
+                    content.set(userIdKey, (value) => (passkey ? value : payload.userIdentifier));
+                });
             }
 
             return false;
+        })
+    );
+
+    /** Logins with the same credentials on another site that lists this page in its `/.well-known/webauthn` file */
+    WorkerMessageBroker.registerMessage(
+        WorkerMessageType.AUTOSAVE_RELATED_LOGINS,
+        withContext(async (ctx, { payload }, sender) => {
+            const state = ctx.service.store.getState();
+            if (!selectFeatureFlag(PassFeature.PassAutosaveRelatedOrigins)(state)) return { candidates: [] };
+
+            const pageUrl = payload.iframeUrl ?? sender.tab?.url;
+            const currentDomain = parseUrl(pageUrl).domain;
+            const currentOrigin = pageUrl ? new URL(pageUrl).origin : null;
+            if (!currentDomain || !currentOrigin) return { candidates: [] };
+
+            const shareIds = selectVisibleWritableShares(state).map(prop('shareId'));
+            /** An existing rule for this site, including `Never`, takes precedence */
+            const hasRuleOnCurrentDomain = (item: LoginItem) =>
+                getAutofillUrls(item.data.content.autofillUrls).some((url) => parseUrl(url).domain === currentDomain);
+
+            const sameCredentials = selectLoginsWithCredentials({ ...payload, shareIds })(state).filter(
+                (item) => !hasRuleOnCurrentDomain(item)
+            );
+
+            const otherDomains = new Map(
+                sameCredentials.map((item) => [
+                    item,
+                    getAutofillTargetDomains(item.data.content.autofillUrls).filter(hasPublicSuffix),
+                ])
+            );
+
+            const domains = new Set(Array.from(otherDomains.values()).flat());
+            const listingCurrentOrigin = new Set(
+                (
+                    await Promise.all(
+                        Array.from(domains, async (domain) =>
+                            (await fetchRelatedOrigins(domain)).includes(currentOrigin) ? [domain] : []
+                        )
+                    )
+                ).flat()
+            );
+
+            const related = sameCredentials.filter((item) =>
+                otherDomains.get(item)?.some((domain) => listingCurrentOrigin.has(domain))
+            );
+
+            return { candidates: related.map(intoLoginItemPreview) };
+        })
+    );
+
+    WorkerMessageBroker.registerMessage(
+        WorkerMessageType.AUTOSAVE_ADD_URL,
+        withContext(async (ctx, { payload }, sender) => {
+            const url = intoAutosaveUrl(payload.iframeUrl ?? sender.tab?.url);
+            if (!url) return false;
+
+            return editLogin(ctx, payload, (item) =>
+                item
+                    .get('content')
+                    .set('autofillUrls', (autofillUrls) =>
+                        autofillUrls.some((autofillUrl) => autofillUrl.url === url)
+                            ? autofillUrls
+                            : [...autofillUrls, { url, mode: AutofillMode.Default }]
+                    )
+            );
         })
     );
 
