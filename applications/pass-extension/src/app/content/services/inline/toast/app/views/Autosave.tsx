@@ -88,13 +88,17 @@ export const Autosave: FC<Props> = ({ data }) => {
      * submission : do not discard the form data */
     const shouldDiscard = data.submittedAt !== null;
 
-    const save = (message: Parameters<typeof contentScriptMessage>[0], onFailure?: () => void) => {
+    const save = (
+        message: Parameters<typeof contentScriptMessage>[0],
+        { onSuccess, onFailure }: { onSuccess?: () => void; onFailure?: () => void } = {}
+    ) => {
         setBusy(true);
 
         return sendMessage(contentScriptMessage(message))
             .then((result) => {
                 if (result.type === 'success') {
                     onTelemetry(TelemetryEventName.AutosaveDone, {}, {});
+                    onSuccess?.();
                     controller.close?.({ discard: true });
                 } else {
                     onFailure?.();
@@ -144,8 +148,9 @@ export const Autosave: FC<Props> = ({ data }) => {
                 );
             }
 
-            return save({ type: WorkerMessageType.AUTOSAVE_REQUEST, payload: values }, () =>
-                setAttempt((prev) => prev + 1)
+            return save(
+                { type: WorkerMessageType.AUTOSAVE_REQUEST, payload: values },
+                { onFailure: () => setAttempt((prev) => prev + 1) }
             );
         },
     });
@@ -195,8 +200,19 @@ export const Autosave: FC<Props> = ({ data }) => {
         };
     }, [data.type, data.userIdentifier, data.password, data.iframeUrl]);
 
+    useTelemetryEvent(TelemetryEventName.AutosaveRelatedDisplay, {}, data.telemetry)([visible, showRelatedLogins]);
+
+    const dismissRelated = (dismissReason: 'close' | 'disable' | 'create_new') => {
+        if (showRelatedLogins) {
+            onTelemetry(TelemetryEventName.AutosaveRelatedDismissed, {}, { dismissReason, ...data.telemetry });
+        }
+    };
+
     const addWebsite = ({ shareId, itemId }: LoginItemPreview) =>
-        save({ type: WorkerMessageType.AUTOSAVE_ADD_URL, payload: { shareId, itemId, iframeUrl: data.iframeUrl } });
+        save(
+            { type: WorkerMessageType.AUTOSAVE_ADD_URL, payload: { shareId, itemId, iframeUrl: data.iframeUrl } },
+            { onSuccess: () => onTelemetry(TelemetryEventName.AutosaveRelatedDone, {}, data.telemetry) }
+        );
 
     const vaultPickerAnchor = useRef<HTMLDivElement>(null);
 
@@ -206,13 +222,14 @@ export const Autosave: FC<Props> = ({ data }) => {
                 <ToastHeader
                     discardOnClose={shouldDiscard}
                     ref={vaultPickerAnchor}
-                    onClose={() =>
+                    onClose={() => {
                         onTelemetry(
                             TelemetryEventName.AutosaveDismissed,
                             {},
                             { dismissReason: 'close', ...data.telemetry }
-                        )
-                    }
+                        );
+                        dismissRelated('close');
+                    }}
                     title={(() => {
                         if (showRelatedLogins) {
                             return (
@@ -246,6 +263,7 @@ export const Autosave: FC<Props> = ({ data }) => {
                             hostname={domain}
                             label={c('Action').t`Disable autosave on this website`}
                             telemetry={data.telemetry}
+                            onPause={() => dismissRelated('disable')}
                         />
                     }
                 />
@@ -256,7 +274,10 @@ export const Autosave: FC<Props> = ({ data }) => {
                                 busy={busy}
                                 candidates={relatedLogins ?? []}
                                 onAddWebsite={addWebsite}
-                                onCreateNew={() => setRelatedLogins([])}
+                                onCreateNew={() => {
+                                    dismissRelated('create_new');
+                                    setRelatedLogins([]);
+                                }}
                             />
                         );
                     }
