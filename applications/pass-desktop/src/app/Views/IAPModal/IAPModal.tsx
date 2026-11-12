@@ -15,7 +15,7 @@ import * as OnboardingUpgrade from '@proton/pass/components/Onboarding/Onboardin
 import type { AvailablePlans } from '@proton/pass/components/Onboarding/Provider/OnboardingContext';
 import { OnboardingContext, OnboardingType } from '@proton/pass/components/Onboarding/Provider/OnboardingContext';
 import { authStore } from '@proton/pass/lib/auth/store';
-import { getUserAccessIntent } from '@proton/pass/store/actions';
+import { getUserAccessIntent } from '@proton/pass/store/actions/creators/user';
 import { withRevalidate } from '@proton/pass/store/request/enhancers';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import noop from '@proton/utils/noop';

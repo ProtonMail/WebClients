@@ -39,7 +39,7 @@ import { QA_SERVICE } from '@proton/pass/lib/qa/service';
 import { createTelemetryEvent } from '@proton/pass/lib/telemetry/utils';
 import { getFirstUrl } from '@proton/pass/lib/urls/utils/autofill';
 import { intoDomainImageHostname } from '@proton/pass/lib/urls/utils/utils';
-import { itemAutofilled, itemEdit } from '@proton/pass/store/actions';
+import { itemAutofilled, itemEdit } from '@proton/pass/store/actions/creators/item';
 import { selectItem, selectVisibleLoginItems } from '@proton/pass/store/selectors/items';
 import { pipe } from '@proton/pass/utils/fp/pipe';
 import createSecureSessionStorage from '@proton/shared/lib/authentication/createSecureSessionStorage';

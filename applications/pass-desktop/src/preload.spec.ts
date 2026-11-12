@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron';
 
-import type { ContextBridgeApi, MacOSBridge } from '@proton/pass/types';
+import type { ContextBridgeApi, MacOSBridge } from '@proton/pass/types/desktop';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
 
 import { XPC_RESPONSE } from './lib/native-macos';
@@ -14,6 +14,7 @@ jest.mock('@proton/shared/lib/desktop/disableMouseNavigation', () => ({ disableM
 jest.mock('proton-pass-desktop-native', () => ({ native_macos: {} }));
 jest.mock('proton-pass-desktop/utils/logger', () => ({ __esModule: true, default: {} }));
 jest.mock('proton-pass-desktop/utils/platform', () => ({ isMAS: jest.fn() }));
+jest.mock('./lib/account-back-button', () => ({ setupAccountBackButton: jest.fn() }));
 
 const ipcOn = ipcRenderer.on as jest.Mock;
 const ipcInvoke = ipcRenderer.invoke as jest.Mock;

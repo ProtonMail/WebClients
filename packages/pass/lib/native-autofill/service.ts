@@ -1,15 +1,14 @@
 import { AppStateManager } from '../../components/Core/AppStateManager';
 import type { PassConfig } from '../../hooks/usePassConfig';
+import type { ItemId, ShareId } from '../../types/crypto/pass-types';
+import type { LoginItem, UniqueItem } from '../../types/data/items';
+import type { ItemEditIntent } from '../../types/data/items.dto';
+import type { ContextBridgeApi } from '../../types/desktop';
 import type {
-    ContextBridgeApi,
-    ItemEditIntent,
-    ItemId,
     NativeAutofillCredentials,
     NativeAutofillLogin,
     NativePasskeyCreation,
-    ShareId,
-} from '../../types';
-import type { LoginItem, UniqueItem } from '../../types/data/items';
+} from '../../types/desktop/native-autofill';
 import { AutofillMode } from '../../types/protobuf';
 import type { Maybe, MaybeNull } from '../../types/utils';
 import { asyncLock } from '../../utils/fp/promises';

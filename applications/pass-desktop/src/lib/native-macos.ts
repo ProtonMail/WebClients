@@ -1,6 +1,6 @@
 import { type BrowserWindow, shell } from 'electron';
 
-import type { MaybeNull } from '@proton/pass/types';
+import type { MaybeNull } from '@proton/pass/types/utils';
 import noop from '@proton/utils/noop';
 
 import {

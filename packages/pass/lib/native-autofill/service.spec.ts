@@ -1,21 +1,18 @@
 import { AppStateManager } from '../../components/Core/AppStateManager';
 import type { PassConfig } from '../../hooks/usePassConfig';
-import type {
-    ContextBridgeApi,
-    ItemEditIntent,
-    ItemId,
-    LoginItem,
-    MacOSBridge,
-    NativePasskeyCreation,
-    ShareId,
-    Unpack,
-} from '../../types';
-import { AppStatus, ItemState } from '../../types';
+import type { ItemId, ShareId } from '../../types/crypto/pass-types';
+import type { LoginItem } from '../../types/data/items';
+import { ItemState } from '../../types/data/items';
+import type { ItemEditIntent } from '../../types/data/items.dto';
+import type { ContextBridgeApi, MacOSBridge } from '../../types/desktop';
+import type { NativePasskeyCreation } from '../../types/desktop/native-autofill';
 import { AutofillMode } from '../../types/protobuf';
+import type { Unpack } from '../../types/utils';
+import { AppStatus } from '../../types/worker/state';
 import { uniqueId } from '../../utils/string/unique-id';
+import { createTestItem } from '../../utils/tests/fixtures/items';
 import { fileAttachmentBuilder } from '../file-attachments/helpers';
 import { itemBuilder } from '../items/item.builder';
-import { createTestItem } from '../items/item.test.utils';
 import { sanitizeURL } from '../urls/utils/sanitize';
 import { type NativeAutofillService, createNativeAutofillService } from './service';
 import {

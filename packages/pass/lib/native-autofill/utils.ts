@@ -1,12 +1,12 @@
 import type { PassConfig } from '../../hooks/usePassConfig';
+import type { ItemRevision } from '../../types/data/items';
 import type {
-    ItemRevision,
     NativeAutofillCredentials,
     NativeAutofillCredentialsPasskey,
     NativeAutofillLogin,
     NativeAutofillPasskey,
     NativePasskeyCreation,
-} from '../../types';
+} from '../../types/desktop/native-autofill';
 import { deobfuscate } from '../../utils/obfuscate/xor';
 import { getEpoch } from '../../utils/time/epoch';
 import { isActive, isItemShared } from '../items/item.predicates';
