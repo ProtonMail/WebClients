@@ -30,6 +30,8 @@ import WorkerMessageBroker from '../channel';
 import { withContext } from '../context/inject';
 import type { WorkerContextInterface } from '../context/types';
 
+type LoginItemBuilder = ReturnType<typeof itemBuilder<'login'>>;
+
 const intoAutosaveUrl = (pageUrl?: string) => {
     const { domain, subdomain, port, protocol } = parseUrl(pageUrl);
     return intoDomainWithPort({ domain: subdomain ?? domain, port, protocol });
@@ -41,7 +43,7 @@ const intoAutosaveUrl = (pageUrl?: string) => {
 const editLogin = (
     ctx: WorkerContextInterface,
     { shareId, itemId }: SelectedItem,
-    update: (item: ReturnType<typeof itemBuilder<'login'>>) => void
+    update: (item: LoginItemBuilder) => void
 ) => {
     const currentItem = selectNonOptimisticItem<'login'>(shareId, itemId)(ctx.service.store.getState());
     if (!currentItem) throw new Error(c('Error').t`Item does not exist`);
@@ -269,15 +271,17 @@ export const createAutoSaveService = () => {
             const url = intoAutosaveUrl(payload.iframeUrl ?? sender.tab?.url);
             if (!url) return false;
 
-            return editLogin(ctx, payload, (item) =>
+            const addUrl = (item: LoginItemBuilder) =>
                 item
                     .get('content')
                     .set('autofillUrls', (autofillUrls) =>
                         autofillUrls.some((autofillUrl) => autofillUrl.url === url)
                             ? autofillUrls
                             : [...autofillUrls, { url, mode: AutofillMode.Default }]
-                    )
-            );
+                    );
+
+            const results = await Promise.all(payload.items.map((selected) => editLogin(ctx, selected, addUrl)));
+            return results.every(Boolean);
         })
     );
 

@@ -172,7 +172,7 @@ export const Autosave: FC<Props> = ({ data }) => {
     }, [shouldUpdate, data]);
 
     /** Logins with the same credentials on a related website. Asked after the prompt
-     * shows, so a malicious page can't time the lookup. Cleared by "Create new login". */
+     * shows, so a malicious page can't time the lookup. Cleared by "Save as new". */
     const [relatedLogins, setRelatedLogins] = useMountedState<MaybeNull<LoginItemPreview[]>>(null);
     const lookingUp = data.type === AutosaveMode.NEW && relatedLogins === null;
     const showRelatedLogins = data.type === AutosaveMode.NEW && Boolean(relatedLogins?.length);
@@ -208,9 +208,15 @@ export const Autosave: FC<Props> = ({ data }) => {
         }
     };
 
-    const addWebsite = ({ shareId, itemId }: LoginItemPreview) =>
+    const addWebsite = (logins: LoginItemPreview[]) =>
         save(
-            { type: WorkerMessageType.AUTOSAVE_ADD_URL, payload: { shareId, itemId, iframeUrl: data.iframeUrl } },
+            {
+                type: WorkerMessageType.AUTOSAVE_ADD_URL,
+                payload: {
+                    items: logins.map(({ shareId, itemId }) => ({ shareId, itemId })),
+                    iframeUrl: data.iframeUrl,
+                },
+            },
             { onSuccess: () => onTelemetry(TelemetryEventName.AutosaveRelatedDone, {}, data.telemetry) }
         );
 
@@ -231,16 +237,7 @@ export const Autosave: FC<Props> = ({ data }) => {
                         dismissRelated('close');
                     }}
                     title={(() => {
-                        if (showRelatedLogins) {
-                            return (
-                                <span className="flex flex-column">
-                                    <span className="text-ellipsis">{c('Info').t`Update login`}</span>
-                                    <span className="text-sm text-normal color-weak text-ellipsis">
-                                        {c('Info').t`New website detected`}
-                                    </span>
-                                </span>
-                            );
-                        }
+                        if (showRelatedLogins) return c('Info').t`Add ${domain}?`;
 
                         switch (form.values.type) {
                             case AutosaveMode.NEW:
@@ -273,8 +270,8 @@ export const Autosave: FC<Props> = ({ data }) => {
                             <AutosaveAddWebsite
                                 busy={busy}
                                 candidates={relatedLogins ?? []}
-                                onAddWebsite={addWebsite}
-                                onCreateNew={() => {
+                                onAdd={addWebsite}
+                                onSaveAsNew={() => {
                                     dismissRelated('create_new');
                                     setRelatedLogins([]);
                                 }}

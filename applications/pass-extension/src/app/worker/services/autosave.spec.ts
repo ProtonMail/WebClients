@@ -1,6 +1,7 @@
 import type { MockedFunction } from 'vitest';
 
 import { itemBuilder } from '@proton/pass/lib/items/item.builder';
+import { intoSelectedItem } from '@proton/pass/lib/items/item.utils';
 import { itemCreate, itemEdit } from '@proton/pass/store/actions/creators/item';
 import type { State } from '@proton/pass/store/types';
 import { PassFeature } from '@proton/pass/types/api/features';
@@ -12,6 +13,8 @@ import { FormEntryStatus } from '@proton/pass/types/worker/form';
 import { deobfuscate } from '@proton/pass/utils/obfuscate/xor';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
 import { createTestShare } from '@proton/pass/utils/tests/fixtures/shares';
+import { UNIX_HOUR } from '@proton/pass/utils/time/constants';
+import { getEpoch } from '@proton/pass/utils/time/epoch';
 
 import {
     getMockItemRevision,
@@ -739,14 +742,25 @@ describe('AutosaveService [worker]', () => {
         });
     });
 
-    type LoginOptions = { email?: string; password?: string; shareId?: string; mode?: AutofillMode };
+    type LoginOptions = {
+        email?: string;
+        password?: string;
+        shareId?: string;
+        mode?: AutofillMode;
+        lastUseTime?: number;
+    };
 
     const addLogin = (
         state: State,
         urls: (string | { url: string; mode: AutofillMode })[],
         options: LoginOptions = {}
     ) => {
-        const { email = 'john@proton.me', password = 'p4ssw0rd', shareId = mockShareId } = options;
+        const {
+            email = 'john@proton.me',
+            password = 'p4ssw0rd',
+            shareId = mockShareId,
+            lastUseTime = getEpoch(),
+        } = options;
         const mode = options.mode ?? AutofillMode.Default;
 
         const item = itemBuilder('login');
@@ -759,7 +773,7 @@ describe('AutosaveService [worker]', () => {
                 urls.map((url) => (typeof url === 'string' ? { url, mode } : url))
             );
 
-        const revision = getMockItemRevision({ data: item.data, shareId });
+        const revision = getMockItemRevision({ data: item.data, shareId, lastUseTime });
         state.items.byShareId[shareId] = { ...state.items.byShareId[shareId], [revision.itemId]: revision };
         return revision;
     };
@@ -882,16 +896,25 @@ describe('AutosaveService [worker]', () => {
             expect(await requestRelatedLogins()).toHaveLength(2);
             expect(fetcher).toHaveBeenCalledTimes(1);
         });
+
+        test('should list the most recently used login first', async () => {
+            const usedFirst = addFacebookLogin();
+            const usedLast = addFacebookLogin({ lastUseTime: getEpoch() + UNIX_HOUR });
+
+            const candidates = await requestRelatedLogins();
+
+            expect(candidates.map(({ itemId }) => itemId)).toEqual([usedLast.itemId, usedFirst.itemId]);
+        });
     });
 
     describe('`AUTOSAVE_ADD_URL`', () => {
         let state: State;
 
-        const addUrl = (revision: ReturnType<typeof getMockItemRevision>) =>
+        const addUrl = (...revisions: ReturnType<typeof getMockItemRevision>[]) =>
             sendMessage(
                 contentScriptMessage({
                     type: WorkerMessageType.AUTOSAVE_ADD_URL,
-                    payload: { shareId: revision.shareId, itemId: revision.itemId },
+                    payload: { items: revisions.map(intoSelectedItem) },
                 })
             );
 
@@ -917,6 +940,32 @@ describe('AutosaveService [worker]', () => {
                 { url: FACEBOOK_URL, mode: AutofillMode.Default },
                 { url: INSTAGRAM_SAVED_URL, mode: AutofillMode.Default },
             ]);
+        });
+
+        test('should add Instagram to both Facebook logins', async () => {
+            const personal = addLogin(state, [FACEBOOK_URL]);
+            const work = addLogin(state, [FACEBOOK_URL]);
+            const response = await addUrl(personal, work);
+            const edited = store.dispatchAsyncRequest.mock.calls.map(([, updated]) => updated);
+
+            expectMessageSuccess(response);
+            expect(edited.map(({ itemId }) => itemId)).toEqual([personal.itemId, work.itemId]);
+            edited.forEach((updated) =>
+                expect(updated.content.autofillUrls).toEqual([
+                    { url: FACEBOOK_URL, mode: AutofillMode.Default },
+                    { url: INSTAGRAM_SAVED_URL, mode: AutofillMode.Default },
+                ])
+            );
+        });
+
+        test('should fail when one of the logins could not be updated', async () => {
+            const personal = addLogin(state, [FACEBOOK_URL]);
+            const work = addLogin(state, [FACEBOOK_URL]);
+            store.dispatchAsyncRequest
+                .mockImplementationOnce(async () => ({ type: 'success' }))
+                .mockImplementationOnce(async () => ({ type: 'failure' }));
+
+            expectMessageFailure(await addUrl(personal, work));
         });
 
         test('should not add Instagram twice', async () => {

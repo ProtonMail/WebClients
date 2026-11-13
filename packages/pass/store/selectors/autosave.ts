@@ -2,6 +2,7 @@ import { belongsToShares, hasUserIdentifier, isActive, matchesLoginPassword } fr
 import type { SelectAutosaveCandidatesOptions } from '../../lib/search/types';
 import { searchItemsByDomain } from '../../lib/urls/search/match';
 import { PassFeature } from '../../types/api/features';
+import type { LoginItem } from '../../types/data/items';
 import type { FormCredentials } from '../../types/worker/form';
 import { and } from '../../utils/fp/predicates';
 import { selectAllItems, selectAllLoginItems } from './items';
@@ -18,8 +19,12 @@ export const selectAutosaveCandidate = (options: SelectAutosaveCandidatesOptions
         }
     );
 
-/** Active logins with exactly these credentials, on any website */
+const byLastUse = (a: LoginItem, b: LoginItem) => (b.lastUseTime ?? b.revisionTime) - (a.lastUseTime ?? a.revisionTime);
+
+/** Active logins with exactly these credentials, on any website, most recently used first */
 export const selectLoginsWithCredentials = ({ userIdentifier, password, shareIds }: FormCredentials & { shareIds: string[] }) =>
     createUncachedSelector([selectAllLoginItems], (items) =>
-        items.filter(and(isActive, belongsToShares(shareIds), matchesLoginPassword(password), hasUserIdentifier(userIdentifier)))
+        items
+            .filter(and(isActive, belongsToShares(shareIds), matchesLoginPassword(password), hasUserIdentifier(userIdentifier)))
+            .sort(byLastUse)
     );

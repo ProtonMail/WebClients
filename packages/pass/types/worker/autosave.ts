@@ -45,4 +45,4 @@ export type WithAutosavePrompt<T> = T & { autosave: AutosavePrompt };
 
 export type AutosaveRelatedLoginsRequest = FormCredentials & { iframeUrl?: MaybeNull<string> };
 export type AutosaveRelatedLoginsResult = AutosaveCandidates;
-export type AutosaveAddUrlRequest = SelectedItem & { iframeUrl?: MaybeNull<string> };
+export type AutosaveAddUrlRequest = { items: SelectedItem[]; iframeUrl?: MaybeNull<string> };
