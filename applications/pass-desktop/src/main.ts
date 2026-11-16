@@ -5,6 +5,7 @@ import { getAppVersionHeaders } from '@proton/shared/lib/fetch/headers';
 import { getSecondLevelDomain } from '@proton/shared/lib/helpers/url';
 
 import { native_macos as nativeMacOS } from 'proton-pass-desktop-native';
+
 import config from './app/config';
 import { WINDOWS_APP_ID } from './constants';
 import { handleDeepLink, pickDeepLinkFromArgv } from './lib/auth/deep-link';
@@ -25,7 +26,7 @@ import { startup } from './startup';
 import { certificateVerifyProc } from './tls';
 import type { PassElectronContext } from './types';
 import logger from './utils/logger';
-import { isE2E, isMac, isProdEnv, isWindows } from './utils/platform';
+import { isE2E, isMAS, isMac, isProdEnv, isWindows } from './utils/platform';
 
 const ctx: PassElectronContext = { session: null, window: null, quitting: false, originHref: '/' };
 
@@ -213,7 +214,7 @@ await app.whenReady();
 
 // Register with the XPC service as early as possible so the AutoFill extension
 // sees isRunning=true before it polls for the first time.
-if (isMac()) nativeMacOS.notifyHostRunning(true);
+if (isMAS()) nativeMacOS.notifyHostRunning(true);
 app.configureHostResolver({
     enableAdditionalDnsQueryTypes: false,
     enableBuiltInResolver: true,
@@ -273,7 +274,7 @@ app.addListener('will-quit', async (event) => {
     if (exiting) return;
     event.preventDefault();
     exiting = true;
-    if (isMac()) nativeMacOS.notifyHostRunning(false);
+    if (isMAS()) nativeMacOS.notifyHostRunning(false);
     await cleanup();
     await flushAll(ctx.session);
     app.exit(0);

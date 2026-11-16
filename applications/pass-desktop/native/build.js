@@ -16,13 +16,24 @@ const targets = (() => {
 
 // rustc strips Mach-O binaries with its bundled LLVM objcopy, whose output dyld rejects with
 // "mis-aligned LINKEDIT string pool" since the Xcode 27 linker. Strip with Apple's tool instead.
-const env = process.platform === 'darwin' ? { ...process.env, CARGO_PROFILE_RELEASE_STRIP: 'none' } : process.env;
+// The Swift bridge (AutoFill, IAP) needs macOS 14 and the Payment SDK, so only App Store builds link it:
+// regular macOS builds keep the default deployment target and still load on older macOS.
+const mas = !!process.env.PASS_MAS;
+const features = mas ? ' --features mas' : '';
+const env =
+    process.platform === 'darwin'
+        ? {
+              ...process.env,
+              CARGO_PROFILE_RELEASE_STRIP: 'none',
+              ...(mas && { MACOSX_DEPLOYMENT_TARGET: '14.0' }),
+          }
+        : process.env;
 
 for (const target of targets) {
     // Ensure rust target
     execSync(`rustup target add ${target}`, { stdio: 'inherit' });
     // Build napi bindings
-    execSync(`pnpm run build:napi --target ${target}`, { stdio: 'inherit', env });
+    execSync(`pnpm run build:napi --target ${target}${features}`, { stdio: 'inherit', env });
     // Build rust host
     execSync(`pnpm run build:host --target ${target}`, { stdio: 'inherit', env });
 }

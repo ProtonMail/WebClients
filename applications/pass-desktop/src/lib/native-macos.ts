@@ -111,6 +111,12 @@ const createXPCBinder =
     };
 
 export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
+    /** Registered on every macOS build: the renderer asks it to decide whether to use the native bridge */
+    setupIpcHandler('native-macos:isMAS', isMAS);
+
+    /** The napi Swift bridge is only linked in Mac App Store builds */
+    if (!isMAS()) return;
+
     const MAS_CAN_ENABLE_AUTOFILL_IN_APP = process.env.MAS_CAN_ENABLE_AUTOFILL_IN_APP !== 'false';
     const MAS_AUTOFILL_SUPPORTED = process.env.MAS_AUTOFILL_SUPPORTED !== 'false';
     const MAX_AUTOFILL_EXTENSION_URI = 'x-apple.systempreferences:com.apple.Passwords-Settings.extension';
@@ -126,7 +132,6 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
     setupIpcHandler('native-macos:enableAutofill', nativeMacOS.enableAutofill);
     setupIpcHandler('native-macos:indexLogins', nativeMacOS.indexLogins);
     setupIpcHandler('native-macos:isAutofillEnabled', nativeMacOS.isAutofillEnabled);
-    setupIpcHandler('native-macos:isMAS', isMAS);
     setupIpcHandler('native-macos:notifyHostUnlocked', nativeMacOS.notifyHostUnlocked);
     setupIpcHandler('native-macos:isAutofillSupported', onCheckAutofillSupported);
     setupIpcHandler('native-macos:openSystemSettings', onOpenSystemSettings);

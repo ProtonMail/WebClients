@@ -15,7 +15,9 @@ fn compile_swift() {
         return;
     }
 
-    if env::var("CARGO_CFG_TARGET_OS").unwrap_or_default() != "macos" {
+    // Cargo exposes each enabled feature to build scripts as a `CARGO_FEATURE_<NAME>` env var,
+    // so `--features mas` (Mac App Store builds) sets `CARGO_FEATURE_MAS`.
+    if env::var("CARGO_CFG_TARGET_OS").unwrap_or_default() != "macos" || env::var("CARGO_FEATURE_MAS").is_err() {
         return;
     }
 
