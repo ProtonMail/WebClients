@@ -79,8 +79,11 @@ module.exports = {
         // time (electron-builder now builds the .pkg inside the signing step, before `afterSign`).
         if (context.appOutDir.endsWith('-temp')) return;
 
+        // nosemgrep: path-join-resolve-traversal -- electron-builder output dir and fixed bundle names, not user input
         const appPath = path.join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`);
+        // nosemgrep: path-join-resolve-traversal -- electron-builder output dir and fixed bundle names, not user input
         const plugInsDir = path.join(appPath, 'Contents', 'PlugIns');
+        // nosemgrep: path-join-resolve-traversal -- electron-builder output dir and fixed bundle names, not user input
         const appexDest = path.join(plugInsDir, 'Proton Pass AutoFill.appex');
 
         console.log(`Copying pre-signed Proton Pass AutoFill.appex from ${AUTOFILL_APPEX_PATH} to ${appexDest}`);
@@ -90,7 +93,9 @@ module.exports = {
 
         console.log('AutoFill.appex copied successfully');
 
+        // nosemgrep: path-join-resolve-traversal -- electron-builder output dir and fixed bundle names, not user input
         const xpcServicesDir = path.join(appPath, 'Contents', 'XPCServices');
+        // nosemgrep: path-join-resolve-traversal -- electron-builder output dir and fixed bundle names, not user input
         const xpcServiceDest = path.join(xpcServicesDir, 'Proton Pass XPC Service.xpc');
 
         console.log(`Copying pre-signed Proton Pass XPC Service.xpc from ${XPC_SERVICE_PATH} to ${xpcServiceDest}`);
