@@ -1,3 +1,5 @@
+import type { Mock, Mocked } from 'vitest';
+
 import { AppStateManager } from '../../components/Core/AppStateManager';
 import type { PassConfig } from '../../hooks/usePassConfig';
 import type { ItemId, ShareId } from '../../types/crypto/pass-types';
@@ -53,14 +55,14 @@ const intoUpdate = (item: LoginItem, urls: string[]): ItemEditIntent<'login'> =>
 });
 
 describe('createNativeAutofillService', () => {
-    let macos: jest.Mocked<MacOSBridge>;
-    let bridge: jest.Mocked<ContextBridgeApi>;
+    let macos: Mocked<MacOSBridge>;
+    let bridge: Mocked<ContextBridgeApi>;
     let datasource: {
-        getItem: jest.Mock;
-        getItems: jest.Mock;
-        getItemIcon: jest.Mock;
-        onItemAutofilled: jest.Mock;
-        savePasskey: jest.Mock;
+        getItem: Mock;
+        getItems: Mock;
+        getItemIcon: Mock;
+        onItemAutofilled: Mock;
+        savePasskey: Mock;
     };
 
     const initTestService = async (options: {
@@ -91,31 +93,31 @@ describe('createNativeAutofillService', () => {
         AppStateManager.reset();
 
         macos = {
-            isMAS: jest.fn(),
-            notifyHostUnlocked: jest.fn(),
-            onItemsRequested: jest.fn(),
-            onCredentialsRequested: jest.fn(),
-            onItemIconRequested: jest.fn(),
-            onItemAutofilled: jest.fn(),
-            onPasskeyCreated: jest.fn(),
-            onHttpRequested: jest.fn(),
-            indexLogins: jest.fn(),
-            isAutofillEnabled: jest.fn().mockResolvedValue(false),
-        } as unknown as jest.Mocked<MacOSBridge>;
+            isMAS: vi.fn(),
+            notifyHostUnlocked: vi.fn(),
+            onItemsRequested: vi.fn(),
+            onCredentialsRequested: vi.fn(),
+            onItemIconRequested: vi.fn(),
+            onItemAutofilled: vi.fn(),
+            onPasskeyCreated: vi.fn(),
+            onHttpRequested: vi.fn(),
+            indexLogins: vi.fn(),
+            isAutofillEnabled: vi.fn().mockResolvedValue(false),
+        } as unknown as Mocked<MacOSBridge>;
 
-        bridge = { macos } as unknown as jest.Mocked<ContextBridgeApi>;
+        bridge = { macos } as unknown as Mocked<ContextBridgeApi>;
 
         datasource = {
-            getItem: jest.fn(),
-            getItems: jest.fn(() => []),
-            getItemIcon: jest.fn(),
-            onItemAutofilled: jest.fn(),
-            savePasskey: jest.fn(),
+            getItem: vi.fn(),
+            getItems: vi.fn(() => []),
+            getItemIcon: vi.fn(),
+            onItemAutofilled: vi.fn(),
+            savePasskey: vi.fn(),
         };
     });
 
     afterEach(() => {
-        jest.clearAllMocks();
+        vi.clearAllMocks();
         AppStateManager.reset();
     });
 
@@ -131,7 +133,7 @@ describe('createNativeAutofillService', () => {
         });
 
         test('noops when `macos` bridge is unavailable', async () => {
-            bridge = { macos: null } as unknown as jest.Mocked<ContextBridgeApi>;
+            bridge = { macos: null } as unknown as Mocked<ContextBridgeApi>;
             const service = createNativeAutofillService({ bridge, config, datasource });
             await service.init();
 
