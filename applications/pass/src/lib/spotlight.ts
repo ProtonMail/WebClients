@@ -11,6 +11,7 @@ import {
     createFileAttachmentsDiscoveryRule,
     createItemSharingRule,
     createMonitorLearnMoreRule,
+    createNativeAutofillDiscoveryRule,
     createPaymentMethodNudgeRule,
     createPendingShareAccessRule,
     createProtonAnniversary2025Rule,
@@ -69,6 +70,7 @@ export const spotlight = createSpotlightService({
         createAccessTokensDiscoveryRule(),
         ...(DESKTOP_BUILD ? createAutotypeRules() : []),
         ...(DESKTOP_BUILD ? [createSshAgentInstructionsRules()] : []),
+        ...(DESKTOP_BUILD ? [createNativeAutofillDiscoveryRule()] : []),
     ],
 });
 

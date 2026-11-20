@@ -9,7 +9,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../../macOS/Packages/Core"),
-        .package(path: "../../../../../payment-apple-sdk"),
+        .package(url: "https://github.com/ProtonMail/payment-apple-sdk.git", exact: "1.3.1"),
     ],
     targets: [
         .target(

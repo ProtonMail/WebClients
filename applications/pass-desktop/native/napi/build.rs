@@ -24,12 +24,11 @@ fn compile_swift() {
     let manifest_dir = env::var("CARGO_MANIFEST_DIR").unwrap();
 
     // The Swift bridge is a SwiftPM package (`native/swift`) so it can depend on shared
-    // packages (Core, and the full-source Payment Apple SDK — its `PaymentCore` target is
-    // compiled from source against a static `payment.xcframework`, so no specific Swift
-    // toolchain is required and `import Payment` links cleanly with the default toolchain).
-    // We build it with `swift build` and statically link the resulting archives into this
-    // crate's cdylib. The `@_cdecl` C symbols survive in the archives and are resolved by
-    // the `extern "C"` declarations in `src/macos/swift_ffi.rs`.
+    // packages (Core, and the public Payment SDK — its Swift targets are compiled from source
+    // against the prebuilt static `payment.xcframework` it ships, so no specific Swift toolchain
+    // is required). We build it with `swift build` and statically link the resulting archives
+    // into this crate's cdylib. The `@_cdecl` C symbols survive in the archives and are resolved
+    // by the `extern "C"` declarations in `src/macos/swift_ffi.rs`.
     let package_dir = PathBuf::from(&manifest_dir).join("../swift");
 
     let arch = env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
@@ -73,7 +72,7 @@ fn compile_swift() {
     println!("cargo:rustc-link-search=native={bin_path}");
 
     // Link every static archive SwiftPM produced (the PassBridge target plus its module
-    // dependencies — Core and the Payment SDK modules + libpayment.a). PassBridge must come
+    // dependencies — Core and the Payment SDK modules). PassBridge must come
     // first so the linker pulls its objects before resolving their dependencies.
     let mut libs = collect_static_libs(Path::new(&bin_path));
     libs.sort_by_key(|name| if name == "PassBridge" { 0 } else { 1 });
@@ -85,7 +84,16 @@ fn compile_swift() {
         println!("cargo:rustc-link-lib=static={lib}");
     }
 
-    // Rebuild when any bridge source, the manifest, or the shared Core sources change.
+    // Binary targets shipped as frameworks are copied next to the archives rather than merged into
+    // them (e.g. the Payment SDK's static `CPayment.framework` holding its Rust core). `napi` links
+    // with `-undefined dynamic_lookup`, so a missing one would only fail at runtime — link them all.
+    println!("cargo:rustc-link-search=framework={bin_path}");
+    for framework in collect_frameworks(Path::new(&bin_path)) {
+        println!("cargo:rustc-link-lib=framework={framework}");
+    }
+
+    // Rebuild when any bridge source, the manifest (which pins the Payment SDK version), or the
+    // shared Core sources change.
     println!("cargo:rerun-if-changed={}", package_dir.join("Package.swift").display());
     rerun_for_swift_sources(&package_dir.join("Sources"));
     rerun_for_swift_sources(&PathBuf::from(&manifest_dir).join("../../macOS/Packages/Core/Sources"));
@@ -102,6 +110,17 @@ fn collect_static_libs(dir: &Path) -> Vec<String> {
             name.strip_prefix("lib")?
                 .strip_suffix(".a")
                 .map(str::to_string)
+        })
+        .collect()
+}
+
+/// Collect the names of every `.framework` bundle directly in `dir`.
+fn collect_frameworks(dir: &Path) -> Vec<String> {
+    fs::read_dir(dir)
+        .unwrap_or_else(|e| panic!("Failed to read swift bin path {}: {e}", dir.display()))
+        .filter_map(|entry| {
+            let path = entry.ok()?.path();
+            path.file_name()?.to_str()?.strip_suffix(".framework").map(str::to_string)
         })
         .collect()
 }

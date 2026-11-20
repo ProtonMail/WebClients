@@ -115,6 +115,8 @@ private final class PaymentManager {
 
     private let lock = NSLock()
     private var payments: Payments?
+    /// Products from the last `products.all()`, keyed by id — purchasing needs the `Product`'s offer.
+    private var productsByID: [ProductID: Product] = [:]
 
     /// Lazily creates the long-lived `Payments` instance. It holds no session of its own — all
     /// requests are routed to Electron via `PaymentHttpBridge`, which authenticates them there.
@@ -127,6 +129,18 @@ private final class PaymentManager {
         let created = Payments.initialize(httpCapability: ProtonHttpCapability())
         payments = created
         return created
+    }
+
+    func cache(_ products: [Product]) {
+        lock.lock()
+        defer { lock.unlock() }
+        productsByID = Dictionary(products.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
+    }
+
+    func cachedProduct(id: ProductID) -> Product? {
+        lock.lock()
+        defer { lock.unlock() }
+        return productsByID[id]
     }
 }
 
@@ -231,14 +245,8 @@ public func setPaymentSessionStateStreaming(_ enabled: Bool) {
 }
 
 private func displayPrice(for product: Product) -> String {
-    let nonDiscounted = product.offers.compactMap { offer -> NonDiscountedOffer? in
-        if case let .nonDiscounted(offer) = offer {
-            offer
-        } else {
-            nil
-        }
-    }.first
-    return nonDiscounted?.pricingPeriod.price.localizedAmount ?? ""
+    guard case let .nonDiscounted(offer) = product.offers.nonDiscounted() else { return "" }
+    return offer.pricingPeriod.price.localizedAmount
 }
 
 private func iapPlanType(for planId: String?) -> IapPlanType? {
@@ -277,6 +285,7 @@ private func runBlocking(default fallback: String, _ work: @escaping () async ->
 private func buildIapPlansJSON(_ payments: Payments) async -> String {
     do {
         let products = try await payments.products.all()
+        PaymentManager.shared.cache(products)
         Log.debug("[IAP] products.all() returned \(products.count) product(s)")
         for product in products {
             Log.debug("""
@@ -330,17 +339,7 @@ private func encodePurchaseOutcome(status: String, message: String? = nil) -> St
     return "{\"status\":\"error\",\"message\":\"Unknown error\"}"
 }
 
-private func isCancellation(_ error: Error) -> Bool {
-    guard let paymentError = error as? PaymentError,
-          case .store(code: .canceled, _) = paymentError
-    else { return false }
-    return true
-}
-
 private func purchaseOutcome(for error: Error) -> String {
-    if isCancellation(error) {
-        return encodePurchaseOutcome(status: "cancelled")
-    }
     let description = error.localizedDescription
     Log.debug("swift_purchase_iap_plan error: \(description)")
     return encodePurchaseOutcome(status: "error", message: description)
@@ -352,11 +351,28 @@ public func purchaseIAPPlan(_ productIdPtr: UnsafePointer<CChar>) -> UnsafeMutab
     let payments = PaymentManager.shared.currentPayments()
     return strdup(runBlocking(default: encodePurchaseOutcome(status: "error", message: "Unknown purchase error")) {
         do {
-            let terminal = try await payments.purchase.initiate(id: productId)
-            if case let .failure(error) = terminal {
+            let product: Product
+            if let cached = PaymentManager.shared.cachedProduct(id: productId) {
+                product = cached
+            } else {
+                let products = try await payments.products.all()
+                PaymentManager.shared.cache(products)
+                guard let fetched = products.first(where: { $0.id == productId }) else {
+                    return encodePurchaseOutcome(status: "error", message: "Unknown product \(productId)")
+                }
+                product = fetched
+            }
+            guard let offer = product.offers.nonDiscounted() else {
+                return encodePurchaseOutcome(status: "error", message: "No offer for product \(productId)")
+            }
+            switch try await payments.purchase.initiate(productID: productId, offer: offer) {
+            case .awaitingReceipt, .readyToReconcile, .modificationScheduled:
+                return encodePurchaseOutcome(status: "success")
+            case .canceled:
+                return encodePurchaseOutcome(status: "cancelled")
+            case let .failure(error):
                 throw error
             }
-            return encodePurchaseOutcome(status: "success")
         } catch {
             return purchaseOutcome(for: error)
         }

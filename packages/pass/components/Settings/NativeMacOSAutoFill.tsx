@@ -1,4 +1,4 @@
-import { type FC, useEffect, useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { c } from 'ttag';
 
@@ -9,58 +9,33 @@ import { IcCrossCircleFilled } from '@proton/icons/icons/IcCrossCircleFilled';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
+import { useNativeAutofillStatus } from '../../hooks/useNativeAutofillStatus';
+import { usePassCore } from '../Core/PassCoreProvider';
 import { SettingsPanel } from './SettingsPanel';
-
-type AutoFillState = {
-    loading: boolean;
-    supported: boolean;
-    canEnableInApp: boolean;
-    enabled: boolean;
-    enabling: boolean;
-};
 
 export const NativeMacOSAutofill: FC = () => {
     const macos = window.ctxBridge?.macos;
-
+    const { nativeAutofill } = usePassCore();
     const { createNotification } = useNotifications();
-    const [state, setState] = useState<AutoFillState>({
-        loading: true,
-        supported: false,
-        canEnableInApp: false,
-        enabled: false,
-        enabling: false,
-    });
-
-    useEffect(() => {
-        void (async () => {
-            try {
-                if (!(macos && (await macos.isMAS()) && (await macos.isAutofillSupported()))) {
-                    setState((prev) => ({ ...prev, loading: false }));
-                    return;
-                }
-
-                const [canEnableInApp, enabled] = await Promise.all([
-                    macos.canEnableAutofillInApp(),
-                    macos.isAutofillEnabled(),
-                ]);
-                setState({ loading: false, supported: true, canEnableInApp, enabled, enabling: false });
-            } catch {
-                setState((prev) => ({ ...prev, loading: false }));
-            }
-        })();
-    }, []);
+    const [state, refresh] = useNativeAutofillStatus();
+    const [enabling, setEnabling] = useState(false);
 
     if (state.loading || !state.supported || !macos) return null;
 
     const handleEnable = async () => {
-        setState((prev) => ({ ...prev, enabling: true }));
+        setEnabling(true);
         try {
             await macos.enableAutofill();
-            const enabled = await macos.isAutofillEnabled();
-            setState((prev) => ({ ...prev, enabled, enabling: false }));
+            await refresh();
+            nativeAutofill?.sync();
+            /** The system prompt can be declined, so only confirm once it is actually on */
+            if (await macos.isAutofillEnabled().catch(() => false)) {
+                createNotification({ text: c('Info').t`${PASS_APP_NAME} AutoFill is enabled.` });
+            }
         } catch {
             createNotification({ type: 'error', text: c('Error').t`Failed to enable AutoFill. Please try again.` });
-            setState((prev) => ({ ...prev, enabling: false }));
+        } finally {
+            setEnabling(false);
         }
     };
 
@@ -85,8 +60,8 @@ export const NativeMacOSAutofill: FC = () => {
                             <Button
                                 color="norm"
                                 shape="outline"
-                                disabled={state.enabling}
-                                loading={state.enabling}
+                                disabled={enabling}
+                                loading={enabling}
                                 onClick={handleEnable}
                             >
                                 {c('Action').t`Enable`}

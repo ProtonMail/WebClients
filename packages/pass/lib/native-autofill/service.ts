@@ -11,6 +11,7 @@ import type {
 } from '../../types/desktop/native-autofill';
 import { AutofillMode } from '../../types/protobuf';
 import type { Maybe, MaybeNull } from '../../types/utils';
+import { AppStatus } from '../../types/worker/state';
 import { asyncLock } from '../../utils/fp/promises';
 import { logId, logger } from '../../utils/logger';
 import { api } from '../api/api';
@@ -48,6 +49,9 @@ export const createNativeAutofillService = ({
     datasource,
 }: NativeAutofillServiceOptions): NativeAutofillService => {
     let enabled = false;
+    /** Last known state of the macOS AutoFill toggle (System Settings) */
+    let autofillEnabled = false;
+    let lastStatus: Maybe<AppStatus>;
 
     const onCredentialsRequested = (shareId: ShareId, itemId: ItemId): NativeAutofillCredentials => {
         const item = datasource.getItem(shareId, itemId);
@@ -154,7 +158,27 @@ export const createNativeAutofillService = ({
         init: asyncLock(async () => {
             if (!enabled && (await bridge.macos?.isMAS())) {
                 enabled = true;
-                AppStateManager.subscribe((state) => bridge.macos?.notifyHostUnlocked(clientReady(state.status)));
+                autofillEnabled = (await bridge.macos?.isAutofillEnabled().catch(() => false)) ?? false;
+
+                AppStateManager.subscribe(({ status }) => {
+                    bridge.macos?.notifyHostUnlocked(clientReady(status));
+                    /** Every sign-out path ends up `UNAUTHORIZED`: wipe the indexed identities
+                     * so they don't keep showing in macOS AutoFill. Locks keep the index. */
+                    if (status === AppStatus.UNAUTHORIZED && lastStatus !== status) {
+                        void bridge.macos?.indexLogins([]);
+                    }
+                    lastStatus = status;
+                });
+
+                /** AutoFill is toggled from System Settings or the system prompt, both of which
+                 * hand focus back to the app: index right away when it becomes enabled, as
+                 * indexation no-ops while it is disabled. */
+                window.addEventListener('focus', async () => {
+                    const next = (await bridge.macos?.isAutofillEnabled().catch(() => false)) ?? false;
+                    if (next && !autofillEnabled) service.sync();
+                    autofillEnabled = next;
+                });
+
                 bridge.macos?.onItemsRequested(onItemsRequested);
                 bridge.macos?.onCredentialsRequested(onCredentialsRequested);
                 bridge.macos?.onItemIconRequested(onItemIconRequested);

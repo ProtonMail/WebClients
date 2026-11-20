@@ -100,6 +100,7 @@ describe('createNativeAutofillService', () => {
             onPasskeyCreated: jest.fn(),
             onHttpRequested: jest.fn(),
             indexLogins: jest.fn(),
+            isAutofillEnabled: jest.fn().mockResolvedValue(false),
         } as unknown as jest.Mocked<MacOSBridge>;
 
         bridge = { macos } as unknown as jest.Mocked<ContextBridgeApi>;
@@ -191,6 +192,48 @@ describe('createNativeAutofillService', () => {
 
             AppStateManager.setStatus(AppStatus.BOOTING);
             expect(macos.notifyHostUnlocked).toHaveBeenLastCalledWith(false);
+        });
+
+        test('wipes indexed logins once when signed out', async () => {
+            await initTestService({ isMas: true });
+            AppStateManager.setStatus(AppStatus.UNAUTHORIZED);
+            AppStateManager.setLocalID(1);
+            expect(macos.indexLogins).toHaveBeenCalledTimes(1);
+            expect(macos.indexLogins).toHaveBeenCalledWith([]);
+        });
+
+        test('keeps indexed logins when locked', async () => {
+            await initTestService({ isMas: true });
+            AppStateManager.setStatus(AppStatus.DESKTOP_LOCKED);
+            AppStateManager.setStatus(AppStatus.SESSION_LOCKED);
+            expect(macos.indexLogins).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('window focus', () => {
+        const focus = async () => {
+            window.dispatchEvent(new Event('focus'));
+            await new Promise(process.nextTick);
+        };
+
+        test('indexes logins when AutoFill becomes enabled', async () => {
+            const items = [createLogin()];
+            datasource.getItems.mockReturnValue(items);
+            await initTestService({ isMas: true });
+
+            macos.isAutofillEnabled.mockResolvedValue(true);
+            await focus();
+            expect(macos.indexLogins).toHaveBeenCalledTimes(1);
+            expect(macos.indexLogins).toHaveBeenCalledWith(intoNativeAutofillLogins(items));
+
+            await focus();
+            expect(macos.indexLogins).toHaveBeenCalledTimes(1);
+        });
+
+        test('does not index when AutoFill stays disabled', async () => {
+            await initTestService({ isMas: true });
+            await focus();
+            expect(macos.indexLogins).not.toHaveBeenCalled();
         });
     });
 

@@ -27,13 +27,26 @@ private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-ser
 final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     private let service: PassXPCServiceDelegate
     private weak var connection: NSXPCConnection?
+    private let role: PeerRole
 
-    init(service: PassXPCServiceDelegate, connection: NSXPCConnection) {
+    init(service: PassXPCServiceDelegate, connection: NSXPCConnection, role: PeerRole) {
         self.service = service
         self.connection = connection
+        self.role = role
+    }
+
+    /// Host-only methods must not be callable by the extension and vice versa
+    private func allowed(_ expected: PeerRole, _ method: StaticString = #function) -> Bool {
+        guard role == expected else {
+            os_log("Rejected %{public}@ from %{public}@", log: log, type: .error, "\(method)", role.rawValue)
+            connection?.invalidate()
+            return false
+        }
+        return true
     }
 
     func registerHost(withReply reply: () -> Void) {
+        guard allowed(.host) else { return }
         os_log("registerHost called", log: log, type: .info)
         if let connection {
             service.registerHost(connection)
@@ -42,11 +55,16 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func notifyHostUnlocked(_ isUnlocked: Bool) {
+        guard allowed(.host) else { return }
         os_log("notifyHostUnlocked(%{public}@)", log: log, type: .info, isUnlocked ? "true" : "false")
         service.setUnlocked(isUnlocked, from: connection)
     }
 
     func getHostState(withReply reply: (Bool, Bool) -> Void) {
+        guard allowed(.autofillExtension) else {
+            reply(false, false)
+            return
+        }
         let (isRunning, isUnlocked) = service.state
         os_log("getHostState -> isRunning=%{public}@ isUnlocked=%{public}@",
                log: log, type: .info,
@@ -55,6 +73,10 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func requestItems(passkeysOnly: Bool, withReply reply: @escaping (String?) -> Void) {
+        guard allowed(.autofillExtension) else {
+            reply(nil)
+            return
+        }
         guard let proxy = service.electronProxy() else {
             reply(nil)
             return
@@ -65,12 +87,17 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func deliverItems(requestId: String, itemsJson: String?) {
+        guard allowed(.host) else { return }
         service.completePendingReply(requestId, payload: itemsJson)
     }
 
     func requestCredentials(shareId: String,
                             itemId: String,
                             withReply reply: @escaping (String?) -> Void) {
+        guard allowed(.autofillExtension) else {
+            reply(nil)
+            return
+        }
         guard let proxy = service.electronProxy() else {
             reply(nil)
             return
@@ -81,10 +108,15 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func deliverCredentials(_ requestId: String, credentialsJson: String?) {
+        guard allowed(.host) else { return }
         service.completePendingReply(requestId, payload: credentialsJson)
     }
 
     func requestItemIcon(shareId: String, itemId: String, withReply reply: @escaping (String?) -> Void) {
+        guard allowed(.autofillExtension) else {
+            reply(nil)
+            return
+        }
         guard let proxy = service.electronProxy() else {
             reply(nil)
             return
@@ -95,10 +127,12 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func deliverItemIcon(requestId: String, iconDataURL: String?) {
+        guard allowed(.host) else { return }
         service.completePendingReply(requestId, payload: iconDataURL)
     }
 
     func notifyItemAutofilled(shareId: String, itemId: String, url: String?) {
+        guard allowed(.autofillExtension) else { return }
         guard let proxy = service.electronProxy() else { return }
         let requestId = UUID().uuidString
         proxy.onItemAutofilled(requestId: requestId, shareId: shareId, itemId: itemId, url: url)
@@ -117,6 +151,10 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
                               credentialId: String,
                               userHandle: String,
                               withReply reply: @escaping (Bool) -> Void) {
+        guard allowed(.autofillExtension) else {
+            reply(false)
+            return
+        }
         guard let proxy = service.electronProxy() else {
             reply(false)
             return
@@ -139,6 +177,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
     }
 
     func deliverPasskeyCreationResult(requestId: String, handled: Bool) {
+        guard allowed(.host) else { return }
         service.completePendingBoolReply(requestId, payload: handled)
     }
 }

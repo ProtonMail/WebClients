@@ -28,35 +28,42 @@ private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-pee
 /// How long a request forwarded to Electron may stay unanswered before the extension gets an empty reply
 private let kPendingReplyTimeout: TimeInterval = 5
 
-private let kAllowedBundleIDs = [
-    "me.proton.pass.electron",
-    "me.proton.pass.electron.autofill"
-]
+private let kTeamID = "2SB5Z68H26"
 
-private let kPeerCodeSigningRequirement: String = {
-    let identifierClause = kAllowedBundleIDs
-        .map { "identifier \"\($0)\"" }
-        .joined(separator: " or ")
-    // Requirement clauses:
-    //   anchor apple generic              — certificate chain must terminate at an Apple root
-    //                                       (rejects self-signed and non-Apple CA chains)
-    //   identifier "…" or identifier "…"  — signed bundle identifier must be the Pass desktop app
-    //                                       or the AutoFill extension
-    //
-    // No explicit team-ID clause: TestFlight and Mac App Store leaf certs are generic
-    // (subject `CN=TestFlight Beta Distribution, OU=TESTFLIGHT`) and carry no
-    // team-bearing field. Team binding is enforced transitively — Apple's signing
-    // services (App Store Connect, TestFlight, Notarization) won't issue these bundle
-    // IDs to any other team, so an Apple-anchored binary with these identifiers must
-    // belong to Proton.
-    let req = "anchor apple generic"
-        + " and (\(identifierClause))"
-    var parsed: SecRequirement?
-    let status = SecRequirementCreateWithString(req as CFString, [], &parsed)
-    precondition(status == errSecSuccess,
-                 "Malformed peer code-signing requirement (status \(status)): \(req)")
-    return req
-}()
+enum PeerRole: String {
+    case host = "me.proton.pass.electron"
+    case autofillExtension = "me.proton.pass.electron.autofill"
+
+    /// `identifier` is chosen by whoever signs the binary, so it is bound to the team through
+    /// `com.apple.application-identifier`: a restricted entitlement AMFI only honours when a
+    /// provisioning profile of that team backs it. Leaf certificates can't be used for this,
+    /// Mac App Store and TestFlight leaves carry no team.
+    var requirement: String {
+        let req = "anchor apple generic"
+            + " and identifier \"\(rawValue)\""
+            + " and entitlement[\"com.apple.application-identifier\"] = \"\(kTeamID).\(rawValue)\""
+        var parsed: SecRequirement?
+        let status = SecRequirementCreateWithString(req as CFString, [], &parsed)
+        precondition(status == errSecSuccess, "Malformed peer code-signing requirement (status \(status)): \(req)")
+        return req
+    }
+
+    /// Best-effort guess from the pid, only used to pick which requirement to enforce:
+    /// `setCodeSigningRequirement` then checks every message against the peer's audit token,
+    /// so a wrong guess (pid reuse) makes the connection fail rather than gain a role.
+    static func guess(pid: pid_t) -> PeerRole? {
+        var code: SecCode?
+        let attributes = [kSecGuestAttributePid: pid] as CFDictionary
+        guard SecCodeCopyGuestWithAttributes(nil, attributes, [], &code) == errSecSuccess,
+              let code else { return nil }
+        return [PeerRole.host, .autofillExtension].first { role in
+            var req: SecRequirement?
+            guard SecRequirementCreateWithString(role.requirement as CFString, [], &req) == errSecSuccess
+            else { return false }
+            return SecCodeCheckValidity(code, [], req) == errSecSuccess
+        }
+    }
+}
 
 final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
     private let queue = DispatchQueue(label: "me.proton.pass.electron.xpcservice.state")
@@ -69,8 +76,9 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
 
     override init() {
         super.init()
-        // Force eager validation of the requirement string at startup.
-        _ = kPeerCodeSigningRequirement
+        // Force eager validation of the requirement strings at startup.
+        _ = PeerRole.host.requirement
+        _ = PeerRole.autofillExtension.requirement
     }
 
     var state: (isRunning: Bool, isUnlocked: Bool) {
@@ -154,10 +162,15 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
 
     func listener(_ listener: NSXPCListener,
                   shouldAcceptNewConnection conn: NSXPCConnection) -> Bool {
-        conn.setCodeSigningRequirement(kPeerCodeSigningRequirement)
-        os_log("Accepted XPC connection from peer (pid %d) pending code-signing check",
-               log: log, type: .info, conn.processIdentifier)
-        let handler = PassXPCHandler(service: self, connection: conn)
+        guard let role = PeerRole.guess(pid: conn.processIdentifier) else {
+            os_log("Rejected XPC connection from unknown peer (pid %d)",
+                   log: log, type: .error, conn.processIdentifier)
+            return false
+        }
+        conn.setCodeSigningRequirement(role.requirement)
+        os_log("Accepted XPC connection from %{public}@ (pid %d)",
+               log: log, type: .info, role.rawValue, conn.processIdentifier)
+        let handler = PassXPCHandler(service: self, connection: conn, role: role)
         conn.exportedInterface = NSXPCInterface(with: PassXPCServiceProtocol.self)
         conn.exportedObject = handler
         // Allow service to call back to Electron on this connection

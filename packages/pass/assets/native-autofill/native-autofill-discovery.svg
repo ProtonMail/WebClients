@@ -1,0 +1,126 @@
+<svg width="300" height="190" viewBox="0 0 300 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="bg-shade" x1="150" y1="0" x2="150" y2="190" gradientUnits="userSpaceOnUse">
+            <stop stop-opacity="0" />
+            <stop offset="1" />
+        </linearGradient>
+        <radialGradient id="logo-fill" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(273.366 19.1157) rotate(-58.142) scale(3.73771 5.84501)">
+            <stop stop-color="#FFD580" />
+            <stop offset="0.09375" stop-color="#F6C592" />
+            <stop offset="0.205" stop-color="#EBB6A2" />
+            <stop offset="0.324466" stop-color="#DFA5AF" />
+            <stop offset="0.42875" stop-color="#D397BE" />
+            <stop offset="0.53375" stop-color="#C486CB" />
+            <stop offset="0.64875" stop-color="#B578D9" />
+            <stop offset="0.77125" stop-color="#A166E5" />
+            <stop offset="0.89125" stop-color="#8B57F2" />
+            <stop offset="1" stop-color="#704CFF" />
+        </radialGradient>
+        <linearGradient id="logo-shine" x1="273.212" y1="13.6617" x2="274.083" y2="18.977" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6D4AFF" />
+            <stop offset="0.392009" stop-color="#B39FFB" stop-opacity="0.978022" />
+            <stop offset="1" stop-color="#FFE8DB" stop-opacity="0.8" />
+        </linearGradient>
+        <radialGradient id="logo-core" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(273.038 18.6618) rotate(-58.142) scale(3.00642 4.70142)">
+            <stop stop-color="#FFD580" />
+            <stop offset="0.09375" stop-color="#F6C592" />
+            <stop offset="0.205" stop-color="#EBB6A2" />
+            <stop offset="0.324466" stop-color="#DFA5AF" />
+            <stop offset="0.42875" stop-color="#D397BE" />
+            <stop offset="0.53375" stop-color="#C486CB" />
+            <stop offset="0.64875" stop-color="#B578D9" />
+            <stop offset="0.77125" stop-color="#A166E5" />
+            <stop offset="0.89125" stop-color="#8B57F2" />
+            <stop offset="1" stop-color="#704CFF" />
+        </radialGradient>
+        <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%" color-interpolation-filters="sRGB">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.45" />
+        </filter>
+        <clipPath id="card">
+            <rect width="300" height="190" rx="5" />
+        </clipPath>
+        <g id="pass-logo">
+                <path
+                d="M273.362 15.1164C273.674 14.8041 273.83 14.6479 274.01 14.5894C274.169 14.5379 274.339 14.5379 274.498 14.5894C274.678 14.6479 274.834 14.8041 275.146 15.1164L275.927 15.8972C276.239 16.2096 276.396 16.3658 276.454 16.5459C276.506 16.7043 276.506 16.8749 276.454 17.0333C276.396 17.2134 276.239 17.3696 275.927 17.6819L275.146 18.4627C274.834 18.7751 274.678 18.9313 274.498 18.9898C274.339 19.0413 274.169 19.0413 274.01 18.9898C273.83 18.9313 273.674 18.7751 273.362 18.4627L273.215 18.2982C273.126 18.1986 273.082 18.1488 273.05 18.0921C273.022 18.0419 273.001 17.9879 272.989 17.9317C272.975 17.8683 272.975 17.8016 272.975 17.6681L272.975 15.911C272.975 15.7776 272.975 15.7109 272.989 15.6475C273.001 15.5913 273.022 15.5373 273.05 15.487C273.082 15.4304 273.126 15.3806 273.215 15.281L273.362 15.1164Z"
+                fill="url(#logo-fill)"
+                />
+                <path
+                d="M273.362 15.1164C273.674 14.8041 273.83 14.6479 274.01 14.5894C274.169 14.5379 274.339 14.5379 274.498 14.5894C274.678 14.6479 274.834 14.8041 275.146 15.1164L275.927 15.8972C276.239 16.2096 276.396 16.3658 276.454 16.5459C276.506 16.7043 276.506 16.8749 276.454 17.0333C276.396 17.2134 276.239 17.3696 275.927 17.6819L275.146 18.4627C274.834 18.7751 274.678 18.9313 274.498 18.9898C274.339 19.0413 274.169 19.0413 274.01 18.9898C273.83 18.9313 273.674 18.7751 273.362 18.4627L273.215 18.2982C273.126 18.1986 273.082 18.1488 273.05 18.0921C273.022 18.0419 273.001 17.9879 272.989 17.9317C272.975 17.8683 272.975 17.8016 272.975 17.6681L272.975 15.911C272.975 15.7776 272.975 15.7109 272.989 15.6475C273.001 15.5913 273.022 15.5373 273.05 15.487C273.082 15.4304 273.126 15.3806 273.215 15.281L273.362 15.1164Z"
+                fill="url(#logo-shine)"
+                />
+                <path
+                d="M273.306 15.1734C273.462 15.0173 273.54 14.9392 273.63 14.9099C273.709 14.8842 273.795 14.8842 273.874 14.9099C273.964 14.9392 274.042 15.0173 274.198 15.1734L275.369 16.3447C275.526 16.5008 275.604 16.5789 275.633 16.669C275.659 16.7482 275.659 16.8335 275.633 16.9127C275.604 17.0027 275.526 17.0808 275.369 17.237L274.198 18.4082C274.042 18.5644 273.964 18.6425 273.874 18.6717C273.795 18.6975 273.709 18.6975 273.63 18.6717C273.54 18.6425 273.462 18.5644 273.306 18.4082L272.581 17.6832C272.268 17.3708 272.112 17.2147 272.054 17.0346C272.002 16.8762 272.002 16.7055 272.054 16.5471C272.112 16.367 272.268 16.2108 272.581 15.8985L273.306 15.1734Z"
+                fill="url(#logo-core)"
+                />
+        </g>
+    </defs>
+    <g clip-path="url(#card)">
+        <rect width="300" height="190" fill="#302D45" />
+        <rect width="300" height="190" fill="url(#bg-shade)" fill-opacity="0.2" />
+
+        <!-- Desktop app window (back) -->
+        <g filter="url(#shadow)">
+            <rect x="166" y="16" width="122" height="112" rx="6" fill="#1C1C2C" />
+        </g>
+        <rect x="166.5" y="16.5" width="121" height="111" rx="5.5" stroke="#3B3858" />
+        <circle cx="174" cy="23" r="1.68" fill="#FF5F57" />
+        <circle cx="179.6" cy="23" r="1.68" fill="#FFBD2E" />
+        <circle cx="185.2" cy="23" r="1.68" fill="#1DC035" />
+        <rect x="167" y="30" width="34" height="97" fill="#191926" />
+        <rect x="172" y="36" width="22" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.5" />
+        <rect x="172" y="44" width="16" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.3" />
+        <rect x="172" y="52" width="19" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.3" />
+        <rect x="172" y="60" width="14" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.3" />
+        <rect x="212" y="40" width="30" height="4" rx="2" fill="#BFB9D8" />
+        <rect x="212" y="52" width="18" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.6" />
+        <rect x="212" y="58" width="66" height="11" rx="2.5" fill="#26253A" stroke="#6D4AFF" stroke-width="0.8" />
+        <rect x="216" y="62" width="26" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.8" />
+        <use href="#pass-logo" transform="translate(269 59.5) scale(1.8) translate(-272 -14.5)" />
+        <rect x="212" y="76" width="18" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.6" />
+        <rect x="212" y="82" width="66" height="11" rx="2.5" fill="#26253A" />
+        <rect x="216" y="86" width="20" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.8" />
+
+        <!-- Safari window (front) -->
+        <g filter="url(#shadow)">
+            <rect x="14" y="34" width="190" height="146" rx="6" fill="#1F1F31" />
+        </g>
+        <path d="M14 40C14 36.6863 16.6863 34 20 34H198C201.314 34 204 36.6863 204 40V54H14V40Z" fill="#202124" />
+        <rect x="14" y="53.6" width="190" height="0.4" fill="#606164" fill-opacity="0.6" />
+        <rect x="14.5" y="34.5" width="189" height="145" rx="5.5" stroke="#3B3858" />
+        <circle cx="22" cy="44" r="1.68" fill="#FF5F57" />
+        <circle cx="27.6" cy="44" r="1.68" fill="#FFBD2E" />
+        <circle cx="33.2" cy="44" r="1.68" fill="#1DC035" />
+        <rect x="62" y="39" width="104" height="10" rx="3" fill="#35363A" />
+        <!-- Safari compass -->
+        <circle cx="68" cy="44" r="2.6" stroke="#B6B6FF" stroke-width="0.6" />
+        <path d="M69.4 42.6L68.4 44.4L66.6 45.4L67.6 43.6L69.4 42.6Z" fill="#B6B6FF" />
+        <rect x="88" y="42.5" width="52" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.6" />
+
+        <rect x="34" y="66" width="38" height="4" rx="2" fill="#BFB9D8" />
+        <rect x="34" y="78" width="24" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.6" />
+        <rect x="33" y="83" width="120" height="14" rx="3.5" fill="#6D4AFF" fill-opacity="0.35" />
+        <rect x="34" y="84" width="118" height="12" rx="2.5" fill="#FFFFFF" />
+        <rect x="38" y="88.5" width="0.8" height="5" fill="#6D4AFF" />
+        <rect x="34" y="104" width="24" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.6" />
+        <rect x="34" y="110" width="118" height="12" rx="2.5" fill="#FFFFFF" />
+        <rect x="34" y="132" width="118" height="12" rx="6" fill="#CAAAFF" />
+
+        <!-- Native macOS AutoFill popover -->
+        <g filter="url(#shadow)">
+            <rect x="40" y="99" width="132" height="66" rx="7" fill="#1C1C2C" />
+        </g>
+        <rect x="40.25" y="99.25" width="131.5" height="65.5" rx="6.75" stroke="#3B3858" stroke-width="0.5" />
+        <rect x="44" y="103" width="124" height="20" rx="4" fill="#6D4AFF" fill-opacity="0.3" />
+        <use href="#pass-logo" transform="translate(49 107.5) scale(2.4) translate(-272 -14.5)" />
+        <rect x="65" y="107.5" width="54" height="3.5" rx="1.75" fill="#FFFFFF" fill-opacity="0.9" />
+        <rect x="65" y="114.5" width="78" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.6" />
+        <use href="#pass-logo" transform="translate(49 128.5) scale(2.4) translate(-272 -14.5)" />
+        <rect x="65" y="128.5" width="44" height="3.5" rx="1.75" fill="#BFB9D8" />
+        <rect x="65" y="135.5" width="68" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.5" />
+        <rect x="44" y="146" width="124" height="0.5" fill="#3B3858" />
+        <!-- key glyph -->
+        <circle cx="52.5" cy="155.5" r="2" stroke="#BFB9D8" stroke-width="0.8" />
+        <path d="M54.5 155.5H58.5M57 155.5V157.3" stroke="#BFB9D8" stroke-width="0.8" stroke-linecap="round" />
+        <rect x="65" y="154" width="40" height="3" rx="1.5" fill="#BFB9D8" fill-opacity="0.7" />
+    </g>
+</svg>
