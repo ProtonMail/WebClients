@@ -33,7 +33,7 @@ import { upload as uploadHelper } from '../upload';
 
 type UploadQueryResult = Promise<{
     Code: number;
-    Attachment: Attachment;
+    Attachment?: Attachment;
     Error?: string;
 }>;
 
@@ -118,7 +118,10 @@ const uploadFile = (
                 throw new Error(STORAGE_QUOTA_EXCEEDED_INTERNAL_ERROR);
             }
 
-            // TODO: We might need to check for other error codes here.
+            if (!result?.Attachment) {
+                const uploadError = new Error(result?.Error ?? `Attachment upload failed with code ${result?.Code}`);
+                throw Object.assign(uploadError, { data: result });
+            }
 
             logger.info(
                 `Attachment uploaded successfully (${shortHumanSize(file.size)}, ${Date.now() - uploadStartTime}ms)`
