@@ -11,7 +11,7 @@ import TableRow from '@proton/components/components/table/TableRow';
 import Time from '@proton/components/components/time/Time';
 import InvoiceStateBadge from '@proton/components/containers/invoices/InvoiceStateBadge';
 import InvoiceTypeTitle from '@proton/components/containers/invoices/InvoiceTypeTitle';
-import { getInvoicePaymentsVersion } from '@proton/components/containers/invoices/helpers';
+import { getInvoicePaymentsVersion } from '@proton/payments-hooks/invoices/helpers';
 import { getInvoicePDF } from '@proton/payments/core/api/api';
 import type { Invoice } from '@proton/payments/core/interface';
 import { type APP_NAMES, MAIL_APP_NAME } from '@proton/shared/lib/constants';

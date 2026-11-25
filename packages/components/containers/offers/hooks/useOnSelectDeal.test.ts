@@ -24,7 +24,7 @@ vi.mock('../../desktop/useHasInboxDesktopInAppPayments', () => ({
     useHasInboxDesktopInAppPayments: () => false,
 }));
 
-vi.mock('../../payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useOptionalSubscriptionModal: () => [mockHasInAppPayment ? mockOpenSubscriptionModal : undefined, false],
 }));
 

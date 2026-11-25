@@ -23,7 +23,7 @@ vi.mock('../cancellationFlow/useCancellationFlow', async () => ({
     default: () => ({ redirectToCancellationFlow: mockRedirectToCancellationFlow }),
 }));
 
-vi.mock('../cancellationFlow/useCancellationTelemetry', () => ({
+vi.mock('@proton/payments-hooks/telemetry/useCancellationTelemetry', () => ({
     __esModule: true,
     default: () => ({ sendStartCancellationSectionReport: vi.fn() }),
 }));

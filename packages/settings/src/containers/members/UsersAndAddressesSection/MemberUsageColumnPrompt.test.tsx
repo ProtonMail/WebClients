@@ -6,7 +6,7 @@ const { openSubscriptionModal, apiMock } = vi.hoisted(() => ({
     openSubscriptionModal: vi.fn(),
     apiMock: vi.fn().mockResolvedValue({}),
 }));
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModal: () => [openSubscriptionModal, false],
 }));
 

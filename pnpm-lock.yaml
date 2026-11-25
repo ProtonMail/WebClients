@@ -5269,6 +5269,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../../packages/payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../../packages/payments-hooks
       '@proton/payments-ui':
         specifier: workspace:^
         version: link:../../packages/payments-ui
@@ -5834,6 +5837,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
       '@proton/redux-shared-store':
         specifier: workspace:^
         version: link:../redux-shared-store
@@ -7410,6 +7416,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared
@@ -9760,6 +9769,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
       '@proton/react-redux-store':
         specifier: workspace:^
         version: link:../react-redux-store
@@ -9884,6 +9896,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
       '@proton/react-redux-store':
         specifier: workspace:^
         version: link:../react-redux-store
@@ -10224,6 +10239,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
       '@proton/react-polymorphic-types':
         specifier: workspace:^
         version: link:../react-polymorphic-types
@@ -10544,9 +10562,15 @@ importers:
       '@proton/chargebee':
         specifier: workspace:^
         version: link:../chargebee
+      '@proton/features':
+        specifier: workspace:^
+        version: link:../features
       '@proton/hooks':
         specifier: workspace:^
         version: link:../hooks
+      '@proton/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@proton/payments':
         specifier: workspace:^
         version: link:../payments
@@ -11164,6 +11188,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../payments-hooks
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared

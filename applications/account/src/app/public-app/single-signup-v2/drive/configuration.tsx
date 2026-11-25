@@ -2,18 +2,6 @@ import { c } from 'ttag';
 
 import AppsLogos from '@proton/components/components/appsLogos/AppsLogos';
 import DriveLogo from '@proton/components/components/logo/DriveLogo';
-import {
-    getDocumentEditor,
-    getFreeDriveStorageFeature,
-    getStorageFeature,
-    getStorageFeatureB2B,
-    getVersionHistory,
-} from '@proton/components/containers/payments/features/drive';
-import { getAllPremiumServices } from '@proton/components/containers/payments/features/highlights';
-import { getCustomSecureMailB2B } from '@proton/components/containers/payments/features/mail';
-import { getPasswordManager } from '@proton/components/containers/payments/features/pass';
-import { getUpToNUsers } from '@proton/components/containers/payments/features/plan';
-import { getB2BHighSpeedVPNConnectionsFeature } from '@proton/components/containers/payments/features/vpn';
 import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { IcArrowUpFromSquare } from '@proton/icons/icons/IcArrowUpFromSquare';
@@ -24,6 +12,18 @@ import { IcLock } from '@proton/icons/icons/IcLock';
 import { IcMobile } from '@proton/icons/icons/IcMobile';
 import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
+import {
+    getDocumentEditor,
+    getFreeDriveStorageFeature,
+    getStorageFeature,
+    getStorageFeatureB2B,
+    getVersionHistory,
+} from '@proton/payments-hooks/features/drive';
+import { getAllPremiumServices } from '@proton/payments-hooks/features/highlights';
+import { getCustomSecureMailB2B } from '@proton/payments-hooks/features/mail';
+import { getPasswordManager } from '@proton/payments-hooks/features/pass';
+import { getUpToNUsers } from '@proton/payments-hooks/features/plan';
+import { getB2BHighSpeedVPNConnectionsFeature } from '@proton/payments-hooks/features/vpn';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { APPS, BRAND_NAME, DRIVE_APP_NAME, DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';

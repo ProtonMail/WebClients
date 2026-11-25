@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
 import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
 
 interface Props {
     logo: ReactNode;

@@ -6,6 +6,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGridSection } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { hasFreeOrPlus, isManagedExternally } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
@@ -25,7 +26,6 @@ import {
 
 import useLoad from '../../../../../../hooks/useLoad';
 import { PromotionBanner } from '../../../../../banner/PromotionBanner';
-import { useSubscriptionModal } from '../../../subscriptionModalContext';
 import { PlanIcon } from '../../PlanIcon';
 
 const BundleUpsellBanner = () => {

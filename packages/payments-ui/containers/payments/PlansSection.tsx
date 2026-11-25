@@ -17,14 +17,14 @@ import { openLinkInBrowser, upgradeButtonClick } from '@proton/components/contai
 import { useHasInboxDesktopInAppPayments } from '@proton/components/containers/desktop/useHasInboxDesktopInAppPayments';
 import PlanSelection from '@proton/components/containers/payments/subscription/PlanSelection';
 import { UpsellModalTelemetryProvider } from '@proton/components/containers/payments/subscription/UpsellModalTelemetryProvider';
-import { getDefaultSelectedProductPlans } from '@proton/components/containers/payments/subscription/helpers/payment';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
 import useLoad from '@proton/components/hooks/useLoad';
 import useLoading from '@proton/hooks/useLoading';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
+import { getDefaultSelectedProductPlans } from '@proton/payments-hooks/subscription/helpers/payment';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { DEFAULT_CYCLE, FREE_SUBSCRIPTION } from '@proton/payments/core/constants';
 import type { Currency, Cycle, PlanIDs } from '@proton/payments/core/interface';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';

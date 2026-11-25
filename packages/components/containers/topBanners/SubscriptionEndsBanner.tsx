@@ -3,14 +3,14 @@ import { c } from 'ttag';
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useCanUpdateBilling } from '@proton/account/userPermissions/hooks';
 import { Href } from '@proton/atoms/Href/Href';
+import { getReactivateSubscriptionAction } from '@proton/payments-hooks/subscription/helpers/subscriptionExpires';
+import { REACTIVATE_SOURCE } from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { subscriptionExpires } from '@proton/payments/core/subscription/helpers';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
 import SettingsLink from '../../components/link/SettingsLink';
 import Time from '../../components/time/Time';
-import { REACTIVATE_SOURCE } from '../payments/subscription/cancellationFlow/useCancellationTelemetry';
-import { getReactivateSubscriptionAction } from '../payments/subscription/helpers/subscriptionExpires';
 import TopBanner from './TopBanner';
 import { useSubscriptionWithEndsBanner } from './useSubscriptionWithEndsBanner';
 

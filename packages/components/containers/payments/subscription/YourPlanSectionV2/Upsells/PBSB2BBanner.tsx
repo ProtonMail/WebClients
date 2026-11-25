@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 
-import { useSubscriptionModalRaw } from '../../subscriptionModalContext';
 import { PlanIcon } from '../PlanIcon';
 import PlanIconName from '../PlanIconName';
 import UpsellMultiBox from './UpsellMultiBox';

@@ -12,6 +12,7 @@ import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
 import { IcShield2Bolt } from '@proton/icons/icons/IcShield2Bolt';
 import { IcStorage } from '@proton/icons/icons/IcStorage';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
+import type { PlanCardFeatureIcon } from '@proton/payments-hooks/features/interface';
 import { PLANS } from '@proton/payments/core/constants';
 import {
     BRAND_NAME,
@@ -25,7 +26,6 @@ import {
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
-import type { PlanCardFeatureIcon } from '../../features/interface';
 import { getScribeWritingAssistantText } from '../assistant/helpers';
 
 export type Feature = {

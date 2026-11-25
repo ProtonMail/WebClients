@@ -2,9 +2,9 @@ import { c } from 'ttag';
 
 import { IcArrowDown } from '@proton/icons/icons/IcArrowDown';
 import { IcArrowUp } from '@proton/icons/icons/IcArrowUp';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
 import clsx from '@proton/utils/clsx';
 
-import type { PlanCardFeatureDefinition } from '../features/interface';
 import { PlanCardFeatureList } from './PlanCardFeatures';
 
 import './SubscriptionCancelPlan.scss';

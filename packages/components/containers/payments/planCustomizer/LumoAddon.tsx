@@ -4,6 +4,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
+import useSubscriptionModalTelemetry from '@proton/payments-hooks/telemetry/useSubscriptionModalTelemetry';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { BRAND_NAME, LUMO_APP_NAME } from '@proton/shared/lib/constants';
@@ -11,7 +12,6 @@ import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import useSubscriptionModalTelemetry from '../subscription/useSubscriptionModalTelemetry';
 import { CondensedAddonRow } from './CondensedAddonRow';
 import { NumberCustomiser, type NumberCustomiserProps } from './NumberCustomiser';
 

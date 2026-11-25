@@ -1,5 +1,13 @@
 import { c, msgid } from 'ttag';
 
+import { getNCalendarsText } from '@proton/payments-hooks/features/calendar';
+import { getFreeUsersText } from '@proton/payments-hooks/features/highlights';
+import {
+    getB2BFreeVPNConnectionsText,
+    getB2BHighSpeedVPNConnectionsText,
+    getHighSpeedVPNConnectionsText,
+    getVPNConnectionsText,
+} from '@proton/payments-hooks/features/vpn';
 import { MAX_CALENDARS_FREE, MAX_CALENDARS_PAID } from '@proton/shared/lib/calendar/constants';
 import {
     BRAND_NAME,
@@ -13,14 +21,6 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 
-import { getNCalendarsText } from '../../features/calendar';
-import { getFreeUsersText } from '../../features/highlights';
-import {
-    getB2BFreeVPNConnectionsText,
-    getB2BHighSpeedVPNConnectionsText,
-    getHighSpeedVPNConnectionsText,
-    getVPNConnectionsText,
-} from '../../features/vpn';
 import { getScribeWritingAssistantText } from '../assistant/helpers';
 import type { Upsell } from './dashboard-upsells';
 

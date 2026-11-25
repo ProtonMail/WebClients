@@ -15,7 +15,7 @@ import LegacyReferralTopBanner from './LegacyReferralTopBanner';
 vi.mock('@proton/app-context/useConfig');
 
 const mockOpenSubscriptionModal = vi.fn();
-vi.mock('../../payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModal: () => [mockOpenSubscriptionModal, false],
 }));
 

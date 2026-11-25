@@ -9,6 +9,7 @@ import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
+import { getShortPlan } from '@proton/payments-hooks/features/plan';
 import type { PLANS } from '@proton/payments/core/constants';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import { getPlanName, getPlanTitle } from '@proton/payments/core/subscription/helpers';
@@ -25,7 +26,6 @@ import type { ModalStateProps } from '../../../components/modalTwo/useModalState
 import StripedItem from '../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../components/stripedList/StripedList';
 import Time from '../../../components/time/Time';
-import { getShortPlan } from '../features/plan';
 
 interface FeatureListProps {
     subscription: Subscription;

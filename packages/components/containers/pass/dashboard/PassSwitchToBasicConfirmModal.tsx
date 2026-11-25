@@ -5,6 +5,8 @@ import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcDevices } from '@proton/icons/icons/IcDevices';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import { IcVault } from '@proton/icons/icons/IcVault';
+import { PASS_BASIC_DEVICES, PASS_BASIC_MAX_USERS, PASS_BASIC_VAULTS } from '@proton/payments-hooks/features/pass';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { DARK_WEB_MONITORING_NAME } from '@proton/shared/lib/constants';
@@ -16,8 +18,6 @@ import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 import type { ModalStateProps } from '../../../components/modalTwo/useModalState';
 import StripedItem from '../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../components/stripedList/StripedList';
-import { PASS_BASIC_DEVICES, PASS_BASIC_MAX_USERS, PASS_BASIC_VAULTS } from '../../payments/features/pass';
-import { useSubscriptionModalRaw } from '../../payments/subscription/subscriptionModalContext';
 
 const DowngradedFeature = ({ before, after }: { before: string; after: string }) => (
     <>

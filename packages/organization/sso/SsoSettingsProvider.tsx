@@ -15,7 +15,7 @@ import { Loader } from '@proton/atoms/Loader/Loader';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { PromotionBanner } from '@proton/components/containers/banner/PromotionBanner';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';

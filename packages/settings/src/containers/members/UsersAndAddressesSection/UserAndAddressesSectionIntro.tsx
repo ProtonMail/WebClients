@@ -7,7 +7,7 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { getHasInboxB2BPlan, hasBundleBiz2025 } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';

@@ -5,6 +5,8 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
+import { getAllFeatures } from '@proton/payments-hooks/features';
+import { getShortPlan } from '@proton/payments-hooks/features/plan';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { getAvailableCurrencies, getPreferredCurrency, isRegionalCurrency } from '@proton/payments/core/currencies';
 import type {
@@ -74,8 +76,6 @@ import { Tabs } from '../../../components/tabs/Tabs';
 import CurrencySelector from '../CurrencySelector';
 import CycleSelector, { getRestrictedCycle } from '../CycleSelector';
 import { OfferPrice } from '../OfferPrice';
-import { getAllFeatures } from '../features';
-import { getShortPlan } from '../features/plan';
 import { getForcedFeatureLimitations } from '../planCustomizer/forced-addon-limits';
 import PlanCardFeatures, { PlanCardFeaturesShort } from './PlanCardFeatures';
 import PlanSelectionPlanCard, { type HocPrice } from './PlanSelectionPlanCard';

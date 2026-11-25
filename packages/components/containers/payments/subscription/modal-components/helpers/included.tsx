@@ -1,5 +1,31 @@
 import { c } from 'ttag';
 
+import { getNUsersText } from '@proton/payments-hooks/features/highlights';
+import {
+    getAccessToAdvancedAIText,
+    getFullChatHistoryText,
+    getLumoApiAccess,
+    getLumoTierAllFeatures,
+    getUnlimitedChatsText,
+} from '@proton/payments-hooks/features/lumo';
+import {
+    PAID_MAX_ACTIVE_MEETINGS,
+    PAID_MAX_PARTICIPANTS,
+    getMaxMeetingsPerDayText,
+    getMaxMeetingsText,
+    getMaxParticipantsText,
+    getMeetMeetingRecordingText,
+    getMeetingMaxLengthText,
+} from '@proton/payments-hooks/features/meet';
+import {
+    get2FAAuthenticatorText,
+    getAdvancedAliasFeaturesText,
+    getLoginsAndNotesText,
+    getPassUsersText,
+    getProtonPassFeatureTooltipText,
+    getSecureSharingText,
+    getUnlimitedHideMyEmailAliasesText,
+} from '@proton/payments-hooks/features/pass';
 import { ADDON_PREFIXES, PLANS } from '@proton/payments/core/constants';
 import type { PlanIDs } from '@proton/payments/core/interface';
 import { hasAddonFromPlanIDs } from '@proton/payments/core/plan/addons';
@@ -22,32 +48,6 @@ import type { FreePlanDefault, PlansMap } from '@proton/shared/lib/payments/plan
 import { getVpnConnections, getVpnServers } from '@proton/shared/lib/vpn/features';
 import { VPN_SERVERS } from '@proton/shared/lib/vpn/vpnServers';
 
-import { getNUsersText } from '../../../features/highlights';
-import {
-    getAccessToAdvancedAIText,
-    getFullChatHistoryText,
-    getLumoApiAccess,
-    getLumoTierAllFeatures,
-    getUnlimitedChatsText,
-} from '../../../features/lumo';
-import {
-    PAID_MAX_ACTIVE_MEETINGS,
-    PAID_MAX_PARTICIPANTS,
-    getMaxMeetingsPerDayText,
-    getMaxMeetingsText,
-    getMaxParticipantsText,
-    getMeetMeetingRecordingText,
-    getMeetingMaxLengthText,
-} from '../../../features/meet';
-import {
-    get2FAAuthenticatorText,
-    getAdvancedAliasFeaturesText,
-    getLoginsAndNotesText,
-    getPassUsersText,
-    getProtonPassFeatureTooltipText,
-    getSecureSharingText,
-    getUnlimitedHideMyEmailAliasesText,
-} from '../../../features/pass';
 import { getScribeWritingAssistantText } from '../../assistant/helpers';
 
 const toIncluded = ({ text }: { text: string }): Included => ({ type: 'text', text });

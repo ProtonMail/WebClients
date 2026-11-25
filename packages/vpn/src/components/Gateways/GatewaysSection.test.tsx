@@ -21,7 +21,7 @@ vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () =>
 vi.mock('@proton/components/components/modalTwo/useModalTwo', () => ({
     useModalTwoStatic: () => [null, mocks.showCreateModal],
 }));
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModalRaw: () => vi.fn(),
 }));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }));

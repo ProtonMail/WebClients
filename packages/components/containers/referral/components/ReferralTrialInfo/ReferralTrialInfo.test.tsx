@@ -23,7 +23,7 @@ vi.mock('@proton/account/referralInfo/hooks', async () => ({
     useReferralInfo: vi.fn(),
 }));
 
-vi.mock('../../../payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModal: () => [vi.fn(), false],
 }));
 

@@ -10,11 +10,11 @@ import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { IcShieldHalfFilled } from '@proton/icons/icons/IcShieldHalfFilled';
 import { IcStorage } from '@proton/icons/icons/IcStorage';
 import { IcTv } from '@proton/icons/icons/IcTv';
+import { getPrioritySupport } from '@proton/payments-hooks/features/shared';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { APPS, PROTON_SENTINEL_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
-import { getPrioritySupport } from '../../../features/shared';
 import type {
     ConfirmationModal,
     PlanConfig,

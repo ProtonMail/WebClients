@@ -7,6 +7,8 @@ import { IcBrandProtonVpn } from '@proton/icons/icons/IcBrandProtonVpn';
 import { IcCalendarCheckmark } from '@proton/icons/icons/IcCalendarCheckmark';
 import { IcEnvelope } from '@proton/icons/icons/IcEnvelope';
 import { IcStorage } from '@proton/icons/icons/IcStorage';
+import type { PlanCardFeatureIcon } from '@proton/payments-hooks/features/interface';
+import { getHighSpeedVPNConnectionsText } from '@proton/payments-hooks/features/vpn';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
@@ -18,8 +20,6 @@ import percentage from '@proton/utils/percentage';
 import Meter from '../../../../components/progress/Meter';
 import StripedItem from '../../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../../components/stripedList/StripedList';
-import type { PlanCardFeatureIcon } from '../../features/interface';
-import { getHighSpeedVPNConnectionsText } from '../../features/vpn';
 import Panel from './Panel';
 
 interface Item {

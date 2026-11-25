@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import type { IconSize } from '@proton/icons/types';
+import { getNormalizedPlanTitleToPlus } from '@proton/payments-hooks/subscription/plusToPlusHelper';
 import { PLANS, PLAN_SERVICES } from '@proton/payments/core/constants';
 import { getFreeTitle } from '@proton/payments/core/subscription/freePlans';
 import {
@@ -23,7 +24,6 @@ import MailLogo from '../../../components/logo/MailLogo';
 import PassLogo from '../../../components/logo/PassLogo';
 import VpnLogo from '../../../components/logo/VpnLogo';
 import FreeLogo from './FreeLogo/FreeLogo';
-import { getNormalizedPlanTitleToPlus } from './plusToPlusHelper';
 
 import './PlusUnlimitedComparison.scss';
 

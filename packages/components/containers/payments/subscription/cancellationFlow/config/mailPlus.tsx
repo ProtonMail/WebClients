@@ -8,11 +8,11 @@ import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { IcShield2Bolt } from '@proton/icons/icons/IcShield2Bolt';
 import { IcStorage } from '@proton/icons/icons/IcStorage';
 import { IcTv } from '@proton/icons/icons/IcTv';
+import { getPrioritySupport } from '@proton/payments-hooks/features/shared';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { DARK_WEB_MONITORING_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
-import { getPrioritySupport } from '../../../features/shared';
 import type {
     ConfirmationModal,
     PlanConfig,

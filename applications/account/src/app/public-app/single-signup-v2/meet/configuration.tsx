@@ -1,13 +1,14 @@
 import { c } from 'ttag';
 
 import MeetLogo from '@proton/components/components/logo/MeetLogo';
-import { getCalendarAppointmentSchedulingText } from '@proton/components/containers/payments/features/calendar';
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
-import { getPrivateAIChatFeature } from '@proton/components/containers/payments/features/lumo';
-import {
-    getDataRetentionPoliciesFeature,
-    getNDomainsFeatureText,
-} from '@proton/components/containers/payments/features/mail';
+import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
+import { IcAlias } from '@proton/icons/icons/IcAlias';
+import { IcEyeSlash } from '@proton/icons/icons/IcEyeSlash';
+import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
+import { getCalendarAppointmentSchedulingText } from '@proton/payments-hooks/features/calendar';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import { getPrivateAIChatFeature } from '@proton/payments-hooks/features/lumo';
+import { getDataRetentionPoliciesFeature, getNDomainsFeatureText } from '@proton/payments-hooks/features/mail';
 import {
     FREE_MAX_ACTIVE_MEETINGS,
     FREE_MAX_PARTICIPANTS,
@@ -22,12 +23,8 @@ import {
     getMeetScreenSharingText,
     getMeetingMaxLengthText,
     getVideoMeetingsFeature,
-} from '@proton/components/containers/payments/features/meet';
-import { getVPNWithNetShieldFeature } from '@proton/components/containers/payments/features/vpn';
-import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
-import { IcAlias } from '@proton/icons/icons/IcAlias';
-import { IcEyeSlash } from '@proton/icons/icons/IcEyeSlash';
-import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
+} from '@proton/payments-hooks/features/meet';
+import { getVPNWithNetShieldFeature } from '@proton/payments-hooks/features/vpn';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { APPS, MEET_APP_NAME, MEET_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';

@@ -4,6 +4,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import type { FullPlansMap, Subscription } from '@proton/payments/core/subscription/interface';
@@ -25,7 +26,6 @@ import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { FreePlanDefault } from '@proton/shared/lib/payments/plan/interface';
 
 import { useModalStateObject } from '../../../../../../components/modalTwo/useModalState';
-import { useSubscriptionModal } from '../../../subscriptionModalContext';
 import { useSubscriptionPriceComparison } from '../helper';
 import type { PlanOfferFeature } from './PlanOfferCard';
 import PlanOfferCard from './PlanOfferCard';

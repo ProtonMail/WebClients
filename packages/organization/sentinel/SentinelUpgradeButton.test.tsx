@@ -7,7 +7,7 @@ import SentinelUpgradeButton from './SentinelUpgradeButton';
 
 vi.mock('@proton/account/userPermissions/hooks', () => ({ useCanUpdateBilling: vi.fn() }));
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: () => ({ APP_NAME: APPS.PROTONACCOUNT }) }));
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModal: () => [vi.fn(), false],
 }));
 

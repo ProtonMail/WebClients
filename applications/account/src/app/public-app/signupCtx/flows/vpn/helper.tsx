@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
-import { getVPNPassProPlan, getVPNPlan } from '@proton/components/containers/payments/features/plan';
-import { getAllPlatforms, getFreeFeatures, getRefundable } from '@proton/components/containers/payments/features/vpn';
+import { getVPNPassProPlan, getVPNPlan } from '@proton/payments-hooks/features/plan';
+import { getAllPlatforms, getFreeFeatures, getRefundable } from '@proton/payments-hooks/features/vpn';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 

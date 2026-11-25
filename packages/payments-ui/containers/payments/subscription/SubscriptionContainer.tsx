@@ -30,15 +30,9 @@ import { useCancelSubscriptionFlow } from '@proton/components/containers/payment
 import SubscriptionCheckoutCycleItem from '@proton/components/containers/payments/subscription/cycle-selector/SubscriptionCheckoutCycleItem';
 import { getAllowedCycles } from '@proton/components/containers/payments/subscription/helpers/getAllowedCycles';
 import { getInitialCycle } from '@proton/components/containers/payments/subscription/helpers/getInitialCycle';
-import {
-    type SelectedProductPlans,
-    getDefaultSelectedProductPlans,
-} from '@proton/components/containers/payments/subscription/helpers/payment';
 import { useCheckoutCondensedAddons } from '@proton/components/containers/payments/subscription/helpers/useCheckoutCondensedAddons';
 import SubscriptionThanks from '@proton/components/containers/payments/subscription/modal-components/SubscriptionThanks';
 import { canShowGiftCodeInput } from '@proton/components/containers/payments/subscription/modal-components/helpers/canShowGiftCodeInput';
-import type { OpenCallbackProps } from '@proton/components/containers/payments/subscription/subscriptionModalTypes';
-import useSubscriptionModalTelemetry from '@proton/components/containers/payments/subscription/useSubscriptionModalTelemetry';
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { useHandler } from '@proton/hooks/useHandler';
@@ -47,6 +41,12 @@ import { IcGift } from '@proton/icons/icons/IcGift';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import type { Operations, OperationsSubscriptionData } from '@proton/payments-hooks/react-extensions/usePaymentFacade';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
+import {
+    type SelectedProductPlans,
+    getDefaultSelectedProductPlans,
+} from '@proton/payments-hooks/subscription/helpers/payment';
+import type { OpenCallbackProps } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
+import useSubscriptionModalTelemetry from '@proton/payments-hooks/telemetry/useSubscriptionModalTelemetry';
 import { useSubscriptionModificationChangeStepTelemetry } from '@proton/payments-hooks/telemetry/useSubscriptionModificationChangeStepTelemetry';
 import { usePaymentPollers } from '@proton/payments-hooks/ui/hooks/usePaymentPollers';
 import { type CheckSubscriptionData, ProrationMode } from '@proton/payments/core/api/api';

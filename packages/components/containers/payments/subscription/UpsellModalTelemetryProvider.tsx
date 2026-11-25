@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import { useCallback } from 'react';
 
+import type { OpenSubscriptionModalCallback } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import {
+    SubscriptionModalContext,
+    useSubscriptionModal,
+} from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import type { UpsellTelemetryContext } from '@proton/payments/telemetry/shared-checkout-telemetry';
-
-import type { OpenSubscriptionModalCallback } from './subscriptionModalContext';
-import { SubscriptionModalContext, useSubscriptionModal } from './subscriptionModalContext';
 
 export const UpsellModalTelemetryProvider = ({
     context,

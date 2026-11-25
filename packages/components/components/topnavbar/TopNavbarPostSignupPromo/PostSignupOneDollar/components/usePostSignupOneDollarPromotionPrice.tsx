@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
+import { getNormalizedPlanTitleToPlus } from '@proton/payments-hooks/subscription/plusToPlusHelper';
 import { useRegionalPricing } from '@proton/payments-hooks/ui/hooks/useRegionalPricing';
 import { COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import { isMainCurrency } from '@proton/payments/core/currencies';
 import type { Currency } from '@proton/payments/core/interface';
 import clsx from '@proton/utils/clsx';
 
-import { getNormalizedPlanTitleToPlus } from '../../../../../containers/payments/subscription/plusToPlusHelper';
 import Price from '../../../../price/Price';
 import type { SUPPORTED_PRODUCTS } from '../interface';
 

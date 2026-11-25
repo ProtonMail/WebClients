@@ -8,6 +8,7 @@ import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { hasAIAssistant, hasPlanWithAIAssistantIncluded } from '@proton/payments/core/subscription/helpers';
 import { APP_UPSELL_REF_PATH, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
@@ -20,7 +21,6 @@ import { getIsB2CUserAbleToRunScribe } from '../../../../components/upsell/modal
 import useAssistantFeatureEnabled from '../../../../hooks/assistant/useAssistantFeatureEnabled';
 import useAssistantSubscriptionStatus from '../../../../hooks/assistant/useAssistantSubscriptionStatus';
 import useAssistantUpsellConfig from '../../../../hooks/assistant/useAssistantUpsellConfig';
-import { useSubscriptionModal } from '../subscriptionModalContext';
 import { getScribeUpsellLearnMore, getScribeUpsellText, getScribeWritingAssistantText } from './helpers';
 
 const AssistantToggle = () => {

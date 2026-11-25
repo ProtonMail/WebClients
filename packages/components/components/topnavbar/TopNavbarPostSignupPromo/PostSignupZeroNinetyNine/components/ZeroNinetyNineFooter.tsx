@@ -1,10 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { getNormalizedPlanTitleToPlus } from '@proton/payments-hooks/subscription/plusToPlusHelper';
 import { PLANS } from '@proton/payments/core/constants';
 import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
-
-import { getNormalizedPlanTitleToPlus } from '../../../../../containers/payments/subscription/plusToPlusHelper';
 
 interface Props {
     onUpsellClick: () => void;

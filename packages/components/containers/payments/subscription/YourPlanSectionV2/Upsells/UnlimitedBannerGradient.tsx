@@ -8,6 +8,20 @@ import { DashboardCard, DashboardCardContent, DashboardCardImage } from '@proton
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
+import { getStorageFeature, getSyncAndBackupFeature, getVersionHistory } from '@proton/payments-hooks/features/drive';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import {
+    getFoldersAndLabelsFeature,
+    getNAddressesFeature,
+    getNDomainsFeature,
+} from '@proton/payments-hooks/features/mail';
+import {
+    PASS_PLUS_VAULTS,
+    get2FAAuthenticator,
+    getHideMyEmailAliases,
+    getVaults,
+} from '@proton/payments-hooks/features/pass';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { getPricePerCycle } from '@proton/payments/core/price-helpers';
@@ -37,15 +51,10 @@ import PassLogo from '../../../../../components/logo/PassLogo';
 import VpnLogo from '../../../../../components/logo/VpnLogo';
 import Price from '../../../../../components/price/Price';
 import getBoldFormattedText from '../../../../../helpers/getBoldFormattedText';
-import { getStorageFeature, getSyncAndBackupFeature, getVersionHistory } from '../../../features/drive';
-import type { PlanCardFeatureDefinition } from '../../../features/interface';
-import { getFoldersAndLabelsFeature, getNAddressesFeature, getNDomainsFeature } from '../../../features/mail';
-import { PASS_PLUS_VAULTS, get2FAAuthenticator, getHideMyEmailAliases, getVaults } from '../../../features/pass';
 import { PlanCardFeatureList } from '../../PlanCardFeatures';
 import type { GetPlanUpsellArgs, MaybeUpsell } from '../../helpers/dashboard-upsells';
 import { defaultUpsellCycleB2C, getUpsell } from '../../helpers/dashboard-upsells';
 import UpsellPanelsV2 from '../../panels/UpsellPanelsV2';
-import { useSubscriptionModalRaw } from '../../subscriptionModalContext';
 import { PlanIcon } from '../PlanIcon';
 import PlanIconName from '../PlanIconName';
 import type { UpsellSectionProps, UpsellsHook } from '../YourPlanUpsellsSectionV2';

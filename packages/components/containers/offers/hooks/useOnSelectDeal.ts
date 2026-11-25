@@ -1,4 +1,6 @@
 import { useConfig } from '@proton/app-context/useConfig';
+import { useOptionalSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import type { OpenCallbackProps } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
 import type { Currency } from '@proton/payments/core/interface';
 import { getSubscriptionSearchParamsString } from '@proton/payments/core/subscription/search-params';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
@@ -13,8 +15,6 @@ import noop from '@proton/utils/noop';
 import useSettingsLink from '../../../components/link/useSettingsLink';
 import { openLinkInBrowser } from '../../desktop/openExternalLink';
 import { useHasInboxDesktopInAppPayments } from '../../desktop/useHasInboxDesktopInAppPayments';
-import { useOptionalSubscriptionModal } from '../../payments/subscription/subscriptionModalContext';
-import type { OpenCallbackProps } from '../../payments/subscription/subscriptionModalTypes';
 import type { Deal, Offer } from '../interface';
 
 const useSelectDeal = (callback?: () => void) => {

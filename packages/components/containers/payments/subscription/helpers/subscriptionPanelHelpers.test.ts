@@ -1,7 +1,8 @@
-import { getManageUserPermissionsAndAccessFeature } from '../../features/b2b';
-import { getUsersFeature } from '../../features/highlights';
-import { getContactGroupsManagement } from '../../features/mail';
-import { getMaxParticipants } from '../../features/meet';
+import { getManageUserPermissionsAndAccessFeature } from '@proton/payments-hooks/features/b2b';
+import { getUsersFeature } from '@proton/payments-hooks/features/highlights';
+import { getContactGroupsManagement } from '@proton/payments-hooks/features/mail';
+import { getMaxParticipants } from '@proton/payments-hooks/features/meet';
+
 import type { Upsell } from './dashboard-upsells';
 import { upsellsShowB2BUsersRow } from './subscriptionPanelHelpers';
 

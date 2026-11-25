@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { PLANS } from '@proton/payments/core/constants';
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import { hasSomeAddonOrPlan } from '@proton/payments/core/subscription/helpers';
@@ -11,7 +11,7 @@ import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscript
 const VISIONARY_TA_PLAN_LIST = [PLANS.DUO, PLANS.FAMILY, PLANS.BUNDLE];
 
 export const useUpsellModal = (subscription: Subscription | FreeSubscription | undefined) => {
-    const [openSubscriptionModal] = useSubscriptionModal();
+    const openSubscriptionModal = useSubscriptionModalRaw();
 
     const open = useCallback(() => {
         const isVisionaryTA = hasSomeAddonOrPlan(subscription, VISIONARY_TA_PLAN_LIST);

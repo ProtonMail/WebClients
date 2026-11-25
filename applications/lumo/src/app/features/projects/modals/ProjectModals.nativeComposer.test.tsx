@@ -7,7 +7,7 @@ import { type ProjectSpace, type SpaceKeyClear, SpaceType } from '../../../types
 import { ProjectLimitModal } from './ProjectLimitModal';
 import { ProjectSearchModal } from './ProjectSearchModal';
 
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModal: () => [vi.fn(), false],
 }));
 vi.mock('@proton/payments-hooks/ui/hooks/usePreferredPlansMap', () => ({

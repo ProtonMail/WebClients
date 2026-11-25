@@ -4,11 +4,11 @@ import type { ButtonLikeShape, ButtonLikeSize } from '@proton/atoms/Button/Butto
 import type { FeatureCode } from '@proton/features/interface';
 import type { IconComponent } from '@proton/icons/component';
 import type { IconSize } from '@proton/icons/types';
+import type { PlanCardFeatureIcon } from '@proton/payments-hooks/features/interface';
 import type { COUPON_CODES, CYCLE } from '@proton/payments/core/constants';
 import type { Currency, PlanIDs } from '@proton/payments/core/interface';
 import type { Optional } from '@proton/shared/lib/interfaces/utils';
 
-import type { PlanCardFeatureIcon } from '../payments/features/interface';
 import type { OfferProduct } from './helpers/getOfferProduct';
 import type { BlackFriday2026OfferId } from './operations/blackFriday2026offers';
 

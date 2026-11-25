@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import AppsLogos from '@proton/components/components/appsLogos/AppsLogos';
-import { FREE_PASS_ALIASES } from '@proton/components/containers/payments/features/pass';
 import { PlanIcon } from '@proton/components/containers/payments/subscription/YourPlanSectionV2/PlanIcon';
+import { FREE_PASS_ALIASES } from '@proton/payments-hooks/features/pass';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { APPS, MAIL_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';

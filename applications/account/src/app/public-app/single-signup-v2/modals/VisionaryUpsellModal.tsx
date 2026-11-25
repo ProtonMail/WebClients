@@ -7,8 +7,8 @@ import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import StripedItem from '@proton/components/components/stripedList/StripedItem';
 import { StripedList } from '@proton/components/components/stripedList/StripedList';
-import { getNUsersText } from '@proton/components/containers/payments/features/highlights';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
+import { getNUsersText } from '@proton/payments-hooks/features/highlights';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';

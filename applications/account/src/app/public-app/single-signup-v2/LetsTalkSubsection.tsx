@@ -8,14 +8,14 @@ import LumoLogo from '@proton/components/components/logo/LumoLogo';
 import MailLogo from '@proton/components/components/logo/MailLogo';
 import PassLogo from '@proton/components/components/logo/PassLogo';
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
-import { getCalendarAppFeature } from '@proton/components/containers/payments/features/calendar';
-import { getDriveAppFeature } from '@proton/components/containers/payments/features/drive';
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
-import { getLumoAppFeature } from '@proton/components/containers/payments/features/lumo';
-import { getMailAppFeature } from '@proton/components/containers/payments/features/mail';
-import { getPassAppFeature } from '@proton/components/containers/payments/features/pass';
-import { getVPNAppFeature } from '@proton/components/containers/payments/features/vpn';
 import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
+import { getCalendarAppFeature } from '@proton/payments-hooks/features/calendar';
+import { getDriveAppFeature } from '@proton/payments-hooks/features/drive';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import { getLumoAppFeature } from '@proton/payments-hooks/features/lumo';
+import { getMailAppFeature } from '@proton/payments-hooks/features/mail';
+import { getPassAppFeature } from '@proton/payments-hooks/features/pass';
+import { getVPNAppFeature } from '@proton/payments-hooks/features/vpn';
 import {
     APPS,
     BRAND_NAME,

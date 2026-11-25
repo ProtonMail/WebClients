@@ -1,9 +1,9 @@
 import { c, msgid } from 'ttag';
 
-import { FREE_PASS_ALIASES } from '@proton/components/containers/payments/features/pass';
 import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcAt } from '@proton/icons/icons/IcAt';
 import { IcEnvelope } from '@proton/icons/icons/IcEnvelope';
+import { FREE_PASS_ALIASES } from '@proton/payments-hooks/features/pass';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { PLANS } from '@proton/payments/core/constants';
 

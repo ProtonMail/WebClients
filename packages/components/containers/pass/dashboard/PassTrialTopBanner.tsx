@@ -5,6 +5,7 @@ import { c, msgid } from 'ttag';
 
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import useDateCountdown from '@proton/hooks/useDateCountdown';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
@@ -12,7 +13,6 @@ import { DAY } from '@proton/shared/lib/constants';
 
 import useModalState from '../../../components/modalTwo/useModalState';
 import Time from '../../../components/time/Time';
-import { useSubscriptionModalRaw } from '../../payments/subscription/subscriptionModalContext';
 import TopBanner from '../../topBanners/TopBanner';
 import PassSwitchToBasicConfirmModal from './PassSwitchToBasicConfirmModal';
 

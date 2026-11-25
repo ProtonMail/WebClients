@@ -14,7 +14,7 @@ import {
     getReactivateSubscriptionAction,
     getSubscriptionExpiresDaysLeft,
     getSubscriptionExpiresText,
-} from '@proton/components/containers/payments/subscription/helpers/subscriptionExpires';
+} from '@proton/payments-hooks/subscription/helpers/subscriptionExpires';
 import { getEntitlementsPerSubscription } from '@proton/payments/core/entitlements/entitlement-grants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { hasGrantedEntitlement } from '@proton/payments/core/entitlements/helpers';

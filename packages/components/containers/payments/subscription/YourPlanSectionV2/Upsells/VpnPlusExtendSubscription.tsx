@@ -4,6 +4,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getAddonsFromIDs } from '@proton/payments/core/planIDs';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
@@ -24,7 +25,6 @@ import type { GetPlanUpsellArgs, MaybeUpsell } from '../../helpers/dashboard-ups
 import { defaultUpsellCycleB2C, getUpsell } from '../../helpers/dashboard-upsells';
 import UpsellPanelV2 from '../../panels/UpsellPanelV2';
 import UpsellPanelsV2 from '../../panels/UpsellPanelsV2';
-import { useSubscriptionModalRaw } from '../../subscriptionModalContext';
 import { PlanIcon } from '../PlanIcon';
 import PlanIconName from '../PlanIconName';
 import PlanPriceElement from '../PlanPriceElement';

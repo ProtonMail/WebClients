@@ -12,11 +12,11 @@ import SettingsSectionWide from '@proton/components/containers/account/SettingsS
 import { useUpsellsToDisplay } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
 import UpsellPanels from '@proton/components/containers/payments/subscription/panels/UpsellPanels';
 import UsagePanel from '@proton/components/containers/payments/subscription/panels/UsagePanel';
-import { useSubscriptionModalRaw } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
 import ReferralTrialInfo from '@proton/components/containers/referral/components/ReferralTrialInfo/ReferralTrialInfo';
 import useLoad from '@proton/components/hooks/useLoad';
 import { useTrialOnlyPaymentMethods } from '@proton/components/hooks/useTrialOnlyPaymentMethods';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { PaymentsContextProvider } from '@proton/payments-ui/ui/context/PaymentContext';

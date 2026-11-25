@@ -1,9 +1,9 @@
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { getInvoicesPathname } from '@proton/payments-hooks/invoices/helpers';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import { getInvoicesPathname } from '../invoices/helpers';
 import TopBanner from './TopBanner';
 
 const UnpaidInvoiceTopBanner = () => {

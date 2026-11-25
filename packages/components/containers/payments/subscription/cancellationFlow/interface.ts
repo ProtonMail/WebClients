@@ -1,8 +1,7 @@
 import type { JSX } from 'react';
 
+import type { PlanCardFeatureIcon } from '@proton/payments-hooks/features/interface';
 import type { PLANS } from '@proton/payments/core/constants';
-
-import type { PlanCardFeatureIcon } from '../../features/interface';
 
 export interface PlanConfigReminder {
     title: string;

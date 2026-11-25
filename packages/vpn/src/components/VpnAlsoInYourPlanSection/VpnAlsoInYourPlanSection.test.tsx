@@ -14,7 +14,7 @@ import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/c
 
 import { VpnAlsoInYourPlanSection } from './VpnAlsoInYourPlanSection';
 
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModal: () => [vi.fn(), false],
 }));
 

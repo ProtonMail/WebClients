@@ -1,9 +1,13 @@
+import {
+    get2FAAuthenticatorText,
+    getLoginsAndNotesText,
+    getSecureSharingText,
+} from '@proton/payments-hooks/features/pass';
 import { ADDON_NAMES, PLANS } from '@proton/payments/core/constants';
 import type { PlanIDs } from '@proton/payments/core/interface';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import { getTestPlansMap } from '@proton/payments/testing/data-plans';
 
-import { get2FAAuthenticatorText, getLoginsAndNotesText, getSecureSharingText } from '../../../features/pass';
 import { getWhatsIncluded } from './included';
 
 describe('getWhatsIncluded', () => {

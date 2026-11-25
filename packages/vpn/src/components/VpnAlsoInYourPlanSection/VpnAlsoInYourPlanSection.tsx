@@ -21,29 +21,25 @@ import MailLogo from '@proton/components/components/logo/MailLogo';
 import PassLogo from '@proton/components/components/logo/PassLogo';
 import ProductLink from '@proton/components/containers/app/ProductLink';
 import { PromotionBanner } from '@proton/components/containers/banner/PromotionBanner';
-import {
-    getDocumentEditor,
-    getStorageFeature,
-    getVersionHistory,
-} from '@proton/components/containers/payments/features/drive';
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
+import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
+import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
+import { getTelemetryUserTier } from '@proton/components/helpers/getTelemetryUserTier';
+import useLoad from '@proton/components/hooks/useLoad';
+import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
+import { getDocumentEditor, getStorageFeature, getVersionHistory } from '@proton/payments-hooks/features/drive';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
 import {
     getDarkWebMonitoringFeature,
     getNAddressesFeature,
     getNDomainsFeature,
-} from '@proton/components/containers/payments/features/mail';
+} from '@proton/payments-hooks/features/mail';
 import {
     PASS_PLUS_VAULT_SHARING,
     get2FAAuthenticator,
     getLoginsAndNotes,
     getVaultSharing,
-} from '@proton/components/containers/payments/features/pass';
-import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
-import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
-import { getTelemetryUserTier } from '@proton/components/helpers/getTelemetryUserTier';
-import useLoad from '@proton/components/hooks/useLoad';
-import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
+} from '@proton/payments-hooks/features/pass';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { CYCLE, FREE_SUBSCRIPTION, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getSimplePriceString } from '@proton/payments/core/price-format';

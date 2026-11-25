@@ -12,11 +12,11 @@ import useAppLink from '@proton/components/components/link/useAppLink';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
-import type { OpenCallbackProps } from '@proton/components/containers/payments/subscription/subscriptionModalTypes';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useLoad from '@proton/components/hooks/useLoad';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import type { OpenCallbackProps } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
 import {
     ADDON_PREFIXES,
     ADDON_TOTAL_PARAM_NAMES,

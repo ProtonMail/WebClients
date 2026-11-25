@@ -10,24 +10,6 @@ import MailLogo from '@proton/components/components/logo/MailLogo';
 import PassLogo from '@proton/components/components/logo/PassLogo';
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
 import CycleSelector from '@proton/components/containers/payments/CycleSelector';
-import { getCalendarAppFeature } from '@proton/components/containers/payments/features/calendar';
-import { getDriveAppFeature } from '@proton/components/containers/payments/features/drive';
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
-import {
-    getMailAppFeature,
-    getNAddressesFeature,
-    getNDomainsFeatureText,
-} from '@proton/components/containers/payments/features/mail';
-import { getPassAppFeature } from '@proton/components/containers/payments/features/pass';
-import {
-    getCountries,
-    getDoubleHop,
-    getNetShield,
-    getProtectDevices,
-    getStreaming,
-    getVPNAppFeature,
-    getVPNSpeed,
-} from '@proton/components/containers/payments/features/vpn';
 import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
 import countriesIcon from '@proton/components/containers/payments/subscription/YourPlanSectionV2/icons/countries.svg';
 import deviceIcon from '@proton/components/containers/payments/subscription/YourPlanSectionV2/icons/device.svg';
@@ -36,6 +18,20 @@ import lightningIcon from '@proton/components/containers/payments/subscription/Y
 import shieldIcon from '@proton/components/containers/payments/subscription/YourPlanSectionV2/icons/shield.svg';
 import streamingIcon from '@proton/components/containers/payments/subscription/YourPlanSectionV2/icons/streaming.svg';
 import { getShortBillingText } from '@proton/components/containers/payments/subscription/helpers/getTotalBillingText';
+import { getCalendarAppFeature } from '@proton/payments-hooks/features/calendar';
+import { getDriveAppFeature } from '@proton/payments-hooks/features/drive';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import { getMailAppFeature, getNAddressesFeature, getNDomainsFeatureText } from '@proton/payments-hooks/features/mail';
+import { getPassAppFeature } from '@proton/payments-hooks/features/pass';
+import {
+    getCountries,
+    getDoubleHop,
+    getNetShield,
+    getProtectDevices,
+    getStreaming,
+    getVPNAppFeature,
+    getVPNSpeed,
+} from '@proton/payments-hooks/features/vpn';
 import type { PaymentsCheckoutUI } from '@proton/payments/core/checkout';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Currency, Cycle, PlanIDs } from '@proton/payments/core/interface';

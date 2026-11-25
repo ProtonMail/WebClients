@@ -9,6 +9,13 @@ import { IcQrCode } from '@proton/icons/icons/IcQrCode';
 import { IcShield2Bolt } from '@proton/icons/icons/IcShield2Bolt';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import { IcVault } from '@proton/icons/icons/IcVault';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import {
+    get2FAAuthenticatorText,
+    getNVaultsText,
+    getUnlimitedHideMyEmailAliasesText,
+} from '@proton/payments-hooks/features/pass';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
@@ -16,11 +23,8 @@ import { DARK_WEB_MONITORING_NAME, DASHBOARD_UPSELL_PATHS } from '@proton/shared
 import isTruthy from '@proton/utils/isTruthy';
 
 import Info from '../../../../../../components/link/Info';
-import type { PlanCardFeatureDefinition } from '../../../../features/interface';
-import { get2FAAuthenticatorText, getNVaultsText, getUnlimitedHideMyEmailAliasesText } from '../../../../features/pass';
 import type { GetPlanUpsellArgs } from '../../../helpers/dashboard-upsells';
 import UpsellPanelsV2 from '../../../panels/UpsellPanelsV2';
-import { useSubscriptionModalRaw } from '../../../subscriptionModalContext';
 import { PlanIcon } from '../../PlanIcon';
 import PlanIconName from '../../PlanIconName';
 import type { UpsellSectionProps, UpsellsHook } from '../../YourPlanUpsellsSectionV2';

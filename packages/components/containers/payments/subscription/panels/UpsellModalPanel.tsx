@@ -2,13 +2,13 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Pill } from '@proton/atoms/Pill/Pill';
+import type { PlanCardFeatureIcon } from '@proton/payments-hooks/features/interface';
 import type { Currency } from '@proton/payments/core/interface';
 import clsx from '@proton/utils/clsx';
 
 import Price from '../../../../components/price/Price';
 import StripedItem from '../../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../../components/stripedList/StripedList';
-import type { PlanCardFeatureIcon } from '../../features/interface';
 
 type ConditionalProps =
     | {

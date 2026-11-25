@@ -12,18 +12,38 @@ import StripedItem from '@proton/components/components/stripedList/StripedItem';
 import { StripedList } from '@proton/components/components/stripedList/StripedList';
 import Time from '@proton/components/components/time/Time';
 import PassSwitchToBasicPrompt from '@proton/components/containers/pass/dashboard/PassSwitchToBasicPrompt';
-import { getBasicFeatures, getVersionHistory } from '@proton/components/containers/payments/features/drive';
-import { getPassKeys, getSentinel, getSupport } from '@proton/components/containers/payments/features/highlights';
+import type { Upsell } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
+import {
+    getSubscriptionPanelText,
+    upsellsShowB2BUsersRow,
+} from '@proton/components/containers/payments/subscription/helpers/subscriptionPanelHelpers';
+import Panel from '@proton/components/containers/payments/subscription/panels/Panel';
+import LearnMoreModal from '@proton/components/containers/topBanners/LearnMoreModal';
+import { IcBrandProtonVpn } from '@proton/icons/icons/IcBrandProtonVpn';
+import { IcCalendarCheckmark } from '@proton/icons/icons/IcCalendarCheckmark';
+import { IcEarth } from '@proton/icons/icons/IcEarth';
+import { IcEnvelope } from '@proton/icons/icons/IcEnvelope';
+import { IcGlobe } from '@proton/icons/icons/IcGlobe';
+import { IcMeetCamera } from '@proton/icons/icons/IcMeetCamera';
+import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
+import { IcPlay } from '@proton/icons/icons/IcPlay';
+import { IcServers } from '@proton/icons/icons/IcServers';
+import { IcShield } from '@proton/icons/icons/IcShield';
+import { IcSpeechBubble } from '@proton/icons/icons/IcSpeechBubble';
+import { IcStorage } from '@proton/icons/icons/IcStorage';
+import { IcUsers } from '@proton/icons/icons/IcUsers';
+import { getBasicFeatures, getVersionHistory } from '@proton/payments-hooks/features/drive';
+import { getPassKeys, getSentinel, getSupport } from '@proton/payments-hooks/features/highlights';
 import {
     getLumoFree2026Features,
     getLumoFreeFeatures,
     getLumoPlusFeatures,
-} from '@proton/components/containers/payments/features/lumo';
+} from '@proton/payments-hooks/features/lumo';
 import {
     PAID_MAX_PARTICIPANTS,
     getMeetBusinessFeatures,
     getMeetFreeFeatures,
-} from '@proton/components/containers/payments/features/meet';
+} from '@proton/payments-hooks/features/meet';
 import {
     FREE_PASS_ALIASES,
     FREE_VAULTS,
@@ -45,28 +65,8 @@ import {
     getSecureVaultSharing,
     getVaultSharing,
     getVaults,
-} from '@proton/components/containers/payments/features/pass';
-import { getNetShield, getVPNConnectionsFeature } from '@proton/components/containers/payments/features/vpn';
-import type { Upsell } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
-import {
-    getSubscriptionPanelText,
-    upsellsShowB2BUsersRow,
-} from '@proton/components/containers/payments/subscription/helpers/subscriptionPanelHelpers';
-import Panel from '@proton/components/containers/payments/subscription/panels/Panel';
-import LearnMoreModal from '@proton/components/containers/topBanners/LearnMoreModal';
-import { IcBrandProtonVpn } from '@proton/icons/icons/IcBrandProtonVpn';
-import { IcCalendarCheckmark } from '@proton/icons/icons/IcCalendarCheckmark';
-import { IcEarth } from '@proton/icons/icons/IcEarth';
-import { IcEnvelope } from '@proton/icons/icons/IcEnvelope';
-import { IcGlobe } from '@proton/icons/icons/IcGlobe';
-import { IcMeetCamera } from '@proton/icons/icons/IcMeetCamera';
-import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
-import { IcPlay } from '@proton/icons/icons/IcPlay';
-import { IcServers } from '@proton/icons/icons/IcServers';
-import { IcShield } from '@proton/icons/icons/IcShield';
-import { IcSpeechBubble } from '@proton/icons/icons/IcSpeechBubble';
-import { IcStorage } from '@proton/icons/icons/IcStorage';
-import { IcUsers } from '@proton/icons/icons/IcUsers';
+} from '@proton/payments-hooks/features/pass';
+import { getNetShield, getVPNConnectionsFeature } from '@proton/payments-hooks/features/vpn';
 import { ADDON_PREFIXES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { EntitlementChecksForOrgAndUser } from '@proton/payments/core/entitlements/interface';
 import { hasAddonFromPlanIDs } from '@proton/payments/core/plan/addons';

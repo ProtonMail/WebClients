@@ -5,13 +5,13 @@ import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
 import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
 import {
     getShortBillingText,
     getTotalBillingText,
 } from '@proton/components/containers/payments/subscription/helpers/getTotalBillingText';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
 import type { PaymentsCheckoutUI } from '@proton/payments/core/checkout';
 import type { Currency } from '@proton/payments/core/interface';
 import { getSimplePriceString } from '@proton/payments/core/price-format';

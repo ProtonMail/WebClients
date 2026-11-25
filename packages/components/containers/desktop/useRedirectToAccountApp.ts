@@ -4,6 +4,7 @@ import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
+import type { OpenCallbackProps } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
 import type { COUPON_CODES } from '@proton/payments/core/constants';
 import { getSubscriptionForApp } from '@proton/payments/core/subscription/subscription-for-app';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
@@ -16,7 +17,6 @@ import { APPS } from '@proton/shared/lib/constants';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import { getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
 
-import type { OpenCallbackProps } from '../payments/subscription/subscriptionModalTypes';
 import { openLinkInBrowser } from './openExternalLink';
 import { useHasInboxDesktopInAppPayments } from './useHasInboxDesktopInAppPayments';
 

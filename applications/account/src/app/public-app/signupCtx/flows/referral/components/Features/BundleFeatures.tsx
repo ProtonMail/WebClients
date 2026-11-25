@@ -1,10 +1,10 @@
 import { c, msgid } from 'ttag';
 
-import { PASS_PLUS_VAULTS } from '@proton/components/containers/payments/features/pass';
 import { IcBrandProtonDrive } from '@proton/icons/icons/IcBrandProtonDrive';
 import { IcBrandProtonMail } from '@proton/icons/icons/IcBrandProtonMail';
 import { IcBrandProtonPass } from '@proton/icons/icons/IcBrandProtonPass';
 import { IcBrandProtonVpn } from '@proton/icons/icons/IcBrandProtonVpn';
+import { PASS_PLUS_VAULTS } from '@proton/payments-hooks/features/pass';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { PLANS } from '@proton/payments/core/constants';
 import { VPN_CONNECTIONS } from '@proton/shared/lib/constants';

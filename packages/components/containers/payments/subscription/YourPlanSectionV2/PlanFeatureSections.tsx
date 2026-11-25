@@ -14,6 +14,21 @@ import { IcUserFilled } from '@proton/icons/icons/IcUserFilled';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import { IcVault } from '@proton/icons/icons/IcVault';
 import { IcVideoCamera } from '@proton/icons/icons/IcVideoCamera';
+import {
+    FREE_MAX_ACTIVE_MEETINGS,
+    FREE_MAX_PARTICIPANTS,
+    getMaxMeetingsText,
+    getMaxParticipantsShortText,
+    getMeetingMaxLengthText,
+} from '@proton/payments-hooks/features/meet';
+import {
+    FREE_PASS_ALIASES,
+    FREE_VAULTS,
+    FREE_VAULT_SHARING,
+    getNHideMyEmailAliasesText,
+    getNVaultsText,
+    getVaultSharingWithNPeopleText,
+} from '@proton/payments-hooks/features/pass';
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import { getRenewalTime, subscriptionExpires } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -26,21 +41,6 @@ import { getAutoSelectFromCountries, getCountriesWithoutPlus, getVpnDevices } fr
 import { VPN_SERVERS } from '@proton/shared/lib/vpn/vpnServers';
 
 import Time from '../../../../components/time/Time';
-import {
-    FREE_MAX_ACTIVE_MEETINGS,
-    FREE_MAX_PARTICIPANTS,
-    getMaxMeetingsText,
-    getMaxParticipantsShortText,
-    getMeetingMaxLengthText,
-} from '../../features/meet';
-import {
-    FREE_PASS_ALIASES,
-    FREE_VAULTS,
-    FREE_VAULT_SHARING,
-    getNHideMyEmailAliasesText,
-    getNVaultsText,
-    getVaultSharingWithNPeopleText,
-} from '../../features/pass';
 
 const FeatureElement = ({
     icon,

@@ -4,6 +4,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Card } from '@proton/atoms/Card/Card';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcHourglass } from '@proton/icons/icons/IcHourglass';
+import type { ShortPlan } from '@proton/payments-hooks/features/interface';
+import { getFreePassPlan, getFreePlan } from '@proton/payments-hooks/features/plan';
 import { PLANS } from '@proton/payments/core/constants';
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -21,8 +23,6 @@ import ModalContent from '../../../components/modalTwo/ModalContent';
 import ModalFooter from '../../../components/modalTwo/ModalFooter';
 import ModalHeader from '../../../components/modalTwo/ModalHeader';
 import getBoldFormattedText from '../../../helpers/getBoldFormattedText';
-import type { ShortPlan } from '../features/interface';
-import { getFreePassPlan, getFreePlan } from '../features/plan';
 import SubscriptionCancelPlan from './SubscriptionCancelPlan';
 
 export interface HighlightPlanDowngradeModalOwnProps {

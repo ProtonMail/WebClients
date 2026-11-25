@@ -5,15 +5,18 @@ import { c, msgid } from 'ttag';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
 import VpnPassLogo from '@proton/components/components/logo/VpnPassLogo';
-import { getCalendarAppFeature } from '@proton/components/containers/payments/features/calendar';
-import {
-    getDocsAppFeature,
-    getDriveAppFeature,
-    getSheetsAppFeature,
-} from '@proton/components/containers/payments/features/drive';
-import { getUsersFeature } from '@proton/components/containers/payments/features/highlights';
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
-import { getMailAppFeature } from '@proton/components/containers/payments/features/mail';
+import FreeLogo from '@proton/components/containers/payments/subscription/FreeLogo/FreeLogo';
+import { IcBrandAndroid } from '@proton/icons/icons/IcBrandAndroid';
+import { IcBrandApple } from '@proton/icons/icons/IcBrandApple';
+import { IcBrandIos } from '@proton/icons/icons/IcBrandIos';
+import { IcBrandLinux } from '@proton/icons/icons/IcBrandLinux';
+import { IcBrandWindows } from '@proton/icons/icons/IcBrandWindows';
+import type { IconSize } from '@proton/icons/types';
+import { getCalendarAppFeature } from '@proton/payments-hooks/features/calendar';
+import { getDocsAppFeature, getDriveAppFeature, getSheetsAppFeature } from '@proton/payments-hooks/features/drive';
+import { getUsersFeature } from '@proton/payments-hooks/features/highlights';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import { getMailAppFeature } from '@proton/payments-hooks/features/mail';
 import {
     get2FAAuthenticator,
     getDarkWebMonitoring,
@@ -22,7 +25,7 @@ import {
     getLoginsAndNotes,
     getPassAppFeature,
     getPasswordHealth,
-} from '@proton/components/containers/payments/features/pass';
+} from '@proton/payments-hooks/features/pass';
 import {
     getAdvancedVPNCustomizations,
     getBandwidth,
@@ -34,14 +37,7 @@ import {
     getStreamingText,
     getVPNAppFeature,
     getVPNSpeed,
-} from '@proton/components/containers/payments/features/vpn';
-import FreeLogo from '@proton/components/containers/payments/subscription/FreeLogo/FreeLogo';
-import { IcBrandAndroid } from '@proton/icons/icons/IcBrandAndroid';
-import { IcBrandApple } from '@proton/icons/icons/IcBrandApple';
-import { IcBrandIos } from '@proton/icons/icons/IcBrandIos';
-import { IcBrandLinux } from '@proton/icons/icons/IcBrandLinux';
-import { IcBrandWindows } from '@proton/icons/icons/IcBrandWindows';
-import type { IconSize } from '@proton/icons/types';
+} from '@proton/payments-hooks/features/vpn';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getFreeTitle } from '@proton/payments/core/subscription/freePlans';
 import { APPS, BRAND_NAME, DUO_MAX_USERS, FAMILY_MAX_USERS, VPN_CONNECTIONS } from '@proton/shared/lib/constants';

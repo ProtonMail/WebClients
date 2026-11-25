@@ -2,8 +2,6 @@ import { act, screen, waitFor } from '@testing-library/react';
 import cloneDeep from 'lodash/cloneDeep';
 
 import { getModelState } from '@proton/account/testing/getModelState';
-import type { OpenSubscriptionModalCallback } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
 import { userDefault } from '@proton/components/hooks/helpers/tests/useUser';
 import { mockOrganizationApi } from '@proton/components/hooks/helpers/tests/vitest/useOrganization';
 import { mockStatusApi } from '@proton/components/hooks/helpers/tests/vitest/usePaymentStatus';
@@ -13,6 +11,8 @@ import {
     subscriptionDefaultResponse,
 } from '@proton/components/hooks/helpers/tests/vitest/useSubscription';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
+import type { OpenSubscriptionModalCallback } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { formatSubscription, queryPlans } from '@proton/payments/core/api/api';
 import { PLANS } from '@proton/payments/core/constants';
 import { getSubscriptionState } from '@proton/payments/testing/redux-state';
