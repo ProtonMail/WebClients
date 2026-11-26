@@ -26,6 +26,7 @@ import {
     extractLastPassExtraFields,
     extractLastPassFieldValue,
     extractLastPassIdentity,
+    extractLastPassNote,
     formatLastPassCCExpirationDate,
 } from './lastpass.utils';
 
@@ -48,7 +49,7 @@ const processNoteItem = (item: LastPassItem): ItemImportIntent<'note'> =>
 const processCreditCardItem = (item: LastPassItem): ItemImportIntent<'creditCard'> =>
     importCreditCardItem({
         name: item.name,
-        note: extractLastPassFieldValue(item.extra, 'Notes'),
+        note: extractLastPassNote(item.extra),
         cardholderName: extractLastPassFieldValue(item.extra, 'Name on Card'),
         number: extractLastPassFieldValue(item.extra, 'Number'),
         verificationNumber: extractLastPassFieldValue(item.extra, 'Security Code'),
@@ -58,14 +59,14 @@ const processCreditCardItem = (item: LastPassItem): ItemImportIntent<'creditCard
 const processIdentityItem = (item: LastPassItem): ItemImportIntent<'identity'> =>
     importIdentityItem({
         name: item.name,
-        note: extractLastPassFieldValue(item.extra, 'Notes'),
+        note: extractLastPassNote(item.extra),
         ...extractLastPassIdentity(item),
     });
 
 const processSshItem = (item: LastPassItem): ItemImportIntent<'sshKey'> =>
     importSshKeyItem({
         name: item.name,
-        note: extractLastPassFieldValue(item.extra, 'Notes'),
+        note: extractLastPassNote(item.extra),
         publicKey: extractLastPassFieldValue(item.extra, 'Public Key'),
         privateKey: extractLastPassFieldValue(item.extra, 'Private Key'),
         extraFields: extractLastPassExtraFields(item, ['Notes', 'Public Key', 'Private Key']),
@@ -74,7 +75,7 @@ const processSshItem = (item: LastPassItem): ItemImportIntent<'sshKey'> =>
 const processWifiItem = (item: LastPassItem): ItemImportIntent<'wifi'> =>
     importWifiItem({
         name: item.name,
-        note: extractLastPassFieldValue(item.extra, 'Notes'),
+        note: extractLastPassNote(item.extra),
         ssid: extractLastPassFieldValue(item.extra, 'SSID'),
         password: extractLastPassFieldValue(item.extra, 'Password'),
         security: WifiSecurity.UnspecifiedWifiSecurity,
@@ -83,7 +84,7 @@ const processWifiItem = (item: LastPassItem): ItemImportIntent<'wifi'> =>
 const processCustomItem = (item: LastPassItem): ItemImportIntent<'custom'> =>
     importCustomItem({
         name: item.name,
-        note: extractLastPassFieldValue(item.extra, 'Notes'),
+        note: extractLastPassNote(item.extra),
         extraFields: extractLastPassExtraFields(item, ['Notes']),
     });
 

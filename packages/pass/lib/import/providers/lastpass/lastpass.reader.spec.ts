@@ -212,7 +212,7 @@ describe('LastPass CSV importer', () => {
         expect(item.metadata.name).toBe('TestID');
         expect(item.content.firstName).toBe('Test');
         expect(item.content.middleName).toBe('Joe');
-        expect(item.metadata.note).toBe('identity note');
+        expect(item.metadata.note).toBe('identity note\nDoor code: 1234');
         expect(item.content.streetAddress).toBe('1 Main Street Apartment 2 Building B');
         expect(item.content.extraSections).toStrictEqual([
             {
