@@ -31,7 +31,7 @@ describe('Import 1password 1pif', () => {
     test('should correctly parse vaults', () => {
         const { vaults } = get1PasswordData('1password.private.1pif');
         expect(vaults.length).toEqual(1);
-        expect(vaults[0].items.length).toEqual(10);
+        expect(vaults[0].items.length).toEqual(11);
         expect(vaults[0].name).not.toBeUndefined();
     });
 
@@ -215,5 +215,29 @@ describe('Import 1password 1pif', () => {
     test('should handle all 1Password item types', () => {
         const { ignored } = get1PasswordData('1password.private.1pif');
         expect(ignored).toEqual([]);
+    });
+
+    test('should support identity items', () => {
+        const item = get1PasswordItem<'identity'>('1password.private.1pif', 0, 10);
+
+        expect(item.type).toEqual('identity');
+        expect(item.metadata.name).toEqual('Legacy identity');
+        expect(item.content.firstName).toEqual(':first-name:');
+        expect(item.content.extraPersonalDetails).toStrictEqual([
+            { fieldName: 'initial', type: 'text', data: { content: ':initial:' } },
+        ]);
+        expect(item.content.extraSections).toStrictEqual([
+            {
+                sectionName: 'Hobbies',
+                sectionFields: [
+                    { fieldName: 'secret', type: 'hidden', data: { content: ':secret:' } },
+                    { fieldName: 'since', type: 'text', data: { content: 'Aug 9, 2024' } },
+                ],
+            },
+            {
+                sectionName: 'Extra fields',
+                sectionFields: [{ fieldName: 'nickname', type: 'text', data: { content: ':nickname:' } }],
+            },
+        ]);
     });
 });

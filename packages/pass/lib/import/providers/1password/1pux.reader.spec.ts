@@ -297,10 +297,97 @@ describe('Import 1password 1pux', () => {
         expect(item.content.personalWebsite).toStrictEqual('');
         expect(item.content.workPhoneNumber).toStrictEqual(':business-phone:');
         expect(item.content.workEmail).toStrictEqual('');
+        expect(item.content.extraPersonalDetails).toStrictEqual([
+            { fieldName: 'initial', type: 'text', data: { content: ':initial:' } },
+            { fieldName: 'occupation', type: 'text', data: { content: ':occupation:' } },
+            { fieldName: 'department', type: 'text', data: { content: ':department:' } },
+            { fieldName: 'email', type: 'text', data: { content: ':email:' } },
+            { fieldName: 'phone', type: 'text', data: { content: ':phone-number:' } },
+        ]);
+        expect(item.content.extraAddressDetails).toStrictEqual([
+            { fieldName: 'home', type: 'text', data: { content: ':home:' } },
+            { fieldName: 'date', type: 'text', data: { content: 'Aug 9, 2024' } },
+            { fieldName: 'url', type: 'text', data: { content: 'https://some-url.com' } },
+        ]);
+        expect(item.content.extraContactDetails).toStrictEqual([
+            { fieldName: 'username', type: 'text', data: { content: ':username:' } },
+            { fieldName: 'skype', type: 'text', data: { content: ':skype:' } },
+        ]);
+        expect(item.content.extraWorkDetails).toStrictEqual([]);
+        expect(item.content.extraSections).toStrictEqual([
+            {
+                sectionName: 'custom-section',
+                sectionFields: [{ fieldName: 'custom-field', type: 'text', data: { content: 'custom-text' } }],
+            },
+        ]);
+    });
+
+    test('should import identity fields 1Password has no Pass field for [vault 3]', () => {
+        const item = get1PasswordItem<'identity'>('1password.1pux', 3, 1);
+        const text = (fieldName: string, content: string) => ({ fieldName, type: 'text', data: { content } });
+
+        expect(item.type).toEqual('identity');
+        expect(item.content.firstName).toStrictEqual(':first-name:');
+        expect(item.content.extraPersonalDetails).toStrictEqual([
+            text('initial', ':initial:'),
+            text('occupation', ':occupation:'),
+            text('department', ':department:'),
+            text('text', ':custom-text:'),
+            text('url', ':url:'),
+            text('url', ':url-2:'),
+            text('text', ':text-2:'),
+            text('email', ':email:'),
+            text('email', ':email-2:'),
+            text('date', 'Aug 1, 2024'),
+            text('month/year', '082024'),
+            { fieldName: 'one-time password', type: 'totp', data: { totpUri: ':one-time-password:' } },
+            { fieldName: 'password', type: 'hidden', data: { content: ':password:' } },
+            text('phone', ':phone:'),
+            text('provider', 'slack'),
+            text('provider', 'facebook'),
+        ]);
+        expect(item.content.extraAddressDetails).toStrictEqual([
+            text('home', ':home:'),
+            text('email', ':address-email:'),
+            text('date', 'Aug 1, 2024'),
+            text('phone', ':address-phone:'),
+        ]);
+        expect(item.content.extraContactDetails).toStrictEqual([
+            text('username', ':internet-username:'),
+            text('reminder question', ':internet-question:'),
+            text('reminder answer', ':internet-answer:'),
+            text('ICQ', ':internet-icq:'),
+            text('skype', ':internet-skype:'),
+            text('AOL/AIM', ':internet-aol:'),
+            text('MSN', ':internet-msn:'),
+            text('forum signature', ':internet-signature:'),
+            text('email', ':internet-extra-email:'),
+        ]);
+        expect(item.content.extraWorkDetails).toStrictEqual([]);
+        expect(item.content.extraSections).toStrictEqual([
+            {
+                sectionName: ':custom-section-name:',
+                sectionFields: [
+                    text('date', 'Aug 1, 2024'),
+                    text('email', ':custom-section-email'),
+                    { fieldName: 'password', type: 'hidden', data: { content: ':custom-password:' } },
+                ],
+            },
+            { sectionName: ':custom-section-name-2:', sectionFields: [text('email', ':custom-section-email-2:')] },
+            {
+                sectionName: 'Extra fields',
+                sectionFields: [text('custom-field-without-section', 'custom-field-without-section-value')],
+            },
+        ]);
+    });
+
+    test('should not import empty identity fields [vault 3]', () => {
+        const item = get1PasswordItem<'identity'>('1password.1pux', 3, 2);
+
+        expect(item.metadata.name).toEqual('empty identity');
+        expect(item.content.extraPersonalDetails).toStrictEqual([]);
         expect(item.content.extraAddressDetails).toStrictEqual([]);
         expect(item.content.extraContactDetails).toStrictEqual([]);
-        expect(item.content.extraPersonalDetails).toStrictEqual([]);
-        expect(item.content.extraWorkDetails).toStrictEqual([]);
         expect(item.content.extraSections).toStrictEqual([]);
     });
 

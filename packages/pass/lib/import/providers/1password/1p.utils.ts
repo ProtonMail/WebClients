@@ -4,7 +4,7 @@ import lastItem from '@proton/utils/lastItem';
 
 import type { DeobfuscatedItemExtraField, ItemContent } from '../../../../types/data/items';
 import type { ItemImportIntent } from '../../../../types/data/items.dto';
-import type { IdentityFieldName } from '../../../../types/forms/item';
+import type { IdentityExtraFieldsKey, IdentityFieldName } from '../../../../types/forms/item';
 import { AutofillMode, WifiSecurity } from '../../../../types/protobuf';
 import type { AutofillUrl } from '../../../../types/protobuf/item-v1';
 import type { Maybe, MaybeNull } from '../../../../types/utils';
@@ -29,7 +29,11 @@ import type {
 } from './1pux.types';
 import { OnePassCreditCardFieldIds, OnePassFieldKey } from './1pux.types';
 
-const ONE_PASS_FIXED_SECTIONS = ['name', 'address', 'internet'];
+const ONE_PASS_IDENTITY_SECTION_MAP: Record<string, IdentityExtraFieldsKey> = {
+    name: 'extraPersonalDetails',
+    address: 'extraAddressDetails',
+    internet: 'extraContactDetails',
+};
 const ONE_PASS_ADDRESS_KEYS = ['street', 'city', 'country', 'zip', 'state'];
 const ONE_PASS_WIFI_KEYS = ['network_name', 'wireless_password', 'wireless_security'];
 const ONE_PASS_SSH_KEYS = ['sshKey-privateKey', 'sshKey-publicKey'];
@@ -112,6 +116,8 @@ const format1PasswordFieldValue = (field: OnePassFields, key: OnePassFieldKey): 
             return epochToDate(field[key]!);
         case OnePassFieldKey.MONTH_YEAR:
             return format1PasswordMonthYear(field[key]!);
+        case OnePassFieldKey.EMAIL:
+            return field[key]!.email_address;
         default:
             return sanitizeFieldValue(value);
     }
@@ -185,34 +191,39 @@ const createTotpExtraField = (title: Maybe<string>, content: string): Deobfuscat
     data: { totpUri: content },
 });
 
-export const extract1PasswordExtraFields = (section: OnePassSection): DeobfuscatedItemExtraField[] => {
-    return section.fields
-        .flatMap<MaybeNull<DeobfuscatedItemExtraField>>(({ title, value, id }) => {
-            const [fieldKey] = objectKeys(value);
-            const data = value[fieldKey];
+const mapFieldIntoExtraField = ({
+    title,
+    value,
+    id,
+}: OnePassField): MaybeNull<DeobfuscatedItemExtraField | DeobfuscatedItemExtraField[]> => {
+    const [fieldKey] = objectKeys(value);
+    const data = value[fieldKey];
 
-            if (!data || ONE_PASS_WIFI_KEYS.includes(id)) return null;
+    if (!data || ONE_PASS_WIFI_KEYS.includes(id)) return null;
 
-            switch (fieldKey) {
-                case OnePassFieldKey.STRING:
-                case OnePassFieldKey.DATE:
-                case OnePassFieldKey.MONTH_YEAR:
-                case OnePassFieldKey.URL:
-                    return createTextExtraField(title, format1PasswordFieldValue(value, fieldKey));
-                case OnePassFieldKey.TOTP:
-                    return createTotpExtraField(title, format1PasswordFieldValue(value, fieldKey));
-                case OnePassFieldKey.CONCEALED:
-                case OnePassFieldKey.CREDIT_CARD_NUMBER:
-                    return createHiddenExtraField(title, format1PasswordFieldValue(value, fieldKey));
-                case OnePassFieldKey.SSH_KEY:
-                case OnePassFieldKey.FILE:
-                    return null;
-                default:
-                    return into1PasswordExtraField(data, title);
-            }
-        })
-        .filter(truthy);
+    switch (fieldKey) {
+        case OnePassFieldKey.STRING:
+        case OnePassFieldKey.DATE:
+        case OnePassFieldKey.MONTH_YEAR:
+        case OnePassFieldKey.URL:
+            return createTextExtraField(title, format1PasswordFieldValue(value, fieldKey));
+        case OnePassFieldKey.EMAIL:
+            return value.email?.email_address ? createTextExtraField(title, value.email.email_address) : null;
+        case OnePassFieldKey.TOTP:
+            return createTotpExtraField(title, format1PasswordFieldValue(value, fieldKey));
+        case OnePassFieldKey.CONCEALED:
+        case OnePassFieldKey.CREDIT_CARD_NUMBER:
+            return createHiddenExtraField(title, format1PasswordFieldValue(value, fieldKey));
+        case OnePassFieldKey.SSH_KEY:
+        case OnePassFieldKey.FILE:
+            return null;
+        default:
+            return into1PasswordExtraField(data, title);
+    }
 };
+
+export const extract1PasswordExtraFields = (section: OnePassSection): DeobfuscatedItemExtraField[] =>
+    section.fields.flatMap(mapFieldIntoExtraField).filter(truthy);
 
 const mapLegacyFieldIntoExtraField = (
     field: OnePassLegacySectionField
@@ -223,6 +234,8 @@ const mapLegacyFieldIntoExtraField = (
         case OnePassLegacySectionFieldKey.STRING:
         case OnePassLegacySectionFieldKey.URL:
             return createTextExtraField(field.t, field.v ?? '');
+        case OnePassLegacySectionFieldKey.DATE:
+            return createTextExtraField(field.t, format1PasswordLegacyFieldValue(field));
         case OnePassLegacySectionFieldKey.CONCEALED:
             if (field.n.startsWith('TOTP')) return createTotpExtraField(field.t, field.v ?? '');
             return createHiddenExtraField(field.t, field.v ?? '');
@@ -250,22 +263,6 @@ export const extract1PasswordLoginField = (
     designation: OnePassLoginDesignation
 ): string => lastItem(item.details.loginFields.filter((field) => field.designation === designation))?.value ?? '';
 
-const identityBuilderFactory =
-    <Field, Section extends { name: string; fields?: Field[] }>(
-        buildField: (item: ItemBuilder<'identity'>, field: Field) => void
-    ) =>
-    (sections?: Section[]): ItemContent<'identity'> => {
-        const item = itemBuilder('identity');
-
-        sections?.forEach(({ name, fields }) => {
-            /* FIXME: Support extra sections in next version */
-            if (!ONE_PASS_FIXED_SECTIONS.includes(name) || !fields) return item;
-            fields.forEach((field) => buildField(item, field));
-        });
-
-        return item.data.content;
-    };
-
 const processAddressField = (item: ItemBuilder<'identity'>, addressData: Record<string, any>): void => {
     ONE_PASS_ADDRESS_KEYS.forEach((key) => {
         const field = ONE_PASS_IDENTITY_FIELD_MAP[key];
@@ -273,21 +270,61 @@ const processAddressField = (item: ItemBuilder<'identity'>, addressData: Record<
     });
 };
 
-export const extract1PasswordIdentity = identityBuilderFactory<OnePassField, OnePassSection>((item, { id, value }) => {
-    const [fieldKey] = objectKeys<OnePassFieldKey>(value);
-    const fieldName = ONE_PASS_IDENTITY_FIELD_MAP[id];
-    if (fieldKey === OnePassFieldKey.ADDRESS && value[fieldKey]) return processAddressField(item, value[fieldKey]);
-    if (fieldName) item.set('content', (content) => content.set(fieldName, format1PasswordFieldValue(value, fieldKey)));
+const identityBuilderFactory =
+    <Field, Section extends { name: string; title?: string; fields?: Field[] }>(reader: {
+        getId: (field: Field) => string;
+        getAddress: (field: Field) => Maybe<Record<string, string>>;
+        getValue: (field: Field) => string;
+        toExtraField: (field: Field) => MaybeNull<DeobfuscatedItemExtraField | DeobfuscatedItemExtraField[]>;
+    }) =>
+    (sections?: Section[]): ItemContent<'identity'> => {
+        const item = itemBuilder('identity');
+
+        sections?.forEach(({ name, title, fields = [] }) => {
+            const builtInSection = ONE_PASS_IDENTITY_SECTION_MAP[name];
+
+            if (!builtInSection) {
+                const sectionName = title || c('Label').t`Extra fields`;
+                const sectionFields = fields.flatMap(reader.toExtraField).filter(truthy);
+                if (sectionFields.length > 0) {
+                    item.set('content', (content) =>
+                        content.set('extraSections', (current) => [...current, { sectionName, sectionFields }])
+                    );
+                }
+                return;
+            }
+
+            const customFields: Field[] = [];
+
+            fields.forEach((field) => {
+                const address = reader.getAddress(field);
+                const fieldName = ONE_PASS_IDENTITY_FIELD_MAP[reader.getId(field)];
+
+                if (address) processAddressField(item, address);
+                else if (fieldName) item.set('content', (content) => content.set(fieldName, reader.getValue(field)));
+                else customFields.push(field);
+            });
+
+            const extraFields = customFields.flatMap(reader.toExtraField).filter(truthy);
+            item.set('content', (content) => content.set(builtInSection, (current) => [...current, ...extraFields]));
+        });
+
+        return item.data.content;
+    };
+
+export const extract1PasswordIdentity = identityBuilderFactory<OnePassField, OnePassSection>({
+    getId: (field) => field.id,
+    getAddress: (field) => field.value.address,
+    getValue: ({ value }) => format1PasswordFieldValue(value, objectKeys<OnePassFieldKey>(value)[0]),
+    toExtraField: mapFieldIntoExtraField,
 });
 
-export const extract1PasswordLegacyIdentity = identityBuilderFactory<OnePassLegacySectionField, OnePassLegacySection>(
-    (item, field) => {
-        const { k, v, n } = field;
-        const fieldName = ONE_PASS_IDENTITY_FIELD_MAP[n];
-        if (k === OnePassLegacySectionFieldKey.ADDRESS && v) return processAddressField(item, v);
-        if (fieldName) item.set('content', (content) => content.set(fieldName, format1PasswordLegacyFieldValue(field)));
-    }
-);
+export const extract1PasswordLegacyIdentity = identityBuilderFactory<OnePassLegacySectionField, OnePassLegacySection>({
+    getId: (field) => field.n,
+    getAddress: (field) => (field.k === OnePassLegacySectionFieldKey.ADDRESS ? field.v : undefined),
+    getValue: format1PasswordLegacyFieldValue,
+    toExtraField: (field) => (field.v ? mapLegacyFieldIntoExtraField(field) : null),
+});
 
 /* File attachments are stored in `files/{documentId}__{fileName}` */
 const get1PasswordFilename = ({ documentId, fileName }: { documentId: string; fileName: string }) => {
