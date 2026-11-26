@@ -107,7 +107,7 @@ export const readNordPassData = async (file: File): Promise<ImportReaderResult> 
 
                 if (!value) ignored.push(`[${type}] ${title}`);
                 else {
-                    value.extraFields = extractNordPassExtraFields(item);
+                    if (value.type !== 'identity') value.extraFields = extractNordPassExtraFields(item);
                     vaultItems.push({ ...value, folderId });
                 }
             } catch (err) {
