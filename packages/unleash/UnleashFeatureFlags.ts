@@ -368,6 +368,7 @@ enum MeetFeatureFlag {
     MeetFeedbackOnSkip = 'MeetFeedbackOnSkip',
     MeetFixedAudioContextSampleRate = 'MeetFixedAudioContextSampleRate',
     MeetForceDisableNoiseCancellationOnEdge = 'MeetForceDisableNoiseCancellationOnEdge',
+    MeetFrozenAudioPlaybackBanner = 'MeetFrozenAudioPlaybackBanner',
     MeetH264 = 'MeetH264',
     MeetHigherBitrate = 'MeetHigherBitrate',
     MeetJoinTelemetry = 'MeetJoinTelemetry',

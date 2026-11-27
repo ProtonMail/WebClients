@@ -23,6 +23,7 @@ import { useIsLargerThanMd } from '../../hooks/useIsLargerThanMd';
 import { useIsNarrowHeight } from '../../hooks/useIsNarrowHeight';
 import { useMeetingInitialisation } from '../../hooks/useMeetingInitialisation';
 import { AssignHostSidebar } from '../AssignHostSidebar/AssignHostSidebar';
+import { AudioPlaybackFrozenBanner } from '../AudioPlaybackPrompt/AudioPlaybackFrozenBanner';
 import { Backgrounds } from '../Backgrounds/Backgrounds';
 import { Captions } from '../Captions/Captions';
 import { Chat } from '../Chat/Chat';
@@ -122,6 +123,7 @@ export const MeetingBody = ({
 
     return (
         <main ref={mainContainerRef} tabIndex={-1} className="w-full h-full flex flex-column flex-nowrap outline-none">
+            <AudioPlaybackFrozenBanner />
             <MeetingTopBanner />
             <div
                 className={clsx(
