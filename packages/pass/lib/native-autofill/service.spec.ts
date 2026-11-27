@@ -41,8 +41,6 @@ const createLogin = (
     return createTestItem('login', { data: builder.data });
 };
 
-const passkey = { keyId: 'key-1', rpId: 'proton.me' } as Passkey;
-
 const config = { APP_NAME: 'proton-pass', APP_VERSION: '0.0.1-test' } as PassConfig;
 
 const intoUpdate = (item: LoginItem, urls: string[]): ItemEditIntent<'login'> => ({
@@ -245,13 +243,13 @@ describe('createNativeAutofillService', () => {
             const itemB = createLogin({ name: 'B', totpUri: 'otpauth://totp/B' });
             datasource.getItems.mockReturnValue([itemA, itemB]);
             const { onItemsRequested } = await initTestService({ isMas: true });
-            expect(onItemsRequested({ passkeys: false })).toEqual(intoNativeAutofillLogins([itemA, itemB]));
+            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([itemA, itemB]));
         });
 
         test('returns empty list when no items', async () => {
             datasource.getItems.mockReturnValue([]);
             const { onItemsRequested } = await initTestService({ isMas: true });
-            expect(onItemsRequested({ passkeys: false })).toEqual([]);
+            expect(onItemsRequested()).toEqual([]);
         });
 
         test('filters out inactive items', async () => {
@@ -259,21 +257,7 @@ describe('createNativeAutofillService', () => {
             const trashed: LoginItem = { ...createLogin({ name: 'trashed' }), state: ItemState.Trashed };
             datasource.getItems.mockReturnValue([active, trashed]);
             const { onItemsRequested } = await initTestService({ isMas: true });
-            expect(onItemsRequested({ passkeys: false })).toEqual(intoNativeAutofillLogins([active]));
-        });
-
-        test('returns only items with passkeys when filtering by passkeys', async () => {
-            const withPasskey = createLogin({ name: 'with-passkey', passkeys: [passkey] });
-            const withoutPasskey = createLogin({ name: 'without-passkey' });
-            datasource.getItems.mockReturnValue([withPasskey, withoutPasskey]);
-            const { onItemsRequested } = await initTestService({ isMas: true });
-            expect(onItemsRequested({ passkeys: true })).toEqual(intoNativeAutofillLogins([withPasskey]));
-        });
-
-        test('returns empty list when filtering by passkeys and none have any', async () => {
-            datasource.getItems.mockReturnValue([createLogin({ name: 'A' }), createLogin({ name: 'B' })]);
-            const { onItemsRequested } = await initTestService({ isMas: true });
-            expect(onItemsRequested({ passkeys: true })).toEqual([]);
+            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([active]));
         });
     });
 

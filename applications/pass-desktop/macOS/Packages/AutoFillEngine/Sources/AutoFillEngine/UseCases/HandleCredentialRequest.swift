@@ -22,6 +22,7 @@
 @preconcurrency import AuthenticationServices
 import Core
 import Foundation
+import PassRustCore
 
 protocol HandleCredentialRequestUseCase: Sendable {
     func callAsFunction(context: ASCredentialProviderExtensionContext,
@@ -72,13 +73,16 @@ private extension HandleCredentialRequest {
             let rpId = credentialIdentity.relyingPartyIdentifier
             let response = try resolvePasskeyChallenge(relyingPartyIdentifier: rpId,
                                                        clientDataHash: request.clientDataHash,
-                                                       passkey: keyData)
-            return ASPasskeyAssertionCredential(userHandle: userHandle,
-                                                relyingParty: passkey.rpId,
-                                                signature: response.signature,
-                                                clientDataHash: response.clientDataHash,
-                                                authenticatorData: response.authenticatorData,
-                                                credentialID: response.credentialId)
+                                                       passkey: keyData,
+                                                       prf: request.assertionPrf(for: credentialIdentity.credentialID))
+            let credential = ASPasskeyAssertionCredential(userHandle: userHandle,
+                                                          relyingParty: passkey.rpId,
+                                                          signature: response.signature,
+                                                          clientDataHash: response.clientDataHash,
+                                                          authenticatorData: response.authenticatorData,
+                                                          credentialID: response.credentialId)
+            credential.setPrfOutput(response.prf)
+            return credential
         }
 
         throw AutoFillError.unknownCredentialRequest

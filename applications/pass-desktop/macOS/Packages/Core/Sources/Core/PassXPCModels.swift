@@ -67,7 +67,7 @@ public struct BridgedLogin: Decodable, Sendable, Hashable {
     public let emailOrUsername: String
     public let hasTotp: Bool
     public let shared: Bool
-    public let urls: [String]
+    public let autofillUrls: [BridgedAutofillUrl]
     public let passkeys: [BridgedPasskey]
     public let createTime: Int
     public let modifyTime: Int
@@ -75,6 +75,40 @@ public struct BridgedLogin: Decodable, Sendable, Hashable {
 
     public var id: String {
         shareId + "::" + itemId
+    }
+
+    /// URLs indexed in the system credential store (QuickType). It only does domain matching,
+    /// so stricter rules and `Never` stay out. An unknown mode keeps domain matching.
+    public var quickTypeUrls: [String] {
+        autofillUrls.filter { ($0.knownMode ?? .default) == .default }.map(\.url)
+    }
+}
+
+/// Mirrors the protobuf `AutofillUrl`. `mode` stays an `Int` so a mode this build
+/// does not know still decodes instead of failing the whole login list.
+public struct BridgedAutofillUrl: Decodable, Sendable, Hashable {
+    public let url: String
+    public let mode: Int
+
+    public init(url: String, mode: Int) {
+        self.url = url
+        self.mode = mode
+    }
+
+    /// `nil` for a mode this build does not know
+    public var knownMode: Mode? {
+        Mode(rawValue: mode)
+    }
+
+    /// Protobuf `AutofillUrl.Mode`, the only place its numbers are written
+    public enum Mode: Int, Sendable, CaseIterable {
+        case `default` = 0
+        case exact = 1
+        case never = 2
+        case startWith = 3
+        case pattern = 4
+        case regularExpression = 5
+        case exactPath = 6
     }
 }
 

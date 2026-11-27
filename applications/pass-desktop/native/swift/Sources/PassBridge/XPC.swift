@@ -5,7 +5,7 @@ import os.log
 private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-host")
 
 /// C function pointer registered by Rust so Swift can dispatch into the JS event loop.
-private var gItemsDispatchFn: (@convention(c) (UnsafePointer<CChar>?, Bool) -> Void)?
+private var gItemsDispatchFn: (@convention(c) (UnsafePointer<CChar>?) -> Void)?
 /// C function pointer for credentials requests; the JS side replies via swift_deliver_credentials.
 private var gCredentialsDispatchFn: (@convention(c) (
     _ requestId: UnsafePointer<CChar>?,
@@ -45,7 +45,7 @@ private var gPasskeyCreationDispatchFn: (@convention(c) (
 
 @_cdecl("swift_register_items_dispatch_fn")
 public func registerItemsDispatchFn(
-    _ fn: (@convention(c) (UnsafePointer<CChar>?, Bool) -> Void)?
+    _ fn: (@convention(c) (UnsafePointer<CChar>?) -> Void)?
 ) {
     gItemsDispatchFn = fn
 }
@@ -108,9 +108,9 @@ public func registerPasskeyCreationDispatchFn(
 private final class ElectronCallbackHandler: NSObject, ElectronCallbackProtocol {
     static let shared = ElectronCallbackHandler()
 
-    func onItemsRequested(requestId: String, passkeysOnly: Bool) {
+    func onItemsRequested(requestId: String) {
         requestId.withCString { rid in
-            gItemsDispatchFn?(rid, passkeysOnly)
+            gItemsDispatchFn?(rid)
         }
     }
 

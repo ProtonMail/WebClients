@@ -33,7 +33,7 @@ export interface MacOSBridge {
     /** Native extension requests answered from the renderer. `resolve`
      * returns the data. `preload.ts` owns the `requestId` and replies
      * back to the native extension via XPC messaging. */
-    onItemsRequested: (resolve: (filter: { passkeys: boolean }) => NativeAutofillLogin[]) => () => void;
+    onItemsRequested: (resolve: () => NativeAutofillLogin[]) => () => void;
     onCredentialsRequested: (resolve: (shareId: ShareId, itemId: ItemId) => NativeAutofillCredentials) => () => void;
     onItemIconRequested: (resolve: (shareId: ShareId, itemId: ItemId) => Promise<MaybeNull<string>>) => () => void;
     onItemAutofilled: (effect: (shareId: ShareId, itemId: ItemId, url?: MaybeNull<string>) => void) => () => void;

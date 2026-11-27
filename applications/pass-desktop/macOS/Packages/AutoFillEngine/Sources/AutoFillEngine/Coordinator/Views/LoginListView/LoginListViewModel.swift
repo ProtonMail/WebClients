@@ -159,31 +159,22 @@ extension LoginListViewModel {
 
 private extension LoginListViewModel {
     func getAllLogins() async throws -> [LoginUiModel] {
-        let bridgedLogins = try await hostAppBridge.requestLoginItems(passkeysOnly: isPasskeyAuthenticationMode)
-
-        if let params = passkeyCredentialRequestParams {
-            return bridgedLogins.map { bridged in
-                let score = bridged.passkeys.contains(where: { $0.rpId == params.relyingPartyIdentifier }) ? 1 : 0
-                return LoginUiModel(bridged: bridged, matchScore: score)
-            }
-        }
+        let bridgedLogins = try await hostAppBridge.requestLoginItems()
 
         if isPasskeyRegistrationMode {
             return bridgedLogins.map { LoginUiModel(bridged: $0, matchScore: 0) }
         }
 
         let matchedUrls = serviceIdentifiers.compactMap { mapServiceIdentifierToURL(identifier: $0) }
+        var scores = [String: Int]()
+        for url in matchedUrls {
+            scores.merge(matchUrls(url, with: bridgedLogins), uniquingKeysWith: +)
+        }
+        let rpId = passkeyCredentialRequestParams?.relyingPartyIdentifier
         return bridgedLogins.map { bridged in
-            let loginUrls = bridged.urls.compactMap { URL(string: $0) }
-            let score = loginUrls.reduce(0) { total, loginUrl in
-                matchedUrls.reduce(total) { innerTotal, matchedUrl in
-                    if case let .matched(urlScore) = matchUrls(loginUrl, with: matchedUrl) {
-                        return innerTotal + urlScore
-                    }
-                    return innerTotal
-                }
-            }
-            return LoginUiModel(bridged: bridged, matchScore: score)
+            // A passkey for the requested relying party ranks above any URL match
+            let hasPasskey = rpId != nil && bridged.passkeys.contains(where: { $0.rpId == rpId })
+            return LoginUiModel(bridged: bridged, matchScore: hasPasskey ? .max : scores[bridged.id] ?? 0)
         }
     }
 

@@ -18,63 +18,46 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
-import Foundation
 
-enum UrlMatchResult: Equatable {
-    case matched(Int)
-    case notMatched
-}
+import Core
+import Foundation
+@preconcurrency import PassRustCore
 
 protocol MatchUrlsUseCase: Sendable {
-    func callAsFunction(_ leftUrl: URL, with rightUrl: URL) -> UrlMatchResult
+    /// Returns the match scores keyed by `BridgedLogin.id` of the logins whose rules match `url`,
+    /// unmatched logins are left out
+    func callAsFunction(_ url: URL, with logins: [BridgedLogin]) -> [String: Int]
 }
 
 struct MatchUrls: MatchUrlsUseCase {
-    private let getRootDomain: any GetRootDomainUseCase
+    private let urlMatcher: any UrlMatcherProtocol
 
-    init(getRootDomain: any GetRootDomainUseCase = GetRootDomain()) {
-        self.getRootDomain = getRootDomain
+    init(urlMatcher: any UrlMatcherProtocol = UrlMatcher()) {
+        self.urlMatcher = urlMatcher
     }
 
-    func callAsFunction(_ leftUrl: URL, with rightUrl: URL) -> UrlMatchResult {
-        guard let leftScheme = leftUrl.scheme,
-              let rightScheme = rightUrl.scheme,
-              let leftHost = leftUrl.host,
-              let rightHost = rightUrl.host else {
-            if leftUrl.absoluteString == rightUrl.absoluteString {
-                return .matched(1_000)
-            }
-            return .notMatched
+    func callAsFunction(_ url: URL, with logins: [BridgedLogin]) -> [String: Int] {
+        let candidates = logins.map { login in
+            UrlMatchingCandidate(itemId: login.itemId,
+                                 shareId: login.shareId,
+                                 urlMode: login.autofillUrls.map { .init(url: $0.url, mode: .init($0.knownMode)) })
         }
+        let results = urlMatcher.matchUrls(url: url.absoluteString, candidates: candidates, privateDomains: nil)
+        return Dictionary(results.map { ($0.shareId + "::" + $0.itemId, Int($0.score)) }, uniquingKeysWith: max)
+    }
+}
 
-        let httpHttps = ["http", "https"]
-        if httpHttps.contains(leftScheme), httpHttps.contains(rightScheme) {
-            if leftScheme == "https", rightScheme == "http" {
-                return .notMatched
-            }
-            guard let leftRootDomain = try? getRootDomain(of: leftUrl),
-                  let rightRootDomain = try? getRootDomain(of: rightUrl),
-                  leftRootDomain == rightRootDomain else {
-                return .notMatched
-            }
-
-            var leftSubdomains = leftHost.components(separatedBy: ".")
-            var rightSubdomains = rightHost.components(separatedBy: ".")
-
-            var matchScore = 1_000
-            while let lastLeftSubdomain = leftSubdomains.popLast() {
-                let lastRightSubdomain = rightSubdomains.popLast()
-                if lastLeftSubdomain != lastRightSubdomain {
-                    matchScore -= 1
-                }
-            }
-            matchScore -= rightSubdomains.count
-
-            return .matched(matchScore)
+private extension AutofillUrlMode {
+    init(_ mode: BridgedAutofillUrl.Mode?) {
+        switch mode {
+        case .exact: self = .exact
+        case .never: self = .never
+        case .startWith: self = .startWith
+        case .pattern: self = .pattern
+        case .regularExpression: self = .regularExpression
+        case .exactPath: self = .exactPath
+        // A rule this build cannot read keeps domain matching, like `BridgedLogin.quickTypeUrls`
+        case .default, nil: self = .default
         }
-        if leftScheme == rightScheme, leftHost == rightHost {
-            return .matched(1_000)
-        }
-        return .notMatched
     }
 }

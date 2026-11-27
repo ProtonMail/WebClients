@@ -33,7 +33,6 @@ export interface ItemIconRequest {
 
 export interface ItemsRequest {
     requestId: string;
-    passkeysOnly: boolean;
 }
 
 export interface PasskeyCreationRequest {

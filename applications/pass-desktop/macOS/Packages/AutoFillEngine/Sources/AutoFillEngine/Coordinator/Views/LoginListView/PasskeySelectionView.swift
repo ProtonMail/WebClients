@@ -29,18 +29,22 @@ private enum ColumnWidth {
 
 struct PasskeySelectionView: View {
     let login: LoginUiModel
-    let domain: String
+    let relyingPartyId: String
     let onSelect: (PasskeyUiModel) -> Void
     let onCancel: () -> Void
 
     @State private var selectedKeyId: PasskeyUiModel.ID?
+
+    private var passkeys: [PasskeyUiModel] {
+        login.passkeys.filter { $0.rpId == relyingPartyId }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading) {
                 Text("Passkey sign-in", bundle: .module)
                     .font(.headline)
-                Text("Choose a saved passkey to sign-in to \(domain)", bundle: .module)
+                Text("Choose a saved passkey to sign-in to \(relyingPartyId)", bundle: .module)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -87,13 +91,13 @@ struct PasskeySelectionView: View {
                       .width(min: ColumnWidth.metaMin, max: ColumnWidth.metaMax)
                   },
                   rows: {
-                      ForEach(login.passkeys) {
+                      ForEach(passkeys) {
                           TableRow($0)
                       }
                   })
                   .onChange(of: selectedKeyId) { _, newId in
                       guard let newId,
-                            let passkey = login.passkeys.first(where: { $0.id == newId }) else { return }
+                            let passkey = passkeys.first(where: { $0.id == newId }) else { return }
                       onSelect(passkey)
                   }
 
@@ -153,5 +157,5 @@ struct PasskeySelectionView: View {
                              modificationDate: .now,
                              lastAutofilledDate: nil,
                              passkeys: passkeys)
-    PasskeySelectionView(login: login, domain: "example.com", onSelect: { _ in }, onCancel: {})
+    PasskeySelectionView(login: login, relyingPartyId: "example.com", onSelect: { _ in }, onCancel: {})
 }

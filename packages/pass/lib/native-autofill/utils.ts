@@ -13,7 +13,6 @@ import { isActive, isItemShared } from '../items/item.predicates';
 import { intoUserIdentifier } from '../items/item.utils';
 import type { SanitizedPasskey } from '../passkeys/types';
 import { intoPasskeyCreationData } from '../passkeys/utils';
-import { isAutofillTargetMode } from '../urls/utils/autofill';
 
 const intoNativeAutofillPasskeys = (item: ItemRevision<'login'>): NativeAutofillPasskey[] =>
     item.data.content.passkeys.map((passkey) => ({
@@ -48,7 +47,7 @@ export const intoNativeAutofillLogins = (items: ItemRevision<'login'>[]): Native
         emailOrUsername: intoUserIdentifier(item),
         hasTotp: deobfuscate(item.data.content.totpUri).length > 0,
         shared: isItemShared(item),
-        urls: item.data.content.autofillUrls.filter(({ mode }) => isAutofillTargetMode(mode)).map(({ url }) => url),
+        autofillUrls: item.data.content.autofillUrls,
         passkeys: intoNativeAutofillPasskeys(item),
         createTime: item.createTime,
         modifyTime: item.modifyTime,

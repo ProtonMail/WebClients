@@ -115,8 +115,8 @@ const contextBridgeApi: ContextBridgeApi = {
                       handler('native-macos:paymentSessionState', (active) => effect(active)),
 
                   onItemsRequested: (resolve) =>
-                      handler('native-macos:requestItems', ({ requestId, passkeysOnly }) => {
-                          const items = JSON.stringify(resolve({ passkeys: passkeysOnly }));
+                      handler('native-macos:requestItems', ({ requestId }) => {
+                          const items = JSON.stringify(resolve());
                           return invoke('native-macos:deliverItems', requestId, items);
                       }),
 

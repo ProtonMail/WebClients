@@ -29,7 +29,6 @@ import SwiftUI
 public final class AutoFillCoordinator<Delegate: AutoFillCoordinatorDelegate> {
     @LazyInjected(\UseCaseContainer.handleAutoFillAction) private var handleAutoFillAction
     @LazyInjected(\UseCaseContainer.handleCredentialRequest) private var handleCredentialRequest
-    @LazyInjected(\UseCaseContainer.openHostApp) private var openHostApp
     @LazyInjected(\ContextContainer.hostAppBridge) private var hostAppBridge
 
     private let context: ASCredentialProviderExtensionContext
@@ -104,20 +103,25 @@ private extension AutoFillCoordinator {
     }
 
     func showLoginListView() {
-        let view = HostStatusView(onUnlocked: { [weak self] in
-                                      guard let self else { return }
-                                      let view = LoginListView(onResult: { [weak self] result in
-                                          guard let self else { return }
-                                          switch result {
-                                          case let .success(action):
-                                              handle(action)
+        showHostStatusView { [weak self] in
+            guard let self else { return }
+            let view = LoginListView(onResult: { [weak self] result in
+                guard let self else { return }
+                switch result {
+                case let .success(action):
+                    handle(action)
 
-                                          case let .failure(error):
-                                              handle(error)
-                                          }
-                                      })
-                                      showView(view)
-                                  },
+                case let .failure(error):
+                    handle(error)
+                }
+            })
+            showView(view)
+        }
+    }
+
+    /// Wait for the host app to be running and unlocked, then call `onUnlocked`
+    func showHostStatusView(onUnlocked: @escaping () -> Void) {
+        let view = HostStatusView(onUnlocked: onUnlocked,
                                   onClose: { [weak self] in
                                       guard let self else { return }
                                       cancelAutoFill()
@@ -144,30 +148,11 @@ private extension AutoFillCoordinator {
             if state.isUnlocked {
                 handle(request)
             } else {
-                guard let delegate else {
-                    context.cancelRequest(withError: AutoFillError.delegateNotSet)
-                    return
+                // Keep the extension open and fill the selected login once the host is unlocked
+                showHostStatusView { [weak self] in
+                    guard let self else { return }
+                    handle(request)
                 }
-
-                let title = state.isRunning
-                    ? #localized("Proton Pass is locked")
-                    : #localized("Proton Pass is not running")
-                let message = state.isRunning
-                    ? #localized("Please unlock Proton Pass to use Proton Pass AutoFill extension.")
-                    : #localized("Please open Proton Pass to use Proton Pass AutoFill extension.")
-                delegate.alert(title: title,
-                               message: message,
-                               primaryButtonTitle: #localized("Open Proton Pass"),
-                               onPrimary: { [weak self] in
-                                   guard let self else { return }
-                                   openHostApp()
-                                   cancelAutoFill()
-                               },
-                               cancelTitle: #localized("Cancel"),
-                               onCancel: { [weak self] in
-                                   guard let self else { return }
-                                   cancelAutoFill()
-                               })
             }
         }
     }
@@ -191,7 +176,18 @@ private extension AutoFillCoordinator {
     func handle(_ action: AutoFillAction) {
         perform { [weak self] in
             guard let self else { return }
-            try await handleAutoFillAction(context: context, action: action)
+            do {
+                try await handleAutoFillAction(context: context, action: action)
+            } catch {
+                // The host may have quit or locked since the login list was shown: wait for it and retry
+                guard let state = try? await hostAppBridge.getHostState(), !state.isUnlocked else {
+                    throw error
+                }
+                showHostStatusView { [weak self] in
+                    guard let self else { return }
+                    handle(action)
+                }
+            }
         }
     }
 

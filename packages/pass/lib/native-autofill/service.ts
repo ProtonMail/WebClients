@@ -17,7 +17,6 @@ import { logId, logger } from '../../utils/logger';
 import { api } from '../api/api';
 import { clientReady } from '../client';
 import { fileAttachmentBuilder } from '../file-attachments/helpers';
-import { hasPasskeys } from '../items/item.predicates';
 import { sanitizeURL } from '../urls/utils/sanitize';
 import {
     EMPTY_CREDENTIALS,
@@ -59,10 +58,7 @@ export const createNativeAutofillService = ({
         return item ? intoNativeAutofillCredentials(item) : EMPTY_CREDENTIALS;
     };
 
-    const onItemsRequested = (filter: { passkeys: boolean }): NativeAutofillLogin[] => {
-        const logins = datasource.getItems();
-        return intoNativeAutofillLogins(filter.passkeys ? logins.filter(hasPasskeys) : logins);
-    };
+    const onItemsRequested = (): NativeAutofillLogin[] => intoNativeAutofillLogins(datasource.getItems());
 
     const onItemIconRequested = async (shareId: ShareId, itemId: ItemId): Promise<MaybeNull<string>> => {
         const item = datasource.getItem(shareId, itemId);

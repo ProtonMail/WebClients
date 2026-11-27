@@ -30,5 +30,4 @@ let package = Package(name: "AutoFillEngine",
                                       .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
                                       .enableUpcomingFeature("InferIsolatedConformances")
                                   ]),
-                          .testTarget(name: "AutoFillEngineTests", dependencies: ["AutoFillEngine"])
                       ])

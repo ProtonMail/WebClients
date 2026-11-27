@@ -39,6 +39,14 @@ describe('deep-link', () => {
             expect(ctx.window.reload).not.toHaveBeenCalled();
         });
 
+        test('shows the window on the bare protocol opened by the AutoFill extension', () => {
+            const ctx = getMockCtx();
+            deepLink.handleDeepLink('protonpass://', ctx as any);
+
+            expect(ctx.window.show).toHaveBeenCalledTimes(1);
+            expect(ctx.window.loadURL).not.toHaveBeenCalled();
+        });
+
         test('shows the window on every auth callback', () => {
             const ctx = getMockCtx();
             deepLink.handleDeepLink('protonpass://login', ctx as any);

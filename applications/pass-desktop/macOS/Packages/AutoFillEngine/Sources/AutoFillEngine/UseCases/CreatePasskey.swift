@@ -41,7 +41,8 @@ struct CreatePasskey: CreatePasskeyUseCase {
                                                     userName: credentialIdentity.userName,
                                                     userHandle: credentialIdentity.userHandle,
                                                     clientDataHash: request.clientDataHash,
-                                                    supportedAlgorithms: supportedAlgorithms)
+                                                    supportedAlgorithms: supportedAlgorithms,
+                                                    prf: registrationPrf(request))
         let response = try manager.generateIosPasskey(request: createRequest)
         return .init(passkey: response.passkey,
                      keyId: response.keyId,
@@ -54,6 +55,12 @@ struct CreatePasskey: CreatePasskeyUseCase {
                      credentialId: response.credentialId,
                      clientDataHash: response.clientDataHash,
                      userHandle: response.userHandle,
-                     attestationObject: response.attestationObject)
+                     attestationObject: response.attestationObject,
+                     prf: response.prf)
+    }
+
+    private func registrationPrf(_ request: ASPasskeyCredentialRequest) -> CreatePasskeyPrfInput? {
+        guard #available(macOS 15.0, *) else { return nil }
+        return request.registrationPrf
     }
 }

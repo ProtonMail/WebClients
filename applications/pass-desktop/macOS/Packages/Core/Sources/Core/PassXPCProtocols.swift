@@ -36,7 +36,7 @@ public let kXPCServiceName = "me.proton.pass.electron.xpcservice"
 
     /// Extension asks the host to deliver every login it has.
     /// Blocks until Electron delivers items or the host is unreachable.
-    func requestItems(passkeysOnly: Bool, withReply reply: @escaping (String?) -> Void)
+    func requestItems(withReply reply: @escaping (String?) -> Void)
 
     /// Electron calls to deliver items for a pending requestItems call.
     func deliverItems(requestId: String, itemsJson: String?)
@@ -86,7 +86,7 @@ public let kXPCServiceName = "me.proton.pass.electron.xpcservice"
 /// Protocol exposed by the Electron process on its XPC connection.
 /// The XPC service calls this to forward item requests from the extension to Electron.
 @objc public protocol ElectronCallbackProtocol {
-    func onItemsRequested(requestId: String, passkeysOnly: Bool)
+    func onItemsRequested(requestId: String)
     func onCredentialsRequested(requestId: String, shareId: String, itemId: String)
     func onItemIconRequested(requestId: String, shareId: String, itemId: String)
     func onItemAutofilled(requestId: String, shareId: String, itemId: String, url: String?)

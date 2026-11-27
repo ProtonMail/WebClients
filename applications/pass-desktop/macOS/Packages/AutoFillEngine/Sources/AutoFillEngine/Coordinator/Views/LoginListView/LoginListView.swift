@@ -120,7 +120,7 @@ struct LoginListView: View {
 
             case let .selectPasskey(login, params):
                 PasskeySelectionView(login: login,
-                                     domain: viewModel.domain ?? "",
+                                     relyingPartyId: params.relyingPartyIdentifier,
                                      onSelect: { passkey in
                                          self.sheet = nil
                                          selectedLoginId = nil
@@ -396,6 +396,10 @@ private extension LoginListView {
             handlePasskeySelection(login)
             return
         }
+        handlePasswordSelection(login)
+    }
+
+    func handlePasswordSelection(_ login: LoginUiModel) {
         if login.matched {
             onResult(.success(.autofillPassword(login, associatedUrl: nil)))
         } else {
@@ -405,10 +409,14 @@ private extension LoginListView {
 
     func handlePasskeySelection(_ login: LoginUiModel) {
         guard let params = viewModel.passkeyCredentialRequestParams else { return }
-        if login.passkeys.count == 1, let passkey = login.passkeys.first {
+        let passkeys = login.passkeys.filter { $0.rpId == params.relyingPartyIdentifier }
+        if passkeys.count == 1, let passkey = passkeys.first {
             onResult(.success(.authenticatePasskey(login, passkey, params)))
-        } else if !login.passkeys.isEmpty {
+        } else if !passkeys.isEmpty {
             sheet = .selectPasskey(login, params)
+        } else {
+            // No usable passkey: fall back to the password
+            handlePasswordSelection(login)
         }
     }
 }

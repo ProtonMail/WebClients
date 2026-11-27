@@ -27,7 +27,7 @@ protocol HostAppBridgeProtocol: Sendable {
     func getHostState() async throws -> HostAppState
 
     @concurrent
-    func requestLoginItems(passkeysOnly: Bool) async throws -> [BridgedLogin]
+    func requestLoginItems() async throws -> [BridgedLogin]
 
     @concurrent
     func requestCredentials(combinedId: String) async throws -> BridgedCredentials
@@ -69,9 +69,9 @@ final class HostAppBridge: HostAppBridgeProtocol {
     }
 
     @concurrent
-    func requestLoginItems(passkeysOnly: Bool) async throws -> [BridgedLogin] {
+    func requestLoginItems() async throws -> [BridgedLogin] {
         try await withCheckedThrowingContinuation { continuation in
-            requestItems(passkeysOnly: passkeysOnly) { result in
+            requestItems { result in
                 switch result {
                 case let .success(loginsJson):
                     guard let loginsJson else {
@@ -202,9 +202,9 @@ private extension HostAppBridge {
     }
 
     /// Asks Electron for every login it has and receives a JSON-encoded array back.
-    func requestItems(passkeysOnly: Bool, completion: @escaping (Result<String?, any Error>) -> Void) {
+    func requestItems(completion: @escaping (Result<String?, any Error>) -> Void) {
         withProxy(onSuccess: { proxy, complete in
-            proxy.requestItems(passkeysOnly: passkeysOnly) { itemsJson in
+            proxy.requestItems { itemsJson in
                 complete { completion(.success(itemsJson)) }
             }
         }, onError: { error in

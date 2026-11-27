@@ -72,7 +72,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
         reply(isRunning, isUnlocked)
     }
 
-    func requestItems(passkeysOnly: Bool, withReply reply: @escaping (String?) -> Void) {
+    func requestItems(withReply reply: @escaping (String?) -> Void) {
         guard allowed(.autofillExtension) else {
             reply(nil)
             return
@@ -83,7 +83,7 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
         }
         let requestId = UUID().uuidString
         service.storePendingReply(requestId, reply: reply)
-        proxy.onItemsRequested(requestId: requestId, passkeysOnly: passkeysOnly)
+        proxy.onItemsRequested(requestId: requestId)
     }
 
     func deliverItems(requestId: String, itemsJson: String?) {

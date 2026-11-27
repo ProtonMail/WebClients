@@ -23,8 +23,9 @@ export const handleDeepLink = (url: string, ctx: PassElectronContext) => {
     if (!url.startsWith(deepLinkProtocol)) return;
 
     /** The device flow sign-in carries no data: the app polls the fork itself.
-     * Account's success page only links back to surface the window. */
-    if (url.startsWith(deepLinkAuthCallback)) {
+     * Account's success page only links back to surface the window.
+     * The bare protocol is opened by the macOS AutoFill extension for the same purpose. */
+    if (url === deepLinkProtocol || url.startsWith(deepLinkAuthCallback)) {
         ctx.window?.show();
         return;
     }

@@ -1,3 +1,5 @@
+import type { AutofillUrl } from '../protobuf/item-v1';
+
 /** Lightweight passkey summary. Mirrors swift-side
  * `BridgedPasskey`. Used in login list items. */
 export type NativeAutofillPasskey = {
@@ -35,7 +37,8 @@ export type NativeAutofillLogin = {
     emailOrUsername: string;
     hasTotp: boolean;
     shared: boolean;
-    urls: string[];
+    /** All rules, `Never` included: the extension matches them with the Rust `UrlMatcher` */
+    autofillUrls: AutofillUrl[];
     passkeys: NativeAutofillPasskey[];
     createTime: number;
     modifyTime: number;

@@ -85,12 +85,8 @@ extension UseCaseContainer {
         self { CalculateTotpToken() }
     }
 
-    var getRootDomain: Factory<any GetRootDomainUseCase> {
-        self { GetRootDomain() }
-    }
-
     var matchUrls: Factory<any MatchUrlsUseCase> {
-        self { MatchUrls(getRootDomain: self.getRootDomain()) }
+        self { MatchUrls() }
     }
 
     var mapServiceIdentifierToURL: Factory<any MapServiceIdentifierToURLUseCase> {

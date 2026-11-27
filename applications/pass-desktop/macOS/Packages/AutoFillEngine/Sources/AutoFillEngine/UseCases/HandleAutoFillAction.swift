@@ -22,6 +22,7 @@
 @preconcurrency import AuthenticationServices
 import Core
 import Foundation
+import PassRustCore
 
 protocol HandleAutoFillActionUseCase: Sendable {
     func callAsFunction(context: ASCredentialProviderExtensionContext,
@@ -54,19 +55,27 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
         case let .authenticatePasskey(login, selectedKey, params):
             try await withCredentials(context: context, login: login) { credentials in
                 guard let passkey = credentials.passkeys.first(where: { $0.keyId == selectedKey.keyId }),
-                      let keyData = Data(base64Encoded: passkey.content) else {
+                      let keyData = Data(base64Encoded: passkey.content),
+                      let credentialId = Data(base64Encoded: passkey.credentialId) else {
                     throw AutoFillError.passkeyNotFound(selectedKey.keyId)
                 }
 
+                var prf: AuthenticatePasskeyPrfIosValues?
+                if #available(macOS 15.0, *) {
+                    prf = params.extensionInput?.prf?.values(for: credentialId)
+                }
                 let response = try resolvePasskeyChallenge(relyingPartyIdentifier: params.relyingPartyIdentifier,
                                                            clientDataHash: params.clientDataHash,
-                                                           passkey: keyData)
-                return ASPasskeyAssertionCredential(userHandle: response.userHandle,
-                                                    relyingParty: response.relyingParty,
-                                                    signature: response.signature,
-                                                    clientDataHash: response.clientDataHash,
-                                                    authenticatorData: response.authenticatorData,
-                                                    credentialID: response.credentialId)
+                                                           passkey: keyData,
+                                                           prf: prf)
+                let credential = ASPasskeyAssertionCredential(userHandle: response.userHandle,
+                                                              relyingParty: response.relyingParty,
+                                                              signature: response.signature,
+                                                              clientDataHash: response.clientDataHash,
+                                                              authenticatorData: response.authenticatorData,
+                                                              credentialID: response.credentialId)
+                credential.setPrfOutput(response.prf)
+                return credential
             }
 
         case let .registerPasskey(login, request):
@@ -78,12 +87,7 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
                                                           passkey: .init(response))
                 }
                 if createdPasskey {
-                    let credential = ASPasskeyRegistrationCredential(relyingParty: response.rpId ??
-                        response.rpName,
-                        clientDataHash: response.clientDataHash,
-                        credentialID: response.credentialId,
-                        attestationObject: response.attestationObject)
-                    await context.completeRegistrationRequest(using: credential)
+                    await context.completeRegistrationRequest(using: .init(response))
                 } else {
                     context.cancel(reason: .failed)
                 }
@@ -105,7 +109,25 @@ private extension HandleAutoFillAction {
     }
 }
 
-private extension Passkey {
+private extension ASPasskeyRegistrationCredential {
+    convenience init(_ response: CreatePasskeyResponse) {
+        let relyingParty = response.rpId ?? response.rpName
+        if #available(macOS 15.0, *) {
+            self.init(relyingParty: relyingParty,
+                      clientDataHash: response.clientDataHash,
+                      credentialID: response.credentialId,
+                      attestationObject: response.attestationObject,
+                      extensionOutput: .init(prf: response.prf?.registrationOutput))
+        } else {
+            self.init(relyingParty: relyingParty,
+                      clientDataHash: response.clientDataHash,
+                      credentialID: response.credentialId,
+                      attestationObject: response.attestationObject)
+        }
+    }
+}
+
+private extension Core.Passkey {
     init(_ response: CreatePasskeyResponse) {
         self.init(keyId: response.keyId,
                   content: response.passkey.base64EncodedString(),

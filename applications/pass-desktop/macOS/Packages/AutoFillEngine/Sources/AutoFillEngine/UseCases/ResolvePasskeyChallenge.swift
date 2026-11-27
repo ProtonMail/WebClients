@@ -26,17 +26,20 @@ import PassRustCore
 protocol ResolvePasskeyChallengeUseCase: Sendable {
     func callAsFunction(relyingPartyIdentifier: String,
                         clientDataHash: Data,
-                        passkey: Data) throws -> AuthenticateWithPasskeyIosResponse
+                        passkey: Data,
+                        prf: AuthenticatePasskeyPrfIosValues?) throws -> AuthenticateWithPasskeyIosResponse
 }
 
 struct ResolvePasskeyChallenge: ResolvePasskeyChallengeUseCase {
     func callAsFunction(relyingPartyIdentifier: String,
                         clientDataHash: Data,
-                        passkey: Data) throws -> AuthenticateWithPasskeyIosResponse {
+                        passkey: Data,
+                        prf: AuthenticatePasskeyPrfIosValues?) throws -> AuthenticateWithPasskeyIosResponse {
         let manager = try PasskeyManager()
         let resolveRequest = AuthenticateWithPasskeyIosRequest(serviceIdentifier: relyingPartyIdentifier,
                                                                passkey: passkey,
-                                                               clientDataHash: clientDataHash)
+                                                               clientDataHash: clientDataHash,
+                                                               prf: prf)
         return try manager.resolveChallengeForIos(request: resolveRequest)
     }
 }

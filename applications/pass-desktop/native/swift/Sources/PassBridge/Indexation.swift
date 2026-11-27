@@ -5,7 +5,7 @@ import Foundation
 @available(macOS 14.0, *)
 private extension BridgedLogin {
     func toPasswordIdentities() -> [ASPasswordCredentialIdentity] {
-        urls.map { url in
+        quickTypeUrls.map { url in
             let identifier = ASCredentialServiceIdentifier(identifier: url, type: .URL)
             let identity = ASPasswordCredentialIdentity(serviceIdentifier: identifier,
                                                         user: emailOrUsername,
@@ -35,7 +35,7 @@ private extension BridgedLogin {
 private extension BridgedLogin {
     func toOtpEntities() -> [ASOneTimeCodeCredentialIdentity] {
         guard hasTotp else { return [] }
-        return urls.map { url in
+        return quickTypeUrls.map { url in
             let identifier = ASCredentialServiceIdentifier(identifier: url, type: .URL)
             let identity = ASOneTimeCodeCredentialIdentity(serviceIdentifier: identifier,
                                                            label: emailOrUsername,

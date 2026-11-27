@@ -19,6 +19,7 @@
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
 import Foundation
+import PassRustCore
 
 struct CreatePasskeyResponse: Hashable {
     let passkey: Data
@@ -33,4 +34,5 @@ struct CreatePasskeyResponse: Hashable {
     let clientDataHash: Data
     let userHandle: Data?
     let attestationObject: Data
+    let prf: CreatePasskeyPrfOutput?
 }
