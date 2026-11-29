@@ -31,6 +31,7 @@ import { ApiBaseUrlBar } from './ApiBaseUrlBar';
 import { ApiDocsCodeBlock } from './ApiDocsCodeBlock';
 import { ApiModelsCatalogSection } from './ApiModelsCatalogSection';
 import { ApiPricingSummary } from './ApiPricingSummary';
+import { ApiToolsSection } from './ApiToolsSection';
 import { markApiDocsVisited } from './apiDocsVisit';
 import { type ApiModel, fetchApiModels } from './apiModels';
 import { type ChatExampleVariant, type CodeLang, type HttpMethod, LUMO_API_DOCS_SPEC } from './lumoApiDocs.config';
@@ -48,7 +49,8 @@ const METHOD_STYLE: Record<HttpMethod, { color: string; bg: string }> = {
 
 const CHAT_EXAMPLE_LABELS: Record<ChatExampleVariant, () => string> = {
     basic: () => c('collider_2025: Label').t`Basic`,
-    tool_call: () => c('collider_2025: Label').t`Tool calls`,
+    tool_call: () => c('collider_2025: Label').t`Server-side tools`,
+    custom_tools: () => c('collider_2025: Label').t`Custom tools`,
 };
 
 const scrollToAnchor = (id: string) => {
@@ -281,6 +283,16 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                                         onClick={() => handleNav('models')}
                                     >
                                         {c('collider_2025: Nav').t`Models & pricing`}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={clsx(
+                                            'api-docs-page-nav-link px-3 block w-full radius-8 text-left lumo-label-large lumo-color-glyph',
+                                            activeNav === 'tools' && 'is-active'
+                                        )}
+                                        onClick={() => handleNav('tools')}
+                                    >
+                                        {c('collider_2025: Nav').t`Tools`}
                                     </button>
                                     <div className="api-docs-page-nav-group-label pt-2 pb-1 px-3 mt-2 lumo-label-small lumo-color-glyph-mid">{c(
                                         'collider_2025: Nav'
@@ -595,6 +607,17 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                                             status={apiModelsState.status}
                                             models={apiModelsState.models}
                                             onRetry={() => setApiModelsReload((value) => value + 1)}
+                                        />
+
+                                        <div className="mb-10 border-top lumo-border" />
+
+                                        <ApiToolsSection
+                                            serverTools={spec.serverTools}
+                                            imageMessageExample={spec.imageMessageExample}
+                                            onViewExample={(variant) => {
+                                                setChatExample(variant);
+                                                handleNav('ep-chat-completions');
+                                            }}
                                         />
 
                                         <div className="mb-10 border-top lumo-border" />
