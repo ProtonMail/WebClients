@@ -199,6 +199,12 @@
       ],
       "Your own background applied": [
         "Dein eigener Hintergrund angewendet"
+      ],
+      "Disconnected from the meeting": [
+        "Keine Verbindung zum Meeting"
+      ],
+      "Reconnected": [
+        "Erneut verbunden"
       ]
     },
     "Action": {
@@ -865,6 +871,27 @@
       ],
       "Waiting room enabled": [
         "Wartebereich aktiviert"
+      ],
+      "Don't show this again": [
+        "Nicht mehr anzeigen"
+      ],
+      "Learn more": [
+        "Mehr erfahren"
+      ],
+      "Mirror self view": [
+        "Spiegelbild"
+      ],
+      "More options": [
+        "Weitere Optionen"
+      ],
+      "Refresh page": [
+        "Seite aktualisieren"
+      ],
+      "Reload": [
+        "Neu laden"
+      ],
+      "Special Offer": [
+        "Sonderangebot"
       ]
     },
     "Alt": {
@@ -960,6 +987,9 @@
       ],
       "Waiting room": [
         "Wartebereich"
+      ],
+      "Mirror self view": [
+        "Spiegelbild"
       ]
     },
     "Apps dropdown": {
@@ -2517,6 +2547,57 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Dein Mikrofon ist gerade belegt. Schließe andere Apps oder Tabs, die das Mikrofon nutzen, und versuche es dann erneut."
+      ],
+      "Background not removed. Try again.": [
+        "Hintergrund wurde nicht entfernt. Versuche es erneut."
+      ],
+      "Camera didn’t start. Try turning it on again.": [
+        "Die Kamera wurde nicht eingeschaltet. Versuche, sie erneut einzuschalten."
+      ],
+      "Couldn’t admit participants. Try again.": [
+        "Die Teilnehmer konnten nicht zugelassen werden. Bitte versuche es erneut."
+      ],
+      "End time must be after start time": [
+        "Die Endzeit muss nach der Startzeit liegen"
+      ],
+      "Enter a date": [
+        "Datum eingeben"
+      ],
+      "Enter a meeting name": [
+        "Namen des Meetings festlegen"
+      ],
+      "Enter a time": [
+        "Uhrzeit eingeben"
+      ],
+      "Event not deleted. Try again.": [
+        "Termin wurde nicht gelöscht. Bitte versuche es erneut."
+      ],
+      "Failed to get invitee keys": [
+        "Einladeschlüssel konnten nicht abgerufen werden"
+      ],
+      "Failed to load the membership": [
+        "Mitgliedschaft konnte nicht geladen werden"
+      ],
+      "Failed to load the membership data": [
+        "Daten der Mitgliedschaft konnten nicht geladen werden"
+      ],
+      "Failed to verify membership": [
+        "Mitgliedschaft konnte nicht geprüft werden"
+      ],
+      "Meeting not unlocked. Try again.": [
+        "Das Meeting ist nicht freigeschaltet. Versuche es erneut."
+      ],
+      "Paste the full meeting link": [
+        "Vollständigen Link zum Meeting einfügen"
+      ],
+      "Personal meeting not created. Refresh the page to try again.": [
+        "Persönliches Meeting wurde nicht erstellt. Aktualisiere die Seite, um es erneut zu versuchen."
+      ],
+      "Some invitations could not be loaded": [
+        "Einige Einladungen konnten nicht geladen werden"
+      ],
+      "The link may be incomplete or expired. Check it, or start a new meeting.": [
+        "Der Link ist möglicherweise unvollständig oder abgelaufen. Bitte überprüfe ihn oder starte eine neue Besprechung."
       ]
     },
     "Error message": {
@@ -2556,6 +2637,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Dieser Browser unterstützt keine Sicherheitsschlüssel. Bitte versuchen Sie es mit einem anderen Browser."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Die Anforderung des Sicherheitsschlüssels wurde abgebrochen oder ist abgelaufen. Bitte versuche es erneut."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Dein Gerät konnte die Sicherheitsschlüsselanforderung nicht abschließen. Ihr Gerät konnte die Sicherheitsschlüsselanforderung nicht abschließen. Versuche es erneut oder verwende eine andere Anmeldemethode."
       ]
     },
     "fido2: Info": {
@@ -3668,6 +3755,78 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Du bist dabei, einen Link in einem neuen Tab zu öffnen. Stelle sicher, dass du der Website vertraust, bevor du fortfährst."
+      ],
+      "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
+        "${ MEET_APP_NAME } benötigt WebAssembly, das in diesem Browser deaktiviert oder nicht verfügbar ist. Aktiviere es oder verwende einen anderen Browser."
+      ],
+      "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
+        "${ MEET_APP_NAME } benötigt WebRTC, das in diesem Browser deaktiviert oder gesperrt ist. Aktiviere es, deaktiviere Erweiterungen, die es blockieren, oder verwende einen anderen Browser."
+      ],
+      "${ participantName } joined": [
+        "${ participantName } ist beigetreten"
+      ],
+      "${ participantName } left": [
+        "${ participantName } hat das Meeting verlassen"
+      ],
+      "A participant joined": [
+        "Ein Teilnehmer ist beigetreten"
+      ],
+      "A participant left": [
+        "Ein Teilnehmer hat das Meeting verlassen"
+      ],
+      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
+        "Bitte den Veranstalter, das Meeting zu beenden, ${ MEET_APP_NAME } zu aktualisieren und es erneut zu starten."
+      ],
+      "Ask the host to unlock it so you can join.": [
+        "Bitte den Veranstalter, den Raum freizuschalten, damit du teilnehmen kannst."
+      ],
+      "Check that you copied the full meeting link and try again.": [
+        "Überprüfe, ob der vollständige Link zum Meeting kopiert wurde, und versuche es erneut."
+      ],
+      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
+        "Überprüfe deine Internetverbindung und versuche es erneut. Sollte das nicht helfen, versuche es mit einem anderen Browser."
+      ],
+      "Connection lost": [
+        "Verbindung unterbrochen"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Die Rabatte beziehen sich auf die regulären monatlichen Preise. Dein Abonnement verlängert sich nach Ablauf des Abrechnungszeitraums zum regulären Jahrespreis."
+      ],
+      "Epoch ${ epoch }": [
+        "Epoche ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Epoche ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "Fehler bei Epoche ${ epoch }"
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "Öffne in Firefox ${ configPage } und setze den Wert von ${ preference } auf ${ value }."
+      ],
+      "Reconnected": [
+        "Erneut verbunden"
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "Fehler beim erneuten Verbinden. Überprüfe deine Internetverbindung und versuche es anschließend erneut."
+      ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Lege Datum und Uhrzeit deines Geräts so fest, dass diese automatisch aktualisiert werden, und versuche es anschließend erneut."
+      ],
+      "The host has another meeting in progress.": [
+        "Der Veranstalter befindet sich gerade in einem anderen Meeting."
+      ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "Der Veranstalter nimmt derzeit nicht an der Besprechung teil. Die Teilnehmerzahlen stimmen wieder überein, sobald der Veranstalter wieder beigetreten ist."
+      ],
+      "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
+        "Dieser Browser unterstützt die Ende-zu-Ende-Verschlüsselung nicht, die ${ MEET_APP_NAME } zum Schutz jedes Meetings verwendet."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Um die Sicherheit deines Kontos zu gewährleisten, bestätige bitte, dass es wirklich du bist der versucht sich anzumelden, bevor du fortfährst."
+      ],
+      "You joined": [
+        "Du bist beigetreten"
       ]
     },
     "Label": {
@@ -3980,6 +4139,27 @@
       ],
       "Your password (trusted contact)": [
         "Dein Passwort (vertrauenswürdiger Kontakt)"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Passwort für ${ BRAND_NAME }-Konto"
+      ],
+      "Audio: ${ microphoneLabel }": [
+        "Audio: ${ microphoneLabel }"
+      ],
+      "End date": [
+        "Enddatum"
+      ],
+      "End time": [
+        "Endzeitpunkt"
+      ],
+      "Start date": [
+        "Anfangsdatum"
+      ],
+      "Start time": [
+        "Startzeitpunkt"
+      ],
+      "Video: ${ cameraLabel }": [
+        "Video: ${ cameraLabel }"
       ]
     },
     "Link": {
@@ -4784,6 +4964,39 @@
       ],
       "Your recording is ready": [
         "Deine Aufnahme ist fertig"
+      ],
+      "Browser not supported": [
+        "Nicht unterstützter Browser"
+      ],
+      "Can’t join from this browser": [
+        "Mit diesem Browser ist das Beitreten nicht möglich"
+      ],
+      "Connection failed": [
+        "Verbindungsaufbau gescheitert"
+      ],
+      "Couldn’t join the meeting": [
+        "Konnte nicht am Meeting teilnehmen"
+      ],
+      "Couldn’t start the meeting": [
+        "Meeting konnte nicht gestartet werden"
+      ],
+      "Incorrect date and time": [
+        "Datum und Uhrzeit ungültig"
+      ],
+      "Incorrect meeting password": [
+        "Ungültiges Passwort für das Meeting"
+      ],
+      "Meeting locked": [
+        "Meeting gesperrt"
+      ],
+      "Meeting out of date": [
+        "Meeting veraltet"
+      ],
+      "Special offer": [
+        "Sonderangebot"
+      ],
+      "Verify it’s you": [
+        "Überprüfe, ob du es bist"
       ]
     },
     "Today icon tooltip in mini calendar": {

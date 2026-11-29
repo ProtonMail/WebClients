@@ -31,6 +31,12 @@
       ],
       "microphone on": [
         "mikrofon på"
+      ],
+      "host": [
+        "värd"
+      ],
+      "speaking": [
+        "talar"
       ]
     },
     "Accessibility announcement": {
@@ -162,6 +168,18 @@
       ],
       "Your own background applied": [
         "Din egen bakgrund tillämpad"
+      ],
+      "Blurred background applied": [
+        "Oskarp bakgrund tillämpad"
+      ],
+      "Disconnected from the meeting": [
+        "Frånkopplad från mötet"
+      ],
+      "Live captions turned off": [
+        "Textning i realtid avstängd"
+      ],
+      "Reconnected": [
+        "Anslöt igen"
       ]
     },
     "Action": {
@@ -785,6 +803,45 @@
       ],
       "Waiting room enabled": [
         "Väntrum aktiverat"
+      ],
+      "Continue without camera and microphone": [
+        "Fortsätt utan kamera och mikrofon"
+      ],
+      "Don't show this again": [
+        "Visa inte detta igen"
+      ],
+      "Join from ${ MEET_APP_NAME } app": [
+        "Gå med från ${ MEET_APP_NAME }-app"
+      ],
+      "Learn more": [
+        "Lär dig mer"
+      ],
+      "Live captions": [
+        "Textning i realtid"
+      ],
+      "Meeting debug": [
+        "Felsökning av möte"
+      ],
+      "Mirror self view": [
+        "Spegla egen vy"
+      ],
+      "More options": [
+        "Fler alternativ"
+      ],
+      "Playing back...": [
+        "Spelar tillbaka..."
+      ],
+      "Refresh page": [
+        "Uppdatera sida"
+      ],
+      "Reload": [
+        "Ladda om"
+      ],
+      "Show captions": [
+        "Visa textning i realtid"
+      ],
+      "Special Offer": [
+        "Specialerbjudande"
       ]
     },
     "Alt": {
@@ -868,6 +925,12 @@
       ],
       "Waiting room": [
         "Väntrum"
+      ],
+      "Debug": [
+        "Felsökning"
+      ],
+      "Mirror self view": [
+        "Spegla egen vy"
       ]
     },
     "Apps dropdown": {
@@ -923,6 +986,9 @@
       ],
       "Virtual backgrounds": [
         "Virtuella bakgrunder"
+      ],
+      "Blur and personal": [
+        "Oskärpa och personligt"
       ]
     },
     "Badge": {
@@ -2338,6 +2404,282 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Din mikrofon är upptagen. Stäng andra appar eller flikar som använder den och försök sedan igen."
+      ],
+      "A message is required when reporting copyright infringement or stolen data": [
+        "Ett meddelande krävs för att rapportera brott mot upphovsrätt eller stulen data"
+      ],
+      "Background blur failed. Turn it off and on again.": [
+        "Bakgrundsoskärpa misslyckades. Slå av den och på den igen."
+      ],
+      "Background blur isn’t supported in this browser": [
+        "Bakgrundsoskärpa stöds inte i den här webbläsaren"
+      ],
+      "Background effects aren’t supported in this browser": [
+        "Bakgrundseffekter stöds inte i denna webbläsare"
+      ],
+      "Background failed. Pick it again.": [
+        "Bakgrund misslyckades. Välj den igen."
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "Bakgrundsgräns nådd. Ta bort en för att lägga till en ny."
+      ],
+      "Background not added. Check your connection and try again.": [
+        "Bakgrund lades inte till. Kolla din anslutning och försök igen."
+      ],
+      "Background not added. Try again.": [
+        "Bakgrund lades inte till. Försök igen."
+      ],
+      "Background not removed. Check your connection and try again.": [
+        "Bakgrund togs inte bort. Kolla din anslutning och försök igen."
+      ],
+      "Background not removed. Try again.": [
+        "Bakgrund togs inte bort. Försök igen."
+      ],
+      "Background not saved in this browser.": [
+        "Bakgrund sparades inte i denna webbläsare."
+      ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "Bakgrunder lades inte till. Du kan inte lägga till nya just nu."
+      ],
+      "Bookmark password is not available": [
+        "Lösenord för bokmärke är inte tillgängligt"
+      ],
+      "Camera and microphone didn’t start. Try turning them on again.": [
+        "Kamera och mikrofon startade inte. Försök slå på dem igen."
+      ],
+      "Camera blocked": [
+        "Kameran är blockerad"
+      ],
+      "Camera didn’t start. Try turning it on again.": [
+        "Kamera startade inte. Försök slå på den igen."
+      ],
+      "Caption language not changed. Try again.": [
+        "Språket för bildtexten har inte ändrats."
+      ],
+      "Character limit reached. Remove some text to add a mention.": [
+        "Teckengränsen har nåtts. Ta bort lite text för att kunna lägga till ett omnämnande."
+      ],
+      "Character limit reached. Remove some text to add an emoji.": [
+        "Teckengränsen har nåtts. Ta bort lite text för att kunna lägga till en emoji."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "Chatt otillgänglig. Uppdatera sidan för att använda den igen."
+      ],
+      "Check your audio settings and try again.": [
+        "Kontrollera dina ljudinställningar och försök igen."
+      ],
+      "Connection lost. Captions will start again when you’re reconnected.": [
+        "Anslutningen avbröts. Textningen återupptas när anslutningen har upprättats igen."
+      ],
+      "Could not load the image preview: ${ message }": [
+        "Kunde inte ladda förhandsbilden: ${ message }"
+      ],
+      "Couldn’t admit participant. Try again.": [
+        "Kunde inte tillåta deltagare. Försök igen."
+      ],
+      "Couldn’t admit participants. Try again.": [
+        "Kunde inte tillåta deltagare. Försök igen."
+      ],
+      "Couldn’t deny participant. Try again.": [
+        "Kunde inte neka deltagare. Försök igen."
+      ],
+      "Couldn’t prepare the recording": [
+        "Kunde inte förbereda inspelningen"
+      ],
+      "Creating documents in non-folders is not allowed": [
+        "Upprättande av dokument utanför mappar är inte tillåtet"
+      ],
+      "Download failed. Try again.": [
+        "Nedladdning misslyckades. Försök igen."
+      ],
+      "End time must be after start time": [
+        "Sluttid måste vara efter starttid"
+      ],
+      "Enter a date": [
+        "Ange ett datum"
+      ],
+      "Enter a meeting name": [
+        "Ange ett mötesnamn"
+      ],
+      "Enter a time": [
+        "Ange en tid"
+      ],
+      "Event not deleted. Try again.": [
+        "Händelse togs inte bort. Försök igen."
+      ],
+      "Failed to decrypt node key: ${ message }": [
+        "Misslyckades avkryptera nodnyckel: ${ message }"
+      ],
+      "Failed to decrypt revision metadata": [
+        "Misslyckades att avkryptera revisionsmetadata"
+      ],
+      "Failed to get invitee keys": [
+        "Misslyckades med att hämta nycklar för den inbjudne"
+      ],
+      "Failed to load the membership": [
+        "Misslyckades med att ladda medlemsskapet"
+      ],
+      "Failed to load the membership data": [
+        "Misslyckades med att ladda medlemskapsdatan"
+      ],
+      "Failed to verify membership": [
+        "Misslyckades med att bekräfta medlemsskapet"
+      ],
+      "Feedback not sent. Try again.": [
+        "Feedback skickades inte. Försök igen."
+      ],
+      "Host not changed. Try again.": [
+        "Värd ändrades inte. Försök igen."
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "Om du tror att detta var ett misstag, försök gå med på nytt."
+      ],
+      "Link removed": [
+        "Länk borttagen"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "Liveundertexter startade inte. Aktivera dem för att försöka igen."
+      ],
+      "Live captions failed": [
+        "Liveundertexter misslyckades"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "Liveundertexter misslyckades. Aktivera dem för att försöka igen."
+      ],
+      "Live captions not updated. Try again.": [
+        "Liveundertexter uppdaterades inte. Försök igen."
+      ],
+      "Live captions paused": [
+        "Liveundertexter pausades"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "Liveundertexter stoppades. Aktivera dem för att försöka igen."
+      ],
+      "Meeting full": [
+        "Möte är fullt"
+      ],
+      "Meeting link not found": [
+        "Möteslänk hittades inte"
+      ],
+      "Meeting not created. Try again.": [
+        "Möte skapades inte. Försök igen."
+      ],
+      "Meeting not locked. Try again.": [
+        "Möte låstes inte. Försök igen."
+      ],
+      "Meeting not unlocked. Try again.": [
+        "Möte låstes inte upp. Försök igen."
+      ],
+      "Meeting not updated. Try again.": [
+        "Möte uppdaterades inte. Försök igen."
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "Meddelande skickades inte. Kolla din anslutning och försök igen."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "Meddelande är för långt. Ta bort lite text och försök igen."
+      ],
+      "Microphone blocked": [
+        "Mikrofon är blockerad"
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "Mikrofon är blockerad. Tillåt det i dina webbläsarinställningar."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "Mikrofon startade inte. Försök slå på den igen."
+      ],
+      "No camera detected": [
+        "Ingen kamera upptäcktes"
+      ],
+      "No microphone detected": [
+        "Ingen mikrofon upptäcktes"
+      ],
+      "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
+        "Brusreducering stängdes av eftersom din enhet körs långsamt. Slå på den igen i ljudinställningar."
+      ],
+      "Not sent. Check your connection.": [
+        "Inte skickat. Kontrollera din anslutning."
+      ],
+      "Only part of the meeting was recorded.": [
+        "Endast en del av mötet spelades in."
+      ],
+      "Paste the full meeting link": [
+        "Klistra in den fullständiga möteslänken"
+      ],
+      "Personal meeting not created. Refresh the page to try again.": [
+        "Personligt möte skapades inte. Uppdatera sidan för att försöka igen."
+      ],
+      "Picture-in-picture failed. Try again.": [
+        "Bild-i-bild misslyckades. Försök igen."
+      ],
+      "Reaction not sent. Try again.": [
+        "Reaktion skickades inte. Försök igen."
+      ],
+      "Recording didn’t start. Try again.": [
+        "Inspelning påbörjades inte. Försök igen."
+      ],
+      "Recording not deleted. Try again.": [
+        "Inspelning togs inte bort. Försök igen."
+      ],
+      "Recording stopped unexpectedly. Start a new recording to continue.": [
+        "Inspelning stoppades oväntat. Starta en ny inspelning för att fortsätta."
+      ],
+      "Room name not updated. Try again.": [
+        "Rumsnamn uppdaterades inte. Försök igen."
+      ],
+      "Room not deleted. Try again.": [
+        "Rum togs inte bort. Försök igen."
+      ],
+      "Setting not saved. Try again.": [
+        "Inställning sparades inte. Försök igen."
+      ],
+      "Some invitations could not be loaded": [
+        "Några inbjudningar kunde inte laddas"
+      ],
+      "Something went wrong while saving it.": [
+        "Något gick fel när den sparades."
+      ],
+      "The host didn’t admit you": [
+        "Värden släppte inte in dig"
+      ],
+      "The host didn’t admit you in time. Send a new request to join.": [
+        "Värden släppte inte in dig i tid. Skicka en ny begäran om att gå med."
+      ],
+      "The link may be incomplete or expired. Check it, or start a new meeting.": [
+        "Den här länken kan vara inkomplett eller ha gått ut. Kolla den, eller påbörja ett nytt möte."
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "Den här emojin kan inte användas som en reaktion. Välj en annan."
+      ],
+      "This file is too large. Pick one under ${ maxMegabytes } MB.": [
+        "Denna filen är för stor. Välj en som är under ${ maxMegabytes } MB."
+      ],
+      "This image can’t be opened. Pick another one.": [
+        "Denna bild kunde inte öppnas. Välj en annan."
+      ],
+      "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
+        "Den här bilden är för stor. Välj en som är högst ${ maxEdge } pixlar bred och hög."
+      ],
+      "To share your screen, allow it in your browser settings, then rejoin the call.": [
+        "För att dela din skärm, tillåt det i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
+      ],
+      "To use them, allow them in your browser settings, then rejoin the call.": [
+        "För att använda dem, tillåt dem i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
+      ],
+      "To use your camera, allow it in your browser settings, then rejoin the call.": [
+        "För att använda din kamera, tillåt det i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
+      ],
+      "To use your microphone, allow it in your browser settings, then rejoin the call.": [
+        "För att använda din mikrofon, tillåt det i dina webbläsarinställningar, gå sedan med i samtalet på nytt."
+      ],
+      "Turn live captions off and on again.": [
+        "Slå på och av liveundertexter igen."
+      ],
+      "Waiting room setting not saved. Try again.": [
+        "Väntrumsinställning sparades inte. Försök igen."
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "Du kan bara skicka feedback för möten du var med på."
       ]
     },
     "Error message": {
@@ -2377,6 +2719,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Den här webbläsaren stödjer inte säkerhetsnycklar. Var vänlig försök med en annan webbläsare."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Begäran om säkerhetsnyckel avbröts eller löpte ut. Försök igen."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Din enhet kunde inte slutföra begäran om säkerhetsnyckel. Försök igen, eller använd en annan inloggningsmetod."
       ]
     },
     "fido2: Info": {
@@ -2812,7 +3160,7 @@
         "Om du inte hittar e-postmeddelandet i din inkorg, kontrollera din skräppostmapp."
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
-        "Om du har förlorat tillgången till din auteniseringsapp, kan du använda 1 av16 återställningskoder som tillhandahölls när du konfigurerade  tvåfaktorssautenisering. ${ learnMoreLink }"
+        "Om du har förlorat tillgången till din autentiseringsapp, kan du använda 1 av de 16 återställningskoder som tillhandahölls när du konfigurerade tvåfaktorsautentisering. ${ learnMoreLink }"
       ],
       "If you’re using Firefox, make sure PeerConnection is enabled.": [
         "Om du använder Firefox, se till att PeerConnection är aktiverat."
@@ -3374,6 +3722,166 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Du är på väg att öppna en länk i en ny flik. Se till att du litar på webbplatsen innan du fortsätter."
+      ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } person har åtkomst men är inte i samtalet",
+        "${ count } personer har åtkomst men är inte i samtalet"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }. Möte nästan fullt"
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }. Möte fullt"
+      ],
+      "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
+        "${ MEET_APP_NAME } behöver WebAssembly, vilken är avstängd eller inte tillgänglig i den här webbläsaren. Slå på den eller använd en annan webbläsare."
+      ],
+      "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
+        "${ MEET_APP_NAME } behöver WebRTC, vilken är avstängd eller blockerad i den här webbläsaren. Slå på den, stäng av tillägg som blockerar den, eller använd en annan webbläsare."
+      ],
+      "${ participantName } joined": [
+        "${ participantName } gick med"
+      ],
+      "${ participantName } left": [
+        "${ participantName } kvar"
+      ],
+      "A participant joined": [
+        "En deltagare gick med"
+      ],
+      "A participant left": [
+        "En deltagare lämnade"
+      ],
+      "Admit": [
+        "Släpp in"
+      ],
+      "Ask the host to unlock it so you can join.": [
+        "Be värden låsa upp det så du kan gå med."
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "Ljudet slutade fungera. Du kan inte höra andra och de kan inte höra dig."
+      ],
+      "Camera is starting": [
+        "Kamera startar"
+      ],
+      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
+        "Kontrollera din internetanslutning och försök igen. Om det inte fungerar, prova en annan webbläsare."
+      ],
+      "Connection lost": [
+        "Anslutning förlorad"
+      ],
+      "Debug": [
+        "Felsök"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
+      ],
+      "Do you want people to hear you in the meeting?": [
+        "Vill du att folk ska höra dig i mötet?"
+      ],
+      "Do you want people to see you in the meeting?": [
+        "Vill du att folk ska se dig i mötet?"
+      ],
+      "enter": [
+        "enter"
+      ],
+      "Epoch ${ epoch }": [
+        "Epok ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Epok ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "Fel på epok ${ epoch }"
+      ],
+      "Event deleted": [
+        "Händelsen borttagen"
+      ],
+      "Get the best experience with the ${ protonMeet } desktop app": [
+        "Få den bästa upplevelsen med ${ protonMeet }-appen för stationär dator"
+      ],
+      "Host has disabled live captions for this meeting.": [
+        "Värden har inaktiverat textning i realtid för det här mötet."
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "I Firefox, öppna ${ configPage } och ställ in ${ preference } till ${ value }."
+      ],
+      "Loading captions…": [
+        "Laddar textning i realtid"
+      ],
+      "Meeting almost full": [
+        "Möte nästan fullt"
+      ],
+      "Meeting full": [
+        "Möte fullt"
+      ],
+      "Microphone is starting": [
+        "Mikrofon startar"
+      ],
+      "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
+        "Deltagare visar vilka som är anslutna just nu. MLS-medlemmar visar vilka som ingår i mötets säkerhetsgrupp. Dessa siffror kan skilja sig åt under en kort stund, men den här skillnaden har varat längre än väntat."
+      ],
+      "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
+        "Uppdatera ${ MEET_APP_NAME } för att fortsätta använda appen. ${ downloadUpdate }"
+      ],
+      "Reconnected": [
+        "Anslöt igen"
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "Det gick inte att återansluta. Kontrollera din internetanslutning och gå sedan med igen."
+      ],
+      "Room deleted": [
+        "Rum borttaget"
+      ],
+      "Run your live camera through the custom background processor. Upload an image to use as the background.": [
+        "Kör din livekamera genom processorn för anpassad bakgrund. Ladda upp en bild som ska användas som bakgrund."
+      ],
+      "Selected microphone and speaker have disconnected.": [
+        "Vald mikrofon och högtalare har kopplats från."
+      ],
+      "Selected speaker and camera have disconnected.": [
+        "Vald högtalare och kamera har kopplats från."
+      ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Ställ in din enhet så att datum och tid uppdateras automatiskt, och försök sedan igen."
+      ],
+      "Show live captions?": [
+        "Visa textning i realtid?"
+      ],
+      "The host has another meeting in progress.": [
+        "Värden har ett annat pågående möte."
+      ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "Värden är inte i mötet just nu. Deltagarantalet kommer att stämma igen när värden går med."
+      ],
+      "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
+        "Den här webbläsaren stöder inte ändpunkt-till-ändpunkt-krypteringen som ${ MEET_APP_NAME } använder för att skydda varje möte."
+      ],
+      "This meeting reached the time limit.": [
+        "Mötet nådde tidsgränsen."
+      ],
+      "This usually means a lost connection. It should clear on its own.": [
+        "Det här betyder vanligtvis en förlorad anslutning. Den borde rensa sig själv."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "För att hjälpa dig att hålla ditt konto säkert, bekräfta att det verkligen är du innan du fortsätter."
+      ],
+      "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
+        "För att gå med, använd en annan webbläsare eller enhet, eller ${ MEET_APP_NAME } appen på din telefon."
+      ],
+      "Waiting for speech…": [
+        "Väntar på tal..."
+      ],
+      "You joined": [
+        "Du gick med"
+      ],
+      "You were removed from ${ meetingName }": [
+        "Du togs bort från ${ meetingName }"
+      ],
+      "Your camera is still starting": [
+        "Din kamera startar fortfarande"
+      ],
+      "Your microphone is still starting": [
+        "Din mikrofon startar fortfarande"
       ]
     },
     "Label": {
@@ -3671,6 +4179,36 @@
       ],
       "Your password (trusted contact)": [
         "Ditt lösenord (betrodd kontakt)"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } kontolösenord"
+      ],
+      "Audio: ${ microphoneLabel }": [
+        "Ljud: ${ microphoneLabel }"
+      ],
+      "Debug": [
+        "Felsök"
+      ],
+      "End date": [
+        "Slutdatum"
+      ],
+      "End time": [
+        "Sluttid"
+      ],
+      "Live caption agent": [
+        "Agent för textning i realtid"
+      ],
+      "Live captions": [
+        "Textning i realtid"
+      ],
+      "Start date": [
+        "Startdatum"
+      ],
+      "Start time": [
+        "Starttid"
+      ],
+      "Video: ${ cameraLabel }": [
+        "Video: ${ cameraLabel }"
       ]
     },
     "Link": {
@@ -3768,6 +4306,33 @@
       ],
       "Write": [
         "Skriv"
+      ],
+      "Cheers": [
+        "Tack"
+      ],
+      "Chef's kiss": [
+        "Perfekt"
+      ],
+      "Halo": [
+        "Gloria"
+      ],
+      "Mild panic": [
+        "Mild panik"
+      ],
+      "Mind blown": [
+        "Överväldigad"
+      ],
+      "Perk": [
+        "Förmån"
+      ],
+      "Slay": [
+        "Stanna"
+      ],
+      "Think": [
+        "Tänk"
+      ],
+      "This is fine": [
+        "Det här är bra"
       ]
     },
     "meet": {
@@ -3813,6 +4378,40 @@
       ],
       "Tomorrow · ${ monthDay }": [
         "Imorgon · ${ monthDay }"
+      ],
+      "${ leadingWeekdays } and ${ lastWeekday }": [
+        "${ leadingWeekdays } och ${ lastWeekday }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endDateLabel }, ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } till ${ endDateLabel }, ${ endTimeLabel }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } till ${ endTimeLabel }"
+      ],
+      "Repeats daily": [
+        "Upprepas dagligen"
+      ],
+      "Repeats every ${ interval } day": [
+        "Upprepas ${ interval } om dagen",
+        "Upprepas var ${ interval }:e dag"
+      ],
+      "Repeats every ${ weekdayName }": [
+        "Upprepas varje ${ weekdayName }"
+      ],
+      "Repeats every weekday": [
+        "Upprepas varje veckodag"
+      ],
+      "Repeats every year on ${ monthDay }": [
+        "Upprepas varje år på (${ monthDay }"
+      ],
+      "Repeats monthly": [
+        "Upprepas månadsvis"
+      ],
+      "Repeats weekly": [
+        "Upprepas veckovis"
+      ],
+      "Repeats yearly": [
+        "Upprepas årligen"
       ]
     },
     "Notification": {
@@ -4370,6 +4969,54 @@
       ],
       "Your recording is ready": [
         "Din inspelning är redo"
+      ],
+      "Audio Output Testing": [
+        "Testning av ljudutmatning"
+      ],
+      "Background blur preview": [
+        "Förhandsvisning av bakgrundsoskärpa"
+      ],
+      "Browser not supported": [
+        "Webbläsare stöds inte"
+      ],
+      "Can’t join from this browser": [
+        "Kan inte gå med från den här webbläsaren"
+      ],
+      "Captcha": [
+        "Captcha"
+      ],
+      "Connection failed": [
+        "Anslutning misslyckades"
+      ],
+      "Couldn’t join the meeting": [
+        "Kunde inte gå med i mötet"
+      ],
+      "Couldn’t start the meeting": [
+        "Kunde inte starta mötet"
+      ],
+      "Incorrect date and time": [
+        "Fel datum och tid"
+      ],
+      "Incorrect meeting password": [
+        "Fel möteslösenord"
+      ],
+      "Join request expired": [
+        "Anslutningsbegäran har löpt ut"
+      ],
+      "Meeting locked": [
+        "Möte låstes"
+      ],
+      "Meeting out of date": [
+        "Mötet är inaktuellt"
+      ],
+      "Quick reactions": [
+        "Snabba reaktioner"
+      ],
+      "Special offer": [
+        "Specialerbjudande"
+      ],
+      "Verify it’s you": [
+        "Verifiera att det är du"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4398,6 +5045,9 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Du kan generera en ny möteslänk en gång per dag."
+      ],
+      "People included in meeting's MLS group": [
+        "Personer som ingår i mötets MLS-grupp"
       ]
     },
     "Validation": {
@@ -4442,6 +5092,11 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Tyvärr är vi inte online just nu. Fyll i formuläret nedan för att beskriva ditt problem så undersöker vi det och hör av oss när vi är online igen."
+      ]
+    },
+    "Meeting schedule, several weekdays": {
+      "Repeats every ${ weekdayList }": [
+        "Upprepas varje ${ weekdayList }"
       ]
     }
   }

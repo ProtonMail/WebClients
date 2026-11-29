@@ -120,7 +120,7 @@
         "S'han desactivat els subtítols en directe"
       ],
       "Live captions turned off for this meeting": [
-        "Els subtítols en directe s'han desactivat per a aquesta reunió"
+        "S'han desactivat els subtítols en directe per a aquesta reunió"
       ],
       "Live captions turned on": [
         "S'han activat els subtítols en directe"
@@ -199,6 +199,12 @@
       ],
       "Your own background applied": [
         "S'ha aplicat el vostre propi fons"
+      ],
+      "Disconnected from the meeting": [
+        "Desconnectat de la reunió"
+      ],
+      "Reconnected": [
+        "S'ha tornat a connectar"
       ]
     },
     "Action": {
@@ -229,7 +235,7 @@
         "Admet-los tots"
       ],
       "Allow access": [
-        "Permeteu l'accés"
+        "Permet l'accés"
       ],
       "Allow live captions": [
         "Permet els subtítols en directe"
@@ -445,7 +451,7 @@
         "S'està preparant..."
       ],
       "Go to today": [
-        "Vés a avui"
+        "Va a avui"
       ],
       "Help and feedback": [
         "Ajuda i comentaris"
@@ -871,6 +877,30 @@
       ],
       "Waiting room enabled": [
         "S'ha habilitat la sala d'espera"
+      ],
+      "Continue without camera and microphone": [
+        "Continuar sense càmera ni micròfon"
+      ],
+      "Don't show this again": [
+        "No ho tornis a mostrar"
+      ],
+      "Learn more": [
+        "Més informació"
+      ],
+      "Mirror self view": [
+        "Emmiralla la vista pròpia"
+      ],
+      "More options": [
+        "Més opcions"
+      ],
+      "Refresh page": [
+        "Actualitza la pàgina"
+      ],
+      "Reload": [
+        "Recarrega"
+      ],
+      "Special Offer": [
+        "Oferta especial"
       ]
     },
     "Alt": {
@@ -966,6 +996,12 @@
       ],
       "Waiting room": [
         "Sala d'espera"
+      ],
+      "Debug": [
+        "Depuració"
+      ],
+      "Mirror self view": [
+        "Emmiralla la vista pròpia"
       ]
     },
     "Apps dropdown": {
@@ -2523,6 +2559,261 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "El vostre micròfon està ocupat. Tanqueu altres aplicacions o pestanyes que l'estiguin utilitzant i torneu-ho a provar."
+      ],
+      "Background blur failed. Turn it off and on again.": [
+        "No s'ha pogut difuminar el fons. Desactiveu-lo i torneu-lo a activar."
+      ],
+      "Background blur isn’t supported in this browser": [
+        "El difuminat del fons no s'admet en aquest navegador."
+      ],
+      "Background effects aren’t supported in this browser": [
+        "Els efectes de fons no són compatibles amb aquest navegador"
+      ],
+      "Background failed. Pick it again.": [
+        "Ha fallat el fons. Torneu-lo a seleccionar."
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "S'ha arribat al límit de fons. Esborreu-ne un per a afegir-ne un altre."
+      ],
+      "Background not added. Check your connection and try again.": [
+        "No s'ha pogut afegir el fons. Comproveu la connexió i torneu-ho a provar."
+      ],
+      "Background not added. Try again.": [
+        "No s'ha pogut afegir el fons. Torneu-ho a provar."
+      ],
+      "Background not removed. Check your connection and try again.": [
+        "No s'ha eliminat el fons. Comproveu la connexió i torneu-ho a provar."
+      ],
+      "Background not removed. Try again.": [
+        "No s'ha eliminat el fons. Torneu-ho a provar."
+      ],
+      "Background not saved in this browser.": [
+        "No s'ha desat el fons en aquest navegador."
+      ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "No s'han pogut carregar els fons. No en podeu afegir de nous ara mateix."
+      ],
+      "Camera and microphone didn’t start. Try turning them on again.": [
+        "No s'han pogut iniciar la càmera i el micròfon. Torneu-los a activar."
+      ],
+      "Camera blocked": [
+        "La càmera està bloquejada"
+      ],
+      "Camera didn’t start. Try turning it on again.": [
+        "No s'ha iniciat la càmera. Torneu a activar-la."
+      ],
+      "Caption language not changed. Try again.": [
+        "No s'ha canviat l'idioma dels subtítols. Torneu-ho a provar."
+      ],
+      "Character limit reached. Remove some text to add a mention.": [
+        "S'ha arribat al límit de caràcters. Elimineu text per a afegir una menció."
+      ],
+      "Character limit reached. Remove some text to add an emoji.": [
+        "S'ha arribat al límit de caràcters. Elimineu text per a afegir un emoji."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "El xat no està disponible. Actualitzeu la pàgina per a tornar-lo a utilitzar."
+      ],
+      "Check your audio settings and try again.": [
+        "Comproveu les preferències d'àudio i torneu-ho a provar."
+      ],
+      "Connection lost. Captions will start again when you’re reconnected.": [
+        "S'ha perdut la connexió. Els subtítols es reprendran quan torneu a estar connectats."
+      ],
+      "Couldn’t admit participant. Try again.": [
+        "No s'ha pogut admetre el participant. Torneu-ho a provar."
+      ],
+      "Couldn’t admit participants. Try again.": [
+        "No s'han pogut admetre els participants. Torneu-ho a provar."
+      ],
+      "Couldn’t deny participant. Try again.": [
+        "No s'ha pogut denegar l'accés al participant. Torneu-ho a provar."
+      ],
+      "Couldn’t prepare the recording": [
+        "No s'ha pogut preparar l'enregistrament"
+      ],
+      "Download failed. Try again.": [
+        "No s'ha pogut descarregar. Torneu-ho a provar."
+      ],
+      "End time must be after start time": [
+        "L'hora de finalització ha de ser posterior a l'hora d'inici"
+      ],
+      "Enter a date": [
+        "Introduïu una data"
+      ],
+      "Enter a meeting name": [
+        "Introduïu un nom per a la reunió"
+      ],
+      "Enter a time": [
+        "Introduïu una hora"
+      ],
+      "Event not deleted. Try again.": [
+        "No s'ha eliminat l'esdeveniment. Torneu-ho a provar."
+      ],
+      "Failed to get invitee keys": [
+        "No s'han pogut obtenir les claus del convidat"
+      ],
+      "Failed to load the membership": [
+        "No s'ha pogut carregar l'afiliació"
+      ],
+      "Failed to load the membership data": [
+        "No s'han pogut carregar les dades d'afiliació"
+      ],
+      "Failed to verify membership": [
+        "No s'ha pogut verificar l'afiliació"
+      ],
+      "Feedback not sent. Try again.": [
+        "No s'ha pogut enviar el comentari. Torneu-ho a provar."
+      ],
+      "Host not changed. Try again.": [
+        "No s'ha pogut canviar l'amfitrió. Torneu-ho a provar."
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "Si creieu que és un error, torneu a provar d'unir-vos-hi."
+      ],
+      "Link removed": [
+        "S'ha eliminat l'enllaç"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "No s'han pogut iniciar els subtítols en directe. Activeu-los per a tornar-ho a provar."
+      ],
+      "Live captions failed": [
+        "Han fallat els subtítols en directe"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "Han fallat els subtítols en directe. Activeu-los per a tornar-ho a provar."
+      ],
+      "Live captions not updated. Try again.": [
+        "No s'han actualitzat els subtítols en directe. Torneu-ho a provar."
+      ],
+      "Live captions paused": [
+        "S'han posat en pausa els subtítols en directe"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "S'han aturat els subtítols en directe. Activeu-los per a tornar-ho a provar."
+      ],
+      "Meeting full": [
+        "La reunió està plena"
+      ],
+      "Meeting link not found": [
+        "No s'ha trobat l'enllaç de la reunió"
+      ],
+      "Meeting not created. Try again.": [
+        "No s'ha pogut crear la reunió. Torneu-ho a provar."
+      ],
+      "Meeting not locked. Try again.": [
+        "No s'ha pogut bloquejar la reunió. Torneu-ho a provar."
+      ],
+      "Meeting not unlocked. Try again.": [
+        "La reunió no està desbloquejada. Torneu-ho a provar."
+      ],
+      "Meeting not updated. Try again.": [
+        "No s'ha pogut actualitzar la reunió. Torneu-ho a provar."
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "No s'ha pogut enviar el missatge. Comproveu la connexió i torneu-ho a provar."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "El missatge és massa llarg. Elimineu text i torneu-ho a provar."
+      ],
+      "Microphone blocked": [
+        "El micròfon està bloquejat"
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "El micròfon està bloquejat. Permeteu-ho a les preferències del navegador."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "El micròfon no s'ha iniciat. Torneu a activar-lo."
+      ],
+      "No camera detected": [
+        "No s'ha detectat cap càmera"
+      ],
+      "No microphone detected": [
+        "No s'ha detectat cap micròfon"
+      ],
+      "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
+        "S'ha desactivat la cancel·lació de soroll perquè el dispositiu va lent. Torneu a activar-la a les preferències d'àudio."
+      ],
+      "Not sent. Check your connection.": [
+        "No s'ha enviat. Comproveu la connexió."
+      ],
+      "Only part of the meeting was recorded.": [
+        "Només s'ha gravat una part de la reunió."
+      ],
+      "Paste the full meeting link": [
+        "Enganxeu l'enllaç complet de la reunió"
+      ],
+      "Personal meeting not created. Refresh the page to try again.": [
+        "No s'ha creat la reunió personal. Actualitzeu la pàgina per tornar-ho a provar."
+      ],
+      "Picture-in-picture failed. Try again.": [
+        "La imatge sobre imatge ha fallat. Torneu-ho a provar."
+      ],
+      "Reaction not sent. Try again.": [
+        "No s'ha pogut enviar la reacció. Torneu-ho a provar."
+      ],
+      "Recording didn’t start. Try again.": [
+        "No s'ha pogut iniciar la gravació. Torneu-ho a provar."
+      ],
+      "Recording not deleted. Try again.": [
+        "No s'ha pogut eliminar la gravació. Torneu-ho a provar."
+      ],
+      "Recording stopped unexpectedly. Start a new recording to continue.": [
+        "La gravació s'ha aturat de manera inesperada. Inicieu-ne una nova per a continuar."
+      ],
+      "Room name not updated. Try again.": [
+        "No s'ha pogut actualitzar el nom de la sala. Torneu-ho a provar."
+      ],
+      "Room not deleted. Try again.": [
+        "No s'ha pogut eliminar la sala. Torneu-ho a provar."
+      ],
+      "Setting not saved. Try again.": [
+        "No s'ha desat la preferència. Torneu-ho a provar."
+      ],
+      "Some invitations could not be loaded": [
+        "No s'han pogut carregar algunes invitacions"
+      ],
+      "Something went wrong while saving it.": [
+        "S'ha produït un error en desar-ho. Torneu-ho a provar."
+      ],
+      "The host didn’t admit you": [
+        "L'amfitrió no us ha admès"
+      ],
+      "The host didn’t admit you in time. Send a new request to join.": [
+        "L'amfitrió no us ha admès a temps. Envieu una sol·licitud nova per a unir-vos-hi."
+      ],
+      "The link may be incomplete or expired. Check it, or start a new meeting.": [
+        "L'enllaç pot estar incomplet o caducat. Comproveu-lo o inicieu una reunió nova."
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "Aquest emoji no es pot utilitzar com a reacció. Trieu-ne un altre."
+      ],
+      "This file is too large. Pick one under ${ maxMegabytes } MB.": [
+        "Aquest fitxer és massa gran. Trieu-ne un de menys de ${ maxMegabytes } MB."
+      ],
+      "This image can’t be opened. Pick another one.": [
+        "No es pot obrir aquesta imatge. Trieu-ne una altra."
+      ],
+      "To share your screen, allow it in your browser settings, then rejoin the call.": [
+        "Per a compartir la pantalla, permeteu-ho a les preferències del navegador i torneu-vos a unir a la trucada."
+      ],
+      "To use them, allow them in your browser settings, then rejoin the call.": [
+        "Per a utilitzar-los, activeu-los a les preferències del navegador i torneu a unir-vos a la trucada."
+      ],
+      "To use your camera, allow it in your browser settings, then rejoin the call.": [
+        "Per a utilitzar la càmera, permeteu-ho a les preferències del navegador i torneu-vos a unir a la trucada."
+      ],
+      "To use your microphone, allow it in your browser settings, then rejoin the call.": [
+        "Per a utilitzar el micròfon, permeteu-ho a les preferències del navegador i torneu a unir-vos a la trucada."
+      ],
+      "Turn live captions off and on again.": [
+        "Desactiveu els subtítols en directe i torneu-los a activar."
+      ],
+      "Waiting room setting not saved. Try again.": [
+        "No s'ha desat la configuració de la sala d'espera. Torneu-ho a provar."
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "Només podeu enviar comentaris sobre les reunions a les quals us hàgiu unit."
       ]
     },
     "Error message": {
@@ -2562,6 +2853,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Aquest navegador no admet claus de seguretat. Proveu amb un altre navegador."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "S'ha cancel·lat la sol·licitud de clau de seguretat o s'ha esgotat el temps d'espera. Torneu-ho a provar."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "El vostre dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o feu servir un altre mètode d'inici de sessió."
       ]
     },
     "fido2: Info": {
@@ -3686,6 +3983,106 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Esteu a punt d'obrir un enllaç en una pestanya nova. Assegureu-vos que confieu en el lloc web abans de continuar."
+      ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } persona hi té accés però no és a la trucada",
+        "${ count } persones hi tenen accés però no són a la trucada"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }. La reunió és gairebé plena"
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }. La reunió és plena"
+      ],
+      "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
+        "${ MEET_APP_NAME } necessita WebAssembly, que està desactivat o no està disponible en aquest navegador. Activeu-lo o utilitzeu un altre navegador."
+      ],
+      "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
+        "${ MEET_APP_NAME } necessita WebRTC, que està desactivat o bloquejat en aquest navegador. Activeu-lo i desactiveu les extensions que el bloquegin o utilitzeu un altre navegador."
+      ],
+      "${ participantName } joined": [
+        "${ participantName } s'ha unit"
+      ],
+      "${ participantName } left": [
+        "${ participantName } ha marxat"
+      ],
+      "A participant joined": [
+        "S'ha unit un participant"
+      ],
+      "A participant left": [
+        "Un participant ha marxat"
+      ],
+      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
+        "Demaneu a l'amfitrió que finalitzi la reunió, actualitzeu ${ MEET_APP_NAME } i torneu-la a iniciar."
+      ],
+      "Ask the host to unlock it so you can join.": [
+        "Demaneu a l'amfitrió que la desbloquegi perquè pugueu unir-vos-hi."
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "L'àudio ha deixat de funcionar. No podeu sentir els altres i ells no us poden sentir."
+      ],
+      "Check that you copied the full meeting link and try again.": [
+        "Comproveu que heu copiat l'enllaç complet de la reunió i torneu-ho a provar."
+      ],
+      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
+        "Comproveu la connexió a internet i torneu-ho a provar. Si no funciona, proveu amb un altre navegador."
+      ],
+      "Connection lost": [
+        "S'ha perdut la connexió"
+      ],
+      "Debug": [
+        "Depuració"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Els descomptes es basen en el preu mensual estàndard. La vostra subscripció es renovarà a la tarifa anual estàndard quan finalitzi el cicle de facturació."
+      ],
+      "Epoch ${ epoch }": [
+        "Època ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Època ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "S'ha produït un error a l'època ${ epoch }"
+      ],
+      "Event deleted": [
+        "S'ha eliminat l'esdeveniment"
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "A Firefox, obriu ${ configPage } i configureu ${ preference } com a ${ value }."
+      ],
+      "Reconnected": [
+        "Reconnectat"
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "Si tornar-vos a connectar no ha funcionat, comproveu la connexió a internet i uniu-vos-hi de nou."
+      ],
+      "Room deleted": [
+        "S'ha eliminat la sala"
+      ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Configureu la data i l'hora del dispositiu perquè s'actualitzin automàticament i torneu-ho a provar."
+      ],
+      "The host has another meeting in progress.": [
+        "L'amfitrió té una altra reunió en curs."
+      ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "L'amfitrió no és a la reunió en aquest moment. El recompte de participants tornarà a coincidir quan l'amfitrió s'hi uneixi."
+      ],
+      "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
+        "Aquest navegador no admet el xifratge d'extrem a extrem que utilitza ${ MEET_APP_NAME } per a protegir totes les reunions."
+      ],
+      "This usually means a lost connection. It should clear on its own.": [
+        "Això normalment vol dir una connexió perduda. S'hauria de resoldre per si sola."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Per ajudar a mantenir el vostre compte segur, confirmeu que sou realment vós abans de continuar."
+      ],
+      "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
+        "Per a unir-vos-hi, utilitzeu un altre navegador o dispositiu, o bé l'aplicació ${ MEET_APP_NAME } del vostre telèfon."
+      ],
+      "You joined": [
+        "Us heu unit"
       ]
     },
     "Label": {
@@ -3998,6 +4395,30 @@
       ],
       "Your password (trusted contact)": [
         "La vostra contrasenya (contacte de confiança)"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Contrasenya del compte de ${ BRAND_NAME }"
+      ],
+      "Audio: ${ microphoneLabel }": [
+        "Àudio: ${ microphoneLabel }"
+      ],
+      "Debug": [
+        "Depuració"
+      ],
+      "End date": [
+        "Data de finalització"
+      ],
+      "End time": [
+        "Hora de finalització"
+      ],
+      "Start date": [
+        "Data d'inici"
+      ],
+      "Start time": [
+        "Hora d'inici"
+      ],
+      "Video: ${ cameraLabel }": [
+        "Vídeo: ${ cameraLabel }"
       ]
     },
     "Link": {
@@ -4811,6 +5232,42 @@
       ],
       "Your recording is ready": [
         "L'enregistrament està a punt"
+      ],
+      "Browser not supported": [
+        "Aquest navegador no és compatible"
+      ],
+      "Can’t join from this browser": [
+        "No us hi podeu unir des d'aquest navegador."
+      ],
+      "Captcha": [
+        "Captcha"
+      ],
+      "Connection failed": [
+        "Ha fallat la connexió"
+      ],
+      "Couldn’t join the meeting": [
+        "No us heu pogut unir a la reunió"
+      ],
+      "Couldn’t start the meeting": [
+        "No s'ha pogut iniciar la reunió"
+      ],
+      "Incorrect date and time": [
+        "La data i l'hora són incorrectes"
+      ],
+      "Incorrect meeting password": [
+        "La contrasenya de la reunió és incorrecta"
+      ],
+      "Meeting locked": [
+        "S'ha bloquejat la reunió"
+      ],
+      "Meeting out of date": [
+        "La reunió ha caducat"
+      ],
+      "Special offer": [
+        "Oferta especial"
+      ],
+      "Verify it’s you": [
+        "Verifiqueu que sou vós"
       ]
     },
     "Today icon tooltip in mini calendar": {

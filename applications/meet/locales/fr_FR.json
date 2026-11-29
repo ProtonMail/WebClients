@@ -150,6 +150,15 @@
       ],
       "Your camera has been turned off by the host": [
         "Votre caméra a été désactivée par l'hôte."
+      ],
+      "Background removed": [
+        "Arrière-plan supprimé"
+      ],
+      "Disconnected from the meeting": [
+        "Déconnecté de la réunion"
+      ],
+      "Reconnected": [
+        "Reconnecté"
       ]
     },
     "Action": {
@@ -770,6 +779,24 @@
       ],
       "Waiting room enabled": [
         "La salle d'attente a été activé"
+      ],
+      "Don't show this again": [
+        "Ne plus afficher"
+      ],
+      "Learn more": [
+        "En savoir plus"
+      ],
+      "More options": [
+        "Plus d'options"
+      ],
+      "Refresh page": [
+        "Actualiser la page"
+      ],
+      "Reload": [
+        "Recharger"
+      ],
+      "Special Offer": [
+        "Offre spéciale"
       ]
     },
     "Alt": {
@@ -865,6 +892,9 @@
       ],
       "Waiting room": [
         "Salle d'attente"
+      ],
+      "Debug": [
+        "Déboguer"
       ]
     },
     "Apps dropdown": {
@@ -2260,6 +2290,87 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "L'horloge de votre appareil semble être désynchronisée. Veuillez vérifier l'heure de votre système puis réessayer."
+      ],
+      "Camera didn’t start. Try turning it on again.": [
+        "L’appareil photo ne s’est pas allumé. Essayez de le rallumer."
+      ],
+      "Cannot add photo to album without a valid name": [
+        "Il n'est pas possible d'ajouter une photo à un album sans un nom valide."
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "Impossible de déplacer un élément dont le nom n'est pas valable. Vous devez d'abord le renommer."
+      ],
+      "Cannot verify who uploaded this file": [
+        "L'auteur de cet import n'a pas pu être vérifié."
+      ],
+      "Could not find an available name": [
+        "Aucun nom disponible n'a pu être trouvé."
+      ],
+      "Could not read part of this file: ${ message }": [
+        "Une partie de ce fichier n'a pas pu être lue : ${ message }"
+      ],
+      "End time must be after start time": [
+        "L'heure de fin doit être après l'heure de début."
+      ],
+      "Enter a date": [
+        "Saisissez une date"
+      ],
+      "Enter a meeting name": [
+        "Saisissez un nom pour la réunion."
+      ],
+      "Enter a time": [
+        "Saisissez une horaire"
+      ],
+      "Event not deleted. Try again.": [
+        "Événement non supprimé. Réessayez."
+      ],
+      "Expiration date cannot be in the past": [
+        "La date d'expiration ne peut pas se situer dans le passé."
+      ],
+      "Failed to decrypt node key: ${ message }": [
+        "La clé de contenu n'a pas pu être déchiffrée : ${ message }"
+      ],
+      "Failed to decrypt revision metadata": [
+        "Nous n'avons pas pu déchiffrer les métadonnées de révision."
+      ],
+      "Failed to get inviter keys": [
+        "Les clés de l'inviteur n'ont pas pu être récupérées."
+      ],
+      "Failed to verify invitation": [
+        "L'invitation n'a pas pu être vérifiée."
+      ],
+      "File download failed due to empty response": [
+        "Impossible de télécharger le fichier : la réponse est vide"
+      ],
+      "Microphone blocked": [
+        "Le microphone est bloqué"
+      ],
+      "Move operation aborted": [
+        "L'opération de déplacement a été interrompue"
+      ],
+      "Name must not be empty": [
+        "Le nom ne doit pas être vide."
+      ],
+      "Only admins can convert external invitations": [
+        "Seuls les administrateurs peuvent convertir des invitations externes."
+      ],
+      "Personal meeting not created. Refresh the page to try again.": [
+        "La réunion personnelle n'a pas été créée. Actualisez la page pour réessayer."
+      ],
+      "Renaming root item is not allowed": [
+        "Renommer l'élément racine n'est pas autorisé."
+      ],
+      "Signature verification failed: ${ errorMessage }": [
+        "La vérification de signature n'a pas abouti : ${ errorMessage }"
+      ],
+      "You can create public links for your own files only": [
+        "Vous pouvez uniquement créer des liens publics pour vos propres fichiers."
+      ],
+      "You can only leave items that are shared with you": [
+        "Vous pouvez quitter des éléments uniquement s'ils sont partagés avec vous."
+      ],
+      "You can only upload a new version to a file": [
+        "Vous ne pouvez mettre à jour un fichier qu'avec une nouvelle version"
       ]
     },
     "Error message": {
@@ -2299,6 +2410,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Ce navigateur ne prend pas en charge les clés de sécurité. Veuillez réessayer sur un autre navigateur."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "La demande de clé de sécurité a été annulée ou a expiré. Veuillez réessayer."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Votre appareil n'a pas pu traiter la demande de clé de sécurité. Veuillez réessayer ou utiliser un autre moyen de connexion."
       ]
     },
     "fido2: Info": {
@@ -3329,6 +3446,70 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Vous êtes sur le point d'ouvrir un lien dans un nouvel onglet. Assurez-vous de faire confiance au site internet avant de continuer."
+      ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } personne a accès à la conférence, mais n'y participent pas",
+        "${ count } personnes ont accès à la conférence, mais n'y participent pas"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }. Réunion presque au complet"
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }. Réunion au complet"
+      ],
+      "${ participantName } joined": [
+        "${ participantName } a rejoint"
+      ],
+      "${ participantName } left": [
+        "${ participantName } est parti"
+      ],
+      "A participant joined": [
+        "Un participant a rejoint"
+      ],
+      "A participant left": [
+        "Un participant est parti"
+      ],
+      "Ask the host to unlock it so you can join.": [
+        "Demandez à l'hôte de la déverrouiller pour que vous puissiez rejoindre."
+      ],
+      "Connection lost": [
+        "La connexion est perdue"
+      ],
+      "Debug": [
+        "Déboguer"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Les réductions sont calculées sur la base du tarif mensuel standard. Votre abonnement sera renouvelé au tarif annuel standard à la fin du cycle de facturation."
+      ],
+      "Epoch ${ epoch }": [
+        "Epoch ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Epoch ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "Erreur epoch ${ epoch }"
+      ],
+      "Reconnected": [
+        "Reconnecté"
+      ],
+      "The host has another meeting in progress.": [
+        "L'hôte a une autre réunion en cours."
+      ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "L'hôte n'est pas présent dans la réunion pour le moment. Le nombre de participants s'affichera à nouveau correctement dès que l'hôte se joindra à la réunion."
+      ],
+      "This usually means a lost connection. It should clear on its own.": [
+        "Cela signifie généralement une perte de connexion. Le problème devrait se résoudre tout seul."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Pour garantir la sécurité de votre compte, veuillez confirmer que c'est bien vous avant de continuer."
+      ],
+      "You": [
+        "Vous"
+      ],
+      "You joined": [
+        "Vous avez rejoint"
       ]
     },
     "Label": {
@@ -3620,6 +3801,24 @@
       ],
       "Your password (trusted contact)": [
         "Votre mot de passe (contacts de confiance)"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Mot de passe du compte ${ BRAND_NAME }"
+      ],
+      "Debug": [
+        "Déboguer"
+      ],
+      "End date": [
+        "Date de fin"
+      ],
+      "End time": [
+        "Heure de fin"
+      ],
+      "Start date": [
+        "Date de début"
+      ],
+      "Start time": [
+        "Heure de début"
       ]
     },
     "Link": {
@@ -4401,6 +4600,30 @@
       ],
       "Your recording is ready": [
         "Votre enregistrement est prêt"
+      ],
+      "Browser not supported": [
+        "Le navigateur n'est pas pris en charge."
+      ],
+      "Captcha": [
+        "Captcha"
+      ],
+      "Connection failed": [
+        "La connexion n'a pas abouti."
+      ],
+      "Incorrect date and time": [
+        "La date et l'heure sont incorrectes"
+      ],
+      "Incorrect meeting password": [
+        "Le mot de passe de la réunion n'est pas correct."
+      ],
+      "Meeting locked": [
+        "La réunion a été verrouillée"
+      ],
+      "Special offer": [
+        "Offre spéciale"
+      ],
+      "Verify it’s you": [
+        "Vérifiez que c'est bien vous"
       ]
     },
     "Today icon tooltip in mini calendar": {
