@@ -115,18 +115,17 @@ export function useFileDetailsModalState({
                     uploadedTime: node.creationTime,
                     claimedModifiedTime: activeRevision?.claimedModificationTime,
                     isShared: node.directRole === MemberRole.Admin ? node.isShared : undefined,
-                    isImported: node.type === NodeType.File ? activeRevision?.isImported : node.folder?.isImported,
+                    isImported: hasFileContent(node) ? activeRevision?.isImported : node.folder?.isImported,
                     numberOfDownloads,
-                    file:
-                        node.type === NodeType.File
-                            ? {
-                                  descriptiveMediaType: getDescriptiveMediaType(node),
-                                  mediaType: node.mediaType,
-                                  storageSize: activeRevision?.storageSize,
-                                  claimedSize: activeRevision?.claimedSize,
-                                  claimedSha1: activeRevision?.claimedDigests?.sha1,
-                              }
-                            : undefined,
+                    file: hasFileContent(node)
+                        ? {
+                              descriptiveMediaType: getDescriptiveMediaType(node),
+                              mediaType: node.mediaType,
+                              storageSize: activeRevision?.storageSize,
+                              claimedSize: activeRevision?.claimedSize,
+                              claimedSha1: activeRevision?.claimedDigests?.sha1,
+                          }
+                        : undefined,
                 });
                 recentlyAccessed.report(drive, [nodeUid]);
             } catch (error: unknown) {
@@ -203,6 +202,14 @@ async function getNumberOfDownloads(drive: Drive, nodeUid: string): Promise<numb
         console.error(error);
         return c('Error').t`Unknown number of downloads`;
     }
+}
+
+/**
+ * Photos are files in the photos volume: they have the same content
+ * (media type, active revision with sizes and digests) as regular files.
+ */
+function hasFileContent(node: NodeEntity): boolean {
+    return node.type === NodeType.File || node.type === NodeType.Photo;
 }
 
 function getDescriptiveMediaType(node: NodeEntity): string {
