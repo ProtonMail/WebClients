@@ -23,6 +23,9 @@ const result = (opts: WebpackEnvArguments): Configuration => {
 
         // @ts-ignore
         config.resolve.fallback.buffer = require.resolve('buffer');
+        // Drive's thumbnail generator works out a saved attachment's type from its name with mime-types, which needs path
+        // @ts-ignore
+        config.resolve.fallback.path = require.resolve('path-browserify');
         config.plugins.push(
             new ProvidePlugin({
                 // It's required by the lib rfc2047 which is used by mimemessage.js

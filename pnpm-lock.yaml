@@ -3735,6 +3735,9 @@ importers:
       oxlint-tsgolint:
         specifier: 'catalog:'
         version: 7.0.2008
+      path-browserify:
+        specifier: 'catalog:'
+        version: 1.0.1
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
