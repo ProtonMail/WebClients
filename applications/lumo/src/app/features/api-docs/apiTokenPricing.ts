@@ -12,14 +12,14 @@ export interface ApiTokenCreditsPerMillion {
 
 export const API_TOKEN_CREDITS_PER_MILLION = {
     'lumo-lite': {
-        input: 1,
-        output: 4,
-        cacheInput: 0.25,
+        input: 0.25,
+        output: 1,
+        cacheInput: 0.03,
     },
     'lumo-max': {
-        input: 3,
-        output: 6,
-        cacheInput: 1,
+        input: 1.5,
+        output: 5,
+        cacheInput: 0.3,
     },
 } satisfies Record<ApiTokenPricingModelId, ApiTokenCreditsPerMillion>;
 
