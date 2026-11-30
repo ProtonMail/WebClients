@@ -13,7 +13,7 @@ import {
     setPreviousMeeting,
     setUpsellModalType,
 } from '@proton/meet/store/slices/meetAppStateSlice';
-import { UpsellModalTypes } from '@proton/meet/types/types';
+import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
 import { SECOND } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -35,10 +35,12 @@ const useFlagMock = useFlag as unknown as Mock;
 
 const mockRoom = { on: vi.fn(), off: vi.fn() };
 const mockHistory = { push: vi.fn() };
-const getMockState = () => ({
+const defaultMockState = {
     participants: { localParticipantIdentity: 'host', participantsMap: { host: { IsHost: true } } },
     meetingInfoModel: { value: { meetingName: 'Design Weekly' } },
-});
+};
+let mockState: Record<string, unknown> = defaultMockState;
+const getMockState = () => mockState;
 const mockDispatch: Mock = vi.fn((action) =>
     typeof action === 'function' ? action(mockDispatch, getMockState, undefined) : action
 );
@@ -71,6 +73,7 @@ const getHandler = (event: RoomEvent): ((...args: any[]) => void) => {
 describe('useRoomEventHandlers', () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        mockState = defaultMockState;
         useRoomContextMock.mockReturnValue(mockRoom);
         useHistoryMock.mockReturnValue(mockHistory);
         useMeetDispatchMock.mockReturnValue(mockDispatch);
@@ -301,6 +304,78 @@ describe('useRoomEventHandlers', () => {
             expect(mockDispatch).not.toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
             expect(params.isExpiringRef.current).toBe(false);
             expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+        });
+
+        describe('when the server ends the meeting for its time limit', () => {
+            const endMeetingForTimeLimit = () => {
+                act(() =>
+                    getHandler(RoomEvent.DataReceived)(
+                        new TextEncoder().encode(MeetingEndedReasons.TimeLimitExceeded),
+                        undefined,
+                        undefined,
+                        ROOM_DELETED_TOPIC
+                    )
+                );
+                act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.ROOM_DELETED));
+            };
+
+            beforeEach(() => {
+                useFlagMock.mockImplementation((name: string) => name === 'MeetUpsell');
+            });
+
+            it('shows the host the meeting-ended modal and no upsell while MeetUpsell is off', () => {
+                useFlagMock.mockReturnValue(false);
+                renderHook(() => useRoomEventHandlers(createParams()));
+
+                endMeetingForTimeLimit();
+
+                expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+                expect(mockDispatch).not.toHaveBeenCalledWith(
+                    setUpsellModalType(UpsellModalTypes.MeetingExpiredHostFree)
+                );
+                expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+            });
+
+            it('shows the free host expiry upsell to the guest who started the instant meeting', () => {
+                mockState = {
+                    ...defaultMockState,
+                    participants: {
+                        localParticipantIdentity: 'guest',
+                        participantsMap: { guest: {} },
+                        isGuestAdmin: true,
+                    },
+                };
+                renderHook(() => useRoomEventHandlers(createParams()));
+
+                endMeetingForTimeLimit();
+
+                expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingExpiredHostFree));
+                expect(mockDispatch).not.toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+                expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+            });
+
+            it('shows the paid host expiry modal to a host with paid Meet', () => {
+                mockState = { ...defaultMockState, user: { value: { hasPaidMeet: true } } };
+                renderHook(() => useRoomEventHandlers(createParams()));
+
+                endMeetingForTimeLimit();
+
+                expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingExpiredHostPaid));
+                expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+            });
+
+            it('shows a participant the meeting-ended modal', () => {
+                mockState = {
+                    ...defaultMockState,
+                    participants: { localParticipantIdentity: 'guest', participantsMap: { guest: {} } },
+                };
+                renderHook(() => useRoomEventHandlers(createParams()));
+
+                endMeetingForTimeLimit();
+
+                expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+                expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+            });
         });
     });
 

@@ -15,9 +15,14 @@ import {
     setMeetingEndedReason,
     setUpsellModalType,
 } from '@proton/meet/store/slices/meetAppStateSlice';
-import { selectIsLocalParticipantHost } from '@proton/meet/store/slices/participants/participantsSlice';
+import {
+    selectIsGuestAdmin,
+    selectIsLocalParticipantAdminOrHost,
+    selectIsLocalParticipantHost,
+} from '@proton/meet/store/slices/participants/participantsSlice';
 import { resetUiState } from '@proton/meet/store/slices/uiStateSlice';
-import { UpsellModalTypes } from '@proton/meet/types/types';
+import { selectSubscriptionStatus } from '@proton/meet/store/slices/userSlice';
+import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
 import { SECOND } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -53,6 +58,14 @@ const shouldRejoinAfterDisconnect = (
     (isHandleStalledLiveKitReconnectEnabled &&
         reason !== DisconnectReason.CLIENT_INITIATED &&
         !MEETING_ENDING_DISCONNECT_REASONS.has(reason));
+
+export const getMeetingExpiredHostModalType = ({
+    isPaidUser,
+    isSubUser,
+}: {
+    isPaidUser: boolean;
+    isSubUser: boolean;
+}) => (isPaidUser || isSubUser ? UpsellModalTypes.MeetingExpiredHostPaid : UpsellModalTypes.MeetingExpiredHostFree);
 
 const getRejoinReason = (reason: DisconnectReason | undefined) =>
     reason === DisconnectReason.STATE_MISMATCH
@@ -102,6 +115,7 @@ export const useRoomEventHandlers = ({
     const history = useHistory();
     const meetCoreClient = useMeetCoreClient();
     const isHandleStalledLiveKitReconnectEnabled = useFlag('MeetHandleStalledLiveKitReconnect');
+    const meetUpsellEnabled = useFlag('MeetUpsell');
 
     const [liveKitConnectionState, setLiveKitConnectionState] = useState<ConnectionState | null>(null);
 
@@ -216,8 +230,20 @@ export const useRoomEventHandlers = ({
 
         if (reason === DisconnectReason.ROOM_DELETED) {
             if (!isExpiringRef.current) {
+                const state = store.getState();
+                const isHostAtTimeLimit =
+                    meetUpsellEnabled &&
+                    meetingEndedReasonRef.current === MeetingEndedReasons.TimeLimitExceeded &&
+                    (selectIsLocalParticipantAdminOrHost(state) || selectIsGuestAdmin(state));
+
                 dispatch(savePreviousMeeting(meetingLinkRef.current));
-                dispatch(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+                dispatch(
+                    setUpsellModalType(
+                        isHostAtTimeLimit
+                            ? getMeetingExpiredHostModalType(selectSubscriptionStatus(state))
+                            : UpsellModalTypes.MeetingEnded
+                    )
+                );
             }
             isExpiringRef.current = false;
         } else if (reason === DisconnectReason.PARTICIPANT_REMOVED) {
