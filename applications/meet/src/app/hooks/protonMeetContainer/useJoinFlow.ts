@@ -45,6 +45,7 @@ import { getIceCandidateInfo } from '../../utils/checkIfUsingTurnRelay';
 import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
 import { isWebRtcSupported } from '../../utils/isWebRtcSupported';
 import { type JoinConnectionWatch, watchJoinConnection } from '../../utils/watchJoinConnection';
+import { callMeetCoreOrRestart } from '../../wasm/meetCoreStallRecovery';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
 import { logJoinStats } from '../telemetry/meetingTelemetry';
 import { getUrlWithoutProtocol } from '../telemetry/utils';
@@ -220,6 +221,7 @@ export const useJoinFlow = ({
     const isMeetClientMetricsLogEnabled = useFlag('MeetClientMetricsLog');
     const meetJoinTelemetryEnabled = useFlag('MeetJoinTelemetry');
     const telemetryKillSwitchEnabled = useFlag('MeetQualityTelemetryKillSwitch');
+    const isHandleStalledLiveKitReconnectEnabled = useFlag('MeetHandleStalledLiveKitReconnect');
 
     const joinBlockedRef = useRef(false);
     const loadingStartTimeRef = useRef(0);
@@ -469,6 +471,25 @@ export const useJoinFlow = ({
         }
     };
 
+    // The first meet-core call of a join: after a long connection loss a request that never fails can still hold
+    // meet-core's state lock, and the join would wait behind it for good (the readmission after a long drop).
+    // Resolves false when meet-core could not be restarted (the direct client cannot be), as the join cannot go on.
+    const logStartToJoinRoom = async () => {
+        try {
+            if (isHandleStalledLiveKitReconnectEnabled) {
+                const outcome = await callMeetCoreOrRestart(meetCoreClient, () => meetCoreClient.logStartToJoinRoom(), {
+                    name: 'logStartToJoinRoom',
+                    reportMeetError,
+                });
+                return outcome !== 'stuck';
+            }
+            await meetCoreClient.logStartToJoinRoom();
+        } catch (error) {
+            reportMeetError('Failed to log start to join room', { context: { error } });
+        }
+        return true;
+    };
+
     const joinInstantMeeting = async (displayName: string) => {
         handleWebRtcUnsupported();
 
@@ -496,10 +517,12 @@ export const useJoinFlow = ({
             return;
         }
 
-        try {
-            await meetCoreClient.logStartToJoinRoom();
-        } catch (error) {
-            reportMeetError('Failed to log start to join room', { context: { error } });
+        if (!(await logStartToJoinRoom())) {
+            connectionWatch.stop();
+            dispatch(setJoiningInProgress(false));
+            joinBlockedRef.current = false;
+            showJoinFailure(MeetingErrorKind.CallServiceUnreachable, 'joinFailed');
+            return;
         }
 
         try {
@@ -734,10 +757,12 @@ export const useJoinFlow = ({
         loadingStartTimeRef.current = Date.now();
         joinTimerRef.current = createJoinTimer();
 
-        try {
-            await meetCoreClient.logStartToJoinRoom();
-        } catch (error) {
-            reportMeetError('Failed to log start to join room', { context: { error } });
+        if (!(await logStartToJoinRoom())) {
+            connectionWatch.stop();
+            dispatch(setJoiningInProgress(false));
+            joinBlockedRef.current = false;
+            showJoinFailure(MeetingErrorKind.CallServiceUnreachable, 'joinFailed');
+            return;
         }
 
         try {

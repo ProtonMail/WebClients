@@ -17,6 +17,7 @@ import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { createTimeoutError } from '@proton/shared/lib/fetch/ApiError';
 
 import { markAccessTokenError } from '../../utils/accessTokenError';
+import { MEET_CORE_STALL_TIMEOUT_MS } from '../../wasm/meetCoreStallRecovery';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
 import { useJoinFlow } from './useJoinFlow';
 
@@ -37,6 +38,7 @@ const mocks = vi.hoisted(() => ({
         leaveMeeting: vi.fn(),
         prepareMlsSessionForWaitingRoom: vi.fn(),
         refreshWaitingRoomGuestSessionForJoinRequest: vi.fn(),
+        restart: vi.fn(),
     },
 }));
 
@@ -240,6 +242,55 @@ describe('useJoinFlow joinMeeting meeting session', () => {
         expect(meetingInfoThunk).toHaveBeenCalledWith(
             expect.objectContaining({ meetingLinkName: 'instant-abc', silence: true })
         );
+    });
+});
+
+describe('useJoinFlow with a meet-core call that never settles', () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+        mocks.meetCoreClient.logStartToJoinRoom.mockReturnValue(new Promise(() => {}));
+        mocks.meetCoreClient.restart.mockResolvedValue(true);
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it('restarts meet-core and goes on with the join when MeetHandleStalledLiveKitReconnect is on', async () => {
+        mocks.enabledFlags.add('MeetHandleStalledLiveKitReconnect');
+        const { result, params } = renderJoinFlow('meeting-abc');
+
+        void result.current.joinMeeting('Alice');
+        await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS));
+
+        expect(mocks.meetCoreClient.restart).toHaveBeenCalledTimes(1);
+        expect(params.reportMeetError).toHaveBeenCalledWith(
+            'Meet core logStartToJoinRoom timed out',
+            expect.anything()
+        );
+        expect(mocks.beginWaitingRoomJoin).toHaveBeenCalledWith('meeting-abc', expect.anything());
+    });
+
+    it('shows the connection failure when meet-core cannot be restarted', async () => {
+        mocks.enabledFlags.add('MeetHandleStalledLiveKitReconnect');
+        mocks.meetCoreClient.restart.mockResolvedValue(false);
+        const { result } = renderJoinFlow('meeting-abc');
+
+        void result.current.joinMeeting('Alice');
+        await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS));
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionServiceUnreachable'));
+        expect(mocks.beginWaitingRoomJoin).not.toHaveBeenCalled();
+    });
+
+    it('keeps waiting for it when MeetHandleStalledLiveKitReconnect is off', async () => {
+        const { result } = renderJoinFlow('meeting-abc');
+
+        void result.current.joinMeeting('Alice');
+        await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS * 2));
+
+        expect(mocks.meetCoreClient.restart).not.toHaveBeenCalled();
+        expect(mocks.beginWaitingRoomJoin).not.toHaveBeenCalled();
     });
 });
 

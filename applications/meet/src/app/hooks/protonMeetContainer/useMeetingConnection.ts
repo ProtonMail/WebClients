@@ -11,7 +11,7 @@ import {
     setPrejoinParticipantCount,
     setReconnectionFailed,
 } from '@proton/meet/store/slices/connectionSlice';
-import { addKeyRotationLog } from '@proton/meet/store/slices/currentMeeting';
+import { addKeyRotationLog, selectCanManageWaitingRoom } from '@proton/meet/store/slices/currentMeeting';
 import { setUserCameraIntent, setUserMicrophoneIntent } from '@proton/meet/store/slices/deviceManagementSlice';
 import {
     selectInitialAudioState,
@@ -19,11 +19,15 @@ import {
     selectUserCameraIntent,
     selectUserMicrophoneIntent,
 } from '@proton/meet/store/slices/deviceManagementSlice/selectors';
+import { refreshMeetingInfoThunk } from '@proton/meet/store/slices/meetingInfoModel';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
+import { hydrateMeetingPolicies, selectWaitingRoomSetting } from '@proton/meet/store/slices/settings';
 import { encryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { sanitizeMessage } from '@proton/sanitize/purify';
+import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { SECOND } from '@proton/shared/lib/constants';
+import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
@@ -408,8 +412,40 @@ export const useMeetingConnection = ({
             cleanupMlsState();
         };
 
+        // Read again, as only the host's own client learns that the waiting room was turned on or off in the call
+        const getWaitingRoomFlags = async () => {
+            try {
+                const { meetingInfo } = await dispatch(
+                    refreshMeetingInfoThunk({
+                        meetingLinkName,
+                        meetingPassword,
+                        silence: [API_CUSTOM_ERROR_CODES.PERMISSION_DENIED, API_CUSTOM_ERROR_CODES.NOT_FOUND],
+                    })
+                );
+                signal.throwIfAborted();
+                dispatch(hydrateMeetingPolicies(meetingInfo));
+                return { waitingRoom: !!meetingInfo.WaitingRoom, canManage: !!meetingInfo.ManageWaitingRoom };
+            } catch (error) {
+                if (signal.aborted || getIsConnectionIssue(error)) {
+                    throw error;
+                }
+                // The store, not this render, as an earlier attempt of the run may have updated it
+                const state = store.getState();
+                return { waitingRoom: selectWaitingRoomSetting(state), canManage: selectCanManageWaitingRoom(state) };
+            }
+        };
+
+        // The backend puts every new access token of an admitted participant in the waiting room, so meet-core
+        // refuses their rejoin: they go back to the prejoin, whose Join asks the host again
+        let mustAskForReadmission = false;
+
         const rejoin = async () => {
             await leaveRoomAndMeetCore();
+            const { waitingRoom, canManage } = await getWaitingRoomFlags();
+            if (waitingRoom && !canManage) {
+                mustAskForReadmission = true;
+                return;
+            }
             const state = store.getState();
             await connectWithMls({
                 meetingLinkName,
@@ -419,6 +455,7 @@ export const useMeetingConnection = ({
                 desiredCameraState: selectUserCameraIntent(state) ?? selectInitialCameraState(state),
                 desiredMicrophoneState: selectUserMicrophoneIntent(state) ?? selectInitialAudioState(state),
                 resetParticipantsBeforeFetch: true,
+                isWaitingRoom: waitingRoom && canManage,
                 signal,
                 recoverStalledMeetCore: isHandleStalledLiveKitReconnectEnabled,
                 notifyMlsErrors: isHandleStalledLiveKitReconnectEnabled ? 'actionable' : 'all',
@@ -445,10 +482,13 @@ export const useMeetingConnection = ({
         }
 
         if (outcome.status === 'joined') {
-            dispatch(roomJoined());
+            // Without roomJoined() the container shows the prejoin
+            if (!mustAskForReadmission) {
+                dispatch(roomJoined());
+                allowHealthCheck();
+            }
             dispatch(setIsReconnecting(false));
             endRun();
-            allowHealthCheck();
         } else {
             if (isOverAutomaticRunLimit) {
                 reportMeetError('Automatic rejoin limit reached', {

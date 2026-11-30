@@ -124,7 +124,14 @@ beforeEach(() => {
     (useHistory as unknown as Mock).mockReturnValue({ push: vi.fn() });
     (useMeetDispatch as unknown as Mock).mockReturnValue(mockDispatch);
     const deviceManagement = deviceManagementReducer.deviceManagement(undefined, { type: 'init' });
-    (useMeetStore as unknown as Mock).mockReturnValue({ getState: () => ({ deviceManagement }) });
+    // No waiting room: the rejoin falls back to these flags when the meeting info request fails
+    (useMeetStore as unknown as Mock).mockReturnValue({
+        getState: () => ({
+            deviceManagement,
+            meetSettings: { waitingRoomSetting: false },
+            meetingInfoModel: { value: { meetingInfo: { ManageWaitingRoom: 0 } } },
+        }),
+    });
     (useFlag as unknown as Mock).mockReturnValue(false);
     (useMeetCoreClient as unknown as Mock).mockReturnValue(mockMeetCoreClient);
     (useMeetingAuthentication as unknown as Mock).mockReturnValue({ getAccessDetails: mockGetAccessDetails });

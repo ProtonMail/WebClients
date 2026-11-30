@@ -22,6 +22,7 @@ import {
 } from '@proton/meet/store/slices/deviceManagementSlice';
 import type { DeviceManagementState } from '@proton/meet/store/slices/deviceManagementSlice/types';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
+import { hydrateMeetingPolicies } from '@proton/meet/store/slices/settings';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -56,9 +57,26 @@ const useMeetingAuthenticationMock = useMeetingAuthentication as unknown as Mock
 const mockGetAccessDetails = vi.fn();
 
 const reduceDeviceManagement = deviceManagementReducer.deviceManagement;
-let storeState: { deviceManagement: DeviceManagementState };
+const waitingRoomState = (waitingRoom: boolean, canManageWaitingRoom: boolean) => ({
+    meetSettings: { waitingRoomSetting: waitingRoom },
+    meetingInfoModel: { value: { meetingInfo: { ManageWaitingRoom: canManageWaitingRoom } } },
+    currentMeeting: { navigationSeed: null },
+});
+let storeState: { deviceManagement: DeviceManagementState } & ReturnType<typeof waitingRoomState>;
 const applyToStore = (...actions: UnknownAction[]) => {
-    storeState = { deviceManagement: actions.reduce(reduceDeviceManagement, storeState.deviceManagement) };
+    storeState = {
+        ...storeState,
+        deviceManagement: actions.reduce(reduceDeviceManagement, storeState.deviceManagement),
+    };
+};
+const setStoreState = ({
+    waitingRoom,
+    canManageWaitingRoom,
+}: {
+    waitingRoom: boolean;
+    canManageWaitingRoom: boolean;
+}) => {
+    storeState = { ...storeState, ...waitingRoomState(waitingRoom, canManageWaitingRoom) };
 };
 
 const mockDispatch = vi.fn((action: UnknownAction) => applyToStore(action));
@@ -127,7 +145,10 @@ describe('useMeetingConnection', () => {
         useMeetingAuthenticationMock.mockReturnValue({ getAccessDetails: mockGetAccessDetails });
         useFlagMock.mockReturnValue(false);
         mockRoom.state = ConnectionState.Disconnected;
-        storeState = { deviceManagement: reduceDeviceManagement(undefined, { type: 'init' }) };
+        storeState = {
+            deviceManagement: reduceDeviceManagement(undefined, { type: 'init' }),
+            ...waitingRoomState(false, false),
+        };
         useMeetSelectorMock.mockImplementation((selector: (state: typeof storeState) => unknown) =>
             selector(storeState)
         );
@@ -422,6 +443,224 @@ describe('useMeetingConnection', () => {
             expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
             expect(params.allowHealthCheck).toHaveBeenCalledTimes(1);
             expect(result.current.isReconnectingRef.current).toBe(false);
+        });
+
+        describe('in a meeting with the waiting room on', () => {
+            const answerMeetingInfo = (...answers: ({ WaitingRoom: number; ManageWaitingRoom: number } | Error)[]) => {
+                const queue = [...answers];
+                mockDispatch.mockImplementation((action: unknown) => {
+                    if (typeof action !== 'function') {
+                        return action;
+                    }
+                    const answer = queue.length > 1 ? queue.shift()! : queue[0];
+                    return answer instanceof Error ? Promise.reject(answer) : Promise.resolve({ meetingInfo: answer });
+                });
+            };
+
+            afterEach(() => {
+                mockDispatch.mockReset();
+            });
+
+            it('rejoins a host through the full MLS join as the waiting room host, so join requests reach them again', async () => {
+                answerMeetingInfo({ WaitingRoom: 1, ManageWaitingRoom: 1 });
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                let status;
+                await act(async () => {
+                    status = await result.current.performFullReconnection(RejoinReasonInfo.Other);
+                });
+
+                expect(status).toBe('joined');
+                expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', true, 'all');
+            });
+
+            it.each([
+                ['automatic', {}],
+                ['from the Connection lost modal', { manual: true }],
+            ])(
+                'sends an admitted participant back to the prejoin instead of rejoining (%s)',
+                async (_name, options) => {
+                    answerMeetingInfo({ WaitingRoom: 1, ManageWaitingRoom: 0 });
+                    const params = createParams({ mlsSetupDone: { current: true } });
+                    const { result } = renderHook(() => useMeetingConnection(params));
+
+                    let status;
+                    await act(async () => {
+                        status = await result.current.performFullReconnection(RejoinReasonInfo.Other, options);
+                    });
+
+                    expect(status).toBe('joined');
+                    expect(mockDispatch).not.toHaveBeenCalledWith(roomJoined());
+                    expect(mockRoom.disconnect).toHaveBeenCalled();
+                    expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalled();
+                    expect(params.cleanupMlsState).toHaveBeenCalled();
+                    expect(mockGetAccessDetails).not.toHaveBeenCalled();
+                    expect(params.handleMlsSetup).not.toHaveBeenCalled();
+                    expect(mockDispatch).toHaveBeenCalledWith(
+                        hydrateMeetingPolicies({ WaitingRoom: 1, ManageWaitingRoom: 0 } as any)
+                    );
+                    expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
+                    expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
+                    expect(result.current.isReconnectingRef.current).toBe(false);
+                }
+            );
+
+            it('reports the rejoin as a success when it sends the participant back to the prejoin', async () => {
+                useFlagMock.mockImplementation((name: string) => name === 'MeetClientMetricsLog');
+                answerMeetingInfo({ WaitingRoom: 1, ManageWaitingRoom: 0 });
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                await act(async () => {
+                    await result.current.performFullReconnection(RejoinReasonInfo.Other);
+                });
+
+                expect(mockMeetCoreClient.logUserRejoin).toHaveBeenCalledTimes(1);
+                expect(mockMeetCoreClient.logUserRejoin).toHaveBeenCalledWith(
+                    expect.any(BigInt),
+                    1,
+                    RejoinReasonInfo.Other,
+                    true
+                );
+            });
+
+            it('follows the meeting info read at rejoin time when the host turned the waiting room off in the call', async () => {
+                setStoreState({ waitingRoom: true, canManageWaitingRoom: false });
+                answerMeetingInfo({ WaitingRoom: 0, ManageWaitingRoom: 0 });
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                let status;
+                await act(async () => {
+                    status = await result.current.performFullReconnection(RejoinReasonInfo.Other);
+                });
+
+                expect(status).toBe('joined');
+                expect(params.handleMlsSetup).toHaveBeenCalled();
+            });
+
+            it('falls back to the stored waiting room state when the meeting info cannot be read', async () => {
+                setStoreState({ waitingRoom: true, canManageWaitingRoom: false });
+                answerMeetingInfo(new Error('Unprocessable Content'));
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                let status;
+                await act(async () => {
+                    status = await result.current.performFullReconnection(RejoinReasonInfo.Other);
+                });
+
+                expect(status).toBe('joined');
+                expect(mockDispatch).not.toHaveBeenCalledWith(roomJoined());
+            });
+
+            it('falls back to the store as it is now, not as it was when the hook last rendered', async () => {
+                setStoreState({ waitingRoom: false, canManageWaitingRoom: false });
+                answerMeetingInfo(new Error('Unprocessable Content'));
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+                // An earlier attempt of the run learnt that the host turned the waiting room on
+                setStoreState({ waitingRoom: true, canManageWaitingRoom: false });
+
+                let status;
+                await act(async () => {
+                    status = await result.current.performFullReconnection(RejoinReasonInfo.Other);
+                });
+
+                expect(status).toBe('joined');
+                expect(mockDispatch).not.toHaveBeenCalledWith(roomJoined());
+                expect(params.handleMlsSetup).not.toHaveBeenCalled();
+            });
+
+            it('retries the attempt when the meeting info request has no connection, instead of using the stored state', async () => {
+                vi.useFakeTimers();
+                useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
+                setStoreState({ waitingRoom: false, canManageWaitingRoom: false });
+                answerMeetingInfo(Object.assign(new Error('offline'), { name: 'OfflineError' }), {
+                    WaitingRoom: 1,
+                    ManageWaitingRoom: 0,
+                });
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                let status;
+                await act(async () => {
+                    const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+                    await vi.runAllTimersAsync();
+                    status = await run;
+                });
+                vi.useRealTimers();
+
+                expect(status).toBe('joined');
+                expect(mockDispatch).not.toHaveBeenCalledWith(roomJoined());
+                expect(mockRoom.disconnect).toHaveBeenCalledTimes(2);
+                expect(params.handleMlsSetup).not.toHaveBeenCalled();
+            });
+
+            it('waits for the network before sending an admitted participant back to the prejoin', async () => {
+                useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
+                answerMeetingInfo({ WaitingRoom: 1, ManageWaitingRoom: 0 });
+                const onLine = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false);
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                let run: Promise<unknown> | undefined;
+                await act(async () => {
+                    run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+                    await Promise.resolve();
+                });
+
+                expect(mockRoom.disconnect).not.toHaveBeenCalled();
+                expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(false));
+
+                onLine.mockReturnValue(true);
+                let status;
+                await act(async () => {
+                    window.dispatchEvent(new Event('online'));
+                    status = await run;
+                });
+
+                expect(status).toBe('joined');
+                expect(mockDispatch).not.toHaveBeenCalledWith(roomJoined());
+                expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
+                onLine.mockRestore();
+            });
+
+            it('leaves the store alone when the run is cancelled while the meeting info loads', async () => {
+                let answer!: (value: unknown) => void;
+                mockDispatch.mockImplementation((action: unknown) =>
+                    typeof action === 'function' ? new Promise((resolve) => (answer = resolve)) : action
+                );
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                let run: Promise<unknown> | undefined;
+                await act(async () => {
+                    run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+                    await Promise.resolve();
+                });
+                await act(async () => {
+                    result.current.cancelReconnection();
+                    answer({ meetingInfo: { WaitingRoom: 1, ManageWaitingRoom: 0 } });
+                    await run;
+                });
+
+                expect(mockDispatch).not.toHaveBeenCalledWith(
+                    hydrateMeetingPolicies({ WaitingRoom: 1, ManageWaitingRoom: 0 } as any)
+                );
+            });
+        });
+
+        it('rejoins without the waiting room when the meeting has none', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(async () => {
+                await result.current.performFullReconnection(RejoinReasonInfo.Other);
+            });
+
+            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'all');
         });
 
         it('leaves every token request error to the API layer notification, as a rejoin has no Meeting locked modal', async () => {
