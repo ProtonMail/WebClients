@@ -1,5 +1,6 @@
 import type { ImportEntryPoint, ImportProvider } from '../../lib/import/types';
 import type { InAppNotification, PassPlanResponse } from '../api/pass';
+import type { RelatedLoginMatch } from '../worker/autosave';
 import type { TelemetryInAppNotificationStatus } from './notification';
 
 export type TelemetryPlatform = 'browser' | 'any';
@@ -127,9 +128,11 @@ type AutofillDimensions = { location: 'source' | 'app' } & AutofillPageTelemetry
 type AutosaveDismissedDimensions = {
     dismissReason: 'not_now' | 'close' | 'disable';
 } & AutofillPageTelemetryDimensions;
+export type AutosaveRelatedMatch = RelatedLoginMatch | 'both';
+type AutosaveRelatedDimensions = { relatedMatch: AutosaveRelatedMatch } & AutofillPageTelemetryDimensions;
 type AutosaveRelatedDismissedDimensions = {
     dismissReason: 'close' | 'disable' | 'create_new';
-} & AutofillPageTelemetryDimensions;
+} & AutosaveRelatedDimensions;
 type ErrorResumingSessionDimensions = { extensionBrowser: string; extensionReloadRequired: string };
 type TargetDimensions =
     | { type: TelemetryTargetType.item; itemType: TelemetryItemType }
@@ -144,8 +147,8 @@ type TelemetryEvents =
     | BaseTelemetryEvent<TelemetryEventName.AutosaveDisplay, {}, AutofillPageTelemetryDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutosaveDone>
     | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDismissed, {}, AutosaveRelatedDismissedDimensions>
-    | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDisplay, {}, AutofillPageTelemetryDimensions>
-    | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDone, {}, AutofillPageTelemetryDimensions>
+    | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDisplay, {}, AutosaveRelatedDimensions>
+    | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDone, {}, AutosaveRelatedDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutosuggestAliasCreated>
     | BaseTelemetryEvent<TelemetryEventName.ErrorResumingSession, {}, ErrorResumingSessionDimensions>
     | BaseTelemetryEvent<TelemetryEventName.ExtensionCopiedFromLogin, {}, ExtensionCopiedFromLoginDimensions>
