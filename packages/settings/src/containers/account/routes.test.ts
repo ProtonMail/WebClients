@@ -10,7 +10,7 @@ import {
     buildOrgAndUserEntitlementChecks,
 } from '@proton/payments/testing/prodCatalogGrantsForTesting';
 import { regularAdmin } from '@proton/payments/testing/regularAdmin';
-import { APPS } from '@proton/shared/lib/constants';
+import { APPS, USER_ROLES } from '@proton/shared/lib/constants';
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
@@ -22,7 +22,6 @@ import { getAccountAppRoutes } from './routes';
 vi.mock('@proton/payments/core/subscription/helpers', async () => ({
     ...(await vi.importActual('@proton/payments/core/subscription/helpers')),
     isCancellableOnlyViaSupport: vi.fn(),
-    getHasVpnB2BPlan: vi.fn().mockReturnValue(false),
     isManagedExternally: vi.fn().mockReturnValue(false),
 }));
 
@@ -449,24 +448,82 @@ describe('getAccountAppRoutes', () => {
     });
 
     describe('your-storage dashboard section', () => {
-        function getYourStorageAvailability(plan: PLANS) {
-            const subscription = buildSubscription(plan);
+        function getYourStorageAvailability({
+            subscriptionPlans,
+            ...overrides
+        }: Overrides & { subscriptionPlans: PLANS[] }) {
+            const allSubscriptions = subscriptionPlans.map((plan) => buildSubscription(plan));
             return getAccountAppRoutes(
                 buildDefaultParams({
-                    app: APPS.PROTONPASS,
                     showDashboard: false,
-                    subscription,
-                    allSubscriptions: [subscription],
+                    subscription: allSubscriptions[0],
+                    allSubscriptions,
+                    ...overrides,
                 })
             ).routes.dashboard.subsections.find((subsection) => subsection.id === 'your-storage')?.available;
         }
 
-        it('is shown for Pass Professional', () => {
-            expect(getYourStorageAvailability(PLANS.PASS_BUSINESS)).toBe(true);
+        const organizationWithPlan = (planName: PLANS) => ({ PlanName: planName }) as OrganizationExtended;
+        const member = buildUser({ isAdmin: false, isMember: true, Role: USER_ROLES.MEMBER_ROLE });
+
+        it.each([
+            { subscriptionPlans: [PLANS.MAIL], expected: true },
+            { subscriptionPlans: [PLANS.PASS_BUSINESS], expected: true },
+            { subscriptionPlans: [PLANS.PASS], expected: false },
+            { subscriptionPlans: [PLANS.PASS_FAMILY], expected: false },
+            { subscriptionPlans: [PLANS.VPN_PASS_BUNDLE], expected: false },
+            { subscriptionPlans: [PLANS.PASS_BASIC], expected: false },
+            { subscriptionPlans: [PLANS.VPN_BUSINESS], expected: false },
+            { subscriptionPlans: [PLANS.MAIL, PLANS.LUMO], expected: true },
+            { subscriptionPlans: [PLANS.MAIL, PLANS.VPN2024], expected: true },
+            { subscriptionPlans: [PLANS.LUMO, PLANS.PASS], expected: false },
+            { subscriptionPlans: [PLANS.LUMO, PLANS.VPN_PASS_BUNDLE], expected: false },
+        ] as const)('is $expected for an admin with $subscriptionPlans', ({ subscriptionPlans, expected }) => {
+            expect(getYourStorageAvailability({ subscriptionPlans: [...subscriptionPlans] })).toBe(expected);
         });
 
-        it('is hidden for Pass Basic', () => {
-            expect(getYourStorageAvailability(PLANS.PASS_BASIC)).toBe(false);
+        it('reads every subscription, not only the one passed as subscription', () => {
+            const lumo = buildSubscription(PLANS.LUMO);
+            expect(
+                getYourStorageAvailability({
+                    subscriptionPlans: [],
+                    subscription: lumo,
+                    allSubscriptions: [lumo, buildSubscription(PLANS.PASS)],
+                    organization: organizationWithPlan(PLANS.LUMO),
+                })
+            ).toBe(false);
         });
+
+        it.each([
+            { app: APPS.PROTONMAIL, expected: true },
+            { app: APPS.PROTONPASS, expected: false },
+            { app: APPS.PROTONLUMO, expected: false },
+        ] as const)('is $expected for a free user in $app', ({ app, expected }) => {
+            expect(
+                getYourStorageAvailability({
+                    subscriptionPlans: [],
+                    app,
+                    user: buildUser({ isFree: true, isPaid: false }),
+                })
+            ).toBe(expected);
+        });
+
+        it.each([
+            { organizationPlan: PLANS.PASS_FAMILY, expected: false },
+            { organizationPlan: PLANS.FAMILY, expected: true },
+            { organizationPlan: PLANS.PASS_BASIC, expected: true },
+            { organizationPlan: PLANS.VPN_BUSINESS, expected: true },
+        ] as const)(
+            'is $expected for a member of a $organizationPlan organization, who cannot read its subscriptions',
+            ({ organizationPlan, expected }) => {
+                expect(
+                    getYourStorageAvailability({
+                        subscriptionPlans: [],
+                        user: member,
+                        organization: organizationWithPlan(organizationPlan),
+                    })
+                ).toBe(expected);
+            }
+        );
     });
 });
