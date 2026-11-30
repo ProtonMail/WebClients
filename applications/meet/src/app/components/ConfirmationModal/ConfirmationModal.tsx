@@ -31,6 +31,8 @@ interface ConfirmationModalProps {
     footer?: React.ReactNode;
     /** Forwarded to ModalTwo. See its `enableFocusTrap`. */
     enableFocusTrap?: boolean;
+    /** The content grows past the modal's height and the modal scrolls, instead of long content running under the buttons. */
+    growWithContent?: boolean;
 }
 
 // Rendered inside <ModalTwo> to read its generated `id` from context, wiring the title/message to
@@ -50,6 +52,7 @@ const ConfirmationModalContent = ({
     showCloseButton = true,
     buttonsLayout = 'column',
     footer,
+    growWithContent = false,
 }: ConfirmationModalProps) => {
     const { id } = useContext(ModalContext);
     const isRow = buttonsLayout === 'row';
@@ -99,7 +102,11 @@ const ConfirmationModalContent = ({
                 </Button>
             )}
             <div
-                className="flex flex-column flex-nowrap justify-end items-center gap-4 text-center h-full p-6 pt-custom overflow-hidden min-h-custom"
+                className={clsx(
+                    'flex flex-column flex-nowrap justify-end items-center gap-4 text-center',
+                    growWithContent ? 'grow shrink-0' : 'h-full',
+                    'p-6 pt-custom overflow-hidden min-h-custom'
+                )}
                 style={{
                     '--pt-custom': '3rem',
                     '--min-h-custom': '22rem',

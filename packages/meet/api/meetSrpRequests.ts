@@ -39,7 +39,16 @@ export const requestSessionToken = async (
         password,
         handshakeInfo,
         uid,
-    }: { token: string; password: string; handshakeInfo: SRPHandshakeInfo; uid?: string }
+        // Silence the wrong-password error so the generic API layer does not
+        // auto-show "Invalid SRP parameter"; we render a friendlier message ourselves.
+        silence = [INVALID_SRP_PARAMS_ERROR_CODE],
+    }: {
+        token: string;
+        password: string;
+        handshakeInfo: SRPHandshakeInfo;
+        uid?: string;
+        silence?: boolean | number[];
+    }
 ): Promise<SessionTokenResponse> => {
     const { Modulus, ServerEphemeral, Salt, SRPSession, Version } = handshakeInfo;
 
@@ -56,16 +65,14 @@ export const requestSessionToken = async (
         config: {
             ...(uid && { headers: getUIDHeaders(uid) }),
             ...queryMeetAuth(token),
-            // Silence the wrong-password error so the generic API layer does not
-            // auto-show "Invalid SRP parameter"; we render a friendlier message ourselves.
-            silence: [INVALID_SRP_PARAMS_ERROR_CODE],
+            silence,
         },
     });
 
     return response.json();
 };
 
-export const requestMeetingInfo = (api: Api, meetingLinkName: string, silence?: number[]) =>
+export const requestMeetingInfo = (api: Api, meetingLinkName: string, silence?: boolean | number[]) =>
     api<MeetingInfoResponse>({ ...queryMeetingInfo(meetingLinkName), ...(silence && { silence }) });
 
 export const requestAccessToken = (
@@ -74,7 +81,7 @@ export const requestAccessToken = (
         meetingLinkName,
         encryptedDisplayName,
         silence,
-    }: { meetingLinkName: string; encryptedDisplayName: string; silence?: number[] }
+    }: { meetingLinkName: string; encryptedDisplayName: string; silence?: boolean | number[] }
 ) =>
     api<AccessTokenResponse>({
         ...queryMeetAccessToken(meetingLinkName),

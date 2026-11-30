@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { requestAccessToken } from './meetSrpRequests';
+import { srpAuth } from '@proton/shared/lib/srp';
+
+import { requestAccessToken, requestSessionToken } from './meetSrpRequests';
+
+vi.mock('@proton/shared/lib/srp', () => ({ srpAuth: vi.fn() }));
+
+const srpAuthMock = vi.mocked(srpAuth);
 
 describe('requestAccessToken', () => {
     const api = vi.fn();
@@ -24,5 +30,32 @@ describe('requestAccessToken', () => {
         await requestAccessToken(api, { meetingLinkName: 'meeting-abc', encryptedDisplayName: 'encrypted-name' });
 
         expect(api.mock.calls[0][0]).not.toHaveProperty('silence');
+    });
+});
+
+describe('requestSessionToken', () => {
+    const handshakeInfo = {
+        Code: 1000,
+        Modulus: 'modulus',
+        ServerEphemeral: 'server-ephemeral',
+        Salt: 'salt',
+        SRPSession: 'srp-session',
+        Version: 4 as const,
+    };
+
+    beforeEach(() => {
+        srpAuthMock.mockReset();
+        srpAuthMock.mockResolvedValue({ json: async () => ({}) } as unknown as Response);
+    });
+
+    it.each([
+        ['only the wrong password by default', undefined, [2026]],
+        ['every error when asked', true, true],
+    ])('asks the API layer not to notify %s', async (_, silence, expectedSilence) => {
+        await requestSessionToken(vi.fn(), { token: 'meeting-abc', password: 'pw', handshakeInfo, silence });
+
+        expect(srpAuthMock).toHaveBeenCalledWith(
+            expect.objectContaining({ config: expect.objectContaining({ silence: expectedSilence }) })
+        );
     });
 });

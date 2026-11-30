@@ -109,16 +109,16 @@ describe('uiStateSlice', () => {
     describe('joinError', () => {
         it('survives the ui reset that the failed join’s room disconnect dispatches', () => {
             const store = createStore();
-            store.dispatch(setJoinError('connectionFailed'));
+            store.dispatch(setJoinError('connectionOffline'));
 
             store.dispatch(resetUiState());
 
-            expect(selectJoinError(store.getState())).toBe('connectionFailed');
+            expect(selectJoinError(store.getState())).toBe('connectionOffline');
         });
 
         it('is cleared when the meeting state is torn down', () => {
             const store = configureStore({ reducer: meetReducers });
-            store.dispatch(setJoinError('connectionFailed'));
+            store.dispatch(setJoinError('connectionOffline'));
 
             store.dispatch(resetMeetingState() as any);
 
@@ -128,7 +128,7 @@ describe('uiStateSlice', () => {
         it('is cleared when a join completes after it was shown', () => {
             const store = configureStore({ reducer: meetReducers });
             store.dispatch(setJoiningInProgress(true));
-            store.dispatch(setJoinError('connectionFailed'));
+            store.dispatch(setJoinError('connectionServiceUnreachable'));
 
             store.dispatch(roomJoined());
 

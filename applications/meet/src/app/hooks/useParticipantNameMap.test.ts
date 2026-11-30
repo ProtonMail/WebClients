@@ -308,3 +308,18 @@ describe('useParticipantNameMap getParticipants', () => {
         });
     });
 });
+
+describe('useParticipantNameMap getQueryParticipantsCount', () => {
+    afterEach(() => {
+        vi.clearAllMocks();
+    });
+
+    it('asks the API layer not to notify any error of the count read during the join', async () => {
+        mocks.api.mockResolvedValue({ Current: 3 });
+        const { rendered } = renderParticipantNameMap();
+
+        await expect(rendered.result.current.getQueryParticipantsCount(MEETING_LINK_NAME)).resolves.toBe(3);
+
+        expect(mocks.api).toHaveBeenCalledWith(expect.objectContaining({ silence: true }));
+    });
+});

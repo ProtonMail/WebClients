@@ -24,23 +24,15 @@ beforeAll(() => {
     document.head.appendChild(style);
 });
 
-const renderModal = (joinError: JoinError, { canLeave = false }: { canLeave?: boolean } = {}) => {
+const renderModal = (joinError: JoinError) => {
     const onRetry = vi.fn();
     const onClose = vi.fn();
-    const onLeave = vi.fn();
-    render(
-        <JoinErrorModal
-            joinError={joinError}
-            onRetry={onRetry}
-            onClose={onClose}
-            onLeave={canLeave ? onLeave : undefined}
-        />
-    );
+    render(<JoinErrorModal joinError={joinError} onRetry={onRetry} onClose={onClose} />);
     const dialog = screen.getByRole('dialog');
     const buttonNames = within(dialog)
         .getAllByRole('button')
         .map((button) => button.textContent);
-    return { onRetry, onClose, onLeave, dialog, buttonNames };
+    return { onRetry, onClose, dialog, buttonNames };
 };
 
 const webRtcAdvice =
@@ -68,6 +60,33 @@ describe('JoinErrorModal', () => {
             title: 'Couldn’t start the meeting',
             message: 'Something went wrong. Please try again.',
         },
+        {
+            joinError: 'connectionOffline' as const,
+            title: 'You’re offline',
+            message: 'Check your Wi-Fi or mobile data, then try again.',
+        },
+        {
+            joinError: 'connectionServiceUnreachable' as const,
+            title: 'Can’t connect to the call',
+            message: [
+                'A VPN, a firewall or your network may be blocking it, or our service may be busy.',
+                'Try these:',
+                'Turn off any VPN or proxy',
+                'Try another network, like your phone’s hotspot',
+                'Wait a few minutes in case it’s on our side',
+            ].join(' '),
+        },
+        {
+            joinError: 'connectionMediaBlocked' as const,
+            title: 'Audio and video are blocked',
+            message: [
+                'A VPN, a browser extension or a work or school network often causes this.',
+                'Try these:',
+                'Turn off any VPN or proxy',
+                'Turn off browser extensions, like ad blockers',
+                'On a work or school network, ask IT to allow Proton Meet calls',
+            ].join(' '),
+        },
     ])('when the error is $joinError', ({ joinError, title, message }) => {
         it('shows its title and next step', () => {
             const { dialog } = renderModal(joinError);
@@ -76,8 +95,8 @@ describe('JoinErrorModal', () => {
             expect(dialog).toHaveAccessibleDescription(message);
         });
 
-        it('offers Try again then Close, even when leaving is possible', () => {
-            expect(renderModal(joinError, { canLeave: true }).buttonNames).toEqual(['Try again', 'Close']);
+        it('offers Try again then Close', () => {
+            expect(renderModal(joinError).buttonNames).toEqual(['Try again', 'Close']);
         });
 
         it('calls onRetry from Try again', async () => {
@@ -139,7 +158,7 @@ describe('JoinErrorModal', () => {
         });
 
         it('offers only Close, which calls onClose', async () => {
-            const { dialog, buttonNames, onClose, onRetry } = renderModal(joinError, { canLeave: true });
+            const { dialog, buttonNames, onClose, onRetry } = renderModal(joinError);
 
             expect(buttonNames).toEqual(['Close']);
 
@@ -150,50 +169,47 @@ describe('JoinErrorModal', () => {
         });
     });
 
-    describe('when the connection failed', () => {
-        it('shows its title and next step', () => {
-            const { dialog } = renderModal('connectionFailed');
+    it.each([
+        {
+            joinError: 'connectionServiceUnreachable' as const,
+            tips: [
+                'Turn off any VPN or proxy',
+                'Try another network, like your phone’s hotspot',
+                'Wait a few minutes in case it’s on our side',
+            ],
+        },
+        {
+            joinError: 'connectionMediaBlocked' as const,
+            tips: [
+                'Turn off any VPN or proxy',
+                'Turn off browser extensions, like ad blockers',
+                'On a work or school network, ask IT to allow Proton Meet calls',
+            ],
+        },
+    ])('lists what to try for $joinError', ({ joinError, tips }) => {
+        const { dialog } = renderModal(joinError);
 
-            expect(dialog).toHaveAccessibleName('Connection failed');
-            expect(dialog).toHaveAccessibleDescription(
-                'Check your internet connection and try again. If that doesn’t work, try another browser.'
-            );
-        });
+        const tipItems = within(within(dialog).getByRole('list')).getAllByRole('listitem');
 
-        it('offers Try again then Leave to someone who can leave', () => {
-            expect(renderModal('connectionFailed', { canLeave: true }).buttonNames).toEqual(['Try again', 'Leave']);
-        });
-
-        it('offers only Try again to someone who cannot leave', () => {
-            expect(renderModal('connectionFailed').buttonNames).toEqual(['Try again']);
-        });
-
-        it('calls onLeave from Leave', async () => {
-            const { dialog, onLeave, onRetry, onClose } = renderModal('connectionFailed', { canLeave: true });
-
-            await userEvent.click(within(dialog).getByRole('button', { name: 'Leave' }));
-
-            expect(onLeave).toHaveBeenCalledTimes(1);
-            expect(onRetry).not.toHaveBeenCalled();
-            expect(onClose).not.toHaveBeenCalled();
-        });
-
-        it('calls onRetry from Try again', async () => {
-            const { dialog, onRetry } = renderModal('connectionFailed', { canLeave: true });
-
-            await userEvent.click(within(dialog).getByRole('button', { name: 'Try again' }));
-
-            expect(onRetry).toHaveBeenCalledTimes(1);
-        });
+        expect(tipItems.map((item) => item.textContent)).toEqual(tips);
     });
 
-    it.each(['joinFailed', 'wrongPassword', 'connectionFailed'] as const)('closes %s on Escape', async (joinError) => {
-        const { onClose } = renderModal(joinError);
+    it('lists nothing to try when offline', () => {
+        const { dialog } = renderModal('connectionOffline');
 
-        await userEvent.keyboard('{Escape}');
-
-        expect(onClose).toHaveBeenCalledTimes(1);
+        expect(within(dialog).queryByRole('list')).not.toBeInTheDocument();
     });
+
+    it.each(['joinFailed', 'wrongPassword', 'connectionServiceUnreachable'] as const)(
+        'closes %s on Escape',
+        async (joinError) => {
+            const { onClose } = renderModal(joinError);
+
+            await userEvent.keyboard('{Escape}');
+
+            expect(onClose).toHaveBeenCalledTimes(1);
+        }
+    );
 
     it.each([
         'joinFailed',
@@ -201,7 +217,8 @@ describe('JoinErrorModal', () => {
         'meetingOutdated',
         'deviceClock',
         'wrongPassword',
-        'connectionFailed',
+        'connectionServiceUnreachable',
+        'connectionMediaBlocked',
         'meetingNotAllowed',
         'meetingLocked',
         'webRtcUnsupported',
@@ -251,5 +268,13 @@ describe('JoinErrorModal', () => {
         const { dialog } = renderModal('joinFailed');
 
         expect(getImageSize(dialog)).toEqual(['5rem', '5rem']);
+    });
+
+    it('draws the offline illustration inline, since an image file cannot load offline, out of the accessibility tree', () => {
+        const { dialog } = renderModal('connectionOffline');
+
+        expect(dialog.querySelector('img')).not.toBeInTheDocument();
+        expect(dialog.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+        expect(within(dialog).queryByRole('img')).not.toBeInTheDocument();
     });
 });

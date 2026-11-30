@@ -174,6 +174,24 @@ describe('meetingInfoModel', () => {
             expect(wrongPasswordError).not.toHaveProperty('userNotified');
             expect(countRequests().meetingInfo).toBe(0);
         });
+
+        it('asks the API layer not to notify the errors of the session and meeting info requests when silenced', async () => {
+            const store = setupStore();
+
+            await store.dispatch(
+                meetingInfoThunk({
+                    meetingLinkName: MEETING_LINK_NAME,
+                    meetingPassword: MEETING_PASSWORD,
+                    silence: true,
+                }) as any
+            );
+
+            expect(requestSessionTokenMock).toHaveBeenCalledWith(
+                expect.anything(),
+                expect.objectContaining({ silence: true })
+            );
+            expect(requestMeetingInfoMock).toHaveBeenCalledWith(expect.anything(), MEETING_LINK_NAME, true);
+        });
     });
 
     describe('refreshMeetingInfoThunk', () => {

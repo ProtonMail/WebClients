@@ -92,6 +92,7 @@ describe('useCreateMeeting', () => {
                     AddressID: 'test-address-id',
                     Type: MeetingType.INSTANT,
                 }),
+                silence: true,
             })
         );
 

@@ -230,7 +230,7 @@ describe('PreJoinDetails after a failed join', () => {
             close: () => fireEvent.click(screen.getByRole('button', { name: 'Close' })),
         },
         {
-            joinError: 'connectionFailed' as const,
+            joinError: 'connectionServiceUnreachable' as const,
             closedWith: 'Escape',
             close: () => fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' }),
         },

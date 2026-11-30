@@ -20,6 +20,7 @@ export interface SaveMeetingParams {
     privateKey?: PrivateKeyReference;
     addressId: string | null;
     noPasswordSave?: boolean;
+    silence?: boolean | number[];
 }
 
 export const useSaveMeeting = () => {
@@ -34,6 +35,7 @@ export const useSaveMeeting = () => {
         privateKey,
         addressId,
         noPasswordSave = false,
+        silence,
     }: SaveMeetingParams) => {
         const {
             encryptedMeetingName,
@@ -73,6 +75,7 @@ export const useSaveMeeting = () => {
                         : ProtonCalendarState.NOT_FROM_PROTON_CALENDAR,
                     ...(isWaitingRoomCreationEnabled ? { WaitingRoom: waitingRoom ?? WaitingRoomState.DISABLED } : {}),
                 }),
+                silence,
             });
 
             return {

@@ -184,7 +184,10 @@ export const useParticipantNameMap = (meetingLinkName: string, decryptionKeyRef?
 
     const getQueryParticipantsCount = async (meetingLinkName: string) => {
         try {
-            const response = await api<{ Current: number }>(queryParticipantsCount(meetingLinkName));
+            const response = await api<{ Current: number }>({
+                ...queryParticipantsCount(meetingLinkName),
+                silence: true,
+            });
             return response.Current;
         } catch (error) {
             meetingLogger.error('Failed to fetch the participants count', error);
