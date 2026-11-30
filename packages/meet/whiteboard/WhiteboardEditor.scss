@@ -1,0 +1,12 @@
+// Excalidraw 0.18 has no prop to hide the shape library trigger; hiding the whole label also removes its invisible checkbox from the tab order.
+.meet-whiteboard .sidebar-trigger__label-element:has(.default-sidebar-trigger) {
+	display: none;
+}
+
+// `aiEnabled={false}` leaves the Web embed and Mermaid items (both `toolbar-embeddable`) and the "Generate" heading above Mermaid.
+.meet-whiteboard .App-toolbar__extra-tools-dropdown {
+	[data-testid='toolbar-embeddable'],
+	div[style*='font-weight: 600'] {
+		display: none;
+	}
+}

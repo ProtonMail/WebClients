@@ -19,6 +19,7 @@ import { resetScreenShareStatus } from './slices/screenShareStatusSlice';
 import { resetWaitingRoomSetting } from './slices/settings';
 import { resetUiState, setJoinError } from './slices/uiStateSlice';
 import { resetWaitingRoom } from './slices/waitingRoomSlice';
+import { resetWhiteboard } from './slices/whiteboardSlice';
 
 // Single teardown for all per-meeting state.
 export const resetMeetingState =
@@ -41,4 +42,5 @@ export const resetMeetingState =
         dispatch(resetWaitingRoomSetting());
         dispatch(resetBackgroundEffectStatus());
         dispatch(resetCpuLoad());
+        dispatch(resetWhiteboard());
     };

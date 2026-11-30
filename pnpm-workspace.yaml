@@ -459,6 +459,7 @@ overrides:
     'jws@^4.0.0': '4.0.1'
     'launch-editor@2.14.1': '2.14.2'
     'lodash@4.17.21': '4.18.1'
+    'lodash-es@4.17.21': '4.18.1'
     'markdown-it@14.3.2': '14.3.3'
     'mdast-util-to-hast@^13.0.0': '13.2.2'
     merge: '^2.1.1'
@@ -471,6 +472,9 @@ overrides:
     # DMG maker on Node 24: 0.2.11 calls the removed util.isDate, nan 2.22.0 doesn't compile.
     'macos-alias@~0.2.5': '0.2.12'
     'macos-alias>nan': '2.30.0'
+    'nanoid@3.3.3': '3.3.20'
+    # No 4.x release fixes the advisories; 5.x keeps the same API.
+    'nanoid@4.0.2': '5.1.16'
     'nanoid@^5.0.4': '5.1.16'
     'nanoid@^5.1.2': '5.1.16'
     'node-forge@^1': '1.4.3'

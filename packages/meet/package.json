@@ -51,6 +51,7 @@
         "./store/slices/userSettings": "./store/slices/userSettings.ts",
         "./store/slices/userSlice": "./store/slices/userSlice.ts",
         "./store/slices/waitingRoomSlice": "./store/slices/waitingRoomSlice.ts",
+        "./store/slices/whiteboardSlice": "./store/slices/whiteboardSlice.ts",
         "./store/store": "./store/store.ts",
         "./telemetry/buckets": "./telemetry/buckets.ts",
         "./telemetry/dimensions": "./telemetry/dimensions.ts",
@@ -73,7 +74,9 @@
         "./utils/meetingLogger": "./utils/meetingLogger.ts",
         "./utils/mentions/mentionToken": "./utils/mentions/mentionToken.ts",
         "./utils/virtualBackgrounds": "./utils/virtualBackgrounds.ts",
-        "./utils/withTimeout": "./utils/withTimeout.ts"
+        "./utils/withTimeout": "./utils/withTimeout.ts",
+        "./whiteboard/types": "./whiteboard/types.ts",
+        "./whiteboard/whiteboardModule": "./whiteboard/whiteboardModule.ts"
     },
     "scripts": {
         "check:types": "tsc --checkers 1",
@@ -87,6 +90,7 @@
         "test:watch": "pnpm run test --watch"
     },
     "dependencies": {
+        "@excalidraw/excalidraw": "0.18.1",
         "@proton/account": "workspace:^",
         "@proton/app-context": "workspace:^",
         "@proton/payments": "workspace:^",
