@@ -24,6 +24,7 @@ import { type ClientHandlerDependencies, createClientHandler } from './createCli
 import { type DocumentRole, getDocumentRole } from './getDocumentRole'
 import { DocsLoadMark, type DocsLoadMarkName, markDocsLoad } from './loadMarks'
 import { type LockCall, isLocked, isRevealPoint } from './loadingScreen'
+import { LOADER_DOCUMENT_TYPE } from './loaderDocumentType'
 import { getPublicDocumentRole } from './publicLink'
 import type { useRealtimeClient } from './useRealtimeClient'
 
@@ -33,7 +34,17 @@ export const EDITOR_FRAME_READY_TIMEOUT_MS = 30_000
 const LOADER_MEASURE_PREFIX = 'docs-loader:'
 
 /** The Loader's steps, in the order it runs them */
-export type LoaderStep = 'node' | 'bootstrap' | 'frame' | 'baseState' | 'catchUp' | 'initialize' | 'show' | 'settle'
+export type LoaderStep =
+  | 'invite'
+  | 'acceptInvite'
+  | 'node'
+  | 'bootstrap'
+  | 'frame'
+  | 'baseState'
+  | 'catchUp'
+  | 'initialize'
+  | 'show'
+  | 'settle'
 
 export type LoaderFailure = 'unsupported' | 'unreadableUpdate' | 'editorFailed' | BootstrapFailure
 
@@ -81,7 +92,24 @@ export type PrivateLoaderDeps = LoaderCommonDeps & {
   nodeMeta: PrivateNodeMeta
   /** The document's name as it is now, for the comment notification emails */
   getDocumentName: () => string | undefined
+  invitations: Invitations
+  /**
+   * Whether a public link accepted an invite to the document and redirected here, so there is none left to check.
+   * Takes a one-shot marker, so the run asks, not the render: a render React discards would use it up.
+   */
+  takeInviteJustAccepted?: () => boolean
+  /** The same, leaving the marker for the run: the Loading Screen's first status reads it */
+  inviteJustAccepted?: () => boolean
   publicLink?: undefined
+}
+
+/**
+ * The user's pending invitations to a document: the UIDs to accept, in order, found when they have no access yet,
+ * none otherwise, then each one's acceptance
+ */
+export type Invitations = {
+  find: (nodeMeta: PrivateNodeMeta, signal: AbortSignal) => Promise<string[]>
+  accept: (invitationUid: string) => Promise<void>
 }
 
 /** A document a visitor reaches through a share link, signed in or not (`documentation/specs/doc2-public-links.md`) */
@@ -96,8 +124,10 @@ export type PublicLinkLoaderDeps = {
   publicEditing: boolean
   /** Whether a signed-in visitor can reach the document as a member; always false for an anonymous one */
   hasAccessOfOwn: (node: NodeEntity) => Promise<boolean>
-  /** Leaves for the document's private URL, `/doc2?mode=open` */
-  openPrivately: (nodeMeta: PrivateNodeMeta) => void
+  /** Leaves for the document's private URL, `/doc2?mode=open`, saying whether the visitor just accepted an invite */
+  openPrivately: (nodeMeta: PrivateNodeMeta, options?: { inviteAccepted: true }) => void
+  /** A signed-in visitor's: the document's private address, and their invitations, a pending one of which they accept */
+  signedIn?: { nodeMeta: PrivateNodeMeta; invitations: Invitations }
 }
 
 export type LoaderDeps = PrivateLoaderDeps | (LoaderCommonDeps & { publicLink: PublicLinkLoaderDeps })
@@ -165,10 +195,10 @@ const STEP_MARKS: Partial<Record<LoaderStep, DocsLoadMarkName>> = {
 }
 
 /** Before these steps' ends a thrown error is Drive's or the Docs API's; from `frame` on it is the editor's */
-const OPENING_STEPS: LoaderStep[] = ['node', 'bootstrap']
+const OPENING_STEPS: LoaderStep[] = ['invite', 'acceptInvite', 'node', 'bootstrap']
 
 class LoaderRun {
-  private currentStep: LoaderStep = 'node'
+  private currentStep: LoaderStep = 'invite'
   private node?: NodeEntity
   private role?: DocumentRole
   private session?: DocumentSession
@@ -234,16 +264,22 @@ class LoaderRun {
   }
 
   /**
-   * The `node` and `bootstrap` steps, with an Early Start: the SDK prefetches the bootstrap's Docs API reads beside the
-   * node step, which they don't need, and the session's bootstrap takes them. Confirmed at once, so the realtime token
-   * is fetched beside the node step too: a document in the trash then gets one refused token request, which costs less
-   * than waiting for the node step on every open. Ended here too, for a run that opens no session. Resolves `false` for
-   * a document in the trash, or a visitor sent to its private URL.
+   * The `invite`, `acceptInvite` when an invite is found, `node` and `bootstrap` steps, in that order. The invite steps
+   * come first, so that every read of the document has the access an accepted invite gives. Then an Early Start: the SDK prefetches the bootstrap's Docs API
+   * reads beside the node step, which they don't need, and the session's bootstrap takes them. Confirmed at once, so
+   * the realtime token is fetched beside the node step too: a document in the trash then gets one refused token
+   * request, which costs less than waiting for the node step on every open. Ended here too, for a run that opens no
+   * session. Resolves `false` for a document in the trash, or a visitor sent to its private URL.
    */
   async open(): Promise<boolean> {
     const { deps } = this
     if (deps.publicLink) {
       return this.openPublicLink(deps.publicLink)
+    }
+    if (deps.takeInviteJustAccepted?.()) {
+      deps.logger.info('An invite to the document was accepted before the redirect here, not checking again')
+    } else {
+      await this.checkAndAcceptInvite(deps.invitations, deps.nodeMeta)
     }
     const prefetch = deps.client.prefetchBootstrap(deps.nodeMeta)
     prefetch.confirm()
@@ -257,7 +293,7 @@ class LoaderRun {
         this.bootstrap(
           () =>
             deps.client.createSession({
-              documentType: 'doc',
+              documentType: LOADER_DOCUMENT_TYPE,
               nodeMeta: deps.nodeMeta,
               prefetch,
               // Comments are on for admins and editors only. As on /doc, a viewer gets none: no button, panel or marks.
@@ -290,11 +326,68 @@ class LoaderRun {
       link.openPrivately(redirect)
       return false
     }
+    // Once the share link's node is known to be a text document the visitor can't reach as a member, and only for a
+    // viewer, as on /doc: an editor link's visitor edits already. Nothing of the document is read privately before it.
+    const { signedIn } = link
+    if (
+      signedIn &&
+      this.role === 'Viewer' &&
+      (await this.checkAndAcceptInvite(signedIn.invitations, signedIn.nodeMeta))
+    ) {
+      // No Redirecting…: the screen stays on Accepting invitation… until the private page loads
+      this.deps.logger.info('Visitor accepted an invite, redirecting to the private document')
+      link.openPrivately(signedIn.nodeMeta, { inviteAccepted: true })
+      return false
+    }
     // The link's role is read once, from the share-URL sign-in, so a rebootstrap doesn't read it again
     await this.step('bootstrap', () =>
-      this.bootstrap(() => link.client.createSession({ documentType: 'doc', nodeMeta: link.nodeMeta })),
+      this.bootstrap(() => link.client.createSession({ documentType: LOADER_DOCUMENT_TYPE, nodeMeta: link.nodeMeta })),
     )
     return true
+  }
+
+  /**
+   * The `invite` step, then `acceptInvite` when it finds one: accepts the user's pending invite to the document before
+   * anything of it is read. No invite, or a check or an acceptance that fails, leaves the open as it was: a user without
+   * access then gets the no-access page from the node step.
+   * `/doc` (`applications/docs/src/app/components/document/DocumentViewer/DocumentViewer.tsx`) runs its gate only
+   * behind a flag, and otherwise accepts after a refused load, then reloads the page; here it runs first, alone.
+   */
+  async checkAndAcceptInvite(invitations: Invitations, nodeMeta: PrivateNodeMeta): Promise<boolean> {
+    const { logger } = this.deps
+    const invitationUids = await this.step('invite', async () => {
+      try {
+        const found = await invitations.find(nodeMeta, this.io.signal)
+        if (found.length === 0) {
+          logger.info('No pending invite to accept')
+        }
+        return found
+      } catch (error) {
+        this.io.signal.throwIfAborted()
+        logger.warn('Failed to check for a pending invite to the document', error as Error)
+        return []
+      }
+    })
+    if (invitationUids.length === 0) {
+      return false
+    }
+    // One at a time, the document's own first, so a folder's failing never keeps the user out of the document
+    return this.step('acceptInvite', async () => {
+      let accepted = 0
+      try {
+        for (const invitationUid of invitationUids) {
+          await invitations.accept(invitationUid)
+          accepted++
+        }
+      } catch (error) {
+        this.io.signal.throwIfAborted()
+        logger.warn('Failed to accept a pending invite to the document', error as Error)
+      }
+      if (accepted > 0) {
+        logger.info('Accepted a pending invite to the document', { accepted })
+      }
+      return accepted > 0
+    })
   }
 
   /** The node is the last item of its hierarchy, so one read gives both it and the user's role */

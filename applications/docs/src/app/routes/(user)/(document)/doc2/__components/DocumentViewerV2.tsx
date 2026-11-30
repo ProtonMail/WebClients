@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
+import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { useGetUserSettings } from '@proton/account/userSettings/hooks'
@@ -19,6 +20,7 @@ import { useDebugMode } from '~/utils/debug-mode-context'
 import { useEvent } from '~/utils/misc'
 import { usePrintShortcut } from '~/utils/printShortcut'
 
+import { acceptInvitation, findPendingInvitations, hasInviteAccepted, takeInviteAccepted } from '../__utils/invitations'
 import { type CommentChangeFailure, notifyCommentChangeFailure } from '../__utils/comments/commentChangeFailures'
 import { exportAndDownload } from '../__utils/downloadExport'
 import { fetchExternalImageAsBase64 } from '../__utils/fetchExternalImageAsBase64'
@@ -26,6 +28,7 @@ import { useSuggestionsAllowed } from '../__utils/flags'
 import { getNodeName } from '../__utils/getNodeName'
 import { handleFileMenuAction, openHelp } from '../__utils/handleFileMenuAction'
 import { type LoaderDeps, commentsOf } from '../__utils/loadDocument'
+import { LOADER_DOCUMENT_TYPE } from '../__utils/loaderDocumentType'
 import { getLoadingScreenStatus, isLocked } from '../__utils/loadingScreen'
 import { createVersionHistory } from '../__utils/NativeVersionHistory'
 import { useDocumentFileActions } from '../__utils/useDocumentFileActions'
@@ -82,6 +85,7 @@ export function DocumentViewerV2({
   const { logger, isPublicMode } = useApplication()
   const { APP_VERSION, API_URL } = useConfig()
   const { UID } = useAuthentication()
+  const api = useApi()
   const isFlagEnabled = useGetFlag()
   const client = useRealtimeClient()
   const getUserSettings = useGetUserSettings()
@@ -131,6 +135,12 @@ export function DocumentViewerV2({
     appVersion: APP_VERSION,
     sendEditorBasics: sendBasics,
     getDocumentName,
+    takeInviteJustAccepted: () => takeInviteAccepted(nodeMeta),
+    inviteJustAccepted: () => hasInviteAccepted(nodeMeta),
+    invitations: {
+      find: (documentMeta, signal) => findPendingInvitations(api, documentMeta, signal),
+      accept: acceptInvitation,
+    },
     bridgeHandlers: {
       isFlagEnabled: checkFlag,
       onWordCount,
@@ -278,6 +288,7 @@ export function DocumentViewerV2({
         screenStatus && (
           <LoadingScreen
             status={screenStatus}
+            documentType={LOADER_DOCUMENT_TYPE}
             onRetry={status.name === 'stopped' && status.retryable ? retryConnection : undefined}
           />
         )

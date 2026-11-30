@@ -54,6 +54,9 @@ vi.mock('./__components/DocumentShell', () => ({
   ),
 }))
 vi.mock('./__components/ErrorHeader', () => ({ ErrorHeader: () => <div>Error header</div> }))
+vi.mock('@proton/components/containers/app/LoaderPage', () => ({
+  default: ({ text }: { text?: string }) => <div>{`Loader page: ${text}`}</div>,
+}))
 vi.mock('./__components/DocumentHeaderV2', () => ({ DocumentHeaderV2: () => <div>Document header</div> }))
 // A fixed version for the page's log line; the rest of the SDK, such as DocsApiError, stays real.
 vi.mock('@proton-docs/realtime-sdk', async () => ({
@@ -210,7 +213,9 @@ describe('DocumentPageV2', () => {
   test('open-url-reauth goes back to the public document on /doc2, under the account the user app is on', () => {
     renderAt('/u/1/doc2?mode=open-url-reauth&token=TOKEN&linkId=LINK', '#urlPassword')
 
-    expect(screen.getByRole('status')).toHaveTextContent('Redirecting…')
+    // The boot screen, naming no product: the public link's type is read there
+    expect(screen.getByTestId('boot-screen')).toBeInTheDocument()
+    expect(screen.queryByText('Proton Docs')).not.toBeInTheDocument()
     const url = new URL(vi.mocked(assignUrl).mock.lastCall![0])
     expect(url.origin).toBe(ORIGIN)
     expect(url.pathname).toBe('/u/1/doc2')

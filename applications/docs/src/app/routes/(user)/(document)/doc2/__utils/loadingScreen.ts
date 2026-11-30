@@ -5,7 +5,14 @@ import type { DocumentRole } from './getDocumentRole'
 import type { LoaderStatus, LoaderStep } from './loadDocument'
 
 /** What the Loading Screen says the load is waiting for */
-export type LoadingStage = 'opening' | 'decrypting' | 'syncing' | 'preparingEditor'
+export type LoadingStage =
+  | 'initializing'
+  | 'checkingInvitations'
+  | 'acceptingInvitation'
+  | 'opening'
+  | 'decrypting'
+  | 'syncing'
+  | 'preparingEditor'
 
 export type LoadingScreenStatus =
   | LoadingStage
@@ -15,8 +22,13 @@ export type LoadingScreenStatus =
   | 'converting'
   | 'redirecting'
 
-/** The stage of each Loader step: steps never go back, so neither does the stage */
+/**
+ * The stage of each Loader step: a member's steps never go back, so neither does the stage. A public link's signed-in
+ * viewer checks for an invite after its node step, so their screen says Opening document…, then Checking invitations….
+ */
 export const LOADING_STAGES: Record<LoaderStep, LoadingStage> = {
+  invite: 'checkingInvitations',
+  acceptInvite: 'acceptingInvitation',
   node: 'opening',
   bootstrap: 'decrypting',
   frame: 'syncing',
@@ -31,10 +43,14 @@ export const LOADING_STAGES: Record<LoaderStep, LoadingStage> = {
  * What the Loading Screen says for the Loader's status, or undefined once revealed: it never comes back. A trashed
  * document stays at its first stage, behind the trashed modal; a failed one shows an error page instead.
  */
-export function getLoadingScreenStatus(status: LoaderStatus): LoadingScreenStatus | undefined {
+export function getLoadingScreenStatus(
+  status: LoaderStatus,
+  { isPublic = false }: { isPublic?: boolean } = {},
+): LoadingScreenStatus | undefined {
   switch (status.name) {
     case 'loading':
-      return LOADING_STAGES[status.step]
+      // A share link's node step is its first: Initializing…, as the public app's boot before it
+      return isPublic && status.step === 'node' ? 'initializing' : LOADING_STAGES[status.step]
     case 'stopped':
       return status.condition === 'clientOutdated' ? 'appOutdated' : 'cantConnect'
     case 'revealed':
@@ -42,7 +58,7 @@ export function getLoadingScreenStatus(status: LoaderStatus): LoadingScreenStatu
     case 'redirecting':
       return 'redirecting'
     default:
-      return LOADING_STAGES.node
+      return isPublic ? 'initializing' : LOADING_STAGES.node
   }
 }
 

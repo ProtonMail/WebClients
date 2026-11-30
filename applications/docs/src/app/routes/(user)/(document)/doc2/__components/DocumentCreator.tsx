@@ -16,5 +16,5 @@ export function DocumentCreator({ parent, driveCompat, onRetry }: DocumentCreato
     return <OpenActionError reason="creationFailed" onRetry={onRetry} />
   }
 
-  return <DocumentShell header={null} loadingScreen={<LoadingScreen status="creating" />} />
+  return <DocumentShell header={null} loadingScreen={<LoadingScreen status="creating" documentType="doc" />} />
 }

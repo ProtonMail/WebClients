@@ -12,12 +12,11 @@ import { useApplication } from '~/utils/application-context'
 import { DebugModeProvider } from '~/utils/debug-mode-context'
 import { parseOpenAction, useDocsUrlBar } from '~/utils/docs-url-bar'
 import { useDocsNotifications } from '../../__utils/notifications-context'
+import { BootScreen } from './__components/BootScreen'
 import { DocumentConverter } from './__components/DocumentConverter'
 import { DocumentCreator } from './__components/DocumentCreator'
-import { DocumentShell } from './__components/DocumentShell'
 import { DocumentViewerV2 } from './__components/DocumentViewerV2'
 import { useEmailOptInModal } from '../doc/__components/EmailOptInModal/EmailOptInModal'
-import { LoadingScreen } from './__components/LoadingScreen'
 import { OpenActionError } from './__components/OpenActionError'
 import { PublicDocumentCopier } from './__components/PublicDocumentCopier'
 import { DocsLoadMark, markDocsLoad } from './__utils/loadMarks'
@@ -127,8 +126,9 @@ export default function DocumentPageV2({ driveCompat }: DocumentPageV2Props) {
       }
       case 'copyPublic':
         return <PublicDocumentCopier driveCompat={driveCompat} />
+      // To a public link, whose document type is read there
       case 'redirect':
-        return <DocumentShell header={null} loadingScreen={<LoadingScreen status="redirecting" />} />
+        return <BootScreen />
     }
   }
 }

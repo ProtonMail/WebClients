@@ -53,6 +53,8 @@ vi.mock('./__components/DocumentHeaderV2', () => ({
     )
   },
 }))
+const mockApi = vi.fn(async (_request: unknown): Promise<unknown> => ({}))
+vi.mock('@proton/app-context/useApi', () => ({ useApi: () => mockApi }))
 // The visitor's addresses come from the account store
 const mockGetAddresses = vi.fn(async (): Promise<{ Email: string }[]> => [])
 vi.mock('@proton/account/addresses/hooks', () => ({ useGetAddresses: () => mockGetAddresses }))
@@ -70,6 +72,7 @@ const PUBLIC_URL = '/doc2?mode=open-url&token=TOKEN&linkId=LINK'
 const NODE_UID = generateNodeUid('VOLUME', 'LINK')
 
 const getPublicNode = vi.fn()
+const acceptInvitation = vi.fn(async (_uid: string) => {})
 const getOwnNode = vi.fn()
 const logInfo = vi.fn()
 
@@ -77,7 +80,9 @@ describe('PublicDocumentPageV2', () => {
   beforeEach(() => {
     mockPublicEditing = true
     getPublicNode.mockResolvedValue({ uid: NODE_UID, name: 'Plans', mediaType: PROTON_DOCS_DOCUMENT_MIMETYPE })
-    vi.mocked(getDrive).mockReturnValue({ getNode: getOwnNode } as unknown as ReturnType<typeof getDrive>)
+    vi.mocked(getDrive).mockReturnValue({ getNode: getOwnNode, acceptInvitation } as unknown as ReturnType<
+      typeof getDrive
+    >)
   })
 
   afterEach(() => {
@@ -138,6 +143,41 @@ describe('PublicDocumentPageV2', () => {
 
     await waitFor(() => expect(mockCreateSession).toHaveBeenCalled())
     expect(getOwnNode).toHaveBeenCalledWith(NODE_UID)
+    expect(assignUrl).not.toHaveBeenCalled()
+  })
+
+  test('a signed-in viewer with a pending invite accepts it once the node is read, then goes to the private document on /doc2', async () => {
+    mockApi.mockResolvedValueOnce({
+      Invitations: [{ ShareID: 'SHARE', VolumeID: 'VOLUME', InvitationID: 'INVITATION' }],
+    })
+    start({
+      permissions: SHARE_URL_PERMISSIONS.VIEWER,
+      user: { DisplayName: 'Bob', Email: 'bob@example.com' } as UserModel,
+    })
+
+    await waitFor(() => expect(assignUrl).toHaveBeenCalled())
+    expect(acceptInvitation).toHaveBeenCalledTimes(1)
+    expect(vi.mocked(assignUrl).mock.lastCall![0]).toBe(`${ORIGIN}/u/1/doc2?mode=open&volumeId=VOLUME&linkId=LINK`)
+    // The private open it goes to skips its own invite check, once
+    expect(JSON.parse(sessionStorage.getItem('doc2-invite-accepted')!)).toEqual({ node: 'VOLUME/LINK', type: 'doc' })
+    sessionStorage.clear()
+    expect(getPublicNode).toHaveBeenCalledTimes(1)
+    expect(mockCreateSession).not.toHaveBeenCalled()
+  })
+
+  test.each([
+    {
+      visitor: 'a signed-in visitor without a pending invite',
+      user: { Email: 'bob@example.com' } as UserModel,
+      checks: 1,
+    },
+    { visitor: 'an anonymous visitor', user: undefined, checks: 0 },
+  ])('$visitor opens the public link', async ({ user, checks }) => {
+    start({ permissions: SHARE_URL_PERMISSIONS.VIEWER, user })
+
+    await waitFor(() => expect(mockCreateSession).toHaveBeenCalled())
+    expect(mockApi).toHaveBeenCalledTimes(checks)
+    expect(acceptInvitation).not.toHaveBeenCalled()
     expect(assignUrl).not.toHaveBeenCalled()
   })
 

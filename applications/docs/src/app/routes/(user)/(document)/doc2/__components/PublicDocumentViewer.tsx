@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { c } from 'ttag'
 
 import { useGetAddresses } from '@proton/account/addresses/hooks'
+import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { Button } from '@proton/atoms/Button/Button'
@@ -28,10 +29,12 @@ import { useEvent } from '~/utils/misc'
 import { usePrintShortcut } from '~/utils/printShortcut'
 
 import type { EditorInvoker } from '../__utils/EditorInvoker'
+import { acceptInvitation, findPendingInvitations, markInviteAccepted } from '../__utils/invitations'
 import { exportAndDownload } from '../__utils/downloadExport'
 import { getNodeName } from '../__utils/getNodeName'
 import { handleFileMenuAction, openHelp } from '../__utils/handleFileMenuAction'
 import type { LoaderDeps } from '../__utils/loadDocument'
+import { LOADER_DOCUMENT_TYPE } from '../__utils/loaderDocumentType'
 import { getLoadingScreenStatus } from '../__utils/loadingScreen'
 import {
   type PublicLinkHandoff,
@@ -96,6 +99,7 @@ export function PublicDocumentViewer({
   const { logger } = useApplication()
   const { APP_VERSION } = useConfig()
   const { getLocalID } = useAuthentication()
+  const api = useApi()
   const isFlagEnabled = useGetFlag()
   const client = usePublicRealtimeClient(handoff)
   const [wordCount, setWordCountInfo] = useWordCountState()
@@ -157,7 +161,20 @@ export function PublicDocumentViewer({
       isEditorLink,
       publicEditing,
       hasAccessOfOwn: (node) => hasAccessOfOwn(handoff.linkInfo, node),
-      openPrivately: (nodeMeta) => assignUrl(getPrivateDocumentUrl(nodeMeta, getLocalID())),
+      openPrivately: (nodeMeta, options) => {
+        if (options?.inviteAccepted) {
+          markInviteAccepted(nodeMeta, LOADER_DOCUMENT_TYPE)
+        }
+        assignUrl(getPrivateDocumentUrl(nodeMeta, getLocalID()))
+      },
+      // An anonymous visitor has no invites
+      signedIn: handoff.user && {
+        nodeMeta: { volumeId: handoff.linkInfo.volumeId, linkId: handoff.linkInfo.linkId },
+        invitations: {
+          find: (documentMeta, signal) => findPendingInvitations(api, documentMeta, signal),
+          accept: acceptInvitation,
+        },
+      },
     },
     logger,
     appVersion: APP_VERSION,
@@ -280,7 +297,7 @@ export function PublicDocumentViewer({
     return <BootstrapErrorPage failure={reason} onRetry={onRetry} isPublic />
   }
 
-  const screenStatus = getLoadingScreenStatus(status)
+  const screenStatus = getLoadingScreenStatus(status, { isPublic: true })
   const header = node && (
     <DocumentHeaderV2
       node={node}
@@ -334,6 +351,7 @@ export function PublicDocumentViewer({
         screenStatus && (
           <LoadingScreen
             status={screenStatus}
+            documentType={LOADER_DOCUMENT_TYPE}
             onRetry={status.name === 'stopped' && status.retryable ? retryConnection : undefined}
           />
         )
