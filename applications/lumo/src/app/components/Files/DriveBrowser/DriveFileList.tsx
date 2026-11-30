@@ -2,13 +2,13 @@ import React from 'react';
 
 import { c } from 'ttag';
 
+import { ProgressRing } from '@proton/charts/ProgressRing';
 import { NodeType } from '@proton/drive/sdk';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
 import { MAX_ASSET_SIZE } from '../../../constants';
 import type { DriveNode } from '../../../hooks/useDriveSDK';
 import { LumoIcon } from '../../LumoIcon/LumoIcon';
-import { CircularProgress } from './CircularProgress';
 import { DriveFileItemCard, type FileItemData } from './DriveFileItemCard';
 
 interface DriveFileListProps {
@@ -79,12 +79,18 @@ export const DriveFileList: React.FC<DriveFileListProps> = ({
                 const ErrorIcon = () => (
                     <LumoIcon name="TriangleExclamationPoint" className="lumo-color-signal-danger" size={16} />
                 );
-                const ProgressIcon = () => (
-                    <CircularProgress
-                        progress={fileData.downloadProgress || 0}
-                        size={16}
-                        className="lumo-color-glyph-brand-text"
-                    />
+                // An element rather than a component, so the ring stays mounted as the progress changes.
+                const progressIcon = (
+                    <div style={{ display: 'inline-block', paddingTop: '3px' }}>
+                        <ProgressRing
+                            progress={fileData.downloadProgress || 0}
+                            size={16}
+                            strokeWidth={2}
+                            rounded
+                            tone="current"
+                            className="lumo-color-glyph-brand-text"
+                        />
+                    </div>
                 );
                 const AddIcon = () => <LumoIcon name="CirclePlus" />;
 
@@ -96,7 +102,7 @@ export const DriveFileList: React.FC<DriveFileListProps> = ({
                         return ErrorIcon;
                     }
                     if (downloadingFile === child.nodeUid) {
-                        return ProgressIcon;
+                        return progressIcon;
                     }
                     return AddIcon;
                 };

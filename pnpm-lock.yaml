@@ -3016,6 +3016,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../../packages/atoms
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../../packages/charts
       '@proton/colors':
         specifier: workspace:^
         version: link:../../packages/colors
@@ -3413,6 +3416,9 @@ importers:
       '@proton/calendar-video-conferencing':
         specifier: workspace:^
         version: link:../../packages/calendar-video-conferencing
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../../packages/charts
       '@proton/components':
         specifier: workspace:^
         version: link:../../packages/components
@@ -8777,6 +8783,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../../atoms
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../../charts
       '@proton/colors':
         specifier: workspace:^
         version: link:../../colors
@@ -12162,6 +12171,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../atoms
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../charts
       '@proton/components':
         specifier: workspace:^
         version: link:../components

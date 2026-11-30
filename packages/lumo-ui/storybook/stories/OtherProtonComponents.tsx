@@ -16,8 +16,8 @@ import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { TextLoader } from '@proton/atoms/TextLoader/TextLoader';
 import { Vr } from '@proton/atoms/Vr/Vr';
+import { ProgressRing } from '@proton/charts/ProgressRing';
 import Info from '@proton/components/components/link/Info';
-import CircularProgress from '@proton/components/components/progress/CircularProgress';
 import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 
@@ -71,10 +71,10 @@ function Loading() {
                 </span>
                 <TextLoader>Loading Lumo</TextLoader>
             </Example>
-            <Example code="CircularProgress" usage="Attachment upload progress">
+            <Example code="ProgressRing" usage="Attachment upload progress">
                 {[0, 25, 75, 100].map((progress) => (
                     <div key={progress} className="flex flex-column items-center gap-2">
-                        <CircularProgress progress={progress} size={28} />
+                        <ProgressRing progress={progress} size={28} />
                         <span>{progress}%</span>
                     </div>
                 ))}

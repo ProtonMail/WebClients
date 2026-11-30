@@ -4,9 +4,9 @@ import { c } from 'ttag';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import { ProgressRing } from '@proton/charts/ProgressRing';
 import FileNameDisplay from '@proton/components/components/fileNameDisplay/FileNameDisplay';
 import DriveLogo from '@proton/components/components/logo/DriveLogo';
-import CircularProgress from '@proton/components/components/progress/CircularProgress';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import type { WithLoading } from '@proton/hooks/useLoading';
@@ -207,7 +207,7 @@ const AttachmentItem = ({
                         disabled={busy}
                     >
                         {progressionHappening ? (
-                            <CircularProgress progress={value} size={20} className="mr-2" />
+                            <ProgressRing progress={value} size={20} className="mr-2" />
                         ) : (
                             <AttachmentIcon size={5} className="shrink-0 mr-2" />
                         )}
