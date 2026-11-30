@@ -863,6 +863,9 @@
       ],
       "Enable offline mode": [
         "Activa el mode fora de línia"
+      ],
+      "Got it": [
+        "D'acord"
       ]
     },
     "Activity": {
@@ -1027,6 +1030,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "La vostra informació personal s'ha filtrat en una violació de les dades d'un servei de tercers."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } està disponible amb ${ unlimited }. Milloreu el pla per obtenir-hi accés immediat."
       ]
     },
     "Email": {
@@ -3097,6 +3103,36 @@
       ],
       "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
         "Podeu activar el mode sense connexió en qualsevol moment a les preferències de ${ BRAND_NAME } Pass"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "S'ha seleccionat ${ grantsByShareId.size }"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Trieu les caixes fortes per a \"${ token.Name }\" i configureu Lector o Editor per a cadascun. L'accés de gestor (si n'hi ha) es mostra en mode de només lectura."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Poseu-vos en contacte amb el vostre administrador per crear testimonis d'accés i fer servir ${ PASS_APP_NAME } de manera programàtica."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Obtingueu àlies il·limitats, gaudiu de funcions exclusives i desbloquegeu tots els serveis prèmium de ${ BRAND_NAME } tot millorant el pla a ${ unlimited }."
+      ],
+      "No vault access": [
+        "No hi ha accés a la caixa forta"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opcional. Trieu les caixes fortes i configureu un rol per a cadascuna: el rol de Lector és de només lectura; l'Editor pot crear, editar i eliminar elements però no pot compartir caixes fortes ni gestionar membres. Podreu canviar-ho més endavant."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Aquesta característica no és compatible amb el vostre pla. Contacteu amb l'administrador per a obtenir-hi accés."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Aquesta funció no es permet en el vostre pla. Milloreu-lo per desbloquejar-la per a la vostra organització."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Àlies il·limitats, 2FA, monitoratge del web fosc"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Milloreu el pla per crear testimonis d'accés i fer servir ${ PASS_APP_NAME } de manera programàtica."
       ]
     },
     "Keyboard key": {
@@ -4369,6 +4405,9 @@
       ],
       "ZIP or Postal code": [
         "Codi postal"
+      ],
+      "In the past week": [
+        "La setmana passada"
       ]
     },
     "Link": {
@@ -4429,6 +4468,36 @@
       ],
       "SSO integration": [
         "Integració SSO"
+      ],
+      "Advanced account protection": [
+        "Protecció avançada del compte"
+      ],
+      "Command line interface (CLI)": [
+        "Interfície de línia d'ordres (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Registres d'activitat detallats"
+      ],
+      "Enterprise policies": [
+        "Polítiques empresarials"
+      ],
+      "File attachment": [
+        "Fitxer adjunt"
+      ],
+      "Folders and subfolders": [
+        "Carpetes i subcarpetes"
+      ],
+      "Group sharing": [
+        "Compartició en grup"
+      ],
+      "SIEM integration": [
+        "Integració SIEM"
+      ],
+      "SSH agent": [
+        "Agent SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO i SCIM"
       ]
     },
     "Notification": {
@@ -5513,6 +5582,21 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Esteu a punt d'eliminar permanentment ${ aliasCount } àlies.",
         "Esteu a punt d'eliminar permanentment ${ aliasCount } àlies."
+      ],
+      "Access tokens are not included in your plan": [
+        "Els testimonis d'accés no s'inclouen al vostre pla"
+      ],
+      "Not included in your plan": [
+        "No s'inclou al vostre pla"
+      ],
+      "Unlock Pass Plus": [
+        "Desbloqueja Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Milloreu el pla per comprovar si hi ha 2FA inactius"
+      ],
+      "Upgrade your plan": [
+        "Milloreu el vostre pla"
       ]
     },
     "Title_cloned_item": {
@@ -5912,6 +5996,14 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "La vostra subscripció no us permet crear diverses caixes fortes. Tots els elements s'importaran a la vostra primera caixa forta. Per a importar a diverses caixes fortes milloreu la vostra subscripció."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "S'ha creat el testimoni d'accés, però no s'han pogut aplicar alguns permisos de la caixa forta. Feu servir Gestionar l'accés a la caixa forta per tornar-ho a intentar."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Obtingueu ${ planName }"
       ]
     }
   }

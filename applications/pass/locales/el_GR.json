@@ -863,6 +863,9 @@
       ],
       "Enable offline mode": [
         "Ενεργοποίηση λειτουργίας εκτός σύνδεσης"
+      ],
+      "Got it": [
+        "Το κατάλαβα"
       ]
     },
     "Activity": {
@@ -1027,6 +1030,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Τα προσωπικά σας στοιχεία διέρρευσαν σε παραβίαση δεδομένων μιας υπηρεσίας τρίτου μέρους."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } είναι διαθέσιμο με ${ unlimited }. Αναβαθμίστε για άμεση πρόσβαση."
       ]
     },
     "Email": {
@@ -3097,6 +3103,36 @@
       ],
       "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
         "Μπορείτε να ενεργοποιήσετε τη λειτουργία εκτός σύνδεσης ανά πάσα στιγμή στις ρυθμίσεις του ${ BRAND_NAME } Pass"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } επιλεγμένα"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Επιλέξτε κρύπτες για το \"${ token.Name }\" και ορίστε το επίπεδο πρόσβασης Θεατής ή Επεξεργαστής για το καθένα. Η πρόσβαση διαχειριστή (εάν υπάρχει) εμφανίζεται σε λειτουργία μόνο για ανάγνωση."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Επικοινωνήστε με τον διαχειριστή σας για τη δημιουργία διακριτικών πρόσβασης και τη χρήση του ${ PASS_APP_NAME } μέσω προγραμματισμού."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Αποκτήστε απεριόριστα ψευδώνυμα, απολαύστε αποκλειστικές δυνατότητες και ξεκλειδώστε όλες τις premium υπηρεσίες του ${ BRAND_NAME } αναβαθμίζοντας στο ${ unlimited }."
+      ],
+      "No vault access": [
+        "Καμία πρόσβαση στην κρύπτη"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Προαιρετικό. Επιλέξτε κρύπτες και ορίστε έναν ρόλο για το καθένα: Ο Θεατής έχει δικαίωμα μόνο ανάγνωσης, ενώ ο Συντάκτης μπορεί να δημιουργεί, να επεξεργάζεται και να διαγράφει στοιχεία, αλλά δεν μπορεί να κοινοποιεί κρύπτες ούτε να διαχειρίζεται μέλη. Μπορείτε να το αλλάξετε αυτό αργότερα."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Αυτή η δυνατότητα δεν υποστηρίζεται στο πλάνο σας. Επικοινωνήστε με τον διαχειριστή σας για να αποκτήσετε πρόσβαση."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Αυτή η δυνατότητα δεν υποστηρίζεται στο πλάνο σας. Κάντε αναβάθμιση για να την ξεκλειδώσετε για τον οργανισμό σας."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Απεριόριστα ψευδώνυμα, 2FA, παρακολούθηση του dark web"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Αναβαθμίστε το πλάνο σας για να δημιουργήσετε διακριτικά πρόσβασης και να χρησιμοποιήσετε το ${ PASS_APP_NAME } μέσω προγραμματισμού."
       ]
     },
     "Keyboard key": {
@@ -4369,6 +4405,9 @@
       ],
       "ZIP or Postal code": [
         "Τ.Κ. / Ταχυδρομικός κώδικας"
+      ],
+      "In the past week": [
+        "Την τελευταία εβδομάδα"
       ]
     },
     "Link": {
@@ -4429,6 +4468,36 @@
       ],
       "SSO integration": [
         "Ενσωμάτωση SSO"
+      ],
+      "Advanced account protection": [
+        "Προηγμένη προστασία λογαριασμού"
+      ],
+      "Command line interface (CLI)": [
+        "Διεπαφή γραμμής εντολών (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Αναλυτικά αρχεία καταγραφής δραστηριότητας"
+      ],
+      "Enterprise policies": [
+        "Επιχειρηματικές πολιτικές"
+      ],
+      "File attachment": [
+        "Συνημμένο αρχείο"
+      ],
+      "Folders and subfolders": [
+        "Φάκελοι και υποφάκελοι"
+      ],
+      "Group sharing": [
+        "Κοινή χρήση"
+      ],
+      "SIEM integration": [
+        "Ενσωμάτωση SIEM"
+      ],
+      "SSH agent": [
+        "Πράκτορας SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO και SCIM"
       ]
     },
     "Notification": {
@@ -5513,6 +5582,21 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Πρόκειται να διαγράψετε οριστικά ${ aliasCount } ψευδώνυμο.",
         "Πρόκειται να διαγράψετε οριστικά ${ aliasCount } ψευδώνυμα."
+      ],
+      "Access tokens are not included in your plan": [
+        "Τα διακριτικά πρόσβασης δεν περιλαμβάνονται στο πλάνο σας"
+      ],
+      "Not included in your plan": [
+        "Δεν περιλαμβάνεται στο πλάνο σας"
+      ],
+      "Unlock Pass Plus": [
+        "Ξεκλείδωμα Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Αναβαθμίστε για να ελέγξετε για ανενεργά 2FA"
+      ],
+      "Upgrade your plan": [
+        "Αναβαθμίστε το πλάνο σας"
       ]
     },
     "Title_cloned_item": {
@@ -5912,6 +5996,14 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Η συνδρομή σας δε σας επιτρέπει να δημιουργήσετε πολλαπλές κρύπτες. Όλα τα στοιχεία θα εισαχθούν στην πρώτη κρύπτη σας. Για να κάνετε εισαγωγή σε πολλαπλές κρύπτες, αναβαθμίστε τη συνδρομή σας."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Το διακριτικό πρόσβασης δημιουργήθηκε, αλλά ορισμένα δικαιώματα της κρύπτης δεν κατέστη δυνατό να εφαρμοστούν. Χρησιμοποιήστε τη λειτουργία Διαχείριση πρόσβασης στην κρύπτη για να προσπαθήσετε ξανά."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Αποκτήστε το ${ planName }"
       ]
     }
   }

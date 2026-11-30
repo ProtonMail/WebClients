@@ -813,6 +813,9 @@
       ],
       "Enable offline mode": [
         "オフラインモードを有効にする"
+      ],
+      "Got it": [
+        "はい"
       ]
     },
     "Activity": {
@@ -2845,6 +2848,30 @@
       ],
       "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
         "${ BRAND_NAME } Passの設定で、いつでもオフラインモードを有効にできます"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size }個が選択済み"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "「${ token.Name }」の保管庫を選択し、それぞれに閲覧者または編集者を設定してください。管理者のアクセス権(ある場合)は読み取り専用で表示されます。"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "アクセストークンを作成し、${ PASS_APP_NAME } をプログラムから利用するには管理者にお問い合わせください。"
+      ],
+      "No vault access": [
+        "保管庫にアクセスできません"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "任意です。保管庫を選択し、それぞれに役割を設定してください。「閲覧者」は読み取り専用、「編集者」はアイテムの作成・編集・削除ができますが、保管庫の共有やメンバーの管理はできません。後から変更できます。"
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "現在のプランではこの機能はサポートされていません。プランをアップグレードすると、組織でこの機能を利用できるようになります。"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "無制限のエイリアス、2段階認証、ダークウェブモニター"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "プランをアップグレードすると、アクセストークンを作成し、${ PASS_APP_NAME } をプログラムから利用できるようになります。"
       ]
     },
     "Keyboard key": {
@@ -4091,6 +4118,9 @@
       ],
       "ZIP or Postal code": [
         "郵便番号"
+      ],
+      "In the past week": [
+        "最近1週間以内"
       ]
     },
     "Link": {
@@ -4149,6 +4179,9 @@
       ],
       "SSO integration": [
         "SSO 統合"
+      ],
+      "Advanced account protection": [
+        "高度なアカウント保護"
       ]
     },
     "Notification": {
@@ -5146,6 +5179,21 @@
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "${ aliasCount }個のエイリアスを完全に削除しようとしています。"
+      ],
+      "Access tokens are not included in your plan": [
+        "現在のプランにはアクセストークンが含まれていません"
+      ],
+      "Not included in your plan": [
+        "現在のプランには含まれていません"
+      ],
+      "Unlock Pass Plus": [
+        "Pass Plusを利用する"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "プランをアップグレードして2要素認証が無効になっている項目を確認する"
+      ],
+      "Upgrade your plan": [
+        "プランをアップグレード"
       ]
     },
     "Title_cloned_item": {
@@ -5499,6 +5547,9 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "あなたのサブスクリプションでは、複数の保管庫を作成することはできません。すべてのアイテムは最初の保管庫にインポートされます。複数の保管庫にインポートするには、サブスクリプションをアップグレードしてください。"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "アクセストークンを作成しましたが、一部の保管庫の権限を適用できませんでした。「保管庫へのアクセスを管理」からもう一度お試しください。"
       ]
     }
   }

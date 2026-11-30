@@ -863,6 +863,9 @@
       ],
       "Enable offline mode": [
         "Çevrim dışı kipi aç"
+      ],
+      "Got it": [
+        "Anladım"
       ]
     },
     "Activity": {
@@ -1027,6 +1030,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Kişisel bilgileriniz üçüncü taraf bir hizmetin verilerinin sızdırılması nedeniyle ele geçirildi."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } ${ unlimited } ile kullanılabilir. Hemen erimek için tarifenizi yükseltin."
       ]
     },
     "Email": {
@@ -3097,6 +3103,36 @@
       ],
       "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
         "${ BRAND_NAME } Pass ayarlarından istediğiniz zaman çevrim dışı kipi açabilirsiniz"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } seçilmiş"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "\"${ token.Name }\" için kasaları seçin ve her biri için Görüntüleyici veya Düzenleyici iznini verin. Yönetici erişimi (varsa) salt okunur olarak görüntülenir."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Erişim kodları oluşturmak ve ${ PASS_APP_NAME } uygulamasını programlama ile kullanmak için yöneticiniz ile görüşün."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "${ unlimited } tarifesine geçerek sınırsız sayıda takma ad edinin, yeni özelliklerin tadını çıkarın ve tüm ${ BRAND_NAME } ücretli hizmetlerine erişin."
+      ],
+      "No vault access": [
+        "Herhangi bir kasa erişimi yok"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "İsteğe bağlı. Kasaları seçin ve her biri için bir rol belirleyin: Görüntüleyici rolü salt okunur; Düzenleyici rolündeki kullanıcılar ögeler oluşturabilir, düzenleyebilir ve silebilir ancak kasaları paylaşamaz veya üyeleri yönetemez. Bunu daha sonra değiştirebilirsiniz."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Tarifeniz bu özelliği desteklemiyor. Bu özelliğe erişmek için yöneticiniz ile görüşün."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Bu özellik kullandığınız tarifede desteklenmiyor. Kuruluşunuzda bu özelliği kullanabilmek için tarifenizi yükeltin."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Sınırsız sayıda takma ad, iki adımlı doğrulama, karanlık ağ izleme"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Erişim kodları oluşturmak ve ${ PASS_APP_NAME } uygulamasını programlama ile kullanmak için tarifenizi yükseltin."
       ]
     },
     "Keyboard key": {
@@ -4369,6 +4405,9 @@
       ],
       "ZIP or Postal code": [
         "Posta kodu"
+      ],
+      "In the past week": [
+        "Geçen haftada"
       ]
     },
     "Link": {
@@ -4429,6 +4468,36 @@
       ],
       "SSO integration": [
         "Tek oturum açma bütünleştirmesi"
+      ],
+      "Advanced account protection": [
+        "Gelişmiş hesap koruması"
+      ],
+      "Command line interface (CLI)": [
+        "Komut satırı arayüzü (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Ayrıntılı etkinlik günlükleri"
+      ],
+      "Enterprise policies": [
+        "Kuruluş ilkeleri"
+      ],
+      "File attachment": [
+        "Ek dosya"
+      ],
+      "Folders and subfolders": [
+        "Klasörler ve alt klasörler"
+      ],
+      "Group sharing": [
+        "Grup paylaşımı"
+      ],
+      "SIEM integration": [
+        "SIEM bütünleştirmesi"
+      ],
+      "SSH agent": [
+        "SSH aracısı"
+      ],
+      "SSO and SCIM": [
+        "SSO ve SCIM"
       ]
     },
     "Notification": {
@@ -5513,6 +5582,21 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "${ aliasCount } takma adı kalıcı olarak silmek üzeresiniz.",
         "${ aliasCount } takma adı kalıcı olarak silmek üzeresiniz."
+      ],
+      "Access tokens are not included in your plan": [
+        "Erişim kodları tarifenizde bulunmuyor"
+      ],
+      "Not included in your plan": [
+        "Tarifenizde bulunmuyor"
+      ],
+      "Unlock Pass Plus": [
+        "Pass Plus kilidini aç"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Etkin olmayan iki adımlı doğrulamaları kontrol etmek için tarifenizi yükseltin"
+      ],
+      "Upgrade your plan": [
+        "Tarifenizi yükseltin"
       ]
     },
     "Title_cloned_item": {
@@ -5912,6 +5996,14 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Abonelik tarifeniz birden fazla kasa oluşturmanıza izin vermiyor. Tüm ögeler ilk kasanıza aktarılacak. İçe aktarımda birden fazla kasa kullanabilmek için abonelik tarifenizi yükseltin."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Erişim kodu oluşturuldu ancak bazı kasa izinleri uygulanamadı. Yeniden denemek için kasa erişimi yönetimini kullanın."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "${ planName } edinin"
       ]
     }
   }

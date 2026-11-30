@@ -389,7 +389,7 @@
         "Obtenha o ${ PASS_APP_NAME }"
       ],
       "Get mobile and desktop apps": [
-        "Obter aplicações móveis e de computador"
+        "Obter aplicações para dispositivos móveis e computador"
       ],
       "Get mobile apps": [
         "Transfere as aplicações móveis"
@@ -851,6 +851,12 @@
       ],
       "Your password manager is not here? Request it.": [
         "O seu gestor de palavras-passe não está aqui? Solicite-o."
+      ],
+      "Enable offline mode": [
+        "Ativar modo ''off-line''"
+      ],
+      "Got it": [
+        "Entendido"
       ]
     },
     "Activity": {
@@ -1015,6 +1021,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "As suas informações pessoais foram divulgadas numa violação de dados de um serviço de terceiros."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } está disponível com ${ unlimited }. Atualize para acesso imediato."
       ]
     },
     "Email": {
@@ -3032,6 +3041,42 @@
       ],
       "Your session could not be authorized.": [
         "A sua sessão não pode ser autorizada."
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } selecionado"
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Aceda aos seus dados do ${ PASS_SHORT_APP_NAME } se perder a ligação à Internet ou se os servidores ${ BRAND_NAME } não estiverem acessíveis."
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Escolha os cofres para \"${ token.Name }\" e defina \"Visualizador\" ou \"Editor\" para cada um. O acesso do \"Gestor\" (se existir) é apresentado apenas para leitura."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Contacte o seu administrador para criar códigos de acesso e utilizar o ${ PASS_APP_NAME } programaticamente."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Obtenha pseudónimos ilimitados, desfrute de funcionalidades exclusivas, e desbloqueie todos os serviços Premium da ${ BRAND_NAME } ao atualizar para o ${ unlimited }."
+      ],
+      "No vault access": [
+        "Nenhum acesso de cofre"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opcional. Escolha os cofres e defina uma função para cada um: o \"Visualizador\" tem acesso só de leitura; o \"Editor\" pode criar, editar e eliminar itens, mas não pode partilhar cofres nem gerir membros. Pode alterar isto mais tarde."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Esta funcionalidade não é suportada no seu plano. Contacte o seu administrador para obter acesso."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Esta funcionalidade não é suportada no seu plano. Atualize para a desbloquear para a sua organização. "
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Pseudónimos ilimitados, 2FA, monitorização da Dark Web"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Atualize o seu plano para criar códigos de acesso e utilizar o ${ PASS_APP_NAME } programaticamente."
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Pode ativar o modo ''off-line'' a qualquer momento nas definições do ${ BRAND_NAME } Pass"
       ]
     },
     "Keyboard key": {
@@ -4298,6 +4343,9 @@
       ],
       "ZIP or Postal code": [
         "Código postal"
+      ],
+      "In the past week": [
+        "Durante a semana passada"
       ]
     },
     "Link": {
@@ -4358,6 +4406,36 @@
       ],
       "SSO integration": [
         "Integração SSO"
+      ],
+      "Advanced account protection": [
+        "Proteção avançada de conta"
+      ],
+      "Command line interface (CLI)": [
+        "Interface da linha de comandos (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Registos de atividade detalhados"
+      ],
+      "Enterprise policies": [
+        "Políticas de Enterprise"
+      ],
+      "File attachment": [
+        "Anexo de ficheiro"
+      ],
+      "Folders and subfolders": [
+        "Pastas e subpastas"
+      ],
+      "Group sharing": [
+        "Partilha de grupo"
+      ],
+      "SIEM integration": [
+        "Integração SIEM"
+      ],
+      "SSH agent": [
+        "Agente SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO e SCIM"
       ]
     },
     "Notification": {
@@ -5052,7 +5130,7 @@
         "Opções de pasta"
       ],
       "Get mobile and desktop apps": [
-        "Obtenha as aplicações para PC e dispositivo móvel"
+        "Obtenha as aplicações de computador e dispositivo móvel"
       ],
       "Get mobile apps": [
         "Obter aplicações móveis"
@@ -5435,6 +5513,21 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Está prestes a eliminar permanentemente ${ aliasCount } alias.",
         "Está prestes a eliminar permanentemente ${ aliasCount } aliases."
+      ],
+      "Access tokens are not included in your plan": [
+        "Os códigos de acesso não estão incluídos no seu plano"
+      ],
+      "Not included in your plan": [
+        "Não incluído no seu plano"
+      ],
+      "Unlock Pass Plus": [
+        "Desbloquear Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Atualize para procurar por 2FAs inativos"
+      ],
+      "Upgrade your plan": [
+        "Atualize o seu plano"
       ]
     },
     "Title_cloned_item": {
@@ -5809,6 +5902,14 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "A sua subscrição não lhe permite criar vários cofres. Todos os itens serão importados para o seu primeiro cofre. Para importar para vários cofres, melhore a sua subscrição."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Código de acesso criado, mas não foi possível aplicar algumas permissões do cofre. Utilize \"Gerir o acesso ao cofre\" para tentar novamente."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Obter ${ planName }"
       ]
     }
   }

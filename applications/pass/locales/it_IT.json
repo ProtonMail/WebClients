@@ -863,6 +863,9 @@
       ],
       "Enable offline mode": [
         "Abilita la modalità offline"
+      ],
+      "Got it": [
+        "Ho capito"
       ]
     },
     "Activity": {
@@ -1027,6 +1030,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Le tue informazioni personali sono state rese pubbliche a causa di una violazione di dati di un servizio di terze parti."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } è disponibile con ${ unlimited }. Effettua l'upgrade per l'accesso immediato."
       ]
     },
     "Email": {
@@ -3097,6 +3103,36 @@
       ],
       "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
         "È possibile attivare la modalità offline in qualsiasi momento nelle impostazioni di ${ BRAND_NAME } Pass."
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } selezionati"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Seleziona le casseforti per \"${ token.Name }\" e imposta Visualizzatore o Editor per ciascuna. L'accesso del gestore (se presente) viene visualizzato in sola lettura."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Contatta il tuo amministratore per creare token di accesso e utilizzare programmaticamente ${ PASS_APP_NAME }."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Ottieni alias illimitati, approfitta di funzionalità esclusive e sblocca tutti i servizi premium di ${ BRAND_NAME } passando a ${ unlimited }."
+      ],
+      "No vault access": [
+        "Nessun accesso alla cassaforte"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opzionale. Scegli le casseforti e assegna un ruolo a ciascuna: Visualizzatore (sola lettura) o Editor (può creare, modificare ed eliminare gli elementi, ma non può condividere le casseforti né gestire i membri). Puoi modificare questa impostazione in seguito."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Questa funzionalità non è inclusa nel tuo piano. Contatta il tuo amministratore per ottenere l'accesso."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Questa funzionalità non è inclusa nel tuo piano. Effettua l'upgrade per sbloccarla per la tua organizzazione."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Alias, autenticazione a due fattori e monitoraggio del dark web illimitati"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Effettua l'upgrade del tuo piano per creare token di accesso e utilizzare programmaticamente ${ PASS_APP_NAME }."
       ]
     },
     "Keyboard key": {
@@ -4369,6 +4405,9 @@
       ],
       "ZIP or Postal code": [
         "CAP"
+      ],
+      "In the past week": [
+        "Nella scorsa settimana"
       ]
     },
     "Link": {
@@ -4429,6 +4468,36 @@
       ],
       "SSO integration": [
         "Integrazione SSO"
+      ],
+      "Advanced account protection": [
+        "Protezione avanzata dell'account"
+      ],
+      "Command line interface (CLI)": [
+        "Interfaccia a linea di comando (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Log dettagliati delle attività"
+      ],
+      "Enterprise policies": [
+        "Politiche aziendali"
+      ],
+      "File attachment": [
+        "Allegato file"
+      ],
+      "Folders and subfolders": [
+        "Cartelle e sottocartelle"
+      ],
+      "Group sharing": [
+        "Condivisione di gruppo"
+      ],
+      "SIEM integration": [
+        "Integrazione SIEM"
+      ],
+      "SSH agent": [
+        "Agente SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO e SCIM"
       ]
     },
     "Notification": {
@@ -5513,6 +5582,21 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Stai per eliminare definitivamente ${ aliasCount } alias.",
         "Stai per eliminare definitivamente ${ aliasCount } alias."
+      ],
+      "Access tokens are not included in your plan": [
+        "I token di accesso non sono inclusi nel tuo piano"
+      ],
+      "Not included in your plan": [
+        "Non incluso nel tuo piano"
+      ],
+      "Unlock Pass Plus": [
+        "Sblocca Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Effettua l'upgrade per verificare la presenza di autenticazioni a due fattori inattive."
+      ],
+      "Upgrade your plan": [
+        "Effettua l'upgrade del tuo piano"
       ]
     },
     "Title_cloned_item": {
@@ -5912,6 +5996,14 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Il tuo abbonamento non ti consente di creare più casseforti. Tutti gli elementi verranno importati nella tua prima cassaforte. Per importare in più casseforti, effettua l'upgrade del tuo abbonamento."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Il token di accesso è stato creato, ma alcune autorizzazioni del vault non sono state applicate. Utilizza la funzione Gestisci accesso al vault per riprovare."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Ottieni ${ planName }"
       ]
     }
   }

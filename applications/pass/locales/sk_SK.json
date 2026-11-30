@@ -867,6 +867,9 @@
       ],
       "Enable offline mode": [
         "Povoliť režim offline"
+      ],
+      "Got it": [
+        "Rozumiem"
       ]
     },
     "Activity": {
@@ -1035,6 +1038,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Vaše osobné údaje boli zverejnené pri úniku údajov zo služby tretej strany."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } je k dispozícii v pláne ${ unlimited }. Ak chcete okamžitý prístup, zvýšte úroveň."
       ]
     },
     "Email": {
@@ -3169,6 +3175,36 @@
       ],
       "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
         "Režim offline môžete kedykoľvek zapnúť v nastaveniach ${ BRAND_NAME } Pass"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "Vybrané: ${ grantsByShareId.size }"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Vyberte trezory pre „${ token.Name }“ a pre každý nastavte rolu Čitateľ alebo Editor. Prístup Správcu (ak existuje) sa zobrazuje iba na čítanie."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Ak chcete vytvárať prístupové tokeny a používať ${ PASS_APP_NAME } programovo, kontaktujte svojho správcu."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Zvýšte úroveň na ${ unlimited } a získajte neobmedzené aliasy, exkluzívne funkcie a všetky prémiové služby ${ BRAND_NAME }."
+      ],
+      "No vault access": [
+        "Bez prístupu k trezorom"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Voliteľné. Vyberte trezory a pre každý nastavte rolu: Čitateľ má prístup iba na čítanie, Editor môže vytvárať, upravovať a vymazávať položky, ale nemôže zdieľať trezory ani spravovať členov. Neskôr to môžete zmeniť."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Táto funkcia nie je vo vašom pláne podporovaná. Ak k nej chcete získať prístup, kontaktujte svojho správcu."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Táto funkcia nie je vo vašom pláne podporovaná. Ak ju chcete odomknúť pre svoju organizáciu, zvýšte úroveň."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Neobmedzené aliasy, 2FA, monitorovanie dark webu"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Ak chcete vytvárať prístupové tokeny a používať ${ PASS_APP_NAME } programovo, zvýšte úroveň plánu."
       ]
     },
     "Keyboard key": {
@@ -4469,6 +4505,9 @@
       ],
       "ZIP or Postal code": [
         "PSČ"
+      ],
+      "In the past week": [
+        "Za posledných 7 dní"
       ]
     },
     "Link": {
@@ -4533,6 +4572,36 @@
       ],
       "SSO integration": [
         "SSO integrácia"
+      ],
+      "Advanced account protection": [
+        "Pokročilá ochrana účtu"
+      ],
+      "Command line interface (CLI)": [
+        "Rozhranie príkazového riadka (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Podrobné záznamy aktivít"
+      ],
+      "Enterprise policies": [
+        "Podnikové zásady"
+      ],
+      "File attachment": [
+        "Prikladanie súborov"
+      ],
+      "Folders and subfolders": [
+        "Priečinky a podpriečinky"
+      ],
+      "Group sharing": [
+        "Zdieľanie so skupinami"
+      ],
+      "SIEM integration": [
+        "Integrácia SIEM"
+      ],
+      "SSH agent": [
+        "Agent SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO a SCIM"
       ]
     },
     "Notification": {
@@ -5635,6 +5704,21 @@
         "Chystáte sa natrvalo vymazať ${ aliasCount } aliasy.",
         "Chystáte sa natrvalo vymazať ${ aliasCount } aliasov.",
         "Chystáte sa natrvalo vymazať ${ aliasCount } aliasov."
+      ],
+      "Access tokens are not included in your plan": [
+        "Prístupové tokeny nie sú súčasťou vášho plánu"
+      ],
+      "Not included in your plan": [
+        "Nie je súčasťou vášho plánu"
+      ],
+      "Unlock Pass Plus": [
+        "Odomknite Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Ak chcete kontrolovať neaktívne 2FA, zvýšte úroveň"
+      ],
+      "Upgrade your plan": [
+        "Zvýšiť úroveň plánu"
       ]
     },
     "Title_cloned_item": {
@@ -6054,6 +6138,14 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Vaše predplatné vám neumožňuje vytvoriť viacero trezorov. Všetky položky budú importované do vášho prvého trezoru. Pre importovanie do viacerých trezorov si navýšte vaše predplatné."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Prístupový token bol vytvorený, ale niektoré oprávnenia k trezorom sa nepodarilo použiť. Skúste to znova pomocou možnosti Spravovať prístup k trezorom."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Získať ${ planName }"
       ]
     }
   }

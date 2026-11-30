@@ -857,6 +857,9 @@
       ],
       "Enable offline mode": [
         "Offline-Modus aktivieren"
+      ],
+      "Got it": [
+        "Verstanden"
       ]
     },
     "Activity": {
@@ -1021,6 +1024,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Deine persönlichen Daten wurden durch ein Datenleck bei einem Drittanbieterdienst bekannt."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } ist mit ${ unlimited } verfügbar. Steige um, um sofortigen Zugriff zu erhalten."
       ]
     },
     "Email": {
@@ -3086,6 +3092,27 @@
       ],
       "Your session could not be authorized.": [
         "Deine Sitzung konnte nicht autorisiert werden."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Greife auf deine ${ PASS_SHORT_APP_NAME }-Daten zu, falls die Internetverbindung unterbrochen wird oder die Server von ${ BRAND_NAME } nicht erreichbar sind."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Bitte deinen Administrator, Zugriffstoken zu erstellen, damit du ${ PASS_APP_NAME } programmgesteuert nutzen kannst."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Sichere dir unbegrenzte Anzahl an Aliasnamen, nutze exklusive Funktionen und schalte alle Premium-Dienste von ${ BRAND_NAME } frei, indem du auf ${ unlimited } umsteigst."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Diese Funktion ist in deinem Abonnement nicht enthalten. Wende dich an deinen Administrator, um Zugang zu erhalten."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Diese Funktion wird in deinem Abonnement nicht unterstützt. Bitte erweitere es, um sie für deine Organisation freizuschalten."
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Wechsle dein Abonnement, um Zugriffstoken erstellen und ${ PASS_APP_NAME } programmgesteuert nutzen zu können."
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Der Offline-Modus kann jederzeit in den Einstellungen von ${ BRAND_NAME } Pass aktiviert"
       ]
     },
     "Keyboard key": {
@@ -4358,6 +4385,9 @@
       ],
       "ZIP or Postal code": [
         "Postleitzahl oder ZIP-Code"
+      ],
+      "In the past week": [
+        "In der vergangenen Woche"
       ]
     },
     "Link": {
@@ -4418,6 +4448,36 @@
       ],
       "SSO integration": [
         "SSO-Integration"
+      ],
+      "Advanced account protection": [
+        "Erweiterter Kontoschutz"
+      ],
+      "Command line interface (CLI)": [
+        "Befehlszeilenschnittstelle (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Detaillierte Aktivitätsprotokolle"
+      ],
+      "Enterprise policies": [
+        "Unternehmensrichtlinien"
+      ],
+      "File attachment": [
+        "Dateianhang"
+      ],
+      "Folders and subfolders": [
+        "Ordner und Unterordner"
+      ],
+      "Group sharing": [
+        "Gruppenfreigabe"
+      ],
+      "SIEM integration": [
+        "SIEM-Integration"
+      ],
+      "SSH agent": [
+        "SSH-Agent"
+      ],
+      "SSO and SCIM": [
+        "SSO und SCIM"
       ]
     },
     "Notification": {
@@ -5502,6 +5562,18 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Du bist dabei, ${ aliasCount } Alias dauerhaft zu löschen.",
         "Du bist dabei, ${ aliasCount } Aliasse dauerhaft zu löschen."
+      ],
+      "Access tokens are not included in your plan": [
+        "Zugriffstoken sind in deinem Abonnement nicht enthalten"
+      ],
+      "Not included in your plan": [
+        "Nicht in deinem Abonnement enthalten"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Erweitere dein Abo, um nach inaktiven 2FA suchen zu können"
+      ],
+      "Upgrade your plan": [
+        "Abonnement erweitern"
       ]
     },
     "Title_cloned_item": {
@@ -5901,6 +5973,11 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Dein Abonnement erlaubt es dir nicht, mehrere Tresore zu erstellen. Alle Einträge werden in deinen ersten Tresor importiert. Um in mehrere Tresore zu importieren, musst du dein Abonnement upgraden."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Hol dir ${ planName }"
       ]
     }
   }

@@ -845,6 +845,9 @@
       ],
       "Enable offline mode": [
         "Activer le mode hors ligne"
+      ],
+      "Got it": [
+        "J'ai compris"
       ]
     },
     "Activity": {
@@ -3050,6 +3053,21 @@
       ],
       "Scan to download": [
         "Scanner pour télécharger"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } sélectionné"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Contactez votre administrateur pour créer des jetons d'accès et utiliser ${ PASS_APP_NAME } programmatiquement."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Cette fonctionnalité n'est pas prise en charge dans votre abonnement. Contactez votre administrateur pour y avoir accès."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Cette fonctionnalité n'est pas prise en charge dans votre abonnement. Changez d'abonnement pour la débloquer pour votre organisation."
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Changez votre abonnement afin de créer des jetons d'accès et d'utiliser ${ PASS_APP_NAME } programmatiquement."
       ]
     },
     "Keyboard key": {
@@ -4322,6 +4340,9 @@
       ],
       "ZIP or Postal code": [
         "Code postal"
+      ],
+      "In the past week": [
+        "Durant la semaine passée"
       ]
     },
     "Link": {
@@ -4382,6 +4403,27 @@
       ],
       "SSO integration": [
         "Authentification unique (SSO) intégrée"
+      ],
+      "Advanced account protection": [
+        "Protection avancée des comptes"
+      ],
+      "Command line interface (CLI)": [
+        "Interface de ligne de commande (CLI)"
+      ],
+      "Enterprise policies": [
+        "Politiques de l'entreprise"
+      ],
+      "File attachment": [
+        "Fichier joint"
+      ],
+      "SIEM integration": [
+        "Intégration SIEM"
+      ],
+      "SSH agent": [
+        "Agent SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO et SCIM"
       ]
     },
     "Notification": {
@@ -5463,6 +5505,18 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Vous êtes sur le point de supprimer définitivement ${ aliasCount } alias.",
         "Vous êtes sur le point de supprimer définitivement ${ aliasCount } alias."
+      ],
+      "Access tokens are not included in your plan": [
+        "Les jetons d'accès ne sont pas inclus dans votre abonnement."
+      ],
+      "Not included in your plan": [
+        "Non inclus dans votre abonnement"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Changer d'abonnement pour détecter les A2F inactives"
+      ],
+      "Upgrade your plan": [
+        "Changez votre abonnement"
       ]
     },
     "Title_cloned_item": {
@@ -5862,6 +5916,11 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Votre abonnement ne vous permet pas de créer plusieurs coffres-forts. Tous les éléments seront importés dans votre premier coffre-fort. Changez d'abonnement pour pouvoir importer dans plusieurs coffres-forts."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Obtenir ${ planName }"
       ]
     }
   }
