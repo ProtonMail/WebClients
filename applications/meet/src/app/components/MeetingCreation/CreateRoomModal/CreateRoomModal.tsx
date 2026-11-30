@@ -7,6 +7,8 @@ import { useUpdateMeetingWaitingRoom } from '@proton/meet/hooks/useUpdateMeeting
 import { useIsWaitingRoomCreationEnabled } from '@proton/meet/hooks/useWaitingRoomFlags';
 import { useGetMeetings } from '@proton/meet/store/hooks/useMeetings';
 import { TelemetryMeetDashboardEvents, sendMeetDashboardEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { PASSWORD_SEPARATOR } from '@proton/meet/utils/cryptoUtils';
+import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
@@ -37,6 +39,27 @@ export const CreateRoomModal = ({ open, onClose, editedRoom }: CreateRoomModalPr
 
     const getMeetings = useGetMeetings();
 
+    const copyLink = async (meetingLink: string) => {
+        try {
+            await navigator.clipboard.writeText(getAppHref(meetingLink, APPS.PROTONMEET));
+            return true;
+        } catch {
+            return false;
+        }
+    };
+
+    const reportLinkCopy = (copied: boolean, source: 'room_created' | 'dashboard', copyFailedText: string) => {
+        if (!copied) {
+            createNotification({ type: 'warning', text: copyFailedText });
+            return;
+        }
+        sendMeetDashboardEvent(TelemetryMeetDashboardEvents.meeting_link_copied, { source });
+        createNotification({
+            text: c('Notification').t`Link copied to clipboard`,
+            showCloseButton: false,
+        });
+    };
+
     const onEdit: RoomFormSubmit = async ({ name, waitingRoom }) => {
         if (!editedRoom) {
             return;
@@ -44,6 +67,11 @@ export const CreateRoomModal = ({ open, onClose, editedRoom }: CreateRoomModalPr
 
         const isWaitingRoomChanged =
             isWaitingRoomCreationEnabled && waitingRoom !== undefined && waitingRoom !== editedRoom.WaitingRoom;
+
+        // Safari refuses clipboard writes once an awaited request has ended the click's user activation
+        const linkCopied = copyLink(
+            getMeetingLink(editedRoom.MeetingLinkName, editedRoom.Password?.split(PASSWORD_SEPARATOR)[0] ?? '')
+        );
 
         try {
             await saveMeetingName({
@@ -74,6 +102,12 @@ export const CreateRoomModal = ({ open, onClose, editedRoom }: CreateRoomModalPr
                 type: 'info',
             });
 
+            reportLinkCopy(
+                await linkCopied,
+                'dashboard',
+                c('Notification').t`Link couldn’t be copied. Copy it from My rooms.`
+            );
+
             onClose();
         } catch (error) {
             notifyError(getApiErrorMessage(error) ?? c('Error').t`Room name not updated. Try again.`);
@@ -91,16 +125,13 @@ export const CreateRoomModal = ({ open, onClose, editedRoom }: CreateRoomModalPr
                 hasWaitingRoom: waitingRoom === WaitingRoomState.ENABLED,
             });
 
-            const fullMeetingLink = getAppHref(meetingLink, APPS.PROTONMEET);
-            await navigator.clipboard.writeText(fullMeetingLink);
-            sendMeetDashboardEvent(TelemetryMeetDashboardEvents.meeting_link_copied, { source: 'room_created' });
-
             void getMeetings({ cache: CacheType.None });
 
-            createNotification({
-                text: c('Notification').t`Link copied to clipboard`,
-                showCloseButton: false,
-            });
+            reportLinkCopy(
+                await copyLink(meetingLink),
+                'room_created',
+                c('Notification').t`Room created, but the link couldn’t be copied. Copy it from My rooms.`
+            );
         } catch (error) {
             notifyError(getApiErrorMessage(error) ?? c('Error').t`Meeting not created. Try again.`);
         }
