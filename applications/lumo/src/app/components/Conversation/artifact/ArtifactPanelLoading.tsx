@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { useReducedMotion } from '@proton/components/hooks/useReducedMotion';
+import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 
 import { useEncryptedTextAnimation } from '../../../hooks/useEncryptedTextAnimation';
 import { ARTIFACT_TYPE_CONFIG } from './artifactTypeConfig';

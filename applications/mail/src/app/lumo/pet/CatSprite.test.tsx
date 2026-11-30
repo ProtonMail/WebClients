@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { act, render } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
-import { useReducedMotion } from '@proton/components/hooks/useReducedMotion';
+import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 
 import CatSprite, { CAT_PIXEL_REM } from './CatSprite';
 import { CatPose } from './catPose';
 import { CAT_SPRITE_MANIFEST, getPoseAnimation } from './catSpriteManifest';
 
-vi.mock('@proton/components/hooks/useReducedMotion', () => ({ useReducedMotion: vi.fn() }));
+vi.mock('@proton/hooks/useReducedMotion', () => ({ useReducedMotion: vi.fn() }));
 
 const mockUseReducedMotion = vi.mocked(useReducedMotion);
 

@@ -3,7 +3,7 @@ import { createRef } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
-import { useReducedMotion } from '@proton/components/hooks/useReducedMotion';
+import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 import useRightToLeft from '@proton/hooks/useRightToLeft';
 import ConnectedLumoPromptBar from '@proton/llm/lib/lumoAgent/ui/ConnectedLumoPromptBar';
 import { useLumoAgentDrawer } from '@proton/llm/lib/lumoAgent/ui/lumoAgentDrawerContext';
@@ -21,7 +21,7 @@ import { useMailboxBounds } from './useMailboxBounds';
 import { PANEL_DRAGGING_CLASS } from './usePanelDrag';
 
 vi.mock('@proton/components/hooks/useActiveBreakpoint', () => ({ __esModule: true, default: vi.fn() }));
-vi.mock('@proton/components/hooks/useReducedMotion', () => ({ useReducedMotion: vi.fn() }));
+vi.mock('@proton/hooks/useReducedMotion', () => ({ useReducedMotion: vi.fn() }));
 vi.mock('@proton/hooks/useRightToLeft', () => ({ __esModule: true, default: vi.fn() }));
 vi.mock('@proton/llm/lib/lumoAgent/ui/lumoAgentDrawerContext', () => ({ useLumoAgentDrawer: vi.fn() }));
 vi.mock('@proton/llm/lib/lumoAgent/ui/ConnectedLumoPromptBar', () => ({

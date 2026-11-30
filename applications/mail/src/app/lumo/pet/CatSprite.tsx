@@ -1,6 +1,6 @@
 import { memo, useLayoutEffect, useRef } from 'react';
 
-import { useReducedMotion } from '@proton/components/hooks/useReducedMotion';
+import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 import clsx from '@proton/utils/clsx';
 
 import { CatPose } from './catPose';
