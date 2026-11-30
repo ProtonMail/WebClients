@@ -110,18 +110,27 @@ export const MeetContainer = ({
     const { finishRecording } = useMeetingRecorderContext();
 
     const leaveWithStopRecording = useStableCallback(async () => {
-        await finishRecording();
-        await handleLeave();
+        try {
+            await finishRecording();
+        } finally {
+            await handleLeave();
+        }
     });
 
     const endMeetingWithStopRecording = useStableCallback(async () => {
-        await finishRecording();
-        await handleEndMeeting();
+        try {
+            await finishRecording();
+        } finally {
+            await handleEndMeeting();
+        }
     });
 
     const meetingExpiredWithStopRecording = useStableCallback(async () => {
-        await finishRecording();
-        await handleMeetingExpired();
+        try {
+            await finishRecording();
+        } finally {
+            await handleMeetingExpired();
+        }
     });
 
     useMeetingTelemetry(websocketUrl ?? undefined);
@@ -181,7 +190,7 @@ export const MeetContainer = ({
                         )}
                         <MeetingBody connectionStatus={connectionStatus} />
                     </MeetContext.Provider>
-                    <AutoCloseMeetingModal participantCount={totalParticipantCount} onLeave={handleLeave} />
+                    <AutoCloseMeetingModal participantCount={totalParticipantCount} onLeave={leaveWithStopRecording} />
                     {screenShareError && (
                         <ScreenShareErrorModal
                             error={screenShareError}
