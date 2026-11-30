@@ -280,6 +280,23 @@ describe('ChatItem', () => {
         expect(mockDiscardMessage).toHaveBeenCalledWith(mockChatMessage.id);
     });
 
+    it('tells its owner when Try again or Discard removes a failed message', async () => {
+        const user = userEvent.setup();
+        const onRemove = vi.fn();
+
+        render(
+            <Wrapper>
+                <ChatItem item={{ ...mockChatMessage, status: 'failed' }} onRemove={onRemove} />
+            </Wrapper>
+        );
+
+        await user.click(screen.getByRole('button', { name: 'Try again' }));
+        expect(onRemove).toHaveBeenCalledTimes(1);
+
+        await user.click(screen.getByRole('button', { name: 'Discard' }));
+        expect(onRemove).toHaveBeenCalledTimes(2);
+    });
+
     describe('on a Vancouver device whose browser has the rules from before the move to permanent time', () => {
         beforeEach(() => {
             vi.stubEnv('TZ', 'America/Los_Angeles');

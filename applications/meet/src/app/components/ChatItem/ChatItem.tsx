@@ -52,6 +52,8 @@ interface ChatItemProps {
     variant?: 'default' | 'thread';
     /** When provided, a reply button is shown alongside the quick reactions. */
     onReply?: () => void;
+    /** Called right before Try again or Discard removes the failed message. */
+    onRemove?: () => void;
 }
 
 const isMeetChatMessage = (item: MeetingRoomUpdate): item is MeetChatMessage => {
@@ -62,7 +64,14 @@ const isParticipantEventRecord = (item: MeetingRoomUpdate): item is ParticipantE
     return item.type === 'event';
 };
 
-export const ChatItem = ({ meetingName, item, displayDate = true, variant = 'default', onReply }: ChatItemProps) => {
+export const ChatItem = ({
+    meetingName,
+    item,
+    displayDate = true,
+    variant = 'default',
+    onReply,
+    onRemove,
+}: ChatItemProps) => {
     const { type, identity, timestamp } = item;
 
     const isThreadItem = variant === 'thread';
@@ -241,9 +250,13 @@ export const ChatItem = ({ meetingName, item, displayDate = true, variant = 'def
                                 </div>
                                 <ChatMessageFailedActions
                                     onRetry={() => {
+                                        onRemove?.();
                                         void retryMessage(item);
                                     }}
-                                    onDiscard={() => discardMessage(item.id)}
+                                    onDiscard={() => {
+                                        onRemove?.();
+                                        discardMessage(item.id);
+                                    }}
                                 />
                             </div>
                         )}
