@@ -894,6 +894,12 @@
       ],
       "Toggle section": [
         "Пераключыць раздзел"
+      ],
+      "Enable offline mode": [
+        "Уключыць рэжым па-за сеткай"
+      ],
+      "Got it": [
+        "Зразумела"
       ]
     },
     "Activity": {
@@ -1053,6 +1059,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Адбылася ўцечка вашых асабістых звестак са старонняга сэрвісу."
+      ],
+      "This login uses the same password as another item.": [
+        "Гэты запіс уваходу выкарыстоўвае той жа пароль, што і іншы элемент."
       ]
     },
     "Email": {
@@ -1621,6 +1630,12 @@
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
         "Ваш PIN-код быў выдалены ў іншым кліенце ${ PASS_APP_NAME }"
+      ],
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "${ PASS_APP_NAME } своечасова не адказвае."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } не адказвае."
       ]
     },
     "Error message": {
@@ -3197,6 +3212,21 @@
       ],
       "Your session could not be authorized.": [
         "Не ўдалося аўтарызаваць ваш сеанс."
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } выбрана"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } хоча разблакіраваць пашырэнне для браўзера"
+      ],
+      "No vault access": [
+        "Няма доступу да сховішча"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Неабмежаваная колькасць псеўданімаў, 2ФА і назіранне за Dark Web"
+      ],
+      "unlock the browser extension": [
+        "разблакіраваць пашырэнне браўзера"
       ]
     },
     "Keyboard key": {
@@ -4557,6 +4587,9 @@
       ],
       "ZIP or Postal code": [
         "Паштовы індэкс"
+      ],
+      "In the past week": [
+        "На мінулым тыдні"
       ]
     },
     "Link": {
@@ -4621,6 +4654,36 @@
       ],
       "SSO integration": [
         "Інтэграцыя SSO"
+      ],
+      "Advanced account protection": [
+        "Пашыраная абарона ўліковага запісу"
+      ],
+      "Command line interface (CLI)": [
+        "Інтэрфейс каманднага радка (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Падрабязныя журналы актыўнасці"
+      ],
+      "Enterprise policies": [
+        "Палітыкі прадпрыемства"
+      ],
+      "File attachment": [
+        "Далучаныя файлы"
+      ],
+      "Folders and subfolders": [
+        "Папкі і падпапкі"
+      ],
+      "Group sharing": [
+        "Сумеснае выкарыстанне"
+      ],
+      "SIEM integration": [
+        "Інтэграцыя SIEM"
+      ],
+      "SSH agent": [
+        "Агент SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO і SCIM"
       ]
     },
     "Notification": {
@@ -5729,6 +5792,21 @@
         "Вы збіраецеся незваротна выдаліць ${ aliasCount } псеўданімы.",
         "Вы збіраецеся незваротна выдаліць ${ aliasCount } псеўданімаў.",
         "Вы збіраецеся незваротна выдаліць ${ aliasCount } псеўданімаў."
+      ],
+      "Access tokens are not included in your plan": [
+        "Токены доступу не ўключаны ў ваш тарыфны план"
+      ],
+      "Not included in your plan": [
+        "Не ўваходзіць у ваш тарыфны план"
+      ],
+      "Unlock Pass Plus": [
+        "Разблакіроўка Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Палепшыце, каб праверыць неактыўныя 2ФА"
+      ],
+      "Upgrade your plan": [
+        "Паляпшэнне вашага тарыфнага плана"
       ]
     },
     "Title_cloned_item": {
@@ -6148,6 +6226,11 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Ваша падпіска не дазваляе ствараць некалькі сховішчаў. Усе элементы будуць імпартаваны ў ваша першае сховішча. Палепшыце сваю падпіску, каб мець магчымасць імпартаваць у некалькі сховішчаў."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Атрымаць ${ planName }"
       ]
     }
   }

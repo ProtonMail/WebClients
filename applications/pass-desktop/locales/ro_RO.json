@@ -895,6 +895,9 @@
       ],
       "Enable offline mode": [
         "Activare mod local"
+      ],
+      "Got it": [
+        "Am înțeles"
       ]
     },
     "Activity": {
@@ -1061,6 +1064,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Informațiile personale v-au fost divulgate într-o compromitere a datelor a unui serviciu terță parte."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } este disponibilă cu planul ${ unlimited }. Modificați-vă planul pentru a avea acces imediat."
       ]
     },
     "Email": {
@@ -3233,6 +3239,36 @@
       ],
       "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
         "Puteți activa oricând accesul local în setările din ${ BRAND_NAME } Pass"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "Selectate: ${ grantsByShareId.size }"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Alegeți seifurile pentru „${ token.Name }” și stabiliți rolul de spectator sau editor pentru fiecare dintre acestea. Accesul de tip manager (dacă există) este afișat în mod „doar citire”."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Contactați-vă administratorul pentru a crea coduri de acces și a folosi ${ PASS_APP_NAME } programatic."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Obține aliasuri nelimitate, bucurați-vă de funcții exclusive și deblocați toate serviciile premium ${ BRAND_NAME } trecând la ${ unlimited }."
+      ],
+      "No vault access": [
+        "Fără acces la seif"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opțional. Alegeți seifurile și stabiliți un rol pentru fiecare: „spectator” are acces doar pentru citire; „editor” poate crea, edita și șterge articole, dar nu poate partaja seifuri și nici gestiona membri. Puteți modifica acest lucru ulterior."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Această funcție nu este acceptată în abonamentul actual. Contactați administratorul pentru a obține acces."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Această funcție nu este disponibilă în planul actual. Treceți la un plan superior pentru a o debloca pentru organizație."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Aliasuri nelimitate, A2F, monitorizare dark web"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Modificați planul pentru a crea coduri de acces și a folosi ${ PASS_APP_NAME } programatic."
       ]
     },
     "Keyboard key": {
@@ -4579,6 +4615,9 @@
       ],
       "ZIP or Postal code": [
         "Cod poștal"
+      ],
+      "In the past week": [
+        "În ultima săptămână"
       ]
     },
     "Link": {
@@ -4641,6 +4680,36 @@
       ],
       "SSO integration": [
         "Integrare SSO"
+      ],
+      "Advanced account protection": [
+        "Protecție avansată a contului"
+      ],
+      "Command line interface (CLI)": [
+        "Interfață în linie de comandă (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Jurnale detaliate activitate"
+      ],
+      "Enterprise policies": [
+        "Politici întreprindere"
+      ],
+      "File attachment": [
+        "Fișiere atașate"
+      ],
+      "Folders and subfolders": [
+        "Foldere și subfoldere"
+      ],
+      "Group sharing": [
+        "Partajare în grup"
+      ],
+      "SIEM integration": [
+        "Integrare SIEM"
+      ],
+      "SSH agent": [
+        "Agent SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO și SCIM"
       ]
     },
     "Notification": {
@@ -5740,6 +5809,21 @@
         "Urmează să ștergeți definitiv ${ aliasCount } alias.",
         "Urmează să ștergeți definitiv ${ aliasCount } aliasuri.",
         "Urmează să ștergeți definitiv ${ aliasCount } de aliasuri."
+      ],
+      "Access tokens are not included in your plan": [
+        "Tokenurile de acces nu sunt incluse în planul actual"
+      ],
+      "Not included in your plan": [
+        "Neinclus în planul actual"
+      ],
+      "Unlock Pass Plus": [
+        "Deblocați Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Modificați planul pentru a verifica A2F inactive"
+      ],
+      "Upgrade your plan": [
+        "Modificați-vă planul"
       ]
     },
     "Title_cloned_item": {
@@ -6152,6 +6236,14 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Abonamentul nu vă permite să creați mai multe seifuri. Toate articolele vor fi importate în primul seif. Pentru a importa în mai multe seifuri, modificați-vă abonamentul."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Tokenul de acces a fost creat, dar unele permisiuni pentru seif nu au putut fi aplicate. Utilizați opțiunea „Gestionare acces la seif” pentru a reîncerca."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Luați ${ planName }"
       ]
     }
   }

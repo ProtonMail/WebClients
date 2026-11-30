@@ -890,6 +890,12 @@
       ],
       "Your password manager is not here? Request it.": [
         "¿No aparece su gestor de contraseñas? Solicítelo."
+      ],
+      "Enable offline mode": [
+        "Activar el modo sin conexión"
+      ],
+      "Got it": [
+        "Entendido"
       ]
     },
     "Activity": {
@@ -1054,6 +1060,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Su información personal fue filtrada en una vulneración de datos de un servicio de terceros."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } está disponible con ${ unlimited }. Actualice para obtener acceso inmediato."
       ]
     },
     "Email": {
@@ -3188,6 +3197,42 @@
       ],
       "Your session could not be authorized.": [
         "No se pudo autorizar su sesión."
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } seleccionados"
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Acceda a sus datos de ${ PASS_SHORT_APP_NAME } si pierde la conexión a internet o si no se puede establecer contacto con los servidores de ${ BRAND_NAME }."
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Elija bóvedas para «${ token.Name }» y asigne Visor o Editor a cada una. El acceso de gestor (si lo hay) se muestra en modo de solo lectura."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Contacte con su administrador para crear tokens de acceso y usar ${ PASS_APP_NAME } programáticamente."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Obtenga aliases ilimitados, disfrute de funciones exclusivas y desbloquee todos los servicios premium de ${ BRAND_NAME } al actualizar a ${ unlimited }."
+      ],
+      "No vault access": [
+        "Sin acceso a bóvedas"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opcional. Elija bóvedas y asigne un rol a cada una: Visor es de solo lectura; Editor puede crear, editar y eliminar elementos, pero no compartir bóvedas ni gestionar miembros. Puede cambiarlo más adelante."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Esta función no está disponible en su plan. Contacte con su administrador para obtener acceso."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Esta función no está disponible en su plan. Actualice el plan para desbloquearla en su organización."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Alias ilimitados, 2FA, monitoreo de la Dark Web"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Actualice su plan para crear tokens de acceso y usar ${ PASS_APP_NAME } programáticamente."
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Puede activar el modo sin conexión en cualquier momento en los ajustes de ${ BRAND_NAME } Pass"
       ]
     },
     "Keyboard key": {
@@ -4520,6 +4565,9 @@
       ],
       "ZIP or Postal code": [
         "Código postal"
+      ],
+      "In the past week": [
+        "La semana pasada"
       ]
     },
     "Link": {
@@ -4580,6 +4628,36 @@
       ],
       "SSO integration": [
         "Integración SSO"
+      ],
+      "Advanced account protection": [
+        "Protección de cuenta avanzada"
+      ],
+      "Command line interface (CLI)": [
+        "Interfaz de línea de comandos (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Registros de actividad detallados"
+      ],
+      "Enterprise policies": [
+        "Políticas empresariales"
+      ],
+      "File attachment": [
+        "Archivo adjunto"
+      ],
+      "Folders and subfolders": [
+        "Carpetas y subcarpetas"
+      ],
+      "Group sharing": [
+        "Uso compartido de grupo"
+      ],
+      "SIEM integration": [
+        "Integración SIEM"
+      ],
+      "SSH agent": [
+        "Agente SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO y SCIM"
       ]
     },
     "Notification": {
@@ -5670,6 +5748,21 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Está a punto de eliminar definitivamente ${ aliasCount } alias.",
         "Está a punto de eliminar definitivamente ${ aliasCount } alias."
+      ],
+      "Access tokens are not included in your plan": [
+        "Los tokens de acceso no están incluidos en su plan"
+      ],
+      "Not included in your plan": [
+        "No incluido en su plan"
+      ],
+      "Unlock Pass Plus": [
+        "Desbloquear Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Actualice el plan para comprobar los 2FA inactivos"
+      ],
+      "Upgrade your plan": [
+        "Actualice el plan"
       ]
     },
     "Title_cloned_item": {
@@ -6072,6 +6165,14 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "La suscripción no le permite crear varias bóvedas. Todos los elementos serán importados a la primera bóveda. Para importar a varias bóvedas mejore la suscripción."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Token de acceso creado, pero no se pudieron aplicar algunos permisos de las bóvedas. Use Gestionar acceso a la bóveda para volver a intentar."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Obtener ${ planName }"
       ]
     }
   }
