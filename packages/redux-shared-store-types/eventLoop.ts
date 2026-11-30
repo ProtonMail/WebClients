@@ -86,6 +86,7 @@ export interface EventLoop {
     DriveShareRefresh?: {
         Action: EVENT_ACTIONS;
     };
+    SessionVerification?: boolean;
     More: 0 | 1;
     EventID: string;
 }

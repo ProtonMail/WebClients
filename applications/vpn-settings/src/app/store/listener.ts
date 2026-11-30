@@ -1,3 +1,5 @@
+import { sessionVerificationLoop } from '@proton/account-security/sessionVerification/eventLoopV6';
+import { sessionVerificationListener } from '@proton/account-security/sessionVerification/listener';
 import { authDevicesLoop } from '@proton/account-security/sso/eventLoopV6';
 import { groupKeysListener } from '@proton/account/groups/groupKeysListener';
 import { membersListener } from '@proton/account/members/membersListener';
@@ -13,7 +15,7 @@ import type { AppStartListening } from './store';
 
 export const start = ({ startListening, mode }: { startListening: AppStartListening; mode: 'public' | 'default' }) => {
     if (mode === 'default') {
-        startCoreEventLoopV6Listening(startListening, { loops: [authDevicesLoop] });
+        startCoreEventLoopV6Listening(startListening, { loops: [authDevicesLoop, sessionVerificationLoop] });
         startSharedListening(startListening);
         organizationKeysManagementListener(startListening);
         resetOrganizationKeyListener(startListening);
@@ -22,5 +24,6 @@ export const start = ({ startListening, mode }: { startListening: AppStartListen
         unprivatizeMembersListener(startListening);
         membersListener(startListening);
         groupKeysListener(startListening);
+        sessionVerificationListener(startListening);
     }
 };

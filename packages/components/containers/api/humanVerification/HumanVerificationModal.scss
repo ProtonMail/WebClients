@@ -5,6 +5,9 @@
 
 $width-hv-modal: 730 !default;
 
+// For the one-column session-notification method; the captcha iframe needs $width-hv-modal.
+$width-hv-modal-narrow: 600 !default;
+
 .human-verification-modal {
 	&#{&} {
 		// Specificity -_-v
@@ -17,4 +20,18 @@ $width-hv-modal: 730 !default;
 			max-inline-size: 98%;
 		}
 	}
+
+	&#{&}:has(.session-notification-method) {
+		inline-size: rem($width-hv-modal-narrow);
+		max-inline-size: rem($width-hv-modal-narrow);
+
+		@include media('<=#{em($width-hv-modal-narrow, 16)}') {
+			max-inline-size: 98%;
+		}
+	}
+}
+
+// Keeps the last-child margin trim of ModalContent when the method is the only tab.
+.modal-two-content > .session-notification-method > :last-child {
+	margin-block-end: 0;
 }

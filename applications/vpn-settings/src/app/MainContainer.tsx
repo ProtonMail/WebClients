@@ -5,6 +5,7 @@ import { Redirect, Switch, useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
 import SignInRestrictionSection from '@proton/account-security/signInRestriction/SignInRestrictionSection';
 import AuthDevicesSettings from '@proton/account-security/sso/AuthDevicesSettings';
 import MembersAuthDevicesTopBanner from '@proton/account-security/sso/MembersAuthDevicesTopBanner';
@@ -225,6 +226,7 @@ const MainContainer: FunctionComponent = () => {
 
     const top = (
         <TopBanners app={APPS.PROTONVPN_SETTINGS}>
+            <SessionVerificationTopBanner />
             <SSODomainUnverifiedBanner app={APPS.PROTONVPN_SETTINGS} />
             <MembersAuthDevicesTopBanner />
         </TopBanners>

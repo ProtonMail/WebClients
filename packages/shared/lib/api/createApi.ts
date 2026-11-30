@@ -79,6 +79,11 @@ export type ApiVerificationEvent = {
         onVerify: (token: string, tokenType: HumanVerificationMethodType) => Promise<any>;
         title: any;
         error: any;
+        // The challenged session, for the session-notification method
+        sessionNotification?: {
+            uid: string;
+            destinations: string[];
+        };
         resolve: (value: any) => void;
         reject: (value: any) => void;
     };

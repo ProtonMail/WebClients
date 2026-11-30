@@ -1399,6 +1399,9 @@ importers:
       '@proton/account':
         specifier: workspace:^
         version: link:../../packages/account
+      '@proton/account-security':
+        specifier: workspace:^
+        version: link:../../packages/account-security
       '@proton/activation':
         specifier: workspace:^
         version: link:../../packages/activation
@@ -1628,6 +1631,9 @@ importers:
       '@proton/account':
         specifier: workspace:^
         version: link:../../packages/account
+      '@proton/account-security':
+        specifier: workspace:^
+        version: link:../../packages/account-security
       '@proton/components':
         specifier: workspace:^
         version: link:../../packages/components
@@ -2984,6 +2990,9 @@ importers:
       '@proton/account':
         specifier: workspace:^
         version: link:../../packages/account
+      '@proton/account-security':
+        specifier: workspace:^
+        version: link:../../packages/account-security
       '@proton/activation':
         specifier: workspace:^
         version: link:../../packages/activation
@@ -4285,6 +4294,9 @@ importers:
 
   applications/storybook:
     dependencies:
+      '@proton/account-security':
+        specifier: workspace:^
+        version: link:../../packages/account-security
       '@proton/app-context':
         specifier: workspace:^
         version: link:../../packages/app-context
@@ -5079,6 +5091,9 @@ importers:
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared
+      '@proton/unleash':
+        specifier: workspace:^
+        version: link:../unleash
       '@proton/utils':
         specifier: workspace:^
         version: link:../utils
@@ -5104,9 +5119,6 @@ importers:
       '@proton/polyfill':
         specifier: workspace:^
         version: link:../polyfill
-      '@proton/unleash':
-        specifier: workspace:^
-        version: link:../unleash
       '@proton/vitest-config':
         specifier: workspace:^
         version: link:../vitest-config
