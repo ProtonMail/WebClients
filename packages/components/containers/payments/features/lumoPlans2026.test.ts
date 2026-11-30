@@ -60,12 +60,7 @@ describe('Lumo 2026 plan cards', () => {
             expect(getCard(PLANS.LUMO_BASIC)).toEqual({
                 description: 'For everyday chats',
                 intro: 'Everything in Free, and:',
-                texts: [
-                    'More usage',
-                    'More image generation',
-                    'More Skills, Projects, and scheduled tasks',
-                    'Lumo Code',
-                ],
+                texts: ['More usage', 'More image generation', 'More Skills, Projects, and scheduled tasks'],
             });
         });
 
@@ -81,7 +76,12 @@ describe('Lumo 2026 plan cards', () => {
             expect(getCard(PLANS.LUMO_ULTRA)).toEqual({
                 description: 'For coding and building',
                 intro: 'Everything in Plus, and:',
-                texts: ['5x Plus usage', 'Maximum image generation', 'API access, with US$50 a month credit'],
+                texts: [
+                    '5x Plus usage',
+                    'Maximum image generation',
+                    'Lumo Code',
+                    'API access, with US$50 a month credit',
+                ],
             });
         });
 
