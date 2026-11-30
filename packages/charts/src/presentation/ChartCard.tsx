@@ -10,11 +10,13 @@ interface ChartCardRootProps {
     children: ReactNode;
     gap?: ChartCardGap;
     className?: string;
+    paddingClass?: string;
+    rounded?: 'md' | 'lg' | 'xl';
 }
 
-const ChartCardRoot = ({ children, gap = 4, className }: ChartCardRootProps) => (
-    <DashboardCard className={className}>
-        <DashboardCardContent className="h-full">
+const ChartCardRoot = ({ children, gap = 4, className, paddingClass, rounded }: ChartCardRootProps) => (
+    <DashboardCard className={className} rounded={rounded}>
+        <DashboardCardContent className="h-full" paddingClass={paddingClass}>
             <div className={clsx('flex flex-column flex-nowrap h-full', `gap-${gap}`)}>{children}</div>
         </DashboardCardContent>
     </DashboardCard>
