@@ -889,6 +889,31 @@ describe('useAccessiblePlans', () => {
     });
 });
 
+describe('useAccessiblePlans when no tab has a plan to offer', () => {
+    it('shows the usual product list in any app: Lumo Plus to a Google Play Mail Plus subscriber in the Meet app', () => {
+        const subscription = buildSubscription(PLANS.MAIL, { External: SubscriptionPlatform.Android });
+        const { result } = renderHook(() =>
+            useAccessiblePlans({
+                selectedProductPlans: { b2c: PLANS.MAIL, b2b: PLANS.MAIL_PRO, family: PLANS.FAMILY },
+                subscription,
+                plans: getTestPlans('USD'),
+                currency: 'USD',
+                app: APPS.PROTONMEET,
+                paymentStatus: { CountryCode: 'CH', VendorStates: {} as any },
+                user: buildUser({ Subscribed: 1 }),
+                audience: Audience.B2C,
+                multiSubscriptionContext: buildMultiSubscriptionContext([subscription]),
+            })
+        );
+
+        expect({
+            individuals: result.current.IndividualPlans.map((plan) => plan.Name),
+            family: result.current.FamilyPlans.map((plan) => plan.Name),
+            business: result.current.B2BPlans.map((plan) => plan.Name),
+        }).toEqual({ individuals: [PLANS.LUMO], family: [], business: [] });
+    });
+});
+
 describe('useAccessiblePlans in the Lumo app', () => {
     const withLumo2026Plans = (plans: Plan[]): Plan[] => {
         const lumoPlusPlans = plans.filter(({ Name }) => Name === PLANS.LUMO);
@@ -991,6 +1016,23 @@ describe('useAccessiblePlans in the Lumo app', () => {
             ['Mail Professional', buildSubscription(PLANS.MAIL_PRO)],
         ])('hides the individuals tab from a %s subscriber', (_, subscription) => {
             expect(getPlanNamesByTab(getPaidProps(subscription)).individuals).toEqual([]);
+        });
+
+        it.each([
+            ['Google Play', SubscriptionPlatform.Android],
+            ['App Store', SubscriptionPlatform.iOS],
+        ])('shows a %s Lumo Plus subscriber the usual product list when Ultra is not offered', (_, platform) => {
+            const subscription = buildLumoSubscription(PLANS.LUMO, { External: platform });
+            const props = {
+                ...getPaidProps(subscription),
+                multiSubscriptionContext: buildMultiSubscriptionContext([subscription]),
+            };
+
+            expect(getPlanNamesByTab(props)).toEqual({
+                individuals: [PLANS.MAIL, PLANS.BUNDLE],
+                family: [],
+                business: [],
+            });
         });
 
         it('does not change the plans of other apps', () => {

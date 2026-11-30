@@ -284,6 +284,22 @@ export function useAccessiblePlans({
             .filter(excludingPlansWithAllChecksFordidden(subscription, plansMap, multiSubscriptionContext));
     }
 
+    function getProductIndividualPlans(): Plan[] {
+        const plusPlan =
+            enabledProductB2CPlans.find((plan) => plan.Name === selectedProductPlans[Audience.B2C]) ??
+            enabledProductB2CPlans[0] ??
+            plansMap[PLANS.MAIL];
+
+        const canChangeToLumoPlus = getCanChangeToLumoPlus(subscription, multiSubscriptionContext);
+        const showPlusPlan = plusPlan?.Name !== PLANS.LUMO || canChangeToLumoPlus;
+
+        return filterPlans([
+            showPlusPlan ? plusPlan : null,
+            plansMap[PLANS.BUNDLE],
+            canAccessDuoPlan ? plansMap[PLANS.DUO] : null,
+        ]);
+    }
+
     let IndividualPlans: Plan[] = [];
 
     const walletIndividualPlans = filterPlans([plansMap[PLANS.VISIONARY]]);
@@ -304,19 +320,7 @@ export function useAccessiblePlans({
             getLumoTierUpgrades(multiSubscriptionContext).map((planName) => plansMap[planName])
         );
     } else {
-        const plusPlan =
-            enabledProductB2CPlans.find((plan) => plan.Name === selectedProductPlans[Audience.B2C]) ??
-            enabledProductB2CPlans[0] ??
-            plansMap[PLANS.MAIL];
-
-        const canChangeToLumoPlus = getCanChangeToLumoPlus(subscription, multiSubscriptionContext);
-        const showPlusPlan = plusPlan?.Name !== PLANS.LUMO || canChangeToLumoPlus;
-
-        IndividualPlans = filterPlans([
-            showPlusPlan ? plusPlan : null,
-            plansMap[PLANS.BUNDLE],
-            canAccessDuoPlan ? plansMap[PLANS.DUO] : null,
-        ]);
+        IndividualPlans = getProductIndividualPlans();
     }
 
     const canAccessPassFamilyPlan =
@@ -427,6 +431,11 @@ export function useAccessiblePlans({
 
         return filterPlans(plans);
     })();
+
+    const hasNoPlanToOffer = IndividualPlans.length === 0 && FamilyPlans.length === 0 && B2BPlans.length === 0;
+    if (hasNoPlanToOffer) {
+        IndividualPlans = getProductIndividualPlans();
+    }
 
     const isPassLifetimeEligible =
         isPassSimpleLoginLifetimeEnabled &&
