@@ -1,24 +1,24 @@
+import { useState } from 'react';
+
 import { c } from 'ttag';
 
-import { useApi } from '@proton/app-context/useApi';
-import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
-import { resumeImport } from '../../../api/api';
 import { ApiImporterError, ApiImporterState } from '../../../api/api.interface';
-import { getEasySwitchFeaturesFromProducts } from '../../../hooks/useOAuthPopup.helpers';
 import { useReconnectOAuthImport } from '../../../hooks/useReconnectOAuthImport';
+import { useResumeImport } from '../../../hooks/useResumeImport';
 import { useTrackImportAction } from '../../../hooks/useTrackImportAction';
-import { AuthenticationMethod, EASY_SWITCH_SOURCES } from '../../../interface';
+import { AuthenticationMethod, EASY_SWITCH_SOURCES, ImportType } from '../../../interface';
 import { reconnectImapImport } from '../../../logic/draft/imapDraft/imapDraft.actions';
 import { cancelImporter } from '../../../logic/importers/importers.actions';
 import type { ActiveImporter, Importer } from '../../../logic/importers/importers.interface';
 import { useEasySwitchDispatch } from '../../../logic/store';
+import { DriveCancelImportModal } from './DriveCancelImportModal';
+import { DriveResumeOverMarginModal } from './DriveResumeOverMarginModal';
 
 interface Props {
     activeImporter: ActiveImporter;
@@ -34,28 +34,19 @@ const ImporterRowActions = ({ activeImporter, importer }: Props) => {
         EASY_SWITCH_SOURCES.ACCOUNT_WEB_RECONNECT_IMPORT
     );
 
-    const api = useApi();
     const trackEvent = useTrackImportAction({ account, provider, product });
-    const { call } = useEventManager();
-    const { createNotification } = useNotifications();
+    const resume = useResumeImport(importer, product);
     const [loadingPrimaryAction, withLoadingPrimaryAction] = useLoading();
     const [loadingSecondaryAction, withLoadingSecondaryAction] = useLoading();
 
     const [cancelModalProps, showCancelModal, renderCancelModal] = useModalState();
+    // EasySwitchStepModal is always open while mounted, so mount it only while it's shown
+    const [showResumeOverMarginModal, setShowResumeOverMarginModal] = useState(false);
+
+    const isDrive = product === ImportType.DRIVE;
 
     const handleReconnect = async (importerID: string) => {
         await dispatch(reconnectImapImport(importerID));
-    };
-
-    const handleResume = async (ImporterID: string) => {
-        await api(
-            resumeImport({
-                ImporterID,
-                Features: getEasySwitchFeaturesFromProducts([product]),
-            })
-        );
-        await call();
-        createNotification({ text: c('Success').t`Resuming import` });
     };
 
     const handleCancel = () => {
@@ -66,15 +57,26 @@ const ImporterRowActions = ({ activeImporter, importer }: Props) => {
     };
 
     const isAuthError = errorCode === ApiImporterError.ERROR_CODE_IMAP_CONNECTION;
+    // Paused to keep free space for new emails (paid plans only): resuming goes past that margin, so warn first
+    const isPausedForSafetyMargin = isDrive && errorCode === ApiImporterError.ERROR_CODE_QUOTA_SAFETY_MARGIN;
 
-    const handleResumeOrReconnect = async () => {
+    const resumeOrReconnect = () => {
         if (isAuthError) {
             const isOAuth = !sasl || sasl === AuthenticationMethod.OAUTH;
             void withLoadingSecondaryAction(isOAuth ? reconnectOAuthImport(importer, product) : handleReconnect(ID));
+            void trackEvent('resume_import');
         } else {
-            void withLoadingSecondaryAction(handleResume(ID));
+            // Tracks the resume itself
+            void withLoadingSecondaryAction(resume());
         }
-        void trackEvent('resume_import');
+    };
+
+    const handleResumeOrReconnect = () => {
+        if (isPausedForSafetyMargin) {
+            setShowResumeOverMarginModal(true);
+            return;
+        }
+        resumeOrReconnect();
     };
 
     return (
@@ -97,7 +99,16 @@ const ImporterRowActions = ({ activeImporter, importer }: Props) => {
                 {c('Action').t`Cancel`}
             </Button>
 
-            {renderCancelModal && (
+            {showResumeOverMarginModal && (
+                <DriveResumeOverMarginModal
+                    onResume={resumeOrReconnect}
+                    onClose={() => setShowResumeOverMarginModal(false)}
+                />
+            )}
+
+            {renderCancelModal && isDrive && <DriveCancelImportModal {...cancelModalProps} onConfirm={handleCancel} />}
+
+            {renderCancelModal && !isDrive && (
                 <Prompt
                     {...cancelModalProps}
                     title={c('Confirm modal title').t`Import is incomplete!`}

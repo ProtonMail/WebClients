@@ -101,7 +101,7 @@ export interface DriveImportStatus {
     /** False until loadImporters resolved once, so callers can tell "not known yet" apart from "nothing imported". */
     isLoaded: boolean;
     isImporting: boolean;
-    /** Stopped by the backend, `activeImporter.errorCode` gives the reason (storage limit or connection error). */
+    /** Stopped by the backend, `activeImporter.errorCode` gives the reason (storage limit, storage margin kept for new emails, or connection error). */
     pausedImport?: { activeImporter: ActiveImporter; importer: Importer };
     isPaused: boolean;
     hasCompletedImport: boolean;

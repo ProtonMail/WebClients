@@ -1,5 +1,4 @@
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { act, fireEvent, screen } from '@testing-library/react';
 
 import { ApiImportProvider, ApiImporterError } from '@proton/activation/src/api/api.interface';
 import { ImportType } from '@proton/activation/src/interface';
@@ -14,8 +13,25 @@ const importer = {
     provider: ApiImportProvider.GOOGLE,
 };
 
+// The tooltip opens after a delay: hover, then advance fake timers instead of waiting for it
+const hoverToOpenTooltip = (element: HTMLElement) => {
+    // React listens to mouseover for onMouseEnter
+    fireEvent.mouseOver(element);
+    act(() => {
+        vi.advanceTimersByTime(1000);
+    });
+};
+
 describe('ImportNameCell', () => {
-    it('shows a loader and the imported size while the import runs', async () => {
+    beforeEach(() => {
+        vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it('shows a loader and the imported size while the import runs', () => {
         renderWithProviders(
             <ImportNameCell
                 importingFolder={{
@@ -28,14 +44,12 @@ describe('ImportNameCell', () => {
         );
 
         expect(screen.getByText('google-drive-user')).toBeInTheDocument();
-        await userEvent.hover(screen.getByTestId('circle-loader'));
+        hoverToOpenTooltip(screen.getByTestId('circle-loader'));
 
-        expect(
-            await screen.findByText(/Importing from Google Drive…\s*2\.00 KB imported/, undefined, { timeout: 3000 })
-        ).toBeInTheDocument();
+        expect(screen.getByText(/Importing from Google Drive…\s*2\.00 KB imported/)).toBeInTheDocument();
     });
 
-    it('only says the import is running before anything is imported', async () => {
+    it('only says the import is running before anything is imported', () => {
         renderWithProviders(
             <ImportNameCell
                 importingFolder={{
@@ -47,21 +61,22 @@ describe('ImportNameCell', () => {
             />
         );
 
-        await userEvent.hover(screen.getByTestId('circle-loader'));
+        hoverToOpenTooltip(screen.getByTestId('circle-loader'));
 
-        expect(
-            await screen.findByText('Importing from Google Drive…', undefined, { timeout: 3000 })
-        ).toBeInTheDocument();
+        expect(screen.getByText('Importing from Google Drive…')).toBeInTheDocument();
         expect(screen.queryByText(/imported$/)).toBeNull();
     });
 
     it.each([
         { errorCode: ApiImporterError.ERROR_CODE_QUOTA_LIMIT, tooltip: /Import paused\s*More storage needed/ },
+        { errorCode: ApiImporterError.ERROR_CODE_QUOTA_SAFETY_MARGIN, tooltip: /Import paused\s*Storage almost full/ },
         {
             errorCode: ApiImporterError.ERROR_CODE_IMAP_CONNECTION,
             tooltip: /Import interrupted\s*Reconnect Google Drive/,
         },
-    ])('shows an error icon and why the import paused ($tooltip)', async ({ errorCode, tooltip }) => {
+        { errorCode: undefined, tooltip: /Import paused\s*Resume or cancel your import/ },
+        { errorCode: 99 as ApiImporterError, tooltip: /Import paused\s*Resume or cancel your import/ },
+    ])('shows an error icon and why the import paused ($tooltip)', ({ errorCode, tooltip }) => {
         renderWithProviders(
             <ImportNameCell
                 importingFolder={{
@@ -74,8 +89,8 @@ describe('ImportNameCell', () => {
             />
         );
 
-        await userEvent.hover(screen.getByTestId('import-error-icon'));
+        hoverToOpenTooltip(screen.getByTestId('import-error-icon'));
 
-        expect(await screen.findByText(tooltip, undefined, { timeout: 3000 })).toBeInTheDocument();
+        expect(screen.getByText(tooltip)).toBeInTheDocument();
     });
 });
