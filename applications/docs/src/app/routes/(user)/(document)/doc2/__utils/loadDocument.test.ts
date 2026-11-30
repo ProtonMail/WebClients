@@ -590,6 +590,13 @@ describe('loadDocument', () => {
 
     test.each<[string, Partial<SessionSnapshot>]>([
       ['stopped', { status: { name: 'stopped', condition: 'transient', retryable: true } }],
+      [
+        'stopped for an outdated app',
+        {
+          status: { name: 'stopped', condition: 'clientOutdated', retryable: false },
+          editing: { allowed: false, reason: 'stopped' },
+        },
+      ],
       ['delivery failed', { delivery: 'failed' }],
       ['editing not allowed', { editing: { allowed: false, reason: 'sizeLocked' } }],
       ['an incomplete base state', { editing: { allowed: false, reason: 'incompleteBaseState' } }],

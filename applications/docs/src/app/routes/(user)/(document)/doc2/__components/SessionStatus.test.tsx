@@ -232,6 +232,7 @@ describe('SessionStatus', () => {
     'authExpired',
     'permissionsChanged',
     'clientRejected',
+    'clientOutdated',
     'encryptionFailed',
   ]
   const stopped = (condition: RecoveryCondition, retryable: boolean): Partial<SessionSnapshot> => ({

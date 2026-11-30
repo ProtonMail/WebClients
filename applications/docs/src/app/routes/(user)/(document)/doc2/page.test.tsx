@@ -78,6 +78,8 @@ const mockApi = vi.fn(async ({ method, data }: { method: string; data?: Partial<
   return { UserSettings: { ...mockSettings } }
 })
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => mockApi }))
+// The error page reads the app's API status from the store, which this page's tests don't render
+vi.mock('@proton/components/hooks/useApiStatus', () => ({ default: () => ({ appVersionBad: false }) }))
 vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: vi.fn(),

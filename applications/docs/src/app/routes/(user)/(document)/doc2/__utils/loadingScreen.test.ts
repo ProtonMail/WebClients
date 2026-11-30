@@ -61,10 +61,20 @@ describe('getLoadingScreenStatus', () => {
     "says it can't connect for a session stopped before the reveal, retryable %s, in any step",
     (retryable) => {
       for (const step of STEPS) {
-        expect(getLoadingScreenStatus({ name: 'stopped', step, retryable, session })).toBe('cantConnect')
+        expect(getLoadingScreenStatus({ name: 'stopped', step, condition: 'transient', retryable, session })).toBe(
+          'cantConnect',
+        )
       }
     },
   )
+
+  test('says a new version is available for a session stopped before the reveal as clientOutdated, in any step', () => {
+    for (const step of STEPS) {
+      expect(
+        getLoadingScreenStatus({ name: 'stopped', step, condition: 'clientOutdated', retryable: false, session }),
+      ).toBe('appOutdated')
+    }
+  })
 
   test.each<[string, LoaderStatus, LoadingScreenStatus | undefined]>([
     [
