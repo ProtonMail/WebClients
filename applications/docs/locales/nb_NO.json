@@ -658,6 +658,18 @@
       ],
       "words out of": [
         "ord ut av"
+      ],
+      "Dismiss notification": [
+        "Lukk varsel"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to today": [
+        "Gå til i dag"
+      ],
+      "Subscribe": [
+        "Abonner"
       ]
     },
     "Addon": {
@@ -749,6 +761,13 @@
       ],
       "Writing assistant seats": [
         "Skriveassistentseter"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent sete",
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
       ]
     },
     "Apps dropdown": {
@@ -2799,6 +2818,75 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn som ikke kan dekrypteres"
+      ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente nøklene til den inviterte"
+      ],
+      "Failed to load the membership": [
+        "Kunne ikke laste medlemskapet"
+      ],
+      "Failed to load the membership data": [
+        "Kunne ikke laste inn medlemskapsdataene"
+      ],
+      "Failed to verify membership": [
+        "Kunne ikke bekrefte medlemskapet"
+      ],
+      "Some invitations could not be loaded": [
+        "Noen invitasjoner kunne ikke lastes inn"
+      ],
+      "The comment thread wasn't deleted.": [
+        "Kommentartråden ble ikke slettet."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Kommentartråden ble ikke gjenåpnet."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Kommentartråden ble ikke gjenåpnet: den ble slettet."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Kommentartråden ble ikke løst."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Kommentartråden ble ikke løst: den ble slettet."
+      ],
+      "The comment wasn't deleted.": [
+        "Kommentaren ble ikke slettet."
+      ],
+      "The suggestion wasn't accepted.": [
+        "Forslaget ble ikke akseptert."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Forslaget ble ikke godtatt: tråden dens ble slettet."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Forslaget ble ikke avvist."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Forslaget ble ikke avvist: tråden dens ble slettet."
+      ],
+      "The suggestion wasn't restored.": [
+        "Forslaget ble ikke gjenopprettet."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Forslaget ble ikke gjenopprettet: tråden ble slettet."
+      ],
+      "Your comment wasn't saved.": [
+        "Kommentaren din ble ikke lagret."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Redigeringen din av en kommentar ble ikke lagret."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Redigeringen din ble ikke lagret: kommentaren eller dens tråd ble slettet."
+      ],
+      "Your reply wasn't saved.": [
+        "Svaret ditt ble ikke lagret."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Svaret ditt ble ikke lagret: kommentartråden ble slettet."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Forslaget ditt ble ikke lagret, så ingen kan godta eller avvise det."
       ]
     },
     "Error message": {
@@ -2854,6 +2942,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Denne nettleseren støtter ikke sikkerhetsnøkler. Prøv en annen nettleser."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Prøv igjen."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Enheten din kunne ikke fullføre forespørselen om sikkerhetsnøkkel. Prøv på nytt, eller bruk en annen påloggingsmetode."
       ]
     },
     "fido2: Info": {
@@ -3977,6 +4071,25 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du vil fortsatt kunne se dine egne kontodata, men alle brukerkontoer vil bli fjernet fra organisasjonen din."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dager"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+      ],
+      "What you wrote:": [
+        "Hva du skrev:"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Det selges ikke lenger skriveassistentseter."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Tilgangen din blir snart begrenset. ${ subscribeLink } for å beholde fordelene med ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveperiode avsluttes om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for å beholde dine ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } fordeler."
       ]
     },
     "Label": {
@@ -4270,6 +4383,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn som ikke kan dekrypteres"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Passord for ${ BRAND_NAME }-kontoen"
       ]
     },
     "Link": {
@@ -4353,6 +4469,9 @@
       ],
       "What’s this?": [
         "Hva er det der?"
+      ],
+      "Customer Support": [
+        "Kundestøtte"
       ]
     },
     "List title": {
@@ -4993,6 +5112,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi skanner det mørke nettet for å sjekke om ${ BRAND_NAME }-adressene eller aliasene dine har blitt lekket, og varsler deg umiddelbart hvis vi finner noe."
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ]
     },
     "new_plans: feature highlight": {
@@ -5087,6 +5210,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Ubegrenset privatliv og mer lagringsplass for opptil 2 personer."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for alltid for små team til å dele kontoer og administrere brukere på en sikker måte."
       ]
     },
     "new_plans: Subtext": {
@@ -5314,6 +5440,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Du kan ha mer enn en administrator. Alle administratorere kan legge til og behandle brukere, men kun primæradministratoren har kontroll på fakturering."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte dokumenter."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte regneark."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -5506,6 +5638,9 @@
       ],
       "Your settings have been changed successfully": [
         "Innstillingene dine ble endret"
+      ],
+      "Document deleted permanently": [
+        "Dokument slettet permanent"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5742,6 +5877,42 @@
       ],
       "Team policies": [
         "Retningslinjer for teamet"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per bruker",
+        "${ PASS_BASIC_DEVICES } enheter per bruker"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Grense på ${ PASS_BASIC_MAX_USERS } sete",
+        "Grense på ${ PASS_BASIC_MAX_USERS } seter"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } hvelv per bruker",
+        "${ PASS_BASIC_VAULTS } hvelv per bruker"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Kontoen din forblir aktiv. Passordene, passordene og notatene dine er trygge i hvelvet ditt, klare til å fylles ut automatisk."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen administrasjon av retningslinjer"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Unlimited devices": [
+        "Ubegrenset antall enheter"
+      ],
+      "Unlimited seats": [
+        "Ubegrenset antall seter"
+      ],
+      "Unlimited vaults": [
+        "Ubegrenset antall hvelv"
+      ],
+      "You'll lose access to:": [
+        "Du mister tilgangen til:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -7194,6 +7365,9 @@
       ],
       "Your exposed information": [
         "Din eksponerte informasjon"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7468,6 +7642,91 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Prøveperioden avsluttes ${ textDate }. Du blir ikke belastet hvis du avbryter før ${ textDate }. ${ action }"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2x så mye bruk som Basic"
+      ],
+      "5x Plus usage": [
+        "5x Plus bruk"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "API-tilgang med ${ credit } i månedlig kreditt"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "API-tilgang med ${ credit } i månedlig kreditt per bruker"
+      ],
+      "Everything in Basic, and:": [
+        "Alt i Basic, og:"
+      ],
+      "Everything in Free, and:": [
+        "Alt i Free-planen, og:"
+      ],
+      "Everything in Plus, and:": [
+        "Alt i Plus, og:"
+      ],
+      "Extended image generation": [
+        "Utvidet bildegenerering"
+      ],
+      "Includes:": [
+        "Inkluderer:"
+      ],
+      "Limited image generation": [
+        "Begrenset bildegenerering"
+      ],
+      "Limited messages and chat history": [
+        "Begrenset antall meldinger og chathistorikk"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenset antall ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "Maximum image generation": [
+        "Maksimalt antall bildegenereringer"
+      ],
+      "Maximum Skills and Projects": [
+        "Maksimalt antall ferdigheter og prosjekter"
+      ],
+      "More image generation": [
+        "Mer bildegenerering"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Flere ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "More usage": [
+        "Mer bruk"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "For koding og bygging"
+      ],
+      "For everyday chats": [
+        "For hverdagschatter"
+      ],
+      "For getting more done": [
+        "For å få gjort mer"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekreft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
       ]
     }
   }

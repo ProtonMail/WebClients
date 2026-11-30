@@ -667,6 +667,12 @@
       ],
       "words out of": [
         "palavras de"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "fazer o downgrade para o ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Subscribe": [
+        "Inscrever-me"
       ]
     },
     "Addon": {
@@ -2823,6 +2829,60 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrável"
+      ],
+      "The comment thread wasn't deleted.": [
+        "O tópico do comentário não foi excluído."
+      ],
+      "The comment thread wasn't reopened.": [
+        "O tópico do comentário não foi reaberto."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "O tópico do comentário não foi reaberto: este foi excluído."
+      ],
+      "The comment thread wasn't resolved.": [
+        "O tópico do comentário não foi resolvido."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "O tópico do comentário não foi resolvido: este foi excluído."
+      ],
+      "The comment wasn't deleted.": [
+        "O comentário não foi excluído."
+      ],
+      "The suggestion wasn't accepted.": [
+        "A sugestão não foi aceita."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "A sugestão não foi aceita: Seu tópico foi excluído."
+      ],
+      "The suggestion wasn't rejected.": [
+        "A sugestão não foi rejeitada."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "A sugestão não foi rejeitada: Seu tópico foi excluído."
+      ],
+      "The suggestion wasn't restored.": [
+        "A sugestão não foi restaurada."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "A sugestão não foi restaurada: Seu tópico foi excluído."
+      ],
+      "Your comment wasn't saved.": [
+        "Seu comentário não foi salvo."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Sua edição a um comentário não foi salva."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Sua edição não foi salva: o comentário ou o seu tópico foi excluído."
+      ],
+      "Your reply wasn't saved.": [
+        "Sua resposta não foi salva."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Sua resposta não foi salva: o tópico do comentário foi excluído."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Sua sugestão não foi salva, por isso, ninguém a pode aceitar ou rejeitar."
       ]
     },
     "Error message": {
@@ -3998,6 +4058,22 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Você ainda poderá visualizar os dados da sua própria conta, mas todas as contas de usuário serão removidas da sua organização."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dias"
+      ],
+      "Comments are not available yet": [
+        "Comentários ainda não estão disponíveis"
+      ],
+      "Create the copy you asked for.": [
+        "Cria a cópia que você está solicitando."
+      ],
+      "Your current document will be replaced with this version.": [
+        "Seu documento atual será substituído para esta versão."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Sua avaliação gratuita termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "Label": {
@@ -5087,6 +5163,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Rastreamos a dark web para verificar se seus endereços ou aliases ${ BRAND_NAME } sofreram vazamento e alertarmos você imediatamente se encontrarmos alguma coisa."
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ]
     },
     "new_plans: feature highlight": {
@@ -5408,6 +5488,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Você pode ter mais de um administrador. Todos os administradores podem adicionar e gerenciar usuários, mas apenas o administrador principal tem controle sobre o faturamento."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Crie, edite e colabore em documentos com criptografia de ponta a ponta."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Crie, edite e colabore em planilhas com criptografia de ponta a ponta."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -5600,6 +5686,9 @@
       ],
       "Your settings have been changed successfully": [
         "Suas configurações foram alteradas"
+      ],
+      "Document deleted permanently": [
+        "Documento excluído permanentemente"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5836,6 +5925,33 @@
       ],
       "Team policies": [
         "Políticas de equipe"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuário",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuário"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } limite de licença",
+        "${ PASS_BASIC_MAX_USERS } limite de licenças"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cofre por usuário",
+        "${ PASS_BASIC_VAULTS } cofres por usuário"
+      ],
+      "No policy management": [
+        "Nenhum gerenciamento de política"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licenças ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Cofres ilimitados"
+      ],
+      "You'll lose access to:": [
+        "Você perderá acesso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -7331,6 +7447,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Adicione um método de recuperação para recuperação de seus dados se você esquecer sua senha."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Adicione um e-mail ou telefone de recuperação para que você possa redefinir sua senha caso a esqueça."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Gere uma frase de recuperação para proteger sua conta contra a perda de dados."
       ]
     },
     "tooltip": {
@@ -7547,6 +7672,19 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Seu período de teste terminará em ${ textDate }. Você não será cobrado se cancelar antes de ${ textDate }. ${ action }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar downgrade"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Manter o ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Fazer o downgrade para o ${ passBasicPlanTitle }"
       ]
     }
   }

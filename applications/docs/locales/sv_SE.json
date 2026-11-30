@@ -15,7 +15,7 @@
         "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vita åtgärd. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
@@ -661,6 +661,15 @@
       ],
       "words out of": [
         "ord av"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgradera till ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to ${ DOCS_SHORT_APP_NAME } home": [
+        "Gå till ${ DOCS_SHORT_APP_NAME } hem"
+      ],
+      "Subscribe": [
+        "Prenumerera"
       ]
     },
     "Addon": {
@@ -2823,6 +2832,66 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Odekrypterbart namn"
+      ],
+      "Could not load the image preview: ${ message }": [
+        "Kunde inte ladda förhandsbilden: ${ message }"
+      ],
+      "Some of your recent changes could not be saved, so editing is disabled. Copy any work you need, then reload.": [
+        "Några av dina senaste ändringar kunde inte sparas, så redigering är inaktiverad. Kopiera det arbete du behöver och ladda sedan om."
+      ],
+      "The comment thread wasn't deleted.": [
+        "Kommentarstråden togs inte bort."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Kommentarstråden öppnades inte på nytt."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Kommentarstråden öppnades inte på nytt: den togs bort."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Kommentarstråden löstes inte."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Kommentarstråden löstes inte: den togs bort."
+      ],
+      "The comment wasn't deleted.": [
+        "Kommentaren togs inte bort."
+      ],
+      "The suggestion wasn't accepted.": [
+        "Förslaget var inte accepterat."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Förslaget accepterades inte: dess tråd togs bort."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Förslaget avvisades inte."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Förslaget avvisades inte: dess tråd togs bort."
+      ],
+      "The suggestion wasn't restored.": [
+        "Förslaget återställdes inte."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Förslaget återställdes inte: dess tråd togs bort."
+      ],
+      "Your comment wasn't saved.": [
+        "Din kommentar sparades inte."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Din redigering av en kommentar sparades inte."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Din redigering sparades inte: kommentaren eller dess tråd togs bort."
+      ],
+      "Your reply wasn't saved.": [
+        "Ditt svar sparades inte."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Ditt svar sparades inte: kommentarstråden togs bort."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Ditt förslag sparades inte, så ingen kan acceptera eller avvisa det."
       ]
     },
     "Error message": {
@@ -4003,6 +4072,26 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du kommer fortfarande att kunna se dina egna kontodata, men alla användarkonton kommer att tas bort från din organisation."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagar"
+      ],
+      "${ selection.selectedIds.length } selected": [
+        "${ selection.selectedIds.length } vald ",
+        "${ selection.selectedIds.length } valda"
+      ],
+      "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
+        "För att underlätta felsökningen laddas felsökningsinformation upp till din Drive och delas på ett säkert sätt med supportteamet för ${ BRAND_NAME }. Informationen kan innehålla filinnehåll. Du kan när som helst avbryta delningen, och den delade informationen raderas när granskningen är slutförd."
+      ],
+      "What you wrote:": [
+        "Det du skrev:"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
       ]
     },
     "Label": {
@@ -5092,6 +5181,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi skannar den mörka webben för att kontrollera om dina ${ BRAND_NAME }-adresser eller alias har läckt och varnar dig omedelbart om vi hittar något."
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ]
     },
     "new_plans: feature highlight": {
@@ -5186,6 +5279,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Obegränsad integritet och mer lagringsutrymme för upp till 2 personer."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis för alltid för små team för att säkert dela konton och hantera användare."
       ]
     },
     "new_plans: Subtext": {
@@ -5204,7 +5300,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        " ${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -5607,6 +5703,13 @@
       ],
       "Your settings have been changed successfully": [
         "Dina inställningar har ändrats"
+      ],
+      "${ count } item could not be moved to trash": [
+        "${ count } objekt kunde inte flyttas till Papperskorgen",
+        "${ count } objekt kunde inte flyttas till Papperskorgen"
+      ],
+      "Document deleted permanently": [
+        "Dokument borttaget permanent"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5843,6 +5946,42 @@
       ],
       "Team policies": [
         "Policy för team"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per användare",
+        "${ PASS_BASIC_DEVICES } enheter per användare"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }-platsgräns",
+        "${ PASS_BASIC_MAX_USERS }-platsgränser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } valv per användare",
+        "${ PASS_BASIC_VAULTS } valv per användare"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } är gratis. Ditt konto förblir aktivt. Dina lösenord, passkeys och anteckningar är säkra i ditt valv, redo att fyllas i automatiskt."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen policyhantering"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Unlimited devices": [
+        "Obegränsat antal enheter"
+      ],
+      "Unlimited seats": [
+        "Obegränsat antal användarplatser"
+      ],
+      "Unlimited vaults": [
+        "Obegränsat antal valv"
+      ],
+      "You'll lose access to:": [
+        "Du förlorar åtkomst till:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -7338,6 +7477,24 @@
       ],
       "We have sent them an invite to access the item.": [
         "Vi har skickat dem en inbjudan att komma åt objektet."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Lägg till en dataåterställningsmetod för att låsa upp din data om du glömmer bort ditt lösenord."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Skapa en återställningsfras så att du kan återställa dina data om du glömmer ditt lösenord."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
       ]
     },
     "tooltip": {
@@ -7409,6 +7566,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Du kommer att kunna tilldela roller när användaren har accepterat inbjudan."
+      ],
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ]
     },
     "Validation": {
@@ -7548,6 +7708,22 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Din provperiod slutar den ${ textDate }. Du debiteras inte om du avbryter före ${ textDate }. ${ action }"
+      ],
+      "A change from another editor could not be read and is missing from this page.": [
+        "En ändring från en annan redigerare kunde inte läsas in och saknas på den här sidan."
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekräfta nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behåll ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgradera till ${ passBasicPlanTitle }"
       ]
     }
   }

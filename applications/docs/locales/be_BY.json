@@ -657,6 +657,21 @@
       ],
       "words out of": [
         "слоў з"
+      ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
+      "Export this version (as odt)": [
+        "Экспартаваць гэту версію (у фармаце odt)"
+      ],
+      "OpenDocument Text (.odt)": [
+        "Тэкст OpenDocument (.odt)"
+      ],
+      "Subscribe": [
+        "Падпісацца"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Разгрануць/згарнуць падпапкі ${ itemName }"
       ]
     },
     "Addon": {
@@ -2823,6 +2838,60 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Назва не паддаецца расшыфроўцы"
+      ],
+      "Failed to load the membership": [
+        "Не ўдалося загрузіць удзел"
+      ],
+      "The comment thread wasn't deleted.": [
+        "Каментарый гутаркі не быў выдалены."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Каментарый гутаркі не быў паўторна адкрыты."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Каментарый гутаркі не быў паўторна адкрыты: ён быў выдалены."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Каментарый гутаркі не быў вырашаны."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Каментарый гутаркі не быў вырашаны: ён быў выдалены."
+      ],
+      "The comment wasn't deleted.": [
+        "Каментарый не быў выдалены."
+      ],
+      "The suggestion wasn't accepted.": [
+        "Прапанова не была прынята."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Прапанова не была прынята: яе гутарка была выдалена."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Прапанова не была адхілена."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Прапанова не была адхілена: яе гутарка была выдалена."
+      ],
+      "The suggestion wasn't restored.": [
+        "Прапанова не была адноўлена."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Прапанова не была адноўлена: яе гутарка была выдалена."
+      ],
+      "We couldn't check whether you can take it out of trash.": [
+        "Не ўдалося праверыць, ці можна выняць яго са сметніцы."
+      ],
+      "Your comment wasn't saved.": [
+        "Ваш каментарый не быў захаваны."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Ваша рэдагаванне каментарыя не захавана."
+      ],
+      "Your reply wasn't saved.": [
+        "Ваш адказ не быў захаваны."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Ваш адказ не быў захаваны: каментарый гутаркі быў выдалены."
       ]
     },
     "Error message": {
@@ -3715,7 +3784,7 @@
         "Магчыма, што гэты дакумент не існуе або сістэма не змагла яго загрузіць. Перазагрузіце старонку і паўтарыце спробу."
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
-        "Магчыма, што ў вас недастаткова правоў для прагляду гэтага дакумента або ён проста не існуе. Паспрабуйце перазагрузіць старонку, каб паглядзець ці засталася праблема або звярніцеся да ўладальніка, каб атрымаць доступ да файла."
+        "Магчыма, што ў вас няма дазволу для прагляду гэтага дакумента або ён проста не існуе. Паспрабуйце перазагрузіць старонку, каб паглядзець ці засталася праблема або звярніцеся да ўладальніка, каб атрымаць доступ да файла."
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Гэта імя або псеўданім для вашай арганізацыі, якое будзе бачнае вашым карыстальнікам. Яго можна змяніць у любы час."
@@ -3862,7 +3931,7 @@
         "У вас ёсць адкрыты рахунак ${ dueDate } ${ payInvoiceLink }"
       ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
-        "Магчыма, што ў вас адсутнічаюць неабходныя правы, каб прагледзець яго з дапамогай выбранага ўліковага запісу. Паспрабуйце іншы ўліковы запіс або звярніцеся да ўладальніка для атрымання доступу."
+        "Магчыма, што ў вас няма дазволаў для прагляду яго з дапамогай выбранага ўліковага запісу. Паспрабуйце іншы ўліковы запіс або звярніцеся да ўладальніка, каб атрымаць доступ."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Вы страціце доступ да функцый тарыфнага плана ${ planTitle } пасля гэтай даты."
@@ -3977,6 +4046,39 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Вы ўсё яшчэ зможаце праглядаць даныя свайго ўласнага ўліковага запісу, але ўсе ўліковыя запісы карыстальнікаў будуць выдалены з вашай арганізацыі."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } дзень",
+        "${ daysRemaining } дні",
+        "${ daysRemaining } дзён",
+        "${ daysRemaining } дзён"
+      ],
+      "Can't connect": [
+        "Немагчыма падключыцца"
+      ],
+      "Comments are not available yet": [
+        "Каментарыі пакуль недаступныя"
+      ],
+      "Copy “${ version }” to clipboard": [
+        "Скапіяваць «${ version }» у буфер абмену"
+      ],
+      "Create the copy you asked for.": [
+        "Стварыце запытаную копію"
+      ],
+      "Creating new document…": [
+        "Стварэнне новага дакумента…"
+      ],
+      "Syncing latest changes…": [
+        "Сінхранізацыя апошніх змяненняў"
+      ],
+      "What you wrote:": [
+        "Што вы пісалі:"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Ліцэнзіі на памочніка ў напісанні больш не прадаюцца."
+      ],
+      "Your current document will be replaced with this version.": [
+        "Ваш бягучы дакумент быў заменены гэтай версіяй."
       ]
     },
     "Label": {
@@ -4270,6 +4372,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Назва не паддаецца расшыфроўцы"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Пароль уліковага запісу ${ BRAND_NAME }"
       ]
     },
     "Link": {
@@ -4424,11 +4529,41 @@
       ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "Двухкратнае выкарыстанне Basic"
+      ],
+      "5x Plus usage": [
+        "Выкарыстанне 5x Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту за карыстальніка"
+      ],
+      "Limited messages and chat history": [
+        "Абмежаваная колькасць паведамленняў і гісторыі чата"
+      ],
+      "More image generation": [
+        "Больш генерацый відарысаў"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Больш навыкаў, праектаў і запланаваных заданняў"
       ]
     },
     "lumo_2026: Info": {
       "For everyday chats": [
         "Для штодзённых чатаў"
+      ],
+      "For coding and building": [
+        "Для праграмавання і распрацоўкі"
+      ],
+      "For getting more done": [
+        "Для таго, каб зрабіць больш працы"
       ]
     },
     "mail_signup_2024: Info": {
@@ -5088,6 +5223,12 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Наша сістэма сканіруе цёмную сетку для праверкі на прадмет уцечкі адрасоў і псеўданімаў ${ BRAND_NAME }. Вы неадкладна будзеце апавешчаны ў выпадку, калі нешта будзе выяўлена."
+      ],
+      "${ n } device": [
+        "${ n } прылада",
+        "${ n } прылады",
+        "${ n } прылад",
+        "${ n } прылад"
       ]
     },
     "new_plans: feature highlight": {
@@ -5624,6 +5765,9 @@
       ],
       "Your settings have been changed successfully": [
         "Вашы налады былі паспяхова зменены"
+      ],
+      "Document deleted permanently": [
+        "Дакумент незваротна выдалены"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5862,6 +6006,39 @@
       ],
       "Team policies": [
         "Палітыка каманды"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } прылада на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылады на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } сховішча на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішчы на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Без ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Адсутнічае кіраванне палітыкай"
+      ],
+      "No reporting": [
+        "Без справаздачы"
+      ],
+      "Unlimited devices": [
+        "Неабмежаваная колькасць прылад"
+      ],
+      "Unlimited seats": [
+        "Неабмежаваная колькасць ліцэнзій"
+      ],
+      "Unlimited vaults": [
+        "Неабмежаваная колькасць сховішчаў"
+      ],
+      "You'll lose access to:": [
+        "Вы страціце доступ да:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -7663,6 +7840,19 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Ваш пробны перыяд завершыцца ${ textDate }. З вас не будзе спаганяцца плата, калі вы адмовіцеся да ${ textDate }. ${ action }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Пацвердзіць паніжэнне тарыфнага плана"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Пакінуць ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Панізіць да ${ passBasicPlanTitle }"
       ]
     }
   }

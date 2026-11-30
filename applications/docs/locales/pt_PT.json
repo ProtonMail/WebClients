@@ -119,7 +119,7 @@
         "Comentários"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
@@ -643,6 +643,12 @@
       ],
       "words out of": [
         "palavras de"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "mudar para ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Subscribe": [
+        "Subscrever"
       ]
     },
     "Addon": {
@@ -743,7 +749,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Eleve a produtividade do e-mail a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o ajude a escrever, responder e revisar os seus e-mails."
+        "Leve a produtividade do ''e-mail'' a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o(a) ajude a escrever, responder e fazer a revisão de texto das suas mensagens."
       ]
     },
     "Autocomplete": {
@@ -800,7 +806,7 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Aplicação para desktop ${ MAIL_APP_NAME }"
+        "Aplicação para computador ${ MAIL_APP_NAME }"
       ],
       "${ storageSize } storage": [
         "${ storageSize } de armazenamento"
@@ -2109,7 +2115,7 @@
         "Seja notificado se a sua palavra-passe ou outros dados tiverem sido divulgados por um serviço de terceiros."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
-        "Ajude a sua equipa a armazenar de forma segura as palavras-passe para informações confidenciais de negócios e clientes."
+        "Ajude a sua equipa a guardar com segurança as palavras-passe de informações empresariais e de clientes sensíveis."
       ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Permite-lhe adicionar instantaneamente ligações de reunião aos seus convites de evento."
@@ -2162,7 +2168,7 @@
         "Encontrei uma VPN com melhores funcionalidades."
       ],
       "I have not managed to connect": [
-        "Não consegui conectar-me"
+        "Eu não consegui ligar"
       ],
       "I only needed a VPN short-term": [
         "Eu só precisava de uma VPN por um período curto."
@@ -2369,7 +2375,7 @@
         "Os convites externos estão temporariamente desativados."
       ],
       "Failed to change permissions settings": [
-        "Falha ao alterar as definições de permissões"
+        "Não foi possível alterar as definições das permissões"
       ],
       "Failed to create folder": [
         "Erro na criação da pasta"
@@ -2378,7 +2384,7 @@
         "Erro ao criar o nó de partilha público"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "Não foi possível descodificar a palavra-passe do marcador: ${ message }"
+        "Não foi possível desencriptar a palavra-passe do marcador: ${ message }"
       ],
       "Failed to decrypt content key: ${ message }": [
         "Não foi possível desencriptar a chave do conteúdo: ${ message }"
@@ -2447,7 +2453,7 @@
         "O código de verificação não é válido."
       ],
       "Invitation not found": [
-        "Convite não foi encontrado."
+        "Convite não foi encontrado"
       ],
       "Item not found": [
         "Item não encontrado"
@@ -2666,6 +2672,66 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome não desencriptável"
+      ],
+      "Expiration date cannot be in the past": [
+        "A data de expiração não pode estar no passado"
+      ],
+      "Move operation aborted": [
+        "Operação de mover abortada"
+      ],
+      "The comment thread wasn't deleted.": [
+        "O tópico do comentário não foi eliminado."
+      ],
+      "The comment thread wasn't reopened.": [
+        "O tópico do comentário não foi reaberto."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "O tópico do comentário não foi reaberto: este foi eliminado."
+      ],
+      "The comment thread wasn't resolved.": [
+        "O tópico do comentário não foi resolvido."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "O tópico do comentário não foi resolvido: este foi eliminado."
+      ],
+      "The comment wasn't deleted.": [
+        "O comentário não foi eliminado."
+      ],
+      "The suggestion wasn't accepted.": [
+        "A sugestão não foi aceite."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "A sugestão não foi aceite: o seu tópico foi eliminado."
+      ],
+      "The suggestion wasn't rejected.": [
+        "A sugestão não foi rejeitada."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "A sugestão não foi rejeitada: o seu tópico foi eliminado."
+      ],
+      "The suggestion wasn't restored.": [
+        "A sugestão não foi restaurada."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "A sugestão não foi restaurada: o seu tópico foi eliminado."
+      ],
+      "Your comment wasn't saved.": [
+        "O seu comentário não foi guardado."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "A sua edição a um comentário não foi guardada."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "A sua edição não foi guardada: o comentário ou o seu tópico foi eliminado."
+      ],
+      "Your reply wasn't saved.": [
+        "A sua resposta não foi guardada."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "A sua resposta não foi guardada: o tópico do comentário foi eliminado."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "A sua sugestão não foi guardada, por isso, ninguém a pode aceitar ou rejeitar."
       ]
     },
     "Error message": {
@@ -3145,7 +3211,7 @@
         "Os governos e os ISPs podem monitorizar a sua atividade online. Ao ocultar o seu IP real e encriptar a sua atividade, a sua navegação torna-se privada."
       ],
       "Help us improve this experience by reporting the issue. If you’re comfortable sharing spreadsheet content, attach the debug information below to your report.": [
-        "Ajude-nos a melhorar esta experiência reportando o problema. Se se sentir à vontade para partilhar o conteúdo da folha de cálculo, anexe as informações de depuração abaixo ao seu relatório."
+        "Ajude-nos a melhorar esta experiência reportando o problema. Se se sentir à vontade para partilhar o conteúdo da folha de cálculo, anexe a informação de depuração em baixo ao seu relatório."
       ],
       "Hide table of contents": [
         "Ocultar tabela de conteúdos"
@@ -3705,6 +3771,28 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Ainda poderá ver os seus dados da conta, mas todas as contas de utilizador serão removidas da sua organização."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dias"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para evitar perder o acesso. ${ learnMoreLink }"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para continuar a sua subscrição. ${ learnMoreLink }"
+      ],
+      "What you wrote:": [
+        "O que escreveu:"
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Tem uma fatura em aberto ${ payInvoiceLink }"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "O seu acesso será em breve restringido. ${ subscribeLink } para manter as vantagens do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ou ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "O seu período de testes gratuito termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter os seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "Label": {
@@ -3959,6 +4047,9 @@
       ],
       "Your password (trusted contact)": [
         "A sua palavra-passe (contacto de confiança)"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Palavra-passe da conta ${ BRAND_NAME }"
       ]
     },
     "Link": {
@@ -3969,7 +4060,7 @@
         "Apoio ao Cliente"
       ],
       "Enforcing 2FA for organizations": [
-        "Aplicação da A2F para as organizações"
+        "Aplicação de 2FA para organizações"
       ],
       "How to add users": [
         "Como adicionar utilizadores"
@@ -4550,7 +4641,7 @@
         "Suporte para router"
       ],
       "Save time emailing": [
-        "Economize tempo ao enviar e-mails"
+        "Poupe tempo ao enviar mensagens"
       ],
       "Schedule and snooze emails for any time": [
         "Agende e adie e-mails para quando quiser"
@@ -4679,6 +4770,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Nós analisamos a dark web para verificar se os seus endereços ou aliases ${ BRAND_NAME } foram vazados e alertamo-lo imediatamente se encontrarmos algo."
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ]
     },
     "new_plans: feature highlight": {
@@ -4987,7 +5082,7 @@
         "Suporte para protocolos de partilha de ficheiros, como o BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "Envie o logo da sua empresa para personalizar a experiência das suas equipas nas aplicações Web da ${ BRAND_NAME }."
+        "Envie o logótipo da sua empresa para personalizar a experiência das suas equipas nas aplicações da Web da ${ BRAND_NAME }."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "Utilize os seus próprios endereços de domínio de e-mail personalizado. Por exemplo: você@oseunome.pt"
@@ -5142,7 +5237,7 @@
         "Os documentos recentes foram atualizados."
       ],
       "Setting updated. Editors can change permissions and share.": [
-        "Definição atualizada. Os editores podem alterar permissões e partilhar."
+        "Definição atualizada. Os editores podem alterar as permissões e partilhar."
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Definição atualizada. Os editores não podem alterar permissões ou partilhar."
@@ -5161,6 +5256,9 @@
       ],
       "Your settings have been changed successfully": [
         "As suas definições foram alteradas."
+      ],
+      "Document deleted permanently": [
+        "Documento eliminado para sempre"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5348,6 +5446,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "A sua subscrição completa do ${ planTitle } começa em ${ boldEndDate }."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "para continuar a utilizar todas as funcionalidades, depois do período de testes terminar."
       ]
     },
     "Page title": {
@@ -5388,6 +5489,32 @@
       ],
       "Team policies": [
         "Regras da equipa"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por utilizador",
+        "${ PASS_BASIC_DEVICES } dispositivos por utilizador"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cofre por utilizador",
+        "${ PASS_BASIC_VAULTS } cofres por utilizador"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } é gratuito. A sua conta continua ativa. As suas palavras-passe, chaves de acesso e as notas estão seguras no seu cofre, prontas para autopreencher."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sem ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sem gestão de política"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited vaults": [
+        "Cofres ilimitados"
+      ],
+      "You'll lose access to:": [
+        "Irá perder o acesso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -6356,10 +6483,10 @@
         "Alertas de violação de dados ${ strongArgument }"
       ],
       "Desktop app": [
-        "Aplicação de desktop"
+        "Aplicação para computador"
       ],
       "Help us keep the internet safe and private for everyone. Upgrade to a paid plan.": [
-        "Ajude-nos a manter a internet segura e privada para todos. Escolha um plano pago."
+        "Ajude-nos a manter a Internet segura e privada para todos. Atualize para um plano pago."
       ],
       "No ads or tracking": [
         "Sem anúncios ou rastreamento"
@@ -6506,7 +6633,7 @@
         "Computadores"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
@@ -7084,6 +7211,54 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "O seu período experimental termina em ${ textDate }. Não lhe será cobrado qualquer valor se cancelar antes de ${ textDate }. ${ action }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "5x Plus usage": [
+        "5x mais utilização Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Acesso à API, com um crédito de ${ credit } por mês"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Acesso à API, com um crédito de ${ credit } por mês por utilizador"
+      ],
+      "Everything in Basic, and:": [
+        "Tudo o que está incluído no plano Básico, e:"
+      ],
+      "Everything in Free, and:": [
+        "Tudo o que está incluído no plano Gratuito, e:"
+      ],
+      "Includes:": [
+        "Incluí:"
+      ],
+      "Limited messages and chat history": [
+        "Mensagens e histórico de conversas limitados"
+      ],
+      "Maximum image generation": [
+        "Geração de imagem máxima"
+      ],
+      "Maximum Skills and Projects": [
+        "Competências e Projetos Máximos"
+      ],
+      "More image generation": [
+        "Mais geração de imagem"
+      ],
+      "More usage": [
+        "Mais utilização"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar mudança para plano inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Manter ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "mudar para ${ passBasicPlanTitle }"
       ]
     }
   }
