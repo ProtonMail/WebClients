@@ -68,6 +68,10 @@ describe('unauthenticated api human verification', () => {
         const [event] = events;
         expect(event.type).toBe('handle-verification');
         expect(event.type === 'handle-verification' && event.payload.token).toBe('hv-token');
+        expect(event.type === 'handle-verification' && event.payload.sessionNotification).toEqual({
+            uid: UID,
+            destinations: [],
+        });
         // The app handler is opted out of, so the request itself asks to be left alone
         const [config] = api.mock.calls[api.mock.calls.length - 2];
         expect(config.ignoreHandler).toContain(API_CUSTOM_ERROR_CODES.HUMAN_VERIFICATION_REQUIRED);
