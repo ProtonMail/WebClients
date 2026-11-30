@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
@@ -9,13 +10,13 @@ import useFeature from '@proton/features/useFeature';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 import { getStaticURL } from '@proton/shared/lib/helpers/url';
-import { getIsB2BAudienceFromPlan } from '@proton/shared/lib/payments/plan/helpers';
 
 import './AliasPromotionSection.scss';
 
 const AliasPromotionSection = () => {
     const [user] = useUser();
-    const [subscription] = useSubscription();
+    const [subscriptions, loadingSubscriptions] = useAllSubscriptions();
+    const [entitlements, loadingEntitlements] = useEntitlementChecksForOrgAndUser();
     const { feature, loading, update } = useFeature(FeatureCode.AliasPromotion);
 
     const title = user.hasPaidMail
@@ -24,12 +25,13 @@ const AliasPromotionSection = () => {
 
     if (
         loading ||
+        loadingSubscriptions ||
+        loadingEntitlements ||
         !feature ||
         !feature.Value ||
-        !subscription ||
-        !subscription.Plans ||
+        !subscriptions?.length ||
         user.hasPaidPass ||
-        getIsB2BAudienceFromPlan(subscription.Plans[0].Name) // Exclude B2B users
+        entitlements.isB2B
     ) {
         return null;
     }

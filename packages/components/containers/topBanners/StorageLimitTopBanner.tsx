@@ -18,7 +18,7 @@ interface Props {
 
 const StorageLimitTopBanner = ({ app }: Props) => {
     const [user] = useUser();
-    const [subscription] = useSubscriptionForApp();
+    const [subscription] = useSubscriptionForApp(app);
     const { APP_NAME } = useConfig();
     const [ignoreStorageLimit, setIgnoreStorageLimit] = useLocalState(false, `${IGNORE_STORAGE_LIMIT_KEY}${user.ID}`);
 
