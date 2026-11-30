@@ -7,13 +7,14 @@ import { CompatRouter, Route, Routes } from 'react-router-dom-v5-compat'
 
 import { ConfigContext } from '@proton/app-context/configContext'
 import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsUrlContextProvider } from '~/utils/docs-url-bar'
 import type { DocumentViewerV2Props } from './__components/DocumentViewerV2'
 import DocumentPageV2 from './page'
+
+vi.mock('./__utils/useCreateDocumentNode', () => ({ useCreateDocumentNode: () => vi.fn() }))
 
 // The viewer has its own tests for downloading, or opening the history, once it shows the document; here, what the page
 // tells it, and across a retry, which remounts it
@@ -133,7 +134,7 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
               <CompatRouter>
                 <DocsUrlContextProvider>
                   <Routes>
-                    <Route path="/doc2" element={<DocumentPageV2 driveCompat={{} as DriveCompat} />} />
+                    <Route path="/doc2" element={<DocumentPageV2 />} />
                   </Routes>
                 </DocsUrlContextProvider>
               </CompatRouter>

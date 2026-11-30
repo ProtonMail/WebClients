@@ -1,4 +1,4 @@
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
+import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
 import { getDrive } from '@proton/drive/sdk'
 import { DocsApiError } from '@proton-docs/realtime-sdk'
 
@@ -12,6 +12,7 @@ import {
   trashNode,
 } from './documentFileActions'
 
+vi.mock('./getMyFilesNodeMeta', () => ({ getMyFilesNodeMeta: vi.fn() }))
 vi.mock('@proton/drive/sdk', async () => ({ ...(await vi.importActual('@proton/drive/sdk')), getDrive: vi.fn() }))
 
 const drive = {
@@ -20,7 +21,7 @@ const drive = {
   getNodeHierarchy: vi.fn(),
   getAvailableName: vi.fn(),
 }
-const driveCompat = { getMyFilesNodeMeta: vi.fn(), createDocumentNode: vi.fn() }
+const createDocumentNode = vi.fn()
 const client = { seedInitialCommit: vi.fn() }
 const STATE = new Uint8Array([1, 2, 3])
 
@@ -28,7 +29,7 @@ function duplicate(node: { uid: string; parentUid?: string }, canOrganize = true
   return duplicateWithState(STATE, 'Plans (copy)', {
     node,
     canOrganize,
-    driveCompat: driveCompat as unknown as DriveCompat,
+    createDocumentNode,
     client,
   })
 }
@@ -43,8 +44,8 @@ describe('documentFileActions', () => {
   beforeEach(() => {
     vi.mocked(getDrive).mockReturnValue(drive as unknown as ReturnType<typeof getDrive>)
     drive.getAvailableName.mockImplementation(async (_parentUid: string, name: string) => `${name} (1)`)
-    driveCompat.getMyFilesNodeMeta.mockResolvedValue({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
-    driveCompat.createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'COPY', keys: {} })
+    vi.mocked(getMyFilesNodeMeta).mockResolvedValue({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
+    createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'COPY', keys: {} })
     client.seedInitialCommit.mockResolvedValue({ commitId: 'COMMIT' })
   })
   afterEach(() => vi.clearAllMocks())
@@ -68,11 +69,7 @@ describe('documentFileActions', () => {
     })
 
     expect(drive.getAvailableName).toHaveBeenCalledWith('VOLUME~PARENT', 'Plans (copy)', 'file')
-    expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
-      { volumeId: 'VOLUME', linkId: 'PARENT' },
-      'Plans (copy) (1)',
-      'doc',
-    )
+    expect(createDocumentNode).toHaveBeenCalledWith({ volumeId: 'VOLUME', linkId: 'PARENT' }, 'Plans (copy) (1)', 'doc')
     expect(client.seedInitialCommit).toHaveBeenCalledWith({
       nodeMeta: { volumeId: 'VOLUME', linkId: 'COPY' },
       state: STATE,
@@ -82,13 +79,13 @@ describe('documentFileActions', () => {
   test('duplicateWithState without a parent folder creates the copy in My files', async () => {
     await duplicate({ uid: 'VOLUME~LINK' })
 
-    expect(driveCompat.createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
+    expect(createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
   })
 
   test('duplicateWithState creates the copy in My files for a user who may not organize the node', async () => {
     await duplicate({ uid: 'VOLUME~LINK', parentUid: 'VOLUME~PARENT' }, false)
 
-    expect(driveCompat.createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
+    expect(createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
   })
 
   test("duplicateWithState rejects with the SDK's seed error", async () => {

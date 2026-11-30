@@ -2,7 +2,6 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 import { useNotifications } from '@proton/app-context/useNotifications'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAlert'
 import { useMoveItemsModal } from '@proton/drive/public/moveItemsModal'
 import type { NodeEntity } from '@proton/drive/sdk'
@@ -34,6 +33,7 @@ import type { EditorInvoker } from './EditorInvoker'
 import { canOrganizeDocument, type DocumentRole } from './getDocumentRole'
 import { getNodeName } from './getNodeName'
 import type { AlertProps } from './useStopFollowUps'
+import type { CreateDocumentNode } from './useCreateDocumentNode'
 
 export type TrashState = 'not_trashed' | 'trashing' | 'trashed' | 'restoring'
 
@@ -83,13 +83,13 @@ type TrashStatus = {
 export function useDocumentFileActions({
   node,
   role,
-  driveCompat,
+  createDocumentNode,
   client,
   exportInvoker,
 }: {
   node: NodeEntity | undefined
   role: DocumentRole
-  driveCompat: DriveCompat
+  createDocumentNode: CreateDocumentNode
   /** Seeds the copy Make a copy creates */
   client: SeedingClient
   exportInvoker: Pick<EditorInvoker, 'exportData'> | undefined
@@ -146,7 +146,7 @@ export function useDocumentFileActions({
     setIsCreatingSpreadsheet(true)
     // Opened on the click, so no popup blocker stops it after the creation
     const newWindow = getNewWindow()
-    createSpreadsheet(node, canOrganize, driveCompat)
+    createSpreadsheet(node, canOrganize, createDocumentNode)
       .then(
         (nodeMeta) => newWindow.handle.location.assign(getSpreadsheetHref(nodeMeta, getLocalID())),
         (error) => {
@@ -184,7 +184,7 @@ export function useDocumentFileActions({
     // Started in a promise, so a getState that throws at once still closes the window and frees the next copy
     return Promise.resolve()
       .then(getState)
-      .then((state) => duplicateWithState(state, copyName, { node, canOrganize, driveCompat, client }))
+      .then((state) => duplicateWithState(state, copyName, { node, canOrganize, createDocumentNode, client }))
       .then(
         (copy) => newWindow.handle.location.assign(getDocumentHref(copy, getLocalID())),
         (error) => {

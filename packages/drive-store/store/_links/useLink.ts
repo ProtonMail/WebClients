@@ -6,10 +6,8 @@ import { fromUnixTime, isAfter } from 'date-fns';
 import { c } from 'ttag';
 
 import { queryFileRevision } from '@proton/shared/lib/api/drive/files';
-import { queryGetLink } from '@proton/shared/lib/api/drive/link';
 import { RESPONSE_CODE } from '@proton/shared/lib/drive/constants';
 import type { DriveFileRevisionResult } from '@proton/shared/lib/interfaces/drive/file';
-import type { LinkMetaResult } from '@proton/shared/lib/interfaces/drive/link';
 import { decryptSigned } from '@proton/shared/lib/keys/driveKeys';
 import type { VerificationKeysCallback } from '@proton/shared/lib/keys/drivePassphrase';
 import { decryptPassphrase, getDecryptedSessionKey } from '@proton/shared/lib/keys/drivePassphrase';
@@ -19,22 +17,21 @@ import { EnrichedError } from '../../utils/errorHandling/EnrichedError';
 import { getIsPublicContext } from '../../utils/getIsPublicContext';
 import type { MetricUserPlan } from '../../utils/type/MetricTypes';
 import { tokenIsValid } from '../../utils/url/token';
-import { linkMetaToEncryptedLink, revisionPayloadToRevision } from '../_api/transformers';
+import { revisionPayloadToRevision } from '../_api/transformers';
 import useDebouncedRequest from '../_api/useDebouncedRequest';
-import integrityMetrics, { type IntegrityMetrics, type VerificationKey } from '../_crypto/integrityMetrics';
-import useDriveCrypto from '../_crypto/useDriveCrypto';
+import type { IntegrityMetrics, VerificationKey } from '../_crypto/integrityMetrics';
+import type useDriveCrypto from '../_crypto/useDriveCrypto';
 import { type Share, ShareType, type ShareTypeStringWithPublic, type ShareWithKey } from '../_shares/interface';
 import { getShareTypeString } from '../_shares/shareType';
-import useDefaultShare from '../_shares/useDefaultShare';
-import { useDirectSharingInfo } from '../_shares/useDirectSharingInfo';
-import useShare from '../_shares/useShare';
-import { useGetMetricsUserPlan } from '../_user/useGetMetricsUserPlan';
+import type useDefaultShare from '../_shares/useDefaultShare';
+import type { useDirectSharingInfo } from '../_shares/useDirectSharingInfo';
+import type useShare from '../_shares/useShare';
 import useDebouncedFunction from '../_utils/useDebouncedFunction';
 import { decryptExtendedAttributes } from './extendedAttributes';
 import type { DecryptedLink, EncryptedLink, SignatureIssueLocation, SignatureIssues } from './interface';
 import { isDecryptedLinkSame } from './link';
-import useLinksKeys from './useLinksKeys';
-import useLinksState from './useLinksState';
+import type useLinksKeys from './useLinksKeys';
+import type useLinksState from './useLinksState';
 
 // Interval should not be too low to not cause spikes on the server but at the
 // same time not too high to not overflow available memory on the device.
@@ -67,49 +64,6 @@ const generateCorruptDecryptedLink = (encryptedLink: EncryptedLink, name: string
     trashed: encryptedLink.trashed,
     volumeId: encryptedLink.volumeId,
 });
-
-export default function useLink() {
-    const linksKeys = useLinksKeys();
-    const linksState = useLinksState();
-    const { getVerificationKey } = useDriveCrypto();
-    const { getSharePrivateKey, getShare } = useShare();
-    const { getDefaultShareAddressEmail } = useDefaultShare();
-    const { getDirectSharingInfo } = useDirectSharingInfo();
-
-    const userPlan = useGetMetricsUserPlan();
-
-    const debouncedRequest = useDebouncedRequest();
-    const fetchLink = async (abortSignal: AbortSignal, shareId: string, linkId: string): Promise<EncryptedLink> => {
-        const { Link } = await debouncedRequest<LinkMetaResult>(
-            {
-                ...queryGetLink(shareId, linkId),
-                // Ignore HTTP errors (e.g. "Not Found", "Unprocessable Entity"
-                // etc). Not every `fetchLink` call relates to a user action
-                // (it might be a helper function for a background job). Hence,
-                // there are potential cases when displaying such messages will
-                // confuse the user. Every higher-level caller should handle it
-                // based on the context.
-                silence: true,
-            },
-            abortSignal
-        );
-        return linkMetaToEncryptedLink(Link, shareId);
-    };
-
-    return useLinkInner(
-        fetchLink,
-        linksKeys,
-        linksState,
-        getVerificationKey,
-        getSharePrivateKey,
-        getShare,
-        getDefaultShareAddressEmail,
-        getDirectSharingInfo,
-        userPlan,
-        integrityMetrics,
-        CryptoProxy.importPrivateKey
-    );
-}
 
 export function useLinkInner(
     fetchLink: (abortSignal: AbortSignal, shareId: string, linkId: string) => Promise<EncryptedLink>,

@@ -12,14 +12,12 @@ import type { LoggerInterface } from '@proton/shared/lib/logs'
 import type { ImageProxyParams } from '../Api/Types/ImageProxyParams'
 import type { CustomWindow } from './Window'
 import type { MetricService } from '../Services/Metrics/MetricService'
-import type { DriveCompatWrapper } from '@proton/drive-store/lib/DriveCompatWrapper'
 import type { PublicDocLoader } from '../Services/DocumentLoader/PublicDocLoader'
 import type { HttpHeaders } from '../Api/Types/HttpHeaders'
 import type { DuplicateDocument } from '../UseCase/DuplicateDocument'
 import type { UnleashClient } from '@proton/unleash/UnleashClient'
 import { UserState } from '../State/UserState'
 import type { DocumentState, PublicDocumentState } from '../State/DocumentState'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import type { APP_NAMES } from '@proton/shared/lib/constants'
 import type { DocsApi } from '../Api/DocsApi'
 
@@ -33,7 +31,7 @@ export class Application implements ApplicationInterface {
     this.protonApi,
     this.imageProxyParams,
     this.publicContextHeaders,
-    this.compatWrapper,
+    this.mode,
     this.appName,
     this.appVersion,
     this.unleashClient,
@@ -45,7 +43,8 @@ export class Application implements ApplicationInterface {
     private protonApi: Api,
     private publicContextHeaders: HttpHeaders | undefined,
     private imageProxyParams: ImageProxyParams | undefined,
-    public compatWrapper: DriveCompatWrapper,
+    /** Private: the signed-in app. Public: a document opened through a public link. */
+    private mode: 'private' | 'public',
     private appName: APP_NAMES,
     private appVersion: string,
     private unleashClient: UnleashClient,
@@ -54,16 +53,12 @@ export class Application implements ApplicationInterface {
     this.deps.get<MetricService>(App_TYPES.MetricService).initialize()
   }
 
-  public updateCompatInstance(dto: { userCompat?: DriveCompat }) {
-    this.compatWrapper.updateCompatInstance(dto)
-  }
-
   destroy(): void {
     this.logger.info('Destroying application')
 
     this.websocketService.destroy()
 
-    if (this.compatWrapper.getCompatType() === 'private') {
+    if (this.mode === 'private') {
       this.privateDocLoader.destroy()
     } else {
       this.publicDocLoader.destroy()
@@ -85,7 +80,7 @@ export class Application implements ApplicationInterface {
   }
 
   public getDocLoader(): DocLoaderInterface<DocumentState | PublicDocumentState> {
-    if (this.compatWrapper.getCompatType() === 'public') {
+    if (this.mode === 'public') {
       return this.publicDocLoader
     } else {
       return this.privateDocLoader
@@ -93,7 +88,7 @@ export class Application implements ApplicationInterface {
   }
 
   private get publicDocLoader(): DocLoaderInterface<PublicDocumentState> {
-    if (this.compatWrapper.getCompatType() !== 'public') {
+    if (this.mode !== 'public') {
       throw new Error('Public mode is not supported in private mode')
     }
 
@@ -101,7 +96,7 @@ export class Application implements ApplicationInterface {
   }
 
   private get privateDocLoader(): DocLoaderInterface<DocumentState> {
-    if (this.compatWrapper.getCompatType() !== 'private') {
+    if (this.mode !== 'private') {
       throw new Error('Private mode is not supported in public mode')
     }
 
@@ -112,7 +107,7 @@ export class Application implements ApplicationInterface {
    * Whether we are in a public document context, either as a public viewer or as a public editor.
    */
   public get isPublicMode(): boolean {
-    return this.compatWrapper.getCompatType() === 'public'
+    return this.mode === 'public'
   }
 
   public get createEmptyDocumentForConversionUseCase(): CreateEmptyDocumentForConversion {

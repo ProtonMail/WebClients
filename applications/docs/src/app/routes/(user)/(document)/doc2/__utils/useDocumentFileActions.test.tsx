@@ -2,7 +2,7 @@ import { act, render, renderHook, screen, waitFor } from '@testing-library/react
 import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
 
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
+import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
 import { MemberRole, type NodeEntity, getDrive } from '@proton/drive/sdk'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 import { getNewWindow } from '@proton/shared/lib/helpers/window'
@@ -13,6 +13,7 @@ import type { DocumentRole } from './getDocumentRole'
 import { type DocumentFileActions, useDocumentFileActions } from './useDocumentFileActions'
 
 let mockIsSheetsEnabled = true
+vi.mock('./getMyFilesNodeMeta', () => ({ getMyFilesNodeMeta: vi.fn() }))
 vi.mock('~/utils/flags', () => ({ useIsSheetsEnabled: () => mockIsSheetsEnabled }))
 const mockCreateNotification = vi.fn()
 vi.mock('@proton/app-context/useNotifications', () => ({
@@ -44,7 +45,7 @@ const drive = {
   getNodeHierarchy: vi.fn(),
   getAvailableName: vi.fn(),
 }
-const driveCompat = { getMyFilesNodeMeta: vi.fn(), createDocumentNode: vi.fn() }
+const createDocumentNode = vi.fn()
 const STATE = new Uint8Array([1, 2, 3])
 const client = { seedInitialCommit: vi.fn() }
 const exportInvoker = { exportData: vi.fn() }
@@ -80,8 +81,8 @@ describe('useDocumentFileActions', () => {
     drive.trashNodes.mockImplementation(() => results({ ok: true }))
     drive.restoreNodes.mockImplementation(() => results({ ok: true }))
     drive.getAvailableName.mockImplementation(async (_parentUid: string, name: string) => name)
-    driveCompat.getMyFilesNodeMeta.mockResolvedValue({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
-    driveCompat.createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'SHEET', keys: {} })
+    vi.mocked(getMyFilesNodeMeta).mockResolvedValue({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
+    createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'SHEET', keys: {} })
     client.seedInitialCommit.mockResolvedValue({ commitId: 'COMMIT' })
     exportInvoker.exportData.mockResolvedValue(STATE)
   })
@@ -141,7 +142,7 @@ describe('useDocumentFileActions', () => {
         'Untitled spreadsheet 2026-11-10 09.00.00',
         'file',
       )
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
+      expect(createDocumentNode).toHaveBeenCalledWith(
         { volumeId: 'VOLUME', linkId: 'PARENT' },
         'Untitled spreadsheet 2026-11-10 09.00.00',
         'sheet',
@@ -157,8 +158,8 @@ describe('useDocumentFileActions', () => {
 
       act(() => result.current.newSpreadsheet())
 
-      await waitFor(() => expect(driveCompat.createDocumentNode).toHaveBeenCalled())
-      expect(driveCompat.createDocumentNode.mock.calls[0][1]).toBe('Untitled spreadsheet 2026-11-10 09.00.00 (1)')
+      await waitFor(() => expect(createDocumentNode).toHaveBeenCalled())
+      expect(createDocumentNode.mock.calls[0][1]).toBe('Untitled spreadsheet 2026-11-10 09.00.00 (1)')
     })
 
     test('without a parent folder, creates the sheet in My files', async () => {
@@ -166,8 +167,8 @@ describe('useDocumentFileActions', () => {
 
       act(() => result.current.newSpreadsheet())
 
-      await waitFor(() => expect(driveCompat.createDocumentNode).toHaveBeenCalled())
-      expect(driveCompat.createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
+      await waitFor(() => expect(createDocumentNode).toHaveBeenCalled())
+      expect(createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
     })
 
     test.each([
@@ -178,13 +179,13 @@ describe('useDocumentFileActions', () => {
 
       act(() => result.current.newSpreadsheet())
 
-      await waitFor(() => expect(driveCompat.createDocumentNode).toHaveBeenCalled())
+      await waitFor(() => expect(createDocumentNode).toHaveBeenCalled())
       expect(drive.getAvailableName.mock.calls[0][0]).toBe('MYVOLUME~MYFILES')
-      expect(driveCompat.createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
+      expect(createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
     })
 
     test('a failed creation closes the window and says so', async () => {
-      driveCompat.createDocumentNode.mockRejectedValue(new Error('Offline'))
+      createDocumentNode.mockRejectedValue(new Error('Offline'))
       const { result } = renderActions()
 
       act(() => result.current.newSpreadsheet())
@@ -197,7 +198,7 @@ describe('useDocumentFileActions', () => {
 
     test('a second click while creating creates nothing more', async () => {
       const creation = deferred<{ volumeId: string; linkId: string }>()
-      driveCompat.createDocumentNode.mockReturnValue(creation.promise)
+      createDocumentNode.mockReturnValue(creation.promise)
       const { result } = renderActions()
 
       act(() => {
@@ -218,12 +219,12 @@ describe('useDocumentFileActions', () => {
       act(() => result.current.newSpreadsheet())
 
       expect(getNewWindow).not.toHaveBeenCalled()
-      expect(driveCompat.createDocumentNode).not.toHaveBeenCalled()
+      expect(createDocumentNode).not.toHaveBeenCalled()
     })
   })
 
   describe('Make a copy', () => {
-    beforeEach(() => driveCompat.createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'COPY', keys: {} }))
+    beforeEach(() => createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'COPY', keys: {} }))
 
     test('opens a window on the click, seeds a copy of what the editor holds next to the document, then opens it in doc2', async () => {
       const { result } = renderActions()
@@ -235,7 +236,7 @@ describe('useDocumentFileActions', () => {
       await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
       expect(exportInvoker.exportData).toHaveBeenCalledWith('yjs')
       expect(drive.getAvailableName).toHaveBeenCalledWith('VOLUME~PARENT', 'Plans (copy 2026-11-10 09.00.00)', 'file')
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
+      expect(createDocumentNode).toHaveBeenCalledWith(
         { volumeId: 'VOLUME', linkId: 'PARENT' },
         'Plans (copy 2026-11-10 09.00.00)',
         'doc',
@@ -285,7 +286,7 @@ describe('useDocumentFileActions', () => {
       act(() => result.current.makeACopy())
 
       await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
-      expect(driveCompat.createDocumentNode).not.toHaveBeenCalled()
+      expect(createDocumentNode).not.toHaveBeenCalled()
       expect(newWindow.close).toHaveBeenCalled()
       renderModals(result.current)
       expect(screen.getByRole('dialog', { hidden: true })).toHaveTextContent('Something went wrong')
@@ -322,7 +323,7 @@ describe('useDocumentFileActions', () => {
       await act(async () => seed.resolve({ commitId: 'COMMIT' }))
 
       expect(getNewWindow).toHaveBeenCalledTimes(1)
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledTimes(1)
+      expect(createDocumentNode).toHaveBeenCalledTimes(1)
       await waitFor(() => expect(newWindow.handle.location.assign).toHaveBeenCalledTimes(1))
     })
 
@@ -335,7 +336,7 @@ describe('useDocumentFileActions', () => {
       act(() => result.current.makeACopy())
 
       await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
-      expect(driveCompat.createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
+      expect(createDocumentNode.mock.calls[0][0]).toEqual({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
     })
 
     test('does nothing until the editor shows the document', () => {
@@ -351,7 +352,7 @@ describe('useDocumentFileActions', () => {
   describe('Make a copy of a revision', () => {
     const REVISION_STATE = new Uint8Array([4, 5, 6])
 
-    beforeEach(() => driveCompat.createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'COPY', keys: {} }))
+    beforeEach(() => createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'COPY', keys: {} }))
 
     test('seeds a copy with the given state, as Make a copy names and places it, without the editor, then opens it in doc2', async () => {
       const { result } = renderActions({ exportInvoker: undefined })
@@ -366,7 +367,7 @@ describe('useDocumentFileActions', () => {
       await act(() => done)
       expect(result.current.isMakingACopy).toBe(false)
       expect(exportInvoker.exportData).not.toHaveBeenCalled()
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
+      expect(createDocumentNode).toHaveBeenCalledWith(
         { volumeId: 'VOLUME', linkId: 'PARENT' },
         'Plans (copy 2026-11-10 09.00.00)',
         'doc',
@@ -812,7 +813,7 @@ function renderActions(
       useDocumentFileActions({
         node,
         role,
-        driveCompat: driveCompat as unknown as DriveCompat,
+        createDocumentNode,
         client,
         exportInvoker: editor,
       }),

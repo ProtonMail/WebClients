@@ -1,9 +1,6 @@
 import GlobalLoader from '@proton/components/components/globalLoader/GlobalLoader'
 import GlobalLoaderProvider from '@proton/components/components/globalLoader/GlobalLoaderProvider'
 import LocationErrorBoundary from '@proton/components/containers/app/LocationErrorBoundary'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
-import { DriveStoreProvider } from '@proton/drive-store/lib/DriveStoreProvider'
-import { useDriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import { Suspense, lazy } from 'react'
 import { Routes, Route, useSearchParams, Navigate } from 'react-router-dom-v5-compat'
 
@@ -33,11 +30,9 @@ export function AppContainer() {
     <GlobalLoaderProvider>
       <GlobalLoader />
       <LocationErrorBoundary>
-        <DriveStoreProvider>
-          <DocsUrlContextProvider>
-            <Content />
-          </DocsUrlContextProvider>
-        </DriveStoreProvider>
+        <DocsUrlContextProvider>
+          <Content />
+        </DocsUrlContextProvider>
       </LocationErrorBoundary>
     </GlobalLoaderProvider>
   )
@@ -47,13 +42,12 @@ export function AppContainer() {
 // -------
 
 function Content() {
-  const driveCompat = useDriveCompat()
-  const application = useInitializeApplication({ driveCompat })
+  const application = useInitializeApplication()
   useCoreEventSubscription()
   return (
     <ApplicationProvider application={application}>
       <DocsNotificationsProvider>
-        <AppRoutes driveCompat={driveCompat} />
+        <AppRoutes />
       </DocsNotificationsProvider>
     </ApplicationProvider>
   )
@@ -66,9 +60,7 @@ const DocumentPage = lazy(() => import('../(document)/doc/page'))
 const DocumentPageV2 = lazy(() => import('../(document)/doc2/page'))
 const HomepagePage = lazy(() => import('../(homepage)/recents/page'))
 
-type AppRoutesProps = { driveCompat: DriveCompat }
-
-function AppRoutes({ driveCompat }: AppRoutesProps) {
+function AppRoutes() {
   const isRealtimeSdkEnabled = useRealtimeSdkEnabled()
 
   const documentPage = (
@@ -79,7 +71,7 @@ function AppRoutes({ driveCompat }: AppRoutesProps) {
 
   const documentPageV2 = (
     <Suspense fallback={<PrivateBootScreen />}>
-      <DocumentPageV2 driveCompat={driveCompat} />
+      <DocumentPageV2 />
     </Suspense>
   )
 

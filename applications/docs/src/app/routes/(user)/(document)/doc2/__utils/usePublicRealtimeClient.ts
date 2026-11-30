@@ -4,9 +4,8 @@ import { useGetAddresses } from '@proton/account/addresses/hooks'
 import { useGetAddressKeys } from '@proton/account/addressKeys/hooks'
 import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
-import { type Author, generateNodeUid, getDrive } from '@proton/drive/sdk'
+import { type Author, generateNodeUid } from '@proton/drive/sdk'
 import { getClientID } from '@proton/shared/lib/apps/helper'
-import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors'
 import { getAppVersionStr } from '@proton/shared/lib/fetch/headers'
 import { getIsAddressEnabled } from '@proton/shared/lib/helpers/address'
 import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email'
@@ -15,6 +14,7 @@ import { type DocumentKeys, type PublicNodeMeta, createClient } from '@proton-do
 import { useApplication } from '~/utils/application-context'
 
 import { createDocsApiFetch } from './createDocsApiFetch'
+import { getMyFilesRootFolder } from './getMyFilesNodeMeta'
 import { getWebSocketServerURL } from './getWebSocketServerURL'
 import { type PublicLinkHandoff, getPublicAuthHeaders } from './publicLink'
 import { signRealtimeDocumentUpdate } from './signRealtimeDocumentUpdate'
@@ -108,22 +108,6 @@ function useGetDefaultShareAddressKeys() {
     }
     return { userAddressPrivateKey: keys[0].privateKey, userOwnAddress: address.Email }
   }, [getAddressKeys, getAddresses])
-}
-
-// Copied from `packages/docs-core/lib/DriveSDK/getMyFilesNodeMeta.ts`, its `getMyFilesRootFolder`.
-async function getMyFilesRootFolder() {
-  const drive = getDrive()
-  // No debounce and cache - done by SDK
-  try {
-    return await drive.getMyFilesRootFolder()
-  } catch (error) {
-    if ((error as { code?: number })?.code === API_CUSTOM_ERROR_CODES.ALREADY_EXISTS) {
-      // Another Drive client created the fresh account's main volume first.
-      // The SDK cache is updated after the failed creation, so retry the lookup once.
-      return drive.getMyFilesRootFolder()
-    }
-    throw error
-  }
 }
 
 function getAuthorEmail(author: Author) {

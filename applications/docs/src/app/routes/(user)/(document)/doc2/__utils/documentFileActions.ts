@@ -1,6 +1,5 @@
 import type { DocumentType, NodeMeta } from '@proton/docs-shared/BasicTypes'
 import { getDocumentActionUrl } from '@proton/docs-shared/URL/getDocumentActionUrl'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import {
   type NodeEntity,
   NodeType,
@@ -18,6 +17,8 @@ import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
 import { DOCUMENT_V2_PATH } from '~/utils/docs-url-bar'
 import { constructDriveFolderUrl } from '~/utils/open-drive-folder'
 import type { useRealtimeClient } from './useRealtimeClient'
+import type { CreateDocumentNode } from './useCreateDocumentNode'
+import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
 
 type DocumentNode = Pick<NodeEntity, 'uid' | 'parentUid'>
 
@@ -55,29 +56,29 @@ export function getNewDocumentHref(node: DocumentNode, canOrganize: boolean, loc
 export async function createDocumentNextTo(
   node: DocumentNode | undefined,
   canOrganize: boolean,
-  driveCompat: DriveCompat,
+  createDocumentNode: CreateDocumentNode,
   name: string,
   documentType: DocumentType,
 ): Promise<NodeMeta> {
-  const folder = getSiblingFolder(node, canOrganize) ?? (await driveCompat.getMyFilesNodeMeta())
+  const folder = getSiblingFolder(node, canOrganize) ?? (await getMyFilesNodeMeta())
   const availableName = await getDrive().getAvailableName(
     generateNodeUid(folder.volumeId, folder.linkId),
     name,
     NodeType.File,
   )
-  const { volumeId, linkId } = await driveCompat.createDocumentNode(folder, availableName, documentType)
+  const { volumeId, linkId } = await createDocumentNode(folder, availableName, documentType)
   return { volumeId, linkId }
 }
 
 export async function createSpreadsheet(
   node: DocumentNode,
   canOrganize: boolean,
-  driveCompat: DriveCompat,
+  createDocumentNode: CreateDocumentNode,
 ): Promise<NodeMeta> {
   return createDocumentNextTo(
     node,
     canOrganize,
-    driveCompat,
+    createDocumentNode,
     getDefaultDocumentName('sheet', getPlatformFriendlyDateForFileName()),
     'sheet',
   )
@@ -95,11 +96,11 @@ export async function duplicateWithState(
   {
     node,
     canOrganize,
-    driveCompat,
+    createDocumentNode,
     client,
-  }: { node?: DocumentNode; canOrganize?: boolean; driveCompat: DriveCompat; client: SeedingClient },
+  }: { node?: DocumentNode; canOrganize?: boolean; createDocumentNode: CreateDocumentNode; client: SeedingClient },
 ): Promise<NodeMeta> {
-  const copy = await createDocumentNextTo(node, canOrganize ?? false, driveCompat, name, 'doc')
+  const copy = await createDocumentNextTo(node, canOrganize ?? false, createDocumentNode, name, 'doc')
   await client.seedInitialCommit({ nodeMeta: copy, state })
   return copy
 }

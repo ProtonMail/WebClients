@@ -6,7 +6,6 @@ import { CompatRouter, Link, Route, Routes, useLocation } from 'react-router-dom
 
 import { ConfigContext } from '@proton/app-context/configContext'
 import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import { MemberRole, generateNodeUid, getDrive } from '@proton/drive/sdk'
 import { SupportedProtonDocsMimeTypes } from '@proton/shared/lib/drive/constants'
 import { setLocation } from '@proton/vitest-config/setLocation'
@@ -22,8 +21,11 @@ import { EDITOR_FRAME_READY_TIMEOUT_MS } from './__utils/loadDocument'
 import { DocsLoadMark } from './__utils/loadMarks'
 import { docsLoadMarks, withNodePerformance } from './__utils/loadMarksTesting'
 import DocumentPageV2 from './page'
+import { getMyFilesNodeMeta } from './__utils/getMyFilesNodeMeta'
 
 let mockEmailOptInFlag = false
+vi.mock('./__utils/getMyFilesNodeMeta', () => ({ getMyFilesNodeMeta: vi.fn() }))
+vi.mock('./__utils/useCreateDocumentNode', () => ({ useCreateDocumentNode: () => createDocumentNode }))
 vi.mock('~/utils/flags', () => ({
   useIsSheetsEnabled: () => true,
   useIsDarkThemeEnabled: () => false,
@@ -97,7 +99,7 @@ vi.mock('@proton/drive/sdk', async () => ({
 
 const ORIGIN = 'https://docs.proton.dev'
 
-const driveCompat = { getMyFilesNodeMeta: vi.fn(), createDocumentNode: vi.fn() }
+const createDocumentNode = vi.fn()
 const getNode = vi.fn()
 const getNodeHierarchy = vi.fn()
 const getMyFilesRootFolder = vi.fn()
@@ -124,8 +126,8 @@ describe('DocumentPageV2', () => {
       { uid, name: 'Plans', mediaType: PROTON_DOCS_DOCUMENT_MIMETYPE },
     ])
     mockCreateSession.mockReturnValue(pendingSession(() => new Promise(() => {})))
-    driveCompat.getMyFilesNodeMeta.mockResolvedValue({ volumeId: 'MY_VOLUME', linkId: 'MY_FILES' })
-    driveCompat.createDocumentNode.mockResolvedValue({ volumeId: 'MY_VOLUME', linkId: 'NEW_DOC' })
+    vi.mocked(getMyFilesNodeMeta).mockResolvedValue({ volumeId: 'MY_VOLUME', linkId: 'MY_FILES' })
+    createDocumentNode.mockResolvedValue({ volumeId: 'MY_VOLUME', linkId: 'NEW_DOC' })
   })
 
   afterEach(() => {
@@ -186,11 +188,7 @@ describe('DocumentPageV2', () => {
     renderAt('/doc2?mode=convert&volumeId=VOLUME&linkId=LINK')
 
     await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
-    expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
-      { volumeId: 'VOLUME', linkId: 'FOLDER' },
-      'Report',
-      'doc',
-    )
+    expect(createDocumentNode).toHaveBeenCalledWith({ volumeId: 'VOLUME', linkId: 'FOLDER' }, 'Report', 'doc')
     expect(mockClient.seedInitialCommit).toHaveBeenCalledWith({
       nodeMeta: { volumeId: 'MY_VOLUME', linkId: 'NEW_DOC' },
       state: CONVERTED,
@@ -207,7 +205,7 @@ describe('DocumentPageV2', () => {
       ),
     )
     expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument()
-    expect(driveCompat.createDocumentNode).not.toHaveBeenCalled()
+    expect(createDocumentNode).not.toHaveBeenCalled()
   })
 
   test('open-url-reauth goes back to the public document on /doc2, under the account the user app is on', () => {
@@ -244,7 +242,7 @@ describe('DocumentPageV2', () => {
       renderAt('/new2')
 
       await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
+      expect(createDocumentNode).toHaveBeenCalledWith(
         { volumeId: 'MY_VOLUME', linkId: 'MY_FILES' },
         expect.stringMatching(/^Untitled document /),
         'doc',
@@ -262,8 +260,8 @@ describe('DocumentPageV2', () => {
       renderAt('/doc2?mode=create&volumeId=VOLUME&parentLinkId=PARENT')
 
       await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
-      expect(driveCompat.getMyFilesNodeMeta).not.toHaveBeenCalled()
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
+      expect(vi.mocked(getMyFilesNodeMeta)).not.toHaveBeenCalled()
+      expect(createDocumentNode).toHaveBeenCalledWith(
         { volumeId: 'VOLUME', linkId: 'PARENT' },
         expect.any(String),
         'doc',
@@ -273,9 +271,9 @@ describe('DocumentPageV2', () => {
     test('leaving the page during creation leaves the new page URL alone', async () => {
       let resolve: (node: { volumeId: string; linkId: string }) => void = () => {}
       const created = new Promise((resolveCreated) => (resolve = resolveCreated))
-      driveCompat.createDocumentNode.mockReturnValue(created)
+      createDocumentNode.mockReturnValue(created)
       renderAt('/new2')
-      await waitFor(() => expect(driveCompat.createDocumentNode).toHaveBeenCalled())
+      await waitFor(() => expect(createDocumentNode).toHaveBeenCalled())
 
       await userEvent.click(screen.getByRole('link', { name: 'Leave' }))
       await act(async () => {
@@ -289,7 +287,7 @@ describe('DocumentPageV2', () => {
     })
 
     test('a creation failure shows the error page, and retry creates the document', async () => {
-      driveCompat.createDocumentNode.mockRejectedValueOnce(new Error('Creation failed'))
+      createDocumentNode.mockRejectedValueOnce(new Error('Creation failed'))
       renderAt('/new2')
 
       expect(await screen.findByTestId('invalid-openaction-error')).toHaveTextContent(
@@ -299,7 +297,7 @@ describe('DocumentPageV2', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
 
       await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledTimes(2)
+      expect(createDocumentNode).toHaveBeenCalledTimes(2)
     })
   })
 
@@ -486,7 +484,7 @@ describe('DocumentPageV2', () => {
     const application = {
       logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
     } as unknown as ApplicationProviderProps['application']
-    const page = <DocumentPageV2 driveCompat={driveCompat as unknown as DriveCompat} />
+    const page = <DocumentPageV2 />
 
     render(
       <ConfigContext.Provider value={{ APP_VERSION: '0.0.0' } as ProtonConfig}>

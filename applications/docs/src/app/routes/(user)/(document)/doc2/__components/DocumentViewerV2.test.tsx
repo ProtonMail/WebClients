@@ -7,7 +7,6 @@ import { ConfigContext } from '@proton/app-context/configContext'
 import { BroadcastSource } from '@proton/docs-shared/Bridge/BroadcastSource'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { RtsMessagePayload } from '@proton/docs-shared/Doc/RtsMessagePayload'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import { MemberRole, generateInvitationUid, getDrive } from '@proton/drive/sdk'
 import { getNewWindow } from '@proton/shared/lib/helpers/window'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
@@ -128,11 +127,9 @@ vi.mock('../__utils/useDocumentFileActions', async () => {
 })
 const mockCreateDocumentNode = vi.fn()
 const mockGetMyFilesNodeMeta = vi.fn()
-const DRIVE_COMPAT = {
-  name: 'driveCompat',
-  createDocumentNode: mockCreateDocumentNode,
-  getMyFilesNodeMeta: mockGetMyFilesNodeMeta,
-} as unknown as DriveCompat
+vi.mock('../__utils/getMyFilesNodeMeta', () => ({
+  getMyFilesNodeMeta: () => mockGetMyFilesNodeMeta(),
+}))
 const mockApi = vi.fn(async (_request: unknown): Promise<unknown> => ({}))
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => mockApi }))
 vi.mock('./DocumentHeaderV2', () => ({
@@ -391,7 +388,7 @@ function renderViewer(
               <DebugModeProvider>
                 <DocumentViewerV2
                   nodeMeta={{ volumeId: 'VOLUME', linkId: 'LINK' }}
-                  driveCompat={DRIVE_COMPAT}
+                  createDocumentNode={mockCreateDocumentNode}
                   onRetry={onRetry}
                   downloadOnOpen={downloadOnOpen}
                   onDownloadedOnOpen={onDownloadedOnOpen}
@@ -822,7 +819,7 @@ describe('DocumentViewerV2', () => {
       expect(mockUseDocumentFileActions).toHaveBeenLastCalledWith({
         node: expect.objectContaining({ uid: 'VOLUME~LINK', name: 'Plans' }),
         role: 'Admin',
-        driveCompat: DRIVE_COMPAT,
+        createDocumentNode: mockCreateDocumentNode,
         client: mockRealtimeClient,
         exportInvoker: undefined,
       }),

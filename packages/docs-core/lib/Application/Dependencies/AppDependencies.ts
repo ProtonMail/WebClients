@@ -38,7 +38,6 @@ import { VerifyMessages } from '../../UseCase/VerifyMessages'
 import type { ImageProxyParams } from '../../Api/Types/ImageProxyParams'
 import { MetricService } from '../../Services/Metrics/MetricService'
 import { GetNode } from '../../UseCase/GetNode'
-import type { DriveCompatWrapper } from '@proton/drive-store/lib/DriveCompatWrapper'
 import { PublicDocLoader } from '../../Services/DocumentLoader/PublicDocLoader'
 import type { UnleashClient } from '@proton/unleash/UnleashClient'
 import { ApiEditComment } from '../../Api/Requests/ApiEditComment'
@@ -75,7 +74,7 @@ export class AppDependencies extends DependencyContainer {
     api: Api,
     imageProxyParams: ImageProxyParams | undefined,
     publicContextHeaders: HttpHeaders | undefined,
-    compatWrapper: DriveCompatWrapper,
+    mode: 'private' | 'public',
     appName: APP_NAMES,
     appVersion: string,
     unleashClient: UnleashClient,
@@ -125,7 +124,7 @@ export class AppDependencies extends DependencyContainer {
       )
     })
     this.bind(App_TYPES.SheetsStorageService, () => {
-      if (compatWrapper.getCompatType() === 'public') {
+      if (mode === 'public') {
         return undefined
       }
 
@@ -142,7 +141,7 @@ export class AppDependencies extends DependencyContainer {
     })
 
     this.bind(App_TYPES.CacheService, () => {
-      if (compatWrapper.getCompatType() === 'public') {
+      if (mode === 'public') {
         return undefined
       }
 
@@ -159,23 +158,23 @@ export class AppDependencies extends DependencyContainer {
     })
 
     this.bind(App_TYPES.MetricService, () => {
-      return new MetricService(api, compatWrapper.getCompatType())
+      return new MetricService(api, mode)
     })
 
     this.bind(App_TYPES.RealtimeEncryptionService, () => {
-      return new EncryptionService(EncryptionContext.RealtimeMessage, compatWrapper, api, {
+      return new EncryptionService(EncryptionContext.RealtimeMessage, mode, api, {
         providedGetVerificationKey,
       })
     })
 
     this.bind(App_TYPES.CommentsEncryptionService, () => {
-      return new EncryptionService(EncryptionContext.PersistentComment, compatWrapper, api, {
+      return new EncryptionService(EncryptionContext.PersistentComment, mode, api, {
         providedGetVerificationKey,
       })
     })
 
     this.bind(App_TYPES.LocalStorageEncryptionService, () => {
-      return new EncryptionService(EncryptionContext.LocalStorage, compatWrapper, api)
+      return new EncryptionService(EncryptionContext.LocalStorage, mode, api)
     })
 
     this.bind(App_TYPES.EncryptComment, () => {
@@ -417,7 +416,7 @@ export class AppDependencies extends DependencyContainer {
         appVersion,
         unleashClient,
         this.get<DocSizeTracker>(App_TYPES.SizeTracker),
-        compatWrapper.getCompatType(),
+        mode,
       )
     })
 

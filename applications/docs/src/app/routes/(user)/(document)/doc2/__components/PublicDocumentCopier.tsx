@@ -3,7 +3,6 @@ import { c } from 'ttag'
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import useEffectOnce from '@proton/hooks/useEffectOnce'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS } from '@proton/shared/lib/constants'
@@ -19,8 +18,9 @@ import {
 } from '../__utils/publicDocumentCopying'
 import { useRealtimeClient } from '../__utils/useRealtimeClient'
 import { OpenActionError } from './OpenActionError'
+import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 
-export type PublicDocumentCopierProps = { driveCompat: DriveCompat }
+export type PublicDocumentCopierProps = { createDocumentNode: CreateDocumentNode }
 
 /**
  * `/doc2?mode=copy-public`, the window a public page opens for Create a copy: it asks its opener for the document, makes
@@ -29,7 +29,7 @@ export type PublicDocumentCopierProps = { driveCompat: DriveCompat }
  * through docs-core: doc2's copy-and-seed makes the copy, and a window with no opener or a failed copy shows /doc's
  * error.
  */
-export function PublicDocumentCopier({ driveCompat }: PublicDocumentCopierProps) {
+export function PublicDocumentCopier({ createDocumentNode }: PublicDocumentCopierProps) {
   const { logger } = useApplication()
   const client = useRealtimeClient()
   const { getLocalID } = useAuthentication()
@@ -37,7 +37,7 @@ export function PublicDocumentCopier({ driveCompat }: PublicDocumentCopierProps)
   // One copy per window, whatever the opener sends
   const copyingRef = useRef(false)
 
-  // Once per window: the user app hands a new driveCompat on each render
+  // Once per window, however often the page renders
   useEffectOnce(() => {
     const opener = window.opener as Window | null
     if (!opener) {
@@ -47,7 +47,7 @@ export function PublicDocumentCopier({ driveCompat }: PublicDocumentCopierProps)
     }
 
     const performCopy = ({ name, yjsData }: PublicDocumentPostMessageDataForCopying) => {
-      duplicateWithState(yjsData, name, { driveCompat, client }).then(
+      duplicateWithState(yjsData, name, { createDocumentNode, client }).then(
         (copy) => assignUrl(getDocumentHref(copy, getLocalID())),
         (error) => {
           logger.error('Failed to copy the public document', error)

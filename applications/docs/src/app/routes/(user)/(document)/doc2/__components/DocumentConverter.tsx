@@ -7,7 +7,6 @@ import useAuthentication from '@proton/components/hooks/useAuthentication'
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import { EditorSystemMode } from '@proton/docs-shared/EditorSystemMode'
 import { getDocumentActionUrl } from '@proton/docs-shared/URL/getDocumentActionUrl'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import { getDrive } from '@proton/drive/sdk'
 import useEffectOnce from '@proton/hooks/useEffectOnce'
 import { useGetFlag } from '@proton/unleash/useGetFlag'
@@ -25,8 +24,9 @@ import { useRealtimeClient } from '../__utils/useRealtimeClient'
 import { DocumentShell } from './DocumentShell'
 import { LoadingScreen } from './LoadingScreen'
 import { OpenActionError } from './OpenActionError'
+import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 
-export type DocumentConverterProps = { source: NodeMeta; driveCompat: DriveCompat; onRetry: () => void }
+export type DocumentConverterProps = { source: NodeMeta; createDocumentNode: CreateDocumentNode; onRetry: () => void }
 
 /**
  * `/doc2?mode=convert`: converts the imported file `source` into a new document (`convertFile`), in an editor frame of
@@ -35,7 +35,7 @@ export type DocumentConverterProps = { source: NodeMeta; driveCompat: DriveCompa
  * `applications/docs/src/app/routes/(user)/(document)/doc/__components/DocumentConverter.tsx`, which shows its steps
  * as text and a raw error.
  */
-export function DocumentConverter({ source, driveCompat, onRetry }: DocumentConverterProps) {
+export function DocumentConverter({ source, createDocumentNode, onRetry }: DocumentConverterProps) {
   const { logger } = useApplication()
   const { APP_VERSION } = useConfig()
   const client = useRealtimeClient()
@@ -65,7 +65,8 @@ export function DocumentConverter({ source, driveCompat, onRetry }: DocumentConv
             convertSignal,
           )
         },
-        createDocument: (node, canOrganize, name) => createDocumentNextTo(node, canOrganize, driveCompat, name, 'doc'),
+        createDocument: (node, canOrganize, name) =>
+          createDocumentNextTo(node, canOrganize, createDocumentNode, name, 'doc'),
         client,
         trash: trashNode,
         logger,
