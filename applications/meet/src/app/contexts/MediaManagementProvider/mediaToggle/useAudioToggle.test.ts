@@ -9,6 +9,7 @@ import {
     selectMicrophones,
 } from '@proton/meet/store/slices/deviceManagementSlice/selectors';
 
+import type { AudioTrackProcessor, CreateProcessorOptions } from '../../../processors/noise-cancellation/types';
 import { useAudioToggle } from './useAudioToggle';
 
 const livekitReact = vi.hoisted(() => ({
@@ -22,8 +23,9 @@ vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
     useMeetErrorReporting: () => errorReporting,
 }));
 
+const notifications = vi.hoisted(() => ({ createNotification: vi.fn() }));
 vi.mock('@proton/app-context/useNotifications', () => ({
-    useNotifications: () => ({ createNotification: vi.fn() }),
+    useNotifications: () => notifications,
 }));
 
 const storeMocks = vi.hoisted(() => ({
@@ -32,7 +34,11 @@ const storeMocks = vi.hoisted(() => ({
 }));
 vi.mock('@proton/meet/store/hooks', () => storeMocks);
 
-const noiseCancellationModel = vi.hoisted(() => ({ id: 'krisp', isNative: false, createProcessor: () => null }));
+const noiseCancellationModel = vi.hoisted(() => ({
+    id: 'krisp',
+    isNative: false,
+    createProcessor: (_options?: CreateProcessorOptions): AudioTrackProcessor | null => null,
+}));
 vi.mock('../../../processors/noise-cancellation/useNoiseCancellationModel', () => ({
     useNoiseCancellationModel: () => noiseCancellationModel,
 }));
@@ -92,11 +98,69 @@ const createMicrophoneTrack = ({
 
 type MicrophoneTrack = ReturnType<typeof createMicrophoneTrack>;
 
+/**
+ * Runs setProcessor and stopProcessor one after the other, like LiveKit's track change lock, and stops the
+ * current processor before starting a new one.
+ */
+const createTrackTakingProcessors = () => {
+    let lock = Promise.resolve();
+    const runLocked = (step: () => Promise<void>) => {
+        const run = lock.then(step);
+        lock = run.catch(() => undefined);
+        return run;
+    };
+    let processor: AudioTrackProcessor | undefined;
+
+    return {
+        ...createMicrophoneTrack({ captureTrackState: 'live', sentTrackState: 'live' }),
+        id: 'microphone track',
+        getProcessor: () => processor,
+        setAudioContext: vi.fn((_audioContext: AudioContext | undefined) => Promise.resolve()),
+        setProcessor: vi.fn((newProcessor: AudioTrackProcessor) =>
+            runLocked(async () => {
+                await processor?.destroy();
+                processor = undefined;
+                await newProcessor.init({ kind: Track.Kind.Audio } as Parameters<AudioTrackProcessor['init']>[0]);
+                processor = newProcessor;
+            })
+        ),
+        stopProcessor: vi.fn(() =>
+            runLocked(async () => {
+                await processor?.destroy();
+                processor = undefined;
+            })
+        ),
+    };
+};
+
+const createSlowProcessor = () => {
+    const initialized = Promise.withResolvers<void>();
+    const processor = {
+        name: 'slow noise filter',
+        processedTrack: undefined,
+        init: vi.fn(() => initialized.promise),
+        restart: vi.fn(() => Promise.resolve()),
+        destroy: vi.fn(() => Promise.resolve()),
+    } satisfies AudioTrackProcessor;
+    let options: CreateProcessorOptions | undefined;
+    noiseCancellationModel.createProcessor = (createOptions) => {
+        options = createOptions;
+        return processor;
+    };
+
+    return {
+        processor,
+        finishInit: () => initialized.resolve(),
+        failInit: (error: Error) => initialized.reject(error),
+        reportFailure: () => options?.onFailed?.(),
+    };
+};
+
 type AudioPublication = {
     kind: Track.Kind;
     source: Track.Source;
     isMuted: boolean;
-    audioTrack: MicrophoneTrack;
+    audioTrack: MicrophoneTrack | ReturnType<typeof createTrackTakingProcessors>;
 };
 
 const setup = ({
@@ -106,13 +170,15 @@ const setup = ({
     screenShareAudioTrack,
     isScreenShareAudioPublishedFirst = false,
     isScreenShareAudioMuted = false,
+    audioContext = {} as AudioContext,
 }: {
-    track: MicrophoneTrack;
+    track: MicrophoneTrack | ReturnType<typeof createTrackTakingProcessors>;
     activeMicrophoneId: string;
     isMicrophoneEnabled?: boolean;
     screenShareAudioTrack?: MicrophoneTrack;
     isScreenShareAudioPublishedFirst?: boolean;
     isScreenShareAudioMuted?: boolean;
+    audioContext?: AudioContext;
 }) => {
     storeMocks.useMeetSelector.mockImplementation((selector: unknown) => {
         switch (selector) {
@@ -193,11 +259,11 @@ const setup = ({
     livekitReact.useLocalParticipant.mockReturnValue({ isMicrophoneEnabled, localParticipant });
 
     const switchActiveDevice = vi.fn().mockResolvedValue(undefined);
-    const meetAudioContext = { audioContext: {} as AudioContext, setSinkId: vi.fn(), cleanup: vi.fn() };
+    const meetAudioContext = { audioContext, setSinkId: vi.fn(), cleanup: vi.fn() };
 
-    const { result } = renderHook(() => useAudioToggle(switchActiveDevice, meetAudioContext));
+    const { result, rerender } = renderHook(() => useAudioToggle(switchActiveDevice, meetAudioContext));
 
-    return { result, localParticipant, publications };
+    return { result, rerender, localParticipant, publications };
 };
 
 describe('useAudioToggle — the join still starting the microphone', () => {
@@ -424,4 +490,259 @@ describe('useAudioToggle — the browser noise suppression on the microphone', (
             expect(result.current.initialMicrophoneNoiseSuppression).toBe(expected);
         }
     );
+});
+
+describe('useAudioToggle — attaching the noise filter', () => {
+    const FAILURE_NOTIFICATION = expect.objectContaining({ key: 'noise-cancellation-failed', type: 'warning' });
+
+    const setupUnmutedMicrophone = async (audioContext?: AudioContext) => {
+        const track = createTrackTakingProcessors();
+        const view = setup({
+            track,
+            activeMicrophoneId: BUILT_IN_MICROPHONE.deviceId,
+            isMicrophoneEnabled: true,
+            audioContext,
+        });
+        await act(async () => {
+            await view.result.current.toggleNoiseFilter();
+        });
+        expect(view.result.current.noiseFilter).toBe(false);
+        return { ...view, track };
+    };
+
+    const startTurningNoiseFilterOn = (result: Awaited<ReturnType<typeof setupUnmutedMicrophone>>['result']) => {
+        let turningOn: Promise<void> = Promise.resolve();
+        act(() => {
+            turningOn = result.current.toggleNoiseFilter();
+        });
+        return turningOn;
+    };
+
+    beforeEach(() => {
+        vi.useFakeTimers();
+        localStorage.clear();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.clearAllMocks();
+        noiseCancellationModel.createProcessor = () => null;
+    });
+
+    it('keeps a processor that takes longer than 3 s to start attached, without telling the user anything', async () => {
+        const { result, track } = await setupUnmutedMicrophone();
+        track.stopProcessor.mockClear();
+        const { processor, finishInit } = createSlowProcessor();
+
+        const turningOn = startTurningNoiseFilterOn(result);
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(10_000);
+            finishInit();
+            await turningOn;
+        });
+
+        expect(track.getProcessor()).toBe(processor);
+        expect(track.setAudioContext).not.toHaveBeenCalledWith(undefined);
+        expect(track.stopProcessor).not.toHaveBeenCalled();
+        expect(result.current.noiseFilter).toBe(true);
+        expect(notifications.createNotification).not.toHaveBeenCalled();
+    });
+
+    it('stops the processor once it attaches when noise cancellation is turned off while it starts', async () => {
+        const { result, track } = await setupUnmutedMicrophone();
+        const { processor, finishInit } = createSlowProcessor();
+
+        const turningOn = startTurningNoiseFilterOn(result);
+        await act(async () => {
+            const turningOff = result.current.toggleNoiseFilter();
+            finishInit();
+            await turningOn;
+            await turningOff;
+        });
+
+        expect(result.current.noiseFilter).toBe(false);
+        expect(processor.destroy).toHaveBeenCalledTimes(1);
+        expect(track.getProcessor()).toBeUndefined();
+    });
+
+    it('never attaches the processor when noise cancellation is turned off while the audio context resumes', async () => {
+        const resumed = Promise.withResolvers<void>();
+        const suspendedContext = {
+            state: 'suspended',
+            resume: vi.fn(() => resumed.promise),
+        } as unknown as AudioContext;
+        const { result, track } = await setupUnmutedMicrophone(suspendedContext);
+        const { processor, finishInit } = createSlowProcessor();
+
+        const turningOn = startTurningNoiseFilterOn(result);
+        await act(async () => {
+            const turningOff = result.current.toggleNoiseFilter();
+            resumed.resolve();
+            finishInit();
+            await turningOn;
+            await turningOff;
+        });
+
+        expect(suspendedContext.resume).toHaveBeenCalled();
+        expect(result.current.noiseFilter).toBe(false);
+        expect(track.setProcessor).not.toHaveBeenCalledWith(processor);
+        expect(track.getProcessor()).toBeUndefined();
+    });
+
+    it('keeps the second processor attached when noise cancellation is turned off and back on while the first one starts', async () => {
+        const { result, track } = await setupUnmutedMicrophone();
+        const first = createSlowProcessor();
+        const turningOn = startTurningNoiseFilterOn(result);
+        const turningOff = startTurningNoiseFilterOn(result);
+        const second = createSlowProcessor();
+        const turningOnAgain = startTurningNoiseFilterOn(result);
+
+        await act(async () => {
+            first.finishInit();
+            second.finishInit();
+            await Promise.all([turningOn, turningOff, turningOnAgain]);
+        });
+
+        expect(result.current.noiseFilter).toBe(true);
+        expect(track.getProcessor()).toBe(second.processor);
+        expect(first.processor.destroy).toHaveBeenCalledTimes(1);
+        expect(second.processor.destroy).not.toHaveBeenCalled();
+        expect(notifications.createNotification).not.toHaveBeenCalled();
+    });
+
+    it('stops the second processor when noise cancellation is turned off again after it attached', async () => {
+        const { result, track } = await setupUnmutedMicrophone();
+        const first = createSlowProcessor();
+        const turningOn = startTurningNoiseFilterOn(result);
+        const turningOff = startTurningNoiseFilterOn(result);
+        const second = createSlowProcessor();
+        const turningOnAgain = startTurningNoiseFilterOn(result);
+        await act(async () => {
+            first.finishInit();
+            second.finishInit();
+            await Promise.all([turningOn, turningOff, turningOnAgain]);
+        });
+
+        await act(async () => {
+            await result.current.toggleNoiseFilter();
+        });
+
+        expect(result.current.noiseFilter).toBe(false);
+        expect(second.processor.destroy).toHaveBeenCalledTimes(1);
+        expect(track.getProcessor()).toBeUndefined();
+    });
+
+    it('finishes turning noise cancellation off when the processor does not finish starting, and stops it once it does', async () => {
+        const { result, track } = await setupUnmutedMicrophone();
+        const { processor, finishInit } = createSlowProcessor();
+        const turningOn = startTurningNoiseFilterOn(result);
+
+        let turnedOff = false;
+        await act(async () => {
+            void result.current.toggleNoiseFilter().then(() => {
+                turnedOff = true;
+            });
+            await vi.advanceTimersByTimeAsync(10_000);
+        });
+        expect(turnedOff).toBe(true);
+        expect(result.current.noiseFilter).toBe(false);
+
+        await act(async () => {
+            finishInit();
+            await turningOn;
+        });
+        expect(processor.destroy).toHaveBeenCalledTimes(1);
+        expect(track.getProcessor()).toBeUndefined();
+    });
+
+    it('shows the failure notification at once when the processor fails while it is still starting', async () => {
+        const { result } = await setupUnmutedMicrophone();
+        const { reportFailure } = createSlowProcessor();
+        void startTurningNoiseFilterOn(result);
+
+        await act(async () => {
+            reportFailure();
+            await vi.advanceTimersByTimeAsync(0);
+        });
+
+        expect(result.current.noiseFilter).toBe(false);
+        expect(notifications.createNotification).toHaveBeenCalledWith(FAILURE_NOTIFICATION);
+    });
+
+    it('keeps noise cancellation on without a notification when the attach fails because the track ended', async () => {
+        const { result, track } = await setupUnmutedMicrophone();
+        const { failInit } = createSlowProcessor();
+
+        const turningOn = startTurningNoiseFilterOn(result);
+        await act(async () => {
+            track.mediaStreamTrack.readyState = 'ended';
+            failInit(new Error('track ended'));
+            await turningOn;
+        });
+
+        expect(result.current.noiseFilter).toBe(true);
+        expect(notifications.createNotification).not.toHaveBeenCalled();
+    });
+
+    it('stops a processor still attaching when noise cancellation is turned off after muting', async () => {
+        const { result, rerender, track, localParticipant } = await setupUnmutedMicrophone();
+        const { processor, finishInit } = createSlowProcessor();
+        const turningOn = startTurningNoiseFilterOn(result);
+        livekitReact.useLocalParticipant.mockReturnValue({ isMicrophoneEnabled: false, localParticipant });
+        rerender();
+
+        await act(async () => {
+            const turningOff = result.current.toggleNoiseFilter();
+            finishInit();
+            await turningOn;
+            await turningOff;
+        });
+
+        expect(result.current.noiseFilter).toBe(false);
+        expect(processor.destroy).toHaveBeenCalledTimes(1);
+        expect(track.getProcessor()).toBeUndefined();
+    });
+
+    it('reports it and turns noise cancellation off with a notification when the processor cannot start', async () => {
+        const { result, track } = await setupUnmutedMicrophone();
+        const { failInit } = createSlowProcessor();
+
+        const turningOn = startTurningNoiseFilterOn(result);
+        await act(async () => {
+            failInit(new Error('model download failed'));
+            await turningOn;
+        });
+
+        expect(result.current.noiseFilter).toBe(false);
+        expect(track.getProcessor()).toBeUndefined();
+        expect(track.setAudioContext).not.toHaveBeenCalledWith(undefined);
+        expect(notifications.createNotification).toHaveBeenCalledTimes(1);
+        expect(notifications.createNotification).toHaveBeenCalledWith(FAILURE_NOTIFICATION);
+        expect(errorReporting.reportMeetError).toHaveBeenCalledWith('Noise cancellation could not be attached', {
+            level: 'warning',
+            tags: { feature: 'noise-cancellation', noiseCancellationModel: 'krisp' },
+            context: { error: 'Error: model download failed' },
+        });
+    });
+
+    it('stops the processor and turns noise cancellation off with a notification when the attached processor fails', async () => {
+        const { result, track } = await setupUnmutedMicrophone();
+        const { processor, finishInit, reportFailure } = createSlowProcessor();
+
+        const turningOn = startTurningNoiseFilterOn(result);
+        await act(async () => {
+            finishInit();
+            await turningOn;
+        });
+        await act(async () => {
+            reportFailure();
+            await vi.advanceTimersByTimeAsync(0);
+        });
+
+        expect(result.current.noiseFilter).toBe(false);
+        expect(processor.destroy).toHaveBeenCalledTimes(1);
+        expect(track.getProcessor()).toBeUndefined();
+        expect(notifications.createNotification).toHaveBeenCalledTimes(1);
+        expect(notifications.createNotification).toHaveBeenCalledWith(FAILURE_NOTIFICATION);
+    });
 });

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { Track } from 'livekit-client';
+import { c } from 'ttag';
 
+import { useNotifications } from '@proton/app-context/useNotifications';
 import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting';
 import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { withTimeout } from '@proton/meet/utils/withTimeout';
@@ -11,6 +13,7 @@ import { useNoiseCancellationModel } from '../processors/noise-cancellation/useN
 import { supportsSetSinkId } from '../utils/browser';
 import type { AnalyserSource } from './useAnalyserLevel';
 import { useAnalyserLevel } from './useAnalyserLevel';
+import { useStableCallback } from './useStableCallback';
 
 const LEVEL_UPDATE_THROTTLE_MS = 60;
 /** Normal speech peaks well below a full scale RMS, so the meter is scaled to stay readable. */
@@ -121,6 +124,7 @@ export const useMicrophoneTest = ({
     const [failure, setFailure] = useState<MicrophoneTestFailure | null>(null);
 
     const { reportMeetError } = useMeetErrorReporting();
+    const { createNotification } = useNotifications();
 
     const pipelineRef = useRef<WarmPipeline | null>(null);
     const captureRef = useRef<MicrophoneCapture | null>(null);
@@ -134,6 +138,16 @@ export const useMicrophoneTest = ({
     // Playback happens after the recorder stops, by then the selected speaker may have changed.
     const speakerDeviceIdRef = useRef(speakerDeviceId);
     speakerDeviceIdRef.current = speakerDeviceId;
+
+    // The setting stays on: the meeting loads its own model and turns noise cancellation off if that fails too.
+    const notifyNoiseCancellationFailed = useStableCallback(() => {
+        createNotification({
+            key: 'microphone-test-noise-cancellation-failed',
+            type: 'warning',
+            text: c('Error')
+                .t`Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.`,
+        });
+    });
 
     const level = useAnalyserLevel({
         getAnalysis: () => captureRef.current ?? NO_ANALYSIS,
@@ -349,7 +363,9 @@ export const useMicrophoneTest = ({
             const { audioContext } = pipeline;
 
             if (useProcessor && pipeline.hasModelSampleRate && !pipeline.processor) {
-                pipeline.processor = noiseCancellationModel.createProcessor();
+                pipeline.processor = noiseCancellationModel.createProcessor({
+                    onFailed: notifyNoiseCancellationFailed,
+                });
             }
 
             const processor = useProcessor && pipeline.hasModelSampleRate ? pipeline.processor : null;

@@ -16,6 +16,8 @@ export type AudioTrackProcessor = TrackProcessor<Track.Kind.Audio, AudioProcesso
 export interface CreateProcessorOptions {
     /** Called once the processor has stopped denoising because of performance issues. */
     onDisabledForPerformance?: () => void;
+    /** Called once the processor has stopped denoising because the model failed. */
+    onFailed?: () => void;
 }
 
 /**

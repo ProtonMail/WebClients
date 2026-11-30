@@ -16,6 +16,6 @@ export const createDeepFilterNetModel = ({
     audioContextSampleRate: DEEPFILTERNET_SAMPLE_RATE,
     isSupported: () => isEnabled && isDeepFilterNetSupported(isMobileEnabled),
     isNative: false,
-    createProcessor: ({ onDisabledForPerformance }: CreateProcessorOptions = {}) =>
-        DeepFilterNetFilter({ reportError, onDisabledForPerformance }),
+    createProcessor: ({ onDisabledForPerformance, onFailed }: CreateProcessorOptions = {}) =>
+        DeepFilterNetFilter({ reportError, onDisabledForPerformance, onFailed }),
 });

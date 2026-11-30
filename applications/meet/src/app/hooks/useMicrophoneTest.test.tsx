@@ -1,11 +1,18 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
+import type { CreateProcessorOptions } from '../processors/noise-cancellation/types';
 import { MicrophoneTestFailure, MicrophoneTestStatus, useMicrophoneTest } from './useMicrophoneTest';
 
 const mockReportMeetError = vi.fn();
 
 vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
     useMeetErrorReporting: () => ({ reportMeetError: mockReportMeetError }),
+}));
+
+const mockCreateNotification = vi.fn();
+
+vi.mock('@proton/app-context/useNotifications', () => ({
+    useNotifications: () => ({ createNotification: mockCreateNotification }),
 }));
 
 const mockSupportsSetSinkId = vi.fn();
@@ -467,6 +474,31 @@ describe('useMicrophoneTest', () => {
                 expect.objectContaining({ audioContext: lastContext(), track: mockStream.track })
             );
             expect(lastRecorder().stream.getTracks()).toEqual([processor.processedTrack]);
+        });
+
+        it('keeps recording and shows a notification, without anything else, when the model fails', async () => {
+            const processor = createProcessor();
+            let options: CreateProcessorOptions | undefined;
+            mockUseNoiseCancellationModel.mockReturnValue({
+                ...createModelWithProcessor(processor, 16_000),
+                createProcessor: (createOptions?: CreateProcessorOptions) => {
+                    options = createOptions;
+                    return processor;
+                },
+            });
+            const { result } = renderMicrophoneTest('mic-1', null, true);
+
+            await startRecording(result.current.toggleTest);
+            processor.markReady();
+            await waitFor(() => expect(result.current.status).toBe(MicrophoneTestStatus.Recording));
+            act(() => options?.onFailed?.());
+
+            expect(mockCreateNotification).toHaveBeenCalledTimes(1);
+            expect(mockCreateNotification).toHaveBeenCalledWith(
+                expect.objectContaining({ key: 'microphone-test-noise-cancellation-failed', type: 'warning' })
+            );
+            expect(result.current.status).toBe(MicrophoneTestStatus.Recording);
+            expect(result.current.failure).toBeNull();
         });
 
         it('skips the model when noise cancellation is off', async () => {

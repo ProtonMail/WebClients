@@ -1,0 +1,108 @@
+diff --git a/dist/assets/deepfilternet-worklet-processor.js b/dist/assets/deepfilternet-worklet-processor.js
+index 7e5873dcfc52e0621539fbd3e1767723d6ff4150..7ff619924b781c11ae7c30bb1799db8b815952e3 100644
+--- a/dist/assets/deepfilternet-worklet-processor.js
++++ b/dist/assets/deepfilternet-worklet-processor.js
+@@ -477,6 +477,13 @@
+ 				return load;
+ 			}
+ 		}
++		/** Starts over, so the next two overloaded windows report again. */
++		reset() {
++			this.framesInWindow = 0;
++			this.busyMs = 0;
++			this.overloadedWindows = 0;
++			this.reported = false;
++		}
+ 	};
+ 	/**
+ 	* Collects the per-window load and the slow frames of a real-time loop, and returns a single report after
+@@ -544,12 +551,15 @@
+ 		loadSampler;
+ 		inputRing = new Float32RingBuffer(RING_BUFFER_CAPACITY);
+ 		outputRing = new Float32RingBuffer(RING_BUFFER_CAPACITY);
++		paused = false;
+ 		constructor(options) {
+ 			super();
+ 			const processorOptions = options.processorOptions;
+ 			this.bypassUntilReady = processorOptions.bypassUntilReady;
+ 			this.port.onmessage = (event) => {
+ 				if (event.data.type === "dispose") this.state = void 0;
++				else if (event.data.type === "pause") this.paused = true;
++				else if (event.data.type === "resume") this.resume();
+ 			};
+ 			try {
+ 				if (sampleRate !== 48e3) throw new Error(`DeepFilterNet3 needs a ${DEEPFILTERNET_SAMPLE_RATE} Hz AudioContext, got ${sampleRate} Hz.`);
+@@ -583,6 +593,10 @@
+ 				else output.fill(0);
+ 				return true;
+ 			}
++			if (this.paused) {
++				output.set(input.subarray(0, output.length));
++				return true;
++			}
+ 			try {
+ 				this.inputRing.push(input);
+ 				while (this.inputRing.availableRead() >= this.frameSamples) {
+@@ -617,6 +631,13 @@
+ 			}
+ 			return true;
+ 		}
++		/** Drops the audio buffered before the pause and re-arms the overload check. */
++		resume() {
++			this.paused = false;
++			this.inputRing = new Float32RingBuffer(RING_BUFFER_CAPACITY);
++			this.outputRing = new Float32RingBuffer(RING_BUFFER_CAPACITY);
++			this.loadMonitor?.reset();
++		}
+ 		fail(error) {
+ 			this.state = void 0;
+ 			const message = {
+diff --git a/dist/deepfilternet-shared.d.ts b/dist/deepfilternet-shared.d.ts
+index bd8fea97c707a5606eb36db26d6068478e56e848..c2f9a6acbc03050d5d788b133b4d706d790181b5 100644
+--- a/dist/deepfilternet-shared.d.ts
++++ b/dist/deepfilternet-shared.d.ts
+@@ -45,5 +45,11 @@ export interface DeepFilterNetAudioWorkletLoadReportMessage extends LoadReport {
+ export interface DeepFilterNetAudioWorkletDisposeMessage {
+     type: "dispose";
+ }
++export interface DeepFilterNetAudioWorkletPauseMessage {
++    type: "pause";
++}
++export interface DeepFilterNetAudioWorkletResumeMessage {
++    type: "resume";
++}
+ export type DeepFilterNetAudioWorkletOutboundMessage = DeepFilterNetAudioWorkletReadyMessage | DeepFilterNetAudioWorkletErrorMessage | DeepFilterNetAudioWorkletOverloadMessage | DeepFilterNetAudioWorkletLoadReportMessage;
+ //# sourceMappingURL=deepfilternet-shared.d.ts.map
+\ No newline at end of file
+diff --git a/dist/deepfilternet.d.ts b/dist/deepfilternet.d.ts
+index 7691e45c986de88e37435caf83917f12bd56f2c1..a6b54ce1fee325daf7b7b1c4fe7abb2ca4d6ce07 100644
+--- a/dist/deepfilternet.d.ts
++++ b/dist/deepfilternet.d.ts
+@@ -53,6 +53,10 @@ export interface DeepFilterNetAudioWorkletOptions {
+ export interface DeepFilterNetAudioWorkletHandle {
+     node: AudioWorkletNode;
+     ready: Promise<DeepFilterNetAudioWorkletReadyMessage>;
++    /** Passes the input through without running the model, until `resume`. */
++    pause(): void;
++    /** Runs the model again, and re-arms the overload check so it can report once more. */
++    resume(): void;
+     dispose(): void;
+ }
+ /**
+diff --git a/dist/deepfilternet.js b/dist/deepfilternet.js
+index cf8f016e1ac1bacc37eac9bef7cea0061de77824..88fb66221384907b1a79836d7b79eaf89da0c925 100644
+--- a/dist/deepfilternet.js
++++ b/dist/deepfilternet.js
+@@ -88,6 +88,12 @@ async function y(d, y = {}) {
+ 	}), {
+ 		node: O,
+ 		ready: v(O, y.readyTimeoutMs ?? c),
++		pause() {
++			O.port.postMessage({ type: "pause" });
++		},
++		resume() {
++			O.port.postMessage({ type: "resume" });
++		},
+ 		dispose() {
+ 			O.port.postMessage({ type: "dispose" }), O.disconnect();
+ 		}

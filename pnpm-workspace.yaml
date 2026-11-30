@@ -360,6 +360,9 @@ patchedDependencies:
     '@lexical/yjs@0.43.0': patches/@lexical__yjs@0.43.0.patch
     '@mlc-ai/web-llm@0.2.32': patches/@mlc-ai__web-llm@0.2.32.patch
     '@pdf-lib/standard-fonts@1.0.0': patches/@pdf-lib__standard-fonts@1.0.0.patch
+    # Meet: pause and resume messages for the DeepFilterNet worklet, so an overload pauses the model instead of
+    # rebuilding the worklet, which stalls the shared audio thread for about 90 ms. Remove once upstream ships them.
+    '@workadventure/noise-suppression@0.2.0': patches/@workadventure__noise-suppression@0.2.0.patch
     # LUMO-988: copy the full scaled iframe bitmap instead of its top-left quarter.
     # Reassess on upgrades: remove only when the unpatched replacement passes
     # tests/lumo/iframe-capture.test.ts in Chromium and WebKit at scales 1 and 2;
