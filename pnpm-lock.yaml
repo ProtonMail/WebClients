@@ -7887,9 +7887,6 @@ importers:
       '@proton/components':
         specifier: workspace:^
         version: link:../components
-      '@proton/drive':
-        specifier: workspace:^
-        version: link:../drive
       '@proton/hooks':
         specifier: workspace:^
         version: link:../hooks
@@ -7932,9 +7929,6 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 18.3.1(react@18.3.1)
-      react-router-dom:
-        specifier: 'catalog:'
-        version: 5.3.4(react@18.3.1)
       ttag:
         specifier: 'catalog:'
         version: 1.8.12
@@ -7972,9 +7966,6 @@ importers:
       '@types/react-dom':
         specifier: 'catalog:'
         version: 18.3.7(@types/react@18.3.31)
-      '@types/react-router-dom':
-        specifier: 'catalog:'
-        version: 5.3.3(@types/react@18.3.31)
       '@types/webpack-env':
         specifier: 'catalog:'
         version: 1.18.8

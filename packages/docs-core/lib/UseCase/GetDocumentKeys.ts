@@ -1,17 +1,13 @@
 import type { UseCaseInterface } from '../Domain/UseCase/UseCaseInterface'
 import { Result } from '@proton/docs-shared/Result'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import type { DocumentKeys } from '@proton/docs-shared/CryptoTypes'
 import { getErrorString } from '../Util/GetErrorString'
-import type { DriveCompatWrapper } from '@proton/drive-store/lib/DriveCompatWrapper'
 import type { CacheService } from '../Services/CacheService'
 import type { CachableResult } from './CachableResult'
 import type { SessionKey } from '@protontech/crypto'
 import type { LoggerInterface } from '@proton/shared/lib/logs'
 import { getDocumentKeys, type PrimaryAddressKeys } from '../DriveSDK/getDocumentKeys'
-import type { UnleashClient } from '@proton/unleash/UnleashClient'
-import { isDriveCompatSDKEnabled } from '../Util/isDriveCompatSDKEnabled'
 
 type GetDocumentKeysResult = CachableResult & {
   keys: DocumentKeys
@@ -23,10 +19,8 @@ type Base64String = string
 
 export class GetDocumentKeys implements UseCaseInterface<GetDocumentKeysResult> {
   constructor(
-    private compatWrapper: DriveCompatWrapper,
-    private cacheService: CacheService,
+    private cacheService: CacheService | undefined,
     private logger: LoggerInterface,
-    private unleashClient: UnleashClient,
   ) {}
 
   async execute(
@@ -35,8 +29,8 @@ export class GetDocumentKeys implements UseCaseInterface<GetDocumentKeysResult> 
     primaryAddressKeys?: PrimaryAddressKeys,
   ): Promise<Result<GetDocumentKeysResult>> {
     try {
-      if (options.useCache) {
-        const cachedResult = await this.loadFromCache(nodeMeta, primaryAddressKeys)
+      if (options.useCache && this.cacheService) {
+        const cachedResult = await this.loadFromCache(this.cacheService, nodeMeta, primaryAddressKeys)
         if (!cachedResult.isFailed()) {
           const value = cachedResult.getValue()
           if (value) {
@@ -48,32 +42,21 @@ export class GetDocumentKeys implements UseCaseInterface<GetDocumentKeysResult> 
       this.logger.error('Failed to load document keys from cache', getErrorString(error))
     }
 
+    if (!primaryAddressKeys) {
+      return Result.fail('No primary address keys found')
+    }
+
     try {
-      const replaceDriveCompat = isDriveCompatSDKEnabled(this.unleashClient)
+      const documentContentKey = await getDocumentKeys(nodeMeta)
 
-      const documentContentKeyPromise = replaceDriveCompat
-        ? getDocumentKeys(nodeMeta)
-        : this.compatWrapper.getCompat<DriveCompat>().getDocumentKeys(nodeMeta)
-      const addressWithKeysPromise = primaryAddressKeys
-        ? Promise.resolve(primaryAddressKeys)
-        : this.compatWrapper.getCompat<DriveCompat>().getMemberAddressKeys(nodeMeta)
-      const [documentContentKey, addressWithKeys] = await Promise.all([
-        documentContentKeyPromise,
-        addressWithKeysPromise,
-      ])
-
-      if (!addressWithKeys) {
-        return Result.fail('No primary address keys found')
-      }
-
-      const { keys: addressKeys, address } = addressWithKeys
+      const { keys: addressKeys, address } = primaryAddressKeys
       const keys: DocumentKeys = {
         documentContentKey,
         userAddressPrivateKey: addressKeys[0].privateKey,
         userOwnAddress: address,
       }
 
-      void this.cacheService.cacheValue({
+      void this.cacheService?.cacheValue({
         document: nodeMeta,
         key: CONTENT_KEY_CACHE_KEY,
         value: JSON.stringify(serializeSessionKey(keys.documentContentKey)),
@@ -86,10 +69,11 @@ export class GetDocumentKeys implements UseCaseInterface<GetDocumentKeysResult> 
   }
 
   private async loadFromCache(
+    cacheService: CacheService,
     nodeMeta: NodeMeta,
     primaryAddressKeys?: PrimaryAddressKeys,
   ): Promise<Result<GetDocumentKeysResult | undefined>> {
-    const cachedDocumentKey = await this.cacheService.getCachedValue({
+    const cachedDocumentKey = await cacheService.getCachedValue({
       document: nodeMeta,
       key: CONTENT_KEY_CACHE_KEY,
     })
@@ -103,13 +87,11 @@ export class GetDocumentKeys implements UseCaseInterface<GetDocumentKeysResult> 
       return Result.ok(undefined)
     }
 
-    const addressWithKeys =
-      primaryAddressKeys ?? (await this.compatWrapper.getCompat<DriveCompat>().getMemberAddressKeys(nodeMeta))
-    if (!addressWithKeys) {
+    if (!primaryAddressKeys) {
       return Result.fail('No primary address keys found')
     }
 
-    const { keys, address } = addressWithKeys
+    const { keys, address } = primaryAddressKeys
     const restoredKeys: DocumentKeys = {
       userAddressPrivateKey: keys[0].privateKey,
       userOwnAddress: address,

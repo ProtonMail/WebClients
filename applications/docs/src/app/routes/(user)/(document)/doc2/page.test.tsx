@@ -23,11 +23,9 @@ import { DocsLoadMark } from './__utils/loadMarks'
 import { docsLoadMarks, withNodePerformance } from './__utils/loadMarksTesting'
 import DocumentPageV2 from './page'
 
-let mockIsDriveCompatSDK = false
 let mockEmailOptInFlag = false
 vi.mock('~/utils/flags', () => ({
   useIsSheetsEnabled: () => true,
-  useDriveCompatSDK: () => mockIsDriveCompatSDK,
   useIsDarkThemeEnabled: () => false,
 }))
 vi.mock('@proton/unleash/useFlag', () => ({
@@ -103,7 +101,6 @@ const getMyFilesRootFolder = vi.fn()
 
 describe('DocumentPageV2', () => {
   beforeEach(() => {
-    mockIsDriveCompatSDK = false
     mockEmailOptInFlag = false
     mockSettings.DocsCommentsNotificationsEnabled = null
     mockSettings.DocsCommentsNotificationsIncludeDocumentName = null
@@ -266,20 +263,6 @@ describe('DocumentPageV2', () => {
         expect.any(String),
         'doc',
       )
-    })
-
-    test('with the Drive SDK flag on, still creates through Drive compat', async () => {
-      mockIsDriveCompatSDK = true
-
-      renderAt('/new2')
-
-      await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
-        { volumeId: 'MY_VOLUME', linkId: 'MY_FILES' },
-        expect.any(String),
-        'doc',
-      )
-      expect(getMyFilesRootFolder).not.toHaveBeenCalled()
     })
 
     test('leaving the page during creation leaves the new page URL alone', async () => {

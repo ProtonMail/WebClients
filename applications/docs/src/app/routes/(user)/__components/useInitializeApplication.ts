@@ -13,7 +13,6 @@ import { loggerForSDK } from '~/drive-sdk/logger'
 import { useGetCacheConfig } from '@proton/docs-core/Crypto/useGetCacheConfig'
 import { useGetVerificationKey } from '@proton/docs-core/Crypto/useGetVerificationKey'
 import { useCreateDocumentNode } from '@proton/docs-core/Crypto/useCreateDocumentNode'
-import { isDriveCompatSDKEnabled } from '@proton/docs-core/Util/isDriveCompatSDKEnabled'
 
 export function useInitializeApplication({ driveCompat }: { driveCompat: DriveCompat }) {
   const api = useApi()
@@ -26,7 +25,6 @@ export function useInitializeApplication({ driveCompat }: { driveCompat: DriveCo
   const createDocumentNode = useCreateDocumentNode(api)
 
   const application = useMemo(() => {
-    const replaceDriveCompat = isDriveCompatSDKEnabled(unleashClient)
     // This is private application, public one is in PublicApplicationContent
     const application = new Application(
       api,
@@ -40,9 +38,9 @@ export function useInitializeApplication({ driveCompat }: { driveCompat: DriveCo
       config.APP_VERSION,
       unleashClient,
       {
-        cacheConfig: replaceDriveCompat ? getCacheConfig() : undefined,
-        getVerificationKey: replaceDriveCompat ? getVerificationKey : undefined,
-        createDocumentNode: replaceDriveCompat ? createDocumentNode : undefined,
+        cacheConfig: getCacheConfig(),
+        getVerificationKey,
+        createDocumentNode,
       },
     )
 
@@ -58,6 +56,7 @@ export function useInitializeApplication({ driveCompat }: { driveCompat: DriveCo
 
     return application
     // Ensure only one application instance is created
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {

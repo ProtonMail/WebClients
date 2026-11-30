@@ -26,7 +26,6 @@ import DocumentPageV2 from './page'
 vi.mock('../../__utils/notifications-context', () => ({ useDocsNotifications: () => ({ isReady: false }) }))
 vi.mock('~/utils/flags', () => ({
   useIsSheetsEnabled: () => false,
-  useDriveCompatSDK: () => false,
   useIsDarkThemeEnabled: () => false,
   useIsODTEnabled: () => false,
 }))

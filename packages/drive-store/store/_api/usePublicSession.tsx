@@ -23,7 +23,7 @@ import useShare from '../_shares/useShare';
 import { getMetricsUserPlan } from '../_user/getMetricsUserPlan';
 import useDebouncedRequest from './useDebouncedRequest';
 
-export const ERROR_CODE_INVALID_SRP_PARAMS = 2026;
+const ERROR_CODE_INVALID_SRP_PARAMS = 2026;
 const AUTH_RETRY_COUNT = 2;
 
 interface SessionInfo {

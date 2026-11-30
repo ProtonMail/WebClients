@@ -224,7 +224,6 @@ enum DocsFeatureFlag {
     SheetsUpdateChunkingEnabled = 'SheetsUpdateChunkingEnabled',
     SheetsUpdateCompressionEnabled = 'SheetsUpdateCompressionEnabled',
     // SDK Migration
-    DocsDriveCompatSDK = 'DocsDriveCompatSDK',
     DocsRealtimeSdkEnabled = 'DocsRealtimeSdkEnabled',
 }
 

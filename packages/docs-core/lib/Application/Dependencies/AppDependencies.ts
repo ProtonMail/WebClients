@@ -81,13 +81,21 @@ export class AppDependencies extends DependencyContainer {
     unleashClient: UnleashClient,
     syncedEditorState: SyncedEditorState,
     {
-      cacheConfig: providedCacheConfig,
+      cacheConfig,
       getVerificationKey: providedGetVerificationKey,
       createDocumentNode: providedCreateDocumentNode,
       logger: providedLogger,
     }: AppDependenciesOptions = {},
   ) {
     super()
+
+    // Only the private app creates documents, and always provides it
+    const requireCreateDocumentNode = () => {
+      if (!providedCreateDocumentNode) {
+        throw new Error('createDocumentNode is required to create documents')
+      }
+      return providedCreateDocumentNode
+    }
 
     this.bind(App_TYPES.Logger, () => {
       const logger = providedLogger ?? new Logger('proton-docs', DOCS_DEBUG_KEY)
@@ -121,7 +129,6 @@ export class AppDependencies extends DependencyContainer {
         return undefined
       }
 
-      const cacheConfig = providedCacheConfig ?? compatWrapper.getUserCompat().getKeysForLocalStorageEncryption()
       if (!cacheConfig) {
         return undefined
       }
@@ -139,7 +146,6 @@ export class AppDependencies extends DependencyContainer {
         return undefined
       }
 
-      const cacheConfig = providedCacheConfig ?? compatWrapper.getUserCompat().getKeysForLocalStorageEncryption()
       if (!cacheConfig) {
         return undefined
       }
@@ -235,10 +241,8 @@ export class AppDependencies extends DependencyContainer {
 
     this.bind(App_TYPES.CreateEmptyDocumentForConversion, () => {
       return new CreateEmptyDocumentForConversion(
-        compatWrapper.getUserCompat(),
         this.get<GetDocumentMeta>(App_TYPES.GetDocumentMeta),
-        unleashClient,
-        providedCreateDocumentNode,
+        requireCreateDocumentNode(),
       )
     })
 
@@ -276,19 +280,15 @@ export class AppDependencies extends DependencyContainer {
 
     this.bind(App_TYPES.GetNodePermissions, () => {
       return new GetNodePermissions(
-        compatWrapper,
         this.get<CacheService>(App_TYPES.CacheService),
         this.get<LoggerInterface>(App_TYPES.Logger),
-        unleashClient,
       )
     })
 
     this.bind(App_TYPES.GetDocumentKeys, () => {
       return new GetDocumentKeys(
-        compatWrapper,
         this.get<CacheService>(App_TYPES.CacheService),
         this.get<LoggerInterface>(App_TYPES.Logger),
-        unleashClient,
       )
     })
 
@@ -312,12 +312,7 @@ export class AppDependencies extends DependencyContainer {
     })
 
     this.bind(App_TYPES.GetNode, () => {
-      return new GetNode(
-        compatWrapper,
-        this.get<CacheService>(App_TYPES.CacheService),
-        this.get<LoggerInterface>(App_TYPES.Logger),
-        unleashClient,
-      )
+      return new GetNode(this.get<CacheService>(App_TYPES.CacheService), this.get<LoggerInterface>(App_TYPES.Logger))
     })
 
     this.bind(App_TYPES.LoadCommit, () => {
@@ -333,11 +328,9 @@ export class AppDependencies extends DependencyContainer {
 
     this.bind(App_TYPES.DuplicateDocument, () => {
       return new DuplicateDocument(
-        compatWrapper.getUserCompat(),
         this.get<GetDocumentMeta>(App_TYPES.GetDocumentMeta),
         this.get<SeedInitialCommit>(App_TYPES.CreateInitialCommit),
-        unleashClient,
-        providedCreateDocumentNode,
+        requireCreateDocumentNode(),
       )
     })
 
@@ -349,12 +342,7 @@ export class AppDependencies extends DependencyContainer {
     })
 
     this.bind(App_TYPES.CreateNewDocument, () => {
-      return new CreateNewDocument(
-        compatWrapper.getUserCompat(),
-        this.get<GetDocumentMeta>(App_TYPES.GetDocumentMeta),
-        unleashClient,
-        providedCreateDocumentNode,
-      )
+      return new CreateNewDocument(this.get<GetDocumentMeta>(App_TYPES.GetDocumentMeta), requireCreateDocumentNode())
     })
 
     this.bind(App_TYPES.FetchRealtimeToken, () => {
@@ -386,7 +374,6 @@ export class AppDependencies extends DependencyContainer {
     this.bind(App_TYPES.DocLoader, () => {
       return new DocLoader(
         this.get<WebsocketService>(App_TYPES.WebsocketService),
-        compatWrapper.getUserCompat(),
         this.get<MetricService>(App_TYPES.MetricService),
         this.get<DocsApi>(App_TYPES.DocsApi),
         this.get<SquashDocument>(App_TYPES.SquashDocument),

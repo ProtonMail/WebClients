@@ -164,10 +164,7 @@ export class AuthenticatedDocController implements AuthenticatedDocControllerInt
   async refreshNodeAndDocMeta(options: { imposeTrashState: 'trashed' | 'not_trashed' | undefined }): Promise<void> {
     const { nodeMeta } = this.documentState.getProperty('entitlements')
 
-    const result = await this._getNode.execute(nodeMeta, {
-      useCache: false,
-      forceFetch: true,
-    })
+    const result = await this._getNode.execute(nodeMeta, { useCache: false })
     if (result.isFailed()) {
       this.logger.error('Failed to get node', result.getError())
       // Only the owner can read a trashed node, but the trash or restore itself went through

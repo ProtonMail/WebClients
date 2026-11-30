@@ -29,7 +29,7 @@ import type { DocumentAction } from '@proton/docs-shared/DocumentAction'
 import { isPrivateNodeMeta } from '@proton/docs-shared/NodeMetaHelpers'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import clsx from '@proton/utils/clsx'
-import { useIsSheetsEnabled, useDriveCompatSDK } from '~/utils/flags'
+import { useIsSheetsEnabled } from '~/utils/flags'
 import { getDocsReportContextLines } from '~/utils/report-context'
 import { useSharingModal } from '@proton/drive/public/sharingModal'
 import { WorkspacePromoBanner } from '../../DocumentViewer/WorkspacePromoBanner'
@@ -165,7 +165,6 @@ function DocsHeaderForDocument({
   const { publicContext, privateContext } = useDocsContext()
   const { APP_VERSION, CLIENT_TYPE } = useConfig()
   const { getLocalID } = useAuthentication()
-  const replaceDriveCompat = useDriveCompatSDK()
 
   const { showSharingModal, sharingModal } = useSharingModal()
 
@@ -183,19 +182,14 @@ function DocsHeaderForDocument({
       }
 
       try {
-        const { compat } = privateContext
-        const shareId = replaceDriveCompat ? await getShareId(nodeMeta) : await compat.getShareId(nodeMeta)
-        setShareId(shareId)
-      } catch (error) {
-        // SDK getShareId traces errors itself
-        if (!replaceDriveCompat) {
-          traceError(error)
-        }
+        setShareId(await getShareId(nodeMeta))
+      } catch {
+        // getShareId traces errors itself
       }
     }
 
     void preloadShareId()
-  }, [documentState, privateContext, replaceDriveCompat])
+  }, [documentState, privateContext])
 
   function openSharingModalReplaceAddress() {
     showSharingModal({

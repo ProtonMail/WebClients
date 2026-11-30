@@ -6,7 +6,6 @@
         "./lib/DriveCompatWrapper": "./lib/DriveCompatWrapper.ts",
         "./lib/DriveStoreProvider": "./lib/DriveStoreProvider.tsx",
         "./lib/useDriveCompat": "./lib/useDriveCompat.tsx",
-        "./lib/usePublicDriveCompat": "./lib/usePublicDriveCompat.tsx",
         "./store/_downloads/fileSaver/download": "./store/_downloads/fileSaver/download.ts",
         "./store/_user/usePublicSessionUser": "./store/_user/usePublicSessionUser.ts",
         "./utils/metrics/userSuccessMetrics": "./utils/metrics/userSuccessMetrics.ts"
@@ -29,7 +28,6 @@
         "@proton/account": "workspace:^",
         "@proton/app-context": "workspace:^",
         "@proton/components": "workspace:^",
-        "@proton/drive": "workspace:^",
         "@proton/hooks": "workspace:^",
         "@proton/metrics": "workspace:^",
         "@proton/payments": "workspace:^",
@@ -44,7 +42,6 @@
         "date-fns": "catalog:",
         "react": "catalog:",
         "react-dom": "catalog:",
-        "react-router-dom": "catalog:",
         "ttag": "catalog:",
         "uuid": "catalog:",
         "zustand": "catalog:legacy"
@@ -59,7 +56,6 @@
         "@types/node": "catalog:",
         "@types/react": "catalog:",
         "@types/react-dom": "catalog:",
-        "@types/react-router-dom": "catalog:",
         "@types/webpack-env": "catalog:",
         "@typescript/native": "catalog:",
         "@vitejs/plugin-react": "catalog:",

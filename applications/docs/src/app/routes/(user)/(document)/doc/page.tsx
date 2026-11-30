@@ -7,7 +7,6 @@ import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import type { DocumentAction } from '@proton/docs-shared/DocumentAction'
 import type { EditorInitializationConfig } from '@proton/docs-shared/EditorInitializationConfig'
 import type { FileToDocPendingConversion } from '@proton/docs-shared/FileToDocPendingConversion'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import { DRIVE_APP_NAME } from '@proton/shared/lib/constants'
 import { c } from 'ttag'
 
@@ -28,15 +27,13 @@ import { useFlag } from '@proton/unleash/useFlag'
 import { useLocation } from 'react-router-dom-v5-compat'
 import { tmpConvertNewDocTypeToOld } from '@proton/docs-shared/Doc/convert-doc-type'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
-import { useDriveCompatSDK } from '~/utils/flags'
 import { getMyFilesNodeMeta } from '@proton/docs-core/DriveSDK/getMyFilesNodeMeta'
-import { getNodeContents as getNodeContentsSDK } from '@proton/docs-core/DriveSDK/getNodeContents'
+import { getNodeContents } from '@proton/docs-core/DriveSDK/getNodeContents'
 import { useCreateDocumentNode } from '@proton/docs-core/Crypto/useCreateDocumentNode'
 import { useApi } from '@proton/app-context/useApi'
 
-export default function UserDocumentPage({ driveCompat }: { driveCompat: DriveCompat }) {
+export default function UserDocumentPage() {
   const application = useApplication()
-  const replaceDriveCompat = useDriveCompatSDK()
   const api = useApi()
   const createDocumentNode = useCreateDocumentNode(api)
 
@@ -77,19 +74,17 @@ export default function UserDocumentPage({ driveCompat }: { driveCompat: DriveCo
     const name =
       docType === 'sheet' ? c('Title').t`Untitled spreadsheet ${date}` : c('Title').t`Untitled document ${date}`
 
-    const getRoot = replaceDriveCompat ? getMyFilesNodeMeta : driveCompat.getMyFilesNodeMeta
     const root =
       openAction && openAction.mode === 'create'
         ? {
             volumeId: openAction.volumeId,
             linkId: openAction.parentLinkId,
           }
-        : await getRoot()
-    const createNode = replaceDriveCompat ? createDocumentNode : driveCompat.createDocumentNode
-    const result = await createNode(root, name, tmpConvertNewDocTypeToOld(openAction?.type ?? 'doc'))
+        : await getMyFilesNodeMeta()
+    const result = await createDocumentNode(root, name, tmpConvertNewDocTypeToOld(openAction?.type ?? 'doc'))
 
     return result
-  }, [application.logger, createDocumentNode, driveCompat, openAction, replaceDriveCompat])
+  }, [application.logger, createDocumentNode, openAction])
 
   useEffect(() => {
     if (isCreatingNewDocument) {
@@ -181,11 +176,9 @@ export default function UserDocumentPage({ driveCompat }: { driveCompat: DriveCo
     return undefined
   }, [contentToInject, didCreateNewDocument])
 
-  const getNodeContents = replaceDriveCompat ? getNodeContentsSDK : driveCompat.getNodeContents
-
   return (
     <WordCountProvider>
-      <DocsProvider publicContext={undefined} privateContext={{ user, compat: driveCompat }}>
+      <DocsProvider publicContext={undefined} privateContext={{ user }}>
         <DocumentLayout documentType={tmpConvertNewDocTypeToOld(openAction?.type ?? 'doc')} actionMode={actionMode}>
           <PrivateHookChangesToEvents />
           <Content

@@ -1,5 +1,4 @@
 import type { DocumentAction } from '@proton/docs-shared/DocumentAction'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import type { UserModel } from '@proton/shared/lib/interfaces/User'
 import type { ReactNode } from 'react'
 import { createContext, useContext } from 'react'
@@ -12,7 +11,6 @@ export type PublicContextValue = {
 
 type PrivateContextValue = {
   user: UserModel
-  compat: DriveCompat
 }
 
 type DocsContextValue = {

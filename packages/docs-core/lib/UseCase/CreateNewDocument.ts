@@ -1,5 +1,4 @@
 import { Result } from '@proton/docs-shared/Result'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import type { NodeMeta, DocumentType } from '@proton/docs-shared/BasicTypes'
 import type { DocumentNodeMeta } from '@proton/docs-shared/CryptoTypes'
 import type { DecryptedNode } from '@proton/docs-shared/DecryptedNode'
@@ -8,8 +7,6 @@ import { getErrorString } from '../Util/GetErrorString'
 import { getMyFilesNodeMeta } from '../DriveSDK/getMyFilesNodeMeta'
 import { isSharedDirectly } from '../DriveSDK/isSharedDirectly'
 import { findAvailableNodeName } from '../DriveSDK/findAvailableNodeName'
-import type { UnleashClient } from '@proton/unleash/UnleashClient'
-import { isDriveCompatSDKEnabled } from '../Util/isDriveCompatSDKEnabled'
 import type { CreateDocumentNode } from '../Crypto/useCreateDocumentNode'
 
 /**
@@ -19,10 +16,8 @@ import type { CreateDocumentNode } from '../Crypto/useCreateDocumentNode'
  */
 export class CreateNewDocument {
   constructor(
-    private driveCompat: DriveCompat,
     private getDocumentMeta: GetDocumentMeta,
-    private unleashClient: UnleashClient,
-    private providedCreateDocumentNode?: CreateDocumentNode,
+    private createDocumentNode: CreateDocumentNode,
   ) {}
 
   async execute(
@@ -33,21 +28,16 @@ export class CreateNewDocument {
     canEdit: boolean,
   ): Promise<Result<DocumentNodeMeta>> {
     try {
-      const replaceDriveCompat = isDriveCompatSDKEnabled(this.unleashClient)
-      const getRoot = replaceDriveCompat ? getMyFilesNodeMeta : () => this.driveCompat.getMyFilesNodeMeta()
       const parentMeta: NodeMeta =
         canEdit && siblingNode.parentNodeId && !(await isSharedDirectly(siblingMeta))
           ? {
               volumeId: siblingMeta.volumeId,
               linkId: siblingNode.parentNodeId,
             }
-          : await getRoot()
+          : await getMyFilesNodeMeta()
 
-      const name = replaceDriveCompat
-        ? await findAvailableNodeName(parentMeta, desiredName)
-        : await this.driveCompat.findAvailableNodeName(parentMeta, desiredName)
-      const createDocumentNode = this.providedCreateDocumentNode ?? this.driveCompat.createDocumentNode
-      const shellResult = await createDocumentNode(parentMeta, name, documentType)
+      const name = await findAvailableNodeName(parentMeta, desiredName)
+      const shellResult = await this.createDocumentNode(parentMeta, name, documentType)
 
       const createResult = await this.getDocumentMeta.execute({
         volumeId: shellResult.volumeId,

@@ -1,58 +1,49 @@
 import type { Mock, Mocked } from 'vitest'
 import { Result } from '@proton/docs-shared/Result'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
-import type { UnleashClient } from '@proton/unleash/UnleashClient'
 import { DuplicateDocument } from './DuplicateDocument'
 import type { GetDocumentMeta } from './GetDocumentMeta'
 import type { SeedInitialCommit } from './SeedInitialCommit'
 import { getDrive } from '@proton/drive/sdk'
 import { traceErrorSDK } from '../DriveSDK/traceErrorSDK'
+import { getMyFilesNodeMeta } from '../DriveSDK/getMyFilesNodeMeta'
+import { findAvailableNodeName } from '../DriveSDK/findAvailableNodeName'
+import { getDecryptedNode } from '../DriveSDK/getDecryptedNode'
 
 vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: vi.fn(),
 }))
 vi.mock('../DriveSDK/traceErrorSDK')
+vi.mock('../DriveSDK/getMyFilesNodeMeta')
+vi.mock('../DriveSDK/findAvailableNodeName')
+vi.mock('../DriveSDK/getDecryptedNode')
 
 const rootMeta = { volumeId: 'volume', linkId: 'root' }
 const shell = { volumeId: 'volume', linkId: 'new-document', keys: {} }
 const state = new Uint8Array()
 
 describe('DuplicateDocument', () => {
-  let driveCompat: Mocked<DriveCompat>
+  let createDocumentNode: Mock
   let getDocumentMeta: Mocked<GetDocumentMeta>
   let seedInitialCommit: Mocked<SeedInitialCommit>
-  const unleashClient = { isReady: () => true, isEnabled: () => false } as unknown as UnleashClient
+  let duplicateDocument: DuplicateDocument
 
   beforeEach(() => {
-    driveCompat = {
-      getMyFilesNodeMeta: vi.fn().mockResolvedValue(rootMeta),
-      findAvailableNodeName: vi.fn().mockResolvedValue('name'),
-      createDocumentNode: vi.fn().mockResolvedValue(shell),
-    } as unknown as Mocked<DriveCompat>
+    createDocumentNode = vi.fn().mockResolvedValue(shell)
     getDocumentMeta = { execute: vi.fn().mockResolvedValue(Result.ok({})) } as unknown as Mocked<GetDocumentMeta>
     seedInitialCommit = {
       execute: vi.fn().mockResolvedValue(Result.ok({})),
     } as unknown as Mocked<SeedInitialCommit>
+    vi.mocked(getMyFilesNodeMeta).mockResolvedValue(rootMeta)
+    vi.mocked(findAvailableNodeName).mockResolvedValue('name')
+    duplicateDocument = new DuplicateDocument(getDocumentMeta, seedInitialCommit, createDocumentNode)
   })
 
-  const executePublic = (createDocumentNode?: Mock) =>
-    new DuplicateDocument(
-      driveCompat,
-      getDocumentMeta,
-      seedInitialCommit,
-      unleashClient,
-      createDocumentNode,
-    ).executePublic('name', state, 'sheet')
-
-  it('uses provided createDocumentNode', async () => {
-    const createDocumentNode = vi.fn().mockResolvedValue(shell)
-
-    const result = await executePublic(createDocumentNode)
+  it('creates a public copy in My files and seeds it', async () => {
+    const result = await duplicateDocument.executePublic('name', state, 'sheet')
 
     expect(result.getValue()).toBe(shell)
     expect(createDocumentNode).toHaveBeenCalledWith(rootMeta, 'name', 'sheet')
-    expect(driveCompat.createDocumentNode).not.toHaveBeenCalled()
     expect(seedInitialCommit.execute).toHaveBeenCalledWith(
       { volumeId: 'volume', linkId: 'new-document' },
       state,
@@ -60,55 +51,43 @@ describe('DuplicateDocument', () => {
     )
   })
 
-  it('falls back to drive compat createDocumentNode', async () => {
-    const result = await executePublic()
-
-    expect(result.getValue()).toBe(shell)
-    expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(rootMeta, 'name', 'sheet')
-  })
-
   describe('executePrivate', () => {
     /** `driveNode` is the node Drive's SDK answers, which tells whether the document is shared directly, or its error */
     const executePrivate = (canEdit: boolean, driveNode: { membership?: object } | Error = {}) => {
-      driveCompat.getNode = vi
-        .fn()
-        .mockResolvedValue({ name: 'Plans', volumeId: 'volume', parentNodeId: 'folder', mimeType: 'text/plain' })
+      vi.mocked(getDecryptedNode).mockResolvedValue({
+        name: 'Plans',
+        volumeId: 'volume',
+        parentNodeId: 'folder',
+        mimeType: 'text/plain',
+      } as Awaited<ReturnType<typeof getDecryptedNode>>)
       const getNode =
         driveNode instanceof Error ? vi.fn().mockRejectedValue(driveNode) : vi.fn().mockResolvedValue(driveNode)
       vi.mocked(getDrive).mockReturnValue({ getNode } as unknown as ReturnType<typeof getDrive>)
-      return new DuplicateDocument(driveCompat, getDocumentMeta, seedInitialCommit, unleashClient).executePrivate(
-        { volumeId: 'volume', linkId: 'document' },
-        state,
-        canEdit,
-      )
+      return duplicateDocument.executePrivate({ volumeId: 'volume', linkId: 'document' }, state, canEdit)
     }
 
     it('creates the copy in the original folder for a user who can edit a document not shared with them directly', async () => {
       await executePrivate(true)
 
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
-        { volumeId: 'volume', linkId: 'folder' },
-        'name',
-        'doc',
-      )
+      expect(createDocumentNode).toHaveBeenCalledWith({ volumeId: 'volume', linkId: 'folder' }, 'name', 'doc')
     })
 
     it("creates the copy in My files for a viewer, who can't write to the original folder", async () => {
       await executePrivate(false)
 
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(rootMeta, 'name', 'doc')
+      expect(createDocumentNode).toHaveBeenCalledWith(rootMeta, 'name', 'doc')
     })
 
     it('creates the copy in My files for an editor of a document shared with them directly', async () => {
       await executePrivate(true, { membership: {} })
 
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(rootMeta, 'name', 'doc')
+      expect(createDocumentNode).toHaveBeenCalledWith(rootMeta, 'name', 'doc')
     })
 
     it("creates the copy in My files when Drive can't tell whether the document is shared directly", async () => {
       await executePrivate(true, new Error('offline'))
 
-      expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(rootMeta, 'name', 'doc')
+      expect(createDocumentNode).toHaveBeenCalledWith(rootMeta, 'name', 'doc')
       expect(traceErrorSDK).toHaveBeenCalled()
     })
   })

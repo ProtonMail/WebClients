@@ -123,6 +123,23 @@ describe('SquashDocument', () => {
     vi.clearAllMocks()
   })
 
+  // There's no cache when the session has no client key to encrypt it with
+  it('does nothing when removing a commit from the cache without a cache', async () => {
+    const usecaseWithoutCache = new SquashDocument(
+      docsApi,
+      encryptMessage,
+      decryptCommit,
+      verifyCommit,
+      squashAlgorithm,
+      logger,
+      unleashClient,
+      undefined,
+      eventBus,
+    )
+
+    await expect(usecaseWithoutCache.removeCommitFromCache('commitId')).resolves.toBeUndefined()
+  })
+
   it('should lock document before doing anything else', async () => {
     const lockDocumentSpy = vi.spyOn(docsApi, 'lockDocument')
 

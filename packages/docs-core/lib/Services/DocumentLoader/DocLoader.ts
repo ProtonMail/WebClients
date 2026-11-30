@@ -13,7 +13,6 @@ import type { CreateNewDocument } from '../../UseCase/CreateNewDocument'
 import type { CreateThread } from '../../UseCase/CreateThread'
 import type { DocLoaderStatusObserver } from './StatusObserver'
 import type { DocsApi } from '../../Api/DocsApi'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import type { DuplicateDocument } from '../../UseCase/DuplicateDocument'
 import type { EditorControllerInterface } from '../../EditorController/EditorController'
 import type { EditorOrchestratorInterface } from '../Orchestrator/EditorOrchestratorInterface'
@@ -52,7 +51,6 @@ export class DocLoader implements DocLoaderInterface<DocumentState> {
 
   constructor(
     private websocketService: WebsocketServiceInterface,
-    private driveCompat: DriveCompat,
     private metricService: MetricService,
     private docsApi: DocsApi,
     private squashDoc: SquashDocument,
@@ -176,13 +174,7 @@ export class DocLoader implements DocLoaderInterface<DocumentState> {
       this.metricService,
     )
 
-    this.renameController = new PrivateRenameController(
-      documentState,
-      this.driveCompat,
-      this.getNode,
-      this.logger,
-      this.unleashClient,
-    )
+    this.renameController = new PrivateRenameController(documentState, this.getNode, this.logger)
 
     this.statusObservers.forEach((observer) => {
       if (this.orchestrator) {

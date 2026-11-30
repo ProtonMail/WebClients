@@ -29,11 +29,8 @@ vi.mock('../../Crypto/deriveGcmKey', () => ({
 
 describe('EncryptionService', () => {
   const mockContext = EncryptionContext.RealtimeMessage
-  const mockDriveCompat = new DriveCompatWrapper({
-    userCompat: {
-      getVerificationKey: vi.fn(),
-    } as unknown as DriveCompat,
-  })
+  const mockDriveCompat = new DriveCompatWrapper({ userCompat: {} as DriveCompat })
+  const getVerificationKey = vi.fn()
 
   const mockApi = vi.fn()
 
@@ -41,7 +38,9 @@ describe('EncryptionService', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    service = new EncryptionService(mockContext, mockDriveCompat, mockApi)
+    service = new EncryptionService(mockContext, mockDriveCompat, mockApi, {
+      providedGetVerificationKey: getVerificationKey,
+    })
     ;(aesGcm.encryptDataWith16ByteIV as Mock).mockResolvedValue(new Uint8Array([10, 11, 12]))
     ;(aesGcm.decryptData as Mock).mockResolvedValue(new Uint8Array([13, 14, 15]))
   })
@@ -192,18 +191,18 @@ describe('EncryptionService', () => {
     const mockVerificationKey = ['test-key']
 
     it('should successfully get verification key', async () => {
-      ;(mockDriveCompat.getUserCompat().getVerificationKey as Mock).mockResolvedValue(mockVerificationKey)
+      getVerificationKey.mockResolvedValue(mockVerificationKey)
 
       const result = await service.getVerificationKey(mockEmail)
 
       expect(result.isFailed()).toBe(false)
       expect(result.getValue()).toBe(mockVerificationKey)
-      expect(mockDriveCompat.getUserCompat().getVerificationKey).toHaveBeenCalledWith(mockEmail)
+      expect(getVerificationKey).toHaveBeenCalledWith(mockEmail)
     })
 
     it('should handle errors gracefully', async () => {
       const error = new Error('Get verification key failed')
-      ;(mockDriveCompat.getUserCompat().getVerificationKey as Mock).mockRejectedValue(error)
+      getVerificationKey.mockRejectedValue(error)
 
       const result = await service.getVerificationKey(mockEmail)
 

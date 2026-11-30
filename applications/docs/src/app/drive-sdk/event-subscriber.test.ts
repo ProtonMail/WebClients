@@ -54,6 +54,12 @@ function createEvent(eventId: string, type = 'node_updated') {
 }
 
 describe('EventSubscriber', () => {
+  // The first import of this module graph (the Drive SDK) takes seconds, close to the test timeout on CI.
+  // Load it once here, so setup() only re-evaluates already transformed modules after vi.resetModules().
+  beforeAll(async () => {
+    await import('./event-subscriber')
+  }, 30_000)
+
   test('initialize subscribes to the root scope', async () => {
     const { subscriber, scheduler } = await setup()
 
