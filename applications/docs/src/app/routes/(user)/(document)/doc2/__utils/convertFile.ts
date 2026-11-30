@@ -68,7 +68,7 @@ export type ConversionResult = { kind: 'converted'; document: NodeMeta } | { kin
  * is left to legacy sheets. Rejects with a `ConversionFailure`, or quietly once `signal` aborts.
  * Adapted from `applications/docs/src/app/routes/(user)/(document)/doc/__components/DocumentConverter.tsx` and
  * docs-core's conversion, which create the document first and seed it from the open editor
- * (realtime `packages/realtime-sdk/documentation/specs/doc2-convert.md`).
+ * (why it converts first: ADR-0013's amendment, realtime `packages/realtime-sdk/documentation/adr/0013-*.md`).
  */
 export async function convertFile(
   source: NodeMeta,
