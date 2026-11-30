@@ -1,8 +1,7 @@
+import { useSvgId } from '@proton/atoms/helpers/useSvgId';
 import getVariableFromThemeColor from '@proton/colors/get-variable-from-theme-color';
 import { ThemeColor } from '@proton/colors/types';
 import percentOf from '@proton/utils/percentOf';
-
-import { useSvgId } from '../helpers/useSvgId';
 
 export type DonutSegmentColor = ThemeColor | string;
 

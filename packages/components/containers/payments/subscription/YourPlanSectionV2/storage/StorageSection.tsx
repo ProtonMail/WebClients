@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
-import { Donut } from '@proton/atoms/Donut/Donut';
+import { Donut } from '@proton/charts/Donut';
 import type { ThemeColor } from '@proton/colors/types';
 import { hasAllProductsB2CPlan, hasDrive, hasDrive1TB, hasMail } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';

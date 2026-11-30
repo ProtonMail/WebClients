@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
-import { Donut } from '@proton/atoms/Donut/Donut';
+import { Donut } from '@proton/charts/Donut';
 import { ThemeColor } from '@proton/colors/types';
 
 const meta: Meta<typeof Donut> = {
-    title: 'Atoms/Donut',
+    title: 'Charts/Donut',
     args: {
         backgroundSegmentColor: 'var(--background-weak)',
         gap: 4,

@@ -1321,6 +1321,9 @@ importers:
       '@proton/calendar-settings':
         specifier: workspace:^
         version: link:../../packages/calendar-settings
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../../packages/charts
       '@proton/colors':
         specifier: workspace:^
         version: link:../../packages/colors
@@ -6666,6 +6669,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../atoms
+      '@proton/colors':
+        specifier: workspace:^
+        version: link:../colors
       '@proton/hooks':
         specifier: workspace:^
         version: link:../hooks
@@ -6827,6 +6833,9 @@ importers:
       '@proton/challenge':
         specifier: workspace:^
         version: link:../challenge
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../charts
       '@proton/colors':
         specifier: workspace:^
         version: link:../colors
@@ -9812,6 +9821,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../atoms
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../charts
       '@proton/colors':
         specifier: workspace:^
         version: link:../colors
