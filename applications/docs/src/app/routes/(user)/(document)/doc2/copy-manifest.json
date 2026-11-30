@@ -16,6 +16,14 @@
     "notes": "The avatars, the +N dropdown and click-to-scroll, fed by the session's participants instead of docs-core's event bus and synced state. The avatar is not a button, as it sits in one."
   },
   {
+    "doc2": "__components/DocumentConverter.tsx",
+    "kind": "adaptation",
+    "source": "applications/docs/src/app/routes/(user)/(document)/doc/__components/DocumentConverter.tsx",
+    "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
+    "copiedIn": "dba664597f6df84b5a725f0928c2613d22b1788f",
+    "notes": "mode=convert's page: the Loading Screen over an editor frame of its own instead of the steps as text, OpenActionError with Try again instead of the raw error. A spreadsheet goes to legacy sheets' conversion."
+  },
+  {
     "doc2": "__components/DocumentCreator.tsx",
     "kind": "adaptation",
     "source": "applications/docs/src/app/routes/(user)/(document)/doc/page.tsx",
@@ -168,6 +176,26 @@
     "sourceCommit": "d610fdb3fe057349e716722da68a85a20046d935",
     "copiedIn": "660aee3e77269b1a2ed252946b2728e232f8a027",
     "notes": "The Slack-truncation and missing-document strings and the test id; doc2 adds its own reasons and buttons."
+  },
+  {
+    "doc2": "__components/OpenActionError.tsx",
+    "doc2Symbol": "convertTooLarge, seedFailed",
+    "kind": "copy",
+    "source": "packages/docs-core/lib/AuthenticatedDocController/AuthenticatedDocController.ts",
+    "sourceSymbol": "handleEditorProvidingInitialConversionContent",
+    "sourceCommit": "6a57af9d453972a733ac430473a98590415e6378",
+    "copiedIn": "dba664597f6df84b5a725f0928c2613d22b1788f",
+    "notes": "The too-large and failed-conversion messages; the latter also for a failed import the editor gives no words for."
+  },
+  {
+    "doc2": "__components/OpenActionError.tsx",
+    "doc2Symbol": "unsupportedFormat",
+    "kind": "copy",
+    "source": "applications/docs-editor/src/app/Containers/App.tsx",
+    "sourceSymbol": "initializeEditor's unsupported conversion format",
+    "sourceCommit": "e7898360d08fe72b2ec3721782a180ae35e13320",
+    "copiedIn": "dba664597f6df84b5a725f0928c2613d22b1788f",
+    "notes": "The message only, for a file of no convertible type."
   },
   {
     "doc2": "__components/PublicAppRootV2.tsx",
@@ -462,6 +490,35 @@
     "sourceCommit": "a0b37d9d8132278e1da6061b3f1acc35ea0a599b",
     "copiedIn": "941f456ea0a8e07d371145f6e49e99ce166d26f9",
     "notes": "The verifyMessage options, with the SDK's whole signature context, required."
+  },
+  {
+    "doc2": "__utils/convertFile.ts",
+    "doc2Symbol": "convertFile",
+    "kind": "adaptation",
+    "source": "applications/docs/src/app/routes/(user)/(document)/doc/__components/DocumentConverter.tsx",
+    "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
+    "copiedIn": "dba664597f6df84b5a725f0928c2613d22b1788f",
+    "notes": "With docs-core's CreateEmptyDocumentForConversion and its conversion seed: converts before creating the document, which goes where M8 puts a copy, then seeds it through the SDK; a failed seed trashes it. Refuses a type that isn't a text one, where /doc converts it as Markdown."
+  },
+  {
+    "doc2": "__utils/convertFile.ts",
+    "doc2Symbol": "downloadFile",
+    "kind": "copy",
+    "source": "packages/docs-core/lib/DriveSDK/getNodeContents.ts",
+    "sourceSymbol": "downloadNode",
+    "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
+    "copiedIn": "dba664597f6df84b5a725f0928c2613d22b1788f",
+    "notes": "The download only, on the app's Drive client, without its error report."
+  },
+  {
+    "doc2": "__utils/convertFile.ts",
+    "doc2Symbol": "getNameWithoutExtension",
+    "kind": "copy",
+    "source": "packages/docs-core/lib/Util/getNodeNameWithoutExtension.ts",
+    "sourceSymbol": "getNodeNameWithoutExtension",
+    "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
+    "copiedIn": "dba664597f6df84b5a725f0928c2613d22b1788f",
+    "notes": "Text types only, on a name and a media type rather than a decrypted node."
   },
   {
     "doc2": "__utils/createClientHandler.ts",

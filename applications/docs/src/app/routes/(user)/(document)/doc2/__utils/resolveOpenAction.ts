@@ -7,6 +7,8 @@ export type OpenResolution =
    */
   | { kind: 'open'; nodeMeta: { volumeId: string; linkId: string }; downloadOnOpen?: true; historyOnOpen?: true }
   | { kind: 'create'; parent?: { volumeId: string; linkId: string } }
+  /** Drive's Open in Docs on an imported file, `source`, which becomes a new document */
+  | { kind: 'convert'; source: { volumeId: string; linkId: string } }
   /**
    * A public link, which the public app opens: the link's own id comes from its sign-in, a folder's from the URL.
    * `downloadOnOpen`: Drive's Download of a public link, as for a member's document.
@@ -15,7 +17,7 @@ export type OpenResolution =
   /** The window a public page opens for Create a copy, which gets the document from its opener */
   | { kind: 'copyPublic' }
   | { kind: 'redirect'; to: 'public' }
-  | { kind: 'error'; reason: 'invalidUrl' | 'slackTruncated' | 'unsupported' }
+  | { kind: 'error'; reason: 'invalidUrl' | 'slackTruncated' }
 
 /**
  * What the doc2 page does for a URL, given `parseOpenAction`'s result for it and its query string. Adapted from
@@ -57,9 +59,8 @@ export function resolveOpenAction(openAction: DocumentAction | null, search: str
       return { kind: 'openPublicLink', token: openAction.token, downloadOnOpen: true }
     case 'copy-public':
       return { kind: 'copyPublic' }
-    // Not in doc2 yet: conversion
     case 'convert':
-      return { kind: 'error', reason: 'unsupported' }
+      return { kind: 'convert', source: { volumeId: openAction.volumeId, linkId: openAction.linkId } }
   }
 }
 

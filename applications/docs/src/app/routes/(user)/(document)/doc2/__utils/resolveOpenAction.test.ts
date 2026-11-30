@@ -85,8 +85,11 @@ describe('resolveOpenAction', () => {
     })
   })
 
-  test.each(['/doc2?mode=convert&volumeId=VOLUME&linkId=LINK'])('%s is unsupported on this page', (url) => {
-    expect(resolveUrl(url)).toEqual({ kind: 'error', reason: 'unsupported' })
+  test("mode convert, Drive's Open in Docs on an imported file, resolves to the file to convert", () => {
+    expect(resolveUrl('/doc2?mode=convert&volumeId=VOLUME&linkId=LINK')).toEqual({
+      kind: 'convert',
+      source: { volumeId: 'VOLUME', linkId: 'LINK' },
+    })
   })
 
   test.each([

@@ -29,6 +29,7 @@ const statusMessages: Record<LoadingScreenStatus, () => string> = {
   cantConnect: () => c('Info').t`Can't connect`,
   appOutdated: () => c('Info').t`A new version of ${DOCS_APP_NAME} is available.`,
   creating: () => c('Info').t`Creating new document…`,
+  converting: () => c('Info').t`Converting document…`,
   redirecting: () => c('Info').t`Redirecting…`,
 }
 

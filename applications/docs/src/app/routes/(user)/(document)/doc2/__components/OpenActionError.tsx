@@ -7,12 +7,15 @@ import { c } from 'ttag'
 
 import { HOMEPAGE_RECENTS_PATH } from '../../../__utils/homepage-paths'
 import { getCopyFailedMessage } from '../__utils/publicDocumentCopying'
+import type { ConversionFailureReason } from '../__utils/convertFile'
 import type { OpenResolution } from '../__utils/resolveOpenAction'
 import { DocumentShell } from './DocumentShell'
 import { ErrorHeader } from './ErrorHeader'
 
 export type OpenActionErrorReason =
   | Extract<OpenResolution, { kind: 'error' }>['reason']
+  | 'unsupported'
+  | ConversionFailureReason
   | 'creationFailed'
   | 'bootstrapFailed'
   | 'unreadableUpdate'
@@ -32,6 +35,19 @@ const messages: Record<OpenActionErrorReason, () => string> = {
   unreadableUpdate: () => c('Info').t`Some of the document's content could not be read.`,
   editorFailed: () => c('Info').t`The editor could not be loaded.`,
   copyFailed: getCopyFailedMessage,
+  sourceLoadFailed: () => c('Info').t`The file could not be loaded.`,
+  // Copied from `applications/docs-editor/src/app/Containers/App.tsx`, its unsupported conversion format
+  unsupportedFormat: () => c('Error').t`Failed to import document due to unsupported file format.`,
+  conversionFailed: getConversionFailedMessage,
+  // Copied from `packages/docs-core/lib/AuthenticatedDocController/AuthenticatedDocController.ts`, its conversion errors
+  convertTooLarge: () =>
+    c('Error')
+      .t`The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.`,
+  seedFailed: getConversionFailedMessage,
+}
+
+function getConversionFailedMessage() {
+  return c('Error').t`An error occurred while attempting to convert the document. Please try again.`
 }
 
 export type OpenActionErrorProps = {
@@ -39,9 +55,11 @@ export type OpenActionErrorProps = {
   onRetry?: () => void
   /** A share link's page, in the public app, which has no home route of its own */
   isPublic?: boolean
+  /** Shown instead of the reason's own words, such as the editor's for a file it couldn't import */
+  message?: string
 }
 
-export function OpenActionError({ reason, onRetry, isPublic }: OpenActionErrorProps) {
+export function OpenActionError({ reason, onRetry, isPublic, message }: OpenActionErrorProps) {
   const navigate = useNavigate()
   const goHome = () =>
     isPublic ? assignUrl(getAppHref(HOMEPAGE_RECENTS_PATH, APPS.PROTONDOCS)) : navigate(HOMEPAGE_RECENTS_PATH)
@@ -50,7 +68,7 @@ export function OpenActionError({ reason, onRetry, isPublic }: OpenActionErrorPr
     <DocumentShell header={<ErrorHeader isPublic={isPublic} />} isPublic={isPublic}>
       <div className="flex h-full w-full flex-col items-center justify-center gap-4">
         <div className="max-w-prose text-center" data-testid="invalid-openaction-error">
-          {messages[reason]()}
+          {message ?? messages[reason]()}
         </div>
         <div className="flex gap-2">
           {onRetry && <Button onClick={onRetry}>{c('Action').t`Try again`}</Button>}

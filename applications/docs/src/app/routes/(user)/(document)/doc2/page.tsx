@@ -12,6 +12,7 @@ import { useApplication } from '~/utils/application-context'
 import { DebugModeProvider } from '~/utils/debug-mode-context'
 import { parseOpenAction, useDocsUrlBar } from '~/utils/docs-url-bar'
 import { useDocsNotifications } from '../../__utils/notifications-context'
+import { DocumentConverter } from './__components/DocumentConverter'
 import { DocumentCreator } from './__components/DocumentCreator'
 import { DocumentShell } from './__components/DocumentShell'
 import { DocumentViewerV2 } from './__components/DocumentViewerV2'
@@ -106,6 +107,8 @@ export default function DocumentPageV2({ driveCompat }: DocumentPageV2Props) {
         return <OpenActionError reason="unsupported" />
       case 'create':
         return <DocumentCreator key={attempt} parent={resolution.parent} driveCompat={driveCompat} onRetry={retry} />
+      case 'convert':
+        return <DocumentConverter key={attempt} source={resolution.source} driveCompat={driveCompat} onRetry={retry} />
       case 'open': {
         const { volumeId, linkId } = resolution.nodeMeta
         const documentKey = `${volumeId}/${linkId}`
