@@ -15,6 +15,7 @@ export interface BugPayload {
     Resolution: string;
     DeviceName: string | undefined;
     DeviceModel: string | undefined;
+    AIAgentConsent?: boolean;
 }
 
 export const reportBug = (data: BugPayload, input?: 'form') => ({

@@ -156,6 +156,8 @@ export enum CommonFeatureFlag {
     ReferralProgramB2C2B = 'ReferralProgramB2C2B',
     ScribeAdminSetting = 'ScribeAdminSetting',
     SelfTroubleshoot = 'SelfTroubleshoot',
+    SupportTicketAIAgent = 'SupportTicketAIAgent',
+    SupportTicketAIAgentOptOut = 'SupportTicketAIAgentOptOut',
     UnlimitedToDuoPermanentOffer = 'UnlimitedToDuoPermanentOffer',
     UnlimitedToDuoDiscountedOffer = 'UnlimitedToDuoDiscountedOffer',
     VPNDrawer = 'VPNDrawer',
