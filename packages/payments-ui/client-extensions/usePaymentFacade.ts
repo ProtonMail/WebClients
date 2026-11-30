@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
@@ -173,35 +173,30 @@ export const usePaymentFacade = ({
         }
     };
 
-    const chargebeePaypalModalHandles = useChargebeePaypalHandles({
-        onPaymentFailure: () => reportPaymentEvent('payment_declined', PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL),
-        onVerificationCancelled: () =>
-            reportPaymentEvent('verification_rejected_by_user', PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL),
-        onVerificationSuccess: () => reportPaymentEvent('verification_success', PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL),
+    const paymentEventReportersFor = (paymentMethodType: PlainPaymentMethodType) => ({
+        onPaymentFailure: () => reportPaymentEvent('payment_declined', paymentMethodType),
+        onVerificationCancelled: () => reportPaymentEvent('verification_rejected_by_user', paymentMethodType),
+        onVerificationSuccess: () => reportPaymentEvent('verification_success', paymentMethodType),
     });
 
-    const chargebeeIdealModalHandles = useChargebeeIdealHandles({
-        onPaymentFailure: () => reportPaymentEvent('payment_declined', PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL),
-        onVerificationCancelled: () =>
-            reportPaymentEvent('verification_rejected_by_user', PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL),
-        onVerificationSuccess: () => reportPaymentEvent('verification_success', PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL),
-    });
+    const chargebeePaypalModalHandles = useChargebeePaypalHandles(
+        paymentEventReportersFor(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL)
+    );
+
+    const chargebeeIdealModalHandles = useChargebeeIdealHandles(
+        paymentEventReportersFor(PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL)
+    );
 
     const [applePayAttempt, setApplePayAttempt] = useState(0);
     const { canUseApplePay, applePayModalHandles } = useApplePayDependencies(chargebeeHandles, {
-        onPaymentFailure: () => reportPaymentEvent('payment_declined', PAYMENT_METHOD_TYPES.APPLE_PAY),
-        onVerificationCancelled: () =>
-            reportPaymentEvent('verification_rejected_by_user', PAYMENT_METHOD_TYPES.APPLE_PAY),
-        onVerificationSuccess: () => reportPaymentEvent('verification_success', PAYMENT_METHOD_TYPES.APPLE_PAY),
+        ...paymentEventReportersFor(PAYMENT_METHOD_TYPES.APPLE_PAY),
         onQrPendingModalClosed: () => setApplePayAttempt((attempt) => attempt + 1),
     });
 
-    const { googlePayModalHandles } = useGooglePayDependencies(chargebeeHandles, {
-        onPaymentFailure: () => reportPaymentEvent('payment_declined', PAYMENT_METHOD_TYPES.GOOGLE_PAY),
-        onVerificationCancelled: () =>
-            reportPaymentEvent('verification_rejected_by_user', PAYMENT_METHOD_TYPES.GOOGLE_PAY),
-        onVerificationSuccess: () => reportPaymentEvent('verification_success', PAYMENT_METHOD_TYPES.GOOGLE_PAY),
-    });
+    const { googlePayModalHandles } = useGooglePayDependencies(
+        chargebeeHandles,
+        paymentEventReportersFor(PAYMENT_METHOD_TYPES.GOOGLE_PAY)
+    );
 
     const [processingPayment, withProcessingPayment] = useLoading();
     const hook = useInnerPaymentFacade(
@@ -258,113 +253,43 @@ export const usePaymentFacade = ({
 
     const methods = wrapMethods(hook.methods, flow);
 
-    const paypalAbortRef = useRef<AbortController | null>(null);
+    const getMethodTypeToInitialize = () => {
+        const { selectedMethod, isNewApplePay, isNewGooglePay } = hook.methods;
+        if (
+            selectedMethod?.type === PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL ||
+            selectedMethod?.type === PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL
+        ) {
+            return selectedMethod.type;
+        }
+        if (isNewApplePay) {
+            return PAYMENT_METHOD_TYPES.APPLE_PAY;
+        }
+        if (isNewGooglePay) {
+            return PAYMENT_METHOD_TYPES.GOOGLE_PAY;
+        }
+    };
+
+    const methodTypeToInitialize = getMethodTypeToInitialize();
+    const applePayAttemptWhileSelected =
+        methodTypeToInitialize === PAYMENT_METHOD_TYPES.APPLE_PAY ? applePayAttempt : 0;
     useEffect(() => {
-        const abort = () => {
-            paypalAbortRef.current?.abort();
-            paypalAbortRef.current = null;
-        };
-
-        async function run() {
-            if (hook.methods.selectedMethod?.type !== PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL) {
-                return;
-            }
-
-            paypalAbortRef.current = new AbortController();
-
-            hook.chargebeePaypal.reset();
-            try {
-                await hook.chargebeePaypal.initialize(paypalAbortRef.current.signal);
-            } catch {
-                abort();
-            }
+        if (!methodTypeToInitialize) {
+            return;
         }
 
-        void run();
-
-        return abort;
-    }, [hook.methods.selectedMethod?.type, amount, currency]);
-
-    const idealAbortRef = useRef<AbortController | null>(null);
-    useEffect(() => {
-        const abort = () => {
-            idealAbortRef.current?.abort();
-            idealAbortRef.current = null;
+        const processorByMethodType = {
+            [PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL]: hook.chargebeePaypal,
+            [PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL]: hook.chargebeeIdeal,
+            [PAYMENT_METHOD_TYPES.APPLE_PAY]: hook.applePay,
+            [PAYMENT_METHOD_TYPES.GOOGLE_PAY]: hook.googlePay,
         };
+        const processor = processorByMethodType[methodTypeToInitialize];
+        const controller = new AbortController();
+        processor.reset();
+        processor.initialize(controller.signal).catch(() => controller.abort());
 
-        async function run() {
-            if (hook.methods.selectedMethod?.type !== PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL) {
-                return;
-            }
-
-            idealAbortRef.current = new AbortController();
-
-            hook.chargebeeIdeal.reset();
-            try {
-                await hook.chargebeeIdeal.initialize(idealAbortRef.current.signal);
-            } catch {
-                abort();
-            }
-        }
-
-        void run();
-
-        return abort;
-    }, [hook.methods.selectedMethod?.type, amount, currency]);
-
-    const applePayAbortRef = useRef<AbortController | null>(null);
-    useEffect(() => {
-        const abort = () => {
-            applePayAbortRef.current?.abort();
-            applePayAbortRef.current = null;
-        };
-
-        async function run() {
-            if (!hook.methods.isNewApplePay) {
-                return;
-            }
-
-            applePayAbortRef.current = new AbortController();
-            hook.applePay.reset();
-
-            try {
-                await hook.applePay.initialize(applePayAbortRef.current.signal);
-            } catch {
-                abort();
-            }
-        }
-
-        void run();
-
-        return abort;
-    }, [hook.methods.isNewApplePay, amount, currency, applePayAttempt]);
-
-    const googlePayAbortRef = useRef<AbortController | null>(null);
-    useEffect(() => {
-        const abort = () => {
-            googlePayAbortRef.current?.abort();
-            googlePayAbortRef.current = null;
-        };
-
-        async function run() {
-            if (!hook.methods.isNewGooglePay) {
-                return;
-            }
-
-            googlePayAbortRef.current = new AbortController();
-            hook.googlePay.reset();
-
-            try {
-                await hook.googlePay.initialize(googlePayAbortRef.current.signal);
-            } catch {
-                abort();
-            }
-        }
-
-        void run();
-
-        return abort;
-    }, [hook.methods.isNewGooglePay, amount, currency]);
+        return () => controller.abort();
+    }, [methodTypeToInitialize, amount, currency, applePayAttemptWhileSelected]);
 
     const taxCountryLoading = methods.loading;
     const getShowTaxCountry = (): boolean => {
