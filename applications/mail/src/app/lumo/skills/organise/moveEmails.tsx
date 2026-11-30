@@ -16,7 +16,13 @@ import {
     resolveCategoryLabelID,
     resolveInboxCategory,
 } from '../../helpers/categories';
-import { DefaultFolderReference, MOVE_DESTINATIONS, isDefaultFolderReference } from '../../helpers/defaultFolders';
+import {
+    DefaultFolderReference,
+    LocationKind,
+    MOVE_DESTINATIONS,
+    assertLocationReference,
+    isDefaultFolderReference,
+} from '../../helpers/defaultFolders';
 import { groupByElementType, resolveFreshElements, resolveId } from '../../helpers/references';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 import {
@@ -37,6 +43,7 @@ export interface MoveEmailsParams {
 
 /** Store-free, so it refuses a destination that cannot work before the confirm card shows. */
 const assertMoveDestination = ({ folder, category }: Pick<MoveEmailsParams, 'folder' | 'category'>): void => {
+    assertLocationReference(folder, [LocationKind.FOLDER]);
     if (isDefaultFolderReference(folder) && !MOVE_DESTINATIONS.includes(folder)) {
         throw new ToolInputError(
             `Emails cannot be moved to ${folder}. The default folders that take a move are ${MOVE_DESTINATIONS.join(

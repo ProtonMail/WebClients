@@ -3,7 +3,12 @@ import { c } from 'ttag';
 import type { ToolDefinition, ToolHandler } from '@proton/llm/lib/lumoAgent/contracts/types';
 
 import { PRIMARY_ONLY_NOTE, categoryScopeName, coversPrimaryOnly, resolveInboxTab } from '../../helpers/categories';
-import { DEFAULT_FOLDER_LIST, DefaultFolderReference } from '../../helpers/defaultFolders';
+import {
+    DEFAULT_FOLDER_LIST,
+    DefaultFolderReference,
+    LocationKind,
+    assertLocationReference,
+} from '../../helpers/defaultFolders';
 import { filterHashFor, navigateAndReadRows, resolveMailboxLocation, sortHashFor } from '../../helpers/navigation';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 import { resolveMailboxFilter, resolveMailboxSort } from './mailboxView';
@@ -72,6 +77,9 @@ export const openFolderDefinition: ToolDefinition<OpenFolderParams, OpenFolderRe
             call: { target: DefaultFolderReference.INBOX, category: 'promotions', filter: null, sort: null },
         },
     ],
+    checkParams: ({ target }) => {
+        assertLocationReference(target, [LocationKind.FOLDER, LocationKind.LABEL]);
+    },
     serializeForLumo: (result) => {
         const empty = result.bulkActionRunning ? BULK_ACTION_NOTE : `No emails in ${result.location}.`;
         const rows = formatAgentEmailRows(result.rows, result.total) || empty;

@@ -13,7 +13,7 @@ import type { CardBodyProps, CardRenderer } from '@proton/llm/lib/lumoAgent/ui/t
 import sentenceValue from '@proton/lumo-ui/shared-components/sentenceValue/sentenceValue';
 
 import { assertNotDefaultFolder } from '../../helpers/defaultFolders';
-import { resolveTypedId } from '../../helpers/references';
+import { assertReferenceKind, resolveTypedId } from '../../helpers/references';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 import { recordedName, referenceName } from './emailSelection';
 
@@ -44,6 +44,7 @@ export const renameFolderDefinition: ToolDefinition<RenameFolderParams, void> = 
         },
     ],
     checkParams: ({ folder }) => {
+        assertReferenceKind(folder, ['folder']);
         assertNotDefaultFolder(folder, 'be renamed');
     },
     // Surfaced via the confirm card, not the working set, so these stay trivial (see the shared contract).

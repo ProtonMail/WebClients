@@ -36,6 +36,19 @@ describe('setLocationReadDefinition', () => {
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/only applies with/);
     });
+
+    it('refuses a target that is no folder or label reference in its argument check', () => {
+        const check = () => setLocationReadDefinition.checkParams?.({ target: 'null', category: null, read: true });
+
+        expect(check).toThrow(ToolInputError);
+        expect(check).toThrow(/not a folder or label reference/);
+    });
+
+    it('accepts a label as a target', () => {
+        expect(() =>
+            setLocationReadDefinition.checkParams?.({ target: 'label-m3n4p5', category: null, read: true })
+        ).not.toThrow();
+    });
 });
 
 describe('setLocationReadCardRenderer', () => {
