@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from 'react';
 import { type Root, createRoot } from 'react-dom/client';
 
-import type { HomepageNavigation, HomepageRoute } from 'proton-docs/homepage';
+import type { HomepageDependencies, HomepageNavigation, HomepageRoute } from 'proton-docs/homepage';
 import { type Locator, page, userEvent } from 'vitest/browser';
 
 import { StandaloneHomepage, type StandaloneHomepageProps, getHref, getRoute } from '../StandaloneHomepage';
+import { recentsDependencies } from '../mocks/recents';
 
 /** The homepage's sidebar, by its navigation landmark. */
 export const sidebar = page.getByRole('navigation');
@@ -188,4 +189,41 @@ export function deferred<T = void>() {
         reject = onReject;
     });
     return { promise, resolve, reject };
+}
+
+/** The sidebar link named `name`. */
+export function sidebarLink(name: 'All' | 'Documents' | 'Spreadsheets' | 'Trash') {
+    return sidebar.getByRole('link', { name, exact: true });
+}
+
+/** The sidebar's button that reloads the recents. */
+export const reloadButton = sidebar.getByRole('button', { name: 'Update recent documents' });
+
+/** The header's search field, whose name follows the type filter. */
+export function searchField(name = 'Search recents') {
+    return page.getByRole('textbox', { name });
+}
+
+/** The checkbox that selects the row that shows `name`. */
+export function checkbox(name: string) {
+    return page.getByRole('checkbox', { name: `Select ${name}` });
+}
+
+/** The row-sized button that selects and opens the row that shows `name`. */
+export function activator(name: string) {
+    return documentRow(name).getByTestId('row-activator');
+}
+
+/** How many rows are selected, shown while any is. */
+export const selectedCount = page.getByTestId('bulk-selected-count');
+
+/** Recents whose `api` counts its calls and, with `gate`, answers only once the gate opens. */
+export function countedRecents(files: Parameters<typeof recentsDependencies>[0], gate?: Promise<void>) {
+    const dependencies = recentsDependencies(files);
+    const recentsApi = dependencies.api;
+    const api = vi.fn(async (...args: Parameters<HomepageDependencies['api']>) => {
+        await gate;
+        return recentsApi(...args);
+    }) as unknown as HomepageDependencies['api'] & ReturnType<typeof vi.fn>;
+    return { ...dependencies, api };
 }

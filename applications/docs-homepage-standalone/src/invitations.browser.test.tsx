@@ -11,14 +11,15 @@ const launchChecklist: PendingInvitation = {
     type: 'spreadsheet',
     inviterEmail: 'bob@example.com',
 };
+
 const meetingNotes: PendingInvitation = {
     invitationId: 'meeting',
     name: 'Meeting notes',
     type: 'document',
     inviterEmail: 'alice@example.com',
 };
-const budget = { linkId: 'budget', name: 'Budget', type: 'spreadsheet' } as const;
 
+const budget = { linkId: 'budget', name: 'Budget', type: 'spreadsheet' } as const;
 const acceptButton = 'Accept invitation to document';
 const declineButton = 'Decline invitation to document';
 
@@ -42,7 +43,7 @@ function stubBlankTab() {
     return { open, assign: tab.location.assign };
 }
 
-describe('pending invitations', () => {
+describe('Invitations', () => {
     it('lists an invitation with who shared it and its file type', async () => {
         openHomepage('/recents', invitationsDependencies([launchChecklist, meetingNotes]));
 
