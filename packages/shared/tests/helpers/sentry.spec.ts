@@ -1,6 +1,6 @@
 import type { ErrorEvent, EventHint } from '@sentry/types/types/event';
 
-import { VPN_HOSTNAME } from '../../lib/constants';
+import { APPS, type APP_NAMES, VPN_HOSTNAME } from '../../lib/constants';
 import type { ProtonConfig } from '../../lib/interfaces/config';
 
 vi.mock('@sentry/browser', () => ({
@@ -30,9 +30,9 @@ describe('isProduction', () => {
 });
 
 describe('sentry beforeSend', () => {
-    const getBeforeSend = () => {
+    const getBeforeSend = (APP_NAME: APP_NAMES = APPS.PROTONDRIVE) => {
         initSentry({
-            config: { SENTRY_DSN: 'https://key@sentry/1' } as ProtonConfig,
+            config: { SENTRY_DSN: 'https://key@sentry/1', APP_NAME } as ProtonConfig,
             sentryConfig: { host: 'drive.proton.me', release: '1.0.0', environment: 'proton.me' },
             setupIgnore: () => false,
         });
@@ -176,6 +176,41 @@ describe('sentry beforeSend', () => {
         } as unknown as ErrorEvent;
         expect(beforeSend(event)?.exception?.values?.[0].value).toEqual('Minified Lexical error #131[Filtered]');
     });
+
+    const lexicalError =
+        'Minified Lexical error #211; visit https://lexical.dev/docs/error?code=211&v=12&v=text for the full message or use the non-minified dev environment for full errors and additional helpful warnings.';
+    const lexicalErrorWithArgs =
+        'Minified Lexical error #211; visit https://lexical.dev/docs/error?code=211&v=12&v=text';
+
+    it.each([APPS.PROTONDOCS, APPS.PROTONDOCSEDITOR])(
+        'keeps the arguments of a minified Lexical error everywhere in %s events',
+        (appName) => {
+            const beforeSend = getBeforeSend(appName);
+            const event = {
+                message: lexicalError,
+                exception: { values: [{ value: lexicalError }] },
+                breadcrumbs: [{ category: 'console', message: lexicalError }],
+                extra: { error: lexicalError },
+            } as unknown as ErrorEvent;
+
+            expect(beforeSend(event)).toMatchObject({
+                message: lexicalErrorWithArgs,
+                exception: { values: [{ value: lexicalErrorWithArgs }] },
+                breadcrumbs: [{ message: lexicalErrorWithArgs }],
+                extra: { error: lexicalErrorWithArgs },
+            });
+        }
+    );
+
+    it.each([APPS.PROTONDRIVE, APPS.PROTONMAIL, APPS.PROTONMEET])(
+        'keeps only the code of a minified Lexical error in %s events',
+        (appName) => {
+            const beforeSend = getBeforeSend(appName);
+            const event = { exception: { values: [{ value: lexicalError }] } } as unknown as ErrorEvent;
+
+            expect(beforeSend(event)?.exception?.values?.[0].value).toEqual('Minified Lexical error #211[Filtered]');
+        }
+    );
 });
 
 describe('redactSensitiveString()', () => {
@@ -334,6 +369,85 @@ describe('redactSensitiveString()', () => {
 
     it('redacts a hash that only looks like a minified error code', () => {
         expect(redactSensitiveString('Minified Lexical error #secret')).toBe('Minified Lexical error #[Filtered]');
+    });
+
+    describe('with keepLexicalErrorArgs', () => {
+        const redact = (value: string) => redactSensitiveString(value, { keepLexicalErrorArgs: true });
+
+        it('keeps the code and arguments of a minified Lexical error, without the boilerplate', () => {
+            expect(
+                redact(
+                    'Minified Lexical error #211; visit https://lexical.dev/docs/error?code=211&v=12&v=text for the full message or use the non-minified dev environment for full errors and additional helpful warnings.'
+                )
+            ).toBe('Minified Lexical error #211; visit https://lexical.dev/docs/error?code=211&v=12&v=text');
+        });
+
+        it('keeps a minified Lexical error without arguments', () => {
+            expect(
+                redact(
+                    'Minified Lexical error #87; visit https://lexical.dev/docs/error?code=87 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.'
+                )
+            ).toBe('Minified Lexical error #87; visit https://lexical.dev/docs/error?code=87');
+        });
+
+        it('keeps encoded extension names and versions', () => {
+            expect(
+                redact(
+                    'Minified Lexical error #290; visit https://lexical.dev/docs/error?code=290&v=%40lexical%2Frich-text&v=0.38.2%2Bprod.esm'
+                )
+            ).toBe(
+                'Minified Lexical error #290; visit https://lexical.dev/docs/error?code=290&v=%40lexical%2Frich-text&v=0.38.2%2Bprod.esm'
+            );
+        });
+
+        it('redacts the arguments that are not keys, types, numbers or names', () => {
+            expect(
+                redact(
+                    'Minified Lexical error #195; visit https://lexical.dev/docs/error?code=195&v=+Detected+on+the+page&v=jane%40proton.me&v=%E0%A4&v=12'
+                )
+            ).toBe(
+                'Minified Lexical error #195; visit https://lexical.dev/docs/error?code=195&v=[Filtered]&v=[Filtered]&v=[Filtered]&v=12'
+            );
+        });
+
+        it('redacts the text around a minified Lexical error', () => {
+            expect(
+                redact(
+                    'Failed for jane@proton.me: Minified Lexical error #211; visit https://lexical.dev/docs/error?code=211&v=12&v=text for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\nhttps://drive.proton.me/urls/A#pw'
+                )
+            ).toBe(
+                'Failed for [Filtered]: Minified Lexical error #211; visit https://lexical.dev/docs/error?code=211&v=12&v=text[Filtered]'
+            );
+        });
+
+        it('redacts a minified Lexical error after a hash', () => {
+            expect(
+                redact(
+                    'https://drive.proton.me/urls/A#pw Minified Lexical error #211; visit https://lexical.dev/docs/error?code=211&v=12'
+                )
+            ).toBe('https://drive.proton.me/urls/A#[Filtered]');
+        });
+
+        it('keeps only the code of a minified Lexical error whose URL is not its own', () => {
+            expect(redact('Minified Lexical error #211; visit https://example.com/?code=211&v=secret')).toBe(
+                'Minified Lexical error #211[Filtered]'
+            );
+            expect(redact('Minified Lexical error #211; visit https://lexical.dev/docs/error?code=212&v=secret')).toBe(
+                'Minified Lexical error #211[Filtered]'
+            );
+        });
+
+        it('is ignored when keeping a hash', () => {
+            expect(
+                redactSensitiveString(
+                    'Minified Lexical error #211; visit https://lexical.dev/docs/error?code=211&v=12',
+                    {
+                        keepLexicalErrorArgs: true,
+                        redactFragment: false,
+                    }
+                )
+            ).toBe('Minified Lexical error #211; visit https://lexical.dev/docs/error?code=[Filtered]&v=[Filtered]');
+        });
     });
 
     it('can keep a hash, for DOM selectors', () => {
