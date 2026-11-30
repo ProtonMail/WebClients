@@ -70,7 +70,7 @@ const decryptAndBuildModel = async ({
     api: Api;
     meetingLinkName: string;
     meetingPassword: string;
-    silence?: number[];
+    silence?: boolean | number[];
 }): Promise<MeetingInfoModel> => {
     const { MeetingInfo } = await requestMeetingInfo(api, meetingLinkName, silence);
 
@@ -91,6 +91,7 @@ const establishMeetingSession = async ({
     meetingPassword,
     handshakeInfo,
     cryptoReady,
+    silence,
 }: {
     api: Api;
     uid?: string;
@@ -98,6 +99,7 @@ const establishMeetingSession = async ({
     meetingPassword: string;
     handshakeInfo?: SRPHandshakeInfo;
     cryptoReady?: Promise<unknown>;
+    silence?: boolean | number[];
 }) => {
     const [resolvedHandshakeInfo] = await Promise.all([
         handshakeInfo ?? requestHandshakeInfo(api, meetingLinkName),
@@ -109,6 +111,7 @@ const establishMeetingSession = async ({
         password: meetingPassword,
         handshakeInfo: resolvedHandshakeInfo,
         uid,
+        silence,
     });
 };
 
@@ -118,6 +121,7 @@ export interface MeetingInfoThunkOptions {
     handshakeInfo?: SRPHandshakeInfo;
     cryptoReady?: Promise<unknown>;
     cache?: CacheType;
+    silence?: boolean | number[];
 }
 
 const promiseStore = createPromiseMapStore<MeetingInfoModel>();
@@ -147,6 +151,7 @@ export const meetingInfoThunk = ({
     handshakeInfo,
     cryptoReady,
     cache,
+    silence,
 }: MeetingInfoThunkOptions): ThunkAction<
     Promise<MeetingInfoModel>,
     MeetingInfoModelState,
@@ -167,9 +172,10 @@ export const meetingInfoThunk = ({
                     meetingPassword,
                     handshakeInfo,
                     cryptoReady,
+                    silence,
                 });
 
-                return decryptAndBuildModel({ api, meetingLinkName, meetingPassword });
+                return decryptAndBuildModel({ api, meetingLinkName, meetingPassword, silence });
             });
 
         return cacheHelper({ store: promiseStore, key: meetingLinkName, select, cb, cache });
@@ -187,7 +193,7 @@ export const refreshMeetingInfoThunk = ({
 }: {
     meetingLinkName: string;
     meetingPassword: string;
-    silence?: number[];
+    silence?: boolean | number[];
 }): ThunkAction<Promise<MeetingInfoModel>, MeetingInfoModelState, MeetExtraThunkArguments, UnknownAction> => {
     return (dispatch, getState, { api }) => {
         const cb = () =>

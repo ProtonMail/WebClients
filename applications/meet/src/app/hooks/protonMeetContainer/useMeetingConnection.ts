@@ -68,7 +68,7 @@ interface ConnectWithMlsParams {
     signal?: AbortSignal;
     recoverStalledMeetCore?: boolean;
     notifyMlsErrors?: MlsErrorNotifications;
-    silencedAccessTokenErrors?: number[];
+    silencedAccessTokenErrors?: boolean | number[];
 }
 
 type ConnectionInfo = Awaited<ReturnType<UseLiveKitConnectionResult['connectWithStunFallbackToTurnRelay']>>;

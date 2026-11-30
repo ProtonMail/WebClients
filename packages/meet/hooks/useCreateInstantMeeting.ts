@@ -47,6 +47,7 @@ export const useCreateInstantMeeting = () => {
             noPasswordSave: isGuest,
             addressId,
             privateKey,
+            silence: true,
         });
 
         return {

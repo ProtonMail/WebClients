@@ -25,7 +25,12 @@ import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { sanitizeMessage } from '@proton/sanitize/purify';
-import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import {
+    getApiError,
+    getApiErrorMessage,
+    getIs401Error,
+    getIsUnreachableError,
+} from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { HTTP_STATUS_CODE, SECOND } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
@@ -33,13 +38,13 @@ import { wait } from '@proton/shared/lib/helpers/promise';
 import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
-import { MEETING_LOCKED_ERROR_CODE } from '../../constants';
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { type JoinTimer, createJoinTimer, trackJoinSucceeded } from '../../telemetry/joinPerformance';
 import type { JoinTelemetryDimensions } from '../../telemetry/useJoinTelemetryDimensions';
 import { getIceCandidateInfo } from '../../utils/checkIfUsingTurnRelay';
 import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
 import { isWebRtcSupported } from '../../utils/isWebRtcSupported';
+import { type JoinConnectionWatch, watchJoinConnection } from '../../utils/watchJoinConnection';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
 import { logJoinStats } from '../telemetry/meetingTelemetry';
 import { getUrlWithoutProtocol } from '../telemetry/utils';
@@ -86,14 +91,26 @@ const isMeetingSessionLost = (error: unknown) => {
     return status === HTTP_STATUS_CODE.UNAUTHORIZED || code === API_CUSTOM_ERROR_CODES.PERMISSION_DENIED;
 };
 
-const joinErrorByMeetingErrorKind: Partial<Record<MeetingErrorKind, JoinError>> = {
-    [MeetingErrorKind.ConnectionFailed]: 'connectionFailed',
-    [MeetingErrorKind.MeetingOutdated]: 'meetingOutdated',
-    [MeetingErrorKind.DeviceClock]: 'deviceClock',
-    [MeetingErrorKind.WrongPassword]: 'wrongPassword',
+const connectionJoinErrorByMeetingErrorKind: Partial<Record<MeetingErrorKind, JoinError>> = {
+    [MeetingErrorKind.Offline]: 'connectionOffline',
+    [MeetingErrorKind.CallServiceUnreachable]: 'connectionServiceUnreachable',
+    [MeetingErrorKind.MediaBlocked]: 'connectionMediaBlocked',
+};
+
+const notifiedJoinErrorByMeetingErrorKind: Partial<Record<MeetingErrorKind, JoinError>> = {
+    ...connectionJoinErrorByMeetingErrorKind,
     [MeetingErrorKind.MeetingNotAllowed]: 'meetingNotAllowed',
     [MeetingErrorKind.MeetingLocked]: 'meetingLocked',
 };
+
+const joinErrorByMeetingErrorKind: Partial<Record<MeetingErrorKind, JoinError>> = {
+    ...notifiedJoinErrorByMeetingErrorKind,
+    [MeetingErrorKind.MeetingOutdated]: 'meetingOutdated',
+    [MeetingErrorKind.DeviceClock]: 'deviceClock',
+    [MeetingErrorKind.WrongPassword]: 'wrongPassword',
+};
+
+const unreportedJoinFailures = new Set([MeetingErrorKind.MeetingGone, MeetingErrorKind.Offline]);
 
 const getNetworkHints = () => {
     const connection = (navigator as any).connection;
@@ -252,24 +269,33 @@ export const useJoinFlow = ({
         }
     };
 
-    const notifyJoinFailure = (errorKind: MeetingErrorKind) => {
+    // The join requests are silenced, so their server message is shown here when no modal explains the failure.
+    // Unsilenced, these would not have toasted either: createApi shows a 5xx as the unreachable status, a cancel is
+    // the user closing a verification modal, and a 401 is silenced by the unauth API or ends as an inactive session
+    const notifyJoinFailed = (error: unknown) => {
+        const isNeverToasted =
+            getIsUnreachableError(error) || getIs401Error(error) || (error as { cancel?: boolean } | undefined)?.cancel;
+        const serverMessage = isNeverToasted ? undefined : getApiErrorMessage(error);
+        if (serverMessage) {
+            notifyJoinError(serverMessage);
+        }
+        notifyJoinError(c('Error').t`Failed to join meeting. Please try again.`);
+    };
+
+    const notifyJoinFailure = (errorKind: MeetingErrorKind, error: unknown) => {
         switch (errorKind) {
             case MeetingErrorKind.MeetingGone:
                 handleInvalidMeetingLink();
                 return;
             case MeetingErrorKind.AlreadyNotified:
                 return;
-            case MeetingErrorKind.ConnectionFailed:
-                dispatch(setJoinError('connectionFailed'));
-                return;
-            case MeetingErrorKind.MeetingNotAllowed:
-                dispatch(setJoinError('meetingNotAllowed'));
-                return;
-            case MeetingErrorKind.MeetingLocked:
-                dispatch(setJoinError('meetingLocked'));
-                return;
-            default:
-                notifyJoinError(c('Error').t`Failed to join meeting. Please try again.`);
+        }
+
+        const joinError = notifiedJoinErrorByMeetingErrorKind[errorKind];
+        if (joinError) {
+            dispatch(setJoinError(joinError));
+        } else {
+            notifyJoinFailed(error);
         }
     };
 
@@ -300,6 +326,7 @@ export const useJoinFlow = ({
         accessDetails,
         fallbackJoinError = 'joinFailed',
         failureFeedback = 'modal',
+        connectionWatch,
     }: {
         displayName: string;
         meetingLinkName: string;
@@ -308,6 +335,7 @@ export const useJoinFlow = ({
         accessDetails?: MeetingAccessDetails;
         fallbackJoinError?: JoinError;
         failureFeedback?: 'modal' | 'notification';
+        connectionWatch: JoinConnectionWatch;
     }): Promise<boolean> => {
         setDisplayName(displayName);
         // Set before connecting: a failed join can still complete through the rejoin, and leaving reads it
@@ -328,8 +356,8 @@ export const useJoinFlow = ({
                 queryParticipantsCount: true,
                 isWaitingRoom,
                 accessDetails,
-                notifyMlsErrors: failureFeedback === 'notification' ? 'all' : 'none',
-                silencedAccessTokenErrors: [MEETING_LOCKED_ERROR_CODE, API_CUSTOM_ERROR_CODES.NOT_ALLOWED],
+                notifyMlsErrors: failureFeedback === 'notification' ? 'actionable' : 'none',
+                silencedAccessTokenErrors: true,
             });
             if (leaveIfLeftJoinPage()) {
                 return false;
@@ -415,9 +443,9 @@ export const useJoinFlow = ({
                 });
             }
 
-            const errorKind = classifyMeetingError(error);
+            const errorKind = classifyMeetingError(error, connectionWatch.read());
 
-            if (errorKind !== MeetingErrorKind.MeetingGone) {
+            if (!unreportedJoinFailures.has(errorKind)) {
                 reportMeetError('Failed to join meeting', { context: { error } });
             }
 
@@ -425,7 +453,7 @@ export const useJoinFlow = ({
             joinBlockedRef.current = false;
 
             if (failureFeedback === 'notification') {
-                notifyJoinFailure(errorKind);
+                notifyJoinFailure(errorKind, error);
             } else {
                 showJoinFailure(errorKind, fallbackJoinError);
             }
@@ -447,6 +475,7 @@ export const useJoinFlow = ({
         if (joinBlockedRef.current) {
             return;
         }
+        const connectionWatch = watchJoinConnection(room);
         dispatch(setJoiningInProgress(true));
 
         joinBlockedRef.current = true;
@@ -494,6 +523,7 @@ export const useJoinFlow = ({
                         meetingLinkName,
                         meetingPassword: passwordBase,
                         handshakeInfo,
+                        silence: true,
                     })
                 )
             );
@@ -510,6 +540,7 @@ export const useJoinFlow = ({
                 meetingPassword: passwordBase,
                 isWaitingRoom: waitingRoom,
                 fallbackJoinError: 'startFailed',
+                connectionWatch,
             });
 
             if (joined) {
@@ -523,15 +554,17 @@ export const useJoinFlow = ({
                 history.push(getMeetingLink(meetingLinkName, passwordBase));
             }
         } catch (error: any) {
-            const errorKind = classifyMeetingError(error);
+            const errorKind = classifyMeetingError(error, connectionWatch.read());
 
-            if (errorKind !== MeetingErrorKind.MeetingGone) {
+            if (!unreportedJoinFailures.has(errorKind)) {
                 reportMeetError('Failed to create instant meeting', { context: { error } });
             }
 
             dispatch(setJoiningInProgress(false));
 
             showJoinFailure(errorKind, 'startFailed');
+        } finally {
+            connectionWatch.stop();
         }
 
         joinBlockedRef.current = false;
@@ -555,17 +588,28 @@ export const useJoinFlow = ({
         const { accessToken, websocketUrl } = await getAccessDetails({
             meetingLinkName,
             encryptedDisplayName,
+            silence: true,
         });
         accessTokenRef.current = accessToken;
         waitingRoomAccessDetailsRef.current = { accessToken, websocketUrl };
         return accessToken;
     };
 
-    const notifyGuestSessionFailure = (error: any) => {
-        if (classifyMeetingError(error) === MeetingErrorKind.WrongPassword) {
+    const handleGuestSessionFailure = (reportMessage: string, error: any) => {
+        const errorKind = classifyMeetingError(error, { wentOffline: !navigator.onLine, signalConnected: false });
+
+        if (!unreportedJoinFailures.has(errorKind)) {
+            reportMeetError(reportMessage, { context: { error } });
+        }
+
+        const connectionJoinError = connectionJoinErrorByMeetingErrorKind[errorKind];
+
+        if (errorKind === MeetingErrorKind.WrongPassword) {
             dispatch(setJoinError('wrongPassword'));
+        } else if (connectionJoinError) {
+            dispatch(setJoinError(connectionJoinError));
         } else if (!error?.userNotified) {
-            notifyJoinError(c('Error').t`Failed to join meeting. Please try again.`);
+            notifyJoinFailed(error);
         }
     };
 
@@ -582,8 +626,7 @@ export const useJoinFlow = ({
             );
             return true;
         } catch (error: any) {
-            reportMeetError('Failed to prepare MLS session for waiting room', { context: { error } });
-            notifyGuestSessionFailure(error);
+            handleGuestSessionFailure('Failed to prepare MLS session for waiting room', error);
             return false;
         }
     });
@@ -599,22 +642,28 @@ export const useJoinFlow = ({
             );
             return true;
         } catch (error: any) {
-            reportMeetError('Failed to refresh guest session for waiting room', { context: { error } });
-            notifyGuestSessionFailure(error);
+            handleGuestSessionFailure('Failed to refresh guest session for waiting room', error);
             return false;
         }
     });
 
     const joinAfterAdmission = useStableCallback(async (meetingLinkName: string) => {
         dispatch(setJoiningInProgress(true));
-        const joined = await handleJoin({
-            displayName,
-            meetingLinkName,
-            meetingPassword: urlMeetingPassword,
-            isWaitingRoom: true,
-            accessDetails: waitingRoomAccessDetailsRef.current ?? undefined,
-            failureFeedback: 'notification',
-        });
+        const connectionWatch = watchJoinConnection(room);
+        let joined = false;
+        try {
+            joined = await handleJoin({
+                displayName,
+                meetingLinkName,
+                meetingPassword: urlMeetingPassword,
+                isWaitingRoom: true,
+                accessDetails: waitingRoomAccessDetailsRef.current ?? undefined,
+                failureFeedback: 'notification',
+                connectionWatch,
+            });
+        } finally {
+            connectionWatch.stop();
+        }
 
         if (joined) {
             await refreshMeetingInfoAfterJoin(meetingLinkName, urlMeetingPassword);
@@ -640,7 +689,7 @@ export const useJoinFlow = ({
                         refreshMeetingInfoThunk({
                             meetingLinkName,
                             meetingPassword: urlMeetingPassword,
-                            silence: [API_CUSTOM_ERROR_CODES.PERMISSION_DENIED, API_CUSTOM_ERROR_CODES.NOT_FOUND],
+                            silence: true,
                         })
                     )
                 );
@@ -661,6 +710,7 @@ export const useJoinFlow = ({
                     meetingPassword: urlMeetingPassword,
                     handshakeInfo,
                     cache: CacheType.None,
+                    silence: true,
                 })
             )
         );
@@ -676,6 +726,7 @@ export const useJoinFlow = ({
             return;
         }
 
+        const connectionWatch = watchJoinConnection(room);
         dispatch(setJoiningInProgress(true));
 
         joinBlockedRef.current = true;
@@ -698,7 +749,7 @@ export const useJoinFlow = ({
                 dispatch(setJoiningInProgress(false));
                 joinBlockedRef.current = false;
 
-                showJoinFailure(classifyMeetingError(error), 'joinFailed');
+                showJoinFailure(classifyMeetingError(error, connectionWatch.read()), 'joinFailed');
 
                 return;
             }
@@ -721,21 +772,24 @@ export const useJoinFlow = ({
                 meetingLinkName,
                 meetingPassword: urlMeetingPassword,
                 isWaitingRoom: waitingRoom.isWaitingRoomHostJoin,
+                connectionWatch,
             });
 
             if (joined) {
                 await refreshMeetingInfoAfterJoin(meetingLinkName, urlMeetingPassword);
             }
         } catch (error: any) {
-            const errorKind = classifyMeetingError(error);
+            const errorKind = classifyMeetingError(error, connectionWatch.read());
 
-            if (errorKind !== MeetingErrorKind.MeetingGone) {
+            if (!unreportedJoinFailures.has(errorKind)) {
                 reportMeetError('Failed to join meeting', { context: { error } });
             }
 
             dispatch(setJoiningInProgress(false));
 
             showJoinFailure(errorKind, 'joinFailed');
+        } finally {
+            connectionWatch.stop();
         }
 
         joinBlockedRef.current = false;

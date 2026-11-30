@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode, SVGProps } from 'react';
 
 import { c } from 'ttag';
 
@@ -10,17 +10,20 @@ import lockImg from '@proton/styles/assets/img/meet/lock-icon.png';
 import warningImg from '@proton/styles/assets/img/meet/warning-icon.svg';
 
 import { ConfirmationModal } from '../ConfirmationModal/ConfirmationModal';
+import { WifiOffIllustration } from './WifiOffIllustration';
 
 interface JoinErrorContent {
-    image: string;
+    illustration: string | ComponentType<SVGProps<SVGSVGElement>>;
     getTitle: () => string;
     getMessage: () => ReactNode;
-    actions: 'retryOrClose' | 'retryOrLeave' | 'close';
+    getTips?: () => string[];
+    actions: 'retryOrClose' | 'close';
     /** 5rem when not given. */
     getImageSize?: () => string;
 }
 
 const getSomethingWentWrongMessage = () => c('Info').t`Something went wrong. Please try again.`;
+const getTurnOffVpnOrProxyTip = () => c('Info').t`Turn off any VPN or proxy`;
 
 const getFirefoxPeerConnectionMessage = () => {
     const configPage = <strong key="config-page">about:config</strong>;
@@ -43,57 +46,79 @@ const getWebRtcUnsupportedMessage = () => (
 
 const joinErrorContents: Record<JoinError, JoinErrorContent> = {
     joinFailed: {
-        image: warningImg,
+        illustration: warningImg,
         getTitle: () => c('Title').t`Couldn’t join the meeting`,
         getMessage: getSomethingWentWrongMessage,
         actions: 'retryOrClose',
     },
     startFailed: {
-        image: warningImg,
+        illustration: warningImg,
         getTitle: () => c('Title').t`Couldn’t start the meeting`,
         getMessage: getSomethingWentWrongMessage,
         actions: 'retryOrClose',
     },
     meetingOutdated: {
-        image: warningImg,
+        illustration: warningImg,
         getTitle: () => c('Title').t`Meeting out of date`,
         getMessage: () => c('Info').t`Ask the host to end the meeting, refresh ${MEET_APP_NAME} and start it again.`,
         actions: 'close',
     },
     deviceClock: {
-        image: warningImg,
+        illustration: warningImg,
         getTitle: () => c('Title').t`Incorrect date and time`,
         getMessage: () => c('Info').t`Set your device’s date and time to update automatically, then try again.`,
         actions: 'close',
     },
     wrongPassword: {
-        image: warningImg,
+        illustration: warningImg,
         getTitle: () => c('Title').t`Incorrect meeting password`,
         getMessage: () => c('Info').t`Check that you copied the full meeting link and try again.`,
         actions: 'close',
     },
-    connectionFailed: {
-        image: blockedImg,
-        getTitle: () => c('Title').t`Connection failed`,
+    connectionOffline: {
+        illustration: WifiOffIllustration,
+        getTitle: () => c('Title').t`You’re offline`,
+        getMessage: () => c('Info').t`Check your Wi-Fi or mobile data, then try again.`,
+        actions: 'retryOrClose',
+    },
+    connectionServiceUnreachable: {
+        illustration: blockedImg,
+        getTitle: () => c('Title').t`Can’t connect to the call`,
         getMessage: () =>
-            c('Info').t`Check your internet connection and try again. If that doesn’t work, try another browser.`,
-        actions: 'retryOrLeave',
+            c('Info').t`A VPN, a firewall or your network may be blocking it, or our service may be busy.`,
+        getTips: () => [
+            getTurnOffVpnOrProxyTip(),
+            c('Info').t`Try another network, like your phone’s hotspot`,
+            c('Info').t`Wait a few minutes in case it’s on our side`,
+        ],
+        actions: 'retryOrClose',
+    },
+    connectionMediaBlocked: {
+        illustration: blockedImg,
+        getTitle: () => c('Title').t`Audio and video are blocked`,
+        getMessage: () => c('Info').t`A VPN, a browser extension or a work or school network often causes this.`,
+        getTips: () => [
+            getTurnOffVpnOrProxyTip(),
+            c('Info').t`Turn off browser extensions, like ad blockers`,
+            c('Info').t`On a work or school network, ask IT to allow ${MEET_APP_NAME} calls`,
+        ],
+        actions: 'retryOrClose',
     },
     meetingNotAllowed: {
-        image: blockedImg,
+        illustration: blockedImg,
         getTitle: () => c('Title').t`Couldn’t start the meeting`,
         getMessage: () => c('Info').t`The host has another meeting in progress.`,
         actions: 'close',
     },
     meetingLocked: {
-        image: lockImg,
+        illustration: lockImg,
         getTitle: () => c('Title').t`Meeting locked`,
         getMessage: () => c('Info').t`Ask the host to unlock it so you can join.`,
         actions: 'close',
         getImageSize: () => '7.5rem',
     },
     webRtcUnsupported: {
-        image: warningImg,
+        illustration: warningImg,
         getTitle: () => c('Title').t`Browser not supported`,
         getMessage: getWebRtcUnsupportedMessage,
         actions: 'close',
@@ -105,54 +130,72 @@ interface JoinErrorModalProps {
     joinError: JoinError;
     onRetry: () => void;
     onClose: () => void;
-    /** Leave is offered only when this is given. */
-    onLeave?: () => void;
 }
 
-export const JoinErrorModal = ({ joinError, onRetry, onClose, onLeave }: JoinErrorModalProps) => {
-    const { image, getTitle, getMessage, actions, getImageSize } = joinErrorContents[joinError];
+export const JoinErrorModal = ({ joinError, onRetry, onClose }: JoinErrorModalProps) => {
+    const {
+        illustration: Illustration,
+        getTitle,
+        getMessage,
+        getTips,
+        actions,
+        getImageSize,
+    } = joinErrorContents[joinError];
     const closeText = c('Action').t`Close`;
     const imageSize = getImageSize?.() ?? '5rem';
 
-    const icon = (
-        <img
-            className="w-custom h-custom"
-            src={image}
-            alt=""
-            style={{ '--w-custom': imageSize, '--h-custom': imageSize }}
-        />
+    const message = getTips ? (
+        <>
+            <p className="m-0">{getMessage()}</p>
+            <p className="m-0 mt-3 text-left">{c('Info').t`Try these:`}</p>
+            <ul className="text-left m-0 mt-1 pl-4">
+                {getTips().map((tip) => (
+                    <li key={tip}>{tip}</li>
+                ))}
+            </ul>
+        </>
+    ) : (
+        getMessage()
     );
+
+    const illustrationSize = { '--w-custom': imageSize, '--h-custom': imageSize };
+    const icon =
+        typeof Illustration === 'string' ? (
+            <img className="w-custom h-custom" src={Illustration} alt="" style={illustrationSize} />
+        ) : (
+            <Illustration className="w-custom h-custom" style={illustrationSize} />
+        );
 
     if (actions === 'close') {
         return (
             <ConfirmationModal
                 icon={icon}
                 title={getTitle()}
-                message={getMessage()}
+                message={message}
                 primaryText={closeText}
                 primaryButtonClass="secondary"
                 onPrimaryAction={onClose}
                 showCloseButton={false}
                 onClose={onClose}
+                growWithContent
             />
         );
     }
-
-    const isLeave = actions === 'retryOrLeave';
 
     return (
         <ConfirmationModal
             icon={icon}
             title={getTitle()}
-            message={getMessage()}
+            message={message}
             primaryText={c('Action').t`Try again`}
             primaryButtonClass="secondary"
             onPrimaryAction={onRetry}
-            secondaryText={isLeave ? c('Action').t`Leave` : closeText}
+            secondaryText={closeText}
             secondaryButtonClass="tertiary"
-            onSecondaryAction={isLeave ? onLeave : onClose}
+            onSecondaryAction={onClose}
             showCloseButton={false}
             onClose={onClose}
+            growWithContent
         />
     );
 };

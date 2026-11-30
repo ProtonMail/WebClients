@@ -34,7 +34,9 @@ export type JoinError =
     | 'meetingOutdated'
     | 'deviceClock'
     | 'wrongPassword'
-    | 'connectionFailed'
+    | 'connectionOffline'
+    | 'connectionServiceUnreachable'
+    | 'connectionMediaBlocked'
     | 'meetingNotAllowed'
     | 'meetingLocked'
     | 'webRtcUnsupported';

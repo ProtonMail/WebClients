@@ -36,7 +36,7 @@ export const useMeetingAuthentication = () => {
         }: {
             meetingLinkName: string;
             encryptedDisplayName: string;
-            silence?: number[];
+            silence?: boolean | number[];
         }) => {
             try {
                 const { AccessToken, WebsocketUrl } = await requestAccessToken(api, {

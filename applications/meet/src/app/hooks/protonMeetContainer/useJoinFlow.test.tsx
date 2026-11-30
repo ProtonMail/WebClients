@@ -1,6 +1,6 @@
 import { MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { ConnectionError } from 'livekit-client';
+import { ConnectionError, Room, RoomEvent } from 'livekit-client';
 import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
@@ -14,12 +14,14 @@ import { setJoinError } from '@proton/meet/store/slices/uiStateSlice';
 import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+import { createTimeoutError } from '@proton/shared/lib/fetch/ApiError';
 
 import { markAccessTokenError } from '../../utils/accessTokenError';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
 import { useJoinFlow } from './useJoinFlow';
 
 const mocks = vi.hoisted(() => ({
+    room: undefined as unknown as Room,
     historyPush: vi.fn(),
     createInstantMeeting: vi.fn(),
     beginWaitingRoomJoin: vi.fn(),
@@ -28,7 +30,6 @@ const mocks = vi.hoisted(() => ({
     getSessionKey: vi.fn(),
     enabledFlags: new Set<string>(),
     isWebRtcSupported: vi.fn(() => true),
-    room: { engine: { client: {} }, disconnect: vi.fn() },
     meetCoreClient: {
         whenReady: vi.fn(),
         logStartToJoinRoom: vi.fn(),
@@ -120,11 +121,13 @@ const renderJoinFlow = (prejoinMeetingLinkName?: string) => {
 
 const guestSentToWaitingRoom = { handled: true };
 
-const apiError = (status: number, code: number) =>
-    Object.assign(new Error('api error'), { status, data: { Code: code, Error: 'error' } });
+const apiError = (status: number, code: number, serverMessage = 'error') =>
+    Object.assign(new Error('api error'), { status, data: { Code: code, Error: serverMessage } });
 
 beforeEach(() => {
     vi.clearAllMocks();
+    vi.restoreAllMocks();
+    mocks.room = new Room();
     mocks.beginWaitingRoomJoin.mockResolvedValue(guestSentToWaitingRoom);
     mockInitHandshake.mockResolvedValue(handshakeInfo);
     mockRefresh.mockResolvedValue({ meetingInfo });
@@ -137,8 +140,7 @@ beforeEach(() => {
     mocks.meetCoreClient.logStartToJoinRoom.mockResolvedValue(undefined);
     mocks.meetCoreClient.logJoinedRoomFailed.mockResolvedValue(undefined);
     mocks.meetCoreClient.leaveMeeting.mockResolvedValue(undefined);
-    mocks.room.engine.client = {};
-    mocks.room.disconnect.mockResolvedValue(undefined);
+    vi.spyOn(mocks.room, 'disconnect').mockResolvedValue(undefined);
     mockGetAccessDetails.mockResolvedValue({ accessToken: 'access-token', websocketUrl: 'wss://example.test' });
     useMeetingAuthenticationMock.mockReturnValue({
         initHandshake: mockInitHandshake,
@@ -167,7 +169,7 @@ describe('useJoinFlow joinMeeting meeting session', () => {
         expect(refreshMeetingInfoThunk).toHaveBeenCalledWith({
             meetingLinkName: 'meeting-abc',
             meetingPassword: 'pw',
-            silence: [API_CUSTOM_ERROR_CODES.PERMISSION_DENIED, API_CUSTOM_ERROR_CODES.NOT_FOUND],
+            silence: true,
         });
         expect(mockInitHandshake).not.toHaveBeenCalled();
         expect(meetingInfoThunk).not.toHaveBeenCalled();
@@ -215,10 +217,34 @@ describe('useJoinFlow joinMeeting meeting session', () => {
             expect.objectContaining({ handshakeInfo, cache: CacheType.None })
         );
     });
+
+    it('asks the API layer not to notify any error of reading the meeting for the join', async () => {
+        const { result } = renderJoinFlow('another-meeting');
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+
+        expect(meetingInfoThunk).toHaveBeenCalledWith(expect.objectContaining({ silence: true }));
+    });
+
+    it('asks the API layer not to notify any error of reading the instant meeting it starts', async () => {
+        mocks.createInstantMeeting.mockResolvedValue({ meetingLinkName: 'instant-abc', passwordBase: 'instant-pw' });
+        mockConnectWithMls.mockResolvedValue({});
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinInstantMeeting('Alice');
+        });
+
+        expect(meetingInfoThunk).toHaveBeenCalledWith(
+            expect.objectContaining({ meetingLinkName: 'instant-abc', silence: true })
+        );
+    });
 });
 
 describe('useJoinFlow joining a locked meeting', () => {
-    it('shows that the meeting is locked and asks the token request not to notify the lock as well', async () => {
+    it('shows only that the meeting is locked, with the token request asked not to notify any error', async () => {
         mocks.beginWaitingRoomJoin.mockResolvedValue({ handled: false, isWaitingRoomHostJoin: false });
         const { result, params } = renderJoinFlow('meeting-abc');
         params.connectWithMls.mockRejectedValue(apiError(422, 2502));
@@ -228,9 +254,10 @@ describe('useJoinFlow joining a locked meeting', () => {
         });
 
         expect(params.connectWithMls).toHaveBeenCalledWith(
-            expect.objectContaining({ meetingLinkName: 'meeting-abc', silencedAccessTokenErrors: [2502, 2011] })
+            expect.objectContaining({ meetingLinkName: 'meeting-abc', silencedAccessTokenErrors: true })
         );
         expect(dispatch).toHaveBeenCalledWith(setJoinError('meetingLocked'));
+        expect(mocks.notifyError).not.toHaveBeenCalled();
     });
 
     it('shows that the meeting is locked when the token refuses the join after admission', async () => {
@@ -277,7 +304,7 @@ describe('useJoinFlow joining a not allowed meeting', () => {
         });
 
         expect(params.connectWithMls).toHaveBeenCalledWith(
-            expect.objectContaining({ meetingLinkName: 'meeting-abc', silencedAccessTokenErrors: [2502, 2011] })
+            expect.objectContaining({ meetingLinkName: 'meeting-abc', silencedAccessTokenErrors: true })
         );
         expect(dispatch).toHaveBeenCalledWith(setJoinError('meetingNotAllowed'));
     });
@@ -338,7 +365,7 @@ describe('useJoinFlow join failures', () => {
             await result.current.joinMeeting('Alice');
         });
 
-        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionFailed'));
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionServiceUnreachable'));
         expect(params.meetingLinkRef.current).toBe(getMeetingLink('meeting-abc', 'pw'));
     });
 
@@ -357,7 +384,7 @@ describe('useJoinFlow join failures', () => {
         {
             failure: 'connecting to LiveKit timed out',
             error: ConnectionError.timeout('signal connection timed out while waiting for the first message'),
-            joinError: 'connectionFailed',
+            joinError: 'connectionServiceUnreachable',
         },
         {
             failure: 'the meeting runs an older MLS version',
@@ -378,6 +405,135 @@ describe('useJoinFlow join failures', () => {
         });
 
         expect(dispatch).toHaveBeenCalledWith(setJoinError(joinError));
+    });
+
+    it('shows that media is blocked when the peer connection fails after the signal connected', async () => {
+        mockConnectWithMls.mockImplementation(async () => {
+            mocks.room.emit(RoomEvent.SignalConnected);
+            throw ConnectionError.internal('could not establish pc connection');
+        });
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionMediaBlocked'));
+    });
+
+    it('shows that the browser is offline when it went offline during the join', async () => {
+        mockConnectWithMls.mockImplementation(async () => {
+            window.dispatchEvent(new Event('offline'));
+            throw new Error('Group key or epoch is missing');
+        });
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionOffline'));
+    });
+
+    it('shows that the browser is offline when reading the meeting for the join fails offline', async () => {
+        vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+        mockMeetingInfo.mockRejectedValue(new Error('Failed to fetch'));
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionOffline'));
+        expect(mockConnectWithMls).not.toHaveBeenCalled();
+    });
+
+    it('shows that Proton Meet cannot be reached when reading the meeting for the join times out', async () => {
+        mockMeetingInfo.mockRejectedValue(createTimeoutError({}));
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionServiceUnreachable'));
+        expect(mockConnectWithMls).not.toHaveBeenCalled();
+    });
+
+    it('does not carry the connection of a failed join into the next one', async () => {
+        mockConnectWithMls.mockImplementationOnce(async () => {
+            window.dispatchEvent(new Event('offline'));
+            mocks.room.emit(RoomEvent.SignalConnected);
+            throw ConnectionError.timeout('signal connection timed out');
+        });
+        const { result } = renderJoinFlow();
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+        dispatch.mockClear();
+
+        mockConnectWithMls.mockRejectedValueOnce(ConnectionError.timeout('signal connection timed out'));
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionServiceUnreachable'));
+    });
+
+    it('shows that the browser is offline when starting an instant meeting fails offline', async () => {
+        vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+        mocks.createInstantMeeting.mockRejectedValue(new Error('Failed to fetch'));
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinInstantMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionOffline'));
+    });
+
+    it('does not report a join that failed offline', async () => {
+        mockConnectWithMls.mockImplementation(async () => {
+            window.dispatchEvent(new Event('offline'));
+            throw new Error('Group key or epoch is missing');
+        });
+        const { result, params } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionOffline'));
+        expect(params.reportMeetError).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        {
+            failure: 'the signal server is unreachable',
+            connect: async () => {
+                throw ConnectionError.serverUnreachable('could not establish signal connection');
+            },
+            joinError: 'connectionServiceUnreachable',
+        },
+        {
+            failure: 'the peer connection fails after the signal connected',
+            connect: async () => {
+                mocks.room.emit(RoomEvent.SignalConnected);
+                throw ConnectionError.internal('could not establish pc connection');
+            },
+            joinError: 'connectionMediaBlocked',
+        },
+    ] as const)('shows $joinError when starting an instant meeting and $failure', async ({ connect, joinError }) => {
+        mocks.createInstantMeeting.mockResolvedValue({ meetingLinkName: 'instant-abc', passwordBase: 'instant-pw' });
+        mockConnectWithMls.mockImplementation(connect);
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinInstantMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError(joinError));
+        expect(mocks.historyPush).not.toHaveBeenCalled();
     });
 
     it('shows the wrong password when the meeting info for the join rejects it', async () => {
@@ -485,15 +641,101 @@ describe('useJoinFlow waiting room', () => {
             await getWaitingRoomParams().joinAfterAdmission('meeting-abc');
         });
 
-        expect(mockConnectWithMls).toHaveBeenCalledWith(expect.objectContaining({ notifyMlsErrors: 'all' }));
+        expect(mockConnectWithMls).toHaveBeenCalledWith(expect.objectContaining({ notifyMlsErrors: 'actionable' }));
+        expect(mocks.notifyError).toHaveBeenCalledWith('Failed to join meeting. Please try again.');
+        expect(dispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: setJoinError.type }));
+    });
+
+    it('notifies the server message of a request that failed the join after admission', async () => {
+        mockConnectWithMls.mockRejectedValue(apiError(422, 2001, 'The meeting is full'));
+        renderJoinFlow();
+
+        await act(async () => {
+            await getWaitingRoomParams().joinAfterAdmission('meeting-abc');
+        });
+
+        expect(mockConnectWithMls).toHaveBeenCalledWith(expect.objectContaining({ silencedAccessTokenErrors: true }));
+        expect(mocks.notifyError).toHaveBeenCalledWith('The meeting is full');
         expect(mocks.notifyError).toHaveBeenCalledWith('Failed to join meeting. Please try again.');
         expect(dispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: setJoinError.type }));
     });
 
     it.each([
+        ['servers are unreachable', apiError(503, 0, '')],
+        ['the session is gone', apiError(401, 0, '')],
+        [
+            'the person cancelled the human verification',
+            Object.assign(apiError(422, 9001, 'Human verification required'), { cancel: true }),
+        ],
+    ])(
+        'notifies only the generic failure of the join after admission when %s, as the API layer would',
+        async (_, error) => {
+            mockConnectWithMls.mockRejectedValue(error);
+            renderJoinFlow();
+
+            await act(async () => {
+                await getWaitingRoomParams().joinAfterAdmission('meeting-abc');
+            });
+
+            expect(mocks.notifyError).toHaveBeenCalledTimes(1);
+            expect(mocks.notifyError).toHaveBeenCalledWith('Failed to join meeting. Please try again.');
+        }
+    );
+
+    it('notifies only the generic failure of the guest session when servers are unreachable', async () => {
+        mockGetAccessDetails.mockRejectedValue(apiError(503, 0, ''));
+        renderJoinFlow();
+
+        await act(async () => {
+            await getWaitingRoomParams().prepareGuestSession('meeting-abc');
+        });
+
+        expect(mocks.notifyError).toHaveBeenCalledTimes(1);
+        expect(mocks.notifyError).toHaveBeenCalledWith('Failed to join meeting. Please try again.');
+    });
+
+    it.each(['prepareGuestSession', 'refreshGuestSession'])(
+        'asks the API layer not to notify the guest token errors of %s, and notifies their server message',
+        async (sessionStep) => {
+            mockGetAccessDetails.mockRejectedValue(apiError(422, 2001, 'The meeting is full'));
+            renderJoinFlow();
+
+            await act(async () => {
+                await getWaitingRoomParams()[sessionStep]('meeting-abc');
+            });
+
+            expect(mockGetAccessDetails).toHaveBeenCalledWith(expect.objectContaining({ silence: true }));
+            expect(mocks.notifyError).toHaveBeenCalledWith('The meeting is full');
+            expect(mocks.notifyError).toHaveBeenCalledWith('Failed to join meeting. Please try again.');
+        }
+    );
+
+    it('shows only that the browser is offline when the MLS setup of the join after admission fails offline', async () => {
+        mockConnectWithMls.mockImplementation(async ({ notifyMlsErrors }) => {
+            window.dispatchEvent(new Event('offline'));
+            const notifiesGenericError = notifyMlsErrors === 'all';
+            if (notifiesGenericError) {
+                mocks.notifyError('Failed to join meeting. Please try again later.');
+            }
+            throw Object.assign(new Error('MLS setup failed: MaxRetriesReached'), {
+                userNotified: notifiesGenericError,
+                coreError: MeetCoreErrorEnum.MaxRetriesReached,
+            });
+        });
+        renderJoinFlow();
+
+        await act(async () => {
+            await getWaitingRoomParams().joinAfterAdmission('meeting-abc');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionOffline'));
+        expect(mocks.notifyError).not.toHaveBeenCalled();
+    });
+
+    it.each([
         ['a connection timeout', new Error('Connection timeout after 20000ms')],
         ['a LiveKit connection timeout', ConnectionError.timeout('signal connection timed out')],
-    ])('shows that the connection failed for %s of the join after admission', async (_, error) => {
+    ])('shows that the call service is unreachable for %s of the join after admission', async (_, error) => {
         mockConnectWithMls.mockRejectedValue(error);
         renderJoinFlow();
 
@@ -501,7 +743,22 @@ describe('useJoinFlow waiting room', () => {
             await getWaitingRoomParams().joinAfterAdmission('meeting-abc');
         });
 
-        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionFailed'));
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionServiceUnreachable'));
+        expect(mocks.notifyError).not.toHaveBeenCalled();
+    });
+
+    it('shows that media is blocked when the join after admission times out after the signal connected', async () => {
+        mockConnectWithMls.mockImplementation(async () => {
+            mocks.room.emit(RoomEvent.SignalConnected);
+            throw new Error('Connection timeout after 20000ms');
+        });
+        renderJoinFlow();
+
+        await act(async () => {
+            await getWaitingRoomParams().joinAfterAdmission('meeting-abc');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionMediaBlocked'));
         expect(mocks.notifyError).not.toHaveBeenCalled();
     });
 
@@ -519,6 +776,39 @@ describe('useJoinFlow waiting room', () => {
             expect(succeeded).toBe(false);
             expect(dispatch).toHaveBeenCalledWith(setJoinError('wrongPassword'));
             expect(mocks.notifyError).not.toHaveBeenCalled();
+        }
+    );
+
+    it('shows that the browser is offline when preparing the guest session fails offline', async () => {
+        vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+        mocks.meetCoreClient.prepareMlsSessionForWaitingRoom.mockRejectedValue(new Error('Failed to fetch'));
+        renderJoinFlow();
+
+        let succeeded: boolean | undefined;
+        await act(async () => {
+            succeeded = await getWaitingRoomParams().prepareGuestSession('meeting-abc');
+        });
+
+        expect(succeeded).toBe(false);
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionOffline'));
+        expect(mocks.notifyError).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        [true, 1],
+        [false, 0],
+    ])(
+        'reports a failed guest session preparation only when the browser is online (online: %s)',
+        async (onLine, reports) => {
+            vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(onLine);
+            mocks.meetCoreClient.prepareMlsSessionForWaitingRoom.mockRejectedValue(new Error('Failed to fetch'));
+            const { params } = renderJoinFlow();
+
+            await act(async () => {
+                await getWaitingRoomParams().prepareGuestSession('meeting-abc');
+            });
+
+            expect(params.reportMeetError).toHaveBeenCalledTimes(reports);
         }
     );
 });

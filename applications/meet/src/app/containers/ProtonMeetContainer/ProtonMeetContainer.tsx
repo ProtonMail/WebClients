@@ -565,14 +565,6 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
                         void handleJoin(displayName);
                     }}
                     onClose={() => dispatch(setJoinError(null))}
-                    onLeave={
-                        isGuest
-                            ? undefined
-                            : () => {
-                                  dispatch(setJoinError(null));
-                                  history.push('/dashboard');
-                              }
-                    }
                 />
             )}
             {joinedRoom && !!canvas && isPipActive && isFirefox() ? (

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
 import { useRoomContext } from '@livekit/components-react';
-import type { Room } from 'livekit-client';
+import { ConnectionError, RoomEvent } from 'livekit-client';
+import type { DisconnectReason, Room } from 'livekit-client';
 import { c } from 'ttag';
 
 import { useMeetSelector } from '@proton/meet/store/hooks';
@@ -13,22 +14,24 @@ import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { isFirefox } from '@proton/shared/lib/helpers/browser';
 
 import { checkIfUsingTurnRelay } from '../utils/checkIfUsingTurnRelay';
-import { isConnectionTimeoutError } from '../utils/connectionErrors';
+import {
+    MEETING_ENDING_DISCONNECT_REASONS,
+    isConnectionTimeoutError,
+    isPeerConnectionFailure,
+    isPeerConnectionWaitCancelled,
+} from '../utils/connectionErrors';
 
 const isConnectionError = (error: any): boolean => {
     const msg = error?.message || '';
     return msg.includes('could not establish signal connection');
 };
 
-// Thrown post-signaling when the PeerConnection fails to reach `connected` (ICE FAILED).
-const isPeerConnectionError = (error: any): boolean => {
-    const msg = error?.message || '';
-    return msg.includes('could not establish pc connection');
-};
-
 // Connection failures worth retrying over a different transport policy.
 const isRecoverableConnectionError = (error: any): boolean =>
-    isConnectionError(error) || isConnectionTimeoutError(error) || isPeerConnectionError(error);
+    isConnectionError(error) ||
+    isConnectionTimeoutError(error) ||
+    isPeerConnectionFailure(error) ||
+    isPeerConnectionWaitCancelled(error);
 
 type ConnectionInfo = { stunFailed: boolean; connectionAttempts: number };
 
@@ -62,6 +65,12 @@ export const useLiveKitConnection = ({ reportMeetError }: UseLiveKitConnectionPa
         warningHeader?: string,
         warningSubtitle?: string
     ): Promise<void> => {
+        let serverDisconnectReason: DisconnectReason | undefined;
+        const saveServerDisconnectReason = (reason?: DisconnectReason) => {
+            serverDisconnectReason = reason;
+        };
+        room.on(RoomEvent.Disconnected, saveServerDisconnectReason);
+
         const connectPromise = room.connect(url, token, options);
 
         let warningShown = false;
@@ -100,7 +109,17 @@ export const useLiveKitConnection = ({ reportMeetError }: UseLiveKitConnectionPa
 
         try {
             await Promise.race([connectPromise, timeoutPromise]);
+        } catch (error) {
+            if (
+                isPeerConnectionWaitCancelled(error) &&
+                serverDisconnectReason !== undefined &&
+                MEETING_ENDING_DISCONNECT_REASONS.has(serverDisconnectReason)
+            ) {
+                throw ConnectionError.leaveRequest(error.message, serverDisconnectReason);
+            }
+            throw error;
         } finally {
+            room.off(RoomEvent.Disconnected, saveServerDisconnectReason);
             clearTimeout(warningTimer);
             if (timeoutTimer) {
                 clearTimeout(timeoutTimer);
