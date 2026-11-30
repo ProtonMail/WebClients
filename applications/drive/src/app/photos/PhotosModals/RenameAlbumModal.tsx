@@ -9,7 +9,6 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { ModalStateReturnObj } from '@proton/components/components/modalTwo/useModalState';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import { validateNodeName } from '@proton/drive/modules/validation';
 
 export const RenameAlbumModal = ({
@@ -21,8 +20,7 @@ export const RenameAlbumModal = ({
     renameAlbum: (name: string) => Promise<void>;
     initialName?: string;
 }) => {
-    const { validator, onFormSubmit } = useFormErrors();
-    const [albumName, setAlbumName] = useState<string>('');
+    const [albumName, setAlbumName] = useState<string>(initialName);
     const [loading, setLoading] = useState<boolean>(false);
     const { modalProps, openModal, render } = renameAlbumModal;
 
@@ -30,9 +28,13 @@ export const RenameAlbumModal = ({
         setAlbumName(initialName);
     }, [initialName]);
 
+    // Same validation as the file rename modal (RenameModalView): the error, including the
+    // name length warning, shows while typing instead of only after a submit attempt.
+    const validationError = validateNodeName(albumName);
+
     const onSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!onFormSubmit()) {
+        if (validationError) {
             return;
         }
 
@@ -58,7 +60,7 @@ export const RenameAlbumModal = ({
                             value={albumName}
                             label={c('Action').t`Album name`}
                             placeholder={c('Action').t`Name your album`}
-                            error={validator([validateNodeName(albumName) || ''])}
+                            error={validationError}
                         />
                     </ModalTwoContent>
                     <ModalTwoFooter>
