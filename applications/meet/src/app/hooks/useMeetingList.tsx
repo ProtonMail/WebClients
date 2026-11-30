@@ -159,7 +159,7 @@ export const useMeetingList = (): [Meeting[] | null, Meeting | null, () => void,
                 expiration: -1,
                 text: (
                     <>
-                        <span>{c('Error').t`Personal meeting not created. Refresh the page to try again.`}</span>
+                        <span>{c('Error').t`Personal meeting not created.`}</span>
                         <NotificationButton onClick={() => window.location.reload()}>
                             {c('Action').t`Refresh page`}
                         </NotificationButton>

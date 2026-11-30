@@ -51,7 +51,8 @@ describe('useMeetingList', () => {
         expect(notification.expiration).toBe(-1);
 
         render(<>{notification.text as ReactNode}</>);
-        expect(screen.getByText('Personal meeting not created. Refresh the page to try again.')).toBeInTheDocument();
+        expect(screen.getByText('Personal meeting not created.')).toBeInTheDocument();
+        expect(screen.queryByText(/Refresh the page to try again/)).not.toBeInTheDocument();
 
         fireEvent.click(screen.getByRole('button', { name: 'Refresh page' }));
         expect(reload).toHaveBeenCalledTimes(1);
