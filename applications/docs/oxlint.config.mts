@@ -43,6 +43,20 @@ export default createOxlintConfig({
             },
         },
         {
+            files: ['src/app/routes/(user)/(document)/doc2/**'],
+            rules: {
+                'proton/restricted-imports': createRestrictedImportRule({
+                    patterns: [
+                        {
+                            group: ['@proton/docs-core', '@proton/docs-core/**'],
+                            message:
+                                "doc2 runs on the realtime SDK and never imports docs-core, not even types: copy what it needs into doc2/ with a 'Copied from' comment and a copy-manifest.json entry (drive/docs/realtime, packages/realtime-sdk/AGENTS.md, 'doc2 in web/clients').",
+                        },
+                    ],
+                }),
+            },
+        },
+        {
             files: ['src/app/homepage/**'],
             rules: {
                 'proton/restricted-imports': createRestrictedImportRule({
