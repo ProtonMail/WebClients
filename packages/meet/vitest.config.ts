@@ -9,7 +9,7 @@ export default mergeConfig(sharedVitestConfig, {
     test: {
         server: {
             deps: {
-                inline: ['@protontech/crypto'],
+                inline: ['@protontech/crypto', '@excalidraw/excalidraw'],
             },
         },
         setupFiles: './vitest.setup.ts',

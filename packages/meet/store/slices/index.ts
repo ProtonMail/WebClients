@@ -22,6 +22,7 @@ import { uiStateReducer } from './uiStateSlice';
 import { userSettingsReducer } from './userSettings';
 import { meetUserReducer } from './userSlice';
 import { waitingRoomReducer } from './waitingRoomSlice';
+import { whiteboardReducer } from './whiteboardSlice';
 
 export const meetReducers = {
     ...backgroundReducer,
@@ -48,4 +49,5 @@ export const meetReducers = {
     ...uiStateReducer,
     ...meetUserReducer,
     ...waitingRoomReducer,
+    ...whiteboardReducer,
 };
