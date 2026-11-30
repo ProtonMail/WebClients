@@ -1,6 +1,6 @@
 import { APPS } from '@proton/shared/lib/constants';
 
-import { getApp, getAppSearchParam } from './helper';
+import { getApp, getAppSearchParam, getSessionLimitReturnUrl, getValidatedSessionLimitReturnUrl } from './helper';
 
 describe('getApp', () => {
     it('maps the lumo app param to Lumo', () => {
@@ -40,5 +40,33 @@ describe('getAppSearchParam', () => {
 
     it('has no value for apps without their own plan selection', () => {
         expect(getAppSearchParam(APPS.PROTONACCOUNT)).toBeUndefined();
+    });
+});
+
+describe('getValidatedSessionLimitReturnUrl', () => {
+    it('keeps the way back to the sign-in at the session limit', () => {
+        expect(getValidatedSessionLimitReturnUrl(getSessionLimitReturnUrl(3))).toBe('/?u=3&flow=session-limit');
+        expect(getValidatedSessionLimitReturnUrl('/?flow=session-limit&u=3')).toBe('/?u=3&flow=session-limit');
+        // Rebuilt from its parts, so nothing else gets through
+        expect(getValidatedSessionLimitReturnUrl('/?u=3&flow=session-limit&x=1')).toBe('/?u=3&flow=session-limit');
+        expect(getValidatedSessionLimitReturnUrl('/?u=0&flow=session-limit')).toBe('/?u=0&flow=session-limit');
+    });
+
+    it.each([
+        'https://evil.example/?u=3&flow=session-limit',
+        '//evil.example/?u=3&flow=session-limit',
+        '/\\evil.example/?u=3&flow=session-limit',
+        '/desktop/login?u=3&flow=session-limit',
+        '/login?u=3&flow=session-limit',
+        '/?u=3',
+        '/?u=3&flow=other',
+        '/?u=3&flow=session-limit#payload=1',
+        '/?u=abc&flow=session-limit',
+        '/?u=&flow=session-limit',
+        'evil',
+        '',
+        null,
+    ])('drops %s', (redirect) => {
+        expect(getValidatedSessionLimitReturnUrl(redirect)).toBeUndefined();
     });
 });

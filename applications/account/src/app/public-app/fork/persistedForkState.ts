@@ -7,10 +7,6 @@ export const saveForkState = (state: ProduceForkData) => {
     setItem('fork-state', JSON.stringify(state));
 };
 
-export const clearForkState = () => {
-    removeItem('fork-state');
-};
-
 /** The saved redirect's href: JSON keeps a URL as its href, inside `url` or, in older saves, as the whole value. */
 const getSavedRedirectHref = (saved: unknown) => {
     if (typeof saved === 'string') {
@@ -21,9 +17,15 @@ const getSavedRedirectHref = (saved: unknown) => {
     }
 };
 
+/**
+ * The fork saved before the page left, such as for a partner's sign-in or an upgrade at the session limit. Only the next
+ * page load gets it: a later visit doesn't resume a sign-in the user left.
+ */
 export const readForkState = (): ProduceForkData | null => {
+    const saved = getItem('fork-state');
+    removeItem('fork-state');
     try {
-        const forkState: ProduceForkData = JSON.parse(getItem('fork-state') || '');
+        const forkState: ProduceForkData = JSON.parse(saved || '');
         if (!('type' in forkState)) {
             return null;
         }

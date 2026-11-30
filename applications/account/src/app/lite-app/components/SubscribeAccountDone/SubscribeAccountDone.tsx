@@ -1,9 +1,12 @@
 import { c } from 'ttag';
 
+import { Button } from '@proton/atoms/Button/Button';
+import { replaceUrl } from '@proton/shared/lib/helpers/browser';
+
 import { SubscribeType } from '../../types/SubscribeType';
 import updateSuccess from './updateSuccess.svg';
 
-const SubscribeAccountDone = ({ type }: { type: SubscribeType }) => {
+const SubscribeAccountDone = ({ type, continueUrl }: { type: SubscribeType; continueUrl?: string }) => {
     return (
         <div className="py-14 text-center">
             {type === SubscribeType.Subscribed && (
@@ -14,7 +17,13 @@ const SubscribeAccountDone = ({ type }: { type: SubscribeType }) => {
                     </h1>
                 </>
             )}
-            <div>{c('Info').t`You can now close this window.`}</div>
+            {type === SubscribeType.Subscribed && continueUrl ? (
+                <Button color="norm" size="large" className="mt-6" onClick={() => replaceUrl(continueUrl)}>
+                    {c('Action').t`Continue signing in`}
+                </Button>
+            ) : (
+                <div>{c('Info').t`You can now close this window.`}</div>
+            )}
         </div>
     );
 };

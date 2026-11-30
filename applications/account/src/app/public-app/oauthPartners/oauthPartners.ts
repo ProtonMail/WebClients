@@ -20,7 +20,7 @@ import type { UnauthenticatedApi } from '@proton/shared/lib/unauthApi/unAuthenti
 import noop from '@proton/utils/noop';
 
 import type { ProtonForkData } from '../actions/forkInterface';
-import { clearForkState, saveForkState } from '../fork/persistedForkState';
+import { saveForkState } from '../fork/persistedForkState';
 import { oauthAuthorizePartner } from './oauth2';
 
 export interface OAuthPartnersInitiateState {
@@ -113,7 +113,6 @@ const handleCallback = async ({
         authResponse = await api<AuthResponse>(
             withUIDHeaders(oauthPersistedState.uid, auth({ SSOResponseToken: state.payload.token }, persistent))
         );
-        clearForkState();
     } catch (e) {
         const { code, details } = getApiError(e);
         if (code === API_CUSTOM_ERROR_CODES.ALREADY_EXISTS) {

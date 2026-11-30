@@ -58,6 +58,7 @@ const getSessionLimitLoginResult = ({
             errorMessage: getNonEmptyErrorMessage(error),
             localID: session.data.localID,
             canPay: canPay(session.data.User),
+            session,
         },
     };
 };
