@@ -1730,6 +1730,27 @@
       ],
       "Use “${ label }” setting": [
         "Użyj ustawienia „${ label }”"
+      ],
+      "Learn how this works": [
+        "Dowiedz się, jak to działa"
+      ],
+      "Lookup document": [
+        "Szukaj dokumentu"
+      ],
+      "Run realistic session": [
+        "Przeprowadź rzeczywistą sesję"
+      ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "Zapisz ${ name } w aplikacji ${ DRIVE_APP_NAME }"
+      ],
+      "Special Offer": [
+        "Oferta specjalna"
+      ],
+      "Stop": [
+        "Zatrzymaj"
+      ],
+      "Switch to ${ planName }": [
+        "Zmień na ${ planName }"
       ]
     },
     "action": {
@@ -1891,6 +1912,9 @@
       ],
       "Writing assistant seats": [
         "Licencje asystenta pisania"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organizacje posiadające dodatek „Managed Service Provider” mogą tworzyć organizacje zależne i zarządzać nimi."
       ]
     },
     "Alert": {
@@ -2053,6 +2077,9 @@
       ],
       "You have reached the trial limit.": [
         "Osiągnięto limit okresu próbnego."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "W trakcie okresu próbnego możesz korzystać z maksymalnie ${ TRIAL_MAX_SCRIBE_SEATS } licencji w asystencie pisania ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "b2b_trials_Action": {
@@ -2718,6 +2745,12 @@
       ],
       "Total": [
         "Razem"
+      ],
+      "Amount due after trial": [
+        "Kwota należna po zakończeniu okresu próbnego"
+      ],
+      "Amount due now": [
+        "Do zapłaty teraz"
       ]
     },
     "Collapsible tooltip": {
@@ -4397,6 +4430,15 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Utworzono 10 aliasów. Uzyskaj nieograniczoną liczbę aliasów i 500 GB przestrzeni dyskowej w planie ${ BRAND_NAME } Unlimited."
+      ],
+      "Let people book time with you directly from your emails, without the back and forth.": [
+        "Umożliw klientom rezerwowanie terminów bez zbędnej wymiany wiadomości, bezpośrednio z Twoich e-maili."
+      ],
+      "Move emails to the right category to improve categorization.": [
+        "Przenieś wiadomości do właściwej kategorii, aby usprawnić ich klasyfikację."
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
+        "Aby korzystać z ${ LUMO_SHORT_APP_NAME } w aplikacji ${ MAIL_APP_NAME }, dodaj go do swojej subskrypcji."
       ]
     },
     "description": {
@@ -5414,6 +5456,18 @@
       ],
       "Something went wrong": [
         "Coś poszło nie tak"
+      ],
+      "Contact your administrator to start a migration.": [
+        "Aby rozpocząć migrację, skontaktuj się z administratorem."
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Nie można zapisać załącznika w ${ DRIVE_APP_NAME }. Spróbuj ponownie."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "W ${ DRIVE_SHORT_APP_NAME } nie ma wystarczającej ilości miejsca, aby zapisać ten załącznik. Zwolnij miejsce w ${ DRIVE_SHORT_APP_NAME } i spróbuj ponownie."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "W ${ DRIVE_SHORT_APP_NAME } nie ma wystarczającej ilości miejsca, aby zapisać ten załącznik. Zwolnij miejsce w ${ DRIVE_SHORT_APP_NAME } lub skontaktuj się z administratorem, aby uzyskać więcej miejsca."
       ]
     },
     "error": {
@@ -6261,6 +6315,9 @@
       ],
       "Username": [
         "Nazwa użytkownika"
+      ],
+      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
+        "Przed ${ MAIL_APP_NAME } z jakiej poczty e-mail korzystałeś najczęściej?"
       ]
     },
     "Hint": {
@@ -9480,6 +9537,132 @@
       ],
       "What can you do?": [
         "Co umiesz zrobić?"
+      ],
+      "${ dateString } at ${ formattedTime }": [
+        "${ dateString } o ${ formattedTime }"
+      ],
+      "${ IDEAL_WERO_BRAND_NAME } mark": [
+        "Oznacz ${ IDEAL_WERO_BRAND_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć otrzymywać wiadomości e-mail z adresu ${ domainName }. ${ activateLink }"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Czy mimo to chcesz zapisać ten załącznik?"
+      ],
+      "Draft an ${ kind } to ${ recipient }": [
+        "Sporządź ${ kind } do ${ recipient }"
+      ],
+      "forward": [
+        "przekaż dalej"
+      ],
+      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Cześć, Lumo, wyjeżdżam i chcę ustawić wiadomość o nieobecności. Zapytaj mnie o daty i treść wiadomości, a potem przed włączeniem jej pokaż mi ją."
+      ],
+      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hej, Lumo, przeszukaj moje wiadomości z ostatnich siedmiu dni i powiedz mi, na które z nich naprawdę muszę odpowiedzieć. Napisz mi w skrócie, o co chodzi w każdej z nich, a te, które mogę zignorować, pomiń."
+      ],
+      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Hej, Lumo, opowiedz mi, jak możesz mi pomóc w zarządzaniu skrzynką pocztową. O jakie rzeczy mogę cię poprosić, a czego nie możesz zrobić?"
+      ],
+      "I'll look at what you get most of and the folders and filters you already have, then suggest what to improve and what's missing. Nothing moves until you say so.": [
+        "Sprawdzę, jakie treści otrzymujesz najczęściej oraz jakie foldery i filtry są już utworzone, a następnie zaproponuję, co warto poprawić i czego brakuje. Nic nie zostanie zmienione, dopóki nie wyrazisz na to zgody."
+      ],
+      "Mark ${ emails } as read": [
+        "Oznacz wiadomości (${ emails }) jako odczytane"
+      ],
+      "Messages in Spam/Trash will automatically be deleted after 30 days.": [
+        "Wiadomości znajdujące się w folderze „Spam” lub „Kosz” zostaną automatycznie usunięte po upływie 30 dni."
+      ],
+      "Move ${ emails } to ${ destination }": [
+        "Przenieś ${ emails } do ${ destination }"
+      ],
+      "Move their past emails to Archive. You can still search them.": [
+        "Przenieś ich poprzednie wiadomości do archiwum. Nadal będzie można je przeszukiwać."
+      ],
+      "No booking pages yet": [
+        "Nie ma jeszcze stron rezerwacyjnych"
+      ],
+      "No contacts found": [
+        "Nie znaleziono żadnych kontaktów"
+      ],
+      "No draft open": [
+        "Brak otwartych szkiców"
+      ],
+      "No payment is required.": [
+        "Płatność nie jest wymagana."
+      ],
+      "Not found in the encrypted search index.": [
+        "Nie znaleziono w zaszyfrowanym indeksie wyszukiwania."
+      ],
+      "Not found in the foundation-search index.": [
+        "Nie znaleziono w indeksie wyszukiwania fundacji."
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Naciśnij ${ shortcut }, aby mieć ${ MAIL_APP_NAME } zawsze pod ręką – wystarczy jedno kliknięcie."
+      ],
+      "Rename label": [
+        "Zmień nazwę etykiety"
+      ],
+      "reply": [
+        "odpowiedz"
+      ],
+      "Results came from the local search.": [
+        "Wyniki pochodzą z wyszukiwania lokalnego."
+      ],
+      "Revise the ${ draft }": [
+        "Popraw otwarty ${ draft }"
+      ],
+      "Rewrote and readdressed": [
+        "Przepisano i zmieniono adres"
+      ],
+      "Searched for mail to ${ recipient }": [
+        "Wyszukiwanie wiadomości adresowanych do ${ recipient }"
+      ],
+      "Searched for “${ keyword }”": [
+        "Wyszukano „${ keyword }”"
+      ],
+      "Set my out of office": [
+        "Ustaw wiadomość o nieobecności"
+      ],
+      "Source document in encrypted search index": [
+        "Dokument źródłowy w zaszyfrowanym indeksie wyszukiwania"
+      ],
+      "Star emails": [
+        "Oznacz wiadomości gwiazdką"
+      ],
+      "Tidy up my inbox": [
+        "Uporządkuj moją skrzynkę odbiorczą"
+      ],
+      "Turn off auto-reply": [
+        "Wyłącz autorespondera"
+      ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Nastąpi przekierowanie do strony ${ IDEAL_WERO_BRAND_NAME } w nowej karcie przeglądarki, gdzie można sfinalizować transakcję. Jeśli korzystasz z programów blokujących wyskakujące okienka, należy je wyłączyć przed przejściem dalej."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Dodaliśmy biuletyny zaimportowane z konta Gmail do sekcji „Listy mailingowe”, pogrupowane według nadawców. Czytaj, zachowuj lub rezygnuj z nich w jednym miejscu."
+      ],
+      "What needs handling?": [
+        "Czym trzeba się zająć?"
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Masz otwartą fakturę ${ payInvoiceLink }"
+      ],
+      "You'll use it to sign in from then on. That's the only change.": [
+        "Od tej pory będziesz używać go do logowania. To jedyna zmiana."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Zrezygnowano z subskrypcji ${ name }, a wcześniejsze wiadomości pozostaną tutaj."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Wypisano z subskrypcji ${ name }."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Biuletyny z Gmaila są teraz pogrupowane według nadawców, oddzielone od poczty osobistej. Możesz je przeglądać, zachowywać lub zrezygnować z nich w jednym miejscu."
       ]
     },
     "info": {
@@ -9744,6 +9927,12 @@
       ],
       "Star": [
         "Oznacz gwiazdką"
+      ],
+      "Close ${ LUMO_SHORT_APP_NAME }": [
+        "Zamknij ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
+        "Otwórz ${ LUMO_SHORT_APP_NAME } / skupienie na polu wprowadzania danych"
       ]
     },
     "Keyboard shortcut name, switch to Calendar": {
@@ -10748,6 +10937,24 @@
       ],
       "v2": [
         "v2"
+      ],
+      "Away message": [
+        "Wiadomość o nieobecności"
+      ],
+      "Export size": [
+        "Rozmiar eksportu"
+      ],
+      "Grouped conversations": [
+        "Pogrupowane wątki"
+      ],
+      "Long tasks (≥ 50 ms)": [
+        "Długotrwałe zadania (≥ 50 ms)"
+      ],
+      "To": [
+        "Do"
+      ],
+      "Until time": [
+        "Aż do czasu"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11095,6 +11302,12 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "Musisz reaktywować klucze, aby zobaczyć zaktualizowane zaproszenie"
+      ],
+      "Activate": [
+        "Aktywuj"
+      ],
+      "Pay it": [
+        "Opłać"
       ]
     },
     "Link to calendar event": {
@@ -11205,6 +11418,9 @@
       ],
       "for ${ price }": [
         "za ${ price }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
       ]
     },
     "Mailbox": {
@@ -11239,6 +11455,9 @@
         "${ seats } licencje ${ MEET_APP_NAME }",
         "${ seats } licencji ${ MEET_APP_NAME }",
         "${ seats } licencji ${ MEET_APP_NAME }"
+      ],
+      "${ price } per seat": [
+        "${ price } za licencję"
       ]
     },
     "meet_2025: Feature": {
@@ -12083,6 +12302,12 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skanujemy dark web, aby sprawdzić, czy adresy lub aliasy ${ BRAND_NAME } zostały ujawnione. W przypadku wycieku danych zostaniesz powiadomiony."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ]
     },
     "new_plans: feature highlight": {
@@ -12805,6 +13030,18 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Twoja domena i subskrypcja są gotowe do użycia."
+      ],
+      "None, this is my first email": [
+        "Żadnego, to mój pierwszy adres e-mail"
+      ],
+      "Others (tell us)": [
+        "Inne (napisz nam)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook lub Hotmail"
+      ],
+      "You can change this anytime in settings.": [
+        "Możesz zmienić to w dowolnym momencie w ustawieniach."
       ]
     },
     "Onboarding Proton": {
@@ -12875,6 +13112,12 @@
       ],
       "Add a payment method": [
         "Dodaj metodę płatności"
+      ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
+      ],
+      "If you continue after your trial,": [
+        "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
       ]
     },
     "Option": {
@@ -13292,6 +13535,12 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Twoja subskrypcja ma obecnie aktywną zniżkę. Przejście na nową promocję oznacza, że dotychczasowa zniżka nie będzie już miała zastosowania."
+      ],
+      "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
+        "Zapłać za pomocą ${ IDEAL_WERO_BRAND_NAME }"
+      ],
+      "This subscription can’t be completed right now. Please try again.": [
+        "W tej chwili nie można sfinalizować tej subskrypcji. Spróbuj ponownie."
       ]
     },
     "Payments.Error": {
@@ -13312,6 +13561,9 @@
       ],
       "Your card was declined. Please try a different card or contact your bank to authorize the charge.": [
         "Karta została odrzucona. Spróbuj użyć innej karty lub skontaktuj się z bankiem, aby autoryzować opłaty."
+      ],
+      "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
+        "Nie udało się zainicjować ${ IDEAL_WERO_BRAND_NAME }. Spróbuj ponownie później."
       ]
     },
     "Payments.error": {
@@ -14619,6 +14871,12 @@
       ],
       "Your pm.me email is active": [
         "Adres pm.me jest aktywny"
+      ],
+      "Keep your inbox this tidy": [
+        "Dbaj o porządek w swojej skrzynce odbiorczej"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Zapisz się do newsletterów, używając aliasu zamiast swojego prawdziwego adresu e-mail. Jeśli liczba wiadomości będzie zbyt dużo, wyłącz ten alias."
       ]
     },
     "sso": {
@@ -15578,6 +15836,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "Subskrypcja została anulowana."
+      ],
+      "One-time codes disabled": [
+        "Wyłączono kody jednorazowe"
+      ],
+      "One-time codes enabled": [
+        "Włączono kody jednorazowe"
       ]
     },
     "Success notification": {
@@ -16914,6 +17178,39 @@
       ],
       "Verify it’s you": [
         "Potwierdź swoją tożsamość"
+      ],
+      "Filter on": [
+        "Filtrowanie wg"
+      ],
+      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
+        "Uwaga: to konto Gmail jest powiązane z innym kontem ${ BRAND_NAME }"
+      ],
+      "Keep this banner hidden?": [
+        "Czy to powiadomienie powinno pozostać ukryte?"
+      ],
+      "Make your inbox your own": [
+        "Dostosuj swoją skrzynkę odbiorczą do własnych potrzeb"
+      ],
+      "Share your availability": [
+        "Udostępnij swoją dostępność"
+      ],
+      "Special offer": [
+        "Oferta specjalna"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Subskrybuj ${ planTitle }"
+      ],
+      "You open these sometimes": [
+        "Czasami je otwierasz"
+      ],
+      "You read these often": [
+        "Często to czytasz"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "Newslettery w Gmailu – teraz łatwiejsze w zarządzaniu"
+      ],
+      "Your inbox just got lighter": [
+        "Twoja skrzynka odbiorcza właśnie stała się lżejsza"
       ]
     },
     "Title header for keys table": {
@@ -17034,6 +17331,15 @@
       ],
       "Version 6 OpenPGP key": [
         "Klucz OpenPGP w wersji 6"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Dodaj pomocniczy adres e-mail lub numer telefonu, aby móc zresetować hasło jeśli je zapomnisz."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Wygeneruj hasło odzyskiwania, aby zabezpieczyć swoje konto przed utratą danych."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
       ]
     },
     "tooltip": {
@@ -17118,6 +17424,9 @@
     "user_modal": {
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nie możesz samodzielnie zmieniać swoich ról. Poproś innego administratora o ich zmianę."
       ]
     },
     "Validation": {
@@ -17339,6 +17648,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Twoja wersja próbna zakończy się ${ textDate }. Nie zostaną naliczone opłaty, jeśli anulujesz subskrypcję przed ${ textDate }. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Nie udało się zweryfikować podpisu załącznika. Nadal możesz go zapisać w ${ DRIVE_APP_NAME }, ale może on być sfałszowany."
       ]
     },
     "WeekDay": {
@@ -17696,6 +18008,16 @@
       ],
       "Row": [
         "Wiersz"
+      ]
+    },
+    "Payments.iDEAL": {
+      "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
+        "Potwierdzając, upoważniasz ${ BRAND_NAME } oraz Stripe, naszego dostawcę usług płatniczych, do pobierania przyszłych opłat za subskrypcję z tego konta bankowego metodą SEPA Direct Debit, a także upoważniasz swój bank do obciążenia tego konta tymi opłatami. Pierwsza opłata zostanie pobrana teraz przez ${ IDEAL_WERO_BRAND_NAME }. Twój plan będzie automatycznie odnawiany do momentu anulowania; przed każdym pobraniem opłaty poinformujemy Cię o tym. W przypadku realizacji polecenia zapłaty możesz wystąpić do swojego banku o zwrot środków w ciągu 8 tygodni od daty obciążenia, zgodnie z warunkami umowy zawartej z bankiem. Nie dotyczy to płatności na rzecz ${ IDEAL_WERO_BRAND_NAME }, której dokonujesz teraz."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay – karta kończąca się na ${ Last4 }"
       ]
     }
   }

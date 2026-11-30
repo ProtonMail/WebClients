@@ -1818,6 +1818,18 @@
       ],
       "Use “${ label }” setting": [
         "\"${ label }\" ayarı kullanılsın"
+      ],
+      "Create an alias": [
+        "Bir takma ad oluşturun"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } tarifesine düşür"
+      ],
+      "Go to my inbox": [
+        "Gelen kutuma git"
+      ],
+      "Open Mailing lists": [
+        "E-posta listelerini aç"
       ]
     },
     "action": {
@@ -5763,6 +5775,15 @@
       ],
       "You do not have access to this shared item": [
         "Bu paylaşılan ögeye erişme izniniz yok"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Ek dosya ${ DRIVE_APP_NAME } üzerine kaydedilemedi. Lütfen yeniden deneyin."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Bu ek dosyayı kaydetmek için yeterli ${ DRIVE_SHORT_APP_NAME } depolama alanı yok. ${ DRIVE_SHORT_APP_NAME } üzerinde yer açıp yeniden deneyin."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Bu ek dosyayı kaydetmek için yeterli ${ DRIVE_SHORT_APP_NAME } depolama alanı yok. ${ DRIVE_SHORT_APP_NAME } üzerinde yer açın veya daha fazla depolama alanı edinmek için yöneticiniz ile görüşün."
       ]
     },
     "error": {
@@ -10094,11 +10115,11 @@
         "${ n } okunmamış ileti"
       ],
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
-        "${ MAIL_APP_NAME } hizmetini etkinleştirerek ${ count } etki alanınızda e-posta almaya başlayın.",
-        "${ MAIL_APP_NAME } hizmetini etkinleştirerek ${ count } etki alanınızda e-posta almaya başlayın."
+        "${ MAIL_APP_NAME } hizmetini etkinleştirerek ${ count } etki alanınızdan e-posta almaya başlayın.",
+        "${ MAIL_APP_NAME } hizmetini etkinleştirerek ${ count } etki alanınızdan e-posta almaya başlayın."
       ],
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
-        "${ MAIL_APP_NAME } uygulamasını etkinleştirerek ${ domainName } adresinden e-posta almaya başlayın. ${ activateLink }"
+        "${ MAIL_APP_NAME } uygulamasını etkinleştirerek ${ domainName } etki alanından e-posta almaya başlayın. ${ activateLink }"
       ],
       "Author is not provided on public link": [
         "Sahip herkese açık bağlantıda belirtilmemiş"
@@ -10120,11 +10141,54 @@
         "${ count } duyuru aktarıldı ve göndericiye göre gruplandı. Her birinin size ne sıklıkla e-posta gönderdiğini görün. Ardından tek tıkla tutun, taşıyın veya abonelikten ayrılın."
       ],
       "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
-        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ count } etki alanınızla ilgili e-posta almayacaksınız. Bunu Ayarlar > Etki alanları bölümünden istediğiniz zaman yapabilirsiniz.",
-        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ count } etki alanınızla ilgili e-posta almayacaksınız. Bunu Ayarlar > Etki alanları bölümünden istediğiniz zaman yapabilirsiniz."
+        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ count } etki alanınızdan e-posta almayacaksınız. Bu işlemi istediğiniz zaman Ayarlar > Etki alanları bölümünden yapabilirsiniz.",
+        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ count } etki alanınızdan e-posta almayacaksınız. Bu işlemi istediğiniz zaman Ayarlar > Etki alanları bölümünden yapabilirsiniz."
       ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
-        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ domainName } adresine e-posta almayacaksınız. Bunu Ayarlar > Etki alanları bölümünden istediğiniz zaman yapabilirsiniz."
+        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ domainName } etki alanından e-posta almayacaksınız. Bu işlemi istediğiniz zaman Ayarlar > Etki alanları bölümünden yapabilirsiniz."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } gün",
+        "${ daysRemaining } gün"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Fikrinizi mi değiştirdiniz? ${ unsubscribedLink } altında bulabilirsiniz."
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Yine de bu ek dosyayı kaydetmek ister misiniz?"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "${ MAIL_APP_NAME } uygulamasına tek tık ile erişmek için ${ shortcut } üzerine basın."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Bu, ayda yaklaşık ${ emailCount } daha az e-posta demek ve eski e-postalar da tam burada kalır.",
+        "Bu, ayda yaklaşık ${ emailCount } daha az e-posta demek ve eski e-postalar da tam burada kalır."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Gmail üzerinden içe aktardığınız duyurular, göndericilerine göre gruplanmış olarak e-posta listelerine eklendi. Tümünü tek bir yerde okuyabilir, saklayabilir veya aboneliğinden ayrılabilirsiniz."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "${ name } aboneliğinden ayrıldınız ve geçmiş e-postalarınız ise burada kalmayı sürdürüyor."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "${ name } aboneliğinden ayrıldınız."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız. Geçmiş e-postalarınız ise burada kalmayı sürdürüyor.",
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız. Geçmiş e-postalarınız ise burada kalmayı sürdürüyor."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız.",
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Erişiminiz yakında kısıtlanacak. ${ subscribeLink } ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini koruyun ya da ${ downgradeLink }yın."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Ücretsiz deneme süreniz ${ daysRemainingText } sonra bitecek. ${ trialEndsOnFormatted } önce ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerinizi korumak için ${ subscribeLink }."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Gmail üzerindeki duyurularınız artık kişisel e-postalarınızdan ayrı olarak göndercilere göre gruplanıyor. Bunları tek bir yerde okuyabilir, saklayabilir veya aboneliğinden ayrılabilirsiniz."
       ]
     },
     "info": {
@@ -11878,6 +11942,9 @@
       ],
       "Activate": [
         "Etkinleştir"
+      ],
+      "Unsubscribed": [
+        "Abonelikten ayrıldınız"
       ]
     },
     "Link to calendar event": {
@@ -12808,6 +12875,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "${ BRAND_NAME } adreslerinizin veya takma adlarınızın sızıp sızmadığını denetlemek için karanlık ağı tararız ve herhangi bir şey bulursak sizi hemen uyarırız."
+      ],
+      "${ n } device": [
+        "${ n } aygıt",
+        "${ n } aygıt"
       ]
     },
     "new_plans: feature highlight": {
@@ -12905,6 +12976,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "2 kişi için sınırsız gizlilik ve daha fazla depolama alanı."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Küçük ekiplerde hesapları güvenle paylaşmak ve kullanıcıları yönetmek için sonsuza dek ücretsiz."
       ]
     },
     "new_plans: label": {
@@ -13145,6 +13219,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Birden fazla yöneticiniz olabilir. Tüm yöneticiler kullanıcıları ekleyebilir ve yönetebilir. Ancak yalnızca birincil yönetici faturalama işlemlerini yönetebilir."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Uçtan uca şifrelenmiş belgeler oluşturun, düzenleyin ve bu belgeler üzerinde birlikte çalışın."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Uçtan uca şifrelenmiş elektronik tablolar oluşturun, düzenleyin ve üzerinde birlikte çalışın."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -13545,6 +13625,36 @@
       ],
       "You can change this anytime in settings.": [
         "Bunu istediğiniz zaman ayarlar bölümünden değiştirebilirsiniz."
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Başka bir gizli e-posta hizmeti (Tuta gibi)"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "Artık Big Tech şirketlerini kullanmak istemiyorum"
+      ],
+      "I need a new email address": [
+        "Yeni bir e-posta adresine gerek duyuyorum"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Diğer Proton uygulamalarını kullanıyorum ya da tümünü tek bir yerde toplamak istiyorum"
+      ],
+      "I want an inbox without ads or spam": [
+        "Reklamların ve istenmeyen iletilerin olmadığı bir gelen kutusu istiyorum"
+      ],
+      "I want my emails private and secure": [
+        "E-postalarımın gizliliğinin korunmasını ve güvende olmasını istiyorum"
+      ],
+      "None, this is my first email": [
+        "Yok, bu benim ilk e-postam"
+      ],
+      "Others (tell us)": [
+        "Diğerleri (bize bildirin)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook ya da Hotmail"
+      ],
+      "Tell us in a few words": [
+        "Bize birkaç sözcükle anlatın"
       ]
     },
     "Onboarding Proton": {
@@ -13828,6 +13938,42 @@
       ],
       "Team policies": [
         "Ekip ilkeleri"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt",
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı",
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa",
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } ücretsizdir. Hesabınız etkin kalır. Parolalarınız, geçiş anahtarlarınız ve notlarınız kasanızda güvendedir ve otomatik olarak doldurulmaya hazırdır."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME } özelliği yok"
+      ],
+      "No policy management": [
+        "Herhangi bir ilke yönetimi yok"
+      ],
+      "No reporting": [
+        "Raporlama yok"
+      ],
+      "Unlimited devices": [
+        "Sınırsız sayıda aygıt"
+      ],
+      "Unlimited seats": [
+        "Sınırsız sayıda koltuk"
+      ],
+      "Unlimited vaults": [
+        "Sınırsız sayıda kasa"
+      ],
+      "You'll lose access to:": [
+        "Erişiminizi kaybedeceğiniz özellikler:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15451,6 +15597,12 @@
       ],
       "Your pm.me email is active": [
         "pm.me e-posta adresiniz kullanımda"
+      ],
+      "Keep your inbox this tidy": [
+        "Gelen kutunuzu bu kadar düzenli tutun"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Duyurulara gerçek adresiniz yerine bir takma ad ile abone olun. E-postalar birikirse, takma adı kapatabilirsiniz."
       ]
     },
     "sso": {
@@ -16354,6 +16506,9 @@
       "Unsubscribed from ${ count } mailing list.": [
         "${ count } e-posta listesinin aboneliği iptal edildi.",
         "${ count } e-posta listesinin aboneliği iptal edildi."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "\"${ name }\" dosyası ${ DRIVE_APP_NAME } üzerine kaydedildi"
       ]
     },
     "Success notification": {
@@ -17670,7 +17825,7 @@
         "Captcha"
       ],
       "Hide this reminder?": [
-        "Bu hatırlatıcı gizlensin mi?"
+        "Bu anımsatıcı gizlensin mi?"
       ],
       "Not opened in a while": [
         "Bir süredir açılmamış"
@@ -17689,6 +17844,18 @@
       ],
       "Your Gmail newsletters, now easier to manage": [
         "Gmail duyurularınızı artık daha kolay yönetebilirsiniz"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Gizlilik kısayolunuzu yer imlerine ekleyin"
+      ],
+      "Meet Mailing lists": [
+        "E-posta listeleri ile tanışın"
+      ],
+      "Your Gmail newsletters are here": [
+        "Gmail duyurularınız burada"
+      ],
+      "Your inbox just got lighter": [
+        "Gelen kutunuz daha da hafifledi"
       ]
     },
     "Title header for keys table": {
@@ -17809,6 +17976,27 @@
       ],
       "Version 6 OpenPGP key": [
         "6. sürüm OpenPGP anahtarı"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Parolanızı unutursanız verilerinize erişebilmek için bir veri kurtarma yöntemi ekleyin."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Parolanızı unuttuğunuzda sıfırlayabilmeniz için bir kurtarma e-posta adresi veya telefon numarası ekleyin."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Parolanızı unutursanız verilerinizi geri alabilmek için bir kurtarma ifadesi oluşturun."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Hesabınızdaki verilerin kaybolmasını engellemek için bir kurtarma ifadesi oluşturun."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Verilerinizin bir kısmı kilitli. Kilidi açmak için bir kurtarma yöntemi kullanın."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Kurtarma dosyanız güncel değil. Verilerinizi kurtarabilmek için yeni bir dosya indirin."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Kurtarma ifadenizin geçerlilik süresi doldu. Verilerinizi kurtarabilmek için yeni bir tane alın."
       ]
     },
     "tooltip": {
@@ -18093,6 +18281,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deneme süreniz ${ textDate } tarihinde sona erecek. ${ textDate } tarihinden önce iptal ederseniz sizden ücret alınmayacak. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Ek dosyanın imzası doğrulanamadı. Yine de ${ DRIVE_APP_NAME } üzerine kaydedebilirsiniz. Ancak dosyanın üzerinde oynanmış olabilir."
       ]
     },
     "WeekDay": {
@@ -18549,6 +18740,19 @@
       ],
       "name": [
         "ad"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Tarifeyi düşürmeyi onayla"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } tarifesinde kal"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } tarifesine düşür"
       ]
     }
   }

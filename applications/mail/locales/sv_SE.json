@@ -23,7 +23,7 @@
         "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vita åtgärd. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
@@ -1818,6 +1818,18 @@
       ],
       "Use “${ label }” setting": [
         "Använd “${ label }”-inställning"
+      ],
+      "Create an alias": [
+        "Skapa ett alias"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgradera till ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Gå till min inkorg"
+      ],
+      "Open Mailing lists": [
+        "Öppna e-postlistor"
       ]
     },
     "action": {
@@ -5740,6 +5752,18 @@
       ],
       "You reached the maximum number of connected addresses": [
         "Du nådde maxantalet av anslutna adresser"
+      ],
+      "Could not load the image preview: ${ message }": [
+        "Kunde inte ladda förhandsbilden: ${ message }"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Kunde inte spara bilagan i ${ DRIVE_APP_NAME }. Försök igen."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Inte nog med ${ DRIVE_SHORT_APP_NAME } lagringsutrymme för att spara den här bilagan. Frigör utrymme i ${ DRIVE_SHORT_APP_NAME } och försök igen."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Inte nog med ${ DRIVE_SHORT_APP_NAME } lagringsutrymme för att spara den här bilagan. Frigör utrymme i ${ DRIVE_SHORT_APP_NAME } eller kontakta din administratör för att få mer lagringsutrymme."
       ]
     },
     "error": {
@@ -7799,7 +7823,7 @@
         "Ladda ner din favoritapp idag och ta integritet med dig var du än går."
       ],
       "Downloading assistant… ${ progressDisplay } GB": [
-        "Laddar ner assistent … ${ progressDisplay } GB"
+        "Laddar ned assistent … ${ progressDisplay } GB"
       ],
       "Downloading paused": [
         "Nedladdning pausad"
@@ -8735,7 +8759,7 @@
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
-        "Registrerar din prenumeration …"
+        "Registrerar din prenumeration…"
       ],
       "Remember to update this in your password manager or wherever you keep your account and login information.": [
         "Kom ihåg att uppdatera detta i din lösenordshanterare eller var du än förvarar ditt konto och inloggningsinformation."
@@ -10069,7 +10093,7 @@
         "Den här Gmail-adressen är registrerad med ett annat ${ BRAND_NAME } konto ( ${ VPN_SHORT_APP_NAME }${ DRIVE_SHORT_APP_NAME }${ PASS_SHORT_APP_NAME }${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, och andra). Vi arbetar för att göra den här kopplingen felfri men just nu måste du ta några få steg."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "För att hjälpa dig hålla ditt konto säkert, bekräfta att det verkligen är du innan du fortsätter."
+        "För att hjälpa dig att hålla ditt konto säkert, bekräfta att det verkligen är du innan du fortsätter."
       ],
       "UnionPay logo": [
         "UnionPay-logga"
@@ -10085,7 +10109,7 @@
         "Skriver ${ REALISTIC_ENTRIES } realistiska loggrader som strömmar in under en minut – precis som i en verklig session – istället för att alla dyker upp på en gång. Det tar ungefär en minut att köra. Se till att den här fliken är aktiv; mätningarna pausas nämligen om fliken hamnar i bakgrunden."
       ],
       "Writes realistic log lines back-to-back, then reads them all back. Shows how write and read/export cost scale with the number of stored entries.": [
-        "\nSkriver realistiska loggrader i tät följd och läser sedan upp dem alla. Visar hur kostnaderna för skrivning respektive läsning/export skalar i förhållande till antalet lagrade poster."
+        "Skriver realistiska loggrader i tät följd och läser sedan upp dem alla. Visar hur kostnaderna för skrivning respektive läsning/export skalar i förhållande till antalet lagrade poster."
       ],
       "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "Du kommer inte att få e-post på ${ count } av dina domäner förrän du aktiverar ${ MAIL_APP_NAME }. Du kan göra det när som helst i Inställningar > Domännamn.",
@@ -10093,6 +10117,49 @@
       ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "Du kommer inte att få e-post på ${ domainName } förrän du aktiverar ${ MAIL_APP_NAME }. Du kan göra det när som helst i Inställningar > Domännamn."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagar"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Har du ändrat dig? Du hittar den under ${ unsubscribedLink }."
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Vill du spara denna bilaga ändå?"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Tryck på ${ shortcut } för att behålla ${ MAIL_APP_NAME } ett klick borta."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Det är ungefär ${ emailCount } färre mejl per månad, och tidigare mejl stannar här.",
+        "Det är ungefär ${ emailCount } färre mejl per månad, och tidigare mejl stannar här."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Vi har lagt till nyhetsbreven från din Gmail-import i e-postlistor, grupperade efter avsändare. Läs, spara eller avsluta prenumerationen – allt på ett och samma ställe."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Du har avslutat prenumeration på ${ name }, och tidigare e-postmeddelanden finns kvar här."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Du har avslutat prenumeration på ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Du har avslutat prenumeration på ${ unsubscribedCount } e-postlista, och tidigare e-postmeddelanden finns kvar här.",
+        "Du har avslutat prenumeration på ${ unsubscribedCount } e-postlistor, och tidigare e-postmeddelanden finns kvar här."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Du har avslutat prenumeration på ${ unsubscribedCount } e-postlista.",
+        "Du har avslutat prenumeration på ${ unsubscribedCount } e-postlistor."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Dina nyhetsbrev i Gmail grupperas nu efter avsändare, åtskilda från din personliga e-post. Läs, spara eller avsluta dem – allt på ett och samma ställe."
       ]
     },
     "info": {
@@ -10179,7 +10246,7 @@
         "Vill du lita på de primära offentliga nycklarna med följande fingeravtryck?"
       ],
       "You have enabled Address Verification with Trusted Keys for this email address,\nbut no active encryption key has been trusted.\nYou must trust a key valid for sending in order to send a message to this email address.": [
-        "Du har aktiverat adressverifiering med betrodda nycklar för denna e-postadress, men ingen aktiv krypteringsnyckel har blivit betrodd.\nDu måste lita på en giltig nyckel för att skicka ett meddelande till den här e-postadressen.",
+        "Du har aktiverat Adressverifiering med betrodda nycklar för denna e-postadress, men ingen aktiv krypteringsnyckel har blivit betrodd.\nDu måste lita på en giltig nyckel för att skicka ett meddelande till den här e-postadressen.",
         "Du har aktiverat Adressverifiering med betrodda nycklar för dessa e-postadresser, men ingen aktiva krypteringsnycklar har blivit betrodda.\nDu måste lita på giltiga nycklar för att skicka ett meddelande till den här e-postadresserna."
       ]
     },
@@ -11474,7 +11541,7 @@
         "Summan av write()-anrop"
       ],
       "${ BRAND_NAME } Account password": [
-        "${ BRAND_NAME } Kontolösenord"
+        "${ BRAND_NAME } kontolösenord"
       ],
       "Add a booking page to your email and let people pick a time that works.": [
         "Lägg till en bokningssida till din e-post och låt folk föreslå en tid som fungerar."
@@ -11843,6 +11910,9 @@
       ],
       "Activate": [
         "Aktivera"
+      ],
+      "Unsubscribed": [
+        "Prenumeration avslutad"
       ]
     },
     "Link to calendar event": {
@@ -12773,6 +12843,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi skannar den mörka webben för att kontrollera om dina ${ BRAND_NAME }-adresser eller alias har läckt och varnar dig omedelbart om vi hittar något."
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ]
     },
     "new_plans: feature highlight": {
@@ -12870,6 +12944,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Obegränsad integritet och mer lagringsutrymme för upp till 2 personer."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis för alltid för små team för att säkert dela konton och hantera användare."
       ]
     },
     "new_plans: label": {
@@ -13110,6 +13187,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Du kan ha mer än en administratör. Alla administratörer kan lägga till och hantera användare men endast den primära administratören har kontroll över fakturering."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
       ]
     },
     "new_plans: Upsell attribute": {
@@ -13510,6 +13593,36 @@
       ],
       "You can change this anytime in settings.": [
         "Du kan ändra detta när som helst i Inställningar."
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "En annan privat e-posttjänst (t.ex. Tuta)"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "Jag ville inte använda storföretagen längre"
+      ],
+      "I need a new email address": [
+        "Jag behöver en ny e-postadress"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Jag använder andra Proton-appar, eller vill ha alla samlade på ett ställe"
+      ],
+      "I want an inbox without ads or spam": [
+        "Jag vill ha en inkorg utan annonser eller skräppost"
+      ],
+      "I want my emails private and secure": [
+        "Jag vill ha min e-post privat och säker"
+      ],
+      "None, this is my first email": [
+        "Ingen, det här är mitt första mejl"
+      ],
+      "Others (tell us)": [
+        "Annat (berätta)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook eller Hotmail"
+      ],
+      "Tell us in a few words": [
+        "Berätta för oss med några få ord"
       ]
     },
     "Onboarding Proton": {
@@ -13793,6 +13906,42 @@
       ],
       "Team policies": [
         "Policy för team"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per användare",
+        "${ PASS_BASIC_DEVICES } enheter per användare"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }-platsgräns",
+        "${ PASS_BASIC_MAX_USERS }-platsgränser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } valv per användare",
+        "${ PASS_BASIC_VAULTS } valv per användare"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } är gratis. Ditt konto förblir aktivt. Dina lösenord, passkeys och anteckningar är säkra i ditt valv, redo att fyllas i automatiskt."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen policyhantering"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Unlimited devices": [
+        "Obegränsat antal enheter"
+      ],
+      "Unlimited seats": [
+        "Obegränsat antal användarplatser"
+      ],
+      "Unlimited vaults": [
+        "Obegränsat antal valv"
+      ],
+      "You'll lose access to:": [
+        "Du förlorar åtkomst till:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15343,6 +15492,12 @@
       ],
       "Your pm.me email is active": [
         "Din pm.me-adress är aktiv"
+      ],
+      "Keep your inbox this tidy": [
+        "Håll din inkorg så här städad"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Prenumerera på nyhetsbrev med ett alias istället för din riktiga adress. Om e-posten hopar sig, stäng av aliaset."
       ]
     },
     "sso": {
@@ -15959,8 +16114,8 @@
         "${ elementsCount } konversationer snoozade"
       ],
       "${ elementsCount } conversation unsnoozed": [
-        "${ elementsCount } konversation avsnoozad",
-        "${ elementsCount } konversationer avsnoozade"
+        "${ elementsCount } konversation avstängd",
+        "${ elementsCount } konversationer avstängda"
       ],
       "${ elementsCount } message added to ${ labelName }.": [
         "${ elementsCount } meddelande tillagd till ${ labelName }.",
@@ -16240,6 +16395,9 @@
       "Unsubscribed from ${ count } mailing list.": [
         "Avprenumererade från ${ count } e-postlista.",
         "Avprenumererade från ${ count } e-postlistor."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "${ name } sparad till ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17575,6 +17733,18 @@
       ],
       "Your Gmail newsletters, now easier to manage": [
         "Dina Gmail nyhetsbrev, nu enklare att hantera"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Bokmärk din genväg till integritet"
+      ],
+      "Meet Mailing lists": [
+        "Bli bekant med e-postlistor"
+      ],
+      "Your Gmail newsletters are here": [
+        "Dina Gmail nyhetsbrev är här"
+      ],
+      "Your inbox just got lighter": [
+        "Din inkorg blev just lättare"
       ]
     },
     "Title header for keys table": {
@@ -17695,6 +17865,27 @@
       ],
       "Version 6 OpenPGP key": [
         "OpenPGP-nyckel version 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Lägg till en dataåterställningsmetod för att låsa upp din data om du glömmer bort ditt lösenord."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Lägg till en e-post för återställning eller telefon så att du kan återställa ditt lösenord om du glömmer det."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Skapa en återställningsfras så att du kan återställa dina data om du glömmer ditt lösenord."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
       ]
     },
     "tooltip": {
@@ -17785,6 +17976,9 @@
       ],
       "Upgrade to a supported plan to use admin roles.": [
         "Uppgradera till en stödd version för att använda administratörroller."
+      ],
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ]
     },
     "Validation": {
@@ -17976,6 +18170,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Din provperiod slutar den ${ textDate }. Du debiteras inte om du avbryter före ${ textDate }. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Den bifogade filens signatur kunde inte verifieras.\nDu kan fortfarande spara den till ${ DRIVE_APP_NAME }, men den kan ha manipulerats."
       ]
     },
     "WeekDay": {
@@ -18453,6 +18650,28 @@
       ],
       "VPN devices at once": [
         "VPN-enheter samtidigt"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "En nivå av ${ VPN_APP_NAME }-servrar med högre kapacitet: betydligt färre användare delar på varje server, och de använder IP-adresser som ägs av ${ BRAND_NAME }. Snabb Anslutning väljer dem automatiskt när de finns tillgängliga."
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Uppkallad efter de finansiärer inom crowdfunding som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } möjlig 2014. Alla premiumtjänster från ${ BRAND_NAME } – samlade i ett paket."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Ny ${ BRAND_NAME }-tjänst utan extra kostnad"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekräfta nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behåll ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgradera till ${ passBasicPlanTitle }"
       ]
     }
   }

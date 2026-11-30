@@ -1583,8 +1583,7 @@
         "Αξιόπιστο"
       ],
       "Trust key": [
-        "Κλειδί Εμπιστοσύνης",
-        "Κλειδιά Εμπιστοσύνης"
+        "Κλειδί Εμπιστοσύνης"
       ],
       "Trust public key": [
         "Εμπιστοσύνη στο δημόσιο κλειδί"
@@ -1818,6 +1817,18 @@
       ],
       "Use “${ label }” setting": [
         "Χρησιμοποιήστε τη ρύθμιση “${ label }”"
+      ],
+      "Create an alias": [
+        "Δημιουργία ψευδωνύμου"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "υποβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Μετάβαση στα εισερχόμενά μου"
+      ],
+      "Open Mailing lists": [
+        "Ανοίξτε τις Λίστες αλληλογραφίας"
       ]
     },
     "action": {
@@ -5763,6 +5774,15 @@
       ],
       "You do not have access to this shared item": [
         "Δεν έχετε πρόσβαση σε αυτό το κοινόχρηστο στοιχείο"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Δεν ήταν δυνατή η αποθήκευση του συνημμένου στο ${ DRIVE_APP_NAME }. Δοκιμάστε ξανά."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Δεν υπάρχει αρκετός αποθηκευτικός χώρος στο ${ DRIVE_SHORT_APP_NAME } για την αποθήκευση αυτού του συνημμένου. Ελευθερώστε χώρο στο ${ DRIVE_SHORT_APP_NAME } και δοκιμάστε ξανά."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Δεν υπάρχει αρκετός αποθηκευτικός χώρος στο ${ DRIVE_SHORT_APP_NAME } για την αποθήκευση αυτού του συνημμένου. Ελευθερώστε χώρο στο ${ DRIVE_SHORT_APP_NAME } ή επικοινωνήστε με τον διαχειριστή σας για να αποκτήσετε περισσότερο αποθηκευτικό χώρο."
       ]
     },
     "error": {
@@ -10125,6 +10145,49 @@
       ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "Δε θα λαμβάνετε ηλεκτρονικά μηνύματα στο ${ domainName } μέχρι να ενεργοποιήσετε το ${ MAIL_APP_NAME }. Μπορείτε να το κάνετε αυτό ανά πάσα στιγμή, μεταβαίνοντας στις Ρυθμίσεις > Ονόματα τομέα."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } ημέρα",
+        "${ daysRemaining } ημέρες"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Αλλάξατε γνώμη; Βρείτε το στα ${ unsubscribedLink }."
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Θέλετε να αποθηκεύσετε αυτό το συνημμένο ούτως ή άλλως;"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Πατήστε ${ shortcut } για να έχετε την εφαρμογή ${ MAIL_APP_NAME } σε απόσταση ενός κλικ."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Αυτό είναι περίπου ${ emailCount } λιγότερο email το μήνα και προηγούμενα email παραμένουν εδώ.",
+        "Αυτά είναι περίπου ${ emailCount } λιγότερα email το μήνα και προηγούμενα email παραμένουν εδώ."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Προσθέσαμε τα ενημερωτικά δελτία από την εισαγωγή του Gmail σας στις Λίστες αλληλογραφίας, ομαδοποιημένα ανά αποστολέα. Διαβάστε τα, διατηρήστε τα ή σταματήστε τη λήψη τους, όλα σε ένα μέρος."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Έχετε κάνει απεγγραφή από το ${ name } και προηγούμενα email παραμένουν εδώ."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Έχετε κάνει απεγγραφή από το ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Έχετε κάνει απεγγραφή από ${ unsubscribedCount } λίστα αλληλογραφίας και προηγούμενα email παραμένουν εδώ.",
+        "Έχετε κάνει απεγγραφή από ${ unsubscribedCount } λίστες αλληλογραφίας και προηγούμενα email παραμένουν εδώ."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Έχετε κάνει απεγγραφή από ${ unsubscribedCount } λίστα αλληλογραφίας.",
+        "Έχετε κάνει απεγγραφή από ${ unsubscribedCount } λίστες αλληλογραφίας."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Η πρόσβασή σας σύντομα θα περιοριστεί. ${ subscribeLink } για να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ή ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Τα ενημερωτικά δελτία στο Gmail σας ομαδοποιούνται πλέον ανά αποστολέα, ξεχωριστά από την προσωπική σας αλληλογραφία. Διαβάστε τα, αποθηκεύστε τα ή διακόψτε τη λήψη τους, όλα σε ένα μέρος."
       ]
     },
     "info": {
@@ -11878,6 +11941,9 @@
       ],
       "Activate": [
         "Ενεργοποίηση"
+      ],
+      "Unsubscribed": [
+        "Μη εγγεγραμμένα"
       ]
     },
     "Link to calendar event": {
@@ -12808,6 +12874,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Σαρώνουμε τον σκοτεινό ιστό για να ελέγξουμε εάν οι διευθύνσεις ή τα ψευδώνυμά σας ${ BRAND_NAME } έχουν διαρρεύσει και σας ειδοποιούμε αμέσως αν βρούμε κάτι."
+      ],
+      "${ n } device": [
+        "${ n } συσκευή",
+        "${ n } συσκευές"
       ]
     },
     "new_plans: feature highlight": {
@@ -12905,6 +12975,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Απεριόριστο απόρρητο και περισσότερο χώρο αποθήκευσης για έως και 2 άτομα."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Δωρεάν για πάντα, για μικρές ομάδες, ώστε να μοιράζονται λογαριασμούς με ασφάλεια και να διαχειρίζονται χρήστες."
       ]
     },
     "new_plans: label": {
@@ -13145,6 +13218,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Μπορείτε να έχετε περισσότερους από έναν διαχειριστές. Όλοι οι διαχειριστές μπορούν να προσθέτουν και να διαχειρίζονται χρήστες, αλλά μόνο ο κύριος διαχειριστής έχει τον έλεγχο της χρέωσης."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Δημιουργήστε, επεξεργαστείτε και συνεργαστείτε σε έγγραφα με διατερματική κρυπτογράφηση."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Δημιουργήστε, επεξεργαστείτε και συνεργαστείτε σε υπολογιστικά φύλλα με διατερματική κρυπτογράφηση."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -13545,6 +13624,36 @@
       ],
       "You can change this anytime in settings.": [
         "Μπορείτε να το αλλάξετε αυτό οποιαδήποτε στιγμή στις ρυθμίσεις."
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Μια άλλη ιδιωτική υπηρεσία ηλεκτρονικού ταχυδρομείου (π.χ. Tuta)"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "Δε θέλω να χρησιμοποιώ πλέον τις Μεγάλες Εταιρείες Τεχνολογίας."
+      ],
+      "I need a new email address": [
+        "Χρειάζομαι μια νέα διεύθυνση ηλεκτρονικού ταχυδρομείου"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Χρησιμοποιώ άλλες εφαρμογές της Proton ή θέλω να τις έχω όλες σε ένα μέρος"
+      ],
+      "I want an inbox without ads or spam": [
+        "Θέλω ένα γραμματοκιβώτιο χωρίς διαφημίσεις ή ανεπιθύμητα μηνύματα"
+      ],
+      "I want my emails private and secure": [
+        "Θέλω τα μηνύματα ηλεκτρονικού ταχυδρομείου μου να είναι ιδιωτικά και ασφαλή."
+      ],
+      "None, this is my first email": [
+        "Κανένα, αυτό είναι η πρώτη διεύθυνση ηλεκτρονικού ταχυδρομείου μου"
+      ],
+      "Others (tell us)": [
+        "Άλλοι (πείτε μας)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook ή Hotmail"
+      ],
+      "Tell us in a few words": [
+        "Πείτε μας με λίγα λόγια"
       ]
     },
     "Onboarding Proton": {
@@ -13828,6 +13937,42 @@
       ],
       "Team policies": [
         "Πολιτικές ομάδας"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } συσκευή ανά χρήστη",
+        "${ PASS_BASIC_DEVICES } συσκευές ανά χρήστη"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων",
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } κρύπτη ανά χρήστη",
+        "${ PASS_BASIC_VAULTS } κρύπτες ανά χρήστη"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "Το ${ passBasicPlanTitle } είναι δωρεάν. Ο λογαριασμός σας παραμένει ενεργός. Οι κωδικοί πρόσβασης, τα κλειδιά πρόσβασης και οι σημειώσεις σας είναι ασφαλή στην κρύπτη σας, έτοιμα για αυτόματη συμπλήρωση."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Όχι ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Καμία διαχείριση πολιτικών"
+      ],
+      "No reporting": [
+        "Καμία αναφορά"
+      ],
+      "Unlimited devices": [
+        "Απεριόριστες συσκευές"
+      ],
+      "Unlimited seats": [
+        "Απεριόριστες θέσεις"
+      ],
+      "Unlimited vaults": [
+        "Απεριόριστες κρύπτες"
+      ],
+      "You'll lose access to:": [
+        "Θα χάσετε την πρόσβαση σε:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15451,6 +15596,12 @@
       ],
       "Your pm.me email is active": [
         "Το email pm.me σας είναι ενεργό"
+      ],
+      "Keep your inbox this tidy": [
+        "Διατηρήστε τα εισερχόμενά σας τόσο τακτοποιημένα"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Εγγραφείτε σε ενημερωτικά δελτία χρησιμοποιώντας ένα ψευδώνυμο αντί για την πραγματική σας διεύθυνση. Αν τα μηνύματα ηλεκτρονικού ταχυδρομείου συσσωρευτούν, απενεργοποιήστε το ψευδώνυμο."
       ]
     },
     "sso": {
@@ -16354,6 +16505,9 @@
       "Unsubscribed from ${ count } mailing list.": [
         "Έγινε απεγγραφή από ${ count } λίστα αλληλογραφίας.",
         "Έγινε απεγγραφή από ${ count } λίστες αλληλογραφίας."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "Το \"${ name }\" αποθηκεύτηκε στο ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17689,6 +17843,18 @@
       ],
       "Your Gmail newsletters, now easier to manage": [
         "Τα ενημερωτικά δελτία από το Gmail, τώρα πιο εύκολα στη διαχείριση"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Αποθηκεύστε τη συντόμευσή σας για την ιδιωτικότητα"
+      ],
+      "Meet Mailing lists": [
+        "Γνωρίστε τις Λίστες αλληλογραφίας"
+      ],
+      "Your Gmail newsletters are here": [
+        "Τα ενημερωτικά δελτία σας στο Gmail βρίσκονται εδώ"
+      ],
+      "Your inbox just got lighter": [
+        "Τα εισερχόμενά σας μόλις καθάρισαν"
       ]
     },
     "Title header for keys table": {
@@ -17809,6 +17975,27 @@
       ],
       "Version 6 OpenPGP key": [
         "Κλειδί OpenPGP έκδοσης 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Προσθέστε μια μέθοδο ανάκτησης δεδομένων για να ξεκλειδώσετε τα δεδομένα σας, σε περίπτωση που ξεχάσετε τον κωδικό πρόσβασής σας."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Προσθέστε μια διεύθυνση ηλεκτρονικού ταχυδρομείου ή έναν αριθμό τηλεφώνου ανάκτησης, ώστε να μπορείτε να επαναφέρετε τον κωδικό πρόσβασής σας αν τον ξεχάσετε."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Δημιουργήστε μια φράση ανάκτησης, ώστε να μπορείτε να ανακτήσετε τα δεδομένα σας αν ξεχάσετε τον κωδικό πρόσβασής σας."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Δημιουργήστε μια φράση ανάκτησης για να προστατεύσετε τον λογαριασμό σας από απώλεια δεδομένων."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Ορισμένα από τα δεδομένα σας είναι κλειδωμένα. Χρησιμοποιήστε μια μέθοδο ανάκτησης για να τα ξεκλειδώσετε."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Το αρχείο αποκατάστασής σας δεν είναι ενημερωμένο. Κατεβάστε ένα νέο, ώστε να μπορείτε ακόμα να ανακτήσετε τα δεδομένα σας."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Η φράση ανάκτησής σας δεν είναι πλέον έγκυρη. Αποκτήστε μια νέα, ώστε να μπορείτε να ανακτήσετε τα δεδομένα σας."
       ]
     },
     "tooltip": {
@@ -18093,6 +18280,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Η δοκιμαστική περίοδος θα λήξει στις ${ textDate }. Δε θα χρεωθείτε αν ακυρώσετε πριν από τις ${ textDate }. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Η επαλήθευση της υπογραφής του συνημμένου απέτυχε. Μπορείτε ακόμα να το αποθηκεύσετε στο ${ DRIVE_APP_NAME }, αλλά ενδέχεται να έχει υποστεί αλλοίωση."
       ]
     },
     "WeekDay": {
@@ -18549,6 +18739,19 @@
       ],
       "name": [
         "όνομα"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Επιβεβαιώστε την υποβάθμιση"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Διατήρηση ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Υποβάθμιση σε ${ passBasicPlanTitle }"
       ]
     }
   }
