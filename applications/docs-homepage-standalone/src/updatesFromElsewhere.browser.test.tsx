@@ -18,8 +18,8 @@ async function openSubscribed(path: string, files: RecentFile[]) {
     return dependencies;
 }
 
-// Changes made elsewhere, e.g. in Drive: the homepage learns of them from Drive's events.
-describe('Drive events', () => {
+// Changes made elsewhere, e.g. in Drive: the homepage learns of them from Drive’s and the host’s events.
+describe('Updates from elsewhere', () => {
     it('moves a document from the recents to the trash when it is trashed', async () => {
         const dependencies = recentsDependencies([projectPlan]);
         const subscribe = vi.spyOn(dependencies.eventSubscriber, 'initialize');
@@ -62,6 +62,18 @@ describe('Drive events', () => {
         await expect.element(documentsTable.getByText('Project plan', { exact: true })).toBeVisible();
     });
 
+    it('removes a document from the trash when it is deleted permanently', async () => {
+        const dependencies = await openSubscribed('/trash', [
+            { ...projectPlan, trashed: true },
+            { ...budget, trashed: true },
+        ]);
+
+        await Array.fromAsync(dependencies.drive.deleteNodes([uid('plan')]));
+
+        await expect.element(documentRow('Project plan')).not.toBeInTheDocument();
+        await expect.element(documentRow('Budget')).toBeVisible();
+    });
+
     it('removes a folder’s documents from the recents when the folder is trashed', async () => {
         const dependencies = await openSubscribed('/recents', [
             { ...projectPlan, path: [projects, worldTakeover] },
@@ -102,45 +114,6 @@ describe('Drive events', () => {
         await expect.element(page.getByRole('tooltip')).toHaveTextContent('plans / world domination');
     });
 
-    it('removes a document from the trash when it is deleted permanently', async () => {
-        const dependencies = await openSubscribed('/trash', [
-            { ...projectPlan, trashed: true },
-            { ...budget, trashed: true },
-        ]);
-
-        await Array.fromAsync(dependencies.drive.deleteNodes([uid('plan')]));
-
-        await expect.element(documentRow('Project plan')).not.toBeInTheDocument();
-        await expect.element(documentRow('Budget')).toBeVisible();
-    });
-
-    it('subscribes to the events of each document shared with me', async () => {
-        const dependencies = recentsDependencies([
-            projectPlan,
-            { linkId: 'notes', name: 'Team notes', type: 'document', sharedBy: 'alice@example.com' },
-        ]);
-        const subscribeToSharedDocument = vi.spyOn(dependencies.eventSubscriber, 'subscribeToSharedDocument');
-        openHomepage('/recents', dependencies);
-
-        await expect.element(documentRow('Team notes')).toBeVisible();
-        expect(subscribeToSharedDocument).toHaveBeenCalledExactlyOnceWith(uid('notes'), 'scope');
-    });
-
-    it('subscribes to My files’ events, and unsubscribes when the homepage closes', async () => {
-        const dependencies = recentsDependencies([projectPlan]);
-        const initialize = vi.spyOn(dependencies.eventSubscriber, 'initialize');
-        const reset = vi.spyOn(dependencies.eventSubscriber, 'reset');
-        const homepage = openHomepage('/recents', dependencies);
-        await vi.waitFor(() => expect(initialize).toHaveBeenCalledOnce());
-        // My files' root's scope, and a listener each for the recents and the trash.
-        expect(initialize.mock.calls[0][0]).toBe('scope');
-        expect(initialize.mock.calls[0][1]).toHaveLength(2);
-
-        homepage.unmount();
-
-        expect(reset).toHaveBeenCalled();
-    });
-
     it('reloads the recents on the host’s core events, such as a document shared with me', async () => {
         const dependencies = recentsDependencies([projectPlan, budget]);
         // The Docs API lists Budget once it's shared with me.
@@ -171,5 +144,49 @@ describe('Drive events', () => {
         coreListener?.();
 
         await expect.element(documentRow('Budget')).toBeVisible();
+    });
+
+    it('listens to Drive’s events on each document shared with me', async () => {
+        const dependencies = recentsDependencies([
+            projectPlan,
+            { linkId: 'notes', name: 'Team notes', type: 'document', sharedBy: 'alice@example.com' },
+        ]);
+        const subscribeToSharedDocument = vi.spyOn(dependencies.eventSubscriber, 'subscribeToSharedDocument');
+        openHomepage('/recents', dependencies);
+
+        await expect.element(documentRow('Team notes')).toBeVisible();
+        expect(subscribeToSharedDocument).toHaveBeenCalledExactlyOnceWith(uid('notes'), 'scope');
+    });
+
+    it('listens to Drive’s events in My files until the homepage closes', async () => {
+        const dependencies = recentsDependencies([projectPlan]);
+        const initialize = vi.spyOn(dependencies.eventSubscriber, 'initialize');
+        const reset = vi.spyOn(dependencies.eventSubscriber, 'reset');
+        const homepage = openHomepage('/recents', dependencies);
+        await vi.waitFor(() => expect(initialize).toHaveBeenCalledOnce());
+        // My files' root's scope, and a listener each for the recents and the trash.
+        expect(initialize.mock.calls[0][0]).toBe('scope');
+        expect(initialize.mock.calls[0][1]).toHaveLength(2);
+
+        homepage.unmount();
+
+        expect(reset).toHaveBeenCalled();
+    });
+
+    it('stops listening to Drive’s and the host’s events when the homepage closes', async () => {
+        const dependencies = recentsDependencies([projectPlan]);
+        const reset = vi.spyOn(dependencies.eventSubscriber, 'reset');
+        const initialize = vi.spyOn(dependencies.eventSubscriber, 'initialize');
+        const removeCoreListener = vi.fn();
+        const addListener = vi.fn(() => removeCoreListener);
+        const homepage = openHomepage('/recents', { ...dependencies, coreEventSubscriber: { addListener } });
+        await expect.element(documentRow('Project plan')).toBeVisible();
+        await vi.waitFor(() => expect(initialize).toHaveBeenCalled());
+        expect(addListener).toHaveBeenCalled();
+
+        homepage.unmount();
+
+        expect(reset).toHaveBeenCalled();
+        expect(removeCoreListener).toHaveBeenCalledTimes(addListener.mock.calls.length);
     });
 });
