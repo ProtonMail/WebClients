@@ -8,6 +8,7 @@ import signOutDevicesImg from '@proton/styles/assets/img/illustrations/sign-out-
 import { SupportedActions, getAppSearchParam } from '../../lite-app/helper';
 import { purifyMessage } from '../components/purifyMessage';
 import Content from '../layout/Content';
+import Header from '../layout/Header';
 import Layout from '../layout/Layout';
 import Main from '../layout/Main';
 import Text from '../layout/Text';
@@ -34,12 +35,13 @@ export const getUpgradeUrl = (localID: number, app: APP_NAMES) => {
     return `/lite?${searchParams.toString()}`;
 };
 
-const SessionLimit = ({ state }: { state: SessionLimitState }) => {
+const SessionLimit = ({ state, onBack }: { state: SessionLimitState; onBack: () => void }) => {
     const { app, errorMessage, localID, canPay } = state;
 
     return (
-        <Layout toApp={app} hasDecoration={false}>
+        <Layout toApp={app} hasDecoration={false} onBack={onBack}>
             <Main>
+                <Header onBack={onBack} />
                 <Content className="text-center">
                     <div className="text-center my-8">
                         <img className="m-auto" src={signOutDevicesImg} width="172" height="124" alt="" />
