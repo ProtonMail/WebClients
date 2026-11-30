@@ -1,5 +1,5 @@
 import { app } from "electron";
-import { DefaultProtocolActual } from "@proton/shared/lib/desktop/DefaultProtocol";
+import { DefaultProtocolActual } from "@proton/desktop/DefaultProtocol";
 
 // Electron app protocol isDefaultProtocolClient for mailto works correctly only for macOS.
 export const checkDefaultMailtoClientMac = (): DefaultProtocolActual => ({

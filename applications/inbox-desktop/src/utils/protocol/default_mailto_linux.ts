@@ -3,7 +3,7 @@ import { execSync } from "node:child_process";
 
 import { protocolLogger } from "../log";
 
-import { DefaultProtocolActual, UNCHECKED_PROTOCOL } from "@proton/shared/lib/desktop/DefaultProtocol";
+import { DefaultProtocolActual, UNCHECKED_PROTOCOL } from "@proton/desktop/DefaultProtocol";
 
 export const checkDefaultMailtoClientLinux = (): DefaultProtocolActual => {
     try {

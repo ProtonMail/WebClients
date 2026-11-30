@@ -7,7 +7,7 @@ import type {
     IPCInboxClientUpdateMessage,
     IPCInboxGetInfoMessage,
     IPCInboxGetUserInfoMessage,
-} from "@proton/shared/lib/desktop/desktopTypes";
+} from "@proton/desktop/desktopTypes";
 import { clearStorage, isSnap, snapRevision } from "../utils/helpers";
 import { ipcLogger } from "../utils/log";
 import { getColorScheme, getTheme, isEqualTheme, setTheme } from "../utils/themes";

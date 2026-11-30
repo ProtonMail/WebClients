@@ -1,7 +1,7 @@
 import { execSync } from "node:child_process";
 import { basename } from "node:path";
 
-import { DefaultProtocolActual, UNCHECKED_PROTOCOL } from "@proton/shared/lib/desktop/DefaultProtocol";
+import { DefaultProtocolActual, UNCHECKED_PROTOCOL } from "@proton/desktop/DefaultProtocol";
 
 import { getRegExe } from "./setup_mailto_windows";
 import { protocolLogger } from "../log";

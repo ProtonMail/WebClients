@@ -1,4 +1,4 @@
-import { CHANGE_VIEW_TARGET } from "@proton/shared/lib/desktop/desktopTypes";
+import { CHANGE_VIEW_TARGET } from "@proton/desktop/desktopTypes";
 import { WebContents } from "electron";
 import { netLogger } from "../log";
 import { getTrackedUID, setViewName } from "./uidTracker";

@@ -3,8 +3,8 @@ import { c } from 'ttag';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import { addDesktopAppVersion } from '@proton/desktop/version';
 import { APPS_CONFIGURATION } from '@proton/shared/lib/constants';
-import { addDesktopAppVersion } from '@proton/shared/lib/desktop/version';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 

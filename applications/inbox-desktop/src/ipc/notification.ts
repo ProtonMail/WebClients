@@ -7,7 +7,7 @@ import {
 } from "../utils/view/viewManagement";
 import { getMainWindow } from "../utils/view/viewState";
 import { ipcLogger, notificationLogger } from "../utils/log";
-import { ElectronNotification, electronNotificationSchema } from "@proton/shared/lib/desktop/desktopTypes";
+import { ElectronNotification, electronNotificationSchema } from "@proton/desktop/desktopTypes";
 import { isWindows, isMac } from "../utils/helpers";
 import { parseURLParams } from "../utils/urls/urlHelpers";
 import { DEEPLINK_PROTOCOL, DeepLinkActions } from "../utils/protocol/deepLinkProtocol";

@@ -1,8 +1,9 @@
 import { z } from 'zod';
 
-import type { Environment } from '../interfaces/Environment';
-import type { ThemeSettingPayload } from '../interfaces/UserSettings';
-import type { DesktopInboxHeartbeatMetricPayload } from '../metrics/desktopInboxHeartbeat';
+import type { Environment } from '@proton/shared/lib/interfaces/Environment';
+import type { ThemeSettingPayload } from '@proton/shared/lib/interfaces/UserSettings';
+import type { DesktopInboxHeartbeatMetricPayload } from '@proton/shared/lib/metrics/desktopInboxHeartbeat';
+
 import { type DailyStatsStored, zDailyStatsReport } from './DailyStats';
 import { type DefaultProtocol, zDefaultProtocol } from './DefaultProtocol';
 import type { AppVersion, DesktopVersion } from './DesktopVersion';

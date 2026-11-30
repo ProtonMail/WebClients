@@ -8,7 +8,7 @@ const config: ForgeConfig = {
         {
             name: '@electron-forge/maker-squirrel',
             config: {
-                vendorDirectory: `${__dirname}/../../packages/shared/lib/squirrel/assets`,
+                vendorDirectory: `${__dirname}/../../packages/desktop/squirrel/assets`,
             },
         },
     ],

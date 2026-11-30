@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 
-import metrics from '@proton/metrics/metricsInstance';
 import {
     addIPCHostUpdateListener,
     canListenInboxDesktopHostMessages,
     hasInboxDesktopFeature,
     invokeInboxDesktopIPC,
-} from '@proton/shared/lib/desktop/ipcHelpers';
+} from '@proton/desktop/ipcHelpers';
+import metrics from '@proton/metrics/metricsInstance';
 
 export const useInboxDesktopMetrics = () => {
     useEffect(() => {

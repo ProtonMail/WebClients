@@ -1,4 +1,4 @@
-import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
+import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 // NOTE: This should be removed from the codebase once Inbox Desktop App 1.14+ reaches a significant adoption threshold.
 import { isMac } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';

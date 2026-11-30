@@ -6,6 +6,8 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { freeTrialUpgradeClick, openLinkInBrowser } from '@proton/components/containers/desktop/openExternalLink';
+import { resetEndOfTrialIPCCall } from '@proton/desktop/endOfTrialHelpers';
+import { hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import {
     APPS,
@@ -14,8 +16,6 @@ import {
     MAIL_UPSELL_PATHS,
     UPSELL_COMPONENT,
 } from '@proton/shared/lib/constants';
-import { resetEndOfTrialIPCCall } from '@proton/shared/lib/desktop/endOfTrialHelpers';
-import { hasInboxDesktopFeature } from '@proton/shared/lib/desktop/ipcHelpers';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import protonDesktopTrialEnd from '@proton/styles/assets/img/illustrations/proton-desktop-trial-end.svg';

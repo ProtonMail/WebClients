@@ -9,6 +9,7 @@ import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import { useApi } from '@proton/app-context/useApi';
 import { useSubscribeEventManager } from '@proton/components/hooks/useHandler';
 import { useLocalStateSync } from '@proton/components/hooks/useLocalStateSync';
+import { isESEnabledUserChoiceInboxDesktop } from '@proton/desktop/encryptedSearch';
 import { setESLogger } from '@proton/encrypted-search/esHelpers/esLogger';
 import { hasESDB } from '@proton/encrypted-search/esIDB/indexedDB';
 import { wrappedGetOldestInfo } from '@proton/encrypted-search/esIDB/metadata';
@@ -17,7 +18,6 @@ import { useEncryptedSearch } from '@proton/encrypted-search/useEncryptedSearch'
 import { useIndexedDBSupport } from '@proton/encrypted-search/useIndexedDBSupport';
 import { useGetMessageCounts } from '@proton/mail/store/counts/messageCountsSlice';
 import { SECOND } from '@proton/shared/lib/constants';
-import { isESEnabledUserChoiceInboxDesktop } from '@proton/shared/lib/desktop/encryptedSearch';
 import { EVENT_ERRORS } from '@proton/shared/lib/errors';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';

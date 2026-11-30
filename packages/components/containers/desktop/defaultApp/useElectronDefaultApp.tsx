@@ -4,13 +4,13 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
-import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import {
     addIPCHostUpdateListener,
     getInboxDesktopInfo,
     hasInboxDesktopFeature,
     invokeInboxDesktopIPC,
-} from '@proton/shared/lib/desktop/ipcHelpers';
+} from '@proton/desktop/ipcHelpers';
+import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { isMac, isWindows } from '@proton/shared/lib/helpers/browser';
 import { electronAppVersion } from '@proton/shared/lib/helpers/desktop';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';

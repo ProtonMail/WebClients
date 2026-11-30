@@ -3,14 +3,14 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 
 import isDeepEqual from 'lodash/isEqual';
 
-import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { APPS } from '@proton/shared/lib/constants';
 import {
     canGetInboxDesktopInfo,
     getInboxDesktopInfo,
     hasInboxDesktopFeature,
     invokeInboxDesktopIPC,
-} from '@proton/shared/lib/desktop/ipcHelpers';
+} from '@proton/desktop/ipcHelpers';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { clearBit, hasBit, setBit } from '@proton/shared/lib/helpers/bitset';
 import { isElectronMail, isElectronOnSupportedApps } from '@proton/shared/lib/helpers/desktop';
 import createListeners from '@proton/shared/lib/helpers/listeners';

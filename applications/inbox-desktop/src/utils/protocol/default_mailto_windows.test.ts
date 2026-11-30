@@ -40,7 +40,7 @@ import { checkDefaultMailtoClientWindows, setDefaultMailtoWindows } from "./defa
 import { execSync } from "node:child_process";
 import { shell } from "electron";
 import os from "node:os";
-import { UNCHECKED_PROTOCOL } from "@proton/shared/lib/desktop/DefaultProtocol";
+import { UNCHECKED_PROTOCOL } from "@proton/desktop/DefaultProtocol";
 
 const mockedExecSync = vi.mocked(execSync);
 const mockedShell = shell as Mocked<typeof shell>;

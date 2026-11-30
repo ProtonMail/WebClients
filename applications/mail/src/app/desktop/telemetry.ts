@@ -1,7 +1,7 @@
+import type { DailyStatsReport } from '@proton/desktop/DailyStats';
+import type { DefaultProtocol } from '@proton/desktop/DefaultProtocol';
+import { getInboxDesktopInfo, invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import { TelemetryInboxDestkopEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
-import type { DailyStatsReport } from '@proton/shared/lib/desktop/DailyStats';
-import type { DefaultProtocol } from '@proton/shared/lib/desktop/DefaultProtocol';
-import { getInboxDesktopInfo, invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 

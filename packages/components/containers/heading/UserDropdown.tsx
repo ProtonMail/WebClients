@@ -3,15 +3,15 @@ import { type MouseEvent, useCallback, useEffect, useMemo } from 'react';
 import { getLoginHref, getSwitchHref, handleSwitchAccountFork } from '@proton/account/accountSessions/sessionsHelper';
 import { selectSessionRecoveryData } from '@proton/account/recovery/sessionRecoverySelectors';
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import { useSelector } from '@proton/redux-shared-store/sharedProvider';
-import type { ForkType } from '@proton/shared/lib/authentication/fork/constants';
-import type { ExtraSessionForkData } from '@proton/shared/lib/authentication/interface';
-import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import {
     addIPCHostUpdateListener,
     canListenInboxDesktopHostMessages,
     hasInboxDesktopFeature,
-} from '@proton/shared/lib/desktop/ipcHelpers';
+} from '@proton/desktop/ipcHelpers';
+import { useSelector } from '@proton/redux-shared-store/sharedProvider';
+import type { ForkType } from '@proton/shared/lib/authentication/fork/constants';
+import type { ExtraSessionForkData } from '@proton/shared/lib/authentication/interface';
+import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import { getShouldProcessLinkClick } from '@proton/shared/lib/helpers/dom';
 import { useFlag } from '@proton/unleash/useFlag';

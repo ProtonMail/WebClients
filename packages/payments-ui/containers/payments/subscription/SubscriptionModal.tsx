@@ -19,6 +19,7 @@ import type {
     OpenCallbackProps,
     SubscriptionOverridableStep,
 } from '@proton/components/containers/payments/subscription/subscriptionModalTypes';
+import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import type { BillingAddressExtended } from '@proton/payments/core/billing-address/billing-address';
 import { COUPON_CODES, PLANS } from '@proton/payments/core/constants';
@@ -34,7 +35,6 @@ import {
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { TelemetryMailDrivePostSignupOneDollarEvents } from '@proton/shared/lib/api/telemetry';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
-import { invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import { isBilledUser } from '@proton/shared/lib/interfaces/User';
 import { getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';

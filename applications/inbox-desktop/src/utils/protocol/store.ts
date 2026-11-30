@@ -5,7 +5,7 @@ import {
     DefaultProtocolStored,
     parseDefaultProtocolsStored,
     UNCHECKED_PROTOCOL,
-} from "@proton/shared/lib/desktop/DefaultProtocol";
+} from "@proton/desktop/DefaultProtocol";
 import { protocolLogger } from "../log";
 import { DESKTOP_FEATURES } from "../../ipc/ipcConstants";
 import { SafeStore } from "../../store/safeStore/safeStore";

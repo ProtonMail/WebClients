@@ -2,7 +2,7 @@ import {
     BASELINE_ALLOWED_PROTOCOLS,
     BASELINE_ALLOWED_CONTENT_PROTOCOLS,
     type ProtocolSource,
-} from "@proton/shared/lib/desktop/externalProtocols";
+} from "@proton/desktop/externalProtocols";
 
 class ExternalProtocolManager {
     private _protocols: Record<ProtocolSource, Set<string>> = {

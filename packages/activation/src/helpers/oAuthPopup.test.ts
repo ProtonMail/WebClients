@@ -2,13 +2,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { vi } from 'vitest';
 
+import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import { GOOGLE_OAUTH_PATH } from '@proton/shared/lib/api/activation';
-import { invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
 
 import { OAUTH_PROVIDER } from '../interface';
 import { openOAuthPopup } from './oAuthPopup';
 
-vi.mock('@proton/shared/lib/desktop/ipcHelpers', () => ({
+vi.mock('@proton/desktop/ipcHelpers', () => ({
     invokeInboxDesktopIPC: vi.fn(),
     hasInboxDesktopFeature: vi.fn(),
 }));

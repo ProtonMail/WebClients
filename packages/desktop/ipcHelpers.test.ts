@@ -1,12 +1,12 @@
-import { getAppHref } from '../../lib/apps/helper';
-import { APPS } from '../../lib/constants';
+import { getAppHref } from '@proton/shared/lib/apps/helper';
+import { APPS } from '@proton/shared/lib/constants';
 
-vi.mock('../../lib/helpers/desktop', async (importOriginal) => {
+vi.mock('@proton/shared/lib/helpers/desktop', async (importOriginal) => {
     const actual = (await importOriginal()) as Record<string, unknown>;
     return { ...actual, isElectronMail: true, isElectronMeet: false };
 });
 
-const { handleInboxDesktopIPCPostMessages } = await import('../../lib/desktop/ipcHelpers');
+const { handleInboxDesktopIPCPostMessages } = await import('./ipcHelpers');
 
 const IPC_POST_MESSAGE_NAME = 'InboxDesktopIPC';
 const CALENDAR_ORIGIN = new URL(getAppHref('/', APPS.PROTONCALENDAR, undefined, window.location)).origin;

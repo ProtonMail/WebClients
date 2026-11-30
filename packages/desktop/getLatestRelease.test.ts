@@ -1,6 +1,7 @@
-import { RELEASE_CATEGORIES } from '../../lib/constants';
-import type { DesktopVersion } from '../../lib/desktop/DesktopVersion';
-import { getLatestRelease } from '../../lib/desktop/getLatestRelease';
+import { RELEASE_CATEGORIES } from '@proton/shared/lib/constants';
+
+import type { DesktopVersion } from './DesktopVersion';
+import { getLatestRelease } from './getLatestRelease';
 
 describe('getLatestRelease', () => {
     describe('when alpha is the latest', () => {

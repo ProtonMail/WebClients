@@ -1,5 +1,5 @@
-import { urlRule } from "@proton/shared/lib/desktop/urls/builder";
-import { URL_RULES } from "@proton/shared/lib/desktop/urls/rules";
+import { urlRule } from "@proton/desktop/urls/builder";
+import { URL_RULES } from "@proton/desktop/urls/rules";
 
 import { matchUrlRules } from "./matcher";
 

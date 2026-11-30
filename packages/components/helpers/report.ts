@@ -1,12 +1,9 @@
 import { c } from 'ttag';
 
+import { getInboxDesktopIsSnapPackage, getInboxDesktopSnapPackageRevision } from '@proton/desktop/snapHelpers';
+import { getAllAppVersions } from '@proton/desktop/version';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS_CONFIGURATION, MAIL_APP_NAME, MEET_APP_NAME } from '@proton/shared/lib/constants';
-import {
-    getInboxDesktopIsSnapPackage,
-    getInboxDesktopSnapPackageRevision,
-} from '@proton/shared/lib/desktop/snapHelpers';
-import { getAllAppVersions } from '@proton/shared/lib/desktop/version';
 import { getBrowser, getDevice, getOS } from '@proton/shared/lib/helpers/browser';
 import { electronAppVersion, isElectronMail, isElectronMeet } from '@proton/shared/lib/helpers/desktop';
 

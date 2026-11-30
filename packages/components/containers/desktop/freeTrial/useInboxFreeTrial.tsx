@@ -2,12 +2,9 @@ import { useEffect, useState } from 'react';
 
 import { addDays, isBefore, startOfDay } from 'date-fns';
 
+import type { InboxDesktopFreeTrialDates, InboxDesktopFreeTrialReminders } from '@proton/desktop/desktopTypes';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
-import type {
-    InboxDesktopFreeTrialDates,
-    InboxDesktopFreeTrialReminders,
-} from '@proton/shared/lib/desktop/desktopTypes';
 
 import { DEFAULT_TRIAL_DAYS } from './constants';
 import { shouldDisplayReminder } from './shouldDisplayReminder';

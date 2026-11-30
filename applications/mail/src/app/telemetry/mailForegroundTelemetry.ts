@@ -1,9 +1,9 @@
-import { TelemetryMailForegroundEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import {
     addIPCHostUpdateListener,
     canListenInboxDesktopHostMessages,
     hasInboxDesktopFeature,
-} from '@proton/shared/lib/desktop/ipcHelpers';
+} from '@proton/desktop/ipcHelpers';
+import { TelemetryMailForegroundEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { getVisibilityStateSingleton, isVisible } from '@proton/shared/lib/eventManager/VisibilityState';
 import { isLinux, isMac } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';

@@ -1,3 +1,4 @@
+import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { getAppHref, getProduct } from '@proton/shared/lib/apps/helper';
 import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
@@ -5,7 +6,6 @@ import { SessionSource } from '@proton/shared/lib/authentication/SessionInterfac
 import { getToApp } from '@proton/shared/lib/authentication/apps';
 import { getReturnUrl } from '@proton/shared/lib/authentication/returnUrl';
 import { APPS, type APP_NAMES, SETUP_ADDRESS_PATH } from '@proton/shared/lib/constants';
-import { invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
 import { joinPaths } from '@proton/shared/lib/helpers/url';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { getEncryptedSetupBlob, getRequiresAddressSetup } from '@proton/shared/lib/keys/setupAddress';

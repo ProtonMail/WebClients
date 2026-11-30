@@ -1,6 +1,6 @@
 import { isMac, isWindows, isLinux } from "../helpers";
 import { protocolLogger } from "../log";
-import { DefaultProtocol, DefaultProtocolActual } from "@proton/shared/lib/desktop/DefaultProtocol";
+import { DefaultProtocol, DefaultProtocolActual } from "@proton/desktop/DefaultProtocol";
 import { loadDefaultProtocol, storeDefaultProtocol } from "./store";
 import { checkDefaultMailtoClientMac, setDefaultMailtoMac } from "./default_mailto_macos";
 import { checkDefaultMailtoClientLinux, setDefaultMailtoLinux } from "./default_mailto_linux";

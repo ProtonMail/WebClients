@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 
+import { type DesktopVersion, VersionFileSchema } from '@proton/desktop/DesktopVersion';
+import { getLatestRelease } from '@proton/desktop/getLatestRelease';
+import { getInboxDesktopInfo, hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
+import { getInboxDesktopIsSnapPackage } from '@proton/desktop/snapHelpers';
 import useLoading from '@proton/hooks/useLoading';
 import metrics from '@proton/metrics/metricsInstance';
 import { VersionLoadError } from '@proton/shared/lib/apps/desktopVersions';
 import { DESKTOP_PLATFORMS, RELEASE_CATEGORIES } from '@proton/shared/lib/constants';
-import { type DesktopVersion, VersionFileSchema } from '@proton/shared/lib/desktop/DesktopVersion';
-import { getLatestRelease } from '@proton/shared/lib/desktop/getLatestRelease';
-import { getInboxDesktopInfo, hasInboxDesktopFeature } from '@proton/shared/lib/desktop/ipcHelpers';
-import { getInboxDesktopIsSnapPackage } from '@proton/shared/lib/desktop/snapHelpers';
 import { isDebianBased, isFedoraOrRedHatBased, isMac, isWindows } from '@proton/shared/lib/helpers/browser';
 import { isElectronOnLinux, isElectronOnMac, isElectronOnWindows } from '@proton/shared/lib/helpers/desktop';
 import { getDownloadUrl } from '@proton/shared/lib/helpers/url';

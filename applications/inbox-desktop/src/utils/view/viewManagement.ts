@@ -1,5 +1,5 @@
 import { APPS, APPS_CONFIGURATION, CALENDAR_APP_NAME, MAIL_APP_NAME } from "@proton/shared/lib/constants";
-import { CHANGE_VIEW_TARGET } from "@proton/shared/lib/desktop/desktopTypes";
+import { CHANGE_VIEW_TARGET } from "@proton/desktop/desktopTypes";
 import { isElectronOnMac } from "@proton/shared/lib/helpers/desktop";
 import { ThemeTypes } from "@proton/theme/constants";
 import { PROTON_THEMES_MAP } from "@proton/theme/themes";

@@ -1,6 +1,7 @@
 import { type History, createBrowserHistory } from 'history';
 import { EVENTS } from 'unleash-proxy-client';
 
+import { storeAppVersion } from '@proton/desktop/version';
 import type { Feature } from '@proton/features/interface';
 import { eventLoopTimingTracker } from '@proton/metrics/eventLoopMetrics';
 import metrics from '@proton/metrics/metricsInstance';
@@ -47,7 +48,6 @@ import { newVersionUpdater } from '@proton/shared/lib/busy/busy';
 import { getProdId, setVcalProdId } from '@proton/shared/lib/calendar/vcalConfig';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { SSO_PATHS } from '@proton/shared/lib/constants';
-import { storeAppVersion } from '@proton/shared/lib/desktop/version';
 import { resumeSessionDrawerApp } from '@proton/shared/lib/drawer/session';
 import createCompatEventManager from '@proton/shared/lib/eventManager/compatEventManager';
 import createEventManager from '@proton/shared/lib/eventManager/eventManager';

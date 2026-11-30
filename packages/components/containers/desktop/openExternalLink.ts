@@ -1,9 +1,9 @@
+import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import type { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { getSubscriptionSearchParamsString } from '@proton/payments/core/subscription/search-params';
 import { getUpgradePath } from '@proton/payments/core/subscription/upsell';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { APPS } from '@proton/shared/lib/constants';
-import { invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
 
 export const freeTrialUpgradeClick = (upsellRef: string) => {
     void invokeInboxDesktopIPC({

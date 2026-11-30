@@ -1,5 +1,5 @@
 import { app } from "electron";
-import { AppVersion } from "@proton/shared/lib/desktop/DesktopVersion";
+import { AppVersion } from "@proton/desktop/DesktopVersion";
 import { utilsLogger } from "./log";
 import { type APP_NAMES, APPS } from "@proton/shared/lib/constants";
 

@@ -4,11 +4,11 @@ import { c } from 'ttag';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
+import { Status, getStatus, request } from '@proton/desktop/desktopNotification';
 import { getAppName } from '@proton/shared/lib/apps/helper';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
-import { Status, getStatus, request } from '@proton/shared/lib/helpers/desktopNotification';
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 
 import useLocalState from '../../hooks/useLocalState';
@@ -28,7 +28,7 @@ const DesktopNotificationTopBanner = () => {
 
     // We don't want to display this banner to a new user on the first use, we are waiting for a refresh to do it
     const hasSeenAppBefore =
-        APP_NAME === APPS.PROTONMAIL ? !!Mail.length : APP_NAME === APPS.PROTONCALENDAR ? !!Calendar.length : false;
+        (APP_NAME === APPS.PROTONMAIL && !!Mail.length) || (APP_NAME === APPS.PROTONCALENDAR && !!Calendar.length);
     const canShowBanner = !!initialUserSettings && hasSeenAppBefore;
 
     useLayoutEffect(() => {

@@ -4,12 +4,8 @@ import debounce from 'lodash/debounce';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
+import { canGetInboxDesktopInfo, getInboxDesktopInfo, hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import { updateTheme } from '@proton/shared/lib/api/settings';
-import {
-    canGetInboxDesktopInfo,
-    getInboxDesktopInfo,
-    hasInboxDesktopFeature,
-} from '@proton/shared/lib/desktop/ipcHelpers';
 import { getIsDrawerApp, postMessageToIframe } from '@proton/shared/lib/drawer/helpers';
 import { DRAWER_EVENTS } from '@proton/shared/lib/drawer/interfaces';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';

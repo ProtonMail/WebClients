@@ -9,6 +9,11 @@ export default createOxlintConfig({
                 group: ['@proton/theme', '@proton/theme/*'],
                 message: '@proton/shared must not import @proton/theme.',
             },
+            {
+                // Depends on this package.
+                group: ['@proton/desktop', '@proton/desktop/*'],
+                message: '@proton/shared must not import @proton/desktop.',
+            },
         ],
     },
 });

@@ -20,6 +20,7 @@ import { welcomeFlagsActions } from '@proton/account/welcomeFlags';
 import { calendarEventLoopV6 } from '@proton/calendar/calendarEventLoop';
 import { createCalendarModelEventManager } from '@proton/calendar/calendarModelEventManager';
 import { initMainHost } from '@proton/cross-storage/host';
+import { listenFreeTrialSessionExpiration } from '@proton/desktop/endOfTrialHelpers';
 import { FeatureCode } from '@proton/features/interface';
 import { fetchFeatures } from '@proton/features/reducer';
 import { contactEventLoopV6 } from '@proton/mail/store/contactEventLoop';
@@ -32,7 +33,6 @@ import {
     getPersistedSession,
     registerSessionRemovalListener,
 } from '@proton/shared/lib/authentication/persistedSessionStorage';
-import { listenFreeTrialSessionExpiration } from '@proton/shared/lib/desktop/endOfTrialHelpers';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { initSafariFontFixClassnames } from '@proton/shared/lib/helpers/initSafariFontFixClassnames';
 import { isProduction } from '@proton/shared/lib/helpers/sentry';

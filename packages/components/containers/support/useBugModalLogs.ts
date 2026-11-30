@@ -2,13 +2,13 @@ import { useState } from 'react';
 
 import { logger } from '@protontech/logger';
 
-import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { APPS } from '@proton/shared/lib/constants';
 import {
     getInboxDesktopLogsBlob,
     getInboxDesktopProfilerReportBlobs,
     isInboxDesktopBugReportLogsSupported,
-} from '@proton/shared/lib/desktop/logHelpers';
+} from '@proton/desktop/logHelpers';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 
 const APPS_FOR_LOG_COLLECTION: Partial<Record<APP_NAMES, boolean>> = {

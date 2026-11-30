@@ -40,6 +40,7 @@
         "updateInterval": 3600000
     },
     "dependencies": {
+        "@proton/desktop": "workspace:^",
         "@proton/metrics": "workspace:^",
         "@proton/shared": "workspace:^",
         "@proton/theme": "workspace:^",

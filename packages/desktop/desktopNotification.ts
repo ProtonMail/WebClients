@@ -1,8 +1,8 @@
+import { traceError } from '@proton/shared/lib/helpers/sentry';
 import noop from '@proton/utils/noop';
 
-import type { ElectronNotification } from '../desktop/desktopTypes';
-import { invokeInboxDesktopIPC } from '../desktop/ipcHelpers';
-import { traceError } from './sentry';
+import type { ElectronNotification } from './desktopTypes';
+import { invokeInboxDesktopIPC } from './ipcHelpers';
 
 export enum Status {
     DENIED = 'denied',

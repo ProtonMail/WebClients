@@ -1,6 +1,6 @@
-import type { SerializedUrlRule } from "@proton/shared/lib/desktop/urls/builder";
+import type { SerializedUrlRule } from "@proton/desktop/urls/builder";
 import { matchUrlRules } from "./matcher";
-import { URL_RULES } from "@proton/shared/lib/desktop/urls/rules";
+import { URL_RULES } from "@proton/desktop/urls/rules";
 import { urlRedirectsLogger } from "../log";
 
 class UrlRedirectManager {

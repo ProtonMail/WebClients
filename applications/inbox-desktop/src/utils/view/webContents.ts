@@ -32,7 +32,7 @@ import {
 import { getZoom } from "./zoom";
 import { resetBadge } from "../../ipc/notification";
 import { mainLogger, rendererLogger, viewLogger } from "../log";
-import { CHANGE_VIEW_TARGET } from "@proton/shared/lib/desktop/desktopTypes";
+import { CHANGE_VIEW_TARGET } from "@proton/desktop/desktopTypes";
 import { matchesActiveOAuthSession, isOAuthWindow, registerOAuthWindow, unregisterOAuthWindow } from "../oauthSession";
 import { sentryReport } from "../sentryReport";
 import { openExternalRedirect } from "../openExternal/openExternal";

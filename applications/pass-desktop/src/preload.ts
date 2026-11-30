@@ -1,8 +1,8 @@
 import type { IpcRendererEvent } from 'electron';
 import { contextBridge, ipcRenderer } from 'electron';
 
+import { disableMouseNavigation } from '@proton/desktop/disableMouseNavigation';
 import type { ContextBridgeApi } from '@proton/pass/types/desktop';
-import { disableMouseNavigation } from '@proton/shared/lib/desktop/disableMouseNavigation';
 import noop from '@proton/utils/noop';
 
 import { setupAccountBackButton } from './lib/account-back-button';

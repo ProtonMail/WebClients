@@ -1074,6 +1074,9 @@ importers:
       '@proton/delegated-access':
         specifier: workspace:^
         version: link:../../packages/delegated-access
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../../packages/desktop
       '@proton/features':
         specifier: workspace:^
         version: link:../../packages/features
@@ -1728,6 +1731,9 @@ importers:
       '@proton/cross-storage':
         specifier: workspace:^
         version: link:../../packages/cross-storage
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../../packages/desktop
       '@proton/encrypted-search':
         specifier: workspace:^
         version: link:../../packages/encrypted-search
@@ -2841,6 +2847,9 @@ importers:
 
   applications/inbox-desktop:
     dependencies:
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../../packages/desktop
       '@proton/metrics':
         specifier: workspace:^
         version: link:../../packages/metrics
@@ -3410,6 +3419,9 @@ importers:
       '@proton/cross-storage':
         specifier: workspace:^
         version: link:../../packages/cross-storage
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../../packages/desktop
       '@proton/drive':
         specifier: workspace:^
         version: link:../../packages/drive
@@ -3931,6 +3943,9 @@ importers:
 
   applications/meet-desktop:
     dependencies:
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../../packages/desktop
       '@proton/shared':
         specifier: workspace:^
         version: link:../../packages/shared
@@ -4233,6 +4248,9 @@ importers:
       '@proton/components':
         specifier: workspace:^
         version: link:../../packages/components
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../../packages/desktop
       '@proton/pass':
         specifier: workspace:^
         version: link:../../packages/pass
@@ -5321,6 +5339,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../atoms
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../desktop
       '@proton/features':
         specifier: workspace:^
         version: link:../features
@@ -5699,6 +5720,9 @@ importers:
       '@proton/contacts':
         specifier: workspace:^
         version: link:../contacts
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../desktop
       '@proton/drive':
         specifier: workspace:^
         version: link:../drive
@@ -6839,6 +6863,9 @@ importers:
       '@proton/colors':
         specifier: workspace:^
         version: link:../colors
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../desktop
       '@proton/features':
         specifier: workspace:^
         version: link:../features
@@ -7363,6 +7390,58 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 18.3.1(react@18.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: '@typescript/typescript6@6.0.2'
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.1(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1)(@vitest/coverage-v8@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.6)(@typescript/typescript6@6.0.2))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/desktop:
+    dependencies:
+      '@proton/shared':
+        specifier: workspace:^
+        version: link:../shared
+      '@proton/utils':
+        specifier: workspace:^
+        version: link:../utils
+      electron-log:
+        specifier: 'catalog:'
+        version: 5.4.4
+      minimist:
+        specifier: ^1.2.8
+        version: 1.2.8
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@proton/oxlint-config':
+        specifier: workspace:^
+        version: link:../oxlint-config
+      '@proton/types':
+        specifier: workspace:^
+        version: link:../types
+      '@proton/vitest-config':
+        specifier: workspace:^
+        version: link:../vitest-config
+      '@types/minimist':
+        specifier: ^1.2.5
+        version: 1.2.5
+      '@typescript/native':
+        specifier: 'catalog:'
+        version: typescript@7.0.2
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.1(@vitest/browser@5.1.1)(@vitest/coverage-v8@5.1.1)(@vitest/ui@5.1.1)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.6)(@typescript/typescript6@6.0.2))(playwright@1.65.0)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.1)
+      electron:
+        specifier: 'catalog:'
+        version: 44.11.5(supports-color@11.0.0)
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.94.0(oxlint-tsgolint@7.0.2008)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2008
       typescript:
         specifier: 'catalog:'
         version: '@typescript/typescript6@6.0.2'
@@ -7932,6 +8011,9 @@ importers:
       '@proton/components':
         specifier: workspace:^
         version: link:../components
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../desktop
       '@proton/i18n':
         specifier: workspace:^
         version: link:../i18n
@@ -10635,6 +10717,9 @@ importers:
       '@proton/components':
         specifier: workspace:^
         version: link:../components
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../desktop
       '@proton/file-preview':
         specifier: workspace:^
         version: link:../file-preview
@@ -11606,9 +11691,6 @@ importers:
       dompurify:
         specifier: 'catalog:'
         version: 3.4.18
-      electron-log:
-        specifier: 'catalog:'
-        version: 5.4.4
       file-saver:
         specifier: ^2.0.5
         version: 2.0.5
@@ -11624,9 +11706,6 @@ importers:
       lodash:
         specifier: 'catalog:'
         version: 4.18.1
-      minimist:
-        specifier: ^1.2.8
-        version: 1.2.8
       papaparse:
         specifier: 'catalog:'
         version: 5.7.1
@@ -11642,9 +11721,6 @@ importers:
       ua-parser-js:
         specifier: ^1.0.41
         version: 1.0.41
-      zod:
-        specifier: 'catalog:'
-        version: 4.6.7
     devDependencies:
       '@jackfranklin/test-data-bot':
         specifier: ^2.1.0
@@ -11679,9 +11755,6 @@ importers:
       '@types/lodash':
         specifier: 'catalog:'
         version: 4.17.27
-      '@types/minimist':
-        specifier: ^1.2.5
-        version: 1.2.5
       '@types/react':
         specifier: 'catalog:'
         version: 18.3.31
@@ -11872,6 +11945,9 @@ importers:
       '@proton/colors':
         specifier: workspace:^
         version: link:../colors
+      '@proton/desktop':
+        specifier: workspace:^
+        version: link:../desktop
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared

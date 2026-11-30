@@ -1,4 +1,4 @@
-import type { ESUserChoice } from "@proton/shared/lib/desktop/desktopTypes";
+import type { ESUserChoice } from "@proton/desktop/desktopTypes";
 import { SafeStore } from "./safeStore/safeStore";
 
 type UserSettings = {

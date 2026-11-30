@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { DesktopVersion } from '@proton/desktop/DesktopVersion';
+import { hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
 import { APPS, MAIL_APP_NAME } from '@proton/shared/lib/constants';
-import type { DesktopVersion } from '@proton/shared/lib/desktop/DesktopVersion';
-import { hasInboxDesktopFeature } from '@proton/shared/lib/desktop/ipcHelpers';
 import {
     electronAppVersion,
     isElectronMail,

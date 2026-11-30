@@ -1,6 +1,6 @@
+import type { AuthenticationStore } from '@proton/shared/lib/authentication/createAuthenticationStore';
 import noop from '@proton/utils/noop';
 
-import type { AuthenticationStore } from '../authentication/createAuthenticationStore';
 import {
     addIPCHostUpdateListener,
     canListenInboxDesktopHostMessages,

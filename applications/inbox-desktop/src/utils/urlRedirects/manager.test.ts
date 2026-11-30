@@ -1,4 +1,4 @@
-import type { SerializedUrlRule } from "@proton/shared/lib/desktop/urls/builder";
+import type { SerializedUrlRule } from "@proton/desktop/urls/builder";
 
 import { urlRedirectManager } from "./manager";
 
