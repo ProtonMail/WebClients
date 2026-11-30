@@ -1,6 +1,6 @@
+import { reportClientLaunch } from '@proton/desktop/reportClientLaunch';
 import { api } from '@proton/pass/lib/api/api';
 import { logger } from '@proton/pass/utils/logger';
-import { reportClientLaunch } from '@proton/shared/lib/desktop/reportClientLaunch';
 import { setMetricsEnabled } from '@proton/shared/lib/helpers/metrics';
 
 export default async () => {

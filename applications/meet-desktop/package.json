@@ -36,6 +36,7 @@
         "updateInterval": 3600000
     },
     "dependencies": {
+        "@proton/desktop": "workspace:^",
         "@proton/shared": "workspace:^",
         "@proton/theme": "workspace:^",
         "electron-log": "catalog:",

@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
-import { getInboxDesktopInfo, hasInboxDesktopFeature } from '@proton/shared/lib/desktop/ipcHelpers';
-import { reportClientLaunch } from '@proton/shared/lib/desktop/reportClientLaunch';
+import { getInboxDesktopInfo, hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
+import { reportClientLaunch } from '@proton/desktop/reportClientLaunch';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 
 import { useInboxDesktopMetrics } from '../../hooks/useInboxDesktopMetrics';

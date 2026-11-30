@@ -1,6 +1,6 @@
+import { RELEASE_CATEGORIES } from '@proton/shared/lib/constants';
 import { semver } from '@proton/utils/semver';
 
-import { RELEASE_CATEGORIES } from '../constants';
 import type { DesktopVersion } from './DesktopVersion';
 
 export const getLatestRelease = (

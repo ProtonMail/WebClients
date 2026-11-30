@@ -1,5 +1,6 @@
-import type { APP_NAMES } from '../constants';
-import { electronAppVersion } from '../helpers/desktop';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
+import { electronAppVersion } from '@proton/shared/lib/helpers/desktop';
+
 import { getInboxDesktopInfo, hasInboxDesktopFeature, invokeInboxDesktopIPC } from './ipcHelpers';
 
 export const addDesktopAppVersion = (appVersion: string) => {

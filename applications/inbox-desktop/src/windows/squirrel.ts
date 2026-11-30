@@ -15,7 +15,7 @@ import {
     handleUninstallShortcuts,
     squirrelLogger,
     parseInstallArguments,
-} from "@proton/shared/lib/squirrel/squirrel";
+} from "@proton/desktop/squirrel/squirrel";
 import { setInstallSource } from "../store/installInfoStore";
 import { quitTracker } from "../utils/log/quitTracker";
 

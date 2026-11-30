@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
+import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
-import { invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { captureMessage } from '@proton/shared/lib/helpers/sentry';
 import noop from '@proton/utils/noop';

@@ -1,8 +1,4 @@
-import {
-    canGetInboxDesktopInfo,
-    getInboxDesktopInfo,
-    hasInboxDesktopFeature,
-} from '@proton/shared/lib/desktop/ipcHelpers';
+import { canGetInboxDesktopInfo, getInboxDesktopInfo, hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import { isElectronApp, isElectronOnMac, isElectronOnWindows } from '@proton/shared/lib/helpers/desktop';
 
 import { ColorScheme, ThemeModeSetting } from './constants';

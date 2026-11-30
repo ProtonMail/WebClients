@@ -1,5 +1,5 @@
 import { DESKTOP_PLATFORMS, MAIL_APP_NAME, RELEASE_CATEGORIES } from "@proton/shared/lib/constants";
-import { DesktopVersion, VersionFile, VersionFileSchema } from "@proton/shared/lib/desktop/DesktopVersion";
+import { DesktopVersion, VersionFile, VersionFileSchema } from "@proton/desktop/DesktopVersion";
 import { app, autoUpdater, dialog } from "electron";
 import { c } from "ttag";
 import { updateElectronApp, UpdateSourceType } from "update-electron-app";

@@ -10,14 +10,14 @@ import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/Dashboa
 import { Href } from '@proton/atoms/Href/Href';
 import { Pill } from '@proton/atoms/Pill/Pill';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
+import type { DesktopVersion } from '@proton/desktop/DesktopVersion';
+import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import type { IconComponent } from '@proton/icons/component';
 import { IcBrandApple } from '@proton/icons/icons/IcBrandApple';
 import { IcBrandLinux } from '@proton/icons/icons/IcBrandLinux';
 import { IcBrandWindows } from '@proton/icons/icons/IcBrandWindows';
 import { getApplicationNameWithPlatform } from '@proton/shared/lib/apps/getApplicationNameWithPlatform';
 import { DESKTOP_PLATFORMS, MAIL_APP_NAME } from '@proton/shared/lib/constants';
-import type { DesktopVersion } from '@proton/shared/lib/desktop/DesktopVersion';
-import { invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 

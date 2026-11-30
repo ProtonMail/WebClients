@@ -1,4 +1,4 @@
-import { BASELINE_ALLOWED_PROTOCOLS } from "@proton/shared/lib/desktop/externalProtocols";
+import { BASELINE_ALLOWED_PROTOCOLS } from "@proton/desktop/externalProtocols";
 
 import { externalProtocolManager } from "./manager";
 

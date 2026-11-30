@@ -11,7 +11,7 @@ import {
     isSquirrelStartup,
     parseInstallArguments,
     squirrelLogger,
-} from '@proton/shared/lib/squirrel/squirrel';
+} from '@proton/desktop/squirrel/squirrel';
 
 import { setInstallSource } from '../lib/install-info';
 import { spawnUninstallProcess } from '../uninstallers/windows/squirrel';

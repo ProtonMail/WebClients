@@ -2,7 +2,7 @@ import { dialog, shell } from "electron";
 import { externalProtocolManager } from "./manager";
 import { mainLogger } from "../log";
 import { MAIL_APP_NAME } from "@proton/shared/lib/constants";
-import { type ProtocolSource } from "@proton/shared/lib/desktop/externalProtocols";
+import { type ProtocolSource } from "@proton/desktop/externalProtocols";
 import { c } from "ttag";
 import noop from "@proton/utils/noop";
 import { sentryReport } from "../sentryReport";

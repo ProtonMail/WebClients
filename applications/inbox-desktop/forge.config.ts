@@ -72,7 +72,7 @@ const config: ForgeConfig = {
                 iconUrl: `https://raw.githubusercontent.com/ProtonMail/WebClients/refs/heads/main/applications/inbox-desktop/assets/icons/${getIco()}`,
                 setupIcon: `${__dirname}/assets/icons/${getIco()}`,
                 loadingGif: `${__dirname}/assets/windows/install-spinner.gif`,
-                vendorDirectory: `${__dirname}/../../packages/shared/lib/squirrel/assets`,
+                vendorDirectory: `${__dirname}/../../packages/desktop/squirrel/assets`,
                 signWithParams:
                     process.env.SKIP_CODESIGN !== "true" && process.env.WINDOWS_PACKAGE_SIGNING === "yes"
                         ? `/a /d "Proton Mail Desktop" /t "http://timestamp.sectigo.com" /fd SHA256`

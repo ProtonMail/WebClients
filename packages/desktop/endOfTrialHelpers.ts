@@ -1,9 +1,10 @@
-import type createApi from '../api/createApi';
-import { getApiError } from '../api/helpers/apiErrorHelper';
-import type { AuthenticationStore } from '../authentication/createAuthenticationStore';
-import { getSelfLogoutOptions, handleLogout } from '../authentication/logout';
-import type { APP_NAMES } from '../constants';
-import { API_CUSTOM_ERROR_CODES } from '../errors';
+import type createApi from '@proton/shared/lib/api/createApi';
+import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import type { AuthenticationStore } from '@proton/shared/lib/authentication/createAuthenticationStore';
+import { getSelfLogoutOptions, handleLogout } from '@proton/shared/lib/authentication/logout';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
+import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+
 import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from './ipcHelpers';
 
 export const endOfTrialIPCCall = () => {

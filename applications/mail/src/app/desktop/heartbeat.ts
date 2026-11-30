@@ -1,7 +1,7 @@
 import { differenceInDays, getUnixTime } from 'date-fns';
 
-import type { IPCInboxHostUpdateListenerRemover } from '@proton/shared/lib/desktop/desktopTypes';
-import { addIPCHostUpdateListener, emptyListener, hasInboxDesktopFeature } from '@proton/shared/lib/desktop/ipcHelpers';
+import type { IPCInboxHostUpdateListenerRemover } from '@proton/desktop/desktopTypes';
+import { addIPCHostUpdateListener, emptyListener, hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 import {

@@ -1,7 +1,7 @@
 import { app, dialog, WebContentsView } from "electron";
 import { c } from "ttag";
 import { mainLogger, viewLogger } from "../log";
-import { CHANGE_VIEW_TARGET } from "@proton/shared/lib/desktop/desktopTypes";
+import { CHANGE_VIEW_TARGET } from "@proton/desktop/desktopTypes";
 import { quitTracker } from "../log/quitTracker";
 
 const beforeUnloadChoice = () => {

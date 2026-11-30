@@ -1,4 +1,4 @@
-import { IPCInboxDesktopFeature } from "@proton/shared/lib/desktop/desktopTypes";
+import { IPCInboxDesktopFeature } from "@proton/desktop/desktopTypes";
 
 export const DESKTOP_FEATURES = {
     InAppPayments: true,

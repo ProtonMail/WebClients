@@ -1,6 +1,6 @@
 import { BrowserWindow } from "electron";
 
-import { IPCInboxClientUpdateMessage } from "@proton/shared/lib/desktop/desktopTypes";
+import { IPCInboxClientUpdateMessage } from "@proton/desktop/desktopTypes";
 import { getCurrentView } from "../view/viewState";
 
 type AuthStatusResultMessage = Extract<IPCInboxClientUpdateMessage, { type: "authStatusResult" }>;

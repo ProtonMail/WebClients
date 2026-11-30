@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer } from "electron";
-import type { IPCMeetMessageBroker } from "@proton/shared/lib/desktop/desktopTypes";
+import type { IPCMeetMessageBroker } from "@proton/desktop/desktopTypes";
 import * as Sentry from "@sentry/electron/renderer";
-import { disableMouseNavigation } from "@proton/shared/lib/desktop/disableMouseNavigation";
+import { disableMouseNavigation } from "@proton/desktop/disableMouseNavigation";
 
 Sentry.init();
 

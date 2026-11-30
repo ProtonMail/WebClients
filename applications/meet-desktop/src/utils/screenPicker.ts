@@ -7,7 +7,7 @@ import {
     shell,
     systemPreferences,
 } from "electron";
-import type { MeetScreenCaptureAccess } from "@proton/shared/lib/desktop/desktopTypes";
+import type { MeetScreenCaptureAccess } from "@proton/desktop/desktopTypes";
 import { c } from "ttag";
 import {
     SCREEN_PICKER_CHANNELS,

@@ -5,9 +5,9 @@ import {
     type IPCInboxHostUpdateMessageType,
     type IPCInboxHostUpdateListener,
     IPCInboxHostUpdateMessageSchema,
-} from "@proton/shared/lib/desktop/desktopTypes";
+} from "@proton/desktop/desktopTypes";
 import Logger from "electron-log";
-import { disableMouseNavigation } from "@proton/shared/lib/desktop/disableMouseNavigation";
+import { disableMouseNavigation } from "@proton/desktop/disableMouseNavigation";
 
 const preloadLogger = Logger.scope("preload");
 

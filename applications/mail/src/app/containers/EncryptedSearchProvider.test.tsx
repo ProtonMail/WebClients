@@ -6,9 +6,9 @@ import { createMemoryHistory } from 'history';
 
 import { getModelState } from '@proton/account/testing/getModelState';
 import { ApiContext } from '@proton/app-context/apiContext';
+import { isESEnabledUserChoiceInboxDesktop } from '@proton/desktop/encryptedSearch';
 import { hasESDB } from '@proton/encrypted-search/esIDB/indexedDB';
 import { useIndexedDBSupport } from '@proton/encrypted-search/useIndexedDBSupport';
-import { isESEnabledUserChoiceInboxDesktop } from '@proton/shared/lib/desktop/encryptedSearch';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
@@ -72,8 +72,8 @@ vi.mock('@proton/shared/lib/helpers/browser', async () => ({
     isMobile: vi.fn(),
 }));
 
-vi.mock('@proton/shared/lib/desktop/encryptedSearch', async () => ({
-    ...(await vi.importActual('@proton/shared/lib/desktop/encryptedSearch')),
+vi.mock('@proton/desktop/encryptedSearch', async () => ({
+    ...(await vi.importActual('@proton/desktop/encryptedSearch')),
     isESEnabledUserChoiceInboxDesktop: vi.fn(),
 }));
 

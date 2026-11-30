@@ -1,5 +1,6 @@
 import { createAction } from '@reduxjs/toolkit';
 
+import { invokeInboxDesktopLogout } from '@proton/desktop/ipc-helpers/logout';
 import type { SharedStartListening } from '@proton/redux-shared-store-types/interface';
 import { revoke } from '@proton/shared/lib/api/auth';
 import { getSilentApi, getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
@@ -10,7 +11,6 @@ import {
     handleLogout,
 } from '@proton/shared/lib/authentication/logout';
 import type { ActiveSessionLite } from '@proton/shared/lib/authentication/persistedSessionHelper';
-import { invokeInboxDesktopLogout } from '@proton/shared/lib/desktop/ipc-helpers/logout';
 import { isDocumentVisible } from '@proton/shared/lib/helpers/dom';
 import noop from '@proton/utils/noop';
 

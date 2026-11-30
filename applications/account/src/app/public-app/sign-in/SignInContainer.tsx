@@ -4,10 +4,10 @@ import { useLocation } from 'react-router-dom';
 import ElectronBlockedContainer from '@proton/components/containers/app/ElectronBlockedContainer';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useIsInboxElectronApp from '@proton/components/hooks/useIsInboxElectronApp';
+import { endOfTrialIPCCall } from '@proton/desktop/endOfTrialHelpers';
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { endOfTrialIPCCall } from '@proton/shared/lib/desktop/endOfTrialHelpers';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { isElectronApp, isElectronPass } from '@proton/shared/lib/helpers/desktop';
 

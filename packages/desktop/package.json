@@ -1,0 +1,67 @@
+{
+    "name": "@proton/desktop",
+    "description": "Desktop integration shared by the desktop apps and the web apps running inside them: IPC helpers and types, desktop versions, protocols, URL rules and the Squirrel updater",
+    "license": "GPL-3.0",
+    "sideEffects": false,
+    "exports": {
+        "./DailyStats": "./DailyStats.ts",
+        "./DefaultProtocol": "./DefaultProtocol.ts",
+        "./desktopNotification": "./desktopNotification.ts",
+        "./desktopTypes": "./desktopTypes.ts",
+        "./DesktopVersion": "./DesktopVersion.ts",
+        "./disableMouseNavigation": "./disableMouseNavigation.ts",
+        "./encryptedSearch": "./encryptedSearch.ts",
+        "./endOfTrialHelpers": "./endOfTrialHelpers.ts",
+        "./externalProtocols": "./externalProtocols.ts",
+        "./getLatestRelease": "./getLatestRelease.ts",
+        "./ipc-helpers/logout": "./ipc-helpers/logout.ts",
+        "./ipcHelpers": "./ipcHelpers.ts",
+        "./logHelpers": "./logHelpers.ts",
+        "./registerInboxDesktopAuthListener": "./registerInboxDesktopAuthListener.ts",
+        "./registerInboxDesktopProtocols": "./registerInboxDesktopProtocols.ts",
+        "./registerInboxDesktopUrlRules": "./registerInboxDesktopUrlRules.ts",
+        "./reportClientLaunch": "./reportClientLaunch.ts",
+        "./snapHelpers": "./snapHelpers.ts",
+        "./squirrel/squirrel": "./squirrel/squirrel.ts",
+        "./urls/builder": "./urls/builder.ts",
+        "./urls/rules": "./urls/rules.ts",
+        "./version": "./version.ts"
+    },
+    "scripts": {
+        "check:types": "tsc --checkers 1",
+        "format:check": "oxfmt --check \"**/*.{js,ts,tsx}\"",
+        "format:write": "oxfmt --write \"**/*.{js,ts,tsx}\"",
+        "lint": "oxlint --quiet",
+        "test": "vitest",
+        "test:ci": "pnpm run test --run",
+        "test:watch": "pnpm run test --watch"
+    },
+    "dependencies": {
+        "@proton/shared": "workspace:^",
+        "@proton/utils": "workspace:^",
+        "electron-log": "catalog:",
+        "minimist": "^1.2.8",
+        "zod": "catalog:"
+    },
+    "devDependencies": {
+        "@proton/oxlint-config": "workspace:^",
+        "@proton/types": "workspace:^",
+        "@proton/vitest-config": "workspace:^",
+        "@types/minimist": "^1.2.5",
+        "@typescript/native": "catalog:",
+        "@vitest/browser-playwright": "catalog:",
+        "electron": "catalog:",
+        "oxlint": "catalog:",
+        "oxlint-tsgolint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    },
+    "peerDependencies": {
+        "electron": "*"
+    },
+    "peerDependenciesMeta": {
+        "electron": {
+            "optional": true
+        }
+    }
+}

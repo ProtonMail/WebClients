@@ -1,4 +1,4 @@
-import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
+import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import { getIsIframe } from '@proton/shared/lib/helpers/browser';
 
 const canUseOAuthPopupV2 = () => hasInboxDesktopFeature('OAuthPopupV2') || getIsIframe();

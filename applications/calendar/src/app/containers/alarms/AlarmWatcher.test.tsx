@@ -1,8 +1,8 @@
 import { act, render } from '@testing-library/react';
 import { vi } from 'vitest';
 
+import { createElectronNotification } from '@proton/desktop/desktopNotification';
 import { getIsIframe } from '@proton/shared/lib/helpers/browser';
-import { createElectronNotification } from '@proton/shared/lib/helpers/desktopNotification';
 import type { CalendarAlarm } from '@proton/shared/lib/interfaces/calendar/Alarm';
 
 import type { CalendarsEventsCache } from '../calendar/eventStore/interface';
@@ -10,7 +10,7 @@ import AlarmWatcher from './AlarmWatcher';
 
 vi.mock('@proton/shared/lib/helpers/desktop', () => ({ isElectronMail: true }));
 vi.mock('@proton/shared/lib/helpers/browser', () => ({ getIsIframe: vi.fn() }));
-vi.mock('@proton/shared/lib/helpers/desktopNotification', () => ({
+vi.mock('@proton/desktop/desktopNotification', () => ({
     create: vi.fn(),
     createElectronNotification: vi.fn(),
 }));

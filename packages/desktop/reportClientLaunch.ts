@@ -1,7 +1,7 @@
-import { TelemetryDesktopEvents, TelemetryMeasurementGroups } from '../api/telemetry';
-import { DESKTOP_PLATFORMS } from '../constants';
-import { sendTelemetryReport } from '../helpers/metrics';
-import type { Api } from '../interfaces/Api';
+import { TelemetryDesktopEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
+import { DESKTOP_PLATFORMS } from '@proton/shared/lib/constants';
+import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
+import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 export async function reportClientLaunch(installSource: string | null, product: 'mail' | 'pass', api: Api) {
     if (typeof installSource !== 'string') {

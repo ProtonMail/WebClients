@@ -1,12 +1,7 @@
 import { RELEASE_CATEGORIES } from "@proton/shared/lib/constants";
-import {
-    DailyStatsStored,
-    DailyStatsReport,
-    DailyStatsValues,
-    DailyStatsDimensions,
-} from "@proton/shared/lib/desktop/DailyStats";
-import { CHANGE_VIEW_TARGET } from "@proton/shared/lib/desktop/desktopTypes";
-import { IsDefaultProtocolReport, IsDefaultProtocolChangedReport } from "@proton/shared/lib/desktop/DefaultProtocol";
+import { DailyStatsStored, DailyStatsReport, DailyStatsValues, DailyStatsDimensions } from "@proton/desktop/DailyStats";
+import { CHANGE_VIEW_TARGET } from "@proton/desktop/desktopTypes";
+import { IsDefaultProtocolReport, IsDefaultProtocolChangedReport } from "@proton/desktop/DefaultProtocol";
 
 import { getSettings } from "../store/settingsStore";
 import { mainLogger } from "../utils/log";

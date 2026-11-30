@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
-import { Status, getStatus, request } from '@proton/shared/lib/helpers/desktopNotification';
+import { Status, getStatus, request } from '@proton/desktop/desktopNotification';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
 import QuickSettingsButton from './QuickSettingsButton';

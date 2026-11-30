@@ -1,17 +1,14 @@
-import type createApi from '@proton/shared/lib/api/createApi';
-import type { AuthenticationStore } from '@proton/shared/lib/authentication/createAuthenticationStore';
-import { listenFreeTrialSessionExpiration } from '@proton/shared/lib/desktop/endOfTrialHelpers';
-import {
-    BASELINE_ALLOWED_CONTENT_PROTOCOLS,
-    BASELINE_ALLOWED_PROTOCOLS,
-} from '@proton/shared/lib/desktop/externalProtocols';
-import { registerInboxDesktopAuthListener } from '@proton/shared/lib/desktop/registerInboxDesktopAuthListener';
+import { listenFreeTrialSessionExpiration } from '@proton/desktop/endOfTrialHelpers';
+import { BASELINE_ALLOWED_CONTENT_PROTOCOLS, BASELINE_ALLOWED_PROTOCOLS } from '@proton/desktop/externalProtocols';
+import { registerInboxDesktopAuthListener } from '@proton/desktop/registerInboxDesktopAuthListener';
 import {
     registerInboxDesktopIpcProtocols,
     registerInboxDesktopRedirectProtocols,
-} from '@proton/shared/lib/desktop/registerInboxDesktopProtocols';
-import { registerInboxDesktopUrlRules } from '@proton/shared/lib/desktop/registerInboxDesktopUrlRules';
-import { URL_RULES } from '@proton/shared/lib/desktop/urls/rules';
+} from '@proton/desktop/registerInboxDesktopProtocols';
+import { registerInboxDesktopUrlRules } from '@proton/desktop/registerInboxDesktopUrlRules';
+import { URL_RULES } from '@proton/desktop/urls/rules';
+import type createApi from '@proton/shared/lib/api/createApi';
+import type { AuthenticationStore } from '@proton/shared/lib/authentication/createAuthenticationStore';
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
 import { initElectronClassnames } from '@proton/theme/initElectronClassnames';
 

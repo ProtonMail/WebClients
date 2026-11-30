@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { addIPCHostUpdateListener, canListenInboxDesktopHostMessages } from '@proton/shared/lib/desktop/ipcHelpers';
+import { addIPCHostUpdateListener, canListenInboxDesktopHostMessages } from '@proton/desktop/ipcHelpers';
 
 import useEventManager from './useEventManager';
 

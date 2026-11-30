@@ -1,6 +1,6 @@
 import { describe } from "vitest";
 import { RELEASE_CATEGORIES } from "@proton/shared/lib/constants";
-import { VersionFile } from "@proton/shared/lib/desktop/DesktopVersion";
+import { VersionFile } from "@proton/desktop/DesktopVersion";
 import { expectGetNewUpdate } from "./update.test.utils";
 
 vi.mock("electron", () => ({

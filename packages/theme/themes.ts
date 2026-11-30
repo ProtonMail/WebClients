@@ -1,10 +1,6 @@
 import { c } from 'ttag';
 
-import {
-    canGetInboxDesktopInfo,
-    getInboxDesktopInfo,
-    hasInboxDesktopFeature,
-} from '@proton/shared/lib/desktop/ipcHelpers';
+import { canGetInboxDesktopInfo, getInboxDesktopInfo, hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import { binaryStringToUint8Array, uint8ArrayToBinaryString } from '@proton/shared/lib/helpers/encoding';
 

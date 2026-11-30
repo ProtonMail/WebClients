@@ -1,6 +1,6 @@
 import { RELEASE_CATEGORIES } from "@proton/shared/lib/constants";
 import { getNewUpdateTestOnly, releaseListSchemaTestOnly } from "./update";
-import { VersionFile } from "@proton/shared/lib/desktop/DesktopVersion";
+import { VersionFile } from "@proton/desktop/DesktopVersion";
 
 type newUpdateTestData = {
     localCategory?: RELEASE_CATEGORIES;

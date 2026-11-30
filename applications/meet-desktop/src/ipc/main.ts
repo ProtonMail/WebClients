@@ -1,5 +1,5 @@
 import { ipcMain, IpcMainEvent, IpcMainInvokeEvent, shell } from "electron";
-import type { IPCMeetClientUpdateMessage } from "@proton/shared/lib/desktop/desktopTypes";
+import type { IPCMeetClientUpdateMessage } from "@proton/desktop/desktopTypes";
 import { setRecordingSaveInProgress } from "../utils/downloads";
 import { setSessionLocale } from "../utils/locale";
 import { ipcLogger } from "../utils/log";

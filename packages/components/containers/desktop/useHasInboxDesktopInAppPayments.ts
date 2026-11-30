@@ -1,4 +1,4 @@
-import { hasInboxDesktopFeature } from '@proton/shared/lib/desktop/ipcHelpers';
+import { hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import { useFlag } from '@proton/unleash/useFlag';
 

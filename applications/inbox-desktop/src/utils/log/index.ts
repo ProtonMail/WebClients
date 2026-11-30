@@ -1,4 +1,4 @@
-import { CHANGE_VIEW_TARGET } from "@proton/shared/lib/desktop/desktopTypes";
+import { CHANGE_VIEW_TARGET } from "@proton/desktop/desktopTypes";
 import { app } from "electron";
 import Logger, { Hook, LogMessage, Transport } from "electron-log";
 import { createHash } from "node:crypto";

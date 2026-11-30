@@ -1,11 +1,11 @@
 import { vi } from 'vitest';
 
-import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
+import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import { getIsIframe } from '@proton/shared/lib/helpers/browser';
 
 import { notifyDesktopOAuthPopupFinished, notifyDesktopOAuthPopupStarted } from './oauthDesktopSession';
 
-vi.mock('@proton/shared/lib/desktop/ipcHelpers', () => ({
+vi.mock('@proton/desktop/ipcHelpers', () => ({
     invokeInboxDesktopIPC: vi.fn(),
     hasInboxDesktopFeature: vi.fn(),
 }));

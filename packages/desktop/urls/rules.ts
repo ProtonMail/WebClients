@@ -1,4 +1,5 @@
-import { APPS, APPS_CONFIGURATION } from '../../constants';
+import { APPS, APPS_CONFIGURATION } from '@proton/shared/lib/constants';
+
 import type { SerializedUrlRule } from './builder';
 import { urlRule } from './builder';
 

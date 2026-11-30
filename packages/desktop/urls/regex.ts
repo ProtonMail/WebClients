@@ -1,4 +1,4 @@
-import { escapeRegex } from '../../helpers/regex';
+import { escapeRegex } from '@proton/shared/lib/helpers/regex';
 
 /**
  * Matches the authority of a Proton app for the given subdomain(s), across environments.

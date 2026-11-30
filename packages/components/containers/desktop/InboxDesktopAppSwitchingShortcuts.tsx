@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import { CALENDAR_APP_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
-import { hasInboxDesktopFeature } from '@proton/shared/lib/desktop/ipcHelpers';
 import { metaKey } from '@proton/shared/lib/helpers/browser';
 
 import ShortcutsSectionView from '../../components/shortcuts/ShortcutsSectionView';

@@ -1,5 +1,5 @@
 import type { Mock } from "vitest";
-import type { ElectronNotification } from "@proton/shared/lib/desktop/desktopTypes";
+import type { ElectronNotification } from "@proton/desktop/desktopTypes";
 import { Notification } from "electron";
 import { notificationLogger } from "../utils/log";
 import { showNotification, windowsToastNotification } from "./notification";

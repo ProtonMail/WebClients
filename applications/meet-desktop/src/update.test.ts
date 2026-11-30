@@ -1,6 +1,6 @@
 import { getNewUpdateTestOnly, LocalDesktopVersion, releaseListSchemaTestOnly } from "./update";
 import { RELEASE_CATEGORIES } from "@proton/shared/lib/constants";
-import { VersionFile } from "@proton/shared/lib/desktop/DesktopVersion";
+import { VersionFile } from "@proton/desktop/DesktopVersion";
 
 vi.mock("electron", () => ({
     app: { isPackaged: true },

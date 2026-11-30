@@ -1,11 +1,11 @@
 import type { History, Location } from 'history';
 import { c, msgid } from 'ttag';
 
+import { create, createElectronNotification } from '@proton/desktop/desktopNotification';
 import { isCategoryLabel } from '@proton/mail/helpers/location';
 import type { CategoryLabelID } from '@proton/shared/lib/constants';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
-import { create, createElectronNotification } from '@proton/shared/lib/helpers/desktopNotification';
 import { lowercaseEmailDomain } from '@proton/shared/lib/helpers/email';
 import type { MailSettings } from '@proton/shared/lib/interfaces/MailSettings';
 import type { Message } from '@proton/shared/lib/interfaces/mail/Message';

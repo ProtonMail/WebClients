@@ -13,7 +13,7 @@ import {
     handleUpdatedShortcuts,
     handleUninstallShortcuts,
     squirrelLogger,
-} from "@proton/shared/lib/squirrel/squirrel";
+} from "@proton/desktop/squirrel/squirrel";
 
 async function spawnUninstallProcess() {
     const uninstallLogPath = resolve(app.getPath("temp"), "proton-meet-uninstall.log");

@@ -1,7 +1,8 @@
-import { getAppHref } from '../apps/helper';
-import { APPS } from '../constants';
-import { getIsIframe } from '../helpers/browser';
-import { isElectronMail, isElectronMeet } from '../helpers/desktop';
+import { getAppHref } from '@proton/shared/lib/apps/helper';
+import { APPS } from '@proton/shared/lib/constants';
+import { getIsIframe } from '@proton/shared/lib/helpers/browser';
+import { isElectronMail, isElectronMeet } from '@proton/shared/lib/helpers/desktop';
+
 import type {
     IPCInboxClientGetAsyncDataMessage,
     IPCInboxClientUpdateMessage,

@@ -9,11 +9,11 @@ import { removePersistedStateEvent } from '@proton/account/persist/event';
 import { userSettingsActions } from '@proton/account/userSettings';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { updateEarlyAccess } from '@proton/shared/lib/api/settings';
-import { hasInboxDesktopFeature, invokeInboxDesktopIPC } from '@proton/shared/lib/desktop/ipcHelpers';
 
 const useEarlyAccess = () => {
     const api = useApi();
