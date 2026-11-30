@@ -131,7 +131,7 @@ export const queryCheckEmailAvailability = (Name: string) => ({
 
 export const queryCheckVerificationCode = (
     Token: string,
-    TokenType: 'email' | 'sms' | 'invite' | 'coupon' | 'payment',
+    TokenType: 'email' | 'sms' | 'invite' | 'coupon' | 'payment' | 'session-notification',
     Type: CLIENT_TYPES // 1 = mail, 2 = VPN
 ): FetchConfig => ({
     url: 'core/v4/users/check',

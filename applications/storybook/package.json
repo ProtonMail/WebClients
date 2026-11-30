@@ -21,6 +21,7 @@
         "test:visual:update": "pnpm run test:visual:clean && pnpm run test:visual -u"
     },
     "dependencies": {
+        "@proton/account-security": "workspace:^",
         "@proton/app-context": "workspace:^",
         "@proton/atoms": "workspace:^",
         "@proton/charts": "workspace:^",

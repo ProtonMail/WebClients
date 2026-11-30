@@ -39,3 +39,24 @@ export const reauthBySmsVerification = () => ({
     url: 'core/v4/verify/reauth/phone',
     method: 'POST',
 });
+
+// 200 once approved, otherwise SESSION_VERIFICATION_PENDING or SESSION_VERIFICATION_EXPIRED
+export const getSessionVerificationStatus = (uid: string) => ({
+    url: `account/v1/session-verifications/${uid}/status`,
+    method: 'get',
+});
+
+export const getSessionVerifications = () => ({
+    url: 'account/v1/session-verifications',
+    method: 'get',
+});
+
+export const approveSessionVerification = (uid: string) => ({
+    url: `account/v1/session-verifications/${uid}/approve`,
+    method: 'post',
+});
+
+export const denySessionVerification = (uid: string) => ({
+    url: `account/v1/session-verifications/${uid}/deny`,
+    method: 'post',
+});

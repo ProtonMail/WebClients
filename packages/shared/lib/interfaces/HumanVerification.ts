@@ -6,7 +6,8 @@ export type HumanVerificationMethodType =
     | 'invite'
     | 'coupon'
     | 'ownership-email'
-    | 'ownership-sms';
+    | 'ownership-sms'
+    | 'session-notification';
 
 type OwnershipChallengeType = 'external' | 'login' | 'verify_address';
 

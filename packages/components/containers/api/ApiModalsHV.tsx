@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { type ComponentType, Suspense, lazy, useEffect, useRef, useState } from 'react';
 
 import type { ApiListenerCallback, ApiVerificationEvent } from '@proton/shared/lib/api/createApi';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
@@ -6,6 +6,7 @@ import remove from '@proton/utils/remove';
 import replace from '@proton/utils/replace';
 
 import type { ApiModalPayload } from './ApiModals.interface';
+import type { SessionNotificationMethodProps } from './humanVerification/HumanVerificationForm';
 
 const HumanVerificationModal = lazy(
     () =>
@@ -25,9 +26,10 @@ interface Props {
     api: Api;
     // Where that session emits its challenges
     events: ApiEventTarget;
+    sessionNotificationMethod?: ComponentType<SessionNotificationMethodProps>;
 }
 
-const ApiModalsHV = ({ api, events }: Props) => {
+const ApiModalsHV = ({ api, events, sessionNotificationMethod: SessionNotificationMethod }: Props) => {
     const [verificationModals, setVerificationModals] = useState<ApiModalPayload<ApiVerificationEvent['payload']>[]>(
         []
     );
@@ -70,6 +72,8 @@ const ApiModalsHV = ({ api, events }: Props) => {
         return null;
     }
 
+    const { sessionNotification } = verification.payload;
+
     return (
         <Suspense fallback={null}>
             <HumanVerificationModal
@@ -77,6 +81,11 @@ const ApiModalsHV = ({ api, events }: Props) => {
                 open={verification.open}
                 title={verification.payload.title}
                 token={verification.payload.token}
+                renderSessionNotification={
+                    SessionNotificationMethod && sessionNotification
+                        ? (props) => <SessionNotificationMethod {...sessionNotification} {...props} />
+                        : undefined
+                }
                 methods={verification.payload.methods}
                 onVerify={verification.payload.onVerify}
                 onSuccess={verification.payload.resolve}
