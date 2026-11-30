@@ -667,6 +667,12 @@
       ],
       "words out of": [
         "paraules de"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "baixeu de categoria a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Subscribe": [
+        "Subscriu-me"
       ]
     },
     "Addon": {
@@ -2835,6 +2841,60 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ No es pot desxifrar aquest nom"
+      ],
+      "The comment thread wasn't deleted.": [
+        "No s'ha eliminat el fil de comentaris."
+      ],
+      "The comment thread wasn't reopened.": [
+        "No s'ha tornat a obrir el fil de comentaris."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "No s'ha tornat a obrir el fil de comentaris: s'ha eliminat."
+      ],
+      "The comment thread wasn't resolved.": [
+        "No s'ha resolt el fil de comentaris."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "No s'ha resolt el fil de comentaris: s'ha eliminat."
+      ],
+      "The comment wasn't deleted.": [
+        "No s'ha eliminat el comentari."
+      ],
+      "The suggestion wasn't accepted.": [
+        "No s'ha acceptat el suggeriment."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "No s'ha acceptat el suggeriment: se n'ha eliminat el fil."
+      ],
+      "The suggestion wasn't rejected.": [
+        "No s'ha rebutjat el suggeriment."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "No s'ha rebutjat el suggeriment: se n'ha eliminat el fil."
+      ],
+      "The suggestion wasn't restored.": [
+        "No s'ha restaurat el suggeriment."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "No s'ha restaurat el suggeriment: se n'ha eliminat el fil."
+      ],
+      "Your comment wasn't saved.": [
+        "No s'ha desat el vostre comentari."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "No s'ha desat la vostra edició d'un comentari."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "No s'ha desat la vostra edició: s'ha eliminat el comentari o el seu fil."
+      ],
+      "Your reply wasn't saved.": [
+        "No s'ha desat la vostra resposta."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "No s'ha desat la vostra resposta: s'ha eliminat el fil de comentaris."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "No s'ha desat el vostre suggeriment, de manera que ningú no el pot acceptar ni rebutjar."
       ]
     },
     "Error message": {
@@ -4025,6 +4085,19 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Encara podreu veure les dades del vostre compte, però tots els comptes d'usuari s'eliminaran de la vostra organització."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dies"
+      ],
+      "What you wrote:": [
+        "El que heu escrit:"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "El vostre accés es restringirà aviat. ${ subscribeLink } per mantenir els avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La vostra prova gratuïta acabarà d'aquí a ${ daysRemainingText }. ${ subscribeLink } abans del ${ trialEndsOnFormatted } per mantenir els vostres avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "Label": {
@@ -5114,6 +5187,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Escanegem el web fosc per a comprovar si les vostres adreces o àlies de ${ BRAND_NAME } s'han filtrat i us avisem immediatament si trobem alguna cosa."
+      ],
+      "${ n } device": [
+        "${ n } dispositiu",
+        "${ n } dispositius"
       ]
     },
     "new_plans: feature highlight": {
@@ -5208,6 +5285,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privadesa il·limitada i més emmagatzematge per a fins a 2 persones."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuït per sempre perquè els equips petits comparteixin comptes de manera segura i gestionin usuaris."
       ]
     },
     "new_plans: Subtext": {
@@ -5633,6 +5713,9 @@
       ],
       "Your settings have been changed successfully": [
         "La configuració s'ha modificat."
+      ],
+      "Document deleted permanently": [
+        "S'ha eliminat el document permanentment"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5869,6 +5952,42 @@
       ],
       "Team policies": [
         "Polítiques d'equip"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositiu per usuari",
+        "${ PASS_BASIC_DEVICES } dispositius per usuari"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicència",
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicències"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } caixa forta per usuari",
+        "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sense ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sense gestió de polítiques"
+      ],
+      "No reporting": [
+        "Sense informes"
+      ],
+      "Unlimited devices": [
+        "Nombre il·limitat de dispositius"
+      ],
+      "Unlimited seats": [
+        "Llicències il·limitades"
+      ],
+      "Unlimited vaults": [
+        "Caixes fortes il·limitades"
+      ],
+      "You'll lose access to:": [
+        "Perdreu l'accés a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -7336,7 +7455,7 @@
         "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
-        "Afegiu un correu electrònic o un telèfon de recuperació per poder restablir la contrasenya si l'oblideu."
+        "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
       ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "Afegiu aquest fitxer compartit al vostre ${ DRIVE_APP_NAME } per accedir-hi fàcilment més endavant."
@@ -7366,7 +7485,7 @@
         "Compartit amb xifratge d'extrem a extrem"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per desbloquejar-les."
+        "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per a desbloquejar-les."
       ],
       "This link has expired. Please extend expiration date": [
         "Aquest enllaç ha caducat. Amplieu la data de caducitat"
@@ -7598,6 +7717,19 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "La vostra prova finalitzarà el ${ textDate }. No se us cobrarà si cancel·leu abans del ${ textDate }. ${ action }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirma el pas a un pla inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Seguiu amb ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Baixeu de categoria a ${ passBasicPlanTitle }"
       ]
     }
   }

@@ -664,6 +664,12 @@
       ],
       "words out of": [
         "λέξεις από"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "υποβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Subscribe": [
+        "Εγγραφή"
       ]
     },
     "Addon": {
@@ -2832,6 +2838,60 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
+      ],
+      "The comment thread wasn't deleted.": [
+        "Η συζήτηση στα σχόλια δεν διαγράφηκε."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Η συζήτηση στα σχόλια δεν άνοιξε ξανά."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Η συζήτηση στα σχόλια δεν άνοιξε ξανά: διαγράφηκε."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Η συζήτηση στα σχόλια δεν επιλύθηκε."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Η συζήτηση στα σχόλια δεν επιλύθηκε: διαγράφηκε."
+      ],
+      "The comment wasn't deleted.": [
+        "Το σχόλιο δεν διαγράφηκε."
+      ],
+      "The suggestion wasn't accepted.": [
+        "Η πρόταση δεν έγινε δεκτή."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Η πρόταση δεν έγινε δεκτή: η συζήτησή της διαγράφηκε."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Η πρόταση δεν απορρίφθηκε."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Η πρότασή σας απορρίφθηκε: το νήμα της έχει διαγραφεί."
+      ],
+      "The suggestion wasn't restored.": [
+        "Η πρόταση δεν αποκαταστάθηκε."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Η πρόταση δεν αποκαταστάθηκε: η συζήτησή της διαγράφηκε."
+      ],
+      "Your comment wasn't saved.": [
+        "Το σχόλιό σας δεν αποθηκεύτηκε."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Η τροποποίηση ενός σχολίου σας δεν αποθηκεύτηκε."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Η τροποποίησή σας δεν αποθηκεύτηκε: το σχόλιο ή το νήμα του έχουν διαγραφεί."
+      ],
+      "Your reply wasn't saved.": [
+        "Η απάντησή σας δεν αποθηκεύτηκε."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Η απάντησή σας δεν αποθηκεύτηκε: η συζήτηση σχολίων διαγράφηκε."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Η πρότασή σας δεν αποθηκεύτηκε, επομένως κανείς δεν μπορεί να την αποδεχτεί ή να την απορρίψει."
       ]
     },
     "Error message": {
@@ -4022,6 +4082,19 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Θα εξακολουθείτε να μπορείτε να βλέπετε τα δικά σας δεδομένα λογαριασμού, αλλά όλοι οι λογαριασμοί χρηστών θα καταργηθούν από τον οργανισμό σας."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } ημέρα",
+        "${ daysRemaining } ημέρες"
+      ],
+      "What you wrote:": [
+        "Τι γράψατε:"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Η πρόσβασή σας σύντομα θα περιοριστεί. ${ subscribeLink } για να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ή ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "Label": {
@@ -5111,6 +5184,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Σαρώνουμε τον σκοτεινό ιστό για να ελέγξουμε εάν οι διευθύνσεις ή τα ψευδώνυμά σας ${ BRAND_NAME } έχουν διαρρεύσει και σας ειδοποιούμε αμέσως αν βρούμε κάτι."
+      ],
+      "${ n } device": [
+        "${ n } συσκευή",
+        "${ n } συσκευές"
       ]
     },
     "new_plans: feature highlight": {
@@ -5205,6 +5282,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Απεριόριστο απόρρητο και περισσότερο χώρο αποθήκευσης για έως και 2 άτομα."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Δωρεάν για πάντα, για μικρές ομάδες, ώστε να μοιράζονται λογαριασμούς με ασφάλεια και να διαχειρίζονται χρήστες."
       ]
     },
     "new_plans: Subtext": {
@@ -5630,6 +5710,9 @@
       ],
       "Your settings have been changed successfully": [
         "Οι ρυθμίσεις σας άλλαξαν επιτυχώς"
+      ],
+      "Document deleted permanently": [
+        "Το έγγραφο διαγράφηκε οριστικά"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5866,6 +5949,42 @@
       ],
       "Team policies": [
         "Πολιτικές ομάδας"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } συσκευή ανά χρήστη",
+        "${ PASS_BASIC_DEVICES } συσκευές ανά χρήστη"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων",
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } κρύπτη ανά χρήστη",
+        "${ PASS_BASIC_VAULTS } κρύπτες ανά χρήστη"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "Το ${ passBasicPlanTitle } είναι δωρεάν. Ο λογαριασμός σας παραμένει ενεργός. Οι κωδικοί πρόσβασης, τα κλειδιά πρόσβασης και οι σημειώσεις σας είναι ασφαλή στην κρύπτη σας, έτοιμα για αυτόματη συμπλήρωση."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Όχι ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Καμία διαχείριση πολιτικών"
+      ],
+      "No reporting": [
+        "Καμία αναφορά"
+      ],
+      "Unlimited devices": [
+        "Απεριόριστες συσκευές"
+      ],
+      "Unlimited seats": [
+        "Απεριόριστες θέσεις"
+      ],
+      "Unlimited vaults": [
+        "Απεριόριστες κρύπτες"
+      ],
+      "You'll lose access to:": [
+        "Θα χάσετε την πρόσβαση σε:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -7595,6 +7714,19 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Η δοκιμαστική περίοδος θα λήξει στις ${ textDate }. Δε θα χρεωθείτε αν ακυρώσετε πριν από τις ${ textDate }. ${ action }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Επιβεβαιώστε την υποβάθμιση"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Διατήρηση ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Υποβάθμιση σε ${ passBasicPlanTitle }"
       ]
     }
   }
