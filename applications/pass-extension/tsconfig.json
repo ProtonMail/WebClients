@@ -19,7 +19,8 @@
             "rootDir": "../..",
             "module": "commonjs",
             "target": "esnext",
-            "esModuleInterop": true
+            "esModuleInterop": true,
+            "types": ["node"]
         },
         "ignore": ["node_modules/(?!@proton)"]
     }
