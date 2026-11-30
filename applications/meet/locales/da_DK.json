@@ -3707,6 +3707,30 @@
       ],
       "Turn on Firefox in ${ settingsPath }. Then restart Firefox and rejoin the call.": [
         "Slå Firefox til i ${ settingsPath }. Genstart derefter Firefox og tilslut dig mødet igen."
+      ],
+      "${ participantName } joined": [
+        "${ participantName } tilsluttede sig"
+      ],
+      "${ participantName } left": [
+        "${ participantName } forlod mødet"
+      ],
+      "A participant joined": [
+        "En deltager tilsluttede sig"
+      ],
+      "A participant left": [
+        "En deltager forlod mødet"
+      ],
+      "Epoch ${ epoch }": [
+        "Epoch ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Epoch ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "Fejl ved epoch ${ epoch }"
+      ],
+      "You joined": [
+        "Du tilsluttede dig"
       ]
     },
     "Label": {
