@@ -1,5 +1,4 @@
 import type { PrivateKeyReference, PublicKeyReference, VERIFICATION_STATUS } from '@protontech/crypto';
-import { CryptoProxy } from '@protontech/crypto';
 
 import { FILE_CHUNK_SIZE } from '@proton/shared/lib/drive/constants';
 import { decryptSigned } from '@proton/shared/lib/keys/driveKeys';
@@ -157,35 +156,6 @@ export function createFileExtendedAttributes({
               }
             : undefined,
     };
-}
-
-/** NOTE: Keep export as required by Docs */
-export async function encryptExtendedAttributes(
-    xattr: ExtendedAttributes,
-    nodePrivateKey: PrivateKeyReference,
-    addressPrivateKey: PrivateKeyReference
-) {
-    try {
-        const xattrString = JSON.stringify(xattr);
-
-        const { message } = await CryptoProxy.encryptMessage({
-            textData: xattrString,
-            encryptionKeys: nodePrivateKey,
-            signingKeys: addressPrivateKey,
-            compress: true,
-        });
-
-        return message;
-    } catch (e) {
-        throw new EnrichedError('Failed to encrypt extended attributes', {
-            tags: {
-                addressKeyId: addressPrivateKey.getKeyID(),
-            },
-            extra: {
-                e,
-            },
-        });
-    }
 }
 
 export async function decryptExtendedAttributes(

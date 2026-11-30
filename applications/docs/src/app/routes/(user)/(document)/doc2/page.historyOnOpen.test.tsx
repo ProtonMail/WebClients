@@ -8,7 +8,6 @@ import { CompatRouter, Route, Routes } from 'react-router-dom-v5-compat'
 
 import { ConfigContext } from '@proton/app-context/configContext'
 import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import { MemberRole, getDrive } from '@proton/drive/sdk'
 import { setLocation } from '@proton/vitest-config/setLocation'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
@@ -19,6 +18,8 @@ import { DocsUrlContextProvider } from '~/utils/docs-url-bar'
 import type { ClientHandler } from './__utils/createClientHandler'
 import { createFakeSession } from './__utils/createFakeSession'
 import DocumentPageV2 from './page'
+
+vi.mock('./__utils/useCreateDocumentNode', () => ({ useCreateDocumentNode: () => vi.fn() }))
 
 // mode=history through the page and the viewer, on a fake session and a fake Drive: the page's address bar and the
 // viewer's Reveal Point. The viewer's own tests cover the history itself; the page's mocked-viewer tests, a retry.
@@ -242,7 +243,7 @@ describe('DocumentPageV2 with mode history', () => {
               <CompatRouter>
                 <DocsUrlContextProvider>
                   <Routes>
-                    <Route path="/doc2" element={<DocumentPageV2 driveCompat={{} as DriveCompat} />} />
+                    <Route path="/doc2" element={<DocumentPageV2 />} />
                   </Routes>
                 </DocsUrlContextProvider>
               </CompatRouter>

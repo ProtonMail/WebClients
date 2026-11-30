@@ -12,14 +12,3 @@ vi.mock('@proton/raw-images/createWorker', () => ({
 
 // Some components use the metrics API. If we don't mock it, tests might fail in a seemingly random manner.
 vi.mock('@proton/metrics/metricsInstance')
-
-vi.mock('@proton/drive-store/store/_downloads/fileSaver/download', () => ({
-  initDownloadSW: vi.fn().mockResolvedValue(true),
-}))
-
-vi.mock('@proton/drive-store/utils/metrics/userSuccessMetrics', () => ({
-  userSuccessMetrics: {
-    init: vi.fn(),
-    mark: vi.fn(),
-  },
-}))

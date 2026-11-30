@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event'
 import { ConfigContext } from '@proton/app-context/configContext'
 import { CommentThreadState } from '@proton/docs-shared/CommentThreadState'
 import { DocsApiError } from '@proton-docs/realtime-sdk'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
+import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 import { MemberRole, getDrive } from '@proton/drive/sdk'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
@@ -141,7 +141,7 @@ function renderViewer(role: DocumentRole, { withComments = true } = {}) {
             <DebugModeProvider>
               <DocumentViewerV2
                 nodeMeta={{ volumeId: 'VOLUME', linkId: 'LINK' }}
-                driveCompat={{} as DriveCompat}
+                createDocumentNode={{} as CreateDocumentNode}
                 onRetry={vi.fn()}
               />
             </DebugModeProvider>

@@ -15,7 +15,6 @@ import { DocumentLayout } from '~/components/document/DocumentLayout/DocumentLay
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { DocsProvider } from '~/components/document/context'
 import { useUnleashClient } from '@unleash/proxy-client-react'
-import { DriveCompatWrapper } from '@proton/drive-store/lib/DriveCompatWrapper'
 import { Route, Routes } from 'react-router-dom-v5-compat'
 import type { ProviderType } from '../../../provider-type'
 import { getPublicLinkInfo } from '@proton/docs-core/DriveSDK/getPublicDrive'
@@ -35,7 +34,7 @@ export function PublicApplicationContent({ user, providerType }: { user?: UserMo
       api,
       getPublicAuthHeaders(),
       undefined,
-      new DriveCompatWrapper({}),
+      'public',
       config.APP_NAME,
       config.APP_VERSION,
       unleashClient,

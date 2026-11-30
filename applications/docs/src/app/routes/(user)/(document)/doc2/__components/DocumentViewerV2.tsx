@@ -9,7 +9,6 @@ import { EditorSystemMode } from '@proton/docs-shared/EditorSystemMode'
 import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAlert'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { DataTypesThatDocumentCanBeExportedAs } from '@proton/docs-shared/ExportableDataType'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import { getDrive } from '@proton/drive/sdk'
 import { useGetFlag } from '@proton/unleash/useGetFlag'
 import type { PrivateNodeMeta } from '@proton-docs/realtime-sdk'
@@ -53,11 +52,12 @@ import { LoadingScreen } from './LoadingScreen'
 import { OpenActionError } from './OpenActionError'
 import { SessionStatus } from './SessionStatus'
 import { WordCountOverlay, useWordCountState } from './WordCount'
+import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 
 export type DocumentViewerV2Props = {
   nodeMeta: PrivateNodeMeta
-  /** Creates the new spreadsheet the title menu offers */
-  driveCompat: DriveCompat
+  /** Creates the documents the title menu offers: a new spreadsheet, and Make a copy's */
+  createDocumentNode: CreateDocumentNode
   /** Opens the document again from the start */
   onRetry: () => void
   /** Drive's Download: saves the document as docx once the editor shows it, then calls `onDownloadedOnOpen` */
@@ -75,7 +75,7 @@ export type DocumentViewerV2Props = {
  */
 export function DocumentViewerV2({
   nodeMeta,
-  driveCompat,
+  createDocumentNode,
   onRetry,
   downloadOnOpen,
   onDownloadedOnOpen,
@@ -181,7 +181,7 @@ export function DocumentViewerV2({
 
   // Only once revealed does the editor hold the edits RTS replayed and its Lexical editor, which exports need
   const exportInvoker = revealed ? editorInvoker : undefined
-  const fileActions = useDocumentFileActions({ node, role, driveCompat, client, exportInvoker })
+  const fileActions = useDocumentFileActions({ node, role, createDocumentNode, client, exportInvoker })
   const [historyModal, showHistoryModal] = useHistoryViewerModal({
     liveEditorInvoker: exportInvoker,
     locked: isEditorLocked,

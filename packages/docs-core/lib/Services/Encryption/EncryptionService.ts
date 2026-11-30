@@ -18,7 +18,6 @@ import type { EncryptionContext } from './EncryptionContext'
 import { deriveGcmKey } from '../../Crypto/deriveGcmKey'
 import { HKDF_SALT_SIZE } from '../../Crypto/Constants'
 import { Result } from '@proton/docs-shared/Result'
-import type { DriveCompatWrapper } from '@proton/drive-store/lib/DriveCompatWrapper'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
 import { getPublicKeysForEmail } from '../../Crypto/getPublicKeysForEmail'
 
@@ -31,7 +30,7 @@ export class EncryptionService<C extends EncryptionContext> {
 
   constructor(
     private context: C,
-    private driveCompat: DriveCompatWrapper,
+    private mode: 'private' | 'public',
     private api: Api,
     { providedGetVerificationKey }: EncryptionServiceOptions = {},
   ) {
@@ -172,7 +171,7 @@ export class EncryptionService<C extends EncryptionContext> {
 
   async getVerificationKey(email: string): Promise<Result<PublicKeyReference[]>> {
     try {
-      if (this.driveCompat.getCompatType() === 'public') {
+      if (this.mode === 'public') {
         const value = await getPublicKeysForEmail(this.api, email)
         if (!value) {
           return Result.fail(`Failed to get public keys for email in public context`)

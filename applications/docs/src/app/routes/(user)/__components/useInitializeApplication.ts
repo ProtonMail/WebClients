@@ -1,11 +1,9 @@
 import { useApi } from '@proton/app-context/useApi'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { useConfig } from '@proton/app-context/useConfig'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { Application } from '@proton/docs-core/Application/Application'
 import { useUnleashClient } from '@unleash/proxy-client-react'
-import { DriveCompatWrapper } from '@proton/drive-store/lib/DriveCompatWrapper'
 import { getDrive, useDrive } from '@proton/drive/sdk'
 import { APPS } from '@proton/shared/lib/constants'
 import config from '~/config'
@@ -14,7 +12,7 @@ import { useGetCacheConfig } from '@proton/docs-core/Crypto/useGetCacheConfig'
 import { useGetVerificationKey } from '@proton/docs-core/Crypto/useGetVerificationKey'
 import { useCreateDocumentNode } from '@proton/docs-core/Crypto/useCreateDocumentNode'
 
-export function useInitializeApplication({ driveCompat }: { driveCompat: DriveCompat }) {
+export function useInitializeApplication() {
   const api = useApi()
   const { API_URL } = useConfig()
   const { UID } = useAuthentication()
@@ -33,7 +31,7 @@ export function useInitializeApplication({ driveCompat }: { driveCompat: DriveCo
         apiUrl: API_URL,
         uid: UID,
       },
-      new DriveCompatWrapper({ userCompat: driveCompat }),
+      'private',
       config.APP_NAME,
       config.APP_VERSION,
       unleashClient,
@@ -58,10 +56,6 @@ export function useInitializeApplication({ driveCompat }: { driveCompat: DriveCo
     // Ensure only one application instance is created
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  useEffect(() => {
-    application.updateCompatInstance({ userCompat: driveCompat })
-  }, [application, driveCompat])
 
   return application
 }

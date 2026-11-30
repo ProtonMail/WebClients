@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom-v5-compat'
 
 import { getUrlPassword } from '@proton/docs-shared/URL/getUrlPassword'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
+import { useApi } from '@proton/app-context/useApi'
 import useEffectOnce from '@proton/hooks/useEffectOnce'
 import { useFlag } from '@proton/unleash/useFlag'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
@@ -20,13 +20,13 @@ import { useEmailOptInModal } from '../doc/__components/EmailOptInModal/EmailOpt
 import { OpenActionError } from './__components/OpenActionError'
 import { PublicDocumentCopier } from './__components/PublicDocumentCopier'
 import { DocsLoadMark, markDocsLoad } from './__utils/loadMarks'
+import { useCreateDocumentNode } from './__utils/useCreateDocumentNode'
 import { getPublicLinkUrl } from './__utils/publicLink'
 import { loggableResolution, resolveOpenAction } from './__utils/resolveOpenAction'
 
-export type DocumentPageV2Props = { driveCompat: DriveCompat }
-
-export default function DocumentPageV2({ driveCompat }: DocumentPageV2Props) {
+export default function DocumentPageV2() {
   const application = useApplication()
+  const createDocumentNode = useCreateDocumentNode(useApi())
   const { updateParameters } = useDocsUrlBar()
   // A retry remounts the creator or viewer, which restarts everything it runs
   const [attempt, setAttempt] = useState(0)
@@ -105,9 +105,23 @@ export default function DocumentPageV2({ driveCompat }: DocumentPageV2Props) {
       case 'openPublicLink':
         return <OpenActionError reason="unsupported" />
       case 'create':
-        return <DocumentCreator key={attempt} parent={resolution.parent} driveCompat={driveCompat} onRetry={retry} />
+        return (
+          <DocumentCreator
+            key={attempt}
+            parent={resolution.parent}
+            createDocumentNode={createDocumentNode}
+            onRetry={retry}
+          />
+        )
       case 'convert':
-        return <DocumentConverter key={attempt} source={resolution.source} driveCompat={driveCompat} onRetry={retry} />
+        return (
+          <DocumentConverter
+            key={attempt}
+            source={resolution.source}
+            createDocumentNode={createDocumentNode}
+            onRetry={retry}
+          />
+        )
       case 'open': {
         const { volumeId, linkId } = resolution.nodeMeta
         const documentKey = `${volumeId}/${linkId}`
@@ -115,7 +129,7 @@ export default function DocumentPageV2({ driveCompat }: DocumentPageV2Props) {
           <DocumentViewerV2
             key={`${documentKey}/${attempt}`}
             nodeMeta={resolution.nodeMeta}
-            driveCompat={driveCompat}
+            createDocumentNode={createDocumentNode}
             onRetry={retry}
             downloadOnOpen={resolution.downloadOnOpen && downloadedOnOpen !== documentKey}
             onDownloadedOnOpen={() => setDownloadedOnOpen(documentKey)}
@@ -125,7 +139,7 @@ export default function DocumentPageV2({ driveCompat }: DocumentPageV2Props) {
         )
       }
       case 'copyPublic':
-        return <PublicDocumentCopier driveCompat={driveCompat} />
+        return <PublicDocumentCopier createDocumentNode={createDocumentNode} />
       // To a public link, whose document type is read there
       case 'redirect':
         return <BootScreen />

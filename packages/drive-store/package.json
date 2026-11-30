@@ -3,9 +3,7 @@
     "description": "Duplication of the Drive Store",
     "exports": {
         "./lib/_views/useDocsBookmarks": "./lib/_views/useDocsBookmarks.ts",
-        "./lib/DriveCompatWrapper": "./lib/DriveCompatWrapper.ts",
         "./lib/DriveStoreProvider": "./lib/DriveStoreProvider.tsx",
-        "./lib/useDriveCompat": "./lib/useDriveCompat.tsx",
         "./store/_downloads/fileSaver/download": "./store/_downloads/fileSaver/download.ts",
         "./store/_user/usePublicSessionUser": "./store/_user/usePublicSessionUser.ts",
         "./utils/metrics/userSuccessMetrics": "./utils/metrics/userSuccessMetrics.ts"

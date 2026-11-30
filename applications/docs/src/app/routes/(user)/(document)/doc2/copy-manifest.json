@@ -625,6 +625,14 @@
     "notes": "The image proxy fetch and the image check; resolves undefined instead of a failed Result, and counts no in-flight request."
   },
   {
+    "doc2": "__utils/getMyFilesNodeMeta.ts",
+    "kind": "copy",
+    "source": "packages/docs-core/lib/DriveSDK/getMyFilesNodeMeta.ts",
+    "sourceCommit": "fbad53698633667703da548f5afc13b786293e0a",
+    "copiedIn": "1bc2ccefd7fef1fddf76839a29babe2a01ea5898",
+    "notes": "getMyFilesNodeMeta and getMyFilesRootFolder with its ALREADY_EXISTS retry, unchanged; errors are traced with doc2's traceErrorSDK. usePublicRealtimeClient uses this getMyFilesRootFolder too."
+  },
+  {
     "doc2": "__utils/getNodeName.ts",
     "kind": "copy",
     "source": "packages/docs-core/lib/DriveSDK/getNodeName.ts",
@@ -683,7 +691,7 @@
     "sourceSymbol": "createNewDocInRoot",
     "sourceCommit": "d610fdb3fe057349e716722da68a85a20046d935",
     "copiedIn": "3b111c8a7c9d351265288a6c77483a68822526de",
-    "notes": "The name template and the Drive compat creation flow; no sheets."
+    "notes": "The name template and the creation flow, through doc2's copy of docs-core's useCreateDocumentNode and getMyFilesNodeMeta; no sheets."
   },
   {
     "doc2": "__utils/useDocumentFileActions.tsx",
@@ -831,6 +839,24 @@
     "notes": "The share-URL client is passed in instead of docs-core's module state; returns the new name."
   },
   {
+    "doc2": "__utils/useCreateDocumentNode.ts",
+    "kind": "copy",
+    "source": "packages/docs-core/lib/Crypto/useCreateDocumentNode.ts",
+    "sourceCommit": "fbad53698633667703da548f5afc13b786293e0a",
+    "copiedIn": "1bc2ccefd7fef1fddf76839a29babe2a01ea5898",
+    "notes": "Document creation as /doc does it (drive/v2/volumes/{volumeId}/documents): the parent keys unlocked from the root share down, the root share's member address signing. Unchanged, with doc2's useGetVerificationKey and traceErrorSDK, and PrimaryAddressKeys declared here. Document-creation crypto: change it with its source."
+  },
+  {
+    "doc2": "__utils/useCreateDocumentNode.ts",
+    "doc2Symbol": "getRootShare, getOwnAddressKeys",
+    "kind": "copy",
+    "source": "packages/docs-core/lib/Crypto/useGetMemberAddressKeys.ts",
+    "sourceSymbol": "getRootShare, getOwnAddressKeys",
+    "sourceCommit": "fbad53698633667703da548f5afc13b786293e0a",
+    "copiedIn": "1bc2ccefd7fef1fddf76839a29babe2a01ea5898",
+    "notes": "Unchanged, not exported: doc2's useGetMemberAddressKeys adapts the same source with them inlined."
+  },
+  {
     "doc2": "__utils/useDocsBookmarks.ts",
     "kind": "adaptation",
     "source": "applications/docs/src/app/components/document/public/useDocsBookmarks.ts",
@@ -931,16 +957,6 @@
     "sourceCommit": "d610fdb3fe057349e716722da68a85a20046d935",
     "copiedIn": "88ec5bcd46a5dbf736349f5339111ac05d465e20",
     "notes": "The address lookup by the My files root's key author, returning the SDK's key shape. No trace to docs-core."
-  },
-  {
-    "doc2": "__utils/usePublicRealtimeClient.ts",
-    "doc2Symbol": "getMyFilesRootFolder",
-    "kind": "copy",
-    "source": "packages/docs-core/lib/DriveSDK/getMyFilesNodeMeta.ts",
-    "sourceSymbol": "getMyFilesRootFolder",
-    "sourceCommit": "0713a849b27425986b207ed0b4d57d8e227b0bc2",
-    "copiedIn": "88ec5bcd46a5dbf736349f5339111ac05d465e20",
-    "notes": "Verbatim: the retry for a main volume another client created first."
   },
   {
     "doc2": "__utils/useStopFollowUps.ts",

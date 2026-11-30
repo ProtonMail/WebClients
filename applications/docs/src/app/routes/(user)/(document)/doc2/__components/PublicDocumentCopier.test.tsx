@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter } from 'react-router-dom-v5-compat'
 
 import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
+import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 
 import { duplicateWithState } from '../__utils/documentFileActions'
@@ -24,7 +24,7 @@ vi.mock('./ErrorHeader', () => ({ ErrorHeader: () => null }))
 
 const DOCS_ORIGIN = 'http://docs.localhost'
 const STATE = new Uint8Array([1, 2, 3])
-const driveCompat = {} as DriveCompat
+const createDocumentNode = {} as CreateDocumentNode
 
 describe('PublicDocumentCopier', () => {
   let opener: { postMessage: ReturnType<typeof vi.fn> } | null
@@ -51,7 +51,7 @@ describe('PublicDocumentCopier', () => {
 
     await sendFrom(DOCS_ORIGIN, { type: 'data-for-copying', doc: { name: 'Plans', yjsData: STATE } })
 
-    expect(duplicateWithState).toHaveBeenCalledWith(STATE, 'Plans', { driveCompat, client: mockClient })
+    expect(duplicateWithState).toHaveBeenCalledWith(STATE, 'Plans', { createDocumentNode, client: mockClient })
     await waitFor(() =>
       expect(assignUrl).toHaveBeenCalledWith('http://docs.localhost/u/1/doc2?mode=open&volumeId=VOLUME&linkId=COPY'),
     )
@@ -125,7 +125,7 @@ function renderCopier() {
     <AuthenticationContext.Provider value={{ getLocalID: () => 1 } as any}>
       <MemoryRouter>
         <CompatRouter>
-          <PublicDocumentCopier driveCompat={driveCompat} />
+          <PublicDocumentCopier createDocumentNode={createDocumentNode} />
         </CompatRouter>
       </MemoryRouter>
     </AuthenticationContext.Provider>,

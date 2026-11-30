@@ -7541,9 +7541,6 @@ importers:
       '@proton/drive':
         specifier: workspace:^
         version: link:../drive
-      '@proton/drive-store':
-        specifier: workspace:^
-        version: link:../drive-store
       '@proton/metrics':
         specifier: workspace:^
         version: link:../metrics

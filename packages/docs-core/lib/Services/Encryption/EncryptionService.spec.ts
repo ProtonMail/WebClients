@@ -7,8 +7,6 @@ import { HKDF_SALT_SIZE } from '../../Crypto/Constants'
 import { deriveGcmKey } from '../../Crypto/deriveGcmKey'
 import * as aesGcm from '@protontech/crypto/subtle/aesGcm.ts'
 import { EncryptionContext } from './EncryptionContext'
-import { DriveCompatWrapper } from '@proton/drive-store/lib/DriveCompatWrapper'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 
 vi.mock('@protontech/crypto', () => ({
   CryptoProxy: {
@@ -29,7 +27,6 @@ vi.mock('../../Crypto/deriveGcmKey', () => ({
 
 describe('EncryptionService', () => {
   const mockContext = EncryptionContext.RealtimeMessage
-  const mockDriveCompat = new DriveCompatWrapper({ userCompat: {} as DriveCompat })
   const getVerificationKey = vi.fn()
 
   const mockApi = vi.fn()
@@ -38,7 +35,7 @@ describe('EncryptionService', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    service = new EncryptionService(mockContext, mockDriveCompat, mockApi, {
+    service = new EncryptionService(mockContext, 'private', mockApi, {
       providedGetVerificationKey: getVerificationKey,
     })
     ;(aesGcm.encryptDataWith16ByteIV as Mock).mockResolvedValue(new Uint8Array([10, 11, 12]))
@@ -220,7 +217,7 @@ describe('EncryptionService', () => {
 
       it('should get public keys from api', async () => {
         mockApi.mockResolvedValue({ Address: { Keys: [{ PublicKey: 'armored-key' }] } })
-        const publicService = new EncryptionService(mockContext, new DriveCompatWrapper({}), mockApi)
+        const publicService = new EncryptionService(mockContext, 'public', mockApi)
 
         const result = await publicService.getVerificationKey(mockEmail)
 
