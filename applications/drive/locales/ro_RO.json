@@ -1444,6 +1444,9 @@
       ],
       "Don't show this again": [
         "Nu mai afișa asta"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "retrogradați la ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "Action: Docs": {
@@ -8423,6 +8426,17 @@
       ],
       "Your import is paused. Upgrade now to bring the rest of your files over.": [
         "Importarea este suspendată. Treceți la un plan superior acum pentru a transfera și restul fișierelor."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } zi",
+        "${ daysRemaining } zile",
+        "${ daysRemaining } de zile"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Accesul vă va fi restricționat în curând. ${ subscribeLink } pentru a păstra beneficiile ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } sau ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Perioada de probare gratuită se va încheia peste ${ daysRemainingText }. ${ subscribeLink } înainte de ${ trialEndsOnFormatted } pentru a păstra beneficiile din ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -10522,6 +10536,11 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "Asistentul de scriere ${ LUMO_SHORT_APP_NAME } cu acces limitat"
+      ],
+      "${ n } device": [
+        "Dispozitive: ${ n }",
+        "Dispozitive: ${ n }",
+        "Dispozitive: ${ n }"
       ]
     },
     "new_plans: feature highlight": {
@@ -10642,6 +10661,9 @@
       ],
       "${ Brand } ending in ${ Last4 }": [
         "${ Brand } care se termină cu ${ Last4 }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuit pe termen nelimitat pentru echipele mici, pentru a partaja conturi în mod securizat și a gestiona utilizatori."
       ]
     },
     "new_plans: Subtext": {
@@ -11880,6 +11902,45 @@
       ],
       "Team policies": [
         "Politicile echipei"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispozitiv per utilizator",
+        "${ PASS_BASIC_DEVICES } dispozitive per utilizator",
+        "${ PASS_BASIC_DEVICES } de dispozitive per utilizator"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limită de ${ PASS_BASIC_MAX_USERS } licență",
+        "Limită de ${ PASS_BASIC_MAX_USERS } licențe",
+        "Limită de ${ PASS_BASIC_MAX_USERS } de licențe"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } seif per utilizator",
+        "${ PASS_BASIC_VAULTS } seifuri per utilizator",
+        "${ PASS_BASIC_VAULTS } de seifuri per utilizator"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } este gratuit. Contul vă rămâne activ. Parolele, cheile de acces și notițele vă sunt în siguranță în seiful personal, gata pentru completarea automată."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Fără ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Fără gestionare politici"
+      ],
+      "No reporting": [
+        "Fără raportare"
+      ],
+      "Unlimited devices": [
+        "Dispozitive nelimitate"
+      ],
+      "Unlimited seats": [
+        "Licențe nelimitate"
+      ],
+      "Unlimited vaults": [
+        "Seifuri nelimitate"
+      ],
+      "You'll lose access to:": [
+        "Veți pierde accesul la:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -16672,6 +16733,19 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Ofertă indisponibilă"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmare modificare la plan inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Păstrez ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Retrogradare la ${ passBasicPlanTitle }"
       ]
     }
   }

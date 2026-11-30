@@ -1434,6 +1434,9 @@
       ],
       "Don't show this again": [
         "Não mostrar isso novamente"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "fazer o downgrade para o ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "Action: Docs": {
@@ -8072,7 +8075,7 @@
         "Logotipo da UnionPay"
       ],
       "${ BRAND_NAME } only uses this access for the import. Google never gets access to your ${ BRAND_NAME } account.": [
-        "O ${ BRAND_NAME } usa esse acesso apenas para a importação. O Google nunca tem acesso à sua conta ${ BRAND_NAME }."
+        "A ${ BRAND_NAME } usa esse acesso apenas para a importação. O Google nunca tem acesso à sua conta ${ BRAND_NAME }."
       ],
       "${ claimedAuthor } (unverified sender)": [
         "${ claimedAuthor } (remetente não verificado)"
@@ -8096,7 +8099,7 @@
         "Saiba quando a importação terminar"
       ],
       "Next, sign in to your Google Account and allow ${ BRAND_NAME } to access Google Drive. We'll import your files and folders to ${ DRIVE_APP_NAME }.": [
-        "Em seguida, entre na sua Conta do Google e permita que o ${ BRAND_NAME } acesse o Google Drive. Importaremos seus arquivos e pastas para o ${ DRIVE_APP_NAME }."
+        "Em seguida, entre na sua Conta do Google e permita que a ${ BRAND_NAME } acesse o Google Drive. Importaremos seus arquivos e pastas para o ${ DRIVE_APP_NAME }."
       ],
       "Or import your files from": [
         "Ou importe seus arquivos de"
@@ -8184,6 +8187,22 @@
       ],
       "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
         "Estamos copiando seus arquivos do Google Drive para ${ DRIVE_APP_NAME }."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dias"
+      ],
+      "Find your files": [
+        "Encontre seus arquivos"
+      ],
+      "They'll be in a new folder in My files.": [
+        "Estarão em uma nova pasta na pasta Meus arquivos."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Você pode fechar esta janela e continuar usando o ${ DRIVE_APP_NAME }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Sua avaliação gratuita termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -10298,6 +10317,10 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso limitado"
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ]
     },
     "new_plans: feature highlight": {
@@ -10663,6 +10686,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Você pode ter mais de um administrador. Todos os administradores podem adicionar e gerenciar usuários, mas apenas o administrador principal tem controle sobre o faturamento."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Crie, edite e colabore em documentos com criptografia de ponta a ponta."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Crie, edite e colabore em planilhas com criptografia de ponta a ponta."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -11129,6 +11158,10 @@
       "${ removed } photo have been removed from \"${ albumName }\"": [
         "${ removed } foto foi removida de «${ albumName }»",
         "${ removed } fotos foram removidas de ${ albumName }\""
+      ],
+      "${ failedCount } item failed to be recovered": [
+        "Erro ao recuperar ${ failedCount } item",
+        "Erro ao recuperar ${ failedCount } itens"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -11605,6 +11638,33 @@
       ],
       "Team policies": [
         "Políticas de equipe"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuário",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuário"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } limite de licença",
+        "${ PASS_BASIC_MAX_USERS } limite de licenças"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cofre por usuário",
+        "${ PASS_BASIC_VAULTS } cofres por usuário"
+      ],
+      "No policy management": [
+        "Nenhum gerenciamento de política"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licenças ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Cofres ilimitados"
+      ],
+      "You'll lose access to:": [
+        "Você perderá acesso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15281,6 +15341,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Adicione um método de recuperação para recuperação de seus dados se você esquecer sua senha."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Adicione um e-mail ou telefone de recuperação para que você possa redefinir sua senha caso a esqueça."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Gere uma frase de recuperação para proteger sua conta contra a perda de dados."
       ]
     },
     "tooltip": {
@@ -16269,6 +16338,19 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Oferta indisponível"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar downgrade"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Manter o ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Fazer o downgrade para o ${ passBasicPlanTitle }"
       ]
     }
   }

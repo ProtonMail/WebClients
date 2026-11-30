@@ -1437,6 +1437,9 @@
       ],
       "Don't show this again": [
         "No mostrar esto de nuevo"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "bajar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "Action: Docs": {
@@ -8286,6 +8289,16 @@
       ],
       "Your import is paused. Upgrade now to bring the rest of your files over.": [
         "La importación está pausada. Actualice ahora para traer el resto de sus archivos."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } día",
+        "${ daysRemaining } días"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Su acceso se restringirá pronto. ${ subscribeLink } para mantener los beneficios de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Su prueba gratuita finalizará en ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para mantener los beneficios de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -10406,6 +10419,10 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "Asistente de escritura ${ LUMO_SHORT_APP_NAME } con acceso limitado"
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ]
     },
     "new_plans: feature highlight": {
@@ -10524,6 +10541,9 @@
       ],
       "${ Brand } ending in ${ Last4 }": [
         "${ Brand } que termina en ${ Last4 }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis para siempre para que los equipos pequeños compartan cuentas de forma segura y gestionar usuarios."
       ]
     },
     "new_plans: Subtext": {
@@ -11723,6 +11743,42 @@
       ],
       "Team policies": [
         "Políticas de equipo"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuario",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuario"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencia",
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencias"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } bóveda por usuario",
+        "${ PASS_BASIC_VAULTS } bóvedas por usuario"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } es gratis. Su cuenta sigue activa. Sus contraseñas, claves de acceso y notas están a salvo en su bóveda, listas para completarse automáticamente."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sin ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sin gestión de políticas"
+      ],
+      "No reporting": [
+        "Sin informes"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licencias ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Bóvedas ilimitadas"
+      ],
+      "You'll lose access to:": [
+        "Perderá el acceso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -16411,6 +16467,19 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Oferta no disponible"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar el cambio"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Seguir en ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Bajar a ${ passBasicPlanTitle }"
       ]
     }
   }

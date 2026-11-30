@@ -1442,6 +1442,15 @@
       ],
       "Don't show this again": [
         "Больш не паказваць"
+      ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
+      "Next contact": [
+        "Наступны кантакт"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Разгрануць/згарнуць падпапкі ${ itemName }"
       ]
     },
     "Action: Docs": {
@@ -4696,6 +4705,9 @@
       ],
       "Some invitations could not be loaded": [
         "Некаторыя запрашэнні немагчыма загрузіць"
+      ],
+      "Failed to load the membership": [
+        "Не ўдалося загрузіць удзел"
       ]
     },
     "error": {
@@ -8401,6 +8413,33 @@
       ],
       "Reconnect Google Drive": [
         "Перападключэнне Google Drive"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } з ${ total }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } дзень",
+        "${ daysRemaining } дні",
+        "${ daysRemaining } дзён",
+        "${ daysRemaining } дзён"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "Ужо палепшылі? ${ resumeSettingsLink }"
+      ],
+      "Find your files": [
+        "Знайдзіце свае файлы"
+      ],
+      "Runs in the background": [
+        "Працуе ў фонавым рэжыме"
+      ],
+      "They'll be in a new folder in My files.": [
+        "Яны будуць у новай папцы ў «Мае файлы»."
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Ліцэнзіі на памочніка ў напісанні больш не прадаюцца."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Вы можаце закрыць гэта дыялогавае акно і працягваць карыстацца ${ DRIVE_APP_NAME }."
       ]
     },
     "info": {
@@ -9341,6 +9380,9 @@
       ],
       "Why would you like to cancel?": [
         "Чаму вы вырашылі скасаваць?"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Пароль уліковага запісу ${ BRAND_NAME }"
       ]
     },
     "Label for contact group color": {
@@ -9512,6 +9554,12 @@
       ],
       "Customer Support": [
         "Служба падтрымкі"
+      ],
+      "Cancel your import in settings": [
+        "Скасаваць імпартаванне можна ў наладах"
+      ],
+      "Resume or cancel your import in settings": [
+        "У наладах можна аднавіць або скасаваць ваша імпартаванне"
       ]
     },
     "List title": {
@@ -10581,6 +10629,12 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } з абмежаваным доступам"
+      ],
+      "${ n } device": [
+        "${ n } прылада",
+        "${ n } прылады",
+        "${ n } прылад",
+        "${ n } прылад"
       ]
     },
     "new_plans: feature highlight": {
@@ -11490,6 +11544,12 @@
       ],
       "Failed to load sharing details": [
         "Не ўдалося загрузіць абагуленыя падрабязнасці"
+      ],
+      "${ failedCount } item failed to be recovered": [
+        "Не ўдалося аднавіць ${ failedCount } элемент",
+        "Не ўдалося аднавіць ${ failedCount } элементы",
+        "Не ўдалося аднавіць ${ failedCount } элементаў",
+        "Не ўдалося аднавіць ${ failedCount } элементаў"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -11968,6 +12028,39 @@
       ],
       "Team policies": [
         "Палітыка каманды"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } прылада на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылады на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } сховішча на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішчы на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Без ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Адсутнічае кіраванне палітыкай"
+      ],
+      "No reporting": [
+        "Без справаздачы"
+      ],
+      "Unlimited devices": [
+        "Неабмежаваная колькасць прылад"
+      ],
+      "Unlimited seats": [
+        "Неабмежаваная колькасць ліцэнзій"
+      ],
+      "Unlimited vaults": [
+        "Неабмежаваная колькасць сховішчаў"
+      ],
+      "You'll lose access to:": [
+        "Вы страціце доступ да:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15544,6 +15637,15 @@
       ],
       "Captcha": [
         "CAPTCHA"
+      ],
+      "Nothing to import": [
+        "Адсутнічаюць элементы для іпарту"
+      ],
+      "Special offer": [
+        "Спецыяльная прапанова"
+      ],
+      "Your import was interrupted": [
+        "Ваша імпартаванне было перарвана"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16558,11 +16660,41 @@
       ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "Двухкратнае выкарыстанне Basic"
+      ],
+      "5x Plus usage": [
+        "Выкарыстанне 5x Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту за карыстальніка"
+      ],
+      "Limited messages and chat history": [
+        "Абмежаваная колькасць паведамленняў і гісторыі чата"
+      ],
+      "More image generation": [
+        "Больш генерацый відарысаў"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Больш навыкаў, праектаў і запланаваных заданняў"
       ]
     },
     "lumo_2026: Info": {
       "For everyday chats": [
         "Для штодзённых чатаў"
+      ],
+      "For coding and building": [
+        "Для праграмавання і распрацоўкі"
+      ],
+      "For getting more done": [
+        "Для таго, каб зрабіць больш працы"
       ]
     },
     "Visionary upsell": {
@@ -16601,6 +16733,24 @@
       ],
       "VPN devices at once": [
         "Прылады VPN адначасова"
+      ],
+      "Custom email domains": [
+        "Карыстальніцкія дамены электроннай пошты"
+      ],
+      "Email addresses": [
+        "Адрасы электроннай пошты"
+      ],
+      "Hide-my-email aliases": [
+        "Псеўданімы Hide-my-email"
+      ],
+      "Password vaults": [
+        "Сховішчы пароляў"
+      ],
+      "Ultra servers": [
+        "Серверы Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Уключае серверы Ultra, якія зарэзерваваныя для вас"
       ]
     },
     "bf2023: Action": {
@@ -16611,6 +16761,19 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Прапанова недаступна"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Пацвердзіць паніжэнне тарыфнага плана"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Пакінуць ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Панізіць да ${ passBasicPlanTitle }"
       ]
     }
   }

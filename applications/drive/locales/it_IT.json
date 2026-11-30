@@ -1425,6 +1425,9 @@
       ],
       "Don't show this again": [
         "Non mostrare più"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "effettua il downgrade a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "Action: Docs": {
@@ -8173,6 +8176,16 @@
       ],
       "Your import is paused. Upgrade now to bring the rest of your files over.": [
         "L'importazione è in pausa. Effettua l'upgrade ora per trasferire il resto dei file."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } giorno",
+        "${ daysRemaining } giorni"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Il tuo accesso verrà presto limitato. Clicca ${ subscribeLink } per mantenere i vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } oppure effettua il downgrade su ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La tua prova gratuita terminerà tra ${ daysRemainingText }. Iscriviti a ${ subscribeLink } prima di ${ trialEndsOnFormatted } per mantenere i tuoi vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -10281,6 +10294,10 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
         "Assistente alla scrittura ${ LUMO_SHORT_APP_NAME } con accesso esteso"
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivi"
       ]
     },
     "new_plans: feature highlight": {
@@ -10399,6 +10416,9 @@
       ],
       "${ Brand } ending in ${ Last4 }": [
         "${ Brand } che termina con ${ Last4 }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis per sempre per i piccoli team che desiderano condividere account e gestire gli utenti in modo sicuro."
       ]
     },
     "new_plans: Subtext": {
@@ -11598,6 +11618,42 @@
       ],
       "Team policies": [
         "Politiche del Team"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo per utente",
+        "${ PASS_BASIC_DEVICES } dispositivi per utente"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze",
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cassaforte per utente",
+        "${ PASS_BASIC_VAULTS } casseforti per utente"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } è gratuito. Il tuo account rimane attivo. Le tue password, le tue passkey e le tue note sono al sicuro nella tua cassaforte e pronte per il riempimento automatico."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nessun ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Nessuna gestione delle politiche"
+      ],
+      "No reporting": [
+        "Nessuna segnalazione"
+      ],
+      "Unlimited devices": [
+        "Dispositivi illimitati"
+      ],
+      "Unlimited seats": [
+        "Licenze illimitate"
+      ],
+      "Unlimited vaults": [
+        "Casseforti illimitate"
+      ],
+      "You'll lose access to:": [
+        "Perderai l'accesso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -16263,6 +16319,19 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Offerta non disponibile"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Conferma il downgrade"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Mantieni ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Effettua l'upgrade a ${ passBasicPlanTitle }"
       ]
     }
   }

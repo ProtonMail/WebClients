@@ -1451,6 +1451,9 @@
       ],
       "Don't show this again": [
         "Nabudúce nezobrazovať"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "znížte úroveň na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "Action: Docs": {
@@ -8500,6 +8503,48 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "V záujme ochrany vášho účtu pred pokračovaním potvrďte svoju totožnosť."
+      ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } už nemá prístup k vášmu Disku Google. Ak chcete pokračovať v importe, znova sa pripojte."
+      ],
+      "${ current } of ${ total }": [
+        "${ current } z ${ total }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } deň",
+        "${ daysRemaining } dni",
+        "${ daysRemaining } dní",
+        "${ daysRemaining } dní"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "Už ste zvýšili úroveň? ${ resumeSettingsLink }"
+      ],
+      "Find your files": [
+        "Nájdite svoje súbory"
+      ],
+      "Runs in the background": [
+        "Prebieha na pozadí"
+      ],
+      "They'll be in a new folder in My files.": [
+        "Nájdete ich v novom priečinku v časti Moje súbory."
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Kopírujeme vaše súbory z Disku Google do ${ DRIVE_APP_NAME }."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Toto okno môžete zavrieť a ďalej používať ${ DRIVE_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Váš prístup bude čoskoro obmedzený. ${ subscribeLink }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, alebo ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Vaše bezplatné skúšobné obdobie sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Import sa začal, ale keď sa zaplní úložisko, pozastaví sa. Zvýšte úroveň teraz a preneste všetky svoje súbory."
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "Váš import je pozastavený. Zvýšte úroveň teraz a preneste zvyšok svojich súborov."
       ]
     },
     "info": {
@@ -9614,6 +9659,12 @@
       ],
       "Customer Support": [
         "Zákaznícka podpora"
+      ],
+      "Cancel your import in settings": [
+        "Import môžete zrušiť v nastaveniach"
+      ],
+      "Resume or cancel your import in settings": [
+        "V nastaveniach môžete v importe pokračovať alebo ho zrušiť"
       ]
     },
     "List title": {
@@ -10632,6 +10683,12 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } – asistent písania s obmedzeným prístupom"
+      ],
+      "${ n } device": [
+        "${ n } zariadenie",
+        "${ n } zariadenia",
+        "${ n } zariadení",
+        "${ n } zariadení"
       ]
     },
     "new_plans: feature highlight": {
@@ -10754,6 +10811,9 @@
       ],
       "${ Brand } ending in ${ Last4 }": [
         "${ Brand } končiaca na ${ Last4 }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Navždy zadarmo pre malé tímy na bezpečné zdieľanie účtov a správu používateľov."
       ]
     },
     "new_plans: Subtext": {
@@ -12031,6 +12091,48 @@
       ],
       "Team policies": [
         "Tímové zásady"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } zariadenie na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadení na používateľa"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } trezor na používateľa",
+        "${ PASS_BASIC_VAULTS } trezory na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } je zadarmo. Váš účet zostane aktívny. Vaše heslá, prístupové kľúče a poznámky sú v bezpečí vo vašom trezore a pripravené na automatické vypĺňanie."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Bez ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Bez správy zásad"
+      ],
+      "No reporting": [
+        "Bez prehľadov"
+      ],
+      "Unlimited devices": [
+        "Neobmedzený počet zariadení"
+      ],
+      "Unlimited seats": [
+        "Neobmedzený počet licencií"
+      ],
+      "Unlimited vaults": [
+        "Neobmedzený počet trezorov"
+      ],
+      "You'll lose access to:": [
+        "Stratíte prístup k:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15622,6 +15724,12 @@
       ],
       "Verify it’s you": [
         "Overiť, že ste to vy"
+      ],
+      "Nothing to import": [
+        "Nie je čo importovať"
+      ],
+      "Your import was interrupted": [
+        "Váš import bol prerušený"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16779,6 +16887,19 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Ponuka je nedostupná"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Potvrdiť zníženie úrovne"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Ponechať ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Znížiť úroveň na ${ passBasicPlanTitle }"
       ]
     }
   }

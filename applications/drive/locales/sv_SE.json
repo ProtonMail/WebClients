@@ -23,7 +23,7 @@
         "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vita åtgärd. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
@@ -1434,6 +1434,9 @@
       ],
       "Don't show this again": [
         "Visa inte detta igen"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgradera till ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "Action: Docs": {
@@ -4624,6 +4627,9 @@
       ],
       "Failed to decrypt revision metadata": [
         "Misslyckades att avkryptera revisionsmetadata"
+      ],
+      "Could not load the image preview: ${ message }": [
+        "Kunde inte ladda förhandsbilden: ${ message }"
       ]
     },
     "error": {
@@ -6826,7 +6832,7 @@
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
-        "Registrerar din prenumeration …"
+        "Registrerar din prenumeration…"
       ],
       "Report has been sent": [
         "Rapport har skickats"
@@ -7863,7 +7869,7 @@
         "${ BRAND_NAME } Workspace bemyndigar ditt team att samarbeta effektivt utan att någonsin riskera ditt företags data."
       ],
       "${ DRIVE_APP_NAME } detected that the local search index is corrupted and can no longer be used. Rebuild the index to restore search.": [
-        "${ DRIVE_APP_NAME } upptäckte att det lokala sökindexet är skadat och inte längre kan användas. Bygg om indexet för att återställa sökfunktionen."
+        "${ DRIVE_APP_NAME } upptäckte att det lokala sökindexet är skadat och kan inte längre användas. Återuppbygg indexet för att återställa sökningen."
       ],
       "${ state.result.entries.length } entries": [
         "${ state.result.entries.length } poster"
@@ -7878,7 +7884,7 @@
         "Jag bekräftar härmed på heder och samvete att informationen och uttalandena i rapporten är korrekta och fullständiga."
       ],
       "Indexing hit an unexpected state and cannot continue. Rebuild the index to recover.": [
-        "Indexeringen stötte på ett oväntat tillstånd och kan inte fortsätta. Bygg om indexet för att återställa."
+        "Indexeringen hamnade i ett oväntat tillstånd och kan inte fortsätta. Återskapa indexet för att återställa."
       ],
       "No populator states found.": [
         "Inga befolkningstillstånd hittade."
@@ -7893,7 +7899,7 @@
         "Vi kunde inte verifiera att ${ nameAuthor } laddade upp ${ nodeName }. Följande kan ha blivit manipulerat: filernas ordning. Öppna endast om du litar på det."
       ],
       "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Välkommen till ${ DRIVE_APP_NAME }, under de första 10 minuterna räknas inte filer som du laddar upp mot din kvot för lagringsutrymme."
+        "Välkommen till ${ DRIVE_APP_NAME }, för de första 10 minuterna, alla filer du laddas upp räknas inte in i din lagringskvot."
       ],
       "You won’t be able to share \"${ fileName }\" after changing access to viewer. Only the owner can change your access again.": [
         "Du kommer inte att kunna dela \"${ fileName }\" efter att du har ändrat behörighet till visare. Endast ägaren kan ändra din behörighet igen."
@@ -7902,7 +7908,7 @@
         "Din webbläsare fick slut på utrymme när den indexerade filer för sökning. Gör utrymme ledigt, återuppbygg sedan indexet."
       ],
       "Your files are being re-indexed. You can keep searching - results may be incomplete until it finishes. We'll let you know when it's done.": [
-        "Dina filer håller på att omindexeras. Du kan fortsätta söka - resultaten kan dock vara ofullständiga tills det är klart. Vi meddelar dig när det är färdigt."
+        "Dina filer omindexeras. Du kan fortsättta söka - resulatat kan vara ofullständinga tills den slutar. Vi talar om för dig när det är klart."
       ],
       "Access to 20,000+ servers in 145 countries": [
         "Åtkomst till över 20 000 servrar i över 145 länder"
@@ -8155,7 +8161,7 @@
         "För att hjälpa dig att hålla ditt konto säkert, bekräfta att det verkligen är du innan du fortsätter."
       ],
       "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
-        "${ BRAND_NAME } förlorade åtkomst till din Google Drive. Återanslut nu för att fortsätta importen."
+        "${ BRAND_NAME } förlorade åtkomst till din Google Drive. Återanslut för att fortsätta importen."
       ],
       "${ current } of ${ total }": [
         "${ current } av ${ total }"
@@ -8183,6 +8189,25 @@
       ],
       "Your import is paused. Upgrade now to bring the rest of your files over.": [
         "Din import är pausad. Uppgradera nu för att föra över resten av dina filer."
+      ],
+      "${ BRAND_NAME } only uses this access for the import. Google never gets access to your ${ BRAND_NAME } account.": [
+        "${ BRAND_NAME } använder bara det här tillträdet för importen. Google får aldrig tillgång till ditt ${ BRAND_NAME } konto."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagar"
+      ],
+      "${ DRIVE_APP_NAME } could not decrypt the local search index. Rebuild the index to restore search.": [
+        "${ DRIVE_APP_NAME } kunde inte avkryptera det lokala sökindexet. Återbygg sökindexet för att återställa sökningen."
+      ],
+      "Next, sign in to your Google Account and allow ${ BRAND_NAME } to access Google Drive. We'll import your files and folders to ${ DRIVE_APP_NAME }.": [
+        "Nästa, logga in på ditt Google-konto och tillåt ${ BRAND_NAME } att få tillgång till Google Drive. Vi importerar dina filer och mappar till ${ DRIVE_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
       ]
     },
     "info": {
@@ -9290,7 +9315,7 @@
         "Avbryt din import i inställningar"
       ],
       "Resume or cancel your import in settings": [
-        "Återuppta eller avbryt din import i Inställningar"
+        "Återuppta eller avbryt din import i inställningar"
       ]
     },
     "List title": {
@@ -10297,6 +10322,10 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
         "${ LUMO_SHORT_APP_NAME } skrivassistent med utökad åtkomst"
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ]
     },
     "new_plans: feature highlight": {
@@ -10415,6 +10444,9 @@
       ],
       "${ Brand } ending in ${ Last4 }": [
         "${ Brand } slutar med ${ Last4 }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis för alltid för små team för att säkert dela konton och hantera användare."
       ]
     },
     "new_plans: Subtext": {
@@ -10664,7 +10696,7 @@
         "Du kan ha mer än en administratör. Alla administratörer kan lägga till och hantera användare men endast den primära administratören har kontroll över fakturering."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        " ${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
         "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
@@ -11451,7 +11483,7 @@
         "Du har precis knipit åt dig lite gratis data och säkrat dina filer med end-to-end-kryptering – på rekordtid!"
       ],
       "Files uploaded during this time won’t count towards your storage limit.": [
-        "Filer som laddas upp under denna tid kommer inte att räknas av mot din gräns för lagringsutrymme."
+        "Filer som laddas under den här tiden räknas inte in i din lagringsgräns."
       ],
       "Files uploaded now will not count towards your storage limit": [
         "Filer som laddas upp nu räknas inte in i din lagringsgräns"
@@ -11611,6 +11643,42 @@
       ],
       "Team policies": [
         "Policy för team"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per användare",
+        "${ PASS_BASIC_DEVICES } enheter per användare"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }-platsgräns",
+        "${ PASS_BASIC_MAX_USERS }-platsgränser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } valv per användare",
+        "${ PASS_BASIC_VAULTS } valv per användare"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } är gratis. Ditt konto förblir aktivt. Dina lösenord, passkeys och anteckningar är säkra i ditt valv, redo att fyllas i automatiskt."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen policyhantering"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Unlimited devices": [
+        "Obegränsat antal enheter"
+      ],
+      "Unlimited seats": [
+        "Obegränsat antal användarplatser"
+      ],
+      "Unlimited vaults": [
+        "Obegränsat antal valv"
+      ],
+      "You'll lose access to:": [
+        "Du förlorar åtkomst till:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15233,6 +15301,24 @@
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Lägg till en e-post för återställning eller telefon så att du kan återställa ditt lösenord om du glömmer det."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Lägg till en dataåterställningsmetod för att låsa upp din data om du glömmer bort ditt lösenord."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Skapa en återställningsfras så att du kan återställa dina data om du glömmer ditt lösenord."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
       ]
     },
     "tooltip": {
@@ -15738,6 +15824,9 @@
       ],
       "Upgrade to a supported plan to use admin roles.": [
         "Uppgradera till en stödd version för att använda administratörroller."
+      ],
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ]
     },
     "Role": {
@@ -16190,6 +16279,15 @@
       ],
       "VPN devices at once": [
         "VPN-enheter samtidigt"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "En nivå av ${ VPN_APP_NAME }-servrar med högre kapacitet: betydligt färre användare delar på varje server, och de använder IP-adresser som ägs av ${ BRAND_NAME }. Snabb Anslutning väljer dem automatiskt när de finns tillgängliga."
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Uppkallad efter de finansiärer inom crowdfunding som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } möjlig 2014. Alla premiumtjänster från ${ BRAND_NAME } – samlade i ett paket."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Ny ${ BRAND_NAME }-tjänst utan extra kostnad"
       ]
     },
     "bf2023: Action": {
@@ -16200,6 +16298,19 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Erbjudande ej tillgängligt"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekräfta nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behåll ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgradera till ${ passBasicPlanTitle }"
       ]
     }
   }

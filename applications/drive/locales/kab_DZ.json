@@ -903,6 +903,9 @@
       ],
       "Writing assistant seats": [
         "Imukan n umalal n tira"
+      ],
+      "Users": [
+        "Iseqdacen"
       ]
     },
     "Alert": {
@@ -2785,6 +2788,9 @@
       "View the invitation": [
         "Wali tinnubga",
         "Wali tinnubgiwin"
+      ],
+      "Family plans do not currently support external accounts. Create a ${ BRAND_NAME } address before joining. ${ link }": [
+        "Iɣawasen n twacult ur ssedduyen ara tura imiḍanen izɣarayen. Snulfu-d tansa ${ BRAND_NAME } uqbel ad terneḍ ɣer-s. ${ link }"
       ]
     },
     "familyOffer_2023:Label": {
@@ -4141,6 +4147,19 @@
       ],
       "Writing assistant": [
         "Amallal n tira"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
+        "Rnu ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
+      ],
+      "Create a secure cloud for ${ memberCount } member": [
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n uɛeggal",
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n yiɛeggalen"
+      ],
+      "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
+        "Ad termseḍ arraz n usmad 1 n wayyur sdeffir ma yelteɣ umdakkel-ik ɣer uɣawas aseggasan, akked 2 n wayyuren sdeffir ma yelteɣ ɣer uɣawas ayyuran."
       ]
     },
     "info": {
@@ -4837,6 +4856,9 @@
       ],
       "What’s this?": [
         "D acu-t wa?"
+      ],
+      "Resume now": [
+        "Kemmel tura"
       ]
     },
     "Loading info": {
@@ -4887,6 +4909,9 @@
     "mail_signup_2024: Info": {
       "for ${ price }": [
         "i ${ price }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Message display when a new app version is available": {
@@ -5298,6 +5323,10 @@
       "Support for ${ n } custom email domain": [
         "Asefrek i ${ n } taɣult n yimayl udmawan",
         "Asefrek i ${ n } tiɣula n yimayl udmawan"
+      ],
+      "${ n } country": [
+        "${ n } tmurt",
+        "${ n } tmura"
       ]
     },
     "Notification": {
@@ -5603,6 +5632,12 @@
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Atig yettwasenqsen s wudem uzzig yeṣleḥ i ${ subscriptionLength } n wayyur amezwaru.",
         "Atig yettwasenqsen s wudem uzzig yeṣleḥ i ${ subscriptionLength } n wayyuren imezwura."
+      ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "Yedda ${ rate }\\% n tewsiwin:${ taxAmountElement }"
+      ],
+      "Taxes ${ rate }%": [
+        "Tiwsiwin ${ rate }%"
       ]
     },
     "Payments.Error": {
@@ -7027,6 +7062,9 @@
       ],
       "Upload a public key to enable sending end-to-end encrypted emails to this email": [
         "Sali-d tasarut tazayezt i wakken ad tremdeḍ tuzna n yimaylen yettwawgelhen seg yixef ɣer yixef ɣer yimayl-a"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tafyirt-ik n tririt d taqdimt. Awi-d yiwet tamaynut akken mazal ad tizmireḍ ad d-terreḍ isefka-ik."
       ]
     },
     "Unlimited offer": {
@@ -7158,6 +7196,9 @@
       ],
       "Your free trial ends on ${ textDate }. ${ action }": [
         "Aneɛruḍ-ik n baṭel ad ifakk deg ${ textDate }. ${ action }"
+      ],
+      "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
+        "Taremt-ik ad tfakk deg ${ textDate }. Ur tettxelliṣeḍ ara ma yella tsemmteḍ uqbel ${ textDate }.${ action }"
       ]
     },
     "q2campaign2026: Action": {
@@ -7407,6 +7448,24 @@
     "bf2023: Action": {
       "Close": [
         "Mdel"
+      ]
+    },
+    "collider_2025: feature": {
+      "Basic chat history": [
+        "Azray n udiwenni agejdan"
+      ],
+      "Unlimited daily chats": [
+        "Idiwenniten n yal ass war tilisa"
+      ]
+    },
+    "meet_2025: Addon": {
+      "${ price } per seat": [
+        "${ price } i teɣsert"
+      ]
+    },
+    "Provider option": {
+      "Yahoo": [
+        "Yahoo"
       ]
     }
   }

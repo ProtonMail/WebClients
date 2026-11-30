@@ -46,8 +46,8 @@
         "Adicionar"
       ],
       "Add ${ photoCount } photo to a new album": [
-        "Adicionar ${ photoCount } foto a um novo álbum",
-        "Adicionar ${ photoCount } fotos a um novo álbum"
+        "Adicionar ${ photoCount } fotografia a um novo álbum",
+        "Adicionar ${ photoCount } fotografias a um novo álbum"
       ],
       "Add account": [
         "Adicionar conta"
@@ -211,7 +211,7 @@
         "Confirmar a abertura da hiperligação ${ linkToShow }"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
@@ -786,7 +786,7 @@
         "Substituir ficheiro"
       ],
       "Report": [
-        "Relatar"
+        "Relatório"
       ],
       "Report a problem": [
         "Relatar um problema"
@@ -1005,7 +1005,7 @@
         "Alternar aplicação de calendário"
       ],
       "Toggle Contacts app": [
-        "Alternar a aplicação de contactos"
+        "Alternar a aplicação de 'Contactos'"
       ],
       "Toggle settings": [
         "Alternar definições"
@@ -1193,7 +1193,7 @@
         "Cancelar transferências"
       ],
       "Cancel uploads": [
-        "Cancelar carregamentos"
+        "Cancelar envios"
       ],
       "Change my access": [
         "Alterar o meu acesso"
@@ -1232,7 +1232,7 @@
         "Dados completos"
       ],
       "Get mobile and desktop apps": [
-        "Obter aplicações móveis e de computador"
+        "Obter aplicações para dispositivos móveis e computador"
       ],
       "Go back to album \"${ ellipsedAlbumName }\"": [
         "Voltar ao álbum «${ ellipsedAlbumName }»"
@@ -1377,6 +1377,15 @@
       ],
       "Don't show this again": [
         "Não mostrar novamente"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "mudar para ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Next contact": [
+        "Novo contacto"
+      ],
+      "Previous contact": [
+        "Contacto anterior"
       ]
     },
     "Actions": {
@@ -1507,7 +1516,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Eleve a produtividade do e-mail a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o ajude a escrever, responder e revisar os seus e-mails."
+        "Leve a produtividade do ''e-mail'' a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o(a) ajude a escrever, responder e fazer a revisão de texto das suas mensagens."
       ]
     },
     "Attached ics file error": {
@@ -1568,7 +1577,7 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Aplicação para desktop ${ MAIL_APP_NAME }"
+        "Aplicação para computador ${ MAIL_APP_NAME }"
       ],
       "${ plan } and ${ CALENDAR_SHORT_APP_NAME }": [
         "${ plan } e ${ CALENDAR_SHORT_APP_NAME }"
@@ -3018,7 +3027,7 @@
         "Seja notificado se a sua palavra-passe ou outros dados tiverem sido divulgados por um serviço de terceiros."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
-        "Ajude a sua equipa a armazenar de forma segura as palavras-passe para informações confidenciais de negócios e clientes."
+        "Ajude a sua equipa a guardar com segurança as palavras-passe de informações empresariais e de clientes sensíveis."
       ],
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Parece que a lista de contactos que está a importar já contém grupos. Reveja como esses grupos devem ser importados."
@@ -3161,7 +3170,7 @@
         "Encontrei uma VPN com melhores funcionalidades."
       ],
       "I have not managed to connect": [
-        "Não consegui conectar-me"
+        "Eu não consegui ligar"
       ],
       "I only needed a VPN short-term": [
         "Eu só precisava de uma VPN por um período curto."
@@ -3962,7 +3971,7 @@
         "Falha nos diagnósticos"
       ],
       "Downloads of desktop apps are currently unavailable": [
-        "A transferência de aplicações para PC estão atualmente indisponíveis"
+        "A transferência de aplicações para computador estão atualmente indisponíveis"
       ],
       "Error reading file": [
         "Erro ao ler o ficheiro"
@@ -3971,7 +3980,7 @@
         "Estrutura esperada anexada"
       ],
       "Failed to change permissions settings": [
-        "Falha ao alterar as definições de permissões"
+        "Não foi possível alterar as definições das permissões"
       ],
       "Failed to expand folder": [
         "Falha ao expandir a pasta"
@@ -4085,7 +4094,7 @@
         "Não é permitido criar pastas dentro de elementos que não sejam pastas"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "Não foi possível descodificar a palavra-passe do marcador: ${ message }"
+        "Não foi possível desencriptar a palavra-passe do marcador: ${ message }"
       ],
       "File has no revision": [
         "O ficheiro não tem nenhuma revisão"
@@ -4149,7 +4158,7 @@
         "Dispositivo não encontrado"
       ],
       "Invitation not found": [
-        "Convite não foi encontrado."
+        "Convite não foi encontrado"
       ],
       "Photo not found": [
         "Fotografia não encontrada"
@@ -4225,6 +4234,12 @@
       ],
       "You reached the maximum number of connected addresses": [
         "Atingiu o número máximo de endereços conetados"
+      ],
+      "Expiration date cannot be in the past": [
+        "A data de expiração não pode estar no passado"
+      ],
+      "Move operation aborted": [
+        "Operação de mover abortada"
       ]
     },
     "Error importing calendar": {
@@ -4518,7 +4533,7 @@
         "As contas Lifetime não podem aderir a um plano de família."
       ],
       "Manage addresses": [
-        "Gerir endereços"
+        "Gerir os endereços"
       ],
       "Owners of a plan with members cannot join another family plan.": [
         "Os titulares de um plano com membros não podem aderir a outro plano de família."
@@ -4777,8 +4792,8 @@
         "Recentes"
       ],
       "Share ${ photoCount } photo via": [
-        "Partilhar ${ photoCount } foto via",
-        "Partilhar ${ photoCount } fotos via"
+        "Partilhar ${ photoCount } fotografia via",
+        "Partilhar ${ photoCount } fotografias via"
       ]
     },
     "Hint": {
@@ -5581,8 +5596,8 @@
         "endereço de e-mail padrão"
       ],
       "Delete locked drive": [
-        "Eliminar a unidade bloqueada",
-        "Eliminar as unidades bloqueadas"
+        "Eliminar unidade bloqueada",
+        "Eliminar unidades bloqueadas"
       ],
       "Details": [
         "Detalhes"
@@ -7193,7 +7208,7 @@
         "Concluído"
       ],
       "Download Failed": [
-        "Falha ao transferir"
+        "Transferência falhou"
       ],
       "File could not be scanned": [
         "O ficheiro não pôde ser digitalizado"
@@ -7387,10 +7402,10 @@
         "Atualize para obter mais espaço de armazenamento"
       ],
       "Upload Failed": [
-        "Falha ao carregar"
+        "Envio falhou"
       ],
       "Uploaded - file is empty": [
-        "Carregado - o ficheiro está vazio"
+        "Enviado - o ficheiro está vazio"
       ],
       "Waiting": [
         "A aguardar"
@@ -7522,6 +7537,31 @@
       ],
       "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
         "O seu período de testes gratuito terminou. Subscreva agora para manter o acesso da sua equipa sem interrupções e as contas seguras."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dias"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para evitar perder o acesso. ${ learnMoreLink }"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para continuar a sua subscrição. ${ learnMoreLink }"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Os descontos baseiam-se no preço mensal padrão. A sua subscrição será renovada à tarifa anual padrão quando o ciclo de faturação terminar."
+      ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Nós iremos redirecioná-lo(a) para um novo separador ${ IDEAL_WERO_BRAND_NAME } no navegador, para concluir esta transação. Se utiliza bloqueadores de janelas, por favor, desative-os para continuar."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Tem uma fatura em aberto ${ payInvoiceLink }"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "O seu acesso será em breve restringido. ${ subscribeLink } para manter as vantagens do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ou ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "O seu período de testes gratuito termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter os seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -8432,6 +8472,9 @@
       ],
       "Account holder name": [
         "Nome do titular da conta"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Palavra-passe da conta ${ BRAND_NAME }"
       ]
     },
     "Label for contact group color": {
@@ -8506,7 +8549,7 @@
         "limpar a memória do navegador"
       ],
       "Enforcing 2FA for organizations": [
-        "Aplicação da A2F para as organizações"
+        "Aplicação de 2FA para organizações"
       ],
       "How to add users": [
         "Como adicionar utilizadores"
@@ -9321,7 +9364,7 @@
         "Suporte para router"
       ],
       "Save time emailing": [
-        "Economize tempo ao enviar e-mails"
+        "Poupe tempo ao enviar mensagens"
       ],
       "Schedule and snooze emails for any time": [
         "Agende e adie e-mails para quando quiser"
@@ -9488,6 +9531,10 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ]
     },
     "new_plans: feature highlight": {
@@ -9828,7 +9875,7 @@
         "Suporte para protocolos de partilha de ficheiros, como o BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "Envie o logo da sua empresa para personalizar a experiência das suas equipas nas aplicações Web da ${ BRAND_NAME }."
+        "Envie o logótipo da sua empresa para personalizar a experiência das suas equipas nas aplicações da Web da ${ BRAND_NAME }."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "Utilize os seus próprios endereços de domínio de e-mail personalizado. Por exemplo: você@oseunome.pt"
@@ -10248,8 +10295,8 @@
         "\"${ name }\" eliminado permanentemente"
       ],
       "${ addedUids.length } photo have been added to \"${ albumName }\"": [
-        "${ addedUids.length } foto foi adicionada a «${ albumName }»",
-        "${ addedUids.length } fotos foram adicionadas a «${ albumName }»"
+        "${ addedUids.length } fotografia foi adicionada a \"${ albumName }\"",
+        "${ addedUids.length } fotografias foram adicionadas a \"${ albumName }\""
       ],
       "${ errors.length } item failed to be copied": [
         "Não foi possível copiar ${ errors.length } item",
@@ -10260,12 +10307,12 @@
         "Não foi possível eliminar ${ errors.length } itens"
       ],
       "${ errors.length } item failed to be trashed": [
-        "Não foi possível mover ${ errors.length } item para o Lixo",
-        "Não foi possível mover ${ errors.length } itens para o Lixo"
+        "Não foi possível mover ${ errors.length } item para o lixo",
+        "Não foi possível mover ${ errors.length } itens para o lixo"
       ],
       "${ numberOfItems } copied item moved to trash": [
-        "${ numberOfItems } item copiado movido para o Lixo",
-        "${ numberOfItems } itens copiados movidos para o Lixo"
+        "${ numberOfItems } item copiado movido para o lixo",
+        "${ numberOfItems } itens copiados movidos para o lixo"
       ],
       "${ numberOfItems } item copied": [
         "${ numberOfItems } item copiado",
@@ -10293,15 +10340,15 @@
         "Falha ao carregar os detalhes de partilha"
       ],
       "Selected item was not removed from your list": [
-        "O item selecionado não foi removido da sua lista",
-        "Os itens selecionados não puderam ser removidos da sua lista"
+        "O item selecionado foi removido da sua lista",
+        "Os itens selecionados foram removidos da sua lista"
       ],
       "Selected item was successfully removed from your list": [
         "O item selecionado foi removido com sucesso da sua lista",
         "Os itens selecionados foram removidos com sucesso da sua lista"
       ],
       "Setting updated. Editors can change permissions and share.": [
-        "Definição atualizada. Os editores podem alterar permissões e partilhar."
+        "Definição atualizada. Os editores podem alterar as permissões e partilhar."
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Definição atualizada. Os editores não podem alterar permissões ou partilhar."
@@ -10553,7 +10600,7 @@
         "Libere espaço no disco rígido do seu computador"
       ],
       "Get the desktop app": [
-        "Obtenha a aplicação para PC"
+        "Obtenha a aplicação para computador"
       ],
       "Get the mobile app": [
         "Obter a aplicação móvel"
@@ -10577,7 +10624,7 @@
         "Convidar membros da equipa"
       ],
       "Manage access": [
-        "Gerir acesso"
+        "Gerir o acesso"
       ],
       "Organize files right from your desktop": [
         "Organize os seus ficheiros diretamente da sua área de trabalho"
@@ -10691,6 +10738,9 @@
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**Assim que a sua subscrição completa começar...** Ainda pode cancelar no prazo de 30 dias e receber um reembolso proporcional."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "para continuar a utilizar todas as funcionalidades, depois do período de testes terminar."
       ]
     },
     "Option": {
@@ -10776,6 +10826,32 @@
       ],
       "File attachments (up to 10GB)": [
         "Anexos de ficheiro (até 10 GB)"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por utilizador",
+        "${ PASS_BASIC_DEVICES } dispositivos por utilizador"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cofre por utilizador",
+        "${ PASS_BASIC_VAULTS } cofres por utilizador"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } é gratuito. A sua conta continua ativa. As suas palavras-passe, chaves de acesso e as notas estão seguras no seu cofre, prontas para autopreencher."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sem ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sem gestão de política"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited vaults": [
+        "Cofres ilimitados"
+      ],
+      "You'll lose access to:": [
+        "Irá perder o acesso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -11065,6 +11141,9 @@
       ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - cartão terminado em ${ Last4 }"
+      ],
+      "Apple Pay - card ending in ${ Last4 }": [
+        "Apple Pay - cartão que termina em ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -12371,7 +12450,7 @@
         "Privacidade e segurança completas"
       ],
       "Desktop app and email client support (via IMAP)": [
-        "Suporte para aplicações desktop e clientes de e-mail (via IMAP)"
+        "Suporte para aplicações de computador e clientes de ''e-mail'' (via IMAP)"
       ],
       "Direct contribution to our mission": [
         "Contribuição direta à nossa missão"
@@ -12548,10 +12627,10 @@
         "Alertas de violação de dados ${ strongArgument }"
       ],
       "Desktop app": [
-        "Aplicação de desktop"
+        "Aplicação para computador"
       ],
       "Help us keep the internet safe and private for everyone. Upgrade to a paid plan.": [
-        "Ajude-nos a manter a internet segura e privada para todos. Escolha um plano pago."
+        "Ajude-nos a manter a Internet segura e privada para todos. Atualize para um plano pago."
       ],
       "No ads or tracking": [
         "Sem anúncios ou rastreamento"
@@ -13053,7 +13132,7 @@
         "Confirmação necessária"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
@@ -13510,8 +13589,8 @@
         "Remover o dispositivo?"
       ],
       "Remove item?": [
-        "Remover o item?",
-        "Remover os itens?"
+        "Remover item?",
+        "Remover itens?"
       ],
       "Rename a file": [
         "Renomear um ficheiro"
@@ -13850,7 +13929,7 @@
         "Cancelar todas as transferências?"
       ],
       "Cancel all uploads?": [
-        "Cancelar todos os carregamentos?"
+        "Cancelar todos os envios?"
       ],
       "Change access to viewer?": [
         "Alterar acesso para visualizador?"
@@ -13893,7 +13972,7 @@
         "Obtenha ${ DRIVE_SHORT_APP_NAME } no seu telemóvel"
       ],
       "Get mobile and desktop apps": [
-        "Obtenha as aplicações para PC e dispositivo móvel"
+        "Obtenha as aplicações de computador e dispositivo móvel"
       ],
       "Get started with 10 minutes of free uploads, on the house.": [
         "Comece com 10 minutos de carregamentos gratuitos, por nossa conta."
@@ -13959,7 +14038,7 @@
         "Atualize o seu armazenamento por ${ formattedPrice } com ${ planName }"
       ],
       "Upload empty file?": [
-        "Carregar ficheiro vazio?"
+        "Enviar ficheiro vazio?"
       ],
       "Users and addresses": [
         "Utilizadores e endereços"
@@ -14056,6 +14135,9 @@
       ],
       "Verify it’s you": [
         "Verifique se é você"
+      ],
+      "Nothing to import": [
+        "Nada para importar"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15254,6 +15336,106 @@
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
         "Ao confirmar, autoriza a ${ BRAND_NAME } e a Stripe, o nosso prestador de serviços de pagamento, a cobrar os futuros pagamentos da sua subscrição a partir desta conta bancária por débito direto SEPA, e autoriza o seu banco a debitar esses pagamentos. O seu primeiro pagamento é efetuado agora através de ${ IDEAL_WERO_BRAND_NAME }. O seu plano renova-se automaticamente até que o cancele; nós notificamo-lo antes de cada cobrança. Nas cobranças por débito direto, pode pedir um reembolso ao seu banco no prazo de 8 semanas a contar da data do débito, nos termos do acordo celebrado com o seu banco. Isto não se aplica ao pagamento através de ${ IDEAL_WERO_BRAND_NAME } que está a efetuar agora."
+      ]
+    },
+    "lumo_2026: feature": {
+      "5x Plus usage": [
+        "5x mais utilização Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Acesso à API, com um crédito de ${ credit } por mês"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Acesso à API, com um crédito de ${ credit } por mês por utilizador"
+      ],
+      "Everything in Basic, and:": [
+        "Tudo o que está incluído no plano Básico, e:"
+      ],
+      "Everything in Free, and:": [
+        "Tudo o que está incluído no plano Gratuito, e:"
+      ],
+      "Includes:": [
+        "Incluí:"
+      ],
+      "Limited messages and chat history": [
+        "Mensagens e histórico de conversas limitados"
+      ],
+      "Maximum image generation": [
+        "Geração de imagem máxima"
+      ],
+      "Maximum Skills and Projects": [
+        "Competências e Projetos Máximos"
+      ],
+      "More image generation": [
+        "Mais geração de imagem"
+      ],
+      "More usage": [
+        "Mais utilização"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar mudança para plano inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Manter ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "mudar para ${ passBasicPlanTitle }"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Alterar a sua morada de faturação pode afetar os impostos das faturas futuras."
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } por utilizador"
+      ],
+      "10 years": [
+        "10 anos"
+      ],
+      "Calendars": [
+        "Calendários"
+      ],
+      "Custom email domains": [
+        "Domínios de ''e-mail'' personalizados"
+      ],
+      "Email addresses": [
+        "Endereços de correio electrónico"
+      ],
+      "Hide-my-email aliases": [
+        "Pseudónimos Hide-my-email"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Novos serviços de ${ BRAND_NAME } sem custos adicionais"
+      ],
+      "Password vaults": [
+        "Cofres de palavras-passe"
+      ],
+      "Previous versions": [
+        "Versões anteriores"
+      ],
+      "Storage": [
+        "Armazenamento"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra servidores, reservados para si"
+      ],
+      "Unlimited": [
+        "Ilimitado"
+      ],
+      "Up to ${ limit }": [
+        "Até ${ limit }"
+      ],
+      "Users": [
+        "Utilizadores"
+      ],
+      "VPN devices at once": [
+        "Dispositivos VPN em simultâneo"
       ]
     }
   }

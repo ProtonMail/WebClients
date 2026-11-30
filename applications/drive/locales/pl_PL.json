@@ -1361,6 +1361,12 @@
       ],
       "Stop": [
         "Zatrzymaj"
+      ],
+      "Special Offer": [
+        "Oferta specjalna"
+      ],
+      "Switch to ${ planName }": [
+        "Zmień na ${ planName }"
       ]
     },
     "Actions": {
@@ -1551,6 +1557,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
         "W okresie próbnym możesz mieć do ${ TRIAL_MAX_LUMO_SEATS } licencji ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "W trakcie okresu próbnego możesz korzystać z maksymalnie ${ TRIAL_MAX_SCRIBE_SEATS } licencji w asystencie pisania ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "b2b_trials_Action": {
@@ -1934,6 +1943,12 @@
         "Suma częściowa za ${ cycle } miesiące",
         "Suma częściowa za ${ cycle } miesięcy",
         "Suma częściowa za ${ cycle } miesięcy"
+      ],
+      "Amount due after trial": [
+        "Kwota należna po zakończeniu okresu próbnego"
+      ],
+      "Amount due now": [
+        "Do zapłaty teraz"
       ]
     },
     "Collapsible tooltip": {
@@ -7641,6 +7656,21 @@
       ],
       "1 vault per user": [
         "1 sejf na użytkownika"
+      ],
+      "${ IDEAL_WERO_BRAND_NAME } mark": [
+        "Oznacz ${ IDEAL_WERO_BRAND_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "No payment is required.": [
+        "Płatność nie jest wymagana."
+      ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Nastąpi przekierowanie do strony ${ IDEAL_WERO_BRAND_NAME } w nowej karcie przeglądarki, gdzie można sfinalizować transakcję. Jeśli korzystasz z programów blokujących wyskakujące okienka, należy je wyłączyć przed przejściem dalej."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Masz otwartą fakturę ${ payInvoiceLink }"
       ]
     },
     "info": {
@@ -8833,6 +8863,9 @@
       ],
       "for ${ price }": [
         "za ${ price }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
       ]
     },
     "meet_2025: Feature": {
@@ -9785,6 +9818,12 @@
         "${ options }-dniowa historia wersji plików",
         "${ options }-dniowa historia wersji plików",
         "${ options } päivän tiedostoversiohistoria"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ]
     },
     "new_plans: feature highlight": {
@@ -11040,6 +11079,12 @@
       ],
       "Add a payment method": [
         "Dodaj metodę płatności"
+      ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
+      ],
+      "If you continue after your trial,": [
+        "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
       ]
     },
     "Option": {
@@ -11359,6 +11404,12 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Twoja subskrypcja ma obecnie aktywną zniżkę. Przejście na nową promocję oznacza, że dotychczasowa zniżka nie będzie już miała zastosowania."
+      ],
+      "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
+        "Zapłać za pomocą ${ IDEAL_WERO_BRAND_NAME }"
+      ],
+      "This subscription can’t be completed right now. Please try again.": [
+        "W tej chwili nie można sfinalizować tej subskrypcji. Spróbuj ponownie."
       ]
     },
     "Payments.Error": {
@@ -11379,6 +11430,9 @@
       ],
       "Your card was declined. Please try a different card or contact your bank to authorize the charge.": [
         "Karta została odrzucona. Spróbuj użyć innej karty lub skontaktuj się z bankiem, aby autoryzować opłaty."
+      ],
+      "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
+        "Nie udało się zainicjować ${ IDEAL_WERO_BRAND_NAME }. Spróbuj ponownie później."
       ]
     },
     "Payments.ModificationWarning": {
@@ -14505,6 +14559,12 @@
       ],
       "Verify it’s you": [
         "Potwierdź swoją tożsamość"
+      ],
+      "Special offer": [
+        "Oferta specjalna"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Subskrybuj ${ planTitle }"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -14611,6 +14671,12 @@
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Dodaj pomocniczy adres e-mail lub numer telefonu, aby móc zresetować hasło jeśli je zapomnisz."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Wygeneruj hasło odzyskiwania, aby zabezpieczyć swoje konto przed utratą danych."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
       ]
     },
     "tooltip": {
@@ -15208,6 +15274,9 @@
         "${ MEET_APP_NAME } (dla ${ quantity } użytkowników)",
         "${ MEET_APP_NAME } (dla ${ quantity } użytkowników)",
         "${ MEET_APP_NAME } (dla ${ quantity } użytkowników)"
+      ],
+      "${ price } per seat": [
+        "${ price } za licencję"
       ]
     },
     "meet_2025: Info": {
@@ -15325,6 +15394,9 @@
     "user_modal": {
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nie możesz samodzielnie zmieniać swoich ról. Poproś innego administratora o ich zmianę."
       ]
     },
     "Role": {

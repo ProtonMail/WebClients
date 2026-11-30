@@ -852,7 +852,7 @@
         "Renommer"
       ],
       "Rename album": [
-        "Modifier le nom de l'album"
+        "Renommer l'album"
       ],
       "Replace file": [
         "Remplacer le fichier"
@@ -1419,6 +1419,9 @@
       ],
       "Don't show this again": [
         "Ne plus afficher"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "Action: Docs": {
@@ -4562,6 +4565,15 @@
       ],
       "You can only leave items that are shared with you": [
         "Vous pouvez quitter des éléments uniquement s'ils sont partagés avec vous."
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "Impossible de déplacer un élément dont le nom n'est pas valable. Vous devez d'abord le renommer."
+      ],
+      "Move operation aborted": [
+        "L'opération de déplacement a été interrompue"
+      ],
+      "You can only upload a new version to a file": [
+        "Vous ne pouvez mettre à jour un fichier qu'avec une nouvelle version"
       ]
     },
     "error": {
@@ -6445,7 +6457,7 @@
         "Logiciel malveillant détecté"
       ],
       "Mar": [
-        "Mars"
+        "Mar"
       ],
       "Mastercard SecureCode logo": [
         "Logo Mastercard SecureCode"
@@ -7193,7 +7205,7 @@
         "Passez à la version supérieure pour conserver vos avantages de ${ planTitle }."
       ],
       "upgrade your storage": [
-        "augmenter votre capacité de stockage."
+        "Augmentez votre espace de stockage"
       ],
       "Upload Failed": [
         "L'importation n'a pas abouti."
@@ -7338,7 +7350,7 @@
         "Souhaitez-vous les enregistrer avant de les retirer ?"
       ],
       "Would you like to save them before removing?": [
-        "Souhaitez-vous les enregistrer avant de les retirer ?"
+        "Souhaitez-vous les enregistrer avant de les supprimer ?"
       ],
       "Writing assistant": [
         "Assistant d'écriture"
@@ -7422,7 +7434,7 @@
         "Vous devez désactiver ou retirer vos autres utilisateurs ${ MAIL_APP_NAME }, adresses et domaines personnalisés avant de pouvoir passer à un abonnement inférieur."
       ],
       "You need access": [
-        "Accès requis"
+        "Vous avez besoin d'un accès"
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "À cette date, vous n'aurez plus accès aux fonctionnalités de ${ planTitle }."
@@ -8143,6 +8155,37 @@
       ],
       "${ current } of ${ total }": [
         "${ current } sur ${ total }"
+      ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } a perdu l'accès à votre Google Drive. Reconnectez-vous pour continuer l'importation."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } jour",
+        "${ daysRemaining } jours"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "Déjà mis à jour ? ${ resumeSettingsLink }"
+      ],
+      "Find your files": [
+        "Retrouvez vos fichiers"
+      ],
+      "Runs in the background": [
+        "Fonctionnement en arrière-plan"
+      ],
+      "They'll be in a new folder in My files.": [
+        "I va y avoir un nouveau dossier dans Mes Fichiers"
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Nous copions vos fichiers depuis Google Drive vers ${ DRIVE_APP_NAME }."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Vous pouvez fermer ceci et continuer à utiliser ${ DRIVE_APP_NAME }."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Votre importation a débuté, mais elle se mettre en pause si votre stockage est rempli. Changez d'abonnement maintenant pour pouvoir héberger tous vos fichiers."
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "Votre importation a été interrompue. Changez d'abonnement maintenant pour pouvoir transférer le reste de vos fichiers"
       ]
     },
     "info": {
@@ -9245,6 +9288,9 @@
       ],
       "Pay it": [
         "Payer avec"
+      ],
+      "Resume or cancel your import in settings": [
+        "Reprenez ou annuler votre importation dans les Paramètres"
       ]
     },
     "List title": {
@@ -10254,6 +10300,10 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "Assistant d'écriture ${ LUMO_SHORT_APP_NAME } avec un accès limité"
+      ],
+      "${ n } device": [
+        "${ n } appareil",
+        "${ n } appareils"
       ]
     },
     "new_plans: feature highlight": {
@@ -11321,7 +11371,7 @@
         "Préférez-vous ${ DRIVE_APP_NAME } avec un thème clair ou sombre ? Choisissez la couleur qui vous inspire le plus."
       ],
       "Drag and drop your files here": [
-        "Glisser et déposez vos fichiers ici"
+        "Glissez-Déposez vos fichiers ici"
       ],
       "Edit documents online": [
         "Éditer des documents en ligne"
@@ -11571,6 +11621,29 @@
       ],
       "Team policies": [
         "Règles d'équipe"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } appareil par utilisateur",
+        "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
+        "${ PASS_BASIC_VAULTS } coffres-forts par utilisateur"
+      ],
+      "No reporting": [
+        "Aucun rapport"
+      ],
+      "Unlimited devices": [
+        "Nombre illimité d'appareils"
+      ],
+      "Unlimited seats": [
+        "Nombre illimité d'accès"
+      ],
+      "Unlimited vaults": [
+        "Nombre illimité de coffres-forts"
+      ],
+      "You'll lose access to:": [
+        "Vous perdrez l'accès à :"
       ]
     },
     "PassFamilyPlan2024": {
@@ -14470,7 +14543,7 @@
         "Aucune rafale"
       ],
       "No favorites": [
-        "Aucuns favoris"
+        "Aucun favori"
       ],
       "No Live Photos": [
         "Aucune photo en direct"
@@ -15126,6 +15199,9 @@
       ],
       "Nothing to import": [
         "Il n'y a rien à importer"
+      ],
+      "Your import was interrupted": [
+        "Votre importation a été interrompue"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16172,6 +16248,16 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Offre non disponible"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmer le passage à un abonnement inférieur"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Passer à un abonnement inférieur à ${ passBasicPlanTitle }"
       ]
     }
   }

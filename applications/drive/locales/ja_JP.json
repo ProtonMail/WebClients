@@ -1373,6 +1373,9 @@
       ],
       "Don't show this again": [
         "次回から表示しない"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } へダウングレード"
       ]
     },
     "Action: Docs": {
@@ -7811,6 +7814,45 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "アカウントの安全を保つため、続行する前にご本人確認を行ってください。"
+      ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } が Google Drive へのアクセスを失いました。インポートを続行するには再接続してください。"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } / ${ total }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 日"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "すでにアップグレード済みですか？ ${ resumeSettingsLink }"
+      ],
+      "Find your files": [
+        "ファイルを探す"
+      ],
+      "Runs in the background": [
+        "バックグラウンドで実行"
+      ],
+      "They'll be in a new folder in My files.": [
+        "マイファイル内の新しいフォルダーに保存されます。"
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Google Drive から ${ DRIVE_APP_NAME } へファイルをコピーしています。"
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "この画面を閉じても引き続き ${ DRIVE_APP_NAME } をご利用いただけます。"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "まもなくアクセスが制限されます。${ PLAN_NAMES[PLANS.PASS_BUSINESS] }の特典を引き続き利用するには、${ subscribeLink } または ${ downgradeLink }。"
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "無料トライアルはあと ${ daysRemainingText } で終了します。${ trialEndsOnFormatted } までに ${ subscribeLink } すると、${ PLAN_NAMES[PLANS.PASS_BUSINESS] } の特典を維持できます。"
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "インポートを開始しましたが、ストレージがいっぱいになると一時停止します。今すぐアップグレードして、すべてのファイルを移行しましょう。"
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "インポートを一時停止しています。残りのファイルを移行するには、今すぐアップグレードしてください。"
       ]
     },
     "info": {
@@ -8901,6 +8943,12 @@
       ],
       "Customer Support": [
         "カスタマーサポート"
+      ],
+      "Cancel your import in settings": [
+        "設定でインポートをキャンセルできます"
+      ],
+      "Resume or cancel your import in settings": [
+        "設定でインポートを再開またはキャンセルできます"
       ]
     },
     "List title": {
@@ -9820,6 +9868,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } 文章作成アシスタント（一部機能制限あり）"
+      ],
+      "${ n } device": [
+        "${ n } 台のデバイス"
       ]
     },
     "new_plans: feature highlight": {
@@ -9936,6 +9987,9 @@
       ],
       "${ Brand } ending in ${ Last4 }": [
         "末尾が ${ Last4 } の ${ Brand }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小規模チーム向けの永久無料プラン。アカウントを安全に共有し、ユーザーを管理できます。"
       ]
     },
     "new_plans: Subtext": {
@@ -11090,6 +11144,39 @@
       ],
       "Team policies": [
         "チームポリシー"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "ユーザー1人あたり${ PASS_BASIC_DEVICES }台のデバイス"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最大${ PASS_BASIC_MAX_USERS }ユーザーまで"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "ユーザー1人あたり${ PASS_BASIC_VAULTS }個の保管庫"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } は無料です。アカウントは引き続き有効です。パスワード、パスキー、メモは保管庫に安全に保存され、いつでも自動入力できます。"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME }なし"
+      ],
+      "No policy management": [
+        "ポリシー管理なし"
+      ],
+      "No reporting": [
+        "報告なし"
+      ],
+      "Unlimited devices": [
+        "無制限のデバイス"
+      ],
+      "Unlimited seats": [
+        "無制限のシート"
+      ],
+      "Unlimited vaults": [
+        "無制限の保管庫"
+      ],
+      "You'll lose access to:": [
+        "以下の機能にアクセスできなくなります："
       ]
     },
     "PassFamilyPlan2024": {
@@ -14489,6 +14576,12 @@
       ],
       "Verify it’s you": [
         "ご本人確認"
+      ],
+      "Nothing to import": [
+        "インポートするものがありません"
+      ],
+      "Your import was interrupted": [
+        "インポートが中断されました"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15394,6 +15487,19 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "オファーは利用できません"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "ダウングレードの確認"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } を使い続ける"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } へダウングレード"
       ]
     }
   }
