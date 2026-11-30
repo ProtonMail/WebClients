@@ -28,6 +28,7 @@ import TokenRedemptionContainer from './orgJoiningLink/TokenRedemptionContainer'
 import { usePublicAppAuth } from './publicAppAuth';
 import ReAuthContainer from './reAuth/ReAuthContainer';
 import PublicAppSignIn from './sign-in/PublicAppSignIn';
+import SessionNotificationMethodWithLumo from './sign-in/SessionNotificationMethodWithLumo';
 import SigninHelpContainer from './sign-in/SigninHelpContainer';
 import SignInWithAnotherDeviceContainer from './signInWithAnotherDevice/SignInWithAnotherDeviceContainer';
 import PublicAppSignupInvite from './signup/PublicAppSignupInvite';
@@ -61,7 +62,10 @@ const PublicAppMainRoutes = () => {
     const refresh = useCallback(() => setState((i) => i + 1), []);
 
     return (
-        <UnauthenticatedApiProvider unauthenticatedApi={services.unauthenticatedApi}>
+        <UnauthenticatedApiProvider
+            unauthenticatedApi={services.unauthenticatedApi}
+            sessionNotificationMethod={SessionNotificationMethodWithLumo}
+        >
             <UnleashFlagProviderWithToolbar unleashClient={services.unleashClient}>
                 <PublicAppSetup>
                     <ForceRefreshContext.Provider value={refresh}>

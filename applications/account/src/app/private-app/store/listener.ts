@@ -1,3 +1,5 @@
+import { sessionVerificationLoop } from '@proton/account-security/sessionVerification/eventLoopV6';
+import { sessionVerificationListener } from '@proton/account-security/sessionVerification/listener';
 import { authDevicesLoop } from '@proton/account-security/sso/eventLoopV6';
 import { startHostAccountSessionsListener } from '@proton/account/accountSessions/hostListener';
 import { startAccountSessionsListener } from '@proton/account/accountSessions/listener';
@@ -38,7 +40,7 @@ export const start = ({
     mode: 'public' | 'lite' | 'default';
 }) => {
     if (mode === 'default') {
-        startCoreEventLoopV6Listening(startListening, { loops: [authDevicesLoop] });
+        startCoreEventLoopV6Listening(startListening, { loops: [authDevicesLoop, sessionVerificationLoop] });
         startMailEventLoopV6Listening(startListening);
         startContactEventLoopV6Listening(startListening);
         startCalendarEventLoopV6Listening(startListening);
@@ -60,6 +62,7 @@ export const start = ({
         safetyReviewTelemetryListener(startListening);
         startOffersDeliveryListener(startListening, { appReady: bootstrapEvent });
         ktSelfAuditListener(startListening);
+        sessionVerificationListener(startListening);
     }
 
     if (mode === 'lite') {

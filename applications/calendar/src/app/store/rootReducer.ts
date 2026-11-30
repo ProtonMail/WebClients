@@ -1,5 +1,6 @@
 import { combineReducers } from '@reduxjs/toolkit';
 
+import { sessionVerificationReducer } from '@proton/account-security/sessionVerification/slice';
 import { breachesCountReducer } from '@proton/account/breaches/breachNotificationsSlice';
 import { oauthTokenReducer } from '@proton/activation/src/logic/oauthToken';
 import { internalBookingReducer } from '@proton/calendar/bookings/store';
@@ -27,6 +28,7 @@ export const rootReducer = combineReducers({
     ...eventsReducer,
     ...oauthTokenReducer,
     ...internalBookingReducer,
+    ...sessionVerificationReducer,
 });
 
 export type CalendarState = ReturnType<typeof rootReducer>;

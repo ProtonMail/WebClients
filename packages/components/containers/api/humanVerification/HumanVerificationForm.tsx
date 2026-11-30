@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
 import { Href } from '@proton/atoms/Href/Href';
+import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getStaticURL } from '@proton/shared/lib/helpers/url';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type {
@@ -23,6 +24,17 @@ import { getAvailableMethods } from './helper';
 
 import './HumanVerificationModal.scss';
 
+export interface SessionNotificationMethodProps {
+    uid: string;
+    destinations?: string[];
+    onSubmit: (token: string, tokenType: HumanVerificationMethodType) => void;
+    onError: (error: unknown) => void;
+}
+
+export type RenderSessionNotification = (
+    props: Pick<SessionNotificationMethodProps, 'onSubmit' | 'onError'>
+) => ReactNode;
+
 interface HumanVerificationFormProps {
     // The api of the session that got challenged, which is not necessarily the one the app provides
     api: Api;
@@ -31,6 +43,8 @@ interface HumanVerificationFormProps {
     onLoaded?: (data: OwnershipCache) => void;
     onError?: (error: unknown) => void;
     token: string;
+    // Only where users sign in, with the challenged session bound in
+    renderSessionNotification?: RenderSessionNotification;
     methods: HumanVerificationMethodType[];
     defaultEmail?: string;
     defaultPhone?: string;
@@ -51,6 +65,7 @@ const HumanVerificationForm = ({
     defaultPhone,
     methods,
     token,
+    renderSessionNotification,
     theme,
     onSubmit,
     onClose,
@@ -61,8 +76,16 @@ const HumanVerificationForm = ({
     onChangeStep,
     verifyApp,
 }: HumanVerificationFormProps) => {
-    const availableMethods = getAvailableMethods(methods);
+    const allMethods = getAvailableMethods(methods);
+    const availableMethods = {
+        ...allMethods,
+        'session-notification': allMethods['session-notification'] && !!renderSessionNotification,
+    };
     const [selectedMethod, setSelectedMethod] = useState<SupportedHumanVerificationMethodType>(() => {
+        // Less effort than a code, and only offered when another session can approve.
+        if (availableMethods['session-notification']) {
+            return 'session-notification';
+        }
         const firstAvailableMethod = Object.entries(availableMethods).find(([, available]) => available)?.[0] as
             | SupportedHumanVerificationMethodType
             | undefined;
@@ -84,7 +107,7 @@ const HumanVerificationForm = ({
         // If either the ownership verification method is not selected (captcha or otherwise is selected), or
         // if it is selected and the verification model is available, the `onLoaded` callback is triggered
         // This is specifically intended for the verify app so that there's just a single loading spinner.
-        if (selectedMethod === 'captcha' || selectedMethod === 'invite') {
+        if (selectedMethod === 'captcha' || selectedMethod === 'invite' || selectedMethod === 'session-notification') {
             handleLoaded();
         }
     }, [onLoaded, selectedMethod]);
@@ -122,6 +145,13 @@ const HumanVerificationForm = ({
     );
 
     const tabs = [
+        {
+            method: 'session-notification',
+            title: c('Human verification method').t`${BRAND_NAME} apps`,
+            content: (
+                <div className="session-notification-method">{renderSessionNotification?.({ onSubmit, onError })}</div>
+            ),
+        } as const,
         {
             method: 'captcha',
             title: c('Human verification method').t`CAPTCHA`,
