@@ -305,7 +305,7 @@
         "Confirmar a abertura da hiperligação ${ linkToShow }"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
@@ -902,7 +902,7 @@
         "Marcar como não lido"
       ],
       "mark emails as": [
-        "marcar os e-mails como"
+        "marcar as mensagens como"
       ],
       "Mark for deletion": [
         "Marcar para eliminação"
@@ -1559,7 +1559,7 @@
         "Alternar aplicação de calendário"
       ],
       "Toggle Contacts app": [
-        "Alternar a aplicação de contactos"
+        "Alternar a aplicação de 'Contactos'"
       ],
       "Toggle referral": [
         "Ativar/desativar recomendação"
@@ -1796,6 +1796,18 @@
       ],
       "Trust key": [
         "Confiar na chave"
+      ],
+      "Create an alias": [
+        "Criar um pseudónimo"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "mudar para ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Ir para a minha Caixa de Entrada"
+      ],
+      "Yes, organize it": [
+        "Sim, organizar"
       ]
     },
     "action": {
@@ -1987,7 +1999,7 @@
         "E-mail não lido"
       ],
       "Unstar conversation": [
-        "Desmarcar conversa"
+        "Remover estrela conversação"
       ],
       "Unstar message": [
         "Desmarcar mensagem"
@@ -2056,7 +2068,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Eleve a produtividade do e-mail a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o ajude a escrever, responder e revisar os seus e-mails."
+        "Leve a produtividade do ''e-mail'' a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o(a) ajude a escrever, responder e fazer a revisão de texto das suas mensagens."
       ]
     },
     "Attached ics file error": {
@@ -2154,7 +2166,7 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Aplicação para desktop ${ MAIL_APP_NAME }"
+        "Aplicação para computador ${ MAIL_APP_NAME }"
       ],
       "${ storageSize } storage": [
         "${ storageSize } de armazenamento"
@@ -4274,7 +4286,7 @@
         "Seja notificado se a sua palavra-passe ou outros dados tiverem sido divulgados por um serviço de terceiros."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
-        "Ajude a sua equipa a armazenar de forma segura as palavras-passe para informações confidenciais de negócios e clientes."
+        "Ajude a sua equipa a guardar com segurança as palavras-passe de informações empresariais e de clientes sensíveis."
       ],
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Parece que a lista de contactos que está a importar já contém grupos. Reveja como esses grupos devem ser importados."
@@ -4517,7 +4529,7 @@
         "Encontrei uma VPN com melhores funcionalidades."
       ],
       "I have not managed to connect": [
-        "Não consegui conectar-me"
+        "Eu não consegui ligar"
       ],
       "I only needed a VPN short-term": [
         "Eu só precisava de uma VPN por um período curto."
@@ -4997,7 +5009,7 @@
         "Falha ao carregar membros do grupo"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "Não foi possível descodificar a palavra-passe do marcador: ${ message }"
+        "Não foi possível desencriptar a palavra-passe do marcador: ${ message }"
       ],
       "Failed to decrypt content key: ${ message }": [
         "Não foi possível desencriptar a chave do conteúdo: ${ message }"
@@ -5087,7 +5099,7 @@
         "O código de verificação não é válido."
       ],
       "Invitation not found": [
-        "Convite não foi encontrado."
+        "Convite não foi encontrado"
       ],
       "Item content cannot exceed 40KB": [
         "O conteúdo do item não pode exceder 40 KB."
@@ -5607,6 +5619,15 @@
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "Não há armazenamento suficiente no ${ DRIVE_SHORT_APP_NAME } para guardar este anexo. Liberte espaço no ${ DRIVE_SHORT_APP_NAME } ou contacte o seu administrador para obter mais armazenamento."
+      ],
+      "Expiration date cannot be in the past": [
+        "A data de expiração não pode estar no passado"
+      ],
+      "Move operation aborted": [
+        "Operação de mover abortada"
+      ],
+      "Some mailing lists couldn't be unsubscribed. Try again to finish unsubscribing.": [
+        "Não foi possível cancelar a subscrição de algumas listas de correio. Tente novamente para concluir o cancelamento da subscrição."
       ]
     },
     "error": {
@@ -5910,7 +5931,7 @@
         "As contas Lifetime não podem aderir a um plano de família."
       ],
       "Manage addresses": [
-        "Gerir endereços"
+        "Gerir os endereços"
       ],
       "Owners of a plan with members cannot join another family plan.": [
         "Os titulares de um plano com membros não podem aderir a outro plano de família."
@@ -6230,7 +6251,7 @@
         "Aplicação de PC ${ MAIL_APP_NAME }"
       ],
       "14-day desktop app trial.": [
-        "14 dias de testes para a aplicação de PC"
+        "14 dias de testes para a aplicação de computador"
       ],
       "Enjoy fast, secure, and distraction-free access to your inbox and calendar.": [
         "Desfrute de acesso rápido, seguro e sem distrações à sua caixa de entrada e calendário."
@@ -6441,6 +6462,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Qual é o principal motivo pelo qual aderiu ao ${ MAIL_APP_NAME }?"
+      ],
+      "Good to know before you connect": [
+        "É bom saber antes de você ligar"
       ]
     },
     "Hint": {
@@ -6825,7 +6849,7 @@
         "A tecnologia de encriptação da ${ BRAND_NAME } significa que ninguém pode aceder à sua palavra-passe - nem mesmo nós."
       ],
       "${ BRAND_NAME }'s password manager lets you create, store, and autofill passwords, so you never have to reset them.": [
-        "O gestor de palavras-passe do ${ BRAND_NAME } permite criar, armazenar e preencher automaticamente as palavras-passe, para que nunca tenha de as redefinir."
+        "O gestor de palavras-passe do ${ BRAND_NAME } permite criar, guardar, e preencher automaticamente as palavras-passe, e assim, nunca terá de as repor."
       ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "O ${ CALENDAR_APP_NAME } requer um endereço ${ BRAND_NAME } para a sincronização segura de eventos e para a encriptação. ${ claimAddressButton }."
@@ -6970,7 +6994,7 @@
         "${ MAIL_APP_NAME } também pode proteger a sua empresa."
       ],
       "${ MAIL_APP_NAME } now automatically sorts your emails into categories like Primary, Social, Promotions, and more, helping you find and manage messages more easily.": [
-        "O ${ MAIL_APP_NAME } organiza agora automaticamente os seus e-mails em categorias como Principal, Social, Promoções e outras, ajudando-o a encontrar e a gerir mensagens mais facilmente."
+        "O ${ MAIL_APP_NAME } organiza agora automaticamente as suas mensagens em categorias, tais como 'Principal', 'Social', 'Promoções' e outras, ajudando-o(a) a encontrar e a gerir as mensagens mais facilmente."
       ],
       "${ MEET_APP_NAME } is an end-to-end encrypted video conferencing solution. Add it to your plan to host secure meetings.": [
         "O ${ MEET_APP_NAME } é uma solução de videoconferência encriptada de ponto a ponto. Adicione-a ao seu plano para realizar reuniões seguras."
@@ -7609,7 +7633,7 @@
         "endereço de e-mail padrão"
       ],
       "Default email application": [
-        "Aplicação de e-mail padrão"
+        "Aplicação de ''e-mail'' predefinida"
       ],
       "Detection takes place on your device, so no data from your emails is sent to our servers.": [
         "A deteção ocorre no seu dispositivo, pelo que nenhum dado dos seus e-mails é enviado para os nossos servidores."
@@ -7760,7 +7784,7 @@
         "Os e-mails movidos para o lixo e o spam mais de 30 dias atrás serão apagados automaticamente."
       ],
       "Emails tagged with the label ${ nameDeleted } will not be deleted and can still be found in the respective folder.": [
-        "Os emails marcados com a etiqueta ${ nameDeleted } não serão eliminados e ainda podem ser encontrados na respetiva pasta."
+        "As mensagens marcadas com a etiqueta ${ nameDeleted } não serão eliminados e ainda podem ser encontradas na respetiva pasta."
       ],
       "embedded image": [
         "imagem incorporada",
@@ -8028,8 +8052,7 @@
         "A inicializar…"
       ],
       "Insert image": [
-        "Inserir imagem",
-        "Inserir imagens"
+        "Inserir uma imagem"
       ],
       "Insert link": [
         "Inserir uma ligação"
@@ -9776,6 +9799,121 @@
       ],
       "Do you want to save this attachment anyway?": [
         "Mesmo assim, deseja guardar este anexo?"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dias"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para evitar perder o acesso. ${ learnMoreLink }"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para continuar a sua subscrição. ${ learnMoreLink }"
+      ],
+      "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
+        "Um breve resumo do que eu posso fazer para si na sua caixa de correio, desde encontrar mensagens antigas até redigir respostas, e do que eu não posso fazer."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Ativar ${ MAIL_APP_NAME } para começar a receber mensagens em ${ domainName }. ${ activateLink }"
+      ],
+      "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
+        "Depois da atualização, o seu Mac poderá pedir uma palavra-passe. Insira a palavra-passe que utiliza para desbloquear o Mac e, de seguida, clique em \"Permitir Sempre\" para manter a sessão iniciada. ${ learnMore }"
+      ],
+      "Back": [
+        "Voltar"
+      ],
+      "Change how your mail is grouped": [
+        "Altere a forma como o seu correio é agrupado"
+      ],
+      "Change your list density": [
+        "Alterar a densidade da sua lista"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Mudou de ideias? Encontre-o em ${ unsubscribedLink }."
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Os descontos baseiam-se no preço mensal padrão. A sua subscrição será renovada à tarifa anual padrão quando o ciclo de faturação terminar."
+      ],
+      "Draft a ${ kind } to ${ recipient }": [
+        "Redigir um ${ kind } para ${ recipient }"
+      ],
+      "Drafted a ${ kind }": [
+        "Redigiu um ${ kind }"
+      ],
+      "Here's what happens when you continue:": [
+        "Eis o que acontece quando continuar:"
+      ],
+      "Label ${ emails } as ${ names }": [
+        "Etiquetar ${ emails } como ${ names }"
+      ],
+      "Make ${ MAIL_APP_NAME } your default email application.": [
+        "Defina o ${ MAIL_APP_NAME } como a aplicação de mensagens predefinida."
+      ],
+      "Mark the whole of ${ place } as read": [
+        "Marcar todo o ${ place } como lido"
+      ],
+      "Mark the whole of ${ place } as unread": [
+        "Marcar todo o ${ place } como não lido"
+      ],
+      "Messages in Spam/Trash will automatically be deleted after 30 days.": [
+        "As mensagens em Lixo Eletrónico/Lixo serão eliminadas automaticamente depois de 30 dias."
+      ],
+      "Move ${ emails }": [
+        "Mover ${ emails }"
+      ],
+      "open draft": [
+        "abrir rascunho"
+      ],
+      "Opened a draft": [
+        "Abriu um rascunho"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Pressione ${ shortcut } para manter ${ MAIL_APP_NAME } a um clique de distância."
+      ],
+      "Remove the star from ${ emails }": [
+        "Remover a estrela de ${ emails }"
+      ],
+      "Start using ${ MAIL_APP_NAME }": [
+        "Comece a utilizar o ${ MAIL_APP_NAME }"
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "São cerca de ${ emailCount } mensagens a menos por mês, e as mensagens anteriores continuam aqui.",
+        "São cerca de ${ emailCount } mensagens a menos por mês, e as mensagens anteriores continuam aqui."
+      ],
+      "Unstar emails": [
+        "Remover estrela das mensagens"
+      ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Nós iremos redirecioná-lo(a) para um novo separador ${ IDEAL_WERO_BRAND_NAME } no navegador, para concluir esta transação. Se utiliza bloqueadores de janelas, por favor, desative-os para continuar."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Nós adicionámos os boletins informativos da sua importação do Gmail às 'listas de Correio, agrupadas por remetente. Leia, mantenha ou deixe de receber tudo num só local."
+      ],
+      "You can import it as a new foundation-search index for development purposes.": [
+        "Pode importá-lo como um novo índice de pesquisa de base para fins de desenvolvimento."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Tem uma fatura em aberto ${ payInvoiceLink }"
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Cancelou a subscrição de ${ name }, e as mensagens anteriores continuam aqui."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Cancelou a subscrição de ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Cancelou a subscrição de ${ unsubscribedCount } lista de correio, e as mensagens anteriores continuam aqui.",
+        "Cancelou a subscrição de ${ unsubscribedCount } listas de correio, e as mensagens anteriores continuam aqui."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Cancelou a subscrição de ${ unsubscribedCount } lista de correio.",
+        "Cancelou a subscrição de ${ unsubscribedCount } listas de correio."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "O seu acesso será em breve restringido. ${ subscribeLink } para manter as vantagens do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ou ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "O seu período de testes gratuito termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter os seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -10033,6 +10171,9 @@
       ],
       "Star": [
         "Marcar com estrela"
+      ],
+      "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
+        "Abrir ${ LUMO_SHORT_APP_NAME } / focar na entrada"
       ]
     },
     "Keyboard shortcut name, switch to Calendar": {
@@ -10069,6 +10210,9 @@
       ],
       "Message shortcuts": [
         "Atalhos de mensagem"
+      ],
+      "${ LUMO_SHORT_APP_NAME } shortcuts": [
+        "Atalhos do ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Label": {
@@ -11097,6 +11241,12 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Palavra-passe da conta ${ BRAND_NAME }"
+      ],
+      "Export size": [
+        "Exportar tamanho"
+      ],
+      "One-time codes": [
+        "Códigos de utilização única"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11191,7 +11341,7 @@
         "Não tem nenhuma subscrição ativa de boletim ou de listas de correio."
       ],
       "You don't have any newsletters or mailing list subscriptions.": [
-        "Não tem nenhuma subscrição de boletim ou de lista de correio."
+        "Não tem quaisquer subscrições da lista de correio ou boletins informativos."
       ]
     },
     "Landmarks": {
@@ -11271,7 +11421,7 @@
         "Ative o seu endereço para responder a este convite."
       ],
       "Enforcing 2FA for organizations": [
-        "Aplicação da A2F para as organizações"
+        "Aplicação de 2FA para organizações"
       ],
       "Folders": [
         "Pastas"
@@ -11458,6 +11608,18 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "Tem de reativar as suas chaves para ver o convite actualizado."
+      ],
+      "Activate": [
+        "Ativar"
+      ],
+      "Add formatting, links or images": [
+        "Adicionar formatação, hiperligações ou imagens"
+      ],
+      "Advanced auto-reply options": [
+        "Opções avançadas de resposta automática"
+      ],
+      "Unsubscribed": [
+        "Subscrição cancelada"
       ]
     },
     "Link to calendar event": {
@@ -12382,6 +12544,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Nós analisamos a dark web para verificar se os seus endereços ou aliases ${ BRAND_NAME } foram vazados e alertamo-lo imediatamente se encontrarmos algo."
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ]
     },
     "new_plans: feature highlight": {
@@ -12703,7 +12869,7 @@
         "Suporte para protocolos de partilha de ficheiros, como o BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "Envie o logo da sua empresa para personalizar a experiência das suas equipas nas aplicações Web da ${ BRAND_NAME }."
+        "Envie o logótipo da sua empresa para personalizar a experiência das suas equipas nas aplicações da Web da ${ BRAND_NAME }."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "Utilize os seus próprios endereços de domínio de e-mail personalizado. Por exemplo: você@oseunome.pt"
@@ -12989,7 +13155,7 @@
         "Transfira os seus e-mails para o ${ MAIL_APP_NAME }"
       ],
       "Bring your existing emails into ${ MAIL_APP_NAME } so you can manage everything from one private inbox.": [
-        "Traga os seus e-mails existentes para o ${ MAIL_APP_NAME } para poder gerir tudo a partir de uma caixa de entrada privada."
+        "Traga as suas mensagens existentes para o ${ MAIL_APP_NAME } para poder gerir tudo a partir de uma caixa de entrada privada."
       ],
       "Choose a provider": [
         "Escolha um fornecedor"
@@ -13251,6 +13417,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "A sua subscrição completa do ${ planTitle } começa em ${ boldEndDate }."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "para continuar a utilizar todas as funcionalidades, depois do período de testes terminar."
       ]
     },
     "Option": {
@@ -13443,6 +13612,32 @@
       ],
       "Team policies": [
         "Regras da equipa"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por utilizador",
+        "${ PASS_BASIC_DEVICES } dispositivos por utilizador"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cofre por utilizador",
+        "${ PASS_BASIC_VAULTS } cofres por utilizador"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } é gratuito. A sua conta continua ativa. As suas palavras-passe, chaves de acesso e as notas estão seguras no seu cofre, prontas para autopreencher."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sem ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sem gestão de política"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited vaults": [
+        "Cofres ilimitados"
+      ],
+      "You'll lose access to:": [
+        "Irá perder o acesso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -13762,6 +13957,9 @@
     "Payments.Saved payment method details": {
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - cartão terminado em ${ Last4 }"
+      ],
+      "Apple Pay - card ending in ${ Last4 }": [
+        "Apple Pay - cartão que termina em ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -14988,6 +15186,12 @@
       ],
       "Your pm.me email is active": [
         "O seu e-mail pm.me está ativo."
+      ],
+      "Keep your inbox this tidy": [
+        "Mantenha a sua caixa de entrada organizada"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Subscreva os boletins informativos com um pseudónimo em vez do seu endereço real. Se as mensagens se acumularem, desative o pseudónimo."
       ]
     },
     "sso": {
@@ -15316,7 +15520,7 @@
         "Privacidade e segurança completas"
       ],
       "Desktop app and email client support (via IMAP)": [
-        "Suporte para aplicações desktop e clientes de e-mail (via IMAP)"
+        "Suporte para aplicações de computador e clientes de ''e-mail'' (via IMAP)"
       ],
       "Direct contribution to our mission": [
         "Contribuição direta à nossa missão"
@@ -15475,10 +15679,10 @@
         "Alertas de violação de dados ${ strongArgument }"
       ],
       "Desktop app": [
-        "Aplicação de desktop"
+        "Aplicação para computador"
       ],
       "Help us keep the internet safe and private for everyone. Upgrade to a paid plan.": [
-        "Ajude-nos a manter a internet segura e privada para todos. Escolha um plano pago."
+        "Ajude-nos a manter a Internet segura e privada para todos. Atualize para um plano pago."
       ],
       "No ads or tracking": [
         "Sem anúncios ou rastreamento"
@@ -15684,7 +15888,7 @@
         "Conversa marcada como lida."
       ],
       "Conversation marked as Starred.": [
-        "Conversa marcada com estrela."
+        "Conversação marcada com Estrela."
       ],
       "Conversation marked as unread.": [
         "Conversa marcada como não lida."
@@ -16258,7 +16462,7 @@
         "Ligar um endereço do Gmail"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
@@ -17189,6 +17393,21 @@
       ],
       "Your shorter address is now ready": [
         "O seu endereço mais curto já está pronto"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Adicione aos marcadores o seu atalho para privacidade"
+      ],
+      "Make your inbox your own": [
+        "Ajuste a sua caixa de entrada ao seu gosto"
+      ],
+      "Meet Mailing lists": [
+        "Conheça as listas de correio"
+      ],
+      "Your Gmail newsletters are here": [
+        "Os seus boletins informativos do Gmail estão aqui"
+      ],
+      "Your inbox just got lighter": [
+        "A sua caixa de entrada ficou mais leve"
       ]
     },
     "Title header for keys table": {
@@ -17968,6 +18187,29 @@
       ],
       "VPN devices at once": [
         "Dispositivos VPN em simultâneo"
+      ]
+    },
+    "BYOE": {
+      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
+        "As suas mensagens mais recentes serão importadas primeiro. As mensagens que já importou não serão copiadas novamente."
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar mudança para plano inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Manter ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "mudar para ${ passBasicPlanTitle }"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Alterar a sua morada de faturação pode afetar os impostos das faturas futuras."
       ]
     }
   }

@@ -1811,6 +1811,15 @@
       ],
       "Zoom out": [
         "Uzaklaştır"
+      ],
+      "Create an alias": [
+        "Bir takma ad oluşturun"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } tarifesine düşür"
+      ],
+      "Go to my inbox": [
+        "Gelen kutuma git"
       ]
     },
     "action": {
@@ -8275,7 +8284,6 @@
         "Hazırlanıyor…"
       ],
       "Insert image": [
-        "Görsel ekle",
         "Görsel ekle"
       ],
       "Insert link": [
@@ -10138,6 +10146,37 @@
       ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
         "${ MAIL_APP_NAME } uygulamasına tek tık ile erişmek için ${ shortcut } üzerine basın."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } gün",
+        "${ daysRemaining } gün"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Fikrinizi mi değiştirdiniz? ${ unsubscribedLink } altında bulabilirsiniz."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Bu, ayda yaklaşık ${ emailCount } daha az e-posta demek ve eski e-postalar da tam burada kalır.",
+        "Bu, ayda yaklaşık ${ emailCount } daha az e-posta demek ve eski e-postalar da tam burada kalır."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "${ name } aboneliğinden ayrıldınız ve geçmiş e-postalarınız ise burada kalmayı sürdürüyor."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "${ name } aboneliğinden ayrıldınız."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız. Geçmiş e-postalarınız ise burada kalmayı sürdürüyor.",
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız. Geçmiş e-postalarınız ise burada kalmayı sürdürüyor."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız.",
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Erişiminiz yakında kısıtlanacak. ${ subscribeLink } ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini koruyun ya da ${ downgradeLink }yın."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Ücretsiz deneme süreniz ${ daysRemainingText } sonra bitecek. ${ trialEndsOnFormatted } önce ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerinizi korumak için ${ subscribeLink }."
       ]
     },
     "info": {
@@ -11883,6 +11922,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "Güncellenen daveti görmek için anahtarlarınızı yeniden kullanıma almalısınız"
+      ],
+      "Unsubscribed": [
+        "Abonelikten ayrıldınız"
       ]
     },
     "Link to calendar event": {
@@ -12880,6 +12922,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "${ BRAND_NAME } adreslerinizin veya takma adlarınızın sızıp sızmadığını denetlemek için karanlık ağı tararız ve herhangi bir şey bulursak sizi hemen uyarırız."
+      ],
+      "${ n } device": [
+        "${ n } aygıt",
+        "${ n } aygıt"
       ]
     },
     "new_plans: feature highlight": {
@@ -12977,6 +13023,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "2 kişi için sınırsız gizlilik ve daha fazla depolama alanı."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Küçük ekiplerde hesapları güvenle paylaşmak ve kullanıcıları yönetmek için sonsuza dek ücretsiz."
       ]
     },
     "new_plans: label": {
@@ -13953,6 +14002,42 @@
       ],
       "Team policies": [
         "Ekip ilkeleri"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt",
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı",
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa",
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } ücretsizdir. Hesabınız etkin kalır. Parolalarınız, geçiş anahtarlarınız ve notlarınız kasanızda güvendedir ve otomatik olarak doldurulmaya hazırdır."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME } özelliği yok"
+      ],
+      "No policy management": [
+        "Herhangi bir ilke yönetimi yok"
+      ],
+      "No reporting": [
+        "Raporlama yok"
+      ],
+      "Unlimited devices": [
+        "Sınırsız sayıda aygıt"
+      ],
+      "Unlimited seats": [
+        "Sınırsız sayıda koltuk"
+      ],
+      "Unlimited vaults": [
+        "Sınırsız sayıda kasa"
+      ],
+      "You'll lose access to:": [
+        "Erişiminizi kaybedeceğiniz özellikler:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15518,6 +15603,12 @@
       ],
       "Your pm.me email is active": [
         "pm.me e-posta adresiniz kullanımda"
+      ],
+      "Keep your inbox this tidy": [
+        "Gelen kutunuzu bu kadar düzenli tutun"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Duyurulara gerçek adresiniz yerine bir takma ad ile abone olun. E-postalar birikirse, takma adı kapatabilirsiniz."
       ]
     },
     "sso": {
@@ -17743,6 +17834,9 @@
       ],
       "Bookmark your shortcut to privacy": [
         "Gizlilik kısayolunuzu yer imlerine ekleyin"
+      ],
+      "Your inbox just got lighter": [
+        "Gelen kutunuz daha da hafifledi"
       ]
     },
     "Title header for keys table": {
@@ -18505,6 +18599,19 @@
       ],
       "Passcode:": [
         "Parola:"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Tarifeyi düşürmeyi onayla"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } tarifesinde kal"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } tarifesine düşür"
       ]
     }
   }

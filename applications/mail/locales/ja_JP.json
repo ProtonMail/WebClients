@@ -1784,6 +1784,15 @@
       ],
       "Open Mailing lists": [
         "メーリングリストを開く"
+      ],
+      "Create an alias": [
+        "エイリアスを作成"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } へダウングレード"
+      ],
+      "Trust key": [
+        "信頼された鍵"
       ]
     },
     "action": {
@@ -5665,6 +5674,15 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "一致する項目が多すぎるため、検索対象をより絞り込んでもう一度お試しください。"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "添付ファイルを ${ DRIVE_APP_NAME } に保存できませんでした。もう一度お試しください。"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "この添付ファイルを保存するには、${ DRIVE_SHORT_APP_NAME } のストレージが不足しています。${ DRIVE_SHORT_APP_NAME } で空き容量を確保してから、もう一度お試しください。"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "この添付ファイルを保存するには、${ DRIVE_SHORT_APP_NAME } のストレージが不足しています。${ DRIVE_SHORT_APP_NAME } で空き容量を確保するか、管理者に問い合わせてストレージを追加してください。"
       ]
     },
     "error": {
@@ -8032,7 +8050,7 @@
         "初期化中…"
       ],
       "Insert image": [
-        "画像を挿入"
+        "画像の挿入"
       ],
       "Insert link": [
         "リンクを挿入"
@@ -9797,6 +9815,18 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Gmailのニュースレターは、個人のメールとは別に、送信者ごとにまとめられました。ニュースレターの閲覧、受信の継続、配信の停止を1か所で行えます。"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 日"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "この添付ファイルを保存しますか？"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "まもなくアクセスが制限されます。${ PLAN_NAMES[PLANS.PASS_BUSINESS] }の特典を引き続き利用するには、${ subscribeLink } または ${ downgradeLink }。"
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "無料トライアルはあと ${ daysRemainingText } で終了します。${ trialEndsOnFormatted } までに ${ subscribeLink } すると、${ PLAN_NAMES[PLANS.PASS_BUSINESS] } の特典を維持できます。"
       ]
     },
     "info": {
@@ -12417,6 +12447,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "ダークウェブをスキャンして、お客様の ${ BRAND_NAME } アドレスやエイリアスが漏洩していないかを確認し、何か見つかった場合はすぐに警告します。"
+      ],
+      "${ n } device": [
+        "${ n } 台のデバイス"
       ]
     },
     "new_plans: feature highlight": {
@@ -12512,6 +12545,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "2 人までの無制限のプライバシーとより大きなストレージ"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小規模チーム向けの永久無料プラン。アカウントを安全に共有し、ユーザーを管理できます。"
       ]
     },
     "new_plans: label": {
@@ -13163,6 +13199,36 @@
       ],
       "Your domain and subscription are ready to use.": [
         "ドメインとサブスクリプションを使用する準備ができました。"
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "他のプライベートメールサービス（例：Tuta）"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "もう大手テクノロジー企業のサービスを使いたくない"
+      ],
+      "I need a new email address": [
+        "新しいメールアドレスが必要です"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Protonの他のアプリを使っている、またはすべてを1か所にまとめたい"
+      ],
+      "I want an inbox without ads or spam": [
+        "広告や迷惑メールのない受信トレイが欲しい"
+      ],
+      "I want my emails private and secure": [
+        "メールのプライバシーと安全性を確保したい"
+      ],
+      "None, this is my first email": [
+        "いいえ、これが最初のメールです"
+      ],
+      "Others (tell us)": [
+        "その他（ご記入ください）"
+      ],
+      "Outlook or Hotmail": [
+        "OutlookまたはHotmail"
+      ],
+      "Tell us in a few words": [
+        "簡単に教えてください"
       ]
     },
     "Onboarding Proton": {
@@ -13442,6 +13508,39 @@
       ],
       "Team policies": [
         "チームポリシー"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "ユーザー1人あたり${ PASS_BASIC_DEVICES }台のデバイス"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最大${ PASS_BASIC_MAX_USERS }ユーザーまで"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "ユーザー1人あたり${ PASS_BASIC_VAULTS }個の保管庫"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } は無料です。アカウントは引き続き有効です。パスワード、パスキー、メモは保管庫に安全に保存され、いつでも自動入力できます。"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME }なし"
+      ],
+      "No policy management": [
+        "ポリシー管理なし"
+      ],
+      "No reporting": [
+        "報告なし"
+      ],
+      "Unlimited devices": [
+        "無制限のデバイス"
+      ],
+      "Unlimited seats": [
+        "無制限のシート"
+      ],
+      "Unlimited vaults": [
+        "無制限の保管庫"
+      ],
+      "You'll lose access to:": [
+        "以下の機能にアクセスできなくなります："
       ]
     },
     "PassFamilyPlan2024": {
@@ -14966,6 +15065,12 @@
       ],
       "Your pm.me email is active": [
         "pm.me メールが有効です"
+      ],
+      "Keep your inbox this tidy": [
+        "受信トレイをすっきり保つ"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "実際のメールアドレスの代わりにエイリアスを使用して、ニュースレターを購読しましょう。メールが増えすぎたらエイリアスを無効にできます。"
       ]
     },
     "sso": {
@@ -15802,6 +15907,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "サブスクリプションが正常にキャンセルされました。"
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "「${ name }」を ${ DRIVE_APP_NAME } に保存しました"
       ]
     },
     "Success notification": {
@@ -17502,6 +17610,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "お客様のトライアルは${ textDate }に終了します。${ textDate }までにキャンセルした場合、料金は請求されません。${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "添付ファイルの署名の検証に失敗しました。${ DRIVE_APP_NAME }に保存することはできますが、改ざんされている可能性があります。"
       ]
     },
     "WeekDay": {
@@ -17741,6 +17852,19 @@
       ],
       "Passcode:": [
         "パスコード："
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "ダウングレードの確認"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } を使い続ける"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } へダウングレード"
       ]
     }
   }

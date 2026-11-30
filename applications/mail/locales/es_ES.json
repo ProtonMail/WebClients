@@ -1811,6 +1811,15 @@
       ],
       "Trust key": [
         "Clave de confianza"
+      ],
+      "Create an alias": [
+        "Crear un alias"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "pasar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Ir a mi bandeja de entrada."
       ]
     },
     "action": {
@@ -5753,6 +5762,15 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Tu búsqueda ha coincidido con muchos resultados. Limita tu búsqueda e inténtalo de nuevo."
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "No se pudo guardar el archivo adjunto en ${ DRIVE_APP_NAME }. Inténtelo de nuevo."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "No hay espacio de almacenamiento suficiente ${ DRIVE_SHORT_APP_NAME } para guardar este archivo adjunto. Libere espacio en ${ DRIVE_SHORT_APP_NAME } e inténtelo de nuevo."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "No hay espacio de almacenamiento suficiente ${ DRIVE_SHORT_APP_NAME } para guardar este archivo adjunto. Libere espacio en ${ DRIVE_SHORT_APP_NAME } o contacte a su administrador para obtener más espacio de almacenamiento."
       ]
     },
     "error": {
@@ -8255,8 +8273,7 @@
         "Inicializando…"
       ],
       "Insert image": [
-        "Insertar una imagen",
-        "Insertar imágenes"
+        "Insertar imagen"
       ],
       "Insert link": [
         "Insertar enlace"
@@ -10108,6 +10125,54 @@
       ],
       "Do you want to save this attachment anyway?": [
         "¿Quieres descargar este archivo adjunto de todos modos?"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } día",
+        "${ daysRemaining } días"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Activa ${ MAIL_APP_NAME } para empezar a recibir correos en ${ count } de tus dominios.",
+        "Activa ${ MAIL_APP_NAME } para empezar a recibir correos en ${ count } de tus dominios."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Activa ${ MAIL_APP_NAME } para empezar a recibir correos en ${ domainName }. ${ activateLink }"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "¿Cambió de opinión? Encuéntrela en ${ unsubscribedLink }."
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Pulsa ${ shortcut } para tener ${ MAIL_APP_NAME } a un clic."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Eso es alrededor de ${ emailCount } correos electrónicos menos por mes, y los correos electrónicos pasados permanecen aquí.",
+        "Eso es alrededor de ${ emailCount } correos electrónicos menos por mes, y los correos electrónicos pasados permanecen aquí."
+      ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "No recibirás correos en ${ count } de tus dominios hasta que actives ${ MAIL_APP_NAME }. Puedes hacerlo en cualquier momento en Ajustes > Nombres de dominio.",
+        "No recibirás correos en ${ count } de tus dominios hasta que actives ${ MAIL_APP_NAME }. Puedes hacerlo en cualquier momento en Ajustes > Nombres de dominio."
+      ],
+      "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "No recibirás correos en ${ domainName } hasta que actives ${ MAIL_APP_NAME }. Puedes hacerlo en cualquier momento en Ajustes > Nombres de dominio."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Ha cancelado la suscripción de ${ name }, y los correos electrónicos pasados permanecen aquí."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Ha cancelado la suscripción de ${ name },"
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Ha cancelado la suscripción de ${ unsubscribedCount } lista de correo. y los correos electrónicos pasados permanecen aquí.",
+        "Ha cancelado su suscripción de ${ unsubscribedCount } listas de correo electrónico, y los correos electrónicos pasados permanecen aquí."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Ha cancelado la suscripción de ${ unsubscribedCount } lista de correo.",
+        "Ha cancelado la suscripción de ${ unsubscribedCount } listas de correo."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Tu acceso se restringirá pronto. ${ subscribeLink } para mantener las ventajas de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Tu periodo de prueba gratuito termina en ${ daysRemainingText }. ${ subscribeLink } antes del ${ trialEndsOnFormatted } para mantener tus ventajas de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -11853,6 +11918,9 @@
       ],
       "Activate": [
         "Activar"
+      ],
+      "Unsubscribed": [
+        "Suscripción cancelada"
       ]
     },
     "Link to calendar event": {
@@ -12850,6 +12918,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Escaneamos la red oscura para verificar si tus direcciones o alias de ${ BRAND_NAME } han sido filtrados y alertarte de inmediato si encontramos algo."
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ]
     },
     "new_plans: feature highlight": {
@@ -12947,6 +13019,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privacidad ilimitada y más almacenamiento para hasta 2 personas."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis para siempre para equipos pequeños que quieran compartir cuentas de forma segura y gestionar usuarios."
       ]
     },
     "new_plans: label": {
@@ -13187,6 +13262,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Puedes tener varios administradores. Todos tienen permiso para añadir y gestionar usuarios, pero solo el administrador principal puede controlar la facturación."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: crea, edita y colabora en documentos cifrados de extremo a extremo."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: crea, edita y colabora en hojas de cálculo cifradas de extremo a extremo."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -13613,6 +13694,27 @@
       ],
       "Outlook or Hotmail": [
         "Outlook u Hotmail"
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Otro servicio de correo electrónico (por ejemplo Tuta)"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "Ya no quiero usar Big Tech"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Utilizo otras apps de Proton, o las quiero todas en un solo lugar"
+      ],
+      "I want an inbox without ads or spam": [
+        "Quiero una bandeja de entrada sin anuncios ni correo no deseado"
+      ],
+      "I want my emails private and secure": [
+        "Quiero mis correos electrónicos privados y seguros"
+      ],
+      "None, this is my first email": [
+        "Ninguno, este es mi primer correo electrónico"
+      ],
+      "Tell us in a few words": [
+        "Díganos en pocas palabras"
       ]
     },
     "Onboarding Proton": {
@@ -13896,6 +13998,42 @@
       ],
       "Team policies": [
         "Políticas de equipo"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuario",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuario"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencia",
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencias"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } caja fuerte por usuario",
+        "${ PASS_BASIC_VAULTS } cajas fuertes por usuario"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } es gratis. Tu cuenta sigue activa. Tus contraseñas, claves de acceso y notas están a salvo en tu caja fuerte, listas para autorrellenarse."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sin ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sin gestión de políticas"
+      ],
+      "No reporting": [
+        "Sin informes"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licencias ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Cajas fuertes ilimitadas"
+      ],
+      "You'll lose access to:": [
+        "Perderás el acceso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15461,6 +15599,12 @@
       ],
       "Your pm.me email is active": [
         "Tu correo electrónico pm.me está activo."
+      ],
+      "Keep your inbox this tidy": [
+        "Mantén tu bandeja de entrada así de ordenada"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Suscríbete a boletines con un alias en lugar de tu dirección real. Si se acumulan los correos, desactiva el alias."
       ]
     },
     "sso": {
@@ -17677,6 +17821,18 @@
       ],
       "Your shorter address is now ready": [
         "Tu dirección en formato más corto ya está lista."
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Guarda tu acceso directo a la privacidad"
+      ],
+      "Captcha": [
+        "Captcha"
+      ],
+      "Hide this reminder?": [
+        "¿Ocultar este recordatorio?"
+      ],
+      "Your inbox just got lighter": [
+        "Su bandeja de entrada se volvió más ligera"
       ]
     },
     "Title header for keys table": {
@@ -17797,6 +17953,27 @@
       ],
       "Version 6 OpenPGP key": [
         "Clave OpenPGP versión 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Añade un método de recuperación de datos para desbloquearlos si olvidas tu contraseña."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Añade un correo electrónico o teléfono de recuperación para poder restablecer tu contraseña si la olvidas."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crea una frase de recuperación para poder recuperar tus datos si olvidas tu contraseña."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Genera una frase de recuperación para proteger tu cuenta frente a la pérdida de datos."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Algunos de tus datos están bloqueados. Usa un método de recuperación para desbloquearlos."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Tu archivo de recuperación está obsoleto. Descarga uno nuevo para poder seguir recuperando tus datos."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tu frase de recuperación está obsoleta. Genera una nueva para poder seguir recuperando tus datos."
       ]
     },
     "tooltip": {
@@ -18418,6 +18595,19 @@
       ],
       "Passcode:": [
         "Código de acceso:"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar el paso a un plan inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Mantener ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Pasar a ${ passBasicPlanTitle }"
       ]
     }
   }

@@ -1812,6 +1812,15 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ],
+      "Create an alias": [
+        "Crea un alias"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "effettua il downgrade a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Vai alla posta in arrivo"
       ]
     },
     "action": {
@@ -8276,8 +8285,7 @@
         "Inizializzazione…"
       ],
       "Insert image": [
-        "Inserisci immagine",
-        "Inserisci immagini"
+        "Inserisci immagine"
       ],
       "Insert link": [
         "Inserisci link"
@@ -10139,6 +10147,37 @@
       ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
         "Premi ${ shortcut } per tenere ${ MAIL_APP_NAME } a portata di clic."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } giorno",
+        "${ daysRemaining } giorni"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Hai cambiato idea? Puoi sempre trovarlo in ${ unsubscribedLink }."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimangono qui.",
+        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimangono qui."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Ti sei disiscritto da ${ name } e le email precedenti rimarranno qui."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Ti sei disiscritto da ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Ti sei disiscritto da ${ unsubscribedCount } mailing list e le email precedenti rimarranno qui.",
+        "Ti sei disiscritto da ${ unsubscribedCount } mailing list e le email precedenti rimarranno qui."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Ti sei disiscritto da ${ unsubscribedCount } mailing list.",
+        "Ti sei disiscritto da ${ unsubscribedCount } mailing list."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Il tuo accesso verrà presto limitato. Clicca ${ subscribeLink } per mantenere i vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } oppure effettua il downgrade su ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La tua prova gratuita terminerà tra ${ daysRemainingText }. Iscriviti a ${ subscribeLink } prima di ${ trialEndsOnFormatted } per mantenere i tuoi vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -11884,6 +11923,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "Devi riattivare le tue chiavi per visualizzare l'invito aggiornato"
+      ],
+      "Unsubscribed": [
+        "Disiscritto"
       ]
     },
     "Link to calendar event": {
@@ -12881,6 +12923,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Monitoriamo il dark web per verificare se i tuoi indirizzi o alias ${ BRAND_NAME } vengono diffusi e ti avvisiamo immediatamente se troviamo qualcosa."
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivi"
       ]
     },
     "new_plans: feature highlight": {
@@ -12978,6 +13024,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privacy illimitata e più spazio di archiviazione fino a 2 persone."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis per sempre per i piccoli team che desiderano condividere account e gestire gli utenti in modo sicuro."
       ]
     },
     "new_plans: label": {
@@ -13954,6 +14003,42 @@
       ],
       "Team policies": [
         "Politiche del Team"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo per utente",
+        "${ PASS_BASIC_DEVICES } dispositivi per utente"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze",
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cassaforte per utente",
+        "${ PASS_BASIC_VAULTS } casseforti per utente"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } è gratuito. Il tuo account rimane attivo. Le tue password, le tue passkey e le tue note sono al sicuro nella tua cassaforte e pronte per il riempimento automatico."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nessun ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Nessuna gestione delle politiche"
+      ],
+      "No reporting": [
+        "Nessuna segnalazione"
+      ],
+      "Unlimited devices": [
+        "Dispositivi illimitati"
+      ],
+      "Unlimited seats": [
+        "Licenze illimitate"
+      ],
+      "Unlimited vaults": [
+        "Casseforti illimitate"
+      ],
+      "You'll lose access to:": [
+        "Perderai l'accesso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15519,6 +15604,12 @@
       ],
       "Your pm.me email is active": [
         "La tua email pm.me è attiva"
+      ],
+      "Keep your inbox this tidy": [
+        "Mantieni la tua casella di posta così ordinata"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Iscriviti alle newsletter utilizzando un alias anziché il tuo indirizzo email reale. Se le email si accumulano, disattiva l'alias."
       ]
     },
     "sso": {
@@ -17303,7 +17394,7 @@
         "Indirizzo No-reply individuato"
       ],
       "Not opened in a while": [
-        "Non aperto da molto tempo"
+        "Non aperta da molto tempo"
       ],
       "Notes": [
         "Note"
@@ -17741,6 +17832,9 @@
       ],
       "Bookmark your shortcut to privacy": [
         "Aggiungi ai segnalibri la tua scorciatoia per la privacy"
+      ],
+      "Your inbox just got lighter": [
+        "La tua casella di posta in arrivo si è appena alleggerita"
       ]
     },
     "Title header for keys table": {
@@ -18503,6 +18597,19 @@
       ],
       "Passcode:": [
         "Codice di accesso:"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Conferma il downgrade"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Mantieni ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Effettua l'upgrade a ${ passBasicPlanTitle }"
       ]
     }
   }

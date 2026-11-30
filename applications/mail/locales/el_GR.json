@@ -1811,6 +1811,15 @@
       ],
       "Zoom out": [
         "Σμίκρυνση"
+      ],
+      "Create an alias": [
+        "Δημιουργία ψευδωνύμου"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "υποβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Μετάβαση στα εισερχόμενά μου"
       ]
     },
     "action": {
@@ -8275,8 +8284,7 @@
         "Προετοιμασία…"
       ],
       "Insert image": [
-        "Εισαγωγή εικόνας",
-        "Εισαγωγή εικόνων"
+        "Εισαγωγή εικόνας"
       ],
       "Insert link": [
         "Εισαγωγή συνδέσμου"
@@ -10138,6 +10146,37 @@
       ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
         "Πατήστε ${ shortcut } για να έχετε την εφαρμογή ${ MAIL_APP_NAME } σε απόσταση ενός κλικ."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } ημέρα",
+        "${ daysRemaining } ημέρες"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Αλλάξατε γνώμη; Βρείτε το στα ${ unsubscribedLink }."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Αυτό είναι περίπου ${ emailCount } λιγότερο email το μήνα και προηγούμενα email παραμένουν εδώ.",
+        "Αυτά είναι περίπου ${ emailCount } λιγότερα email το μήνα και προηγούμενα email παραμένουν εδώ."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Έχετε κάνει απεγγραφή από το ${ name } και προηγούμενα email παραμένουν εδώ."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Έχετε κάνει απεγγραφή από το ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Έχετε κάνει απεγγραφή από ${ unsubscribedCount } λίστα αλληλογραφίας και προηγούμενα email παραμένουν εδώ.",
+        "Έχετε κάνει απεγγραφή από ${ unsubscribedCount } λίστες αλληλογραφίας και προηγούμενα email παραμένουν εδώ."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Έχετε κάνει απεγγραφή από ${ unsubscribedCount } λίστα αλληλογραφίας.",
+        "Έχετε κάνει απεγγραφή από ${ unsubscribedCount } λίστες αλληλογραφίας."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Η πρόσβασή σας σύντομα θα περιοριστεί. ${ subscribeLink } για να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ή ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -11883,6 +11922,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "Πρέπει να επανενεργοποιήσετε τα κλειδιά σας για να δείτε την ενημερωμένη πρόσκληση"
+      ],
+      "Unsubscribed": [
+        "Μη εγγεγραμμένα"
       ]
     },
     "Link to calendar event": {
@@ -12880,6 +12922,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Σαρώνουμε τον σκοτεινό ιστό για να ελέγξουμε εάν οι διευθύνσεις ή τα ψευδώνυμά σας ${ BRAND_NAME } έχουν διαρρεύσει και σας ειδοποιούμε αμέσως αν βρούμε κάτι."
+      ],
+      "${ n } device": [
+        "${ n } συσκευή",
+        "${ n } συσκευές"
       ]
     },
     "new_plans: feature highlight": {
@@ -12977,6 +13023,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Απεριόριστο απόρρητο και περισσότερο χώρο αποθήκευσης για έως και 2 άτομα."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Δωρεάν για πάντα, για μικρές ομάδες, ώστε να μοιράζονται λογαριασμούς με ασφάλεια και να διαχειρίζονται χρήστες."
       ]
     },
     "new_plans: label": {
@@ -13953,6 +14002,42 @@
       ],
       "Team policies": [
         "Πολιτικές ομάδας"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } συσκευή ανά χρήστη",
+        "${ PASS_BASIC_DEVICES } συσκευές ανά χρήστη"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων",
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } κρύπτη ανά χρήστη",
+        "${ PASS_BASIC_VAULTS } κρύπτες ανά χρήστη"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "Το ${ passBasicPlanTitle } είναι δωρεάν. Ο λογαριασμός σας παραμένει ενεργός. Οι κωδικοί πρόσβασης, τα κλειδιά πρόσβασης και οι σημειώσεις σας είναι ασφαλή στην κρύπτη σας, έτοιμα για αυτόματη συμπλήρωση."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Όχι ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Καμία διαχείριση πολιτικών"
+      ],
+      "No reporting": [
+        "Καμία αναφορά"
+      ],
+      "Unlimited devices": [
+        "Απεριόριστες συσκευές"
+      ],
+      "Unlimited seats": [
+        "Απεριόριστες θέσεις"
+      ],
+      "Unlimited vaults": [
+        "Απεριόριστες κρύπτες"
+      ],
+      "You'll lose access to:": [
+        "Θα χάσετε την πρόσβαση σε:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15518,6 +15603,12 @@
       ],
       "Your pm.me email is active": [
         "Το email pm.me σας είναι ενεργό"
+      ],
+      "Keep your inbox this tidy": [
+        "Διατηρήστε τα εισερχόμενά σας τόσο τακτοποιημένα"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Εγγραφείτε σε ενημερωτικά δελτία χρησιμοποιώντας ένα ψευδώνυμο αντί για την πραγματική σας διεύθυνση. Αν τα μηνύματα ηλεκτρονικού ταχυδρομείου συσσωρευτούν, απενεργοποιήστε το ψευδώνυμο."
       ]
     },
     "sso": {
@@ -17743,6 +17834,9 @@
       ],
       "Bookmark your shortcut to privacy": [
         "Αποθηκεύστε τη συντόμευσή σας για την ιδιωτικότητα"
+      ],
+      "Your inbox just got lighter": [
+        "Τα εισερχόμενά σας μόλις καθάρισαν"
       ]
     },
     "Title header for keys table": {
@@ -18505,6 +18599,19 @@
       ],
       "Passcode:": [
         "Κωδικός πρόσβασης:"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Επιβεβαιώστε την υποβάθμιση"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Διατήρηση ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Υποβάθμιση σε ${ passBasicPlanTitle }"
       ]
     }
   }

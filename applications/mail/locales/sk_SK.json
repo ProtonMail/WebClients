@@ -1823,6 +1823,15 @@
       ],
       "Trust key": [
         "Dôverovať kľúču"
+      ],
+      "Create an alias": [
+        "Vytvoriť alias"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "znížte úroveň na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Prejsť do doručenej pošty"
       ]
     },
     "action": {
@@ -8557,10 +8566,7 @@
         "Inicializácia…"
       ],
       "Insert image": [
-        "Vložiť obrázok",
-        "Vložiť obrázky",
-        "Vložiť obrázky",
-        "Vložiť obrázky"
+        "Vložiť obrázok"
       ],
       "Insert link": [
         "Vložiť odkaz"
@@ -10496,6 +10502,45 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Vaše newslettery z Gmailu sú teraz zoskupené podľa odosielateľa, oddelene od vašej osobnej pošty. Na jednom mieste ich môžete čítať, ponechať si ich alebo zrušiť ich odber."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } deň",
+        "${ daysRemaining } dni",
+        "${ daysRemaining } dní",
+        "${ daysRemaining } dní"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Zmenili ste názor? Nájdete ho v časti ${ unsubscribedLink }."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "To je približne o ${ emailCount } email mesačne menej a staršie emaily zostanú tu.",
+        "To je približne o ${ emailCount } emaily mesačne menej a staršie emaily zostanú tu.",
+        "To je približne o ${ emailCount } emailov mesačne menej a staršie emaily zostanú tu.",
+        "To je približne o ${ emailCount } emailov mesačne menej a staršie emaily zostanú tu."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Odhlásili ste odber od odosielateľa ${ name } a staršie emaily zostanú tu."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Odhlásili ste odber od odosielateľa ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Odhlásili ste odber ${ unsubscribedCount } distribučného zoznamu a staršie emaily zostanú tu.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov a staršie emaily zostanú tu.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov a staršie emaily zostanú tu.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov a staršie emaily zostanú tu."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Odhlásili ste odber ${ unsubscribedCount } distribučného zoznamu.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Váš prístup bude čoskoro obmedzený. ${ subscribeLink }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, alebo ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Vaše bezplatné skúšobné obdobie sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -12257,6 +12302,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "Pre zobrazenie upravenej pozvánky musíte znovu aktivovať svoje kľúče"
+      ],
+      "Unsubscribed": [
+        "Odhlásené"
       ]
     },
     "Link to calendar event": {
@@ -13330,6 +13378,12 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skenujeme dark web a kontrolujeme, či nedošlo k úniku vašich adries alebo aliasov ${ BRAND_NAME }, a ak niečo nájdeme, okamžite vás upozorníme."
+      ],
+      "${ n } device": [
+        "${ n } zariadenie",
+        "${ n } zariadenia",
+        "${ n } zariadení",
+        "${ n } zariadení"
       ]
     },
     "new_plans: feature highlight": {
@@ -13431,6 +13485,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Neobmedzené súkromie a viac úložného priestoru až pre 2 používateľov."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Navždy zadarmo pre malé tímy na bezpečné zdieľanie účtov a správu používateľov."
       ]
     },
     "new_plans: label": {
@@ -14421,6 +14478,48 @@
       ],
       "Team policies": [
         "Tímové zásady"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } zariadenie na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadení na používateľa"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } trezor na používateľa",
+        "${ PASS_BASIC_VAULTS } trezory na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } je zadarmo. Váš účet zostane aktívny. Vaše heslá, prístupové kľúče a poznámky sú v bezpečí vo vašom trezore a pripravené na automatické vypĺňanie."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Bez ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Bez správy zásad"
+      ],
+      "No reporting": [
+        "Bez prehľadov"
+      ],
+      "Unlimited devices": [
+        "Neobmedzený počet zariadení"
+      ],
+      "Unlimited seats": [
+        "Neobmedzený počet licencií"
+      ],
+      "Unlimited vaults": [
+        "Neobmedzený počet trezorov"
+      ],
+      "You'll lose access to:": [
+        "Stratíte prístup k:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -16058,6 +16157,12 @@
       ],
       "Your pm.me email is active": [
         "Váš email pm.me je aktívny"
+      ],
+      "Keep your inbox this tidy": [
+        "Udržte si takýto poriadok v doručenej pošte"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Na odber newsletterov používajte namiesto svojej skutočnej adresy alias. Ak sa emaily začnú hromadiť, alias vypnite."
       ]
     },
     "sso": {
@@ -18413,6 +18518,9 @@
       ],
       "Your Gmail newsletters are here": [
         "Vaše newslettery z Gmailu sú tu"
+      ],
+      "Your inbox just got lighter": [
+        "Vaša doručená pošta je teraz prehľadnejšia"
       ]
     },
     "Title header for keys table": {
@@ -19265,6 +19373,19 @@
       ],
       "Passcode:": [
         "Prístupový kód:"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Potvrdiť zníženie úrovne"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Ponechať ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Znížiť úroveň na ${ passBasicPlanTitle }"
       ]
     }
   }
