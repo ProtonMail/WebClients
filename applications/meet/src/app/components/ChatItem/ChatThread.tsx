@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { c, msgid } from 'ttag';
 
@@ -11,6 +12,7 @@ import {
     setChatThreadExpanded,
     setChatThreadReplyDraft,
 } from '@proton/meet/store/slices/chatAndReactionsSlice';
+import { selectChatFocusedMessageId } from '@proton/meet/store/slices/uiStateSlice';
 import type { MeetChatMessage } from '@proton/meet/types/types';
 import { isChatThreadExpanded } from '@proton/meet/utils/isChatThreadExpanded';
 import { useTheme } from '@proton/theme/ThemeProvider';
@@ -23,6 +25,16 @@ import { ChatMessage } from '../ChatMessage/ChatMessage';
 import { ChatItem } from './ChatItem';
 
 import './ChatThread.scss';
+
+const LATEST_REPLY_COUNT = 3;
+
+const countRepliesBeforeLatest = (replyCount: number) => Math.max(0, replyCount - LATEST_REPLY_COUNT);
+
+const getInitialHiddenReplyCount = (replies: MeetChatMessage[], focusedMessageId: string | null) => {
+    const repliesBeforeLatest = countRepliesBeforeLatest(replies.length);
+    const hidesFocusedReply = replies.slice(0, repliesBeforeLatest).some((reply) => reply.id === focusedMessageId);
+    return hidesFocusedReply ? 0 : repliesBeforeLatest;
+};
 
 interface ChatThreadProps {
     /** The message that starts the thread. */
@@ -43,6 +55,22 @@ export const ChatThread = ({ rootMessage, replies, meetingName, isRootMissing = 
     const dispatch = useMeetDispatch();
 
     const expanded = isChatThreadExpanded(rootMessage);
+
+    const focusedMessageId = useMeetSelector(selectChatFocusedMessageId);
+    const [hiddenReplyCount, setHiddenReplyCount] = useState(() =>
+        getInitialHiddenReplyCount(replies, focusedMessageId)
+    );
+    const visibleReplies = replies.slice(hiddenReplyCount);
+
+    const repliesRef = useRef<HTMLDivElement>(null);
+    const handleShowEarlierReplies = () => {
+        flushSync(() => setHiddenReplyCount(0));
+        repliesRef.current?.querySelector<HTMLElement>('[data-chat-message-row]')?.focus();
+    };
+
+    const handleReplyRemove = () =>
+        setHiddenReplyCount((count) => Math.min(count, countRepliesBeforeLatest(replyCount - 1)));
+
     // Bumped each time the user clicks reply, so the (possibly already mounted) field remounts and
     // grabs focus.
     const [replyNonce, setReplyNonce] = useState(0);
@@ -72,8 +100,13 @@ export const ChatThread = ({ rootMessage, replies, meetingName, isRootMissing = 
     // their own id as the topic when none was assigned yet.
     const topicId = rootMessage.topicId ?? rootMessage.id;
 
-    const setExpanded = (value: boolean) =>
+    const setExpanded = (value: boolean) => {
+        const isOpening = value && !expanded;
+        if (isOpening) {
+            setHiddenReplyCount(countRepliesBeforeLatest(replyCount));
+        }
         dispatch(setChatThreadExpanded({ messageId: rootMessage.id, expanded: value }));
+    };
 
     const handleReply = (message: string) =>
         sendMessage(message, {
@@ -164,15 +197,31 @@ export const ChatThread = ({ rootMessage, replies, meetingName, isRootMissing = 
                 )}
                 style={{ '--ml-custom': '1.25rem' }}
             >
-                <div id={threadRepliesId}>
+                <div ref={repliesRef} id={threadRepliesId}>
                     {showThreadBody && (
                         <>
-                            {replies.map((reply) => (
+                            {hiddenReplyCount > 0 && (
+                                <Button
+                                    shape="ghost"
+                                    size="small"
+                                    className="chat-thread-toggle text-semibold pl-0"
+                                    onClick={handleShowEarlierReplies}
+                                >
+                                    {c('Action').ngettext(
+                                        msgid`Show ${hiddenReplyCount} earlier reply`,
+                                        `Show ${hiddenReplyCount} earlier replies`,
+                                        hiddenReplyCount
+                                    )}
+                                </Button>
+                            )}
+
+                            {visibleReplies.map((reply) => (
                                 <ChatItem
                                     key={`${reply.identity}-${reply.timestamp}`}
                                     item={reply}
                                     meetingName={meetingName}
                                     variant="thread"
+                                    onRemove={handleReplyRemove}
                                 />
                             ))}
 
