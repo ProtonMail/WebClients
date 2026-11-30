@@ -10,6 +10,7 @@ import { Result } from '@proton/docs-shared/Result'
 import type {
   ServerMessageWithDocumentUpdates,
   ServerMessageWithEvents,
+  ServerMessageWithMessageAcks,
 } from '@proton/docs-proto/Generated/ServerMessage'
 import { DecryptedValue } from '@proton/docs-proto/DecryptedValue'
 import { EventTypeEnum } from '@proton/docs-proto/Event/EventTypeEnum'
@@ -328,6 +329,37 @@ describe('WebsocketService', () => {
       service.handleWindowUnload(event)
 
       expect(event.preventDefault).toHaveBeenCalled()
+    })
+
+    it('should prevent leaving right after an update is sent, before the server acknowledges it', async () => {
+      await service.createAndBroadcastDocumentUpdateMessage(document, new Uint8Array(), {
+        version: 1,
+        authorAddress: 'foo',
+        timestamp: 0,
+      })
+
+      const event = { preventDefault: vi.fn() } as unknown as BeforeUnloadEvent
+
+      service.handleWindowUnload(event)
+
+      expect(event.preventDefault).toHaveBeenCalled()
+    })
+
+    it('should not prevent leaving once the server acknowledges every sent update', async () => {
+      await service.createAndBroadcastDocumentUpdateMessage(document, new Uint8Array(), {
+        version: 1,
+        authorAddress: 'foo',
+        timestamp: 0,
+      })
+      service.ledger.messageAcknowledgementReceived({
+        acks: service.ledger.getUnacknowledgedUpdates().map((update) => ({ uuid: update.uuid })),
+      } as ServerMessageWithMessageAcks)
+
+      const event = { preventDefault: vi.fn() } as unknown as BeforeUnloadEvent
+
+      service.handleWindowUnload(event)
+
+      expect(event.preventDefault).not.toHaveBeenCalled()
     })
   })
 
