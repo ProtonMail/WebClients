@@ -3,13 +3,20 @@ import { getVerificationHeaders } from '../../fetch/headers';
 import type { HumanVerificationMethodType } from '../../interfaces/HumanVerification';
 
 export const getHumanVerificationData = (error: any) => {
-    const { Details: { HumanVerificationToken: token, HumanVerificationMethods: methods = [], Title: title } = {} } =
-        error.data || {};
+    const {
+        Details: {
+            HumanVerificationToken: token,
+            HumanVerificationMethods: methods = [],
+            Title: title,
+            SessionVerificationDestinations: destinations = [],
+        } = {},
+    } = error.data || {};
 
-    return { token, methods, title } as {
+    return { token, methods, title, destinations } as {
         token: string;
         methods: HumanVerificationMethodType[];
         title: string | undefined;
+        destinations: string[];
     };
 };
 

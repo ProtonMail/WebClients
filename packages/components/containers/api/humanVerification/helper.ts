@@ -29,6 +29,7 @@ export const getAvailableMethods = (methods: HumanVerificationMethodType[]) => {
         sms: !!map.sms,
         'ownership-email': !!map['ownership-email'],
         'ownership-sms': !!map['ownership-sms'],
+        'session-notification': !!map['session-notification'],
         invite: !!map.invite,
     } as const;
 };

@@ -1,3 +1,7 @@
+import {
+    sessionVerificationEventLoopV5Listener,
+    sessionVerificationListener,
+} from '@proton/account-security/sessionVerification/listener';
 import { startAccountSecurityListener } from '@proton/account/accountSecurity/accountSecurityListener';
 import { startAccountSessionsListener } from '@proton/account/accountSessions/listener';
 import { bootstrapEvent } from '@proton/account/bootstrap/action';
@@ -32,6 +36,8 @@ export const start = ({ startListening }: { startListening: AppStartListening })
     startElementsListener(startListening);
     startCategoriesUnseenListener(startListening);
     startSearchChangeListener(startListening);
+    sessionVerificationListener(startListening);
+    sessionVerificationEventLoopV5Listener(startListening);
     startOffersDeliveryListener(startListening, { appReady: bootstrapEvent });
     ktSelfAuditListener(startListening);
 };
