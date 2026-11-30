@@ -119,6 +119,16 @@ describe('SideBar', () => {
         expect(opener).toHaveFocus();
     });
 
+    it('leaves focus on a meeting control focused while the panel is open', () => {
+        render(<PanelWithOpener />);
+        fireEvent.click(screen.getByRole('button', { name: 'Open participants' }));
+        const moreOptions = screen.getByRole('button', { name: 'More options' });
+
+        moreOptions.focus();
+
+        expect(moreOptions).toHaveFocus();
+    });
+
     it('moves focus to the meeting controls tab stop when the opener is gone on close', () => {
         const { rerender } = render(<PanelWithOpener />);
         const opener = screen.getByRole('button', { name: 'Open participants' });

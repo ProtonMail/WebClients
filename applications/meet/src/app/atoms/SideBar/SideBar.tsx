@@ -38,6 +38,7 @@ export const SideBar = ({
     const focusTrapProps = useFocusTrap({
         rootRef: asideRef,
         disableRestoreByPointer: false,
+        allowFocusOutside: true,
     });
 
     // Declared after the trap so this cleanup runs after its restore: when the opener is gone,
