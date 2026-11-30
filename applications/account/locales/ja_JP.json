@@ -60,6 +60,12 @@
       ],
       "Reset member password": [
         "メンバーのパスワードをリセット"
+      ],
+      "Onboarding checklist": [
+        "初期設定チェックリスト"
+      ],
+      "Pass Professional trial": [
+        "Pass Professionalのトライアル"
       ]
     },
     "Accounts": {
@@ -1909,6 +1915,36 @@
       ],
       "Zoom out": [
         "縮小"
+      ],
+      "Continue with trial - no payment required": [
+        "トライアルを続ける - 支払いは不要です"
+      ],
+      "Deny": [
+        "拒否"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } へダウングレード"
+      ],
+      "Invite teammates": [
+        "チームメンバーを招待"
+      ],
+      "Manage account": [
+        "アカウント管理"
+      ],
+      "Manage vaults": [
+        "保管庫を管理"
+      ],
+      "No thanks, opt out of the trial": [
+        "いいえ、トライアルを利用しません"
+      ],
+      "Review policies": [
+        "ポリシーを確認する"
+      ],
+      "Set up SSO": [
+        "SSOを設定する"
+      ],
+      "Switch": [
+        "切り替え"
       ]
     },
     "action": {
@@ -5521,6 +5557,9 @@
       ],
       "Tailored made solutions for larger organizations with custom needs": [
         "大規模な組織の特別なニーズに対応したオーダーメイドのソリューション"
+      ],
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "既に${ BRAND_NAME }のセキュリティの恩恵を受けている 100,000 以上の組織に参加しましょう。"
       ]
     },
     "driveplus2024: Deal details": {
@@ -13067,6 +13106,90 @@
       ],
       "Zoom meeting": [
         "Zoom ミーティング"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } / ${ total }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 日"
+      ],
+      "A few quick steps to get your organization protected.": [
+        "組織を保護するための簡単なステップです。"
+      ],
+      "Changed your mind?": [
+        "気が変わりましたか？"
+      ],
+      "Create account": [
+        "アカウントを作成"
+      ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "無制限のエイリアス、チーム保管庫、SSO、管理者ポリシーを契約なしでご利用いただけます。"
+      ],
+      "Find your files": [
+        "ファイルを探す"
+      ],
+      "Invite your team to join": [
+        "チームメンバーを招待"
+      ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "チームのメンバーが、${ PASS_APP_NAME } 専用のパスワードではなく既存のIDプロバイダーを使用してサインインできるようにします。"
+      ],
+      "Manage passwords & vaults": [
+        "パスワードと保管庫を管理"
+      ],
+      "Nothing happens automatically.": [
+        "自動的に実行される処理はありません。"
+      ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "いつでも解約できます。無料の ${ freePlanName } プランに戻ります。無料プランの上限を超えるアイテムは引き続き表示されますが、読み取り専用になります。"
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "ログイン情報を共有保管庫に整理して、チームの誰がどの保管庫にアクセスできるかを管理します。"
+      ],
+      "Review your policies": [
+        "ポリシーを確認する"
+      ],
+      "Runs in the background": [
+        "バックグラウンドで実行"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "パスワードの要件、2要素認証の必須化、共有ルールを設定して、チームの保管庫を安全に保ちます。"
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "メールやチャットでパスワードを共有するのはやめましょう。同僚を暗号化されたチーム保管庫に招待し、アクセス権を一か所で管理できます。"
+      ],
+      "They'll be in a new folder in My files.": [
+        "マイファイル内の新しいフォルダーに保存されます。"
+      ],
+      "Try everything free until ${ formattedDate }.": [
+        "${ formattedDate } まで、すべての機能を無料でお試しいただけます。"
+      ],
+      "Turn on SSO": [
+        "SSOを有効にする"
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Google Drive から ${ DRIVE_APP_NAME } へファイルをコピーしています。"
+      ],
+      "Welcome offer": [
+        "ウェルカム特典"
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "この画面を閉じても引き続き ${ DRIVE_APP_NAME } をご利用いただけます。"
+      ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "${ PASS_APP_NAME } for Businessのアカウントを作成しました。ここからすべてが始まります。保管庫、チームメンバー、すべてのログイン情報を1か所にまとめられます。"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "まもなくアクセスが制限されます。${ PLAN_NAMES[PLANS.PASS_BUSINESS] }の特典を引き続き利用するには、${ subscribeLink } または ${ downgradeLink }。"
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "無料トライアルはあと ${ daysRemainingText } で終了します。${ trialEndsOnFormatted } までに ${ subscribeLink } すると、${ PLAN_NAMES[PLANS.PASS_BUSINESS] } の特典を維持できます。"
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "インポートを開始しましたが、ストレージがいっぱいになると一時停止します。今すぐアップグレードして、すべてのファイルを移行しましょう。"
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "トライアルは明示的な同意がない限り有料プランに自動的に移行しません。終了前にお知らせします。"
       ]
     },
     "info": {
@@ -17142,6 +17265,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "ダークウェブをスキャンして、お客様の ${ BRAND_NAME } アドレスやエイリアスが漏洩していないかを確認し、何か見つかった場合はすぐに警告します。"
+      ],
+      "${ n } device": [
+        "${ n } 台のデバイス"
       ]
     },
     "new_plans: feature highlight": {
@@ -17261,6 +17387,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "現在ご契約中のプランでは、キャンペーン価格をご利用いただけます。アカウントをダウングレードすると、キャンペーン価格が適用されなくなります。"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小規模チーム向けの永久無料プラン。アカウントを安全に共有し、ユーザーを管理できます。"
       ]
     },
     "new_plans: Info": {
@@ -18837,6 +18966,24 @@
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "あなたの組織は ${ free } にアクセスできます。 ${ appName } のプレミアム機能にアクセスしたい場合は、組織の管理者にアップグレードを依頼してください。"
+      ],
+      "End-to-end encrypted": [
+        "エンドツーエンド暗号化"
+      ],
+      "Open source and independently audited": [
+        "オープンソースかつ独立監査済み"
+      ],
+      "Password security your whole team will actually use": [
+        "チーム全員が実際に使えるパスワードセキュリティ"
+      ],
+      "Protected by Swiss privacy law": [
+        "スイスプライバシー法によって保護"
+      ],
+      "Secure account sharing for teams": [
+        "チームでの安全なアカウント共有"
+      ],
+      "Strong unique passwords in one click": [
+        "ワンクリックで強力かつ固有のパスワードを生成"
       ]
     },
     "pass_signup_2023: Title": {
@@ -18891,6 +19038,60 @@
       ],
       "Team policies": [
         "チームポリシー"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } 台のデバイス"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "ユーザー1人あたり${ PASS_BASIC_DEVICES }台のデバイス"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最大${ PASS_BASIC_MAX_USERS }ユーザーまで"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } 個の保管庫"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "ユーザー1人あたり${ PASS_BASIC_VAULTS }個の保管庫"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } は無料です。アカウントは引き続き有効です。パスワード、パスキー、メモは保管庫に安全に保存され、いつでも自動入力できます。"
+      ],
+      "Detailed activity logs": [
+        "詳細なアクティビティログ"
+      ],
+      "Enterprise policies": [
+        "エンタープライズポリシー"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME }なし"
+      ],
+      "No policy management": [
+        "ポリシー管理なし"
+      ],
+      "No reporting": [
+        "報告なし"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "または、${ PLAN_NAMES[PLANS.PASS_BASIC] } を永久無料で継続：${ devices }、${ vaults }。${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO と SCIM"
+      ],
+      "Unlimited devices": [
+        "無制限のデバイス"
+      ],
+      "Unlimited seats": [
+        "無制限のシート"
+      ],
+      "Unlimited vaults": [
+        "無制限の保管庫"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BUSINESS] }にアップグレード"
+      ],
+      "You'll lose access to:": [
+        "以下の機能にアクセスできなくなります："
       ]
     },
     "PassFamilyPlan2024": {
@@ -25650,6 +25851,33 @@
       ],
       "Your subscriptions": [
         "あなたのサブスクリプション"
+      ],
+      "Create account": [
+        "アカウントの作成"
+      ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "${ PASS_APP_NAME } の設定を完了する"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "${ formattedDate } まで ${ trialPlanName } を無料で利用できます。"
+      ],
+      "Invite your team": [
+        "チームを招待する"
+      ],
+      "Manage passwords & vaults": [
+        "パスワードと保管庫を管理"
+      ],
+      "Nothing to import": [
+        "インポートするものがありません"
+      ],
+      "Review your organization's policies": [
+        "組織のポリシーを確認"
+      ],
+      "Session limit reached": [
+        "セッション制限に達しました"
+      ],
+      "Turn on single sign-on": [
+        "シングルサインオンを有効にする"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27218,6 +27446,29 @@
       ],
       "Yearly, ${ untilString }": [
         "毎年、${ untilString }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "ダウングレードの確認"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } を使い続ける"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } へダウングレード"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } / ${ total }"
+      ]
+    },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "URL を入力して、外部または公開カレンダーを購読できます。購読すると、そのカレンダーの読み取り専用バージョンが「その他のカレンダー」に追加されます。"
       ]
     }
   }

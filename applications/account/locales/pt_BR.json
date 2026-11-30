@@ -363,6 +363,12 @@
       ],
       "Zoom meeting links": [
         "Links da reunião do Zoom"
+      ],
+      "Pass Professional trial": [
+        "Avaliação do Pass Professional"
+      ],
+      "Reset member password": [
+        "Redefinir senha de membro"
       ]
     },
     "Accounts": {
@@ -2419,6 +2425,33 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Deny": [
+        "Negar"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "fazer o downgrade para o ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Invite teammates": [
+        "Convidar colegas de equipe"
+      ],
+      "Manage account": [
+        "Gerenciar conta"
+      ],
+      "Manage vaults": [
+        "Gerenciar cofres"
+      ],
+      "Review policies": [
+        "Revisar políticas"
+      ],
+      "Set up SSO": [
+        "Configurar SSO"
+      ],
+      "Skip for now": [
+        "Pular por enquanto"
+      ],
+      "Switch": [
+        "Alternar"
       ]
     },
     "action": {
@@ -6257,6 +6290,9 @@
       ],
       "Tailored made solutions for larger organizations with custom needs": [
         "Soluções sob medida para organizações maiores com necessidades personalizadas"
+      ],
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "Junte-se às mais de 100.000 organizações que já se beneficiam da segurança da ${ BRAND_NAME }"
       ]
     },
     "driveplus2024: Deal details": {
@@ -8409,6 +8445,24 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "Select a user from your organization.": [
+        "Selecione um usuário da sua organização."
+      ],
+      "This service account no longer exists.": [
+        "A conta de serviço não existe mais."
+      ],
+      "You do not have permission to create service accounts.": [
+        "Você não tem permissão para criar contas de serviço."
+      ],
+      "You do not have permission to delete service accounts.": [
+        "Você não tem permissão para excluir contas de serviço."
+      ],
+      "You do not have permission to make these changes.": [
+        "Você não tem permissão para fazer estar alterações."
+      ],
+      "You do not have permission to update service accounts.": [
+        "Você não tem permissão para atualizar contas de serviço."
       ]
     },
     "error": {
@@ -10399,7 +10453,7 @@
         "${ BRAND_NAME } nunca compartilha suas informações com terceiros. Os dados vêm das próprias análises da ${ BRAND_NAME } e da Constella Intelligence."
       ],
       "${ BRAND_NAME } only uses this access for the import. Google never gets access to your ${ BRAND_NAME } account.": [
-        "O ${ BRAND_NAME } usa esse acesso apenas para a importação. O Google nunca tem acesso à sua conta ${ BRAND_NAME }."
+        "A ${ BRAND_NAME } usa esse acesso apenas para a importação. O Google nunca tem acesso à sua conta ${ BRAND_NAME }."
       ],
       "${ BRAND_NAME } Pass Professional": [
         "${ BRAND_NAME } Pass Professional"
@@ -12547,7 +12601,7 @@
         "Da próxima vez que você entrar na sua outra conta"
       ],
       "Next, sign in to your Google Account and allow ${ BRAND_NAME } to access Google Drive. We'll import your files and folders to ${ DRIVE_APP_NAME }.": [
-        "Em seguida, entre na sua Conta do Google e permita que o ${ BRAND_NAME } acesse o Google Drive. Importaremos seus arquivos e pastas para o ${ DRIVE_APP_NAME }."
+        "Em seguida, entre na sua Conta do Google e permita que a ${ BRAND_NAME } acesse o Google Drive. Importaremos seus arquivos e pastas para o ${ DRIVE_APP_NAME }."
       ],
       "No account keys exist": [
         "Não existem chaves de conta"
@@ -14662,6 +14716,64 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dias"
+      ],
+      "${ nameElement } will be removed from your block list.": [
+        "${ nameElement } será removido da sua lista de bloqueios."
+      ],
+      "${ nameElement } will be removed from your spam list.": [
+        "${ nameElement } será removido da sua lista de spam."
+      ],
+      "Changed your mind?": [
+        "Mudou de ideia?"
+      ],
+      "Create account": [
+        "Criar conta"
+      ],
+      "Find your files": [
+        "Encontre seus arquivos"
+      ],
+      "Folders are where your messages are stored. A message can only be in one folder.": [
+        "As pastas são onde suas mensagens ficam armazenadas. Uma mensagem só pode estar em uma pasta."
+      ],
+      "If enabled, members can't reset their password without an administrator's approval.": [
+        "Se ativado, os membros não podem redefinir suas senhas sem uma aprovação do administrador."
+      ],
+      "Labels are tags that make your messages easier to search and filter. A message can have several labels.": [
+        "Os marcadores são etiquetas que facilitam a busca e a filtragem de suas mensagens. Uma mensagem pode ter vários marcadores."
+      ],
+      "Manage passwords & vaults": [
+        "Gerencie senhas e cofres"
+      ],
+      "No service accounts match your search.": [
+        "Nenhuma conta de serviço corresponde à sua pesquisa."
+      ],
+      "No service accounts yet. Add one to automate ${ BRAND_NAME } services.": [
+        "Nenhuma conta de serviço ainda. Adicione uma para automatizar os serviços da ${ BRAND_NAME }."
+      ],
+      "Review your policies": [
+        "Revise suas políticas"
+      ],
+      "Set the name and allocated licenses": [
+        "Configure o nome e as licenças atribuídas"
+      ],
+      "They'll be in a new folder in My files.": [
+        "Estarão em uma nova pasta na pasta Meus arquivos."
+      ],
+      "Welcome offer": [
+        "Oferta de boas-vindas"
+      ],
+      "With managed companies, you can add, edit, and disable access for organizations you oversee.": [
+        "Com empresas gerenciadas, você pode adicionar, editar e desativar o acesso das organizações que supervisiona."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Você pode fechar esta janela e continuar usando o ${ DRIVE_APP_NAME }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Sua avaliação gratuita termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -17078,6 +17190,9 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "Require admin approval": [
+        "Requer aprovação do administrador"
       ]
     },
     "label": {
@@ -19055,6 +19170,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Rastreamos a dark web para verificar se seus endereços ou aliases ${ BRAND_NAME } sofreram vazamento e alertarmos você imediatamente se encontrarmos alguma coisa."
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ]
     },
     "new_plans: feature highlight": {
@@ -19475,6 +19594,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Você pode ter mais de um administrador. Todos os administradores podem adicionar e gerenciar usuários, mas apenas o administrador principal tem controle sobre o faturamento."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Crie, edite e colabore em documentos com criptografia de ponta a ponta."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Crie, edite e colabore em planilhas com criptografia de ponta a ponta."
       ]
     },
     "new_plans: upgrade": {
@@ -19717,6 +19842,9 @@
       ],
       "Zoom video conferencing settings have been updated": [
         "As configurações de videoconferência do Zoom foram atualizadas"
+      ],
+      "Password resets now require administrator approval": [
+        "As redefinições de senha agora requerem a aprovação do administrador."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -20877,6 +21005,12 @@
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Sua organização tem acesso a ${ free }. Se você deseja acesso a recursos premium do ${ appName }, solicite a atualização ao administrador da sua organização."
+      ],
+      "End-to-end encrypted": [
+        "Criptografado de ponta a ponta"
+      ],
+      "Protected by Swiss privacy law": [
+        "Protegido pela lei de privacidade suíça"
       ]
     },
     "pass_signup_2023: Title": {
@@ -20932,6 +21066,50 @@
       ],
       "Team policies": [
         "Políticas de equipe"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } dispositivo",
+        "${ PASS_BASIC_DEVICES } dispositivos"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuário",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuário"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } limite de licença",
+        "${ PASS_BASIC_MAX_USERS } limite de licenças"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } cofre",
+        "${ PASS_BASIC_VAULTS } cofres"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cofre por usuário",
+        "${ PASS_BASIC_VAULTS } cofres por usuário"
+      ],
+      "Detailed activity logs": [
+        "Registos de atividade detalhados"
+      ],
+      "Enterprise policies": [
+        "Políticas empresariais"
+      ],
+      "No policy management": [
+        "Nenhum gerenciamento de política"
+      ],
+      "SSO and SCIM": [
+        "SSO e SCIM"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licenças ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Cofres ilimitados"
+      ],
+      "You'll lose access to:": [
+        "Você perderá acesso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -21654,6 +21832,9 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "e.g. ci-bot": [
+        "por ex. ci-bot"
       ]
     },
     "placeholder": {
@@ -28490,6 +28671,30 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "Create account": [
+        "Criar conta"
+      ],
+      "Deny password reset?": [
+        "Negar redefinição de senha?"
+      ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "Termine de configurar o ${ PASS_APP_NAME }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Obter ${ trialPlanName } gratuitamente até ${ formattedDate }."
+      ],
+      "Invite your team": [
+        "Convide sua equipe"
+      ],
+      "Manage passwords & vaults": [
+        "Gerenciar senhas e cofres"
+      ],
+      "Review your organization's policies": [
+        "Revise as politicas da sua organização"
+      ],
+      "Session limit reached": [
+        "O limite da sessão foi atingido"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28959,6 +29164,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Adicione um método de recuperação para recuperação de seus dados se você esquecer sua senha."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Adicione um e-mail ou telefone de recuperação para que você possa redefinir sua senha caso a esqueça."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Gere uma frase de recuperação para proteger sua conta contra a perda de dados."
       ]
     },
     "tooltip": {
@@ -30293,6 +30507,69 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "BYOE reminder": {
+      "Private email reminders in Gmail": [
+        "Lembrete de e-mail privado do Gmail"
+      ]
+    },
+    "member_password_reset": {
+      "${ n } member needs your approval.": [
+        "${ n } membro precisa da sua aprovação.",
+        "${ n } membros precisam da sua aprovação."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } membro solicitou uma redefinição de senha.",
+        "${ n } membros solicitaram uma redefinição de senha."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } usuário está esperando sua aprovação.",
+        "${ n } usuários estão esperando sua aprovação."
+      ],
+      "Approve": [
+        "Aprovar"
+      ],
+      "Approve password reset?": [
+        "Aprovar redefinição de senha?"
+      ],
+      "Approve requests?": [
+        "Aprovar solicitações?"
+      ],
+      "Deny": [
+        "Negar"
+      ],
+      "Password reset request approved": [
+        "Solicitação de redefinição de senha aprovada"
+      ],
+      "Password reset request denied": [
+        "Solicitação de redefinição de senha negada"
+      ],
+      "Requested at": [
+        "Solicitado em"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar downgrade"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Manter o ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Fazer o downgrade para o ${ passBasicPlanTitle }"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } de ${ total }"
+      ]
+    },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Para assinar um calendário externo ou público e suas atualizações, insira o URL. Uma versão somente leitura do calendário será adicionada a seus Outros calendários."
       ]
     }
   }

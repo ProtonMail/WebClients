@@ -1087,6 +1087,9 @@
       ],
       "Writing assistant seats": [
         "Imukan n umalal n tira"
+      ],
+      "Users": [
+        "Iseqdacen"
       ]
     },
     "Address action": {
@@ -2773,6 +2776,9 @@
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Tzemreḍ ad d-tketreḍ tidyanin s umasal (afaylu ICS).\nAfaylu ilaq ad yesɛu teɣzi tafellayt n ${ MAX_IMPORT_FILE_SIZE_STRING } rnu ad yili deg-s alamma ${ MAX_IMPORT_EVENTS_STRING } n tedyanin.\nMa yella afaylu-inek·inem meqqar aṭas, ttxil-k·m bḍu-t d ifuyla meẓẓiyen."
+      ],
+      "You've connected one external account address to ${ MAIL_APP_NAME }.": [
+        "Teqqneḍ yiwet n tansa n umiḍan azɣaray ɣer ${ MAIL_APP_NAME }."
       ]
     },
     "description": {
@@ -3703,6 +3709,9 @@
       ],
       "You have been invited to join ${ bannerOrganization }. ${ viewInviteButton }": [
         "Tettwanecdeḍ ad ternuḍ i${ bannerOrganization }. ${ viewInviteButton }"
+      ],
+      "Family plans do not currently support external accounts. Create a ${ BRAND_NAME } address before joining. ${ link }": [
+        "Iɣawasen n twacult ur ssedduyen ara tura imiḍanen izɣarayen. Snulfu-d tansa ${ BRAND_NAME } uqbel ad terneḍ ɣer-s. ${ link }"
       ]
     },
     "familyOffer_2023:Info for members section": {
@@ -5588,6 +5597,19 @@
       ],
       "Your plan is limited to 10 versions for up to 7 days": [
         "Tangalt n tmurt"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
+        "Rnu ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
+      ],
+      "Create a secure cloud for ${ memberCount } member": [
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n uɛeggal",
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n yiɛeggalen"
+      ],
+      "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
+        "Ad termseḍ arraz n usmad 1 n wayyur sdeffir ma yelteɣ umdakkel-ik ɣer uɣawas aseggasan, akked 2 n wayyuren sdeffir ma yelteɣ ɣer uɣawas ayyuran."
       ]
     },
     "info": {
@@ -5896,6 +5918,9 @@
       ],
       "Message shortcuts": [
         "Inegzumen n yizen"
+      ],
+      "Desktop app navigation": [
+        "Tunigin deg usnas n tnarit"
       ]
     },
     "Knowledge base link label": {
@@ -6951,6 +6976,9 @@
       ],
       "What’s this?": [
         "D acu-t wa?"
+      ],
+      "Resume now": [
+        "Kemmel tura"
       ]
     },
     "Link label (optional)": {
@@ -7068,6 +7096,9 @@
       ],
       "You’ve been invited to try ${ MAIL_APP_NAME }": [
         "Tettwanecdeḍ ad tɛerḍeḍ ${ MAIL_APP_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "mail_signup_2024: title": {
@@ -7705,6 +7736,10 @@
       "Support for ${ n } custom email domain": [
         "Asefrek i ${ n } taɣult n yimayl udmawan",
         "Asefrek i ${ n } tiɣula n yimayl udmawan"
+      ],
+      "${ n } country": [
+        "${ n } tmurt",
+        "${ n } tmura"
       ]
     },
     "news": {
@@ -8170,6 +8205,12 @@
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Atig yettwasenqsen s wudem uzzig yeṣleḥ i ${ subscriptionLength } n wayyur amezwaru.",
         "Atig yettwasenqsen s wudem uzzig yeṣleḥ i ${ subscriptionLength } n wayyuren imezwura."
+      ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "Yedda ${ rate }\\% n tewsiwin:${ taxAmountElement }"
+      ],
+      "Taxes ${ rate }%": [
+        "Tiwsiwin ${ rate }%"
       ]
     },
     "Payments.Error": {
@@ -10524,6 +10565,9 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "Amiḍan-ik·im azɣaray yezmer ad yessaweḍ talast n tehri-ines n 24 yisragen. ${ BRAND_NAME } ad yeεreḍ ad ikemmel aktar s zzerb."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tafyirt-ik n tririt d taqdimt. Awi-d yiwet tamaynut akken mazal ad tizmireḍ ad d-terreḍ isefka-ik."
       ]
     },
     "Tooltip; share calendar modal ": {
@@ -10848,6 +10892,9 @@
       ],
       "Your free trial ends on ${ textDate }. ${ action }": [
         "Aneɛruḍ-ik n baṭel ad ifakk deg ${ textDate }. ${ action }"
+      ],
+      "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
+        "Taremt-ik ad tfakk deg ${ textDate }. Ur tettxelliṣeḍ ara ma yella tsemmteḍ uqbel ${ textDate }.${ action }"
       ]
     },
     "Warning for domain modal": {
@@ -11098,6 +11145,24 @@
       ],
       "Yearly, ${ untilString }": [
         "S useggas, ${ untilString }"
+      ]
+    },
+    "collider_2025: feature": {
+      "Basic chat history": [
+        "Azray n udiwenni agejdan"
+      ],
+      "Unlimited daily chats": [
+        "Idiwenniten n yal ass war tilisa"
+      ]
+    },
+    "meet_2025: Addon": {
+      "${ price } per seat": [
+        "${ price } i teɣsert"
+      ]
+    },
+    "Provider option": {
+      "Yahoo": [
+        "Yahoo"
       ]
     }
   }

@@ -237,6 +237,24 @@
       ],
       "VPN session details": [
         "Informations de la session VPN"
+      ],
+      "Business referral link": [
+        "Lien de parrainage professionnel"
+      ],
+      "Desktop and mobile apps": [
+        "Applications mobiles et de bureau"
+      ],
+      "Pass Professional trial": [
+        "Version d'essai Pass Professional"
+      ],
+      "Receive misaddressed emails": [
+        "Recevoir des messages mal adressés"
+      ],
+      "Reset member password": [
+        "Réinitialiser le mot de passe de l'utilisateur"
+      ],
+      "Subscription end date": [
+        "Date de fin d'abonnement"
       ]
     },
     "Accounts": {
@@ -2233,6 +2251,24 @@
       ],
       "Zoom out": [
         "Zoom arrière"
+      ],
+      "Deny": [
+        "Refuser"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Manage account": [
+        "Gérer le compte"
+      ],
+      "Set up SSO": [
+        "Configurer le SSO"
+      ],
+      "Skip for now": [
+        "Ignorer pour le moment"
+      ],
+      "Switch": [
+        "Basculer"
       ]
     },
     "action": {
@@ -8151,6 +8187,15 @@
       ],
       "Zero keys reactivated": [
         "Aucune clé n'est réactivée."
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "Impossible de déplacer un élément dont le nom n'est pas valable. Vous devez d'abord le renommer."
+      ],
+      "Move operation aborted": [
+        "L'opération de déplacement a été interrompue"
+      ],
+      "You can only upload a new version to a file": [
+        "Vous ne pouvez mettre à jour un fichier qu'avec une nouvelle version"
       ]
     },
     "error": {
@@ -9299,6 +9344,9 @@
       ],
       "User - ${ userPrice }": [
         "Utilisateur - ${ userPrice }"
+      ],
+      "In addition to connection monitoring, private gateways let you grant access by user or group - all running on dedicated servers with static IPs.": [
+        "Outre la surveillance des connexions, les passerelles privées vous permettent d'accorder l'accès par utilisateur ou par groupe, le tout sur des serveurs dédiés dotés d'adresses IP statiques."
       ]
     },
     "Get help": {
@@ -14248,6 +14296,56 @@
       ],
       "Zoom meeting": [
         "réunion Zoom"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } jour",
+        "${ daysRemaining } jours"
+      ],
+      "${ membersWithoutRecovery } member has not set up a recovery method.": [
+        "${ membersWithoutRecovery } membre n'a pas configuré de méthode de récupération",
+        "${ membersWithoutRecovery } membres n'ont pas configuré de méthode de récupération"
+      ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** ne pourra pas réinitialiser son mot de passe avec cette demande. Êtes-vous certain de vouloir poursuivre ?"
+      ],
+      "Changed your mind?": [
+        "Vous avez changé d'avis ?"
+      ],
+      "Create account": [
+        "Créer un compte"
+      ],
+      "Find your files": [
+        "Retrouvez vos fichiers"
+      ],
+      "If enabled, members can't reset their password without an administrator's approval.": [
+        "Lorsque cette fonctionnalité est activée, les membres ne peuvent pas réinitialiser leur mot de passe sans l'approbation d'un administrateur."
+      ],
+      "Manage account recovery settings for your organization members.": [
+        "Gérez les paramètres de récupération pour les membres de votre organisation."
+      ],
+      "Nothing happens automatically.": [
+        "Rien ne se fait tout automatiquement."
+      ],
+      "Runs in the background": [
+        "Fonctionnement en arrière-plan"
+      ],
+      "They'll be in a new folder in My files.": [
+        "I va y avoir un nouveau dossier dans Mes Fichiers"
+      ],
+      "Turn on SSO": [
+        "Activer le SSO"
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Nous copions vos fichiers depuis Google Drive vers ${ DRIVE_APP_NAME }."
+      ],
+      "Welcome offer": [
+        "Offre de bienvenue"
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Vous pouvez fermer ceci et continuer à utiliser ${ DRIVE_APP_NAME }."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Votre importation a débuté, mais elle se mettre en pause si votre stockage est rempli. Changez d'abonnement maintenant pour pouvoir héberger tous vos fichiers."
       ]
     },
     "info": {
@@ -16638,6 +16736,9 @@
       ],
       "ZIP code": [
         "Code postal"
+      ],
+      "Require admin approval": [
+        "Ceci nécessite l'approbation de votre administrateur."
       ]
     },
     "label": {
@@ -18530,6 +18631,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Nous analysons le dark web et vérifions si vos adresses ou vos alias ${ BRAND_NAME } ont été divulgués et nous vous informons immédiatement des résultats."
+      ],
+      "${ n } device": [
+        "${ n } appareil",
+        "${ n } appareils"
       ]
     },
     "new_plans: feature highlight": {
@@ -19192,6 +19297,12 @@
       ],
       "Zoom video conferencing settings have been updated": [
         "Les paramètres de vidéoconférence de Zoom ont été mis à jour."
+      ],
+      "Members can now reset their password with their recovery phrase": [
+        "Les membres peuvent maintenant réinitialiser leur mot de passe avec leur phrase de récupération."
+      ],
+      "Password resets now require administrator approval": [
+        "La réinitialisation des mots de passe nécessite maintenant l'approbation d'un administrateur."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -20304,6 +20415,18 @@
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Votre organisation a accès à ${ free }. Pour profiter des fonctionnalités premium de ${ appName }, demandez à l'administrateur de votre organisation de changer d'abonnement."
+      ],
+      "End-to-end encrypted": [
+        "Chiffré de bout en bout"
+      ],
+      "Open source and independently audited": [
+        "Open source et audité de manière indépendante"
+      ],
+      "Protected by Swiss privacy law": [
+        "Protégé par la loi Suisses sur la vie privée"
+      ],
+      "Strong unique passwords in one click": [
+        "Des mots de passe puissants et uniques en un seul clic"
       ]
     },
     "pass_signup_2023: Title": {
@@ -20359,6 +20482,46 @@
       ],
       "Team policies": [
         "Règles d'équipe"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } appareil",
+        "${ PASS_BASIC_DEVICES } appareils"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } appareil par utilisateur",
+        "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } coffre-fort",
+        "${ PASS_BASIC_VAULTS } coffres-forts"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
+        "${ PASS_BASIC_VAULTS } coffres-forts par utilisateur"
+      ],
+      "Enterprise policies": [
+        "Politiques de l'entreprise"
+      ],
+      "No reporting": [
+        "Aucun rapport"
+      ],
+      "SSO and SCIM": [
+        "SSO et SCIM"
+      ],
+      "Unlimited devices": [
+        "Nombre illimité d'appareils"
+      ],
+      "Unlimited seats": [
+        "Nombre illimité d'accès"
+      ],
+      "Unlimited vaults": [
+        "Nombre illimité de coffres-forts"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Passer à ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Vous perdrez l'accès à :"
       ]
     },
     "PassFamilyPlan2024": {
@@ -23438,6 +23601,9 @@
       ],
       "You’re invited to join 100M+ people who chose to stay in control of their data with ${ BRAND_NAME }'s encrypted ecosystem.": [
         "Vous êtes invité à rejoindre plus de 100 millions de personnes qui ont choisi de garder le contrôle de leurs données grâce à l'écosystème chiffré de ${ BRAND_NAME }."
+      ],
+      "We couldn't finish setting up your account. Please contact support.": [
+        "Nous n'avons pas pu finaliser la création de votre compte. Veuillez contacter le service d'assistance."
       ]
     },
     "Signup label": {
@@ -27714,6 +27880,30 @@
       ],
       "Your subscriptions": [
         "Vos abonnements"
+      ],
+      "Create account": [
+        "Créer un compte"
+      ],
+      "Deny password reset?": [
+        "Refuser la réinitialisation du mot de passe ?"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Obtenir ${ trialPlanName } gratuitement jusqu'au ${ formattedDate }."
+      ],
+      "Invite your team": [
+        "Inviter votre équipe"
+      ],
+      "Migration summary": [
+        "Résumé de la migration"
+      ],
+      "Session limit reached": [
+        "La limite de session a été atteinte"
+      ],
+      "Turn on single sign-on": [
+        "Activer l'authentification unique"
+      ],
+      "Wrong Gmail account": [
+        "Mauvais compte Gmail"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29448,6 +29638,72 @@
       ],
       "Yearly, ${ untilString }": [
         "Chaque année, ${ untilString }"
+      ]
+    },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } a demandé la réinitialisation du mot de passe pour son compte ${ BRAND_NAME }."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } membre attend votre validation.",
+        "${ n } membres attendent votre validation."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } membre a demandé la réinitialisation de son mot de passe.",
+        "${ n } membres ont demandé la réinitialisation de leur mot de passe."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } utilisateur est dans l'attente de votre approbation.",
+        "${ n } utilisateurs sont dans l'attente de votre approbation."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } utilisateur a demandé la réinitialisation du mot de passe pour son compte ${ BRAND_NAME }.",
+        "${ n } utilisateurs ont demandé la réinitialisation du mot de passe pour leur compte ${ BRAND_NAME }."
+      ],
+      "Approve": [
+        "Approuver"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Veuillez approuver uniquement si vous avez confirmé la demande auprès de l'utilisateur. Il pourra alors configurer un nouveau mot de passe."
+      ],
+      "Approve password reset?": [
+        "Souhaitez-vous approuver la réinitialisation du mot de passe ?"
+      ],
+      "Approve password resets?": [
+        "Souhaitez-vous approuver la réinitialisation du mot de passe ?"
+      ],
+      "Approve requests?": [
+        "Souhaitez-vous approuver ces demandes ?"
+      ],
+      "Deny": [
+        "Refuser"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Entrez le code de confirmation qui apparaît sur l'écran de l'utilisateur."
+      ],
+      "Password reset request approved": [
+        "La demande de réinitialisation du mot de passe a été approuvée"
+      ],
+      "Password reset request denied": [
+        "Votre demande de réinitialisation du mot de passe a été refusée."
+      ],
+      "Requested at": [
+        "Demandé à"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmer le passage à un abonnement inférieur"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Passer à un abonnement inférieur à ${ passBasicPlanTitle }"
+      ]
+    },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Pour vous abonner à un calendrier externe ou public et à ses mises à jour, saisissez l'URL. Une version en lecture seule du calendrier sera ajoutée à vos Autres calendriers."
       ]
     }
   }

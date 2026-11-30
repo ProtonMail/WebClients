@@ -1885,6 +1885,15 @@
       ],
       "Zoom out": [
         "تصغير"
+      ],
+      "Deny": [
+        "رفض"
+      ],
+      "Special Offer": [
+        "عرض خاص"
+      ],
+      "Switch to ${ planName }": [
+        "التبديل إلى ${ planName }"
       ]
     },
     "action": {
@@ -2431,6 +2440,9 @@
       ],
       "Your trial ends on ${ trialEndDate }. Add a payment method whenever you’re ready to keep using all ${ planTitle } features. You’ll only be charged once it’s added.": [
         "تنتهي فترتك التجريبية في ${ trialEndDate }. أضف طريقة دفع عندما تكون مستعدًا لمواصلة استخدام جميع ميزات ${ planTitle }. ولن يتم تحصيل أي رسوم منك إلا بعد إضافتها."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "يمكنك الحصول على ما يصل إلى ${ TRIAL_MAX_SCRIBE_SEATS } مقاعد لمساعد الكتابة من ${ LUMO_SHORT_APP_NAME } خلال الفترة التجريبية."
       ]
     },
     "b2b_trials_Action": {
@@ -3441,6 +3453,12 @@
         "الإجمالي لمدة ${ cycle } أشهر",
         "الإجمالي لمدة ${ cycle } شهرًا",
         "الإجمالي لمدة ${ cycle } شهر"
+      ],
+      "Amount due after trial": [
+        "المبلغ المستحق بعد انتهاء الفترة التجريبية"
+      ],
+      "Amount due now": [
+        "المبلغ المستحق الآن"
       ]
     },
     "Collapsible tooltip": {
@@ -13752,6 +13770,9 @@
       ],
       "Week view": [
         "عرض الأسبوع"
+      ],
+      "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
+        "فتح ${ LUMO_SHORT_APP_NAME } / التركيز على حقل الإدخال"
       ]
     },
     "Keyboard shortcut name, switch to Calendar": {
@@ -15557,6 +15578,9 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "Deals, offers, and marketing emails": [
+        "رسائل الصفقات والعروض والتسويق"
       ]
     },
     "label": {
@@ -18540,6 +18564,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "يبدأ اشتراكك الكامل في ${ planTitle } في ${ boldEndDate }."
+      ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**يمكنك الإلغاء في أي وقت قبل ذلك.** وستتمكن من استخدام ${ planTitle } حتى انتهاء الفترة التجريبية مجانًا."
       ]
     },
     "Option": {
@@ -19697,6 +19724,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "اشتراكك الحالي به خصم حالي. الانتقال إلى هذا العرض الترويجي الجديد يعني أن الخصم الحالي لن يتم تطبيقه بعد الآن."
+      ],
+      "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
+        "ادفع باستخدام ${ IDEAL_WERO_BRAND_NAME }"
       ]
     },
     "Payments.Error": {
@@ -26586,6 +26616,12 @@
       ],
       "Your subscriptions": [
         "اشتراكاتك"
+      ],
+      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
+        "تنبيه: حساب Gmail هذا مرتبط بحساب آخر لدى ${ BRAND_NAME }."
+      ],
+      "Subscribe to ${ planTitle }": [
+        "اشترك في ${ planTitle }"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

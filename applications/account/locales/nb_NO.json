@@ -366,6 +366,12 @@
       ],
       "Zoom meeting links": [
         "Koblinger til Zoom-møter"
+      ],
+      "Onboarding checklist": [
+        "Sjekkliste for å komme i gang"
+      ],
+      "Pass Professional trial": [
+        "Prøveperiode for Pass Professional"
       ]
     },
     "Accounts": {
@@ -2404,6 +2410,57 @@
       ],
       "Zoom out": [
         "Zoom ut"
+      ],
+      "Back to menu": [
+        "Tilbake til meny"
+      ],
+      "Continue with trial - no payment required": [
+        "Fortsett med prøveperioden - ingen betaling kreves"
+      ],
+      "Deny": [
+        "Nekt"
+      ],
+      "Dismiss notification": [
+        "Lukk varsel"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to today": [
+        "Gå til i dag"
+      ],
+      "Invite teammates": [
+        "Inviter lagkamerater"
+      ],
+      "Manage account": [
+        "Administrer konto"
+      ],
+      "Manage vaults": [
+        "Administrer hvelv"
+      ],
+      "Next contact": [
+        "Neste kontakt"
+      ],
+      "No thanks, opt out of the trial": [
+        "Nei takk, avslutt prøveperioden"
+      ],
+      "Previous contact": [
+        "Forrige kontakt"
+      ],
+      "Remove logo": [
+        "Fjern logo"
+      ],
+      "Review policies": [
+        "Gjennomgå retningslinjer"
+      ],
+      "Set up SSO": [
+        "Konfigurer SSO"
+      ],
+      "Skip for now": [
+        "Hopp over denne gangen"
+      ],
+      "Switch": [
+        "Bytt"
       ]
     },
     "action": {
@@ -2544,6 +2601,13 @@
       ],
       "Writing assistant seats": [
         "Skriveassistentseter"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent sete",
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
       ]
     },
     "Address action": {
@@ -5321,6 +5385,9 @@
       ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Vi oppdaget feil i flere rader under importen, se over CSV-filen."
+      ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Brukere på planen din kan bare inviteres via e-post. Fjern 'Passord'-kolonnen og prøv igjen."
       ]
     },
     "cta": {
@@ -6239,6 +6306,9 @@
       ],
       "Tailored made solutions for larger organizations with custom needs": [
         "Skreddersydde løsninger for større organisasjoner med spesifikke behov"
+      ],
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "Bli med de 100 000+ organisasjonene som allerede drar nytte av ${ BRAND_NAME }s sikkerhet"
       ]
     },
     "driveplus2024: Deal details": {
@@ -8442,6 +8512,21 @@
       ],
       "Zero keys reactivated": [
         "Null nøkler aktivert på nytt"
+      ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente nøklene til den inviterte"
+      ],
+      "Failed to load the membership": [
+        "Kunne ikke laste medlemskapet"
+      ],
+      "Failed to load the membership data": [
+        "Kunne ikke laste inn medlemskapsdataene"
+      ],
+      "Failed to verify membership": [
+        "Kunne ikke bekrefte medlemskapet"
+      ],
+      "Some invitations could not be loaded": [
+        "Noen invitasjoner kunne ikke lastes inn"
       ]
     },
     "error": {
@@ -9234,6 +9319,12 @@
       ],
       "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
         "Enheten din kunne ikke fullføre forespørselen om sikkerhetsnøkkel. Prøv på nytt, eller registrer nøkkelen fra en annen enhet."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Prøv igjen."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Enheten din kunne ikke fullføre forespørselen om sikkerhetsnøkkel. Prøv på nytt, eller bruk en annen påloggingsmetode."
       ]
     },
     "fido2: Info": {
@@ -14725,6 +14816,113 @@
       ],
       "Zoom meeting": [
         "Zoom-møte"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dager"
+      ],
+      "${ membersWithoutRecovery } member has not set up a recovery method.": [
+        "${ membersWithoutRecovery } medlem har ikke angitt en gjenopprettingsmetode.",
+        "${ membersWithoutRecovery } medlemmer har ikke angitt en gjenopprettingsmetode."
+      ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** vil ikke kunne tilbakestille passordet med denne forespørselen. Er du sikker?"
+      ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Noen få raske trinn for å beskytte organisasjonen din."
+      ],
+      "Changed your mind?": [
+        "Ombestemt deg?"
+      ],
+      "Create account": [
+        "Opprett konto"
+      ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "Utforsk ubegrensede aliaser, teamhvelv, SSO og adminretningslinjer – ingen forpliktelse."
+      ],
+      "Find your files": [
+        "Finn filene dine"
+      ],
+      "If disabled, organization members won't be able to add 2FA codes to their items, and existing ones won't be generated or autofilled. Nothing is deleted.": [
+        "Hvis dette er deaktivert, kan ikke medlemmer av organisasjonen legge til 2FA-koder i elementene sine, og eksisterende koder blir verken generert eller fylt ut automatisk. Ingenting slettes."
+      ],
+      "If disabled, organization members won't be able to save passkeys in ${ PASS_APP_NAME } or sign in with them. Nothing is deleted.": [
+        "Hvis dette er deaktivert, kan ikke medlemmer av organisasjonen lagre tilgangsnøkler i ${ PASS_APP_NAME }, eller logge på med dem. Ingenting slettes."
+      ],
+      "If enabled, members can't reset their password without an administrator's approval.": [
+        "Hvis aktivert, kan ikke medlemmer tilbakestille passordet sitt uten godkjenning fra administrator."
+      ],
+      "Invite your team to join": [
+        "Inviter teamet ditt til å bli med"
+      ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "La teamet ditt logge inn med den eksisterende identitetsleverandøren din i stedet for et eget ${ PASS_APP_NAME }-passord."
+      ],
+      "Manage account recovery settings for your organization members.": [
+        "Administrer kontogjenopprettingsinnstillinger for organisasjonsmedlemmene dine."
+      ],
+      "Manage passwords & vaults": [
+        "Administrer passord og hvelv"
+      ],
+      "Nothing happens automatically.": [
+        "Ingenting skjer automatisk."
+      ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "Du kan avslutte prøveperioden når som helst – da går du tilbake til gratisnivået ${ freePlanName }. Elementer som overskrider grensene for gratisnivået, forblir synlige, men skrivebeskyttede."
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "Organiser pålogginger i delte hvelv og kontroller hvem i teamet ditt som har tilgang til hver enkelt."
+      ],
+      "Review your policies": [
+        "Gjennomgå retningslinjene dine"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "Angi krav til passord, håndhevelse av 2FA og delingsregler for å holde teamets hvelv sikre."
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "Slutt å dele passord via e-post eller chat. Inviter kollegaer til et kryptert teamhvelv og administrer tilgang fra ett sted."
+      ],
+      "They'll be in a new folder in My files.": [
+        "De vil være i en ny mappe i Mine filer."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Denne funksjonen støttes ikke i planen din. Kontakt administratoren din for å få tilgang."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+      ],
+      "Try everything free until ${ formattedDate }.": [
+        "Prøv alt gratis til ${ formattedDate }."
+      ],
+      "Turn on SSO": [
+        "Slå på SSO"
+      ],
+      "UnionPay logo": [
+        "UnionPay-logo"
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Vi kopierer filene dine fra Google Disk til ${ DRIVE_APP_NAME }."
+      ],
+      "Welcome offer": [
+        "Velkomsttilbud"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Det selges ikke lenger skriveassistentseter."
+      ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "Du har opprettet ${ PASS_APP_NAME } for Business-kontoen din. Det er her alt begynner – hvelv, teammedlemmer og alle innlogginger samlet på ett sted."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Tilgangen din blir snart begrenset. ${ subscribeLink } for å beholde fordelene med ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveperiode avsluttes om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for å beholde dine ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } fordeler."
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "Prøveperioden din går ikke over til et betalt abonnement uten ditt uttrykkelige samtykke. Vi minner deg på det før den utløper."
       ]
     },
     "info": {
@@ -14744,6 +14942,9 @@
     "Info (Scribe)": {
       "Helps write, reply to, and proofread emails. If disabled only administrators will have access. Manage for individual users in ${ userAndAddresses } or ${ addMoreSeats }": [
         "Hjelper med å skrive, svare på og korrekturlese e-poster. Hvis deaktivert, vil kun administratorer ha tilgang. Administrer for individuelle brukere i ${ userAndAddresses } eller ${ addMoreSeats }"
+      ],
+      "Helps write, reply to, and proofread emails. If disabled only administrators will have access. Manage for individual users in ${ userAndAddresses }.": [
+        "Hjelper med å skrive, svare på og korrekturlese e-poster. Hvis deaktivert, vil kun administratorer ha tilgang. Administrer for individuelle brukere i ${ userAndAddresses }."
       ]
     },
     "Info (sub-heading)": {
@@ -17135,6 +17336,15 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Passord for ${ BRAND_NAME }-kontoen"
+      ],
+      "Allow storing passkeys": [
+        "Tillat lagring av tilgangsnøkler"
+      ],
+      "Require admin approval": [
+        "Krev administratorgodkjenning"
       ]
     },
     "label": {
@@ -17211,6 +17421,9 @@
       ],
       "Valid ${ group.name } record found": [
         "Gyldig ${ group.name }-post funnet"
+      ],
+      "Leave field blank": [
+        "La feltet stå tomt"
       ]
     },
     "Label for new member": {
@@ -17564,6 +17777,9 @@
       ],
       "What’s this?": [
         "Hva er det der?"
+      ],
+      "Customer Support": [
+        "Kundestøtte"
       ]
     },
     "Link (Scribe)": {
@@ -19036,6 +19252,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi skanner det mørke nettet for å sjekke om ${ BRAND_NAME }-adressene eller aliasene dine har blitt lekket, og varsler deg umiddelbart hvis vi finner noe."
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ]
     },
     "new_plans: feature highlight": {
@@ -19157,6 +19377,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Du får en kampanjepris på det nåværende abonnementet ditt. Hvis du nedgraderer kontoen vil du miste kampanjeprisen og den vil ikke være tilgjengelig hvis du forsøker å abonnere igjen."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for alltid for små team til å dele kontoer og administrere brukere på en sikker måte."
       ]
     },
     "new_plans: Info": {
@@ -19456,6 +19679,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Du kan ha mer enn en administrator. Alle administratorere kan legge til og behandle brukere, men kun primæradministratoren har kontroll på fakturering."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte dokumenter."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte regneark."
       ]
     },
     "new_plans: upgrade": {
@@ -19698,6 +19927,12 @@
       ],
       "Zoom video conferencing settings have been updated": [
         "Videokonferanseinnstillinger for Zoom er oppdatert"
+      ],
+      "Members can now reset their password with their recovery phrase": [
+        "Medlemmer kan nå tilbakestille passordet med gjenopprettingsfrasen"
+      ],
+      "Password resets now require administrator approval": [
+        "Tilbakestilling av passord krever nå administratorgodkjenning"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -20858,6 +21093,24 @@
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Organisasjonen din har tilgang til ${ free }. Hvis du ønsker å få tilgang til ${ appName }-premiumfunksjoner, spør organisasjonsadministratoren om å oppgradere."
+      ],
+      "End-to-end encrypted": [
+        "Ende-til-ende-kryptert"
+      ],
+      "Open source and independently audited": [
+        "Åpen kildekode og uavhengig revidert"
+      ],
+      "Password security your whole team will actually use": [
+        "Passordsikkerhet hele teamet ditt faktisk vil bruke"
+      ],
+      "Protected by Swiss privacy law": [
+        "Beskyttet av sveitsisk personvernlov"
+      ],
+      "Secure account sharing for teams": [
+        "Sikker deling av konto for team"
+      ],
+      "Strong unique passwords in one click": [
+        "Sterke unike passord med ett klikk"
       ]
     },
     "pass_signup_2023: Title": {
@@ -20913,6 +21166,65 @@
       ],
       "Team policies": [
         "Retningslinjer for teamet"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } enhet",
+        "${ PASS_BASIC_DEVICES } enheter"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per bruker",
+        "${ PASS_BASIC_DEVICES } enheter per bruker"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Grense på ${ PASS_BASIC_MAX_USERS } sete",
+        "Grense på ${ PASS_BASIC_MAX_USERS } seter"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } hvelv",
+        "${ PASS_BASIC_VAULTS } hvelv"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } hvelv per bruker",
+        "${ PASS_BASIC_VAULTS } hvelv per bruker"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Kontoen din forblir aktiv. Passordene, passordene og notatene dine er trygge i hvelvet ditt, klare til å fylles ut automatisk."
+      ],
+      "Detailed activity logs": [
+        "Detaljerte aktivitetslogger"
+      ],
+      "Enterprise policies": [
+        "Retningslinjer for bedrifter"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen administrasjon av retningslinjer"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Eller bli på ${ PLAN_NAMES[PLANS.PASS_BASIC] }, alltid gratis: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO og SCIM"
+      ],
+      "Unlimited devices": [
+        "Ubegrenset antall enheter"
+      ],
+      "Unlimited seats": [
+        "Ubegrenset antall seter"
+      ],
+      "Unlimited vaults": [
+        "Ubegrenset antall hvelv"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Oppgrader til ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Du mister tilgangen til:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -28456,6 +28768,36 @@
       ],
       "Your subscriptions": [
         "Dine abonnementer"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
+      "Create account": [
+        "Opprett konto"
+      ],
+      "Deny password reset?": [
+        "Avvise tilbakestilling av passord?"
+      ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "Fullfør oppsettet av ${ PASS_APP_NAME }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Få ${ trialPlanName } gratis til ${ formattedDate }."
+      ],
+      "Invite your team": [
+        "Inviter teamet ditt"
+      ],
+      "Manage passwords & vaults": [
+        "Administrer passord og hvelv"
+      ],
+      "Review your organization's policies": [
+        "Gjennomgå organisasjonens retningslinjer"
+      ],
+      "Session limit reached": [
+        "Øktgrensen nådd"
+      ],
+      "Turn on single sign-on": [
+        "Slå på enkel pålogging"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29570,6 +29912,69 @@
       ],
       "Your plan": [
         "Din plan"
+      ],
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per bruker"
+      ],
+      "${ storage } shared": [
+        "${ storage } delt"
+      ],
+      "10 years": [
+        "10 år"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Et nivå av ${ VPN_APP_NAME }-servere med høyere kapasitet: langt færre deler hver server, og de bruker IP-adresser som eies av ${ BRAND_NAME }. Hurtigtilkobling velger dem automatisk der de er tilgjengelige."
+      ],
+      "Calendars": [
+        "Kalendere"
+      ],
+      "Custom email domains": [
+        "Egendefinerte e-postdomener"
+      ],
+      "Email addresses": [
+        "E-postadresser"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliaser"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Oppkalt etter støttespillerne i folkefinansieringen som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } mulig i 2014. Alle premiumtjenester fra ${ BRAND_NAME } i ett abonnement."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nye ${ BRAND_NAME }-tjenester til ingen ekstra kostnad"
+      ],
+      "Password vaults": [
+        "Passordhvelv"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Calendar, Drive og Pass"
+      ],
+      "Previous versions": [
+        "Tidligere versjoner"
+      ],
+      "Storage": [
+        "Lagringsplass"
+      ],
+      "Subscribers only": [
+        "Kun abonnenter"
+      ],
+      "Ultra servers": [
+        "Ultra-servere"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra-servere, reservert for deg"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "Opptil ${ limit }"
+      ],
+      "Users": [
+        "Brukere"
+      ],
+      "VPN devices at once": [
+        "VPN-enheter på en gang"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -30214,6 +30619,157 @@
       ],
       "Yearly, ${ untilString }": [
         "Årlig, ${ untilString }"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
+      ]
+    },
+    "dark_web_monitoring: Action": {
+      "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
+        "Oppgrader for å aktivere ${ DARK_WEB_MONITORING_NAME }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2x så mye bruk som Basic"
+      ],
+      "5x Plus usage": [
+        "5x Plus bruk"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "API-tilgang med ${ credit } i månedlig kreditt"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "API-tilgang med ${ credit } i månedlig kreditt per bruker"
+      ],
+      "Everything in Basic, and:": [
+        "Alt i Basic, og:"
+      ],
+      "Everything in Free, and:": [
+        "Alt i Free-planen, og:"
+      ],
+      "Everything in Plus, and:": [
+        "Alt i Plus, og:"
+      ],
+      "Extended image generation": [
+        "Utvidet bildegenerering"
+      ],
+      "Includes:": [
+        "Inkluderer:"
+      ],
+      "Limited image generation": [
+        "Begrenset bildegenerering"
+      ],
+      "Limited messages and chat history": [
+        "Begrenset antall meldinger og chathistorikk"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenset antall ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "Maximum image generation": [
+        "Maksimalt antall bildegenereringer"
+      ],
+      "Maximum Skills and Projects": [
+        "Maksimalt antall ferdigheter og prosjekter"
+      ],
+      "More image generation": [
+        "Mer bildegenerering"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Flere ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "More usage": [
+        "Mer bruk"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "For koding og bygging"
+      ],
+      "For everyday chats": [
+        "For hverdagschatter"
+      ],
+      "For getting more done": [
+        "For å få gjort mer"
+      ]
+    },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } har bedt om å tilbakestille passordet til ${ BRAND_NAME }-kontoen sin."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } medlem trenger din godkjenning.",
+        "${ n } medlemmer trenger din godkjenning."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } medlem ba om tilbakestilling av passord.",
+        "${ n } medlemmer ba om tilbakestilling av passord."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } bruker venter på din godkjenning.",
+        "${ n } brukere venter på din godkjenning."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } bruker har bedt om å tilbakestille passordet til ${ BRAND_NAME }-kontoen sin.",
+        "${ n } brukere har bedt om å tilbakestille passordet til ${ BRAND_NAME }-kontoen sin."
+      ],
+      "Approve": [
+        "Godkjenn"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Godkjenn bare hvis du har bekreftet denne forespørselen med brukeren. De vil da sette et nytt passord."
+      ],
+      "Approve password reset?": [
+        "Godkjenne tilbakestilling av passord?"
+      ],
+      "Approve password resets?": [
+        "Godkjenne tilbakestilling av passord?"
+      ],
+      "Approve requests?": [
+        "Godkjenne forespørsler?"
+      ],
+      "Deny": [
+        "Avvis"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Skriv inn bekreftelseskoden som vises på brukerens skjerm."
+      ],
+      "Password reset request approved": [
+        "Forespørsel om tilbakestilling av passord godkjent"
+      ],
+      "Password reset request denied": [
+        "Forespørsel om tilbakestilling av passord ble avslått"
+      ],
+      "Requested at": [
+        "Forespurt kl."
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekreft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } av ${ total }"
+      ]
+    },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "For å abonnere på en ekstern eller offentlig kalender med oppdateringer, legg til nettadressen. En skrivebeskyttet versjon av kalenderen vil bli lagt til dine Andre kalendere."
       ]
     }
   }

@@ -45,7 +45,7 @@
         "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vita åtgärd. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
@@ -357,6 +357,21 @@
       ],
       "Zoom meeting links": [
         "Zoom möteslänkar"
+      ],
+      "Encryption backup file": [
+        "Krypterad säkerhetskopia"
+      ],
+      "Onboarding checklist": [
+        "Checklista för att komma igång"
+      ],
+      "Pass Professional trial": [
+        "Pass Professional försöksperiod"
+      ],
+      "Server access policy": [
+        "Policy för serveråtkomst"
+      ],
+      "Vacation responder": [
+        "Semesterautosvar"
       ]
     },
     "Accounts": {
@@ -2413,6 +2428,39 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Continue with trial - no payment required": [
+        "Fortsätt med försöksperiod - ingen betalning krävs"
+      ],
+      "Deny": [
+        "Neka"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgradera till ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Invite teammates": [
+        "Bjud in teammedlemmar"
+      ],
+      "Manage account": [
+        "Hantera konto"
+      ],
+      "Manage vaults": [
+        "Hantera valv"
+      ],
+      "No thanks, opt out of the trial": [
+        "Nej tack, välj bort provperioden"
+      ],
+      "Review policies": [
+        "Granska policys"
+      ],
+      "Set up SSO": [
+        "Ställ in SSO"
+      ],
+      "Skip for now": [
+        "Hoppa över just nu"
+      ],
+      "Switch": [
+        "Byt"
       ]
     },
     "action": {
@@ -2441,6 +2489,9 @@
       ],
       "Reactivate": [
         "Återaktivera"
+      ],
+      "View breakdown": [
+        "Visa uppdelning"
       ]
     },
     "Action: Sheets": {
@@ -2712,6 +2763,9 @@
       ],
       "User admin:": [
         "Användaradministratör:"
+      ],
+      "Assign specific admin roles. Give each admin only the access they need to limit the impact of compromised accounts and accidental errors.": [
+        "Tilldela specifika administratörsroller. Ge varje administratör endast den åtkomst som krävs, för att begränsa effekterna av komprometterade konton och oavsiktliga fel."
       ]
     },
     "Alert": {
@@ -2941,6 +2995,9 @@
       ],
       "You have reached the trial limit.": [
         "Du har nått provperiodsgränsen."
+      ],
+      "Your trial ends on ${ trialEndDate }. Add a payment method whenever you’re ready to keep using all ${ planTitle } features. You’ll only be charged once it’s added.": [
+        "Din provperiod avslutas den ${ trialEndDate }. Lägg till en betalningsmetod när du är redo att fortsätta använda alla funktioner i ${ planTitle }. Du debiteras först när en betalningsmetod har lagts till."
       ]
     },
     "b2b_trials_Action": {
@@ -3181,6 +3238,18 @@
       ],
       "Will be replaced by your upcoming subscription on ${ replacementDate }": [
         "Kommer att ersättas av din kommande prenumeration på ${ replacementDate }"
+      ],
+      "Free renewal, for ${ nextCycle } month, on ${ when }": [
+        "Gratis förnyelse, för ${ nextCycle } månad, på ${ when }",
+        "Gratis förnyelse, för ${ nextCycle } månader, på ${ when }"
+      ],
+      "Renews automatically at ${ introPrice }, for ${ nextCycle } month, on ${ when }": [
+        "Förnyas automatiskt med ${ introPrice }, för ${ nextCycle } månad, på ${ when }",
+        "Förnyas automatiskt med ${ introPrice }, för ${ nextCycle } månader, på ${ when }"
+      ],
+      "Switches to ${ nextCycle } month on ${ when } (${ paidPrice } already paid)": [
+        "Byter till ${ nextCycle } månad på ${ when } ${ paidPrice } redan betalat)",
+        "Byter till ${ nextCycle } månader på ${ when } ${ paidPrice } redan betalat)"
       ]
     },
     "Billing cycle option": {
@@ -3998,6 +4067,15 @@
       ],
       "Your password remains the same.": [
         "Ditt lösenord förblir detsamma."
+      ],
+      "The address ${ boldClaimedEmail } has been claimed and can no longer be used for this account. Your data was migrated to the address below and remains private.": [
+        "Adressen ${ boldClaimedEmail } har tagits i anspråk och kan inte längre användas för detta konto. Dina data har migrerats till adressen nedan och förblir privata."
+      ],
+      "The address ${ boldClaimedEmail } has been claimed by another organization and can no longer be used for this account. Your data is safe and remains private.": [
+        "Adressen ${ boldClaimedEmail } har tagits i anspråk av en annan organisation och kan inte längre användas för detta konto. Dina uppgifter är säkra och förblir privata."
+      ],
+      "Your previous username, ${ boldClaimedEmail }, can no longer be used to sign in to this account.": [
+        "Ditt tidigare användarnamn, ${ boldClaimedEmail }, kan inte längre användas för att logga in på detta konto."
       ]
     },
     "Collapsible tooltip": {
@@ -5312,6 +5390,9 @@
       ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Vi upptäckte fel på flera rader under importen. Granska din CSV-fil."
+      ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Användare på ditt paket kan bara bli inbjudna via e-post. Ta bort kolumnen \"Lösenord\" och försök igen."
       ]
     },
     "cta": {
@@ -5852,6 +5933,12 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Ditt paket stöder totalt ${ MAX_SYNC_PAID_USER } Gmail-adress",
         "Ditt paket stöder ett totalt antal av ${ MAX_SYNC_PAID_USER } Gmail-adresser"
+      ],
+      "Autofill logins instantly on any site": [
+        "Autofyll inloggningsuppgifter automatiskt på vilken webbplats som helst"
+      ],
+      "No ads, no tracking. Use your Gmail in ${ BRAND_NAME }. Nothing there gets edited or deleted.": [
+        "Inga annonser, ingen spårning. Använd ditt Gmail-konto i ${ BRAND_NAME }. Ingenting där ändras eller raderas."
       ]
     },
     "description": {
@@ -5905,6 +5992,9 @@
       ],
       "Disable address?": [
         "Inaktivera adress?"
+      ],
+      "By disabling this address ${ address }, the member will no longer be able to send or receive emails using this address and all the linked ${ BRAND_NAME } products will be disabled.": [
+        "Genom att inaktivera denna adress ${ address } kommer medlemmen inte längre att kunna skicka eller ta emot e-postmeddelanden med denna adress och alla länkade ${ BRAND_NAME }-produkter kommer att inaktiveras."
       ]
     },
     "dollar_offer": {
@@ -6226,6 +6316,9 @@
       ],
       "Tailored made solutions for larger organizations with custom needs": [
         "Skräddarsydda lösningar för större organisationer med anpassade behov"
+      ],
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "Gå med i de 100 000+ organisationer som redan drar nytta av säkerhet med ${ BRAND_NAME }"
       ]
     },
     "driveplus2024: Deal details": {
@@ -7311,6 +7404,16 @@
       ],
       "Your recovery contacts should be people you know and can contact easily.": [
         "Dina återställningskontakter bör vara personer du känner och lätt kan kontakta."
+      ],
+      "Recover your data before adding a new contact.": [
+        "Återställ dina data innan du lägger till en ny kontakt."
+      ],
+      "They will receive access automatically in **${ days } day**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
+        "De kommer automatiskt att få åtkomst om  **${ days } dag**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst.",
+        "De kommer automatiskt att få åtkomst om **${ days } dagar**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst."
+      ],
+      "Your data is still locked from a password reset. A contact added now won't be able to restore it.": [
+        "Dina data är fortfarande låsta efter en lösenordsåterställning. En kontakt som läggs till nu kommer inte att kunna återställa dem."
       ]
     },
     "Empty group name": {
@@ -8422,6 +8525,18 @@
       ],
       "Zero keys reactivated": [
         "Noll nycklar återaktiverade"
+      ],
+      "A delegated access recovery or emergency-access process has been initiated: generating a new key is not allowed to avoid disrupting it": [
+        "En process för återställning av delegerad åtkomst eller för nödåtkomst har påbörjats: det är inte tillåtet att generera en ny nyckel, då det skulle kunna störa processen."
+      ],
+      "Address is already used by a user outside of your organization. Please contact customer support to resolve this": [
+        "Adress används redan av en användare utanför din organisation. Kontakta kundsupport för att lösa detta"
+      ],
+      "Could not load the image preview: ${ message }": [
+        "Kunde inte ladda förhandsbilden: ${ message }"
+      ],
+      "Role changes were not saved because the user's roles could not be loaded.": [
+        "Rollförändringar sparades inte eftersom användarens roller inte kunde laddas."
       ]
     },
     "error": {
@@ -9280,6 +9395,9 @@
       ],
       "Your two-factor authentication key is ready to use.": [
         "Din tvåfaktorsautentiseringsnyckel är redo att användas."
+      ],
+      "Enter your PIN each time you use your security key with ${ BRAND_NAME }, when the key supports it. This only applies to keys that have a PIN set up.": [
+        "Ange din PIN-kod varje gång du använder din säkerhetsnyckel med ${ BRAND_NAME }, i de fall nyckeln stöder detta. Detta gäller endast nycklar som har en inställd PIN-kod."
       ]
     },
     "fido2: Label": {
@@ -9579,6 +9697,18 @@
       ],
       "User - ${ userPrice }": [
         "Användare - ${ userPrice }"
+      ],
+      "Get real-time connection insights, monitor suspicious activity and export data to SIEM tools for your private gateways": [
+        "\nFå insikter om anslutningar i realtid, övervaka misstänkt aktivitet och exportera data till SIEM-verktyg för dina privata gateways"
+      ],
+      "In addition to connection monitoring, private gateways let you grant access by user or group - all running on dedicated servers with static IPs.": [
+        "Förutom anslutningsövervakning låter privata gateways dig bevilja åtkomst per användare eller grupp – alla körs på dedikerade servrar med statiska IP-adresser."
+      ],
+      "Monitor gateway connections with VPN Professional": [
+        "Övervaka gateway-anslutningar med VPN Professional"
+      ],
+      "Real-time connection insights": [
+        "Insikter om anslutningar i realtid"
       ]
     },
     "Get help": {
@@ -12930,7 +13060,7 @@
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
-        "Registrerar din prenumeration …"
+        "Registrerar din prenumeration…"
       ],
       "Remove metadata from images to protect your privacy.": [
         "Ta bort metadata från bilder för att skydda din integritet."
@@ -14578,6 +14708,231 @@
       ],
       "Zoom meeting": [
         "Zoom-möte"
+      ],
+      "${ BRAND_NAME } only uses this access for the import. Google never gets access to your ${ BRAND_NAME } account.": [
+        "${ BRAND_NAME } använder bara det här tillträdet för importen. Google får aldrig tillgång till ditt ${ BRAND_NAME } konto."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagar"
+      ],
+      "${ helpTranslateLink } by joining our localization community.": [
+        "${ helpTranslateLink } genom att gå med i vår lokaliseringsgemenskap."
+      ],
+      "${ pendingKeysMemberCount } new member added via your identity provider and pending review.": [
+        "${ pendingKeysMemberCount } ny medlem tillagd via din identitetsleverantör och pågående granskning.",
+        "${ pendingKeysMemberCount } nya medlemmar tillagda via din identitetsleverantör och pågående granskning."
+      ],
+      "${ reason.email } is used to sign in to another ${ BRAND_NAME } account. You'll pick a new username for that account next time you sign in. Nothing else changes.": [
+        "${ reason.email } används för att logga in på ett annat ${ BRAND_NAME }-konto. Du väljer ett nytt användarnamn för det kontot nästa gång du loggar in. Ingenting annat ändras."
+      ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** kommer inte att kunna återställa sitt lösenord med den här begäran. Är du säker?"
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Några snabba steg för att skydda din organisation."
+      ],
+      "Allocated licenses won't be billed while disabled": [
+        "Tilldelade licenser debiteras inte när de är inaktiverade"
+      ],
+      "Are you sure you want to proceed? Users who haven't claimed their account before the migration is finalized will need to request a password reset from their ${ BRAND_NAME } organization administrator.": [
+        "Är du säker på att du vill fortsätta? Användare som inte har aktiverat sitt konto innan migreringen slutförs måste be sin administratör för ${ BRAND_NAME }-organisationen om en återställning av lösenordet."
+      ],
+      "Cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Avbryt inom 30 dagar efter ditt köp och kontakta vår ${ customerSupportLink } för att erhålla en återbetalning."
+      ],
+      "Changed your mind?": [
+        "Ångrat dig?"
+      ],
+      "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
+        "Ändringar av ditt standardspråk och din tid återspeglas på webben. För att ändra standardinställningarna för mobilappar går du till inställningarna på din enhet."
+      ],
+      "Copy the below code and paste it in the DNS section of your domain host.": [
+        "Kopiera nedanstående kod och klistra in den i DNS-sektionen av din domänvärd."
+      ],
+      "Create account": [
+        "Skapa konto"
+      ],
+      "Delete any pre-existing MX codes, then copy the below codes and paste it in the DNS section of your domain host.": [
+        "Ta bort alla befintliga MX-koder, kopiera sedan koderna nedan och klistra in dem i DNS-sektionen hos din domänvärd."
+      ],
+      "Deploy ${ regoArtifact } directly via your MDM file deployment": [
+        "Distribuera ${ regoArtifact } direkt via din MDM-filutrullning"
+      ],
+      "Devices that have Always-on VPN device profile deployed can't reach the internet unless a ${ VPN_APP_NAME } connection is active.": [
+        "Enheter som har en Alltid-på VPN-enhetsprofil distribuerad kan inte ansluta till internet om inte en ${ VPN_APP_NAME } anslutning är aktiv."
+      ],
+      "DKIM adds a digital signature to each email so recipients can verify that the message really came from your domain and was not altered in transit. Without it, messages may be treated as less trustworthy.": [
+        "DKIM lägger till en digital signatur i varje e-postmeddelande, så mottagarna kan verifiera att meddelandet verkligen kommer från din domän och inte har ändrats under överföringen. Utan detta kan meddelanden komma att betraktas som mindre trovärdiga."
+      ],
+      "DMARC builds on SPF and DKIM by telling receiving servers how to handle messages that fail these checks. It helps protect your domain from impersonation and improves overall delivery reliability.": [
+        "DMARC bygger vidare på SPF och DKIM genom att tala om för mottagande servrar hur de ska hantera meddelanden som inte klarar dessa kontroller. Det hjälper till att skydda din domän mot utgivning för att vara någon annan och förbättrar den övergripande leveranssäkerheten."
+      ],
+      "Enable groups to streamline access control": [
+        "Gör det möjligt för grupper att effektivisera åtkomstkontroll"
+      ],
+      "Ensure that your emails reach the inbox, not the spam folder. Updating SPF will allow users to send from ${ BRAND_NAME } and ${ providerBrand } simultaneously for the duration of the migration.": [
+        "Se till att era e-postmeddelanden hamnar i inkorgen, inte i skräppostmappen. Genom att uppdatera SPF kan användare skicka e-post från både ${ BRAND_NAME } och ${ providerBrand } samtidigt under hela migreringsperioden."
+      ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "Utforska obegränsade alias, teamvalv, SSO och administratörspolicys – utan förpliktelser."
+      ],
+      "For security, business accounts sign in with a code instead. On your TV, select 'Trouble signing in?' and follow the steps.": [
+        "Av säkerhetsskäl loggar företagskonton in med en kod i stället. Välj ”Problem med inloggningen?” på din TV och följ anvisningarna."
+      ],
+      "If disabled, organization members won't be able to add 2FA codes to their items, and existing ones won't be generated or autofilled. Nothing is deleted.": [
+        "Om funktionen inaktiveras kan organisationsmedlemmar inte lägga till 2FA-koder till sina objekt, och befintliga koder kommer varken att genereras eller fyllas i automatiskt. Ingenting raderas."
+      ],
+      "If disabled, organization members won't be able to save passkeys in ${ PASS_APP_NAME } or sign in with them. Nothing is deleted.": [
+        "Om detta inaktiveras kommer organisationsmedlemmar inte att kunna spara lösenordsnycklar i ${ PASS_APP_NAME } eller logga in med dem. Ingenting raderas."
+      ],
+      "If you previously had a personal ${ BRAND_NAME } account with this address, you can recover your data separately.": [
+        "Om du tidigare hade ett personligt ${ BRAND_NAME }-konto med den här adressen kan du återställa dina data separat."
+      ],
+      "Import show one-time transfers of email, calendars, contacts, or files into your ${ BRAND_NAME } account.": [
+        "Importera engångsöverföringar av e-post, kalendrar, kontakter eller filer till ditt ${ BRAND_NAME }-konto."
+      ],
+      "Invite your team to join": [
+        "Bjud in ditt team att gå med"
+      ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "Låt ditt team logga in med er befintliga identitetsleverantör istället för ett separat ${ PASS_APP_NAME }-lösenord."
+      ],
+      "Manage how users can access your ${ BRAND_NAME } organization with single sign-on.": [
+        "Hantera hur användare kan få åtkomst till din ${ BRAND_NAME }-organisation med enkel inloggning."
+      ],
+      "Manage passwords & vaults": [
+        "Hantera lösenord och valv"
+      ],
+      "Members are periodically prompted to verify their ${ BRAND_NAME } password to ensure they don't forget it. Enforcing check-ins prevents members from turning them off.": [
+        "Medlemmar uppmanas med jämna mellanrum att verifiera sitt lösenord för ${ BRAND_NAME } för att säkerställa att det inte glöms bort. Att tvinga fram incheckningar förhindrar att medlemmar stänger av dem."
+      ],
+      "Next, sign in to your Google Account and allow ${ BRAND_NAME } to access Google Drive. We'll import your files and folders to ${ DRIVE_APP_NAME }.": [
+        "Nästa, logga in på ditt Google-konto och tillåt ${ BRAND_NAME } att få tillgång till Google Drive. Vi importerar dina filer och mappar till ${ DRIVE_APP_NAME }."
+      ],
+      "No billing breakdowns yet. Your breakdowns by billing period will appear here. Once available, you can download them as a CSV.": [
+        "Inga fakturaspecifikationer finns ännu. Dina specifikationer per faktureringsperiod kommer att visas här. När de finns tillgängliga kan du ladda ned dem som en CSV-fil."
+      ],
+      "Nothing happens automatically.": [
+        "Ingenting händer automatiskt."
+      ],
+      "Once successfully deployed, it may take up to a few hours for devices to detect and enforce the policy.": [
+        "När policyn har distribuerats kan det ta upp till några timmar för enheter att upptäcka och tillämpa den."
+      ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "Välj bort när som helst – du återgår till gratisnivån ${ freePlanName }. Objekt utöver gratisnivåns gränser förblir synliga men skrivskyddade."
+      ],
+      "Or run ${ powershellArtifact } via your MDM script execution": [
+        "Eller kör ${ powershellArtifact } via din körning av MDM-skript"
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "Organisera inloggningar i delade valv och kontrollera vem i ditt team som har tillgång till var och en."
+      ],
+      "Please ensure you're running ${ VPN_APP_NAME } desktop version ${ version } or later. ${ downloadLatest }": [
+        "Se till att du kör ${ VPN_APP_NAME } skrivbordsversion ${ version } eller senare. ${ downloadLatest }"
+      ],
+      "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
+        "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system.\n"
+      ],
+      "Review your policies": [
+        "Granska dina policys"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "Ställ in lösenordskrav, tillämpning av 2FA och delningsregler för att hålla ditt teams valv säkra."
+      ],
+      "Sign-in with a ${ providerName } administrator account for ${ BRAND_NAME } to setup the migration.": [
+        "Logga in med ett ${ providerName } administratörskonto för ${ BRAND_NAME } att ställa in migrationen."
+      ],
+      "SSO users can't sign in on devices with always-on enforced.": [
+        "SSO-användare kan inte logga in på enheter där ”alltid-på” är tvingande."
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "Sluta dela lösenord via e-post eller chatt. Bjud in kollegor till ett krypterat teamvalv och hantera åtkomst från ett ställe."
+      ],
+      "The process was interrupted for ${ pausedCount } ${ roleAssignmentSource }. Click Continue to resume assigning roles.": [
+        "Processen avbröts för ${ pausedCount } ${ roleAssignmentSource }. Klicka på Fortsätt för att återuppta tilldelningen av roller.",
+        "Processen avbröts för ${ pausedCount } ${ roleAssignmentSource }r. Klicka på Fortsätt för att återuppta tilldelningen av roller."
+      ],
+      "This address now signs in through your organization's identity provider.": [
+        "Denna adress loggar nu in genom din organisations identitetsleverantör."
+      ],
+      "This Gmail is used to sign in to another ${ BRAND_NAME } account. We are making the connection seamless, but for now you will need to take a few steps.": [
+        "Detta Gmail-konto används för att logga in på ett annat ${ BRAND_NAME }-konto. Vi arbetar på att göra anslutningen sömlös, men tills vidare behöver du gå igenom några steg."
+      ],
+      "This signup link has expired, been revoked or already been used. Please contact your ${ BRAND_NAME } representative for a new one.": [
+        "Denna registreringslänk har gått ut, återkallats eller redan använts. Kontakta din representant ${ BRAND_NAME } för att få en ny."
+      ],
+      "To bring your organization's data to ${ BRAND_NAME }, install ${ BRAND_NAME } Easy Switch from the ${ storeName }. After installing it, come back here to continue.": [
+        "För att överföra din organisations data till ${ BRAND_NAME } installerar du ${ BRAND_NAME } Easy Switch från ${ storeName }. När installationen är klar återvänder du hit för att fortsätta."
+      ],
+      "To enable Always-on VPN, the configuration profile needs to be installed on every Mac — the ${ VPN_APP_NAME } client enforces the device profile automatically once it is in place.": [
+        "\nFör att aktivera Alltid-På VPN måste konfigurationsprofilen installeras på varje Mac – klienten ${ VPN_APP_NAME } tillämpar enhetsprofilen automatiskt så snart den finns på plats."
+      ],
+      "To enable Always-on VPN, the device profile needs to reach ${ policiesPath } on every device — the ${ VPN_APP_NAME } client detects it there and enforces the profile automatically. ${ learnMore }.": [
+        "För att aktivera Alltid-på VPN måste enhetsprofilen nå ${ policiesPath } på varje enhet – klienten ${ VPN_APP_NAME } identifierar den där och tillämpar profilen automatiskt. ${ learnMore }."
+      ],
+      "To migrate this user, enable their account in your ${ provider.adminConsoleName }.": [
+        "För att migrera den här användaren, aktivera dess konto i din ${ provider.adminConsoleName }."
+      ],
+      "To migrate this user, they need to accept their invitation to join ${ BRAND_NAME }.": [
+        "För att migrera denna användaren, måste den använda sin inbjudan att gå med i ${ BRAND_NAME }."
+      ],
+      "To remove Always-on VPN, delete ${ profileFile } from ${ policiesPath } on every device. The ${ VPN_APP_NAME } client stops enforcing the profile as soon as it detects the file is gone.": [
+        "För att ta bort Alltid-På VPN, radera ${ profileFile } från ${ policiesPath } på varje enhet. Klienten ${ VPN_APP_NAME } slutar tillämpa profilen så snart den upptäcker att filen är borta."
+      ],
+      "To use ${ toAppName }, you need a ${ MAIL_APP_NAME } address. An administrator of your organization can create one for you.": [
+        "För att använda ${ toAppName } behöver du en ${ MAIL_APP_NAME } adress. En administratör i din organisation kan skapa en åt dig."
+      ],
+      "Try everything free until ${ formattedDate }.": [
+        "Prova allting gratis fram till ${ formattedDate }."
+      ],
+      "Turn on SSO": [
+        "Slå på SSO"
+      ],
+      "Use your MDM to delete the file, or run ${ removeScriptLink } via your MDM's script execution. Any MDM that supports deploying files or running scripts will work.": [
+        "Använd ditt MDM-system för att ta bort filen, eller kör ${ removeScriptLink } via MDM-systemets funktion för skriptkörning. Alla MDM-system som stöder distribution av filer eller körning av skript fungerar."
+      ],
+      "Users create a backup password the first time they sign in with single sign-on. When they later sign in on a new device, they can enter this password to complete the sign-in themselves, without needing an already signed-in device or an administrator to assist.": [
+        "Användare skapar ett reservlösenord första gången de loggar in med enkel inloggning. När de senare loggar in på en ny enhet kan de ange detta lösenord för att själva slutföra inloggningen, utan att behöva en enhet där de redan är inloggade eller hjälp från en administratör."
+      ],
+      "Using a different MDM? Any MDM that supports deploying a configuration profile will work. Refer to your MDM's documentation on how to upload and assign it to your device fleet.": [
+        "Använder du ett annat MDM-system? Alla MDM-lösningar som stöder distribution av en konfigurationsprofil fungerar. Se dokumentationen för ditt MDM-system för information om hur du laddar upp och tilldelar profilen till din enhetsflotta."
+      ],
+      "We bill you monthly by averaging the peak allocated licenses from each day over the month.": [
+        "Vi fakturerar dig månadsvis genom att beräkna genomsnittet av det högsta antalet tilldelade licenser per dag under månaden."
+      ],
+      "We've noticed some users have not claimed their ${ BRAND_NAME } accounts.": [
+        "Vi har märkt att vissa användare inte har gjort anspråk på sina ${ BRAND_NAME }-konton."
+      ],
+      "Welcome offer": [
+        "Välkomsterbjudande"
+      ],
+      "When sign-in is restricted, only your username **${ username }** can be used to sign in. Your other addresses can’t be linked back to your account, even if someone knows them.": [
+        "När inloggning är begränsad, bara ditt användarnamn **${ username }** kan användas för att logga in.\nDina andra adresser kan inte kopplas till ditt konto, även om någon vet om dem."
+      ],
+      "Whoever controls this address would get full access to your account and your data. Only continue if you recognize it and started this yourself.": [
+        "Den som kontrollerar den här adressen skulle få full åtkomst till ditt konto och dina data. Fortsätt bara om du känner igen adressen och själv har påbörjat detta."
+      ],
+      "With VPN Professional, admins can enforce always-on VPN for all organization members, alongside private gateways, access policies, and monitoring.": [
+        "Med VPN Professional kan administratörer tvinga fram en alltid-på VPN-anslutning för alla medlemmar i organisationen, i kombination med privata gateways, åtkomstpolicyer och övervakning."
+      ],
+      "You won't be able to send or receive as ${ email } in ${ BRAND_NAME } anymore.": [
+        "Du kommer inte att kunna skicka eller ta emot som ${ email } i ${ BRAND_NAME } längre."
+      ],
+      "You're almost done, you need to configure your domain to receive your emails directly on ${ BRAND_NAME }. Once confirmed, your team will stop receiving new emails on ${ mailAppName } and the migration will be completed.": [
+        "Du är nästan klar, du behöver konfigurera din domän för att ta emot e-post direkt i ${ BRAND_NAME }. När detta har bekräftats kommer ditt team inte längre att ta emot nya e-postmeddelanden i ${ mailAppName } och migreringen är därmed slutförd."
+      ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "Du har skapat ditt ${ PASS_APP_NAME } for Business-konto. Här börjar allt – valv, teammedlemmar och alla inloggningar på ett ställe."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "Din provperiod övergår inte till ett betalt paket utan ditt uttryckliga samtycke. Vi påminner dig innan den tar slut."
       ]
     },
     "info": {
@@ -16989,6 +17344,12 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Allow storing passkeys": [
+        "Tillåt lagring av lösennycklar"
+      ],
+      "Require password check-ins": [
+        "Kräv lösenordsincheckningar"
       ]
     },
     "label": {
@@ -17997,6 +18358,9 @@
       ],
       "Yesterday, ${ time }": [
         "Igår ${ time }"
+      ],
+      "Monitor gateways connections": [
+        "Hantera anslutningar för gateways"
       ]
     },
     "Message": {
@@ -18963,6 +19327,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi skannar den mörka webben för att kontrollera om dina ${ BRAND_NAME }-adresser eller alias har läckt och varnar dig omedelbart om vi hittar något."
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ]
     },
     "new_plans: feature highlight": {
@@ -19084,6 +19452,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Du har ett kampanjpris på ditt nuvarande paket. Om du nedgraderar ditt konto kommer du förlora ditt kampanjpris och det blir inte tillgängligt om du försöker prenumerera igen."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis för alltid för små team för att säkert dela konton och hantera användare."
       ]
     },
     "new_plans: Info": {
@@ -19174,7 +19545,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        " ${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -19634,6 +20005,9 @@
       ],
       "Zoom video conferencing settings have been updated": [
         "Inställningar för Zoom-videokonferenser har uppdaterats"
+      ],
+      "Password check-ins are not required anymore": [
+        "Lösenordsincheckningar krävs inte längre"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -20353,6 +20727,58 @@
       ],
       "Your administrator privileges have been restored. You can now manage non-private users.": [
         "Dina administratörsbehörigheter har återställts. Du kan nu hantera icke-privata användare."
+      ],
+      "Afterward, every converted user must accept the request to become non-private again, from their account settings.": [
+        "Efteråt måste varje konverterad användare acceptera begäran om att bli icke-privat igen i sina kontoinställningar."
+      ],
+      "An unprivatization request is sent by email to the converted users": [
+        "En begäran om icke-privatisering skickas via e-post till de konverterade användarna."
+      ],
+      "Before continuing, **let your users know they'll receive an admin access request by email**, so they're not caught off guard.": [
+        "Innan du fortsätter, **informera dina användare om att de kommer att få en förfrågan om administratörsåtkomst via e-post**, så de inte blir överraskade."
+      ],
+      "Could not send the unprivatization request to ${ n } user. It will be retried automatically.": [
+        "Kunde inte skicka begäran om icke-privatisering till ${ n } användare. Den blir omprövad automatiskt.",
+        "Kunde inte skicka begäran om icke-privatisering till ${ n } användare. De blir omprövade automatiskt."
+      ],
+      "I've notified my users that they'll receive an unprivatization request.": [
+        "Jag har meddelat mina användare att de kommer att få en begäran om att bli icke-privata."
+      ],
+      "Once your privileges have been restored, you'll be able to create non-private users and access their accounts.": [
+        "När dina behörigheter har återställts kan du skapa icke-privata användare och få åtkomst till deras konton."
+      ],
+      "Organization key reset": [
+        "Återställning av organisationsnyckel"
+      ],
+      "Resetting the organization key generates a new encryption key to keep your organization's data secure. **No data will be lost or destroyed in this process, but the users groups will be deleted.**": [
+        "Återställning av organisationens nyckel genererar en ny krypteringsnyckel för att hålla din organisations data säkra. ** Ingen data förloras eller förstörs i den här processen men användargrupperna kommer att tas bort.**"
+      ],
+      "The non-private users are converted to private": [
+        "De icke-privata användarna konverteras till privata"
+      ],
+      "This should take less than ${ minutes } minute. **Don't close this tab or let your device go to sleep** until it's finished.": [
+        "Detta bör ta mindre än ${ minutes } minut. **Stäng inte den här fliken eller låt din enhet gå i viloläge** förrän det är färdigt.",
+        "Detta bör ta mindre än ${ minutes } minuter. **Stäng inte den här fliken eller låt din enhet gå i viloläge** förrän det är färdigt."
+      ],
+      "This should take less than ${ minutes } minute. **Keep this browser tab open and your device active** until it completes.": [
+        "Detta bör ta mindre än ${ minutes } minut. ** Håll den här webbläsarfliken öppen och din enhet aktiv** tills det är färdigt.",
+        "Detta bör ta mindre än ${ minutes } minuter. ** Håll den här webbläsarfliken öppen och din enhet aktiv** tills det är färdigt."
+      ],
+      "To become non-private again, they must accept the request to enable admin access, from their account settings. You don't need to wait for this step.": [
+        "För att bli icke-privata igen måste de acceptera begäran om att aktivera administratörsåtkomst i sina kontoinställningar. Du behöver inte vänta på detta steg."
+      ],
+      "To reset the organization key and restore your administrator privileges, **${ n } non-private user must be temporarily converted to private.**": [
+        "För att återställa organisationsnyckel och återställda dina administratörsförmåner, **${ n } icke-privata användare måste tillfälligt konverteras till privata.**",
+        "För att återställa organisationsnyckel och återställda dina administratörsförmåner, **${ n } icke-privata användare måste tillfälligt konverteras till privata.**"
+      ],
+      "To reset the organization key, the users will be converted to private, and will receive an email invitation to become non-private again.": [
+        "För att återställa organisationsnyckeln kommer användarna att konverteras till privata och få en e-postinbjudan att bli icke-privata igen."
+      ],
+      "You can reset your organization key to restore your administrator privileges. Then, you'll be able to create non-private users and access their accounts.": [
+        "Du kan återställa din organisationsnyckel för att återställa dina administratörsbehörigheter. Då kan du skapa icke-privata användare och få åtkomst till deras konton."
+      ],
+      "Your users will receive an email to accept the unprivatization request.": [
+        "Dina användare kommer att få ett mejl för att godkänna begäran om att acceptera den icke-privata begäran."
       ]
     },
     "Organization logo upload": {
@@ -20742,6 +21168,24 @@
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Din organisation har åtkomst till ${ free }. Om du vill komma åt premiumfunktioner för ${ appName }, be din organisations administratör att uppgradera."
+      ],
+      "End-to-end encrypted": [
+        "End-to-end krypterad"
+      ],
+      "Open source and independently audited": [
+        "Öppen källkod och oberoende granskad"
+      ],
+      "Password security your whole team will actually use": [
+        "Lösenordssäkerhet som hela ditt team faktiskt kommer att använda"
+      ],
+      "Protected by Swiss privacy law": [
+        "Skyddad av schweiziska integritetslag"
+      ],
+      "Secure account sharing for teams": [
+        "Säker kontodelning för team"
+      ],
+      "Strong unique passwords in one click": [
+        "Starka unika lösenord i ett klick"
       ]
     },
     "pass_signup_2023: Title": {
@@ -20797,6 +21241,65 @@
       ],
       "Team policies": [
         "Policy för team"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } enhet",
+        "${ PASS_BASIC_DEVICES } enheter"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per användare",
+        "${ PASS_BASIC_DEVICES } enheter per användare"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }-platsgräns",
+        "${ PASS_BASIC_MAX_USERS }-platsgränser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } valv",
+        "${ PASS_BASIC_VAULTS } valv"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } valv per användare",
+        "${ PASS_BASIC_VAULTS } valv per användare"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } är gratis. Ditt konto förblir aktivt. Dina lösenord, passkeys och anteckningar är säkra i ditt valv, redo att fyllas i automatiskt."
+      ],
+      "Detailed activity logs": [
+        "Detaljerade aktivitetsloggar"
+      ],
+      "Enterprise policies": [
+        "Företagspolicys"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen policyhantering"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Eller stanna kvar på ${ PLAN_NAMES[PLANS.PASS_BASIC] }, gratis för alltid: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO och SCIM"
+      ],
+      "Unlimited devices": [
+        "Obegränsat antal enheter"
+      ],
+      "Unlimited seats": [
+        "Obegränsat antal användarplatser"
+      ],
+      "Unlimited vaults": [
+        "Obegränsat antal valv"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Uppgradera till ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Du förlorar åtkomst till:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -22843,6 +23346,33 @@
       ],
       "What to expect now that group sync is enabled": [
         "Vad du kan förvänta dig nu när gruppsynkronisering är aktiverad"
+      ],
+      "${ cleanUpCount } clean up action required.": [
+        "${ cleanUpCount } åtgärd för upprensning krävs",
+        "${ cleanUpCount } åtgärder för upprensning krävs"
+      ],
+      "${ cleanUpCount } user's permissions have changed.": [
+        "${ cleanUpCount } användarens behörigheter har ändrats.",
+        "${ cleanUpCount } användarnas behörigheter har ändrats."
+      ],
+      "${ numberOfCleanUps } clean up action required": [
+        "${ numberOfCleanUps } åtgärd för upprensning krävs",
+        "${ numberOfCleanUps } åtgärder för upprensning krävs"
+      ],
+      "Approve permission changes for your organization": [
+        "Godkänn ändringar av behörigheter för din organisation"
+      ],
+      "Final approval needed to remove organization key access.": [
+        "Slutligt godkännande behövs för att ta bort nyckelåtkomst för organisationen."
+      ],
+      "Final approval needed to revoke their organization keys.": [
+        "Slutgiltigt godkännande krävs för att återkalla deras organisationsnycklar."
+      ],
+      "This approval prompt will **appear every time you update** groups through your identity provider": [
+        "Denna godkännandeförfrågan kommer att **visas varje gång du uppdaterar** grupper via din identitetsleverantör."
+      ],
+      "You can now sync groups alongside users. Changes push **automatically** when you update your groups on your identity provider.": [
+        "Du kan nu synkronisera grupper parallellt med användare. Ändringar överförs **automatiskt** när du uppdaterar dina grupper hos din identitetsleverantör."
       ]
     },
     "scim: Action": {
@@ -22904,6 +23434,18 @@
       ],
       "When you disable SCIM:": [
         "När du inaktiverar SCIM:"
+      ],
+      "**Groups:** All groups convert to local ${ BRAND_NAME } groups. Syncing with your identity provider stops, and you'll manage membership in ${ BRAND_NAME } settings instead.": [
+        "**Grupper:** Alla grupper omvandlas till lokala ${ BRAND_NAME }-grupper. Synkroniseringen med din identitetsleverantör upphör, och du hanterar istället medlemskap i inställningarna för ${ BRAND_NAME }."
+      ],
+      "**Users:** All SCIM users provided automatically by your identity provider will be converted to SSO users and you will be able to manage them directly within the ${ BRAND_NAME } settings.": [
+        "**Användare:** Alla SCIM-användare som tillhandahålls automatiskt av din identitetsleverantör kommer att konverteras till SSO-användare och du kommer att kunna hantera dem direkt i ${ BRAND_NAME } inställningarna."
+      ],
+      "Re-enabling syncing will duplicate existing groups. They can't be merged back into SCIM.": [
+        "Om synkronisering aktiveras på nytt kommer befintliga grupper att dupliceras. De kan inte slås samman igen i SCIM."
+      ],
+      "This will delete your SCIM base URL and token.": [
+        "Detta kommer att radera din SCIM-bas-URL och pollett."
       ]
     },
     "scim: Label": {
@@ -24576,6 +25118,9 @@
       ],
       "Your SSO configuration will be deleted.": [
         "Din SSO-konfiguration kommer att tas bort."
+      ],
+      "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
+        "Ditt gamla lösenord blir ditt **reservlösenord**. Du kommer att kunna använda det för att godkänna enkel inloggning (SSO) på nya enheter i framtiden."
       ]
     },
     "sso: auth device state": {
@@ -28307,6 +28852,42 @@
       ],
       "Your subscriptions": [
         "Din prenumeration"
+      ],
+      "Create account": [
+        "Skapa konto"
+      ],
+      "Deny password reset?": [
+        "Neka lösenordsåterställning?"
+      ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "Slutför inställningen av ${ PASS_APP_NAME }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Få ${ trialPlanName } gratis fram till ${ formattedDate }."
+      ],
+      "Help shape ${ BRAND_NAME }'s admin experience": [
+        "Hjälp till att skapa ${ BRAND_NAME } administratörserfarenhet"
+      ],
+      "Invite your team": [
+        "Bjud in ditt team"
+      ],
+      "Manage passwords & vaults": [
+        "Hantera lösenord & valv"
+      ],
+      "Password check-ins": [
+        "Lösenordsincheckningar"
+      ],
+      "Review your organization's policies": [
+        "Granska din organisations policys"
+      ],
+      "Session limit reached": [
+        "Sessionsgränsen har nåtts"
+      ],
+      "Turn on single sign-on": [
+        "Slå på enkel inloggning"
+      ],
+      "Unlock the power of autofill with ${ PASS_APP_NAME } in your browser": [
+        "Lås upp kraften av autofyll med ${ PASS_APP_NAME } i din webbläsare"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28770,6 +29351,30 @@
       "Your organization has reached its limit of ${ maxServiceAccounts } service account.": [
         "Din organisation har nått sin gräns av ${ maxServiceAccounts } tjänstekonto.",
         "Din organisation har nått sin gräns av ${ maxServiceAccounts } tjänstekonton."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Lägg till en dataåterställningsmetod för att låsa upp din data om du glömmer bort ditt lösenord."
+      ],
+      "Admins can manage user accounts and give admin privileges to other users.": [
+        "Administratörer kan hantera användarkonton och ge administratörsbehörigheter till andra användare."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Skapa en återställningsfras så att du kan återställa dina data om du glömmer ditt lösenord."
+      ],
+      "Data migration status from ${ providerName } to ${ BRAND_NAME }": [
+        "Status för datamigrering från ${ providerName } till ${ BRAND_NAME }"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
       ]
     },
     "tooltip": {
@@ -28838,6 +29443,9 @@
     "Tooltip for members table": {
       "Last time this user signed in or used the ${ VPN_APP_NAME } app on their device.": [
         "Senast denna användare loggade in eller använde appen ${ VPN_APP_NAME } på sin enhet."
+      ],
+      "Last time this user connected to one of your organization's Gateways.": [
+        "Senaste gången denna användaren anslöt till en av din organisations Gateways."
       ]
     },
     "Tooltip prompt to trust keys": {
@@ -29294,6 +29902,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Du kommer att kunna tilldela roller när användaren har accepterat inbjudan."
+      ],
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ]
     },
     "Users table: badge": {
@@ -29442,6 +30053,18 @@
       ],
       "Your plan": [
         "Ditt paket"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "En nivå av ${ VPN_APP_NAME }-servrar med högre kapacitet: betydligt färre användare delar på varje server, och de använder IP-adresser som ägs av ${ BRAND_NAME }. Snabb Anslutning väljer dem automatiskt när de finns tillgängliga."
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Uppkallad efter de finansiärer inom crowdfunding som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } möjlig 2014. Alla premiumtjänster från ${ BRAND_NAME } – samlade i ett paket."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Ny ${ BRAND_NAME }-tjänst utan extra kostnad"
+      ],
+      "Privacy suite with secure email, ${ VPN_SHORT_APP_NAME }, cloud storage, and password manager in one bundle.": [
+        "Integritetssvit med säker e-post, ${ VPN_SHORT_APP_NAME }, molnlagringsutrymme och lösenordshanterare i ett paket."
       ]
     },
     "VPN B2B cancellation reason": {
@@ -29821,6 +30444,16 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Din provperiod slutar den ${ textDate }. Du debiteras inte om du avbryter före ${ textDate }. ${ action }"
+      ],
+      "This organization has more users than we can currently migrate. Please contact customer support for assistance.": [
+        "Denna organisation har fler användare än vi kan migrera just. Kontakta kundsupport för hjälp."
+      ],
+      "Users who haven't claimed their account before the migration is finalized will need to request a password reset from their ${ BRAND_NAME } organization administrator.": [
+        "Användare som inte har aktiverat sitt konto innan migreringen slutförs måste be sin administratör för ${ BRAND_NAME }-organisationen om en återställning av lösenordet."
+      ],
+      "Your current plan allows up to ${ maxMembers } user. To migrate additional users, add more seats to your subscription.": [
+        "Ditt nuvarande paket tillåter upp till ${ maxMembers } användare. För att migrera fler användare, lägg till fler platser i din prenumeration.",
+        "Ditt nuvarande paket tillåter upp till ${ maxMembers } användare. För att migrera fler användare, lägg till fler platser i din prenumeration."
       ]
     },
     "Warning for domain modal": {
@@ -30076,6 +30709,85 @@
       ],
       "Yearly, ${ untilString }": [
         "Årligen, ${ untilString }"
+      ]
+    },
+    "Invitation message": {
+      "We're moving to ${ BRAND_NAME }, the secure email service.\nAnd your ${ BRAND_NAME } account is ready to claim.\nClick the ${ inviteLink }.\nEnter your email address, we'll send a code to your ${ mailAppName }.\nUse it to set your password — and your ${ BRAND_NAME } account is yours.\nFor a little while, both will work side by side. ${ BRAND_NAME } and ${ mailAppName }.\nThen, when everyone has made the move, we will retire ${ mailAppName }. We'll remind you before it does.": [
+        "Vi flyttar till ${ BRAND_NAME } – e-posttjänsten som är säker.\nDitt konto hos ${ BRAND_NAME } väntar på att aktiveras.\nKlicka på ${ inviteLink }.\nAnge din e-postadress, så skickar vi en kod till din ${ mailAppName }.\nAnvänd koden för att skapa ett lösenord – sedan är ditt ${ BRAND_NAME }-konto redo att användas.\nUnder en övergångsperiod kommer båda tjänsterna att fungera parallellt: ${ BRAND_NAME } och ${ mailAppName }.\nNär alla har hunnit flytta över kommer vi att lägga ner ${ mailAppName }. Vi påminner dig innan det sker.\n"
+      ]
+    },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } begärde en lösenordsåterställning för deras ${ BRAND_NAME } konto."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } medlem behöver ditt godkännande.",
+        "${ n } medlemmar behöver ditt godkännande."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } medlem begärde en lösenordsåterställning.",
+        "${ n } medlemmar begärde en lösenordsåterställning."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } användare väntar på ditt godkännande.",
+        "${ n } användare väntar på ditt godkännande."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } användare begärde en lösenordsåterställning för sitt ${ BRAND_NAME } konto.",
+        "${ n } användare begärde en lösenordsåterställning för sitt ${ BRAND_NAME } konto."
+      ],
+      "Approve": [
+        "Godkänn"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Godkänn bara om du har bekräftat den här begäran med användaren. De ställer sedan in ett nytt lösenord."
+      ],
+      "Approve password reset?": [
+        "Godkänn lösenordsåterställning?"
+      ],
+      "Approve password resets?": [
+        "Godkänn lösenordsåterställningar?"
+      ],
+      "Approve requests?": [
+        "Godkänn begäran?"
+      ],
+      "Deny": [
+        "Neka"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Ange bekräftelsekoden som visas på användarens skärm."
+      ],
+      "Password reset request approved": [
+        "Begäran om lösenordsåterställning godkänd"
+      ],
+      "Password reset request denied": [
+        "Begäran om lösenordsåterställning nekad"
+      ],
+      "Requested at": [
+        "Begärd på"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekräfta nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behåll ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgradera till ${ passBasicPlanTitle }"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } av ${ total }"
+      ]
+    },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "För att prenumerera på en extern eller offentlig kalender och dess uppdateringar, ange URL:en. En skrivskyddad version av kalendern kommer att läggas till i dina Andra kalendrar."
       ]
     }
   }

@@ -360,6 +360,18 @@
       ],
       "Zoom meeting links": [
         "Спасылкі не сустрэчы ў Zoom"
+      ],
+      "Business referral link": [
+        "Рэферальная спасылка для бізнесу"
+      ],
+      "Onboarding checklist": [
+        "Кантрольны спіс адаптацыі"
+      ],
+      "Pass Professional trial": [
+        "Пробны перыяд Pass Professional"
+      ],
+      "Reset member password": [
+        "Скінуць пароль удзельніка"
       ]
     },
     "Accounts": {
@@ -2380,6 +2392,72 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ],
+      "Back to menu": [
+        "Вярнуцца ў меню"
+      ],
+      "Continue with Bitcoin": [
+        "Працягнуць з Bitcoin"
+      ],
+      "Continue with trial - no payment required": [
+        "Працягнуць з пробным перыядам. Плата за гэта не патрабуецца."
+      ],
+      "Delete security key ${ keyName }": [
+        "Выдаліць ключ бяспекі ${ keyName }"
+      ],
+      "Delete server ${ serverLocation }": [
+        "Выдаліць сервер ${ serverLocation }"
+      ],
+      "Deny": [
+        "Адхіліць"
+      ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
+      "Download recovery kit": [
+        "Спампаваць камплект аднаўлення"
+      ],
+      "Edit security key ${ keyName }": [
+        "Рэдагаваць ключ бяспекі ${ keyName }"
+      ],
+      "Invite teammates": [
+        "Запрасіць калег"
+      ],
+      "Manage account": [
+        "Кіраваць уліковым запісам"
+      ],
+      "Manage vaults": [
+        "Кіраваць сховішчамі"
+      ],
+      "Next contact": [
+        "Наступны кантакт"
+      ],
+      "No thanks, opt out of the trial": [
+        "Не, дзякуй. Я хачу адмовіцца ад пробнага перыяду."
+      ],
+      "Previous plan": [
+        "Папярэдні тарыфны план"
+      ],
+      "Remove pending server ${ serverLocation }": [
+        "Выдаліць сервер у стане чакання ў ${ serverLocation }"
+      ],
+      "Review policies": [
+        "Прагледзець палітыкі"
+      ],
+      "Set up SSO": [
+        "Наладзіць SSO"
+      ],
+      "Skip for now": [
+        "Пакуль прапусціць"
+      ],
+      "Switch": [
+        "Пераключыць"
+      ],
+      "Toggle substeps": [
+        "Пераключыць падкрокі"
+      ],
+      "View keyboard shortcuts": [
+        "Паглядзець спалучэнні клавіш"
       ]
     },
     "action": {
@@ -4349,6 +4427,9 @@
       ],
       "Upload any new files": [
         "Запампоўваць любыя новыя файлы"
+      ],
+      "If you exceed your plan limits, you won't be able to:": [
+        "Вы не зможаце рабіць наступныя рэчы, калі перавысіце абмежаванні свайго тарыфнага плана:"
       ]
     },
     "Confirm modal title": {
@@ -8406,6 +8487,30 @@
       ],
       "Zero keys reactivated": [
         "Нуль ключоў паўторна актывавана"
+      ],
+      "Failed to load the membership": [
+        "Не ўдалося загрузіць удзел"
+      ],
+      "Name already used within your organization": [
+        "Імя ўжо выкарыстоўваецца ўнутры вашай арганізацыі"
+      ],
+      "Organization users could not be loaded. Please try again.": [
+        "Не ўдалося загрузіць карыстальнікаў арганізацыі. Паўтарыце спробу."
+      ],
+      "The service account could not be updated. Please try again.": [
+        "Не ўдалося абнавіць сэрвісны ўліковы запіс. Паўтарыце спробу."
+      ],
+      "The service account keys are unavailable. Please try again.": [
+        "Ключы сэрвіснага ўліковага запісу недаступныя. Паўтарыце спробу."
+      ],
+      "You do not have permission to create service accounts.": [
+        "У вас няма дазволу, каб стварыць сэрвісны ўліковы запіс."
+      ],
+      "You do not have permission to delete service accounts.": [
+        "У вас няма дазволу, каб выдаліць сэрвісны ўліковы запісы."
+      ],
+      "You do not have permission to update service accounts.": [
+        "У вас няма дазволу, каб абнавіць сэрвісны ўліковы запіс."
       ]
     },
     "error": {
@@ -14257,10 +14362,10 @@
         "Вы не задалі спосаб для аднаўлення доступу. Таму, калі вы забудзеце свой пароль, то аднавіць уліковы запіс будзе немагчыма. Працягнуць без спосабу аднаўлення?"
       ],
       "You do not have permission to create users.": [
-        "У вас няма дазволу на стварэнне карыстальнікаў."
+        "У вас няма дазволу, каб ствараць карыстальнікаў."
       ],
       "You do not have permission to perform this action": [
-        "У вас няма дазволаў, каб выканаць гэта дзеянне"
+        "У вас няма дазволу, каб выканаць гэта дзеянне"
       ],
       "You don't have any referrals.": [
         "У вас пакуль няма рэфералаў."
@@ -14597,6 +14702,81 @@
       ],
       "Zoom meeting": [
         "сустрэчу па Zoom"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } з ${ total }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } дзень",
+        "${ daysRemaining } дні",
+        "${ daysRemaining } дзён",
+        "${ daysRemaining } дзён"
+      ],
+      "${ nameElement } will be removed from your allow list.": [
+        "${ nameElement } будзе выдалены з вашага спіса дазволеных."
+      ],
+      "${ nameElement } will be removed from your block list.": [
+        "${ nameElement } будзе выдалены з вашага спіса заблакіраваных."
+      ],
+      "${ nameElement } will be removed from your spam list.": [
+        "${ nameElement } будзе выдалены з вашага спіса са спамам."
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Некалькі хуткіх крокаў, каб абараніць вашу арганізацыю."
+      ],
+      "Adding service account": [
+        "Дадаванне срэвіснага ўліковага запісу"
+      ],
+      "Changed your mind?": [
+        "Перадумалі?"
+      ],
+      "Create account": [
+        "Стварыць уліковы запіс"
+      ],
+      "Find your files": [
+        "Знайдзіце свае файлы"
+      ],
+      "Invite your team to join": [
+        "Запрасіце далучыцца сваю каманду"
+      ],
+      "Manage passwords & vaults": [
+        "Кіраванне паролямі і сховішчамі"
+      ],
+      "Nothing happens automatically.": [
+        "Нічога не адбылося аўтаматычна."
+      ],
+      "Review your policies": [
+        "Прагляд вашых палітык"
+      ],
+      "Runs in the background": [
+        "Працуе ў фонавым рэжыме"
+      ],
+      "Support a mission to create a safer internet for everyone": [
+        "Падтрымайце місію па стварэнні бяспечнага інтэрнэту для кожнага"
+      ],
+      "They'll be in a new folder in My files.": [
+        "Яны будуць у новай папцы ў «Мае файлы»."
+      ],
+      "This will delete all previous versions of your files.": [
+        "Гэта дзеянне выдаліць усе папярэднія версіі вашых файлаў."
+      ],
+      "Turn on SSO": [
+        "Уключыць SSO"
+      ],
+      "Welcome offer": [
+        "Вітальная прапанова"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Ліцэнзіі на памочніка ў напісанні больш не прадаюцца."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Вы можаце закрыць гэта дыялогавае акно і працягваць карыстацца ${ DRIVE_APP_NAME }."
+      ],
+      "You earn credits when they sign up": [
+        "Вы заробіце крэдыты пасля таго, як зарэгіструюцца"
+      ],
+      "You will not be able to copy these users' data later.": [
+        "Пазней вы не зможаце скапіяваць даныя гэтых карыстальнікаў."
       ]
     },
     "info": {
@@ -17027,6 +17207,15 @@
       ],
       "ZIP code": [
         "Паштовы індэкс"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Пароль уліковага запісу ${ BRAND_NAME }"
+      ],
+      "Require admin approval": [
+        "Патрабуецца ўхваленне адміністратара"
+      ],
+      "Share your invite link": [
+        "Абагуліць ваш запрашальную спасылку"
       ]
     },
     "label": {
@@ -17643,11 +17832,41 @@
       ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "Двухкратнае выкарыстанне Basic"
+      ],
+      "5x Plus usage": [
+        "Выкарыстанне 5x Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту за карыстальніка"
+      ],
+      "Limited messages and chat history": [
+        "Абмежаваная колькасць паведамленняў і гісторыі чата"
+      ],
+      "More image generation": [
+        "Больш генерацый відарысаў"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Больш навыкаў, праектаў і запланаваных заданняў"
       ]
     },
     "lumo_2026: Info": {
       "For everyday chats": [
         "Для штодзённых чатаў"
+      ],
+      "For coding and building": [
+        "Для праграмавання і распрацоўкі"
+      ],
+      "For getting more done": [
+        "Для таго, каб зрабіць больш працы"
       ]
     },
     "lumo_signup_2025: Info": {
@@ -19052,6 +19271,12 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Наша сістэма сканіруе цёмную сетку для праверкі на прадмет уцечкі адрасоў і псеўданімаў ${ BRAND_NAME }. Вы неадкладна будзеце апавешчаны ў выпадку, калі нешта будзе выяўлена."
+      ],
+      "${ n } device": [
+        "${ n } прылада",
+        "${ n } прылады",
+        "${ n } прылад",
+        "${ n } прылад"
       ]
     },
     "new_plans: feature highlight": {
@@ -19610,6 +19835,9 @@
       ],
       "Recovery checklist": [
         "Кантрольны спіс аднаўлення"
+      ],
+      "Reminders to keep your recovery methods up to date.": [
+        "Напаміны аб неабходнасці актуалізацыі спосабаў аднаўлення."
       ]
     },
     "ngc_access_banner: action": {
@@ -19718,6 +19946,9 @@
       ],
       "Zoom video conferencing settings have been updated": [
         "Налады відэаканферэнцыі Zoom абноўлены"
+      ],
+      "Password resets now require administrator approval": [
+        "Цяпер скіданне пароля патрабуе ўхвалення адміністратара"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -20884,6 +21115,24 @@
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "У вашай арганізацыі ёсць доступ да ${ free }. Калі вы хочаце атрымаць прэміяльныя функцыі ${ appName }, папрасіце адміністратара сваёй арганізацыі абнавіць тарыфны план."
+      ],
+      "End-to-end encrypted": [
+        "Скразное шыфраванне"
+      ],
+      "Open source and independently audited": [
+        "Адкрыты зыходны код і праведзены незалежны аўдыт"
+      ],
+      "Password security your whole team will actually use": [
+        "Забяспечце абарону пароляў, якімі будзе карыстацца ўся ваша каманда"
+      ],
+      "Protected by Swiss privacy law": [
+        "Абаронены швейцарскім законам аб прыватнасці"
+      ],
+      "Secure account sharing for teams": [
+        "Бяспечнае абагульванне ўліковых запісаў для каманд"
+      ],
+      "Strong unique passwords in one click": [
+        "Надзейныя і ўнікальныя паролі за адзін націск мышы"
       ]
     },
     "pass_signup_2023: Title": {
@@ -20941,6 +21190,60 @@
       ],
       "Team policies": [
         "Палітыка каманды"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } прылада",
+        "${ PASS_BASIC_DEVICES } прылады",
+        "${ PASS_BASIC_DEVICES } прылад",
+        "${ PASS_BASIC_DEVICES } прылад"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } прылада на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылады на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } сховішча",
+        "${ PASS_BASIC_VAULTS } сховішчы",
+        "${ PASS_BASIC_VAULTS } сховішчаў",
+        "${ PASS_BASIC_VAULTS } сховішчаў"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } сховішча на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішчы на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка"
+      ],
+      "Detailed activity logs": [
+        "Падрабязныя журналы актыўнасці"
+      ],
+      "Enterprise policies": [
+        "Палітыкі прадпрыемства"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Без ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Адсутнічае кіраванне палітыкай"
+      ],
+      "No reporting": [
+        "Без справаздачы"
+      ],
+      "SSO and SCIM": [
+        "SSO і SCIM"
+      ],
+      "Unlimited devices": [
+        "Неабмежаваная колькасць прылад"
+      ],
+      "Unlimited seats": [
+        "Неабмежаваная колькасць ліцэнзій"
+      ],
+      "Unlimited vaults": [
+        "Неабмежаваная колькасць сховішчаў"
+      ],
+      "You'll lose access to:": [
+        "Вы страціце доступ да:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -21666,6 +21969,9 @@
       ],
       "ZIP code": [
         "Паштовы індэкс"
+      ],
+      "Enter email address, name, or contact group": [
+        "Увядзіце адрас электроннай пошты, імя або групу кантактаў"
       ]
     },
     "placeholder": {
@@ -21744,6 +22050,15 @@
       ],
       "The ideal plan for privacy-conscious power users.": [
         "Ідэальны тарыфны план для дасведчаных карыстальнікаў, якія клапоцяцца аб прыватнасці."
+      ],
+      "Confidential video conferencing for your business.": [
+        "Канфідэнцыяльныя відэаканферэнцыі для вашага бізнесу."
+      ],
+      "Premium privacy and security suite for your business.": [
+        "Прэміяльная прыватнасць і бяспека для вашага бізнесу."
+      ],
+      "Privacy-first AI writing assistant for your business.": [
+        "Памочнік у напісанні на аснове ШІ для вашага бізнесу, у якім прыватнасць мае прыярытэтнае значэнне."
       ]
     },
     "Plans": {
@@ -24150,6 +24465,9 @@
       ],
       "You’re invited to join 100M+ people who chose to stay in control of their data with ${ BRAND_NAME }'s encrypted ecosystem.": [
         "Вас запрашаюць далучыцца да больш чым 100 мільёнаў чалавек, якія вырашылі пакінуць сабе кантроль над сваімі данымі з зашыфраванай экасістэмай ${ BRAND_NAME }."
+      ],
+      "${ renewalPriceElement } after the first 12 months": [
+        "${ renewalPriceElement } пасля першых 12 месяцаў"
       ]
     },
     "Signup label": {
@@ -26039,6 +26357,15 @@
       ],
       "Your address has been activated": [
         "Ваш адрас быў актываваны"
+      ],
+      "Service account deleted": [
+        "Сэрвісны ўліковы запіс выдалены"
+      ],
+      "Service account enabled": [
+        "Сэрвісны ўліковы запіс уключаны"
+      ],
+      "Service account saved": [
+        "Сэрвісны ўліковы запіс захаваны"
       ]
     },
     "Success message": {
@@ -28602,6 +28929,66 @@
       ],
       "Your subscriptions": [
         "Вашы падпіскі"
+      ],
+      "Add new company": [
+        "Дадаць новую кампанію"
+      ],
+      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
+        "Пачніце карыстацца ${ BRAND_NAME } на працы і зарабіце крэдыты."
+      ],
+      "Business invited": [
+        "Запрошаная кампанія",
+        "Запрошаныя кампаніі",
+        "Запрошаныя кампаніі",
+        "Запрошаныя кампаніі"
+      ],
+      "Create account": [
+        "Стварыць уліковы запіс"
+      ],
+      "Delete service account?": [
+        "Выдаліць сэрвісны ўліковы запіс?"
+      ],
+      "Deny password reset?": [
+        "Адхіліць скіданне пароля?"
+      ],
+      "Enable service account?": [
+        "Уключыць сэрвісны ўліковы запіс?"
+      ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "Завяршэнне наладжвання ${ PASS_APP_NAME }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Атрымайце тарыфны план ${ trialPlanName } бясплатна да ${ formattedDate }."
+      ],
+      "Invite your team": [
+        "Запрасіце сваю каманду"
+      ],
+      "Manage passwords & vaults": [
+        "Кіраванне паролямі і сховішчамі"
+      ],
+      "Nothing to import": [
+        "Адсутнічаюць элементы для іпарту"
+      ],
+      "Refer businesses": [
+        "Рэкамендуйце кампаніі"
+      ],
+      "Review your organization's policies": [
+        "Прагляд палітык вашай арганізацыі"
+      ],
+      "Service accounts": [
+        "Сэрвісныя ўліковыя запісы"
+      ],
+      "Session limit reached": [
+        "Дасягнута абмежаванне сеанса"
+      ],
+      "Special offer": [
+        "Спецыяльная прапанова"
+      ],
+      "Turn on single sign-on": [
+        "Уключэнне адзінага ўваходу"
+      ],
+      "Why recommend ${ BRAND_NAME } for Business?": [
+        "Чаму варта рэкамендаваць ${ BRAND_NAME } for Business?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29055,6 +29442,9 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "Відавочна, што ваш уліковы запіс дасягнуў абмежавання паласы прапускання, якая разлічана на суткі. ${ BRAND_NAME } паспрабуе ўзнавіць імпартаванне, як толькі гэта будзе магчыма."
+      ],
+      "Users who have accessed their ${ BRAND_NAME } account": [
+        "Карыстальнікі, якія маюць доступ да сваіх уліковых запісаў ${ BRAND_NAME }"
       ]
     },
     "tooltip": {
@@ -29712,6 +30102,24 @@
       ],
       "Your plan": [
         "Ваш тарыфны план"
+      ],
+      "Custom email domains": [
+        "Карыстальніцкія дамены электроннай пошты"
+      ],
+      "Email addresses": [
+        "Адрасы электроннай пошты"
+      ],
+      "Hide-my-email aliases": [
+        "Псеўданімы Hide-my-email"
+      ],
+      "Password vaults": [
+        "Сховішчы пароляў"
+      ],
+      "Ultra servers": [
+        "Серверы Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Уключае серверы Ultra, якія зарэзерваваныя для вас"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -30430,6 +30838,76 @@
       ],
       "Yearly, ${ untilString }": [
         "Штогод, ${ untilString }"
+      ]
+    },
+    "BYOE reminder": {
+      "Private email reminders in Gmail": [
+        "Прыватныя напаміны па электроннай пошце ў Gmail"
+      ]
+    },
+    "member_password_reset": {
+      "${ n } member needs your approval.": [
+        "Патрабуецца, каб вы ўхвалілі ${ n } удзельніка.",
+        "Патрабуецца, каб вы ўхвалілі ${ n } удзельнікаў.",
+        "Патрабуецца, каб вы ўхвалілі ${ n } удзельнікаў.",
+        "Патрабуецца, каб вы ўхвалілі ${ n } удзельнікаў."
+      ],
+      "${ n } member requested a password reset.": [
+        "Скіданне пароля запытаў ${ n } удзельнік.",
+        "Скіданне пароля запыталі ${ n } удзельнікі.",
+        "Скіданне пароля запыталі ${ n } удзельнікаў.",
+        "Скіданне пароля запыталі ${ n } удзельнікаў."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "Вашага ўхвалення чакае ${ n } карыстальнік.",
+        "Вашага ўхвалення чакаюць ${ n } карыстальнікі.",
+        "Вашага ўхвалення чакаюць ${ n } карыстальнікаў.",
+        "Вашага ўхвалення чакаюць ${ n } карыстальнікаў."
+      ],
+      "Approve": [
+        "Ухваліць"
+      ],
+      "Approve password reset?": [
+        "Ухваліць скіданне пароля?"
+      ],
+      "Approve password resets?": [
+        "Ухваліць скіданне пароля?"
+      ],
+      "Approve requests?": [
+        "Ухваліць запыты?"
+      ],
+      "Deny": [
+        "Адхіліць"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Увядзіце код пацвярджэння, які паказаны на экране карыстальніка."
+      ],
+      "Password reset request approved": [
+        "Запыт на скіданне пароля ўхвалены"
+      ],
+      "Password reset request denied": [
+        "Запыт на скіданне пароля адхілены"
+      ],
+      "Requested at": [
+        "Запыт адпраўлены"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Пацвердзіць паніжэнне тарыфнага плана"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Пакінуць ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Панізіць да ${ passBasicPlanTitle }"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } з ${ total }"
       ]
     }
   }
