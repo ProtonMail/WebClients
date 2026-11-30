@@ -55,6 +55,7 @@ import broadcast, { MessageType } from '../broadcast';
 import LiteBox from '../components/LiteBox';
 import PromotionAlreadyApplied from '../components/PromotionAlreadyApplied';
 import SubscribeAccountDone from '../components/SubscribeAccountDone';
+import { getValidatedSessionLimitReturnUrl } from '../helper';
 import { SubscribeType } from '../types/SubscribeType';
 import { getIsPromotionAlreadyApplied } from './getIsPromotionAlreadyApplied';
 import SubscriptionCheckout from './subscription/SubscriptionCheckout';
@@ -264,6 +265,9 @@ const SubscribeAccount = ({
     const disablePlanSelectionValue = disablePlanSelectionParam === 'true' || disablePlanSelectionParam === '1';
     const hideClose = Boolean(searchParams.get('hideClose'));
 
+    // The sign-in that waits for the upgrade: the success screen continues to it
+    const continueUrl = getValidatedSessionLimitReturnUrl(redirect);
+
     const handleNotify = (type: SubscribeType) => {
         if (onceCloseRef.current) {
             return;
@@ -271,6 +275,9 @@ const SubscribeAccount = ({
         setType(type);
         onceCloseRef.current = true;
         if (redirect) {
+            if (type === SubscribeType.Subscribed && continueUrl) {
+                return;
+            }
             replaceUrl(redirect);
             return;
         }
@@ -340,7 +347,7 @@ const SubscribeAccount = ({
                             if (type === SubscribeType.Subscribed || type === SubscribeType.Closed) {
                                 return (
                                     <LiteBox>
-                                        <SubscribeAccountDone type={type} />
+                                        <SubscribeAccountDone type={type} continueUrl={continueUrl} />
                                     </LiteBox>
                                 );
                             }

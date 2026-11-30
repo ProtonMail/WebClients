@@ -4,7 +4,7 @@ import { APPS } from '@proton/shared/lib/constants';
 import { setItem } from '@proton/shared/lib/helpers/sessionStorage';
 
 import { type ProtonForkData, SSOType } from '../actions/forkInterface';
-import { clearForkState, readForkState, saveForkState } from './persistedForkState';
+import { readForkState, saveForkState } from './persistedForkState';
 
 const getForkData = (redirectUrl: ValidatedRedirectUrl | null): ProtonForkData => ({
     type: SSOType.Proton,
@@ -30,7 +30,7 @@ const getForkData = (redirectUrl: ValidatedRedirectUrl | null): ProtonForkData =
 
 describe('persistedForkState', () => {
     afterEach(() => {
-        clearForkState();
+        window.sessionStorage.clear();
     });
 
     it('returns null when nothing is saved', () => {
@@ -82,6 +82,14 @@ describe('persistedForkState', () => {
     it('returns null for a saved proton fork without fork parameters', () => {
         saveForkState({ type: SSOType.Proton, payload: {} } as unknown as ProtonForkData);
 
+        expect(readForkState()).toBe(null);
+    });
+
+    it('gives the saved fork to the next page load only', () => {
+        const forkData = getForkData(null);
+        saveForkState(forkData);
+
+        expect(readForkState()).toEqual(forkData);
         expect(readForkState()).toBe(null);
     });
 });
