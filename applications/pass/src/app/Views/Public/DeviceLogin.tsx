@@ -28,7 +28,9 @@ export const DeviceLogin: FC = () => {
             host: SSO_URL,
             app: APPS.PROTONPASS,
             forkType: ForkType.SWITCH,
-            independent: true,
+            /** Dependent fork: in-app, account creates its own session in this
+             * window. An independent child would count towards the session
+             * limit and show up twice in session management. */
         });
 
     return (
