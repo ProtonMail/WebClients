@@ -44,6 +44,8 @@ const NOISE_FILTER_SETTLE_DELAY_MS = 600;
 const NOISE_FILTER_DEVICE_CHANGE_DELAY_MS = 1500;
 const SAFARI_DEVICE_RELEASE_DELAY_MS = 300;
 
+type NoiseFilterTurnedOffReason = 'performance' | 'failure';
+
 const DEBUG_PREFIX = '[AudioToggle]';
 
 const debugLog = (message: string, data?: Record<string, unknown>) => {
@@ -199,23 +201,23 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
      * so it stops consuming CPU.
      */
     const detachNoiseFilter = async () => {
-        const publication = getCurrentPublication();
-        const audioTrack = publication?.audioTrack;
+        abandonNoiseFilter();
 
-        if (audioTrack && noiseFilterProcessor.current) {
-            try {
-                await withTimeout(
-                    audioTrack.stopProcessor(),
-                    'Stop noise filter processor',
-                    NOISE_FILTER_ATTACH_TIMEOUT_MS
-                );
-                debugLog('noiseFilter:detach-done');
-            } catch (error) {
-                debugLog('noiseFilter:detach-failed', { reason: getErrorReason(error) });
-            }
+        const audioTrack = getCurrentPublication()?.audioTrack;
+        if (!audioTrack) {
+            return;
         }
 
-        abandonNoiseFilter();
+        try {
+            await withTimeout(
+                audioTrack.stopProcessor(),
+                'Stop noise filter processor',
+                NOISE_FILTER_ATTACH_TIMEOUT_MS
+            );
+            debugLog('noiseFilter:detach-done');
+        } catch (error) {
+            debugLog('noiseFilter:detach-failed', { reason: getErrorReason(error) });
+        }
     };
 
     /**
@@ -294,29 +296,43 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
         }
     };
 
-    const turnOffNoiseFilterForPerformance = useStableCallback(async (generation: number) => {
+    const getTurnedOffNotification = (reason: NoiseFilterTurnedOffReason) => {
+        switch (reason) {
+            case 'performance':
+                return {
+                    key: 'noise-cancellation-disabled-for-performance',
+                    text: c('Error')
+                        .t`Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.`,
+                };
+            case 'failure':
+                return {
+                    key: 'noise-cancellation-failed',
+                    text: c('Error')
+                        .t`Noise cancellation stopped working and was turned off. Turn it back on in audio settings.`,
+                };
+            default: {
+                const unhandledReason: never = reason;
+                throw new Error(`Unhandled noise filter turned off reason: ${unhandledReason}`);
+            }
+        }
+    };
+
+    const turnOffNoiseFilter = useStableCallback(async (generation: number, reason: NoiseFilterTurnedOffReason) => {
         if (generation !== noiseFilterGeneration.current) {
-            debugLog('noiseFilter:disabled-for-performance-stale', { generation });
+            debugLog('noiseFilter:turned-off-stale', { generation, reason });
             return;
         }
 
-        debugLog('noiseFilter:disabled-for-performance', { model: noiseCancellationModel.id });
+        debugLog('noiseFilter:turned-off', { model: noiseCancellationModel.id, reason });
         setNoiseFilter(false);
+        createNotification({ type: 'warning', ...getTurnedOffNotification(reason) });
         await detachNoiseFilter();
-
-        createNotification({
-            key: 'noise-cancellation-disabled-for-performance',
-            type: 'warning',
-            text: c('Error')
-                .t`Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.`,
-        });
     });
 
     /**
      * Creates a new noise filter processor (Krisp or DTLN) and attaches it to the current audio track.
      * Guards against stale attach via generation counter — if abandonNoiseFilter() is called while
      * setProcessor is in flight, the result is discarded.
-     * On failure, detaches the AudioContext from the track so audio still flows directly.
      */
     const attachNoiseFilter = async () => {
         const publication = getCurrentPublication();
@@ -373,7 +389,10 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
 
         const processor = noiseCancellationModel.createProcessor({
             onDisabledForPerformance: () => {
-                void turnOffNoiseFilterForPerformance(gen);
+                void turnOffNoiseFilter(gen, 'performance');
+            },
+            onFailed: () => {
+                void turnOffNoiseFilter(gen, 'failure');
             },
         });
 
@@ -388,12 +407,18 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
                 debugLog('noiseFilter:audio-context-resume', { state: ctx.state });
             }
 
-            void currentAudioTrack.setAudioContext(ctx);
-            await withTimeout(
-                currentAudioTrack.setProcessor(processor),
-                'setProcessor',
-                NOISE_FILTER_ATTACH_TIMEOUT_MS
-            );
+            // A turn-off during the resume stopped no processor yet, and LiveKit's track lock only orders its stop after a
+            // setProcessor already called, so nothing may be awaited between this check and setProcessor.
+            if (noiseFilterGeneration.current !== gen) {
+                debugLog('noiseFilter:attach-aborted-stale-pre-set-processor', { generation: gen });
+                return;
+            }
+
+            const attachStartedAt = performance.now();
+            currentAudioTrack
+                .setAudioContext(ctx)
+                .catch((error) => debugLog('noiseFilter:set-audio-context-failed', { reason: getErrorReason(error) }));
+            await currentAudioTrack.setProcessor(processor);
 
             if (noiseFilterGeneration.current !== gen) {
                 debugLog('noiseFilter:attach-aborted-stale', {
@@ -406,15 +431,24 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
             noiseFilterProcessor.current = processor;
             attachedTrackId.current = currentAudioTrack.id;
 
-            debugLog('noiseFilter:attach-done', { trackId: currentAudioTrack.id });
+            debugLog('noiseFilter:attach-done', {
+                trackId: currentAudioTrack.id,
+                durationMs: Math.round(performance.now() - attachStartedAt),
+            });
         } catch (error) {
             debugLog('noiseFilter:attach-failed', { reason: getErrorReason(error) });
 
-            try {
-                void currentAudioTrack.setAudioContext(undefined as unknown as AudioContext);
-                debugLog('noiseFilter:audio-context-detached');
-            } catch {
-                debugLog('noiseFilter:audio-context-detach-failed');
+            // A track replaced or ended during the attach is not a model failure, so the setting stays on for the next attach.
+            const trackStillPublished =
+                getCurrentPublication()?.audioTrack === currentAudioTrack &&
+                currentAudioTrack.mediaStreamTrack?.readyState === 'live';
+            if (noiseFilterGeneration.current === gen && trackStillPublished) {
+                reportError('Noise cancellation could not be attached', {
+                    level: 'warning',
+                    tags: { feature: 'noise-cancellation', noiseCancellationModel: noiseCancellationModel.id },
+                    context: { error: getErrorReason(error) },
+                });
+                void turnOffNoiseFilter(gen, 'failure');
             }
         }
     };
@@ -780,7 +814,7 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
         });
 
         // Muted mics still carry the processor, and unmuting only ever attaches one, never removes it.
-        const shouldDetachWhileMuted = !newValue && !noiseCancellationModel.isNative && !!noiseFilterProcessor.current;
+        const shouldDetachWhileMuted = !newValue && !noiseCancellationModel.isNative;
 
         if (isMicrophoneEnabled || shouldDetachWhileMuted) {
             try {
