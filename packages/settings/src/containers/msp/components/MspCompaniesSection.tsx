@@ -44,7 +44,7 @@ import emptyCompaniesImg from '@proton/styles/assets/img/illustrations/empty-com
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
-import { UNAUTHENTICATED_ROUTES } from '../../../helpers/unauthenticatedRoutes';
+import { MSP_SETTING_UP_ACCESS_PATH } from '../../../helpers/mspPaths';
 import type { CompanyFormData, MspCompany } from '../types';
 import { useAdminPublicKeys } from '../useAdminPublicKeys';
 import CompanyModal from './CompanyModal';
@@ -207,7 +207,7 @@ const MspCompaniesSection = () => {
                 manageCompanyAndOpenTabThunk({
                     id: company.id,
                     path: MANAGED_COMPANY_LANDING_PATH,
-                    loadingPath: UNAUTHENTICATED_ROUTES.MSP_SETTING_UP_ACCESS,
+                    loadingPath: MSP_SETTING_UP_ACCESS_PATH,
                 })
             );
 

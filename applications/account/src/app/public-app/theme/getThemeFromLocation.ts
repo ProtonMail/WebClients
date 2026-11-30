@@ -1,9 +1,9 @@
 import { PLANS } from '@proton/payments/core/constants';
 import { getHas2025OfferCoupon } from '@proton/payments/core/subscription/helpers';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 import { ThemeModeSetting, ThemeTypes } from '@proton/theme/constants';
 import type { ThemeSetting } from '@proton/theme/themes';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { stripLocaleTagPrefix } from '../localePrefix';
 
 /**
@@ -20,7 +20,7 @@ export const getThemeFromLocation = (
     const hasVisionary = searchParams.get('plan')?.toLowerCase() === PLANS.VISIONARY;
     const hasDarkTheme = searchParams.get('theme') === 'dark';
 
-    if (pathname === SSO_PATHS.PASS_SIGNUP && searchParams.get('mode') === 'ctx') {
+    if (pathname === ACCOUNT_PATHS.PASS_SIGNUP && searchParams.get('mode') === 'ctx') {
         return {
             DarkTheme: ThemeTypes.Carbon,
             Mode: ThemeModeSetting.Dark,
@@ -29,14 +29,14 @@ export const getThemeFromLocation = (
 
     if (
         (pathname.includes('signup') && (hasBFCoupon || hasVisionary || hasDarkTheme)) ||
-        pathname === SSO_PATHS.PASS_SIGNUP_B2B ||
-        pathname === SSO_PATHS.MAIL_SIGNUP_B2B ||
-        pathname === SSO_PATHS.DRIVE_SIGNUP_B2B ||
-        pathname === SSO_PATHS.LUMO_SIGNUP_B2B ||
-        pathname === SSO_PATHS.BUSINESS_SIGNUP ||
-        pathname === SSO_PATHS.BUSINESS_SIGNUP_GENERIC ||
-        pathname === SSO_PATHS.BUSINESS_REFERRAL ||
-        pathname === SSO_PATHS.BUSINESS_REFERRAL_SIGNUP
+        pathname === ACCOUNT_PATHS.PASS_SIGNUP_B2B ||
+        pathname === ACCOUNT_PATHS.MAIL_SIGNUP_B2B ||
+        pathname === ACCOUNT_PATHS.DRIVE_SIGNUP_B2B ||
+        pathname === ACCOUNT_PATHS.LUMO_SIGNUP_B2B ||
+        pathname === ACCOUNT_PATHS.BUSINESS_SIGNUP ||
+        pathname === ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC ||
+        pathname === ACCOUNT_PATHS.BUSINESS_REFERRAL ||
+        pathname === ACCOUNT_PATHS.BUSINESS_REFERRAL_SIGNUP
     ) {
         return {
             DarkTheme: ThemeTypes.Storefront,
@@ -44,14 +44,14 @@ export const getThemeFromLocation = (
         };
     }
 
-    if (pathname === SSO_PATHS.WALLET_SIGNUP) {
+    if (pathname === ACCOUNT_PATHS.WALLET_SIGNUP) {
         return {
             LightTheme: ThemeTypes.StorefrontWallet,
             Mode: ThemeModeSetting.Light,
         };
     }
 
-    if (pathname === SSO_PATHS.MEET_SIGNUP) {
+    if (pathname === ACCOUNT_PATHS.MEET_SIGNUP) {
         return {
             DarkTheme: ThemeTypes.Carbon,
             Mode: ThemeModeSetting.Dark,
@@ -60,19 +60,19 @@ export const getThemeFromLocation = (
 
     if (
         pathname.includes('signup') ||
-        pathname === SSO_PATHS.REFERRAL_SIGNUP ||
-        pathname === SSO_PATHS.REFERRAL_PLAN_SELECTION ||
-        pathname === SSO_PATHS.START ||
-        pathname === SSO_PATHS.PASS_SIGNUP ||
-        pathname === SSO_PATHS.MAIL_SIGNUP ||
-        pathname === SSO_PATHS.CALENDAR_SIGNUP ||
-        pathname === SSO_PATHS.DRIVE_SIGNUP ||
-        pathname === SSO_PATHS.DOCS_SIGNUP ||
-        pathname === SSO_PATHS.VPN_SIGNUP ||
-        pathname === SSO_PATHS.LUMO_SIGNUP ||
-        pathname === SSO_PATHS.SPACES_SIGN_IN ||
-        pathname === SSO_PATHS.BORN_PRIVATE_ACTIVATE ||
-        pathname === SSO_PATHS.BORN_PRIVATE_RECOVERY
+        pathname === ACCOUNT_PATHS.REFERRAL_SIGNUP ||
+        pathname === ACCOUNT_PATHS.REFERRAL_PLAN_SELECTION ||
+        pathname === ACCOUNT_PATHS.START ||
+        pathname === ACCOUNT_PATHS.PASS_SIGNUP ||
+        pathname === ACCOUNT_PATHS.MAIL_SIGNUP ||
+        pathname === ACCOUNT_PATHS.CALENDAR_SIGNUP ||
+        pathname === ACCOUNT_PATHS.DRIVE_SIGNUP ||
+        pathname === ACCOUNT_PATHS.DOCS_SIGNUP ||
+        pathname === ACCOUNT_PATHS.VPN_SIGNUP ||
+        pathname === ACCOUNT_PATHS.LUMO_SIGNUP ||
+        pathname === ACCOUNT_PATHS.SPACES_SIGN_IN ||
+        pathname === ACCOUNT_PATHS.BORN_PRIVATE_ACTIVATE ||
+        pathname === ACCOUNT_PATHS.BORN_PRIVATE_RECOVERY
     ) {
         return {
             LightTheme: ThemeTypes.Storefront,
@@ -80,7 +80,7 @@ export const getThemeFromLocation = (
         };
     }
 
-    if (pathname === SSO_PATHS.PASS_EXTENSION_ONBOARDING || pathname === SSO_PATHS.PASS_ACCOUNT_ONBOARDING) {
+    if (pathname === ACCOUNT_PATHS.PASS_EXTENSION_ONBOARDING || pathname === ACCOUNT_PATHS.PASS_ACCOUNT_ONBOARDING) {
         return {
             DarkTheme: ThemeTypes.PassDark,
             Mode: ThemeModeSetting.Dark,

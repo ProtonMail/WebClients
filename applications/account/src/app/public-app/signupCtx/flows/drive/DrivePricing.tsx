@@ -6,16 +6,17 @@ import { c } from 'ttag';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import { APPS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../../../accountPaths';
 import * as signupSearchParams from '../../helpers/signupSearchParams';
 import { availablePlans } from './DriveSignup';
 import { Footer } from './components/Layout/Footer';
 import Layout from './components/Layout/Layout';
 import PlanSelector from './components/PlanSelector/PlanSelector';
-import { getSignupHrefFromPlanIDs } from './helpers/path';
 
 import '../../shared/styles/arizona.scss';
+import { getSignupHrefFromPlanIDs } from './helpers/path';
 
 const DrivePricing = () => {
     const payments = usePaymentOptimistic();
@@ -57,7 +58,7 @@ const DrivePricing = () => {
                                 cycle,
                                 currency,
                                 plansMap: payments.plansMap,
-                                targetPath: SSO_PATHS.DRIVE_SIGNUP,
+                                targetPath: ACCOUNT_PATHS.DRIVE_SIGNUP,
                             })
                         );
                     }}

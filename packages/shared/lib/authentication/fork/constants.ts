@@ -2,6 +2,9 @@ import { APPS } from '../../constants';
 
 export const ForkVersion = 2;
 
+/** The page of each app that consumes a fork. */
+export const FORK_PATH = '/login';
+
 export enum ForkType {
     SWITCH = '1',
     SIGNUP = '2',

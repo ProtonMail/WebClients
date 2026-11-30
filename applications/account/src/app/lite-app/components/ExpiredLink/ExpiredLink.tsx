@@ -3,8 +3,8 @@ import { c } from 'ttag';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../../accountPaths';
 import { SupportedActions } from '../../helper';
 import expiredLink from './expiredLink.svg';
 
@@ -25,7 +25,7 @@ const ExpiredLink = ({ action }: Props) => {
                     <ButtonLike
                         className="mt-8 flex items-center gap-2"
                         as={Href}
-                        href={SSO_PATHS.LOGIN}
+                        href={ACCOUNT_PATHS.LOGIN}
                         target={'_self'}
                     >
                         {c('Action').t`Sign in`} <IcArrowRight />

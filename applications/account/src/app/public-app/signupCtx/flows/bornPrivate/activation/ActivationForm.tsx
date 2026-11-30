@@ -14,7 +14,7 @@ import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useLoading from '@proton/hooks/useLoading';
 import { PASSWORD_WRONG_ERROR } from '@proton/shared/lib/api/auth';
 import { queryAvailableDomains } from '@proton/shared/lib/api/domains';
-import { APPS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import {
     confirmPasswordValidator,
     passwordLengthValidator,
@@ -22,6 +22,7 @@ import {
 } from '@proton/shared/lib/helpers/formValidators';
 import clsx from '@proton/utils/clsx';
 
+import { ACCOUNT_PATHS } from '../../../../../accountPaths';
 import type { OnLoginCallback } from '../../../../authSession';
 import { useGetAccountKTActivation } from '../../../../hooks/useGetAccountKTActivation';
 import { getOptimisticDomains } from '../../../../signup/helper';
@@ -239,7 +240,7 @@ const ActivationForm = ({ prefilledParams, onLogin }: ActivationFormProps) => {
                                 assistiveText={
                                     <Link
                                         to={{
-                                            pathname: SSO_PATHS.BORN_PRIVATE_RECOVERY,
+                                            pathname: ACCOUNT_PATHS.BORN_PRIVATE_RECOVERY,
                                             state: {
                                                 reservedEmail: `${username}@${domain}`,
                                                 activationFormState: formState,

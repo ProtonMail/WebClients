@@ -7,10 +7,11 @@ import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentCont
 import { CYCLE } from '@proton/payments/core/constants';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import type { GetActiveSessionsResult } from '@proton/shared/lib/authentication/persistedSessionHelper';
-import { APPS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { replaceUrl } from '@proton/shared/lib/helpers/browser';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { ACCOUNT_PATHS } from '../../../../accountPaths';
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider, useSignup } from '../../context/SignupContext';
 import getAvailablePlansWithCycles from '../../helpers/getAvailablePlansWithCycles';
@@ -47,7 +48,7 @@ const PassSignup = () => {
 
     const goToOnboarding = () => {
         if (newOnboardingFlag) {
-            history.replace(`${SSO_PATHS.PASS_ACCOUNT_ONBOARDING}?flow=pass_ctx_signup`, {
+            history.replace(`${ACCOUNT_PATHS.PASS_ACCOUNT_ONBOARDING}?flow=pass_ctx_signup`, {
                 email: signupAddress.current,
             });
         } else {

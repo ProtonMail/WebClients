@@ -1,10 +1,10 @@
 import { createMemoryHistory } from 'history';
 import { type AnyEventObject, createActor, createMachine, toPromise } from 'xstate';
 
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { UnleashClient } from '@proton/unleash/UnleashClient';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { createPublicAppActors } from './publicAppActors';
 import { InvalidForkError, publicAppStateMachine } from './publicAppStateMachine';
 
@@ -49,13 +49,13 @@ describe('resolve', () => {
     const run = (pathname: string) => {
         const location = { pathname, search: '', hash: '', state: undefined, localePrefix: '' };
         const { context } = createActor(publicAppStateMachine, {
-            input: { location, initialSessionsLength: 0, forkState: null },
+            input: { location, initialSessionsLength: 0, savedFork: null },
         }).getSnapshot();
         return toPromise(createActor(resolve, { input: context }).start());
     };
 
     it('reads the sessions outside the fork routes', async () => {
-        await expect(run(SSO_PATHS.LOGIN)).resolves.toMatchObject({
+        await expect(run(ACCOUNT_PATHS.LOGIN)).resolves.toMatchObject({
             forkState: null,
             sessions: [],
             loginResult: { type: 'sessions-switcher' },
@@ -64,7 +64,7 @@ describe('resolve', () => {
 
     // Without the 3 seconds and page reloads that wrapUnloadError gives errors that aren't from the API
     it('rejects a fork link without its parameters right away', async () => {
-        await expect(run(SSO_PATHS.AUTHORIZE)).rejects.toBeInstanceOf(InvalidForkError);
-        await expect(run(SSO_PATHS.DESKTOP_SIGN_IN)).rejects.toThrow('Invalid app specified');
+        await expect(run(ACCOUNT_PATHS.AUTHORIZE)).rejects.toBeInstanceOf(InvalidForkError);
+        await expect(run(ACCOUNT_PATHS.DESKTOP_SIGN_IN)).rejects.toThrow('Invalid app specified');
     });
 });

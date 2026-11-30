@@ -10,11 +10,11 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import GenericError from '@proton/components/containers/error/GenericError';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
-import { UNAUTHENTICATED_ROUTES } from '@proton/settings/helpers/unauthenticatedRoutes';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { postVerifyValidate } from '@proton/shared/lib/api/verify';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 
+import { UNAUTHENTICATED_ROUTES } from '../../accountPaths';
 import accountIllustration from '../assets/account-illustration.svg';
 import PublicFooter from '../components/PublicFooter';
 import PublicLayout from '../components/PublicLayout';

@@ -9,11 +9,11 @@ import { getFreeCheckResult } from '@proton/payments/core/subscription/freePlans
 import { getAutoCoupon, isModifyingPaidSubscriptionSelection } from '@proton/payments/core/subscription/helpers';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 import { getCroHeaders, getOwnershipVerificationHeaders } from '@proton/shared/lib/fetch/headers';
 import { getSecondLevelDomain } from '@proton/shared/lib/helpers/url';
 import type { HumanVerificationMethodType } from '@proton/shared/lib/interfaces/HumanVerification';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { SignupHumanVerification } from './interfaces';
 
 export async function getSubscriptionPrices({
@@ -89,32 +89,33 @@ export async function getSubscriptionPrices({
 
 export const isReferralSignup = (location: Location) => {
     return (
-        location.pathname.includes(SSO_PATHS.REFERRAL_PLAN_SELECTION) ||
-        location.pathname.includes(SSO_PATHS.REFERRAL_SIGNUP)
+        location.pathname.includes(ACCOUNT_PATHS.REFERRAL_PLAN_SELECTION) ||
+        location.pathname.includes(ACCOUNT_PATHS.REFERRAL_SIGNUP)
     );
 };
 
 export const isBusinessReferralSignup = (location: Location) => {
-    return location.pathname.includes(SSO_PATHS.BUSINESS_REFERRAL);
+    return location.pathname.includes(ACCOUNT_PATHS.BUSINESS_REFERRAL);
 };
 
 const BUSINESS_REFERRAL_SIGNUP_PARAMS = ['plan', 'currency', 'coupon', 'referrer', 'invite', 'email'];
 
 export const getBusinessReferralRedirect = ({ pathname, search }: Pick<Location, 'pathname' | 'search'>) => {
     const searchParams = new URLSearchParams(search);
-    if (!pathname.endsWith(SSO_PATHS.BUSINESS_SIGNUP_GENERIC) || !searchParams.has('referrer')) {
+    if (!pathname.endsWith(ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC) || !searchParams.has('referrer')) {
         return undefined;
     }
 
     const businessReferralParams = new URLSearchParams(
         [...searchParams].filter(([key]) => BUSINESS_REFERRAL_SIGNUP_PARAMS.includes(key))
     );
-    return { pathname: SSO_PATHS.BUSINESS_REFERRAL_SIGNUP, search: businessReferralParams.toString() };
+    return { pathname: ACCOUNT_PATHS.BUSINESS_REFERRAL_SIGNUP, search: businessReferralParams.toString() };
 };
 
 export const isPorkbunSignup = (location: Location) => {
     return (
-        location.pathname.includes(SSO_PATHS.PORKBUN_SIGNUP) || location.pathname.includes(SSO_PATHS.PORKBUN_SIGN_IN)
+        location.pathname.includes(ACCOUNT_PATHS.PORKBUN_SIGNUP) ||
+        location.pathname.includes(ACCOUNT_PATHS.PORKBUN_SIGN_IN)
     );
 };
 

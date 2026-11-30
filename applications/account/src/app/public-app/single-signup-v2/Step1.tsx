@@ -46,7 +46,7 @@ import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { TelemetryAccountSignupEvents } from '@proton/shared/lib/api/telemetry';
 import type { ActiveSession } from '@proton/shared/lib/authentication/persistedSessionHelper';
-import { APPS, BRAND_NAME, DRIVE_APP_NAME, PASS_APP_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS, BRAND_NAME, DRIVE_APP_NAME, PASS_APP_NAME } from '@proton/shared/lib/constants';
 import { getPrivacyPolicyURL } from '@proton/shared/lib/helpers/url';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
@@ -59,6 +59,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { getLocaleTermsURL } from '../helper';
 import SignupSupportDropdown from '../signup/SignupSupportDropdown';
 import { getSubscriptionPrices } from '../signup/helper';
@@ -858,7 +859,7 @@ const Step1 = ({
         }
         if (
             hasPlanSelector &&
-            ![SSO_PATHS.BUSINESS_SIGNUP, SSO_PATHS.BUSINESS_SIGNUP_GENERIC].some(
+            ![ACCOUNT_PATHS.BUSINESS_SIGNUP, ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC].some(
                 (pathname) => location.pathname === pathname
             )
         ) {

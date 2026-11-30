@@ -43,19 +43,13 @@ import {
 } from '@proton/components/containers/payments/features/vpn';
 import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import {
-    APPS,
-    BRAND_NAME,
-    FAMILY_MAX_USERS,
-    MAIL_APP_NAME,
-    MAIL_SHORT_APP_NAME,
-    SSO_PATHS,
-} from '@proton/shared/lib/constants';
+import { APPS, BRAND_NAME, FAMILY_MAX_USERS, MAIL_APP_NAME, MAIL_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { everythingInPlanOrAppNamePlusText } from '@proton/shared/lib/i18n/ttag';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { FreePlanDefault, Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import isTruthy from '@proton/utils/isTruthy';
 
+import { ACCOUNT_PATHS } from '../../../accountPaths';
 import { SignupType } from '../../signup/interfaces';
 import type { BenefitItem } from '../Benefits';
 import Benefits from '../Benefits';
@@ -584,7 +578,7 @@ export const getMailConfiguration = ({
             {
                 value: Audience.B2C,
                 locationDescriptor: {
-                    pathname: SSO_PATHS.MAIL_SIGNUP,
+                    pathname: ACCOUNT_PATHS.MAIL_SIGNUP,
                     search: 'mode=sps',
                 },
                 title: c('mail_signup_2024: title').t`For individuals`,
@@ -593,7 +587,7 @@ export const getMailConfiguration = ({
             {
                 value: Audience.B2B,
                 locationDescriptor: {
-                    pathname: SSO_PATHS.MAIL_SIGNUP_B2B,
+                    pathname: ACCOUNT_PATHS.MAIL_SIGNUP_B2B,
                     search: 'mode=sps',
                 },
                 title: c('mail_signup_2024: title').t`For businesses`,

@@ -10,8 +10,8 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import LoaderPage from '@proton/components/containers/app/LoaderPage';
 import { useNotifyErrorHandler } from '@proton/components/hooks/useErrorHandler';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../../../accountPaths';
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider, useSignup } from '../../context/SignupContext';
 import * as signupSearchParams from '../../helpers/signupSearchParams';
@@ -124,7 +124,7 @@ const ReferralSignupRouter = () => {
 
     return (
         <Switch>
-            <Route path={SSO_PATHS.REFERRAL_SIGNUP}>
+            <Route path={ACCOUNT_PATHS.REFERRAL_SIGNUP}>
                 <ReferralSignupInner />
             </Route>
             <Route>
@@ -216,7 +216,7 @@ const ReferralSignup = (props: BaseSignupContextProps) => {
                 referralID: signupSearchParams.getReferralID(searchParams),
             }}
             onReferralCheckError={() => {
-                history.replace(SSO_PATHS.SIGNUP);
+                history.replace(ACCOUNT_PATHS.SIGNUP);
             }}
         >
             <ReferralSignupRouter />

@@ -15,19 +15,20 @@ import { IcUsers } from '@proton/icons/icons/IcUsers';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Currency, Cycle, PlanIDs } from '@proton/payments/core/interface';
-import { BRAND_NAME, DRIVE_APP_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { BRAND_NAME, DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 
+import { ACCOUNT_PATHS } from '../../../../../../accountPaths';
 import { getDriveMaxSpaceMap } from '../../helpers/getMaxSpaceMap';
 import { getSavePercentageString, getSecureStoragePerUserString, getSecureStorageString } from '../../helpers/i18n';
 import { getSignupHref, getSignupHrefFromPlanIDs } from '../../helpers/path';
 import FeatureItem from '../FeatureItem/FeatureItem';
 import { DriveCycleSelector } from './DriveCycleSelector';
 import PlanCard, { PlanCardBorderVariant } from './PlanCard';
-import Pricing from './Pricing';
 
 import './PlanCard.scss';
+import Pricing from './Pricing';
 
 function getMax12MonthSavingsPercentage(plansMap: PlansMap, toCompare: PLANS[]) {
     let maxSavings = 0;
@@ -122,7 +123,7 @@ const PlanSelector = ({ onPlanCTAClick, title, highlightedPlan }: PlanSelectorPr
                 plan,
                 cycle: payments.options.cycle,
                 currency: preferredCurrency,
-                targetPath: SSO_PATHS.DRIVE_SIGNUP,
+                targetPath: ACCOUNT_PATHS.DRIVE_SIGNUP,
             });
             return;
         }

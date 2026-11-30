@@ -25,11 +25,12 @@ import { IcMobile } from '@proton/icons/icons/IcMobile';
 import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import { APPS, BRAND_NAME, DRIVE_APP_NAME, DRIVE_SHORT_APP_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS, BRAND_NAME, DRIVE_APP_NAME, DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { FreePlanDefault, Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import isTruthy from '@proton/utils/isTruthy';
 
+import { ACCOUNT_PATHS } from '../../../accountPaths';
 import { SignupType } from '../../signup/interfaces';
 import type { BenefitItem } from '../Benefits';
 import Benefits from '../Benefits';
@@ -434,7 +435,7 @@ export const getDriveConfiguration = ({
             {
                 value: Audience.B2C,
                 locationDescriptor: {
-                    pathname: SSO_PATHS.DRIVE_SIGNUP,
+                    pathname: ACCOUNT_PATHS.DRIVE_SIGNUP,
                 },
                 title: c('mail_signup_2024: title').t`For individuals`,
                 defaultPlan: PLANS.BUNDLE,
@@ -442,7 +443,7 @@ export const getDriveConfiguration = ({
             {
                 value: Audience.B2B,
                 locationDescriptor: {
-                    pathname: SSO_PATHS.DRIVE_SIGNUP_B2B,
+                    pathname: ACCOUNT_PATHS.DRIVE_SIGNUP_B2B,
                 },
                 title: c('mail_signup_2024: title').t`For businesses`,
                 defaultPlan: isNewB2BPlanEnabled ? PLANS.BUNDLE_PRO_2024 : PLANS.DRIVE_BUSINESS,

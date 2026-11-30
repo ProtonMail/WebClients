@@ -8,11 +8,12 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { TelemetryAccountSignupEvents } from '@proton/shared/lib/api/telemetry';
 import { getAppHref, getClientID } from '@proton/shared/lib/apps/helper';
 import { sendExtensionMessage } from '@proton/shared/lib/browser/extension';
-import { APPS, PASS_APP_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS, PASS_APP_NAME } from '@proton/shared/lib/constants';
 import { wait } from '@proton/shared/lib/helpers/promise';
 import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
+import { ACCOUNT_PATHS } from '../../../accountPaths';
 import { handleDone } from '../../signup/signupActions';
 import Layout from '../Layout';
 import Step2 from '../Step2';
@@ -81,7 +82,7 @@ const CustomStepB2CContent = ({
 
         const address = accountData?.email || (accountData && `${accountData.username}@${accountData.domain}`);
         history.replace(
-            `${SSO_PATHS.PASS_ACCOUNT_ONBOARDING}?flow=pass_signup_v2`,
+            `${ACCOUNT_PATHS.PASS_ACCOUNT_ONBOARDING}?flow=pass_signup_v2`,
             address ? { email: address } : undefined
         );
     }, [step]);

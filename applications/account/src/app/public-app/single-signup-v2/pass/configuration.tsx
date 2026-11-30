@@ -69,7 +69,6 @@ import {
     MAIL_SHORT_APP_NAME,
     PASS_APP_NAME,
     PASS_SHORT_APP_NAME,
-    SSO_PATHS,
     VPN_APP_NAME,
     VPN_CONNECTIONS,
     VPN_SHORT_APP_NAME,
@@ -81,6 +80,7 @@ import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
+import { ACCOUNT_PATHS } from '../../../accountPaths';
 import type { SignupInviteParameters } from '../../signup/interfaces';
 import { SignupType } from '../../signup/interfaces';
 import type { BenefitItem } from '../Benefits';
@@ -840,13 +840,13 @@ export const getPassConfiguration = ({
         audiences: [
             {
                 value: Audience.B2C,
-                locationDescriptor: { pathname: SSO_PATHS.PASS_SIGNUP },
+                locationDescriptor: { pathname: ACCOUNT_PATHS.PASS_SIGNUP },
                 title: c('pass_signup_2023: title').t`For individuals`,
                 defaultPlan: PLANS.PASS,
             },
             {
                 value: Audience.B2B,
-                locationDescriptor: { pathname: SSO_PATHS.PASS_SIGNUP_B2B },
+                locationDescriptor: { pathname: ACCOUNT_PATHS.PASS_SIGNUP_B2B },
                 title: c('pass_signup_2023: title').t`For businesses`,
                 // Same cardless trial as a bare visit to the B2B signup URL (see getPassB2BAutoTrialOverrides)
                 ...(signupParameters?.isPassB2BAutoTrialFlagEnabled

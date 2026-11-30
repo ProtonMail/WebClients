@@ -25,14 +25,16 @@ import type {
     GetActiveSessionsResult,
     ResumedSessionResult,
 } from '@proton/shared/lib/authentication/persistedSessionHelper';
-import { type APP_NAMES, CLIENT_TYPES, SSO_PATHS } from '@proton/shared/lib/constants';
+import { type APP_NAMES, CLIENT_TYPES } from '@proton/shared/lib/constants';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { type ProduceForkData, SSOType } from '../actions/forkInterface';
 import type { LoginLocationState, LoginResult } from '../actions/interface';
 import type { AuthSession } from '../authSession';
 import type { ExternalSSOFlow } from '../fork/ExternalSSOConsumer';
-import { getPaths, getPreAppIntent } from '../helper';
+import type { SavedFork, SavedInterruptions } from '../fork/persistedForkState';
+import { getLoginUrl, getPaths, getPreAppIntent } from '../helper';
 import { withInterruption } from '../interruptions';
 import { type LocalRedirect, getLocalRedirect } from '../localRedirect';
 import type { SignInLocationState } from '../sign-in/SignInContainer';
@@ -52,29 +54,61 @@ import { addSession } from './session';
 export class InvalidForkError extends Error {}
 
 export const loginPaths = [
-    SSO_PATHS.LOGIN,
-    SSO_PATHS.MAIL_SIGN_IN,
-    SSO_PATHS.CALENDAR_SIGN_IN,
-    SSO_PATHS.DRIVE_SIGN_IN,
-    SSO_PATHS.DOCS_SIGN_IN,
-    SSO_PATHS.VPN_SIGN_IN,
-    SSO_PATHS.PASS_SIGN_IN,
-    SSO_PATHS.WALLET_SIGN_IN,
-    SSO_PATHS.LUMO_SIGN_IN,
-    SSO_PATHS.MEET_SIGN_IN,
-    SSO_PATHS.SPACES_SIGN_IN,
+    ACCOUNT_PATHS.LOGIN,
+    ACCOUNT_PATHS.MAIL_SIGN_IN,
+    ACCOUNT_PATHS.CALENDAR_SIGN_IN,
+    ACCOUNT_PATHS.DRIVE_SIGN_IN,
+    ACCOUNT_PATHS.DOCS_SIGN_IN,
+    ACCOUNT_PATHS.VPN_SIGN_IN,
+    ACCOUNT_PATHS.PASS_SIGN_IN,
+    ACCOUNT_PATHS.WALLET_SIGN_IN,
+    ACCOUNT_PATHS.LUMO_SIGN_IN,
+    ACCOUNT_PATHS.MEET_SIGN_IN,
+    ACCOUNT_PATHS.SPACES_SIGN_IN,
 ];
 
-const ephemeralLoginPaths = [SSO_PATHS.APP_SWITCHER, SSO_PATHS.REAUTH];
+// Pages a sign-in shows on its way, which a reload shows again with the session
+const ephemeralLoginPaths = [
+    ACCOUNT_PATHS.APP_SWITCHER,
+    ACCOUNT_PATHS.REAUTH,
+    ACCOUNT_PATHS.AUTH_DESKTOP,
+    ACCOUNT_PATHS.AUTH_DESKTOP_CONSENT,
+    ACCOUNT_PATHS.AUTH_EXTENSION,
+    ACCOUNT_PATHS.SESSION_LIMIT,
+];
 
-export const forkPaths: string[] = [SSO_PATHS.OAUTH_AUTHORIZE, SSO_PATHS.AUTHORIZE, SSO_PATHS.DESKTOP_SIGN_IN];
+export const forkPaths: string[] = [
+    ACCOUNT_PATHS.OAUTH_AUTHORIZE,
+    ACCOUNT_PATHS.AUTHORIZE,
+    ACCOUNT_PATHS.DESKTOP_SIGN_IN,
+];
+
+/**
+ * Whether the page belongs to the saved fork's sign-in. Another page, such as an app's settings, the account's
+ * dashboard or another product's sign-in or signup, doesn't resume a sign-in the user left.
+ */
+const getResumesSavedFork = (
+    fork: ProduceForkData,
+    localRedirect: LocalRedirect | undefined,
+    pageApp: APP_NAMES | undefined
+) => {
+    if (localRedirect) {
+        return false;
+    }
+    // By their sign-in page, which e.g. Pass shares with its extension and desktop app
+    const forkApp = fork.type === SSOType.Proton ? fork.payload.forkParameters.app : undefined;
+    return !pageApp || getLoginUrl('', pageApp) === getLoginUrl('', forkApp);
+};
 
 export interface PublicAppMachineInput {
     /** The location the page opened on, without the locale. */
     location: H.Location & { localePrefix: string };
     initialSessionsLength: number;
-    /** The fork saved before the page reloaded, such as during a signup or an SSO sign-in. */
-    forkState: ProduceForkData | null;
+    /**
+     * The fork saved before the page reloaded, such as during a signup or an SSO sign-in, and what its session went
+     * through.
+     */
+    savedFork: SavedFork | null;
 }
 
 export interface PublicAppMachineContext {
@@ -89,6 +123,8 @@ export interface PublicAppMachineContext {
     /** How many sessions the browser had when the page opened. */
     initialSessionsLength: number;
     forkState: ProduceForkData | null;
+    /** What the session went through for the fork saved before the page reloaded, until the page load resolves. */
+    savedInterruptions: SavedInterruptions | undefined;
     activeSessions: ActiveSession[] | undefined;
     locationState: LoginLocationState | null;
     errorMessage: string | undefined;
@@ -121,6 +157,8 @@ const RESUME_SESSION = 'resumeSession';
 
 export type PublicAppMachineEvent =
     | { type: 'login.resulted'; result: LoginResult }
+    /** The page leaves for the upgrade, and signs in with the fork again when it comes back. */
+    | { type: 'upgrade.started'; session: AuthSession }
     | { type: 'login.requested'; session: AuthSession; requestId?: string }
     | { type: 'consent.confirmed'; consent: ConsentState }
     /** The user refused the consent: sign in again, without the fork unless the desktop app still waits for it. */
@@ -241,6 +279,13 @@ type ResolvedDoneEvent = { event: { output: ResolvedSession } };
 const resolvedActions = [
     { type: 'assignResolved' as const, params: ({ event }: ResolvedDoneEvent) => ({ resolved: event.output }) },
     {
+        type: 'saveFork' as const,
+        // Only a fork from the URL: the page leaves the fork URL as soon as it shows the sign-in
+        params: ({ context, event }: ResolvedDoneEvent & { context: PublicAppMachineContext }) => ({
+            fork: forkPaths.includes(context.pathname) ? event.output.forkState : null,
+        }),
+    },
+    {
         type: 'applyLoginResult' as const,
         params: ({ event }: ResolvedDoneEvent) => ({ result: event.output.loginResult }),
     },
@@ -257,7 +302,15 @@ const onResolved = [
             params: ({ event }: ResolvedDoneEvent) => ({ result: event.output.loginResult }),
         },
         target: 'redirecting',
-        actions: resolvedActions,
+        actions: [...resolvedActions, 'forgetFork' as const],
+    },
+    {
+        guard: {
+            type: 'endsFork' as const,
+            params: ({ event }: ResolvedDoneEvent) => ({ result: event.output.loginResult }),
+        },
+        target: 'ready',
+        actions: [...resolvedActions, 'forgetFork' as const],
     },
     { target: 'ready', actions: resolvedActions },
 ];
@@ -285,7 +338,7 @@ const requestLogin = {
 const getPartnerCallbackResult = ({ token, uid }: { token: string; uid: string }): LoginLocationState => ({
     type: 'oauth-partners',
     payload: { type: 'callback', payload: { token, uid } },
-    location: SSO_PATHS.OAUTH_PARTNERS,
+    location: ACCOUNT_PATHS.OAUTH_PARTNERS,
 });
 
 /** Undefined while the list hasn't loaded: an unknown list isn't an empty one. */
@@ -312,6 +365,8 @@ const goToSwitcher = {
 
 type SignedOutEvent = { event: { sessions: ActiveSession[] } };
 
+// The fork stays, in memory and saved: another account signing in on the tab is offered it. Accepted after a security
+// review: it goes through the consent, as saved interruptions only count for the session that went through them.
 const signedOutActions = [
     {
         type: 'removeSessions' as const,
@@ -377,6 +432,8 @@ export const publicAppStateMachine = setup({
         assignResolved: assign(({ context }, { resolved }: { resolved: ResolvedSession }) => ({
             forkState: resolved.forkState,
             activeSessions: resolved.sessions ?? context.activeSessions,
+            // Only for the page load's sign-in
+            savedInterruptions: undefined,
         })),
         /**
          * Keeps a login result that needs more input; a finished login only redirects. Either way its session joins a
@@ -407,6 +464,11 @@ export const publicAppStateMachine = setup({
         dropConsent: assign({ locationState: null }),
         /** Stops the fork, as a reload of the page would. */
         dropFork: assign({ forkState: null }),
+        /** Keeps the fork for the next page loads, such as a reload or an upgrade. */
+        saveFork: (_, _params: { fork: ProduceForkData | null; interruptions?: SavedInterruptions }) =>
+            unprovidedAction('saveFork'),
+        /** Stops it for the next page loads too. */
+        forgetFork: () => unprovidedAction('forgetFork'),
         notifySessionExpired: emit({ type: 'session.expired' as const }),
         /** Clears the signed-out sessions from the browser and revokes them, in the background. */
         signOut: spawnChild('signOut', {
@@ -441,6 +503,15 @@ export const publicAppStateMachine = setup({
                 context.pathname === '/' ||
                 [...loginPaths, ...ephemeralLoginPaths].some((pathname) => context.pathname === pathname)),
         isLoginDone: (_, { result }: { result: LoginResult }) => result.type === 'done',
+        /**
+         * A login that leaves for the app, or ends on the desktop or extension result, used up the fork. One that ends on
+         * the app being unsupported (e.g. blocked for the organization) can't use it.
+         */
+        endsFork: (_, { result }: { result: LoginResult }) =>
+            result.type === 'done' ||
+            result.type === 'auth-desktop' ||
+            result.type === 'auth-ext' ||
+            (result.type === 'app-switcher' && result.payload.error?.type === 'unsupported-app'),
         /** Only the consent the page shows can be confirmed or cancelled. */
         isShownConsent: ({ context, event }) =>
             (event.type === 'consent.confirmed' || event.type === 'consent.cancelled') &&
@@ -459,18 +530,22 @@ export const publicAppStateMachine = setup({
 }).createMachine({
     id: 'publicApp',
     type: 'parallel',
-    context: ({ input: { location, initialSessionsLength, forkState } }) => {
+    context: ({ input: { location, initialSessionsLength, savedFork } }) => {
         const initialSearchParams = new URLSearchParams(location.search);
         const productParams = getProductParams(location.pathname, initialSearchParams);
+        const localRedirect = getLocalRedirect(location, productParams);
+        const resumedFork =
+            savedFork && getResumesSavedFork(savedFork.fork, localRedirect, productParams.product) ? savedFork : null;
         return {
             pathname: location.pathname,
             localePrefix: location.localePrefix,
             initialSearchParams,
             productParam: productParams.productParam,
             queryAppIntent: productParams.product,
-            localRedirect: getLocalRedirect(location, productParams),
+            localRedirect,
             initialSessionsLength,
-            forkState,
+            forkState: resumedFork?.fork ?? null,
+            savedInterruptions: resumedFork?.interruptions,
             activeSessions: undefined,
             locationState: null,
             errorMessage: undefined,
@@ -481,11 +556,31 @@ export const publicAppStateMachine = setup({
     },
     invoke: [{ src: 'watchLanguage', input: ({ context }) => context.localePrefix }, { src: 'watchPageRestore' }],
     on: {
-        'login.resulted': {
-            actions: [
-                { type: 'applyLoginResult', params: ({ event }) => ({ result: event.result }) },
-                { type: 'followLoginResult', params: ({ event }) => ({ result: event.result }) },
-            ],
+        'login.resulted': [
+            {
+                guard: { type: 'endsFork', params: ({ event }) => ({ result: event.result }) },
+                actions: [
+                    { type: 'applyLoginResult', params: ({ event }) => ({ result: event.result }) },
+                    { type: 'followLoginResult', params: ({ event }) => ({ result: event.result }) },
+                    'forgetFork',
+                ],
+            },
+            {
+                actions: [
+                    { type: 'applyLoginResult', params: ({ event }) => ({ result: event.result }) },
+                    { type: 'followLoginResult', params: ({ event }) => ({ result: event.result }) },
+                ],
+            },
+        ],
+        'upgrade.started': {
+            // Its reauth and consent too, so that the same sign-in doesn't ask for them again
+            actions: {
+                type: 'saveFork',
+                params: ({ context, event }) => ({
+                    fork: context.forkState,
+                    interruptions: { UID: event.session.data.UID, interruptions: event.session.interruptions ?? [] },
+                }),
+            },
         },
         'sessions.updated': {
             actions: { type: 'updateSessions', params: ({ event }) => ({ sessions: event.sessions }) },
@@ -591,7 +686,10 @@ export const publicAppStateMachine = setup({
                                 guard: and(['isShownConsent', 'isDesktopConsent']),
                                 actions: ['dropConsent', goToSwitcher],
                             },
-                            { guard: 'isShownConsent', actions: ['dropFork', 'dropConsent', goToSwitcher] },
+                            {
+                                guard: 'isShownConsent',
+                                actions: ['dropFork', 'forgetFork', 'dropConsent', goToSwitcher],
+                            },
                         ],
                         'session.picked': {
                             target: 'resumingSession',
@@ -713,7 +811,12 @@ export const publicAppStateMachine = setup({
                             {
                                 guard: { type: 'isLoginDone', params: ({ event }) => ({ result: event.output }) },
                                 target: '#publicApp.page.ready.redirect.pending',
-                                actions: loginDoneActions,
+                                actions: [...loginDoneActions, 'forgetFork'],
+                            },
+                            {
+                                guard: { type: 'endsFork', params: ({ event }) => ({ result: event.output }) },
+                                target: 'ready',
+                                actions: [...loginDoneActions, 'forgetFork'],
                             },
                             { target: 'ready', actions: loginDoneActions },
                         ],

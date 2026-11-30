@@ -5,8 +5,8 @@ import { c } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../../../../../accountPaths';
 import { Aside } from '../../components/Layout/Aside';
 import { Footer } from '../../components/Layout/Footer';
 import Header from '../../components/Layout/Header';
@@ -34,7 +34,7 @@ const AccountDetailsStep = ({ onSuccess }: { onSuccess: () => Promise<void> }) =
                     <Button
                         onClick={() => {
                             history.push({
-                                pathname: SSO_PATHS.REFERRAL_PLAN_SELECTION,
+                                pathname: ACCOUNT_PATHS.REFERRAL_PLAN_SELECTION,
                                 search: location.search,
                             });
                         }}

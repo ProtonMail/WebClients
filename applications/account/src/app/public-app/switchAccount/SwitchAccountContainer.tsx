@@ -15,12 +15,13 @@ import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { AccessType } from '@proton/shared/lib/authentication/accessType';
 import { type ActiveSession, compareSessions } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { getSessionDisplayData } from '@proton/shared/lib/authentication/sessionDisplay';
-import { APPS, BRAND_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import { getShouldProcessLinkClick } from '@proton/shared/lib/helpers/dom';
 import { getHasRecoveryMessage } from '@proton/shared/lib/recoveryFile/storage';
 import clamp from '@proton/utils/clamp';
 import clsx from '@proton/utils/clsx';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { getIsIndependentFork } from '../fork/getIsIndependentFork';
 import { getContinueToString } from '../helper';
 import { useMetaTags } from '../hooks/useMetaTags';
@@ -231,7 +232,7 @@ const SwitchAccountContainer = () => {
                             toApp
                                 ? getAppHref('', toApp, session.persisted.localID)
                                 : getAppHref(
-                                      `${SSO_PATHS.APP_SWITCHER}?u=${session.persisted.localID}`,
+                                      `${ACCOUNT_PATHS.APP_SWITCHER}?u=${session.persisted.localID}`,
                                       APPS.PROTONACCOUNT
                                   )
                         }

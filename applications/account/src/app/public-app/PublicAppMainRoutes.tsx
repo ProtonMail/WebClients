@@ -6,12 +6,13 @@ import type * as H from 'history';
 import UnauthenticatedApiProvider from '@proton/components/containers/api/UnauthenticatedApiProvider';
 import ForceRefreshContext from '@proton/components/containers/forceRefresh/context';
 import PublicAppSetup from '@proton/components/containers/publicAppSetup/PublicAppSetup';
-import { SSO_PATHS, VPN_TV_PATH_WITH_CODE, VPN_TV_SIGNUP_REDIRECT } from '@proton/shared/lib/constants';
+import { VPN_TV_PATH_WITH_CODE, VPN_TV_SIGNUP_REDIRECT } from '@proton/shared/lib/constants';
 import { UnleashFlagProviderWithToolbar } from '@proton/unleash/UnleashFlagProviderWithToolbar';
 
 import bornPrivateActivatePage from '../../pages/born-private.activate';
 import bornPrivateRecoveryPage from '../../pages/born-private.recovery';
 import AccountLoaderPage from '../AccountLoaderPage';
+import { ACCOUNT_PATHS } from '../accountPaths';
 import locales from '../locales';
 import AccountPublicApp from './AccountPublicApp';
 import { ProductAttribution } from './ProductAttribution';
@@ -85,100 +86,100 @@ const PublicAppMainRoutes = () => {
                                 <Route path={VPN_TV_SIGNUP_REDIRECT}>
                                     <TvContainerGetVpnPlus />
                                 </Route>
-                                <Route path={SSO_PATHS.JOIN_MAGIC_LINK}>
+                                <Route path={ACCOUNT_PATHS.JOIN_MAGIC_LINK}>
                                     <JoinMagicLinkContainer />
                                 </Route>
-                                <Route path={SSO_PATHS.SIGN_IN_WITH_ANOTHER_DEVICE}>
+                                <Route path={ACCOUNT_PATHS.SIGN_IN_WITH_ANOTHER_DEVICE}>
                                     <SignInWithAnotherDeviceContainer />
                                 </Route>
-                                <Route path={SSO_PATHS.SWITCH}>
+                                <Route path={ACCOUNT_PATHS.SWITCH}>
                                     <SwitchAccountContainer />
                                 </Route>
-                                <Route path={SSO_PATHS.BORN_PRIVATE_ACTIVATE}>
+                                <Route path={ACCOUNT_PATHS.BORN_PRIVATE_ACTIVATE}>
                                     <Activation metaTags={bornPrivateActivatePage()} onLogin={runLogin} />
                                 </Route>
-                                <Route path={SSO_PATHS.JOIN_ORG}>
+                                <Route path={ACCOUNT_PATHS.JOIN_ORG}>
                                     <TokenRedemptionContainer />
                                 </Route>
-                                <Route path={SSO_PATHS.BORN_PRIVATE_RECOVERY}>
+                                <Route path={ACCOUNT_PATHS.BORN_PRIVATE_RECOVERY}>
                                     <Recovery metaTags={bornPrivateRecoveryPage()} />
                                 </Route>
                                 <Route
                                     path={[
-                                        SSO_PATHS.SIGNUP,
-                                        SSO_PATHS.START,
-                                        SSO_PATHS.REFERRAL_PLAN_SELECTION,
-                                        SSO_PATHS.BUSINESS_REFERRAL,
-                                        SSO_PATHS.BUSINESS_SIGNUP,
-                                        SSO_PATHS.BUSINESS_SIGNUP_GENERIC,
-                                        SSO_PATHS.CALENDAR_SIGNUP,
-                                        SSO_PATHS.CALENDAR_SIGNUP_B2B,
-                                        SSO_PATHS.MAIL_SIGNUP,
-                                        SSO_PATHS.MAIL_SIGNUP_B2B,
-                                        SSO_PATHS.DRIVE_SIGNUP,
-                                        SSO_PATHS.DRIVE_SIGNUP_B2B,
-                                        SSO_PATHS.DOCS_SIGNUP,
-                                        SSO_PATHS.PASS_SIGNUP,
-                                        SSO_PATHS.PASS_SIGNUP_B2B,
-                                        SSO_PATHS.WALLET_SIGNUP,
-                                        SSO_PATHS.LUMO_SIGNUP,
-                                        SSO_PATHS.LUMO_SIGNUP_B2B,
-                                        SSO_PATHS.MEET_SIGNUP,
-                                        SSO_PATHS.MEET_SIGNUP_B2B,
-                                        SSO_PATHS.SPACES_SIGNUP,
-                                        SSO_PATHS.PORKBUN_SIGNUP,
-                                        SSO_PATHS.PORKBUN_SIGN_IN,
+                                        ACCOUNT_PATHS.SIGNUP,
+                                        ACCOUNT_PATHS.START,
+                                        ACCOUNT_PATHS.REFERRAL_PLAN_SELECTION,
+                                        ACCOUNT_PATHS.BUSINESS_REFERRAL,
+                                        ACCOUNT_PATHS.BUSINESS_SIGNUP,
+                                        ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC,
+                                        ACCOUNT_PATHS.CALENDAR_SIGNUP,
+                                        ACCOUNT_PATHS.CALENDAR_SIGNUP_B2B,
+                                        ACCOUNT_PATHS.MAIL_SIGNUP,
+                                        ACCOUNT_PATHS.MAIL_SIGNUP_B2B,
+                                        ACCOUNT_PATHS.DRIVE_SIGNUP,
+                                        ACCOUNT_PATHS.DRIVE_SIGNUP_B2B,
+                                        ACCOUNT_PATHS.DOCS_SIGNUP,
+                                        ACCOUNT_PATHS.PASS_SIGNUP,
+                                        ACCOUNT_PATHS.PASS_SIGNUP_B2B,
+                                        ACCOUNT_PATHS.WALLET_SIGNUP,
+                                        ACCOUNT_PATHS.LUMO_SIGNUP,
+                                        ACCOUNT_PATHS.LUMO_SIGNUP_B2B,
+                                        ACCOUNT_PATHS.MEET_SIGNUP,
+                                        ACCOUNT_PATHS.MEET_SIGNUP_B2B,
+                                        ACCOUNT_PATHS.SPACES_SIGNUP,
+                                        ACCOUNT_PATHS.PORKBUN_SIGNUP,
+                                        ACCOUNT_PATHS.PORKBUN_SIGN_IN,
                                         // A sales-provisioned link (`provisioningToken`) keeps the /vpn path but
                                         // signs up here, since this signup resolves and redeems the deal. The VPN
                                         // signup ignores the token, so links without one still go to it.
                                         ...(getProvisioningToken(location.hash)
-                                            ? [SSO_PATHS.VPN_SIGNUP, SSO_PATHS.VPN_PRICING]
+                                            ? [ACCOUNT_PATHS.VPN_SIGNUP, ACCOUNT_PATHS.VPN_PRICING]
                                             : []),
-                                        ...(getBusinessReferralRedirect(location) ? [SSO_PATHS.VPN_BUSINESS] : []),
+                                        ...(getBusinessReferralRedirect(location) ? [ACCOUNT_PATHS.VPN_BUSINESS] : []),
                                     ]}
                                 >
                                     <SingleSignupSwitchContainer />
                                 </Route>
-                                <Route path={[SSO_PATHS.VPN_SIGNUP, SSO_PATHS.VPN_PRICING]}>
+                                <Route path={[ACCOUNT_PATHS.VPN_SIGNUP, ACCOUNT_PATHS.VPN_PRICING]}>
                                     <PublicAppVpnSignup />
                                 </Route>
-                                <Route path={`${SSO_PATHS.INVITE}/:selector/:token`}>
+                                <Route path={`${ACCOUNT_PATHS.INVITE}/:selector/:token`}>
                                     <PublicAppSignupInvite />
                                 </Route>
-                                <Route path={SSO_PATHS.SIGNIN_HELP}>
+                                <Route path={ACCOUNT_PATHS.SIGNIN_HELP}>
                                     <SigninHelpContainer />
                                 </Route>
-                                <Route path={SSO_PATHS.RESET_PASSWORD}>
+                                <Route path={ACCOUNT_PATHS.RESET_PASSWORD}>
                                     <PublicAppResetPassword />
                                 </Route>
-                                <Route path={SSO_PATHS.FORGOT_USERNAME}>
+                                <Route path={ACCOUNT_PATHS.FORGOT_USERNAME}>
                                     <PublicAppForgotUsername />
                                 </Route>
                                 <Route path={loginPaths} exact>
                                     <PublicAppSignIn />
                                 </Route>
                                 {locationState?.type === 'oauth-consent' && (
-                                    <Route path={SSO_PATHS.OAUTH_AUTHORIZE_CONSENT}>
+                                    <Route path={ACCOUNT_PATHS.OAUTH_AUTHORIZE_CONSENT}>
                                         <OAuthConfirmForkContainer consent={locationState} />
                                     </Route>
                                 )}
                                 {locationState?.type === 'fork-redirect-consent' && (
-                                    <Route path={SSO_PATHS.AUTHORIZE_REDIRECT_CONSENT}>
+                                    <Route path={ACCOUNT_PATHS.AUTHORIZE_REDIRECT_CONSENT}>
                                         <ConfirmForkRedirectContainer consent={locationState} />
                                     </Route>
                                 )}
                                 {locationState?.type === 'desktop-fork-consent' && (
-                                    <Route path="/auth-desktop/confirm">
+                                    <Route path={ACCOUNT_PATHS.AUTH_DESKTOP_CONSENT}>
                                         <ConfirmDesktopForkContainer consent={locationState} />
                                     </Route>
                                 )}
                                 {locationState?.type === 'reauth' && (
-                                    <Route path={SSO_PATHS.REAUTH}>
+                                    <Route path={ACCOUNT_PATHS.REAUTH}>
                                         <ReAuthContainer state={locationState.payload} />
                                     </Route>
                                 )}
                                 {locationState?.type === 'app-switcher' && (
-                                    <Route path={SSO_PATHS.APP_SWITCHER}>
+                                    <Route path={ACCOUNT_PATHS.APP_SWITCHER}>
                                         <AppSwitcherContainer state={locationState.payload} />
                                     </Route>
                                 )}

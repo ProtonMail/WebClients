@@ -20,7 +20,7 @@ import { getSlugFromApp, stripSlugFromPathname } from '@proton/shared/lib/apps/s
 import { getToAppName } from '@proton/shared/lib/authentication/apps';
 import { getValidatedApp } from '@proton/shared/lib/authentication/fork/validation';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { APPS, BRAND_NAME, MAIL_APP_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS, BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import {
@@ -31,6 +31,7 @@ import {
 import noop from '@proton/utils/noop';
 
 import AccountLoaderPage from '../../AccountLoaderPage';
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import Content from '../../public-app/layout/Content';
 import Footer from '../../public-app/layout/Footer';
 import Header from '../../public-app/layout/Header';
@@ -139,7 +140,7 @@ const SetupAddressContainer = () => {
     const handleBack = () => {
         const from = fromRef.current;
         if (from.type === 'switch') {
-            document.location.assign(getAppHref(SSO_PATHS.SWITCH, APPS.PROTONACCOUNT));
+            document.location.assign(getAppHref(ACCOUNT_PATHS.SWITCH, APPS.PROTONACCOUNT));
             return;
         }
         let url = '';

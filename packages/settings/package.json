@@ -32,7 +32,7 @@
         "./containers/organization/routes": "./src/containers/organization/routes.ts",
         "./containers/pendingInvitations/PendingInvitationTopBanner": "./src/containers/pendingInvitations/PendingInvitationTopBanner.tsx",
         "./helpers/getSettingsHref": "./src/helpers/getSettingsHref.ts",
-        "./helpers/unauthenticatedRoutes": "./src/helpers/unauthenticatedRoutes.ts",
+        "./helpers/mspPaths": "./src/helpers/mspPaths.ts",
         "./router-params": "./src/router-params.ts",
         "./routes": "./src/routes.ts",
         "./routesWithoutSlug": "./src/routesWithoutSlug.ts",

@@ -8,8 +8,9 @@ import type {
     GetActiveSessionsResult,
     ResumedSessionResult,
 } from '@proton/shared/lib/authentication/persistedSessionHelper';
-import { APPS, CLIENT_TYPES, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS, CLIENT_TYPES } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { type ProduceForkData, SSOType } from '../actions/forkInterface';
 import type { LoginLocationState, LoginResult } from '../actions/interface';
 import type { AuthSession } from '../authSession';
@@ -57,6 +58,8 @@ const start = ({
     const followLoginResult = vi.fn();
     const replaceLocation = vi.fn();
     const pushLocation = vi.fn();
+    const saveFork = vi.fn();
+    const forgetFork = vi.fn();
     const actor = createActor(
         publicAppStateMachine.provide({
             actors: {
@@ -73,30 +76,32 @@ const start = ({
                 followLoginResult: (_, { result }) => followLoginResult(result),
                 replaceLocation: (_, { path }) => replaceLocation(path),
                 pushLocation: (_, { path }) => pushLocation(path),
+                saveFork: (_, { fork, interruptions }) => saveFork(fork, interruptions),
+                forgetFork,
             },
         }),
         {
             input: {
                 location: { pathname, search: '', hash: '', state: undefined, localePrefix: '' },
                 initialSessionsLength,
-                forkState,
+                savedFork: forkState && { fork: forkState, interruptions: undefined },
             },
         }
     ).start();
-    return { actor, followLoginResult, replaceLocation, pushLocation };
+    return { actor, followLoginResult, replaceLocation, pushLocation, saveFork, forgetFork };
 };
 
 describe('publicAppStateMachine', () => {
     it('is ready right away without persisted sessions', () => {
-        const { actor } = start({ pathname: SSO_PATHS.LOGIN, initialSessionsLength: 0 });
+        const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0 });
         expect(actor.getSnapshot().matches({ page: 'ready' })).toBe(true);
         expect(selectBlocking(actor.getSnapshot())).toBe(false);
     });
 
     it('resumes the sessions on a sign-in route and keeps a result that needs input', async () => {
-        const loginResult: LoginResult = { type: 'sessions-switcher', location: SSO_PATHS.SWITCH, payload: null };
+        const loginResult: LoginResult = { type: 'sessions-switcher', location: ACCOUNT_PATHS.SWITCH, payload: null };
         const { actor, followLoginResult } = start({
-            pathname: SSO_PATHS.LOGIN,
+            pathname: ACCOUNT_PATHS.LOGIN,
             resolve: async () => ({ forkState: null, sessions: [], loginResult }),
         });
         await waitFor(actor, (state) => state.matches({ page: 'ready' }));
@@ -122,16 +127,16 @@ describe('publicAppStateMachine', () => {
 
     it('goes to the login page on an invalid fork', async () => {
         const { actor, replaceLocation } = start({
-            pathname: SSO_PATHS.AUTHORIZE,
+            pathname: ACCOUNT_PATHS.AUTHORIZE,
             resolve: () => Promise.reject(new InvalidForkError()),
         });
         await waitFor(actor, (state) => state.matches({ page: 'ready' }));
-        expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(SSO_PATHS.LOGIN));
+        expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(ACCOUNT_PATHS.LOGIN));
     });
 
     it('shows the error of a failed fork', async () => {
         const { actor } = start({
-            pathname: SSO_PATHS.DESKTOP_SIGN_IN,
+            pathname: ACCOUNT_PATHS.DESKTOP_SIGN_IN,
             resolve: () => Promise.reject(new Error('Invalid app specified')),
         });
         await waitFor(actor, (state) => state.matches({ page: 'failed' }));
@@ -140,7 +145,7 @@ describe('publicAppStateMachine', () => {
 
     it('updates the sessions, and signs out of the ones the user picks', () => {
         const signOut = vi.fn(async () => {});
-        const { actor, replaceLocation } = start({ pathname: SSO_PATHS.SIGNUP, initialSessionsLength: 0, signOut });
+        const { actor, replaceLocation } = start({ pathname: ACCOUNT_PATHS.SIGNUP, initialSessionsLength: 0, signOut });
         const sessions = [1, 2].map((LocalID) => ({ remote: { LocalID } }) as unknown as ActiveSession);
         actor.send({ type: 'sessions.updated', sessions });
         expect(actor.getSnapshot().context.activeSessions).toEqual(sessions);
@@ -156,7 +161,7 @@ describe('publicAppStateMachine', () => {
             .fn()
             .mockRejectedValueOnce(new Error('Servers are unreachable'))
             .mockResolvedValueOnce({ sessions });
-        const { actor } = start({ pathname: SSO_PATHS.SWITCH, initialSessionsLength: 0, fetchSessions });
+        const { actor } = start({ pathname: ACCOUNT_PATHS.SWITCH, initialSessionsLength: 0, fetchSessions });
 
         actor.send({ type: 'switch.opened' });
         await waitFor(actor, selectSessionsFailed);
@@ -170,7 +175,7 @@ describe('publicAppStateMachine', () => {
 
     it('signs out nothing and stays on the account switcher while its sessions load', () => {
         const { actor, replaceLocation } = start({
-            pathname: SSO_PATHS.SWITCH,
+            pathname: ACCOUNT_PATHS.SWITCH,
             fetchSessions: () => new Promise(() => {}),
             signOut: async () => {},
         });
@@ -185,76 +190,76 @@ describe('publicAppStateMachine', () => {
 
         it('when the browser has no sessions', async () => {
             const { actor, replaceLocation } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 fetchSessions: async () => ({ sessions: [] }) as unknown as GetActiveSessionsResult,
             });
             actor.send({ type: 'switch.opened' });
             await waitFor(actor, (state) => state.matches({ page: { ready: { sessions: 'idle' } } }));
-            expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(SSO_PATHS.LOGIN));
+            expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(ACCOUNT_PATHS.LOGIN));
         });
 
         it('when it opens with an empty list', () => {
-            const { actor, replaceLocation } = start({ pathname: SSO_PATHS.SWITCH, initialSessionsLength: 0 });
+            const { actor, replaceLocation } = start({ pathname: ACCOUNT_PATHS.SWITCH, initialSessionsLength: 0 });
             actor.send({ type: 'sessions.updated', sessions: [] });
             actor.send({ type: 'switch.opened' });
-            expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(SSO_PATHS.LOGIN));
+            expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(ACCOUNT_PATHS.LOGIN));
         });
 
         it('when the user signs out of the last session', () => {
             const { actor, replaceLocation } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 signOut: async () => {},
             });
             actor.send({ type: 'sessions.updated', sessions });
             actor.send({ type: 'sessions.signedOut', sessions, clearDeviceRecovery: false });
-            expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(SSO_PATHS.LOGIN));
+            expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(ACCOUNT_PATHS.LOGIN));
         });
 
         it('when the last session expired', async () => {
             const { actor, replaceLocation } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 resumeSession: () => Promise.reject(new InvalidPersistentSessionError('Session invalid')),
             });
             actor.send({ type: 'sessions.updated', sessions });
             actor.send({ type: 'session.picked', localID: 1 });
             await waitFor(actor, (state) => state.matches({ page: 'ready' }));
-            expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(SSO_PATHS.LOGIN));
+            expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(ACCOUNT_PATHS.LOGIN));
         });
     });
 
     describe('a page that sends the user to sign in', () => {
         it('opens the account switcher when the browser has sessions', () => {
-            const { actor, replaceLocation } = start({ pathname: SSO_PATHS.JOIN_MAGIC_LINK });
+            const { actor, replaceLocation } = start({ pathname: ACCOUNT_PATHS.JOIN_MAGIC_LINK });
             actor.send({ type: 'signIn.requested' });
             expect(replaceLocation).toHaveBeenCalledWith(expect.stringMatching(/\/switch$/));
         });
 
         it('opens the login page when the sessions it read are gone', () => {
-            const { actor, replaceLocation } = start({ pathname: SSO_PATHS.JOIN_MAGIC_LINK });
+            const { actor, replaceLocation } = start({ pathname: ACCOUNT_PATHS.JOIN_MAGIC_LINK });
             actor.send({ type: 'sessions.updated', sessions: [] });
             actor.send({ type: 'signIn.requested' });
             expect(replaceLocation).toHaveBeenCalledWith(expect.stringMatching(/\/login$/));
         });
 
         it('keeps the language prefix', () => {
-            const { actor, replaceLocation } = start({ pathname: SSO_PATHS.JOIN_MAGIC_LINK });
+            const { actor, replaceLocation } = start({ pathname: ACCOUNT_PATHS.JOIN_MAGIC_LINK });
             actor.send({ type: 'language.changed', localePrefix: 'fr' });
             actor.send({ type: 'signIn.requested' });
-            expect(replaceLocation).toHaveBeenCalledWith(`/fr${SSO_PATHS.SWITCH}`);
+            expect(replaceLocation).toHaveBeenCalledWith(`/fr${ACCOUNT_PATHS.SWITCH}`);
         });
     });
 
     it('opens the account switcher the user asks for, even when no session was there when the page opened', () => {
         const { actor, pushLocation, replaceLocation } = start({
-            pathname: SSO_PATHS.APP_SWITCHER,
+            pathname: ACCOUNT_PATHS.APP_SWITCHER,
             initialSessionsLength: 0,
         });
         actor.send({ type: 'language.changed', localePrefix: 'fr' });
         actor.send({ type: 'switch.requested' });
-        expect(pushLocation).toHaveBeenCalledWith(`/fr${SSO_PATHS.SWITCH}`);
+        expect(pushLocation).toHaveBeenCalledWith(`/fr${ACCOUNT_PATHS.SWITCH}`);
         expect(replaceLocation).not.toHaveBeenCalled();
     });
 
@@ -267,7 +272,7 @@ describe('publicAppStateMachine', () => {
         } as unknown as ProduceForkData;
 
         it('names the OAuth client of the fork', () => {
-            const context = { ...contextOf(SSO_PATHS.LOGIN), forkState: oauthFork };
+            const context = { ...contextOf(ACCOUNT_PATHS.LOGIN), forkState: oauthFork };
             expect(selectToOAuthName({ context })).toBe('Zapier');
             expect(selectToAppName({ context })).toBe('Zapier');
         });
@@ -277,17 +282,17 @@ describe('publicAppStateMachine', () => {
                 type: 'oauth-consent',
                 payload: { data: oauthFork },
             } as unknown as LoginLocationState;
-            const context = { ...contextOf(SSO_PATHS.LOGIN), locationState };
+            const context = { ...contextOf(ACCOUNT_PATHS.LOGIN), locationState };
             expect(selectToAppName({ context })).toBe('Zapier');
         });
 
         it('names the app and picks its client type', () => {
-            const vpn = contextOf(SSO_PATHS.VPN_SIGN_IN);
+            const vpn = contextOf(ACCOUNT_PATHS.VPN_SIGN_IN);
             expect(selectToOAuthName({ context: vpn })).toBeUndefined();
             expect(selectToAppName({ context: vpn })).toBe(getToAppName(APPS.PROTONVPN_SETTINGS));
             expect(selectClientType({ context: vpn })).toBe(CLIENT_TYPES.VPN);
-            expect(selectClientType({ context: contextOf(SSO_PATHS.PASS_SIGN_IN) })).toBe(CLIENT_TYPES.PASS);
-            expect(selectClientType({ context: contextOf(SSO_PATHS.LOGIN) })).toBe(CLIENT_TYPES.MAIL);
+            expect(selectClientType({ context: contextOf(ACCOUNT_PATHS.PASS_SIGN_IN) })).toBe(CLIENT_TYPES.PASS);
+            expect(selectClientType({ context: contextOf(ACCOUNT_PATHS.LOGIN) })).toBe(CLIENT_TYPES.MAIL);
         });
     });
 
@@ -305,14 +310,14 @@ describe('publicAppStateMachine', () => {
                 {
                     input: {
                         location: {
-                            pathname: SSO_PATHS.LOGIN,
+                            pathname: ACCOUNT_PATHS.LOGIN,
                             search: '',
                             hash: '',
                             state: undefined,
                             localePrefix: '',
                         },
                         initialSessionsLength: 0,
-                        forkState: null,
+                        savedFork: null,
                     },
                 }
             ).start();
@@ -325,7 +330,7 @@ describe('publicAppStateMachine', () => {
             actor.send({ type: 'oauthPartners.credentialsRequested', email: 'user@proton.me', sessions });
             expect(actor.getSnapshot().context.activeSessions).toEqual(sessions);
             expect(replaceLocation).toHaveBeenCalledWith({
-                path: expect.stringContaining(SSO_PATHS.LOGIN),
+                path: expect.stringContaining(ACCOUNT_PATHS.LOGIN),
                 state: { username: 'user@proton.me' },
             });
         });
@@ -340,7 +345,7 @@ describe('publicAppStateMachine', () => {
                 persistent: true,
             });
             expect(replaceLocation).toHaveBeenCalledWith({
-                path: expect.stringContaining(SSO_PATHS.LOGIN),
+                path: expect.stringContaining(ACCOUNT_PATHS.LOGIN),
                 state: {
                     authTypeData: { type: AuthType.ExternalSSO },
                     externalSSO: { token: 'token', flow: ExternalSSOFlow.Redirect, persistent: true },
@@ -351,26 +356,26 @@ describe('publicAppStateMachine', () => {
     });
 
     it('finishes a partner sign-in on its page', () => {
-        const { actor, followLoginResult } = start({ pathname: SSO_PATHS.LOGIN, initialSessionsLength: 0 });
+        const { actor, followLoginResult } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0 });
         actor.send({ type: 'externalSSO.partnerSignedIn', token: 'token', uid: 'uid' });
         const result = {
             type: 'oauth-partners',
             payload: { type: 'callback', payload: { token: 'token', uid: 'uid' } },
-            location: SSO_PATHS.OAUTH_PARTNERS,
+            location: ACCOUNT_PATHS.OAUTH_PARTNERS,
         };
         expect(actor.getSnapshot().context.locationState).toEqual(result);
         expect(followLoginResult).toHaveBeenCalledWith(result);
     });
 
     it('builds the paths in the language the user picks', () => {
-        const { actor } = start({ pathname: SSO_PATHS.LOGIN, initialSessionsLength: 0 });
+        const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0 });
         actor.send({ type: 'language.changed', localePrefix: 'fr' });
-        expect(getPublicAppPaths(actor.getSnapshot().context).login).toBe(`/fr${SSO_PATHS.LOGIN}`);
+        expect(getPublicAppPaths(actor.getSnapshot().context).login).toBe(`/fr${ACCOUNT_PATHS.LOGIN}`);
     });
 
     const session = { data: { localID: 1 } } as unknown as AuthSession;
     const doneResult: LoginResult = { type: 'done', payload: { url: new URL('https://mail.proton.me') } };
-    const inputResult: LoginResult = { type: 'sessions-switcher', location: SSO_PATHS.SWITCH, payload: null };
+    const inputResult: LoginResult = { type: 'sessions-switcher', location: ACCOUNT_PATHS.SWITCH, payload: null };
 
     describe('consent', () => {
         const consent: ConsentState = {
@@ -381,7 +386,11 @@ describe('publicAppStateMachine', () => {
 
         it('continues the login past a confirmed consent', async () => {
             const login = vi.fn(async () => doneResult);
-            const { actor, followLoginResult } = start({ pathname: SSO_PATHS.LOGIN, initialSessionsLength: 0, login });
+            const { actor, followLoginResult } = start({
+                pathname: ACCOUNT_PATHS.LOGIN,
+                initialSessionsLength: 0,
+                login,
+            });
             actor.send({ type: 'login.resulted', result: consent });
             actor.send({ type: 'consent.confirmed', consent });
             expect(actor.getSnapshot().matches({ page: 'loggingIn' })).toBe(true);
@@ -395,7 +404,7 @@ describe('publicAppStateMachine', () => {
         it('reports a failed login and shows the consent again', async () => {
             const error = new Error('Session expired');
             const { actor } = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 initialSessionsLength: 0,
                 login: () => Promise.reject(error),
             });
@@ -409,7 +418,7 @@ describe('publicAppStateMachine', () => {
 
         it('ignores a confirmation for a consent the page does not show', () => {
             const login = vi.fn(async () => doneResult);
-            const { actor } = start({ pathname: SSO_PATHS.LOGIN, initialSessionsLength: 0, login });
+            const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0, login });
             actor.send({ type: 'consent.confirmed', consent });
             expect(actor.getSnapshot().matches({ page: 'ready' })).toBe(true);
             expect(login).not.toHaveBeenCalled();
@@ -427,7 +436,7 @@ describe('publicAppStateMachine', () => {
                 forkState: oauthFork,
                 cancelled: {
                     type: 'oauth-consent',
-                    location: SSO_PATHS.OAUTH_AUTHORIZE_CONSENT,
+                    location: ACCOUNT_PATHS.OAUTH_AUTHORIZE_CONSENT,
                     payload: { session, data: oauthFork },
                 } as unknown as ConsentState,
             },
@@ -437,8 +446,8 @@ describe('publicAppStateMachine', () => {
             async ({ forkState, cancelled }) => {
                 const resumed = { localID: 2 } as unknown as ResumedSessionResult;
                 const login = vi.fn(async () => inputResult);
-                const { actor, replaceLocation } = start({
-                    pathname: SSO_PATHS.SIGNUP,
+                const { actor, replaceLocation, forgetFork } = start({
+                    pathname: ACCOUNT_PATHS.SIGNUP,
                     forkState,
                     resumeSession: async () => resumed,
                     login,
@@ -446,6 +455,8 @@ describe('publicAppStateMachine', () => {
                 actor.send({ type: 'login.resulted', result: cancelled });
                 actor.send({ type: 'consent.cancelled', consent: cancelled });
                 expect(actor.getSnapshot().context).toMatchObject({ forkState: null, locationState: null });
+                // A reload doesn't bring it back either
+                expect(forgetFork).toHaveBeenCalled();
                 expect(replaceLocation).toHaveBeenCalledWith(expect.stringMatching(/\/switch$/));
 
                 actor.send({ type: 'session.picked', localID: 2 });
@@ -459,13 +470,13 @@ describe('publicAppStateMachine', () => {
 
         it('opens the account switcher on a cancelled consent after a first sign-up, before any session list loaded', () => {
             const { actor, replaceLocation } = start({
-                pathname: SSO_PATHS.SIGNUP,
+                pathname: ACCOUNT_PATHS.SIGNUP,
                 initialSessionsLength: 0,
                 forkState: protonFork,
             });
             actor.send({ type: 'login.resulted', result: consent });
             actor.send({ type: 'consent.cancelled', consent });
-            expect(replaceLocation).toHaveBeenCalledWith(SSO_PATHS.SWITCH);
+            expect(replaceLocation).toHaveBeenCalledWith(ACCOUNT_PATHS.SWITCH);
         });
 
         it('keeps the desktop fork on a cancelled desktop consent, so another account can be picked', () => {
@@ -475,16 +486,17 @@ describe('publicAppStateMachine', () => {
                 location: '/auth-desktop/confirm',
                 payload: { session },
             } as unknown as ConsentState;
-            const { actor, replaceLocation } = start({ pathname: SSO_PATHS.SIGNUP, forkState });
+            const { actor, replaceLocation, forgetFork } = start({ pathname: ACCOUNT_PATHS.SIGNUP, forkState });
             actor.send({ type: 'login.resulted', result: desktopConsent });
             actor.send({ type: 'consent.cancelled', consent: desktopConsent });
             expect(actor.getSnapshot().context).toMatchObject({ forkState, locationState: null });
+            expect(forgetFork).not.toHaveBeenCalled();
             expect(replaceLocation).toHaveBeenCalledWith(expect.stringMatching(/\/switch$/));
         });
 
         it('ignores a cancel for a consent the page does not show', () => {
             const forkState = { type: SSOType.Proton, payload: { forkParameters: {} } } as unknown as ProduceForkData;
-            const { actor, replaceLocation } = start({ pathname: SSO_PATHS.SIGNUP, forkState });
+            const { actor, replaceLocation } = start({ pathname: ACCOUNT_PATHS.SIGNUP, forkState });
             expect(actor.getSnapshot().matches({ page: 'ready' })).toBe(true);
             actor.send({ type: 'consent.cancelled', consent });
             expect(actor.getSnapshot().context.forkState).toBe(forkState);
@@ -493,10 +505,81 @@ describe('publicAppStateMachine', () => {
     });
 
     describe('login', () => {
+        it.each([
+            { name: 'leaves for the app', result: doneResult, forgotten: true },
+            {
+                name: 'ends on the desktop result',
+                result: { type: 'auth-desktop', location: '/auth-desktop', payload: {} } as unknown as LoginResult,
+                forgotten: true,
+            },
+            {
+                name: 'ends on the app being unsupported',
+                result: {
+                    type: 'app-switcher',
+                    location: '/apps',
+                    payload: { error: { type: 'unsupported-app', app: 'proton-pass' } },
+                } as unknown as LoginResult,
+                forgotten: true,
+            },
+            {
+                name: 'stops at the session limit',
+                result: { type: 'session-limit', location: '/session-limit', payload: {} } as unknown as LoginResult,
+                forgotten: false,
+            },
+            {
+                name: 'ends on the app switcher without an error',
+                result: { type: 'app-switcher', location: '/apps', payload: {} } as unknown as LoginResult,
+                forgotten: false,
+            },
+        ])('forgets the saved fork when a login $name only once it ended it', async ({ result, forgotten }) => {
+            const forkState = { type: SSOType.Proton, payload: { forkParameters: {} } } as unknown as ProduceForkData;
+            const { actor, forgetFork } = start({
+                pathname: ACCOUNT_PATHS.LOGIN,
+                initialSessionsLength: 0,
+                forkState,
+                login: async () => result,
+            });
+            actor.send({ type: 'login.requested', session });
+            await waitFor(actor, (state) => !state.matches({ page: 'loggingIn' }));
+            expect(forgetFork).toHaveBeenCalledTimes(forgotten ? 1 : 0);
+        });
+
+        it('saves the fork from the fork URL once it resolves, and not a fork restored on a reload', async () => {
+            const forkState = { type: SSOType.Proton, payload: { forkParameters: {} } } as unknown as ProduceForkData;
+            const sessionLimit = {
+                type: 'session-limit',
+                location: '/session-limit',
+                payload: {},
+            } as unknown as LoginResult;
+            const resolve = async () => ({ forkState, loginResult: sessionLimit });
+
+            const fromUrl = start({ pathname: ACCOUNT_PATHS.AUTHORIZE, resolve });
+            await waitFor(fromUrl.actor, (state) => state.matches({ page: 'ready' }));
+            expect(fromUrl.saveFork.mock.calls.map(([fork]) => fork)).toContain(forkState);
+
+            const restored = start({ pathname: ACCOUNT_PATHS.LOGIN, forkState, resolve });
+            await waitFor(restored.actor, (state) => state.matches({ page: 'ready' }));
+            expect(restored.saveFork.mock.calls.map(([fork]) => fork)).not.toContain(forkState);
+        });
+
+        it('saves the fork again when the page leaves for the upgrade, with what its session went through', () => {
+            const forkState = { type: SSOType.Proton, payload: { forkParameters: {} } } as unknown as ProduceForkData;
+            const { actor, saveFork } = start({ pathname: ACCOUNT_PATHS.SIGNUP, forkState });
+            const limited = {
+                data: { localID: 1, UID: 'uid' },
+                interruptions: ['reauth', 'desktop-fork-consent'],
+            } as unknown as AuthSession;
+            actor.send({ type: 'upgrade.started', session: limited });
+            expect(saveFork).toHaveBeenCalledWith(forkState, {
+                UID: 'uid',
+                interruptions: ['reauth', 'desktop-fork-consent'],
+            });
+        });
+
         it('continues the fork saved before the page reloaded', async () => {
             const forkState = { type: SSOType.Proton, payload: { forkParameters: {} } } as unknown as ProduceForkData;
             const login = vi.fn(async () => doneResult);
-            const { actor } = start({ pathname: SSO_PATHS.LOGIN, initialSessionsLength: 0, forkState, login });
+            const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0, forkState, login });
             actor.send({ type: 'login.requested', session });
             await waitFor(actor, (state) => state.matches({ page: { ready: { redirect: 'pending' } } }));
             expect(login).toHaveBeenCalledWith(
@@ -504,9 +587,47 @@ describe('publicAppStateMachine', () => {
             );
         });
 
+        it.each([
+            // Pages opened after leaving a Pass sign-in: an app's settings, the account's own pages, another
+            // product's sign-in or signup, the VPN TV sign-in
+            { pathname: '/pass/dashboard', resumed: false },
+            { pathname: '/u/1/mail/dashboard', resumed: false },
+            { pathname: '/dashboard', resumed: false },
+            { pathname: '/u/1/subscription', resumed: false },
+            { pathname: ACCOUNT_PATHS.MAIL_SIGN_IN, resumed: false },
+            { pathname: ACCOUNT_PATHS.MAIL_SIGNUP, resumed: false },
+            { pathname: '/tv', resumed: false },
+            // The sign-in's own pages, reloaded or come back to
+            { pathname: '/', resumed: true },
+            { pathname: ACCOUNT_PATHS.LOGIN, resumed: true },
+            { pathname: ACCOUNT_PATHS.SWITCH, resumed: true },
+            { pathname: ACCOUNT_PATHS.PASS_SIGN_IN, resumed: true },
+            { pathname: ACCOUNT_PATHS.PASS_SIGNUP, resumed: true },
+            { pathname: ACCOUNT_PATHS.RESET_PASSWORD, resumed: true },
+            { pathname: ACCOUNT_PATHS.OAUTH_PARTNERS, resumed: true },
+            { pathname: ACCOUNT_PATHS.AUTH_DESKTOP_CONSENT, resumed: true },
+            { pathname: ACCOUNT_PATHS.AUTHORIZE_REDIRECT_CONSENT, resumed: true },
+            { pathname: ACCOUNT_PATHS.SESSION_LIMIT, resumed: true },
+        ])('resumes a saved Pass fork on $pathname: $resumed', ({ pathname, resumed }) => {
+            const forkState = {
+                type: SSOType.Proton,
+                payload: { forkParameters: { app: APPS.PROTONPASS } },
+            } as unknown as ProduceForkData;
+            const { actor } = start({ pathname, initialSessionsLength: 0, forkState });
+            expect(actor.getSnapshot().context.forkState).toBe(resumed ? forkState : null);
+        });
+
+        it("resumes the sessions on a reloaded sign-in's page, to show it again", () => {
+            const { actor } = start({
+                pathname: ACCOUNT_PATHS.AUTH_DESKTOP_CONSENT,
+                resolve: () => new Promise(() => {}),
+            });
+            expect(actor.getSnapshot().matches({ page: 'opening' })).toBe(true);
+        });
+
         it('keeps the screen loading while a finished login leaves the page', async () => {
             const { actor } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 login: async () => doneResult,
             });
@@ -519,7 +640,11 @@ describe('publicAppStateMachine', () => {
             // An app picked on the app switcher, then an account added before the app loads
             const otherDoneResult = { ...doneResult, payload: { url: new URL('https://drive.proton.me/u/1') } };
             const login = vi.fn().mockResolvedValueOnce(doneResult).mockResolvedValueOnce(otherDoneResult);
-            const { actor, followLoginResult } = start({ pathname: SSO_PATHS.SWITCH, initialSessionsLength: 0, login });
+            const { actor, followLoginResult } = start({
+                pathname: ACCOUNT_PATHS.SWITCH,
+                initialSessionsLength: 0,
+                login,
+            });
             actor.send({ type: 'login.requested', session });
             await waitFor(actor, (state) => state.matches({ page: { ready: { redirect: 'pending' } } }));
 
@@ -533,7 +658,7 @@ describe('publicAppStateMachine', () => {
 
         it('stops loading once the browser restores the page it left from the back/forward cache', async () => {
             const login = vi.fn(async () => doneResult);
-            const { actor } = start({ pathname: SSO_PATHS.SWITCH, initialSessionsLength: 0, login });
+            const { actor } = start({ pathname: ACCOUNT_PATHS.SWITCH, initialSessionsLength: 0, login });
             actor.send({ type: 'login.requested', session });
             await waitFor(actor, (state) => state.matches({ page: { ready: { redirect: 'pending' } } }));
 
@@ -547,7 +672,7 @@ describe('publicAppStateMachine', () => {
 
         it('stops loading when a history move cancels the redirect of a finished login', async () => {
             const login = vi.fn(async () => doneResult);
-            const { actor } = start({ pathname: SSO_PATHS.SWITCH, initialSessionsLength: 0, login });
+            const { actor } = start({ pathname: ACCOUNT_PATHS.SWITCH, initialSessionsLength: 0, login });
             actor.send({ type: 'login.requested', session });
             await waitFor(actor, (state) => state.matches({ page: { ready: { redirect: 'pending' } } }));
 
@@ -561,7 +686,7 @@ describe('publicAppStateMachine', () => {
                 data: { localID: 1, UID: 'uid-1', User: { ID: 'user-1', Name: 'new', Email: 'new@proton.me' } },
             } as unknown as AuthSession;
             const { actor } = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 initialSessionsLength: 0,
                 login: async () => ({
                     type: 'done',
@@ -579,7 +704,7 @@ describe('publicAppStateMachine', () => {
 
         it('applies the result and hands it to whoever asked', async () => {
             const { actor, followLoginResult } = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 initialSessionsLength: 0,
                 login: async () => inputResult,
             });
@@ -594,7 +719,7 @@ describe('publicAppStateMachine', () => {
 
         it('takes no second login while one runs', () => {
             const { actor } = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 initialSessionsLength: 0,
                 login: () => new Promise(() => {}),
             });
@@ -605,7 +730,7 @@ describe('publicAppStateMachine', () => {
 
         it('takes a login while the sessions still load, and stops loading them', async () => {
             const { actor, followLoginResult } = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 resolve: () => new Promise(() => {}),
                 login: async () => inputResult,
             });
@@ -622,7 +747,7 @@ describe('publicAppStateMachine', () => {
         it('signs in with the picked session, keeping it loading', async () => {
             const login = vi.fn(async () => doneResult);
             const { actor } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 resumeSession: async () => resumed,
                 login,
@@ -641,7 +766,7 @@ describe('publicAppStateMachine', () => {
             // An account picked in the switcher, then another one added, which leaves for an app
             const login = vi.fn().mockResolvedValueOnce(inputResult).mockResolvedValueOnce(doneResult);
             const { actor } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 resumeSession: async () => resumed,
                 login,
@@ -658,7 +783,7 @@ describe('publicAppStateMachine', () => {
             // An app picked on the app switcher, then another account picked before the app loads
             const login = vi.fn(async () => doneResult);
             const { actor, followLoginResult } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 resumeSession: async () => resumed,
                 login,
@@ -677,7 +802,7 @@ describe('publicAppStateMachine', () => {
         it('reads its sessions while the page still waits to leave after another login', async () => {
             const sessions = [{ remote: { LocalID: 1 } }] as unknown as ActiveSession[];
             const { actor } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 login: async () => doneResult,
                 fetchSessions: async () => ({ sessions }) as GetActiveSessionsResult,
@@ -694,7 +819,7 @@ describe('publicAppStateMachine', () => {
         it('removes an expired session and tells the user', async () => {
             const sessions = [2, 3].map((LocalID) => ({ remote: { LocalID } }) as unknown as ActiveSession);
             const { actor } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 resumeSession: () => Promise.reject(new InvalidPersistentSessionError('Session invalid')),
             });
@@ -710,7 +835,7 @@ describe('publicAppStateMachine', () => {
         it('shows any other error on the page', async () => {
             const error = new Error('Servers are unreachable');
             const { actor } = start({
-                pathname: SSO_PATHS.SWITCH,
+                pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
                 resumeSession: () => Promise.reject(error),
             });
@@ -726,13 +851,13 @@ describe('publicAppStateMachine', () => {
     describe('runLogin', () => {
         it('resolves with whether the page leaves once its login finishes', async () => {
             const leaving = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 initialSessionsLength: 0,
                 login: async () => doneResult,
             });
             await expect(runLogin(leaving.actor, session)).resolves.toEqual({ state: 'complete' });
             const staying = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 initialSessionsLength: 0,
                 login: async () => inputResult,
             });
@@ -742,7 +867,7 @@ describe('publicAppStateMachine', () => {
         it('rejects with the error of its login', async () => {
             const error = new Error('Incorrect login credentials');
             const { actor } = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 initialSessionsLength: 0,
                 login: () => Promise.reject(error),
             });
@@ -751,7 +876,7 @@ describe('publicAppStateMachine', () => {
 
         it('signs in while the page still waits to leave after another login', async () => {
             const { actor } = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 initialSessionsLength: 0,
                 login: async () => doneResult,
             });
@@ -762,7 +887,7 @@ describe('publicAppStateMachine', () => {
 
         it('rejects while another login runs', async () => {
             const { actor } = start({
-                pathname: SSO_PATHS.LOGIN,
+                pathname: ACCOUNT_PATHS.LOGIN,
                 initialSessionsLength: 0,
                 login: () => new Promise(() => {}),
             });
@@ -774,7 +899,7 @@ describe('publicAppStateMachine', () => {
     describe('crypto worker', () => {
         it('loads it once, however many pages ask', async () => {
             const loadCrypto = vi.fn(() => Promise.resolve());
-            const { actor } = start({ pathname: SSO_PATHS.LOGIN, initialSessionsLength: 0, loadCrypto });
+            const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0, loadCrypto });
             actor.send({ type: 'crypto.requested' });
             actor.send({ type: 'crypto.requested' });
             await requireCrypto(actor);
@@ -786,7 +911,7 @@ describe('publicAppStateMachine', () => {
         it('rejects a submit when it fails to load, and loads it again on the next one', async () => {
             const error = new Error('Worker failed');
             const loadCrypto = vi.fn().mockRejectedValueOnce(error).mockResolvedValueOnce(undefined);
-            const { actor } = start({ pathname: SSO_PATHS.LOGIN, initialSessionsLength: 0, loadCrypto });
+            const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0, loadCrypto });
             await expect(requireCrypto(actor)).rejects.toBe(error);
             await expect(requireCrypto(actor)).resolves.toBeUndefined();
             expect(loadCrypto).toHaveBeenCalledTimes(2);
@@ -795,7 +920,7 @@ describe('publicAppStateMachine', () => {
 
     it('starts the feature flags once', () => {
         const startFlags = vi.fn(() => Promise.resolve());
-        const { actor } = start({ pathname: SSO_PATHS.LOGIN, initialSessionsLength: 0, startFlags });
+        const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0, startFlags });
         actor.send({ type: 'flags.requested' });
         actor.send({ type: 'flags.requested' });
         expect(startFlags).toHaveBeenCalledTimes(1);

@@ -277,6 +277,8 @@ describe('getProduceForkLoginResult', () => {
                 type: 'desktop-fork-consent',
                 payload: { location: { IP: '1.2.3.4', CountryCode: 'CH' } },
             });
+            // Nothing is shared with the device before the consent
+            expect(mockSignInWithAnotherDevicePush).not.toHaveBeenCalled();
         });
 
         it('still asks for the desktop consent when the location cannot be loaded', async () => {

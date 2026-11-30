@@ -26,7 +26,7 @@ import { NotificationKey } from '@proton/pass/types/worker/notification';
 import { SilentError } from '@proton/pass/utils/errors/errors';
 import { getErrorMessage } from '@proton/pass/utils/errors/get-error-message';
 import { logger } from '@proton/pass/utils/logger';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
+import { FORK_PATH } from '@proton/shared/lib/authentication/fork/constants';
 import noop from '@proton/utils/noop';
 
 import { useAuthSwitch } from './AuthSwitchProvider';
@@ -75,7 +75,7 @@ export const AuthServiceProvider: FC<PropsWithChildren<{ connectivity: Connectiv
         if (isUnauthorizedPath(getCurrentLocation())) return;
 
         const run = async () => {
-            if (matchPath(history.location.pathname, SSO_PATHS.FORK)) {
+            if (matchPath(history.location.pathname, FORK_PATH)) {
                 try {
                     const params = getConsumeForkParameters();
                     const stateKey = getStateKey(params.state);

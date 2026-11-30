@@ -1,5 +1,6 @@
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import type { LoginLocationState } from './interface';
 
 /**
@@ -30,6 +31,6 @@ export const getDeepLinkLoginResult = (
                 },
             },
         },
-        location: '/auth-desktop',
+        location: ACCOUNT_PATHS.AUTH_DESKTOP,
     };
 };

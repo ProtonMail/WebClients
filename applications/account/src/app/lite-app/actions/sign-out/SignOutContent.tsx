@@ -10,11 +10,12 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
 import useLoading from '@proton/hooks/useLoading';
 import { ForkSearchParameters } from '@proton/shared/lib/authentication/fork/constants';
-import { BRAND_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { BRAND_NAME } from '@proton/shared/lib/constants';
 import signOutOfAllDevices from '@proton/styles/assets/img/illustrations/sign-out-devices.svg';
 import signedOutOfAllDevices from '@proton/styles/assets/img/illustrations/signed-out-devices.svg';
 import noop from '@proton/utils/noop';
 
+import { ACCOUNT_PATHS } from '../../../accountPaths';
 import { signOutAllExternalSessions } from './api';
 import { getUpgradeHref } from './getUpgradeHref';
 
@@ -38,7 +39,7 @@ function SignedOutSection() {
                 {user.canPay && c('Description').t`Upgrade anytime to stay signed in on multiple devices.`}
             </p>
             <div className="flex gap-2">
-                <ButtonLike color="norm" fullWidth as={Href} href={SSO_PATHS.LOGIN} target={'_self'}>{c('Sign out')
+                <ButtonLike color="norm" fullWidth as={Href} href={ACCOUNT_PATHS.LOGIN} target={'_self'}>{c('Sign out')
                     .t`Sign in to ${providerName}`}</ButtonLike>
                 {user.canPay && (
                     <ButtonLike as={Href} href={getUpgradeHref(user)} target={'_self'} fullWidth>{c('Action')

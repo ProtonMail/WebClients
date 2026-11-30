@@ -45,7 +45,7 @@ import { resumeSession } from '@proton/shared/lib/authentication/persistedSessio
 import { appendReturnUrlParams } from '@proton/shared/lib/authentication/returnUrl';
 import { sendExtensionMessage } from '@proton/shared/lib/browser/extension';
 import type { APP_NAMES, CLIENT_TYPES } from '@proton/shared/lib/constants';
-import { APPS, BRAND_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import { wait } from '@proton/shared/lib/helpers/promise';
@@ -61,6 +61,7 @@ import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
 import mailReferPage from '../../../pages/refer-a-friend';
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import type { AuthSession, OnLoginCallback } from '../authSession';
 import type { Paths } from '../helper';
 import { useGetAccountKTActivation } from '../hooks/useGetAccountKTActivation';
@@ -129,7 +130,7 @@ import { trackSignupAccountCreated, trackSignupPlanSelectionLoaded } from './tel
 
 const getPorkbunPaymentUrl = ({ data }: { data: Extract<SignupInviteParameters, { type: 'porkbun' }>['data'] }) => {
     return getAppHref(
-        `${SSO_PATHS.PORKBUN_SIGNUP}${stringifySearchParams(
+        `${ACCOUNT_PATHS.PORKBUN_SIGNUP}${stringifySearchParams(
             {
                 email: data.invitee,
                 token: data.porkbunToken,
@@ -211,14 +212,14 @@ const SingleSignupContainerV2 = ({
     const audience = (() => {
         if (
             [
-                SSO_PATHS.PASS_SIGNUP_B2B,
-                SSO_PATHS.MAIL_SIGNUP_B2B,
-                SSO_PATHS.DRIVE_SIGNUP_B2B,
-                SSO_PATHS.CALENDAR_SIGNUP_B2B,
-                SSO_PATHS.LUMO_SIGNUP_B2B,
-                SSO_PATHS.MEET_SIGNUP_B2B,
-                SSO_PATHS.BUSINESS_SIGNUP,
-                SSO_PATHS.BUSINESS_SIGNUP_GENERIC,
+                ACCOUNT_PATHS.PASS_SIGNUP_B2B,
+                ACCOUNT_PATHS.MAIL_SIGNUP_B2B,
+                ACCOUNT_PATHS.DRIVE_SIGNUP_B2B,
+                ACCOUNT_PATHS.CALENDAR_SIGNUP_B2B,
+                ACCOUNT_PATHS.LUMO_SIGNUP_B2B,
+                ACCOUNT_PATHS.MEET_SIGNUP_B2B,
+                ACCOUNT_PATHS.BUSINESS_SIGNUP,
+                ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC,
             ].includes(location.pathname as any)
         ) {
             return Audience.B2B;
@@ -554,9 +555,9 @@ const SingleSignupContainerV2 = ({
             if (
                 !resumedSession &&
                 signupParameters.invite?.type === 'porkbun' &&
-                window.location.pathname === SSO_PATHS.PORKBUN_SIGN_IN
+                window.location.pathname === ACCOUNT_PATHS.PORKBUN_SIGN_IN
             ) {
-                const url = new URL(SSO_PATHS.LOGIN, window.location.origin);
+                const url = new URL(ACCOUNT_PATHS.LOGIN, window.location.origin);
                 url.searchParams.append('partner', signupParameters.invite.type);
                 url.searchParams.append('email', signupParameters.invite.data.invitee);
                 url.searchParams.append('prompt', 'login');
@@ -803,7 +804,7 @@ const SingleSignupContainerV2 = ({
                     signupParametersDiff.mode = SignupMode.Default;
                 }
                 if (isMailRefer) {
-                    history.replace(SSO_PATHS.SIGNUP);
+                    history.replace(ACCOUNT_PATHS.SIGNUP);
                 }
             }
             if (provisionedDeal) {

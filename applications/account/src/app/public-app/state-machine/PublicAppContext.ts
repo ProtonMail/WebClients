@@ -3,7 +3,7 @@ import type * as H from 'history';
 
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 
-import { readForkState } from '../fork/persistedForkState';
+import { clearForkState, saveForkState, takeSavedFork } from '../fork/persistedForkState';
 import { stripLocaleTagPrefix } from '../localePrefix';
 import type { PublicAppServices } from './PublicAppServices';
 import { createPublicAppActors } from './publicAppActors';
@@ -26,7 +26,7 @@ export const createPublicAppMachine = ({
     const input: PublicAppMachineInput = {
         location: { ...history.location, pathname, localePrefix },
         initialSessionsLength,
-        forkState: readForkState(),
+        savedFork: takeSavedFork(),
     };
     const logic = publicAppStateMachine.provide({
         actors: createPublicAppActors({
@@ -34,7 +34,15 @@ export const createPublicAppMachine = ({
             history,
             unleashClient: services.unleashClient,
         }),
-        actions: createPublicAppNavigation(history),
+        actions: {
+            ...createPublicAppNavigation(history),
+            saveFork: (_, { fork, interruptions }) => {
+                if (fork) {
+                    saveForkState(fork, interruptions);
+                }
+            },
+            forgetFork: () => clearForkState(),
+        },
     });
     return { logic, input };
 };
