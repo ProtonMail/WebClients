@@ -22,7 +22,7 @@ import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/
 import PassB2BDashboardOnboarding from '@proton/components/containers/pass/dashboard/PassB2BDashboardOnboarding';
 import GiftCodeSection from '@proton/components/containers/payments/GiftCodeSection';
 import SubscriptionsSection from '@proton/components/containers/payments/SubscriptionsSection';
-import DashboardTelemetry from '@proton/components/containers/payments/subscription/DashboardTelemetry';
+import DashboardPageLoadTelemetry from '@proton/components/containers/payments/subscription/DashboardPageLoadTelemetry';
 import { UpsellModalTelemetryProvider } from '@proton/components/containers/payments/subscription/UpsellModalTelemetryProvider';
 import DashboardComparePlansCTA from '@proton/components/containers/payments/subscription/YourPlanSectionV2/DashboardComparePlansCTA';
 import YourPlanSectionV2 from '@proton/components/containers/payments/subscription/YourPlanSectionV2/YourPlanSectionV2';
@@ -117,7 +117,7 @@ const AccountSettingsRouter = ({
             {getIsSectionAvailable(vpnDashboardV2) && (
                 <Route path={getSectionPath(path, vpnDashboardV2)}>
                     <SettingsLinkRedirect path={path} rules={[notificationsLinks]}>
-                        <DashboardTelemetry app={app} />
+                        <DashboardPageLoadTelemetry app={app} />
                         <AutomaticSubscriptionModal />
                         <UpsellModalTelemetryProvider context="account-home">
                             <PrivateMainSettingsArea
@@ -149,7 +149,7 @@ const AccountSettingsRouter = ({
             {getIsSectionAvailable(dashboard) && dashboard.id === 'dashboardV2' && (
                 <Route path={getSectionPath(path, dashboard)}>
                     <SettingsLinkRedirect path={path} rules={[subscriptionLinks, notificationsLinks]}>
-                        <DashboardTelemetry app={app} />
+                        <DashboardPageLoadTelemetry app={app} />
                         <AutomaticSubscriptionModal />
                         <PaymentsContextProvider>
                             <AccountDashboard app={app} config={dashboard} />
@@ -188,7 +188,7 @@ const AccountSettingsRouter = ({
             {getIsSectionAvailable(dashboard) && dashboard.id === 'dashboard' && (
                 <Route path={getSectionPath(path, dashboard)}>
                     <SettingsLinkRedirect path={path} rules={[notificationsLinks]}>
-                        <DashboardTelemetry app={app} />
+                        <DashboardPageLoadTelemetry app={app} />
                         <AutomaticSubscriptionModal />
                         <PrivateMainSettingsArea config={dashboard}>
                             <PassB2BDashboardOnboarding app={app} />
