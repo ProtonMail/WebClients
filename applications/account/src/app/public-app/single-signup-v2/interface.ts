@@ -214,12 +214,12 @@ export interface SignupConfiguration {
     CustomStep: FunctionComponent<SignupCustomStepProps>;
     cycles: CYCLE[];
     /**
-     * Replaces signup parameters read from the URL, e.g. the Pass B2B auto-trial sets the plan, `trial` and `cardless`.
+     * Replaces signup parameters read from the URL, e.g. the Pass B2B auto-trial sets the plan, `trial` and `cardless`,
+     * and a Pass Basic link only its default `users`.
      * The signup container's `signupParameters` include them; its `urlSignupParameters` are the URL's, unchanged.
      */
-    signupParametersOverrides?: Pick<
-        SignupParameters2,
-        'preSelectedPlan' | 'trial' | 'cardless' | 'users' | 'isPassB2BAutoTrial'
+    signupParametersOverrides?: Partial<
+        Pick<SignupParameters2, 'preSelectedPlan' | 'trial' | 'cardless' | 'users' | 'isPassB2BAutoTrial'>
     >;
 }
 
