@@ -878,6 +878,12 @@
       ],
       "Enable offline mode": [
         "Aktivera offlineläge"
+      ],
+      "Got it": [
+        "Förstått"
+      ],
+      "Open platform selection dropdown": [
+        "Öppna rullistan för val av plattform"
       ]
     },
     "Activity": {
@@ -1054,6 +1060,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Din personliga information läckte i ett dataintrång från en tredjepartstjänst."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } är tillgänglig med ${ unlimited }. Uppgradera för omedelbar åtkomst."
       ]
     },
     "Email": {
@@ -1901,6 +1910,9 @@
       ],
       "your username": [
         "ditt användarnamn"
+      ],
+      "At the confirmation screen, log back into your ${ name } Vault and to ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel } again.": [
+        "Logga in igen i ditt ${ name } Valv på bekräftelseskärmen och gå återigen till ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }."
       ]
     },
     "Info": {
@@ -3427,10 +3439,63 @@
         "Ingen valvåtkomst"
       ],
       "Unlimited aliases, 2FA, dark web monitor": [
-        "Obegränsade alias, 2FA,  övervakning på den mörka webben"
+        "Obegränsade alias, 2FA, övervakning av mörka webben"
       ],
       "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
         "Du kan aktivera offlineläget när som helst i ${ BRAND_NAME } Pass inställningar"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Välj valv för ”${ token.Name }” och ange behörighetsnivån Visare eller Redigerare för vart och ett. Administratörsbehörighet (i förekommande fall) visas i skrivskyddat läge."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Kontakta din administratör för att skapa åtkomsttoken och använda ${ PASS_APP_NAME } programmatiskt."
+      ],
+      "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
+        "CSV erbjuder ett smidigt format för att visa dina data. På grund av dess enkelhet kommer vissa uppgifter inte att inkluderas (anpassade fält, mappstruktur osv.). För en fullständig export rekommenderar vi att du använder ett annat format."
+      ],
+      "Full data sync to improve app performance. Thank you for your patience.": [
+        "Fullständig datasynkronisering för att förbättra appens prestanda. Tack för ditt tålamod."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Få obegränsat antal alias, njut av exklusiva funktioner och lås upp alla premiumtjänster från ${ BRAND_NAME } genom att uppgradera till ${ unlimited }."
+      ],
+      "Moving items to another vault will erase their secure links.": [
+        "Om du flyttar objekt till ett annat valv raderas deras säkra länkar."
+      ],
+      "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
+        "Bara ${ count } objekt i \"${ folderName }\"  kommer att flyttas. Objekt i undermappar kommer inte att flyttas.",
+        "Bara ${ count } objekt i \"${ folderName }\"  kommer att flyttas. Objekt i undermappar kommer inte att flyttas."
+      ],
+      "Only ${ count } item will be moved. Items in folders will not be moved.": [
+        "Bara ${ count } objekt kommer att flyttas. Objekt i mappar kommer inte att flyttas.",
+        "Bara ${ count } objekt kommer att flyttas. Objekt i mappar kommer inte att flyttas."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Valfritt. Välj valv och tilldela en roll för varje: ”Visare” har endast behörighet att läsa; ”Redigerare” kan skapa, redigera och ta bort objekt men kan inte dela valv eller hantera medlemmar. Du kan ändra detta senare."
+      ],
+      "Switch to another folder or create an item in this folder": [
+        "Byt till en annan mapp eller skapa ett objekt i denna mapp"
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Denna funktion stöds inte i ditt paket. Kontakta din administratör för att få åtkomst."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Denna funktion stöds inte i ditt paket. Uppgradera för att låsa upp det för din organisation."
+      ],
+      "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
+        "För att ställa in upplåsning med biometri kräver ${ PASS_APP_NAME } en ny webbläsarbehörighet."
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Uppgradera ditt paket för att skapa åtkomsttoken och använda ${ PASS_APP_NAME } programmatiskt."
+      ],
+      "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
+        "Vid flyttning av objekt mellan valv kommer vi att bevara upp till de senaste 50 ändringarna som gjorts av varje objekt."
+      ],
+      "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
+        "Din organisation tillåter inte användning av 2FA-koder som lagras i ${ PASS_APP_NAME }"
+      ],
+      "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
+        "Din organisation tillåter inte användning av lösenordsnycklar som lagras i ${ PASS_APP_NAME }"
       ]
     },
     "Keyboard key": {
@@ -4737,6 +4802,36 @@
       ],
       "SSO integration": [
         "SSO-integration"
+      ],
+      "Advanced account protection": [
+        "Avancerat kontoskydd"
+      ],
+      "Command line interface (CLI)": [
+        "Kommandoradsgränssnitt (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Detaljerade aktivitetsloggar"
+      ],
+      "Enterprise policies": [
+        "Företagspolicys"
+      ],
+      "File attachment": [
+        "Bifogad fil"
+      ],
+      "Folders and subfolders": [
+        "Mappar och undermappar"
+      ],
+      "Group sharing": [
+        "Gruppdelning"
+      ],
+      "SIEM integration": [
+        "SIEM-integration"
+      ],
+      "SSH agent": [
+        "SSH-agent"
+      ],
+      "SSO and SCIM": [
+        "SSO och SCIM"
       ]
     },
     "Notification": {
@@ -5917,6 +6012,18 @@
       ],
       "Unlock Pass Plus": [
         "Lås upp Pass Plus"
+      ],
+      "Access tokens are not included in your plan": [
+        "Åtkomsttokens är inte inkluderade i ditt paket"
+      ],
+      "Not included in your plan": [
+        "Inte inkluderat i ditt paket"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Uppgradera för att kontrollera inaktiva 2FA"
+      ],
+      "Upgrade your plan": [
+        "Uppgradera ditt paket"
       ]
     },
     "Title_cloned_item": {
@@ -6289,6 +6396,42 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Din prenumeration tillåter inte att du skapar flera valv. Alla objekt kommer att importeras till ditt första valv. För att importera till flera valv, uppgradera din prenumeration."
+      ],
+      "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
+        "${ count } mapp slogs samman med sin överordnade mapp eftersom dess maximala mappdjup uppnåddes.",
+        "${ count } mappar slogs samman med sin överordnade mapp eftersom deras maximala mappdjup uppnåddes."
+      ],
+      "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
+        "${ count } mapp importerades inte eftersom dess överordnade mapp hade nått det maximala antalet undermappar. Dess objekt importerades till den närmaste tillgängliga mappen.",
+        "${ count } mappar importerades inte eftersom dess överordnade mapp hade nått det maximala antalet undermappar. Dess objekt importerades till den närmaste tillgängliga mappen."
+      ],
+      "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
+        "${ count } mapp importerades inte eftersom detta valv har nått sin gräns för antal mappar. Dess objekt importerades till den närmaste tillgängliga mappen.",
+        "${ count } mappar importerades inte eftersom detta valv har nått sin gräns för antal mappar. Dess objekt importerades till den närmaste tillgängliga mappen."
+      ],
+      "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
+        "Mappen ${ failed } kunde inte skapas. Dess objekt importerades till den närmaste tillgängliga mappen.",
+        "Mapparna ${ failed } kunde inte skapas. Deras objekt importerades till den närmaste tillgängliga mappen."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Åtkomstpollett skapades, men vissa behörigheter för valvet kunde inte tillämpas. Använd ”Hantera åtkomst till valv” för att försöka igen."
+      ],
+      "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
+        "Alla objekt i denna mapp, inklusive dess undermappar, kommer att tas bort. Du kan inte ångra denna åtgärd."
+      ],
+      "Moving the folder here would exceed the maximum folder nesting level": [
+        "Att flytta mappen hit skulle överskrida dess maximala mappdjup"
+      ],
+      "You've reached the maximum number of folders at this level": [
+        "Du har nått det maximala antalet mappar på denna nivå"
+      ],
+      "You've reached the maximum number of folders for this vault": [
+        "Du har nått maxantalet mappar för det här valvet."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Skaffa ${ planName }"
       ]
     }
   }

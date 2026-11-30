@@ -872,6 +872,18 @@
       ],
       "Your password manager is not here? Request it.": [
         "Passordbehandleren din er ikke her? Be om den."
+      ],
+      "Dismiss notification": [
+        "Lukk varsel"
+      ],
+      "Enable offline mode": [
+        "Aktiver frakoblet modus"
+      ],
+      "Go to today": [
+        "Gå til i dag"
+      ],
+      "Got it": [
+        "Skjønner"
       ]
     },
     "Activity": {
@@ -1048,6 +1060,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Din personlige informasjon ble lekket i et datainnbrudd på en tredjepartstjeneste."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } er tilgjengelige med ${ unlimited }. Oppgrader for umiddelbar tilgang."
       ]
     },
     "Email": {
@@ -3448,6 +3463,42 @@
       ],
       "Moving an item to another vault will erase its secure links.": [
         "Hvis du flytter et element til et annet hvelv, slettes de sikre koblingene."
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } valgt"
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Få tilgang til ${ PASS_SHORT_APP_NAME }-dataene dine hvis du mister internettforbindelsen eller hvis ${ BRAND_NAME }-serverne ikke kan nås."
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Velg hvelv for \"${ token.Name }\" og angi Leser eller Redigerer for hver. Administratortilgang (hvis noen) vises skrivebeskyttet."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Kontakt administratoren din for å opprette tilgangstokener og bruke ${ PASS_APP_NAME } programmatisk."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Få ubegrensede aliaser, eksklusive funksjoner og tilgang til alle premiumtjenestene fra ${ BRAND_NAME } ved å oppgradere til ${ unlimited }."
+      ],
+      "No vault access": [
+        "Ingen hvelvtilgang"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Valgfri. Velg hvelv og angi en rolle for hver: Leser er skrivebeskyttet; Redigerer kan opprette, redigere og slette elementer, men kan ikke dele hvelv eller administrere medlemmer. Du kan endre dette senere."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Denne funksjonen støttes ikke i planen din. Kontakt administratoren din for å få tilgang."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Denne funksjonen støttes ikke i planen din. Oppgrader for å låse opp for organisasjonen din."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Ubegrensede aliaser, 2FA, overvåking av mørkenettet"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Oppgrader planen din for å opprette tilgangstokener og bruke ${ PASS_APP_NAME } programmatisk."
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Du kan slå på frakoblet modus når som helst i innstillingene for ${ BRAND_NAME } Pass"
       ]
     },
     "Keyboard key": {
@@ -4696,6 +4747,9 @@
       ],
       "ZIP or Postal code": [
         "Postnummer"
+      ],
+      "In the past week": [
+        "I den siste uken"
       ]
     },
     "Link": {
@@ -4751,6 +4805,36 @@
       ],
       "SSO integration": [
         "SSO-integrasjon"
+      ],
+      "Advanced account protection": [
+        "Avansert kontobeskyttelse"
+      ],
+      "Command line interface (CLI)": [
+        "Kommandolinjegrensesnitt (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Detaljerte aktivitetslogger"
+      ],
+      "Enterprise policies": [
+        "Retningslinjer for bedrifter"
+      ],
+      "File attachment": [
+        "Filvedlegg"
+      ],
+      "Folders and subfolders": [
+        "Mapper og undermapper"
+      ],
+      "Group sharing": [
+        "Gruppedeling"
+      ],
+      "SIEM integration": [
+        "SIEM-integrasjon"
+      ],
+      "SSH agent": [
+        "SSH-agent"
+      ],
+      "SSO and SCIM": [
+        "SSO og SCIM"
       ]
     },
     "Notification": {
@@ -5928,6 +6012,21 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Du er i ferd med å slette permanent ${ aliasCount } alias.",
         "Du er i ferd med å slette permanent ${ aliasCount } aliaser."
+      ],
+      "Access tokens are not included in your plan": [
+        "Tilgangstokener er ikke inkludert i planen din"
+      ],
+      "Not included in your plan": [
+        "Ikke inkludert i planen din"
+      ],
+      "Unlock Pass Plus": [
+        "Lås opp Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Oppgrader for å se etter inaktive 2FA-er"
+      ],
+      "Upgrade your plan": [
+        "Oppgrader planen din"
       ]
     },
     "Title_cloned_item": {
@@ -6331,6 +6430,14 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Abonnementet ditt lar deg ikke opprette flere hvelv. Alle elementer vil bli importert til ditt første hvelv. Hvis du vil importere til flere hvelv, oppgraderer du abonnementet."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Tilgangstoken er opprettet, men enkelte hvelvtillatelser kunne ikke brukes. Bruk Administrer hvelvtilgang for å prøve igjen."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Skaff deg ${ planName }"
       ]
     }
   }

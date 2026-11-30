@@ -881,6 +881,9 @@
       ],
       "Enable offline mode": [
         "Activar el modo sin conexión"
+      ],
+      "Got it": [
+        "Entendido"
       ]
     },
     "Activity": {
@@ -1057,6 +1060,9 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Tu información personal fue filtrada en una vulneración de datos de un servicio de terceros."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } está disponible con ${ unlimited }. Ascienda para tener acceso inmediato."
       ]
     },
     "Email": {
@@ -1646,6 +1652,12 @@
       ],
       "${ PASS_APP_NAME } did not respond in time.": [
         "La aplicación de escritorio de ${ PASS_APP_NAME } no ha respondido a tiempo."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } no responde."
+      ],
+      "A biometric unlock check is already in progress.": [
+        "Ya hay una comprobación de desbloqueo biométrico en curso."
       ]
     },
     "Error message": {
@@ -3448,6 +3460,45 @@
       ],
       "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "Activa el modo sin conexión para acceder a tus datos de ${ PASS_SHORT_APP_NAME } si pierdes la conexión a internet o si no se puede establecer contacto con los servidores de ${ BRAND_NAME }."
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } seleccionados"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } quiere desbloquear la extensión del navegador"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Elige cajas fuertes para «${ token.Name }» y asigna Visor o Editor a cada una. El acceso de gestor (si lo hay) se muestra en modo de solo lectura."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Ponte en contacto con tu administrador para crear tokens de acceso y usar ${ PASS_APP_NAME } de forma programática."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Obtenga aliases ilimitados, disfrute de funcionalidades exclusivas, y desbloquee los servicios todo premium ${ BRAND_NAME } al ascender a ${ unlimited }."
+      ],
+      "No vault access": [
+        "Sin acceso a cajas fuertes"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opcional. Elige cajas fuertes y asigna un rol a cada una: Visor es de solo lectura; Editor puede crear, editar y eliminar elementos, pero no compartir cajas fuertes ni gestionar miembros. Puedes cambiarlo más adelante."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Esta función no está disponible en tu plan. Ponte en contacto con tu administrador para obtener acceso."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Esta función no está disponible en tu plan. Mejora el plan para desbloquearla en tu organización."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Alias ilimitados, 2FA, monitoreo de la Dark Web"
+      ],
+      "unlock the browser extension": [
+        "desbloquear la extensión del navegador"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Mejora tu plan para crear tokens de acceso y usar ${ PASS_APP_NAME } de forma programática."
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Puedes activar el modo sin conexión en cualquier momento en los ajustes de ${ BRAND_NAME } Pass"
       ]
     },
     "Keyboard key": {
@@ -4696,6 +4747,9 @@
       ],
       "ZIP or Postal code": [
         "Código postal"
+      ],
+      "In the past week": [
+        "La semana pasada"
       ]
     },
     "Link": {
@@ -4751,6 +4805,36 @@
       ],
       "SSO integration": [
         "Integración SSO"
+      ],
+      "Advanced account protection": [
+        "Protección de cuenta avanzada"
+      ],
+      "Command line interface (CLI)": [
+        "Interfaz de la línea de comando (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Bitácoras detalladas de actividad"
+      ],
+      "Enterprise policies": [
+        "Políticas de la organización"
+      ],
+      "File attachment": [
+        "Archivo adjunto"
+      ],
+      "Folders and subfolders": [
+        "Carpetas y subcarpetas"
+      ],
+      "Group sharing": [
+        "Compartir grupo"
+      ],
+      "SIEM integration": [
+        "Integración SIEM"
+      ],
+      "SSH agent": [
+        "Agente SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO y SCIM"
       ]
     },
     "Notification": {
@@ -5928,6 +6012,21 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Estás a punto de eliminar definitivamente ${ aliasCount } alias.",
         "Estás a punto de eliminar definitivamente ${ aliasCount } alias."
+      ],
+      "Access tokens are not included in your plan": [
+        "Los tokens de acceso no están incluidos en tu plan"
+      ],
+      "Not included in your plan": [
+        "No incluido en tu plan"
+      ],
+      "Unlock Pass Plus": [
+        "Desbloquear Pass Plus"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Mejora tu plan para comprobar los 2FA inactivos"
+      ],
+      "Upgrade your plan": [
+        "Mejora tu plan"
       ]
     },
     "Title_cloned_item": {
@@ -6328,6 +6427,17 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Tu suscripción no te permite crear varias cajas fuertes. Todos los elementos serán importados atsu primera caja fuerte. Para importar a varias cajas fuertes mejora tu suscripción."
+      ],
+      "${ BRAND_NAME } does not recommend saving your ${ BRAND_NAME } password only in ${ PASS_APP_NAME }. If you forget it, you won't be able to sign in to ${ PASS_APP_NAME }.": [
+        "${ BRAND_NAME } no recomienda guardar tu contraseña de ${ BRAND_NAME } solo en ${ PASS_APP_NAME }. Si la olvidas, no podrás iniciar sesión en ${ PASS_APP_NAME }."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Se ha creado el token de acceso, pero no se han podido aplicar algunos permisos de las cajas fuertes. Usa «Gestionar acceso a cajas fuertes» para volver a intentarlo."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Obtenga ${ planName }"
       ]
     }
   }
