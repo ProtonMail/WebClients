@@ -1,3 +1,7 @@
+import {
+    sessionVerificationEventLoopV5Listener,
+    sessionVerificationListener,
+} from '@proton/account-security/sessionVerification/listener';
 import { startAccountSessionsListener } from '@proton/account/accountSessions/listener';
 import { bootstrapEvent } from '@proton/account/bootstrap/action';
 import { ktSelfAuditListener } from '@proton/account/kt/selfAuditListener';
@@ -30,6 +34,8 @@ export const start = ({
     startHolidaysDirectoryListener(startListening);
     startListeningBusySlots(startListening);
     calendarSettingsHeartbeatListener(startListening);
+    sessionVerificationListener(startListening);
+    sessionVerificationEventLoopV5Listener(startListening);
     if (features?.accountPersist) {
         startPersistListener(startListening, getCalendarPersistedState);
     }

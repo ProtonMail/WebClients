@@ -5,6 +5,7 @@ import { differenceInCalendarDays, format, isToday } from 'date-fns';
 import { c, msgid } from 'ttag';
 
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner';
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
 import ContactsTabImportDropdown from '@proton/activation/src/components/ContactsTabImportDropdown/ContactsTabImportDropdown';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
@@ -419,6 +420,7 @@ const CalendarContainerView = ({
             <TopBanners app={APPS.PROTONCALENDAR}>
                 <PendingInvitationTopBanner />
                 <PasswordReminderTopBanner />
+                <SessionVerificationTopBanner />
                 <SmartBanner app={APPS.PROTONCALENDAR} />
                 <OfferTopBanner />
             </TopBanners>
