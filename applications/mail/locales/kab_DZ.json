@@ -1242,6 +1242,12 @@
       ],
       "Your email writing assistant": [
         "Amalal n tira n yimayl-ik"
+      ],
+      "Modify selection": [
+        "Snifel tafrayt"
+      ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "Sekles ${ name } ɣer ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -1252,6 +1258,9 @@
     "Actions": {
       "Set up categories": [
         "Sbadu taggayin"
+      ],
+      "Skip": [
+        "Zger"
       ]
     },
     "Actions message": {
@@ -1306,6 +1315,9 @@
       ],
       "Writing assistant seats": [
         "Imukan n umalal n tira"
+      ],
+      "Users": [
+        "Iseqdacen"
       ]
     },
     "Alert": {
@@ -3154,6 +3166,16 @@
       ],
       "You can mark for deletion the contacts that you do not want neither to merge nor to keep. Deletion will only take place after the merge button is clicked": [
         "Tzemreḍ ad tcerḍeḍ ɣef yinermisen ur tebɣiḍ ara ad tesmezdiḍ neɣ ad tḥerzeḍ. Tukksa ur tetteddu ara alamma tessdeḍ ɣef tqeffalt n usmezdi"
+      ],
+      "Move emails to the right category to improve categorization.": [
+        "Senkez imaylen ɣer taggayt iwulmen akken ad yelhu ufran s taggayin."
+      ],
+      "New emails from ${ senderEmailAddress } and ${ otherSendersCount } other won't be delivered and will be permanently deleted.": [
+        "Imaylen imaynuten sɣur ${ senderEmailAddress } d ${ otherSendersCount } nniḍen ur d-ttawḍen ara yerna ad ttwakksen i lebda.",
+        "Imaylen imaynuten sɣur ${ senderEmailAddress } d ${ otherSendersCount } nniḍen ur d-ttawḍen ara yerna ad ttwakksen i lebda."
+      ],
+      "You've connected one external account address to ${ MAIL_APP_NAME }.": [
+        "Teqqneḍ yiwet n tansa n umiḍan azɣaray ɣer ${ MAIL_APP_NAME }."
       ]
     },
     "description": {
@@ -3206,6 +3228,10 @@
       ],
       "Event starts tomorrow": [
         "Tadyant ad yebdu azekka"
+      ],
+      "Event starts in ${ minutesUntilEvent } minute": [
+        "Tadyant ad tebdu deg ${ minutesUntilEvent } n tesdat",
+        "Tadyant ad tebdu deg ${ minutesUntilEvent } n tesdatin"
       ]
     },
     "Email reminder error": {
@@ -3645,6 +3671,12 @@
       ],
       "Something went wrong": [
         "Yella wayen yeḍran"
+      ],
+      "Problem downloading the writing assistant. If you're using private mode, try using normal browsing mode or run the writing assistant on servers.": [
+        "Ugur deg usader n umalal n tira. Ma yella tesseqdaceḍ askar uslig, ɛreḍ ad tesqedceḍ askar amagnu n tunigin neɣ selkem amalal n tira ɣef yiqeddacen."
+      ],
+      "There was a problem decrypting your message. If the issue persists, contact our customer support.": [
+        "Yella-d wugur deg tukksa n uwgelhen i yizen-ik. Ma yella yeqqim wugur-a, nermes tallalt-nneɣ n yimsaɣen."
       ]
     },
     "Error display when performing invalid move on message": {
@@ -3884,6 +3916,9 @@
       "View the invitation": [
         "Wali tinnubga",
         "Wali tinnubgiwin"
+      ],
+      "Family plans do not currently support external accounts. Create a ${ BRAND_NAME } address before joining. ${ link }": [
+        "Iɣawasen n twacult ur ssedduyen ara tura imiḍanen izɣarayen. Snulfu-d tansa ${ BRAND_NAME } uqbel ad terneḍ ɣer-s. ${ link }"
       ]
     },
     "familyOffer_2023:Onboarding Proton": {
@@ -5812,6 +5847,115 @@
       ],
       "Your browser doesn't support the writing assistant. Try running it on servers.": [
         "Iminig-ik ur yessefrak ara amalal n tira, Ɛreḍ ad t-tselkameḍ ɣef uqeddac."
+      ],
+      "${ count } email": [
+        "${ count } n yimayl",
+        "${ count } n yimaylen"
+      ],
+      "${ count } email · ${ names }": [
+        "${ count } n yimayl · ${ names }",
+        "${ count } n yimaylen · ${ names }"
+      ],
+      "${ count } email → ${ dest }": [
+        "${ count } n yimayl → ${ dest }",
+        "${ count } n yimaylen → ${ dest }"
+      ],
+      "${ elementsCount } conversation will be labelled as:": [
+        "${ elementsCount } n udiwenni ad yettwabzem s:",
+        "${ elementsCount } n yidiwenniten ad ttwabzmen s:"
+      ],
+      "${ elementsCount } conversation will be marked as unread.": [
+        "${ elementsCount } n udiwenni ad yettwacreḍ d win ur nettwaɣri ara.",
+        "${ elementsCount } n yidiwenniten ad ttwacerḍen d wid ur nettwaɣri ara."
+      ],
+      "${ elementsCount } conversation will be moved": [
+        "${ elementsCount } n udiwenni ad yettwasmutti",
+        "${ elementsCount } n yidiwenniten ad ttwasmuttin"
+      ],
+      "${ elementsCount } conversation will be unlabelled from:": [
+        "${ elementsCount } n udiwenni ad as-tettwakkes tebzimt seg:",
+        "${ elementsCount } n yidiwenniten ad asen-tettwakkes tebzimt seg:"
+      ],
+      "${ elementsCount } message will be unlabelled from:": [
+        "${ elementsCount } n yizen ad as-tettwakkes tebzimt seg:",
+        "${ elementsCount } n yenzan ad asen-tettwakkes tebzimt seg:"
+      ],
+      "${ issues.length } issue during import:": [
+        "${ issues.length } n wugur deg tektert:",
+        "${ issues.length } n wuguren deg tektert:"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ receivedMessagesCount } email last month": [
+        "${ receivedMessagesCount } n yimayl ayyur yezrin",
+        "${ receivedMessagesCount } n yimaylen ayyur yezrin"
+      ],
+      "${ subscription.UnreadMessageCount } unread": [
+        "${ subscription.UnreadMessageCount } ur nettwaɣra ara",
+        "${ subscription.UnreadMessageCount } ur ttwaɣran ara"
+      ],
+      "**${ total }** result found in ${ labelName }": [
+        "**${ total }** n ugmuḍ yettwaf deg ${ labelName }",
+        "**${ total }** n yigmuḍen ttwafen deg ${ labelName }"
+      ],
+      "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
+        "Rnu ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
+      ],
+      "Create a secure cloud for ${ memberCount } member": [
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n uɛeggal",
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n yiɛeggalen"
+      ],
+      "Dismiss": [
+        "Mdel"
+      ],
+      "Expires in ${ minutesDiff } minute": [
+        "Ad yekfu deg ${ minutesDiff } n tesdat",
+        "Ad yekfu deg ${ minutesDiff } n tesdatin"
+      ],
+      "Found ${ count } contact": [
+        "Yettwaf-d ${ count } n unermis",
+        "Ttwafen-d ${ count } n yinermisen"
+      ],
+      "Found a current encrypted search index with ${ oldIndexSize } message.": [
+        "Yettwaf-d umatar amiran n unadi awgelhan s ${ oldIndexSize } n yizen.",
+        "Yettwaf-d umatar amiran n unadi awgelhan s ${ oldIndexSize } n yinzan."
+      ],
+      "Move their past emails to Archive. You can still search them.": [
+        "Senkez imaylen-nsen izrin ɣer Uɣbaṛ. Tzemreḍ mazal ad ten-tnadiḍ."
+      ],
+      "Read ${ count } email": [
+        "Ɣeṛ ${ count } n yimayl-ik",
+        "Ɣeṛ ${ count } n yimaylen-ik"
+      ],
+      "Read ${ count } email on screen": [
+        "Ɣeṛ ${ count } n yimayl ɣef ugdil",
+        "Ɣeṛ ${ count } n yimaylen ɣef ugdil"
+      ],
+      "Read ${ count } message in this thread": [
+        "Ɣeṛ ${ count } n yizen deg udiwenni-a",
+        "Ɣeṛ ${ count } n yenzan deg udiwenni-a"
+      ],
+      "Read your ${ count } filter": [
+        "Ɣeṛ ${ count } n testayt-ik",
+        "Ɣeṛ ${ count } n testayin-ik"
+      ],
+      "Read your ${ count } folder": [
+        "Ɣeṛ ${ count } n ukaram-ik",
+        "Ɣeṛ ${ count } n yikaramen-ik"
+      ],
+      "Read your ${ count } label": [
+        "Ɣeṛ ${ count } n tebzimt-ik",
+        "Ɣeṛ ${ count } n tebzimin-ik"
+      ],
+      "Source document in encrypted search index": [
+        "Asemli aɣbalu deg umatar n unadi awgelhan"
+      ],
+      "Use different email addresses for different purposes so you can easily separate your emails by work, personal, or other areas.": [
+        "Seqdec tansiwin n yimayl yemgaraden i yiswiyen yemxallafen akken ad tizmireḍ ad tebḍuḍ imaylen-ik s wudem afessas ɣef leḥsab n umahil, n wayen yellan d udmawan neɣ n tɣula nniḍen."
+      ],
+      "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
+        "Ad termseḍ arraz n usmad 1 n wayyur sdeffir ma yelteɣ umdakkel-ik ɣer uɣawas aseggasan, akked 2 n wayyuren sdeffir ma yelteɣ ɣer uɣawas ayyuran."
       ]
     },
     "info": {
@@ -6062,6 +6206,9 @@
       ],
       "Message shortcuts": [
         "Inegzumen n yizen"
+      ],
+      "Desktop app navigation": [
+        "Tunigin deg usnas n tnarit"
       ]
     },
     "Label": {
@@ -6697,6 +6844,12 @@
       ],
       "Writing assistant": [
         "Amallal n tira"
+      ],
+      "Long tasks (≥ 50 ms)": [
+        "Tiwura tiɣezzfanin (≥ 50 ms)"
+      ],
+      "Return on": [
+        "Tuɣalin deg"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -6947,6 +7100,9 @@
       ],
       "Views": [
         "Timeẓriyin"
+      ],
+      "Resume now": [
+        "Kemmel tura"
       ]
     },
     "Link to calendar event": {
@@ -7007,6 +7163,9 @@
     "mail_signup_2024: Info": {
       "for ${ price }": [
         "i ${ price }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Mailbox": {
@@ -7521,6 +7680,10 @@
       "Support for ${ n } custom email domain": [
         "Asefrek i ${ n } taɣult n yimayl udmawan",
         "Asefrek i ${ n } tiɣula n yimayl udmawan"
+      ],
+      "${ n } country": [
+        "${ n } tmurt",
+        "${ n } tmura"
       ]
     },
     "Notification": {
@@ -7624,6 +7787,9 @@
       ],
       "Download the desktop app": [
         "Sider asnas n tnarit"
+      ],
+      "Others (tell us)": [
+        "Wiyiḍ (ini-aɣ-d)"
       ]
     },
     "Onboarding Proton": {
@@ -7719,6 +7885,16 @@
       ],
       "MM/YY": [
         "MM/YY"
+      ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "Yedda ${ rate }\\% n tewsiwin:${ taxAmountElement }"
+      ],
+      "Taxes ${ rate }%": [
+        "Tiwsiwin ${ rate }%"
+      ],
+      "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
+        "Atig yettwasenqsen s wudem uzzig yeṣleḥ i ${ subscriptionLength } n wayyur amezwaru.",
+        "Atig yettwasenqsen s wudem uzzig yeṣleḥ i ${ subscriptionLength } n wayyuren imezwura."
       ]
     },
     "Payments.Error": {
@@ -9614,6 +9790,13 @@
       ],
       "Your account is protected": [
         "Amiḍan-ik yettummesten"
+      ],
+      "Create folder \"${ search }\"": [
+        "Snulfu-d akaram \"${ search }\""
+      ],
+      "We protected you from ${ trackersCount } tracker": [
+        "Nemmesten-ik seg ${ trackersCount } n umḍfaṛ",
+        "Nemmesten-ik seg ${ trackersCount } n yimḍfaṛen"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -9687,6 +9870,9 @@
       ],
       "Upload a public key to enable sending end-to-end encrypted emails to this email": [
         "Sali-d tasarut tazayezt i wakken ad tremdeḍ tuzna n yimaylen yettwawgelhen seg yixef ɣer yixef ɣer yimayl-a"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tafyirt-ik n tririt d taqdimt. Awi-d yiwet tamaynut akken mazal ad tizmireḍ ad d-terreḍ isefka-ik."
       ]
     },
     "Tor out of date": {
@@ -9868,6 +10054,12 @@
       ],
       "Your free trial ends on ${ textDate }. ${ action }": [
         "Aneɛruḍ-ik n baṭel ad ifakk deg ${ textDate }. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Aselken n uzmul n umedday yecceḍ. Mazal tzemreḍ ad t-tḥerzeḍ deg ${ DRIVE_APP_NAME }, maca yezmer ad yili yettwasedɣel."
+      ],
+      "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
+        "Taremt-ik ad tfakk deg ${ textDate }. Ur tettxelliṣeḍ ara ma yella tsemmteḍ uqbel ${ textDate }.${ action }"
       ]
     },
     "Weekly recurring event, frequency": {
@@ -10130,6 +10322,10 @@
       "Friend joined": [
         "Yerna-d umeddakel",
         "Rnan-d imeddukal"
+      ],
+      "Friend subscribed": [
+        "Amdakkel yelteɣ",
+        "Imddukal letɣen"
       ]
     },
     "Assistant option": {
@@ -10143,6 +10339,42 @@
     "bf2023: Action": {
       "Close": [
         "Mdel"
+      ]
+    },
+    "collider_2025: feature": {
+      "Basic chat history": [
+        "Azray n udiwenni agejdan"
+      ],
+      "Unlimited daily chats": [
+        "Idiwenniten n yal ass war tilisa"
+      ]
+    },
+    "Desktop notification body": {
+      "${ messageCount } new message": [
+        "${ messageCount } n yizen amaynut",
+        "${ messageCount } n yiznan imaynuten"
+      ]
+    },
+    "Error adding participants to a calendar event": {
+      "At most ${ maxAttendees } participant is allowed per invitation": [
+        "Ma aṭas ${ maxAttendees } n umttekki i yettwasirgen i yal tinubga",
+        "Ma aṭas ${ maxAttendees } n yimttekkiyen i yettwasirgen i yal tinubga"
+      ]
+    },
+    "meet_2025: Addon": {
+      "${ price } per seat": [
+        "${ price } i teɣsert"
+      ]
+    },
+    "Provider option": {
+      "Yahoo": [
+        "Yahoo"
+      ]
+    },
+    "Snooze info": {
+      "${ count } email → ${ wakeTime }": [
+        "${ count } n yimayl → ${ wakeTime }",
+        "${ count } n yimaylen → ${ wakeTime }"
       ]
     }
   }

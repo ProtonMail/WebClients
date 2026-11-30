@@ -1826,6 +1826,18 @@
         "Odhlásiť odber (${ selectedCount })",
         "Odhlásiť odber (${ selectedCount })",
         "Odhlásiť odber (${ selectedCount })"
+      ],
+      "Create an alias": [
+        "Vytvoriť alias"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "znížte úroveň na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Prejsť do doručenej pošty"
+      ],
+      "Open Mailing lists": [
+        "Otvoriť Distribučné zoznamy"
       ]
     },
     "action": {
@@ -5859,6 +5871,15 @@
       ],
       "You do not have access to this shared item": [
         "K tejto zdieľanej položke nemáte prístup"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Prílohu sa nepodarilo uložiť do ${ DRIVE_APP_NAME }. Skúste to znova."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "V ${ DRIVE_SHORT_APP_NAME } nie je dostatok miesta na uloženie tejto prílohy. Uvoľnite miesto v ${ DRIVE_SHORT_APP_NAME } a skúste to znova."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "V ${ DRIVE_SHORT_APP_NAME } nie je dostatok miesta na uloženie tejto prílohy. Uvoľnite miesto v ${ DRIVE_SHORT_APP_NAME } alebo požiadajte správcu o väčšie úložisko."
       ]
     },
     "error": {
@@ -10477,6 +10498,57 @@
       ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "Kým neaktivujete ${ MAIL_APP_NAME }, nebudete dostávať emaily na doméne ${ domainName }. Môžete to urobiť kedykoľvek v časti Nastavenia > Názvy domén."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } deň",
+        "${ daysRemaining } dni",
+        "${ daysRemaining } dní",
+        "${ daysRemaining } dní"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Zmenili ste názor? Nájdete ho v časti ${ unsubscribedLink }."
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Chcete túto prílohu napriek tomu uložiť?"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Stlačte ${ shortcut } a majte ${ MAIL_APP_NAME } vždy na jedno kliknutie."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "To je približne o ${ emailCount } email mesačne menej a staršie emaily zostanú tu.",
+        "To je približne o ${ emailCount } emaily mesačne menej a staršie emaily zostanú tu.",
+        "To je približne o ${ emailCount } emailov mesačne menej a staršie emaily zostanú tu.",
+        "To je približne o ${ emailCount } emailov mesačne menej a staršie emaily zostanú tu."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Newslettery z vášho importu z Gmailu sme pridali do Distribučných zoznamov a zoskupili ich podľa odosielateľa. Na jednom mieste ich môžete čítať, ponechať si ich alebo zrušiť ich odber."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Odhlásili ste odber od odosielateľa ${ name } a staršie emaily zostanú tu."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Odhlásili ste odber od odosielateľa ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Odhlásili ste odber ${ unsubscribedCount } distribučného zoznamu a staršie emaily zostanú tu.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov a staršie emaily zostanú tu.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov a staršie emaily zostanú tu.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov a staršie emaily zostanú tu."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Odhlásili ste odber ${ unsubscribedCount } distribučného zoznamu.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov.",
+        "Odhlásili ste odber ${ unsubscribedCount } distribučných zoznamov."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Váš prístup bude čoskoro obmedzený. ${ subscribeLink }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, alebo ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Vaše bezplatné skúšobné obdobie sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Vaše newslettery z Gmailu sú teraz zoskupené podľa odosielateľa, oddelene od vašej osobnej pošty. Na jednom mieste ich môžete čítať, ponechať si ich alebo zrušiť ich odber."
       ]
     },
     "info": {
@@ -12245,6 +12317,9 @@
       ],
       "Activate": [
         "Aktivovať"
+      ],
+      "Unsubscribed": [
+        "Odhlásené"
       ]
     },
     "Link to calendar event": {
@@ -13251,6 +13326,12 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skenujeme dark web a kontrolujeme, či nedošlo k úniku vašich adries alebo aliasov ${ BRAND_NAME }, a ak niečo nájdeme, okamžite vás upozorníme."
+      ],
+      "${ n } device": [
+        "${ n } zariadenie",
+        "${ n } zariadenia",
+        "${ n } zariadení",
+        "${ n } zariadení"
       ]
     },
     "new_plans: feature highlight": {
@@ -13352,6 +13433,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Neobmedzené súkromie a viac úložného priestoru až pre 2 používateľov."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Navždy zadarmo pre malé tímy na bezpečné zdieľanie účtov a správu používateľov."
       ]
     },
     "new_plans: label": {
@@ -13594,6 +13678,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Môžete mať viac ako jedného správcu. Všetci správcovia môžu pridávať a spravovať používateľov, ale iba primárny správca má kontrolu nad fakturáciou."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované dokumenty a spolupracujte na nich."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Vytvárajte a upravujte end-to-end šifrované tabuľky a spolupracujte na nich."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -13998,6 +14088,36 @@
       ],
       "You can change this anytime in settings.": [
         "Toto môžete kedykoľvek zmeniť v Nastaveniach."
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Iná súkromná emailová služba (napr. Tuta)"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "Už nechcem používať služby technologických gigantov"
+      ],
+      "I need a new email address": [
+        "Potrebujem novú emailovú adresu"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Používam iné aplikácie Proton alebo ich chcem mať všetky na jednom mieste"
+      ],
+      "I want an inbox without ads or spam": [
+        "Chcem schránku bez reklám a spamu"
+      ],
+      "I want my emails private and secure": [
+        "Chcem, aby boli moje emaily súkromné a zabezpečené"
+      ],
+      "None, this is my first email": [
+        "Žiadna, toto je môj prvý email"
+      ],
+      "Others (tell us)": [
+        "Iné (napíšte nám)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook alebo Hotmail"
+      ],
+      "Tell us in a few words": [
+        "Napíšte nám to v niekoľkých slovách"
       ]
     },
     "Onboarding Proton": {
@@ -14283,6 +14403,48 @@
       ],
       "Team policies": [
         "Tímové zásady"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } zariadenie na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadení na používateľa"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } trezor na používateľa",
+        "${ PASS_BASIC_VAULTS } trezory na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } je zadarmo. Váš účet zostane aktívny. Vaše heslá, prístupové kľúče a poznámky sú v bezpečí vo vašom trezore a pripravené na automatické vypĺňanie."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Bez ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Bez správy zásad"
+      ],
+      "No reporting": [
+        "Bez prehľadov"
+      ],
+      "Unlimited devices": [
+        "Neobmedzený počet zariadení"
+      ],
+      "Unlimited seats": [
+        "Neobmedzený počet licencií"
+      ],
+      "Unlimited vaults": [
+        "Neobmedzený počet trezorov"
+      ],
+      "You'll lose access to:": [
+        "Stratíte prístup k:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15900,6 +16062,12 @@
       ],
       "Your pm.me email is active": [
         "Váš email pm.me je aktívny"
+      ],
+      "Keep your inbox this tidy": [
+        "Udržte si takýto poriadok v doručenej pošte"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Na odber newsletterov používajte namiesto svojej skutočnej adresy alias. Ak sa emaily začnú hromadiť, alias vypnite."
       ]
     },
     "sso": {
@@ -16883,6 +17051,9 @@
         "Odhlásili ste sa z ${ count } diskusných skupín.",
         "Odhlásili ste sa z ${ count } diskusných skupín.",
         "Odhlásili ste sa z ${ count } diskusných skupín."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "Súbor „${ name }“ bol uložený do ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -18264,6 +18435,18 @@
       ],
       "Your Gmail newsletters, now easier to manage": [
         "Newslettery z Gmailu teraz spravujete jednoduchšie"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Uložte si svoju skratku k súkromiu do záložiek"
+      ],
+      "Meet Mailing lists": [
+        "Spoznajte Distribučné zoznamy"
+      ],
+      "Your Gmail newsletters are here": [
+        "Vaše newslettery z Gmailu sú tu"
+      ],
+      "Your inbox just got lighter": [
+        "Vaša doručená pošta je teraz prehľadnejšia"
       ]
     },
     "Title header for keys table": {
@@ -18384,6 +18567,27 @@
       ],
       "Version 6 OpenPGP key": [
         "Kľúč OpenPGP verzie 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Pridajte metódu obnovenia údajov, aby ste mohli odomknúť svoje údaje, ak zabudnete heslo."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Pridajte email alebo telefón na obnovenie, aby ste si mohli resetovať heslo, ak ho zabudnete."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Vytvorte si obnovovaciu frázu, aby ste mohli obnoviť svoje údaje, ak zabudnete heslo."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Vygenerujte si obnovovaciu frázu a chráňte svoj účet pred stratou údajov."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Niektoré vaše údaje sú zamknuté. Odomknite ich pomocou metódy obnovenia."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Váš súbor pre obnovenie je zastaraný. Stiahnite si nový, aby ste mohli naďalej obnoviť svoje údaje."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Vaša obnovovacia fráza je zastaraná. Vytvorte si novú, aby ste mohli naďalej obnoviť svoje údaje."
       ]
     },
     "tooltip": {
@@ -18698,6 +18902,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Vaše skúšobné obdobie skončí dňa ${ textDate }. Ak ho zrušíte pred ${ textDate }, nebudú vám účtované žiadne poplatky. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Overenie podpisu prílohy zlyhalo. Do ${ DRIVE_APP_NAME } ju môžete uložiť aj tak, ale mohla byť pozmenená."
       ]
     },
     "WeekDay": {
@@ -19220,6 +19427,19 @@
       ],
       "name": [
         "názov"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Potvrdiť zníženie úrovne"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Ponechať ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Znížiť úroveň na ${ passBasicPlanTitle }"
       ]
     }
   }

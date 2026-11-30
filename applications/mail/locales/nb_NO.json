@@ -1577,8 +1577,7 @@
         "Klarér"
       ],
       "Trust key": [
-        "Stol på nøkkel",
-        "Stol på nøkler"
+        "Stol på nøkkel"
       ],
       "Trust public key": [
         "Klarér offentlig nøkkel"
@@ -1800,6 +1799,30 @@
       "Unsubscribe from ${ selectedCount }": [
         "Avslutt ${ selectedCount } abonnement",
         "Avslutt ${ selectedCount } abonnementer"
+      ],
+      "Create an alias": [
+        "Opprett et alias"
+      ],
+      "Dismiss notification": [
+        "Lukk varsel"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Gå til innboksen min"
+      ],
+      "Go to today": [
+        "Gå til i dag"
+      ],
+      "Next contact": [
+        "Neste kontakt"
+      ],
+      "Open Mailing lists": [
+        "Åpne E-postlister"
+      ],
+      "Previous contact": [
+        "Forrige kontakt"
       ]
     },
     "action": {
@@ -1961,6 +1984,13 @@
       ],
       "Writing assistant seats": [
         "Skriveassistentseter"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent sete",
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
       ]
     },
     "Alert": {
@@ -5718,6 +5748,30 @@
       ],
       "You do not have access to this shared item": [
         "Du har ikke tilgang til dette delte elementet"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Kunne ikke lagre vedlegget i ${ DRIVE_APP_NAME }. Prøv igjen."
+      ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente nøklene til den inviterte"
+      ],
+      "Failed to load the membership": [
+        "Kunne ikke laste medlemskapet"
+      ],
+      "Failed to load the membership data": [
+        "Kunne ikke laste inn medlemskapsdataene"
+      ],
+      "Failed to verify membership": [
+        "Kunne ikke bekrefte medlemskapet"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Ikke nok ${ DRIVE_SHORT_APP_NAME }-lagringsplass til å lagre dette vedlegget. Frigjør plass i ${ DRIVE_SHORT_APP_NAME } og prøv igjen."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Ikke nok ${ DRIVE_SHORT_APP_NAME }-lagringsplass til å lagre dette vedlegget. Frigjør plass i ${ DRIVE_SHORT_APP_NAME } eller kontakt administratoren din for å få mer lagringsplass."
+      ],
+      "Some invitations could not be loaded": [
+        "Noen invitasjoner kunne ikke lastes inn"
       ]
     },
     "error": {
@@ -6115,6 +6169,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Denne nettleseren støtter ikke sikkerhetsnøkler. Prøv en annen nettleser."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Prøv igjen."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Enheten din kunne ikke fullføre forespørselen om sikkerhetsnøkkel. Prøv på nytt, eller bruk en annen påloggingsmetode."
       ]
     },
     "fido2: Info": {
@@ -10062,6 +10122,61 @@
       ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "Du vil ikke motta e-poster på ${ domainName } før du aktiverer ${ MAIL_APP_NAME }. Du kan gjøre dette når som helst i Innstillinger > Domenenavn."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dager"
+      ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Ombestemt deg? Finn den under ${ unsubscribedLink }."
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Vil du lagre dette vedlegget allikevel?"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Trykk ${ shortcut } for å ha ${ MAIL_APP_NAME } bare ett klikk unna."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Det er omtrent ${ emailCount } e-post færre i måneden, og tidligere e-poster blir liggende her.",
+        "Det er omtrent ${ emailCount } e-poster færre i måneden, og tidligere e-poster blir liggende her."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+      ],
+      "UnionPay logo": [
+        "UnionPay-logo"
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Vi har lagt til nyhetsbrevene fra Gmail-importen din i E-postlister, gruppert etter avsender. Les, behold eller stopp dem på ett sted."
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Det selges ikke lenger skriveassistentseter."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Du har meldt deg av ${ name }, og tidligere e-poster blir liggende her."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Du har meldt deg av ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Du har meldt deg av ${ unsubscribedCount } e-postliste, og tidligere e-poster blir liggende her.",
+        "Du har meldt deg av ${ unsubscribedCount } e-postlister, og tidligere e-poster blir liggende her."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Du har meldt deg av ${ unsubscribedCount } e-postliste.",
+        "Du har meldt deg av ${ unsubscribedCount } e-postlister."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Tilgangen din blir snart begrenset. ${ subscribeLink } for å beholde fordelene med ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveperiode avsluttes om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for å beholde dine ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } fordeler."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Gmail-nyhetsbrevene dine er nå gruppert etter avsender, borte fra din personlige e-post. Les, oppbevar eller stopp dem på ett sted."
       ]
     },
     "info": {
@@ -11447,6 +11562,9 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Passord for ${ BRAND_NAME }-kontoen"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11806,6 +11924,12 @@
       ],
       "Activate": [
         "Aktiver"
+      ],
+      "Customer Support": [
+        "Kundestøtte"
+      ],
+      "Unsubscribed": [
+        "Avmeldt"
       ]
     },
     "Link to calendar event": {
@@ -12736,6 +12860,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi skanner det mørke nettet for å sjekke om ${ BRAND_NAME }-adressene eller aliasene dine har blitt lekket, og varsler deg umiddelbart hvis vi finner noe."
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ]
     },
     "new_plans: feature highlight": {
@@ -12833,6 +12961,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Ubegrenset privatliv og mer lagringsplass for opptil 2 personer."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for alltid for små team til å dele kontoer og administrere brukere på en sikker måte."
       ]
     },
     "new_plans: label": {
@@ -13073,6 +13204,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Du kan ha mer enn en administrator. Alle administratorere kan legge til og behandle brukere, men kun primæradministratoren har kontroll på fakturering."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte dokumenter."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte regneark."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -13473,6 +13610,36 @@
       ],
       "You can change this anytime in settings.": [
         "Du kan endre dette når som helst i innstillinger."
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "En annen privat e-posttjeneste (f.eks. Tuta)"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "Jeg vil ikke bruke Big Tech lenger"
+      ],
+      "I need a new email address": [
+        "Jeg trenger en ny e-postadresse"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Jeg bruker andre Proton-apper, eller vil ha dem alle på ett sted"
+      ],
+      "I want an inbox without ads or spam": [
+        "Jeg vil ha en innboks uten annonser eller spam"
+      ],
+      "I want my emails private and secure": [
+        "Jeg vil ha e-postene mine private og sikre"
+      ],
+      "None, this is my first email": [
+        "Ingen, dette er min første e-post"
+      ],
+      "Others (tell us)": [
+        "Annet (fortell oss)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook eller Hotmail"
+      ],
+      "Tell us in a few words": [
+        "Fortell oss med noen få ord"
       ]
     },
     "Onboarding Proton": {
@@ -13756,6 +13923,42 @@
       ],
       "Team policies": [
         "Retningslinjer for teamet"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per bruker",
+        "${ PASS_BASIC_DEVICES } enheter per bruker"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Grense på ${ PASS_BASIC_MAX_USERS } sete",
+        "Grense på ${ PASS_BASIC_MAX_USERS } seter"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } hvelv per bruker",
+        "${ PASS_BASIC_VAULTS } hvelv per bruker"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Kontoen din forblir aktiv. Passordene, passordene og notatene dine er trygge i hvelvet ditt, klare til å fylles ut automatisk."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen administrasjon av retningslinjer"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Unlimited devices": [
+        "Ubegrenset antall enheter"
+      ],
+      "Unlimited seats": [
+        "Ubegrenset antall seter"
+      ],
+      "Unlimited vaults": [
+        "Ubegrenset antall hvelv"
+      ],
+      "You'll lose access to:": [
+        "Du mister tilgangen til:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15301,6 +15504,12 @@
       ],
       "Your pm.me email is active": [
         "Din pm.me-e-post er aktiv"
+      ],
+      "Keep your inbox this tidy": [
+        "Hold innboksen din så ryddig"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Abonner på nyhetsbrev med et alias i stedet for din virkelige adresse. Hvis e-postene hoper seg opp, slå av aliaset."
       ]
     },
     "sso": {
@@ -16198,6 +16407,9 @@
       "Unsubscribed from ${ count } mailing list.": [
         "Avsluttet abonnementet på ${ count } e-postliste",
         "Avsluttet abonnementet på ${ count } e-postlister"
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "\"${ name }\" lagret i ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17530,6 +17742,21 @@
       ],
       "Your Gmail newsletters, now easier to manage": [
         "Gmail-nyhetsbrevene dine, nå enklere å administrere"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Bokmerk snarveien til personvern"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
+      "Meet Mailing lists": [
+        "Bli kjent med E-postlister"
+      ],
+      "Your Gmail newsletters are here": [
+        "Gmail-nyhetsbrevene dine er her"
+      ],
+      "Your inbox just got lighter": [
+        "Innboksen din ble akkurat lettere"
       ]
     },
     "Title header for keys table": {
@@ -17650,6 +17877,27 @@
       ],
       "Version 6 OpenPGP key": [
         "Versjon 6 OpenPGP-nøkkel"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Legg til en datagjenopprettingsmetode for å låse opp dataene dine hvis du glemmer passordet ditt."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Legg til en e-postadresse eller telefon for gjenoppretting slik at du kan tilbakestille passordet ditt hvis du glemmer det."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Lag en gjenopprettingsfrase slik at du kan gjenopprette dataene dine hvis du glemmer passordet ditt."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generer en gjenopprettingsfrase for å beskytte kontoen din mot tap av data."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Noen av dataene dine er låst. Bruk en gjenopprettingsmetode for å låse de opp."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Gjenopprettingsfrasen din er utdatert. Last ned en ny slik at du fortsatt kan gjenopprette dataene dine."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Gjenopprettingsfrasen din er utdatert. Skaff deg en ny slik at du fortsatt kan gjenopprette dataene dine."
       ]
     },
     "tooltip": {
@@ -17934,6 +18182,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Prøveperioden avsluttes ${ textDate }. Du blir ikke belastet hvis du avbryter før ${ textDate }. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Signaturen til vedlegget kunne ikke verifiseres. Du kan likevel lagre det i ${ DRIVE_APP_NAME }, men det kan ha blitt tuklet med."
       ]
     },
     "WeekDay": {
@@ -18258,6 +18509,156 @@
       ],
       "name": [
         "navn"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2x så mye bruk som Basic"
+      ],
+      "5x Plus usage": [
+        "5x Plus bruk"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "API-tilgang med ${ credit } i månedlig kreditt"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "API-tilgang med ${ credit } i månedlig kreditt per bruker"
+      ],
+      "Everything in Basic, and:": [
+        "Alt i Basic, og:"
+      ],
+      "Everything in Free, and:": [
+        "Alt i Free-planen, og:"
+      ],
+      "Everything in Plus, and:": [
+        "Alt i Plus, og:"
+      ],
+      "Extended image generation": [
+        "Utvidet bildegenerering"
+      ],
+      "Includes:": [
+        "Inkluderer:"
+      ],
+      "Limited image generation": [
+        "Begrenset bildegenerering"
+      ],
+      "Limited messages and chat history": [
+        "Begrenset antall meldinger og chathistorikk"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenset antall ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "Maximum image generation": [
+        "Maksimalt antall bildegenereringer"
+      ],
+      "Maximum Skills and Projects": [
+        "Maksimalt antall ferdigheter og prosjekter"
+      ],
+      "More image generation": [
+        "Mer bildegenerering"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Flere ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "More usage": [
+        "Mer bruk"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "For koding og bygging"
+      ],
+      "For everyday chats": [
+        "For hverdagschatter"
+      ],
+      "For getting more done": [
+        "For å få gjort mer"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekreft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per bruker"
+      ],
+      "${ storage } shared": [
+        "${ storage } delt"
+      ],
+      "10 years": [
+        "10 år"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Et nivå av ${ VPN_APP_NAME }-servere med høyere kapasitet: langt færre deler hver server, og de bruker IP-adresser som eies av ${ BRAND_NAME }. Hurtigtilkobling velger dem automatisk der de er tilgjengelige."
+      ],
+      "Calendars": [
+        "Kalendere"
+      ],
+      "Custom email domains": [
+        "Egendefinerte e-postdomener"
+      ],
+      "Email addresses": [
+        "E-postadresser"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliaser"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Oppkalt etter støttespillerne i folkefinansieringen som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } mulig i 2014. Alle premiumtjenester fra ${ BRAND_NAME } i ett abonnement."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nye ${ BRAND_NAME }-tjenester til ingen ekstra kostnad"
+      ],
+      "Password vaults": [
+        "Passordhvelv"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Calendar, Drive og Pass"
+      ],
+      "Previous versions": [
+        "Tidligere versjoner"
+      ],
+      "Storage": [
+        "Lagringsplass"
+      ],
+      "Subscribers only": [
+        "Kun abonnenter"
+      ],
+      "Ultra servers": [
+        "Ultra-servere"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra-servere, reservert for deg"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "Opptil ${ limit }"
+      ],
+      "Users": [
+        "Brukere"
+      ],
+      "VPN devices at once": [
+        "VPN-enheter på en gang"
       ]
     }
   }

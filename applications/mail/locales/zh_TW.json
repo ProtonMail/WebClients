@@ -1742,6 +1742,9 @@
       ],
       "Don't show this again": [
         "不再顯示此內容"
+      ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "儲存 ${ name } 至 ${ DRIVE_APP_NAME }"
       ]
     },
     "action": {
@@ -9322,6 +9325,12 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "輕點幾下滑鼠，即可擁有整潔的收件匣"
+      ],
+      "Survey answers are not end-to-end encrypted, please do not share any sensitive information.": [
+        "表單回復未使用端到端加密，請不要傳送任何敏感資訊。"
+      ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "您的 Gmail 連線至此 ${ MAIL_APP_NAME } 位址"
       ]
     },
     "info": {
@@ -10976,6 +10985,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "您需要先重新啟用您的金鑰，才可查看已更新的邀請"
+      ],
+      "Activate": [
+        "啟用"
       ]
     },
     "Link to calendar event": {
@@ -12583,6 +12595,18 @@
       ],
       "Your domain and subscription are ready to use.": [
         "您的網域和訂閱已就緒。"
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "其他私有電子郵件服務 (如 Tuta)"
+      ],
+      "Others (tell us)": [
+        "其它 (告訴我們)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook 或 Hotmail"
+      ],
+      "You can change this anytime in settings.": [
+        "您隨時都可以在您的設定中變更。"
       ]
     },
     "Onboarding Proton": {
@@ -14320,6 +14344,9 @@
       ],
       "Your pm.me email is active": [
         "您的 pm.me 郵件位置已經啟用"
+      ],
+      "Keep your inbox this tidy": [
+        "保持您的收件匣如此整齊"
       ]
     },
     "sso": {
@@ -15159,6 +15186,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "您已完成取消訂購授權。"
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "「儲存 ${ name } 」至 ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -16435,6 +16465,9 @@
       ],
       "Verify it’s you": [
         "驗證是您本人"
+      ],
+      "Special offer": [
+        "特別優惠"
       ]
     },
     "Title header for keys table": {
@@ -16555,6 +16588,9 @@
       ],
       "Version 6 OpenPGP key": [
         "Version 6 OpenPGP 金鑰"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的復原短語已過時。取得一個新的以確保您復原您的資料。"
       ]
     },
     "tooltip": {

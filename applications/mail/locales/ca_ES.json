@@ -1589,8 +1589,7 @@
         "De confiança"
       ],
       "Trust key": [
-        "Clau de confiança",
-        "Claus de confiança"
+        "Clau de confiança"
       ],
       "Trust public key": [
         "Confia en la clau pública"
@@ -1812,6 +1811,18 @@
       "Unsubscribe from ${ selectedCount }": [
         "Dona'm de baixa de ${ selectedCount }",
         "Dona'm de baixa de ${ selectedCount }"
+      ],
+      "Create an alias": [
+        "Crear un àlies"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "baixeu de categoria a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to my inbox": [
+        "Anar a la meva safata d'entrada"
+      ],
+      "Open Mailing lists": [
+        "Obriu les Llistes de correu"
       ]
     },
     "action": {
@@ -4307,7 +4318,7 @@
         "Sembla que la llista de contactes que esteu important conté alguns grups. Reviseu com s'han d'importar aquests grups."
       ],
       "Let people book time with you directly from your emails, without the back and forth.": [
-        "Permeteu que la gent reservi temps amb vosaltres directament des dels vostres correus electrònics, sense anades i vingudes."
+        "Permeteu que altres persones us reservin hora directament des dels vostres correus sense el típic anar i tornar de missatges."
       ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Us permet afegir instantàniament enllaços de reunió a les invitacions d'esdeveniments."
@@ -5757,6 +5768,15 @@
       ],
       "You do not have access to this shared item": [
         "No teniu accés a aquest element compartit"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "No s'ha pogut desar el fitxer adjunt a ${ DRIVE_APP_NAME }. Torneu-ho a provar."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per desar aquest fitxer adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } i torneu-ho a provar."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per desar aquest fitxer adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } o contacteu amb el vostre administrador per obtenir més emmagatzematge."
       ]
     },
     "error": {
@@ -7865,7 +7885,7 @@
         "Descarregueu-la a l'App Store"
       ],
       "Download your favorite app today and take privacy with you everywhere you go.": [
-        "Descarregueu la vostra aplicació favorita avui i porteu la privadesa amb vosaltres allà on aneu."
+        "Descarregueu la vostra aplicació favorita avui i emporteu-vos la privadesa allà on aneu."
       ],
       "Downloading assistant… ${ progressDisplay } GB": [
         "S'està descarregant l'assistent… ${ progressDisplay } GB"
@@ -10088,11 +10108,11 @@
         "Sou tot just a uns quants clics d'una safata d'entrada ordenada"
       ],
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
-        "Activeu ${ MAIL_APP_NAME } per començar a rebre correus electrònics a ${ count } dels vostres dominis.",
-        "Activeu ${ MAIL_APP_NAME } per començar a rebre correus electrònics a ${ count } dels vostres dominis."
+        "Activeu ${ MAIL_APP_NAME } per a començar a rebre correus electrònics a ${ count } dels vostres dominis.",
+        "Activeu ${ MAIL_APP_NAME } per a començar a rebre correus electrònics a ${ count } dels vostres dominis."
       ],
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
-        "Activeu ${ MAIL_APP_NAME } per començar a rebre correus electrònics a ${ domainName }. ${ activateLink }"
+        "Activeu ${ MAIL_APP_NAME } per a començar a rebre correus electrònics a ${ domainName }. ${ activateLink }"
       ],
       "Author is not provided on public link": [
         "No s'ha proporcionat l'autor a l'enllaç públic"
@@ -10119,6 +10139,49 @@
       ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "No rebreu correus electrònics a ${ domainName } fins que activeu ${ MAIL_APP_NAME }. Ho podeu fer en qualsevol moment a Preferències > Noms de domini."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dies"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Heu canviat d'opinió? Trobeu-ho a ${ unsubscribedLink }."
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Voleu desar aquest fitxer adjunt de totes maneres?"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Premeu ${ shortcut } per a tenir ${ MAIL_APP_NAME } a un clic."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Això representa aproximadament ${ emailCount } correu electrònic menys al mes i els correus anteriors es queden aquí mateix.",
+        "Això representa aproximadament ${ emailCount } correus electrònics menys al mes i els correus anteriors es queden aquí mateix."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Hem afegit els butlletins de la vostra importació de Gmail a les Llistes de correu, agrupats per remitent. Llegiu-los, conserveu-los o doneu-los de baixa en un sol lloc."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Heu anul·lat la subscripció de ${ name } i els correus electrònics anteriors es queden aquí mateix."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Heu anul·lat la subscripció a ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Heu anul·lat la subscripció a ${ unsubscribedCount } llista de correu, i els correus electrònics anteriors es mantenen aquí mateix.",
+        "Heu anul·lat la subscripció a ${ unsubscribedCount } llistes de correu, i els correus electrònics anteriors es mantenen aquí mateix."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Heu anul·lat la subscripció a ${ unsubscribedCount } llista de correu.",
+        "Heu anul·lat la subscripció a ${ unsubscribedCount } llistes de correu."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "El vostre accés es restringirà aviat. ${ subscribeLink } per mantenir els avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La vostra prova gratuïta acabarà d'aquí a ${ daysRemainingText }. ${ subscribeLink } abans del ${ trialEndsOnFormatted } per mantenir els vostres avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Ara els vostres butlletins de Gmail s'agrupen per remitent, allunyats del vostre correu personal. Llegiu-los, conserveu-los o doneu-los de baixa en un sol lloc."
       ]
     },
     "info": {
@@ -11869,6 +11932,9 @@
       ],
       "Activate": [
         "Activa"
+      ],
+      "Unsubscribed": [
+        "S'ha anul·lat la subscripció"
       ]
     },
     "Link to calendar event": {
@@ -12866,6 +12932,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Escanegem el web fosc per a comprovar si les vostres adreces o àlies de ${ BRAND_NAME } s'han filtrat i us avisem immediatament si trobem alguna cosa."
+      ],
+      "${ n } device": [
+        "${ n } dispositiu",
+        "${ n } dispositius"
       ]
     },
     "new_plans: feature highlight": {
@@ -12963,6 +13033,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privadesa il·limitada i més emmagatzematge per a fins a 2 persones."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuït per sempre perquè els equips petits comparteixin comptes de manera segura i gestionin usuaris."
       ]
     },
     "new_plans: label": {
@@ -13203,6 +13276,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Podeu tenir més d'un administrador. Tots els administradors poden afegir i gestionar usuaris, però només l'administrador principal té control sobre la facturació."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Creeu, editeu i col·laboreu en documents xifrats d'extrem a extrem."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Creeu, editeu i col·laboreu en fulls de càlcul xifrats d'extrem a extrem."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -13603,6 +13682,36 @@
       ],
       "You can change this anytime in settings.": [
         "Ho podeu canviar en qualsevol moment a les preferències."
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Un altre servei de correu electrònic privat (per exemple, Tuta)"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "Ja no vull fer servir les grans tecnològiques."
+      ],
+      "I need a new email address": [
+        "Necessito una nova adreça de correu electrònic"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Faig servir altres aplicacions de Proton, o bé les vull totes en un mateix lloc"
+      ],
+      "I want an inbox without ads or spam": [
+        "Vull una safata d'entrada sense anuncis ni correu brossa."
+      ],
+      "I want my emails private and secure": [
+        "Vull que els meus correus electrònics siguin privats i segurs."
+      ],
+      "None, this is my first email": [
+        "Cap, aquest és el meu primer correu electrònic."
+      ],
+      "Others (tell us)": [
+        "Altres (indiqueu-nos-ho)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook o Hotmail"
+      ],
+      "Tell us in a few words": [
+        "Expliqueu-nos-ho en poques paraules"
       ]
     },
     "Onboarding Proton": {
@@ -13886,6 +13995,42 @@
       ],
       "Team policies": [
         "Polítiques d'equip"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositiu per usuari",
+        "${ PASS_BASIC_DEVICES } dispositius per usuari"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicència",
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicències"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } caixa forta per usuari",
+        "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sense ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sense gestió de polítiques"
+      ],
+      "No reporting": [
+        "Sense informes"
+      ],
+      "Unlimited devices": [
+        "Nombre il·limitat de dispositius"
+      ],
+      "Unlimited seats": [
+        "Llicències il·limitades"
+      ],
+      "Unlimited vaults": [
+        "Caixes fortes il·limitades"
+      ],
+      "You'll lose access to:": [
+        "Perdreu l'accés a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15431,6 +15576,12 @@
       ],
       "Your pm.me email is active": [
         "El vostre correu electrònic de pm.me està actiu."
+      ],
+      "Keep your inbox this tidy": [
+        "Mantingueu la safata d'entrada així d'endreçada"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Subscriviu-vos a butlletins amb un àlies en lloc de la vostra adreça real. Si se us acumulen els correus, desactiveu l'àlies."
       ]
     },
     "sso": {
@@ -16328,6 +16479,9 @@
       "Unsubscribed from ${ count } mailing list.": [
         "S'ha anul·lat la subscripció a ${ count } llista de correu.",
         "S'ha anul·lat la subscripció a ${ count } llistes de correu."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "\"${ name }\" s'ha desat a ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17663,6 +17817,18 @@
       ],
       "Your Gmail newsletters, now easier to manage": [
         "Els vostres butlletins de Gmail ara més fàcils de gestionar"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Desa la drecera a la privacitat a les adreces d'interès"
+      ],
+      "Meet Mailing lists": [
+        "Us presentem les Llistes de correu"
+      ],
+      "Your Gmail newsletters are here": [
+        "Aquí teniu els vostres butlletins de Gmail"
+      ],
+      "Your inbox just got lighter": [
+        "La vostra safata d'entrada ara és més lleugera"
       ]
     },
     "Title header for keys table": {
@@ -17783,6 +17949,27 @@
       ],
       "Version 6 OpenPGP key": [
         "Clau OpenPGP de la versió 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Genereu una frase de recuperació per protegir el compte davant la pèrdua de dades."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per a desbloquejar-les."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "El fitxer de recuperació ha caducat. Descarregueu-ne un de nou perquè pugueu recuperar les dades."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "La frase de recuperació ha caducat. Aconseguiu-ne una de nova per a poder recuperar les dades."
       ]
     },
     "tooltip": {
@@ -18067,6 +18254,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "La vostra prova finalitzarà el ${ textDate }. No se us cobrarà si cancel·leu abans del ${ textDate }. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Ha fallat la verificació de la signatura del fitxer adjunt. Encara el podeu desar a ${ DRIVE_APP_NAME }, però podria ser que s'hagués manipulat."
       ]
     },
     "WeekDay": {
@@ -18456,6 +18646,19 @@
       ],
       "name": [
         "nom"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirma el pas a un pla inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Seguiu amb ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Baixeu de categoria a ${ passBasicPlanTitle }"
       ]
     }
   }
