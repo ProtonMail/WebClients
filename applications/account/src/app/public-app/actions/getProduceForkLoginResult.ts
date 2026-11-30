@@ -8,7 +8,7 @@ import { produceExtensionFork } from '@proton/shared/lib/authentication/fork/ext
 import { getValidatedProtonProtocol } from '@proton/shared/lib/authentication/fork/getValidatedProtonProtocol';
 import { getProduceForkUrl, getShouldReAuth, produceFork } from '@proton/shared/lib/authentication/fork/produce';
 import type { ForkCodeLocation, PushForkResponse } from '@proton/shared/lib/authentication/interface';
-import { type APP_NAMES, APPS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { type APP_NAMES, APPS, HTTP_STATUS_CODE, SSO_PATHS } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
@@ -61,6 +61,12 @@ const getSessionLimitLoginResult = ({
             session,
         },
     };
+};
+
+/** The API's answer for a desktop sign-in code that expired, was used or never existed */
+const getIsInvalidCodeError = (e: unknown) => {
+    const { status, code } = getApiError(e);
+    return status === HTTP_STATUS_CODE.UNPROCESSABLE_ENTITY && code === API_CUSTOM_ERROR_CODES.NOT_FOUND;
 };
 
 export const getProduceForkLoginResult = async ({
@@ -142,12 +148,28 @@ export const getProduceForkLoginResult = async ({
             }
 
             if (desktopForkParameters) {
+                const getAuthDesktopResult = (result: AuthDesktopState['result']): LoginResult => ({
+                    type: 'auth-desktop',
+                    payload: { app, desktopForkParameters, result },
+                    location: '/auth-desktop',
+                });
+
                 if (!hasInterruption(session, 'desktop-fork-consent')) {
                     const { userCode, childClientId } = desktopForkParameters.qrCodePayload;
                     // Where the device showing the code is, for the user to check; the consent works without it
-                    const location = await api<ForkCodeLocation>({ ...getForkCodeLocation(userCode), silence: true })
-                        .then(({ IP, CountryCode }) => ({ IP, CountryCode }))
-                        .catch(() => undefined);
+                    let location: ForkCodeLocation | undefined;
+                    try {
+                        const { IP, CountryCode } = await api<ForkCodeLocation>({
+                            ...getForkCodeLocation(userCode),
+                            silence: true,
+                        });
+                        location = { IP, CountryCode };
+                    } catch (e) {
+                        // No need to ask for a sign-in that can't be pushed anymore
+                        if (getIsInvalidCodeError(e)) {
+                            return getAuthDesktopResult({ type: 'invalid-code' });
+                        }
+                    }
                     return {
                         type: 'desktop-fork-consent',
                         location: '/auth-desktop/confirm',
@@ -155,7 +177,6 @@ export const getProduceForkLoginResult = async ({
                     };
                 }
 
-                let result: AuthDesktopState['result'];
                 try {
                     await signInWithAnotherDevicePush({
                         api,
@@ -167,21 +188,18 @@ export const getProduceForkLoginResult = async ({
                             payloadType: forkParameters.payloadType,
                         },
                     });
-                    result = { type: 'success' };
+                    return getAuthDesktopResult({ type: 'success' });
                 } catch (e) {
                     const apiError = getApiError(e);
                     // These specific errors are handled in the outside catch handler
                     if (getIsProductDisabledResult(apiError.code) || getIsSessionLimitResult(apiError.code)) {
                         throw e;
                     }
-                    result = { type: 'error', errorMessage: getNonEmptyErrorMessage(e) };
+                    if (getIsInvalidCodeError(e)) {
+                        return getAuthDesktopResult({ type: 'invalid-code' });
+                    }
+                    return getAuthDesktopResult({ type: 'error', errorMessage: getNonEmptyErrorMessage(e) });
                 }
-                const state: AuthDesktopState = { app, desktopForkParameters, result };
-                return {
-                    type: 'auth-desktop',
-                    payload: state,
-                    location: '/auth-desktop',
-                };
             }
 
             if (!hasInterruption(session, 'desktop-fork-consent') && redirectUrl?.consent === 'desktop') {

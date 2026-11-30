@@ -12,6 +12,7 @@ import errorImg from '@proton/styles/assets/img/errors/error-generic.svg';
 
 import type { ProduceDesktopForkParameters } from '../actions/desktopForkInterface';
 import successImg from '../assets/method-success.svg';
+import userExclamationImg from '../assets/user-exclamation.svg';
 import { purifyMessage } from '../components/purifyMessage';
 import Content from '../layout/Content';
 import Layout from '../layout/Layout';
@@ -21,7 +22,7 @@ import Text from '../layout/Text';
 export type AuthDesktopState = {
     app: APP_NAMES;
     desktopForkParameters: ProduceDesktopForkParameters;
-    result: { type: 'success' } | { type: 'error'; errorMessage: string };
+    result: { type: 'success' } | { type: 'invalid-code' } | { type: 'error'; errorMessage: string };
 };
 
 const View = ({ image, title, children }: { image: string; title: string; children: ReactNode }) => {
@@ -68,6 +69,19 @@ const AuthDesktop = ({ state }: { state: AuthDesktopState }) => {
                                         {c('Action').t`Open ${applicationName}`}
                                     </ButtonLike>
                                 )}
+                            </View>
+                        );
+                    }
+
+                    if (result.type === 'invalid-code') {
+                        return (
+                            <View image={userExclamationImg} title={c('Title').t`This sign-in code is no longer valid`}>
+                                <Text className="mt-4">
+                                    {getBoldFormattedText(
+                                        c('Info')
+                                            .t`Go back to **${applicationName}** to get a new code and sign in again.`
+                                    )}
+                                </Text>
                             </View>
                         );
                     }
