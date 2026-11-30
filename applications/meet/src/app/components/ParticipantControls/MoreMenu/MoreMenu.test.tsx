@@ -1,7 +1,11 @@
+import { useState } from 'react';
+
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 
 import { IcBug } from '@proton/icons/icons/IcBug';
 
+import { SideBar } from '../../../atoms/SideBar/SideBar';
+import { SideBarTitle } from '../../../atoms/SideBar/SideBarTitle';
 import { MoreMenu } from './MoreMenu';
 
 vi.mock('@proton/meet/store/hooks', () => ({
@@ -56,6 +60,26 @@ const openMenu = () => {
     fireEvent.click(moreOptionsButton());
 };
 const sheet = () => screen.getByRole('dialog', { name: 'More options' });
+const panelTitle = () => screen.getByRole('heading', { name: 'Participants' });
+
+const MeetingWithPanel = () => {
+    const [isPanelOpen, setIsPanelOpen] = useState(false);
+    const openPanel = { id: 'participants', Icon: IcBug, label: 'Participants', onClick: () => setIsPanelOpen(true) };
+    return (
+        <>
+            <MoreMenu variant="sheet" debugActions={[openPanel]} />
+            {isPanelOpen && (
+                <SideBar
+                    aria-label="Participants"
+                    header={<SideBarTitle>Participants</SideBarTitle>}
+                    onClose={() => setIsPanelOpen(false)}
+                >
+                    {null}
+                </SideBar>
+            )}
+        </>
+    );
+};
 
 describe('MoreMenu sheet', () => {
     it('gives focus back to More options when Escape closes it', () => {
@@ -88,6 +112,27 @@ describe('MoreMenu sheet', () => {
         rerender(<MoreMenu variant="sheet" />);
         fireEvent.keyDown(sheet(), { key: 'Escape' });
 
+        expect(moreOptionsButton()).toHaveFocus();
+    });
+
+    it('leaves focus in the side panel an item opens', () => {
+        render(<MeetingWithPanel />);
+
+        openMenu();
+        fireEvent.click(within(sheet()).getByRole('button', { name: 'Participants' }));
+
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        expect(panelTitle()).toHaveFocus();
+    });
+
+    it('gives focus back to More options when the side panel an item opened closes', () => {
+        render(<MeetingWithPanel />);
+        openMenu();
+        fireEvent.click(within(sheet()).getByRole('button', { name: 'Participants' }));
+
+        fireEvent.keyDown(panelTitle(), { key: 'Escape' });
+
+        expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
         expect(moreOptionsButton()).toHaveFocus();
     });
 

@@ -55,6 +55,7 @@ interface Props {
     disableRestoreByPointer?: boolean;
     enableInitialFocus?: boolean;
     includeShadowRoots?: boolean;
+    allowFocusOutside?: boolean;
 }
 
 const useFocusTrap = ({
@@ -64,6 +65,7 @@ const useFocusTrap = ({
     preventScroll = true,
     disableRestoreByPointer = true,
     includeShadowRoots = false,
+    allowFocusOutside = false,
     rootRef,
 }: Props) => {
     const [id] = useState({});
@@ -212,7 +214,9 @@ const useFocusTrap = ({
 
         document.addEventListener('mousedown', handleMouseDown, true);
         document.addEventListener('mouseup', handleMouseUp, true);
-        document.addEventListener('focusin', handleFocusIn, true);
+        if (!allowFocusOutside) {
+            document.addEventListener('focusin', handleFocusIn, true);
+        }
         document.addEventListener('keydown', handleKeyDown, true);
 
         return () => {

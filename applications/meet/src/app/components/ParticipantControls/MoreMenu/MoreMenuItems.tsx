@@ -113,7 +113,6 @@ interface MoreMenuSectionsProps {
     toggles: MoreMenuToggle[];
     layoutItem?: ReactNode;
     actions: MoreMenuAction[];
-    /** Called after any action runs; toggles keep the menu open. */
     onClose: () => void;
     dividerClassName?: string;
 }
@@ -136,8 +135,8 @@ export const MoreMenuSections = ({
                 label={label}
                 rightContent={rightContent}
                 onClick={() => {
-                    onClick();
                     onClose();
+                    onClick();
                 }}
             />
         ));

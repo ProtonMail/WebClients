@@ -253,33 +253,70 @@ describe('FocusTrap', () => {
         });
     });
 
-    it('should contain focus when tabbing', async () => {
+    it('should move focus back into the root when an element outside it is focused', () => {
         const Component = () => {
             const rootRef = useRef<HTMLDivElement>(null);
             const props = useFocusTrap({ rootRef });
             return (
-                <div>
-                    <button type="button" aria-label="Button" data-testid="outside-1" />
-                    <div {...props} ref={rootRef} data-testid="root">
-                        <button type="button" aria-label="Button" data-testid="1" />
-                        <button type="button" aria-label="Button" data-testid="2" autoFocus />
-                    </div>
-                    <button type="button" aria-label="Button" data-testid="outside-2" />
+                <div {...props} ref={rootRef} data-testid="root">
+                    <button type="button" aria-label="Button" autoFocus />
                 </div>
             );
         };
         const { getByTestId } = render(<Component />);
-        expect(getByTestId('2')).toHaveFocus();
-        fireEvent.keyDown(getByTestId('2'), {
-            key: 'Tab',
-        });
-        expect(getByTestId('1')).toHaveFocus();
-        fireEvent.keyDown(getByTestId('1'), {
-            key: 'Tab',
-            shiftKey: true,
-        });
-        expect(getByTestId('2')).toHaveFocus();
+
+        initialFocus.focus();
+
+        expect(getByTestId('root')).toHaveFocus();
     });
+
+    it('should leave focus on an element outside the root when allowFocusOutside is set', () => {
+        const Component = () => {
+            const rootRef = useRef<HTMLDivElement>(null);
+            const props = useFocusTrap({ rootRef, allowFocusOutside: true });
+            return (
+                <div {...props} ref={rootRef}>
+                    <button type="button" aria-label="Button" autoFocus />
+                </div>
+            );
+        };
+        render(<Component />);
+
+        initialFocus.focus();
+
+        expect(initialFocus).toHaveFocus();
+    });
+
+    it.each([{ allowFocusOutside: false }, { allowFocusOutside: true }])(
+        'should contain focus when tabbing (%o)',
+        ({ allowFocusOutside }) => {
+            const Component = () => {
+                const rootRef = useRef<HTMLDivElement>(null);
+                const props = useFocusTrap({ rootRef, allowFocusOutside });
+                return (
+                    <div>
+                        <button type="button" aria-label="Button" data-testid="outside-1" />
+                        <div {...props} ref={rootRef} data-testid="root">
+                            <button type="button" aria-label="Button" data-testid="1" />
+                            <button type="button" aria-label="Button" data-testid="2" autoFocus />
+                        </div>
+                        <button type="button" aria-label="Button" data-testid="outside-2" />
+                    </div>
+                );
+            };
+            const { getByTestId } = render(<Component />);
+            expect(getByTestId('2')).toHaveFocus();
+            fireEvent.keyDown(getByTestId('2'), {
+                key: 'Tab',
+            });
+            expect(getByTestId('1')).toHaveFocus();
+            fireEvent.keyDown(getByTestId('1'), {
+                key: 'Tab',
+                shiftKey: true,
+            });
+            expect(getByTestId('2')).toHaveFocus();
+        }
+    );
 
     it('should contain focus when tabbing between controls in an open shadow root', () => {
         const Component = () => {

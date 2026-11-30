@@ -157,8 +157,7 @@ export const ChatMessage = ({
         EMOJI_PICKER_VIEWPORT_MARGIN
     );
 
-    // The picker is portaled outside the side-bar's focus trap, so it needs its own trap to become
-    // the active one — otherwise the side-bar trap steals focus back and defeats `autoFocus`.
+    // The picker is portaled outside the side bar, so it needs its own trap to keep Tab inside it while open.
     const emojiFocusTrapProps = useFocusTrap({
         rootRef: emojiPopperRef,
         active: emojiPickerOpen,
