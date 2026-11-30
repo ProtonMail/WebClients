@@ -1,5 +1,7 @@
 import { getProduct } from '@proton/shared/lib/apps/helper';
 import { type ProductParam, otherProductParamValues } from '@proton/shared/lib/apps/product';
+import { ForkSearchParameters } from '@proton/shared/lib/authentication/fork/constants';
+import { getLocalIDForkSearchParameter } from '@proton/shared/lib/authentication/fork/validation';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 
 export enum SupportedActions {
@@ -129,4 +131,29 @@ export const getApp = ({
         }
     }
     return 'generic';
+};
+
+const SESSION_LIMIT_FLOW = 'session-limit';
+
+/** Where the lite app goes back to after an upgrade from the session limit: the sign-in that waits for it. */
+export const getSessionLimitReturnUrl = (localID: number) =>
+    `/?${new URLSearchParams({ [ForkSearchParameters.LocalID]: `${localID}`, flow: SESSION_LIMIT_FLOW })}`;
+
+/** Only the session limit's way back is accepted on this origin, rebuilt from its parts so nothing else gets through. */
+export const getValidatedSessionLimitReturnUrl = (redirect: string | null | undefined) => {
+    if (!redirect?.startsWith('/')) {
+        return;
+    }
+    const url = new URL(redirect, window.location.origin);
+    const localID = getLocalIDForkSearchParameter(url.searchParams);
+    if (
+        url.origin !== window.location.origin ||
+        url.pathname !== '/' ||
+        url.hash ||
+        url.searchParams.get('flow') !== SESSION_LIMIT_FLOW ||
+        localID === undefined
+    ) {
+        return;
+    }
+    return getSessionLimitReturnUrl(localID);
 };

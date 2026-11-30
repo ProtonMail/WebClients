@@ -336,8 +336,8 @@ catalogs:
       specifier: ^14.6.13
       version: 14.6.13
     '@tpe/quark-client':
-      specifier: 1.24.0
-      version: 1.24.0
+      specifier: 1.25.0
+      version: 1.25.0
     '@types/chrome':
       specifier: ^0.3.7
       version: 0.3.7
@@ -1319,7 +1319,7 @@ importers:
         version: 0.43.1(@typescript/typescript6@6.0.2)(astro@7.4.13(@netlify/blobs@11.1.9(supports-color@11.0.0))(@types/node@26.6.6)(esbuild@0.28.2)(idb-keyval@6.3.0)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(supports-color@11.0.0)
       '@tpe/quark-client':
         specifier: 'catalog:'
-        version: 1.24.0(@playwright/test@1.65.0)
+        version: 1.25.0(@playwright/test@1.65.0)
       astro:
         specifier: 'catalog:'
         version: 7.4.13(@netlify/blobs@11.1.9(supports-color@11.0.0))(@types/node@26.6.6)(esbuild@0.28.2)(idb-keyval@6.3.0)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
@@ -12522,7 +12522,7 @@ importers:
         version: 0.2.0(supports-color@11.0.0)
       '@tpe/quark-client':
         specifier: 'catalog:'
-        version: 1.24.0(@playwright/test@1.65.0)
+        version: 1.25.0(@playwright/test@1.65.0)
       adm-zip:
         specifier: ^0.6.1
         version: 0.6.1
@@ -19887,8 +19887,8 @@ packages:
     resolution: {integrity: sha1-qIpmlYeVMUlQtGNab1PfH6YEaOg=, tarball: https://gitlab.protontech.ch/api/v4/projects/4357/packages/npm/@tpe/minimum-test-set/-/@tpe/minimum-test-set-0.2.0.tgz}
     hasBin: true
 
-  '@tpe/quark-client@1.24.0':
-    resolution: {integrity: sha1-SPVwMw0Jbnt9EQzj2Rz09QvKQOQ=, tarball: https://gitlab.protontech.ch/api/v4/projects/4357/packages/npm/@tpe/quark-client/-/@tpe/quark-client-1.24.0.tgz}
+  '@tpe/quark-client@1.25.0':
+    resolution: {integrity: sha1-qQ4M+pirGKPM+WtL+S8hCKs7ZMM=, tarball: https://gitlab.protontech.ch/api/v4/projects/4357/packages/npm/@tpe/quark-client/-/@tpe/quark-client-1.25.0.tgz}
     peerDependencies:
       '@playwright/test': '>=1.52.0'
 
@@ -37730,7 +37730,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@tpe/quark-client@1.24.0(@playwright/test@1.65.0)':
+  '@tpe/quark-client@1.25.0(@playwright/test@1.65.0)':
     dependencies:
       '@playwright/test': 1.65.0
       chance: 1.1.13

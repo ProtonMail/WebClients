@@ -5,13 +5,16 @@ import { c } from 'ttag';
 
 import UnauthenticatedApiProvider from '@proton/components/containers/api/UnauthenticatedApiProvider';
 import { UNAUTHENTICATED_ROUTES } from '@proton/settings/helpers/unauthenticatedRoutes';
+import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { SSO_PATHS } from '@proton/shared/lib/constants';
 
 import AccountLoaderPage from '../AccountLoaderPage';
+import { signOutAllExternalSessions } from '../lite-app/actions/sign-out/api';
 import AuthDesktop from './fork/AuthDesktop';
 import AuthExtension from './fork/AuthExtension';
 import ExternalSSOConsumer from './fork/ExternalSSOConsumer';
 import SessionLimit from './fork/SessionLimit';
+import { saveForkState } from './fork/persistedForkState';
 import useLocationWithoutLocale from './hooks/useLocationWithoutLocale';
 import OAuthPartnersContainer from './oauthPartners/OAuthPartnersContainer';
 import { PassAccountOnboarding } from './pass/PassAccountOnboarding';
@@ -28,6 +31,7 @@ import RemoveEmailContainer from './standalone/RemoveEmailContainer';
 import VerifyEmailContainer from './standalone/VerifyEmailContainer';
 import { PublicAppContext } from './state-machine/PublicAppContext';
 import { usePublicAppServices } from './state-machine/PublicAppServices';
+import { runLogin } from './state-machine/runLogin';
 
 /** The pages that render outside the public app's providers; anything else renders `children`. */
 const PublicAppStandaloneRoutes = ({ children }: { children: ReactNode }) => {
@@ -103,6 +107,27 @@ const PublicAppStandaloneRoutes = ({ children }: { children: ReactNode }) => {
                         state={locationState.payload}
                         // The session is signed in, so Back offers it again or another account
                         onBack={() => publicApp.send({ type: 'switch.requested' })}
+                        onRetry={() => runLogin(publicApp, locationState.payload.session)}
+                        onSignOutOthers={(token) =>
+                            // Its error shows on the page
+                            getUIDApi(
+                                locationState.payload.session.data.UID,
+                                services.api
+                            )({
+                                ...signOutAllExternalSessions(token),
+                                silence: true,
+                            })
+                        }
+                        onUpgrade={() => {
+                            // The upgrade shows in the same tab, the desktop apps show it in the same view: the next page
+                            // load signs in with it again.
+                            // shortcut: a desktop fork's key for the device's payload is stored unencrypted, encrypt it
+                            // with the session's client key if it has to stay longer than the upgrade
+                            const { forkState } = publicApp.getSnapshot().context;
+                            if (forkState) {
+                                saveForkState(forkState);
+                            }
+                        }}
                     />
                 </Route>
             )}

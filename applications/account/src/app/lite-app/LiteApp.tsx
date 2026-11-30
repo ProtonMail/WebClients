@@ -38,7 +38,7 @@ import Setup from './Setup';
 import broadcast, { MessageType } from './broadcast';
 import LiteLayout from './components/LiteLayout';
 import LiteLoaderPage from './components/LiteLoaderPage';
-import { SupportedActions, getApp } from './helper';
+import { SupportedActions, getApp, getValidatedSessionLimitReturnUrl } from './helper';
 
 const LazyLegacyLiteAppBaseRoute = lazy(
     () =>
@@ -129,9 +129,9 @@ const App = () => {
             },
         }[client || ''] || {};
 
-    const redirect = getValidatedProtonProtocolRedirect(
-        initialSearchParams.get('redirect') || defaultValues.redirect || undefined
-    );
+    const maybeRedirect = initialSearchParams.get('redirect') || defaultValues.redirect || undefined;
+    const redirect =
+        getValidatedProtonProtocolRedirect(maybeRedirect) ?? getValidatedSessionLimitReturnUrl(maybeRedirect);
     const app = getApp({
         app: initialSearchParams.get('app'),
         plan: initialSearchParams.get('plan'),
