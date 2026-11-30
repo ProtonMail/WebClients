@@ -1,13 +1,13 @@
-import { type ReactNode, useContext } from 'react';
+import type { ReactNode } from 'react';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Pill } from '@proton/atoms/Pill/Pill';
-import { ModalContext } from '@proton/components/components/modalTwo/Modal';
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
 import clsx from '@proton/utils/clsx';
 
 import { progressOf } from '../../../helpers/progressOf';
+import { EasySwitchModalTitle } from './EasySwitchModalTitle';
 import {
     EasySwitchStepModalHost,
     useEasySwitchStepModalHost,
@@ -38,16 +38,6 @@ interface EasySwitchStepModalProps {
 
 /** `dvh` follows the mobile browser toolbars; older supported browsers (Safari < 15.4) only have `vh` */
 const VIEWPORT_HEIGHT = typeof CSS !== 'undefined' && CSS.supports?.('height', '100dvh') ? '100dvh' : '100vh';
-
-/** The dialog is named by the element with the modal's id (aria-labelledby), so screen readers announce the title */
-const EasySwitchStepModalTitle = ({ children }: { children: ReactNode }) => {
-    const { id } = useContext(ModalContext);
-    return (
-        <h2 id={id} className="text-3xl sm:text-5xl text-bold lh120 mb-2 sm:mb-4 shrink-0">
-            {children}
-        </h2>
-    );
-};
 
 /**
  * Shell for the steps of an Easy Switch import flow: content and actions on the left,
@@ -103,7 +93,9 @@ export const EasySwitchStepModal = (props: EasySwitchStepModalProps) => {
                         </div>
                     )}
                     {/* Outside ModalContent, the dialog's description, so the title is not read twice */}
-                    <EasySwitchStepModalTitle>{title}</EasySwitchStepModalTitle>
+                    <EasySwitchModalTitle className="text-3xl sm:text-5xl lh120 sm:mb-4 shrink-0">
+                        {title}
+                    </EasySwitchModalTitle>
                     <ModalContent unstyled>{children}</ModalContent>
                     <div className="flex flex-nowrap justify-end gap-2 mt-6 sm:mt-8 shrink-0">
                         {secondaryAction && (

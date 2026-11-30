@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { BRAND_NAME, DRIVE_APP_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -14,7 +15,40 @@ interface Props {
     product: ImportType;
 }
 
+const getDrivePausedReason = (errorCode: ApiImporterError | undefined) => {
+    switch (errorCode) {
+        case ApiImporterError.ERROR_CODE_IMAP_CONNECTION:
+            return { title: c('Tooltip').t`Account is disconnected`, testId: 'IMAP_Error' };
+        case ApiImporterError.ERROR_CODE_QUOTA_LIMIT:
+            return {
+                title: c('Tooltip').t`Your ${DRIVE_APP_NAME} storage is full. Upgrade to finish your import.`,
+                testId: 'quota_Error',
+            };
+        case ApiImporterError.ERROR_CODE_QUOTA_SAFETY_MARGIN:
+            return {
+                title: c('Tooltip')
+                    .t`Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.`,
+                testId: 'quota_margin_Error',
+            };
+        default:
+            return { title: c('Tooltip').t`Resume or cancel your import`, testId: 'paused' };
+    }
+};
+
 const ImporterRowStatus = ({ state, errorCode, product }: Props) => {
+    // A paused Drive import needs the user to act, with the reason on the icon
+    if (state === ApiImporterState.PAUSED && product === ImportType.DRIVE) {
+        const reason = getDrivePausedReason(errorCode);
+        return (
+            <div className="inline-flex gap-1 color-danger items-center">
+                <Tooltip title={reason.title} data-testid={`ImporterRowStatus:${reason.testId}`}>
+                    <IcExclamationCircleFilled className="shrink-0" />
+                </Tooltip>
+                <span>{getImporterString(state)}</span>
+            </div>
+        );
+    }
+
     if (state === ApiImporterState.PAUSED) {
         return (
             <div className="inline-flex gap-2 color-weak items-center">
@@ -26,11 +60,7 @@ const ImporterRowStatus = ({ state, errorCode, product }: Props) => {
                 )}
                 {errorCode === ApiImporterError.ERROR_CODE_QUOTA_LIMIT && (
                     <Tooltip
-                        title={
-                            product === ImportType.DRIVE
-                                ? c('Tooltip').t`Your ${DRIVE_APP_NAME} storage is almost full`
-                                : c('Tooltip').t`Your ${MAIL_APP_NAME} inbox is almost full`
-                        }
+                        title={c('Tooltip').t`Your ${MAIL_APP_NAME} inbox is almost full`}
                         data-testid="ImporterRowStatus:quota_Error"
                     >
                         <IcInfoCircle />

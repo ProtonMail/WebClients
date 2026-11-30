@@ -333,6 +333,11 @@ describe('FolderBrowser keyboard a11y (cell content)', () => {
             modalTitle: 'More storage needed to finish your import',
         },
         {
+            errorCode: ApiImporterError.ERROR_CODE_QUOTA_SAFETY_MARGIN,
+            tooltip: 'Storage almost full',
+            modalTitle: 'Your import is paused to save space',
+        },
+        {
             errorCode: ApiImporterError.ERROR_CODE_IMAP_CONNECTION,
             tooltip: 'Reconnect Google Drive',
             modalTitle: 'Your import was interrupted',

@@ -30,7 +30,8 @@ import { setupStore } from './protonStore';
  */
 vi.mock('@proton/components/hooks/useEventManager', () => {
     const subscribe = vi.fn();
-    const call = vi.fn();
+    // Like the real event manager, `call` returns a promise
+    const call = vi.fn(() => Promise.resolve());
     const stop = vi.fn();
     const start = vi.fn();
 

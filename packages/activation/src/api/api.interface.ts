@@ -125,6 +125,8 @@ export interface ApiReport {
 export enum ApiImporterError {
     ERROR_CODE_IMAP_CONNECTION = 1,
     ERROR_CODE_QUOTA_LIMIT = 2,
+    /** Drive only: paused to leave free space in the account (paid plans). The user can resume it anyway. */
+    ERROR_CODE_QUOTA_SAFETY_MARGIN = 3,
 }
 
 export interface ApiImporterFolder {

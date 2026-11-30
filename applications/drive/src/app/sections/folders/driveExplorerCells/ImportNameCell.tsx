@@ -15,8 +15,15 @@ const getImportTooltipLines = ({ importedBytes, pausedImport }: ImportingFolder)
     if (pausedImport?.errorCode === ApiImporterError.ERROR_CODE_IMAP_CONNECTION) {
         return [c('Info').t`Import interrupted`, c('Info').t`Reconnect Google Drive`];
     }
-    if (pausedImport) {
+    if (pausedImport?.errorCode === ApiImporterError.ERROR_CODE_QUOTA_SAFETY_MARGIN) {
+        return [c('Info').t`Import paused`, c('Info').t`Storage almost full`];
+    }
+    if (pausedImport?.errorCode === ApiImporterError.ERROR_CODE_QUOTA_LIMIT) {
         return [c('Info').t`Import paused`, c('Info').t`More storage needed`];
+    }
+    if (pausedImport) {
+        // Paused for a reason the app doesn't know, so don't guess one
+        return [c('Info').t`Import paused`, c('Info').t`Resume or cancel your import`];
     }
     if (!importedBytes) {
         return [c('Info').t`Importing from Google Drive…`];

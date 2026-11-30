@@ -1,9 +1,6 @@
 import { c } from 'ttag';
 
-import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import { useOptionalSubscriptionModalRaw } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
-import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
-
+import { useImportStorageUpgrade } from '../../../../hooks/useImportStorageUpgrade';
 import { resetOauthDraft } from '../../../../logic/draft/oauthDraft/oauthDraft.actions';
 import { useEasySwitchDispatch } from '../../../../logic/store';
 import { EasySwitchStepModal } from '../../EasySwitchStepModal/EasySwitchStepModal';
@@ -11,8 +8,7 @@ import { TransferDestinationErrorIllustration } from './illustrations/TransferDe
 
 export const DriveImportStorageWarningStep = () => {
     const dispatch = useEasySwitchDispatch();
-    const settingsLink = useSettingsLink();
-    const openSubscriptionModal = useOptionalSubscriptionModalRaw();
+    const upgrade = useImportStorageUpgrade();
 
     const handleIgnore = () => {
         dispatch(resetOauthDraft());
@@ -20,11 +16,7 @@ export const DriveImportStorageWarningStep = () => {
 
     const handleUpgrade = () => {
         dispatch(resetOauthDraft());
-        if (openSubscriptionModal) {
-            void openSubscriptionModal({ step: SUBSCRIPTION_STEPS.PLAN_SELECTION });
-            return;
-        }
-        settingsLink('/upgrade');
+        upgrade();
     };
 
     return (
