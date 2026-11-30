@@ -550,6 +550,28 @@ const getPassB2BAutoTrialOverrides = ({
  * Pass Professional includes 1 user. */
 const PASS_B2B_AUTO_TRIAL_ADDONS = { [ADDON_NAMES.MEMBER_PASS_BUSINESS]: TRIAL_MAX_USERS - 1 };
 
+/** Users a Pass Basic signup starts with, while the auto-trial is off */
+const PASS_BASIC_DEFAULT_USERS = 10;
+
+/** Member addons for the Pass Basic card's default users. Pass Basic includes 1 user. */
+const PASS_BASIC_DEFAULT_ADDONS = { [ADDON_NAMES.MEMBER_PASS_BASIC]: PASS_BASIC_DEFAULT_USERS - 1 };
+
+/** A `plan=passbasic2026` link starts with Pass Basic's default users, unless the link sets `users` */
+const getPassBasicOverrides = ({
+    audience,
+    preSelectedPlan,
+    users,
+}: {
+    audience: Audience;
+    preSelectedPlan: string | undefined;
+    users: number | undefined;
+}): SignupConfiguration['signupParametersOverrides'] => {
+    if (audience !== Audience.B2B || preSelectedPlan !== PLANS.PASS_BASIC) {
+        return undefined;
+    }
+    return { users: users ?? PASS_BASIC_DEFAULT_USERS };
+};
+
 export const getPassConfiguration = ({
     showPassFamily,
     mode,
@@ -583,12 +605,18 @@ export const getPassConfiguration = ({
 }): SignupConfiguration => {
     const logo = <PassLogo />;
 
-    const signupParametersOverrides = getPassB2BAutoTrialOverrides({
-        audience,
-        preSelectedPlan: signupParameters?.preSelectedPlan,
-        users: signupParameters?.users,
-        isFlagEnabled: !!signupParameters?.isPassB2BAutoTrialFlagEnabled,
-    });
+    const signupParametersOverrides =
+        getPassB2BAutoTrialOverrides({
+            audience,
+            preSelectedPlan: signupParameters?.preSelectedPlan,
+            users: signupParameters?.users,
+            isFlagEnabled: !!signupParameters?.isPassB2BAutoTrialFlagEnabled,
+        }) ??
+        getPassBasicOverrides({
+            audience,
+            preSelectedPlan: signupParameters?.preSelectedPlan,
+            users: signupParameters?.users,
+        });
     const isPassB2BAutoTrial = !!signupParametersOverrides?.isPassB2BAutoTrial;
 
     const title = c('pass_signup_2023: Info').t`Encrypted password manager that also protects your identity`;
@@ -616,6 +644,7 @@ export const getPassConfiguration = ({
                 ),
                 type: 'standard' as const,
                 guarantee: false,
+                addons: PASS_BASIC_DEFAULT_ADDONS,
             },
             {
                 plan: PLANS.PASS_PRO,

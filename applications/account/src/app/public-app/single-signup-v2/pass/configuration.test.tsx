@@ -105,6 +105,7 @@ describe('getPassConfiguration', () => {
         it.each([undefined, PLANS.PASS_BASIC])('does nothing while the flag is off (plan %p)', (preSelectedPlan) => {
             expect(
                 getConfiguration({ preSelectedPlan, isPassB2BAutoTrialFlagEnabled: false }).signupParametersOverrides
+                    ?.isPassB2BAutoTrial
             ).toBeUndefined();
         });
 
@@ -146,12 +147,44 @@ describe('getPassConfiguration', () => {
         }
     );
 
-    it('adds no extra seats to the Pass Basic card', () => {
-        const passBasicCard = getConfiguration({ showPassBasic: true }).planCards[Audience.B2B].find(
-            ({ plan }) => plan === PLANS.PASS_BASIC
+    describe('Pass Basic default users, while the auto-trial is off', () => {
+        it('starts the Pass Basic card at 10 users', () => {
+            const passBasicCard = getConfiguration({ showPassBasic: true }).planCards[Audience.B2B].find(
+                ({ plan }) => plan === PLANS.PASS_BASIC
+            );
+            // Pass Basic includes 1 user, the addons add the other 9
+            expect(passBasicCard).toMatchObject({ addons: { [ADDON_NAMES.MEMBER_PASS_BASIC]: 9 } });
+        });
+
+        it('starts a plan=passbasic2026 link at 10 users', () => {
+            expect(
+                getConfiguration({ preSelectedPlan: PLANS.PASS_BASIC, isPassB2BAutoTrialFlagEnabled: false })
+                    .signupParametersOverrides
+            ).toEqual({ users: 10 });
+        });
+
+        it('keeps the users set by the link', () => {
+            expect(
+                getConfiguration({ preSelectedPlan: PLANS.PASS_BASIC, isPassB2BAutoTrialFlagEnabled: false, users: 5 })
+                    .signupParametersOverrides
+            ).toEqual({ users: 5 });
+        });
+
+        it.each([undefined, PLANS.PASS_PRO, PLANS.PASS_BUSINESS])(
+            'leaves other plans alone (plan %p)',
+            (preSelectedPlan) => {
+                expect(
+                    getConfiguration({ preSelectedPlan, isPassB2BAutoTrialFlagEnabled: false })
+                        .signupParametersOverrides
+                ).toBeUndefined();
+            }
         );
-        expect(passBasicCard).toBeDefined();
-        expect(passBasicCard).not.toHaveProperty('addons');
+
+        it('leaves the auto-trial in charge of plan=passbasic2026 while its flag is on', () => {
+            expect(getConfiguration({ preSelectedPlan: PLANS.PASS_BASIC }).signupParametersOverrides).toEqual(
+                autoTrial
+            );
+        });
     });
 
     describe('Pass Basic card', () => {
