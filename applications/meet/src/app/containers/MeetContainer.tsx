@@ -67,6 +67,7 @@ export const MeetContainer = ({
     const debugOverlay = useDebugOverlay();
     const dispatch = useMeetDispatch();
     const connectionStatus = useConnectionStatus(liveKitConnectionState);
+    const isConnectionLost = connectionStatus.phase === 'reconnecting' || connectionStatus.phase === 'disconnected';
 
     const { startScreenShare, stopScreenShare, screenShareError, dismissScreenShareError } = useCurrentScreenShare({
         stopPiP,
@@ -158,6 +159,7 @@ export const MeetContainer = ({
             handleMeetingLockToggle,
             assignHost,
             getKeychainIndexInformation,
+            isConnectionLost,
         }),
         [
             leaveWithStopRecording,
@@ -168,6 +170,7 @@ export const MeetContainer = ({
             handleMeetingLockToggle,
             assignHost,
             getKeychainIndexInformation,
+            isConnectionLost,
         ]
     );
 

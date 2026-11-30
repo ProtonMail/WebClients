@@ -24,7 +24,7 @@ interface UseMeetingCleanupParams {
 }
 
 interface CleanupMeetingOptions {
-    disconnect?: boolean;
+    meetingEnded?: boolean;
 }
 
 export interface UseMeetingCleanupResult {
@@ -45,13 +45,14 @@ export const useMeetingCleanup = ({
     const meetCoreClient = useMeetCoreClient();
     const { reportMeetError } = useMeetErrorReporting();
 
-    const cleanupMeeting = useStableCallback(({ disconnect = false }: CleanupMeetingOptions = {}) => {
+    const cleanupMeeting = useStableCallback(({ meetingEnded = false }: CleanupMeetingOptions = {}) => {
         cancelReconnection();
         instantMeetingRef.current = false;
         meetingLinkNameRef.current = '';
 
-        if (disconnect) {
-            void room.disconnect();
+        void room.disconnect();
+        // Ending the meeting already closes meet-core's socket on the server side, so a leave would only fail.
+        if (!meetingEnded) {
             void meetCoreClient.leaveMeeting().catch((error: unknown) => {
                 if (
                     toMeetCoreErrorEnum(error) === MeetCoreErrorEnum.ParticipantNotFound ||
@@ -61,8 +62,8 @@ export const useMeetingCleanup = ({
                 }
                 reportMeetError('Failed to leave meeting', { context: { error } });
             });
-            void stopPiP();
         }
+        void stopPiP();
 
         dispatch(resetParticipantMaps());
         decryptionKeyRef.current = null;

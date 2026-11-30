@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { c } from 'ttag';
 
@@ -29,6 +30,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { CloseButton } from '../../atoms/CloseButton/CloseButton';
 import { useMeetContext } from '../../contexts/MeetContext';
+import { useNotifyError } from '../../hooks/useNotifyError';
 import { EndMeetingWarningModal } from '../EndMeetingWarningModal/EndMeetingWarningModal';
 import { LeaveMeetingWarningModal } from '../LeaveMeetingWarningModal/LeaveMeetingWarningModal';
 import { ScreenShareLeaveWarningModal } from '../ScreenShareLeaveWarningModal/ScreenShareLeaveWarningModal';
@@ -40,7 +42,9 @@ export const LeaveMeetingPopup = () => {
     const allowNewHostAssignment = useFlag('MeetAllowNewHostAssignment');
 
     const { anchorRef } = usePopperAnchor<HTMLButtonElement>();
-    const { handleEndMeeting, handleLeave } = useMeetContext();
+    const { handleEndMeeting, handleLeave, isConnectionLost } = useMeetContext();
+    const notifyError = useNotifyError();
+    const endMeetingBlockedReasonId = useId();
     const isLocalScreenShare = useMeetSelector(selectIsLocalScreenShare);
     const totalParticipantCount = useMeetSelector(selectTotalParticipantCount);
     const hasAnotherAdmin = useMeetSelector(selectHasAnotherAdmin);
@@ -55,6 +59,8 @@ export const LeaveMeetingPopup = () => {
     const [loadingEndMeeting, withLoadingEndMeeting] = useLoading();
 
     const [endingMeeting, setEndingMeeting] = useState(false);
+    // Whether the confirmation of the end in progress is still open: the host can cancel it while the request runs.
+    const endConfirmOpenRef = useRef(false);
 
     const handleButtonClick = () => {
         switch (true) {
@@ -85,12 +91,41 @@ export const LeaveMeetingPopup = () => {
         handleLeave();
     };
 
+    const endMeetingBlockedReason = c('Info').t`You can end the meeting for everyone once you’re reconnected.`;
+
+    const closeEndMeetingConfirm = (controls: PopUpControls) => {
+        endConfirmOpenRef.current = false;
+        dispatch(setPopupStateValue({ popup: controls, value: false }));
+        setEndingMeeting(false);
+    };
+
+    const returnToMeeting = (controls: PopUpControls, reason: string) => {
+        notifyError(reason);
+        // The dialog's focus trap takes focus back while it is mounted, so it unmounts before the Leave button is focused.
+        flushSync(() => closeEndMeetingConfirm(controls));
+        anchorRef.current?.focus();
+    };
+
     const handleEndMeetingConfirm = async (controls: PopUpControls) => {
+        if (isConnectionLost) {
+            returnToMeeting(controls, endMeetingBlockedReason);
+            return;
+        }
+        endConfirmOpenRef.current = true;
         try {
             await withLoadingEndMeeting(handleEndMeeting);
-        } finally {
-            dispatch(setPopupStateValue({ popup: controls, value: false }));
-            setEndingMeeting(false);
+        } catch {
+            const reason = c('Error').t`The meeting could not be ended. Check your connection and try again.`;
+            // After a cancel the host has moved on, maybe into a popup reopened with the same controls: leave it as it is.
+            if (endConfirmOpenRef.current) {
+                returnToMeeting(controls, reason);
+            } else {
+                notifyError(reason);
+            }
+            return;
+        }
+        if (endConfirmOpenRef.current) {
+            closeEndMeetingConfirm(controls);
         }
     };
 
@@ -134,12 +169,18 @@ export const LeaveMeetingPopup = () => {
                                 : PopUpControls.EndMeeting;
                             dispatch(togglePopupState(action));
                         }}
-                        disabled={loadingEndMeeting}
+                        disabled={loadingEndMeeting || isConnectionLost}
                         loading={loadingEndMeeting}
                         size="large"
+                        aria-describedby={isConnectionLost ? endMeetingBlockedReasonId : undefined}
                     >
                         {c('Action').t`End meeting for all`}
                     </Button>
+                    {isConnectionLost && (
+                        <p id={endMeetingBlockedReasonId} className="m-0 text-sm color-weak text-center">
+                            {endMeetingBlockedReason}
+                        </p>
+                    )}
                     <Button
                         className="secondary border-none rounded-full w-full py-4 text-semibold"
                         onClick={() => {
@@ -169,10 +210,7 @@ export const LeaveMeetingPopup = () => {
             </Dropdown>
             {popupState[PopUpControls.ScreenShareLeaveWarning] && (
                 <ScreenShareLeaveWarningModal
-                    onClose={() => {
-                        dispatch(setPopupStateValue({ popup: PopUpControls.ScreenShareLeaveWarning, value: false }));
-                        setEndingMeeting(false);
-                    }}
+                    onClose={() => closeEndMeetingConfirm(PopUpControls.ScreenShareLeaveWarning)}
                     onConfirm={() => {
                         const handlerFunction = endingMeeting ? handleEndMeetingConfirm : handleConfirm;
                         handlerFunction(PopUpControls.ScreenShareLeaveWarning);
@@ -191,10 +229,7 @@ export const LeaveMeetingPopup = () => {
             )}
             {popupState[PopUpControls.EndMeeting] && (
                 <EndMeetingWarningModal
-                    onClose={() => {
-                        dispatch(setPopupStateValue({ popup: PopUpControls.EndMeeting, value: false }));
-                        setEndingMeeting(false);
-                    }}
+                    onClose={() => closeEndMeetingConfirm(PopUpControls.EndMeeting)}
                     onConfirm={() => handleEndMeetingConfirm(PopUpControls.EndMeeting)}
                     loading={loadingEndMeeting}
                 />
