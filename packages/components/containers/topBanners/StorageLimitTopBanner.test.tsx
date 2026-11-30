@@ -3,11 +3,17 @@ import type { ReactNode, Ref } from 'react';
 import { render, screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
+import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { PLANS } from '@proton/payments/core/constants';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
+import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
+import { prodCatalogGrantsForTesting } from '@proton/payments/testing/prodCatalogGrantsForTesting';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { UserLockedFlags, type UserModel } from '@proton/shared/lib/interfaces/User';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
@@ -34,6 +40,14 @@ const mockedUser = useUser as Mock;
 
 vi.mock('@proton/payments-hooks/ui/hooks/useSubscriptionForApp');
 const mockedSub = useSubscriptionForApp as Mock;
+
+vi.mock('@proton/account/allSubscriptions/hooks', () => ({
+    useAllSubscriptions: vi.fn(),
+}));
+
+vi.mock('@proton/account/entitlementCatalog/hooks', () => ({
+    useEntitlementCatalog: vi.fn(),
+}));
 
 vi.mock('@proton/app-context/useConfig');
 const mockConfig = useConfig as Mock;
@@ -325,15 +339,103 @@ describe('StorageLimitTopBanner', () => {
     });
 
     describe('User with lock state', () => {
-        it('Should preselect the plan of the subscription for the current app in the upgrade link', () => {
-            mockedUser.mockReturnValue([buildUser({ LockedFlags: UserLockedFlags.BASE_STORAGE_EXCEEDED })]);
-            mockedSub.mockReturnValue([buildSubscription(PLANS.BUNDLE), false]);
-            mockConfig.mockReturnValue({ APP_NAME: 'proton-account' });
+        describe('Upgrade link', () => {
+            const renderLockedBanner = ({
+                appName,
+                app,
+                user,
+                subscriptions,
+            }: {
+                appName: APP_NAMES;
+                app: APP_NAMES;
+                user: UserModel;
+                subscriptions: Subscription[];
+            }) => {
+                mockConfig.mockReturnValue({ APP_NAME: appName });
+                mockedUser.mockReturnValue([user]);
+                vi.mocked(useAllSubscriptions).mockReturnValue([subscriptions, false]);
+                render(<StorageLimitTopBanner app={app} />);
+                return screen.getByRole('link', { name: 'upgrade for more storage' }).getAttribute('href');
+            };
 
-            render(<StorageLimitTopBanner app="proton-mail" />);
-            const href = screen.getByRole('link', { name: 'upgrade for more storage' }).getAttribute('href') ?? '';
+            const lockedPaidUser = buildUser({ LockedFlags: UserLockedFlags.BASE_STORAGE_EXCEEDED });
+            const lockedFreeUser = buildUser({
+                LockedFlags: UserLockedFlags.BASE_STORAGE_EXCEEDED,
+                isFree: true,
+                isPaid: false,
+            });
 
-            expect(new URLSearchParams(href.split('?')[1]).get('plan')).toBe(PLANS.BUNDLE);
+            beforeEach(async () => {
+                const actual = await vi.importActual<{ useSubscriptionForApp: typeof useSubscriptionForApp }>(
+                    '@proton/payments-hooks/ui/hooks/useSubscriptionForApp'
+                );
+                mockedSub.mockImplementation(actual.useSubscriptionForApp);
+                vi.mocked(useEntitlementCatalog).mockReturnValue([
+                    buildEntitlementCatalog(prodCatalogGrantsForTesting),
+                    false,
+                ]);
+            });
+
+            it('preselects the plan of the only subscription', () => {
+                const href = renderLockedBanner({
+                    appName: 'proton-mail',
+                    app: 'proton-mail',
+                    user: lockedPaidUser,
+                    subscriptions: [buildSubscription(PLANS.BUNDLE)],
+                });
+
+                expect(href).toBe(
+                    '/mail/dashboard?target=compare&plan=bundle2022&ref=upsell_mail-modal-storage-percentage'
+                );
+            });
+
+            it('preselects the plan of the subscription for the settings app the account app shows', () => {
+                const href = renderLockedBanner({
+                    appName: 'proton-account',
+                    app: 'proton-mail',
+                    user: lockedPaidUser,
+                    subscriptions: [buildSubscription(PLANS.LUMO), buildSubscription(PLANS.MAIL)],
+                });
+
+                expect(href).toBe('/dashboard?target=compare&plan=mail2022');
+            });
+
+            it('preselects the plan of the subscription for the app among several subscriptions', () => {
+                const href = renderLockedBanner({
+                    appName: 'proton-mail',
+                    app: 'proton-mail',
+                    user: lockedPaidUser,
+                    subscriptions: [buildSubscription(PLANS.LUMO), buildSubscription(PLANS.MAIL)],
+                });
+
+                expect(href).toBe(
+                    '/mail/dashboard?target=compare&plan=mail2022&ref=upsell_mail-modal-storage-percentage'
+                );
+            });
+
+            it('falls back to Mail Plus for a paid user who cannot read any subscription', () => {
+                const href = renderLockedBanner({
+                    appName: 'proton-mail',
+                    app: 'proton-mail',
+                    user: lockedPaidUser,
+                    subscriptions: [],
+                });
+
+                expect(href).toBe(
+                    '/mail/dashboard?target=compare&plan=mail2022&ref=upsell_mail-modal-storage-percentage'
+                );
+            });
+
+            it('sends a free user to the upgrade page', () => {
+                const href = renderLockedBanner({
+                    appName: 'proton-mail',
+                    app: 'proton-mail',
+                    user: lockedFreeUser,
+                    subscriptions: [],
+                });
+
+                expect(href).toBe('/mail/upgrade?plan=mail2022&ref=upsell_mail-modal-storage-percentage');
+            });
         });
 
         it('Should show the lock state for base storage excess', () => {
