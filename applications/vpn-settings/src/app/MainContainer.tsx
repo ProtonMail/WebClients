@@ -42,7 +42,7 @@ import { getIsSectionAvailable, getRoutePaths } from '@proton/components/contain
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import GiftCodeSection from '@proton/components/containers/payments/GiftCodeSection';
 import SubscriptionsSection from '@proton/components/containers/payments/SubscriptionsSection';
-import DashboardTelemetry from '@proton/components/containers/payments/subscription/DashboardTelemetry';
+import DashboardPageLoadTelemetry from '@proton/components/containers/payments/subscription/DashboardPageLoadTelemetry';
 import { UpsellModalTelemetryProvider } from '@proton/components/containers/payments/subscription/UpsellModalTelemetryProvider';
 import DashboardComparePlansCTA from '@proton/components/containers/payments/subscription/YourPlanSectionV2/DashboardComparePlansCTA';
 import YourPlanSectionV2 from '@proton/components/containers/payments/subscription/YourPlanSectionV2/YourPlanSectionV2';
@@ -342,7 +342,7 @@ const MainContainerContent: FunctionComponent = () => {
                         <Switch>
                             {getIsSectionAvailable(vpnRoutes.dashboardV2) && (
                                 <Route path={vpnRoutes.dashboardV2.to}>
-                                    <DashboardTelemetry app={app} />
+                                    <DashboardPageLoadTelemetry app={app} />
                                     <AutomaticSubscriptionModal />
                                     <UpsellModalTelemetryProvider context="account-home">
                                         <PrivateMainSettingsArea
@@ -390,7 +390,7 @@ const MainContainerContent: FunctionComponent = () => {
                             )}
                             {getIsSectionAvailable(vpnRoutes.dashboard) && (
                                 <Route path={vpnRoutes.dashboard.to}>
-                                    <DashboardTelemetry app={app} />
+                                    <DashboardPageLoadTelemetry app={app} />
                                     <AutomaticSubscriptionModal />
                                     <PrivateMainSettingsArea config={vpnRoutes.dashboard}>
                                         <PlansSection app={app} />
