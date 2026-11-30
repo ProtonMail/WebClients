@@ -43,6 +43,10 @@ export class AckLedger implements AckLedgerInterface {
     return this.erroredMessages.size > 0
   }
 
+  hasUnacknowledgedMessages(): boolean {
+    return this.unconfirmedMessages.size > 0
+  }
+
   getUnacknowledgedUpdates(): DocumentUpdate[] {
     return Array.from(this.unconfirmedMessages.values()).map((entry) => entry.message)
   }

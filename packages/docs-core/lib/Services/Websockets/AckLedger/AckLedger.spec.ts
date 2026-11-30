@@ -54,6 +54,31 @@ describe('AckLedger', () => {
     })
   })
 
+  describe('hasUnacknowledgedMessages', () => {
+    it('should be true as soon as an update is sent, before any threshold passes', () => {
+      expect(ledger.hasUnacknowledgedMessages()).toBe(false)
+
+      ledger.messagePosted({
+        updates: { documentUpdates: [{ uuid: '1' }] },
+      } as ClientMessageWithDocumentUpdates)
+
+      expect(ledger.hasUnacknowledgedMessages()).toBe(true)
+      expect(ledger.hasConcerningMessages()).toBe(false)
+    })
+
+    it('should be false once every update is acknowledged', () => {
+      ledger.messagePosted({
+        updates: { documentUpdates: [{ uuid: '1' }, { uuid: '2' }] },
+      } as ClientMessageWithDocumentUpdates)
+
+      ledger.messageAcknowledgementReceived({ acks: [{ uuid: '1' }] } as ServerMessageWithMessageAcks)
+      expect(ledger.hasUnacknowledgedMessages()).toBe(true)
+
+      ledger.messageAcknowledgementReceived({ acks: [{ uuid: '2' }] } as ServerMessageWithMessageAcks)
+      expect(ledger.hasUnacknowledgedMessages()).toBe(false)
+    })
+  })
+
   describe('messageAcknowledgementReceived', () => {
     it('should remove from unconfirmed messages', () => {
       const message = {

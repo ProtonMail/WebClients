@@ -8,5 +8,7 @@ export interface AckLedgerInterface {
   destroy(): void
   hasConcerningMessages(): boolean
   hasErroredMessages(): boolean
+  /** Whether any document update was sent and the server has not acknowledged it yet, however recently. */
+  hasUnacknowledgedMessages(): boolean
   getUnacknowledgedUpdates(): DocumentUpdate[]
 }

@@ -152,6 +152,14 @@ export class WebsocketService implements WebsocketServiceInterface {
       this.retryAllFailedDocumentUpdates()
       event.preventDefault()
     }
+
+    /**
+     * Unacknowledged updates live only in memory and nothing re-sends them after a reload, so warn about any of them,
+     * not only those overdue enough to count as concerning: a tab closed right after an edit would otherwise lose it.
+     */
+    if (this.ledger.hasUnacknowledgedMessages()) {
+      event.preventDefault()
+    }
   }
 
   flushPendingUpdates(): void {
