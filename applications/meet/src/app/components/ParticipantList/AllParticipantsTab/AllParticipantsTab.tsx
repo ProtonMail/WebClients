@@ -16,7 +16,6 @@ import { EmptyList } from '../shared/EmptyList';
 import { ParticipantListContainer } from '../shared/ParticipantListContainer';
 import { AgentParticipantsList } from './AgentParticipantsList';
 import { AllParticipantsItem } from './AllParticipantsItem';
-import { useDebouncedActiveSpeakers } from './useDebouncedActiveSpeakers';
 import { useHasMatchingAgents } from './useMatchingAgentIdentities';
 
 type Props = {
@@ -27,7 +26,6 @@ type Props = {
 };
 
 export const AllParticipantsTab = ({ participants, setIsScrolled, searchExpression }: Props) => {
-    const activeSpeakers = useDebouncedActiveSpeakers();
     const { toggleVideo, isVideoEnabled } = useMediaManagementContext();
     const copyTextToClipboard = useCopyTextToClipboard();
 
@@ -72,7 +70,6 @@ export const AllParticipantsTab = ({ participants, setIsScrolled, searchExpressi
                                     <li key={participant.identity}>
                                         <AllParticipantsItem
                                             participant={participant}
-                                            isSpeaking={activeSpeakers.has(participant.identity)}
                                             isMuted={!audioPublication || audioPublication.isMuted}
                                             hasVideoPublication={
                                                 !!videoPublication && (!videoPublication.isMuted || participant.isLocal)

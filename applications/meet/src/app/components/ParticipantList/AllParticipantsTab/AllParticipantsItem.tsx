@@ -21,14 +21,13 @@ import { SpeakingIndicator } from '../../../atoms/SpeakingIndicator';
 import { RAISE_HAND_EMOJI } from '../../../constants';
 import type { ToggleVideoType } from '../../../types';
 import { ParticipantHostControls } from '../../ParticipantHostControls/ParticipantHostControls';
+import { useDebouncedSpeakingStatus } from '../../ParticipantsLayout/Layouts/shared/ParticipantTile/useDebouncedSpeakingStatus';
 import { ParticipantNameWithInitials } from '../shared/ParticipantNameWithInitials';
 import { AllParticipantsItemStatus } from './AllParticipantsItemStatus';
 
 interface AllParticipantsItemProps {
     // Livekit participant
     participant: Participant;
-    // True when participant is speaking
-    isSpeaking: boolean;
     // True when participant is muted
     isMuted: boolean;
     // True if participant has video on
@@ -39,14 +38,8 @@ interface AllParticipantsItemProps {
 }
 
 export const AllParticipantsItem = memo(
-    ({
-        participant,
-        isSpeaking,
-        isMuted,
-        hasVideoPublication,
-        isVideoDisabled,
-        toggleVideo,
-    }: AllParticipantsItemProps) => {
+    ({ participant, isMuted, hasVideoPublication, isVideoDisabled, toggleVideo }: AllParticipantsItemProps) => {
+        const isSpeaking = useDebouncedSpeakingStatus(participant);
         const participantName = useMeetSelector((state) => selectParticipantName(state, participant.identity));
 
         const dispatch = useMeetDispatch();
