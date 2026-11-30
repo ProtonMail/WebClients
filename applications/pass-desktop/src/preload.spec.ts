@@ -11,7 +11,7 @@ vi.mock('electron', () => ({
     ipcRenderer: { on: vi.fn(), off: vi.fn(), invoke: vi.fn() },
 }));
 
-vi.mock('@proton/shared/lib/desktop/disableMouseNavigation', () => ({ disableMouseNavigation: vi.fn() }));
+vi.mock('@proton/desktop/disableMouseNavigation', () => ({ disableMouseNavigation: vi.fn() }));
 vi.mock('proton-pass-desktop-native', () => ({ native_macos: {} }));
 vi.mock('./utils/logger', () => ({ __esModule: true, default: {} }));
 vi.mock('./utils/platform', () => ({ isMAS: vi.fn() }));

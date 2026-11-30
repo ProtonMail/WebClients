@@ -29,7 +29,7 @@ export const XPC_RESPONSE = {
     'native-macos:requestHttp': 'native-macos:deliverHttpResponse',
 } satisfies Partial<Record<keyof IPCChannels, keyof IPCChannels>>;
 
-declare module 'proton-pass-desktop/lib/ipc' {
+declare module './ipc' {
     interface IPCChannels {
         /** One-shot: renderer → native */
         'native-macos:canEnableAutofillInApp': IPCChannel<[], boolean>;
