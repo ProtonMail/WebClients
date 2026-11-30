@@ -9,6 +9,7 @@
 - **A bar chart writes its own readings, and keeps the room for them.** chart.js draws bars, axes and a tooltip, and nothing beside a bar, so `HorizontalBarChart` paints each reading itself and measures the widest one before layout to reserve it as right-hand padding. The plot therefore ends before the canvas does, which is what keeps the longest bar's number from being clipped — and why the value of a reading changes how wide the plot is.
 - **A bar chart takes the height its rows need, and never more than the container gives.** This is the one place the package bends its own sizing rule, and it has to: chart.js shares a plot's height out between its rows, so four rows in a tall card are four very tall rows with a thin bar adrift in each. The chart therefore stops at `rows × rowPitch` and leaves the rest of the container empty. Past that many rows it fills the container as any chart does, and the rows compress — which is what makes it comfortable from a couple of rows to a couple of dozen, and a question of scrolling, paging or a top ten beyond that.
 - **Registration happens at chart import.** Primitives call `registerCharts()` at module scope, so `package.json` lists them under `sideEffects`: a dropped registration is a blank canvas in a production build and nowhere else.
+- **`Donut` is plain SVG.** It never touches chart.js, so it registers nothing and stays out of `sideEffects`. It is also the exception to the colour rule: each segment carries a `ThemeColor` or any CSS colour, and the ring fills the width its container gives it.
 
 ## Tests
 

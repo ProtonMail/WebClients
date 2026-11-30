@@ -10,6 +10,7 @@
     "type": "module",
     "exports": {
         "./ChartCard": "./src/presentation/ChartCard.tsx",
+        "./Donut": "./src/charts/Donut/Donut.tsx",
         "./HorizontalBarChart": "./src/charts/HorizontalBarChart/HorizontalBarChart.tsx",
         "./HorizontalBarChart.types": "./src/charts/HorizontalBarChart/HorizontalBarChart.types.ts",
         "./TrendChart": "./src/charts/TrendChart/TrendChart.tsx",
@@ -27,6 +28,7 @@
     },
     "dependencies": {
         "@proton/atoms": "workspace:^",
+        "@proton/colors": "workspace:^",
         "@proton/hooks": "workspace:^",
         "@proton/theme": "workspace:^",
         "@proton/utils": "workspace:^",

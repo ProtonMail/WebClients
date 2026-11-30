@@ -4,9 +4,9 @@ import { useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import type { getStorageRange, getTotalStorage } from '@proton/account/organization/storage';
-import { Donut } from '@proton/atoms/Donut/Donut';
 import { Slider } from '@proton/atoms/Slider/Slider';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import { Donut } from '@proton/charts/Donut';
 import getVariableFromThemeColor from '@proton/colors/get-variable-from-theme-color';
 import { ThemeColor } from '@proton/colors/types';
 import { InputField } from '@proton/components/components/v2/field/InputField';
