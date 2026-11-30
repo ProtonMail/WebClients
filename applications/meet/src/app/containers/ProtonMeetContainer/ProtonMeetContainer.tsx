@@ -57,7 +57,10 @@ import { useMeetingCleanup } from '../../hooks/protonMeetContainer/useMeetingCle
 import { useMeetingConnection } from '../../hooks/protonMeetContainer/useMeetingConnection';
 import { useMeetingInfoHydration } from '../../hooks/protonMeetContainer/useMeetingInfoHydration';
 import { useMlsSession } from '../../hooks/protonMeetContainer/useMlsSession';
-import { useRoomEventHandlers } from '../../hooks/protonMeetContainer/useRoomEventHandlers';
+import {
+    getMeetingExpiredHostModalType,
+    useRoomEventHandlers,
+} from '../../hooks/protonMeetContainer/useRoomEventHandlers';
 import { useMeetingSetup } from '../../hooks/srp/useMeetingSetup';
 import { useAssignHost } from '../../hooks/useAssignHost';
 import { useConnectionHealthCheck } from '../../hooks/useConnectionHealthCheck';
@@ -355,13 +358,16 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         cleanupMeeting({ disconnect: true });
     };
 
-    const handleEndMeeting = async () => {
+    const endMeetingForAll = async () => {
         try {
             await meetCoreClient.endMeeting();
         } catch (error) {
             reportMeetError('Unable to end meeting for all', { context: { error } });
         }
+    };
 
+    const handleEndMeeting = async () => {
+        await endMeetingForAll();
         cleanupMeeting();
     };
 
@@ -369,14 +375,14 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         dispatch(savePreviousMeeting(meetingLinkRef.current));
         if (isLocalParticipantAdminOrHost || isGuestAdmin) {
             isExpiringRef.current = true;
-            dispatch(
-                setUpsellModalType(
-                    isPaidUser || isSubUser
-                        ? UpsellModalTypes.MeetingExpiredHostPaid
-                        : UpsellModalTypes.MeetingExpiredHostFree
-                )
-            );
-            await handleEndMeeting();
+            dispatch(setUpsellModalType(getMeetingExpiredHostModalType({ isPaidUser, isSubUser })));
+            await endMeetingForAll();
+            if (isExpiringRef.current) {
+                void room.disconnect();
+                void stopPiP();
+                cleanupMeeting();
+                history.push('/dashboard');
+            }
         } else {
             // Match the copy shown when the server ends the meeting for the same reason
             dispatch(

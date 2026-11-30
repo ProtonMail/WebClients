@@ -1,0 +1,227 @@
+import type { ReactNode } from 'react';
+import { useHistory, useLocation } from 'react-router-dom';
+
+import { useRoomContext } from '@livekit/components-react';
+import { act, render } from '@testing-library/react';
+import { DisconnectReason, RoomEvent } from 'livekit-client';
+import type { Mock } from 'vitest';
+
+import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
+import { setUpsellModalType } from '@proton/meet/store/slices/meetAppStateSlice';
+import { UpsellModalTypes } from '@proton/meet/types/types';
+
+import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
+import { cleanupWasmDependencies } from '../../utils/wasmUtils';
+import { ProtonMeetContainer } from './ProtonMeetContainer';
+
+const { Passthrough, Nothing, meetContainerProps } = vi.hoisted(() => ({
+    Passthrough: ({ children }: { children?: ReactNode }) => children,
+    Nothing: () => null,
+    meetContainerProps: { current: null as null | { handleMeetingExpired: () => Promise<void> } },
+}));
+
+vi.mock('react-router-dom', () => ({ useHistory: vi.fn(), useLocation: vi.fn() }));
+vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn() }));
+vi.mock('@proton/meet/store/hooks', () => ({
+    useMeetDispatch: vi.fn(),
+    useMeetSelector: vi.fn(),
+    useMeetStore: vi.fn(),
+}));
+vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }));
+vi.mock('@proton/components/hooks/useBeforeUnload', () => ({ default: () => {} }));
+vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
+    useMeetErrorReporting: () => ({ reportMeetError: vi.fn(), clearSentryReportErrorCounts: vi.fn() }),
+}));
+vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
+vi.mock('../../contexts/MediaManagementProvider/MediaManagementContext', () => ({
+    useMediaManagementContext: () => ({ initializeDevices: vi.fn() }),
+}));
+vi.mock('../../contexts/MeetingRecorderContext', () => ({ MeetingRecorderProvider: Passthrough }));
+vi.mock('../../contexts/WaitingRoomContext', () => ({ WaitingRoomProvider: Passthrough }));
+vi.mock('../MeetContainer', () => ({
+    MeetContainer: (props: { handleMeetingExpired: () => Promise<void> }) => {
+        meetContainerProps.current = props;
+        return null;
+    },
+}));
+vi.mock('../PrejoinContainer/PrejoinContainer', () => ({ PrejoinContainer: Nothing }));
+vi.mock('../../components/ConnectionLostModal/ConnectionLostModal', () => ({ ConnectionLostModal: Nothing }));
+vi.mock('../../components/JoinErrorModal/JoinErrorModal', () => ({ JoinErrorModal: Nothing }));
+vi.mock('../../components/PiPPreviewVideo/PiPPreviewVideo', () => ({ PiPPreviewVideo: Nothing }));
+vi.mock('../../telemetry/TrackedLoaderPage', () => ({ TrackedLoaderPage: Nothing }));
+vi.mock('../../telemetry/useJoinTelemetryDimensions', () => ({ useJoinTelemetryDimensions: () => ({}) }));
+vi.mock('../../utils/wasmUtils', () => ({ cleanupWasmDependencies: vi.fn() }));
+vi.mock('../../hooks/useWakeLock', () => ({ useWakeLock: () => {} }));
+vi.mock('../../hooks/bridges/useIsRecordingInProgressReceiver', () => ({
+    useIsRecordingInProgressReceiver: () => {},
+}));
+vi.mock('../../hooks/bridges/useRaiseHandReceiver', () => ({ useRaiseHandReceiver: () => {} }));
+vi.mock('../../hooks/usePageVisibilityHandler', () => ({ usePageVisibilityHandler: () => {} }));
+vi.mock('../../hooks/useAssignHost', () => ({ useAssignHost: () => vi.fn() }));
+vi.mock('../../hooks/srp/useMeetingSetup', () => ({
+    useMeetingSetup: () => ({
+        urlMeetingLinkName: 'meeting-abc',
+        urlMeetingPassword: '',
+        isUrlMeetingPasswordInvalid: false,
+    }),
+}));
+vi.mock('../../hooks/protonMeetContainer/useMeetingInfoHydration', () => ({
+    useMeetingInfoHydration: () => ({ isReadyToDecrypt: true }),
+}));
+vi.mock('../../hooks/useDisplayName', () => ({
+    useDisplayName: () => ({ displayName: 'Alice', setDisplayName: vi.fn() }),
+}));
+vi.mock('../../hooks/useLiveKitConnection', () => ({
+    useLiveKitConnection: () => ({
+        connectWithStunFallbackToTurnRelay: vi.fn(),
+        isUsingTurnRelay: false,
+        joiningLoaderHeader: '',
+        joiningLoaderSubtitle: '',
+        clearLoaderState: vi.fn(),
+    }),
+}));
+vi.mock('../../hooks/useParticipantNameMap', () => ({
+    useParticipantNameMap: () => ({
+        getParticipants: vi.fn(),
+        updateAdminParticipant: vi.fn(),
+        getQueryParticipantsCount: vi.fn(),
+    }),
+}));
+vi.mock('../../hooks/usePictureInPicture/usePictureInPicture', () => ({
+    usePictureInPicture: () => ({
+        stopPiP: vi.fn().mockResolvedValue(undefined),
+        startPiP: vi.fn(),
+        isPipActive: false,
+        canvas: null,
+        tracksLength: 0,
+        preparePictureInPicture: vi.fn(),
+        pictureInPictureWarmup: vi.fn(),
+        pipCleanup: vi.fn(),
+    }),
+}));
+vi.mock('../../hooks/useKeyManagement', () => ({
+    useKeyManagement: () => ({
+        keyRotationScheduler: { clean: vi.fn() },
+        currentKeyRef: { current: null },
+        lastEpochRef: { current: null },
+        mlsGroupStateRef: { current: null },
+        refreshMlsGroupState: vi.fn(),
+        getGroupKeyInfo: vi.fn(),
+        onNewGroupKeyInfo: vi.fn(),
+        reportMLSRelatedError: vi.fn(),
+    }),
+}));
+vi.mock('../../hooks/useConnectionHealthCheck', () => ({
+    useConnectionHealthCheck: () => ({ allowHealthCheck: vi.fn(), disallowHealthCheck: vi.fn() }),
+}));
+vi.mock('../../hooks/protonMeetContainer/useMlsSession', () => ({
+    useMlsSession: () => ({ mlsSetupDone: { current: true }, handleMlsSetup: vi.fn() }),
+}));
+vi.mock('../../hooks/protonMeetContainer/useMeetingConnection', () => ({
+    useMeetingConnection: () => ({
+        isReconnectingRef: { current: false },
+        websocketUrlRef: { current: '' },
+        performFullReconnection: vi.fn(),
+        cancelReconnection: vi.fn(),
+        connectWithMls: vi.fn(),
+    }),
+}));
+vi.mock('../../hooks/protonMeetContainer/useJoinFlow', () => ({
+    useJoinFlow: () => ({ joinMeeting: vi.fn(), joinInstantMeeting: vi.fn(), waitingRoomProviderProps: {} }),
+}));
+
+const mockRoom = {
+    on: vi.fn(),
+    off: vi.fn(),
+    disconnect: vi.fn().mockResolvedValue(undefined),
+    startAudio: vi.fn(),
+    localParticipant: { videoTrackPublications: new Map() },
+};
+const mockHistory = { push: vi.fn(), block: vi.fn(() => vi.fn()) };
+const mockMeetCoreClient = {
+    endMeeting: vi.fn().mockResolvedValue(undefined),
+    leaveMeeting: vi.fn().mockResolvedValue(undefined),
+};
+const keyProvider = { cleanCurrent: vi.fn() } as unknown as ProtonMeetKeyProvider;
+
+const signedInHost = { localParticipantIdentity: 'alice', participantsMap: { alice: { IsHost: true } } };
+const guestHost = { localParticipantIdentity: 'alice', participantsMap: { alice: {} }, isGuestAdmin: true };
+const participant = { localParticipantIdentity: 'alice', participantsMap: { alice: {}, bob: { IsHost: true } } };
+
+let mockState: Record<string, unknown> = {};
+const setState = (participants: object, user?: object) => {
+    mockState = {
+        meetUser: { isGuest: !user },
+        user,
+        participants,
+        connection: { joinedRoom: true, isReconnecting: false, reconnectionFailed: false, prejoinParticipantCount: 0 },
+        currentMeeting: { meetingLinkName: 'meeting-abc', meetingPassword: '' },
+        uiState: { joinError: null },
+        meetingInfoModel: { value: { meetingName: 'Design Weekly' } },
+    };
+};
+
+const mockDispatch = vi.fn();
+
+const getRoomHandler = (event: RoomEvent): ((...args: any[]) => void) =>
+    mockRoom.on.mock.calls.find(([registeredEvent]) => registeredEvent === event)?.[1];
+
+const expireMeeting = async () => {
+    render(<ProtonMeetContainer keyProvider={keyProvider} />);
+    await act(() => meetContainerProps.current!.handleMeetingExpired());
+};
+
+describe('ProtonMeetContainer meeting expiry', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        meetContainerProps.current = null;
+        (useHistory as Mock).mockReturnValue(mockHistory);
+        (useLocation as Mock).mockReturnValue({ state: undefined });
+        (useRoomContext as Mock).mockReturnValue(mockRoom);
+        (useMeetDispatch as Mock).mockReturnValue(mockDispatch);
+        (useMeetSelector as Mock).mockImplementation((selector: (state: unknown) => unknown) => selector(mockState));
+        (useMeetStore as Mock).mockReturnValue({ getState: () => mockState });
+        (useMeetCoreClient as Mock).mockReturnValue(mockMeetCoreClient);
+    });
+
+    it('takes the guest host out of the room to the dashboard when the server does not delete the room', async () => {
+        setState(guestHost);
+
+        await expireMeeting();
+
+        expect(mockMeetCoreClient.endMeeting).toHaveBeenCalledTimes(1);
+        expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingExpiredHostFree));
+        expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+        expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
+        expect(mockHistory.push).toHaveBeenCalledTimes(1);
+        expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+    });
+
+    it('leaves once when the server deletes the room while the host ends it', async () => {
+        setState(signedInHost, { value: { hasPaidMeet: true } });
+        mockMeetCoreClient.endMeeting.mockImplementationOnce(async () => {
+            getRoomHandler(RoomEvent.Disconnected)(DisconnectReason.ROOM_DELETED);
+        });
+
+        await expireMeeting();
+
+        expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingExpiredHostPaid));
+        expect(mockDispatch).not.toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+        expect(mockHistory.push).toHaveBeenCalledTimes(1);
+        expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+        expect(cleanupWasmDependencies).toHaveBeenCalledTimes(1);
+        expect(mockRoom.disconnect).not.toHaveBeenCalled();
+    });
+
+    it('takes a participant out of the room with the meeting-ended modal without ending the meeting', async () => {
+        setState(participant, { value: {} });
+
+        await expireMeeting();
+
+        expect(mockMeetCoreClient.endMeeting).not.toHaveBeenCalled();
+        expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+        expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+        expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+    });
+});
