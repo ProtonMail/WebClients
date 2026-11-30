@@ -151,6 +151,15 @@ const typeCredits = async (credits: string) => {
     fireEvent.change(await screen.findByTestId('other-amount'), { target: { value: credits } });
 };
 
+const selectPaypalAfterDefaultCard = async () => {
+    await waitFor(() =>
+        expect(mockFacadeResults.at(-1)?.selectedMethodValue).toBe(PAYMENT_METHOD_TYPES.CHARGEBEE_CARD)
+    );
+    await act(async () => {
+        mockFacadeResults.at(-1).methods.selectMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL);
+    });
+};
+
 const queryFooterPaypalButton = () =>
     within(document.querySelector<HTMLElement>('.modal-two-footer')!).queryByTestId('chargebee-iframe');
 
@@ -811,10 +820,7 @@ describe('tax', () => {
         );
 
         render(<ContextLumoCreditsModal paymentStatus={MOCK_PAYMENT_STATUS} open={true} app={APPS.PROTONLUMO} />);
-        await waitFor(() => expect(mockFacadeResults.at(-1)?.methods.loading).toBe(false));
-        await act(async () => {
-            mockFacadeResults.at(-1).methods.selectMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL);
-        });
+        await selectPaypalAfterDefaultCard();
         await typeCredits('20');
         await waitFor(() =>
             expect(checkProductMock).toHaveBeenLastCalledWith(
@@ -831,10 +837,7 @@ describe('tax', () => {
         mockPaymentMethods().noSaved();
 
         render(<ContextLumoCreditsModal paymentStatus={MOCK_PAYMENT_STATUS} open={true} app={APPS.PROTONLUMO} />);
-        await waitFor(() => expect(mockFacadeResults.at(-1)?.methods.loading).toBe(false));
-        await act(async () => {
-            mockFacadeResults.at(-1).methods.selectMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL);
-        });
+        await selectPaypalAfterDefaultCard();
         await typeCredits('19');
         await waitFor(() => expect(mockFacadeCalls.at(-1).amount).toBe(1900));
 
@@ -856,10 +859,7 @@ describe('tax', () => {
         mockPaymentMethods().noSaved();
 
         render(<ContextCreditsModal paymentStatus={MOCK_PAYMENT_STATUS} open={true} app={APPS.PROTONMAIL} />);
-        await waitFor(() => expect(mockFacadeResults.at(-1)?.methods.loading).toBe(false));
-        await act(async () => {
-            mockFacadeResults.at(-1).methods.selectMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL);
-        });
+        await selectPaypalAfterDefaultCard();
         await typeCredits('4');
         await waitFor(() => expect(mockFacadeCalls.at(-1).amount).toBe(400));
 
