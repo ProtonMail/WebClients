@@ -5,6 +5,8 @@ import { ALMOST_ALL_MAIL, SHOW_MOVED } from '@proton/shared/lib/mail/mailSetting
 
 import {
     DefaultFolderReference,
+    LocationKind,
+    assertLocationReference,
     assertNotDefaultFolder,
     buildFixedReferences,
     defaultFolderLabelID,
@@ -71,5 +73,27 @@ describe('assertNotDefaultFolder', () => {
 
     it('lets the user’s own folders through', () => {
         expect(() => assertNotDefaultFolder('folder-x7b2q1', 'be renamed')).not.toThrow();
+    });
+});
+
+describe('assertLocationReference', () => {
+    // The model has sent the string "null" here: a non-nullable field never coerces it, so only this check stops it.
+    it.each(['null', 'Trash', 'inbox', ''])('refuses %j, naming the default folders', (value) => {
+        const check = () => assertLocationReference(value, [LocationKind.FOLDER]);
+
+        expect(check).toThrow(ToolInputError);
+        expect(check).toThrow(/folder-inbox/);
+    });
+
+    it('refuses a reference of a kind the tool does not take', () => {
+        expect(() => assertLocationReference('label-m3n4p5', [LocationKind.FOLDER])).toThrow(/not a folder reference/);
+    });
+
+    it.each([
+        { value: DefaultFolderReference.TRASH, kinds: [LocationKind.FOLDER] },
+        { value: 'folder-x7b2q1', kinds: [LocationKind.FOLDER] },
+        { value: 'label-m3n4p5', kinds: [LocationKind.FOLDER, LocationKind.LABEL] },
+    ])('lets $value through for $kinds', ({ value, kinds }) => {
+        expect(() => assertLocationReference(value, kinds)).not.toThrow();
     });
 });

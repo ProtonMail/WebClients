@@ -87,6 +87,33 @@ export const buildFixedReferences = (): FixedReference[] => {
     });
 };
 
+/** The reference kinds a location field takes, as their prefixes. */
+export enum LocationKind {
+    FOLDER = 'folder',
+    LABEL = 'label',
+}
+
+const LIST_TOOLS: Record<LocationKind, string> = {
+    [LocationKind.FOLDER]: 'list_folders',
+    [LocationKind.LABEL]: 'list_labels',
+};
+
+/**
+ * A location field is a plain string, so the engine never coerces the model's "null" in it and its
+ * reference guard skips anything not shaped like a reference. Checked on the arguments, the model gets a
+ * fixable error before a confirm card shows a destination such as "null".
+ */
+export const assertLocationReference = (value: string, kinds: LocationKind[]): void => {
+    if (kinds.some((kind) => value.startsWith(`${kind}-`))) {
+        return;
+    }
+    const shapes = kinds.map((kind) => `${kind}-…`).join(' or ');
+    const lists = kinds.map((kind) => LIST_TOOLS[kind]).join(' or ');
+    throw new ToolInputError(
+        `"${value}" is not a ${kinds.join(' or ')} reference. Pass one of the default folders ${DEFAULT_FOLDER_LIST}, or the user's own ${shapes} reference from ${lists}.`
+    );
+};
+
 /** For the folder tools that only make sense on the user's own folders, such as rename or nesting. */
 export const assertNotDefaultFolder = (reference: string, action: string): void => {
     if (isDefaultFolderReference(reference)) {

@@ -50,6 +50,13 @@ describe('renameFolderDefinition', () => {
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/cannot be renamed/);
     });
+
+    it('refuses a folder that is no reference before the confirm card', () => {
+        const check = () => renameFolderDefinition.checkParams?.({ folder: 'null', name: 'Mail' });
+
+        expect(check).toThrow(ToolInputError);
+        expect(check).toThrow(/not a folder reference/);
+    });
 });
 
 describe('renameFolderCardRenderer', () => {

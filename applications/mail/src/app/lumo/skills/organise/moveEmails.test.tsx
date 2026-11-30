@@ -42,6 +42,15 @@ describe('moveEmailsDefinition', () => {
         expect(check).toThrow(/folder-inbox, folder-archive, folder-spam, folder-trash/);
     });
 
+    // Without this the card read "Move 50 emails to null" and the move failed only after Confirm.
+    it('refuses a folder that is no reference before the confirm card', () => {
+        const check = () =>
+            moveEmailsDefinition.checkParams?.({ ids: ['email-a1b2c3'], folder: 'null', category: null });
+
+        expect(check).toThrow(ToolInputError);
+        expect(check).toThrow(/not a folder reference/);
+    });
+
     it.each([
         DefaultFolderReference.INBOX,
         DefaultFolderReference.ARCHIVE,

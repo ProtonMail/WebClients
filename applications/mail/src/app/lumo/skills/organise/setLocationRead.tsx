@@ -12,7 +12,12 @@ import sentenceValue from '@proton/lumo-ui/shared-components/sentenceValue/sente
 import { MARK_AS_STATUS } from '@proton/shared/lib/mail/constants';
 
 import { resolveCategoryLabelID, resolveInboxCategory } from '../../helpers/categories';
-import { DEFAULT_FOLDER_LIST, DefaultFolderReference } from '../../helpers/defaultFolders';
+import {
+    DEFAULT_FOLDER_LIST,
+    DefaultFolderReference,
+    LocationKind,
+    assertLocationReference,
+} from '../../helpers/defaultFolders';
 import { resolveMailboxLocation } from '../../helpers/navigation';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 import { locationScopeName } from './emailSelection';
@@ -53,6 +58,7 @@ export const setLocationReadDefinition: ToolDefinition<SetLocationReadParams, vo
         },
     ],
     checkParams: (params) => {
+        assertLocationReference(params.target, [LocationKind.FOLDER, LocationKind.LABEL]);
         resolveInboxCategory(params);
     },
     // Surfaced via the confirm card, not the working set, so these stay trivial (see the shared contract).
