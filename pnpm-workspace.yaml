@@ -22,6 +22,7 @@ packages:
 catalogMode: strict
 catalog:
     '@ariakit/react': 0.4.29
+    '@astrojs/starlight': ^0.43.1
     '@dnd-kit/abstract': ^0.5.3
     '@dnd-kit/collision': ^0.5.3
     '@dnd-kit/dom': ^0.5.3
@@ -80,6 +81,7 @@ catalog:
     '@testing-library/jest-dom': ^8.0.0
     '@testing-library/react': ^16.3.3
     '@testing-library/user-event': ^14.6.13
+    '@tpe/quark-client': 1.24.0
     '@types/chrome': ^0.3.7
     '@types/fs-extra': ^11.0.4
     '@types/history': ^4.7.11
@@ -108,6 +110,7 @@ catalog:
     '@vitest/ui': ^5.1.1
     '@webgpu/types': ^0.1.74
     '@xmldom/xmldom': ^0.9.12
+    astro: ^7.4.13
     autoprefixer: ^10.7.0
     axios: ^1.20.0
     axios-retry: ^4.5.0

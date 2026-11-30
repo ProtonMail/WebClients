@@ -51,6 +51,9 @@
             ],
             "project": ["src/**/*.{ts,tsx}"]
         },
+        "applications/account-docs": {
+            "ignoreDependencies": ["proton-account"]
+        },
         "applications/admin": {
             "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}"],
             "project": ["src/**/*.{ts,tsx,js,jsx}"]
