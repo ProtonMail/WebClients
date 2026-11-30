@@ -244,6 +244,9 @@
       ],
       "Undo": [
         "Адрабіць"
+      ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
       ]
     },
     "color": {
@@ -700,6 +703,15 @@
     "sheets_2025:Sheet tab rename": {
       "A sheet with this name already exists": [
         "Аркуш з такой назвай ужо існуе"
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "Гісторыя — гэта зарэзерваваная назва, і яе нельга выкарыстоўваць для аркуша"
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "Назва аркуша не можа змяшчаць сімвалы \\ / ? * [ ] або :"
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "Назва аркуша не можа пачынацца або завяршацца апострафам"
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -826,6 +838,9 @@
       ],
       "Wrap": [
         "Перанос радкоў"
+      ],
+      "General format cells have no specific number format.": [
+        "Ячэйкі агульнага фармату не маюць пэўнага лічбавага фармату."
       ]
     },
     "sheets_2025:Spreadsheet chartAggregates": {
@@ -2268,6 +2283,24 @@
       ],
       "Summary": [
         "Зводка"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, не прымяніма"
+      ],
+      "Count numbers": [
+        "Колькасць лічбаў"
+      ],
+      "Detach from selection": [
+        "Адлучыць ад раздзела"
+      ],
+      "Pin by the selection": [
+        "Замацаваць па выбраных"
+      ],
+      "Selection summary": [
+        "Зводка па выбару"
+      ],
+      "Unpin from selection": [
+        "Адмацаваць ад выбранага"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2440,6 +2473,24 @@
       ],
       "Vertical axis title": [
         "Назва вертыкальнай восі"
+      ],
+      "Labels": [
+        "Меткі"
+      ],
+      "Level ${ level }": [
+        "Узровень ${ level }"
+      ],
+      "Parent labels": [
+        "Бацькоўскія меткі"
+      ],
+      "Remove level ${ level }": [
+        "Выдаліць узровень ${ level }"
+      ],
+      "Size": [
+        "Памер"
+      ],
+      "Use first row as headers": [
+        "Выкарыстоўваць першы радок як загалоўкі"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
