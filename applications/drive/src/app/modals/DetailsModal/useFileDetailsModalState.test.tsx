@@ -91,6 +91,76 @@ describe('useFileDetailsModalState - isImported', () => {
     });
 });
 
+describe('useFileDetailsModalState - file details', () => {
+    const contentFields = {
+        mediaType: 'image/jpeg',
+        activeRevision: {
+            uid: 'revision-uid',
+            state: RevisionState.Active,
+            creationTime: new Date('2024-01-01T00:00:00Z'),
+            contentAuthor: { ok: true as const, value: 'content-author' },
+            storageSize: 2048,
+            claimedSize: 1900,
+            claimedDigests: { sha1: 'sha1-digest', sha1Verified: false },
+            isImported: true,
+        },
+    };
+
+    it('is filled for a photo, with type, media type, size and original size', async () => {
+        const node = createMockNodeEntity({ type: NodeType.Photo, ...contentFields });
+
+        const { result } = renderDetails(node);
+
+        await waitFor(() => expect(result.current.details).toBeDefined());
+        expect(result.current.details?.file).toEqual({
+            descriptiveMediaType: expect.any(String),
+            mediaType: 'image/jpeg',
+            storageSize: 2048,
+            claimedSize: 1900,
+            claimedSha1: 'sha1-digest',
+        });
+        expect(result.current.details?.file?.descriptiveMediaType).not.toBe('');
+        expect(result.current.details?.isImported).toBe(true);
+    });
+
+    it('is the same for a photo as for a regular file with the same content', async () => {
+        const photo = createMockNodeEntity({ type: NodeType.Photo, ...contentFields });
+        const file = createMockNodeEntity({ type: NodeType.File, ...contentFields });
+
+        const { result: photoResult } = renderDetails(photo);
+        const { result: fileResult } = renderDetails(file);
+
+        await waitFor(() => expect(photoResult.current.details).toBeDefined());
+        await waitFor(() => expect(fileResult.current.details).toBeDefined());
+        expect(photoResult.current.details?.file).toEqual(fileResult.current.details?.file);
+        expect(photoResult.current.details?.isImported).toEqual(fileResult.current.details?.isImported);
+    });
+
+    it('leaves sizes undefined for a photo without an active revision', async () => {
+        const node = createMockNodeEntity({ type: NodeType.Photo, mediaType: 'image/jpeg', activeRevision: undefined });
+
+        const { result } = renderDetails(node);
+
+        await waitFor(() => expect(result.current.details).toBeDefined());
+        expect(result.current.details?.file?.mediaType).toBe('image/jpeg');
+        expect(result.current.details?.file?.storageSize).toBeUndefined();
+        expect(result.current.details?.file?.claimedSize).toBeUndefined();
+    });
+
+    it('is not filled for a folder or an album', async () => {
+        const folder = createMockNodeEntity({ type: NodeType.Folder, activeRevision: undefined });
+        const album = createMockNodeEntity({ type: NodeType.Album, activeRevision: undefined });
+
+        const { result: folderResult } = renderDetails(folder);
+        const { result: albumResult } = renderDetails(album);
+
+        await waitFor(() => expect(folderResult.current.details).toBeDefined());
+        await waitFor(() => expect(albumResult.current.details).toBeDefined());
+        expect(folderResult.current.details?.file).toBeUndefined();
+        expect(albumResult.current.details?.file).toBeUndefined();
+    });
+});
+
 describe('useFileDetailsModalState - recently accessed reporting', () => {
     afterEach(() => {
         vi.restoreAllMocks();
