@@ -5,6 +5,7 @@ import { differenceInCalendarDays, format, isToday } from 'date-fns';
 import { c, msgid } from 'ttag';
 
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner';
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
@@ -426,6 +427,7 @@ const CalendarContainerView = ({
             )}
             <TopBanners app={APPS.PROTONCALENDAR}>
                 <PasswordReminderTopBanner />
+                <SessionVerificationTopBanner />
                 <SmartBanner app={APPS.PROTONCALENDAR} />
             </TopBanners>
         </>

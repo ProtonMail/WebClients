@@ -3,6 +3,10 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
+import ModalTwo from '@proton/components/components/modalTwo/Modal';
+import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
+import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useTheme } from '@proton/components/containers/themes/ThemeProvider';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
@@ -112,6 +116,31 @@ const TroubleshootWithLumo = () => {
                 <span className="text-sm text-semibold">{c('Action').t`Get help from ${LUMO_SHORT_APP_NAME}`}</span>
             </button>
         </div>
+    );
+};
+
+// For callers that are themselves in a modal, which the panel can't open above
+export const TroubleshootWithLumoModal = (props: ModalProps) => {
+    const theme = useTheme();
+    const [src] = useState(() => buildLumoSrc(theme.information.dark ? 'dark' : 'light'));
+    const title = c('Title').t`Troubleshoot with ${LUMO_SHORT_APP_NAME}`;
+
+    return (
+        <ModalTwo size="medium" fullscreenOnMobile {...props}>
+            <ModalTwoHeader title={title} />
+            <ModalTwoContent>
+                <iframe
+                    title={title}
+                    src={src}
+                    // The modal's focus trap skips frames when Tab wraps, unless they are listed
+                    // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+                    tabIndex={0}
+                    className="w-full h-custom border-none"
+                    style={{ '--h-custom': 'min(70vh, 38rem)' }}
+                    allow="clipboard-write"
+                />
+            </ModalTwoContent>
+        </ModalTwo>
     );
 };
 

@@ -4,6 +4,7 @@ import { Redirect, matchPath, useLocation } from 'react-router-dom';
 import { c } from 'ttag';
 
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner';
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
 import AuthDevicesTopBanner from '@proton/account-security/sso/AuthDevicesTopBanner';
 import MembersAuthDevicesTopBanner from '@proton/account-security/sso/MembersAuthDevicesTopBanner';
 import { useAddresses } from '@proton/account/addresses/hooks';
@@ -282,6 +283,7 @@ const MainContainer = () => {
     const top = (
         <TopBanners app={app}>
             <PasswordReminderTopBanner />
+            <SessionVerificationTopBanner />
             <IncomingRecoveryContactTopBanner />
             <OutgoingRecoveryContactTopBanner />
             <OutgoingEmergencyContactTopBanner />

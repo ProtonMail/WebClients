@@ -20,7 +20,7 @@ import Modal from '../../../components/modalTwo/Modal';
 import ModalContent from '../../../components/modalTwo/ModalContent';
 import ModalHeader from '../../../components/modalTwo/ModalHeader';
 import { useTheme } from '../../themes/ThemeProvider';
-import HumanVerificationForm from './HumanVerificationForm';
+import HumanVerificationForm, { type RenderSessionNotification } from './HumanVerificationForm';
 import { isVerifyAddressOwnership } from './helper';
 
 export interface HumanVerificationModalProps<
@@ -29,6 +29,7 @@ export interface HumanVerificationModalProps<
     api: Api;
     title?: string;
     token: string;
+    renderSessionNotification?: RenderSessionNotification;
     methods: HumanVerificationMethodType[];
     onSuccess: (data: T, verificationModel?: VerificationModel) => void;
     onVerify: (token: string, tokenType: HumanVerificationMethodType) => Promise<T>;
@@ -39,6 +40,7 @@ const HumanVerificationModal = <T extends { humanVerificationResult?: HumanVerif
     api,
     title: maybeTitle,
     token,
+    renderSessionNotification,
     methods = [],
     onSuccess,
     onVerify,
@@ -76,6 +78,13 @@ const HumanVerificationModal = <T extends { humanVerificationResult?: HumanVerif
             onClose();
         } catch (error: any) {
             const { code } = getApiError(error);
+
+            // No code was entered, and polling has already stopped, so there is nothing to retry.
+            if (tokenType === 'session-notification') {
+                onError(error);
+                onClose();
+                return;
+            }
 
             if (code === API_CUSTOM_ERROR_CODES.TOKEN_INVALID) {
                 createNotification({ text: c('Error').t`Invalid verification code`, type: 'error' });
@@ -115,6 +124,7 @@ const HumanVerificationModal = <T extends { humanVerificationResult?: HumanVerif
                     onClose={onClose}
                     methods={methods}
                     token={token}
+                    renderSessionNotification={renderSessionNotification}
                     onLoaded={(ownershipCache) => {
                         setIsMandatory(isVerifyAddressOwnership(ownershipCache['ownership-email'].result));
                     }}

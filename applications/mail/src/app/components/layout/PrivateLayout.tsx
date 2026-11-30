@@ -3,6 +3,7 @@ import { Suspense, forwardRef, lazy, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner';
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
 import DrawerApp from '@proton/components/components/drawer/DrawerApp';
 import FeatureTour from '@proton/components/components/featureTour/FeatureTour';
 import SmartBanner from '@proton/components/components/smartBanner/SmartBanner';
@@ -66,6 +67,7 @@ const PrivateLayout = ({ children }: Props, ref: Ref<HTMLDivElement>) => {
             )}
             <TopBanners app={APPS.PROTONMAIL}>
                 <PasswordReminderTopBanner />
+                <SessionVerificationTopBanner />
                 <DomainMxTopBanner />
                 <SmartBanner app={APPS.PROTONMAIL} />
             </TopBanners>

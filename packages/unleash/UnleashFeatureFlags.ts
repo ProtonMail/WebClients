@@ -30,6 +30,7 @@ enum AccountFeatureFlag {
     MailTrialOffer = 'MailTrialOffer',
     PassAccountNewOnboarding = 'PassAccountNewOnboarding',
     PassTrialOffer = 'PassTrialOffer',
+    SessionVerificationViaNotification = 'SessionVerificationViaNotification',
     ShowLiteAppCheckoutV2 = 'ShowLiteAppCheckoutV2',
     ShowSignInRestrictionToggle = 'ShowSignInRestrictionToggle',
     SpacesAvailable = 'SpacesAvailable',
