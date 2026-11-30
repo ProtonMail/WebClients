@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode, Ref } from 'react';
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 
 import { c } from 'ttag';
 
@@ -172,6 +172,8 @@ const Sidebar = ({
     ...rest
 }: Props) => {
     const rootRef = useRef<HTMLElement>(null);
+    const generatedId = useId();
+    const sidebarId = rest.id ?? generatedId;
     const focusTrapProps = useFocusTrap({
         active: expanded,
         rootRef,
@@ -193,10 +195,12 @@ const Sidebar = ({
                 )}
                 data-expanded={expanded}
                 {...rest}
+                id={sidebarId}
                 {...focusTrapProps}
                 ref={rootRef}
             >
                 <Hamburger
+                    sidebarId={sidebarId}
                     expanded={expanded}
                     onToggle={onToggleExpand}
                     className="md:hidden shrink-0 absolute right-0 mr-5 mt-2 opacity-0 focus:opacity-100 bg-norm"
