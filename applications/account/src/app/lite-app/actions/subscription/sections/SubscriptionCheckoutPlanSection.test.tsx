@@ -152,6 +152,16 @@ describe('SubscriptionCheckoutPlanSection next billing date', () => {
 });
 
 describe('SubscriptionCheckoutPlanSection trial', () => {
+    // The trial must not have ended yet, whatever day the tests run
+    beforeEach(() => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(fromUnixTime(lumoPlusPeriodEnd - 7 * 24 * 60 * 60));
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
     it('shows when the trial of the Lumo Plus subscription a Lumo Plus purchase changes ends', () => {
         const lumoPlusTrial = { ...webLumoPlus, IsTrial: true };
 
