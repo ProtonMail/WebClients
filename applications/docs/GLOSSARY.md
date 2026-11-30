@@ -30,7 +30,7 @@ When a term has more than one meaning in code, the **Ambiguous** note says which
   - User app vs public app: decided by URL `mode`.
 - **`DocumentAction`**: the intent parsed from the URL `mode` (`open`, `convert`, `download`, `history`, `new`, `open-url`...). `shared/DocumentAction.ts`.
 - **`RedirectAction`**: what to resume after a public viewer signs in (`Bookmark`, `MakeCopy`). `shared/DocumentAction.ts`.
-- **Bookmark**: a signed-in user saving a publicly shared document to their account. Comes from drive-store's `useDocsBookmarks`; Docs has no bookmark model of its own.
+- **Bookmark**: a signed-in user saving a publicly shared document to their account. Goes through the Drive SDK's bookmarks (`app/components/document/public/useDocsBookmarks.ts`); Docs has no bookmark model of its own.
 - **Local ID**: the standard Proton account session index (the `/u/{n}` URL segment), from `getLocalID`. Not Docs-specific.
 
 ## Client and editor split
@@ -102,7 +102,7 @@ When a term has more than one meaning in code, the **Ambiguous** note says which
 - **RTS**: the Real-Time Server. The client connects over websockets (`WebsocketService`, `core/Services/Websockets/`) using a realtime token (API route name: "valet token"). **`receivedEverythingFromRTS`** means the initial sync finished.
 - **Conversion**: importing a non-native file (`DocsConversionType`: docx, odt, md, xlsx, csv...) into a new document. An empty document is created (`CreateEmptyDocumentForConversion`), then the editor converts the content.
 - **AAD**: additional authenticated data bound to each encrypted DU or comment. `core/UseCase/GetAdditionalEncryptionData.ts`.
-- **Drive SDK**: `@proton/drive` (`core/DriveSDK/`, `app/drive-sdk/`), the only path for Drive operations. The legacy `DriveCompat` (`packages/drive-store`) is gone; only the public pages still wrap themselves in drive-store's providers. Document creation calls Drive's API directly (docs-core's `useCreateDocumentNode`, and doc2's copy), as the SDK can't create documents yet. The homepage keeps its own copies of the helpers it needs in `app/homepage/driveSdk/`.
+- **Drive SDK**: `@proton/drive` (`core/DriveSDK/`, `app/drive-sdk/`), the only path for Drive operations. Document creation calls Drive's API directly (docs-core's `useCreateDocumentNode`, and doc2's copy), as the SDK can't create documents yet. The homepage keeps its own copies of the helpers it needs in `app/homepage/driveSdk/`.
 
 ## Collaboration
 

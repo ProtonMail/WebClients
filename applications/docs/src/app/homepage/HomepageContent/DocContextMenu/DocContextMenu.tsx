@@ -34,8 +34,7 @@ export type DocContextMenuProps = {
   selectionActions?: SelectionActions
   /** Gets the document once its Move has moved it, as bulk move hands over the documents it moved. */
   onMoved?: (moved: RecentDocumentsItem[]) => void
-  // NOTE: copied from packages/drive-store/components/sections/ContextMenu/ItemContextMenu.tsx, for the
-  // effect below that reopens the menu at a new position.
+  // For the effect below that reopens the menu at a new position.
   open: () => void
 }
 
@@ -48,7 +47,7 @@ export function DocContextMenu({
   selectionActions,
   onMoved,
 }: DocContextMenuProps) {
-  // NOTE: this effect was copied from packages/drive-store/components/sections/ContextMenu/ItemContextMenu.tsx
+  // NOTE: this effect was copied from Drive's legacy item context menu.
   // I'm not actually sure it's necessary here, but I'm leaving it in for now just in case.
   // Only a new position should reopen the menu, so `isOpen`, `open` and `close` are read through
   // `useEvent` instead of being dependencies: `isOpen` changes on every open and close.

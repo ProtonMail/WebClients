@@ -170,10 +170,6 @@ export function useLinksStateProvider() {
         setState((state) => deleteLinks(state, token, linkIds));
     }, []);
 
-    const removeLinkForDriveCompat = useCallback((shareId: string, linkId: string) => {
-        setState((state) => deleteLinks(state, shareId, [linkId]));
-    }, []);
-
     return {
         setLinks,
         lockLinks,
@@ -191,8 +187,6 @@ export function useLinksStateProvider() {
         removeLinksForPublicPage,
         // used only for Photos/Albums optimistic updates
         updatePhotoLinkTags,
-        /** Should never be used outside of `drive-store`. */
-        removeLinkForDriveCompat,
     };
 }
 

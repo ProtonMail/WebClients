@@ -291,9 +291,6 @@
             "entry": ["modules/sandbox/createSandboxedLibrary.ts", "modules/sandbox/sandboxed/index.ts"],
             "project": ["**/*.{ts,tsx}"]
         },
-        "packages/drive-store": {
-            "project": ["**/*.{ts,tsx}"]
-        },
         "packages/encrypted-search": {
             "entry": [],
             "project": ["**/*.{ts,tsx}"]

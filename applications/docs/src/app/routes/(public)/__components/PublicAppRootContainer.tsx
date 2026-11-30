@@ -1,8 +1,4 @@
 import LocationErrorBoundary from '@proton/components/containers/app/LocationErrorBoundary'
-import {
-  PublicDriveStoreProvider,
-  PublicDriveStoreProviderWithAuthenticatedUser,
-} from '@proton/drive-store/lib/DriveStoreProvider'
 import { PublicApplicationContent } from './PublicApplicationContent'
 import { Button } from '@proton/atoms/Button/Button'
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader'
@@ -51,15 +47,9 @@ export function PublicAppRootContainer({
       : 'Rendering public provider without authenticated user',
   )
 
-  const ApplicableDriveStoreProvider = useAuthenticatedProvider
-    ? PublicDriveStoreProviderWithAuthenticatedUser
-    : PublicDriveStoreProvider
-
   return (
     <LocationErrorBoundary>
-      <ApplicableDriveStoreProvider>
-        <RenderPublicLink providerType={useAuthenticatedProvider ? 'public-authenticated' : 'public-unauthenticated'} />
-      </ApplicableDriveStoreProvider>
+      <RenderPublicLink providerType={useAuthenticatedProvider ? 'public-authenticated' : 'public-unauthenticated'} />
     </LocationErrorBoundary>
   )
 }

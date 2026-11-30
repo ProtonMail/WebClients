@@ -262,7 +262,7 @@ catalogs:
         electron: 43.8.12
         # Drive. INWEB-1587 opens the Drive story for react-window 2.
         react-window: ^1.8.11
-        # Drive, Drive store, Admin and Docs. INWEB-1587 opens the Drive and Docs story for zustand 5.
+        # Drive, Admin and Docs. INWEB-1587 opens the Drive and Docs story for zustand 5.
         zustand: ^4.5.7
 
 # Yarn resolved any range that a workspace satisfies to that workspace, including the `*` peer

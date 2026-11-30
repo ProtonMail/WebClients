@@ -37,7 +37,7 @@ ignore:
       type: npm
       version: 0.2.17
 
-  ## react-router@6.30.6 (via react-router-dom-v5-compat in drive/docs/drive-store)
+  ## react-router@6.30.6 (via react-router-dom-v5-compat in drive/docs)
   # Accepted risk: fix requires React Router >=7.18.0; apps remain on RR5 + v5-compat layer.
   # Client-side SPA only — no SSR hydration path; v6 is EOL with no backported patch.
   - vulnerability: GHSA-337j-9hxr-rhxg
