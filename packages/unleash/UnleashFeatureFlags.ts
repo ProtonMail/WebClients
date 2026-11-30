@@ -157,6 +157,8 @@ export enum CommonFeatureFlag {
     SubscriberNudgeBundleMonthlyDisabled = 'SubscriberNudgeBundleMonthlyDisabled',
     SubscriberNudgeDriveMonthlyDisabled = 'SubscriberNudgeDriveMonthlyDisabled',
     SubscriberNudgeMailMonthlyDisabled = 'SubscriberNudgeMailMonthlyDisabled',
+    SupportTicketAIAgent = 'SupportTicketAIAgent',
+    SupportTicketAIAgentOptOut = 'SupportTicketAIAgentOptOut',
     UnlimitedToDuoPermanentOffer = 'UnlimitedToDuoPermanentOffer',
     UnlimitedToDuoDiscountedOffer = 'UnlimitedToDuoDiscountedOffer',
     VPNDrawer = 'VPNDrawer',

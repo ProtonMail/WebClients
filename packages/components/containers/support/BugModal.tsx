@@ -39,10 +39,12 @@ import { getCharacterCountText } from '../../helpers/getCharacterCountText';
 import { getClientName, getReportInfo } from '../../helpers/report';
 import type { Screenshot } from './AttachScreenshot';
 import AttachScreenshot from './AttachScreenshot';
+import BugModalAIAgentConsent from './BugModalAIAgentConsent';
 import BugModalLogs from './BugModalLogs';
 import type { OptionItem, OptionOptionItem } from './bugCategories';
 import { findCategoryOption, getMailOptions, getVPNOptions } from './bugCategories';
 import { REPORT_MAX_CHARS } from './constants';
+import { useBugModalAIAgentConsent } from './useBugModalAIAgentConsent';
 import { useBugModalLogs } from './useBugModalLogs';
 
 type BugModalMode = 'chat-no-agents';
@@ -134,6 +136,8 @@ const BugModal = ({
     const [uploadingScreenshots, setUploadingScreenshots] = useState(false);
     const { collectLogs, collectLogsInboxDesktop, includeLogs, setIncludeLogs, setPreloadedLogs, getLogAttachments } =
         useBugModalLogs(app);
+    const { showDisclaimer, showOptOut, aiAgentConsent, setAIAgentConsent, hasAIAgentConsent } =
+        useBugModalAIAgentConsent(APP_NAME);
 
     const link = <Href key="linkClearCache" href={clearCacheLink}>{c('Link').t`clearing your browser cache`}</Href>;
 
@@ -188,6 +192,7 @@ const BugModal = ({
                 ClientVersion: APP_VERSION,
                 ClientType: clientType,
                 Title,
+                ...(hasAIAgentConsent && { AIAgentConsent: true }),
             };
         };
 
@@ -372,6 +377,13 @@ const BugModal = ({
                         />
                     </CollapsibleContent>
                 </Collapsible>
+                <BugModalAIAgentConsent
+                    showDisclaimer={showDisclaimer}
+                    showOptOut={showOptOut}
+                    aiAgentConsent={aiAgentConsent}
+                    onAIAgentConsentChange={setAIAgentConsent}
+                    disabled={loading}
+                />
             </ModalContent>
             <ModalFooter>
                 <Button onClick={handleClose} disabled={loading}>
