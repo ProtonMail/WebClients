@@ -382,6 +382,8 @@
         "./containers/api/ApiModalsHVUpsell": "./containers/api/ApiModalsHVUpsell.tsx",
         "./containers/api/ApiProvider": "./containers/api/ApiProvider.tsx",
         "./containers/api/humanVerification/HumanVerificationForm": "./containers/api/humanVerification/HumanVerificationForm.tsx",
+        "./containers/api/humanVerification/HumanVerificationModal": "./containers/api/humanVerification/HumanVerificationModal.tsx",
+        "./containers/api/humanVerification/Text": "./containers/api/humanVerification/Text.tsx",
         "./containers/api/UnauthenticatedApiProvider": "./containers/api/UnauthenticatedApiProvider.tsx",
         "./containers/app/AppsDropdown": "./containers/app/AppsDropdown.tsx",
         "./containers/app/ElectronBlockedContainer": "./containers/app/ElectronBlockedContainer.tsx",

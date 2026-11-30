@@ -230,8 +230,8 @@ export const createUnauthenticatedApi = (api: Api, { onUID }: UnauthenticatedApi
 
     // This session handles its own human verification, the same way it handles its own 401s. The app level
     // handler never sees the challenge, so it can't answer it on another session.
-    const handleVerification = (error: any, config: any, retry: Api) => {
-        const { token, methods, title } = getHumanVerificationData(error);
+    const handleVerification = (error: any, config: any, retry: Api, uid: string) => {
+        const { token, methods, title, destinations } = getHumanVerificationData(error);
 
         return new Promise((resolve, reject) => {
             const onVerify = (verificationToken: string, tokenType: HumanVerificationMethodType) => {
@@ -240,7 +240,16 @@ export const createUnauthenticatedApi = (api: Api, { onUID }: UnauthenticatedApi
 
             const handled = notify({
                 type: 'handle-verification',
-                payload: { token, methods, onVerify, title, error, resolve, reject },
+                payload: {
+                    token,
+                    methods,
+                    onVerify,
+                    title,
+                    error,
+                    resolve,
+                    reject,
+                    sessionNotification: { uid, destinations },
+                },
             });
             if (handled) {
                 return;
@@ -339,7 +348,7 @@ export const createUnauthenticatedApi = (api: Api, { onUID }: UnauthenticatedApi
                 errorCode === API_CUSTOM_ERROR_CODES.HUMAN_VERIFICATION_REQUIRED &&
                 !ignoreHumanVerification
             ) {
-                return await handleVerification(e, config, apiCallback);
+                return await handleVerification(e, config, apiCallback, UID);
             }
             if (getIs401Error(e)) {
                 const { code } = getApiError(e);

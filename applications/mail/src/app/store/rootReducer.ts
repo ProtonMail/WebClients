@@ -1,5 +1,6 @@
 import { combineReducers } from '@reduxjs/toolkit';
 
+import { sessionVerificationReducer } from '@proton/account-security/sessionVerification/slice';
 import { securityCenterReducer } from '@proton/account/accountSecurity/accountSecuritySlice';
 import { breachesCountReducer } from '@proton/account/breaches/breachNotificationsSlice';
 import { protonDomainsReducer } from '@proton/account/protonDomains';
@@ -51,6 +52,7 @@ export const rootReducer = combineReducers({
     ...protonDomainsReducer,
     ...retentionPoliciesReducer,
     ...newsletterSubscriptionsReducer,
+    ...sessionVerificationReducer,
 });
 
 export type MailState = ReturnType<typeof rootReducer>;

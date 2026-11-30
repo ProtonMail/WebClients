@@ -7,6 +7,7 @@ import { c } from 'ttag';
 
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner';
 import VerifyPasswordButton from '@proton/account-recovery/passwordReminder/VerifyPasswordButton';
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
 import SignInRestrictionSection from '@proton/account-security/signInRestriction/SignInRestrictionSection';
 import AuthDevicesSettings from '@proton/account-security/sso/AuthDevicesSettings';
 import MembersAuthDevicesTopBanner from '@proton/account-security/sso/MembersAuthDevicesTopBanner';
@@ -234,6 +235,7 @@ const MainContainer: FunctionComponent = () => {
     const top = (
         <TopBanners app={APPS.PROTONVPN_SETTINGS}>
             <PasswordReminderTopBanner />
+            <SessionVerificationTopBanner />
             <SSODomainUnverifiedBanner app={APPS.PROTONVPN_SETTINGS} />
             <MembersAuthDevicesTopBanner />
         </TopBanners>

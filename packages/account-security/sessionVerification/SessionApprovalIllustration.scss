@@ -1,0 +1,177 @@
+/*
+ * One shared duration drives every keyframe set below, so the percentages *are* the storyboard:
+ *   0-18%   pointer travels to the banner
+ *   18-25%  tap, banner opens
+ *   25-32%  prompt appears
+ *   32-46%  pointer travels to the approve button
+ *   46-53%  tap
+ *   53-64%  prompt dismisses
+ *   64-100% rest before looping
+ * Change $session-approval-duration and the whole sequence rescales together.
+ */
+$session-approval-duration: 9s;
+
+.session-approval-illustration {
+	inline-size: 100%;
+	block-size: auto;
+
+	&-pointer {
+		animation: session-approval-pointer $session-approval-duration linear infinite;
+	}
+
+	&-overlay {
+		fill: #0c0c14;
+		opacity: 0;
+		animation: session-approval-overlay $session-approval-duration linear infinite;
+	}
+
+	&-prompt {
+		opacity: 0;
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: session-approval-prompt $session-approval-duration linear infinite;
+	}
+
+	&-tap-banner,
+	&-tap-approve {
+		opacity: 0;
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	&-tap-banner {
+		animation: session-approval-tap-banner $session-approval-duration linear infinite;
+	}
+
+	&-tap-approve {
+		animation: session-approval-tap-approve $session-approval-duration linear infinite;
+	}
+}
+
+@keyframes session-approval-pointer {
+	0%,
+	4% {
+		opacity: 0;
+		transform: translate(210px, 165px);
+	}
+
+	8% {
+		opacity: 1;
+		transform: translate(210px, 165px);
+	}
+
+	18%,
+	30% {
+		opacity: 1;
+		transform: translate(215px, 9px);
+	}
+
+	46%,
+	60% {
+		opacity: 1;
+		transform: translate(160px, 101px);
+	}
+
+	68%,
+	100% {
+		opacity: 0;
+		transform: translate(160px, 101px);
+	}
+}
+
+@keyframes session-approval-overlay {
+	0%,
+	24% {
+		opacity: 0;
+	}
+
+	32%,
+	56% {
+		opacity: 0.32;
+	}
+
+	64%,
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes session-approval-prompt {
+	0%,
+	24% {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+
+	32%,
+	56% {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	64%,
+	100% {
+		opacity: 0;
+		transform: scale(0.98);
+	}
+}
+
+@keyframes session-approval-tap-banner {
+	0%,
+	17% {
+		opacity: 0;
+		transform: scale(0.3);
+	}
+
+	19% {
+		opacity: 0.7;
+		transform: scale(0.5);
+	}
+
+	26%,
+	100% {
+		opacity: 0;
+		transform: scale(2.6);
+	}
+}
+
+@keyframes session-approval-tap-approve {
+	0%,
+	45% {
+		opacity: 0;
+		transform: scale(0.3);
+	}
+
+	47% {
+		opacity: 0.7;
+		transform: scale(0.5);
+	}
+
+	54%,
+	100% {
+		opacity: 0;
+		transform: scale(2.6);
+	}
+}
+
+/* Freeze on the step that carries the message: the prompt, mid-decision. */
+@media (prefers-reduced-motion: reduce) {
+	.session-approval-illustration {
+		&-pointer,
+		&-tap-banner,
+		&-tap-approve {
+			animation: none;
+			opacity: 0;
+		}
+
+		&-overlay {
+			animation: none;
+			opacity: 0.32;
+		}
+
+		&-prompt {
+			animation: none;
+			opacity: 1;
+		}
+	}
+}

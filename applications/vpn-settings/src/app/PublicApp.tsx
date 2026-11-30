@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useState } from 'react';
+import { type ReactNode, lazy, useCallback, useEffect, useState } from 'react';
 import { Redirect, Route, Switch, useHistory } from 'react-router-dom';
 
 import type * as H from 'history';
@@ -43,6 +43,11 @@ import signupPage from '../pages/signup';
 import AccountLoaderPage from './AccountLoaderPage';
 import VPNPublicApp from './VPNPublicApp';
 import LoginContainer, { type LoginContainerState } from './containers/LoginContainer';
+
+// Loaded with the verification modal it shows in, not with the sign-in page
+const SessionNotificationMethod = lazy(
+    () => import('@proton/account-security/sessionVerification/SessionNotificationMethod')
+);
 
 export const publicRoutes = {
     reset: '/reset-password',
@@ -164,7 +169,10 @@ const InnerPublicApp = ({ api, onLogin, loader, location }: InnerPublicAppProps)
         <>
             <NotificationsChildren />
             <ModalsChildren />
-            <UnauthenticatedApiProvider unauthenticatedApi={unauthenticatedApi}>
+            <UnauthenticatedApiProvider
+                unauthenticatedApi={unauthenticatedApi}
+                sessionNotificationMethod={SessionNotificationMethod}
+            >
                 <UnleashFlagProviderWithToolbar unleashClient={unleashClient}>
                     <PublicAppSetup>
                         <ForceRefreshContext.Provider value={refresh}>
