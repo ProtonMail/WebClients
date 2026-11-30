@@ -30,6 +30,10 @@ export const isAutofillModeDataOfTypeUrl = (mode: AutofillMode) => autofillWithU
 export const isAutofillTargetMode = (mode: AutofillMode) =>
     isAutofillModeDataOfTypeUrl(mode) && mode !== AutofillMode.Never;
 
+/** Domains a login autofills on: url-type rules, `Never` rules excluded */
+export const getAutofillTargetDomains = (autofillUrls: AutofillUrl[]): string[] =>
+    autofillUrls.filter(({ mode }) => isAutofillTargetMode(mode)).flatMap(({ url }) => parseUrl(url).domain ?? []);
+
 /** Get all autofill urls that are of url type, they can be of different mode
  * including never, we only ensure that they are of type url */
 export const getAutofillUrls = (autofillUrls: AutofillUrl[]) =>

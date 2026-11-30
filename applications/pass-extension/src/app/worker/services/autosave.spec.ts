@@ -1,12 +1,20 @@
+import type { MockedFunction } from 'vitest';
+
 import { itemBuilder } from '@proton/pass/lib/items/item.builder';
+import { intoSelectedItem } from '@proton/pass/lib/items/item.utils';
 import { itemCreate, itemEdit } from '@proton/pass/store/actions/creators/item';
+import type { State } from '@proton/pass/store/types';
 import { PassFeature } from '@proton/pass/types/api/features';
+import { ShareRole } from '@proton/pass/types/data/shares';
 import { AutofillMode } from '@proton/pass/types/protobuf';
 import { AutosaveMode } from '@proton/pass/types/worker/autosave';
 import type { FormEntry } from '@proton/pass/types/worker/form';
 import { FormEntryStatus } from '@proton/pass/types/worker/form';
 import { deobfuscate } from '@proton/pass/utils/obfuscate/xor';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
+import { createTestShare } from '@proton/pass/utils/tests/fixtures/shares';
+import { UNIX_HOUR } from '@proton/pass/utils/time/constants';
+import { getEpoch } from '@proton/pass/utils/time/epoch';
 
 import {
     getMockItemRevision,
@@ -17,6 +25,7 @@ import {
 } from '../../../__mocks__/mocks';
 import { expectMessageFailure, expectMessageSuccess } from '../../../__mocks__/utils';
 import { contentScriptMessage, sendMessage } from '../../../lib/message/send-message';
+import { fetchRelatedOrigins } from '../../../lib/utils/webauthn';
 import { WorkerMessageType } from '../../../types/messages';
 import type * as ChannelMock from '../__mocks__/channel';
 import store from '../__mocks__/store';
@@ -25,6 +34,7 @@ import { createAutoSaveService } from './autosave';
 
 vi.mock('../channel');
 vi.mock('../../config', () => ({ default: { SSO_URL: 'https://account.proton.me' } }));
+vi.mock('../../../lib/utils/webauthn', () => ({ fetchRelatedOrigins: vi.fn() }));
 
 const { default: WorkerMessageBroker } = (await import('../channel')) as typeof ChannelMock;
 
@@ -729,6 +739,241 @@ describe('AutosaveService [worker]', () => {
             ]);
             expect(deobfuscate(created.content.itemEmail)).toEqual('john@proton.me');
             expect(deobfuscate(created.content.password)).toEqual('123');
+        });
+    });
+
+    type LoginOptions = {
+        email?: string;
+        password?: string;
+        shareId?: string;
+        mode?: AutofillMode;
+        lastUseTime?: number;
+    };
+
+    const addLogin = (
+        state: State,
+        urls: (string | { url: string; mode: AutofillMode })[],
+        options: LoginOptions = {}
+    ) => {
+        const {
+            email = 'john@proton.me',
+            password = 'p4ssw0rd',
+            shareId = mockShareId,
+            lastUseTime = getEpoch(),
+        } = options;
+        const mode = options.mode ?? AutofillMode.Default;
+
+        const item = itemBuilder('login');
+        item.get('metadata').set('name', 'Facebook');
+        item.get('content')
+            .set('itemEmail', email)
+            .set('password', password)
+            .set(
+                'autofillUrls',
+                urls.map((url) => (typeof url === 'string' ? { url, mode } : url))
+            );
+
+        const revision = getMockItemRevision({ data: item.data, shareId, lastUseTime });
+        state.items.byShareId[shareId] = { ...state.items.byShareId[shareId], [revision.itemId]: revision };
+        return revision;
+    };
+
+    /** Scenario: a login saved on Facebook, and the user signs in on Instagram,
+     * which facebook.com lists in its `/.well-known/webauthn` file */
+    const FACEBOOK_URL = 'https://www.facebook.com/';
+    const INSTAGRAM_LOGIN_PAGE = 'https://www.instagram.com/accounts/login';
+    const INSTAGRAM_ORIGIN = 'https://www.instagram.com';
+    const INSTAGRAM_SAVED_URL = 'https://instagram.com/';
+
+    describe('`AUTOSAVE_RELATED_LOGINS`', () => {
+        const credentials = { userIdentifier: 'john@proton.me', password: 'p4ssw0rd' };
+        const fetcher = fetchRelatedOrigins as MockedFunction<typeof fetchRelatedOrigins>;
+        let state: State;
+
+        const addFacebookLogin = (options?: LoginOptions) => addLogin(state, [FACEBOOK_URL], options);
+        const facebookListsOrigins = (origins: string[]) => fetcher.mockResolvedValue(origins);
+
+        const requestRelatedLogins = async () => {
+            const response = await sendMessage(
+                contentScriptMessage({ type: WorkerMessageType.AUTOSAVE_RELATED_LOGINS, payload: credentials })
+            );
+            expectMessageSuccess(response);
+            return response.candidates;
+        };
+
+        beforeEach(() => {
+            createAutoSaveService();
+            setMockMessageSender(INSTAGRAM_LOGIN_PAGE);
+            state = getMockState();
+            state.user.features = { [PassFeature.PassAutosaveRelatedOrigins]: true };
+            store.getState.mockReturnValue(state);
+            fetcher.mockReset();
+            facebookListsOrigins([INSTAGRAM_ORIGIN]);
+        });
+
+        test('should offer the Facebook login on Instagram when facebook.com lists Instagram', async () => {
+            const revision = addFacebookLogin();
+
+            expect(await requestRelatedLogins()).toEqual([
+                {
+                    itemId: revision.itemId,
+                    shareId: mockShareId,
+                    name: 'Facebook',
+                    url: FACEBOOK_URL,
+                    userIdentifier: credentials.userIdentifier,
+                },
+            ]);
+            expect(fetcher).toHaveBeenCalledWith('facebook.com');
+        });
+
+        test('should not offer it when facebook.com lists Instagram without www (exact origin only)', async () => {
+            addFacebookLogin();
+            facebookListsOrigins(['https://instagram.com']);
+            expect(await requestRelatedLogins()).toEqual([]);
+        });
+
+        test('should not offer it when only the password matches', async () => {
+            addFacebookLogin({ email: 'jane@proton.me' });
+            expect(await requestRelatedLogins()).toEqual([]);
+            expect(fetcher).not.toHaveBeenCalled();
+        });
+
+        test('should not offer it when only the username matches', async () => {
+            addFacebookLogin({ password: 'other' });
+            expect(await requestRelatedLogins()).toEqual([]);
+            expect(fetcher).not.toHaveBeenCalled();
+        });
+
+        test('should not offer it from a read-only vault', async () => {
+            const readOnlyShareId = uniqueId();
+            state.shares[readOnlyShareId] = createTestShare({ shareId: readOnlyShareId, shareRoleId: ShareRole.READ });
+            state.sharesDedupe.dedupe.push(readOnlyShareId);
+            state.sharesDedupe.dedupeAndVisible.push(readOnlyShareId);
+            addFacebookLogin({ shareId: readOnlyShareId });
+
+            expect(await requestRelatedLogins()).toEqual([]);
+            expect(fetcher).not.toHaveBeenCalled();
+        });
+
+        test('should not fetch anything when the feature flag is off', async () => {
+            state.user.features = {};
+            addFacebookLogin();
+
+            expect(await requestRelatedLogins()).toEqual([]);
+            expect(fetcher).not.toHaveBeenCalled();
+        });
+
+        test('should not count Facebook when the login is blocked there', async () => {
+            addFacebookLogin({ mode: AutofillMode.Never });
+
+            expect(await requestRelatedLogins()).toEqual([]);
+            expect(fetcher).not.toHaveBeenCalled();
+        });
+
+        test('should not offer it when the user blocked Instagram on that login', async () => {
+            addLogin(state, [FACEBOOK_URL, { url: INSTAGRAM_SAVED_URL, mode: AutofillMode.Never }]);
+
+            expect(await requestRelatedLogins()).toEqual([]);
+        });
+
+        test('should not fetch a router or other local host saved with the same password', async () => {
+            addLogin(state, ['http://192.168.1.1/', 'http://router.local/', 'http://localhost:8080/']);
+
+            expect(await requestRelatedLogins()).toEqual([]);
+            expect(fetcher).not.toHaveBeenCalled();
+        });
+
+        test('should not fetch for a login already saved on Instagram', async () => {
+            addLogin(state, [INSTAGRAM_SAVED_URL]);
+            expect(await requestRelatedLogins()).toEqual([]);
+            expect(fetcher).not.toHaveBeenCalled();
+        });
+
+        test('should fetch facebook.com once when several logins use it', async () => {
+            addFacebookLogin();
+            addLogin(state, ['https://m.facebook.com/']);
+
+            expect(await requestRelatedLogins()).toHaveLength(2);
+            expect(fetcher).toHaveBeenCalledTimes(1);
+        });
+
+        test('should list the most recently used login first', async () => {
+            const usedFirst = addFacebookLogin();
+            const usedLast = addFacebookLogin({ lastUseTime: getEpoch() + UNIX_HOUR });
+
+            const candidates = await requestRelatedLogins();
+
+            expect(candidates.map(({ itemId }) => itemId)).toEqual([usedLast.itemId, usedFirst.itemId]);
+        });
+    });
+
+    describe('`AUTOSAVE_ADD_URL`', () => {
+        let state: State;
+
+        const addUrl = (...revisions: ReturnType<typeof getMockItemRevision>[]) =>
+            sendMessage(
+                contentScriptMessage({
+                    type: WorkerMessageType.AUTOSAVE_ADD_URL,
+                    payload: { items: revisions.map(intoSelectedItem) },
+                })
+            );
+
+        beforeEach(() => {
+            createAutoSaveService();
+            setMockMessageSender(INSTAGRAM_LOGIN_PAGE);
+            state = getMockState();
+            store.getState.mockReturnValue(state);
+            store.dispatchAsyncRequest.mockImplementation(async () => ({ type: 'success' }));
+        });
+
+        test('should add Instagram to the Facebook login', async () => {
+            const revision = addLogin(state, [FACEBOOK_URL]);
+            const response = await addUrl(revision);
+            const [action, updated] = store.dispatchAsyncRequest.mock.lastCall!;
+
+            expectMessageSuccess(response);
+            expect(action).toEqual(itemEdit);
+            expect(updated.metadata.name).toEqual('Facebook');
+            expect(deobfuscate(updated.content.itemEmail)).toEqual('john@proton.me');
+            expect(deobfuscate(updated.content.password)).toEqual('p4ssw0rd');
+            expect(updated.content.autofillUrls).toEqual([
+                { url: FACEBOOK_URL, mode: AutofillMode.Default },
+                { url: INSTAGRAM_SAVED_URL, mode: AutofillMode.Default },
+            ]);
+        });
+
+        test('should add Instagram to both Facebook logins', async () => {
+            const personal = addLogin(state, [FACEBOOK_URL]);
+            const work = addLogin(state, [FACEBOOK_URL]);
+            const response = await addUrl(personal, work);
+            const edited = store.dispatchAsyncRequest.mock.calls.map(([, updated]) => updated);
+
+            expectMessageSuccess(response);
+            expect(edited.map(({ itemId }) => itemId)).toEqual([personal.itemId, work.itemId]);
+            edited.forEach((updated) =>
+                expect(updated.content.autofillUrls).toEqual([
+                    { url: FACEBOOK_URL, mode: AutofillMode.Default },
+                    { url: INSTAGRAM_SAVED_URL, mode: AutofillMode.Default },
+                ])
+            );
+        });
+
+        test('should fail when one of the logins could not be updated', async () => {
+            const personal = addLogin(state, [FACEBOOK_URL]);
+            const work = addLogin(state, [FACEBOOK_URL]);
+            store.dispatchAsyncRequest
+                .mockImplementationOnce(async () => ({ type: 'success' }))
+                .mockImplementationOnce(async () => ({ type: 'failure' }));
+
+            expectMessageFailure(await addUrl(personal, work));
+        });
+
+        test('should not add Instagram twice', async () => {
+            const revision = addLogin(state, [FACEBOOK_URL, INSTAGRAM_SAVED_URL]);
+            await addUrl(revision);
+            const [, updated] = store.dispatchAsyncRequest.mock.lastCall!;
+
+            expect(updated.content.autofillUrls).toHaveLength(2);
         });
     });
 });

@@ -17,6 +17,7 @@ type Props = {
     hostname: string;
     label: string;
     telemetry?: AutofillPageTelemetryDimensions;
+    onPause?: () => void;
 };
 
 export const PauseListDropdown: FC<Props> = ({
@@ -26,6 +27,7 @@ export const PauseListDropdown: FC<Props> = ({
     label,
     // only the 'Autosave' criteria uses this; other callers don't pass real page telemetry
     telemetry = NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS,
+    onPause,
 }) => {
     const { visible } = useIFrameAppState();
     const controller = useIFrameAppController();
@@ -48,6 +50,7 @@ export const PauseListDropdown: FC<Props> = ({
             }
         }
 
+        onPause?.();
         controller.close();
     };
 

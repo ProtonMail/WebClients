@@ -37,7 +37,12 @@ import type {
     AutofillLoginResult,
     AutofillQueryFilter,
 } from '@proton/pass/types/worker/autofill';
-import type { AutosaveRequest } from '@proton/pass/types/worker/autosave';
+import type {
+    AutosaveAddUrlRequest,
+    AutosaveRelatedLoginsRequest,
+    AutosaveRelatedLoginsResult,
+    AutosaveRequest,
+} from '@proton/pass/types/worker/autosave';
 import type { LoginItemPreview } from '@proton/pass/types/worker/data';
 import type { AutosaveFormEntry, FormStatusPayload, FormSubmitPayload } from '@proton/pass/types/worker/form';
 import type { OtpCode, OtpRequest } from '@proton/pass/types/worker/otp';
@@ -111,6 +116,8 @@ export enum WorkerMessageType {
     AUTOFILL_SEQUENCE = 'AUTOFILL_SEQUENCE',
     AUTOFILL_SYNC = 'AUTOFILL_SYNC',
 
+    AUTOSAVE_ADD_URL = 'AUTOSAVE_ADD_URL',
+    AUTOSAVE_RELATED_LOGINS = 'AUTOSAVE_RELATED_LOGINS',
     AUTOSAVE_REQUEST = 'AUTOSAVE_REQUEST',
     AUTOSUGGEST_ALIAS = 'AUTOSUGGEST_ALIAS',
     AUTOSUGGEST_PASSWORD = 'AUTOSUGGEST_PASSWORD',
@@ -227,6 +234,11 @@ type AutofillPasswordOptionsMessage = { type: WorkerMessageType.AUTOSUGGEST_PASS
 type AutofillSequenceMessage = WithPayload<WorkerMessageType.AUTOFILL_SEQUENCE, AutofillRequest>;
 export type AutofillSyncMessage = { type: WorkerMessageType.AUTOFILL_SYNC };
 
+type AutoSaveAddUrlMessage = WithPayload<WorkerMessageType.AUTOSAVE_ADD_URL, AutosaveAddUrlRequest>;
+type AutoSaveRelatedLoginsMessage = WithPayload<
+    WorkerMessageType.AUTOSAVE_RELATED_LOGINS,
+    AutosaveRelatedLoginsRequest
+>;
 type AutoSaveRequestMessage = WithPayload<WorkerMessageType.AUTOSAVE_REQUEST, AutosaveRequest>;
 type AutosuggestAliasMessage = { type: WorkerMessageType.AUTOSUGGEST_ALIAS };
 type B2BEventMessage = WithPayload<WorkerMessageType.B2B_EVENT, { event: B2BEvent }>;
@@ -334,6 +346,8 @@ export type WorkerMessage =
     | AutofillPasswordOptionsMessage
     | AutofillSequenceMessage
     | AutofillSyncMessage
+    | AutoSaveAddUrlMessage
+    | AutoSaveRelatedLoginsMessage
     | AutoSaveRequestMessage
     | AutosuggestAliasMessage
     | B2BEventMessage
@@ -434,6 +448,7 @@ type WorkerMessageResponseMap = {
     [WorkerMessageType.AUTOFILL_CC_QUERY]: AutofillCCResult;
     [WorkerMessageType.AUTOFILL_IDENTITY_QUERY]: AutofillIdentityResult;
     [WorkerMessageType.AUTOFILL_LOGIN_QUERY]: AutofillLoginResult;
+    [WorkerMessageType.AUTOSAVE_RELATED_LOGINS]: AutosaveRelatedLoginsResult;
     [WorkerMessageType.AUTOFILL_OTP_CHECK]: { shouldPrompt: false } | ({ shouldPrompt: true } & LoginItemPreview);
     [WorkerMessageType.AUTOFILL_SEQUENCE]: AutofillResult;
     [WorkerMessageType.AUTOSUGGEST_ALIAS]: { aliasCreationDisabled: boolean };

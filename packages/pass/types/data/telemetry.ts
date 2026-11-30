@@ -10,6 +10,9 @@ export enum TelemetryEventName {
     AutosaveDismissed = 'autosave.dismissed',
     AutosaveDisplay = 'autosave.display',
     AutosaveDone = 'autosave.done',
+    AutosaveRelatedDismissed = 'autosave.related_dismissed',
+    AutosaveRelatedDisplay = 'autosave.related_display',
+    AutosaveRelatedDone = 'autosave.related_done',
     AutosuggestAliasCreated = 'autosuggest.alias_created',
     ErrorResumingSession = 'error.resuming_session',
     ExtensionCopiedFromLogin = 'extension.copied_from_login',
@@ -124,6 +127,9 @@ type AutofillDimensions = { location: 'source' | 'app' } & AutofillPageTelemetry
 type AutosaveDismissedDimensions = {
     dismissReason: 'not_now' | 'close' | 'disable';
 } & AutofillPageTelemetryDimensions;
+type AutosaveRelatedDismissedDimensions = {
+    dismissReason: 'close' | 'disable' | 'create_new';
+} & AutofillPageTelemetryDimensions;
 type ErrorResumingSessionDimensions = { extensionBrowser: string; extensionReloadRequired: string };
 type TargetDimensions =
     | { type: TelemetryTargetType.item; itemType: TelemetryItemType }
@@ -137,6 +143,9 @@ type TelemetryEvents =
     | BaseTelemetryEvent<TelemetryEventName.AutosaveDismissed, {}, AutosaveDismissedDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutosaveDisplay, {}, AutofillPageTelemetryDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutosaveDone>
+    | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDismissed, {}, AutosaveRelatedDismissedDimensions>
+    | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDisplay, {}, AutofillPageTelemetryDimensions>
+    | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDone, {}, AutofillPageTelemetryDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutosuggestAliasCreated>
     | BaseTelemetryEvent<TelemetryEventName.ErrorResumingSession, {}, ErrorResumingSessionDimensions>
     | BaseTelemetryEvent<TelemetryEventName.ExtensionCopiedFromLogin, {}, ExtensionCopiedFromLoginDimensions>

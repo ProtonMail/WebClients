@@ -11,8 +11,10 @@ import { useMountedState } from '@proton/pass/hooks/useEnsureMounted';
 import { useTelemetryEvent } from '@proton/pass/hooks/useTelemetryEvent';
 import { validateItemName } from '@proton/pass/lib/validation/item';
 import { TelemetryEventName } from '@proton/pass/types/data/telemetry';
+import type { MaybeNull } from '@proton/pass/types/utils';
 import type { AutosaveFormValues, AutosavePayload } from '@proton/pass/types/worker/autosave';
 import { AutosaveMode } from '@proton/pass/types/worker/autosave';
+import type { LoginItemPreview } from '@proton/pass/types/worker/data';
 import { withMerge } from '@proton/pass/utils/object/merge';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
 import noop from '@proton/utils/noop';
@@ -24,6 +26,7 @@ import { contentScriptMessage, sendMessage } from '../../../../../../../lib/mess
 import { WorkerMessageType } from '../../../../../../../types/messages';
 import type { InlineToastAction } from '../../../../../constants.runtime';
 import type { InlineToastRequest } from '../../toast.app';
+import { AutosaveAddWebsite } from '../components/AutosaveAddWebsite';
 import { AutosaveForm } from '../components/AutosaveForm';
 import { AutosaveSelect } from '../components/AutosaveSelect';
 import { ToastHeader } from '../components/ToastHeader';
@@ -85,6 +88,27 @@ export const Autosave: FC<Props> = ({ data }) => {
      * submission : do not discard the form data */
     const shouldDiscard = data.submittedAt !== null;
 
+    const save = (
+        message: Parameters<typeof contentScriptMessage>[0],
+        { onSuccess, onFailure }: { onSuccess?: () => void; onFailure?: () => void } = {}
+    ) => {
+        setBusy(true);
+
+        return sendMessage(contentScriptMessage(message))
+            .then((result) => {
+                if (result.type === 'success') {
+                    onTelemetry(TelemetryEventName.AutosaveDone, {}, {});
+                    onSuccess?.();
+                    controller.close?.({ discard: true });
+                } else {
+                    onFailure?.();
+                    createNotification({ text: c('Warning').t`Unable to save`, type: 'error' });
+                }
+            })
+            .catch(noop)
+            .finally(() => setBusy(false));
+    };
+
     const form = useFormik<AutosaveFormValues>({
         initialValues: getInitialValues(data, { domain, optimisticId }),
         validateOnChange: true,
@@ -124,25 +148,10 @@ export const Autosave: FC<Props> = ({ data }) => {
                 );
             }
 
-            setBusy(true);
-
-            return sendMessage(
-                contentScriptMessage({
-                    type: WorkerMessageType.AUTOSAVE_REQUEST,
-                    payload: values,
-                })
-            )
-                .then((result) => {
-                    if (result.type === 'success') {
-                        onTelemetry(TelemetryEventName.AutosaveDone, {}, {});
-                        controller.close?.({ discard: true });
-                    } else {
-                        setAttempt((prev) => prev + 1);
-                        createNotification({ text: c('Warning').t`Unable to save`, type: 'error' });
-                    }
-                })
-                .catch(noop)
-                .finally(() => setBusy(false));
+            return save(
+                { type: WorkerMessageType.AUTOSAVE_REQUEST, payload: values },
+                { onFailure: () => setAttempt((prev) => prev + 1) }
+            );
         },
     });
 
@@ -162,6 +171,55 @@ export const Autosave: FC<Props> = ({ data }) => {
         }
     }, [shouldUpdate, data]);
 
+    /** Logins with the same credentials on a related website. Asked after the prompt
+     * shows, so a malicious page can't time the lookup. Cleared by "Save as new". */
+    const [relatedLogins, setRelatedLogins] = useMountedState<MaybeNull<LoginItemPreview[]>>(null);
+    const lookingUp = data.type === AutosaveMode.NEW && relatedLogins === null;
+    const showRelatedLogins = data.type === AutosaveMode.NEW && Boolean(relatedLogins?.length);
+
+    useEffect(() => {
+        setRelatedLogins(null);
+        if (data.type !== AutosaveMode.NEW) return;
+
+        let stale = false;
+
+        void sendMessage(
+            contentScriptMessage({
+                type: WorkerMessageType.AUTOSAVE_RELATED_LOGINS,
+                payload: { userIdentifier: data.userIdentifier, password: data.password, iframeUrl: data.iframeUrl },
+            })
+        )
+            .then((response) => (response.type === 'success' ? response.candidates : []))
+            .catch(() => [])
+            .then((candidates) => {
+                if (!stale) setRelatedLogins(candidates);
+            });
+
+        return () => {
+            stale = true;
+        };
+    }, [data.type, data.userIdentifier, data.password, data.iframeUrl]);
+
+    useTelemetryEvent(TelemetryEventName.AutosaveRelatedDisplay, {}, data.telemetry)([visible, showRelatedLogins]);
+
+    const dismissRelated = (dismissReason: 'close' | 'disable' | 'create_new') => {
+        if (showRelatedLogins) {
+            onTelemetry(TelemetryEventName.AutosaveRelatedDismissed, {}, { dismissReason, ...data.telemetry });
+        }
+    };
+
+    const addWebsite = (logins: LoginItemPreview[]) =>
+        save(
+            {
+                type: WorkerMessageType.AUTOSAVE_ADD_URL,
+                payload: {
+                    items: logins.map(({ shareId, itemId }) => ({ shareId, itemId })),
+                    iframeUrl: data.iframeUrl,
+                },
+            },
+            { onSuccess: () => onTelemetry(TelemetryEventName.AutosaveRelatedDone, {}, data.telemetry) }
+        );
+
     const vaultPickerAnchor = useRef<HTMLDivElement>(null);
 
     return (
@@ -170,14 +228,17 @@ export const Autosave: FC<Props> = ({ data }) => {
                 <ToastHeader
                     discardOnClose={shouldDiscard}
                     ref={vaultPickerAnchor}
-                    onClose={() =>
+                    onClose={() => {
                         onTelemetry(
                             TelemetryEventName.AutosaveDismissed,
                             {},
                             { dismissReason: 'close', ...data.telemetry }
-                        )
-                    }
+                        );
+                        dismissRelated('close');
+                    }}
                     title={(() => {
+                        if (showRelatedLogins) return c('Info').t`Add ${domain}?`;
+
                         switch (form.values.type) {
                             case AutosaveMode.NEW:
                                 return (
@@ -199,14 +260,31 @@ export const Autosave: FC<Props> = ({ data }) => {
                             hostname={domain}
                             label={c('Action').t`Disable autosave on this website`}
                             telemetry={data.telemetry}
+                            onPause={() => dismissRelated('disable')}
                         />
                     }
                 />
-                {form.values.step === 'select' && data.type === AutosaveMode.UPDATE ? (
-                    <AutosaveSelect data={data} busy={busy} form={form} />
-                ) : (
-                    <AutosaveForm data={data} busy={busy} form={form} />
-                )}
+                {(() => {
+                    if (showRelatedLogins) {
+                        return (
+                            <AutosaveAddWebsite
+                                busy={busy}
+                                candidates={relatedLogins ?? []}
+                                onAdd={addWebsite}
+                                onSaveAsNew={() => {
+                                    dismissRelated('create_new');
+                                    setRelatedLogins([]);
+                                }}
+                            />
+                        );
+                    }
+
+                    if (form.values.step === 'select' && data.type === AutosaveMode.UPDATE) {
+                        return <AutosaveSelect data={data} busy={busy} form={form} />;
+                    }
+
+                    return <AutosaveForm data={data} busy={busy} disabled={lookingUp} form={form} />;
+                })()}
             </Form>
         </FormikProvider>
     );
