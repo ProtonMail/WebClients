@@ -2,6 +2,7 @@ import DrawerApp from '@proton/components/components/drawer/DrawerApp'
 import PrivateAppContainer from '@proton/components/containers/app/PrivateAppContainer'
 import PrivateMainArea from '@proton/components/containers/layout/PrivateMainArea'
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner'
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner'
 import TopBanners from '@proton/components/containers/topBanners/TopBanners'
 import React from 'react'
 import type { ReactNode } from 'react'
@@ -32,6 +33,7 @@ export function DocumentLayout({ children, documentType, actionMode }: DocumentL
           privateUser ? (
             <TopBanners app={APPS.PROTONDOCS}>
               <PasswordReminderTopBanner />
+              <SessionVerificationTopBanner />
             </TopBanners>
           ) : null
         }
