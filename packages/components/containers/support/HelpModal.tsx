@@ -20,8 +20,8 @@ interface Props extends ModalProps {
 
 const HelpModal = ({ APP_NAME, onOpenBugModal, ...rest }: Props) => {
     const userVoiceLinks: Partial<{ [key in APP_NAMES]: string }> = {
-        [APPS.PROTONMAIL]: 'https://protonmail.uservoice.com/',
-        [APPS.PROTONCALENDAR]: 'https://protonmail.uservoice.com/forums/932842-proton-calendar',
+        [APPS.PROTONMAIL]: 'https://protonmail.uservoice.com/forums/284483-proton-mail-calendar',
+        [APPS.PROTONCALENDAR]: 'https://protonmail.uservoice.com/forums/284483-proton-mail-calendar',
         [APPS.PROTONDRIVE]: 'https://protonmail.uservoice.com/forums/932839-proton-drive',
         [APPS.PROTONVPN_SETTINGS]: 'https://protonmail.uservoice.com/forums/932836-protonvpn',
     };
