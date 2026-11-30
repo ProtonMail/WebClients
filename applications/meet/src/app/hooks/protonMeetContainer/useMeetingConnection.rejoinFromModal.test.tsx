@@ -8,6 +8,7 @@ import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
 import { roomJoined, setReconnectionFailed } from '@proton/meet/store/slices/connectionSlice';
+import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
@@ -15,10 +16,7 @@ import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
 import { useMeetingConnection } from './useMeetingConnection';
 import { useRoomEventHandlers } from './useRoomEventHandlers';
 
-vi.mock('@livekit/components-react', () => ({
-    useRoomContext: vi.fn(),
-    useLocalParticipant: () => ({ isCameraEnabled: false, isMicrophoneEnabled: false }),
-}));
+vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn() }));
 vi.mock('react-router-dom', () => ({ useHistory: vi.fn() }));
 vi.mock('@proton/meet/store/hooks', () => ({
     useMeetDispatch: vi.fn(),
@@ -125,7 +123,8 @@ beforeEach(() => {
     (useRoomContext as unknown as Mock).mockReturnValue(room);
     (useHistory as unknown as Mock).mockReturnValue({ push: vi.fn() });
     (useMeetDispatch as unknown as Mock).mockReturnValue(mockDispatch);
-    (useMeetStore as unknown as Mock).mockReturnValue({ getState: vi.fn() });
+    const deviceManagement = deviceManagementReducer.deviceManagement(undefined, { type: 'init' });
+    (useMeetStore as unknown as Mock).mockReturnValue({ getState: () => ({ deviceManagement }) });
     (useFlag as unknown as Mock).mockReturnValue(false);
     (useMeetCoreClient as unknown as Mock).mockReturnValue(mockMeetCoreClient);
     (useMeetingAuthentication as unknown as Mock).mockReturnValue({ getAccessDetails: mockGetAccessDetails });

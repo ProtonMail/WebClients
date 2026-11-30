@@ -17,6 +17,7 @@ import {
     setInitialAudioState,
     setInitialCameraState,
     setPreferredDeviceAndPersist,
+    setUserMicrophoneIntent,
     showPermissionsModal,
 } from '@proton/meet/store/slices/deviceManagementSlice';
 import {
@@ -77,6 +78,12 @@ import { useDeviceManagement } from './useDeviceManagement/useDeviceManagement';
 import { useMicrophoneVolumeAnalysis } from './useMicrophoneVolumeAnalysis';
 
 const SWITCH_DEVICE_TIMEOUT_MS = 5000;
+
+// LiveKit keeps local tracks published while it reconnects
+const areLocalTracksPublished = (state: ConnectionState) =>
+    state === ConnectionState.Connected ||
+    state === ConnectionState.Reconnecting ||
+    state === ConnectionState.SignalReconnecting;
 
 export const MediaManagementProvider = ({
     children,
@@ -294,7 +301,7 @@ export const MediaManagementProvider = ({
     );
 
     const handleMicrophoneToggle = useCallback(() => {
-        if (room.state === ConnectionState.Connected) {
+        if (areLocalTracksPublished(room.state)) {
             if (isMicrophoneInitializing) {
                 if (mediaToggleTriggerRef.current === 'keyboard_shortcut') {
                     createNotification({ type: 'info', text: c('Info').t`Your microphone is still starting` });
@@ -315,6 +322,7 @@ export const MediaManagementProvider = ({
                 trigger: mediaToggleTriggerRef.current,
             });
 
+            dispatch(setUserMicrophoneIntent(!isMicrophoneEnabled));
             return toggleAudio({
                 isEnabled: !isMicrophoneEnabled,
                 audioDeviceId: selectedMicrophoneId,
@@ -351,7 +359,7 @@ export const MediaManagementProvider = ({
     // - In a meeting: replicates the ParticipantControls camera button.
     // - On prejoin: replicates the DeviceSettings camera button.
     const handleCameraToggle = useCallback(() => {
-        if (room.state === ConnectionState.Connected) {
+        if (areLocalTracksPublished(room.state)) {
             if (isCameraInitializing) {
                 if (mediaToggleTriggerRef.current === 'keyboard_shortcut') {
                     createNotification({ type: 'info', text: c('Info').t`Your camera is still starting` });
@@ -421,7 +429,7 @@ export const MediaManagementProvider = ({
 
     useEffect(() => {
         if (cameraPermission === 'denied') {
-            if (room.state === ConnectionState.Connected) {
+            if (areLocalTracksPublished(room.state)) {
                 void room.localParticipant.setCameraEnabled(false);
             } else {
                 dispatch(setInitialCameraState(false));
@@ -431,7 +439,7 @@ export const MediaManagementProvider = ({
 
     useEffect(() => {
         if (microphonePermission === 'denied') {
-            if (room.state === ConnectionState.Connected) {
+            if (areLocalTracksPublished(room.state)) {
                 void room.localParticipant.setMicrophoneEnabled(false);
             } else {
                 dispatch(setInitialAudioState(false));

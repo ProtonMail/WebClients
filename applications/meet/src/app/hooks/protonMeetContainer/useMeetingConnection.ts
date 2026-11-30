@@ -1,10 +1,9 @@
 import { type MutableRefObject, useEffect, useRef } from 'react';
 
-import { useLocalParticipant, useRoomContext } from '@livekit/components-react';
+import { useRoomContext } from '@livekit/components-react';
 import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
-import { ConnectionState } from 'livekit-client';
 
-import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
+import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import {
     setIsReconnecting,
     roomJoined,
@@ -13,11 +12,12 @@ import {
     setReconnectionFailed,
 } from '@proton/meet/store/slices/connectionSlice';
 import { addKeyRotationLog } from '@proton/meet/store/slices/currentMeeting';
+import { setUserCameraIntent, setUserMicrophoneIntent } from '@proton/meet/store/slices/deviceManagementSlice';
 import {
     selectInitialAudioState,
     selectInitialCameraState,
-    selectIsCameraInitializing,
-    selectIsMicrophoneInitializing,
+    selectUserCameraIntent,
+    selectUserMicrophoneIntent,
 } from '@proton/meet/store/slices/deviceManagementSlice/selectors';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
 import { encryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
@@ -146,6 +146,7 @@ export const useMeetingConnection = ({
     const isPrepareLiveKitConnectionEnabled = useFlag('MeetPrepareLiveKitConnection');
 
     const dispatch = useMeetDispatch();
+    const store = useMeetStore();
     const { getAccessDetails } = useMeetingAuthentication();
     const meetCoreClient = useMeetCoreClient();
     const room = useRoomContext();
@@ -154,31 +155,10 @@ export const useMeetingConnection = ({
     const rejoinControllerRef = useRef<AbortController | null>(null);
     const websocketUrlRef = useRef<string | null>(null);
     const automaticRunStartTimesMsRef = useRef<readonly number[]>([]);
-    const { isCameraEnabled, isMicrophoneEnabled } = useLocalParticipant();
-    const isCameraInitializing = useMeetSelector(selectIsCameraInitializing);
-    const isMicrophoneInitializing = useMeetSelector(selectIsMicrophoneInitializing);
     const initialCameraState = useMeetSelector(selectInitialCameraState);
     const initialAudioState = useMeetSelector(selectInitialAudioState);
-    const lastLiveDeviceStateRef = useRef({ camera: false, microphone: false });
 
     useEffect(() => () => rejoinControllerRef.current?.abort(), []);
-
-    // Not recorded while Disconnected: LiveKit unpublishes local tracks before it reports Disconnected.
-    // A device still initializing keeps its last state, as its track is not published yet.
-    useEffect(() => {
-        const isRoomLive = [
-            ConnectionState.Connected,
-            ConnectionState.Reconnecting,
-            ConnectionState.SignalReconnecting,
-        ].includes(room.state);
-        if (isRoomLive && !isReconnectingRef.current) {
-            const last = lastLiveDeviceStateRef.current;
-            lastLiveDeviceStateRef.current = {
-                camera: isCameraInitializing ? last.camera : isCameraEnabled,
-                microphone: isMicrophoneInitializing ? last.microphone : isMicrophoneEnabled,
-            };
-        }
-    });
 
     // Shared connect sequence used by both the initial join (useJoinFlow) and reconnection.
     const connectWithMls = useStableCallback(
@@ -284,11 +264,8 @@ export const useMeetingConnection = ({
                 // Start device init concurrently with connect so the camera track is included in the initial SDP
                 // offer rather than a post-connect renegotiation (on Safari with H264 that can fail silently).
                 const t2 = performance.now();
-                // Until the devices settle, a rejoin restores what this join asked for
-                lastLiveDeviceStateRef.current = {
-                    camera: desiredCameraState ?? initialCameraState,
-                    microphone: desiredMicrophoneState ?? initialAudioState,
-                };
+                dispatch(setUserCameraIntent(desiredCameraState ?? initialCameraState));
+                dispatch(setUserMicrophoneIntent(desiredMicrophoneState ?? initialAudioState));
                 deviceInitMs = initializeDevices({
                     timeoutMs: 5 * SECOND,
                     desiredCameraState,
@@ -400,9 +377,6 @@ export const useMeetingConnection = ({
 
         const meetingLinkName = meetingLinkNameRef.current;
 
-        const { camera: cameraEnabledBeforeRejoin, microphone: microphoneEnabledBeforeRejoin } =
-            lastLiveDeviceStateRef.current;
-
         const leaveMlsGroup = () =>
             isHandleStalledLiveKitReconnectEnabled
                 ? leaveMeetingOrRestart(meetCoreClient, reportMeetError)
@@ -436,13 +410,14 @@ export const useMeetingConnection = ({
 
         const rejoin = async () => {
             await leaveRoomAndMeetCore();
+            const state = store.getState();
             await connectWithMls({
                 meetingLinkName,
                 meetingPassword,
                 displayName,
                 timeoutMs: 20 * SECOND,
-                desiredCameraState: cameraEnabledBeforeRejoin,
-                desiredMicrophoneState: microphoneEnabledBeforeRejoin,
+                desiredCameraState: selectUserCameraIntent(state) ?? selectInitialCameraState(state),
+                desiredMicrophoneState: selectUserMicrophoneIntent(state) ?? selectInitialAudioState(state),
                 resetParticipantsBeforeFetch: true,
                 signal,
                 recoverStalledMeetCore: isHandleStalledLiveKitReconnectEnabled,
