@@ -260,7 +260,7 @@ await createWindow(ctx.session);
 const coldLaunchDeepLink = pickDeepLinkFromArgv(process.argv);
 if (coldLaunchDeepLink) handleDeepLink(coldLaunchDeepLink, ctx);
 
-if (!isE2E()) startUpdater(ctx.session);
+if (!isE2E() && !isMAS()) startUpdater(ctx.session);
 
 // Quit when all windows are closed, except on macOS. There, it's common
 // for applications and their menu bar to stay active until the user quits
