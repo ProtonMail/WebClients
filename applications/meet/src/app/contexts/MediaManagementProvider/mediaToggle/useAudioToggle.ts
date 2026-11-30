@@ -31,6 +31,7 @@ import { useIsNoiseCancellationDisabledByDefault } from '../../../processors/noi
 import { useNoiseCancellationModel } from '../../../processors/noise-cancellation/useNoiseCancellationModel';
 import { audioQuality } from '../../../qualityConstants';
 import type { AudioToggleParams, SwitchActiveDevice, ToggleAudioType } from '../../../types';
+import { type ClockTransition, watchAudioContextClock } from '../../../utils/audioContextClock';
 import { outputlessAudioContextOptions } from '../../../utils/browser';
 import { waitForPendingDeviceTrack } from '../../../utils/enableDeviceTrack';
 import type { MeetAudioContext } from '../../../utils/meet-audio-context';
@@ -103,6 +104,7 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
     const noiseFilterProcessor = useRef<AudioTrackProcessor | null>(null);
     /** Dedicated AudioContext for sample rate pinned models — only closed on unmount */
     const audioContext = useRef<AudioContext | null>(null);
+    const stopProcessorClockWatch = useRef<(() => void) | null>(null);
     /** Track ID the processor is currently attached to, used to detect track replacement */
     const attachedTrackId = useRef<string | null>(null);
     /** Incremented on abandon to invalidate in-flight setProcessor calls */
@@ -148,6 +150,24 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
         }
     };
 
+    const reportProcessorClockTransition = useStableCallback(
+        (transition: Exclude<ClockTransition, { type: 'none' }>) => {
+            if (transition.type === 'froze') {
+                reportError('Noise filter audio context clock froze while running', {
+                    level: 'warning',
+                    tags: { feature: 'noise-cancellation', noiseCancellationModel: noiseCancellationModel.id },
+                });
+                return;
+            }
+
+            reportError('Noise filter audio context clock recovered after being frozen', {
+                level: 'warning',
+                context: { frozenForMs: transition.frozenForMs },
+                tags: { feature: 'noise-cancellation', noiseCancellationModel: noiseCancellationModel.id },
+            });
+        }
+    );
+
     /** Chromium clocks an output-less context off a timer, which drifts against the mic. */
     const getProcessorAudioContext = () => {
         const requiredSampleRate = noiseCancellationModel.audioContextSampleRate;
@@ -167,6 +187,7 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
         const options = outputlessAudioContextOptions({ sampleRate: requiredSampleRate });
         const ctx = new Ctor(options);
         audioContext.current = ctx;
+        stopProcessorClockWatch.current = watchAudioContextClock(ctx, reportProcessorClockTransition);
         debugLog('noiseFilter:audio-context-created', {
             sampleRate: ctx.sampleRate,
             filter: noiseCancellationModel.id,
@@ -286,6 +307,9 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
     /** Full cleanup: abandons processor refs AND closes the dedicated AudioContext. Only used on unmount. */
     const destroyNoiseFilter = () => {
         abandonNoiseFilter();
+
+        stopProcessorClockWatch.current?.();
+        stopProcessorClockWatch.current = null;
 
         const ctx = audioContext.current;
         audioContext.current = null;

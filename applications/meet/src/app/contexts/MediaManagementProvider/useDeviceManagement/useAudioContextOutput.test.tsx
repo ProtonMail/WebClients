@@ -786,33 +786,32 @@ describe('useAudioContextOutput', () => {
             ]);
         });
 
-        it('does not watch the clock outside Firefox', async () => {
-            browserHelpersMocks.isFirefox.mockReturnValue(false);
-            const { audioContext, dispatch, reportMeetError, advance, startWatching } = setupRunningWatch();
+        it.each([
+            { setting: 'outside Firefox', isFirefox: false, isFlagOn: true },
+            { setting: 'in Firefox with the flag off', isFirefox: true, isFlagOn: false },
+        ])(
+            'reports a frozen clock and its recovery $setting without marking playback frozen',
+            async ({ isFirefox, isFlagOn }) => {
+                browserHelpersMocks.isFirefox.mockReturnValue(isFirefox);
+                unleashMocks.useFlag.mockReturnValue(isFlagOn);
+                const { audioContext, dispatch, reportMeetError, advance, startWatching } = setupRunningWatch();
 
-            await startWatching();
-            audioContext.freezeClock();
-            await advance(2 * FROZEN_CLOCK_MS);
-            audioContext.unfreezeClock();
-            await advance(CLOCK_SAMPLE_MS);
+                await startWatching();
+                audioContext.freezeClock();
+                await advance(FROZEN_CLOCK_MS);
+                audioContext.unfreezeClock();
+                await advance(CLOCK_SAMPLE_MS);
 
-            expect(playbackStatuses(dispatch)).toEqual(['running']);
-            expect(reportMeetError).not.toHaveBeenCalled();
-        });
-
-        it('does not watch the clock while the flag is off', async () => {
-            unleashMocks.useFlag.mockReturnValue(false);
-            const { audioContext, dispatch, reportMeetError, advance, startWatching } = setupRunningWatch();
-
-            await startWatching();
-            audioContext.freezeClock();
-            await advance(2 * FROZEN_CLOCK_MS);
-            audioContext.unfreezeClock();
-            await advance(CLOCK_SAMPLE_MS);
-
-            expect(playbackStatuses(dispatch)).toEqual(['running']);
-            expect(reportMeetError).not.toHaveBeenCalled();
-        });
+                expect(playbackStatuses(dispatch)).not.toContain('frozen');
+                expect(reportMeetError.mock.calls).toEqual([
+                    [FROZEN_REPORT, { level: 'warning' }],
+                    [
+                        RECOVERED_REPORT,
+                        { level: 'warning', context: { frozenForMs: FROZEN_CLOCK_MS + CLOCK_SAMPLE_MS } },
+                    ],
+                ]);
+            }
+        );
 
         it('leaves a suspended context to recovery', async () => {
             const { audioContext, dispatch, reportMeetError, advance, startWatching } = setupRunningWatch();
