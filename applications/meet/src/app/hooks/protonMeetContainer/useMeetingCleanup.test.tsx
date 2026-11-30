@@ -99,7 +99,7 @@ describe('useMeetingCleanup', () => {
         useMeetCoreClientMock.mockReturnValue(mockMeetCoreClient);
     });
 
-    it('resets meeting state without disconnecting when disconnect is not requested', () => {
+    it('resets meeting state, disconnects the room, leaves the meeting and stops PiP', () => {
         const store = createMockStore();
         const params = createParams();
         const { result } = renderHook(() => useMeetingCleanup(params), {
@@ -121,26 +121,24 @@ describe('useMeetingCleanup', () => {
         expect(params.disallowHealthCheck).toHaveBeenCalledTimes(1);
         expect(params.cleanupMlsState).toHaveBeenCalledTimes(1);
 
-        expect(mockRoom.disconnect).not.toHaveBeenCalled();
-        expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
-        expect(params.stopPiP).not.toHaveBeenCalled();
+        expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+        expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+        expect(params.stopPiP).toHaveBeenCalledTimes(1);
     });
 
-    it('disconnects the room, leaves the meeting and stops PiP when disconnect is requested', () => {
+    it('disconnects the room without leaving meet-core when the meeting was ended', () => {
         const store = createMockStore();
         const params = createParams();
         const { result } = renderHook(() => useMeetingCleanup(params), {
             wrapper: createTestWrapper(store),
         });
 
-        result.current.cleanupMeeting({ disconnect: true });
+        result.current.cleanupMeeting({ meetingEnded: true });
 
         expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
-        expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
         expect(params.stopPiP).toHaveBeenCalledTimes(1);
-
+        expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
         expect(store.getState().connection.joinedRoom).toBe(false);
-        expect(params.meetingLinkNameRef.current).toBe('');
     });
 
     it('reports a failed leave instead of leaving it unhandled', async () => {
@@ -150,7 +148,7 @@ describe('useMeetingCleanup', () => {
             wrapper: createTestWrapper(createMockStore()),
         });
 
-        result.current.cleanupMeeting({ disconnect: true });
+        result.current.cleanupMeeting();
 
         await vi.waitFor(() =>
             expect(reportMeetError).toHaveBeenCalledWith('Failed to leave meeting', { context: { error } })
@@ -163,7 +161,7 @@ describe('useMeetingCleanup', () => {
             wrapper: createTestWrapper(createMockStore()),
         });
 
-        result.current.cleanupMeeting({ disconnect: true });
+        result.current.cleanupMeeting();
 
         await expect(mockMeetCoreClient.leaveMeeting.mock.results[0].value).rejects.toBe(
             MeetCoreErrorEnum.ParticipantNotFound
@@ -178,7 +176,7 @@ describe('useMeetingCleanup', () => {
             wrapper: createTestWrapper(createMockStore()),
         });
 
-        result.current.cleanupMeeting({ disconnect: true });
+        result.current.cleanupMeeting();
 
         await expect(mockMeetCoreClient.leaveMeeting.mock.results[0].value).rejects.toBe(error);
         expect(reportMeetError).not.toHaveBeenCalled();
@@ -190,7 +188,7 @@ describe('useMeetingCleanup', () => {
             wrapper: createTestWrapper(createMockStore()),
         });
 
-        result.current.cleanupMeeting({ disconnect: true });
+        result.current.cleanupMeeting();
 
         await vi.waitFor(() =>
             expect(reportMeetError).toHaveBeenCalledWith('Failed to leave meeting', {
@@ -210,7 +208,7 @@ describe('useMeetingCleanup', () => {
             wrapper: createTestWrapper(store),
         });
 
-        result.current.cleanupMeeting({ disconnect: true });
+        result.current.cleanupMeeting();
 
         expect(meetingLinkNamesWhenCancelled).toEqual(['meeting-abc']);
         expect(params.meetingLinkNameRef.current).toBe('');

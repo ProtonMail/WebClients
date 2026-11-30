@@ -9,6 +9,7 @@ export interface MeetContextValues {
     handleMeetingLockToggle: () => Promise<void>;
     assignHost: (participantUuid: string) => Promise<void>;
     getKeychainIndexInformation: () => (number | undefined)[];
+    isConnectionLost: boolean;
 }
 
 export const MeetContext = createContext<MeetContextValues>({
@@ -20,6 +21,7 @@ export const MeetContext = createContext<MeetContextValues>({
     handleMeetingLockToggle: () => Promise.resolve(),
     assignHost: () => Promise.resolve(),
     getKeychainIndexInformation: () => [],
+    isConnectionLost: false,
 });
 
 export const useMeetContext = () => {

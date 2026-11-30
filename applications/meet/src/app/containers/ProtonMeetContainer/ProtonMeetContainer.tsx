@@ -348,14 +348,10 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     };
 
     const handleLeave = () => {
-        cleanupMeeting({ disconnect: true });
+        cleanupMeeting();
         clearLoaderState();
         clearSentryReportErrorCounts();
         prepareUpsell();
-    };
-
-    const handleUngracefulLeave = () => {
-        cleanupMeeting({ disconnect: true });
     };
 
     const endMeetingForAll = async () => {
@@ -363,12 +359,13 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
             await meetCoreClient.endMeeting();
         } catch (error) {
             reportMeetError('Unable to end meeting for all', { context: { error } });
+            throw error;
         }
     };
 
     const handleEndMeeting = async () => {
         await endMeetingForAll();
-        cleanupMeeting();
+        cleanupMeeting({ meetingEnded: true });
     };
 
     const handleMeetingExpired = async () => {
@@ -376,11 +373,12 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         if (isLocalParticipantAdminOrHost || isGuestAdmin) {
             isExpiringRef.current = true;
             dispatch(setUpsellModalType(getMeetingExpiredHostModalType({ isPaidUser, isSubUser })));
-            await endMeetingForAll();
+            const meetingEnded = await endMeetingForAll().then(
+                () => true,
+                () => false
+            );
             if (isExpiringRef.current) {
-                void room.disconnect();
-                void stopPiP();
-                cleanupMeeting();
+                cleanupMeeting({ meetingEnded });
                 history.push('/dashboard');
             }
         } else {
@@ -553,7 +551,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
                             outcome: 'success',
                         });
                         dispatch(setReconnectionFailed(false));
-                        handleUngracefulLeave();
+                        cleanupMeeting();
                     }}
                 />
             )}

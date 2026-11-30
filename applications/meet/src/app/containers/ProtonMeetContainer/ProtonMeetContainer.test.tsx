@@ -198,6 +198,18 @@ describe('ProtonMeetContainer meeting expiry', () => {
         expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
     });
 
+    it('still takes the host out of the room and leaves the meeting when ending it fails', async () => {
+        setState(guestHost);
+        mockMeetCoreClient.endMeeting.mockRejectedValueOnce(new Error('end failed'));
+
+        await expireMeeting();
+
+        expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+        expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+        expect(mockHistory.push).toHaveBeenCalledTimes(1);
+        expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+    });
+
     it('leaves once when the server deletes the room while the host ends it', async () => {
         setState(signedInHost, { value: { hasPaidMeet: true } });
         mockMeetCoreClient.endMeeting.mockImplementationOnce(async () => {
