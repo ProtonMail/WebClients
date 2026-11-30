@@ -52,7 +52,7 @@ export function getNewDocumentHref(node: DocumentNode, canOrganize: boolean, loc
  * Creates a document of `documentType` in `getSiblingFolder`, under `name` or the one Drive offers when that is taken,
  * as docs-core `UseCase/CreateNewDocument.ts` and `UseCase/DuplicateDocument.ts` do.
  */
-async function createDocumentNextTo(
+export async function createDocumentNextTo(
   node: DocumentNode | undefined,
   canOrganize: boolean,
   driveCompat: DriveCompat,

@@ -7,7 +7,8 @@ import { CompatRouter, Link, Route, Routes, useLocation } from 'react-router-dom
 import { ConfigContext } from '@proton/app-context/configContext'
 import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
-import { getDrive } from '@proton/drive/sdk'
+import { MemberRole, generateNodeUid, getDrive } from '@proton/drive/sdk'
+import { SupportedProtonDocsMimeTypes } from '@proton/shared/lib/drive/constants'
 import { setLocation } from '@proton/vitest-config/setLocation'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
@@ -35,6 +36,7 @@ vi.mock('@proton/unleash/useFlag', () => ({
 vi.mock('@proton/shared/lib/helpers/location')
 vi.mock('@proton/account/userSettings/hooks', () => ({ useGetUserSettings: () => async () => ({}) }))
 vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [{ DisplayName: '', Name: 'member', Email: '' }] }))
+vi.mock('@proton/account/addresses/hooks', () => ({ useGetAddresses: () => async () => [] }))
 // The app shell and its headers need the whole app around them
 vi.mock('./__components/DocumentShell', () => ({
   DocumentShell: ({
@@ -61,8 +63,15 @@ vi.mock('@proton-docs/realtime-sdk', async () => ({
   version: '0.0.0',
 }))
 const mockCreateSession = vi.fn()
-const mockClient = { createSession: mockCreateSession, prefetchBootstrap: () => ({ confirm: () => {}, end: () => {} }) }
+const mockClient = {
+  createSession: mockCreateSession,
+  prefetchBootstrap: () => ({ confirm: () => {}, end: () => {} }),
+  seedInitialCommit: vi.fn(async () => ({ commitId: 'COMMIT' })),
+}
 vi.mock('./__utils/useRealtimeClient', () => ({ useRealtimeClient: () => mockClient }))
+// The editor's import runs in its frame, which a test has none of
+const CONVERTED = new Uint8Array([7])
+vi.mock('./__utils/convertInFrame', () => ({ convertInFrame: vi.fn(async () => CONVERTED) }))
 vi.mock('@proton/app-context/useNotifications', () => ({
   useNotifications: () => ({ createNotification: vi.fn() }),
 }))
@@ -102,6 +111,13 @@ describe('DocumentPageV2', () => {
       getNode,
       getNodeHierarchy,
       getMyFilesRootFolder,
+      getAvailableName: async (_parentUid: string, name: string) => name,
+      getFileDownloader: async () => ({
+        downloadToStream: (stream: WritableStream) => {
+          const written = stream.getWriter().write(new Uint8Array([1]))
+          return { completion: () => written }
+        },
+      }),
     } as unknown as ReturnType<typeof getDrive>)
     // The document is the last item of its hierarchy
     getNodeHierarchy.mockImplementation(async (uid: string) => [
@@ -126,7 +142,7 @@ describe('DocumentPageV2', () => {
   })
 
   test('an unsupported mode shows its error and a way home', async () => {
-    renderAt('/doc2?mode=convert&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc2?mode=open-url&token=TOKEN&linkId=LINK')
 
     expect(screen.getByTestId('invalid-openaction-error')).toHaveTextContent('This link is not supported on this page.')
     expect(screen.getByText('Error header')).toBeInTheDocument()
@@ -151,9 +167,47 @@ describe('DocumentPageV2', () => {
   test('resolves the URL it is on, not the one the app loaded', async () => {
     renderAt('/recents')
 
-    await userEvent.click(screen.getByRole('link', { name: 'Convert' }))
+    await userEvent.click(screen.getByRole('link', { name: 'Public link' }))
 
     expect(screen.getByTestId('invalid-openaction-error')).toHaveTextContent('This link is not supported on this page.')
+  })
+
+  test('mode convert converts the file into a document next to it, seeds it, then opens it', async () => {
+    getNodeHierarchy.mockImplementation(async (uid: string) => [
+      { uid: generateNodeUid('VOLUME', 'FOLDER'), directRole: MemberRole.Editor },
+      {
+        uid,
+        parentUid: generateNodeUid('VOLUME', 'FOLDER'),
+        name: 'Report.docx',
+        mediaType: SupportedProtonDocsMimeTypes.docx,
+        directRole: MemberRole.Inherited,
+      },
+    ])
+    renderAt('/doc2?mode=convert&volumeId=VOLUME&linkId=LINK')
+
+    await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
+    expect(driveCompat.createDocumentNode).toHaveBeenCalledWith(
+      { volumeId: 'VOLUME', linkId: 'FOLDER' },
+      'Report',
+      'doc',
+    )
+    expect(mockClient.seedInitialCommit).toHaveBeenCalledWith({
+      nodeMeta: { volumeId: 'MY_VOLUME', linkId: 'NEW_DOC' },
+      state: CONVERTED,
+    })
+  })
+
+  test('mode convert converts the file, and a file of no convertible type shows its error with no Try again', async () => {
+    renderAt('/doc2?mode=convert&volumeId=VOLUME&linkId=LINK')
+
+    expect(screen.getByRole('status')).toHaveTextContent('Converting document…')
+    await waitFor(() =>
+      expect(screen.getByTestId('invalid-openaction-error')).toHaveTextContent(
+        'Failed to import document due to unsupported file format.',
+      ),
+    )
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument()
+    expect(driveCompat.createDocumentNode).not.toHaveBeenCalled()
   })
 
   test('open-url-reauth goes back to the public document on /doc2, under the account the user app is on', () => {
@@ -465,7 +519,7 @@ describe('DocumentPageV2', () => {
                         element={
                           <>
                             Recents page
-                            <Link to="/doc2?mode=convert&volumeId=VOLUME&linkId=LINK">Convert</Link>
+                            <Link to="/doc2?mode=open-url&token=TOKEN&linkId=LINK">Public link</Link>
                           </>
                         }
                       />

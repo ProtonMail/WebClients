@@ -724,7 +724,7 @@ function nodeUid({ volumeId, linkId }: PrivateNodeMeta) {
 }
 
 /** Resolves with `promise`, or rejects once `ms` pass first, or at once on abort, so nothing builds on a late frame */
-function within<T>(promise: Promise<T>, ms: number, signal: AbortSignal): Promise<T> {
+export function within<T>(promise: Promise<T>, ms: number, signal: AbortSignal): Promise<T> {
   return new Promise((resolve, reject) => {
     signal.throwIfAborted()
     const timeout = setTimeout(() => reject(new Error(`Editor frame was not ready within ${ms} ms`)), ms)

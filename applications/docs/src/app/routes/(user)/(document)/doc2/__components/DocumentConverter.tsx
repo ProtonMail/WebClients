@@ -1,0 +1,126 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom-v5-compat'
+
+import { useGetAddresses } from '@proton/account/addresses/hooks'
+import { useConfig } from '@proton/app-context/useConfig'
+import useAuthentication from '@proton/components/hooks/useAuthentication'
+import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
+import { EditorSystemMode } from '@proton/docs-shared/EditorSystemMode'
+import { getDocumentActionUrl } from '@proton/docs-shared/URL/getDocumentActionUrl'
+import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
+import { getDrive } from '@proton/drive/sdk'
+import useEffectOnce from '@proton/hooks/useEffectOnce'
+import { useGetFlag } from '@proton/unleash/useGetFlag'
+
+import { EditorFrame } from '~/components/document/EditorFrame'
+import { useApplication } from '~/utils/application-context'
+import { DOCUMENT_V2_PATH } from '~/utils/docs-url-bar'
+
+import { ConversionFailure, convertFile, downloadFile } from '../__utils/convertFile'
+import { convertInFrame } from '../__utils/convertInFrame'
+import { createDocumentNextTo, trashNode } from '../__utils/documentFileActions'
+import { createFramePromise } from '../__utils/useDocumentLoader'
+import { useIsEditorDarkMode } from '../__utils/useEditorBasics'
+import { useRealtimeClient } from '../__utils/useRealtimeClient'
+import { DocumentShell } from './DocumentShell'
+import { LoadingScreen } from './LoadingScreen'
+import { OpenActionError } from './OpenActionError'
+
+export type DocumentConverterProps = { source: NodeMeta; driveCompat: DriveCompat; onRetry: () => void }
+
+/**
+ * `/doc2?mode=convert`: converts the imported file `source` into a new document (`convertFile`), in an editor frame of
+ * its own under the Loading Screen, then replaces the URL with the doc2 URL that opens the document. A spreadsheet goes
+ * to legacy sheets' conversion. Runs once per mount: unmounting leaves the URL alone. Adapted from
+ * `applications/docs/src/app/routes/(user)/(document)/doc/__components/DocumentConverter.tsx`, which shows its steps
+ * as text and a raw error.
+ */
+export function DocumentConverter({ source, driveCompat, onRetry }: DocumentConverterProps) {
+  const { logger } = useApplication()
+  const { APP_VERSION } = useConfig()
+  const client = useRealtimeClient()
+  const getAddresses = useGetAddresses()
+  const isFlagEnabled = useGetFlag()
+  const { getLocalID } = useAuthentication()
+  const navigate = useNavigate()
+  const isDarkMode = useIsEditorDarkMode()
+  const [frame] = useState(createFramePromise)
+  const [failure, setFailure] = useState<ConversionFailure>()
+
+  useEffectOnce(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+
+    convertFile(
+      source,
+      {
+        getNodeHierarchy: (nodeUid) => getDrive().getNodeHierarchy(nodeUid),
+        download: downloadFile,
+        convert: async (data, dataType, convertSignal) => {
+          const [address] = await getAddresses()
+          return convertInFrame(
+            frame.promise,
+            { data, dataType },
+            { userAddress: address?.Email ?? '', appVersion: APP_VERSION, isFlagEnabled, logger },
+            convertSignal,
+          )
+        },
+        createDocument: (node, canOrganize, name) => createDocumentNextTo(node, canOrganize, driveCompat, name, 'doc'),
+        client,
+        trash: trashNode,
+        logger,
+      },
+      signal,
+    ).then(
+      (result) => {
+        if (signal.aborted) {
+          return
+        }
+        if (result.kind === 'spreadsheet') {
+          // Replaced, so Back doesn't come here again
+          window.location.replace(
+            getDocumentActionUrl({ type: 'sheet', mode: 'convert', ...source }, getLocalID()).toString(),
+          )
+          return
+        }
+        const { volumeId, linkId } = result.document
+        const search = new URLSearchParams({ mode: 'open', volumeId, linkId })
+        navigate({ pathname: DOCUMENT_V2_PATH, search: `?${search}` }, { replace: true })
+      },
+      (error) => {
+        if (signal.aborted) {
+          return
+        }
+        logger.error('Failed to convert a file', error)
+        setFailure(
+          error instanceof ConversionFailure ? error : new ConversionFailure('conversionFailed', { cause: error }),
+        )
+      },
+    )
+
+    return () => controller.abort()
+  })
+
+  if (failure) {
+    // Trying again would convert the same file to the same end
+    const isRetryable = failure.reason !== 'unsupportedFormat' && failure.reason !== 'convertTooLarge'
+    return (
+      <OpenActionError
+        reason={failure.reason}
+        message={failure.editorMessage}
+        onRetry={isRetryable ? onRetry : undefined}
+      />
+    )
+  }
+
+  return (
+    <DocumentShell header={null} loadingScreen={<LoadingScreen status="converting" />}>
+      <EditorFrame
+        onFrameReady={frame.resolve}
+        systemMode={EditorSystemMode.Edit}
+        logger={logger}
+        isDarkMode={isDarkMode}
+      />
+    </DocumentShell>
+  )
+}

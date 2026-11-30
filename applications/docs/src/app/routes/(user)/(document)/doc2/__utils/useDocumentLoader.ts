@@ -5,7 +5,8 @@ import { DocsLoadMark, markDocsLoad } from './loadMarks'
 
 const nextStatus = (_previous: LoaderStatus, next: LoaderStatus) => next
 
-function createFramePromise() {
+/** The editor frame, as a promise its `onFrameReady` resolves */
+export function createFramePromise() {
   let resolve: (frame: HTMLIFrameElement) => void = () => {}
   const promise = new Promise<HTMLIFrameElement>((resolveFrame) => (resolve = resolveFrame))
   return { promise, resolve }
