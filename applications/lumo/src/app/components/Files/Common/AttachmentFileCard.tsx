@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import CircularProgress from '@proton/components/components/progress/CircularProgress';
+import { ProgressRing } from '@proton/charts/ProgressRing';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 
 import { setNativeComposerVisibility } from '../../../remote/nativeComposerBridgeHelpers';
@@ -55,7 +55,7 @@ const FilePreview = ({ processing, previewUrl, previewText, filename, mimeTypeIc
     if (processing) {
         return (
             <div className="file-card-preview flex-1 min-h-0 flex items-center justify-center">
-                <CircularProgress progress={75} size={28} />
+                <ProgressRing progress={75} size={28} />
             </div>
         );
     }
@@ -100,7 +100,7 @@ const RemoveButton = ({ processing, onRemove }: RemoveButtonProps) => {
         return (
             <Tooltip title={c('collider_2025:Info').t`Processing file...`}>
                 <span className="file-card-dismiss-button p-0.5 file-card-progress border radius-full lumo-bg-panel-elevated">
-                    <CircularProgress progress={75} size={15} />
+                    <ProgressRing progress={75} size={15} />
                 </span>
             </Tooltip>
         );

@@ -1,0 +1,47 @@
+// In viewbox units, so the ring thickens with its size. `ProgressRing` overrides it inline for `strokeWidth`.
+$stroke-width: 3px;
+
+.progress-ring {
+	&-track {
+		stroke: var(--background-strong);
+		stroke-width: $stroke-width;
+		fill: none;
+	}
+
+	&-arc {
+		stroke: var(--signal-success);
+		stroke-width: $stroke-width;
+		fill: none;
+		animation: anime-progress-ring-fill 2s reverse;
+		transition: stroke-dasharray 0.3s;
+		transform: rotate(-90deg);
+		transform-origin: center;
+	}
+
+	&-label {
+		fill: var(--text-norm);
+	}
+
+	&--warning &-arc {
+		stroke: var(--signal-warning);
+	}
+
+	&--danger &-arc {
+		stroke: var(--signal-danger);
+	}
+
+	&--current &-track {
+		stroke: currentcolor;
+		stroke-opacity: 0.2;
+	}
+
+	&--current &-arc {
+		stroke: currentcolor;
+	}
+}
+
+@keyframes anime-progress-ring-fill {
+	to {
+		stroke-dasharray: 0 100;
+	}
+}

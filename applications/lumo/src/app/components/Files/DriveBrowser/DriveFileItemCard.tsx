@@ -13,7 +13,7 @@ import { LumoIcon } from '../../LumoIcon/LumoIcon';
 import { formatFileSize } from '../fileUtils';
 
 interface FileItemAction {
-    icon?: React.ComponentType<{ size?: number }>;
+    icon?: React.ComponentType<{ size?: number }> | React.ReactNode;
     iconName?: string;
     label: string;
     onClick: (e: React.MouseEvent) => void;
