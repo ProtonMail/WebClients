@@ -4,7 +4,7 @@ import {
     buildOrgAndUserEntitlementChecks,
     prodCatalogGrantsForTesting,
 } from '../../testing/prodCatalogGrantsForTesting';
-import { organizationMember } from '../../testing/usersWhoCannotReadSubscriptions';
+import { organizationMember, usersWhoCannotReadSubscriptions } from '../../testing/usersWhoCannotReadSubscriptions';
 import { ADDON_NAMES, PLANS } from '../constants';
 import type { PlanIDs } from '../interface';
 import { EntitlementName } from './entitlement-names';
@@ -248,18 +248,32 @@ describe('hasGroupMail', () => {
         expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).hasGroupMail).toBe(false);
     });
 
-    it('returns true when groups and mail come from different subscriptions', () => {
+    it('returns false when groups and mail come from different subscriptions', () => {
         expect(
             buildOrgAndUserEntitlementChecks({ subscriptionPlans: [PLANS.DRIVE_BUSINESS, PLANS.MAIL] }).hasGroupMail
+        ).toBe(false);
+    });
+
+    it('returns true when one of several subscriptions grants both groups and mail', () => {
+        expect(
+            buildOrgAndUserEntitlementChecks({ subscriptionPlans: [PLANS.LUMO, PLANS.BUNDLE_BIZ_2025] }).hasGroupMail
         ).toBe(true);
     });
 
-    it('returns true for a member who cannot read the organization subscriptions', () => {
-        expect(
-            buildOrgAndUserEntitlementChecks({ subscriptionPlans: [PLANS.VISIONARY], ...organizationMember })
-                .hasGroupMail
-        ).toBe(true);
+    it.each(usersWhoCannotReadSubscriptions)('returns true for $case when the organization has group mail', (user) => {
+        expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [PLANS.VISIONARY], ...user }).hasGroupMail).toBe(
+            true
+        );
     });
+
+    it.each(usersWhoCannotReadSubscriptions)(
+        'returns false for $case when the organization has groups without mail',
+        (user) => {
+            expect(
+                buildOrgAndUserEntitlementChecks({ subscriptionPlans: [PLANS.PASS_BUSINESS], ...user }).hasGroupMail
+            ).toBe(false);
+        }
+    );
 
     it('returns false without entitlements', () => {
         expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [] }).hasGroupMail).toBe(false);

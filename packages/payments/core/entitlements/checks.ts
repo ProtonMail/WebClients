@@ -101,13 +101,10 @@ export const entitlementChecksForSelection = {
     hasServiceAccounts: (r) => r.hasEntitlement(EntitlementName.MaxServiceAccounts),
 
     /**
-     * Should be `r.hasMatchingSubscription({ includes: [EntitlementName.Groups, EntitlementName.FlagsInbox] })`:
-     * group mail needs one subscription that grants both. It checks the organization instead because non-admin
-     * members (and MSP subsidiary admins) can't read the subscriptions, so `hasMatchingSubscription` is always false
-     * for them, and they use the groups pages. Migrate once members can read per-subscription entitlements; the same
-     * blocker affects every other `hasMatchingSubscription` check in this registry.
+     * Group mail needs one subscription that grants both groups and mail: groups from one subscription (for example a
+     * `meetmobile2026` store subscription) and mail from another don't add up to it.
      */
-    hasGroupMail: (r) => r.hasEntitlement(EntitlementName.Groups) && r.hasEntitlement(EntitlementName.FlagsInbox),
+    hasGroupMail: (r) => r.hasMatchingSubscription({ includes: [EntitlementName.Groups, EntitlementName.FlagsInbox] }),
 
     /**
      * Temporary: no entitlement names this capability yet. Replace with `org-mailbox-migration` once P2-2865 adds it.
