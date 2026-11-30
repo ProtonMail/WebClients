@@ -83,6 +83,7 @@ export const selectDisconnectedActiveDevices = (state: MeetState) => state.devic
 export const selectInitialCameraState = (state: MeetState) => state.deviceManagement.initialCameraState;
 export const selectInitialAudioState = (state: MeetState) => state.deviceManagement.initialAudioState;
 export const selectUserCameraIntent = (state: MeetState) => state.deviceManagement.userCameraIntent;
+export const selectUserMicrophoneIntent = (state: MeetState) => state.deviceManagement.userMicrophoneIntent;
 export const selectIsMicrophoneInitializing = (state: MeetState) => state.deviceManagement.isMicrophoneInitializing;
 export const selectIsCameraInitializing = (state: MeetState) => state.deviceManagement.isCameraInitializing;
 export const selectAudioPlaybackStatus = (state: MeetState) => state.deviceManagement.audioPlaybackStatus;

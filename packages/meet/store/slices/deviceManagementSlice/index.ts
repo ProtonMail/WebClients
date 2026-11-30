@@ -38,6 +38,7 @@ const deviceManagementInitialState: DeviceManagementState = {
     initialCameraState: false,
     initialAudioState: false,
     userCameraIntent: null,
+    userMicrophoneIntent: null,
     isMicrophoneInitializing: false,
     isCameraInitializing: false,
     audioPlaybackStatus: 'blocked',
@@ -163,6 +164,9 @@ const slice = createSlice({
         },
         setUserCameraIntent: (state, action: PayloadAction<boolean | null>) => {
             state.userCameraIntent = action.payload;
+        },
+        setUserMicrophoneIntent: (state, action: PayloadAction<boolean>) => {
+            state.userMicrophoneIntent = action.payload;
         },
         setDevicesInitializing: (state, action: PayloadAction<{ microphone?: boolean; camera?: boolean }>) => {
             state.isMicrophoneInitializing = action.payload.microphone ?? state.isMicrophoneInitializing;
@@ -300,6 +304,7 @@ export const {
     setInitialCameraState,
     setInitialAudioState,
     setUserCameraIntent,
+    setUserMicrophoneIntent,
     setDevicesInitializing,
     setAudioPlaybackStatus,
     dismissPermissionsModal,

@@ -44,8 +44,9 @@ export interface DeviceManagementState {
     initialCameraState: boolean;
     initialAudioState: boolean;
 
-    // User intent, used to store the user's intent when the camera is toggled manually
+    // Whether the user wants each device on, which a rejoin restores. Unplugging a device keeps it.
     userCameraIntent: boolean | null;
+    userMicrophoneIntent: boolean | null;
 
     // True while each device is being initialized on join/reconnect. The camera one also suppresses the local
     // self-view during the window where the camera track is briefly published before being muted.

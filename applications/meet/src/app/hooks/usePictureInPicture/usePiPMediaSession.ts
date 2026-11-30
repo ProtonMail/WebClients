@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+import { useMeetDispatch } from '@proton/meet/store/hooks';
+import { setUserMicrophoneIntent } from '@proton/meet/store/slices/deviceManagementSlice';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { isFirefox, isSafari } from '@proton/shared/lib/helpers/browser';
 
@@ -23,6 +25,7 @@ export function usePiPMediaSession({
     videoDeviceId,
     audioDeviceId,
 }: UsePiPMediaSessionProps) {
+    const dispatch = useMeetDispatch();
     const isVideoEnabledRef = useLatest(isVideoEnabled);
     const isAudioEnabledRef = useLatest(isAudioEnabled);
 
@@ -45,6 +48,7 @@ export function usePiPMediaSession({
 
                 navigator.mediaSession.setActionHandler('togglemicrophone' as MediaSessionAction, () => {
                     if (audioDeviceId) {
+                        dispatch(setUserMicrophoneIntent(!isAudioEnabledRef.current));
                         void toggleAudio({
                             isEnabled: !isAudioEnabledRef.current,
                             audioDeviceId: audioDeviceId,

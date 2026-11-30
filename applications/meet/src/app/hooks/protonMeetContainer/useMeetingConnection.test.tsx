@@ -1,10 +1,11 @@
-import { useLocalParticipant, useRoomContext } from '@livekit/components-react';
+import { useRoomContext } from '@livekit/components-react';
 import { MeetCoreErrorEnum, RejoinReasonInfo } from '@proton-meet/proton-meet-core';
+import type { UnknownAction } from '@reduxjs/toolkit';
 import { act, renderHook } from '@testing-library/react';
 import { ConnectionError, ConnectionState } from 'livekit-client';
 import type { Mock } from 'vitest';
 
-import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
+import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import {
     setIsReconnecting,
     roomJoined,
@@ -12,6 +13,14 @@ import {
     setPrejoinParticipantCount,
     setReconnectionFailed,
 } from '@proton/meet/store/slices/connectionSlice';
+import {
+    deviceManagementReducer,
+    setInitialAudioState,
+    setInitialCameraState,
+    setUserCameraIntent,
+    setUserMicrophoneIntent,
+} from '@proton/meet/store/slices/deviceManagementSlice';
+import type { DeviceManagementState } from '@proton/meet/store/slices/deviceManagementSlice/types';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
@@ -26,23 +35,33 @@ import {
     useMeetingConnection,
 } from './useMeetingConnection';
 
-vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn(), useLocalParticipant: vi.fn() }));
-vi.mock('@proton/meet/store/hooks', () => ({ useMeetDispatch: vi.fn(), useMeetSelector: vi.fn() }));
+vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn() }));
+vi.mock('@proton/meet/store/hooks', () => ({
+    useMeetDispatch: vi.fn(),
+    useMeetSelector: vi.fn(),
+    useMeetStore: vi.fn(),
+}));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: vi.fn() }));
 vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
 vi.mock('../srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
 
 const useRoomContextMock = useRoomContext as unknown as Mock;
-const useLocalParticipantMock = useLocalParticipant as unknown as Mock;
 const useMeetDispatchMock = useMeetDispatch as unknown as Mock;
 const useMeetSelectorMock = useMeetSelector as unknown as Mock;
+const useMeetStoreMock = useMeetStore as unknown as Mock;
 const useFlagMock = useFlag as unknown as Mock;
 const useMeetCoreClientMock = useMeetCoreClient as unknown as Mock;
 const useMeetingAuthenticationMock = useMeetingAuthentication as unknown as Mock;
 
 const mockGetAccessDetails = vi.fn();
 
-const mockDispatch = vi.fn();
+const reduceDeviceManagement = deviceManagementReducer.deviceManagement;
+let storeState: { deviceManagement: DeviceManagementState };
+const applyToStore = (...actions: UnknownAction[]) => {
+    storeState = { deviceManagement: actions.reduce(reduceDeviceManagement, storeState.deviceManagement) };
+};
+
+const mockDispatch = vi.fn((action: UnknownAction) => applyToStore(action));
 
 const mockRoom = {
     state: ConnectionState.Disconnected,
@@ -50,21 +69,6 @@ const mockRoom = {
     prepareConnection: vi.fn().mockResolvedValue(undefined),
     disconnect: vi.fn().mockResolvedValue(undefined),
 };
-
-const setLocalDevices = (isCameraEnabled: boolean, isMicrophoneEnabled: boolean) =>
-    useLocalParticipantMock.mockReturnValue({ isCameraEnabled, isMicrophoneEnabled });
-
-const setDevicesInitializing = (isInitializing: boolean, initialDevicesOn = false) =>
-    useMeetSelectorMock.mockImplementation((selector: (state: any) => unknown) =>
-        selector({
-            deviceManagement: {
-                isCameraInitializing: isInitializing,
-                isMicrophoneInitializing: isInitializing,
-                initialCameraState: initialDevicesOn,
-                initialAudioState: initialDevicesOn,
-            },
-        })
-    );
 
 const createDeferred = <T,>() => {
     let resolve!: (value: T) => void;
@@ -123,8 +127,11 @@ describe('useMeetingConnection', () => {
         useMeetingAuthenticationMock.mockReturnValue({ getAccessDetails: mockGetAccessDetails });
         useFlagMock.mockReturnValue(false);
         mockRoom.state = ConnectionState.Disconnected;
-        setLocalDevices(true, false);
-        setDevicesInitializing(false);
+        storeState = { deviceManagement: reduceDeviceManagement(undefined, { type: 'init' }) };
+        useMeetSelectorMock.mockImplementation((selector: (state: typeof storeState) => unknown) =>
+            selector(storeState)
+        );
+        useMeetStoreMock.mockReturnValue({ getState: () => storeState });
         mockRoom.setE2EEEnabled.mockResolvedValue(undefined);
         mockRoom.prepareConnection.mockResolvedValue(undefined);
         mockRoom.disconnect.mockResolvedValue(undefined);
@@ -828,137 +835,101 @@ describe('useMeetingConnection', () => {
                 );
             });
 
-            it('restores the camera and microphone as they were before the first attempt', async () => {
-                mockRoom.state = ConnectionState.Connected;
-                setLocalDevices(true, true);
-                mockRoom.disconnect.mockImplementation(async () => {
-                    setLocalDevices(false, false);
-                });
-                const params = createParams({
-                    connectWithStunFallbackToTurnRelay: vi
-                        .fn()
-                        .mockRejectedValueOnce(
-                            ConnectionError.serverUnreachable('could not establish signal connection')
-                        )
-                        .mockResolvedValue({ stunFailed: false, connectionAttempts: 1 }),
-                });
-                const { result } = renderHook(() => useMeetingConnection(params));
-
-                const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
-                await act(() => vi.advanceTimersByTimeAsync(REJOIN_RETRY_DELAYS_MS[0]));
-
-                await expect(run).resolves.toBe('joined');
-                expect(params.initializeDevices).toHaveBeenCalledTimes(2);
-                expect(params.initializeDevices).toHaveBeenLastCalledWith(
-                    expect.objectContaining({ desiredCameraState: true, desiredMicrophoneState: true })
-                );
-            });
-
-            describe('restoring devices after a connection loss', () => {
-                // LiveKit unpublishes local tracks before it reports Disconnected
-                const loseConnection = (rerender: () => void) => {
-                    setLocalDevices(false, false);
-                    mockRoom.state = ConnectionState.Disconnected;
-                    act(() => rerender());
-                };
+            describe('restoring the camera and microphone', () => {
+                const expectRejoinedDevices = (
+                    initializeDevices: Mock,
+                    { camera, microphone }: { camera: boolean; microphone: boolean }
+                ) =>
+                    expect(initializeDevices).toHaveBeenLastCalledWith(
+                        expect.objectContaining({ desiredCameraState: camera, desiredMicrophoneState: microphone })
+                    );
 
                 it.each([
                     { camera: true, microphone: true },
                     { camera: true, microphone: false },
                     { camera: false, microphone: true },
                     { camera: false, microphone: false },
-                ])('restores camera $camera and microphone $microphone after a disconnect', async (before) => {
-                    mockRoom.state = ConnectionState.Connected;
-                    setLocalDevices(before.camera, before.microphone);
+                ])('turns camera $camera and microphone $microphone as the user wants them', async (wanted) => {
+                    applyToStore(setUserCameraIntent(wanted.camera), setUserMicrophoneIntent(wanted.microphone));
                     const params = createParams();
-                    const { result, rerender } = renderHook(() => useMeetingConnection(params));
-                    loseConnection(rerender);
+                    const { result } = renderHook(() => useMeetingConnection(params));
 
                     await expect(
                         result.current.performFullReconnection(RejoinReasonInfo.WebsocketDisconnected)
                     ).resolves.toBe('joined');
 
-                    expect(params.initializeDevices).toHaveBeenCalledWith(
-                        expect.objectContaining({
-                            desiredCameraState: before.camera,
-                            desiredMicrophoneState: before.microphone,
-                        })
-                    );
+                    expectRejoinedDevices(params.initializeDevices, wanted);
                 });
 
-                it('restores what the first join asked for when the room drops before its devices start', async () => {
-                    setDevicesInitializing(false, true);
-                    const params = createParams({
-                        initializeDevices: vi.fn(() => {
-                            setDevicesInitializing(true, true);
-                            return createDeferred<void>().promise;
-                        }),
-                    });
-                    const { result, rerender } = renderHook(() => useMeetingConnection(params));
+                it('turns them as they were set before joining when the user never asked for anything', async () => {
+                    applyToStore(setInitialCameraState(true), setInitialAudioState(false));
+                    const params = createParams();
+                    const { result } = renderHook(() => useMeetingConnection(params));
+
+                    await expect(
+                        result.current.performFullReconnection(RejoinReasonInfo.WebsocketDisconnected)
+                    ).resolves.toBe('joined');
+
+                    expectRejoinedDevices(params.initializeDevices, { camera: true, microphone: false });
+                });
+
+                it('turns them as the join asked for, not as the user wanted them in an earlier meeting', async () => {
+                    applyToStore(
+                        setUserCameraIntent(false),
+                        setUserMicrophoneIntent(false),
+                        setInitialCameraState(true),
+                        setInitialAudioState(true)
+                    );
+                    const params = createParams({ initializeDevices: vi.fn(() => createDeferred<void>().promise) });
+                    const { result } = renderHook(() => useMeetingConnection(params));
 
                     await act(() => result.current.connectWithMls(baseConnectParams));
-                    mockRoom.state = ConnectionState.Connected;
-                    setLocalDevices(false, false);
-                    act(() => rerender());
-                    loseConnection(rerender);
                     await expect(
                         result.current.performFullReconnection(RejoinReasonInfo.WebsocketDisconnected)
                     ).resolves.toBe('joined');
 
-                    expect(params.initializeDevices).toHaveBeenLastCalledWith(
-                        expect.objectContaining({ desiredCameraState: true, desiredMicrophoneState: true })
-                    );
+                    expectRejoinedDevices(params.initializeDevices, { camera: true, microphone: true });
                 });
 
-                it('keeps the pre-loss state when the room drops again while the rejoined devices initialize', async () => {
-                    mockRoom.state = ConnectionState.Connected;
-                    setLocalDevices(true, true);
-                    const params = createParams({
-                        initializeDevices: vi.fn(() => {
-                            setDevicesInitializing(true);
-                            return createDeferred<void>().promise;
-                        }),
-                    });
-                    const { result, rerender } = renderHook(() => useMeetingConnection(params));
-                    loseConnection(rerender);
-
-                    await expect(
-                        result.current.performFullReconnection(RejoinReasonInfo.WebsocketDisconnected)
-                    ).resolves.toBe('joined');
-                    mockRoom.state = ConnectionState.Connected;
-                    act(() => rerender());
-                    loseConnection(rerender);
-                    await expect(
-                        result.current.performFullReconnection(RejoinReasonInfo.WebsocketDisconnected)
-                    ).resolves.toBe('joined');
-
-                    expect(params.initializeDevices).toHaveBeenLastCalledWith(
-                        expect.objectContaining({ desiredCameraState: true, desiredMicrophoneState: true })
-                    );
-                });
-
-                it('keeps the pre-loss state when a half-connected room is rendered during a failed run', async () => {
-                    mockRoom.state = ConnectionState.Connected;
-                    setLocalDevices(true, true);
+                it('turns them as the user wants them once the room is torn down', async () => {
+                    applyToStore(setUserCameraIntent(true), setUserMicrophoneIntent(true));
+                    const disconnect = createDeferred<void>();
+                    mockRoom.disconnect.mockReturnValueOnce(disconnect.promise);
                     const params = createParams();
-                    const { result, rerender } = renderHook(() => useMeetingConnection(params));
-                    loseConnection(rerender);
-                    params.connectWithStunFallbackToTurnRelay.mockImplementationOnce(async () => {
-                        mockRoom.state = ConnectionState.Connected;
-                        act(() => rerender());
-                        throw new Error('not retryable');
+                    const { result } = renderHook(() => useMeetingConnection(params));
+
+                    const run = result.current.performFullReconnection(RejoinReasonInfo.LivekitConnectionTimeout);
+                    await vi.waitFor(() => expect(mockRoom.disconnect).toHaveBeenCalled());
+                    applyToStore(setUserMicrophoneIntent(false));
+                    disconnect.resolve();
+
+                    await expect(run).resolves.toBe('joined');
+                    expect(params.initializeDevices).toHaveBeenCalledTimes(1);
+                    expectRejoinedDevices(params.initializeDevices, { camera: true, microphone: false });
+                });
+
+                it('turns them on each attempt as the user wants them at that moment', async () => {
+                    applyToStore(setUserCameraIntent(true), setUserMicrophoneIntent(true));
+                    const params = createParams({
+                        connectWithStunFallbackToTurnRelay: vi
+                            .fn()
+                            .mockRejectedValueOnce(
+                                ConnectionError.serverUnreachable('could not establish signal connection')
+                            )
+                            .mockResolvedValue({ stunFailed: false, connectionAttempts: 1 }),
                     });
+                    const { result } = renderHook(() => useMeetingConnection(params));
 
-                    await expect(
-                        result.current.performFullReconnection(RejoinReasonInfo.WebsocketDisconnected)
-                    ).resolves.toBe('failed');
-                    await expect(
-                        result.current.performFullReconnection(RejoinReasonInfo.Other, { manual: true })
-                    ).resolves.toBe('joined');
+                    const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+                    await vi.waitFor(() => expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalled());
+                    applyToStore(setUserCameraIntent(false));
+                    await act(() => vi.advanceTimersByTimeAsync(REJOIN_RETRY_DELAYS_MS[0]));
 
-                    expect(params.initializeDevices).toHaveBeenLastCalledWith(
-                        expect.objectContaining({ desiredCameraState: true, desiredMicrophoneState: true })
-                    );
+                    await expect(run).resolves.toBe('joined');
+                    expect(params.initializeDevices.mock.calls).toEqual([
+                        [expect.objectContaining({ desiredCameraState: true, desiredMicrophoneState: true })],
+                        [expect.objectContaining({ desiredCameraState: false, desiredMicrophoneState: true })],
+                    ]);
                 });
             });
 

@@ -2,7 +2,15 @@ import type { UnknownAction } from '@reduxjs/toolkit';
 import { describe, expect, it } from 'vitest';
 
 import type { SerializableDeviceInfo } from '../../../utils/deviceUtils';
-import { clearDisconnectedActiveDevice, deviceManagementReducer, setActiveDevice, setDeviceList } from './index';
+import {
+    clearDisconnectedActiveDevice,
+    deviceManagementReducer,
+    setActiveDevice,
+    setDeviceList,
+    setPermissions,
+    setUserCameraIntent,
+    setUserMicrophoneIntent,
+} from './index';
 import type { DeviceManagementState } from './types';
 
 const reducer = deviceManagementReducer.deviceManagement;
@@ -73,5 +81,20 @@ describe('deviceManagement reducer, recording the device in use that disconnecte
         );
 
         expect(unpluggedAgain.disconnectedActiveDevices.audioinput).toBeNull();
+    });
+});
+
+describe('deviceManagement reducer, the devices the user wants on', () => {
+    it('keeps them when a permission is denied and then granted again, so asking for the device turns it on', () => {
+        const state = run(
+            reducer(undefined, { type: 'init' }),
+            setUserCameraIntent(true),
+            setUserMicrophoneIntent(true),
+            setPermissions({ camera: 'denied', microphone: 'denied' }),
+            setPermissions({ camera: 'granted', microphone: 'granted' })
+        );
+
+        expect(state.userCameraIntent).toBe(true);
+        expect(state.userMicrophoneIntent).toBe(true);
     });
 });
