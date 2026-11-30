@@ -524,6 +524,8 @@ export enum TelemetryDocsEditorEvents {
     table_of_contents_heading_clicked = 'table_of_contents.heading_clicked',
     subscript_applied = 'subscript.applied',
     superscript_applied = 'superscript.applied',
+    page_break_inserted = 'page_break.inserted',
+    odt_imported = 'odt.imported',
 }
 
 export enum TelemetryDocsHomepageEvents {

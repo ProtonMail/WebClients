@@ -31,6 +31,8 @@ const hostTelemetryEvents: Record<DocsEditorTelemetryEvent, TelemetryDocsEditorE
     TelemetryDocsEditorEvents.table_of_contents_heading_clicked,
   [DocsEditorTelemetryEvents.subscript_applied]: TelemetryDocsEditorEvents.subscript_applied,
   [DocsEditorTelemetryEvents.superscript_applied]: TelemetryDocsEditorEvents.superscript_applied,
+  [DocsEditorTelemetryEvents.page_break_inserted]: TelemetryDocsEditorEvents.page_break_inserted,
+  [DocsEditorTelemetryEvents.odt_imported]: TelemetryDocsEditorEvents.odt_imported,
 }
 
 function useFeatureFlag(clientInvoker: EditorRequiresClientMethods, featureFlag: FeatureFlag) {
@@ -182,6 +184,7 @@ export function DocsAdapter({
       getDocumentUrl,
       replaceDocumentUrl,
       reportTelemetry,
+      isDevOrBlack,
     }),
     [
       userName,

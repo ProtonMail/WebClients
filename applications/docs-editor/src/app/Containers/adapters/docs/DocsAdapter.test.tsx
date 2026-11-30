@@ -161,6 +161,7 @@ describe('DocsAdapter runtime services', () => {
     vi.mocked(isDevOrBlack).mockReturnValue(true)
     host.rerender()
     expect(host.dependencies.isAlpha).toBe(true)
+    expect(host.dependencies.isDevOrBlack()).toBe(true)
   })
 
   it('turns page breaks on from the DocsPageBreaksEnabled flag', async () => {
@@ -400,6 +401,8 @@ describe('DocsAdapter runtime services', () => {
     host.dependencies.reportTelemetry(DocsEditorTelemetryEvents.table_of_contents_heading_clicked)
     host.dependencies.reportTelemetry(DocsEditorTelemetryEvents.subscript_applied)
     host.dependencies.reportTelemetry(DocsEditorTelemetryEvents.superscript_applied)
+    host.dependencies.reportTelemetry(DocsEditorTelemetryEvents.page_break_inserted)
+    host.dependencies.reportTelemetry(DocsEditorTelemetryEvents.odt_imported)
     expect(host.clientInvoker.editorReportingTelemetry).toHaveBeenNthCalledWith(
       1,
       TelemetryDocsEditorEvents.table_of_contents_available,
@@ -419,6 +422,14 @@ describe('DocsAdapter runtime services', () => {
     expect(host.clientInvoker.editorReportingTelemetry).toHaveBeenNthCalledWith(
       5,
       TelemetryDocsEditorEvents.superscript_applied,
+    )
+    expect(host.clientInvoker.editorReportingTelemetry).toHaveBeenNthCalledWith(
+      6,
+      TelemetryDocsEditorEvents.page_break_inserted,
+    )
+    expect(host.clientInvoker.editorReportingTelemetry).toHaveBeenNthCalledWith(
+      7,
+      TelemetryDocsEditorEvents.odt_imported,
     )
   })
 })
