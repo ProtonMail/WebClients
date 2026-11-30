@@ -1,6 +1,7 @@
 import type { MockedFunction } from 'vitest';
 
 import { queryAvailableAppsWithTiers } from '@proton/account/availableApps/apps';
+import { signInWithAnotherDevicePush } from '@proton/account/signInWithAnotherDevice/signInWithAnotherDevicePush';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import {
     type ProduceForkParametersFull,
@@ -38,6 +39,12 @@ vi.mock('@proton/shared/lib/authentication/fork/extension', async () => ({
     produceExtensionFork: vi.fn(async () => ({ type: 'success' })),
 }));
 const mockProduceFork = produceFork as MockedFunction<typeof produceFork>;
+vi.mock('@proton/account/signInWithAnotherDevice/signInWithAnotherDevicePush', () => ({
+    signInWithAnotherDevicePush: vi.fn(async () => undefined),
+}));
+const mockSignInWithAnotherDevicePush = signInWithAnotherDevicePush as MockedFunction<
+    typeof signInWithAnotherDevicePush
+>;
 
 const paths = { appSwitcher: '/apps' } as Paths;
 // Only the available apps read it, and they're mocked
@@ -281,6 +288,55 @@ describe('getProduceForkLoginResult', () => {
             });
 
             expect(result).toMatchObject({ type: 'desktop-fork-consent', payload: { location: undefined } });
+        });
+
+        // The API's answer once the code expired or was used
+        const invalidCodeError = {
+            status: 422,
+            data: { Code: API_CUSTOM_ERROR_CODES.NOT_FOUND, Error: 'Invalid code' },
+        };
+
+        it('says the code is no longer valid instead of asking for the consent', async () => {
+            const result = await getProduceForkLoginResult({
+                api: vi.fn(async () => Promise.reject(invalidCodeError)) as unknown as Api,
+                data,
+                session: getSession(SessionSource.Proton, {}),
+                paths,
+            });
+
+            expect(result).toMatchObject({ type: 'auth-desktop', payload: { result: { type: 'invalid-code' } } });
+        });
+
+        it('says the code is no longer valid when it expires before the push', async () => {
+            mockSignInWithAnotherDevicePush.mockRejectedValueOnce(invalidCodeError);
+
+            const result = await getProduceForkLoginResult({
+                api: vi.fn() as unknown as Api,
+                data,
+                session: withInterruption(getSession(SessionSource.Proton, {}), 'desktop-fork-consent'),
+                paths,
+            });
+
+            expect(result).toMatchObject({ type: 'auth-desktop', payload: { result: { type: 'invalid-code' } } });
+        });
+
+        it('shows the error of any other failed push', async () => {
+            mockSignInWithAnotherDevicePush.mockRejectedValueOnce({
+                status: 422,
+                data: { Code: API_CUSTOM_ERROR_CODES.INVALID_VALUE, Error: 'Something else' },
+            });
+
+            const result = await getProduceForkLoginResult({
+                api: vi.fn() as unknown as Api,
+                data,
+                session: withInterruption(getSession(SessionSource.Proton, {}), 'desktop-fork-consent'),
+                paths,
+            });
+
+            expect(result).toMatchObject({
+                type: 'auth-desktop',
+                payload: { result: { type: 'error', errorMessage: 'Something else' } },
+            });
         });
     });
 
