@@ -266,11 +266,12 @@ const getMaximumSkillsProjects = () => {
 };
 
 const LUMO_TIER_ADDED_FEATURES: Record<LumoTierPlan, () => StandardPlanCardFeatureDefinition[]> = {
-    [PLANS.LUMO_BASIC]: () => [getMoreUsage(), getMoreImageGeneration(), getMoreSkillsProjectsTasks(), getLumoCode()],
+    [PLANS.LUMO_BASIC]: () => [getMoreUsage(), getMoreImageGeneration(), getMoreSkillsProjectsTasks()],
     [PLANS.LUMO]: () => [getTwiceBasicUsage(), getExtendedImageGeneration(), getMaximumSkillsProjects()],
     [PLANS.LUMO_ULTRA]: () => [
         getFiveTimesPlusUsage(),
         getMaximumImageGeneration(),
+        getLumoCode(),
         getLumoApiAccess(PLANS.LUMO_ULTRA),
     ],
 };
@@ -280,8 +281,8 @@ export const getLumoTierFeatures = (plan: LumoTierPlan): StandardPlanCardFeature
 };
 
 const LUMO_TIER_ALL_FEATURES: Record<LumoTierPlan, () => StandardPlanCardFeatureDefinition[]> = {
-    [PLANS.LUMO_BASIC]: () => [getMoreUsage(), getMoreImageGeneration(), getMoreSkillsProjectsTasks(), getLumoCode()],
-    [PLANS.LUMO]: () => [getTwiceBasicUsage(), getExtendedImageGeneration(), getMaximumSkillsProjects(), getLumoCode()],
+    [PLANS.LUMO_BASIC]: () => [getMoreUsage(), getMoreImageGeneration(), getMoreSkillsProjectsTasks()],
+    [PLANS.LUMO]: () => [getTwiceBasicUsage(), getExtendedImageGeneration(), getMaximumSkillsProjects()],
     [PLANS.LUMO_ULTRA]: () => [
         getFiveTimesPlusUsage(),
         getMaximumImageGeneration(),

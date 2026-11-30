@@ -35,14 +35,13 @@ describe('getWhatsIncluded with LumoPlans2026', () => {
         );
     };
 
-    const lumoPlusTexts = ['2x Basic usage', 'Extended image generation', 'Maximum Skills and Projects', 'Lumo Code'];
+    const lumoPlusTexts = ['2x Basic usage', 'Extended image generation', 'Maximum Skills and Projects'];
 
     it('lists everything Lumo Basic includes', () => {
         expect(getTexts({ [PLANS.LUMO_BASIC]: 1 }, true)).toEqual([
             'More usage',
             'More image generation',
             'More Skills, Projects, and scheduled tasks',
-            'Lumo Code',
         ]);
     });
 

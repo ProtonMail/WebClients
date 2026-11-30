@@ -72,7 +72,6 @@ describe('getLumoConfiguration', () => {
                 'More usage',
                 'More image generation',
                 'More Skills, Projects, and scheduled tasks',
-                'Lumo Code',
             ]);
         });
 
@@ -90,6 +89,7 @@ describe('getLumoConfiguration', () => {
                 'Everything in Plus, and:',
                 '5x Plus usage',
                 'Maximum image generation',
+                'Lumo Code',
                 'API access, with US$50 a month credit',
             ]);
         });
