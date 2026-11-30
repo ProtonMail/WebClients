@@ -8463,6 +8463,21 @@
       ],
       "You do not have permission to update service accounts.": [
         "Você não tem permissão para atualizar contas de serviço."
+      ],
+      "Changes could not be saved. Please try again.": [
+        "Não foi possível salvas as alterações. Tente novamente."
+      ],
+      "The service account could not be updated. Please try again.": [
+        "A conta de serviço não pode ser atualizado. Tente novamente."
+      ],
+      "The service account keys are unavailable. Please try again.": [
+        "As chaves de conta de serviço estão indisponíveis. Tente novamente."
+      ],
+      "This name does not make a valid address. Try another name.": [
+        "Este nome não tem um endereço válido. Tente outro nome."
+      ],
+      "Unlock your organization key to assign managers.": [
+        "Desbloqueie sua chave da organização para atribuir gerentes."
       ]
     },
     "error": {
@@ -14774,6 +14789,18 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Sua avaliação gratuita termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** não poderá redefinir sua senha com esta solicitação. Você tem certeza?"
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Alguns passos rápidos para proteger sua organização."
+      ],
+      "Try everything free until ${ formattedDate }.": [
+        "Experimente tudo gratuitamente até ${ formattedDate }."
+      ],
+      "Turn on SSO": [
+        "Ativar SSO"
       ]
     },
     "info": {
@@ -21011,6 +21038,9 @@
       ],
       "Protected by Swiss privacy law": [
         "Protegido pela lei de privacidade suíça"
+      ],
+      "Strong unique passwords in one click": [
+        "Senhas seguras e únicas em um só clique"
       ]
     },
     "pass_signup_2023: Title": {
@@ -29173,6 +29203,9 @@
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
         "Gere uma frase de recuperação para proteger sua conta contra a perda de dados."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Seu arquivo de recuperação está desatualizada. Baixe uma nova para que você ainda possa recuperar seus dados."
       ]
     },
     "tooltip": {
@@ -30547,6 +30580,9 @@
       ],
       "Requested at": [
         "Solicitado em"
+      ],
+      "Approve password resets?": [
+        "Aprovar redefinições de senha?"
       ]
     },
     "pass_signup_2024: Action": {
