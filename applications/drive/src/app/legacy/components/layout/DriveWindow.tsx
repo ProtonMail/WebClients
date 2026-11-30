@@ -2,6 +2,7 @@ import { type ReactNode, lazy, useState } from 'react';
 import { useLocation } from 'react-router-dom-v5-compat';
 
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner';
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
 import { useUser } from '@proton/account/user/hooks';
 import ContactsTabImportDropdown from '@proton/activation/src/components/ContactsTabImportDropdown/ContactsTabImportDropdown';
 import CalendarDrawerClaimProtonAddressModal from '@proton/byoe/src/components/BYOEClaimProtonAddressModal/CalendarDrawerClaimProtonAddressModal';
@@ -66,6 +67,7 @@ const DriveWindow = ({ children }: { children: ReactNode }) => {
         <TopBanners app={APPS.PROTONDRIVE}>
             <PendingInvitationTopBanner />
             <PasswordReminderTopBanner />
+            <SessionVerificationTopBanner />
             {fileRecoveryBanner}
             <OfferTopBanner />
         </TopBanners>

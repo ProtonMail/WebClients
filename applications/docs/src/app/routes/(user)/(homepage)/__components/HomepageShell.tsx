@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import { useConfig } from '@proton/app-context/useConfig'
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner'
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner'
 import DrawerApp from '@proton/components/components/drawer/DrawerApp'
 import Logo from '@proton/components/components/logo/Logo'
 import AppsDropdown from '@proton/components/containers/app/AppsDropdown'
@@ -92,6 +93,7 @@ export function HomepageShell({ children }: HomepageShellProps) {
             top={
               <TopBanners app={APPS.PROTONDOCS}>
                 <PasswordReminderTopBanner />
+                <SessionVerificationTopBanner />
               </TopBanners>
             }
             sidebar={

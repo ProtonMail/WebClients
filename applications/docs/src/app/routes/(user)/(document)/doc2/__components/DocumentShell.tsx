@@ -5,6 +5,7 @@ import DrawerApp from '@proton/components/components/drawer/DrawerApp'
 import PrivateAppContainer from '@proton/components/containers/app/PrivateAppContainer'
 import PrivateMainArea from '@proton/components/containers/layout/PrivateMainArea'
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner'
+import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner'
 import TopBanners from '@proton/components/containers/topBanners/TopBanners'
 import { APPS } from '@proton/shared/lib/constants'
 
@@ -39,6 +40,7 @@ export function DocumentShell({ header, children, loadingScreen, isPublic }: Doc
             isPublic ? null : (
               <TopBanners app={APPS.PROTONDOCS}>
                 <PasswordReminderTopBanner />
+                <SessionVerificationTopBanner />
               </TopBanners>
             )
           }
