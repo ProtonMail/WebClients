@@ -15,7 +15,7 @@ import type { ErrorEvent, EventHint } from '@sentry/types/types/event';
 import { Availability, AvailabilityTypes } from '@proton/utils/availability';
 
 import { getApiError, getIsConnectionIssue } from '../api/helpers/apiErrorHelper';
-import { VPN_HOSTNAME } from '../constants';
+import { APPS, type APP_NAMES, VPN_HOSTNAME } from '../constants';
 import { ApiError } from '../fetch/ApiError';
 import { getUIDHeaders } from '../fetch/headers';
 import type { ProtonConfig } from '../interfaces/config';
@@ -83,6 +83,42 @@ const VERIFICATION_TOKEN_PATH_REGEX = /(core\/v4\/verification\/[^/?#]+\/)[^?#]+
  */
 const FRAGMENT_REGEX = /(?:(Minified (?:Lexical|React) error #\d+)|#|%23).*$/is;
 
+/**
+ * A production Lexical error, as Lexical throws it:
+ * `Minified Lexical error #211; visit https://lexical.dev/docs/error?code=211&v=12&v=text for the full message or …`.
+ * Its `v` parameters are the arguments of the error message (node keys, node types, offsets…), the only context it has.
+ * Sentry may have truncated the text after them.
+ */
+const MINIFIED_LEXICAL_ERROR_REGEX =
+    /Minified Lexical error #(\d+); visit https:\/\/lexical\.dev\/docs\/error\?code=\1((?:&v=[^&#\s]*)*)(?: for the full message or use the non-minified dev environment for full errors and additional helpful warnings\.)?/;
+
+/**
+ * A Lexical error argument we keep: a node key, a node type, a number, an extension name (`@lexical/rich-text`), a
+ * version. Anything else (text, spaces, anything longer) is redacted.
+ */
+const SAFE_LEXICAL_ERROR_ARG_REGEX = /^@?[\w.+/:-]{0,64}$/;
+
+/** The apps where we keep the arguments of a minified Lexical error, see `MINIFIED_LEXICAL_ERROR_REGEX`. */
+const APPS_KEEPING_LEXICAL_ERROR_ARGS = new Set<APP_NAMES>([APPS.PROTONDOCS, APPS.PROTONDOCSEDITOR]);
+
+const getSafeLexicalErrorArg = (arg: string) => {
+    try {
+        return SAFE_LEXICAL_ERROR_ARG_REGEX.test(decodeURIComponent(arg.replace(/\+/g, ' '))) ? arg : '[Filtered]';
+    } catch {
+        return '[Filtered]';
+    }
+};
+
+const formatMinifiedLexicalError = (code: string, args: string) => {
+    const safeArgs = args
+        .split('&v=')
+        .slice(1)
+        .map((arg) => `&v=${getSafeLexicalErrorArg(arg)}`)
+        .join('');
+
+    return `Minified Lexical error #${code}; visit https://lexical.dev/docs/error?code=${code}${safeArgs}`;
+};
+
 const redactFragmentMatch = (match: string, minifiedError?: string) => {
     if (minifiedError === undefined) {
         return '#[Filtered]';
@@ -104,6 +140,11 @@ type RedactionOptions = {
      * where a `#` carries no secret and redacting it destroys the selector.
      */
     redactFragment?: boolean;
+    /**
+     * Keep a minified Lexical error with its arguments (`MINIFIED_LEXICAL_ERROR_REGEX`), not only its code. Only
+     * for the apps in `APPS_KEEPING_LEXICAL_ERROR_ARGS`.
+     */
+    keepLexicalErrorArgs?: boolean;
 };
 
 /**
@@ -115,9 +156,24 @@ type RedactionOptions = {
  * - the username and token of core/v4/reset/{username}/{token};
  * - the token and code of core/v4/verification/{method}/{token}/{code}.
  *
- * The code of a minified Lexical or React error is kept, see `FRAGMENT_REGEX`.
+ * The code of a minified Lexical or React error is kept, see `FRAGMENT_REGEX`, and with `keepLexicalErrorArgs`, the
+ * arguments of a minified Lexical error too.
  */
-export const redactSensitiveString = (value: string, { redactFragment = true }: RedactionOptions = {}) => {
+export const redactSensitiveString = (
+    value: string,
+    { redactFragment = true, keepLexicalErrorArgs = false }: RedactionOptions = {}
+): string => {
+    const lexicalError = redactFragment && keepLexicalErrorArgs ? MINIFIED_LEXICAL_ERROR_REGEX.exec(value) : null;
+    const beforeLexicalError = lexicalError ? value.slice(0, lexicalError.index) : '';
+
+    // A hash before the error starts a fragment, which redacts the error too.
+    if (lexicalError && !/#|%23/.test(beforeLexicalError)) {
+        const [error, code, args] = lexicalError;
+        const afterLexicalError = value.slice(lexicalError.index + error.length);
+
+        return `${redactSensitiveString(beforeLexicalError)}${formatMinifiedLexicalError(code, args)}${afterLexicalError ? '[Filtered]' : ''}`;
+    }
+
     const withoutPII = value
         .replace(QUERY_PARAM_REGEX, (match, separator, key) =>
             SAFE_QUERY_PARAMS.has(key.replace(/\[\]$/, '').toLowerCase()) ? match : `${separator}${key}=[Filtered]`
@@ -314,6 +370,9 @@ function main({
     const { SENTRY_DSN, SENTRY_DESKTOP_DSN, APP_VERSION } = config;
     const sentryDSN = isElectronApp ? SENTRY_DESKTOP_DSN || SENTRY_DSN : SENTRY_DSN;
     const { host, release, environment } = sentryConfig;
+    const redactionOptions: RedactionOptions = {
+        keepLexicalErrorArgs: APPS_KEEPING_LEXICAL_ERROR_ARGS.has(config.APP_NAME),
+    };
 
     // No need to configure it if we don't load the DSN
     if (!sentryDSN || setupIgnore(sentryConfig)) {
@@ -364,23 +423,23 @@ function main({
             }
 
             if (event.request?.url) {
-                event.request.url = redactSensitiveString(event.request.url);
+                event.request.url = redactSensitiveString(event.request.url, redactionOptions);
             }
 
             if (event.request?.headers) {
-                redactSensitiveContainer(event.request.headers);
+                redactSensitiveContainer(event.request.headers, redactionOptions);
             }
 
             if (event.message) {
-                event.message = redactSensitiveString(event.message);
+                event.message = redactSensitiveString(event.message, redactionOptions);
             }
 
             if (event.contexts) {
-                redactSensitiveContainer(event.contexts);
+                redactSensitiveContainer(event.contexts, redactionOptions);
             }
 
             if (event.tags) {
-                redactSensitiveContainer(event.tags);
+                redactSensitiveContainer(event.tags, redactionOptions);
             }
             if (event.breadcrumbs) {
                 event.breadcrumbs = event.breadcrumbs.map((breadcrumb) => {
@@ -405,11 +464,14 @@ function main({
                     const redactFragment = !breadcrumb.category?.startsWith('ui.');
 
                     if (breadcrumb.message) {
-                        breadcrumb.message = redactSensitiveString(breadcrumb.message, { redactFragment });
+                        breadcrumb.message = redactSensitiveString(breadcrumb.message, {
+                            ...redactionOptions,
+                            redactFragment,
+                        });
                     }
 
                     if (breadcrumb.data) {
-                        redactSensitiveContainer(breadcrumb.data, { redactFragment });
+                        redactSensitiveContainer(breadcrumb.data, { ...redactionOptions, redactFragment });
                     }
 
                     return breadcrumb;
@@ -421,7 +483,7 @@ function main({
             if (event.exception && event.exception.values) {
                 event.exception.values = event.exception.values.map((error) => {
                     if (error.value) {
-                        error.value = redactSensitiveString(error.value);
+                        error.value = redactSensitiveString(error.value, redactionOptions);
                     }
 
                     return error;
@@ -441,7 +503,7 @@ function main({
             // (e.g. Drive's `extra.logMessage`, which is the verbatim log line whose copy in
             // `event.exception` we do redact). Run last so additions above are covered too.
             if (event.extra) {
-                redactSensitiveContainer(event.extra);
+                redactSensitiveContainer(event.extra, redactionOptions);
             }
 
             return event;
