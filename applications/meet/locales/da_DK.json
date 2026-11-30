@@ -868,6 +868,15 @@
       ],
       "Waiting room enabled": [
         "Venteværelse aktiveret"
+      ],
+      "Don't show this again": [
+        "Vis ikke igen"
+      ],
+      "Reload": [
+        "Genindlæs"
+      ],
+      "Special Offer": [
+        "Særtilbud"
       ]
     },
     "Alt": {
@@ -3431,6 +3440,33 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Du er ved at åbne et link i en ny fane. Vær sikker på, at webstedet er troværdigt, før du fortsætter."
+      ],
+      "${ participantName } joined": [
+        "${ participantName } tilsluttede sig"
+      ],
+      "${ participantName } left": [
+        "${ participantName } forlod mødet"
+      ],
+      "A participant joined": [
+        "En deltager tilsluttede sig"
+      ],
+      "A participant left": [
+        "En deltager forlod mødet"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Rabatter beregnes ud fra den normale månedspris. Dit abonnement fornyes til den årlige standardpris når faktureringsperioden udløber."
+      ],
+      "Epoch ${ epoch }": [
+        "Epoch ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Epoch ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "Fejl ved epoch ${ epoch }"
+      ],
+      "You joined": [
+        "Du tilsluttede dig"
       ]
     },
     "Label": {
@@ -4540,6 +4576,9 @@
       ],
       "Your recording is ready": [
         "Din optagelse er klar"
+      ],
+      "Special offer": [
+        "Special tilbud"
       ]
     },
     "Today icon tooltip in mini calendar": {

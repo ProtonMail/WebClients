@@ -98,10 +98,10 @@
         "Фон пляжнага пейзажу прыменены"
       ],
       "Blurred background applied": [
-        "Прыменена размыццё фону"
+        "Прыменена размытасць фону"
       ],
       "Blurred office background applied": [
-        "Прыменена размыццё фону офіса"
+        "Прыменена размытасць фону офіса"
       ],
       "Connection lost. Reconnecting…": [
         "Падключэнне страчана. Адбываецца перападключэнне..."
@@ -198,6 +198,9 @@
       ],
       "Your own background applied": [
         "Ваш уласны фон прыменены"
+      ],
+      "Disconnected from the meeting": [
+        "Адключаны ад сустрэчы"
       ]
     },
     "Action": {
@@ -265,7 +268,7 @@
         "Фоны і эфекты"
       ],
       "Blur background": [
-        "Размыццё фону"
+        "Размытасць фону"
       ],
       "Cancel": [
         "Скасаваць"
@@ -881,6 +884,21 @@
       ],
       "Waiting room enabled": [
         "Пакой чакання ўключаны"
+      ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
+      "Don't show this again": [
+        "Больш не паказваць"
+      ],
+      "Mirror self view": [
+        "Адлюстраваць уласнае відэа"
+      ],
+      "Reload": [
+        "Перазагрузіць"
+      ],
+      "Special Offer": [
+        "Спецыяльная прапанова"
       ]
     },
     "Alt": {
@@ -894,7 +912,7 @@
         "Фоны"
       ],
       "Blur background": [
-        "Размыць фон"
+        "Размыты фон"
       ],
       "Close": [
         "Закрыць"
@@ -979,6 +997,9 @@
       ],
       "Waiting room": [
         "Пакой чакання"
+      ],
+      "Mirror self view": [
+        "Адлюстраваць уласнае відэа"
       ]
     },
     "Apps dropdown": {
@@ -997,7 +1018,7 @@
         "Фоны"
       ],
       "Blur and personal": [
-        "Размыццё і асабістыя налады"
+        "Размытасць і асабістыя налады"
       ],
       "Chat": [
         "Чат"
@@ -2442,6 +2463,132 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Здаецца, што гадзіннік вашай прылады не сінхранізаваны. Праверце сістэмны час і паўтарыце спробу."
+      ],
+      "Background blur failed. Turn it off and on again.": [
+        "Збой размытасці фону. Паспрабуйце выключыць гэту функцыю, а потым зноў уключыць."
+      ],
+      "Background blur isn’t supported in this browser": [
+        "Размытасць фону не падтрымліваецца ў гэтым браўзеры"
+      ],
+      "Background effects aren’t supported in this browser": [
+        "Фонавыя эфекты не падтрымліваюцца ў гэтым браўзеры"
+      ],
+      "Background failed. Pick it again.": [
+        "Збой фону. Выберыце яго паўторна."
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "Дасягнута абмежаванне па колькасці фонаў. Выдаліце які-небудзь фон, а потым дадавайце іншы."
+      ],
+      "Background not added. Try again.": [
+        "Фон не дададзены. Паўтарыце спробу."
+      ],
+      "Camera blocked": [
+        "Камера заблакіравана"
+      ],
+      "Caption language not changed. Try again.": [
+        "Мова цітраў не зменена. Паўтарыце спробу."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "Чат недаступны. Абнавіце старонку, каб выкарыстоўваць яго зноў."
+      ],
+      "Check your audio settings and try again.": [
+        "Праверце свае налады аўдыя і паўтарыце спробу."
+      ],
+      "Couldn’t prepare the recording": [
+        "Не ўдалося падрыхтаваць запіс"
+      ],
+      "End time must be after start time": [
+        "Час завяршэння павінен быць пазней за час пачатку"
+      ],
+      "Enter a date": [
+        "Увядзіце дату"
+      ],
+      "Enter a meeting name": [
+        "Увядзіце назву сустрэчы"
+      ],
+      "Enter a time": [
+        "Увядзіце час"
+      ],
+      "Event not deleted. Try again.": [
+        "Падзея не выдалена. Паўтарыце спробу."
+      ],
+      "Failed to load the membership": [
+        "Не ўдалося загрузіць удзел"
+      ],
+      "Feedback not sent. Try again.": [
+        "Водгук не адпраўлены. Паўтарыце спробу."
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "Паспрабуйце далучыцца паўторна, калі лічыце гэта памылкаю."
+      ],
+      "Link removed": [
+        "Спасылка выдалена"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "Інтэрактыўныя цітры не запусціліся. Уключыце іх, каб паспрабаваць зноў."
+      ],
+      "Live captions failed": [
+        "Збой інтэрактыўных цітраў"
+      ],
+      "Live captions paused": [
+        "Інтэрактыўныя цітры прыпынены"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "Інтэрактыўныя цітры спынены. Уключыце іх, каб паспрабаваць зноў."
+      ],
+      "Meeting full": [
+        "Сустрэча запоўнена"
+      ],
+      "Meeting link not found": [
+        "Спасылка на сустрэчу не знойдзена"
+      ],
+      "Meeting not created. Try again.": [
+        "Сустрэча не створана. Паўтарыце спробу."
+      ],
+      "Meeting not locked. Try again.": [
+        "Сустрэча не заблакіравана. Паўтарыце спробу."
+      ],
+      "Meeting not unlocked. Try again.": [
+        "Сустрэча не разблакіравана. Паўтарыце спробу."
+      ],
+      "Meeting not updated. Try again.": [
+        "Сустрэча не абноўлена. Паўтарыце спробу."
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "Паведамленне не адпраўлена. Праверце сваё падключэнне да інтэрнэту і паўтарыце спробу."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "Занадта доўгае паведамленне. Скараціце яго і паўтарыце спробу."
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "Мікрафон заблакіраваны. Дазвольце яго выкарыстанне ў наладах браўзера."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "Мікрафон не запусціўся. Паспрабуйце выключыць яго, а потым зноў уключыць."
+      ],
+      "No microphone detected": [
+        "Мікрафон не выяўлены"
+      ],
+      "Not sent. Check your connection.": [
+        "Не адпраўлена. Праверце сваё падключэнне."
+      ],
+      "Reaction not sent. Try again.": [
+        "Рэакцыя не адпраўлена. Паўтарыце спробу."
+      ],
+      "Recording not deleted. Try again.": [
+        "Запіс не выдалены. Паўтарыце спробу."
+      ],
+      "Room name not updated. Try again.": [
+        "Назва пакою не абноўлена. Паўтарыце спробу."
+      ],
+      "Setting not saved. Try again.": [
+        "Налады не захаваны. Паўтарыце спробу."
+      ],
+      "Waiting room setting not saved. Try again.": [
+        "Налады пакою чакання не захаваны. Паўтарыце спробу."
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "Вы можаце адпраўляць водгукі толькі для тых сустрэч, да якіх вы далучыліся."
       ]
     },
     "Error message": {
@@ -2762,7 +2909,7 @@
         "Даступна з платным тарыфным планам"
       ],
       "Background blur initializing": [
-        "Ініцыялізацыя размыцця фону"
+        "Ініцыялізацыя размытасці фону"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Перад запытам новага кода спраўджання праверце папку са спамам, а таксама ці правільна ўказаны адрас ${ strong }."
@@ -3206,7 +3353,7 @@
         "Запісвайце свае сустрэчы"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "Запісвайце неапрацаванае відэа з камеры і выніковае размыццё фону побач. Спыненне запісу спампоўвае абодва кліпы."
+        "Запісвайце неапрацаванае відэа з камеры і выніковую размытасць фону побач. Спыненне запісу спампоўвае абодва кліпы."
       ],
       "Recording": [
         "Запіс"
@@ -3498,6 +3645,51 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Вы збіраецеся адкрыць спасылку ў новай укладцы. Пераканайцеся, што вы давяраеце вэб-сайту перад працягам."
+      ],
+      "${ count } person has access but isn't in the call": [
+        "У ${ count } асобы ёсць доступ да размовы, але яна не бярэ ўдзел у ім.",
+        "У ${ count } асоб ёсць доступ да размовы, але яны не бяруць удзел у ім.",
+        "У ${ count } асоб ёсць доступ да размовы, але яны не бяруць удзел у ім.",
+        "У ${ count } асоб ёсць доступ да размовы, але яны не бяруць удзел у ім."
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }. Сустрэча запоўнена"
+      ],
+      "A participant joined": [
+        "Удзельнік далучыўся"
+      ],
+      "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
+        "Пашыраны рэжым: наладзьце кожную канстанту размытасці, а потым прымяніце дзеянні для перабудовы папярэдняга прагляду. Перавызначэнні маюць прыярытэт над значэннямі з файла і Unleash."
+      ],
+      "Ask the host to unlock it so you can join.": [
+        "Папрасіце арганізатара разблакіраваць яго, каб вы маглі далучыцца."
+      ],
+      "Connection lost": [
+        "Падключэнне страчана"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Скідкі разлічваюцца на падставе стандартнай платы за месяц. Ваша падпіска будзе аўтаматычна падаўжацца па стандартнай гадавой стаўцы пасля заканчэння перыяду аплаты."
+      ],
+      "Event deleted": [
+        "Падзея выдалена"
+      ],
+      "Loop an uploaded video or your live camera through background blur.": [
+        "Зацыкліце запампаванае відэа або сваю вэб-камеру праз размытасць фону."
+      ],
+      "Open the window you want to share, then try again.": [
+        "Адкрыйце акно, якое хочаце абагуліць, а потым зноў паўтарыце спробу."
+      ],
+      "Room deleted": [
+        "Пакой выдалены"
+      ],
+      "System Settings → Privacy & Security → Screen Recording": [
+        "Сістэмныя налады → Прыватнасць і бяспека → Запіс экрана"
+      ],
+      "The host has another meeting in progress.": [
+        "У арганізатара выконваецца іншая сустрэча."
+      ],
+      "You can save up to ${ max } of your own backgrounds.": [
+        "Вы можаце захаваць да ${ max } сваіх уласных фонаў."
       ]
     },
     "Label": {
@@ -3827,6 +4019,12 @@
       ],
       "Your password (trusted contact)": [
         "Ваш пароль (давераны кантакт)"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Пароль уліковага запісу ${ BRAND_NAME }"
+      ],
+      "Video: ${ cameraLabel }": [
+        "Відэа: ${ cameraLabel }"
       ]
     },
     "Link": {
@@ -4037,11 +4235,23 @@
       ],
       "Tomorrow · ${ monthDay }": [
         "Заўтра · ${ monthDay }"
+      ],
+      "Repeats every ${ interval } week on ${ weekdayName }": [
+        "Паўтараецца кожны ${ interval } тыдзень у ${ weekdayName }",
+        "Паўтараецца кожныя ${ interval } тыдні ў ${ weekdayName }",
+        "Паўтараецца кожных ${ interval } тыдняў у ${ weekdayName }",
+        "Паўтараецца кожных ${ interval } тыдняў у ${ weekdayName }"
       ]
     },
     "Meeting schedule, several weekdays": {
       "Repeats every ${ weekdayList }": [
         "Паўтараецца кожны ${ weekdayList }"
+      ],
+      "Repeats every ${ interval } week on ${ weekdayList }": [
+        "Паўтараецца кожны ${ interval } тыдзень у ${ weekdayList }",
+        "Паўтараецца кожныя ${ interval } тыдні ў ${ weekdayList }",
+        "Паўтараецца кожных ${ interval } тыдняў у ${ weekdayList }",
+        "Паўтараецца кожных ${ interval } тыдняў у ${ weekdayList }"
       ]
     },
     "Notification": {
@@ -4373,13 +4583,13 @@
         "Фон"
       ],
       "Background blur preview": [
-        "Папярэдні прагляд размыцця фону"
+        "Папярэдні прагляд размытасці фону"
       ],
       "Backgrounds": [
         "Фоны"
       ],
       "Blur and personal": [
-        "Размыццё і асабістыя налады"
+        "Размытасць і асабістыя налады"
       ],
       "Camera and microphone are blocked": [
         "Камера і мікрафон заблакіраваны"
@@ -4550,7 +4760,7 @@
         "Тэсціраванне перападключэння"
       ],
       "Record raw vs blurred camera": [
-        "Запіс відэа з камеры без размыцця і з размыццём"
+        "Запіс відэа з камеры без размытасці і з размытасцю"
       ],
       "Record this meeting": [
         "Запісаць гэту сустрэчу"
@@ -4629,6 +4839,21 @@
       ],
       "Your recording is ready": [
         "Ваш запіс гатовы"
+      ],
+      "Browser not supported": [
+        "Браўзер не падтрымліваецца"
+      ],
+      "Firefox can’t record your screen": [
+        "Браўзер Firefox не змог зрабіць запіс вашага экрана"
+      ],
+      "Incorrect date and time": [
+        "Няправільныя дата і час"
+      ],
+      "Meeting locked": [
+        "Сустрэча заблакіравана"
+      ],
+      "Special offer": [
+        "Спецыяльная прапанова"
       ]
     },
     "Today icon tooltip in mini calendar": {

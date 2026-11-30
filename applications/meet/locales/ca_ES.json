@@ -123,7 +123,7 @@
         "S'han desactivat els subtítols en directe"
       ],
       "Live captions turned off for this meeting": [
-        "Els subtítols en directe s'han desactivat per a aquesta reunió"
+        "S'han desactivat els subtítols en directe per a aquesta reunió"
       ],
       "Live captions turned on": [
         "S'han activat els subtítols en directe"
@@ -877,6 +877,18 @@
       ],
       "Waiting room enabled": [
         "S'ha habilitat la sala d'espera"
+      ],
+      "Don't show this again": [
+        "No ho tornis a mostrar"
+      ],
+      "Mirror self view": [
+        "Emmiralla la vista pròpia"
+      ],
+      "Reload": [
+        "Recarrega"
+      ],
+      "Special Offer": [
+        "Oferta especial"
       ]
     },
     "Alt": {
@@ -975,6 +987,9 @@
       ],
       "Waiting room": [
         "Sala d'espera"
+      ],
+      "Mirror self view": [
+        "Emmiralla la vista pròpia"
       ]
     },
     "Apps dropdown": {
@@ -2029,10 +2044,10 @@
         "No s'ha pogut afegir el fons. Torneu-ho a provar."
       ],
       "Background not removed. Check your connection and try again.": [
-        "No s'ha pogut eliminar el fons. Comproveu la connexió i torneu-ho a provar."
+        "No s'ha eliminat el fons. Comproveu la connexió i torneu-ho a provar."
       ],
       "Background not removed. Try again.": [
-        "No s'ha pogut eliminar el fons. Torneu-ho a provar."
+        "No s'ha eliminat el fons. Torneu-ho a provar."
       ],
       "Background not saved in this browser.": [
         "No s'ha desat el fons en aquest navegador."
@@ -2050,7 +2065,7 @@
         "La càmera està bloquejada"
       ],
       "Camera didn’t start. Try turning it on again.": [
-        "No s'ha pogut iniciar la càmera. Torneu a activar-la."
+        "No s'ha iniciat la càmera. Torneu a activar-la."
       ],
       "Cannot add photo to album without a valid name": [
         "No es pot afegir la foto a l'àlbum sense un nom vàlid"
@@ -2071,7 +2086,7 @@
         "No es pot verificar qui ha carregat aquest fitxer"
       ],
       "Caption language not changed. Try again.": [
-        "No s'ha pogut canviar l'idioma dels subtítols. Torneu-ho a provar."
+        "No s'ha canviat l'idioma dels subtítols. Torneu-ho a provar."
       ],
       "Character limit reached. Remove some text to add a mention.": [
         "S'ha arribat al límit de caràcters. Elimineu text per a afegir una menció."
@@ -2173,7 +2188,7 @@
         "Introduïu el vostre nom d'usuari sense el domini (@exemple.cat)"
       ],
       "Event not deleted. Try again.": [
-        "No s'ha pogut eliminar l'esdeveniment. Torneu-ho a provar."
+        "No s'ha eliminat l'esdeveniment. Torneu-ho a provar."
       ],
       "Expiration date cannot be in the past": [
         "La data de caducitat no pot ser en el passat"
@@ -2242,7 +2257,7 @@
         "No s'ha pogut canviar l'amfitrió. Torneu-ho a provar."
       ],
       "If you think this was a mistake, try joining again.": [
-        "Si creieu que això és un error, torneu a provar de connectar-vos-hi."
+        "Si creieu que és un error, torneu a provar d'unir-vos-hi."
       ],
       "Image preview not found": [
         "No s’ha trobat la vista prèvia de la imatge"
@@ -2287,7 +2302,7 @@
         "No s'han actualitzat els subtítols en directe. Torneu-ho a provar."
       ],
       "Live captions paused": [
-        "S'han pausat els subtítols en directe"
+        "S'han posat en pausa els subtítols en directe"
       ],
       "Live captions stopped. Turn them on to try again.": [
         "S'han aturat els subtítols en directe. Activeu-los per a tornar-ho a provar."
@@ -2411,7 +2426,7 @@
         "Seleccioneu una imatge JPEG, PNG o WebP."
       ],
       "Picture-in-picture failed. Try again.": [
-        "No s'ha pogut activar la imatge en imatge. Torneu-ho a provar."
+        "La imatge sobre imatge ha fallat. Torneu-ho a provar."
       ],
       "Reaction not sent. Try again.": [
         "No s'ha pogut enviar la reacció. Torneu-ho a provar."
@@ -2501,7 +2516,7 @@
         "L'amfitrió no us ha admès a temps. Envieu una sol·licitud nova per a unir-vos-hi."
       ],
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
-        "L'enllaç pot estar incomplet o haver caducat. Comproveu-lo o inicieu una nova reunió."
+        "L'enllaç pot estar incomplet o caducat. Comproveu-lo o inicieu una reunió nova."
       ],
       "The selected microphone is no longer available.": [
         "El micròfon seleccionat ja no està disponible."
@@ -2558,7 +2573,7 @@
         "Per a compartir la pantalla, permeteu-ho a les preferències del navegador i torneu-vos a unir a la trucada."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
-        "Per a utilitzar-los, activeu-los a la configuració del navegador i torneu a connectar-vos a la trucada."
+        "Per a utilitzar-los, activeu-los a les preferències del navegador i torneu a unir-vos a la trucada."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
         "Per a utilitzar la càmera, permeteu-ho a les preferències del navegador i torneu-vos a unir a la trucada."
@@ -2963,7 +2978,7 @@
         "Demaneu a l'amfitrió que finalitzi la reunió, actualitzeu ${ MEET_APP_NAME } i torneu-la a iniciar."
       ],
       "Ask the host to unlock it so you can join.": [
-        "Demaneu a l'amfitrió que el desbloquegi perquè pugueu unir-vos-hi."
+        "Demaneu a l'amfitrió que la desbloquegi perquè pugueu unir-vos-hi."
       ],
       "Attention required": [
         "Es requereix la vostra atenció"
@@ -3798,6 +3813,12 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Esteu a punt d'obrir un enllaç en una pestanya nova. Assegureu-vos que confieu en el lloc web abans de continuar."
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "L'àudio ha deixat de funcionar. No podeu sentir els altres i ells no us poden sentir."
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Els descomptes es basen en el preu mensual estàndard. La vostra subscripció es renovarà a la tarifa anual estàndard quan finalitzi el cicle de facturació."
       ]
     },
     "Label": {
@@ -4701,7 +4722,7 @@
         "La càmera està bloquejada"
       ],
       "Can’t join from this browser": [
-        "No us podeu connectar des d'aquest navegador."
+        "No us hi podeu unir des d'aquest navegador."
       ],
       "Captcha": [
         "Captcha"
@@ -4949,6 +4970,9 @@
       ],
       "Your recording is ready": [
         "L'enregistrament està a punt"
+      ],
+      "Special offer": [
+        "Oferta especial"
       ]
     },
     "Today icon tooltip in mini calendar": {

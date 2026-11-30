@@ -168,6 +168,12 @@
       ],
       "Your own background applied": [
         "Din egen bakgrund tillämpad"
+      ],
+      "Blurred background applied": [
+        "Oskarp bakgrund tillämpad"
+      ],
+      "Live captions turned off": [
+        "Textning i realtid avstängd"
       ]
     },
     "Action": {
@@ -797,6 +803,33 @@
       ],
       "Waiting room enabled": [
         "Väntrum aktiverat"
+      ],
+      "Don't show this again": [
+        "Visa inte detta igen"
+      ],
+      "Join from ${ MEET_APP_NAME } app": [
+        "Gå med från ${ MEET_APP_NAME }-app"
+      ],
+      "Live captions": [
+        "Textning i realtid"
+      ],
+      "Meeting debug": [
+        "Felsökning av möte"
+      ],
+      "Mirror self view": [
+        "Spegla egen vy"
+      ],
+      "Playing back...": [
+        "Spelar tillbaka..."
+      ],
+      "Reload": [
+        "Ladda om"
+      ],
+      "Show captions": [
+        "Visa textning i realtid"
+      ],
+      "Special Offer": [
+        "Specialerbjudande"
       ]
     },
     "Alt": {
@@ -883,6 +916,9 @@
       ],
       "Waiting room": [
         "Väntrum"
+      ],
+      "Mirror self view": [
+        "Spegla egen vy"
       ]
     },
     "Apps dropdown": {
@@ -938,6 +974,9 @@
       ],
       "Virtual backgrounds": [
         "Virtuella bakgrunder"
+      ],
+      "Blur and personal": [
+        "Oskärpa och personligt"
       ]
     },
     "Badge": {
@@ -2518,6 +2557,12 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Din mikrofon är upptagen. Stäng andra appar eller flikar som använder den och försök sedan igen."
+      ],
+      "Could not load the image preview: ${ message }": [
+        "Kunde inte ladda förhandsbilden: ${ message }"
+      ],
+      "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
+        "Den här bilden är för stor. Välj en som är högst ${ maxEdge } pixlar bred och hög."
       ]
     },
     "Error message": {
@@ -3564,6 +3609,75 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Du är på väg att öppna en länk i en ny flik. Se till att du litar på webbplatsen innan du fortsätter."
+      ],
+      "Admit": [
+        "Släpp in"
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "Ljudet slutade fungera. Du kan inte höra andra och de kan inte höra dig."
+      ],
+      "Camera is starting": [
+        "Kamera startar"
+      ],
+      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
+        "Kontrollera din internetanslutning och försök igen. Om det inte fungerar, prova en annan webbläsare."
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
+      ],
+      "Do you want people to hear you in the meeting?": [
+        "Vill du att folk ska höra dig i mötet?"
+      ],
+      "Do you want people to see you in the meeting?": [
+        "Vill du att folk ska se dig i mötet?"
+      ],
+      "Get the best experience with the ${ protonMeet } desktop app": [
+        "Få den bästa upplevelsen med ${ protonMeet }-appen för stationär dator"
+      ],
+      "Host has disabled live captions for this meeting.": [
+        "Värden har inaktiverat textning i realtid för det här mötet."
+      ],
+      "Loading captions…": [
+        "Laddar textning i realtid"
+      ],
+      "Microphone is starting": [
+        "Mikrofon startar"
+      ],
+      "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
+        "Deltagare visar vilka som är anslutna just nu. MLS-medlemmar visar vilka som ingår i mötets säkerhetsgrupp. Dessa siffror kan skilja sig åt under en kort stund, men den här skillnaden har varat längre än väntat."
+      ],
+      "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
+        "Uppdatera ${ MEET_APP_NAME } för att fortsätta använda appen. ${ downloadUpdate }"
+      ],
+      "Run your live camera through the custom background processor. Upload an image to use as the background.": [
+        "Kör din livekamera genom processorn för anpassad bakgrund. Ladda upp en bild som ska användas som bakgrund."
+      ],
+      "Selected microphone and speaker have disconnected.": [
+        "Vald mikrofon och högtalare har kopplats från."
+      ],
+      "Selected speaker and camera have disconnected.": [
+        "Vald högtalare och kamera har kopplats från."
+      ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Ställ in din enhet så att datum och tid uppdateras automatiskt, och försök sedan igen."
+      ],
+      "Show live captions?": [
+        "Visa textning i realtid?"
+      ],
+      "This meeting reached the time limit.": [
+        "Mötet nådde tidsgränsen."
+      ],
+      "Waiting for speech…": [
+        "Väntar på tal..."
+      ],
+      "You were removed from ${ meetingName }": [
+        "Du togs bort från ${ meetingName }"
+      ],
+      "Your camera is still starting": [
+        "Din kamera startar fortfarande"
+      ],
+      "Your microphone is still starting": [
+        "Din mikrofon startar fortfarande"
       ]
     },
     "Label": {
@@ -3882,6 +3996,12 @@
       ],
       "Your password (trusted contact)": [
         "Ditt lösenord (betrodd kontakt)"
+      ],
+      "Live caption agent": [
+        "Agent för textning i realtid"
+      ],
+      "Live captions": [
+        "Textning i realtid"
       ]
     },
     "Link": {
@@ -3991,6 +4111,27 @@
       ],
       "Write": [
         "Skriv"
+      ],
+      "Chef's kiss": [
+        "Perfekt"
+      ],
+      "Mild panic": [
+        "Mild panik"
+      ],
+      "Mind blown": [
+        "Överväldigad"
+      ],
+      "Schrödinger in a box": [
+        "Schrödinger i en låda"
+      ],
+      "Schrödinger out of the box": [
+        "Schrödinger direkt ur lådan"
+      ],
+      "Slay": [
+        "Stanna"
+      ],
+      "Think": [
+        "Tänk"
       ]
     },
     "meet": {
@@ -4041,6 +4182,25 @@
       ],
       "Tomorrow · ${ monthDay }": [
         "Imorgon · ${ monthDay }"
+      ],
+      "${ leadingWeekdays } and ${ lastWeekday }": [
+        "${ leadingWeekdays } och ${ lastWeekday }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endDateLabel }, ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } till ${ endDateLabel }, ${ endTimeLabel }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } till ${ endTimeLabel }"
+      ],
+      "Repeats every ${ interval } day": [
+        "Upprepas ${ interval } om dagen",
+        "Upprepas var ${ interval }:e dag"
+      ],
+      "Repeats every weekday": [
+        "Upprepas varje veckodag"
+      ],
+      "Repeats every year on ${ monthDay }": [
+        "Upprepas varje år på (${ monthDay }"
       ]
     },
     "Notification": {
@@ -4601,6 +4761,36 @@
       ],
       "Your recording is ready": [
         "Din inspelning är redo"
+      ],
+      "Audio Output Testing": [
+        "Testning av ljudutmatning"
+      ],
+      "Background blur preview": [
+        "Förhandsvisning av bakgrundsoskärpa"
+      ],
+      "Couldn’t join the meeting": [
+        "Kunde inte gå med i mötet"
+      ],
+      "Couldn’t start the meeting": [
+        "Kunde inte starta mötet"
+      ],
+      "Incorrect date and time": [
+        "Fel datum och tid"
+      ],
+      "Incorrect meeting password": [
+        "Fel möteslösenord"
+      ],
+      "Join request expired": [
+        "Anslutningsbegäran har löpt ut"
+      ],
+      "Meeting out of date": [
+        "Mötet är inaktuellt"
+      ],
+      "Quick reactions": [
+        "Snabba reaktioner"
+      ],
+      "Special offer": [
+        "Specialerbjudande"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4623,6 +4813,9 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Du kan generera en ny möteslänk en gång per dag."
+      ],
+      "People included in meeting's MLS group": [
+        "Personer som ingår i mötets MLS-grupp"
       ]
     },
     "Validation": {
@@ -4652,6 +4845,11 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Tyvärr är vi inte online just nu. Fyll i formuläret nedan för att beskriva ditt problem så undersöker vi det och hör av oss när vi är online igen."
+      ]
+    },
+    "Meeting schedule, several weekdays": {
+      "Repeats every ${ weekdayList }": [
+        "Upprepas varje ${ weekdayList }"
       ]
     }
   }
