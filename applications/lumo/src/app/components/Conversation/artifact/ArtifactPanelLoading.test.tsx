@@ -1,10 +1,10 @@
 import { act, render, screen } from '@testing-library/react';
 
-import { useReducedMotion } from '@proton/components/hooks/useReducedMotion';
+import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 
 import { ArtifactPanelLoading } from './ArtifactPanelLoading';
 
-vi.mock('@proton/components/hooks/useReducedMotion', () => {
+vi.mock('@proton/hooks/useReducedMotion', () => {
     return { useReducedMotion: vi.fn() };
 });
 

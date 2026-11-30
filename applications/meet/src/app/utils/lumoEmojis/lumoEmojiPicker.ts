@@ -1,4 +1,4 @@
-import { getReducedMotion } from '@proton/components/hooks/useReducedMotion';
+import { getReducedMotion } from '@proton/hooks/useReducedMotion';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import lumoCatIcon from '@proton/styles/assets/img/lumo/lumo-cat-icon.svg';
 

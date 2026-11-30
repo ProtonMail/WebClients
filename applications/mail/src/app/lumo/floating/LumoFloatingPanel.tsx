@@ -2,7 +2,7 @@ import type { CSSProperties, RefObject, TransitionEvent } from 'react';
 import { Suspense, lazy, useEffect, useState } from 'react';
 
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
-import { useReducedMotion } from '@proton/components/hooks/useReducedMotion';
+import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 import useRightToLeft from '@proton/hooks/useRightToLeft';
 import { useLumoAgentDrawer } from '@proton/llm/lib/lumoAgent/ui/lumoAgentDrawerContext';
 import { rootFontSize } from '@proton/shared/lib/helpers/dom';

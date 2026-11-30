@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { AriaAttributes } from 'react';
 
-import { useReducedMotion } from '@proton/components/hooks/useReducedMotion';
+import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 import clsx from '@proton/utils/clsx';
 
 import { BAR_CHART_ACTIVE_ROW_PLUGIN_ID } from '../../plugins/barChartActiveRow/barChartActiveRow';

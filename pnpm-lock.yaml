@@ -6665,9 +6665,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../atoms
-      '@proton/components':
+      '@proton/hooks':
         specifier: workspace:^
-        version: link:../components
+        version: link:../hooks
       '@proton/theme':
         specifier: workspace:^
         version: link:../theme
@@ -17901,9 +17901,6 @@ packages:
 
   '@polka/url@1.0.0-next.28':
     resolution: {integrity: sha512-8LduaNlMZGwdZ6qWrKlfa+2M4gahzFkprZiAt2TF8uS0qQgBizKXpXURqvTJ4WtmupWxaLqjRb2UCTe72mu+Aw==}
-
-  '@preact/signals-core@1.13.0':
-    resolution: {integrity: sha512-slT6XeTCAbdql61GVLlGU4x7XHI7kCZV5Um5uhE4zLX4ApgiiXc0UYFvVOKq06xcovzp7p+61l68oPi563ARKg==}
 
   '@preact/signals-core@1.14.5':
     resolution: {integrity: sha512-vcRv7Ityz5JVmeiVqIluLFzT/PDS/AlhHUpw3/aUWqcVUs6bDGIPXE/6RSC4evBNWYvnniozg5Syfj33al3gkg==}
@@ -31029,7 +31026,7 @@ snapshots:
 
   '@dnd-kit/state@0.5.3':
     dependencies:
-      '@preact/signals-core': 1.13.0
+      '@preact/signals-core': 1.14.5
       tslib: 2.8.1
 
   '@dnd-kit/utilities@3.2.2(react@19.3.1)':
@@ -34700,8 +34697,6 @@ snapshots:
       - supports-color
 
   '@polka/url@1.0.0-next.28': {}
-
-  '@preact/signals-core@1.13.0': {}
 
   '@preact/signals-core@1.14.5': {}
 

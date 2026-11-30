@@ -114,4 +114,25 @@ describe('useChartColors', () => {
             expect(primary()).toBe('#333333');
         });
     });
+
+    it('follows a theme switch that rewrites the theme stylesheet', async () => {
+        const themeStyle = document.createElement('style');
+        themeStyle.id = 'theme-root';
+        themeStyle.textContent = 'body { --primary: #444444; }';
+        document.head.appendChild(themeStyle);
+
+        try {
+            render(<Probe />);
+
+            expect(primary()).toBe('#444444');
+
+            themeStyle.textContent = 'body { --primary: #555555; }';
+
+            await vi.waitFor(() => {
+                expect(primary()).toBe('#555555');
+            });
+        } finally {
+            themeStyle.remove();
+        }
+    });
 });
