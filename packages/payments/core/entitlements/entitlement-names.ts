@@ -85,6 +85,8 @@ export enum EntitlementName {
     /** Max scribe */
     MaxScribe = 'max-scribe',
     MaxServiceAccounts = 'max-service-accounts',
+    /** Max login sessions */
+    MaxSessions = 'max-sessions',
     /** Max space */
     MaxSpace = 'max-space',
     /** Max sub-wallets */
