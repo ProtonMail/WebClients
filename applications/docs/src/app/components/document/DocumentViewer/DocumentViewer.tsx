@@ -59,7 +59,6 @@ import { useDebugMode } from '~/utils/debug-mode-context'
 import { useDocsUrlBar } from '~/utils/docs-url-bar'
 import { getLogsAsJSON } from '~/utils/downloadLogs'
 import {
-  useDriveCompatSDK,
   useIsDarkThemeEnabled,
   useIsGatePrivateInviteAccessEnabled,
   useIsOpenTracerEnabled,
@@ -135,7 +134,6 @@ export function DocumentViewer({
   const [ready, setReady] = useState(false)
 
   const isSheetsEnabled = useIsSheetsEnabled()
-  const isDriveCompatSDKFlagOn = useDriveCompatSDK()
   const documentWindowAction = useDocumentWindowAction()
   const getMemberAddressKeys = useGetMemberAddressKeys(useApi())
   const getDefaultShareAddressKeys = useGetDefaultShareAddressKeys()
@@ -151,8 +149,6 @@ export function DocumentViewer({
   }, [bridge, isDarkMode])
 
   const isPrivateNode = isPrivateNodeMeta(nodeMeta)
-  // Public links always use the Drive SDK
-  const replaceDriveCompat = !isPrivateNode || isDriveCompatSDKFlagOn
   const nodeUid = isPrivateNode ? generateNodeUid(nodeMeta.volumeId, nodeMeta.linkId) : null
 
   const { flagsReady } = useFlagsStatus()
@@ -669,42 +665,37 @@ export function DocumentViewer({
       setInitializing(true)
       void OpenTracer.trace('boot_doc_viewer_loader_initialize_start', { documentType })
 
-      if (replaceDriveCompat) {
-        // Unlike legacy, which loads them in parallel with the document, address keys are loaded before it
-        if (isPrivateNode) {
-          getMemberAddressKeys(nodeMeta)
-            .then((keys) => {
-              void application.getDocLoader().initialize(nodeMeta, tmpConvertNewDocTypeToOld(documentType), {
-                primaryAddressKeys: keys,
-              })
+      // Address keys are loaded before the document
+      if (isPrivateNode) {
+        getMemberAddressKeys(nodeMeta)
+          .then((keys) => {
+            void application.getDocLoader().initialize(nodeMeta, tmpConvertNewDocTypeToOld(documentType), {
+              primaryAddressKeys: keys,
             })
-            .catch((error) => {
-              const errorMessage = 'Failed to fetch member address keys'
-              application.logger.error(errorMessage, error)
-              // SDK throws ValidationError (e.g. "Item not found") when the user lost access to the node
-              const code = error instanceof ValidationError ? DocsApiErrorCode.InsufficientPermissions : undefined
-              handleInitError(errorMessage, code)
-            })
-        } else {
-          // Like legacy getAddressKeyInfo, anonymous viewers get no address keys,
-          // signed-in viewers get their default share keys.
-          const addressKeysPromise =
-            providerType === 'public-unauthenticated' ? Promise.resolve(undefined) : getDefaultShareAddressKeys()
-          addressKeysPromise
-            .then((keys) => {
-              void application.getDocLoader().initialize(nodeMeta, tmpConvertNewDocTypeToOld(documentType), {
-                primaryAddressKeys: keys,
-                localID: getLocalID(),
-              })
-            })
-            .catch((error) => {
-              const errorMessage = 'Failed to fetch default share address keys'
-              application.logger.error(errorMessage, error)
-              handleInitError(errorMessage)
-            })
-        }
+          })
+          .catch((error) => {
+            const errorMessage = 'Failed to fetch member address keys'
+            application.logger.error(errorMessage, error)
+            // SDK throws ValidationError (e.g. "Item not found") when the user lost access to the node
+            const code = error instanceof ValidationError ? DocsApiErrorCode.InsufficientPermissions : undefined
+            handleInitError(errorMessage, code)
+          })
       } else {
-        void application.getDocLoader().initialize(nodeMeta, tmpConvertNewDocTypeToOld(documentType))
+        // Anonymous viewers get no address keys, signed-in viewers get their default share keys
+        const addressKeysPromise =
+          providerType === 'public-unauthenticated' ? Promise.resolve(undefined) : getDefaultShareAddressKeys()
+        addressKeysPromise
+          .then((keys) => {
+            void application.getDocLoader().initialize(nodeMeta, tmpConvertNewDocTypeToOld(documentType), {
+              primaryAddressKeys: keys,
+              localID: getLocalID(),
+            })
+          })
+          .catch((error) => {
+            const errorMessage = 'Failed to fetch default share address keys'
+            application.logger.error(errorMessage, error)
+            handleInitError(errorMessage)
+          })
       }
     }
 
@@ -720,7 +711,6 @@ export function DocumentViewer({
     initializing,
     nodeMeta,
     accessReady,
-    replaceDriveCompat,
     removeLocalIDFromUrl,
     getMemberAddressKeys,
     isPrivateNode,

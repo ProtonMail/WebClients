@@ -34,7 +34,7 @@ export type DownloadStreamControls = Omit<DownloadControls, 'start'> & {
     start: (doNotCheckManifestSignatureOnlyForVideoStreaming?: boolean) => ReadableStream<Uint8Array<ArrayBuffer>>;
 };
 
-export type DownloadEventCallbacks = {
+type DownloadEventCallbacks = {
     // Called when the total size is known.
     onInit?: OnInitCallback;
     // Called when relative progress is changed.
@@ -69,31 +69,31 @@ type DownloadBaseCallbacks = {
 
 export type DownloadCallbacks = DownloadEventCallbacks & DownloadBaseCallbacks;
 
-export type OnInitCallback = (
+type OnInitCallback = (
     size: number,
     // linkSizes is map of link ID to its size.
     // Currently we collect only sizes of top level items, that
     // is excluding the whole tree of the folder item.
     linkSizes: { [linkId: string]: number }
 ) => void;
-export type OnProgressCallback = (
+type OnProgressCallback = (
     // linkIds for which the progress should be counted.
     // It should contain link itself and all the parents so the whole directory
     // tree is properly counted.
     linkIds: string[],
     bytes: number
 ) => void;
-export type OnSignatureIssueCallback = (
+type OnSignatureIssueCallback = (
     abortSignal: AbortSignal,
     link: LinkDownload,
     signatureIssues: SignatureIssues
 ) => Promise<void>;
 type OnDecryptionIssueCallback = (link: LinkDownload, error: unknown) => void;
 type OnScanIssueCallback = (abortSignal: AbortSignal, err: any, response?: ScanResultItem) => Promise<void>;
-export type OnContainsDocumentCallback = (abortSignal: AbortSignal) => Promise<void>;
+type OnContainsDocumentCallback = (abortSignal: AbortSignal) => Promise<void>;
 type OnErrorCallback = (err: Error) => void;
 
-export type ChildrenLinkMeta = Pick<
+type ChildrenLinkMeta = Pick<
     DecryptedLink,
     | 'isFile'
     | 'linkId'
@@ -106,11 +106,7 @@ export type ChildrenLinkMeta = Pick<
     | 'createTime'
     | 'isAnonymous'
 >;
-export type GetChildrenCallback = (
-    abortSignal: AbortSignal,
-    shareId: string,
-    linkId: string
-) => Promise<ChildrenLinkMeta[]>;
+type GetChildrenCallback = (abortSignal: AbortSignal, shareId: string, linkId: string) => Promise<ChildrenLinkMeta[]>;
 type GetBlocksCallback = (
     abortSignal: AbortSignal,
     shareId: string,
@@ -121,7 +117,7 @@ type GetBlocksCallback = (
 type GetKeysCallback = (abortSignal: AbortSignal, link: LinkDownload) => Promise<DecryptFileKeys>;
 type ScanFilesHashCallback = (abortSignal: AbortSignal, hashes: string[]) => Promise<SharedFileScan | undefined>;
 
-export type Pagination = { FromBlockIndex: number; PageSize: number };
+type Pagination = { FromBlockIndex: number; PageSize: number };
 export type DecryptFileKeys = {
     privateKey: PrivateKeyReference;
     sessionKeys?: SessionKey;

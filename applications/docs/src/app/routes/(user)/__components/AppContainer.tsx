@@ -72,7 +72,7 @@ function AppRoutes({ driveCompat }: AppRoutesProps) {
 
   const documentPage = (
     <Suspense>
-      <DocumentPage driveCompat={driveCompat} />
+      <DocumentPage />
     </Suspense>
   )
 

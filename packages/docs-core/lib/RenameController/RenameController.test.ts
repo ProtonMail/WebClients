@@ -1,5 +1,4 @@
 import type { LoggerInterface } from '@proton/shared/lib/logs'
-import type { UnleashClient } from '@proton/unleash/UnleashClient'
 import type { DocumentState, PublicDocumentState } from '../State/DocumentState'
 import type { GetNode } from '../UseCase/GetNode'
 import { PrivateRenameController, PublicRenameController } from './RenameController'
@@ -61,10 +60,8 @@ describe('PublicRenameController', () => {
 })
 
 describe('PrivateRenameController', () => {
-  const compat = { findAvailableNodeName: vi.fn() }
   const getNode = { updateNodeNameInCache: vi.fn() }
   const logger = { error: vi.fn() }
-  const unleashClient = { isReady: () => true, isEnabled: vi.fn() }
   let decryptedNode: { volumeId: string; parentNodeId?: string }
   const documentState = {
     getProperty: vi.fn((key: string) => (key === 'decryptedNode' ? decryptedNode : { nodeMeta })),
@@ -73,38 +70,22 @@ describe('PrivateRenameController', () => {
 
   const controller = new PrivateRenameController(
     documentState as unknown as DocumentState,
-    compat as unknown as ConstructorParameters<typeof PrivateRenameController>[1],
     getNode as unknown as GetNode,
     logger as unknown as LoggerInterface,
-    unleashClient as unknown as UnleashClient,
   )
 
   beforeEach(() => {
     vi.clearAllMocks()
     decryptedNode = { volumeId: 'volume-id', parentNodeId: 'parent-id' }
-    unleashClient.isEnabled.mockReturnValue(true)
     vi.mocked(findAvailableNodeName).mockResolvedValue('New name (1)')
   })
 
-  it('finds available name with SDK when flag is enabled', async () => {
+  it('renames to an available name in the parent folder', async () => {
     const result = await controller.renameDocument('New name')
 
     expect(result.isFailed()).toBe(false)
     expect(findAvailableNodeName).toHaveBeenCalledWith(parentMeta, 'New name')
-    expect(compat.findAvailableNodeName).not.toHaveBeenCalled()
     expect(renameNode).toHaveBeenCalledWith(nodeMeta, 'New name (1)')
-  })
-
-  it('finds available name with compat when flag is disabled', async () => {
-    unleashClient.isEnabled.mockReturnValue(false)
-    compat.findAvailableNodeName.mockResolvedValue('New name (2)')
-
-    const result = await controller.renameDocument('New name')
-
-    expect(result.isFailed()).toBe(false)
-    expect(compat.findAvailableNodeName).toHaveBeenCalledWith(parentMeta, 'New name')
-    expect(findAvailableNodeName).not.toHaveBeenCalled()
-    expect(renameNode).toHaveBeenCalledWith(nodeMeta, 'New name (2)')
   })
 
   it('updates document name and node cache with the available name', async () => {
@@ -122,7 +103,6 @@ describe('PrivateRenameController', () => {
     expect(result.isFailed()).toBe(true)
     expect(logger.error).toHaveBeenCalledWith('Cannot rename document')
     expect(findAvailableNodeName).not.toHaveBeenCalled()
-    expect(compat.findAvailableNodeName).not.toHaveBeenCalled()
     expect(renameNode).not.toHaveBeenCalled()
   })
 

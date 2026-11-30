@@ -182,9 +182,11 @@ export class EncryptionService<C extends EncryptionContext> {
         return Result.ok(keys)
       }
 
-      const value = this.providedGetVerificationKey
-        ? await this.providedGetVerificationKey(email)
-        : await this.driveCompat.getUserCompat().getVerificationKey(email)
+      if (!this.providedGetVerificationKey) {
+        return Result.fail('No verification key getter provided')
+      }
+
+      const value = await this.providedGetVerificationKey(email)
 
       return Result.ok(value)
     } catch (error) {

@@ -1,15 +1,12 @@
 import { getErrorString } from '@proton/docs-shared/GetErrorString'
 import { TranslatedResult } from '@proton/docs-shared/TranslatedResult'
 import type { DocumentState, PublicDocumentState } from '../State/DocumentState'
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import type { GetNode } from '../UseCase/GetNode'
 import type { LoggerInterface } from '@proton/shared/lib/logs'
 import { c } from 'ttag'
 import { renameNode } from '../DriveSDK/renameNode'
 import { renamePublicNode } from '../DriveSDK/renamePublicNode'
 import { findAvailableNodeName } from '../DriveSDK/findAvailableNodeName'
-import type { UnleashClient } from '@proton/unleash/UnleashClient'
-import { isDriveCompatSDKEnabled } from '../Util/isDriveCompatSDKEnabled'
 
 export interface RenameControllerInterface {
   renameDocument(newName: string): Promise<TranslatedResult<void>>
@@ -43,10 +40,8 @@ export class PublicRenameController implements RenameControllerInterface {
 export class PrivateRenameController implements RenameControllerInterface {
   constructor(
     private readonly documentState: DocumentState,
-    private compat: DriveCompat,
     readonly _getNode: GetNode,
     readonly logger: LoggerInterface,
-    private unleashClient: UnleashClient,
   ) {}
 
   public async renameDocument(newName: string): Promise<TranslatedResult<void>> {
@@ -61,9 +56,7 @@ export class PrivateRenameController implements RenameControllerInterface {
         volumeId: decryptedNode.volumeId,
         linkId: decryptedNode.parentNodeId,
       }
-      const name = isDriveCompatSDKEnabled(this.unleashClient)
-        ? await findAvailableNodeName(parentMeta, newName)
-        : await this.compat.findAvailableNodeName(parentMeta, newName)
+      const name = await findAvailableNodeName(parentMeta, newName)
 
       await renameNode(nodeMeta, name)
 

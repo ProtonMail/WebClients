@@ -56,7 +56,7 @@ export class SquashDocument implements UseCaseInterface<boolean> {
     private squashAlgoritm: SquashAlgorithm,
     private logger: LoggerInterface,
     private unleashClient: UnleashClient,
-    private cacheService: CacheService,
+    private cacheService: CacheService | undefined,
     // @ts-expect-error - eventBus is temporarily not used
     private eventBus: InternalEventBusInterface,
   ) {}
@@ -200,6 +200,10 @@ export class SquashDocument implements UseCaseInterface<boolean> {
   }
 
   async removeCommitFromCache(commitId: string): Promise<void> {
+    if (!this.cacheService) {
+      return
+    }
+
     void this.cacheService
       .removeCachedCommit(commitId)
       .then(() => {

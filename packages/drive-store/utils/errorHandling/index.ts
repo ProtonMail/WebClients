@@ -20,10 +20,6 @@ export function isIgnoredError(error: any) {
     return !error || IGNORED_ERRORS.includes(error.name);
 }
 
-export function isAbortError(error: any) {
-    return error && (error.name === 'AbortError' || error.name === 'TransferCancel');
-}
-
 /**
  * logErrors logs error to console if its not ignored error.
  */
@@ -32,6 +28,7 @@ export function logError(error: unknown) {
         return;
     }
 
+    // eslint-disable-next-line no-console
     console.warn(error);
 }
 
@@ -71,6 +68,7 @@ export function sendErrorReport(error: Error | EnrichedError | unknown, addition
         }
     }
 
+    // eslint-disable-next-line no-console
     console.warn(error, context);
     traceError(errorForReporting, context);
 }

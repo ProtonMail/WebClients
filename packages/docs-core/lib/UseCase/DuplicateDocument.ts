@@ -1,4 +1,3 @@
-import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
 import type { NodeMeta, DocumentType } from '@proton/docs-shared/BasicTypes'
 import type { DocumentNodeMeta } from '@proton/docs-shared/CryptoTypes'
 import { Result } from '@proton/docs-shared/Result'
@@ -12,17 +11,13 @@ import { getMyFilesNodeMeta } from '../DriveSDK/getMyFilesNodeMeta'
 import { findAvailableNodeName } from '../DriveSDK/findAvailableNodeName'
 import { getDecryptedNode } from '../DriveSDK/getDecryptedNode'
 import { isSharedDirectly } from '../DriveSDK/isSharedDirectly'
-import type { UnleashClient } from '@proton/unleash/UnleashClient'
-import { isDriveCompatSDKEnabled } from '../Util/isDriveCompatSDKEnabled'
 import type { CreateDocumentNode } from '../Crypto/useCreateDocumentNode'
 
 export class DuplicateDocument {
   constructor(
-    private driveCompat: DriveCompat,
     private getDocumentMeta: GetDocumentMeta,
     private seedInitialCommit: SeedInitialCommit,
-    private unleashClient: UnleashClient,
-    private providedCreateDocumentNode?: CreateDocumentNode,
+    private createDocumentNode: CreateDocumentNode,
   ) {}
 
   /**
@@ -36,23 +31,14 @@ export class DuplicateDocument {
     canEdit: boolean,
   ): Promise<Result<DocumentNodeMeta>> {
     try {
-      const replaceDriveCompat = isDriveCompatSDKEnabled(this.unleashClient)
-
-      let node
-      if (replaceDriveCompat) {
-        node = await getDecryptedNode(nodeMeta)
-      } else {
-        node = await this.driveCompat.getNode(nodeMeta)
-      }
-
-      const parentMetaGetter = replaceDriveCompat ? getMyFilesNodeMeta : () => this.driveCompat.getMyFilesNodeMeta()
+      const node = await getDecryptedNode(nodeMeta)
       const parentMeta: NodeMeta =
         canEdit && node.parentNodeId && !(await isSharedDirectly(nodeMeta))
           ? {
               volumeId: node.volumeId,
               linkId: node.parentNodeId,
             }
-          : await parentMetaGetter()
+          : await getMyFilesNodeMeta()
 
       const date = getPlatformFriendlyDateForFileName()
       const newName = `${node.name} (copy ${date})`
@@ -75,9 +61,7 @@ export class DuplicateDocument {
     documentType: DocumentType = 'doc',
   ): Promise<Result<DocumentNodeMeta>> {
     try {
-      const parentMeta: NodeMeta = isDriveCompatSDKEnabled(this.unleashClient)
-        ? await getMyFilesNodeMeta()
-        : await this.driveCompat.getMyFilesNodeMeta()
+      const parentMeta: NodeMeta = await getMyFilesNodeMeta()
       return await this.genericDuplicate(originalName, parentMeta, state, documentType)
     } catch (error) {
       return Result.fail(getErrorString(error) ?? 'Failed to duplicate document')
@@ -91,11 +75,8 @@ export class DuplicateDocument {
     documentType: DocumentType = 'doc',
   ): Promise<Result<DocumentNodeMeta>> {
     try {
-      const name = isDriveCompatSDKEnabled(this.unleashClient)
-        ? await findAvailableNodeName(parentMeta, newName)
-        : await this.driveCompat.findAvailableNodeName(parentMeta, newName)
-      const createDocumentNode = this.providedCreateDocumentNode ?? this.driveCompat.createDocumentNode
-      const shellResult = await createDocumentNode(parentMeta, name, documentType)
+      const name = await findAvailableNodeName(parentMeta, newName)
+      const shellResult = await this.createDocumentNode(parentMeta, name, documentType)
 
       const documentMetaResult = await this.getDocumentMeta.execute({
         volumeId: shellResult.volumeId,
