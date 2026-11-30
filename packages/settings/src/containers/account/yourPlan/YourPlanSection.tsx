@@ -18,6 +18,7 @@ import useLoad from '@proton/components/hooks/useLoad';
 import { useTrialOnlyPaymentMethods } from '@proton/components/hooks/useTrialOnlyPaymentMethods';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
+import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { PaymentsContextProvider } from '@proton/payments-ui/ui/context/PaymentContext';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import {
@@ -53,6 +54,7 @@ const YourPlanSectionInner = ({ app }: Props) => {
     const [addresses] = useAddresses();
     const [calendars] = useCalendars();
     const [subscription, loadingSubscription] = useSubscription();
+    const [appSubscription, loadingAppSubscription] = useSubscriptionForApp(app);
     const multiSubscriptionContext = useMultiSubscriptionContext();
     const [organization, loadingOrganization] = useOrganization();
     const [entitlements, entitlementsLoading] = useEntitlementChecksForOrgAndUser();
@@ -80,6 +82,7 @@ const YourPlanSectionInner = ({ app }: Props) => {
 
     const loading =
         loadingSubscription ||
+        loadingAppSubscription ||
         loadingOrganization ||
         entitlementsLoading ||
         loadingPlans ||
@@ -92,14 +95,14 @@ const YourPlanSectionInner = ({ app }: Props) => {
     const planCanShowUsage = !getHasVpnOnlyB2BPlan(subscription) && !hasPassBasic(subscription);
     const isWalletEA = app === APPS.PROTONWALLET;
     // Subscription panel is displayed for user with a free or paid plan and not in a trial
-    const shouldRenderSubscription = user.canPay || (subscription && !isTrial(subscription));
+    const shouldRenderSubscription = user.canPay || (appSubscription !== undefined && !isTrial(appSubscription));
     const shouldRenderPendingInvitation = !!invites.length;
 
-    const trialInfo = getTrialInfoForSingleSubscription(entitlementCatalog, subscription);
+    const trialInfo = getTrialInfoForSingleSubscription(entitlementCatalog, appSubscription);
     const shouldRenderTrialInfo =
         trialInfo.isReferralTrial &&
         !trialInfo.isB2BTrial &&
-        ((!hasTrialPaymentMethods && !isAutoRenewTrial(subscription)) || isAutoRenewTrial(subscription));
+        ((!hasTrialPaymentMethods && !isAutoRenewTrial(appSubscription)) || isAutoRenewTrial(appSubscription));
     // Upsell panel if the user has a subscription and is not vpn or wallet
     const shouldRenderUpsells =
         !isWalletEA && shouldRenderSubscription && !hasLumo(subscription) && !shouldRenderTrialInfo;
@@ -128,7 +131,7 @@ const YourPlanSectionInner = ({ app }: Props) => {
                 {shouldRenderSubscription && (
                     <SubscriptionPanel
                         app={app}
-                        subscription={subscription}
+                        subscription={appSubscription}
                         entitlements={entitlements}
                         organization={organization}
                         user={user}

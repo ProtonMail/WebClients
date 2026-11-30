@@ -2,10 +2,12 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { useSubscriptionModalRaw } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
+import type { PlanIDs } from '@proton/payments/core/interface';
 import {
     type MaybeFreeSubscription,
     getHasPassB2BPlan,
     getIsB2BAudienceFromSubscription,
+    getPlanIDs,
     hasCustomCycle,
     hasPassBasic,
     hasVPNPassBundle,
@@ -14,15 +16,21 @@ import {
     isTrial,
 } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
+import { isPaidSubscription } from '@proton/payments/core/type-guards';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 
+const getPlanIDsToEdit = (subscription: MaybeFreeSubscription): PlanIDs | undefined =>
+    isPaidSubscription(subscription) ? getPlanIDs(subscription.UpcomingSubscription ?? subscription) : undefined;
+
 export const ActionButtons = ({ user, subscription }: { user: UserModel; subscription: MaybeFreeSubscription }) => {
     const openSubscriptionModal = useSubscriptionModalRaw();
+    const planIDs = getPlanIDsToEdit(subscription);
 
     const handleCustomizeSubscription = () => {
         void openSubscriptionModal({
             step: SUBSCRIPTION_STEPS.CHECKOUT,
+            planIDs,
             disablePlanSelection: true,
         });
     };
@@ -34,6 +42,7 @@ export const ActionButtons = ({ user, subscription }: { user: UserModel; subscri
     const handleEditPayment = () =>
         openSubscriptionModal({
             step: SUBSCRIPTION_STEPS.CHECKOUT,
+            planIDs,
             disablePlanSelection: true,
         });
 
