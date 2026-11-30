@@ -99,7 +99,11 @@ const PublicAppStandaloneRoutes = ({ children }: { children: ReactNode }) => {
             )}
             {locationState?.type === 'session-limit' && (
                 <Route path="/session-limit">
-                    <SessionLimit state={locationState.payload} />
+                    <SessionLimit
+                        state={locationState.payload}
+                        // The session is signed in, so Back offers it again or another account
+                        onBack={() => publicApp.send({ type: 'switch.requested' })}
+                    />
                 </Route>
             )}
             {locationState?.type === 'oauth-partners' && (
