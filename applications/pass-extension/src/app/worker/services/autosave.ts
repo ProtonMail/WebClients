@@ -16,7 +16,8 @@ import type { State } from '@proton/pass/store/types';
 import { PassFeature } from '@proton/pass/types/api/features';
 import type { LoginItem, SelectedItem } from '@proton/pass/types/data/items';
 import { AutofillMode } from '@proton/pass/types/protobuf';
-import type { AutosavePrompt } from '@proton/pass/types/worker/autosave';
+import type { Maybe } from '@proton/pass/types/utils';
+import type { AutosavePrompt, RelatedLoginMatch } from '@proton/pass/types/worker/autosave';
 import { AutosaveMode } from '@proton/pass/types/worker/autosave';
 import type { FormEntry } from '@proton/pass/types/worker/form';
 import { prop } from '@proton/pass/utils/fp/lens';
@@ -218,7 +219,8 @@ export const createAutoSaveService = () => {
         })
     );
 
-    /** Logins with the same credentials on another site that lists this page in its `/.well-known/webauthn` file */
+    /** Logins with the same credentials and either no website, or on another site
+     * that lists this page in its `/.well-known/webauthn` file */
     WorkerMessageBroker.registerMessage(
         WorkerMessageType.AUTOSAVE_RELATED_LOGINS,
         withContext(async (ctx, { payload }, sender) => {
@@ -257,11 +259,20 @@ export const createAutoSaveService = () => {
                 ).flat()
             );
 
-            const related = sameCredentials.filter((item) =>
-                otherDomains.get(item)?.some((domain) => listingCurrentOrigin.has(domain))
-            );
+            const isOnRelatedWebsite = (item: LoginItem) =>
+                otherDomains.get(item)?.some((domain) => listingCurrentOrigin.has(domain));
 
-            return { candidates: related.map(intoLoginItemPreview) };
+            const getMatch = (item: LoginItem): Maybe<RelatedLoginMatch> => {
+                if (item.data.content.autofillUrls.length === 0) return 'no_website';
+                if (isOnRelatedWebsite(item)) return 'related_website';
+            };
+
+            const candidates = sameCredentials.flatMap((item) => {
+                const match = getMatch(item);
+                return match ? [{ ...intoLoginItemPreview(item), match }] : [];
+            });
+
+            return { candidates };
         })
     );
 

@@ -12,9 +12,8 @@ import { useTelemetryEvent } from '@proton/pass/hooks/useTelemetryEvent';
 import { validateItemName } from '@proton/pass/lib/validation/item';
 import { TelemetryEventName } from '@proton/pass/types/data/telemetry';
 import type { MaybeNull } from '@proton/pass/types/utils';
-import type { AutosaveFormValues, AutosavePayload } from '@proton/pass/types/worker/autosave';
+import type { AutosaveFormValues, AutosavePayload, RelatedLoginPreview } from '@proton/pass/types/worker/autosave';
 import { AutosaveMode } from '@proton/pass/types/worker/autosave';
-import type { LoginItemPreview } from '@proton/pass/types/worker/data';
 import { withMerge } from '@proton/pass/utils/object/merge';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
 import noop from '@proton/utils/noop';
@@ -23,6 +22,7 @@ import { AutosaveVaultPicker } from '../../../../../../../lib/components/Inline/
 import { useIFrameAppController, useIFrameAppState } from '../../../../../../../lib/components/Inline/IFrameApp';
 import { PauseListDropdown } from '../../../../../../../lib/components/Inline/PauseListDropdown';
 import { contentScriptMessage, sendMessage } from '../../../../../../../lib/message/send-message';
+import { getRelatedMatchDimension } from '../../../../../../../lib/utils/autosave';
 import { WorkerMessageType } from '../../../../../../../types/messages';
 import type { InlineToastAction } from '../../../../../constants.runtime';
 import type { InlineToastRequest } from '../../toast.app';
@@ -173,7 +173,7 @@ export const Autosave: FC<Props> = ({ data }) => {
 
     /** Logins with the same credentials on a related website. Asked after the prompt
      * shows, so a malicious page can't time the lookup. Cleared by "Save as new". */
-    const [relatedLogins, setRelatedLogins] = useMountedState<MaybeNull<LoginItemPreview[]>>(null);
+    const [relatedLogins, setRelatedLogins] = useMountedState<MaybeNull<RelatedLoginPreview[]>>(null);
     const lookingUp = data.type === AutosaveMode.NEW && relatedLogins === null;
     const showRelatedLogins = data.type === AutosaveMode.NEW && Boolean(relatedLogins?.length);
 
@@ -200,15 +200,25 @@ export const Autosave: FC<Props> = ({ data }) => {
         };
     }, [data.type, data.userIdentifier, data.password, data.iframeUrl]);
 
-    useTelemetryEvent(TelemetryEventName.AutosaveRelatedDisplay, {}, data.telemetry)([visible, showRelatedLogins]);
+    const relatedMatch = getRelatedMatchDimension(relatedLogins ?? []);
+
+    useTelemetryEvent(
+        TelemetryEventName.AutosaveRelatedDisplay,
+        {},
+        { relatedMatch, ...data.telemetry }
+    )([visible, showRelatedLogins]);
 
     const dismissRelated = (dismissReason: 'close' | 'disable' | 'create_new') => {
         if (showRelatedLogins) {
-            onTelemetry(TelemetryEventName.AutosaveRelatedDismissed, {}, { dismissReason, ...data.telemetry });
+            onTelemetry(
+                TelemetryEventName.AutosaveRelatedDismissed,
+                {},
+                { dismissReason, relatedMatch, ...data.telemetry }
+            );
         }
     };
 
-    const addWebsite = (logins: LoginItemPreview[]) =>
+    const addWebsite = (logins: RelatedLoginPreview[]) =>
         save(
             {
                 type: WorkerMessageType.AUTOSAVE_ADD_URL,
@@ -217,7 +227,14 @@ export const Autosave: FC<Props> = ({ data }) => {
                     iframeUrl: data.iframeUrl,
                 },
             },
-            { onSuccess: () => onTelemetry(TelemetryEventName.AutosaveRelatedDone, {}, data.telemetry) }
+            {
+                onSuccess: () =>
+                    onTelemetry(
+                        TelemetryEventName.AutosaveRelatedDone,
+                        {},
+                        { relatedMatch: getRelatedMatchDimension(logins), ...data.telemetry }
+                    ),
+            }
         );
 
     const vaultPickerAnchor = useRef<HTMLDivElement>(null);

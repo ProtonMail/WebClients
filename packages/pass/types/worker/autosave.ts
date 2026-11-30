@@ -44,5 +44,7 @@ export type AutosavePrompt = { shouldPrompt: false } | { shouldPrompt: true; dat
 export type WithAutosavePrompt<T> = T & { autosave: AutosavePrompt };
 
 export type AutosaveRelatedLoginsRequest = FormCredentials & { iframeUrl?: MaybeNull<string> };
-export type AutosaveRelatedLoginsResult = AutosaveCandidates;
+export type RelatedLoginMatch = 'related_website' | 'no_website';
+export type RelatedLoginPreview = LoginItemPreview & { match: RelatedLoginMatch };
+export type AutosaveRelatedLoginsResult = { candidates: RelatedLoginPreview[] };
 export type AutosaveAddUrlRequest = { items: SelectedItem[]; iframeUrl?: MaybeNull<string> };

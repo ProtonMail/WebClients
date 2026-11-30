@@ -821,6 +821,7 @@ describe('AutosaveService [worker]', () => {
                     name: 'Facebook',
                     url: FACEBOOK_URL,
                     userIdentifier: credentials.userIdentifier,
+                    match: 'related_website',
                 },
             ]);
             expect(fetcher).toHaveBeenCalledWith('facebook.com');
@@ -905,6 +906,46 @@ describe('AutosaveService [worker]', () => {
 
             expect(candidates.map(({ itemId }) => itemId)).toEqual([usedLast.itemId, usedFirst.itemId]);
         });
+
+        describe('login without a website', () => {
+            const addLoginWithoutWebsite = (options?: LoginOptions) => addLogin(state, [], options);
+
+            test('should offer it on Instagram without fetching anything', async () => {
+                const revision = addLoginWithoutWebsite();
+
+                expect(await requestRelatedLogins()).toEqual([
+                    {
+                        itemId: revision.itemId,
+                        shareId: mockShareId,
+                        name: 'Facebook',
+                        url: undefined,
+                        userIdentifier: credentials.userIdentifier,
+                        match: 'no_website',
+                    },
+                ]);
+                expect(fetcher).not.toHaveBeenCalled();
+            });
+
+            test('should not offer it when only the password matches', async () => {
+                addLoginWithoutWebsite({ email: 'jane@proton.me' });
+                expect(await requestRelatedLogins()).toEqual([]);
+            });
+
+            test('should not offer it when the feature flag is off', async () => {
+                state.user.features = {};
+                addLoginWithoutWebsite();
+                expect(await requestRelatedLogins()).toEqual([]);
+            });
+
+            test('should list it with the Facebook login, most recently used first', async () => {
+                const withoutWebsite = addLoginWithoutWebsite();
+                const facebook = addFacebookLogin({ lastUseTime: getEpoch() + UNIX_HOUR });
+
+                const candidates = await requestRelatedLogins();
+
+                expect(candidates.map(({ itemId }) => itemId)).toEqual([facebook.itemId, withoutWebsite.itemId]);
+            });
+        });
     });
 
     describe('`AUTOSAVE_ADD_URL`', () => {
@@ -974,6 +1015,14 @@ describe('AutosaveService [worker]', () => {
             const [, updated] = store.dispatchAsyncRequest.mock.lastCall!;
 
             expect(updated.content.autofillUrls).toHaveLength(2);
+        });
+
+        test('should add Instagram as the only website of a login without one', async () => {
+            const revision = addLogin(state, []);
+            await addUrl(revision);
+            const [, updated] = store.dispatchAsyncRequest.mock.lastCall!;
+
+            expect(updated.content.autofillUrls).toEqual([{ url: INSTAGRAM_SAVED_URL, mode: AutofillMode.Default }]);
         });
     });
 });

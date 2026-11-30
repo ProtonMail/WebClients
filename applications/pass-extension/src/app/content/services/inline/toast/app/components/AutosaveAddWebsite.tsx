@@ -6,7 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import Checkbox from '@proton/components/components/input/Checkbox';
 import { IcUser } from '@proton/icons/icons/IcUser';
 import { getItemKey } from '@proton/pass/lib/items/item.utils';
-import type { LoginItemPreview } from '@proton/pass/types/worker/data';
+import type { RelatedLoginPreview } from '@proton/pass/types/worker/autosave';
 import { updateSet } from '@proton/pass/utils/fp/state';
 
 import { LIST_ITEM_HEIGHT, ListItem, ListItemContent } from '../../../../../../../lib/components/Inline/ListItem';
@@ -15,7 +15,7 @@ import { ScrollableItemsList } from '../../../../../../../lib/components/Inline/
 type LoginCheckboxProps = {
     checked: boolean;
     disabled: boolean;
-    login: LoginItemPreview;
+    login: RelatedLoginPreview;
     onChange: (checked: boolean) => void;
 };
 
@@ -41,8 +41,8 @@ const LoginCheckbox: FC<LoginCheckboxProps> = ({ checked, disabled, login, onCha
 
 type Props = {
     busy: boolean;
-    candidates: LoginItemPreview[];
-    onAdd: (logins: LoginItemPreview[]) => void;
+    candidates: RelatedLoginPreview[];
+    onAdd: (logins: RelatedLoginPreview[]) => void;
     onSaveAsNew: () => void;
 };
 
