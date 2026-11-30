@@ -35,8 +35,8 @@ export function createValidationMessages(): Pick<SheetsMessages, 'conditionalFor
       'Delete data validation rule': c('sheets_2025:Spreadsheet sidebar data validation dialog')
         .t`Delete data validation rule`,
       'Data validation': c('sheets_2025:Spreadsheet sidebar data validation dialog').t`Data validation`,
-      'Add another named range': c('sheets_2025:Spreadsheet sidebar data validation dialog').t`Add another named range`,
-      'Add named range': c('sheets_2025:Spreadsheet sidebar data validation dialog').t`Add named range`,
+      'Add another rule': c('sheets_2025:Spreadsheet sidebar data validation dialog').t`Add another rule`,
+      'Add rule': c('sheets_2025:Spreadsheet sidebar data validation dialog').t`Add rule`,
       'Apply to range': c('sheets_2025:Spreadsheet sidebar data validation dialog').t`Apply to range`,
       'Select a range': c('sheets_2025:Spreadsheet sidebar data validation dialog').t`Select a range`,
       'Add another range': c('sheets_2025:Spreadsheet sidebar data validation dialog').t`Add another range`,
