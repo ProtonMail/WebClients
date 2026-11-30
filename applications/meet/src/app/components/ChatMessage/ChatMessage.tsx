@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { c } from 'ttag';
 
@@ -245,12 +246,12 @@ export const ChatMessage = ({
                 type: 'error',
                 text: c('Error').t`Character limit reached. Remove some text to add an emoji.`,
             });
-            setEmojiPickerOpen(false);
-            return;
+        } else {
+            composerRef.current?.insertText(text);
         }
 
-        composerRef.current?.insertText(text);
-        setEmojiPickerOpen(false);
+        // The picker's focus trap would take focus back while it is mounted, so it unmounts before the field is focused.
+        flushSync(() => setEmojiPickerOpen(false));
         composerRef.current?.focus();
     });
 

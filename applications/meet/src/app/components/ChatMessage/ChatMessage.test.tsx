@@ -6,7 +6,8 @@ import userEvent from '@testing-library/user-event';
 import type { UserEvent } from '@testing-library/user-event';
 import type { LexicalEditor } from 'lexical';
 import { $getRoot, $getSelection, $isRangeSelection, UNDO_COMMAND } from 'lexical';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { MockInstance } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { NotificationsManager } from '@proton/app-context/notifications/manager';
 import { NotificationsContext } from '@proton/app-context/notifications/notificationsContext';
@@ -907,6 +908,53 @@ describe('ChatMessage', () => {
             await chooseEmoji(FIRE_SELECTION);
 
             expect(getValue()).toBe('he🔥llo');
+        });
+
+        describe('focus after picking', () => {
+            // Browsers focus the editing host when a script moves the selection into it, happy-dom does not.
+            // Lexical's editor.focus() relies on it once the selection has moved into the picker.
+            let setBaseAndExtentSpy: MockInstance<Selection['setBaseAndExtent']>;
+
+            beforeEach(() => {
+                const setBaseAndExtent = Selection.prototype.setBaseAndExtent;
+
+                setBaseAndExtentSpy = vi.spyOn(Selection.prototype, 'setBaseAndExtent').mockImplementation(function (
+                    this: Selection,
+                    anchorNode,
+                    anchorOffset,
+                    focusNode,
+                    focusOffset
+                ) {
+                    setBaseAndExtent.call(this, anchorNode, anchorOffset, focusNode, focusOffset);
+                    anchorNode.parentElement?.closest<HTMLElement>('[contenteditable="true"]')?.focus();
+                });
+            });
+
+            afterEach(() => {
+                setBaseAndExtentSpy.mockRestore();
+            });
+
+            it.each([
+                { kind: 'native', selection: FIRE_SELECTION, inserted: '🔥' },
+                { kind: 'Lumo', selection: CHEFS_KISS_SELECTION, inserted: '[lumo_emoji:chefs-kiss]' },
+            ])('returns focus to the message field after a $kind emoji is picked', async ({ selection, inserted }) => {
+                renderComposer();
+
+                await type('hello');
+                await pickEmoji(selection);
+
+                expect(getComposer()).toHaveFocus();
+                expect(getValue()).toBe(`hello${inserted}`);
+            });
+
+            it('returns focus to the message field when an emoji would not fit', async () => {
+                renderComposer();
+
+                await type('a'.repeat(CHAT_MESSAGE_MAX_LENGTH));
+                await pickEmoji(FIRE_SELECTION);
+
+                expect(getComposer()).toHaveFocus();
+            });
         });
 
         it('refuses an emoji that would not fit and says why', async () => {
