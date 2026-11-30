@@ -4,6 +4,7 @@ import type { MockedFunction } from 'vitest';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useAllEntitlements } from '@proton/account/entitlements/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
+import { getModelState } from '@proton/account/testing/getModelState';
 import { useUser } from '@proton/account/user/hooks';
 import { useGetUserInvitations, useUserInvitations } from '@proton/account/userInvitations/hooks';
 import { useCache } from '@proton/app-context/useCache';
@@ -24,8 +25,12 @@ import useFeature from '@proton/features/useFeature';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { EntitlementType } from '@proton/payments/core/entitlements/interface';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
+import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
+import { prodCatalogGrantsForTesting } from '@proton/payments/testing/prodCatalogGrantsForTesting';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS, ORGANIZATION_STATE } from '@proton/shared/lib/constants';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
@@ -348,6 +353,59 @@ describe('YourPlanSection', () => {
 
             await screen.findByTestId('dashboard-panels-container');
             expect(screen.queryByTestId('your-account-usage')).not.toBeInTheDocument();
+        });
+    });
+
+    describe('when the user holds a Mail Plus and a Lumo Plus subscription', () => {
+        const mailPlusWithLumoPlus: Subscription = {
+            ...buildSubscription(PLANS.MAIL, { ID: 'mail-plus' }),
+            SecondarySubscriptions: [buildSubscription(PLANS.LUMO, { ID: 'lumo-plus' })],
+        };
+
+        const renderDashboard = async (app: APP_NAMES) => {
+            renderWithProviders(<YourPlanSection app={app} />, {
+                preloadedState: {
+                    ...buildPreloadedState({ subscription: mailPlusWithLumoPlus }),
+                    entitlementCatalog: getModelState(buildEntitlementCatalog(prodCatalogGrantsForTesting)),
+                },
+            });
+
+            const dashboardPanelsContainer = await screen.findByTestId('dashboard-panels-container');
+            return dashboardPanelsContainer.firstChild as HTMLElement;
+        };
+
+        it('shows Lumo Plus on the Lumo dashboard', async () => {
+            const subscriptionPanel = await renderDashboard(APPS.PROTONLUMO);
+
+            expect(within(subscriptionPanel).getByText('Lumo Plus')).toBeInTheDocument();
+            expect(within(subscriptionPanel).queryByText('Mail Plus')).not.toBeInTheDocument();
+        });
+
+        it('edits the Lumo Plus billing cycle from the Lumo dashboard', async () => {
+            const subscriptionPanel = await renderDashboard(APPS.PROTONLUMO);
+
+            fireEvent.click(within(subscriptionPanel).getByTestId('edit-billing-details'));
+
+            expect(mockOpenSubscriptionModal).toHaveBeenCalledWith(
+                expect.objectContaining({ step: SUBSCRIPTION_STEPS.CHECKOUT, planIDs: { [PLANS.LUMO]: 1 } })
+            );
+        });
+
+        it('edits the Mail Plus billing cycle from the Mail dashboard', async () => {
+            const subscriptionPanel = await renderDashboard(APPS.PROTONMAIL);
+
+            fireEvent.click(within(subscriptionPanel).getByTestId('edit-billing-details'));
+
+            expect(mockOpenSubscriptionModal).toHaveBeenCalledWith(
+                expect.objectContaining({ step: SUBSCRIPTION_STEPS.CHECKOUT, planIDs: { [PLANS.MAIL]: 1 } })
+            );
+        });
+
+        it('shows Mail Plus on the Mail dashboard', async () => {
+            const subscriptionPanel = await renderDashboard(APPS.PROTONMAIL);
+
+            expect(within(subscriptionPanel).getByText('Mail Plus')).toBeInTheDocument();
+            expect(within(subscriptionPanel).queryByText('Lumo Plus')).not.toBeInTheDocument();
         });
     });
 });
