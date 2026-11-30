@@ -63,7 +63,7 @@ export class PrivateRenameController implements RenameControllerInterface {
       /**
        * In previous iterations, we would refetch the node after a rename, and set the global documentName property
        * from this refetch.
-       * However recent complicated drive-store API changes made it so that the returned node after a fetch, even after
+       * However the legacy Drive store's API made it so that the returned node after a fetch, even after
        * invalidating the cache for that node, would return a stale node.
        * Rather than fight against this, we will take the pragmatic approach of just setting the documentName property
        * based on the successful rename result, then update the cache with the new name.

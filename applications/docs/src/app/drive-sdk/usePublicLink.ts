@@ -26,9 +26,6 @@ export type PublicLinkState = {
   vendorType: HandshakeInfoVendorType | undefined
 }
 
-/**
- * Drive SDK counterpart of `usePublicDocsToken` and `usePublicNode` from drive-store.
- */
 export function usePublicLink(providerType: ProviderType) {
   const isAnonymousContext = providerType === 'public-unauthenticated'
   const { createNotification } = useNotifications()

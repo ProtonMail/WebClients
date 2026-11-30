@@ -5,10 +5,6 @@ import { useGetUser } from '@proton/account/user/hooks'
 import { Button } from '@proton/atoms/Button/Button'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import LocationErrorBoundary from '@proton/components/containers/app/LocationErrorBoundary'
-import {
-  PublicDriveStoreProvider,
-  PublicDriveStoreProviderWithAuthenticatedUser,
-} from '@proton/drive-store/lib/DriveStoreProvider'
 import { getDrive, useDrive } from '@proton/drive/sdk'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import type { ResumedSessionResult } from '@proton/shared/lib/authentication/persistedSessionHelper'
@@ -62,7 +58,7 @@ export function PublicAppRootV2(props: SessionProps) {
 
 /**
  * Adapted from `applications/docs/src/app/routes/(public)/__components/PublicAppRootContainer.tsx`, its
- * `PublicAppRootContainer`, `RenderPublicLink` and `usePublicUser`: the Drive SDK, the Drive store and the visitor.
+ * `PublicAppRootContainer`, `RenderPublicLink` and `usePublicUser`: the Drive SDK and the visitor.
  */
 function PublicDoc2Root({ session, hasReadySession }: SessionProps) {
   const useAuthenticatedProvider = hasReadySession || session != undefined
@@ -79,15 +75,9 @@ function PublicDoc2Root({ session, hasReadySession }: SessionProps) {
     })
   }
 
-  const ApplicableDriveStoreProvider = useAuthenticatedProvider
-    ? PublicDriveStoreProviderWithAuthenticatedUser
-    : PublicDriveStoreProvider
-
   return (
     <LocationErrorBoundary>
-      <ApplicableDriveStoreProvider>
-        <RenderPublicLink providerType={useAuthenticatedProvider ? 'public-authenticated' : 'public-unauthenticated'} />
-      </ApplicableDriveStoreProvider>
+      <RenderPublicLink providerType={useAuthenticatedProvider ? 'public-authenticated' : 'public-unauthenticated'} />
     </LocationErrorBoundary>
   )
 }

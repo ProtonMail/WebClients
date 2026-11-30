@@ -35,10 +35,6 @@ vi.mock('@proton/drive/sdk', async () => ({
   getDrive: () => ({}),
   useDrive: () => ({ init: vi.fn() }),
 }))
-vi.mock('@proton/drive-store/lib/DriveStoreProvider', () => ({
-  PublicDriveStoreProvider: ({ children }: { children: ReactNode }) => children,
-  PublicDriveStoreProviderWithAuthenticatedUser: ({ children }: { children: ReactNode }) => children,
-}))
 vi.mock('@proton/account/user/hooks', () => ({ useGetUser: () => vi.fn() }))
 vi.mock('@proton/components/hooks/useAuthentication', () => ({ default: () => ({ getLocalID: () => undefined }) }))
 vi.mock('../../../../(public)/__components/PublicAppRootContainer', () => ({

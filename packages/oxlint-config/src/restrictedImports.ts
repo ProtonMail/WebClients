@@ -101,7 +101,6 @@ const BASE_RESTRICTIONS: BaseRestriction[] = [
             '@proton/docs-proto',
             '@proton/docs-shared',
             '@proton/drive',
-            '@proton/drive-store',
             '@proton/encrypted-search',
             '@proton/features',
             '@proton/file-icons',
@@ -187,10 +186,8 @@ const BASE_RESTRICTIONS: BaseRestriction[] = [
     },
     {
         name: 'only the public surface of @proton/drive is importable',
-        // applications/drive and packages/drive-store own the drive code and have their own fence, see their oxlint
-        // configs.
-        appliesTo: (filename) =>
-            !['/applications/drive/', '/packages/drive-store/'].some((folder) => filename.includes(folder)),
+        // applications/drive owns the drive code and has its own fence, see its oxlint config.
+        appliesTo: (filename) => !filename.includes('/applications/drive/'),
         patterns: [
             {
                 group: [

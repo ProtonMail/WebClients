@@ -1,6 +1,6 @@
 # Homepage
 
-The purpose of this module is to provide a dependency-free implementation of Docs homepage. To achieve this goal, code duplicates are allowed. No code from outside of this path should be imported: no `@proton/*` package and no `~/` alias of the Docs app, only third-party packages (React, Ariakit, Zustand, `@protontech/drive-sdk`). Legacy paths (drive-store) will NOT be ported here.
+The purpose of this module is to provide a dependency-free implementation of Docs homepage. To achieve this goal, code duplicates are allowed. No code from outside of this path should be imported: no `@proton/*` package and no `~/` alias of the Docs app, only third-party packages (React, Ariakit, Zustand, `@protontech/drive-sdk`).
 
 Files inside this path import each other with relative paths, never through the `~/homepage` alias. Files outside this path import only from its public entry, `index.ts` (`~/homepage`), never from deeper paths.
 

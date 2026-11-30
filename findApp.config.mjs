@@ -29,10 +29,6 @@ export default {
                 glob: 'lib/**/*.{js,jsx,ts,tsx}',
             },
             {
-                name: 'drive-store',
-                glob: '**/*.{js,jsx,ts,tsx}',
-            },
-            {
                 name: 'docs-core',
                 glob: '**/*.{js,jsx,ts,tsx}',
             },

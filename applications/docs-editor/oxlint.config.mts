@@ -2,15 +2,7 @@ import { createExtraneousDependenciesRule, extraneousDependenciesDevDependencies
 import { createOxlintConfig } from '@proton/oxlint-config/createOxlintConfig';
 import { allGlobs } from '@proton/oxlint-config/globs';
 
-const driveStorePattern = {
-    group: ['@proton/drive-store*'],
-    message: 'docs-editor should not import from drive-store. Use @proton/docs-shared or @proton/docs-core instead.',
-};
-
 export default createOxlintConfig({
-    restrictedImports: {
-        patterns: [driveStorePattern],
-    },
     overrides: [
         {
             files: allGlobs,

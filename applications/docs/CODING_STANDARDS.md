@@ -21,7 +21,7 @@ These packages are being phased out; development happens inside the two apps.
 
 ### Drive SDK
 
-For managing files and folders we use Drive SDK instead of legacy `drive-store` package (which should not be used).
+For managing files and folders we use the Drive SDK.
 
 Drive SDK documentation is available at https://drive.gitlab-pages.protontech.ch/sdk/ and TypeScript API documentation at https://drive.gitlab-pages.protontech.ch/sdk/client/reference/typescript/
 
@@ -33,7 +33,6 @@ We are not allowed to modify code that belongs to:
 
 - `applications/drive`
 - `packages/drive`
-- `packages/drive-store`
 
 It is advised not to modify monorepo-wide shared packages e.g. `packages/components` to reduce blast radius of the MR.
 

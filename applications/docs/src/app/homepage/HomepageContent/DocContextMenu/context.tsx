@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useRef, useState } from 'react'
 /** Where the row menu opens: a point, or the rect of the element a key pressed. */
 export type MenuPosition = { top: number; left: number; width?: number; height?: number }
 
-// NOTE: taken from packages/drive-store/components/FileBrowser/hooks/useContextMenuControls.ts
+// NOTE: taken from Drive's legacy useContextMenuControls
 const DROPDOWN_ANIMATION_TIME = 200 // ms
 function useContextMenuControls() {
   const lastCloseTime = useRef<number>(undefined)

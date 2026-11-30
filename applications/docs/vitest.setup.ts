@@ -9,14 +9,3 @@ vi.mock('@proton/shared/lib/helpers/setupCryptoWorker', () => ({
 vi.mock('@proton/raw-images/createWorker', () => ({
   __esModule: true,
 }))
-
-vi.mock('@proton/drive-store/store/_downloads/fileSaver/download', () => ({
-  initDownloadSW: vi.fn().mockResolvedValue(true),
-}))
-
-vi.mock('@proton/drive-store/utils/metrics/userSuccessMetrics', () => ({
-  userSuccessMetrics: {
-    init: vi.fn(),
-    mark: vi.fn(),
-  },
-}))
