@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import FileNameDisplay from '@proton/components/components/fileNameDisplay/FileNameDisplay';
+import DriveLogo from '@proton/components/components/logo/DriveLogo';
 import CircularProgress from '@proton/components/components/progress/CircularProgress';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import useIsMounted from '@proton/hooks/useIsMounted';
@@ -12,7 +13,6 @@ import type { WithLoading } from '@proton/hooks/useLoading';
 import useLoading from '@proton/hooks/useLoading';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 import { IcArrowsFromCenter } from '@proton/icons/icons/IcArrowsFromCenter';
-import { IcBrandProtonDrive } from '@proton/icons/icons/IcBrandProtonDrive';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import type { AttachmentHandler } from '@proton/mail-composer/attachments/attachmentListTypes';
 import { AttachmentAction } from '@proton/mail-composer/attachments/attachmentListTypes';
@@ -256,7 +256,16 @@ const AttachmentItem = ({
                                         {saving ? (
                                             <CircleLoader className="m-auto" size="small" />
                                         ) : (
-                                            <IcBrandProtonDrive className="m-auto" />
+                                            // Unlike other logo callers, the viewBox crops the glyph's built-in padding so it matches the download icon's size, as in the design
+                                            <DriveLogo
+                                                variant="glyph-only"
+                                                size={4}
+                                                viewBox="3 2.5 30 30"
+                                                hasTitle={false}
+                                                aria-hidden="true"
+                                                focusable="false"
+                                                className="m-auto"
+                                            />
                                         )}
                                     </span>
                                 </button>

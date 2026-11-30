@@ -126,6 +126,26 @@ describe('AttachmentItem', () => {
             await findByText('Save to Proton Drive');
         });
 
+        it("shows Drive's coloured logo on the Save to Drive button, with no name of its own", async () => {
+            const { getByRole } = await mailTestRender(
+                <AttachmentItem
+                    attachment={archive}
+                    primaryAction={AttachmentAction.Preview}
+                    secondaryAction={AttachmentAction.Download}
+                    onPrimary={noop}
+                    onSecondary={noop}
+                    onSaveToDrive={noop}
+                />
+            );
+
+            const saveToDrive = getByRole('button', { name: saveToDriveName });
+            const logo = saveToDrive.querySelector('svg.logo.glyph-only');
+
+            expect(logo).toHaveClass('icon-size-4');
+            expect(logo).toHaveAttribute('viewBox', '3 2.5 30 30');
+            expect(within(saveToDrive).queryByRole('img')).toBe(null);
+        });
+
         it('shows no Save to Drive button on a file that is still uploading', async () => {
             const pendingUpload = { file: new File(['x'], 'archive.zip'), isDummy: true } as PendingUpload;
 
@@ -184,7 +204,7 @@ describe('AttachmentItem', () => {
             };
         };
 
-        it('shows the loader on Save to Drive, keeps the download arrow and disables download and the name while saving', async () => {
+        it('shows the loader in place of the Drive logo, keeps the download arrow and disables download and the name while saving', async () => {
             const save = deferred();
             const { saveToDrive, download, primary, zone, chip } = await renderWithSave({
                 onSaveToDrive: vi.fn(() => save.promise),
@@ -201,6 +221,7 @@ describe('AttachmentItem', () => {
 
             await act(async () => save.resolve());
             await waitFor(() => expect(download).toBeEnabled());
+            expect(saveToDrive.querySelector('svg.logo')).toBeInTheDocument();
         });
 
         it('ignores download and preview clicks while saving', async () => {
