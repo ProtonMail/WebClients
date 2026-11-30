@@ -27,6 +27,7 @@ const statusMessages: Record<LoadingScreenStatus, () => string> = {
   syncing: () => c('Info').t`Syncing latest changes…`,
   preparingEditor: () => c('Info').t`Preparing editor…`,
   cantConnect: () => c('Info').t`Can't connect`,
+  appOutdated: () => c('Info').t`A new version of ${DOCS_APP_NAME} is available.`,
   creating: () => c('Info').t`Creating new document…`,
   redirecting: () => c('Info').t`Redirecting…`,
 }
@@ -36,10 +37,10 @@ const statusMessages: Record<LoadingScreenStatus, () => string> = {
  * `LoadingBar`. Covers the whole viewport, over the page that loads under it and under modals, on the page's
  * background, until the page lifts it. Takes no focus. Its status is a polite live region, and its bar an
  * indeterminate progress bar, which pulses in place under reduced motion. A stopped load shows
- * no bar.
+ * no bar. An outdated app offers to refresh the page, as the app's banner does, which the screen covers.
  */
 export function LoadingScreen({ status, onRetry }: LoadingScreenProps) {
-  const stopped = status === 'cantConnect'
+  const stopped = status === 'cantConnect' || status === 'appOutdated'
   const StatusIcon = stopped ? IcExclamationCircle : IcLockFilled
 
   return (
@@ -56,8 +57,12 @@ export function LoadingScreen({ status, onRetry }: LoadingScreenProps) {
         <StatusIcon />
         <output className="text-center text-sm font-semibold">{statusMessages[status]()}</output>
       </span>
-      {stopped && onRetry && (
+      {status === 'cantConnect' && onRetry && (
         <Button className="mt-4" size="small" onClick={onRetry}>{c('Action').t`Try again`}</Button>
+      )}
+      {status === 'appOutdated' && (
+        <Button className="mt-4" size="small" onClick={() => window.location.reload()}>{c('Action')
+          .t`Refresh the page`}</Button>
       )}
     </div>
   )

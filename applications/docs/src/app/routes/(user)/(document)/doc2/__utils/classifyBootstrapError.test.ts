@@ -1,4 +1,5 @@
 import { ValidationError } from '@proton/drive/sdk'
+import { AppVersionBadError } from '@proton/shared/lib/api/helpers/errors'
 import { DocsApiError, DocsApiErrorCode } from '@proton-docs/realtime-sdk'
 
 import { type BootstrapFailure, classifyBootstrapError, isRetryableBootstrapFailure } from './classifyBootstrapError'
@@ -23,6 +24,8 @@ describe('classifyBootstrapError', () => {
     ],
     ['InvalidID', 'notFound', false, new DocsApiError('getDocumentMeta', 400, DocsApiErrorCode.InvalidID)],
     ['no response', 'unreachable', true, new DocsApiError('getDocumentMeta')],
+    ['AppVersionBad', 'appOutdated', false, new DocsApiError('getValetToken', 422, DocsApiErrorCode.AppVersionBad)],
+    ["the app API's refusal of an outdated app, from Drive's read", 'appOutdated', false, AppVersionBadError()],
     ['a 500', 'bootstrapFailed', true, new DocsApiError('getDocumentMeta', 500)],
     ['a 429', 'bootstrapFailed', true, new DocsApiError('getValetToken', 429)],
     [

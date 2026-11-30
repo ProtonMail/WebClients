@@ -1190,7 +1190,7 @@ describe('DocumentViewerV2', () => {
     expect(screen.queryByTestId('idle-activity-catcher')).not.toBeInTheDocument()
   })
 
-  test.each<RecoveryCondition>(['permissionsChanged', 'authExpired', 'clientRejected'])(
+  test.each<RecoveryCondition>(['permissionsChanged', 'authExpired', 'clientRejected', 'clientOutdated'])(
     "a session stopped for %s shows /doc's Offline pill, with no action of its own",
     async (condition) => {
       const onRetry = vi.fn()

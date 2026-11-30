@@ -12,6 +12,7 @@ import type {
   PublicNodeMeta,
   PublicRealtimeClient,
   PublicSession,
+  RecoveryCondition,
   Session,
 } from '@proton-docs/realtime-sdk'
 
@@ -56,7 +57,7 @@ type Opened = {
 export type LoaderStatus =
   | ({ name: 'loading'; step: LoaderStep } & Opened)
   /** The session stopped before the Reveal Point; the run waits in its step for a retry */
-  | ({ name: 'stopped'; step: LoaderStep; retryable: boolean } & Opened)
+  | ({ name: 'stopped'; step: LoaderStep; condition: RecoveryCondition; retryable: boolean } & Opened)
   | {
       name: 'revealed'
       node: NodeEntity
@@ -632,7 +633,7 @@ class LoaderRun {
     const opened = { node, role, session, editorInvoker }
     const status = session?.getSnapshot().status
     return status?.name === 'stopped'
-      ? { name: 'stopped', step: this.currentStep, retryable: status.retryable, ...opened }
+      ? { name: 'stopped', step: this.currentStep, condition: status.condition, retryable: status.retryable, ...opened }
       : { name: 'loading', step: this.currentStep, ...opened }
   }
 

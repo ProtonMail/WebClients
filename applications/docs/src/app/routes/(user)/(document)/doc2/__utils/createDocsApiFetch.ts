@@ -1,7 +1,7 @@
 import type { ApiError } from '@proton/shared/lib/fetch/ApiError'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
 import type { LoggerInterface } from '@proton/shared/lib/logs'
-import type { DocsApiFetch } from '@proton-docs/realtime-sdk'
+import { type DocsApiFetch, DocsApiErrorCode } from '@proton-docs/realtime-sdk'
 
 /** Squash uploads can be large. */
 const DOCS_API_TIMEOUT_MS = 120_000
@@ -50,6 +50,11 @@ export function createDocsApiFetch(api: Api, apiUrl: string, logger: Pick<Logger
       // The app's API already failed its 401 refresh and logged the user out.
       if (error instanceof Error && error.name === 'InactiveSession') {
         return new Response(null, { status: 401 })
+      }
+      // The app's API answered code 5003, now or on an earlier call, and showed its banner. It keeps no status, so
+      // the SDK gets the code, which decides, with the 422 the Docs API answers its codes with.
+      if (error instanceof Error && error.name === 'AppVersionBadError') {
+        return Response.json({ Code: DocsApiErrorCode.AppVersionBad }, { status: 422 })
       }
       throw error
     }

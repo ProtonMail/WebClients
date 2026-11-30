@@ -43,6 +43,22 @@ describe('LoadingScreen', () => {
     expect(onRetry).toHaveBeenCalledTimes(1)
   })
 
+  test('says a new version is available, with no bar, and refreshes the page rather than retrying', async () => {
+    const reload = vi.fn()
+    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload })
+    const onRetry = vi.fn()
+    render(<LoadingScreen status="appOutdated" onRetry={onRetry} />)
+
+    expect(screen.getByRole('status')).toHaveTextContent('A new version of Proton Docs is available.')
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Refresh the page' }))
+
+    expect(reload).toHaveBeenCalledTimes(1)
+    expect(onRetry).not.toHaveBeenCalled()
+  })
+
   test('takes no focus', () => {
     render(<LoadingScreen status="cantConnect" onRetry={vi.fn()} />)
 

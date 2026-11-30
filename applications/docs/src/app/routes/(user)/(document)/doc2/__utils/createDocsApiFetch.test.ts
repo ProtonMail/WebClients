@@ -1,4 +1,4 @@
-import { InactiveSessionError } from '@proton/shared/lib/api/helpers/errors'
+import { AppVersionBadError, InactiveSessionError } from '@proton/shared/lib/api/helpers/errors'
 import { createApiError, createOfflineError, createTimeoutError } from '@proton/shared/lib/fetch/ApiError'
 
 import { createDocsApiFetch } from './createDocsApiFetch'
@@ -81,6 +81,15 @@ describe('createDocsApiFetch', () => {
     const response = await docsApiFetch(commitUrl, { method: 'GET' })
 
     expect(response.status).toBe(401)
+  })
+
+  test('turns an app version the API refuses into a response with code 5003, so the SDK stops as clientOutdated', async () => {
+    api.mockRejectedValue(AppVersionBadError())
+
+    const response = await docsApiFetch(commitUrl, { method: 'GET' })
+
+    expect(response.status).toBe(422)
+    expect(await response.json()).toEqual({ Code: 5003 })
   })
 
   test.each([

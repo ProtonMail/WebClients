@@ -7,7 +7,7 @@ import type { LoaderStatus, LoaderStep } from './loadDocument'
 /** What the Loading Screen says the load is waiting for */
 export type LoadingStage = 'opening' | 'decrypting' | 'syncing' | 'preparingEditor'
 
-export type LoadingScreenStatus = LoadingStage | 'cantConnect' | 'creating' | 'redirecting'
+export type LoadingScreenStatus = LoadingStage | 'cantConnect' | 'appOutdated' | 'creating' | 'redirecting'
 
 /** The stage of each Loader step: steps never go back, so neither does the stage */
 export const LOADING_STAGES: Record<LoaderStep, LoadingStage> = {
@@ -30,7 +30,7 @@ export function getLoadingScreenStatus(status: LoaderStatus): LoadingScreenStatu
     case 'loading':
       return LOADING_STAGES[status.step]
     case 'stopped':
-      return 'cantConnect'
+      return status.condition === 'clientOutdated' ? 'appOutdated' : 'cantConnect'
     case 'revealed':
       return undefined
     case 'redirecting':
