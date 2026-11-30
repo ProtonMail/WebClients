@@ -45,6 +45,9 @@ vi.mock('../../../../(public)/__components/PublicAppRootContainer', () => ({
   PublicAppRootContainer: () => <div>public app</div>,
 }))
 vi.mock('../publicPage', () => ({ default: () => <div>doc2 public page</div> }))
+vi.mock('@proton/components/containers/app/LoaderPage', () => ({
+  default: ({ text }: { text?: string }) => <div>{`Loader page: ${text}`}</div>,
+}))
 vi.mock('../__utils/useOpenDocumentHeartbeat', () => ({ useOpenDocumentHeartbeat: vi.fn() }))
 
 const QUERY = '?mode=open-url&token=TOKEN&linkId=LINK'
@@ -90,7 +93,8 @@ describe('PublicAppRootV2', () => {
     mockFlagsStatus = { flagsReady: false, flagsError: null }
     const { rerender } = renderAt('/doc2')
 
-    expect(screen.getByText('Loading document...')).toBeInTheDocument()
+    // Doc2's boot screen: no product is known yet
+    expect(screen.getByTestId('boot-screen')).toBeInTheDocument()
 
     mockFlagsStatus = { flagsReady: true, flagsError: null }
     rerender()
@@ -114,11 +118,21 @@ describe('PublicAppRootV2', () => {
     expect(await screen.findByText('doc2 public page')).toBeInTheDocument()
   })
 
-  test('waits for the sign-in, with the loader', () => {
+  test('waits for the handshake with the boot screen, naming no product, as no document type is known yet', () => {
+    mockLinkState = { ...READY, isReady: false, vendorType: undefined, signedIn: undefined }
+    renderAt('/doc2')
+
+    expect(screen.getByTestId('boot-screen')).toBeInTheDocument()
+    expect(screen.queryByTestId('loading-screen')).not.toBeInTheDocument()
+  })
+
+  test("waits for the sign-in of a document's link with Proton Docs' Loading Screen, once the handshake names it", () => {
     mockLinkState = { ...READY, isReady: false, signedIn: undefined }
     renderAt('/doc2')
 
-    expect(screen.getByText('Loading document...')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Initializing…')
+    expect(screen.getByText('Proton Docs')).toBeInTheDocument()
+    expect(screen.getByTestId('loading-screen-icon-doc')).toBeInTheDocument()
   })
 
   test('loads a spreadsheet in the public app on /sheet, before any password', () => {
@@ -126,7 +140,11 @@ describe('PublicAppRootV2', () => {
     mockLinkState = { ...READY, isReady: false, isPasswordNeeded: true, vendorType: ProtonSheet, signedIn: undefined }
     renderAt('/u/1/doc2')
 
-    expect(screen.getByText('Loading document...')).toBeInTheDocument()
+    // Proton Sheets' Loading Screen, the handshake having named a spreadsheet
+    expect(screen.getByRole('status')).toHaveTextContent('Initializing…')
+    expect(screen.getByText('Proton Sheets')).toBeInTheDocument()
+    expect(screen.getByTestId('loading-screen-icon-sheet')).toBeInTheDocument()
+    expect(screen.queryByText('Proton Docs')).not.toBeInTheDocument()
     expect(replace).toHaveBeenCalledWith(`/u/1/sheet${QUERY}#urlPassword`)
   })
 })

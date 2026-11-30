@@ -21,6 +21,18 @@ const isDoc2PublicApp = isPublicApp && isDoc2Path(pathname)
 const container = document.querySelector('.app-root')!
 const root = createRoot(container)
 
+// app.ejs's doc2 boot screens, painted on a doc2 page before any script, the curtain or a document type's Loading
+// Screen: they go as the app first puts something on the page, the screen they copy, in the same place, in the same
+// frame. All of them, as the shown one is any.
+const bootScreens = document.querySelectorAll('[id^="doc2-boot-"]')
+if (bootScreens.length > 0) {
+  const observer = new MutationObserver(() => {
+    bootScreens.forEach((bootScreen) => bootScreen.remove())
+    observer.disconnect()
+  })
+  observer.observe(container, { childList: true, subtree: true })
+}
+
 function renderApp() {
   if (isDoc2PublicApp) {
     return <PublicAppV2 />

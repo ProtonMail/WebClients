@@ -38,7 +38,9 @@ export function useIsPathCorrectForVendorType(
   return isPathCorrect
 }
 
-function getDocumentTypeFromVendorType(vendorType: HandshakeInfoVendorType | undefined): DocumentType | undefined {
+export function getDocumentTypeFromVendorType(
+  vendorType: HandshakeInfoVendorType | undefined,
+): DocumentType | undefined {
   switch (vendorType) {
     case HandshakeInfoVendorType.ProtonDoc:
       return 'doc'

@@ -114,7 +114,7 @@ export function DocumentConverter({ source, driveCompat, onRetry }: DocumentConv
   }
 
   return (
-    <DocumentShell header={null} loadingScreen={<LoadingScreen status="converting" />}>
+    <DocumentShell header={null} loadingScreen={<LoadingScreen status="converting" documentType="doc" />}>
       <EditorFrame
         onFrameReady={frame.resolve}
         systemMode={EditorSystemMode.Edit}

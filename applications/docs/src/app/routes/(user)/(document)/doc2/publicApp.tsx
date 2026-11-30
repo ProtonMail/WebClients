@@ -1,6 +1,5 @@
 import ApiProvider from '@proton/components/containers/api/ApiProvider'
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary'
-import LoaderPage from '@proton/components/containers/app/LoaderPage'
 import ProtonApp from '@proton/components/containers/app/ProtonApp'
 import StandardErrorPage from '@proton/components/containers/app/StandardErrorPage'
 import StandardLoadErrorPage from '@proton/components/containers/app/StandardLoadErrorPage'
@@ -23,6 +22,7 @@ import { useSheetsFavicon } from '../../../../hooks/useSheetsFavicon'
 import type { DocsStore } from '~/redux-store/store'
 import { extraThunkArguments } from '~/redux-store/thunk'
 import { bootstrapPublicApp } from '../../../(public)/__utils/bootstrap'
+import { BootScreen } from './__components/BootScreen'
 import { PublicAppRootV2 } from './__components/PublicAppRootV2'
 
 const defaultState: {
@@ -63,7 +63,7 @@ export default function PublicAppV2() {
           return <StandardLoadErrorPage errorMessage={state.error.message} />
         }
         if (!state.store) {
-          return <LoaderPage />
+          return <BootScreen />
         }
 
         return (

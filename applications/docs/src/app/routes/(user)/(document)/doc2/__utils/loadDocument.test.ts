@@ -58,7 +58,19 @@ vi.mock('./ClientEditorBridge', () => ({
 const NODE_UID = generateNodeUid('VOLUME', 'LINK')
 const BASE_UPDATES = [1, 2]
 const ROLES = { Admin: MemberRole.Admin, Editor: MemberRole.Editor, Viewer: MemberRole.Viewer }
-const STEPS: LoaderStep[] = ['node', 'bootstrap', 'frame', 'baseState', 'catchUp', 'initialize', 'show', 'settle']
+/** A public link's visitor's, but a signed-in viewer's, who checks for an invite after the node step */
+const PUBLIC_STEPS: LoaderStep[] = [
+  'node',
+  'bootstrap',
+  'frame',
+  'baseState',
+  'catchUp',
+  'initialize',
+  'show',
+  'settle',
+]
+/** A member's open accepts a pending invite first */
+const STEPS: LoaderStep[] = ['invite', ...PUBLIC_STEPS]
 
 function hierarchy(role: keyof typeof ROLES, node: object = {}) {
   return [
@@ -87,6 +99,14 @@ function users(count: number): Participant[] {
   }))
 }
 
+/** The user's pending invitations: `find` answers the invitation's UID, none by default, and `accept` accepts it */
+function fakeInvites({
+  find = async () => [],
+  accept = async () => {},
+}: { find?: () => Promise<string[]>; accept?: () => Promise<void> } = {}) {
+  return { find: vi.fn(find), accept: vi.fn(accept) }
+}
+
 /**
  * Starts a load with fakes: a session that catches up only when told, a frame given by hand unless `frameReady`, and
  * every status the run dispatches recorded
@@ -95,7 +115,17 @@ function startLoad({
   role = 'Editor',
   frameReady = true,
   readHierarchy = async () => hierarchy(role),
-}: { role?: keyof typeof ROLES; frameReady?: boolean; readHierarchy?: () => Promise<unknown> } = {}) {
+  invites = fakeInvites(),
+  inviteJustAccepted,
+}: {
+  role?: keyof typeof ROLES
+  frameReady?: boolean
+  readHierarchy?: () => Promise<unknown>
+  /** The user's pending invitations, none by default */
+  invites?: ReturnType<typeof fakeInvites>
+  /** A public link accepted an invite and redirected here */
+  inviteJustAccepted?: boolean
+} = {}) {
   const fake = createFakeSession()
   fake.mocks.getBaseState.mockReturnValue({ commitId: 'commit-1', updates: BASE_UPDATES.map(update) })
   const drive = { getNodeHierarchy: vi.fn((_uid: string) => readHierarchy()) }
@@ -120,6 +150,8 @@ function startLoad({
     appVersion: '1.2.3',
     sendEditorBasics,
     getDocumentName: () => 'Plans',
+    invitations: invites,
+    takeInviteJustAccepted: () => inviteJustAccepted ?? false,
     bridgeHandlers: {
       isFlagEnabled: () => false,
       onWordCount: vi.fn(),
@@ -251,7 +283,7 @@ describe('loadDocument', () => {
   })
 
   describe("the bootstrap's prefetch", () => {
-    test('are prefetched and confirmed from the start, beside the node step, and the prefetch ends when the bootstrap does', async () => {
+    test('are prefetched and confirmed once the invite step is done, beside the node step, and the prefetch ends when the bootstrap does', async () => {
       let readNode: () => void = () => {}
       let bootstrap: () => void = () => {}
       const load = startLoad({
@@ -260,6 +292,7 @@ describe('loadDocument', () => {
       load.fake.mocks.bootstrap.mockReturnValueOnce(
         new Promise((resolve) => (bootstrap = () => resolve(load.fake.session))),
       )
+      await waitFor(() => expect(load.steps()).toContain('node'))
 
       expect(load.client.prefetchBootstrap).toHaveBeenCalledWith({ volumeId: 'VOLUME', linkId: 'LINK' })
       expect(load.drive.getNodeHierarchy).toHaveBeenCalled()
@@ -477,7 +510,13 @@ describe('loadDocument', () => {
           .getEntriesByType('measure')
           .map(({ name }) => name)
           .filter((name) => name.startsWith('docs-loader:')),
-      ).toEqual(['docs-loader:node', 'docs-loader:bootstrap', 'docs-loader:frame', 'docs-loader:baseState'])
+      ).toEqual([
+        'docs-loader:invite',
+        'docs-loader:node',
+        'docs-loader:bootstrap',
+        'docs-loader:frame',
+        'docs-loader:baseState',
+      ])
     })
 
     test('a rebootstrap that catches up again marks nothing', async () => {
@@ -919,14 +958,119 @@ describe('loadDocument', () => {
     })
   })
 
+  describe('the invite steps', () => {
+    test('after a public link accepted an invite and redirected here, skips them and opens the document', async () => {
+      const invites = fakeInvites({ find: async () => ['INVITATION'] })
+      const load = startLoad({ invites, inviteJustAccepted: true })
+      await waitFor(() => expect(load.fake.mocks.connect).toHaveBeenCalled())
+
+      expect(invites.find).not.toHaveBeenCalled()
+      expect(invites.accept).not.toHaveBeenCalled()
+      expect(load.steps()[0]).toBe('node')
+      expect(load.logger.info).toHaveBeenCalledWith(
+        'An invite to the document was accepted before the redirect here, not checking again',
+      )
+    })
+
+    test("check, then accept a pending invite first: nothing of the document is read, prefetched or opened until they're done", async () => {
+      let found: (uids: string[]) => void = () => {}
+      let accepted: () => void = () => {}
+      const invites = fakeInvites({
+        find: () => new Promise<string[]>((resolve) => (found = resolve)),
+        accept: () => new Promise<void>((resolve) => (accepted = resolve)),
+      })
+      const load = startLoad({ invites })
+      await waitFor(() => expect(invites.find).toHaveBeenCalled())
+      await flush()
+      expect(load.steps()).toEqual(['invite'])
+
+      found(['INVITATION'])
+      await waitFor(() => expect(invites.accept).toHaveBeenCalledWith('INVITATION'))
+      await flush()
+      expect(load.steps()).toEqual(['invite', 'acceptInvite'])
+      expect(load.client.prefetchBootstrap).not.toHaveBeenCalled()
+      expect(load.drive.getNodeHierarchy).not.toHaveBeenCalled()
+      expect(load.client.createSession).not.toHaveBeenCalled()
+
+      accepted()
+      await waitFor(() => expect(load.fake.mocks.connect).toHaveBeenCalled())
+      expect(invites.find).toHaveBeenCalledTimes(1)
+      expect(invites.find).toHaveBeenCalledWith({ volumeId: 'VOLUME', linkId: 'LINK' }, expect.any(AbortSignal))
+      expect(invites.accept).toHaveBeenCalledTimes(1)
+      expect([...new Set(load.steps())].slice(0, 4)).toEqual(['invite', 'acceptInvite', 'node', 'bootstrap'])
+      expect(load.logger.info).toHaveBeenCalledWith('Accepted a pending invite to the document', { accepted: 1 })
+    })
+
+    test("accepts several one at a time, the document's own first, and a later one failing doesn't undo the first", async () => {
+      const invites = fakeInvites({ find: async () => ['DOCUMENT_INVITATION', 'FOLDER_INVITATION'] })
+      invites.accept.mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('Refused'))
+      const load = startLoad({ invites })
+      await waitFor(() => expect(load.fake.mocks.connect).toHaveBeenCalled())
+
+      expect(invites.accept.mock.calls).toEqual([['DOCUMENT_INVITATION'], ['FOLDER_INVITATION']])
+      expect(load.logger.warn).toHaveBeenCalledWith(
+        'Failed to accept a pending invite to the document',
+        new Error('Refused'),
+      )
+      expect(load.logger.info).toHaveBeenCalledWith('Accepted a pending invite to the document', { accepted: 1 })
+    })
+
+    test('with no pending invite, checks once, accepts nothing, then opens the document as usual', async () => {
+      const load = startLoad()
+      await waitFor(() => expect(load.fake.mocks.connect).toHaveBeenCalled())
+
+      expect(load.deps.invitations.find).toHaveBeenCalledTimes(1)
+      expect(load.deps.invitations.accept).not.toHaveBeenCalled()
+      expect([...new Set(load.steps())].slice(0, 2)).toEqual(['invite', 'node'])
+      expect(load.logger.info).toHaveBeenCalledWith('No pending invite to accept')
+    })
+
+    test.each([
+      {
+        failure: 'check',
+        invites: () => fakeInvites({ find: () => Promise.reject(new Error('Refused')) }),
+        warning: 'Failed to check for a pending invite to the document',
+        accepts: 0,
+      },
+      {
+        failure: 'acceptance',
+        invites: () =>
+          fakeInvites({ find: async () => ['INVITATION'], accept: () => Promise.reject(new Error('Refused')) }),
+        warning: 'Failed to accept a pending invite to the document',
+        accepts: 1,
+      },
+    ])(
+      'a failed $failure, tried once, leaves the no-access page to the node step',
+      async ({ invites, warning, accepts }) => {
+        const load = startLoad({
+          invites: invites(),
+          readHierarchy: () => Promise.reject(new ValidationError('Item not found', 2501)),
+        })
+        await load.done
+
+        expect(load.deps.invitations.find).toHaveBeenCalledTimes(1)
+        expect(load.deps.invitations.accept).toHaveBeenCalledTimes(accepts)
+        expect(load.logger.warn).toHaveBeenCalledWith(warning, new Error('Refused'))
+        expect(load.logger.info).not.toHaveBeenCalledWith('No pending invite to accept')
+        expect(load.logger.info).not.toHaveBeenCalledWith('No pending invite to accept')
+        expect(load.latest()).toEqual({ name: 'failed', reason: 'noAccess', session: undefined })
+        expect(load.drive.getNodeHierarchy).toHaveBeenCalledTimes(1)
+      },
+    )
+  })
+
   describe('abort', () => {
-    test.each(STEPS)(
+    test.each([...STEPS, 'acceptInvite' as const])(
       'in the %s step removes every listener, destroys the bridge, disconnects the session, and dispatches nothing more',
       async (step) => {
         const answers = holdLockAnswers()
         let bootstrap: () => void = () => {}
         const load = startLoad({
           frameReady: step !== 'frame',
+          ...(step === 'invite' && { invites: fakeInvites({ find: () => new Promise(() => {}) }) }),
+          ...(step === 'acceptInvite' && {
+            invites: fakeInvites({ find: async () => ['INVITATION'], accept: () => new Promise(() => {}) }),
+          }),
           ...(step === 'node' && { readHierarchy: () => new Promise(() => {}) }),
         })
         load.fake.mocks.bootstrap.mockReturnValueOnce(
@@ -961,7 +1105,7 @@ describe('loadDocument', () => {
 
         expect(load.statuses).toHaveLength(dispatched)
         expect(load.fake.listenerCount()).toBe(0)
-        const bootstrapped = step !== 'node'
+        const bootstrapped = !['invite', 'acceptInvite', 'node'].includes(step)
         expect(load.fake.mocks.disconnect).toHaveBeenCalledTimes(bootstrapped ? 1 : 0)
         expect(mockDestroyBridge).toHaveBeenCalledTimes(mockBridgeBuilt.mock.calls.length)
         expect(load.logger.error).not.toHaveBeenCalled()
@@ -997,12 +1141,15 @@ function startPublicLoad({
   accessOfOwn = false,
   userOwnAddress,
   mediaType = PROTON_DOCS_DOCUMENT_MIMETYPE,
+  invites,
 }: {
   isEditorLink?: boolean
   publicEditing?: boolean
   accessOfOwn?: boolean
   userOwnAddress?: string
   mediaType?: string
+  /** A signed-in visitor's pending invitations */
+  invites?: ReturnType<typeof fakeInvites>
 } = {}) {
   const fake = createFakePublicSession({}, { userOwnAddress })
   fake.mocks.getBaseState.mockReturnValue({ commitId: 'commit-1', updates: BASE_UPDATES.map(update) })
@@ -1014,6 +1161,7 @@ function startPublicLoad({
     publicEditing,
     hasAccessOfOwn: vi.fn(async () => accessOfOwn),
     openPrivately: vi.fn(),
+    signedIn: invites && { nodeMeta: { volumeId: 'VOLUME', linkId: 'LINK' }, invitations: invites },
   }
   const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() }
   const deps = {
@@ -1067,7 +1215,7 @@ describe('loadDocument through a share link', () => {
       load.render()
       await waitFor(() => expect(load.latest().name).toBe('revealed'))
 
-      expect([...new Set(load.steps())]).toEqual(STEPS)
+      expect([...new Set(load.steps())]).toEqual(PUBLIC_STEPS)
       expect(load.publicLink.client.createSession).toHaveBeenCalledWith({
         documentType: 'doc',
         nodeMeta: { token: 'TOKEN', linkId: 'LINK' },
@@ -1088,7 +1236,7 @@ describe('loadDocument through a share link', () => {
       load.render()
       await waitFor(() => expect(load.latest().name).toBe('revealed'))
 
-      expect([...new Set(load.steps())]).toEqual(STEPS)
+      expect([...new Set(load.steps())]).toEqual(PUBLIC_STEPS)
       expect(load.fake.mocks.connect).not.toHaveBeenCalled()
       expect(mockEditorCalls).toEqual([
         'receiveMessage:1:base',
@@ -1126,6 +1274,56 @@ describe('loadDocument through a share link', () => {
     expect(load.publicLink.client.createSession).not.toHaveBeenCalled()
     expect(load.latest()).toEqual({ name: 'redirecting' })
     expect(mockBridgeBuilt).not.toHaveBeenCalled()
+  })
+
+  test('a signed-in viewer accepts a pending invite once the node is read, then goes to the private document', async () => {
+    const load = startPublicLoad({ isEditorLink: false, invites: fakeInvites({ find: async () => ['INVITATION'] }) })
+    await load.done
+
+    expect(load.steps()).toEqual(['node', 'invite', 'acceptInvite'])
+    expect(load.publicLink.signedIn!.invitations.accept).toHaveBeenCalledTimes(1)
+    expect(load.publicLink.getNode).toHaveBeenCalledTimes(1)
+    expect(load.publicLink.openPrivately).toHaveBeenCalledWith(
+      { volumeId: 'VOLUME', linkId: 'LINK' },
+      { inviteAccepted: true },
+    )
+    expect(load.publicLink.client.createSession).not.toHaveBeenCalled()
+    // No Redirecting…: the screen stays on Accepting invitation… until the private page
+    expect(load.latest()).toMatchObject({ name: 'loading', step: 'acceptInvite' })
+  })
+
+  test.each([
+    { outcome: 'none', invites: () => fakeInvites() },
+    { outcome: 'a failure', invites: () => fakeInvites({ find: () => Promise.reject(new Error('Refused')) }) },
+  ])('a signed-in visitor with $outcome for an invite opens the public link after one check', async ({ invites }) => {
+    const load = startPublicLoad({ isEditorLink: false, invites: invites() })
+    await waitFor(() => expect(load.fake.mocks.connect).toHaveBeenCalled())
+
+    expect([...new Set(load.steps())].slice(0, 3)).toEqual(['node', 'invite', 'bootstrap'])
+    expect(load.publicLink.signedIn!.invitations.find).toHaveBeenCalledTimes(1)
+    expect(load.publicLink.signedIn!.invitations.accept).not.toHaveBeenCalled()
+    expect(load.publicLink.openPrivately).not.toHaveBeenCalled()
+  })
+
+  test("a signed-in visitor of an editor link, who edits already, isn't checked for an invite", async () => {
+    const load = startPublicLoad({ isEditorLink: true, invites: fakeInvites({ find: async () => ['INVITATION'] }) })
+    await waitFor(() => expect(load.fake.mocks.connect).toHaveBeenCalled())
+
+    expect(load.steps()).not.toContain('invite')
+    expect(load.publicLink.signedIn!.invitations.find).not.toHaveBeenCalled()
+    expect(load.publicLink.openPrivately).not.toHaveBeenCalled()
+  })
+
+  test.each([
+    { visitor: 'a link to anything but a text document', options: { mediaType: 'application/pdf' } },
+    { visitor: 'a viewer with access of their own', options: { accessOfOwn: true } },
+  ])("doesn't check for an invite for $visitor", async ({ options }) => {
+    const invites = fakeInvites({ find: async () => ['INVITATION'] })
+    const load = startPublicLoad({ isEditorLink: false, invites, ...options })
+    await load.done
+
+    expect(load.steps()).not.toContain('invite')
+    expect(invites.find).not.toHaveBeenCalled()
   })
 
   test('fails a link to anything but a text document as unsupported, opening no session', async () => {

@@ -159,13 +159,13 @@
     "notes": "The button, for every role. It seeds the revision's merged state as the timeline holds it, not the view's getDocumentState, through the page's Make a copy (useDocumentFileActions' makeACopyOfRevision), which names the copy as Make a copy does, opens it in doc2 in a window opened on the click, and shows Make a copy's error modal on a failure, where /doc ignored it. Disabled until the view's editor exists, where /doc's did nothing. The restore button below it gets the top margin, so a viewer's copy and exports are evenly spaced."
   },
   {
-    "doc2": "__components/LoadingScreen.tsx",
+    "doc2": "__components/LoadingScreenView.tsx",
     "kind": "adaptation",
     "source": "applications/docs/src/app/components/document/DocumentViewer/DocumentViewer.tsx",
     "sourceSymbol": "Loader and LoadingBar",
     "sourceCommit": "e485f5ff7a350db5dbdd68c1ebbffbef08ffe5ff",
     "copiedIn": "e7e3b034813e0c5f5ec4ff98e63cee6379cb877b",
-    "notes": "The doc icon, the bar on app.scss's keyframes, the product name and the lock beside a status line, over the whole page. Adds doc2's load stages, Can't connect with Try again, the progressbar and live-region roles, and a pulse under reduced motion. Docs only, no sheets."
+    "notes": "The doc icon, the bar on app.scss's keyframes, the product name and the lock beside a status line, over the whole page. Adds doc2's load stages, Can't connect and a new version available (whose Try again and Refresh the page LoadingScreen.tsx adds, so the view imports no stylesheet for the build's static boot screens), the progressbar and live-region roles, and a pulse under reduced motion. The product of each document type from one map, Docs and Sheets as the source's."
   },
   {
     "doc2": "__components/OpenActionError.tsx",
@@ -196,16 +196,6 @@
     "sourceCommit": "e7898360d08fe72b2ec3721782a180ae35e13320",
     "copiedIn": "dba664597f6df84b5a725f0928c2613d22b1788f",
     "notes": "The message only, for a file of no convertible type."
-  },
-  {
-    "doc2": "__components/PublicAppRootV2.tsx",
-    "doc2Symbol": "DocumentLoader",
-    "kind": "copy",
-    "source": "applications/docs/src/app/routes/(public)/__components/PublicAppRootContainer.tsx",
-    "sourceSymbol": "DocumentLoader",
-    "sourceCommit": "a17d32178e57d6766d1b529417172ef5e174e7f0",
-    "copiedIn": "bead371a44edc4486e9b4ef9c08473433a23fd71",
-    "notes": "Verbatim."
   },
   {
     "doc2": "__components/PublicAppRootV2.tsx",
@@ -429,6 +419,24 @@
     "sourceCommit": "313564b7b0f4f61765d39b192d03168ad65f3d2d",
     "copiedIn": "507f49acd9912aecce8e172e5d3e0889878d9366",
     "notes": "The types only, over the SDK's HistoryEntry; no getVersionHistoryUpdatesFromCommit, as the SDK hands decompressed updates."
+  },
+  {
+    "doc2": "__utils/invitations.ts",
+    "kind": "adaptation",
+    "source": "applications/docs/src/app/components/document/DocumentViewer/PrivateDocumentInviteGate.tsx",
+    "sourceCommit": "9fb97cb78d2067e1190d561e5f28a6269d7fdb07",
+    "copiedIn": "d55fe213e8afb1b5f967bd604d5e1ef9cf0579fe",
+    "notes": "The check for this document's pending invitation and its acceptance, once per invitation, as two functions the Loader's invite steps await instead of a component; the check answers the invitation's UID, and both reject on a failure, which the steps log."
+  },
+  {
+    "doc2": "__utils/invitations.ts",
+    "doc2Symbol": "chooseInvitations",
+    "kind": "copy",
+    "source": "applications/docs/src/app/components/document/DocumentViewer/PrivateDocumentInviteGate.tsx",
+    "sourceSymbol": "chooseInvitations",
+    "sourceCommit": "1210e6ab5804815d1c78ce0181409b79ba7b1ed9",
+    "copiedIn": "f5cd2f69b5e51e853410e9605b2e32edcd0a30eb",
+    "notes": "Verbatim from web/clients !31673 (R-497, not merged yet) at 1210e6ab580, with fetchInvitationDetails and grantingMost: the document's own invitation always, and a folder's above it too when it grants more; without the document's own, the folder's granting most; a failed lookup is skipped, and nothing is chosen only when every lookup fails. Becomes an import once !31673 lands, if its import chain allows it."
   },
   {
     "doc2": "__utils/comments/editorComments.ts",

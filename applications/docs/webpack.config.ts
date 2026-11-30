@@ -1,4 +1,6 @@
 import type { Configuration } from 'webpack'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 
@@ -37,6 +39,11 @@ const result = (opts: WebpackEnvArguments): Configuration => {
   const templateParameters = {
     ...htmlPlugin.userOptions.templateParameters,
     defineWebpackConfig: JSON.stringify(webpackOptions.defineWebpackConfig),
+    // The boot curtain's script is a plain public asset, whose URL changes with its content, as cached assets' do
+    doc2BootVersion: createHash('sha256')
+      .update(readFileSync(path.resolve(__dirname, 'public/assets/doc2-boot.js')))
+      .digest('hex')
+      .slice(0, 12),
   }
 
   config.plugins.splice(

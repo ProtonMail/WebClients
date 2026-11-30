@@ -20,6 +20,7 @@ import { useInitializeApplication } from './useInitializeApplication'
 import { useCoreEventSubscription } from '~/drive-sdk/core-event-subscriber'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { HOMEPAGE_PATHS, HOMEPAGE_RECENTS_PATH } from '../__utils/homepage-paths'
+import { PrivateBootScreen } from '../(document)/doc2/__components/BootScreen'
 
 // container
 // ---------
@@ -77,7 +78,7 @@ function AppRoutes({ driveCompat }: AppRoutesProps) {
   )
 
   const documentPageV2 = (
-    <Suspense>
+    <Suspense fallback={<PrivateBootScreen />}>
       <DocumentPageV2 driveCompat={driveCompat} />
     </Suspense>
   )

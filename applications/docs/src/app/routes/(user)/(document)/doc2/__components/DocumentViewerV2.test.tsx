@@ -8,7 +8,7 @@ import { BroadcastSource } from '@proton/docs-shared/Bridge/BroadcastSource'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { RtsMessagePayload } from '@proton/docs-shared/Doc/RtsMessagePayload'
 import type { DriveCompat } from '@proton/drive-store/lib/useDriveCompat'
-import { MemberRole, getDrive } from '@proton/drive/sdk'
+import { MemberRole, generateInvitationUid, getDrive } from '@proton/drive/sdk'
 import { getNewWindow } from '@proton/shared/lib/helpers/window'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
@@ -42,6 +42,7 @@ vi.mock('@proton/drive/sdk', async () => ({
   getDrive: vi.fn(),
 }))
 const mockGetNodeHierarchy = vi.fn()
+const mockAcceptInvitation = vi.fn(async (_invitationUid: string) => {})
 const mockGetAvailableName = vi.fn(async (_parentUid: string, name: string) => name)
 vi.mock('@proton/components/hooks/useAuthentication', () => ({
   default: () => ({ UID: 'session-uid', getLocalID: () => 3 }),
@@ -372,6 +373,7 @@ function renderViewer(
   vi.mocked(getDrive).mockReturnValue({
     getNodeHierarchy: mockGetNodeHierarchy,
     getAvailableName: mockGetAvailableName,
+    acceptInvitation: mockAcceptInvitation,
   } as unknown as ReturnType<typeof getDrive>)
   mockGetNodeHierarchy.mockImplementation(readHierarchy)
   mockRealtimeClient.createSession.mockReturnValue(fake.session)
@@ -656,6 +658,8 @@ describe('DocumentViewerV2', () => {
     })
     expect(screen.getByTestId('shell-header')).toBeEmptyDOMElement()
 
+    // The node is read once the invite step is done
+    await waitFor(() => expect(mockGetNodeHierarchy).toHaveBeenCalled())
     await act(async () => readNode())
 
     await waitFor(() =>
@@ -842,9 +846,12 @@ describe('DocumentViewerV2', () => {
         readHierarchy: () => new Promise((resolve) => (readNode = () => resolve(hierarchy('Editor')))),
       })
 
-      expect(loadingStatus()).toHaveTextContent('Opening document…')
+      expect(loadingStatus()).toHaveTextContent('Checking invitations…')
       expect(screen.getByRole('progressbar', { name: 'Loading' })).not.toHaveAttribute('aria-valuenow')
 
+      // The node is read once the invite step is done
+      await waitFor(() => expect(mockGetNodeHierarchy).toHaveBeenCalled())
+      expect(loadingStatus()).toHaveTextContent('Opening document…')
       await act(async () => readNode())
       expect(loadingStatus()).toHaveTextContent('Decrypting document…')
       // The header mounts under the screen
@@ -1216,9 +1223,55 @@ describe('DocumentViewerV2', () => {
     ).toBeInTheDocument()
   })
 
+  test("accepts the user's pending invite before reading the node, once, and opens the document without a reload", async () => {
+    const calls: string[] = []
+    mockApi.mockImplementationOnce(async (request) => {
+      calls.push(`api ${(request as { url: string }).url}`)
+      return { Invitations: [{ ShareID: 'SHARE', VolumeID: 'VOLUME', InvitationID: 'INVITATION' }] }
+    })
+    mockAcceptInvitation.mockImplementationOnce(async () => {
+      calls.push('accept')
+    })
+    const reload = vi.spyOn(window.location, 'reload').mockImplementation(() => {})
+    const fake = createSession()
+    renderViewer(fake, {
+      role: 'Editor',
+      readHierarchy: async () => {
+        calls.push('node')
+        return hierarchy('Editor')
+      },
+    })
+
+    await waitFor(() => expect(fake.mocks.connect).toHaveBeenCalled())
+    expect(calls).toEqual(['api drive/v2/user-link-access', 'accept', 'node'])
+    expect(mockAcceptInvitation).toHaveBeenCalledWith(generateInvitationUid('SHARE', 'INVITATION'))
+    expect(reload).not.toHaveBeenCalled()
+    reload.mockRestore()
+  })
+
+  test('after a public link accepted an invite and redirected here, opens without checking for one, once', async () => {
+    sessionStorage.setItem('doc2-invite-accepted', JSON.stringify({ node: 'VOLUME/LINK', type: 'doc' }))
+    const fake = createSession()
+    let readNode: () => void = () => {}
+    renderViewer(fake, {
+      role: 'Editor',
+      readHierarchy: () => new Promise((resolve) => (readNode = () => resolve(hierarchy('Editor')))),
+    })
+
+    // Opening from the first paint: never a check it doesn't run
+    expect(within(screen.getByTestId('loading-screen')).getByRole('status')).toHaveTextContent('Opening document…')
+    await waitFor(() => expect(mockGetNodeHierarchy).toHaveBeenCalled())
+    await act(async () => readNode())
+    await waitFor(() => expect(fake.mocks.connect).toHaveBeenCalled())
+    expect(mockApi).not.toHaveBeenCalledWith(expect.objectContaining({ url: 'drive/v2/user-link-access' }))
+    expect(sessionStorage.getItem('doc2-invite-accepted')).toBeNull()
+  })
+
   test('a session stopped for expired credentials is retried, with no app session check', async () => {
     const fake = createSession()
     await renderShown(fake)
+    // The open's check for a pending invite aside
+    mockApi.mockClear()
 
     await act(async () => fake.setSnapshot({ status: { name: 'stopped', condition: 'authExpired', retryable: false } }))
 

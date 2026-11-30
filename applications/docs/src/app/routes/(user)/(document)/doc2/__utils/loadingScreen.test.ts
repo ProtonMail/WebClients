@@ -12,8 +12,27 @@ import {
   isRevealPoint,
 } from './loadingScreen'
 
-const STEPS: LoaderStep[] = ['node', 'bootstrap', 'frame', 'baseState', 'catchUp', 'initialize', 'show', 'settle']
-const STAGE_ORDER: LoadingScreenStatus[] = ['opening', 'decrypting', 'syncing', 'preparingEditor']
+/** A member's steps, in order, with an invite found and accepted */
+const STEPS: LoaderStep[] = [
+  'invite',
+  'acceptInvite',
+  'node',
+  'bootstrap',
+  'frame',
+  'baseState',
+  'catchUp',
+  'initialize',
+  'show',
+  'settle',
+]
+const STAGE_ORDER: LoadingScreenStatus[] = [
+  'checkingInvitations',
+  'acceptingInvitation',
+  'opening',
+  'decrypting',
+  'syncing',
+  'preparingEditor',
+]
 const CONNECTED: SessionStatus = { name: 'connected' }
 const session = {} as Session
 const editorInvoker = {} as EditorInvoker
@@ -39,6 +58,8 @@ const snapshot = (change: Partial<SessionSnapshot> = {}) => ({
 
 describe('getLoadingScreenStatus', () => {
   test.each<[LoaderStep, LoadingScreenStatus]>([
+    ['invite', 'checkingInvitations'],
+    ['acceptInvite', 'acceptingInvitation'],
     ['node', 'opening'],
     ['bootstrap', 'decrypting'],
     ['frame', 'syncing'],
@@ -49,6 +70,17 @@ describe('getLoadingScreenStatus', () => {
     ['settle', 'preparingEditor'],
   ])('in step %s, says %s', (step, stage) => {
     expect(getLoadingScreenStatus({ name: 'loading', step })).toBe(stage)
+  })
+
+  test("a public link's signed-in viewer: Initializing…, then the invite stages, then decrypting", () => {
+    const steps: LoaderStep[] = ['node', 'invite', 'acceptInvite', 'bootstrap']
+
+    expect(steps.map((step) => getLoadingScreenStatus({ name: 'loading', step }, { isPublic: true }))).toEqual([
+      'initializing',
+      'checkingInvitations',
+      'acceptingInvitation',
+      'decrypting',
+    ])
   })
 
   test('never goes back a stage as the steps go on', () => {

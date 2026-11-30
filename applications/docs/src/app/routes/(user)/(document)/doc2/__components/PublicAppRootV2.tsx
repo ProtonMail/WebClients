@@ -3,7 +3,6 @@ import { c } from 'ttag'
 
 import { useGetUser } from '@proton/account/user/hooks'
 import { Button } from '@proton/atoms/Button/Button'
-import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import LocationErrorBoundary from '@proton/components/containers/app/LocationErrorBoundary'
 import {
@@ -21,12 +20,15 @@ import config from '~/config'
 import { loggerForSDK, sharedLogger } from '~/drive-sdk/logger'
 import { PasswordPage } from '../../../../(public)/__components/PasswordPage'
 import { PublicAppRootContainer } from '../../../../(public)/__components/PublicAppRootContainer'
-import { PROTON_SHEET_VENDOR_TYPE } from '../../../../(public)/__utils/useIsPathCorrectForVendorType'
+import { getDocumentTypeFromVendorType } from '../../../../(public)/__utils/useIsPathCorrectForVendorType'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsUrlContextProvider, replaceLastPathSegment, useDocsUrlBar } from '~/utils/docs-url-bar'
 import { useRealtimeSdkEnabled } from '~/utils/flags'
 import type { ProviderType } from '../../../../../provider-type'
 import { useOpenDocumentHeartbeat } from '../__utils/useOpenDocumentHeartbeat'
+import { LOADER_DOCUMENT_TYPE } from '../__utils/loaderDocumentType'
+import { BootScreen } from './BootScreen'
+import { LoadingScreen } from './LoadingScreen'
 import { type PublicLinkV2State, type SignedInLink, traceErrorSDK, usePublicLinkV2 } from '../__utils/usePublicLinkV2'
 
 // The page and the editor load only once the share URL is signed into, under the app's error boundary
@@ -50,7 +52,7 @@ export function PublicAppRootV2(props: SessionProps) {
 
   switch (pickedRef.current) {
     case undefined:
-      return <DocumentLoader />
+      return <BootScreen />
     case 'publicApp':
       return <PublicAppRootContainer {...props} />
     case 'doc2':
@@ -133,6 +135,8 @@ function usePublicUser(providerType: ProviderType) {
  * Adapted from `applications/docs/src/app/routes/(public)/__components/PublicAppRootContainer.tsx`, its
  * `RenderApplication`: the error page, the password page and the loader, then doc2's page in place of
  * `PublicApplicationContent`. A spreadsheet goes to `/sheet`, through a load of the public app, before any password.
+ * Until the handshake names the link's document type, the boot screen shows, naming no product; then the Loading Screen
+ * shows that type's.
  */
 export function RenderApplication({
   providerType,
@@ -146,7 +150,8 @@ export function RenderApplication({
   submitPassword: (password: string) => Promise<void>
 }) {
   const hasRenderedContentRef = useRef(false)
-  const isSheet = vendorType === PROTON_SHEET_VENDOR_TYPE
+  const documentType = getDocumentTypeFromVendorType(vendorType)
+  const isSheet = documentType === 'sheet'
 
   useEffect(() => {
     if (!isSheet) {
@@ -189,7 +194,7 @@ export function RenderApplication({
   }
 
   if (isSheet) {
-    return <DocumentLoader />
+    return <LoadingScreen status="initializing" documentType="sheet" />
   }
 
   if (isPasswordNeeded && !isWaitingForPasswordFromDriveWindow) {
@@ -197,7 +202,7 @@ export function RenderApplication({
   }
 
   if (!isReady || !signedIn) {
-    return <DocumentLoader />
+    return documentType ? <LoadingScreen status="initializing" documentType={documentType} /> : <BootScreen />
   }
 
   return (
@@ -239,7 +244,7 @@ function PublicDocumentContentV2({
 
   return (
     <ApplicationProvider application={application}>
-      <Suspense fallback={<DocumentLoader />}>
+      <Suspense fallback={<LoadingScreen status="initializing" documentType={LOADER_DOCUMENT_TYPE} />}>
         <PublicDocumentPageV2 {...signedIn} user={user} providerType={providerType} />
       </Suspense>
     </ApplicationProvider>
@@ -257,14 +262,4 @@ function setLocalIDForTokenInCache(token: string, localID: number): boolean {
   } catch (_) {
     return false
   }
-}
-
-/** Copied from `applications/docs/src/app/routes/(public)/__components/PublicAppRootContainer.tsx`, its `DocumentLoader` */
-function DocumentLoader() {
-  return (
-    <div className="bg-norm flex-column absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4">
-      <CircleLoader size="large" />
-      <div className="text-center">{c('Info').t`Loading document...`}</div>
-    </div>
-  )
 }

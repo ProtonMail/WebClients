@@ -20,7 +20,7 @@ export function useDocumentLoader(deps: LoaderDeps): {
   status: LoaderStatus
   onFrameReady: (frame: HTMLIFrameElement) => void
 } {
-  const [status, dispatch] = useReducer(nextStatus, { name: 'loading', step: 'node' })
+  const [status, dispatch] = useReducer(nextStatus, deps, firstStatus)
   const [frame] = useState(createFramePromise)
 
   useEffect(() => {
@@ -38,4 +38,15 @@ export function useDocumentLoader(deps: LoaderDeps): {
   )
 
   return { status, onFrameReady }
+}
+
+/**
+ * The run's first step, so the Loading Screen's first paint says it and never goes back a stage: a member's open checks
+ * for an invite first, unless a public link just accepted one and redirected here; a share link's reads its node first
+ */
+function firstStatus(deps: LoaderDeps): LoaderStatus {
+  if (deps.publicLink || deps.inviteJustAccepted?.()) {
+    return { name: 'loading', step: 'node' }
+  }
+  return { name: 'loading', step: 'invite' }
 }

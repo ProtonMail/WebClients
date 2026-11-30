@@ -3,7 +3,6 @@ import type { NotificationsContextValue } from '@proton/app-context/notification
 import { NotificationsContext } from '@proton/app-context/notifications/notificationsContext'
 import ApiProvider from '@proton/components/containers/api/ApiProvider'
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary'
-import LoaderPage from '@proton/components/containers/app/LoaderPage'
 import ProtonApp from '@proton/components/containers/app/ProtonApp'
 import StandardErrorPage from '@proton/components/containers/app/StandardErrorPage'
 import StandardLoadErrorPage from '@proton/components/containers/app/StandardLoadErrorPage'
@@ -40,6 +39,7 @@ import { useSheetsFavicon } from '../../hooks/useSheetsFavicon'
 import TracerLoader from '../../tracer/TracerLoader'
 import { useIsDarkThemeEnabled } from '../../utils/flags'
 import { bootstrapApp } from './__utils/bootstrap'
+import { BootLoader } from './__components/BootLoader'
 
 /**
  * The entry point for the user (authenticated) application.
@@ -64,7 +64,7 @@ function BootstrappedContainer() {
           return <StandardLoadErrorPage errorMessage={error.message} />
         }
 
-        const loader = <LoaderPage />
+        const loader = <BootLoader />
         if (!MainContainer || !store || !initialUser) {
           return loader
         }
