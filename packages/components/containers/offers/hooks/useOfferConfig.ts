@@ -2,7 +2,7 @@ import { useSubscription } from '@proton/account/subscription/hooks';
 import { FeatureCode } from '@proton/features/interface';
 import useFeatures from '@proton/features/useFeatures';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
-import { isDangerouslyAllowedSubscriptionEstimation } from '@proton/payments/core/subscription/helpers';
+import { isDangerouslyAllowedSubscriptionEstimation } from '@proton/payments/core/subscription/purchase-eligibility';
 
 import type { OfferConfig, OfferId, Operation } from '../interface';
 import { blackFriday2026Configs, useBlackFriday2026 } from '../operations/blackFriday2026configs';

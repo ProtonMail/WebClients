@@ -39,10 +39,10 @@ import type {
     PaymentsApi,
 } from '@proton/payments/core/interface';
 import { normalizeGuardResult } from '@proton/payments/core/subscription/guard';
-import { isSubscriptionCheckForbidden } from '@proton/payments/core/subscription/helpers';
 import type { FullPlansMap, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
+import { isSubscriptionCheckForbidden } from '@proton/payments/core/subscription/purchase-eligibility';
 import { useStore } from '@proton/redux-shared-store/sharedProvider';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';

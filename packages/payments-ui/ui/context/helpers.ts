@@ -23,11 +23,7 @@ import { emptyEntitlementCatalog } from '@proton/payments/core/entitlements/empt
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { Currency, FreeSubscription, PaymentStatus, PaymentsApi } from '@proton/payments/core/interface';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
-import {
-    isSubscriptionCheckForbidden,
-    isSubscriptionSelectionEqual,
-    shouldPassIsTrial,
-} from '@proton/payments/core/subscription/helpers';
+import { isSubscriptionSelectionEqual, shouldPassIsTrial } from '@proton/payments/core/subscription/helpers';
 import { getPlanIDs } from '@proton/payments/core/subscription/helpers/plan-ids';
 import type { FullPlansMap, Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import {
@@ -39,7 +35,10 @@ import {
     getPlanToCheck,
     getSubscriptionDataFromPlanToCheck,
 } from '@proton/payments/core/subscription/plan-to-check';
-import { getChangedSubscription } from '@proton/payments/core/subscription/purchase-eligibility';
+import {
+    getChangedSubscription,
+    isSubscriptionCheckForbidden,
+} from '@proton/payments/core/subscription/purchase-eligibility';
 import { isFreeSubscription } from '@proton/payments/core/type-guards';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
 import type { EstimationChangeAction } from '@proton/payments/telemetry/shared-checkout-telemetry';

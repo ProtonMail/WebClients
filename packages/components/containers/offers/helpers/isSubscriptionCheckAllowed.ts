@@ -1,5 +1,5 @@
-import { isSubscriptionCheckForbidden } from '@proton/payments/core/subscription/helpers';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
+import { isSubscriptionCheckForbidden } from '@proton/payments/core/subscription/purchase-eligibility';
 
 import type { OfferConfig } from '../interface';
 

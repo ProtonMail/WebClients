@@ -1,7 +1,9 @@
+import isDeepEqual from 'lodash/isEqual';
+
 import { isPlan } from '@proton/shared/lib/payments/plan/helpers';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
-import type { ADDON_NAMES, PLANS } from '../../constants';
+import type { ADDON_NAMES, CYCLE, PLANS } from '../../constants';
 import type { FreeSubscription, PlanIDs } from '../../interface';
 import type { Subscription } from '../interface';
 
@@ -25,3 +27,17 @@ export const toPlanIDs = (selectedPlan: PLANS | ADDON_NAMES | PlanIDs | Plan): P
 
     return selectedPlan;
 };
+
+export function isSubscriptionUnchanged(
+    subscription: Subscription | FreeSubscription | null | undefined,
+    planIds: PlanIDs,
+    cycle?: CYCLE
+): boolean {
+    const subscriptionPlanIds = getPlanIDs(subscription);
+
+    const planIdsUnchanged = isDeepEqual(subscriptionPlanIds, planIds);
+    // Cycle is optional, so if it is not provided, we assume it is unchanged
+    const cycleUnchanged = !cycle || cycle === subscription?.Cycle;
+
+    return planIdsUnchanged && cycleUnchanged;
+}

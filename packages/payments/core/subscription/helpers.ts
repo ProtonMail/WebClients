@@ -6,13 +6,8 @@ import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { hasLifetimeCoupon } from '@proton/shared/lib/payments/coupons';
-import {
-    getPlanFromIDs,
-    getPlanFromPlanIDs,
-    hasFreePlanIDs,
-    isMultiUserPersonalPlan,
-} from '@proton/shared/lib/payments/plan/helpers';
-import type { Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
+import { getPlanFromIDs, getPlanFromPlanIDs } from '@proton/shared/lib/payments/plan/helpers';
+import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import { Renew, TaxMode } from '@proton/shared/lib/payments/subscription/constants';
 import {
     getAddons,
@@ -25,7 +20,6 @@ import {
     hasBundlePro,
     hasBundlePro2024,
     hasFree,
-    hasLumo,
 } from '@proton/shared/lib/payments/subscription/helpers/plan-matching';
 import isTruthy from '@proton/utils/isTruthy';
 
@@ -53,16 +47,9 @@ import { getTrialInfoForSingleSubscription } from '../trials';
 import { isFreeSubscription } from '../type-guards';
 import { FREE_PLAN } from './freePlans';
 import { getSubscriptionsArray, hasLumoMobileSubscription, isManagedExternally } from './helpers/external-management';
-import { getPlanIDs, toPlanIDs } from './helpers/plan-ids';
-import type {
-    MaybeFreeSubscription,
-    Subscription,
-    SubscriptionCheckForbiddenReason,
-    SubscriptionEstimation,
-} from './interface';
-import { isForbiddenForStoreLumoSubscriber } from './lumo-purchase-rules';
-import type { MultiSubscriptionContext } from './multi-subscription-context';
-import { getPurchaseOutcome } from './purchase-eligibility';
+import { getPlanIDs, isSubscriptionUnchanged } from './helpers/plan-ids';
+import { isUpcomingSubscriptionUnpaid } from './helpers/upcoming-term';
+import type { MaybeFreeSubscription, Subscription, SubscriptionEstimation } from './interface';
 
 // TODO: Remove these compatibility re-exports after migrating consumers to the focused helper modules.
 export type { MaybeFreeSubscription } from '../subscription/interface';
@@ -87,7 +74,8 @@ export {
     getHasVpnB2BPlan,
     getHasVpnOnlyB2BPlan,
 } from '@proton/shared/lib/payments/subscription/helpers/plan-b2b';
-export { getPlanIDs } from './helpers/plan-ids';
+export { getPlanIDs, isSubscriptionUnchanged } from './helpers/plan-ids';
+export { getIsVariableCycleOffer, isUpcomingSubscriptionUnpaid } from './helpers/upcoming-term';
 export {
     getAddons,
     getPlan,
@@ -334,26 +322,6 @@ export const shouldPassIsTrial = ({
     return true;
 };
 
-/**
- * In some cases it's completely forbidden to buy a plan, given the current subscription and the selected plan.
- */
-export function isForbiddenModification(
-    multiSubscriptionContext: MultiSubscriptionContext,
-    selectedPlan: PLANS | ADDON_NAMES | PlanIDs | Plan
-) {
-    if (multiSubscriptionContext.lumoMultiSubscriptions) {
-        return (
-            isForbiddenForStoreLumoSubscriber(multiSubscriptionContext, selectedPlan) ||
-            getPurchaseOutcome(multiSubscriptionContext, toPlanIDs(selectedPlan)).type === 'refused'
-        );
-    }
-
-    const hasExternallyManagedLumo = multiSubscriptionContext.subscriptions.some(
-        (subscription) => isManagedExternally(subscription) && hasLumo(subscription)
-    );
-    return hasExternallyManagedLumo && isMultiUserPersonalPlan(selectedPlan);
-}
-
 export const getHasMemberCapablePlan = (
     organization: Organization | undefined,
     subscription: MaybeFreeSubscription
@@ -471,10 +439,6 @@ export function getEffectiveUpcomingSubscription(subscription: Subscription): Su
     return subscription.Renew === Renew.Disabled ? undefined : (subscription.UpcomingSubscription ?? undefined);
 }
 
-export function isUpcomingSubscriptionUnpaid(subscription: Subscription): boolean {
-    return subscription.UpcomingSubscription?.IsPrepaid === false;
-}
-
 export function getRenewalTime(subscription: Subscription): number;
 export function getRenewalTime(subscription: FreeSubscription): undefined;
 export function getRenewalTime(subscription: Subscription | FreeSubscription): number | undefined;
@@ -484,20 +448,6 @@ export function getRenewalTime(subscription: Subscription | FreeSubscription): n
     const latestSubscription = upcoming ?? current;
 
     return upcoming && isUpcomingSubscriptionUnpaid(subscription) ? upcoming.PeriodStart : latestSubscription.PeriodEnd;
-}
-
-export function isSubscriptionUnchanged(
-    subscription: Subscription | FreeSubscription | null | undefined,
-    planIds: PlanIDs,
-    cycle?: CYCLE
-): boolean {
-    const subscriptionPlanIds = getPlanIDs(subscription);
-
-    const planIdsUnchanged = isDeepEqual(subscriptionPlanIds, planIds);
-    // Cycle is optional, so if it is not provided, we assume it is unchanged
-    const cycleUnchanged = !cycle || cycle === subscription?.Cycle;
-
-    return planIdsUnchanged && cycleUnchanged;
 }
 
 /**
@@ -550,208 +500,6 @@ export const hasMeetAddon = (subscription: MaybeFreeSubscription) => {
 
     return hasAddonFromPlanIDs(ADDON_PREFIXES.MEET, currentPlanIDs);
 };
-
-/**
- * Variable cycle offers are marked by automatically created unpaid scheduled subscriptions with different cycles than
- * the current subscription. For example when user subscribes to vpn2024 24m then the backend will create a scheduled
- * 12m subscription. User will be billed when the upcoming 12m term starts. Another example is when user subscribes to
- * bundle2022 6m - the backend will also create scheduled 12m subscription. P2-634 is the relevant ticket.
- */
-export function getIsVariableCycleOffer(subscription: Subscription | FreeSubscription | null | undefined): boolean {
-    if (!subscription || isFreeSubscription(subscription)) {
-        return false;
-    }
-
-    const current = subscription;
-    const upcoming = subscription.UpcomingSubscription;
-
-    return !!upcoming && current.Cycle !== upcoming.Cycle && isUpcomingSubscriptionUnpaid(subscription);
-}
-
-type SubscriptionCheckForbiddenEstimationParameters = {
-    planIDs: PlanIDs;
-    cycle: CYCLE;
-    coupon?: string;
-    Codes?: string[];
-};
-
-function getCheckForbiddenReasonForSubscription(
-    subscription: Subscription,
-    estimationParameters: SubscriptionCheckForbiddenEstimationParameters
-): SubscriptionCheckForbiddenReason {
-    /**
-     * Consider the table with possible cases:
-     *
-     * | Scenario                       | selectedSameAsCurrent | selectedSameAsUpcoming |
-     * |--------------------------------|-----------------------|------------------------|
-     * | hasVariableCycleOffer          | check forbidden (1*)  | check forbidden        |
-     * | hasUpcomingPrepaidSubscription | check forbidden (1*)  | check forbidden        |
-     * | hasNoUpcomingSubscription      | check forbidden (1*)  | n/a                    |
-     * | hasScheduledUnpaidDowncycling  | check allowed         | check forbidden        |
-     * | hasUnpaidSameTermRenewal       | check forbidden (1*)  | check forbidden (1*)   |
-     *
-     * (1*) - unless a NEW coupon/code is provided — one that differs from the coupon already applied to the active
-     *  subscription (or more than one code). In that case the check is allowed so the backend can validate the coupon
-     *  and return the discounted price. Re-supplying the coupon the subscription already has does not count as new and
-     *  stays "check forbidden". See P2-1927 and P2-2106.
-     *
-     * Please do not join this multi-line comment with others, I keep it separated to prevent some auto-formatting
-     * tools from breaking this table.
-     */
-    /**
-     * "check forbidden" means that the /check endpoint will return an error. "check allowed" means that the /check
-     * endpoint will work as expected.
-     *
-     * Two branches short-circuit before the table above is reached:
-     *   - A free plan selection (`hasFreePlanIDs`) is always forbidden with reason 'paid-plan-required'. The /check
-     *     endpoint only estimates paid plans, so there's nothing to estimate for a free plan.
-     *   - No subscription at all (a new or free user) is always allowed.
-     *
-     * hasVariableCycleOffer - when user has an automatic scheduled unpaid subscription. For example, when user
-     * subscribes to vpn2024 24m then the backend will create a scheduled 12m subscription.
-     *
-     * hasUpcomingPrepaidSubscription - when user manually created a scheduled subscription and paid for it. This can
-     * happen when user subscribes to a higher cycle. For example, if user has 1m bundle2022 and subscribes to 12m
-     * bundle2022, then we will charge user immediately for 12m subscription, and it will start only when the 1m ends.
-     *
-     * hasNoUpcomingSubscription - the simplest case. Just subscription.
-     *
-     * hasScheduledUnpaidDowncycling - this is a special case for some addons like Scribe. If user has a B2B plan with
-     * scribe addons and they want to decrease the number of scribes then it creates a scheduled subscription with lower
-     * number of scribes.
-     *
-     * hasUnpaidSameTermRenewal - the backend scheduled an unpaid upcoming subscription with the same plans and cycle
-     * as the current one, for example to renew vpn2024 12m at a newer price point (P2-3035). Selecting that plan and
-     * cycle matches both the current and the upcoming subscription, and a NEW coupon lets the user re-subscribe.
-     *
-     * The five cases described above are handled by:
-     * `(forbiddenWithoutNewCoupon && !hasNewCoupon) || forbiddenEvenWithNewCoupon`, where
-     * `forbiddenWithoutNewCoupon = (selectedSameAsCurrent && !hasScheduledUnpaidModification) ||
-     * selectedSameAsUnpaidSameTermRenewal` and `forbiddenEvenWithNewCoupon = selectedSameAsUpcoming &&
-     * !selectedSameAsUnpaidSameTermRenewal`. When it matches, the function returns reason 'already-subscribed'.
-     *
-     * The `!hasNewCoupon` part allows the /check call when a NEW coupon or promo code is present, even if the plan and
-     * cycle are the same as the current subscription. This is needed so the backend can validate the coupon and return
-     * the discounted price. In that case the function returns `{ forbidden: false, reason: 'possibly-invalid-coupon' }`
-     * (see {@link isDangerouslyAllowedSubscriptionEstimation}). A coupon counts as new only when it differs from the
-     * coupon already applied to the subscription (or when more than one code is supplied) — re-supplying the existing
-     * coupon stays 'already-subscribed', see P2-2106. The coupon exception intentionally does not apply to
-     * `selectedSameAsUpcoming`, except when the selection is also the current subscription
-     * (`selectedSameAsUnpaidSameTermRenewal`).
-     *
-     * The condition `selectedSameAsCurrentIgnorringCycle && managedExternally` is a special case for multi-subs. If
-     * user has a mobile subscription (for example, Lumo) and selects the same plan on web (any cycle) then the check is
-     * forbidden (reason 'already-subscribed-externally'). Users must not be able to modify the subscription that's
-     * managed externally. In some cases, they should be allowed to create a new one, and we call it multi-subs.
-     *
-     * P2-634 is the relevant ticket.
-     *
-     * Additionally, some modification can be forbidden according to the `isForbiddenModification` function (reason
-     * 'offer-not-available'). At the time of writing this comment, it was forbidden to buy multi-user personal plans
-     * (Duo, Family, etc) while having an externally managed Lumo subscription.
-     *
-     */
-
-    const { planIDs, cycle } = estimationParameters;
-
-    const selectedSameAsCurrentIgnorringCycle = isSubscriptionUnchanged(subscription, planIDs);
-
-    const managedExternally = isManagedExternally(subscription);
-
-    if (selectedSameAsCurrentIgnorringCycle && managedExternally) {
-        return { forbidden: true, reason: 'already-subscribed-externally' };
-    }
-
-    const codes: string[] = (() => {
-        if (estimationParameters.Codes) {
-            return estimationParameters.Codes;
-        }
-
-        if (estimationParameters.coupon) {
-            return [estimationParameters.coupon];
-        }
-
-        return [];
-    })();
-
-    const upcoming = subscription.UpcomingSubscription;
-    const hasUpcomingSubscription = !!upcoming;
-    const selectedSameAsUpcoming = hasUpcomingSubscription ? isSubscriptionUnchanged(upcoming, planIDs, cycle) : false;
-
-    const selectedSameAsCurrent = isSubscriptionUnchanged(subscription, planIDs, cycle);
-
-    const variableCycleOffer = getIsVariableCycleOffer(subscription);
-
-    const hasScheduledUnpaidModification =
-        hasUpcomingSubscription && !variableCycleOffer && isUpcomingSubscriptionUnpaid(subscription);
-
-    const selectedSameAsUnpaidSameTermRenewal =
-        selectedSameAsCurrent && selectedSameAsUpcoming && isUpcomingSubscriptionUnpaid(subscription);
-
-    const forbiddenWithoutNewCoupon =
-        (selectedSameAsCurrent && !hasScheduledUnpaidModification) || selectedSameAsUnpaidSameTermRenewal;
-    const forbiddenEvenWithNewCoupon = selectedSameAsUpcoming && !selectedSameAsUnpaidSameTermRenewal;
-    const hasNewCoupon = !!codes.length && (codes.length >= 2 || codes[0] !== subscription.CouponCode);
-    if ((forbiddenWithoutNewCoupon && !hasNewCoupon) || forbiddenEvenWithNewCoupon) {
-        return { forbidden: true, reason: 'already-subscribed' };
-    }
-
-    /**
-     * See comments for {@link isDangerouslyAllowedSubscriptionEstimation} for more details.
-     */
-    if (forbiddenWithoutNewCoupon && hasNewCoupon) {
-        return { forbidden: false, reason: 'possibly-invalid-coupon' };
-    }
-
-    return { forbidden: false };
-}
-
-export function isSubscriptionCheckForbiddenWithReason(
-    multiSubscriptionContext: MultiSubscriptionContext,
-    estimationParameters: SubscriptionCheckForbiddenEstimationParameters
-): SubscriptionCheckForbiddenReason {
-    const { planIDs } = estimationParameters;
-
-    if (hasFreePlanIDs(planIDs)) {
-        return {
-            forbidden: true,
-            reason: 'paid-plan-required',
-        };
-    }
-
-    if (isForbiddenModification(multiSubscriptionContext, planIDs)) {
-        return { forbidden: true, reason: 'offer-not-available' };
-    }
-
-    const reasons = multiSubscriptionContext.subscriptions.map((subscription) =>
-        getCheckForbiddenReasonForSubscription(subscription, estimationParameters)
-    );
-
-    return (
-        reasons.find(({ forbidden }) => forbidden) ??
-        reasons.find(({ reason }) => reason === 'possibly-invalid-coupon') ?? { forbidden: false }
-    );
-}
-
-/**
- * Ticket P2-1927. We now allow subscription estimation calls when user selects the same plan+cycle as the existing
- * subscription, but only if a coupon is provided. This, however, has dangers: if coupon is valid, then
- * `subscription/check` endpoint will return the correct estimation as usual. If coupon is invalid, then the endpoint
- * will throw an error. In this case, it's the job of the consumer to handle the error.
- */
-export function isDangerouslyAllowedSubscriptionEstimation(
-    ...args: Parameters<typeof isSubscriptionCheckForbiddenWithReason>
-): boolean {
-    const { forbidden, reason } = isSubscriptionCheckForbiddenWithReason(...args);
-    return !forbidden && reason === 'possibly-invalid-coupon';
-}
-
-export function isSubscriptionCheckForbidden(
-    multiSubscriptionContext: MultiSubscriptionContext,
-    estimationParameters: SubscriptionCheckForbiddenEstimationParameters
-): boolean {
-    return isSubscriptionCheckForbiddenWithReason(multiSubscriptionContext, estimationParameters).forbidden;
-}
 
 /**
  * This logic doesn't really belong to the frontend. It's a patch until it's moved to the backend, see P2-1546.

@@ -1,13 +1,10 @@
 import type { OfferConfig } from '@proton/components/containers/offers/interface';
 import { type ADDON_NAMES, COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { FreeSubscription } from '@proton/payments/core/interface';
-import {
-    getHas2025OfferCoupon,
-    getIsB2BAudienceFromSubscription,
-    isForbiddenModification,
-} from '@proton/payments/core/subscription/helpers';
+import { getHas2025OfferCoupon, getIsB2BAudienceFromSubscription } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
+import { isForbiddenModification } from '@proton/payments/core/subscription/purchase-eligibility';
 import { isFreeSubscription } from '@proton/payments/core/type-guards';
 import type { User, UserModel } from '@proton/shared/lib/interfaces/User';
 import { isPlanEnabled } from '@proton/shared/lib/payments/plan/helpers';
