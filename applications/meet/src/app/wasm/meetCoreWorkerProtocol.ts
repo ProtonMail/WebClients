@@ -13,6 +13,7 @@ export interface MeetCoreInitParams {
     uid: string;
     useCachedServerTime: boolean;
     useMessageQueues: boolean;
+    logMlsRelatedEvents: boolean;
     wasmModule: WebAssembly.Module;
 }
 

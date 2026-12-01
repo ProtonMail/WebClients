@@ -16,6 +16,11 @@ import type {
     MeetCoreWorkerFailureMessage,
     MeetCoreWorkerRequestMessage,
 } from './meetCoreWorkerProtocol';
+import {
+    MLS_LOG_CONTEXT,
+    type MlsRelatedEventNamespace,
+    createMlsRelatedEventNamespace,
+} from './mlsRelatedEventNamespace';
 
 interface WorkerCallbackGlobals extends DedicatedWorkerGlobalScope {
     newGroupKeyEvent?: {
@@ -46,10 +51,12 @@ interface WorkerCallbackGlobals extends DedicatedWorkerGlobalScope {
     agentLeftEvent?: {
         on_agent_left: (deviceId: string) => Promise<void>;
     };
+    mlsRelatedEvent?: MlsRelatedEventNamespace;
 }
 
 const workerGlobal = self as WorkerCallbackGlobals;
 const logger = createWorkerLogger('meetCoreWorker');
+const mlsLogger = createWorkerLogger(MLS_LOG_CONTEXT);
 
 const meetCoreErrorEnumValues = new Set<number>(
     Object.values(MeetCoreErrorEnum).filter((value): value is number => typeof value === 'number')
@@ -189,6 +196,8 @@ const installWorkerCallbackNamespaces = () => {
             workerGlobal.postMessage(message);
         },
     };
+
+    workerGlobal.mlsRelatedEvent = createMlsRelatedEventNamespace(mlsLogger.info);
 };
 
 const handleInit = async (request: MeetCoreInitRequestMessage) => {
@@ -199,6 +208,9 @@ const handleInit = async (request: MeetCoreInitRequestMessage) => {
 
     app = await new App(env, appVersion, userAgent, dbPath, httpHost, wsHost, userId, uid);
     app.setWorkerCookieBridgeEnabled(true);
+    if (request.params.logMlsRelatedEvents) {
+        app.setMlsRelatedEventHandler();
+    }
     app.setUseCachedServerTime(request.params.useCachedServerTime);
     app.setUseMessageQueues(request.params.useMessageQueues);
     logger.info(`setUseMessageQueues(${request.params.useMessageQueues}) [worker]`);

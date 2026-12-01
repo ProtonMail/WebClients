@@ -400,6 +400,7 @@ enum MeetFeatureFlag {
     MeetHigherBitrate = 'MeetHigherBitrate',
     MeetJoinTelemetry = 'MeetJoinTelemetry',
     MeetLiveCaptions = 'MeetLiveCaptions',
+    MeetLogMlsRelatedEvents = 'MeetLogMlsRelatedEvents',
     MeetMeetingTimeout = 'MeetMeetingTimeout',
     MeetNewChatHandling = 'MeetNewChatHandling',
     MeetOpenDesktopAppOnLoad = 'MeetOpenDesktopAppOnLoad',

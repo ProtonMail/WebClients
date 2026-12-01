@@ -80,18 +80,20 @@ import { MeetCoreWorkerClient } from './wasm/MeetCoreWorkerClient';
 import { compileMeetCoreWasm } from './wasm/compileMeetCoreWasm';
 import { getMeetCoreErrorName } from './wasm/meetCoreError';
 import type { MeetCoreInitParams } from './wasm/meetCoreWorkerProtocol';
+import { MLS_LOG_CONTEXT, createMlsRelatedEventNamespace } from './wasm/mlsRelatedEventNamespace';
 
 setMeetCoreErrorResolver(getMeetCoreErrorName);
 
 const MEET_CORE_WORKER_FLAG = 'MeetCoreWorker';
 const MEET_USE_CACHED_SERVER_TIME_FLAG = 'MeetUseCachedServerTime';
 const MEET_USE_MESSAGE_QUEUES_FLAG = 'MeetUseMessageQueues';
+const MEET_LOG_MLS_RELATED_EVENTS_FLAG = 'MeetLogMlsRelatedEvents';
 const MEET_EXTENDED_TELEMETRY_FLAG = 'MeetExtendedTelemetry';
 
 const getMeetCoreInitParams = (
     authentication: MeetExtraThunkArguments['authentication'],
     appVersion: string
-): Omit<MeetCoreInitParams, 'useCachedServerTime' | 'useMessageQueues' | 'wasmModule'> => {
+): Omit<MeetCoreInitParams, 'useCachedServerTime' | 'useMessageQueues' | 'logMlsRelatedEvents' | 'wasmModule'> => {
     const persistedSession = getPersistedSession(authentication.localID);
     const userId = persistedSession?.UserID ?? '';
     const uid = authentication.UID ?? '';
@@ -127,6 +129,10 @@ const createDirectMeetCoreClient = async (params: MeetCoreInitParams): Promise<D
 
     // The worker client installs them in its own global scope on init, this is the direct equivalent.
     installWaitingRoomCallbackNamespaces();
+    window.mlsRelatedEvent = createMlsRelatedEventNamespace(meetingLogger.withContext(MLS_LOG_CONTEXT).info);
+    if (params.logMlsRelatedEvents) {
+        app.setMlsRelatedEventHandler();
+    }
 
     return new DirectMeetCoreClient(app);
 };
@@ -148,6 +154,7 @@ const initializeMeetCoreClient = async ({
     meetCoreWorkerEnabled,
     useCachedServerTime,
     useMessageQueues,
+    logMlsRelatedEvents,
     meetCoreWasm,
 }: {
     authentication: MeetExtraThunkArguments['authentication'];
@@ -155,12 +162,14 @@ const initializeMeetCoreClient = async ({
     meetCoreWorkerEnabled: boolean;
     useCachedServerTime: boolean;
     useMessageQueues: boolean;
+    logMlsRelatedEvents: boolean;
     meetCoreWasm: Promise<WebAssembly.Module>;
 }): Promise<MeetCoreClient> => {
     const params = {
         ...getMeetCoreInitParams(authentication, appVersion),
         useCachedServerTime,
         useMessageQueues,
+        logMlsRelatedEvents,
         wasmModule: await meetCoreWasm,
     };
 
@@ -400,6 +409,7 @@ const completeAppBootstrap = async ({
     const meetCoreWorkerEnabled = unleashClient.isEnabled(MEET_CORE_WORKER_FLAG);
     const useCachedServerTime = unleashClient.isEnabled(MEET_USE_CACHED_SERVER_TIME_FLAG);
     const useMessageQueues = unleashClient.isEnabled(MEET_USE_MESSAGE_QUEUES_FLAG);
+    const logMlsRelatedEvents = unleashClient.isEnabled(MEET_LOG_MLS_RELATED_EVENTS_FLAG);
     const meetCoreClient = createDeferredMeetCoreClient(
         () =>
             initializeMeetCoreClient({
@@ -408,6 +418,7 @@ const completeAppBootstrap = async ({
                 meetCoreWorkerEnabled,
                 useCachedServerTime,
                 useMessageQueues,
+                logMlsRelatedEvents,
                 meetCoreWasm,
             }),
         signal
@@ -631,6 +642,7 @@ export const bootstrapGuestApp = async (
             const meetCoreWorkerEnabled = unleashClient.isEnabled(MEET_CORE_WORKER_FLAG);
             const useCachedServerTime = unleashClient.isEnabled(MEET_USE_CACHED_SERVER_TIME_FLAG);
             const useMessageQueues = unleashClient.isEnabled(MEET_USE_MESSAGE_QUEUES_FLAG);
+            const logMlsRelatedEvents = unleashClient.isEnabled(MEET_LOG_MLS_RELATED_EVENTS_FLAG);
             return createDeferredMeetCoreClient(
                 () =>
                     initializeMeetCoreClient({
@@ -639,6 +651,7 @@ export const bootstrapGuestApp = async (
                         meetCoreWorkerEnabled,
                         useCachedServerTime,
                         useMessageQueues,
+                        logMlsRelatedEvents,
                         meetCoreWasm,
                     }),
                 signal
