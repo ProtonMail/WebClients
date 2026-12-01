@@ -1,3 +1,17 @@
+### Version 1.45.0
+
+- Support the Pass Basic plan for businesses
+- Copy secure links to the clipboard automatically after creating them
+- Access tokens can have a different role for each vault
+- Strengthen the security of the app's native features
+- Fix the lock settings being disabled during onboarding and in settings on small screens
+- Fix the order of right-to-left folder names in the sidebar
+
+### Version 1.44.1
+
+- Improve connecting the browser extension to the app for biometric unlock
+- Support saving an alias by pressing Enter after entering its title
+
 ### Version 1.44.0
 
 - Improve sign-in in the browser with a detached session
