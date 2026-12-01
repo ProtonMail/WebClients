@@ -45,6 +45,8 @@ import { GatewayRenameModal } from './GatewayRenameModal';
 import { GatewayServersModal } from './GatewayServersModal';
 import { GatewayUsersModal } from './GatewayUsersModal';
 import { RemoveGatewayConfirmationModal } from './RemoveGatewayConfirmationModal';
+import { GatewaysChartView } from './chartview/GatewaysChartView';
+import { GatewaysChartViewProvider } from './chartview/GatewaysChartViewContext';
 import { isLogicalDeleted } from './isLogicalDeleted';
 import { GatewayModal } from './tableview/GatewayModal';
 import { GatewaysTableView } from './tableview/GatewaysTableView';
@@ -70,6 +72,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
     const api = useApi();
     const isMultiIpEndpointEnabled = useFlag('VpnOrganizationLogRelayGatewayCreationMultiIp');
     const isMultiIpAddEndpointEnabled = useFlag('VpnOrganizationLogRelayGatewayUpdateMultiIp');
+    const isChartViewEnabled = useFlag('B2BGatewayChartViewEnabled');
     const [createModal, showCreateModal] = useModalTwoStatic(GatewayModal);
     const [renameModal, showRenameModal] = useModalTwoStatic(GatewayRenameModal);
     const [usersModal, showUsersModal] = useModalTwoStatic(GatewayUsersModal);
@@ -684,24 +687,30 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                         </div>
                     )}
 
-                    <GatewaysTableView
-                        gateways={sortedList}
-                        countryOptions={countryOptions}
-                        users={users ?? []}
-                        groups={groups ?? []}
-                        canViewGateways={canViewGateways}
-                        showDeleted={Deleted}
-                        showIPv4={IPv4}
-                        showIPv6={IPv6}
-                        showLoad={Load}
-                        provisioningDuration={provisioningDuration}
-                        deletingLogicals={deletingLogicals}
-                        deletedLogicals={deletedLogicals}
-                        renameGateway={renameGateway}
-                        editGatewayServers={editGatewayServers}
-                        editGatewayUsers={editGatewayUsers}
-                        deleteGateway={(gateway) => () => showRemoveGatewayConfirmationModal(gateway)}
-                    />
+                    {isChartViewEnabled ? (
+                        <GatewaysChartViewProvider value={{ countryOptions }}>
+                            <GatewaysChartView gateways={sortedList} />
+                        </GatewaysChartViewProvider>
+                    ) : (
+                        <GatewaysTableView
+                            gateways={sortedList}
+                            countryOptions={countryOptions}
+                            users={users ?? []}
+                            groups={groups ?? []}
+                            canViewGateways={canViewGateways}
+                            showDeleted={Deleted}
+                            showIPv4={IPv4}
+                            showIPv6={IPv6}
+                            showLoad={Load}
+                            provisioningDuration={provisioningDuration}
+                            deletingLogicals={deletingLogicals}
+                            deletedLogicals={deletedLogicals}
+                            renameGateway={renameGateway}
+                            editGatewayServers={editGatewayServers}
+                            editGatewayUsers={editGatewayUsers}
+                            deleteGateway={(gateway) => () => showRemoveGatewayConfirmationModal(gateway)}
+                        />
+                    )}
                 </>
             ) : (
                 <EmptyViewContainer
