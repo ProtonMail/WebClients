@@ -1823,6 +1823,15 @@
       ],
       "Open Mailing lists": [
         "Ανοίξτε τις Λίστες αλληλογραφίας"
+      ],
+      "No, it wasn't me": [
+        "Όχι, δεν ήμουν εγώ"
+      ],
+      "review your active sessions": [
+        "ελέγξτε τις ενεργές συνεδρίες σας"
+      ],
+      "Yes, it was me": [
+        "Ναι, ήμουν εγώ"
       ]
     },
     "action": {
@@ -5777,6 +5786,9 @@
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "Δεν υπάρχει αρκετός αποθηκευτικός χώρος στο ${ DRIVE_SHORT_APP_NAME } για την αποθήκευση αυτού του συνημμένου. Ελευθερώστε χώρο στο ${ DRIVE_SHORT_APP_NAME } ή επικοινωνήστε με τον διαχειριστή σας για να αποκτήσετε περισσότερο αποθηκευτικό χώρο."
+      ],
+      "An error occurred": [
+        "Παρουσιάστηκε σφάλμα"
       ]
     },
     "error": {
@@ -6629,6 +6641,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Ποιος είναι ο κύριος λόγος για τον οποίο εγγραφήκατε στο ${ MAIL_APP_NAME };"
+      ],
+      "App": [
+        "Εφαρμογή"
+      ],
+      "Time": [
+        "Ώρα"
       ]
     },
     "Hint": {
@@ -6655,6 +6673,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
       ]
     },
     "ICS event error": {
@@ -8273,7 +8294,8 @@
         "Προετοιμασία…"
       ],
       "Insert image": [
-        "Εισαγωγή εικόνας"
+        "Εισαγωγή εικόνας",
+        "Εισαγωγή εικόνων"
       ],
       "Insert link": [
         "Εισαγωγή συνδέσμου"
@@ -10182,6 +10204,37 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Τα ενημερωτικά δελτία στο Gmail σας ομαδοποιούνται πλέον ανά αποστολέα, ξεχωριστά από την προσωπική σας αλληλογραφία. Διαβάστε τα, αποθηκεύστε τα ή διακόψτε τη λήψη τους, όλα σε ένα μέρος."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας.",
+        "${ requestCount } νέες συνδέσεις στον ${ BRAND_NAME } λογαριασμό σας χρειάζονται την έγκρισή σας."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Μία νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Έγινε μια προσπάθεια σύνδεσης στον λογαριασμό σας ${ BRAND_NAME } χρησιμοποιώντας τον κωδικό πρόσβασής σας. Επιβεβαιώστε ότι ήσασταν εσείς για να συνεχίσετε."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Ο βοηθός μας τεχνητής νοημοσύνης μπορεί να συλλέξει τις πληροφορίες σας και να προσφέρει γρήγορες λύσεις όπου είναι δυνατόν πριν παραδώσει το αίτημά σας σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Η σύνδεση εγκρίθηκε"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Επειδή κάποιος άλλος μπορεί να γνωρίζει τον κωδικό πρόσβασής σας, αλλάξτε τον τώρα και ${ reviewSessions } για να βεβαιωθείτε ότι κανένας άλλος δεν έχει πρόσβαση."
+      ],
+      "This sign-in request is no longer pending": [
+        "Αυτό το αίτημα σύνδεσης δε βρίσκεται πλέον σε εκκρεμότητα"
+      ],
+      "Unknown app": [
+        "Άγνωστη εφαρμογή"
+      ],
+      "View request": [
+        "Προβολή αίτησης"
       ]
     },
     "info": {
@@ -11570,6 +11623,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Κωδικός πρόσβασης Λογαριασμού ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17829,6 +17885,12 @@
       ],
       "Your inbox just got lighter": [
         "Τα εισερχόμενά σας μόλις καθάρισαν"
+      ],
+      "Are you trying to sign in?": [
+        "Προσπαθείτε να συνδεθείτε;"
+      ],
+      "Sign-in blocked": [
+        "Η σύνδεση αποκλείστηκε"
       ]
     },
     "Title header for keys table": {

@@ -1745,6 +1745,27 @@
       ],
       "Switch to ${ planName }": [
         "Zmień na ${ planName }"
+      ],
+      "Dock to side panel": [
+        "Przymocuj do panelu bocznego"
+      ],
+      "Get index size on disk": [
+        "Sprawdź rozmiar indeksu na dysku"
+      ],
+      "Move ${ LUMO_SHORT_APP_NAME } to the right": [
+        "Przesuń ${ LUMO_SHORT_APP_NAME } na prawo"
+      ],
+      "Open debug menu": [
+        "Otwórz menu informacji diagnostycznych"
+      ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Anuluj ${ selectedCount } subskrypcję",
+        "Anuluj ${ selectedCount } subskrypcje",
+        "Anuluj ${ selectedCount } subskrypcji",
+        "Anuluj subskrypcje (${ selectedCount })"
+      ],
+      "Yes, organize it": [
+        "Tak, zrób porządek"
       ]
     },
     "action": {
@@ -2745,6 +2766,9 @@
       ],
       "Amount due now": [
         "Do zapłaty teraz"
+      ],
+      "Amount due": [
+        "Kwota do zapłaty"
       ]
     },
     "Collapsible tooltip": {
@@ -4433,6 +4457,12 @@
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
         "Aby korzystać z ${ LUMO_SHORT_APP_NAME } w aplikacji ${ MAIL_APP_NAME }, dodaj go do swojej subskrypcji."
+      ],
+      "No ads. No trackers": [
+        "Bez reklam. Bez elementów śledzących"
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
+        "Aby używać ${ LUMO_SHORT_APP_NAME } w aplikacji ${ MAIL_APP_NAME }, poproś administratora o przyznanie uprawnień."
       ]
     },
     "description": {
@@ -5462,6 +5492,15 @@
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "W ${ DRIVE_SHORT_APP_NAME } nie ma wystarczającej ilości miejsca, aby zapisać ten załącznik. Zwolnij miejsce w ${ DRIVE_SHORT_APP_NAME } lub skontaktuj się z administratorem, aby uzyskać więcej miejsca."
+      ],
+      "A contact with this email address already exists": [
+        "Istnieje już kontakt o tym adresie e-mail"
+      ],
+      "An error occurred": [
+        "Wystąpił błąd"
+      ],
+      "Could not grant access to the organization key": [
+        "Nie udało się przyznać dostępu do klucza organizacji"
       ]
     },
     "error": {
@@ -6312,6 +6351,9 @@
       ],
       "Before ${ MAIL_APP_NAME }, which email did you use most?": [
         "Przed ${ MAIL_APP_NAME } z jakiej poczty e-mail korzystałeś najczęściej?"
+      ],
+      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
+        "Jaki jest główny powód dołączenia do ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -9657,6 +9699,96 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Biuletyny z Gmaila są teraz pogrupowane według nadawców, oddzielone od poczty osobistej. Możesz je przeglądać, zachowywać lub zrezygnować z nich w jednym miejscu."
+      ],
+      "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
+        "Krótkie omówienie tego, w jakich sprawach mogę pomóc w zakresie obsługi Twojej skrzynki pocztowej – od znajdowania starych wiadomości po przygotowywanie odpowiedzi – oraz tego, czego zrobić nie mogę."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć odbierać wiadomości e-mail na ${ count } swojej domenach.",
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć odbierać wiadomości e-mail na ${ count } swoich domenach.",
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć odbierać wiadomości e-mail na ${ count } swoich domenach.",
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć odbierać wiadomości e-mail na swoich domenach (${ count })."
+      ],
+      "Add ${ contact } to your contacts": [
+        "Dodaj ${ contact } do kontaktów"
+      ],
+      "Change display setting": [
+        "Zmień nazwę widoku"
+      ],
+      "Change your mailbox layout": [
+        "Zmień widok skrzynki pocztowej"
+      ],
+      "Checked Proton support": [
+        "Sprawdzono wsparcie Proton"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Zniżki są ustalane na podstawie standardowych cen za miesiąc. Po zakończeniu cyklu rozliczeniowego subskrypcja zostanie odnowiona z uwzględnieniem standardowej ceny za rok."
+      ],
+      "Draft an ${ kind }": [
+        "Utwórz szkic: ${ kind }"
+      ],
+      "Drafted a ${ kind }": [
+        "Sporządzono szkic ${ kind }"
+      ],
+      "Here is my availability:": [
+        "Oto moja dostępność:"
+      ],
+      "I'll go through last week's mail and pull out what actually needs a reply, so you can deal with it in one go.": [
+        "Przejrzę pocztę z zeszłego tygodnia i wyłowię te wiadomości, na które faktycznie trzeba odpowiedzieć, dzięki czemu będziesz mógł zająć się nimi za jednego zamachem."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
+      ],
+      "Mark the whole of ${ place } as read": [
+        "Oznacz całość ${ place } jako przeczytane"
+      ],
+      "Move one-time code emails to Trash on copy": [
+        "Po skopiowaniu przenoś jednorazowe kody z wiadomości e-mail do Kosza"
+      ],
+      "No conversation to read": [
+        "Brak wątków do przeczytania"
+      ],
+      "Nothing changes in your other ${ BRAND_NAME } account.": [
+        "Na Twoim innym koncie w ${ BRAND_NAME } nic się nie zmienia."
+      ],
+      "Opened ${ location }": [
+        "Otworzono ${ location }"
+      ],
+      "Read the open draft": [
+        "Otwórz otwarty szkic"
+      ],
+      "Read your ${ count } folder": [
+        "Sprawdź swój ${ count } folder",
+        "Sprawdź swoje ${ count } foldery",
+        "Sprawdź swoich ${ count } folderów",
+        "Sprawdź foldery (${ count })"
+      ],
+      "Read your display settings": [
+        "przeczytane"
+      ],
+      "Readdressed": [
+        "Zmieniono adres"
+      ],
+      "Remove the star from ${ emails }": [
+        "Usuń gwiazdkę z wiadomości (${ emails })"
+      ],
+      "Searched ${ targetName }": [
+        "Wyszukano: ${ targetName }"
+      ],
+      "Searched for mail from ${ sender }": [
+        "Szukano wiadomości od ${ sender }"
+      ],
+      "Snooze emails": [
+        "Odłóż wiadomości na później"
+      ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "Przenieśliśmy ponad ${ count } biuletyn i pogrupowaliśmy go według nadawców. Sprawdź, jak często każdy z nich wysyła Ci wiadomości e-mail, a następnie jednym kliknięciem możesz je zachować, przenieść lub zrezygnować z subskrypcji.",
+        "Przenieśliśmy ponad ${ count } biuletyny i pogrupowaliśmy je według nadawców. Sprawdź, jak często każdy z nich wysyła Ci wiadomości e-mail, a następnie jednym kliknięciem możesz je zachować, przenieść lub zrezygnować z subskrypcji.",
+        "Przenieśliśmy ponad ${ count } biuletynów i pogrupowaliśmy je według nadawców. Sprawdź, jak często każdy z nich wysyła Ci wiadomości e-mail, a następnie jednym kliknięciem możesz je zachować, przenieść lub zrezygnować z subskrypcji.",
+        "Przenieśliśmy ponad ${ count } biuletynów i pogrupowaliśmy je według nadawców. Sprawdź, jak często każdy z nich wysyła Ci wiadomości e-mail, a następnie jednym kliknięciem możesz je zachować, przenieść lub zrezygnować z subskrypcji."
+      ],
+      "You'll choose a new username": [
+        "Wybierzesz nową nazwę użytkownika"
       ]
     },
     "info": {
@@ -10949,6 +11081,21 @@
       ],
       "Until time": [
         "Aż do czasu"
+      ],
+      "Column": [
+        "Kolumna"
+      ],
+      "Comfortable": [
+        "Wygoda"
+      ],
+      "One-time codes": [
+        "Kody jednorazowe"
+      ],
+      "Read / export": [
+        "Otwórz / eksportuj"
+      ],
+      "Return on": [
+        "Zwrot z"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11302,6 +11449,9 @@
       ],
       "Pay it": [
         "Opłać"
+      ],
+      "Add formatting, links or images": [
+        "Dodaj formatowanie, linki lub obrazy"
       ]
     },
     "Link to calendar event": {
@@ -12302,6 +12452,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
       ]
     },
     "new_plans: feature highlight": {
@@ -13036,6 +13189,12 @@
       ],
       "You can change this anytime in settings.": [
         "Możesz zmienić to w dowolnym momencie w ustawieniach."
+      ],
+      "Choose your inbox layout": [
+        "Wybierz układ skrzynki odbiorczej"
+      ],
+      "Tell us in a few words": [
+        "Opisz to w kilku słowach"
       ]
     },
     "Onboarding Proton": {
@@ -13112,6 +13271,9 @@
       ],
       "If you continue after your trial,": [
         "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ]
     },
     "Option": {
@@ -13535,6 +13697,9 @@
       ],
       "This subscription can’t be completed right now. Please try again.": [
         "W tej chwili nie można sfinalizować tej subskrypcji. Spróbuj ponownie."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Zmiana planu jest niemożliwa z następujących powodów:"
       ]
     },
     "Payments.Error": {
@@ -13558,6 +13723,9 @@
       ],
       "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
         "Nie udało się zainicjować ${ IDEAL_WERO_BRAND_NAME }. Spróbuj ponownie później."
+      ],
+      "Please enter the account holder name": [
+        "Podaj nazwę właściciela konta"
       ]
     },
     "Payments.error": {
@@ -15836,6 +16004,9 @@
       ],
       "One-time codes enabled": [
         "Włączono kody jednorazowe"
+      ],
+      "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
+        "Włączono asystenta AI ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17205,6 +17376,12 @@
       ],
       "Your inbox just got lighter": [
         "Twoja skrzynka odbiorcza właśnie stała się lżejsza"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Dodaj do zakładek skrót do strony poświęconej prywatności"
+      ],
+      "Not opened in a while": [
+        "Od dłuższego czasu nie otwierano"
       ]
     },
     "Title header for keys table": {
@@ -17334,6 +17511,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Dodaj metodę odzyskiwania danych, aby odblokować dostęp do danych w przypadku zapomnienia hasła."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Utwórz hasło odzyskiwania, aby móc odzyskać dane jeśli zapomnisz hasła."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Niektóre dane są zablokowane. Aby je odblokować, skorzystaj z metody odzyskiwania."
       ]
     },
     "tooltip": {
@@ -18012,6 +18198,16 @@
     "Payments.Saved payment method details": {
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay – karta kończąca się na ${ Last4 }"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Zmiana adresu rozliczeniowego może wpłynąć na wysokość podatków naliczanych na przyszłych fakturach."
+      ]
+    },
+    "Snooze info": {
+      "Snooze ${ emails }": [
+        "Odłóż na później ${ emails }"
       ]
     }
   }
