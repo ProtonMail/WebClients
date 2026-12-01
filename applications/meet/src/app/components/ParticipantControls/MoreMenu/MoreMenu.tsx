@@ -174,7 +174,7 @@ export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Pro
                 variant={getVariant()}
                 ariaLabel={c('Alt').t`More options`}
                 ariaExpanded={isOpen}
-                ariaHasPopup={variant === 'popup' ? 'dialog' : 'true'}
+                ariaHasPopup="dialog"
                 tooltipTitle={c('Info').t`More options`}
                 tooltipDisabled={isOpen}
             />

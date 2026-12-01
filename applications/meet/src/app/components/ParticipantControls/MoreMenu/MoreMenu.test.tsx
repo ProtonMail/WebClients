@@ -81,6 +81,14 @@ const MeetingWithPanel = () => {
     );
 };
 
+describe('More options button', () => {
+    it.each(['sheet', 'popup'] as const)('announces a dialog when it opens the %s', (variant) => {
+        render(<MoreMenu variant={variant} />);
+
+        expect(moreOptionsButton()).toHaveAttribute('aria-haspopup', 'dialog');
+    });
+});
+
 describe('MoreMenu sheet', () => {
     it('gives focus back to More options when Escape closes it', () => {
         render(<MoreMenu variant="sheet" />);
