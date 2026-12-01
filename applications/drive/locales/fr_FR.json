@@ -306,6 +306,9 @@
       "Create album": [
         "Créer un album"
       ],
+      "Create business account": [
+        "Créer un compte d'entreprise"
+      ],
       "Create folder": [
         "Créer un dossier"
       ],
@@ -371,6 +374,9 @@
       "Details": [
         "Détails"
       ],
+      "Diagnostics": [
+        "Diagnostics"
+      ],
       "Discard": [
         "Abandonner"
       ],
@@ -380,11 +386,20 @@
       "Display navigation bar": [
         "Afficher la barre de navigation"
       ],
+      "Display next": [
+        "Afficher le suivant"
+      ],
+      "Display previous": [
+        "Afficher le précédent"
+      ],
       "Don't show this again": [
         "Ne plus afficher"
       ],
       "Done": [
         "Terminé"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Télécharger"
@@ -731,6 +746,9 @@
       "New message": [
         "Nouveau message"
       ],
+      "New shared album": [
+        "Nouvel album partagé"
+      ],
       "New spreadsheet": [
         "Nouvelle feuille de calcul"
       ],
@@ -830,6 +848,9 @@
       "Remove button": [
         "Retirer le bouton"
       ],
+      "Remove device": [
+        "Retirer l'appareil"
+      ],
       "Remove from album": [
         "Retirer de l'album"
       ],
@@ -850,6 +871,9 @@
       ],
       "Rename": [
         "Renommer"
+      ],
+      "Rename album": [
+        "Renommer l'album"
       ],
       "Replace file": [
         "Remplacer le fichier"
@@ -907,6 +931,9 @@
       ],
       "Save": [
         "Enregistrer"
+      ],
+      "Save and remove": [
+        "Enregistrer et retirer"
       ],
       "Save changes": [
         "Enregistrer les modifications"
@@ -3385,6 +3412,9 @@
       "A group with this name already exists": [
         "Un groupe avec ce nom existe déjà."
       ],
+      "A message is required when reporting copyright infringement or stolen data": [
+        "Un message est nécessaire lors du signalement d'une violation de copyright ou d'un vol de données."
+      ],
       "Address could not be added.": [
         "L'adresse n'a pas pu être ajoutée."
       ],
@@ -3409,6 +3439,9 @@
       "Authentication error.": [
         "Erreur d'authentification"
       ],
+      "Bookmark password is not available": [
+        "La mise en épingle d'un mot de passe n'est pas disponible."
+      ],
       "Calendar limit reached": [
         "Le nombre maximum de calendriers a été atteint."
       ],
@@ -3421,11 +3454,17 @@
       "Cannot add photo to album without a valid name": [
         "Il n'est pas possible d'ajouter une photo à un album sans un nom valide."
       ],
+      "Cannot download a folder": [
+        "Le dossier ne peut pas être téléchargé."
+      ],
       "Cannot export this contact": [
         "Impossible d'exporter ce contact"
       ],
       "Cannot find move target": [
         "Impossible de trouver la cible du déplacement"
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "Impossible de déplacer un élément dont le nom n'est pas valable. Vous devez d'abord le renommer."
       ],
       "Cannot share root folder": [
         "Le dossier racine ne peut pas être partagé."
@@ -3469,6 +3508,9 @@
       "Could not load sharing details": [
         "Les informations du partage n'ont pas pu être chargées."
       ],
+      "Could not load the image preview: ${ message }": [
+        "L'aperçu de l'image n'a pas pu être chargé : ${ message }"
+      ],
       "Could not read part of this file: ${ message }": [
         "Une partie de ce fichier n'a pas pu être lue : ${ message }"
       ],
@@ -3480,6 +3522,9 @@
       ],
       "Could not unlock this item": [
         "Cet élément n'a pas pu être déverrouillé."
+      ],
+      "Creating documents in non-folders is not allowed": [
+        "Vous ne pouvez pas créer de document dans un élément qui n'est pas un dossier."
       ],
       "Creating files in non-folders is not allowed": [
         "Vous ne pouvez pas créer de fichier dans un élément qui n'est pas un dossier."
@@ -3557,6 +3602,9 @@
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "La clé de signet n'a pas pu être déchiffrée : ${ message }"
+      ],
+      "Failed to decrypt bookmark name: ${ message }": [
+        "Le nom du signet n'a pas pu être déchiffré : ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
         "Le mot de passe du signet n'a pas pu être déchiffré : ${ message }"
@@ -3708,6 +3756,12 @@
       ],
       "Missing signature": [
         "Il manque la signature."
+      ],
+      "Missing signature for ${ signatureType }": [
+        "Il manque la signature pour ${ signatureType }."
+      ],
+      "Move operation aborted": [
+        "L'opération de déplacement a été interrompue"
       ],
       "Moving item to a non-folder is not allowed": [
         "Vous ne pouvez pas déplacer d'élément dans un élément qui n'est pas un dossier."
@@ -4020,6 +4074,9 @@
       "This message may contain some links URL that cannot be properly opened by your current browser.": [
         "Ce message contient peut-être des liens URL qui pourraient ne pas s'ouvrir correctement avec votre navigateur."
       ],
+      "Too many server errors, please try again later": [
+        "Il y a eu trop d'erreurs du serveur. Veuillez réessayer plus tard."
+      ],
       "Too many server requests, please try again later": [
         "Le nombre de requêtes serveur est trop important. Veuillez réessayer plus tard."
       ],
@@ -4077,6 +4134,9 @@
       "We couldn’t send a verification code using this method.": [
         "Nous n'avons pas pu envoyer le code de vérification en utilisant cette méthode."
       ],
+      "We were not able to load some invitations": [
+        "Nous n'avons pas pu charger certaines invitations."
+      ],
       "We were not able to load some items": [
         "Nous n'avons pas pu charger certains éléments"
       ],
@@ -4115,6 +4175,9 @@
       ],
       "You can only leave items that are shared with you": [
         "Vous pouvez quitter des éléments uniquement s'ils sont partagés avec vous."
+      ],
+      "You can only upload a new version to a file": [
+        "Vous ne pouvez mettre à jour un fichier qu'avec une nouvelle version"
       ],
       "You can update a public link for your own files only": [
         "Vous pouvez uniquement mettre à jour les liens publics pour vos propres fichiers."
@@ -4297,6 +4360,9 @@
       ],
       "Error: ${ errorMessage }": [
         "Erreur : ${ errorMessage }"
+      ],
+      "Internal server error": [
+        "Une erreur interne au serveur s'est produite."
       ],
       "Not found": [
         "Non trouvé"
@@ -4618,6 +4684,9 @@
       ],
       "Create new album": [
         "Créer un nouvel album"
+      ],
+      "Create new shared album": [
+        "Créer un nouvel album partagé"
       ],
       "Domain": [
         "Domaine"
@@ -4992,12 +5061,18 @@
         "${ addressCount } adresse e-mail",
         "${ addressCount } adresses e-mail"
       ],
+      "${ albumName } has been successfully deleted": [
+        "${ albumName } a bien été supprimé."
+      ],
       "${ albums } album": [
         "${ albums } album",
         "${ albums } albums"
       ],
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } a besoin de votre autorisation pour ${ enableDesktopNotifications }."
+      ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } a perdu l'accès à votre Google Drive. Reconnectez-vous pour continuer l'importation."
       ],
       "${ BRAND_NAME } only uses this access for the import. Google never gets access to your ${ BRAND_NAME } account.": [
         "${ BRAND_NAME } utilise cet accès uniquement pour l'importation. Google n'a jamais accès à votre compte ${ BRAND_NAME }."
@@ -5049,6 +5124,10 @@
       ],
       "${ current } of ${ total }": [
         "${ current } sur ${ total }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } jour",
+        "${ daysRemaining } jours"
       ],
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
         "Les fichiers ${ DOCS_APP_NAME } et ${ SHEETS_APP_NAME } ne peuvent pas être téléchargés directement et ne seront pas inclus dans ce téléchargement. Vous pouvez télécharger les autres fichiers en cliquant sur « Continuer le téléchargement »."
@@ -5297,6 +5376,9 @@
       "Already in your library": [
         "Déjà dans votre bibliothèque"
       ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "Déjà mis à jour ? ${ resumeSettingsLink }"
+      ],
       "Also try looking in Trash.": [
         "Vérifiez aussi dans le dossier Corbeille."
       ],
@@ -5309,11 +5391,20 @@
       "Amount below minimum (${ amount }).": [
         "Montant inférieur au minimum de (${ amount })."
       ],
+      "An active recovery file": [
+        "Un fichier de récupération actif"
+      ],
+      "An issue occurred during the restore process.": [
+        "Un problème est survenu pendant la restauration."
+      ],
       "An unexpected error occurred while importing your data. Please try again later.": [
         "Une erreur inattendue s’est produite lors de l’importation de vos données. Veuillez réessayer plus tard."
       ],
       "and": [
         "et"
+      ],
+      "And access it from anywhere": [
+        "Et accédez-y depuis n'importe où"
       ],
       "Anonymous": [
         "Anonyme"
@@ -5616,6 +5707,9 @@
       "Enabling auto-deletion…": [
         "Activation de la suppression automatique…"
       ],
+      "Enabling drive search": [
+        "Activation de la recherche dans Drive en cours"
+      ],
       "End-to-end encrypted": [
         "Chiffré de bout en bout"
       ],
@@ -5655,6 +5749,9 @@
       "Expired": [
         "Expiré"
       ],
+      "Export diagnostic logs for technical support and troubleshooting": [
+        "Exporter les journaux de diagnostic pour le support technique et le dépannage"
+      ],
       "Feb": [
         "Fév"
       ],
@@ -5672,6 +5769,9 @@
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Fichiers uniquement (pas de photos, ${ DOCS_APP_NAME } ou ${ SHEETS_APP_NAME }), jusqu'à 100 Go au total, 100 000 fichiers et 50 Go par fichier"
+      ],
+      "Find your files": [
+        "Retrouvez vos fichiers"
       ],
       "Folder will not be uploaded": [
         "Le dossier ne sera pas importé."
@@ -5705,6 +5805,9 @@
       ],
       "Get the desktop app to sync files from your computer.": [
         "Téléchargez l'application de bureau pour synchroniser les fichiers de votre ordinateur."
+      ],
+      "Get to know ${ DRIVE_APP_NAME } and earn your 3 GB storage bonus! Take action today.": [
+        "Découvrez ${ DRIVE_APP_NAME } et gagnez 3 Go d'espace de stockage en bonus !"
       ],
       "Google Pay mark": [
         "Marquer Google Pay"
@@ -5827,6 +5930,9 @@
       "Internet connection restored.": [
         "La connexion internet est rétablie."
       ],
+      "Invitation confirmed": [
+        "Invitation confirmée"
+      ],
       "Invite link copied": [
         "Le lien de l'invitation a été copié."
       ],
@@ -5841,6 +5947,9 @@
       ],
       "It's better to have:": [
         "Il est préférable d'avoir :"
+      ],
+      "Items in the trash will stay here until you delete them permanently": [
+        "Les éléments dans la corbeille y resteront jusqu'à ce que vous les supprimiez définitivement."
       ],
       "Items moved to the trash will stay here until deleted": [
         "Les éléments déplacés dans la corbeille y resteront jusqu'à ce qu'ils soient supprimés."
@@ -5917,6 +6026,9 @@
       "Loading folder": [
         "Chargement du dossier en cours"
       ],
+      "Loading links": [
+        "Chargement des liens"
+      ],
       "Loading preview": [
         "Chargement de l'aperçu"
       ],
@@ -5934,6 +6046,9 @@
       ],
       "Malware detected": [
         "Logiciel malveillant détecté"
+      ],
+      "Mar": [
+        "Mar"
       ],
       "Mastercard SecureCode logo": [
         "Logo Mastercard SecureCode"
@@ -6214,6 +6329,9 @@
       "Preview of documents is not yet supported.": [
         "L'aperçu des documents n'est pas encore pris en charge."
       ],
+      "Previous versions are kept for ${ retentionLabel }": [
+        "Les versions précédentes sont conservées pendant ${ retentionLabel }."
+      ],
       "Previous versions are not saved": [
         "Les versions précédentes ne sont pas enregistrées."
       ],
@@ -6292,11 +6410,17 @@
       "Running diagnostics...": [
         "Exécution des diagnostics..."
       ],
+      "Runs in the background": [
+        "Fonctionnement en arrière-plan"
+      ],
       "Saving...": [
         "Enregistrement..."
       ],
       "Scan the QR code with your mobile device": [
         "Scannez le QR code avec votre appareil mobile."
+      ],
+      "Scan to download": [
+        "Scanner pour télécharger"
       ],
       "Search covers your recent items": [
         "La recherche porte sur vos éléments récents"
@@ -6306,6 +6430,9 @@
       ],
       "Search data is corrupted": [
         "Les données de recherche sont corrompues."
+      ],
+      "Search Enabled": [
+        "Recherche activée"
       ],
       "Search enabled. You may now close this dialogue and search for files and folders.": [
         "La recherche est activée. Vous pouvez fermer cette boîte de dialogue et rechercher des fichiers et des dossiers."
@@ -6318,6 +6445,9 @@
       ],
       "Search error": [
         "Erreur de recherche"
+      ],
+      "Search is in an invalid state": [
+        "La recherche se trouve dans un état non valide."
       ],
       "Search is ready. Your files have been indexed.": [
         "La recherche est prête. Vos fichiers ont été indexés."
@@ -6384,6 +6514,9 @@
       ],
       "Shared link not found": [
         "Le lien partagé n'a pas été trouvé."
+      ],
+      "Shared with me": [
+        "Partagé avec moi"
       ],
       "Shared with you": [
         "Partagé avec vous"
@@ -6478,6 +6611,9 @@
       ],
       "There is nothing to see here": [
         "Il n'y a aucune donnée à afficher."
+      ],
+      "They'll be in a new folder in My files.": [
+        "I va y avoir un nouveau dossier dans Mes Fichiers"
       ],
       "Thinking about this": [
         "Réflexion en cours..."
@@ -6652,6 +6788,9 @@
       "Unsupported file type for Photos": [
         "Type de fichier non pris en charge pour Photos"
       ],
+      "Update required": [
+        "Une mise à jour est nécessaire."
+      ],
       "Upgrade anytime to bring over the rest": [
         "Changer d'abonnement à tout moment pour transférer le reste"
       ],
@@ -6666,6 +6805,9 @@
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Passez à la version supérieure pour conserver vos avantages de ${ planTitle }."
+      ],
+      "upgrade your storage": [
+        "Augmentez votre espace de stockage"
       ],
       "Upload Failed": [
         "L'importation n'a pas abouti."
@@ -6771,6 +6913,9 @@
       "We'll send a new verification code to ${ strong }": [
         "Nous enverrons un nouveau code de vérification à ${ strong }."
       ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Nous copions vos fichiers depuis Google Drive vers ${ DRIVE_APP_NAME }."
+      ],
       "Week": [
         "Semaine"
       ],
@@ -6813,6 +6958,9 @@
       "Would you like to save it before removing?": [
         "Souhaitez-vous l'enregistrer avant de le retirer ?",
         "Souhaitez-vous les enregistrer avant de les retirer ?"
+      ],
+      "Would you like to save them before removing?": [
+        "Souhaitez-vous les enregistrer avant de les supprimer ?"
       ],
       "Writing assistant": [
         "Assistant d'écriture"
@@ -6858,6 +7006,9 @@
       ],
       "You can close the tab or browser in the meantime.": [
         "En attendant, vous pouvez fermer l'onglet ou le navigateur."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Vous pouvez fermer ceci et continuer à utiliser ${ DRIVE_APP_NAME }."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Vous pouvez conserver jusqu'à ${ MAX_CALENDARS_FREE } calendrier. Nous vous invitons à retirer les liens du calendrier partagé et tous les utilisateurs de ${ BRAND_NAME } avec lesquels vous avez partagé votre calendrier avant de résilier votre abonnement à ${ MAIL_SHORT_APP_NAME }.",
@@ -6906,6 +7057,9 @@
       ],
       "You may be redirected to your bank’s website.": [
         "Vous serez peut-être redirigé vers le site internet de votre banque."
+      ],
+      "You need access": [
+        "Vous avez besoin d'un accès"
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "À cette date, vous n'aurez plus accès aux fonctionnalités de ${ planTitle }."
@@ -7004,6 +7158,12 @@
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Il se peut que votre Google Drive soit vide ou ne contienne que des fichiers non pris en charge."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Votre importation a débuté, mais elle se mettre en pause si votre stockage est rempli. Changez d'abonnement maintenant pour pouvoir héberger tous vos fichiers."
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "Votre importation a été interrompue. Changez d'abonnement maintenant pour pouvoir transférer le reste de vos fichiers"
       ],
       "Your information was found on ${ displayedDate }": [
         "Vos informations ont été trouvées le ${ displayedDate }."
@@ -7386,6 +7546,9 @@
       "Delete recovery-related information.": [
         "Supprimer les informations liées à la récupération."
       ],
+      "Deleted": [
+        "Supprimé"
+      ],
       "Deleted ${ deleted }": [
         "${ deleted } a été effacé"
       ],
@@ -7743,6 +7906,9 @@
       "Shared on": [
         "Partagé le"
       ],
+      "Shared on ${ sharedOn }": [
+        "Partagé sur ${ sharedOn }"
+      ],
       "Shared with me": [
         "Partagé avec moi"
       ],
@@ -7866,6 +8032,9 @@
       "Why would you like to cancel?": [
         "Pourquoi voulez-vous annuler votre abonnement ?"
       ],
+      "Yes, I want to permanently delete my old files": [
+        "Oui, je veux supprimer définitivement mes anciens fichiers."
+      ],
       "Your IP": [
         "Votre IP"
       ],
@@ -7953,6 +8122,9 @@
       "Albums": [
         "Albums"
       ],
+      "Cancel your import in settings": [
+        "Annulez votre importation dans les paramètres"
+      ],
       "clearing your browser cache": [
         "videz le cache de votre navigateur"
       ],
@@ -8030,6 +8202,9 @@
       ],
       "Resume now": [
         "Reprendre maintenant"
+      ],
+      "Resume or cancel your import in settings": [
+        "Reprenez ou annuler votre importation dans les Paramètres"
       ],
       "settings": [
         "paramètres"
@@ -8591,6 +8766,10 @@
       "${ n } custom email domain": [
         "${ n } domaine de messagerie personnalisé",
         "${ n } domaines de messagerie personnalisés"
+      ],
+      "${ n } device": [
+        "${ n } appareil",
+        "${ n } appareils"
       ],
       "${ n } email address": [
         "${ n } adresse e-mail",
@@ -9861,6 +10040,9 @@
       "Back up your photos and memories": [
         "Sauvegardez vos photos et souvenirs"
       ],
+      "Backup your photos and memories": [
+        "Sauvegardez vos photos et souvenirs"
+      ],
       "Choose your favorite theme": [
         "Choisissez votre thème favori"
       ],
@@ -9869,6 +10051,9 @@
       ],
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Préférez-vous ${ DRIVE_APP_NAME } avec un thème clair ou sombre ? Choisissez la couleur qui vous inspire le plus."
+      ],
+      "Drag and drop your files here": [
+        "Glissez-Déposez vos fichiers ici"
       ],
       "Edit documents online": [
         "Éditer des documents en ligne"
@@ -9926,6 +10111,9 @@
       ],
       "Organize files right from your desktop": [
         "Organisez vos fichiers directement depuis votre bureau"
+      ],
+      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
+        "Protégez vos documents financiers, cartes d'identité, fichiers de projet, photos et bien plus encore grâce à un chiffrement de bout en bout."
       ],
       "Scan the QR code to install the mobile app": [
         "Scannez le QR code pour installer l'application mobile"
@@ -10081,10 +10269,23 @@
         "Abonnement ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmer le passage à un abonnement inférieur"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } compte utilisateur",
         "${ n } comptes utilisateur"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } appareil par utilisateur",
+        "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
+        "${ PASS_BASIC_VAULTS } coffres-forts par utilisateur"
       ],
       "Activity log": [
         "Journal d'activités"
@@ -10098,8 +10299,28 @@
       "File attachments (up to 10GB)": [
         "Fichiers joints (jusqu'à 10 Go)"
       ],
+      "No reporting": [
+        "Aucun rapport"
+      ],
       "Team policies": [
         "Règles d'équipe"
+      ],
+      "Unlimited devices": [
+        "Nombre illimité d'appareils"
+      ],
+      "Unlimited seats": [
+        "Nombre illimité d'accès"
+      ],
+      "Unlimited vaults": [
+        "Nombre illimité de coffres-forts"
+      ],
+      "You'll lose access to:": [
+        "Vous perdrez l'accès à :"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Passer à un abonnement inférieur à ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -11817,6 +12038,9 @@
       ]
     },
     "Subtitle": {
+      "Albums shared with you will appear here": [
+        "Les albums partagés avec vous apparaîtront ici."
+      ],
       "Albums you've shared will appear here": [
         "Les albums que vous avez partagés apparaîtront ici."
       ],
@@ -12061,6 +12285,9 @@
       ],
       "Screenshots": [
         "Captures d'écran"
+      ],
+      "Selfies": [
+        "Selfies"
       ],
       "Videos": [
         "Vidéos"
@@ -12491,6 +12718,9 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Obtenez plus d'espace de stockage avec ${ MAIL_APP_NAME } Plus"
       ],
+      "Get started with 10 minutes of free uploads, on the house.": [
+        "Bénéficiez de 10 minutes d'importations gratuites, offertes."
+      ],
       "Get the apps": [
         "Obtenir les applications"
       ],
@@ -12564,6 +12794,9 @@
       "Last uploaded by": [
         "Dernière importation par"
       ],
+      "Level": [
+        "Niveau"
+      ],
       "Link confirmation": [
         "Confirmation du lien"
       ],
@@ -12627,11 +12860,20 @@
       "Night theme": [
         "Thème nuit"
       ],
+      "No albums shared with me": [
+        "Aucun album n'a été partagé avec vous."
+      ],
       "No breaches detected": [
         "Aucune fuite de données n'a été détectée."
       ],
       "No bursts": [
         "Aucune rafale"
+      ],
+      "No favorites": [
+        "Aucun favori"
+      ],
+      "No Live Photos": [
+        "Aucune photo en direct"
       ],
       "No panorama": [
         "Aucun panorama"
@@ -13105,6 +13347,9 @@
       "Your import is in progress": [
         "Votre import est en cours."
       ],
+      "Your import was interrupted": [
+        "Votre importation a été interrompue"
+      ],
       "Your plan": [
         "Votre abonnement"
       ],
@@ -13116,6 +13361,9 @@
       ],
       "You’re off to a great start!": [
         "Vous avez pris un excellent départ !"
+      ],
+      "You’ve got 5 GB of storage": [
+        "Vous avez 5 Go d'espace de stockage."
       ]
     },
     "Title header for keys table": {

@@ -339,6 +339,9 @@
       "Done": [
         "完了"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } へダウングレード"
+      ],
       "Download": [
         "ダウンロード"
       ],
@@ -4674,6 +4677,9 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } からの通知を受け取るには、${ enableDesktopNotifications }必要があります。"
       ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } が Google Drive へのアクセスを失いました。インポートを続行するには再接続してください。"
+      ],
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe 執筆アシスタント"
       ],
@@ -4706,6 +4712,12 @@
       ],
       "${ contactsLength } contact": [
         "${ contactsLength } 件の連絡先"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } / ${ total }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 日"
       ],
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
         "${ DOCS_APP_NAME }および${ SHEETS_APP_NAME }のファイルは直接ダウンロードできず、このダウンロードには含まれません。「ダウンロードを続行」をクリックして、他のファイルをダウンロードできます。"
@@ -4901,6 +4913,9 @@
       ],
       "Already in your library": [
         "ライブラリに追加済み"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "すでにアップグレード済みですか？ ${ resumeSettingsLink }"
       ],
       "American Express SafeKey logo": [
         "American Express SafeKey ロゴ"
@@ -5195,6 +5210,9 @@
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "ファイルのみ（写真、${ DOCS_APP_NAME }、${ SHEETS_APP_NAME }を除く） - 合計最大 100 GB、100,000 ファイルまで、1 ファイルあたり 50 GB まで"
+      ],
+      "Find your files": [
+        "ファイルを探す"
       ],
       "Folder will not be uploaded": [
         "フォルダーはアップロードされません"
@@ -5610,6 +5628,9 @@
       "Restored files ${ formattedDate }": [
         "復元されたファイル ${ formattedDate }"
       ],
+      "Runs in the background": [
+        "バックグラウンドで実行"
+      ],
       "Saving...": [
         "保存中..."
       ],
@@ -5723,6 +5744,9 @@
       ],
       "There are files that still need to be transferred. Closing the transfer manager will end all operations.": [
         "まだ転送されていないファイルがあります。転送マネージャーを閉じるとすべての転送が中止されます。"
+      ],
+      "They'll be in a new folder in My files.": [
+        "マイファイル内の新しいフォルダーに保存されます。"
       ],
       "Thinking about this": [
         "処理中…"
@@ -5955,6 +5979,9 @@
       "We'll send a new verification code to ${ strong }": [
         "新しい認証コードを ${ strong } に送信しました"
       ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Google Drive から ${ DRIVE_APP_NAME } へファイルをコピーしています。"
+      ],
       "Week": [
         "週"
       ],
@@ -6017,6 +6044,9 @@
       ],
       "You can close the tab or browser in the meantime.": [
         "このタブやブラウザを閉じても構いません。"
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "この画面を閉じても引き続き ${ DRIVE_APP_NAME } をご利用いただけます。"
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "カレンダーを最大 ${ MAX_CALENDARS_FREE } 個まで保持することができます。あなたの ${ MAIL_SHORT_APP_NAME } サブスクリプションをキャンセルする前に、共有カレンダーリンクと共有したカレンダーの ${ BRAND_NAME } ユーザーを削除してください。"
@@ -6090,6 +6120,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } サブスクリプションは ${ PASS_SHORT_APP_NAME } Lifetime に置き換えられます。サブスクリプションの残高は、お客様のアカウントに追加されます。${ PASS_SHORT_APP_NAME } Lifetimeプランには更新価格はなく、1度の支払いで${ PASS_SHORT_APP_NAME } への生涯アクセスが得られます。"
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "まもなくアクセスが制限されます。${ PLAN_NAMES[PLANS.PASS_BUSINESS] }の特典を引き続き利用するには、${ subscribeLink } または ${ downgradeLink }。"
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "アカウントに少なくとも1つの期限切れの請求書があるため、アクセスが制限されます。${ payInvoiceLink }"
       ],
@@ -6122,6 +6155,15 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "お客様の無料トライアルは月額サブスクリプションに移行されました。お客様の更新日は ${ nextBillingDate } です。"
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "無料トライアルはあと ${ daysRemainingText } で終了します。${ trialEndsOnFormatted } までに ${ subscribeLink } すると、${ PLAN_NAMES[PLANS.PASS_BUSINESS] } の特典を維持できます。"
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "インポートを開始しましたが、ストレージがいっぱいになると一時停止します。今すぐアップグレードして、すべてのファイルを移行しましょう。"
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "インポートを一時停止しています。残りのファイルを移行するには、今すぐアップグレードしてください。"
       ],
       "Your information was found on ${ displayedDate }": [
         "あなたの情報は ${ displayedDate }で見つかりました。"
@@ -6929,6 +6971,9 @@
       "Add a gift code": [
         "ギフトコードを追加"
       ],
+      "Cancel your import in settings": [
+        "設定でインポートをキャンセルできます"
+      ],
       "clearing your browser cache": [
         "ブラウザのキャッシュを消去"
       ],
@@ -7009,6 +7054,9 @@
       ],
       "Resume now": [
         "今すぐ再開"
+      ],
+      "Resume or cancel your import in settings": [
+        "設定でインポートを再開またはキャンセルできます"
       ],
       "settings": [
         "設定"
@@ -7498,6 +7546,9 @@
       "${ n } custom email domain": [
         "${ n } 件の独自メールドメイン"
       ],
+      "${ n } device": [
+        "${ n } 台のデバイス"
+      ],
       "${ n } email address": [
         "${ n } 件のメールアドレス / エイリアス"
       ],
@@ -7982,6 +8033,9 @@
       ],
       "For next-level password management and identity protection.": [
         "次のレベルのパスワード管理とアイデンティティ保護のために。"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小規模チーム向けの永久無料プラン。アカウントを安全に共有し、ユーザーを管理できます。"
       ],
       "Pay once, secure your passwords and identity forever.": [
         "一度だけの支払いで、パスワードとアイデンティティを永遠に保護します。"
@@ -8694,9 +8748,29 @@
         "${ upsellPlanTitle } プラン"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "ダウングレードの確認"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } を使い続ける"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } 個のユーザーアカウント"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "ユーザー1人あたり${ PASS_BASIC_DEVICES }台のデバイス"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最大${ PASS_BASIC_MAX_USERS }ユーザーまで"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "ユーザー1人あたり${ PASS_BASIC_VAULTS }個の保管庫"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } は無料です。アカウントは引き続き有効です。パスワード、パスキー、メモは保管庫に安全に保存され、いつでも自動入力できます。"
       ],
       "Activity log": [
         "アクティビティログ"
@@ -8710,8 +8784,34 @@
       "File attachments (up to 10GB)": [
         "添付ファイル (最大10GBまで)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME }なし"
+      ],
+      "No policy management": [
+        "ポリシー管理なし"
+      ],
+      "No reporting": [
+        "報告なし"
+      ],
       "Team policies": [
         "チームポリシー"
+      ],
+      "Unlimited devices": [
+        "無制限のデバイス"
+      ],
+      "Unlimited seats": [
+        "無制限のシート"
+      ],
+      "Unlimited vaults": [
+        "無制限の保管庫"
+      ],
+      "You'll lose access to:": [
+        "以下の機能にアクセスできなくなります："
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } へダウングレード"
       ]
     },
     "PassFamilyPlan2024": {
@@ -11043,6 +11143,9 @@
       "Notes": [
         "メモ"
       ],
+      "Nothing to import": [
+        "インポートするものがありません"
+      ],
       "Number of downloads": [
         "ダウンロード数"
       ],
@@ -11426,6 +11529,9 @@
       ],
       "Your import is in progress": [
         "インポートを実行中です"
+      ],
+      "Your import was interrupted": [
+        "インポートが中断されました"
       ],
       "Your plan": [
         "現在のプラン"

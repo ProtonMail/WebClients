@@ -411,6 +411,9 @@
       "Done": [
         "Hotovo"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "znížte úroveň na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Stiahnuť"
       ],
@@ -5224,6 +5227,9 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "Aplikácia ${ appName } potrebuje Váš súhlas, aby mohla ${ enableDesktopNotifications }."
       ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } už nemá prístup k vášmu Disku Google. Ak chcete pokračovať v importe, znova sa pripojte."
+      ],
       "${ BRAND_NAME } only uses this access for the import. Google never gets access to your ${ BRAND_NAME } account.": [
         "${ BRAND_NAME } využíva tento prístup výlučne na účely importu. Google nikdy nezíska prístup k vášmu ${ BRAND_NAME } účtu."
       ],
@@ -5283,6 +5289,15 @@
         "${ contactsLength } kontakty",
         "${ contactsLength } kontaktov",
         "${ contactsLength } kontaktov"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } z ${ total }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } deň",
+        "${ daysRemaining } dni",
+        "${ daysRemaining } dní",
+        "${ daysRemaining } dní"
       ],
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
         "Súbory v ${ DOCS_APP_NAME } a ${ SHEETS_APP_NAME } nie je možné stiahnuť priamo a nebudú zahrnuté do tohto sťahovania. Ostatné súbory si môžete stiahnuť kliknutím na tlačidlo 'Pokračovať v sťahovaní'."
@@ -5571,6 +5586,9 @@
       ],
       "Already in your library": [
         "Už máte vo svojej knižnici"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "Už ste zvýšili úroveň? ${ resumeSettingsLink }"
       ],
       "Also try looking in Trash.": [
         "Skúste tiež pohľadať v Koši."
@@ -5970,6 +5988,9 @@
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Iba súbory (bez fotografií, ${ DOCS_APP_NAME } alebo ${ SHEETS_APP_NAME }) – celkovo až 100 GB, 100 000 súborov a 50 GB na jeden súbor"
+      ],
+      "Find your files": [
+        "Nájdite svoje súbory"
       ],
       "Folder will not be uploaded": [
         "Priečinok nebude nahraný"
@@ -6625,6 +6646,9 @@
       "Running diagnostics...": [
         "Prebieha diagnostika..."
       ],
+      "Runs in the background": [
+        "Prebieha na pozadí"
+      ],
       "Saving...": [
         "Ukladanie..."
       ],
@@ -6825,6 +6849,9 @@
       ],
       "There is nothing to see here": [
         "Nie je tu nič k videniu"
+      ],
+      "They'll be in a new folder in My files.": [
+        "Nájdete ich v novom priečinku v časti Moje súbory."
       ],
       "Thinking about this": [
         "Premýšľam o tom"
@@ -7135,6 +7162,9 @@
       "We'll send a new verification code to ${ strong }": [
         "Na adresu ${ strong } pošleme nový overovací kód"
       ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Kopírujeme vaše súbory z Disku Google do ${ DRIVE_APP_NAME }."
+      ],
       "Week": [
         "Týždeň"
       ],
@@ -7230,6 +7260,9 @@
       ],
       "You can close the tab or browser in the meantime.": [
         "Medzitým môžete túto záložku alebo prehliadač zatvoriť."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Toto okno môžete zavrieť a ďalej používať ${ DRIVE_APP_NAME }."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Môžete mať až ${ MAX_CALENDARS_FREE } kalendár. Pred zrušením odberu ${ MAIL_SHORT_APP_NAME } odstráňte odkazy zdieľaného kalendára a všetkých používateľov služby ${ BRAND_NAME }, s ktorými ste zdieľali svoje kalendáre.",
@@ -7336,6 +7369,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Vaše ${ plan } predplatné bude nahradené predplatným ${ PASS_SHORT_APP_NAME } Lifetime. Zostávajúci zostatok vášho predplatného bude pripísaný na váš účet. Dohoda o ${ PASS_SHORT_APP_NAME } doživotnom predplatnom nemá žiadnu cenu za obnovenie, je to jednorazová platba za doživotný prístup k ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Váš prístup bude čoskoro obmedzený. ${ subscribeLink }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, alebo ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Váš účet má aspoň jednu faktúru po splatnosti. Váš prístup bude čoskoro obmedzený. ${ payInvoiceLink }"
       ],
@@ -7387,8 +7423,17 @@
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Vaša bezplatná skúšobná verzia bola úspešne konvertovaná na mesačné predplatné. Váš dátum obnovenia je ${ nextBillingDate }."
       ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Vaše bezplatné skúšobné obdobie sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Váš Google Drive môže byť prázdny alebo môže obsahovať iba súbory, ktoré nie sú podporované."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Import sa začal, ale keď sa zaplní úložisko, pozastaví sa. Zvýšte úroveň teraz a preneste všetky svoje súbory."
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "Váš import je pozastavený. Zvýšte úroveň teraz a preneste zvyšok svojich súborov."
       ],
       "Your information was found on ${ displayedDate }": [
         "Vaše informácie boli nájdené dňa ${ displayedDate }"
@@ -8358,6 +8403,9 @@
       "Albums": [
         "Albumy"
       ],
+      "Cancel your import in settings": [
+        "Import môžete zrušiť v nastaveniach"
+      ],
       "clearing your browser cache": [
         "vymazanie medzipamäte prehliadača"
       ],
@@ -8438,6 +8486,9 @@
       ],
       "Resume now": [
         "Pokračovať teraz"
+      ],
+      "Resume or cancel your import in settings": [
+        "V nastaveniach môžete v importe pokračovať alebo ho zrušiť"
       ],
       "settings": [
         "nastavenia"
@@ -9042,6 +9093,12 @@
         "${ n } vlastných emailových domén",
         "${ n } vlastných emailových domén"
       ],
+      "${ n } device": [
+        "${ n } zariadenie",
+        "${ n } zariadenia",
+        "${ n } zariadení",
+        "${ n } zariadení"
+      ],
       "${ n } email address": [
         "${ n } emailová adresa",
         "${ n } emailové adresy/aliasy",
@@ -9589,6 +9646,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Pre správu hesiel a ochranu identity ďalšej úrovne."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Navždy zadarmo pre malé tímy na bezpečné zdieľanie účtov a správu používateľov."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Zaplaťte raz a zabezpečte navždy svoje heslá a identity."
@@ -10628,12 +10688,41 @@
         "${ upsellPlanTitle } plán"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Potvrdiť zníženie úrovne"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Ponechať ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } používateľský účet",
         "${ n } používateľské účty",
         "${ n } používateľských účtov",
         "${ n } používateľských účtov"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } zariadenie na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadení na používateľa"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } trezor na používateľa",
+        "${ PASS_BASIC_VAULTS } trezory na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } je zadarmo. Váš účet zostane aktívny. Vaše heslá, prístupové kľúče a poznámky sú v bezpečí vo vašom trezore a pripravené na automatické vypĺňanie."
       ],
       "Activity log": [
         "Záznam aktivity"
@@ -10647,8 +10736,34 @@
       "File attachments (up to 10GB)": [
         "Súborové prílohy (až do 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Bez ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Bez správy zásad"
+      ],
+      "No reporting": [
+        "Bez prehľadov"
+      ],
       "Team policies": [
         "Tímové zásady"
+      ],
+      "Unlimited devices": [
+        "Neobmedzený počet zariadení"
+      ],
+      "Unlimited seats": [
+        "Neobmedzený počet licencií"
+      ],
+      "Unlimited vaults": [
+        "Neobmedzený počet trezorov"
+      ],
+      "You'll lose access to:": [
+        "Stratíte prístup k:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Znížiť úroveň na ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -13347,6 +13462,9 @@
       "Notes": [
         "Poznámky"
       ],
+      "Nothing to import": [
+        "Nie je čo importovať"
+      ],
       "Number of downloads": [
         "Počet stiahnutí"
       ],
@@ -13787,6 +13905,9 @@
       ],
       "Your import is in progress": [
         "Váš import práve prebieha"
+      ],
+      "Your import was interrupted": [
+        "Váš import bol prerušený"
       ],
       "Your plan": [
         "Váš plán"

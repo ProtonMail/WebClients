@@ -23,7 +23,7 @@
         "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vita åtgärd. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
@@ -400,6 +400,9 @@
       ],
       "Done": [
         "Klar"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgradera till ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Ladda ner"
@@ -3528,6 +3531,9 @@
       "Could not load sharing details": [
         "Kunde inte ladda delningsdetaljer"
       ],
+      "Could not load the image preview: ${ message }": [
+        "Kunde inte ladda förhandsbilden: ${ message }"
+      ],
       "Could not read part of this file: ${ message }": [
         "Kunde inte läsa del av denna fil: ${ message }"
       ],
@@ -5107,7 +5113,10 @@
         "${ appName } behöver din tillåtelse för att ${ enableDesktopNotifications }."
       ],
       "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
-        "${ BRAND_NAME } förlorade åtkomst till din Google Drive. Återanslut nu för att fortsätta importen."
+        "${ BRAND_NAME } förlorade åtkomst till din Google Drive. Återanslut för att fortsätta importen."
+      ],
+      "${ BRAND_NAME } only uses this access for the import. Google never gets access to your ${ BRAND_NAME } account.": [
+        "${ BRAND_NAME } använder bara det här tillträdet för importen. Google får aldrig tillgång till ditt ${ BRAND_NAME } konto."
       ],
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe skrivassistent"
@@ -5157,8 +5166,18 @@
       "${ current } of ${ total }": [
         "${ current } av ${ total }"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagar"
+      ],
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
         "${ DOCS_APP_NAME } och ${ SHEETS_APP_NAME }-filer kan inte laddas ner direkt och kommer inte att inkluderas i denna nedladdning. Du kan ladda ner de andra filerna genom att klicka på 'Fortsätt nedladdning'."
+      ],
+      "${ DRIVE_APP_NAME } could not decrypt the local search index. Rebuild the index to restore search.": [
+        "${ DRIVE_APP_NAME } kunde inte avkryptera det lokala sökindexet. Återbygg sökindexet för att återställa sökningen."
+      ],
+      "${ DRIVE_APP_NAME } detected that the local search index is corrupted and can no longer be used. Rebuild the index to restore search.": [
+        "${ DRIVE_APP_NAME } upptäckte att det lokala sökindexet är skadat och kan inte längre användas. Återuppbygg indexet för att återställa sökningen."
       ],
       "${ DRIVE_APP_NAME } on App Store": [
         "${ DRIVE_APP_NAME } på App Store"
@@ -5934,6 +5953,9 @@
       "Indexed ${ first }, ${ second }, ${ third } and ${ fourth }": [
         "Indexerade ${ first }, ${ second }, ${ third } och ${ fourth }"
       ],
+      "Indexing hit an unexpected state and cannot continue. Rebuild the index to recover.": [
+        "Indexeringen hamnade i ett oväntat tillstånd och kan inte fortsätta. Återskapa indexet för att återställa."
+      ],
       "Indexing in progress": [
         "Indexering pågår"
       ],
@@ -6127,6 +6149,9 @@
       "New": [
         "Ny"
       ],
+      "Next, sign in to your Google Account and allow ${ BRAND_NAME } to access Google Drive. We'll import your files and folders to ${ DRIVE_APP_NAME }.": [
+        "Nästa, logga in på ditt Google-konto och tillåt ${ BRAND_NAME } att få tillgång till Google Drive. Vi importerar dina filer och mappar till ${ DRIVE_APP_NAME }."
+      ],
       "No": [
         "Nej"
       ],
@@ -6266,6 +6291,9 @@
         "Foto sparat till din Drive",
         "Foton sparade till din Drive"
       ],
+      "Photo was copied to stream and marked favorite there.": [
+        "Fotot kopierades till streamen och markerades som favorit där."
+      ],
       "Photos have been successfully recovered.": [
         "Foton har återställts."
       ],
@@ -6403,7 +6431,7 @@
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
-        "Registrerar din prenumeration …"
+        "Registrerar din prenumeration…"
       ],
       "Report has been sent": [
         "Rapport har skickats"
@@ -6941,6 +6969,9 @@
       "Week": [
         "Vecka"
       ],
+      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
+        "Välkommen till ${ DRIVE_APP_NAME }, för de första 10 minuterna, alla filer du laddas upp räknas inte in i din lagringskvot."
+      ],
       "What do you want to do?": [
         "Vad vill du göra?"
       ],
@@ -6952,6 +6983,9 @@
       ],
       "When you connect to VPN, it uses encryption technology to hide your IP address (a unique code assigned to your device).": [
         "När du ansluter till VPN används krypteringsteknik för att dölja din IP-adress (en unik kod som tilldelas din enhet)."
+      ],
+      "When you remove ${ deviceName } as a synced device, all folders added to My Computers from this device will be permanently deleted from ${ DRIVE_APP_NAME }.": [
+        "När du tar bort ${ deviceName } som en synkroniserad enhet kommer alla mappar som lagts till i \"Mina datorer\" från denna enhet att tas bort permanent från ${ DRIVE_APP_NAME }."
       ],
       "who": [
         "vem"
@@ -7100,8 +7134,8 @@
         "Du får kreditbelöningen 1 månad efter att din vän har börjat prenumerera på ett årspaket, och 2 månader efter att de har börjat prenumerera på ett månadspaket."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Du kommer sedan att faktureras varje ${ renewCycle } månad med ${ renewAmountStr }. Du kan avbryt när som helst.",
-        "Du kommer sedan att faktureras var ${ renewCycle }:e månad med ${ renewAmountStr }. Du kan avbryt när som helst."
+        "Du kommer sedan att faktureras varje ${ renewCycle } månad med ${ renewAmountStr }. Du kan avbryta när som helst.",
+        "Du kommer sedan att faktureras var ${ renewCycle }:e månader med ${ renewAmountStr }. Du kan avbryta när som helst."
       ],
       "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Du är på väg att avböja inbjudan att gå med i albumet ${ invitationName }. Om du fortsätter kommer du inte att kunna komma åt det om inte ägaren bjuder in dig igen. Är du säker på att du vill fortsätta?"
@@ -7123,6 +7157,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Din prenumeration på ${ plan } kommer att ersättas med ${ PASS_SHORT_APP_NAME } Lifetime. Det återstående saldot på din prenumeration kommer att läggas till på ditt konto. Lifetime-erbjudandet för ${ PASS_SHORT_APP_NAME } har inget förnyelsepris – det är en engångsbetalning för att få livstids åtkomst till ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Ditt konto har minst en försenad faktura. Din åtkomst kommer snart att begränsas. ${ payInvoiceLink }"
@@ -7148,6 +7185,9 @@
       "Your email will only be used for this one-time verification.": [
         "Din e-post kommer endast användas för denna engångsverifiering."
       ],
+      "Your files are being re-indexed. You can keep searching - results may be incomplete until it finishes. We'll let you know when it's done.": [
+        "Dina filer omindexeras. Du kan fortsättta söka - resulatat kan vara ofullständinga tills den slutar. Vi talar om för dig när det är klart."
+      ],
       "Your files are encrypted and securely stored in ${ DRIVE_APP_NAME }.": [
         "Dina filer är krypterade och säkert förvarade i ${ DRIVE_APP_NAME }."
       ],
@@ -7171,6 +7211,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Din gratis provperiod har konverterats till en månadsprenumeration. Ditt förnyelsedatum är ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Din Google Drive kan vara tom eller innehålla bara filer som inte stöds."
@@ -8220,7 +8263,7 @@
         "Återuppta nu"
       ],
       "Resume or cancel your import in settings": [
-        "Återuppta eller avbryt din import i Inställningar"
+        "Återuppta eller avbryt din import i inställningar"
       ],
       "settings": [
         "inställningar"
@@ -8850,6 +8893,10 @@
         "${ n } anpassad e-postdomän",
         "${ n } anpassade e-postdomäner"
       ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
+      ],
       "${ n } email address": [
         "${ n } e-postadress",
         "${ n } e-postadresser/alias"
@@ -9356,6 +9403,9 @@
       "For next-level password management and identity protection.": [
         "För nästa nivå av lösenordshantering och identitetsskydd."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis för alltid för små team för att säkert dela konton och hantera användare."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Betala en gång, säkra dina lösenord och din identitet för alltid."
       ],
@@ -9416,7 +9466,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        " ${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -9878,6 +9928,9 @@
       "The item was not added to your drive": [
         "Objektet lades inte till på din Drive"
       ],
+      "The item was successfully added to your drive": [
+        "Objektet lades till på din Drive"
+      ],
       "The link to your item was deleted": [
         "Länken till ditt objekt togs bort"
       ],
@@ -10140,6 +10193,9 @@
       "Faster uploads for large or multiple files": [
         "Snabbare uppladdningar för stora eller flera filer"
       ],
+      "Files uploaded during this time won’t count towards your storage limit.": [
+        "Filer som laddas under den här tiden räknas inte in i din lagringsgräns."
+      ],
       "Files uploaded now will not count towards your storage limit": [
         "Filer som laddas upp nu räknas inte in i din lagringsgräns"
       ],
@@ -10342,10 +10398,33 @@
         "${ upsellPlanTitle }-paket"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekräfta nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behåll ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } användarkonto",
         "${ n } användarkonton"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per användare",
+        "${ PASS_BASIC_DEVICES } enheter per användare"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }-platsgräns",
+        "${ PASS_BASIC_MAX_USERS }-platsgränser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } valv per användare",
+        "${ PASS_BASIC_VAULTS } valv per användare"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } är gratis. Ditt konto förblir aktivt. Dina lösenord, passkeys och anteckningar är säkra i ditt valv, redo att fyllas i automatiskt."
       ],
       "Activity log": [
         "Aktivitetslogg"
@@ -10359,8 +10438,34 @@
       "File attachments (up to 10GB)": [
         "Filbilagor (upp till 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen policyhantering"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
       "Team policies": [
         "Policy för team"
+      ],
+      "Unlimited devices": [
+        "Obegränsat antal enheter"
+      ],
+      "Unlimited seats": [
+        "Obegränsat antal användarplatser"
+      ],
+      "Unlimited vaults": [
+        "Obegränsat antal valv"
+      ],
+      "You'll lose access to:": [
+        "Du förlorar åtkomst till:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgradera till ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -10538,8 +10643,8 @@
         "Rabatten är giltig för ${ renewalsWithCoupon } förnyelser."
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
-        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
+        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Det speciellt rabatterade priset är giltigt för den första ${ subscriptionLength } månaden.",
@@ -13438,6 +13543,9 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Lägg till en dataåterställningsmetod för att låsa upp din data om du glömmer bort ditt lösenord."
+      ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Lägg till en e-post för återställning eller telefon så att du kan återställa ditt lösenord om du glömmer det."
       ],
@@ -13452,6 +13560,9 @@
       ],
       "Change shared item settings": [
         "Ändra inställningar för delat objekt"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Skapa en återställningsfras så att du kan återställa dina data om du glömmer ditt lösenord."
       ],
       "Customize import to reduce the number of folders": [
         "Anpassa import för att minska antalet mappar"
@@ -13479,6 +13590,9 @@
       ],
       "Encrypted data with verified digital signature": [
         "Krypterad data med verifierad digital signatur"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail kategoriserar automatiskt vissa e-postmeddelanden som sociala eller kampanjer. Du kan välja var du vill importera dessa e-postmeddelanden till."
@@ -13510,6 +13624,9 @@
       "Show side panel": [
         "Visa sidopanel"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+      ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Systemundermappar kommer att visas som separata mappar i ${ MAIL_APP_NAME }"
       ],
@@ -13539,6 +13656,12 @@
       ],
       "We have sent them an invite to access the item.": [
         "Vi har skickat dem en inbjudan att komma åt objektet."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
       ]
     },
     "tooltip": {
@@ -13612,6 +13735,9 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "Uppgradera till en stödd version för att använda administratörroller."
       ],
@@ -13662,6 +13788,9 @@
       "10 years": [
         "10 år"
       ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "En nivå av ${ VPN_APP_NAME }-servrar med högre kapacitet: betydligt färre användare delar på varje server, och de använder IP-adresser som ägs av ${ BRAND_NAME }. Snabb Anslutning väljer dem automatiskt när de finns tillgängliga."
+      ],
       "Calendars": [
         "Kalendrar"
       ],
@@ -13673,6 +13802,12 @@
       ],
       "Hide-my-email aliases": [
         "Hide-my-email-alias"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Uppkallad efter de finansiärer inom crowdfunding som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } möjlig 2014. Alla premiumtjänster från ${ BRAND_NAME } – samlade i ett paket."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Ny ${ BRAND_NAME }-tjänst utan extra kostnad"
       ],
       "Password vaults": [
         "Lösenords-valv"
