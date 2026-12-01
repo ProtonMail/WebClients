@@ -286,9 +286,6 @@
       "Edit vault": [
         "Tároló szerkesztése"
       ],
-      "Enable": [
-        "Engedélyezés"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Engedélyezi: ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -328,9 +325,6 @@
       "Get mobile apps": [
         "Mobilalkalmazások beszerzése"
       ],
-      "Get Pass Business": [
-        "Pass Business választása"
-      ],
       "Get Pass Plus": [
         "Pass Plus megszerzése"
       ],
@@ -339,6 +333,9 @@
       ],
       "Go back": [
         "Vissza"
+      ],
+      "Got it": [
+        "Rendben!"
       ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
         "Hogy exportálhatom az adataimat a(z) ${ PROVIDER_INFO_MAP[form.values.provider].title } jelszókezelőből?"
@@ -3060,9 +3057,6 @@
       "Last updated": [
         "Utolsó frissítés"
       ],
-      "Last week": [
-        "Múlt hét"
-      ],
       "Latest import": [
         "Legutóbbi importálás"
       ],
@@ -3711,11 +3705,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Kétlépcsős hitelesítés megkövetelése a szervezetben"
-      ],
-      "SSO integration": [
-        "SSO integráció"
+      "Advanced account protection": [
+        "Fejlett fiókvédelem"
       ]
     },
     "Notification": {

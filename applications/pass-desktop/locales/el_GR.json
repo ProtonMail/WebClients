@@ -370,11 +370,11 @@
       "Edit vault": [
         "Επεξεργασία κρύπτης"
       ],
-      "Enable": [
-        "Ενεργοποίηση"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Ενεργοποίηση ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Ενεργοποίηση λειτουργίας εκτός σύνδεσης"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Ενεργοποιήστε αυτό το ψευδώνυμο για να λαμβάνετε μηνύματα ηλεκτρονικού ταχυδρομείου που αποστέλλονται σε αυτό το ψευδώνυμο"
@@ -418,9 +418,6 @@
       "Get mobile apps": [
         "Αποκτήστε εφαρμογές κινητών"
       ],
-      "Get Pass Business": [
-        "Αποκτήστε το Pass Business"
-      ],
       "Get Pass Plus": [
         "Αποκτήστε το Pass Plus"
       ],
@@ -432,6 +429,9 @@
       ],
       "Go to today": [
         "Πηγαίνετε στο σήμερα"
+      ],
+      "Got it": [
+        "Το κατάλαβα"
       ],
       "Hide": [
         "Απόκρυψη"
@@ -939,6 +939,9 @@
       "${ count } more": [
         "${ count } άλλο",
         "${ count } άλλα"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } είναι διαθέσιμο με ${ unlimited }. Αναβαθμίστε για άμεση πρόσβαση."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "Το ${ DARK_WEB_MONITORING_NAME } είναι διαθέσιμο με πλάνο επί πληρωμή. Αναβαθμίστε για άμεση πρόσβαση."
@@ -1755,6 +1758,9 @@
         "${ forwardedEmailsCount } προωθήθηκε",
         "${ forwardedEmailsCount } προωθήθηκαν"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } επιλεγμένα"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Αυτό δεν εμποδίζει τους θεατές από το να αποκτήσουν κωδικούς πρόσβασης με άλλα μέσα."
       ],
@@ -1817,9 +1823,6 @@
         "${ row.breachCount } παραβίαση εντοπίστηκε",
         "${ row.breachCount } παραβιάσεις εντοπίστηκαν"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } επιλεγμένες"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } μέλος)",
         "(${ memberCount } μέλη)"
@@ -1862,6 +1865,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Τα διακριτικά πρόσβασης, που χρησιμοποιούνται μαζί με το ${ passCliLink }, σας επιτρέπουν να αυτοματοποιήσετε CI/CD ή να δώσετε στον AI πράκτορά σας περιορισμένη πρόσβαση σε ότι χρειάζεται για να εκτελέσει την εργασία του."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Αποκτήστε πρόσβαση στα δεδομένα σας στο ${ PASS_SHORT_APP_NAME } εάν χάσετε τη σύνδεση στο διαδίκτυο ή εάν οι διακομιστές του ${ BRAND_NAME } δεν είναι προσβάσιμοι."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Προσθέστε έναν τρόπο πληρωμής, ώστε η συνδρομή σας να συνεχιστεί μετά τη λήξη της δοκιμαστικής περιόδου."
@@ -2007,11 +2013,17 @@
       "Choose how you want to sign in": [
         "Επιλέξτε τρόπο σύνδεσης"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Επιλέξτε κρύπτες για το \"${ token.Name }\" και ορίστε το επίπεδο πρόσβασης Θεατής ή Επεξεργαστής για το καθένα. Η πρόσβαση διαχειριστή (εάν υπάρχει) εμφανίζεται σε λειτουργία μόνο για ανάγνωση."
+      ],
       "Confirm your extra password to proceed with its removal.": [
         "Επιβεβαιώστε τον επιπλέον κωδικό πρόσβασής σας για να προχωρήσετε στην αφαίρεσή του."
       ],
       "Congratulations, your access has been confirmed": [
         "Συγχαρητήρια, η πρόσβασή σας επιβεβαιώθηκε"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Επικοινωνήστε με τον διαχειριστή σας για τη δημιουργία διακριτικών πρόσβασης και τη χρήση του ${ PASS_APP_NAME } μέσω προγραμματισμού."
       ],
       "Copied to clipboard": [
         "Αντιγράφηκε στο πρόχειρο"
@@ -2234,6 +2246,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Λάβετε απεριόριστα ψευδώνυμα, απολαύστε αποκλειστικές δυνατότητες και υποστηρίξτε μας με την εγγραφή σας στο Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Αποκτήστε απεριόριστα ψευδώνυμα, απολαύστε αποκλειστικές δυνατότητες και ξεκλειδώστε όλες τις premium υπηρεσίες του ${ BRAND_NAME } αναβαθμίζοντας στο ${ unlimited }."
+      ],
       "here": [
         "εδώ"
       ],
@@ -2434,6 +2449,9 @@
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Δε βρέθηκαν κλειδιά SSH στο ${ PASS_SHORT_APP_NAME }. Δημιουργήστε στοιχεία κλειδιού SSH για χρήση με τον παράγοντα."
       ],
+      "No vault access": [
+        "Καμία πρόσβαση στην κρύπτη"
+      ],
       "No vaults available.": [
         "Δεν υπάρχουν διαθέσιμες κρύπτες."
       ],
@@ -2492,6 +2510,9 @@
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Ανοίξτε τις ρυθμίσεις του Safari για την προέκταση και βεβαιωθείτε ότι τα δικαιώματα πρόσβασης στον ιστότοπο είναι ενεργοποιημένα για τους τομείς ${ BRAND_NAME }."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Προαιρετικό. Επιλέξτε κρύπτες και ορίστε έναν ρόλο για το καθένα: Ο Θεατής έχει δικαίωμα μόνο ανάγνωσης, ενώ ο Συντάκτης μπορεί να δημιουργεί, να επεξεργάζεται και να διαγράφει στοιχεία, αλλά δεν μπορεί να κοινοποιεί κρύπτες ούτε να διαχειρίζεται μέλη. Μπορείτε να το αλλάξετε αυτό αργότερα."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Οι ειδοποιήσεις μας δίνουν προτεραιότητα στην ασφάλεια. Εάν δεν αναγνωρίζετε καμία από τις παραβιασμένες πληροφορίες, μπορείτε να αγνοήσετε με ασφάλεια αυτήν την αναφορά."
@@ -2728,9 +2749,6 @@
       "Select destination vault": [
         "Επιλογή κρύπτης προορισμού"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Επιλέξτε τις κρύπτες που μπορεί να διαβάσει το \"${ token.Name }\"."
-      ],
       "Select vault to share": [
         "Επιλογή κρύπτης για κοινή χρήση"
       ],
@@ -2885,6 +2903,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Αυτή η λειτουργία είναι προς το παρόν πειραματική στο Linux. Παρακαλούμε βεβαιωθείτε ότι το σύστημά σας είναι ενημερωμένο."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Αυτή η δυνατότητα δεν υποστηρίζεται στο πλάνο σας. Επικοινωνήστε με τον διαχειριστή σας για να αποκτήσετε πρόσβαση."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Αυτή η δυνατότητα δεν υποστηρίζεται στο πλάνο σας. Κάντε αναβάθμιση για να την ξεκλειδώσετε για τον οργανισμό σας."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Αυτή η λειτουργία απαιτεί να είναι εγκατεστημένη και να εκτελείται η εφαρμογή επιφάνειας ${ PASS_APP_NAME } κατά τη διάρκεια της ρύθμισης."
       ],
@@ -2911,9 +2935,6 @@
       ],
       "This setting is enforced by your organization": [
         "Αυτή η ρύθμιση επιβάλλεται από τον οργανισμό σας"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Αυτό το διακριτικό αποκτά πρόσβαση μόνο για ανάγνωση στις κρύπτες που επιλέγετε. Μπορεί να διαβάζει στοιχεία, αλλά δεν μπορεί να τα επεξεργαστεί, να κοινοποιήσει κρύπτες ή να προσκαλέσει άλλους. Μπορείτε να το αλλάξετε αργότερα."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Αυτή η κρύπτη δεν είναι προς το παρόν κοινόχρηστη με κανέναν. Προσκαλέστε άτομα να τη μοιράστε με άλλους."
@@ -2960,6 +2981,9 @@
       "Unconfigured": [
         "Χωρίς διαμόρφωση"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Απεριόριστα ψευδώνυμα, 2FA, παρακολούθηση του dark web"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Απεριόριστα hide-my-email ψευδώνυμα και προηγμένη διαχείριση ψευδωνύμων"
       ],
@@ -3002,6 +3026,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Κάντε αναβάθμιση σε πλάνο επί πληρωμή για να δημιουργήσετε πολλαπλές κρύπτες."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Αναβαθμίστε το πλάνο σας για να δημιουργήσετε διακριτικά πρόσβασης και να χρησιμοποιήσετε το ${ PASS_APP_NAME } μέσω προγραμματισμού."
+      ],
       "User's access removed": [
         "Η πρόσβαση του χρήστη καταργήθηκε"
       ],
@@ -3032,9 +3059,6 @@
       ],
       "Verification code sent.": [
         "Ο κωδικός επαλήθευσης στάλθηκε."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Δείτε τα ${ PASS_SHORT_APP_NAME } στοιχεία σας εκτός σύνδεσης. Απαιτείται ο κωδικός πρόσβασής σας για την ενεργοποίησή τους."
       ],
       "Viewer": [
         "Πρόγραμμα προβολής"
@@ -3087,6 +3111,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Τώρα μπορείτε να χρησιμοποιήσετε τον δεύτερο κωδικό πρόσβασής σας για πρόσβαση στο ${ PASS_SHORT_APP_NAME } εκτός σύνδεσης"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Μπορείτε να ενεργοποιήσετε τη λειτουργία εκτός σύνδεσης ανά πάσα στιγμή στις ρυθμίσεις του ${ BRAND_NAME } Pass"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Δεν μπορείτε να αλλάξετε τα γραμματοκιβώτια για αυτό το ψευδώνυμο."
@@ -3786,6 +3813,9 @@
       "Imported on : ": [
         "Εισαγωγή στο : "
       ],
+      "In the past week": [
+        "Την τελευταία εβδομάδα"
+      ],
       "Include numbers": [
         "Συμπερίληψη αριθμών"
       ],
@@ -3860,9 +3890,6 @@
       ],
       "Last updated": [
         "Τελευταία ενημέρωση"
-      ],
-      "Last week": [
-        "Προηγούμενη εβδομάδα"
       ],
       "Latest import": [
         "Τελευταία εισαγωγή"
@@ -4575,11 +4602,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Απαιτείται 2FA για οργάνωση"
+      "Advanced account protection": [
+        "Προηγμένη προστασία λογαριασμού"
       ],
-      "SSO integration": [
-        "Ενσωμάτωση SSO"
+      "Command line interface (CLI)": [
+        "Διεπαφή γραμμής εντολών (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Αναλυτικά αρχεία καταγραφής δραστηριότητας"
+      ],
+      "Enterprise policies": [
+        "Επιχειρηματικές πολιτικές"
+      ],
+      "File attachment": [
+        "Συνημμένο αρχείο"
+      ],
+      "Folders and subfolders": [
+        "Φάκελοι και υποφάκελοι"
+      ],
+      "Group sharing": [
+        "Κοινή χρήση"
+      ],
+      "SIEM integration": [
+        "Ενσωμάτωση SIEM"
+      ],
+      "SSH agent": [
+        "Πράκτορας SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO και SCIM"
       ]
     },
     "Notification": {
@@ -4731,6 +4782,11 @@
       ],
       "You can attach files to items for a better organization": [
         "Μπορείτε να επισυνάψετε αρχεία στα στοιχεία για καλύτερη οργάνωση"
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Αποκτήστε το ${ planName }"
       ]
     },
     "PassOnboardingOffer": {
@@ -5067,6 +5123,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Τα διακριτικά πρόσβασης δεν περιλαμβάνονται στο πλάνο σας"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Τα διακριτικά πρόσβασης απαιτούν ${ PASS_APP_NAME } Plus"
@@ -5422,6 +5481,9 @@
       "No shared secure links": [
         "Δεν υπάρχουν κοινόχρηστοι ασφαλείς σύνδεσμοι"
       ],
+      "Not included in your plan": [
+        "Δεν περιλαμβάνεται στο πλάνο σας"
+      ],
       "Open pagination": [
         "Άνοιγμα σελιδοποίησης"
       ],
@@ -5598,6 +5660,9 @@
       "Unlock ${ brandNameJSX }": [
         "Ξεκλειδώστε ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Ξεκλείδωμα Pass Plus"
+      ],
       "Unverified": [
         "Μη επαληθευμένος"
       ],
@@ -5607,8 +5672,14 @@
       "Upgrade to check for compromised passwords": [
         "Αναβάθμιση για έλεγχο για παραβιασμένους κωδικούς πρόσβασης"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Αναβαθμίστε για να ελέγξετε για ανενεργά 2FA"
+      ],
       "Upgrade to check for reused passwords": [
         "Αναβάθμιση για έλεγχο επαναχρησιμοποιημένων κωδικών πρόσβασης"
+      ],
+      "Upgrade your plan": [
+        "Αναβαθμίστε το πλάνο σας"
       ],
       "URL matching": [
         "Αντιστοίχιση URL"
@@ -5766,6 +5837,9 @@
       ],
       "A description of the problem is required": [
         "Απαιτείται περιγραφή του προβλήματος"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Το διακριτικό πρόσβασης δημιουργήθηκε, αλλά ορισμένα δικαιώματα της κρύπτης δεν κατέστη δυνατό να εφαρμοστούν. Χρησιμοποιήστε τη λειτουργία Διαχείριση πρόσβασης στην κρύπτη για να προσπαθήσετε ξανά."
       ],
       "Addresses already invited.": [
         "Διευθύνσεις που έχουν ήδη προσκληθεί."

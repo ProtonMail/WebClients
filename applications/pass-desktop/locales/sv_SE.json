@@ -15,7 +15,7 @@
         "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vita åtgärd. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
@@ -370,11 +370,11 @@
       "Edit vault": [
         "Redigera valv"
       ],
-      "Enable": [
-        "Aktivera"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktivera ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Aktivera offlineläge"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Aktivera detta alias för att ta emot e-post skickat till detta alias"
@@ -418,9 +418,6 @@
       "Get mobile apps": [
         "Skaffa mobilappar"
       ],
-      "Get Pass Business": [
-        "Skaffa Pass Business"
-      ],
       "Get Pass Plus": [
         "Skaffa Pass Plus"
       ],
@@ -432,6 +429,9 @@
       ],
       "Go to today": [
         "Gå till idag"
+      ],
+      "Got it": [
+        "Förstått"
       ],
       "Hide": [
         "Dölj"
@@ -585,6 +585,9 @@
       ],
       "Open navigation": [
         "Öppna navigering"
+      ],
+      "Open platform selection dropdown": [
+        "Öppna rullistan för val av plattform"
       ],
       "Open the browser again": [
         "Öppna webbläsaren igen"
@@ -936,6 +939,9 @@
       "${ count } more": [
         "${ count } mer",
         "${ count } mer"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } är tillgänglig med ${ unlimited }. Uppgradera för omedelbar åtkomst."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } är tillgängligt med ett betalt paket. Uppgradera för omedelbar åtkomst."
@@ -1752,6 +1758,9 @@
         "${ forwardedEmailsCount } vidarebefordrat",
         "${ forwardedEmailsCount } vidarebefordrade"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } valda"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Det här hindrar inte tittare från att komma över lösenord på andra sätt."
       ],
@@ -1814,9 +1823,6 @@
         "${ row.breachCount } intrång upptäckt",
         "${ row.breachCount } intrång upptäckta"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } valt"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } medlem)",
         "(${ memberCount } medlemmar)"
@@ -1859,6 +1865,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Åtkomsttoken, som används tillsammans med ${ passCliLink }, gör att du kan automatisera CI/CD eller ge din AI-agent begränsad åtkomst till vad den behöver för att köra sitt jobb."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Få åtkomst till ${ PASS_SHORT_APP_NAME } data om du förlorar internetanslutningen eller om ${ BRAND_NAME } servrar är oåtkomliga."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Lägg till en betalningsmetod så att din prenumeration fortsätter när din provperiod slutar."
@@ -2004,11 +2013,17 @@
       "Choose how you want to sign in": [
         "Välj hur du vill logga in"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Välj valv för ”${ token.Name }” och ange behörighetsnivån Visare eller Redigerare för vart och ett. Administratörsbehörighet (i förekommande fall) visas i skrivskyddat läge."
+      ],
       "Confirm your extra password to proceed with its removal.": [
         "Bekräfta ditt extralösenord för att fortsätta med att ta bort det."
       ],
       "Congratulations, your access has been confirmed": [
         "Grattis, din åtkomst har bekräftats"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Kontakta din administratör för att skapa åtkomsttoken och använda ${ PASS_APP_NAME } programmatiskt."
       ],
       "Copied to clipboard": [
         "Kopierat till urklipp"
@@ -2039,6 +2054,9 @@
       ],
       "Created item": [
         "Skapade objekt"
+      ],
+      "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
+        "CSV erbjuder ett smidigt format för att visa dina data. På grund av dess enkelhet kommer vissa uppgifter inte att inkluderas (anpassade fält, mappstruktur osv.). För en fullständig export rekommenderar vi att du använder ett annat format."
       ],
       "Current version": [
         "Nuvarande version"
@@ -2215,6 +2233,9 @@
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
         "Vidarebefordringsadress kopierat till urklipp. Skicka ett e-postmeddelande till denna adress så kommer ${ Email } ta emot den."
       ],
+      "Full data sync to improve app performance. Thank you for your patience.": [
+        "Fullständig datasynkronisering för att förbättra appens prestanda. Tack för ditt tålamod."
+      ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
         "Genererade lösenord kommer att lagras under en period av ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } vecka.",
         "Genererade lösenord kommer att lagras under en period av ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } veckor."
@@ -2224,6 +2245,9 @@
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Få obegränsade alias, njut av exklusiva funktioner och stöd oss ​​genom att prenumerera på Pass Plus."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Få obegränsat antal alias, njut av exklusiva funktioner och lås upp alla premiumtjänster från ${ BRAND_NAME } genom att uppgradera till ${ unlimited }."
       ],
       "here": [
         "här"
@@ -2242,6 +2266,9 @@
       ],
       "If you do not plan to use the SSH agent on another paid account, remember to disable this setting before switching to that account.": [
         "Om du inte planerar att använda SSH-agenten på ett annat betalt konto, kom ihåg att inaktivera denna inställning innan du byter till det kontot."
+      ],
+      "If you sign your Git commits with your SSH key, also run this command:": [
+        "Om du signerar dina Git-commits med din SSH-nyckel, kör även detta kommando:"
       ],
       "Import the CSV file below.": [
         "Importera CSV-filen nedan."
@@ -2392,6 +2419,9 @@
       "Moving items": [
         "Flyttar objekt"
       ],
+      "Moving items to another vault will erase their secure links.": [
+        "Om du flyttar objekt till ett annat valv raderas deras säkra länkar."
+      ],
       "Moving items to trash": [
         "Flyttar objekt till papperskorg"
       ],
@@ -2419,6 +2449,9 @@
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Inga SSH-nycklar hittades i ${ PASS_SHORT_APP_NAME }. Skapa SSH-nyckelobjekt att använda med agenten."
       ],
+      "No vault access": [
+        "Ingen valvåtkomst"
+      ],
       "No vaults available.": [
         "Inga valv tillgängliga."
       ],
@@ -2442,6 +2475,14 @@
       ],
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
         "Onlineåtkomst till ${ PASS_APP_NAME } kommer kräva en PIN-kod. Du kommer att loggas ut efter 3 misslyckade försök."
+      ],
+      "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
+        "Bara ${ count } objekt i \"${ folderName }\"  kommer att flyttas. Objekt i undermappar kommer inte att flyttas.",
+        "Bara ${ count } objekt i \"${ folderName }\"  kommer att flyttas. Objekt i undermappar kommer inte att flyttas."
+      ],
+      "Only ${ count } item will be moved. Items in folders will not be moved.": [
+        "Bara ${ count } objekt kommer att flyttas. Objekt i mappar kommer inte att flyttas.",
+        "Bara ${ count } objekt kommer att flyttas. Objekt i mappar kommer inte att flyttas."
       ],
       "Only aliases are shown": [
         "Endast alias visas"
@@ -2469,6 +2510,9 @@
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Öppna dina Safari-inställningar för tillägget och verifiera att webbplatsbehörigheter är aktiverade för ${ BRAND_NAME }-domäner"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Valfritt. Välj valv och tilldela en roll för varje: ”Visare” har endast behörighet att läsa; ”Redigerare” kan skapa, redigera och ta bort objekt men kan inte dela valv eller hantera medlemmar. Du kan ändra detta senare."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Våra varningar prioriterar säkerhet. Om du inte känner igen någon av intrångsinformationen kan du lugnt ignorera denna rapport."
@@ -2705,9 +2749,6 @@
       "Select destination vault": [
         "Välj målvalv"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Välj valvet som “${ token.Name }“ kan läsa."
-      ],
       "Select vault to share": [
         "Välj valv att dela"
       ],
@@ -2792,6 +2833,9 @@
       "Suggested": [
         "Föreslagen"
       ],
+      "Switch to another folder or create an item in this folder": [
+        "Byt till en annan mapp eller skapa ett objekt i denna mapp"
+      ],
       "Switch to another vault or create an item in this vault": [
         "Byt till ett annat valv eller skapa ett objekt i detta valv"
       ],
@@ -2859,6 +2903,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Denna funktion är för närvarande experimentell på Linux. Se till att ditt system är uppdaterat."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Denna funktion stöds inte i ditt paket. Kontakta din administratör för att få åtkomst."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Denna funktion stöds inte i ditt paket. Uppgradera för att låsa upp det för din organisation."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Denna funktion kräver att ${ PASS_APP_NAME }-appen för stationär dator är installerad och körs under inställning."
       ],
@@ -2885,9 +2935,6 @@
       ],
       "This setting is enforced by your organization": [
         "Denna inställning tvingas av din organisation"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Denna token får skrivskyddad åtkomst till de valv du väljer. Den kan läsa objekt, men kan inte redigera dem, dela valv eller bjuda in andra. Du kan ändra detta senare."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Detta valv delas för närvarande inte med någon. Bjud in människor att dela det med andra."
@@ -2916,6 +2963,9 @@
       "To review your imported data, click on the ${ PASS_APP_NAME } icon in your browser toolbar.": [
         "För att granska dina importerade data, klicka på ${ PASS_APP_NAME }-ikonen i din webbläsares verktygsfält."
       ],
+      "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission.": [
+        "För att ställa in upplåsning med biometri kräver ${ PASS_APP_NAME } en ny webbläsarbehörighet."
+      ],
       "To set up biometrics unlock, ${ PASS_APP_NAME } requires a new browser permission. After you accept it, the extension will reload. Please re-open this page afterwards.": [
         "För att konfigurera upplåsning med biometri kräver ${ PASS_APP_NAME } en ny webbläsarbehörighet. När du har accepterat den kommer tillägget att laddas om. Öppna den här sidan igen efteråt."
       ],
@@ -2930,6 +2980,9 @@
       ],
       "Unconfigured": [
         "Okonfigurerad"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Obegränsade alias, 2FA, övervakning av mörka webben"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Obegränsade hide-my-email-alias och avancerad aliashantering"
@@ -2972,6 +3025,9 @@
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
         "Uppgradera till ett betalt paket för att skapa flera valv."
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Uppgradera ditt paket för att skapa åtkomsttoken och använda ${ PASS_APP_NAME } programmatiskt."
       ],
       "User's access removed": [
         "Användaråtkomst borttagen"
@@ -3032,6 +3088,9 @@
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "När det är aktiverat kan du fortfarande komma åt din ${ PASS_SHORT_APP_NAME }-data om du förlorar internetanslutningen eller om ${ BRAND_NAME }-servrar är oåtkomliga."
       ],
+      "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
+        "Vid flyttning av objekt mellan valv kommer vi att bevara upp till de senaste 50 ändringarna som gjorts av varje objekt."
+      ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "När du skickar ett e-postmeddelande från detta alias kommer e-postmeddelandet att visa ${ emailSender } som avsändare."
       ],
@@ -3052,6 +3111,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Du kan nu använda ditt andra lösenord för att komma åt ${ PASS_SHORT_APP_NAME } offline"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Du kan aktivera offlineläget när som helst i ${ BRAND_NAME } Pass inställningar"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Du kan inte ändra brevlådorna för detta alias."
@@ -3141,6 +3203,12 @@
       ],
       "Your information was found on ${ displayedDate }": [
         "Din information hittades den ${ displayedDate }"
+      ],
+      "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
+        "Din organisation tillåter inte användning av 2FA-koder som lagras i ${ PASS_APP_NAME }"
+      ],
+      "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
+        "Din organisation tillåter inte användning av lösenordsnycklar som lagras i ${ PASS_APP_NAME }"
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Din organisation kräver att du säkrar din åtkomst till ${ PASS_APP_NAME }"
@@ -3745,6 +3813,9 @@
       "Imported on : ": [
         "Importerad den : "
       ],
+      "In the past week": [
+        "I förra veckan"
+      ],
       "Include numbers": [
         "Inkludera nummer"
       ],
@@ -3819,9 +3890,6 @@
       ],
       "Last updated": [
         "Senast uppdaterad"
-      ],
-      "Last week": [
-        "Förra veckan"
       ],
       "Latest import": [
         "Senaste import"
@@ -4534,11 +4602,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Kräver 2FA för organisation"
+      "Advanced account protection": [
+        "Avancerat kontoskydd"
       ],
-      "SSO integration": [
-        "SSO-integration"
+      "Command line interface (CLI)": [
+        "Kommandoradsgränssnitt (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Detaljerade aktivitetsloggar"
+      ],
+      "Enterprise policies": [
+        "Företagspolicys"
+      ],
+      "File attachment": [
+        "Bifogad fil"
+      ],
+      "Folders and subfolders": [
+        "Mappar och undermappar"
+      ],
+      "Group sharing": [
+        "Gruppdelning"
+      ],
+      "SIEM integration": [
+        "SIEM-integration"
+      ],
+      "SSH agent": [
+        "SSH-agent"
+      ],
+      "SSO and SCIM": [
+        "SSO och SCIM"
       ]
     },
     "Notification": {
@@ -4690,6 +4782,11 @@
       ],
       "You can attach files to items for a better organization": [
         "Du kan bifoga filer till objekt för en bättre organisering"
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Skaffa ${ planName }"
       ]
     },
     "PassOnboardingOffer": {
@@ -5026,6 +5123,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Åtkomsttokens är inte inkluderade i ditt paket"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Åtkomsttoken kräver ${ PASS_APP_NAME } Plus"
@@ -5381,6 +5481,9 @@
       "No shared secure links": [
         "Inga delade säkra länkar"
       ],
+      "Not included in your plan": [
+        "Inte inkluderat i ditt paket"
+      ],
       "Open pagination": [
         "Öppna sidnumrering"
       ],
@@ -5557,6 +5660,9 @@
       "Unlock ${ brandNameJSX }": [
         "Lås upp ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Lås upp Pass Plus"
+      ],
       "Unverified": [
         "Overifierad"
       ],
@@ -5566,8 +5672,14 @@
       "Upgrade to check for compromised passwords": [
         "Uppgradera för att kontrollera efter komprometterade lösenord"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Uppgradera för att kontrollera inaktiva 2FA"
+      ],
       "Upgrade to check for reused passwords": [
         "Uppgradera för att kontrollera efter återanvända lösenord"
+      ],
+      "Upgrade your plan": [
+        "Uppgradera ditt paket"
       ],
       "URL matching": [
         "URL-matchning"
@@ -5698,6 +5810,22 @@
       "${ BRAND_NAME } password is required": [
         "${ BRAND_NAME }-lösenord är obligatoriskt"
       ],
+      "${ count } folder was merged into its parent folder because the maximum nesting level was reached.": [
+        "${ count } mapp slogs samman med sin överordnade mapp eftersom dess maximala mappdjup uppnåddes.",
+        "${ count } mappar slogs samman med sin överordnade mapp eftersom deras maximala mappdjup uppnåddes."
+      ],
+      "${ count } folder was not imported because its parent folder reached the maximum number of subfolders. Its items were imported to the closest folder available.": [
+        "${ count } mapp importerades inte eftersom dess överordnade mapp hade nått det maximala antalet undermappar. Dess objekt importerades till den närmaste tillgängliga mappen.",
+        "${ count } mappar importerades inte eftersom dess överordnade mapp hade nått det maximala antalet undermappar. Dess objekt importerades till den närmaste tillgängliga mappen."
+      ],
+      "${ count } folder was not imported because this vault reached its folder limit. Its items were imported to the closest folder available.": [
+        "${ count } mapp importerades inte eftersom detta valv har nått sin gräns för antal mappar. Dess objekt importerades till den närmaste tillgängliga mappen.",
+        "${ count } mappar importerades inte eftersom detta valv har nått sin gräns för antal mappar. Dess objekt importerades till den närmaste tillgängliga mappen."
+      ],
+      "${ failed } folder could not be created. Its items were imported to the closest folder available.": [
+        "Mappen ${ failed } kunde inte skapas. Dess objekt importerades till den närmaste tillgängliga mappen.",
+        "Mapparna ${ failed } kunde inte skapas. Deras objekt importerades till den närmaste tillgängliga mappen."
+      ],
       "${ modeLabelStong } provides powerful control, but a single error can cause autofill to match and fill data on fraudulent or phishing websites.": [
         "${ modeLabelStong } ger kraftfull kontroll, men ett enda fel kan göra att autofyll matchar och fyller i data på bedrägliga webbplatser eller nätfiske-webbplatser."
       ],
@@ -5710,11 +5838,17 @@
       "A description of the problem is required": [
         "En beskrivning av problemet är obligatoriskt"
       ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Åtkomstpollett skapades, men vissa behörigheter för valvet kunde inte tillämpas. Använd ”Hantera åtkomst till valv” för att försöka igen."
+      ],
       "Addresses already invited.": [
         "Adresser är redan inbjudna."
       ],
       "Aliases in trash will continue forwarding emails.": [
         "Alias ​​i papperskorgen kommer fortsätta vidarebefordra e-post."
+      ],
+      "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
+        "Alla objekt i denna mapp, inklusive dess undermappar, kommer att tas bort. Du kan inte ångra denna åtgärd."
       ],
       "All your trashed items will be permanently deleted. You cannot undo this action.": [
         "Alla dina kastade objekt kommer att tas bort permanent. Du kan inte ångra denna åtgärd."
@@ -5835,6 +5969,9 @@
       ],
       "Move to trash": [
         "Flytta till papperskorg"
+      ],
+      "Moving the folder here would exceed the maximum folder nesting level": [
+        "Att flytta mappen hit skulle överskrida dess maximala mappdjup"
       ],
       "No items": [
         "Inga objekt"
@@ -5973,6 +6110,12 @@
       ],
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
         "Du kommer inte längre att ha åtkomst till detta valv. För att gå med igen behöver du en ny inbjudan."
+      ],
+      "You've reached the maximum number of folders at this level": [
+        "Du har nått det maximala antalet mappar på denna nivå"
+      ],
+      "You've reached the maximum number of folders for this vault": [
+        "Du har nått maxantalet mappar för det här valvet."
       ],
       "Your administrator needs to create a vault for you before you can create items": [
         "Din administratör måste skapa ett valv åt dig innan du kan skapa objekt"

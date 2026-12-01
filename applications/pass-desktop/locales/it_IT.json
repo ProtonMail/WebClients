@@ -370,11 +370,11 @@
       "Edit vault": [
         "Modifica cassaforte"
       ],
-      "Enable": [
-        "Abilita"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Abilita ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Abilita la modalità offline"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Abilita questo alias per ricevere le email che gli vengono inviate"
@@ -418,9 +418,6 @@
       "Get mobile apps": [
         "Scarica le applicazioni per dispositivi mobili"
       ],
-      "Get Pass Business": [
-        "Ottieni Pass Business"
-      ],
       "Get Pass Plus": [
         "Ottieni Pass Plus"
       ],
@@ -432,6 +429,9 @@
       ],
       "Go to today": [
         "Vai a oggi"
+      ],
+      "Got it": [
+        "Ho capito"
       ],
       "Hide": [
         "Nascondi"
@@ -939,6 +939,9 @@
       "${ count } more": [
         "${ count } in più",
         "${ count } in più"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } è disponibile con ${ unlimited }. Effettua l'upgrade per l'accesso immediato."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } è disponibile con un piano a pagamento. Aggiorna per l'accesso immediato."
@@ -1755,6 +1758,9 @@
         "${ forwardedEmailsCount } inoltrata",
         "${ forwardedEmailsCount } inoltrate"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } selezionati"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Ciò non impedisce agli utenti di recuperare le password con altri mezzi."
       ],
@@ -1817,9 +1823,6 @@
         "${ row.breachCount } violazione di dati rilevata",
         "${ row.breachCount } violazioni di dati rilevate"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } selezionati"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } membro)",
         "(${ memberCount } membri)"
@@ -1862,6 +1865,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "I token di accesso, usati insieme a ${ passCliLink }, ti consentono di automatizzare CI/CD o di dare al tuo agente AI un accesso limitato a ciò di cui ha bisogno per eseguire il suo lavoro."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Accedi ai tuoi dati ${ PASS_SHORT_APP_NAME } se perdi la connessione a Internet o se i server ${ BRAND_NAME } non sono raggiungibili."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Aggiungi un metodo di pagamento in modo che l'abbonamento continui al termine del periodo di prova."
@@ -2007,11 +2013,17 @@
       "Choose how you want to sign in": [
         "Seleziona la modalità di accesso"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Seleziona le casseforti per \"${ token.Name }\" e imposta Visualizzatore o Editor per ciascuna. L'accesso del gestore (se presente) viene visualizzato in sola lettura."
+      ],
       "Confirm your extra password to proceed with its removal.": [
         "Conferma la password aggiuntiva per procedere con la sua rimozione."
       ],
       "Congratulations, your access has been confirmed": [
         "Il tuo accesso è stato confermato"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Contatta il tuo amministratore per creare token di accesso e utilizzare programmaticamente ${ PASS_APP_NAME }."
       ],
       "Copied to clipboard": [
         "Copiato negli appunti"
@@ -2234,6 +2246,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Ottieni alias illimitati, approfitta di funzionalità esclusive e supportaci abbonandoti a Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Ottieni alias illimitati, approfitta di funzionalità esclusive e sblocca tutti i servizi premium di ${ BRAND_NAME } passando a ${ unlimited }."
+      ],
       "here": [
         "qui"
       ],
@@ -2434,6 +2449,9 @@
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Nessuna chiave SSH trovata in ${ PASS_SHORT_APP_NAME }. Crea elementi chiave SSH da utilizzare con l'agente."
       ],
+      "No vault access": [
+        "Nessun accesso alla cassaforte"
+      ],
       "No vaults available.": [
         "Nessuna cassaforte disponibile."
       ],
@@ -2492,6 +2510,9 @@
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Apri le tue impostazioni di Safari per l'estensione e verifica che i permessi del sito siano attivati per i domini di ${ BRAND_NAME }"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opzionale. Scegli le casseforti e assegna un ruolo a ciascuna: Visualizzatore (sola lettura) o Editor (può creare, modificare ed eliminare gli elementi, ma non può condividere le casseforti né gestire i membri). Puoi modificare questa impostazione in seguito."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "I nostri avvisi danno priorità alla sicurezza. Se non riconosci nessuna delle informazioni violate, puoi tranquillamente ignorare questa segnalazione."
@@ -2728,9 +2749,6 @@
       "Select destination vault": [
         "Seleziona la cassaforte di destinazione"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Seleziona le casseforti che \"${ token.Name }\" può leggere."
-      ],
       "Select vault to share": [
         "Seleziona una cassaforte da condividere"
       ],
@@ -2885,6 +2903,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Questa funzionalità è attualmente sperimentale su Linux. Assicurati che il tuo sistema sia aggiornato."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Questa funzionalità non è inclusa nel tuo piano. Contatta il tuo amministratore per ottenere l'accesso."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Questa funzionalità non è inclusa nel tuo piano. Effettua l'upgrade per sbloccarla per la tua organizzazione."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Questa funzionalità richiede che l'app desktop di ${ PASS_APP_NAME } sia installata e in esecuzione durante la configurazione."
       ],
@@ -2911,9 +2935,6 @@
       ],
       "This setting is enforced by your organization": [
         "Questa impostazione viene applicata dalla tua organizzazione"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Questo token ottiene l'accesso in sola lettura alle casseforti che selezioni. Può leggere gli elementi, ma non può modificarli, condividere casseforti o invitare altri. Puoi cambiarlo in seguito."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Questa cassaforte non è attualmente condivisa con nessuno. Per condividerla con qualcuno, invita delle persone."
@@ -2960,6 +2981,9 @@
       "Unconfigured": [
         "Non configurato"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Alias, autenticazione a due fattori e monitoraggio del dark web illimitati"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Alias ​​hide-my-email illimitati e gestione avanzata degli alias"
       ],
@@ -3002,6 +3026,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Effettua l'aggiornamento a un piano a pagamento per poter creare casseforti multiple."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Effettua l'upgrade del tuo piano per creare token di accesso e utilizzare programmaticamente ${ PASS_APP_NAME }."
+      ],
       "User's access removed": [
         "Accesso dell'utente rimosso"
       ],
@@ -3032,9 +3059,6 @@
       ],
       "Verification code sent.": [
         "Codice di verifica inviato."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Visualizza i tuoi elementi di ${ PASS_SHORT_APP_NAME } offline. Per abilitare la funzione è richiesta la password."
       ],
       "Viewer": [
         "Visualizzatore"
@@ -3087,6 +3111,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Ora puoi utilizzare la tua seconda password per accedere a ${ PASS_SHORT_APP_NAME } offline"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "È possibile attivare la modalità offline in qualsiasi momento nelle impostazioni di ${ BRAND_NAME } Pass."
       ],
       "You cannot change the mailboxes for this alias.": [
         "Non puoi cambiare le caselle di posta associate a questo alias."
@@ -3786,6 +3813,9 @@
       "Imported on : ": [
         "Importato su : "
       ],
+      "In the past week": [
+        "Nella scorsa settimana"
+      ],
       "Include numbers": [
         "Include numeri"
       ],
@@ -3860,9 +3890,6 @@
       ],
       "Last updated": [
         "Ultimo aggiornamento"
-      ],
-      "Last week": [
-        "Ultimi 7 giorni"
       ],
       "Latest import": [
         "Ultima importazione"
@@ -4575,11 +4602,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Richiedi 2FA per l'organizzazione"
+      "Advanced account protection": [
+        "Protezione avanzata dell'account"
       ],
-      "SSO integration": [
-        "Integrazione SSO"
+      "Command line interface (CLI)": [
+        "Interfaccia a linea di comando (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Log dettagliati delle attività"
+      ],
+      "Enterprise policies": [
+        "Politiche aziendali"
+      ],
+      "File attachment": [
+        "Allegato file"
+      ],
+      "Folders and subfolders": [
+        "Cartelle e sottocartelle"
+      ],
+      "Group sharing": [
+        "Condivisione di gruppo"
+      ],
+      "SIEM integration": [
+        "Integrazione SIEM"
+      ],
+      "SSH agent": [
+        "Agente SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO e SCIM"
       ]
     },
     "Notification": {
@@ -4731,6 +4782,11 @@
       ],
       "You can attach files to items for a better organization": [
         "Puoi allegare file agli elementi per una migliore organizzazione."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Ottieni ${ planName }"
       ]
     },
     "PassOnboardingOffer": {
@@ -5067,6 +5123,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "I token di accesso non sono inclusi nel tuo piano"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "I token di accesso richiedono ${ PASS_APP_NAME } Plus"
@@ -5422,6 +5481,9 @@
       "No shared secure links": [
         "Nessun link sicuro condiviso"
       ],
+      "Not included in your plan": [
+        "Non incluso nel tuo piano"
+      ],
       "Open pagination": [
         "Apri paginazione"
       ],
@@ -5598,6 +5660,9 @@
       "Unlock ${ brandNameJSX }": [
         "Sblocca ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Sblocca Pass Plus"
+      ],
       "Unverified": [
         "Non verificato"
       ],
@@ -5607,8 +5672,14 @@
       "Upgrade to check for compromised passwords": [
         "Passa a un piano superiore per verificare le password compromesse"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Effettua l'upgrade per verificare la presenza di autenticazioni a due fattori inattive."
+      ],
       "Upgrade to check for reused passwords": [
         "Esegui l'aggiornamento per verificare la presenza di password riutilizzate"
+      ],
+      "Upgrade your plan": [
+        "Effettua l'upgrade del tuo piano"
       ],
       "URL matching": [
         "Corrispondenza URL"
@@ -5766,6 +5837,9 @@
       ],
       "A description of the problem is required": [
         "È richiesta una descrizione del problema"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Il token di accesso è stato creato, ma alcune autorizzazioni del vault non sono state applicate. Utilizza la funzione Gestisci accesso al vault per riprovare."
       ],
       "Addresses already invited.": [
         "Gli indirizzi sono già stati invitati."

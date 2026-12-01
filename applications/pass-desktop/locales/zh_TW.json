@@ -349,9 +349,6 @@
       "Edit vault": [
         "編輯保管庫"
       ],
-      "Enable": [
-        "啟用"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "啟用${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -394,9 +391,6 @@
       "Get mobile apps": [
         "取得手機應用程式"
       ],
-      "Get Pass Business": [
-        "取得Pass Business"
-      ],
       "Get Pass Plus": [
         "取得Pass Plus"
       ],
@@ -405,6 +399,9 @@
       ],
       "Go back": [
         "倒退"
+      ],
+      "Got it": [
+        "了解"
       ],
       "Hide": [
         "隱藏"
@@ -1657,9 +1654,6 @@
       "${ row.breachCount } breach detected": [
         "偵測到 ${ row.breachCount } 次資料外洩"
       ],
-      "${ selectedShareIds.size } selected": [
-        "已選取 ${ selectedShareIds.size } 個"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } 位成員)"
       ],
@@ -2467,9 +2461,6 @@
       "Select destination vault": [
         "選取目標保管庫"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "選取 \"${ token.Name }\" 可以讀取的保管庫。"
-      ],
       "Select vault to share": [
         "選擇要共享的保管庫"
       ],
@@ -2625,9 +2616,6 @@
       ],
       "This setting is enforced by your organization": [
         "此設定是由您的組織強制執行的"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "此權杖可唯讀存取您選取的保管庫。它可以讀取項目，但無法編輯項目、共享保管庫或邀請他人。您可以稍後變更此設定。"
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "此保管庫目前未與任何人共享。邀請他人以與其共享。"
@@ -3506,9 +3494,6 @@
       "Last updated": [
         "最後更新"
       ],
-      "Last week": [
-        "上週"
-      ],
       "Latest import": [
         "最近一次匯入"
       ],
@@ -4209,11 +4194,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "要求組織雙重驗證"
-      ],
-      "SSO integration": [
-        "SSO 整合"
+      "Advanced account protection": [
+        "進階的帳號保護"
       ]
     },
     "Notification": {
