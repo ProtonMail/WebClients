@@ -1,3 +1,5 @@
+import { ConnectionStateInfo, MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
+
 import type { MeetCoreClient } from './MeetCoreClient';
 import { createMeetCoreClientMock } from './__mocks__/MeetCoreClient.mock';
 import {
@@ -7,6 +9,7 @@ import {
     MeetCoreStalledError,
     callMeetCoreOrRestart,
     callMeetCoreWithinDeadline,
+    leaveMeetingAndRestartIfBroken,
     leaveMeetingOrRestart,
 } from './meetCoreStallRecovery';
 
@@ -230,5 +233,99 @@ describe('leaveMeetingOrRestart', () => {
 
         await expect(leaveMeetingOrRestart(meetCoreClient, vi.fn())).resolves.toBe('done');
         expect(meetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('leaveMeetingAndRestartIfBroken', () => {
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    const SETTLE_MS = 2 * MEET_CORE_STALL_TIMEOUT_MS;
+    const connected = () => Promise.resolve(ConnectionStateInfo.Connected);
+    const disconnected = () => Promise.resolve(ConnectionStateInfo.Disconnected);
+    const reconnecting = () => Promise.resolve(ConnectionStateInfo.Reconnecting);
+    const unreadable = () => Promise.reject(MeetCoreErrorEnum.WebSocketError);
+    const leaves = () => Promise.resolve();
+    const leaveFails = () => Promise.reject(MeetCoreErrorEnum.HttpClientError);
+    const alreadyLeft = () => Promise.reject(MeetCoreErrorEnum.ParticipantNotFound);
+
+    it.each([
+        { socket: 'connected', getWsState: connected, leave: leaves, leaveCalls: 1, restarts: 0, rejects: false },
+        { socket: 'connected', getWsState: connected, leave: leaveFails, leaveCalls: 1, restarts: 1, rejects: true },
+        { socket: 'connected', getWsState: connected, leave: alreadyLeft, leaveCalls: 1, restarts: 0, rejects: true },
+        { socket: 'connected', getWsState: connected, leave: neverSettles, leaveCalls: 1, restarts: 1, rejects: false },
+        { socket: 'disconnected', getWsState: disconnected, leave: leaves, leaveCalls: 1, restarts: 1, rejects: false },
+        {
+            socket: 'disconnected',
+            getWsState: disconnected,
+            leave: alreadyLeft,
+            leaveCalls: 1,
+            restarts: 1,
+            rejects: true,
+        },
+        { socket: 'reconnecting', getWsState: reconnecting, leave: leaves, leaveCalls: 1, restarts: 1, rejects: false },
+        { socket: 'unreadable', getWsState: unreadable, leave: leaves, leaveCalls: 1, restarts: 1, rejects: false },
+        { socket: 'hung', getWsState: neverSettles, leave: leaves, leaveCalls: 0, restarts: 1, rejects: false },
+    ])(
+        'socket $socket, leave $leave.name: leaves $leaveCalls time(s), restarts $restarts time(s)',
+        async ({ getWsState, leave, leaveCalls, restarts, rejects }) => {
+            const meetCoreClient = createMeetCoreClientMock();
+            vi.mocked(meetCoreClient.getWsState).mockImplementation(getWsState as () => Promise<ConnectionStateInfo>);
+            vi.mocked(meetCoreClient.leaveMeeting).mockImplementation(leave);
+
+            const result = leaveMeetingAndRestartIfBroken(meetCoreClient, vi.fn()).then(
+                () => 'resolved',
+                () => 'rejected'
+            );
+            await vi.advanceTimersByTimeAsync(SETTLE_MS);
+
+            await expect(result).resolves.toBe(rejects ? 'rejected' : 'resolved');
+            expect(meetCoreClient.leaveMeeting).toHaveBeenCalledTimes(leaveCalls);
+            expect(meetCoreClient.restart).toHaveBeenCalledTimes(restarts);
+        }
+    );
+
+    it.each([
+        { socket: 'disconnected', getWsState: disconnected, restarts: 1 },
+        { socket: 'hung', getWsState: neverSettles, restarts: 2 },
+    ])(
+        'still leaves over a $socket socket when meet-core cannot restart, as the direct client cannot',
+        async ({ getWsState, restarts }) => {
+            const meetCoreClient = createMeetCoreClientMock();
+            vi.mocked(meetCoreClient.getWsState).mockImplementation(getWsState as () => Promise<ConnectionStateInfo>);
+            vi.mocked(meetCoreClient.restart).mockResolvedValue(false);
+
+            const result = leaveMeetingAndRestartIfBroken(meetCoreClient, vi.fn());
+            await vi.advanceTimersByTimeAsync(SETTLE_MS);
+            await result;
+
+            expect(meetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(meetCoreClient.restart).toHaveBeenCalledTimes(restarts);
+        }
+    );
+
+    describe('when the restart rejects because meet-core failed to start', () => {
+        const createFailedStartClient = () => {
+            const meetCoreClient = createMeetCoreClientMock();
+            vi.mocked(meetCoreClient.getWsState).mockImplementation(disconnected);
+            vi.mocked(meetCoreClient.restart).mockRejectedValue(new Error('start failed'));
+            return meetCoreClient;
+        };
+
+        it('still resolves after leaving', async () => {
+            const meetCoreClient = createFailedStartClient();
+
+            await expect(leaveMeetingAndRestartIfBroken(meetCoreClient, vi.fn())).resolves.toBeUndefined();
+            expect(meetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+        });
+
+        it('rejects with the leave error, not the start error', async () => {
+            const meetCoreClient = createFailedStartClient();
+            vi.mocked(meetCoreClient.leaveMeeting).mockImplementation(leaveFails);
+
+            await expect(leaveMeetingAndRestartIfBroken(meetCoreClient, vi.fn())).rejects.toBe(
+                MeetCoreErrorEnum.HttpClientError
+            );
+        });
     });
 });

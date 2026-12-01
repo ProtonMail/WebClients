@@ -1,7 +1,7 @@
 import { Provider } from 'react-redux';
 
 import { useRoomContext } from '@livekit/components-react';
-import { MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
+import { ConnectionStateInfo, MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
 import { configureStore } from '@reduxjs/toolkit';
 import { renderHook } from '@testing-library/react';
 import type { Mock } from 'vitest';
@@ -30,6 +30,9 @@ vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
     useMeetErrorReporting: () => ({ reportMeetError }),
 }));
 
+const enabledFlags = new Set<string>();
+vi.mock('@proton/unleash/useFlag', () => ({ useFlag: (name: string) => enabledFlags.has(name) }));
+
 const useRoomContextMock = useRoomContext as unknown as Mock;
 const useMeetCoreClientMock = useMeetCoreClient as unknown as Mock;
 
@@ -39,6 +42,8 @@ const mockRoom = {
 
 const mockMeetCoreClient = {
     leaveMeeting: vi.fn().mockResolvedValue(undefined),
+    getWsState: vi.fn(),
+    restart: vi.fn(),
 };
 
 const mockParticipantMap = {
@@ -95,6 +100,9 @@ describe('useMeetingCleanup', () => {
         vi.clearAllMocks();
         mockRoom.disconnect.mockResolvedValue(undefined);
         mockMeetCoreClient.leaveMeeting.mockResolvedValue(undefined);
+        mockMeetCoreClient.getWsState.mockResolvedValue(ConnectionStateInfo.Connected);
+        mockMeetCoreClient.restart.mockResolvedValue(true);
+        enabledFlags.clear();
         useRoomContextMock.mockReturnValue(mockRoom);
         useMeetCoreClientMock.mockReturnValue(mockMeetCoreClient);
     });
@@ -212,5 +220,72 @@ describe('useMeetingCleanup', () => {
 
         expect(meetingLinkNamesWhenCancelled).toEqual(['meeting-abc']);
         expect(params.meetingLinkNameRef.current).toBe('');
+    });
+
+    describe('with MeetHandleStalledLiveKitReconnect on', () => {
+        beforeEach(() => {
+            enabledFlags.add('MeetHandleStalledLiveKitReconnect');
+        });
+
+        const leave = () => {
+            const { result } = renderHook(() => useMeetingCleanup(createParams()), {
+                wrapper: createTestWrapper(createMockStore()),
+            });
+            result.current.cleanupMeeting();
+        };
+
+        it('keeps meet-core after a leave from a connected session', async () => {
+            leave();
+
+            await vi.waitFor(() => expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1));
+            await new Promise((resolve) => setTimeout(resolve));
+            expect(mockMeetCoreClient.restart).not.toHaveBeenCalled();
+        });
+
+        it('still leaves, then restarts meet-core when its socket was already closed, so a rejoin gets a fresh one', async () => {
+            mockMeetCoreClient.getWsState.mockResolvedValue(ConnectionStateInfo.Disconnected);
+
+            leave();
+
+            await vi.waitFor(() => expect(mockMeetCoreClient.restart).toHaveBeenCalledTimes(1));
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+        });
+
+        it('restarts meet-core after ending the meeting for all, which closes its socket', async () => {
+            const { result } = renderHook(() => useMeetingCleanup(createParams()), {
+                wrapper: createTestWrapper(createMockStore()),
+            });
+
+            result.current.cleanupMeeting({ meetingEnded: true });
+
+            await vi.waitFor(() => expect(mockMeetCoreClient.restart).toHaveBeenCalledTimes(1));
+            expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
+        });
+
+        it('restarts meet-core and still reports when the leave fails', async () => {
+            mockMeetCoreClient.leaveMeeting.mockRejectedValue(MeetCoreErrorEnum.HttpClientError);
+
+            leave();
+
+            await vi.waitFor(() =>
+                expect(reportMeetError).toHaveBeenCalledWith('Failed to leave meeting', {
+                    context: { error: MeetCoreErrorEnum.HttpClientError },
+                })
+            );
+            expect(mockMeetCoreClient.restart).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    it('neither reads the socket nor restarts meet-core when MeetHandleStalledLiveKitReconnect is off', async () => {
+        mockMeetCoreClient.getWsState.mockResolvedValue(ConnectionStateInfo.Disconnected);
+        const { result } = renderHook(() => useMeetingCleanup(createParams()), {
+            wrapper: createTestWrapper(createMockStore()),
+        });
+
+        result.current.cleanupMeeting();
+
+        await vi.waitFor(() => expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1));
+        expect(mockMeetCoreClient.getWsState).not.toHaveBeenCalled();
+        expect(mockMeetCoreClient.restart).not.toHaveBeenCalled();
     });
 });
