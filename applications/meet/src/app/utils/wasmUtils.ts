@@ -5,6 +5,7 @@ import {
     setMeetCoreCallbacks,
     setMeetCoreLivekitAdminChangeCallback,
 } from '../wasm/meetCoreCallbacks';
+import type { MlsRelatedEventNamespace } from '../wasm/mlsRelatedEventNamespace';
 import {
     type JoinRequestChangeInfo,
     emitWaitingRoomJoinDecision,
@@ -46,6 +47,7 @@ declare global {
         agentLeftEvent: {
             on_agent_left: (device_id: string) => Promise<void>;
         };
+        mlsRelatedEvent: MlsRelatedEventNamespace;
     }
 }
 

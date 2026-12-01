@@ -13,6 +13,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { JOIN_SOUND_NOTIFICATION_PARTICIPANT_LIMIT } from '../../constants';
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { MLS_LOG_CONTEXT } from '../../wasm/mlsRelatedEventNamespace';
 import { useAudioPlayer } from '../useAudioPlayer';
 import { useLatest } from '../useLatest';
 
@@ -20,6 +21,7 @@ export const useParticipantEvents = () => {
     const room = useRoomContext();
     const areSoundNotificationsEnabled = useFlag('MeetSoundNotificationsEnabled');
     const isJoinLeaveSoundsFeatureEnabled = useFlag('MeetJoinLeaveSoundsNotifications');
+    const logMlsRelatedEvents = useFlag('MeetLogMlsRelatedEvents');
     const joinLeaveSoundsEnabled = useMeetSelector(selectJoinLeaveSoundsEnabled);
     const meetCoreClient = useMeetCoreClient();
     const { playAudio } = useAudioPlayer('/assets/sounds/join_notification.wav');
@@ -35,6 +37,11 @@ export const useParticipantEvents = () => {
             return;
         }
 
+        // LiveKit only logs connection state, so joins and leaves are otherwise absent from the logs. Logging the
+        // list sent to meet-core whenever it changes records them, including who was already in the room at join or
+        // after a rejoin. The key is sorted so the 10 second refresh does not log an unchanged list.
+        let previousActiveUuidsKey: string | undefined;
+
         const updateActiveUuids = async () => {
             try {
                 const remoteParticipants = Array.from(room.remoteParticipants.values());
@@ -43,6 +50,17 @@ export const useParticipantEvents = () => {
                     ...remoteParticipants.map((participant) => participant.identity),
                 ];
                 const isAgentInLivekit = remoteParticipants.some((participant) => participant.isAgent);
+
+                if (logMlsRelatedEvents) {
+                    const activeUuidsKey = JSON.stringify({ uuids: [...allUuids].sort(), isAgentInLivekit });
+                    if (activeUuidsKey !== previousActiveUuidsKey) {
+                        previousActiveUuidsKey = activeUuidsKey;
+                        meetingLogger
+                            .withContext(MLS_LOG_CONTEXT)
+                            .info('LiveKit active participants', { uuids: allUuids, isAgentInLivekit });
+                    }
+                }
+
                 await meetCoreClient.setLivekitActiveUuids(allUuids, isAgentInLivekit);
             } catch (error) {
                 meetingLogger.error('Failed to update active uuids:', error);
@@ -172,5 +190,6 @@ export const useParticipantEvents = () => {
         areSoundNotificationsEnabled,
         isJoinLeaveSoundsFeatureEnabled,
         joinLeaveSoundsEnabledRef,
+        logMlsRelatedEvents,
     ]);
 };
