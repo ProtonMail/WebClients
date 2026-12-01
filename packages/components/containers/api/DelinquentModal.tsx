@@ -1,12 +1,12 @@
 import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { getInvoicesPathname } from '@proton/payments-hooks/invoices/helpers';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import SettingsLink from '../../components/link/SettingsLink';
 import type { ModalProps } from '../../components/modalTwo/Modal';
 import Prompt from '../../components/prompt/Prompt';
-import { getInvoicesPathname } from '../invoices/helpers';
 
 interface Props extends ModalProps {}
 

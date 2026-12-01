@@ -13,7 +13,7 @@ const mockOpenSubscriptionModal = vi.fn();
 vi.mock('@proton/account/userPermissions/hooks', () => ({ useCanUpdateBilling: vi.fn() }));
 vi.mock('@proton/account/entitlementCatalog/hooks', () => ({ useEntitlementChecksForOrgAndUser: vi.fn() }));
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: () => ({ APP_NAME: 'proton-account' }) }));
-vi.mock('../payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModal: () => [mockOpenSubscriptionModal, false],
 }));
 

@@ -9,8 +9,8 @@ import { VerticalStep } from '@proton/atoms/VerticalSteps/VerticalStep';
 import { VerticalSteps } from '@proton/atoms/VerticalSteps/VerticalSteps';
 import AppsLogos from '@proton/components/components/appsLogos/AppsLogos';
 import CycleSelector from '@proton/components/containers/payments/CycleSelector';
-import { getNormalizedPlanTitleToPlus } from '@proton/components/containers/payments/subscription/plusToPlusHelper';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
+import { getNormalizedPlanTitleToPlus } from '@proton/payments-hooks/subscription/plusToPlusHelper';
 import {
     getCheckoutRenewNoticeTextFromCheckResult,
     getTrialRenewalAmountDueNoticeText,

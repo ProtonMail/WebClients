@@ -7,6 +7,9 @@ import { Href } from '@proton/atoms/Href/Href';
 import { Pill } from '@proton/atoms/Pill/Pill';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+import { getReactivateSubscriptionAction } from '@proton/payments-hooks/subscription/helpers/subscriptionExpires';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { REACTIVATE_SOURCE } from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import type { ADDON_NAMES } from '@proton/payments/core/constants';
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import {
@@ -41,10 +44,7 @@ import isTruthy from '@proton/utils/isTruthy';
 import SettingsLink from '../../../../components/link/SettingsLink';
 import useSettingsLink from '../../../../components/link/useSettingsLink';
 import { useTrialOnlyPaymentMethods } from '../../../../hooks/useTrialOnlyPaymentMethods';
-import { REACTIVATE_SOURCE } from '../cancellationFlow/useCancellationTelemetry';
-import { getReactivateSubscriptionAction } from '../helpers/subscriptionExpires';
 import { getSubscriptionPanelText } from '../helpers/subscriptionPanelHelpers';
-import { useSubscriptionModalRaw } from '../subscriptionModalContext';
 import {
     BillingDateSection,
     FreeMeetFeatures,

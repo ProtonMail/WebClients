@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { getLumoFree2026Features, getLumoTierAllFeatures } from '@proton/components/containers/payments/features/lumo';
+import { getLumoFree2026Features, getLumoTierAllFeatures } from '@proton/payments-hooks/features/lumo';
 import type { CYCLE } from '@proton/payments/core/constants';
 import { PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import { getCurrencyFormattingConfig } from '@proton/payments/core/currencies';

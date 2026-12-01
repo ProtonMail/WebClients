@@ -8,6 +8,7 @@ import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButto
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { IcChevronUp } from '@proton/icons/icons/IcChevronUp';
+import type { UpsellFeature } from '@proton/payments-hooks/features/interface';
 import { CYCLE, type PLANS } from '@proton/payments/core/constants';
 import { isElectronApp } from '@proton/shared/lib/helpers/desktop';
 import clsx from '@proton/utils/clsx';
@@ -16,7 +17,6 @@ import Info from '../../../../components/link/Info';
 import useActiveBreakpoint from '../../../../hooks/useActiveBreakpoint';
 import { upgradeButtonClick } from '../../../desktop/openExternalLink';
 import { useHasInboxDesktopInAppPayments } from '../../../desktop/useHasInboxDesktopInAppPayments';
-import type { UpsellFeature } from '../../features/interface';
 import type { ButtonColor, ButtonShape, UpsellCta } from '../helpers/dashboard-upsells';
 
 import './UpsellPanelV2.scss';

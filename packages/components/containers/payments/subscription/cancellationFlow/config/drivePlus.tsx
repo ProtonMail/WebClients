@@ -3,10 +3,10 @@ import { c } from 'ttag';
 import { IcClock } from '@proton/icons/icons/IcClock';
 import { IcGift } from '@proton/icons/icons/IcGift';
 import { IcStorage } from '@proton/icons/icons/IcStorage';
+import { getPrioritySupport } from '@proton/payments-hooks/features/shared';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
-import { getPrioritySupport } from '../../../features/shared';
 import type { ConfirmationModal, PlanConfig, PlanConfigFeatures, PlanConfigTestimonial } from '../interface';
 import { getDefaultConfirmationModal, getDefaultReminder, getDefaultTestimonial } from './b2cCommonConfig';
 import type { ConfigProps } from './types';

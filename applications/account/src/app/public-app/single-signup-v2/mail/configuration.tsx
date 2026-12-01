@@ -2,27 +2,28 @@ import { c } from 'ttag';
 
 import AppsLogos from '@proton/components/components/appsLogos/AppsLogos';
 import MailLogo from '@proton/components/components/logo/MailLogo';
-import { getManageUserPermissionsAndAccessFeature } from '@proton/components/containers/payments/features/b2b';
+import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
+import { getManageUserPermissionsAndAccessFeature } from '@proton/payments-hooks/features/b2b';
 import {
     getCalendarAppFeature,
     getCalendarAppointmentScheduling,
     getSecurePersonalAndSharedCalendarFeature,
-} from '@proton/components/containers/payments/features/calendar';
+} from '@proton/payments-hooks/features/calendar';
 import {
     getCloudStorageAndSharingFeature,
     getDocumentEditor,
     getFreeMailStorageFeature,
     getShortStorageFeatureB2B,
     getStorageFeature,
-} from '@proton/components/containers/payments/features/drive';
+} from '@proton/payments-hooks/features/drive';
 import {
     getAdvancedAccountProtectionFeature,
     getAllPremiumServices,
     getScribeFeature,
     getSupport,
     getUsersFeature,
-} from '@proton/components/containers/payments/features/highlights';
-import { getPrivateAIChatFeature } from '@proton/components/containers/payments/features/lumo';
+} from '@proton/payments-hooks/features/highlights';
+import { getPrivateAIChatFeature } from '@proton/payments-hooks/features/lumo';
 import {
     getDataRetentionPoliciesFeature,
     getFoldersAndLabelsFeature,
@@ -30,18 +31,14 @@ import {
     getNDomainsFeature,
     getNMessagesFeature,
     getProtonScribe,
-} from '@proton/components/containers/payments/features/mail';
+} from '@proton/payments-hooks/features/mail';
 import {
     PAID_MAX_PARTICIPANTS,
     PAID_PREMIUM_MAX_PARTICIPANTS,
     getVideoMeetingsFeature,
-} from '@proton/components/containers/payments/features/meet';
-import { getPasswordManagerToSecureCredentialsFeature } from '@proton/components/containers/payments/features/pass';
-import {
-    getB2BVPNConnectionsPerUserFeature,
-    getVPNWithNetShieldFeature,
-} from '@proton/components/containers/payments/features/vpn';
-import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
+} from '@proton/payments-hooks/features/meet';
+import { getPasswordManagerToSecureCredentialsFeature } from '@proton/payments-hooks/features/pass';
+import { getB2BVPNConnectionsPerUserFeature, getVPNWithNetShieldFeature } from '@proton/payments-hooks/features/vpn';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { APPS, BRAND_NAME, FAMILY_MAX_USERS, MAIL_APP_NAME, MAIL_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { everythingInPlanOrAppNamePlusText } from '@proton/shared/lib/i18n/ttag';

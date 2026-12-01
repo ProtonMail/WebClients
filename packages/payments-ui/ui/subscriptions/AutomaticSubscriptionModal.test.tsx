@@ -4,13 +4,13 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 import type { Mock, MockInstance } from 'vitest';
 
 import { getModelState } from '@proton/account/testing/getModelState';
-import { SubscriptionModalContext } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
 import { mockOrganizationApi } from '@proton/components/hooks/helpers/tests/vitest/useOrganization';
 import { mockStatusApi } from '@proton/components/hooks/helpers/tests/vitest/usePaymentStatus';
 import { mockPlansApi } from '@proton/components/hooks/helpers/tests/vitest/usePlans';
 import { mockSubscriptionApi } from '@proton/components/hooks/helpers/tests/vitest/useSubscription';
 import { mockDefaultBreakpoints } from '@proton/components/testing/mockUseActiveBreakpoint';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
+import { SubscriptionModalContext } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import type { CheckSubscriptionData } from '@proton/payments/core/api/api';
 import { getOptimisticCheckResult } from '@proton/payments/core/checkout';
 import {

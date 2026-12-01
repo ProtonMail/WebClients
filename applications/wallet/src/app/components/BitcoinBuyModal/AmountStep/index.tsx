@@ -17,7 +17,6 @@ import CountrySelect from '@proton/components/components/country/CountrySelect';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import InputFieldStackedGroup from '@proton/components/components/inputFieldStacked/InputFieldStackedGroup';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
 import useLoading from '@proton/hooks/useLoading';
 import type { IconComponent } from '@proton/icons/component';
 import { IcBoltFilled } from '@proton/icons/icons/IcBoltFilled';
@@ -25,6 +24,7 @@ import { IcBrandApple } from '@proton/icons/icons/IcBrandApple';
 import { IcCreditCard } from '@proton/icons/icons/IcCreditCard';
 import { IcPassCreditCard } from '@proton/icons/icons/IcPassCreditCard';
 import { IcPassJson } from '@proton/icons/icons/IcPassJson';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { PLANS } from '@proton/payments/core/constants';
 import aztecoLogo from '@proton/styles/assets/img/brand/azteco.svg';
 import banxaLogo from '@proton/styles/assets/img/brand/banxa.svg';
@@ -176,7 +176,7 @@ export const AmountStep = ({ onConfirm, country: inputCountry, preselectedQuote,
     const [organization] = useOrganization();
     const currentPlan = organization?.PlanName;
 
-    const [openSubscriptionModal] = useSubscriptionModal();
+    const openSubscriptionModal = useSubscriptionModalRaw();
 
     const { createNotification } = useNotifications();
 

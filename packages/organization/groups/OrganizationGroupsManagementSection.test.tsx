@@ -27,7 +27,7 @@ vi.mock('@proton/features/useFeature', () => ({
     default: () => ({ feature: undefined, update: vi.fn(), loading: false }),
 }));
 vi.mock('@proton/redux-shared-store/sharedProvider', () => ({ useDispatch: () => mockDispatch }));
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModal: () => [vi.fn(), false],
 }));
 vi.mock('./context/GroupsManagementContext', () => ({

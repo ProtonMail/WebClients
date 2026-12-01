@@ -2,6 +2,7 @@ import { format, fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import useCancellationTelemetry, { REACTIVATE_SOURCE } from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { PLANS } from '@proton/payments/core/constants';
 import { getRenewalTime } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -11,7 +12,6 @@ import SettingsLink from '../../../../components/link/SettingsLink';
 import type { ModalProps } from '../../../../components/modalTwo/Modal';
 import Prompt from '../../../../components/prompt/Prompt';
 import useEventManager from '../../../../hooks/useEventManager';
-import useCancellationTelemetry, { REACTIVATE_SOURCE } from './useCancellationTelemetry';
 
 interface Props extends ModalProps {
     subscription: Subscription;

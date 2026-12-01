@@ -9,6 +9,7 @@ import { subscriptionThunk } from '@proton/account/subscription';
 import { userThunk } from '@proton/account/user';
 import { useConfig } from '@proton/app-context/useConfig';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
+import { useOptionalSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getPreferredCurrency } from '@proton/payments/core/currencies';
 import { createMultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
@@ -20,7 +21,6 @@ import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
 import { useGetFlag } from '@proton/unleash/useGetFlag';
 import noop from '@proton/utils/noop';
 
-import { useOptionalSubscriptionModalRaw } from '../../../../containers/payments/subscription/subscriptionModalContext';
 import { getUpsellConfig } from '../../config/getUpsellConfig';
 import { getMailUpsellConfig } from '../config/getUpsellModalConfig';
 import type { UpsellModalConfig } from '../interface';

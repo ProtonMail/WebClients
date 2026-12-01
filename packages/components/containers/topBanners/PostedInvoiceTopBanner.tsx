@@ -5,10 +5,10 @@ import { POSTED_INVOICE_BANNER_MAX_AGE, POSTED_INVOICE_BANNER_STORAGE_KEY } from
 import { usePaymentsInit } from '@proton/account/paymentsInit/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { usePersistedState } from '@proton/hooks/usePersistedState';
+import { getInvoicesPathname } from '@proton/payments-hooks/invoices/helpers';
 import { dateLocale } from '@proton/shared/lib/i18n';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import { getInvoicesPathname } from '../invoices/helpers';
 import TopBanner from './TopBanner';
 
 /**

@@ -6,12 +6,12 @@ import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
+import { getNormalizedPlanTitleToPlus } from '@proton/payments-hooks/subscription/plusToPlusHelper';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { Currency } from '@proton/payments/core/interface';
 import { getPlanByName } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { BRAND_NAME, DARK_WEB_MONITORING_NAME } from '@proton/shared/lib/constants';
 
-import { getNormalizedPlanTitleToPlus } from '../../../../containers/payments/subscription/plusToPlusHelper';
 import Price from '../../../price/Price';
 import { PostSignupOneDollarCheck } from '../PostSignupOneDollar/components/PostSignupOneDollarCheck';
 

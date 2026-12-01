@@ -13,8 +13,8 @@ import {
 } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { getDownloadAppText } from '@proton/components/containers/account/dashboard/shared/DashboardMoreInfoSection/helpers';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
 import { getTelemetryUserTier } from '@proton/components/helpers/getTelemetryUserTier';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { hasAnyPlusWithoutVPN, hasFree } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';

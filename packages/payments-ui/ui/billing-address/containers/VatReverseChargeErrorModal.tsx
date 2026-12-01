@@ -10,7 +10,7 @@ import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
-import { getInvoicesPathname } from '@proton/components/containers/invoices/helpers';
+import { getInvoicesPathname } from '@proton/payments-hooks/invoices/helpers';
 
 interface VatReverseChargeErrorModalInputs {
     onCancel?: () => void;

@@ -2,43 +2,6 @@ import { c } from 'ttag';
 
 import AppsLogos from '@proton/components/components/appsLogos/AppsLogos';
 import PassLogo from '@proton/components/components/logo/PassLogo';
-import {
-    getPassDarkWebMonitoring,
-    getPassKeys,
-    getPassMonitor,
-} from '@proton/components/containers/payments/features/highlights';
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
-import {
-    get2FAAuthenticator,
-    get2FAAuthenticatorText,
-    getActivityLogText,
-    getAdvancedAliasFeatures,
-    getDevices,
-    getDevicesAndAliases,
-    getFileAttachments,
-    getLoginsAndNotes,
-    getLoginsAndNotesText,
-    getPassCli,
-    getPassUsers,
-    getPassUsersText,
-    getSecureSharingText,
-    getSecureVaultSharing,
-    getSecureVaultSharingText,
-    getTeamPoliciesText,
-    getUnlimitedHideMyEmailAliasesText,
-    getVaultSharing,
-} from '@proton/components/containers/payments/features/pass';
-import {
-    getPassB2BBasicSignupPlan,
-    getPassBusinessSignupPlan,
-    getPassEssentialsSignupPlan,
-} from '@proton/components/containers/payments/features/plan';
-import {
-    getAdvancedVPNCustomizations,
-    getNetShield,
-    getProtectDevices,
-    getVPNSpeed,
-} from '@proton/components/containers/payments/features/vpn';
 import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
 import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcArrowUpFromSquare } from '@proton/icons/icons/IcArrowUpFromSquare';
@@ -59,6 +22,39 @@ import { IcPassPasskey } from '@proton/icons/icons/IcPassPasskey';
 import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcUserPlus } from '@proton/icons/icons/IcUserPlus';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
+import { getPassDarkWebMonitoring, getPassKeys, getPassMonitor } from '@proton/payments-hooks/features/highlights';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import {
+    get2FAAuthenticator,
+    get2FAAuthenticatorText,
+    getActivityLogText,
+    getAdvancedAliasFeatures,
+    getDevices,
+    getDevicesAndAliases,
+    getFileAttachments,
+    getLoginsAndNotes,
+    getLoginsAndNotesText,
+    getPassCli,
+    getPassUsers,
+    getPassUsersText,
+    getSecureSharingText,
+    getSecureVaultSharing,
+    getSecureVaultSharingText,
+    getTeamPoliciesText,
+    getUnlimitedHideMyEmailAliasesText,
+    getVaultSharing,
+} from '@proton/payments-hooks/features/pass';
+import {
+    getPassB2BBasicSignupPlan,
+    getPassBusinessSignupPlan,
+    getPassEssentialsSignupPlan,
+} from '@proton/payments-hooks/features/plan';
+import {
+    getAdvancedVPNCustomizations,
+    getNetShield,
+    getProtectDevices,
+    getVPNSpeed,
+} from '@proton/payments-hooks/features/vpn';
 import { ADDON_NAMES, CYCLE, PLANS, PLAN_NAMES, TRIAL_MAX_USERS } from '@proton/payments/core/constants';
 import {
     APPS,

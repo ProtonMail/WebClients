@@ -9,9 +9,9 @@ import {
     DashboardMoreInfoSectionTag,
     DashboardMoreInfoSections,
 } from '@proton/components/containers/account/dashboard/shared/DashboardMoreInfoSection/DashboardMoreInfoSection';
-import { useSubscriptionModalRaw } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { getTelemetryUserTier } from '@proton/components/helpers/getTelemetryUserTier';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { hasAnyPlusWithoutVPN } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';

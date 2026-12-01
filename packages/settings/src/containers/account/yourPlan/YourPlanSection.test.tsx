@@ -64,7 +64,7 @@ mockUseGetPendingUserInvitations.mockReturnValue(async () => []);
 vi.mock('@proton/components/hooks/useLoad');
 
 const { mockOpenSubscriptionModal } = vi.hoisted(() => ({ mockOpenSubscriptionModal: vi.fn() }));
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     __esModule: true,
     useSubscriptionModal: () => [mockOpenSubscriptionModal],
     useSubscriptionModalRaw: () => mockOpenSubscriptionModal,

@@ -5,6 +5,7 @@ import { useGetPaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import useLoading from '@proton/hooks/useLoading';
+import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { changeRenewState } from '@proton/payments/core/api/api';
 import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
@@ -13,7 +14,6 @@ import noop from '@proton/utils/noop';
 
 import type { DropdownActionProps } from '../../../../components/dropdown/DropdownActions';
 import useEventManager from '../../../../hooks/useEventManager';
-import useCancellationTelemetry from '../cancellationFlow/useCancellationTelemetry';
 import type { SubscriptionRow } from './getSubscriptionRows';
 
 /**

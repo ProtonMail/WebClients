@@ -13,7 +13,7 @@ import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
 import { TransferManagerBannerType } from '../transferManager.store';
 import { TransferManagerBanner } from './TransferManagerBanner';
 
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModalRaw: () => vi.fn(),
 }));
 

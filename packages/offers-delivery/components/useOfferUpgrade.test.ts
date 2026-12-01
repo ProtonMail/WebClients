@@ -2,7 +2,7 @@ import { renderHook } from '@testing-library/react';
 
 import { useConfig } from '@proton/app-context/useConfig';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import { useOptionalSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
+import { useOptionalSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { APPS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { CYCLE, PLANS } from '@proton/shared/lib/payments/constants';
@@ -14,7 +14,7 @@ vi.mock('@proton/components/components/link/useSettingsLink', () => ({ __esModul
 vi.mock('@proton/components/containers/desktop/useHasInboxDesktopInAppPayments', () => ({
     useHasInboxDesktopInAppPayments: () => false,
 }));
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useOptionalSubscriptionModal: vi.fn(),
 }));
 

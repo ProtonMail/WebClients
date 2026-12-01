@@ -1,9 +1,9 @@
 import { useUser } from '@proton/account/user/hooks';
+import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
 import Modal from '../../../../components/modalTwo/Modal';
 import { useModalTwoPromise } from '../../../../components/modalTwo/useModalTwo';
-import useCancellationTelemetry from '../cancellationFlow/useCancellationTelemetry';
 import FeedbackDowngradeContent, { isKeepSubscription } from '../content/FeedbackDowngradeContent';
 import type { FeedbackDowngradeFormData, FeedbackDowngradeResult } from '../content/interface';
 import type { SubscriptionCancellationStep, SubscriptionCancellationStepConfig } from './types';

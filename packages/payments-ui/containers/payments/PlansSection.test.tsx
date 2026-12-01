@@ -38,8 +38,8 @@ vi.mock('@proton/payments-hooks/react-extensions/usePaymentsApi', () => ({
 vi.mock('@proton/payments-hooks/client-extensions/useAutomaticCurrency', () => ({
     useAutomaticCurrency: () => ['CHF', false],
 }));
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext', async () => ({
-    ...(await vi.importActual<object>('@proton/components/containers/payments/subscription/subscriptionModalContext')),
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', async () => ({
+    ...(await vi.importActual<object>('@proton/payments-hooks/subscription/subscriptionModalContext')),
     useSubscriptionModal: () => [vi.fn(), false],
 }));
 vi.mock('./plansSectionTelemetry', () => ({

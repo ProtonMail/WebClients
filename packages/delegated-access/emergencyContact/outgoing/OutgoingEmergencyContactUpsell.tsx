@@ -4,7 +4,7 @@ import { useOutgoingController } from '@proton/account/delegatedAccess/shared/Ou
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import type { Upsell } from '@proton/components/containers/payments/subscription/helpers/dashboard-upsells';
 import { useGetUpsell } from '@proton/components/containers/payments/subscription/helpers/useGetUpsell';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import {
     type APP_NAMES,

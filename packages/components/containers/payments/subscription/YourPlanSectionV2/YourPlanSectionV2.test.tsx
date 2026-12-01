@@ -21,7 +21,7 @@ const mockUseConfig = useConfig as MockedFunction<any>;
 vi.mock('../../../../hooks/useLoad');
 
 const mockOpenSubscriptionModal = vi.fn();
-vi.mock('../subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     __esModule: true,
     useSubscriptionModal: () => [mockOpenSubscriptionModal, false],
     useSubscriptionModalRaw: () => mockOpenSubscriptionModal,

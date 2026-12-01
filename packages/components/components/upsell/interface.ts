@@ -1,6 +1,5 @@
+import type { PlanCardFeatureIcon } from '@proton/payments-hooks/features/interface';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
-
-import type { PlanCardFeatureIcon } from '../../containers/payments/features/interface';
 
 export interface UpsellFeature {
     getText: (scribeToLumo?: boolean) => string;

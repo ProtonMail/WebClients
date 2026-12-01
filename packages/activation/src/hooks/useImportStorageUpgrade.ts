@@ -1,5 +1,5 @@
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import { useOptionalSubscriptionModalRaw } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
+import { useOptionalSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 
 /**

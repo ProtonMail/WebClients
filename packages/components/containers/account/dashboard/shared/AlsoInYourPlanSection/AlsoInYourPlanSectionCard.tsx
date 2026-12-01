@@ -6,10 +6,10 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { DashboardCard, DashboardCardContent, DashboardCardImage } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGridSection } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 
 import ProductLink from '../../../../app/ProductLink';
-import type { PlanCardFeatureDefinition } from '../../../../payments/features/interface';
 import { PlanCardFeatureList } from '../../../../payments/subscription/PlanCardFeatures';
 
 interface Configuration {

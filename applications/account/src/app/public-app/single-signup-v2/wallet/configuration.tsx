@@ -1,8 +1,12 @@
 import { c } from 'ttag';
 
 import WalletLogo from '@proton/components/components/logo/WalletLogo';
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
-import { getNDomainsFeatureText } from '@proton/components/containers/payments/features/mail';
+import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
+import { IcLock } from '@proton/icons/icons/IcLock';
+import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
+import { IcUser } from '@proton/icons/icons/IcUser';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import { getNDomainsFeatureText } from '@proton/payments-hooks/features/mail';
 import {
     FREE_WALLETS,
     FREE_WALLET_ACCOUNTS,
@@ -14,11 +18,7 @@ import {
     getWalletAccounts,
     getWalletEmailAddresses,
     getWallets,
-} from '@proton/components/containers/payments/features/wallet';
-import { PlanCardFeatureList } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
-import { IcLock } from '@proton/icons/icons/IcLock';
-import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
-import { IcUser } from '@proton/icons/icons/IcUser';
+} from '@proton/payments-hooks/features/wallet';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import {
     APPS,

@@ -2,7 +2,7 @@ import { fireEvent, screen } from '@testing-library/dom';
 import { type Mock, vi } from 'vitest';
 
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import { SubscriptionModalContext } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
+import { SubscriptionModalContext } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 
 import { resetOauthDraft } from '../../../../logic/draft/oauthDraft/oauthDraft.actions';

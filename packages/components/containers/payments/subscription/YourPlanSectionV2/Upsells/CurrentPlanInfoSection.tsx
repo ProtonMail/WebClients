@@ -7,6 +7,19 @@ import { DashboardCard, DashboardCardContent, DashboardCardImage } from '@proton
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
+import { getStorageFeature, getSyncAndBackupFeature, getVersionHistory } from '@proton/payments-hooks/features/drive';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import {
+    getFoldersAndLabelsFeature,
+    getNAddressesFeature,
+    getNDomainsFeature,
+} from '@proton/payments-hooks/features/mail';
+import {
+    PASS_PLUS_VAULTS,
+    get2FAAuthenticator,
+    getHideMyEmailAliases,
+    getVaults,
+} from '@proton/payments-hooks/features/pass';
 import { usePayments } from '@proton/payments-hooks/ui/context/paymentsContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Currency, Cycle } from '@proton/payments/core/interface';
@@ -28,10 +41,6 @@ import MailLogo from '../../../../../components/logo/MailLogo';
 import PassLogo from '../../../../../components/logo/PassLogo';
 import VpnLogo from '../../../../../components/logo/VpnLogo';
 import SubscriptionEndsBannerV2 from '../../../../topBanners/SubscriptionEndsBannerV2';
-import { getStorageFeature, getSyncAndBackupFeature, getVersionHistory } from '../../../features/drive';
-import type { PlanCardFeatureDefinition } from '../../../features/interface';
-import { getFoldersAndLabelsFeature, getNAddressesFeature, getNDomainsFeature } from '../../../features/mail';
-import { PASS_PLUS_VAULTS, get2FAAuthenticator, getHideMyEmailAliases, getVaults } from '../../../features/pass';
 import { PlanCardFeatureList } from '../../PlanCardFeatures';
 import UpsellPrice from '../../panels/components/UpsellPrice';
 import { CycleSelector } from '../CycleSelector';

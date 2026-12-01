@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import { useSubscriptionModalRaw } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import type { PlanIDs } from '@proton/payments/core/interface';
 import {
     type MaybeFreeSubscription,

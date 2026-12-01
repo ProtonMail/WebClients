@@ -15,12 +15,12 @@ import { usePaidUsersNudgeTelemetry } from '@proton/components/components/topnav
 import { useDrivePostSignupOneDollarTelemetry } from '@proton/components/components/topnavbar/TopNavbarPostSignupPromo/PostSignupOneDollar/DrivePostSignupOneDollar/useDrivePostSignupOneDollarTelemetry';
 import { useHasInboxDesktopInAppPayments } from '@proton/components/containers/desktop/useHasInboxDesktopInAppPayments';
 import InAppPurchaseModal from '@proton/components/containers/payments/subscription/InAppPurchaseModal';
+import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
+import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import type {
     OpenCallbackProps,
     SubscriptionOverridableStep,
-} from '@proton/components/containers/payments/subscription/subscriptionModalTypes';
-import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
+} from '@proton/payments-hooks/subscription/subscriptionModalTypes';
 import type { BillingAddressExtended } from '@proton/payments/core/billing-address/billing-address';
 import { COUPON_CODES, PLANS } from '@proton/payments/core/constants';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';

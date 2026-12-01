@@ -7,7 +7,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import type { PostSubscriptionFlowName } from '@proton/components/containers/payments/subscription/postSubscription/interface';
-import type { SubscriptionOverridableStep } from '@proton/components/containers/payments/subscription/subscriptionModalTypes';
+import type { SubscriptionOverridableStep } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
 import { PLANS } from '@proton/payments/core/constants';
 import type { PlanIDs } from '@proton/payments/core/interface';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';

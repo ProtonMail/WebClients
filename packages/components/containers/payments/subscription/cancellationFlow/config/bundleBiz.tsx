@@ -12,6 +12,8 @@ import { IcShieldHalfFilled } from '@proton/icons/icons/IcShieldHalfFilled';
 import { IcStorage } from '@proton/icons/icons/IcStorage';
 import { IcTv } from '@proton/icons/icons/IcTv';
 import { IcVideoCamera } from '@proton/icons/icons/IcVideoCamera';
+import { PAID_PREMIUM_MAX_PARTICIPANTS } from '@proton/payments-hooks/features/meet';
+import { getPrioritySupport } from '@proton/payments-hooks/features/shared';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import {
     APPS,
@@ -26,8 +28,6 @@ import {
 } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
-import { PAID_PREMIUM_MAX_PARTICIPANTS } from '../../../features/meet';
-import { getPrioritySupport } from '../../../features/shared';
 import { getScribeWritingAssistantText } from '../../assistant/helpers';
 import type {
     ConfirmationModal,

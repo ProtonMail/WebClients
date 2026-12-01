@@ -1,4 +1,4 @@
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
 import {
     getAccessAllCountries,
     getBandwidth,
@@ -16,7 +16,7 @@ import {
     getSplitTunnel,
     getTor,
     getUnlockStreaming,
-} from '@proton/components/containers/payments/features/vpn';
+} from '@proton/payments-hooks/features/vpn';
 
 export const paidFeatures: PlanCardFeatureDefinition[] = [
     getUnlockStreaming(),

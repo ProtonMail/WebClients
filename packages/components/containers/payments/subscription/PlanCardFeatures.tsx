@@ -8,6 +8,9 @@ import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcFire } from '@proton/icons/icons/IcFire';
 import type { IconSize } from '@proton/icons/types';
+import type { AllFeatures } from '@proton/payments-hooks/features';
+import { getFeatureDefinitions } from '@proton/payments-hooks/features';
+import type { PlanCardFeatureDefinition, ShortPlan } from '@proton/payments-hooks/features/interface';
 import { PLANS } from '@proton/payments/core/constants';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 import { APPS } from '@proton/shared/lib/constants';
@@ -24,9 +27,6 @@ import PassLogo from '../../../components/logo/PassLogo';
 import VpnLogo from '../../../components/logo/VpnLogo';
 import WalletLogo from '../../../components/logo/WalletLogo';
 import useActiveBreakpoint from '../../../hooks/useActiveBreakpoint';
-import type { AllFeatures } from '../features';
-import { getFeatureDefinitions } from '../features';
-import type { PlanCardFeatureDefinition, ShortPlan } from '../features/interface';
 
 interface FeatureListProps extends Omit<PlanCardFeatureListProps, 'features' | 'keyFeatures'> {
     featureArray: PlanCardFeatureDefinition[];

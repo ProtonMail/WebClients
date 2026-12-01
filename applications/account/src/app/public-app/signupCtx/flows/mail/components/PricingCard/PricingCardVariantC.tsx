@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
-import { FREE_PASS_ALIASES } from '@proton/components/containers/payments/features/pass';
 import { PlanIcon } from '@proton/components/containers/payments/subscription/YourPlanSectionV2/PlanIcon';
+import { FREE_PASS_ALIASES } from '@proton/payments-hooks/features/pass';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import {
     APPS,

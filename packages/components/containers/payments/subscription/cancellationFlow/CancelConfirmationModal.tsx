@@ -4,6 +4,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
+import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 
 import SettingsLink from '../../../../components/link/SettingsLink';
 import type { ModalProps } from '../../../../components/modalTwo/Modal';
@@ -14,7 +15,6 @@ import ModalTwoHeader from '../../../../components/modalTwo/ModalHeader';
 import StripedItem from '../../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../../components/stripedList/StripedList';
 import type { ConfirmationModal } from './interface';
-import useCancellationTelemetry from './useCancellationTelemetry';
 
 interface Props extends ModalProps, ConfirmationModal {
     ctaText: string;

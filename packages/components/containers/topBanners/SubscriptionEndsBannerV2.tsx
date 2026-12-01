@@ -4,6 +4,12 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
+import {
+    getReactivateSubscriptionAction,
+    getSubscriptionExpiresDaysLeft,
+    getSubscriptionExpiresText,
+} from '@proton/payments-hooks/subscription/helpers/subscriptionExpires';
+import { REACTIVATE_SOURCE } from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import { hasDeprecatedVPN, hasVPN2024, subscriptionExpires } from '@proton/payments/core/subscription/helpers';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/interface';
 import { isFreeSubscription } from '@proton/payments/core/type-guards';
@@ -12,12 +18,6 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 
 import SettingsLink from '../../components/link/SettingsLink';
-import { REACTIVATE_SOURCE } from '../payments/subscription/cancellationFlow/useCancellationTelemetry';
-import {
-    getReactivateSubscriptionAction,
-    getSubscriptionExpiresDaysLeft,
-    getSubscriptionExpiresText,
-} from '../payments/subscription/helpers/subscriptionExpires';
 
 interface Props {
     app: APP_NAMES;

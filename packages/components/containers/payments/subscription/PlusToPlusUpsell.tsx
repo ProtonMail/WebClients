@@ -2,6 +2,7 @@ import { c } from 'ttag';
 
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
+import { getNormalizedPlanTitles } from '@proton/payments-hooks/subscription/plusToPlusHelper';
 import { PLANS } from '@proton/payments/core/constants';
 import { getPlan } from '@proton/payments/core/subscription/helpers';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
@@ -13,7 +14,6 @@ import ModalTwoContent from '../../../components/modalTwo/ModalContent';
 import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 import getBoldFormattedText from '../../../helpers/getBoldFormattedText';
 import PlusUnlimitedComparison from './PlusUnlimitedComparison';
-import { getNormalizedPlanTitles } from './plusToPlusHelper';
 
 interface Props extends Omit<ModalProps, 'title' | 'onClose'> {
     onUpgrade: () => void;

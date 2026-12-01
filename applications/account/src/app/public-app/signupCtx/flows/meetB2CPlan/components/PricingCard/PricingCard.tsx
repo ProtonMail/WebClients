@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import Price from '@proton/components/components/price/Price';
 import CycleSelector from '@proton/components/containers/payments/CycleSelector';
+import { IcBagPercentFilled } from '@proton/icons/icons/IcBagPercentFilled';
 import {
     FREE_MAX_ACTIVE_MEETINGS,
     FREE_MAX_MEETINGS_PER_DAY,
@@ -16,8 +17,7 @@ import {
     getMaxParticipantsText,
     getMeetMeetingRecordingText,
     getMeetingMaxLengthText,
-} from '@proton/components/containers/payments/features/meet';
-import { IcBagPercentFilled } from '@proton/icons/icons/IcBagPercentFilled';
+} from '@proton/payments-hooks/features/meet';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { type CheckoutView, createCheckoutView } from '@proton/payments-ui/ui/headless-checkout/checkout-view';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';

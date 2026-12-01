@@ -5,35 +5,6 @@ import LumoLogo from '@proton/components/components/logo/LumoLogo';
 import MeetLogo from '@proton/components/components/logo/MeetLogo';
 import PassLogo from '@proton/components/components/logo/PassLogo';
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
-import {
-    getDocumentEditor,
-    getShortStorageFeatureB2B,
-    getSyncAndBackupFeature,
-    getVersionHistory,
-} from '@proton/components/containers/payments/features/drive';
-import {
-    getFullChatHistoryText,
-    getUnlimitedChatsText,
-    getWebSearchAccess,
-} from '@proton/components/containers/payments/features/lumo';
-import { getNDomainsFeatureText } from '@proton/components/containers/payments/features/mail';
-import {
-    PAID_MAX_PARTICIPANTS,
-    getMaxParticipantsText,
-    getMeetMeetingRecordingText,
-    getMeetingMaxLengthText,
-} from '@proton/components/containers/payments/features/meet';
-import {
-    PASS_BIZ_VAULTS,
-    get2FAAuthenticatorText,
-    getNVaultsText,
-    getUnlimitedHideMyEmailAliasesText,
-} from '@proton/components/containers/payments/features/pass';
-import {
-    getB2BHighSpeedVPNConnectionsText,
-    getNetShieldText,
-    getVPNSpeed,
-} from '@proton/components/containers/payments/features/vpn';
 import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcBolt } from '@proton/icons/icons/IcBolt';
 import { IcBrandProtonDrive } from '@proton/icons/icons/IcBrandProtonDrive';
@@ -49,6 +20,31 @@ import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcSpeechBubble } from '@proton/icons/icons/IcSpeechBubble';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import { IcVault } from '@proton/icons/icons/IcVault';
+import {
+    getDocumentEditor,
+    getShortStorageFeatureB2B,
+    getSyncAndBackupFeature,
+    getVersionHistory,
+} from '@proton/payments-hooks/features/drive';
+import {
+    getFullChatHistoryText,
+    getUnlimitedChatsText,
+    getWebSearchAccess,
+} from '@proton/payments-hooks/features/lumo';
+import { getNDomainsFeatureText } from '@proton/payments-hooks/features/mail';
+import {
+    PAID_MAX_PARTICIPANTS,
+    getMaxParticipantsText,
+    getMeetMeetingRecordingText,
+    getMeetingMaxLengthText,
+} from '@proton/payments-hooks/features/meet';
+import {
+    PASS_BIZ_VAULTS,
+    get2FAAuthenticatorText,
+    getNVaultsText,
+    getUnlimitedHideMyEmailAliasesText,
+} from '@proton/payments-hooks/features/pass';
+import { getB2BHighSpeedVPNConnectionsText, getNetShieldText, getVPNSpeed } from '@proton/payments-hooks/features/vpn';
 import { PLANS } from '@proton/payments/core/constants';
 import {
     DRIVE_SHORT_APP_NAME,

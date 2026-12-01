@@ -13,6 +13,16 @@ import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButto
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
+import { getDocumentEditor, getStorageFeature, getVersionHistory } from '@proton/payments-hooks/features/drive';
+import type { UpsellFeature } from '@proton/payments-hooks/features/interface';
+import { getNAddressesFeature, getNDomainsFeature } from '@proton/payments-hooks/features/mail';
+import {
+    get2FAAuthenticator,
+    getDarkWebMonitoring,
+    getHideMyEmailAliases,
+    getSecureVaultSharing,
+} from '@proton/payments-hooks/features/pass';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import {
@@ -45,16 +55,6 @@ import useModalState from '../../../components/modalTwo/useModalState';
 import StripedItem from '../../../components/stripedList/StripedItem';
 import { StripedList } from '../../../components/stripedList/StripedList';
 import getBoldFormattedText from '../../../helpers/getBoldFormattedText';
-import { getDocumentEditor, getStorageFeature, getVersionHistory } from '../../payments/features/drive';
-import type { UpsellFeature } from '../../payments/features/interface';
-import { getNAddressesFeature, getNDomainsFeature } from '../../payments/features/mail';
-import {
-    get2FAAuthenticator,
-    getDarkWebMonitoring,
-    getHideMyEmailAliases,
-    getSecureVaultSharing,
-} from '../../payments/features/pass';
-import { useSubscriptionModal } from '../../payments/subscription/subscriptionModalContext';
 import { ReferralTrialInfoModal } from '../../referral/components/ReferralTrialInfo/ReferralTrialInfo';
 import TopBanner from '../TopBanner';
 

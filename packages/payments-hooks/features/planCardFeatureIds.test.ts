@@ -4,7 +4,7 @@ import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrappe
 import { getTestPlans } from '@proton/payments/testing/data-plans';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 
-import { getAllFeatures, getFeatureDefinitions } from './index';
+import { getAllFeatures, getFeatureDefinitions } from '.';
 import { getShortPlan } from './plan';
 
 /**

@@ -6,6 +6,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGridSection } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { getPricePerCycle } from '@proton/payments/core/price-helpers';
@@ -17,7 +18,6 @@ import { getExploreText } from '@proton/shared/lib/apps/i18n';
 import getBoldFormattedText from '../../../../../helpers/getBoldFormattedText';
 import useLoad from '../../../../../hooks/useLoad';
 import { PromotionBanner } from '../../../../banner/PromotionBanner';
-import { useSubscriptionModal } from '../../subscriptionModalContext';
 import bundleLogo from '../images/bundle.svg';
 
 const BundleUpsellBanner = () => {

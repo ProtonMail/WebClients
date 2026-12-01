@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react';
 
 import { useOrganization } from '@proton/account/organization/hooks';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CommonFeatureFlag, MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -15,7 +15,7 @@ vi.mocked(useOrganization).mockReturnValue([{ Settings: { ShowScribeWritingAssis
 vi.mock('@proton/components/hooks/assistant/useAssistantFeatureEnabled');
 vi.mocked(useAssistantFeatureEnabled).mockReturnValue({ paymentsEnabled: true } as any);
 
-vi.mock('@proton/components/containers/payments/subscription/subscriptionModalContext');
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext');
 vi.mocked(useSubscriptionModal).mockReturnValue([vi.fn(), false, true]);
 
 vi.mock('@proton/unleash/useFlag');

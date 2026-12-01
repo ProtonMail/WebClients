@@ -2,6 +2,16 @@ import { c } from 'ttag';
 
 import LumoLogo from '@proton/components/components/logo/LumoLogo';
 import {
+    PlanCardFeatureList,
+    PlanCardFeaturesIntro,
+} from '@proton/components/containers/payments/subscription/PlanCardFeatures';
+import { IcAlias } from '@proton/icons/icons/IcAlias';
+import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
+import { IcEyeSlash } from '@proton/icons/icons/IcEyeSlash';
+import { IcLock } from '@proton/icons/icons/IcLock';
+import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
+import { IcMapPin } from '@proton/icons/icons/IcMapPin';
+import {
     getAccessToAdvancedAI,
     getChatHistory,
     getDailyChats,
@@ -17,17 +27,7 @@ import {
     getUploadAndQuery,
     getWebSearchAccess,
     getZeroAccessEncryption,
-} from '@proton/components/containers/payments/features/lumo';
-import {
-    PlanCardFeatureList,
-    PlanCardFeaturesIntro,
-} from '@proton/components/containers/payments/subscription/PlanCardFeatures';
-import { IcAlias } from '@proton/icons/icons/IcAlias';
-import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
-import { IcEyeSlash } from '@proton/icons/icons/IcEyeSlash';
-import { IcLock } from '@proton/icons/icons/IcLock';
-import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
-import { IcMapPin } from '@proton/icons/icons/IcMapPin';
+} from '@proton/payments-hooks/features/lumo';
 import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import { APPS, BRAND_NAME, LUMO_APP_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';

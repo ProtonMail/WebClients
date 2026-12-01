@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
 import type { PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { FreePlanDefault, Plan } from '@proton/shared/lib/payments/plan/interface';
@@ -9,7 +10,6 @@ import Modal from '../../../components/modalTwo/Modal';
 import ModalContent from '../../../components/modalTwo/ModalContent';
 import ModalHeader from '../../../components/modalTwo/ModalHeader';
 import type { ModalTwoPromiseHandlers } from '../../../components/modalTwo/useModalTwo';
-import useCancellationTelemetry from './cancellationFlow/useCancellationTelemetry';
 import { UpsellModalPanel } from './panels/UpsellModalPanel';
 import { useUpsellModal } from './useUpsellModal';
 

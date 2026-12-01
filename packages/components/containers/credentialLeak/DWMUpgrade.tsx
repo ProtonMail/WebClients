@@ -4,6 +4,7 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useCanUpdateBilling } from '@proton/account/userPermissions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { IcUpgrade } from '@proton/icons/icons/IcUpgrade';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { DARK_WEB_MONITORING_NAME, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { getUpsellRefFromApp } from '@proton/shared/lib/helpers/ref';
@@ -12,7 +13,6 @@ import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import PromotionButton from '../../components/button/PromotionButton/PromotionButton';
 import ContactAdminUpsell from '../../components/upsell/ContactAdminUpsell';
 import SettingsParagraph from '../account/SettingsParagraph';
-import { useSubscriptionModal } from '../payments/subscription/subscriptionModalContext';
 
 const DWMUpgrade = () => {
     const [canUpdateBilling] = useCanUpdateBilling();

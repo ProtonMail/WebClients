@@ -15,7 +15,7 @@ vi.mock('../../../../../components/modalTwo/useModalTwo');
 const mockSendFeedbackModalCancelReport = vi.fn();
 const mockSendFeedbackModalSubmitReport = vi.fn();
 
-vi.mock('../../cancellationFlow/useCancellationTelemetry', () => ({
+vi.mock('@proton/payments-hooks/telemetry/useCancellationTelemetry', () => ({
     __esModule: true,
     default: () => ({
         sendFeedbackModalCancelReport: mockSendFeedbackModalCancelReport,

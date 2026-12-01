@@ -1,6 +1,8 @@
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
+import type { ReminderFlag } from '@proton/payments-hooks/subscription/cancellationReminder/cancellationReminderHelper';
+import { shouldOpenReminderModal } from '@proton/payments-hooks/subscription/cancellationReminder/cancellationReminderHelper';
 
 import NetPromoterScoreModal from '../../containers/netPromoterScore/NetPromoterScoreModal';
 import { npsConfig } from '../../containers/netPromoterScore/config';
@@ -10,8 +12,6 @@ import type { NPSApplication } from '../../containers/netPromoterScore/interface
 import LightLabellingFeatureModal from '../../containers/organization/logoUpload/LightLabellingFeatureModal';
 import { useShowLightLabellingFeatureModal } from '../../containers/organization/logoUpload/useShowLightLabellingFeatureModal';
 import CancellationReminderModal from '../../containers/payments/subscription/cancellationReminder/CancellationReminderModal';
-import type { ReminderFlag } from '../../containers/payments/subscription/cancellationReminder/cancellationReminderHelper';
-import { shouldOpenReminderModal } from '../../containers/payments/subscription/cancellationReminder/cancellationReminderHelper';
 import useModalState from '../modalTwo/useModalState';
 import type { StartupModal } from './types';
 

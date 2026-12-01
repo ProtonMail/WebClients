@@ -2,16 +2,16 @@ import { useContext } from 'react';
 
 import { c } from 'ttag';
 
-import { APPS, PASS_APP_NAME } from '@proton/shared/lib/constants';
-import { goToPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
-
-import PassLogo from '../../../../../../components/logo/PassLogo';
 import {
     PASS_PLUS_VAULT_SHARING,
     get2FAAuthenticator,
     getLoginsAndNotes,
     getVaultSharing,
-} from '../../../../../payments/features/pass';
+} from '@proton/payments-hooks/features/pass';
+import { APPS, PASS_APP_NAME } from '@proton/shared/lib/constants';
+import { goToPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
+
+import PassLogo from '../../../../../../components/logo/PassLogo';
 import { AlsoInYourPlanSectionContext } from '../AlsoInYourPlanSection';
 import AlsoInYourPlanSectionCard from '../AlsoInYourPlanSectionCard';
 import pass from '../illustrations/pass.jpg';

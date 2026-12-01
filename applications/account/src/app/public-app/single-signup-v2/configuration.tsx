@@ -5,17 +5,18 @@ import Logo from '@proton/components/components/logo/Logo';
 import MailLogo from '@proton/components/components/logo/MailLogo';
 import PassLogo from '@proton/components/components/logo/PassLogo';
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
-import { getCalendarAppFeature } from '@proton/components/containers/payments/features/calendar';
+import type { IconSize } from '@proton/icons/types';
+import { getCalendarAppFeature } from '@proton/payments-hooks/features/calendar';
 import {
     getDocsAppFeature,
     getDriveAppFeature,
     getSheetsAppFeature,
     getStorageFeature,
-} from '@proton/components/containers/payments/features/drive';
-import { getUsersFeature } from '@proton/components/containers/payments/features/highlights';
-import type { PlanCardFeatureDefinition } from '@proton/components/containers/payments/features/interface';
-import { getMailAppFeature } from '@proton/components/containers/payments/features/mail';
-import { getPassAppFeature } from '@proton/components/containers/payments/features/pass';
+} from '@proton/payments-hooks/features/drive';
+import { getUsersFeature } from '@proton/payments-hooks/features/highlights';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import { getMailAppFeature } from '@proton/payments-hooks/features/mail';
+import { getPassAppFeature } from '@proton/payments-hooks/features/pass';
 import {
     getAllAppsFeature,
     getBundlePlan,
@@ -43,14 +44,8 @@ import {
     getVPNPlan,
     getVPNProPlan,
     getVisionaryPlan,
-} from '@proton/components/containers/payments/features/plan';
-import {
-    getAllPlatforms,
-    getFreeFeatures,
-    getRefundable,
-    getVPNAppFeature,
-} from '@proton/components/containers/payments/features/vpn';
-import type { IconSize } from '@proton/icons/types';
+} from '@proton/payments-hooks/features/plan';
+import { getAllPlatforms, getFreeFeatures, getRefundable, getVPNAppFeature } from '@proton/payments-hooks/features/vpn';
 import { PLANS } from '@proton/payments/core/constants';
 import { isLumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import { APPS, type APP_NAMES, DUO_MAX_USERS, FAMILY_MAX_USERS } from '@proton/shared/lib/constants';

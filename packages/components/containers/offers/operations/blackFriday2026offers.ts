@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import { FeatureCode } from '@proton/features/interface';
+import { getUnlimitedHideMyEmailAliasesText } from '@proton/payments-hooks/features/pass';
 import { COUPON_CODES, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import {
     DARK_WEB_MONITORING_NAME,
@@ -10,7 +11,6 @@ import {
     VPN_SHORT_APP_NAME,
 } from '@proton/shared/lib/constants';
 
-import { getUnlimitedHideMyEmailAliasesText } from '../../payments/features/pass';
 import kv from '../components/blackFriday2026/black-friday-2026-kv.webp';
 import type { OfferProduct } from '../helpers/getOfferProduct';
 

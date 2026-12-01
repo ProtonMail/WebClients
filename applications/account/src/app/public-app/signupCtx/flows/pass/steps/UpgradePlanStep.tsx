@@ -4,9 +4,9 @@ import { useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import { getPassCliText } from '@proton/components/containers/payments/features/pass';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
 import { useAsyncModalHandles } from '@proton/pass/hooks/useAsyncModalHandles';
+import { getPassCliText } from '@proton/payments-hooks/features/pass';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { PlanIDs } from '@proton/payments/core/interface';

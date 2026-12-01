@@ -17,14 +17,14 @@ import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
 import { IcStorage } from '@proton/icons/icons/IcStorage';
 import { IcUser } from '@proton/icons/icons/IcUser';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
+import { getStorageFeature } from '@proton/payments-hooks/features/drive';
+import type { PlanCardFeatureDefinition } from '@proton/payments-hooks/features/interface';
+import { getNAddressesFeature } from '@proton/payments-hooks/features/mail';
 import { PLANS } from '@proton/payments/core/constants';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import { BRAND_NAME, CALENDAR_APP_NAME, DRIVE_APP_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
-import { getStorageFeature } from '../../containers/payments/features/drive';
-import type { PlanCardFeatureDefinition } from '../../containers/payments/features/interface';
-import { getNAddressesFeature } from '../../containers/payments/features/mail';
 import { getScribeWritingAssistantText } from '../../containers/payments/subscription/assistant/helpers';
 import type { UpsellFeature, UpsellFeatureGetter } from './interface';
 

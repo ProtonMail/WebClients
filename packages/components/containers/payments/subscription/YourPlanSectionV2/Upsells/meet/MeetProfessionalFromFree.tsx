@@ -17,18 +17,9 @@ import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
 import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcSpeechBubble } from '@proton/icons/icons/IcSpeechBubble';
 import { IcVideoCamera } from '@proton/icons/icons/IcVideoCamera';
-import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
-import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
-import { DASHBOARD_UPSELL_PATHS, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
-import isTruthy from '@proton/utils/isTruthy';
-
-import Info from '../../../../../../components/link/Info';
-import { Tabs } from '../../../../../../components/tabs/Tabs';
-import CycleSelector from '../../../../CycleSelector';
-import { getShortStorageFeatureB2B } from '../../../../features/drive';
-import type { PlanCardFeatureDefinition, UpsellFeature } from '../../../../features/interface';
-import { getNDomainsFeature } from '../../../../features/mail';
+import { getShortStorageFeatureB2B } from '@proton/payments-hooks/features/drive';
+import type { PlanCardFeatureDefinition, UpsellFeature } from '@proton/payments-hooks/features/interface';
+import { getNDomainsFeature } from '@proton/payments-hooks/features/mail';
 import {
     PAID_MAX_PARTICIPANTS,
     PAID_PREMIUM_MAX_PARTICIPANTS,
@@ -41,11 +32,20 @@ import {
     getMeetScreenSharingText,
     getMeetingMaxLength,
     getVideoMeetingsFeature,
-} from '../../../../features/meet';
+} from '@proton/payments-hooks/features/meet';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
+import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
+import { DASHBOARD_UPSELL_PATHS, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import isTruthy from '@proton/utils/isTruthy';
+
+import Info from '../../../../../../components/link/Info';
+import { Tabs } from '../../../../../../components/tabs/Tabs';
+import CycleSelector from '../../../../CycleSelector';
 import type { GetPlanUpsellArgs } from '../../../helpers/dashboard-upsells';
 import { type Upsell, getUpsell } from '../../../helpers/dashboard-upsells';
 import UpsellPanelsV2 from '../../../panels/UpsellPanelsV2';
-import { useSubscriptionModal } from '../../../subscriptionModalContext';
 import { PlanIcon } from '../../PlanIcon';
 import type { UpsellSectionProps, UpsellsHook } from '../../YourPlanUpsellsSectionV2';
 import { getDashboardUpsellTitle } from '../../helpers';

@@ -7,6 +7,9 @@ import { c } from 'ttag';
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import useCancellationTelemetry from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
+import useSubscriptionModalTelemetry from '@proton/payments-hooks/telemetry/useSubscriptionModalTelemetry';
 import { PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
@@ -22,8 +25,6 @@ import BackToMenuButton from '../../../layout/BackToMenuButton';
 import PrivateMainArea from '../../../layout/PrivateMainArea';
 import { useFocusMainOnNavigation } from '../../../layout/useFocusMainOnNavigation';
 import { useCancelSubscriptionFlow } from '../cancelSubscription/useCancelSubscriptionFlow';
-import { useSubscriptionModalRaw } from '../subscriptionModalContext';
-import useSubscriptionModalTelemetry from '../useSubscriptionModalTelemetry';
 import CancelConfirmationModal from './CancelConfirmationModal';
 import { CancelRedirectionModal } from './CancelRedirectionModal';
 import ReminderSectionFeatures from './ReminderSectionFeatures';
@@ -32,7 +33,6 @@ import ReminderSectionTestimonials from './ReminderSectionTestimonials';
 import { getSubscriptionForCancelRoute } from './helper';
 import { getReminderPageConfig } from './reminderPageConfig';
 import useCancellationFlow, { getCanUseCancellationReminder } from './useCancellationFlow';
-import useCancellationTelemetry from './useCancellationTelemetry';
 
 interface Props {
     app: APP_NAMES;

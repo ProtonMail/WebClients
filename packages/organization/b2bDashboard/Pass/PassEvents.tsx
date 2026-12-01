@@ -13,9 +13,9 @@ import SettingsSectionWide from '@proton/components/containers/account/SettingsS
 import { PromotionBanner } from '@proton/components/containers/banner/PromotionBanner';
 import { toCamelCase } from '@proton/components/containers/credentialLeak/helpers';
 import GenericError from '@proton/components/containers/error/GenericError';
-import { useSubscriptionModal } from '@proton/components/containers/payments/subscription/subscriptionModalContext';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
+import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { getPassEventTypes, getPassLogs, getPassLogsDownload } from '@proton/shared/lib/api/b2bevents';
 import { PASS_APP_NAME, SORT_DIRECTION } from '@proton/shared/lib/constants';

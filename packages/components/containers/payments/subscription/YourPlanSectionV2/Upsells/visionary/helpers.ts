@@ -2,6 +2,11 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import { getVersionHistory } from '@proton/payments-hooks/features/drive';
+import { getSentinel } from '@proton/payments-hooks/features/highlights';
+import { getProtonScribe } from '@proton/payments-hooks/features/mail';
+import { FREE_PASS_ALIASES, FREE_VAULTS, PASS_PLUS_VAULTS } from '@proton/payments-hooks/features/pass';
+import { getEarlyAccessFeature } from '@proton/payments-hooks/features/plan';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import type { Currency } from '@proton/payments/core/interface';
 import { getPricePerCycle } from '@proton/payments/core/price-helpers';
@@ -27,12 +32,6 @@ import humanSize from '@proton/shared/lib/helpers/humanSize';
 import { sizeUnits } from '@proton/shared/lib/helpers/size';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { FreePlanDefault, Plan } from '@proton/shared/lib/payments/plan/interface';
-
-import { getVersionHistory } from '../../../../features/drive';
-import { getSentinel } from '../../../../features/highlights';
-import { getProtonScribe } from '../../../../features/mail';
-import { FREE_PASS_ALIASES, FREE_VAULTS, PASS_PLUS_VAULTS } from '../../../../features/pass';
-import { getEarlyAccessFeature } from '../../../../features/plan';
 
 export type VisionaryUpsellSubscriberPlan = 'vpnPlus' | 'vpnPassBundle' | 'unlimited' | 'duo' | 'family';
 

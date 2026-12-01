@@ -4,6 +4,49 @@ import { c } from 'ttag';
 
 import type { ButtonLikeProps } from '@proton/atoms/Button/ButtonLike';
 import useLoading from '@proton/hooks/useLoading';
+import { getPhoneSupport } from '@proton/payments-hooks/features/b2b';
+import { getNCalendarsFeature, getNCalendarsPerUserFeature } from '@proton/payments-hooks/features/calendar';
+import {
+    getCollaborate,
+    getStorageBoostFeatureB2B,
+    getStorageFeature,
+    getStorageFeatureB2B,
+    getVersionHistory,
+} from '@proton/payments-hooks/features/drive';
+import { getSentinel, getSupport, getUsersFeature } from '@proton/payments-hooks/features/highlights';
+import type { ShortPlan, UpsellFeature } from '@proton/payments-hooks/features/interface';
+import {
+    getB2BNDomainsFeature,
+    getNAddressesFeature,
+    getNDomainsFeature,
+    getProtonScribe,
+} from '@proton/payments-hooks/features/mail';
+import {
+    FREE_PASS_ALIASES,
+    PASS_PLUS_VAULTS,
+    get2FAAuthenticator,
+    getAdvancedAliasFeatures,
+    getDarkWebMonitoring,
+    getDevices,
+    getHideMyEmailAliases,
+    getLinkSharing,
+    getLoginsAndNotes,
+    getPassAdminPanel,
+    getPassUsers,
+    getPasswordManager,
+    getProtonPassFeature,
+    getVaultSharing,
+    getVaultSharingB2B,
+    getVaults,
+} from '@proton/payments-hooks/features/pass';
+import { getShortPlan } from '@proton/payments-hooks/features/plan';
+import {
+    getB2BHighSpeedVPNConnectionsFeature,
+    getDedicatedServersVPNFeature,
+    getHighSpeedVPNConnectionsFeature,
+    getVPNConnectionsFeature,
+} from '@proton/payments-hooks/features/vpn';
+import type { OpenSubscriptionModalCallback } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import {
     type PreloadedPaymentsContextType,
     isPaymentsPreloaded,
@@ -71,44 +114,6 @@ import { getStandaloneUnleashClient } from '@proton/unleash/standaloneClient';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
-import { getPhoneSupport } from '../../features/b2b';
-import { getNCalendarsFeature, getNCalendarsPerUserFeature } from '../../features/calendar';
-import {
-    getCollaborate,
-    getStorageBoostFeatureB2B,
-    getStorageFeature,
-    getStorageFeatureB2B,
-    getVersionHistory,
-} from '../../features/drive';
-import { getSentinel, getSupport, getUsersFeature } from '../../features/highlights';
-import type { ShortPlan, UpsellFeature } from '../../features/interface';
-import { getB2BNDomainsFeature, getNAddressesFeature, getNDomainsFeature, getProtonScribe } from '../../features/mail';
-import {
-    FREE_PASS_ALIASES,
-    PASS_PLUS_VAULTS,
-    get2FAAuthenticator,
-    getAdvancedAliasFeatures,
-    getDarkWebMonitoring,
-    getDevices,
-    getHideMyEmailAliases,
-    getLinkSharing,
-    getLoginsAndNotes,
-    getPassAdminPanel,
-    getPassUsers,
-    getPasswordManager,
-    getProtonPassFeature,
-    getVaultSharing,
-    getVaultSharingB2B,
-    getVaults,
-} from '../../features/pass';
-import { getShortPlan } from '../../features/plan';
-import {
-    getB2BHighSpeedVPNConnectionsFeature,
-    getDedicatedServersVPNFeature,
-    getHighSpeedVPNConnectionsFeature,
-    getVPNConnectionsFeature,
-} from '../../features/vpn';
-import type { OpenSubscriptionModalCallback } from '../subscriptionModalContext';
 import { getAllowedCycles } from './getAllowedCycles';
 
 export const defaultUpsellCycleB2C = CYCLE.YEARLY;

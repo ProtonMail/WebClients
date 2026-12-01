@@ -32,7 +32,7 @@ vi.mock('@proton/account/referralInfo/hooks', async () => ({
 }));
 
 const mockOpenSubscriptionModal = vi.fn();
-vi.mock('../../payments/subscription/subscriptionModalContext', () => ({
+vi.mock('@proton/payments-hooks/subscription/subscriptionModalContext', () => ({
     useSubscriptionModal: () => [mockOpenSubscriptionModal, false],
 }));
 

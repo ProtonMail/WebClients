@@ -8,6 +8,9 @@ import { IcLifeRing } from '@proton/icons/icons/IcLifeRing';
 import { IcPassShieldOk } from '@proton/icons/icons/IcPassShieldOk';
 import { IcStorage } from '@proton/icons/icons/IcStorage';
 import { IcUsersPlus } from '@proton/icons/icons/IcUsersPlus';
+import type { PlanCardFeatureIcon } from '@proton/payments-hooks/features/interface';
+import { getOwnDomainText } from '@proton/payments-hooks/features/mail';
+import { getSecureVaultSharingText, getUnlimitedHideMyEmailAliasesText } from '@proton/payments-hooks/features/pass';
 import { CYCLE } from '@proton/payments/core/constants';
 import {
     BRAND_NAME,
@@ -20,10 +23,6 @@ import {
 import { getPremiumPasswordManagerText } from '@proton/shared/lib/helpers/checkout';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 import { getPremium } from '@proton/shared/lib/helpers/premium';
-
-import type { PlanCardFeatureIcon } from '../../payments/features/interface';
-import { getOwnDomainText } from '../../payments/features/mail';
-import { getSecureVaultSharingText, getUnlimitedHideMyEmailAliasesText } from '../../payments/features/pass';
 
 const getStorageSizeFeature = (storageSize: string, vpn?: boolean) => {
     return {
