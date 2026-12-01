@@ -9,7 +9,7 @@ import { show30DaysMoneyBackGuarantee } from '@proton/components/containers/paym
 import { IcArrowsSwitch } from '@proton/icons/icons/IcArrowsSwitch';
 import { usePayments } from '@proton/payments-hooks/ui/context/paymentsContext';
 import type { CheckoutView } from '@proton/payments-ui/ui/headless-checkout/checkout-view';
-import { isSubscriptionCheckForbiddenWithReason } from '@proton/payments/core/subscription/helpers';
+import { isSubscriptionCheckForbiddenWithReason } from '@proton/payments/core/subscription/purchase-eligibility';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import noop from '@proton/utils/noop';
 

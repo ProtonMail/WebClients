@@ -32,10 +32,10 @@ import { VatReverseChargeNotSupportedError } from '@proton/payments/core/errors'
 import type { AvailablePaymentMethod, Currency, Cycle, PlanIDs } from '@proton/payments/core/interface';
 import { switchPlan } from '@proton/payments/core/planIDs';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
-import { isSubscriptionCheckForbidden } from '@proton/payments/core/subscription/helpers';
 import type { FullPlansMap, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import { noSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
+import { isSubscriptionCheckForbidden } from '@proton/payments/core/subscription/purchase-eligibility';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
 import type {
     EstimationChangeAction,

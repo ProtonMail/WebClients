@@ -36,7 +36,6 @@ import {
     hasVPNPassProfessional,
     hasVpnBusiness,
     hasVpnPro,
-    isForbiddenModification,
     isTrial,
 } from '@proton/payments/core/subscription/helpers';
 import type { FullPlansMap } from '@proton/payments/core/subscription/interface';
@@ -47,6 +46,7 @@ import {
 } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlanToCheck } from '@proton/payments/core/subscription/plan-to-check';
+import { isForbiddenModification } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { MAX_CALENDARS_PAID } from '@proton/shared/lib/calendar/constants';

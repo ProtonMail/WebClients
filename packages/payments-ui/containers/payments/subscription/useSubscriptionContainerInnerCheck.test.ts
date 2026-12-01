@@ -9,8 +9,8 @@ import { ADDON_NAMES, CYCLE, FREE_SUBSCRIPTION, PAYMENT_METHOD_TYPES, PLANS } fr
 import { VatReverseChargeNotSupportedError } from '@proton/payments/core/errors';
 import { getIsPlanTransitionForbidden } from '@proton/payments/core/subscription/forbidden-plan-transition';
 import { GUARD_ERROR_CODES } from '@proton/payments/core/subscription/guard';
-import { isSubscriptionCheckForbiddenWithReason } from '@proton/payments/core/subscription/helpers';
 import type { SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
+import { isSubscriptionCheckForbiddenWithReason } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import {
     buildLumoSubscription,
@@ -39,8 +39,8 @@ vi.mock('@proton/payments/core/subscription/forbidden-plan-transition', async ()
     getIsPlanTransitionForbidden: vi.fn(),
 }));
 
-vi.mock('@proton/payments/core/subscription/helpers', async () => ({
-    ...(await vi.importActual<any>('@proton/payments/core/subscription/helpers')),
+vi.mock('@proton/payments/core/subscription/purchase-eligibility', async () => ({
+    ...(await vi.importActual<any>('@proton/payments/core/subscription/purchase-eligibility')),
     isSubscriptionCheckForbiddenWithReason: vi.fn(),
 }));
 
@@ -490,7 +490,7 @@ describe('useSubscriptionCheck', () => {
             const { isSubscriptionCheckForbiddenWithReason: actualIsSubscriptionCheckForbiddenWithReason } =
                 await vi.importActual<{
                     isSubscriptionCheckForbiddenWithReason: typeof isSubscriptionCheckForbiddenWithReason;
-                }>('@proton/payments/core/subscription/helpers');
+                }>('@proton/payments/core/subscription/purchase-eligibility');
             vi.mocked(isSubscriptionCheckForbiddenWithReason).mockImplementation(
                 actualIsSubscriptionCheckForbiddenWithReason
             );

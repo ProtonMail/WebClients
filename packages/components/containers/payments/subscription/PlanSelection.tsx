@@ -34,7 +34,6 @@ import {
     hasSomeAddonOrPlan,
     hasVisionary,
     isAnyManagedExternally,
-    isSubscriptionCheckForbidden,
     isTrial,
     notHigherThanAvailableOnBackend,
 } from '@proton/payments/core/subscription/helpers';
@@ -45,8 +44,8 @@ import {
     getSubscriptionWithPlan,
 } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
-import { getSubscriptionChangedByPlan } from '@proton/payments/core/subscription/purchase-eligibility';
-import { isFreeSubscription as getIsFreeSubscription, isFreeSubscription } from '@proton/payments/core/type-guards';
+import { getSubscriptionChangedByPlan, isPlanOffered } from '@proton/payments/core/subscription/purchase-eligibility';
+import { isFreeSubscription as getIsFreeSubscription } from '@proton/payments/core/type-guards';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 import { APPS } from '@proton/shared/lib/constants';
 import { selectPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
@@ -170,35 +169,22 @@ const PlanRequiresDedicatedServerNote = ({
     );
 };
 
-/**
- * There might be cases when all the possible cycles are forbidden for a plan.
- * This can happen if there is a subscription with a selected plan managed externally, by Google or Apple.
- * In this case we don't want to display this plan to the user - they can't change anything anyways.
- */
-function excludingPlansWithAllChecksFordidden(
-    subscription: Subscription | FreeSubscription | null | undefined,
+function excludingPlansNotOffered(
     plansMap: PlansMap,
+    currency: Currency,
     multiSubscriptionContext: MultiSubscriptionContext
 ) {
     return (plan: Plan | PLANS) => {
-        if (!subscription || isFreeSubscription(subscription)) {
-            return true;
-        }
-
         const planName = typeof plan === 'string' ? plan : plan.Name;
-
         const planIDs = { [planName]: 1 };
-        const allowedCycles = getAllowedCycles({
-            subscription,
+        const cycles = getAllowedCycles({
+            subscription: getSubscriptionChangedByPlan(multiSubscriptionContext, planName),
             planIDs,
-            currency: subscription.Currency,
+            currency,
             plansMap,
         });
 
-        const allChecksForbidden = allowedCycles.every((cycle) =>
-            isSubscriptionCheckForbidden(multiSubscriptionContext, { planIDs, cycle })
-        );
-        return !allChecksForbidden;
+        return isPlanOffered(multiSubscriptionContext, planIDs, cycles);
     };
 }
 
@@ -272,16 +258,14 @@ export function useAccessiblePlans({
             : [PLANS.MAIL, PLANS.VPN2024, PLANS.DRIVE, !user.hasPassLifetime && PLANS.PASS, PLANS.LUMO]
     )
         .filter(isTruthy)
-        .filter(excludingPlansWithAllChecksFordidden(subscription, plansMap, multiSubscriptionContext));
+        .filter(excludingPlansNotOffered(plansMap, currency, multiSubscriptionContext));
 
     const enabledProductB2CPlans = enabledProductB2CPlanNames.map((planName) => plansMap[planName]).filter(isTruthy);
 
     const currentPlan = getPlan(subscription);
 
     function filterPlans(plans: (Plan | null | undefined)[]): Plan[] {
-        return plans
-            .filter(isTruthy)
-            .filter(excludingPlansWithAllChecksFordidden(subscription, plansMap, multiSubscriptionContext));
+        return plans.filter(isTruthy).filter(excludingPlansNotOffered(plansMap, currency, multiSubscriptionContext));
     }
 
     function getProductIndividualPlans(): Plan[] {

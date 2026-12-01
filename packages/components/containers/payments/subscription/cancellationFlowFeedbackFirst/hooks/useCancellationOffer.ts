@@ -12,9 +12,10 @@ import { getCheckoutUi } from '@proton/payments/core/checkout';
 import { COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { Currency } from '@proton/payments/core/interface';
 import { getPrice } from '@proton/payments/core/price-helpers';
-import { getPlanName, isDangerouslyAllowedSubscriptionEstimation } from '@proton/payments/core/subscription/helpers';
+import { getPlanName } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
+import { isDangerouslyAllowedSubscriptionEstimation } from '@proton/payments/core/subscription/purchase-eligibility';
 
 const SUPPORTED_PLANS = new Set([PLANS.MAIL, PLANS.BUNDLE]);
 

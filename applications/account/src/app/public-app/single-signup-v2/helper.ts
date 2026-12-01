@@ -36,8 +36,6 @@ import {
     getHas2025OfferCoupon,
     getNormalCycleFromCustomCycle,
     getPlan,
-    isForbiddenModification,
-    isSubscriptionCheckForbidden,
 } from '@proton/payments/core/subscription/helpers';
 import { getWebSubscriptions } from '@proton/payments/core/subscription/helpers/external-management';
 import type { FullPlansMap, Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
@@ -51,6 +49,8 @@ import {
     getChangedSubscription,
     getGrantedProductFlags,
     getPurchaseOutcome,
+    isForbiddenModification,
+    isSubscriptionCheckForbidden,
 } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { isFreeSubscription, isValidPlanName } from '@proton/payments/core/type-guards';

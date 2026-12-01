@@ -82,7 +82,6 @@ import {
     getOfferOrCodes,
     getPlanIDs,
     hasDeprecatedVPN,
-    isSubscriptionCheckForbidden,
     shouldPassIsTrial as shouldPassIsTrialPayments,
 } from '@proton/payments/core/subscription/helpers';
 import type {
@@ -93,7 +92,10 @@ import type {
 } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
-import { getChangedSubscription } from '@proton/payments/core/subscription/purchase-eligibility';
+import {
+    getChangedSubscription,
+    isSubscriptionCheckForbidden,
+} from '@proton/payments/core/subscription/purchase-eligibility';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
