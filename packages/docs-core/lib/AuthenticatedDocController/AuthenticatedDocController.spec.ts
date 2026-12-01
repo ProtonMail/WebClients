@@ -4,7 +4,7 @@ import type { DocumentMetaInterface } from '@proton/docs-shared/DocumentMetaInte
 import type { InternalEventBusInterface } from '@proton/docs-shared/Events/InternalEventBusInterface'
 import { DocumentRole } from '@proton/docs-shared/Doc/DocumentRole'
 import { Result } from '@proton/docs-shared/Result'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { DocumentEntitlements } from '../Types/DocumentEntitlements'
 import type { CreateNewDocument } from '../UseCase/CreateNewDocument'
 import type { DuplicateDocument } from '../UseCase/DuplicateDocument'

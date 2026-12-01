@@ -1,6 +1,6 @@
 import type { ApiError } from '@proton/shared/lib/fetch/ApiError'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import { type DocsApiFetch, DocsApiErrorCode } from '@proton-docs/realtime-sdk'
 
 /** Squash uploads can be large. */

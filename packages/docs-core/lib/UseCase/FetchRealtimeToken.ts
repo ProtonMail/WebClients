@@ -1,6 +1,6 @@
 import { ApiResult } from '@proton/docs-shared/ApiResult'
 import type { RealtimeTokenResult } from '@proton/docs-shared/Realtime/RealtimeTokenResult'
-import { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import metrics from '@proton/metrics/metricsInstance'
 import type { DocsApi } from '../Api/DocsApi'
 import type { NodeMeta, PublicNodeMeta } from '@proton/docs-shared/BasicTypes'

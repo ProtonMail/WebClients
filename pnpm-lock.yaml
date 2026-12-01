@@ -2678,6 +2678,9 @@ importers:
       '@proton/cross-storage':
         specifier: workspace:^
         version: link:../../packages/cross-storage
+      '@proton/docs-shared':
+        specifier: workspace:^
+        version: link:../../packages/docs-shared
       '@proton/drive':
         specifier: workspace:^
         version: link:../../packages/drive

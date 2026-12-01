@@ -27,7 +27,7 @@ import type { SyncedEditorState } from '@proton/docs-shared/State/SyncedEditorSt
 import type { FetchDecryptedCommit } from '../../UseCase/FetchDecryptedCommit'
 import type { LoadDocument } from '../../UseCase/LoadDocument'
 import type { LoadThreads } from '../../UseCase/LoadThreads'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { MetricService } from '../Metrics/MetricService'
 import type { SeedInitialCommit } from '../../UseCase/SeedInitialCommit'
 import type { SquashDocument } from '../../UseCase/SquashDocument'

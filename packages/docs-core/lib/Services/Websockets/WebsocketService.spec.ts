@@ -14,7 +14,7 @@ import type {
 } from '@proton/docs-proto/Generated/ServerMessage'
 import { DecryptedValue } from '@proton/docs-proto/DecryptedValue'
 import { EventTypeEnum } from '@proton/docs-proto/Event/EventTypeEnum'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { FetchRealtimeToken } from '../../UseCase/FetchRealtimeToken'
 import type { DecryptMessage } from '../../UseCase/DecryptMessage'
 import type { EncryptMessage } from '../../UseCase/EncryptMessage'

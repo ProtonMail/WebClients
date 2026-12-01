@@ -1,7 +1,7 @@
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { DataTypesThatDocumentCanBeExportedAs } from '@proton/docs-shared/ExportableDataType'
 import { getStaticURL } from '@proton/shared/lib/helpers/url'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 
 import type { DocumentFileActions } from './useDocumentFileActions'
 

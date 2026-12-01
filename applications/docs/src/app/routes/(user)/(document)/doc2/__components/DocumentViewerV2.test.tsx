@@ -47,7 +47,7 @@ vi.mock('@proton/components/hooks/useAuthentication', () => ({
   default: () => ({ UID: 'session-uid', getLocalID: () => 3 }),
 }))
 vi.mock('@proton/shared/lib/helpers/window', () => ({ getNewWindow: vi.fn() }))
-vi.mock('@proton/shared/lib/docs/utils/getPlatformFriendlyDateForFileName', () => ({
+vi.mock('@proton/docs-shared/getPlatformFriendlyDateForFileName', () => ({
   getPlatformFriendlyDateForFileName: () => '2026-11-10 09.00.00',
 }))
 vi.mock('@proton/drive/public/moveItemsModal', () => ({

@@ -8,7 +8,7 @@ import type { InternalEventBusInterface } from '@proton/docs-shared/Events/Inter
 import { SyncedEditorState } from '@proton/docs-shared/State/SyncedEditorState'
 import type { ApplicationInterface } from './ApplicationInterface'
 import type { WebsocketServiceInterface } from '../Services/Websockets/WebsocketServiceInterface'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { ImageProxyParams } from '../Api/Types/ImageProxyParams'
 import type { CustomWindow } from './Window'
 import type { MetricService } from '../Services/Metrics/MetricService'

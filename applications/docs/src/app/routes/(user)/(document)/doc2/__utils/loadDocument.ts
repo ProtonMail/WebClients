@@ -4,7 +4,7 @@ import { GenerateUUID } from '@proton/docs-shared/GenerateUuid'
 import { type NodeEntity, generateNodeUid, type getDrive, splitNodeUid } from '@proton/drive/sdk'
 import { isDevOrBlack } from '@proton/shared/lib/env'
 import { isProtonDocsDocument } from '@proton/shared/lib/helpers/mimetype'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type {
   PendingPublicSession,
   PendingSession,

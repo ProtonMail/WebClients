@@ -10,7 +10,7 @@ import type { EncryptComment } from './EncryptComment'
 import type { LocalCommentsState } from '../Services/Comments/LocalCommentsState'
 import { CreateComment } from './CreateComment'
 import type { DocsApi } from '../Api/DocsApi'
-import { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import type { DocumentEntitlements } from '../Types/DocumentEntitlements'
 
 vi.mock('@proton/docs-shared/GenerateUuid', async () => ({

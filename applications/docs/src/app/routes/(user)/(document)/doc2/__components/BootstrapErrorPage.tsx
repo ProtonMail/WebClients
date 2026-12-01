@@ -1,6 +1,6 @@
 import { Button } from '@proton/atoms/Button/Button'
 import useApiStatus from '@proton/components/hooks/useApiStatus'
-import { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import { DOCS_APP_NAME } from '@proton/shared/lib/constants'
 import { c } from 'ttag'
 

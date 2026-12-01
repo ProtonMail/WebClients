@@ -1,6 +1,6 @@
 import type { Mocked } from 'vitest'
 import { CommentController } from './CommentController'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { InternalEventBusInterface } from '@proton/docs-shared/Events/InternalEventBusInterface'
 import { Result } from '@proton/docs-shared/Result'
 

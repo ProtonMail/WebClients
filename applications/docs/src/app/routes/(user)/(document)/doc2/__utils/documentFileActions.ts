@@ -10,8 +10,8 @@ import {
 } from '@proton/drive/sdk'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS } from '@proton/shared/lib/constants'
-import { getPlatformFriendlyDateForFileName } from '@proton/shared/lib/docs/utils/getPlatformFriendlyDateForFileName'
-import { getDefaultDocumentName } from '@proton/shared/lib/docs/utils/isDefaultDocumentName'
+import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatformFriendlyDateForFileName'
+import { getDefaultDocumentName } from '@proton/docs-shared/isDefaultDocumentName'
 
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
 import { DOCUMENT_V2_PATH } from '~/utils/docs-url-bar'

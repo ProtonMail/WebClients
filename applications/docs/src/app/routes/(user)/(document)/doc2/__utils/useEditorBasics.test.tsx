@@ -4,7 +4,7 @@ import type { ContextType, ReactNode } from 'react'
 
 import { ThemeContext } from '@proton/theme/ThemeProvider'
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { sendEditorBasics, useEditorBasicsInSync, useIsEditorDarkMode, useUserName } from './useEditorBasics'

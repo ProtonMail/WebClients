@@ -9,7 +9,7 @@ import { queryUserLinkAccess } from '@proton/shared/lib/api/drive/link'
 import type { SHARE_MEMBER_PERMISSIONS } from '@proton/shared/lib/drive/permissions'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
 import type { ShareInvitationDetailsPayload } from '@proton/shared/lib/interfaces/drive/invitation'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 
 import { useApplication } from '~/utils/application-context'
 

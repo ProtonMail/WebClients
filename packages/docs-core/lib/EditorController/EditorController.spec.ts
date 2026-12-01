@@ -1,6 +1,6 @@
 import type { Mocked } from 'vitest'
 import { EditorController } from './EditorController'
-import type { Logger } from '@proton/shared/lib/logs'
+import type { Logger } from '@proton/docs-shared/logs'
 import { BroadcastSource } from '@proton/docs-shared/Bridge/BroadcastSource'
 import { DocUpdateOrigin } from '@proton/docs-shared/Doc/DocState'
 import { DocumentRole } from '@proton/docs-shared/Doc/DocumentRole'

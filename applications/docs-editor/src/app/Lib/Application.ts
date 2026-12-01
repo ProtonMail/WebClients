@@ -5,8 +5,8 @@ import { InternalEventBus } from '@proton/docs-shared/Events/InternalEventBus'
 import { SyncedEditorState } from '@proton/docs-shared/State/SyncedEditorState'
 import { dateLocale as hostDateLocale } from '@proton/shared/lib/i18n'
 import type { Environment } from '@proton/shared/lib/interfaces/Environment'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
-import { Logger } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
+import { Logger } from '@proton/docs-shared/logs'
 
 /** The account's date-fns locale, which `loadLocales` builds from its locale and time format settings. */
 type DateLocale = typeof hostDateLocale

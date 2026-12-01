@@ -1,6 +1,6 @@
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import { SHARE_MEMBER_PERMISSIONS } from '@proton/shared/lib/drive/permissions'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import { getSharingPermissions } from '../DriveSDK/getSharingPermissions'
 import { rawPermissionToRole } from '../Types/DocumentEntitlements'
 import { GetNodePermissions } from './GetNodePermissions'

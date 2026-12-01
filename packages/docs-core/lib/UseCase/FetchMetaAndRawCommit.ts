@@ -8,7 +8,7 @@ import type { RealtimeTokenResult } from '@proton/docs-shared/Realtime/RealtimeT
 import type { GetCommitData } from './GetCommitData'
 import type { GetDocumentMeta } from './GetDocumentMeta'
 import type { FetchRealtimeToken } from './FetchRealtimeToken'
-import type { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import type { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 
 type ErrorResult = {
   message: string

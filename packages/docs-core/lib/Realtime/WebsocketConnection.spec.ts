@@ -5,7 +5,7 @@ import {
   WebsocketConnection,
 } from './WebsocketConnection'
 import { getWebSocketServerURL } from './getWebSocketServerURL'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { WebsocketCallbacks } from '@proton/docs-shared/Realtime/WebsocketCallbacks'
 import { ApiResult } from '@proton/docs-shared/ApiResult'
 import { setLocation } from '@proton/vitest-config/setLocation'
@@ -17,7 +17,7 @@ import { DocumentState } from '../State/DocumentState'
 import type { FetchRealtimeToken } from '../UseCase/FetchRealtimeToken'
 import { LoadLogger } from '../LoadLogger/LoadLogger'
 import type { DocumentEntitlements } from '../Types/DocumentEntitlements'
-import { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 
 describe('WebsocketConnection', () => {
   let connection: WebsocketConnection

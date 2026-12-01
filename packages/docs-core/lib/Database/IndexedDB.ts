@@ -1,4 +1,4 @@
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import { Result } from '@proton/docs-shared/Result'
 
 enum IndexedDBError {

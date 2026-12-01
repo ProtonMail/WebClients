@@ -5,7 +5,7 @@ import type {
 import { EventTypeEnum } from '@proton/docs-proto/Event/EventTypeEnum'
 import { EditorEvent } from '@proton/docs-shared/Bridge/EditorEvent'
 import type { WordCountInfoCollection } from '@proton/docs-shared/WordCount/WordCountTypes'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { Comment, CommentThread, CommentsSnapshot, SessionComments } from '@proton-docs/realtime-sdk'
 import { c } from 'ttag'

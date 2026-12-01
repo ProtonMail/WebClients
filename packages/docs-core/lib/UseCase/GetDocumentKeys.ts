@@ -6,7 +6,7 @@ import { getErrorString } from '../Util/GetErrorString'
 import type { CacheService } from '../Services/CacheService'
 import type { CachableResult } from './CachableResult'
 import type { SessionKey } from '@protontech/crypto'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import { getDocumentKeys, type PrimaryAddressKeys } from '../DriveSDK/getDocumentKeys'
 
 type GetDocumentKeysResult = CachableResult & {

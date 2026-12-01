@@ -1,5 +1,5 @@
 import { CryptoProxy, type PublicKeyReference, VERIFICATION_STATUS } from '@protontech/crypto'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { VerifyCommentSignature } from '@proton-docs/realtime-sdk'
 
 /**

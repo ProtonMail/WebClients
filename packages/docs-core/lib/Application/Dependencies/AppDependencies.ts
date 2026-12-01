@@ -1,5 +1,5 @@
-import type { LoggerInterface } from '@proton/shared/lib/logs'
-import { Logger } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
+import { Logger } from '@proton/docs-shared/logs'
 import type { CacheConfig } from '@proton/docs-shared/CacheConfig'
 import { DOCS_DEBUG_KEY } from '@proton/docs-shared/constants'
 import { DependencyContainer } from '@proton/docs-shared/Dependency/DependencyContainer'

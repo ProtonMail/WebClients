@@ -1,4 +1,4 @@
-import { Logger } from '@proton/shared/lib/logs'
+import { Logger } from '@proton/docs-shared/logs'
 import type { ClientRequiresEditorMethods } from '@proton/docs-shared/Bridge/ClientRequiresEditorMethods'
 import type {
   ClientToEditorGenericMessage,

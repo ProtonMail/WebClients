@@ -13,7 +13,7 @@ import metrics from '@proton/metrics/metricsInstance'
 import type { CommentResponseDto } from '../Api/Types/CommentResponseDto'
 import { canKeysSign } from '../Types/DocumentEntitlements'
 import type { SignedPlaintextContent } from '@proton/docs-proto/Generated/DocumentUpdate'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 
 export class DecryptComment implements UseCaseInterface<Comment> {
   constructor(
