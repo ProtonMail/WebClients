@@ -21,14 +21,29 @@ const DISCLAIMER = /Our AI assistant may collect information/;
 
 const mockApi = vi.fn().mockResolvedValue({});
 
-const setup = ({ appName, enabledFlags }: { appName: APP_NAMES; enabledFlags: string[] }) => {
+const setup = ({
+    appName,
+    enabledFlags,
+    isPaidUser = true,
+}: {
+    appName: APP_NAMES;
+    enabledFlags: string[];
+    isPaidUser?: boolean;
+}) => {
     vi.mocked(useApi).mockReturnValue(mockApi);
     vi.mocked(useConfig).mockReturnValue({ APP_NAME: appName, APP_VERSION: '5.0.0', CLIENT_TYPE: 1 } as any);
     vi.mocked(useFlag).mockImplementation((flag) => enabledFlags.includes(flag));
 
     render(
         <MemoryRouter>
-            <BugModal open username="user" email="user@example.com" onClose={vi.fn()} onExit={vi.fn()} />
+            <BugModal
+                open
+                username="user"
+                email="user@example.com"
+                isPaidUser={isPaidUser}
+                onClose={vi.fn()}
+                onExit={vi.fn()}
+            />
         </MemoryRouter>
     );
 };
@@ -77,6 +92,18 @@ describe('BugModal AI agent consent', () => {
 
         fireEvent.click(screen.getByLabelText('Let our AI help with this request'));
 
+        expect(await submitReport()).not.toHaveProperty('AIAgentConsent');
+    });
+
+    it('sends no consent key for a free user in Mail even with both flags on', async () => {
+        setup({
+            appName: APPS.PROTONMAIL,
+            enabledFlags: ['SupportTicketAIAgent', 'SupportTicketAIAgentOptOut'],
+            isPaidUser: false,
+        });
+
+        expect(screen.queryByText(DISCLAIMER)).not.toBeInTheDocument();
+        expect(screen.queryByLabelText('Let our AI help with this request')).not.toBeInTheDocument();
         expect(await submitReport()).not.toHaveProperty('AIAgentConsent');
     });
 
