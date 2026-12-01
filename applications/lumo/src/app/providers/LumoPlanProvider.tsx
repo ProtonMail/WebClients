@@ -7,10 +7,16 @@ import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { PLANS } from '@proton/payments/core/constants';
 import { hasBundleBiz2025, hasVisionary } from '@proton/payments/core/subscription/helpers';
+import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
+import { toSubscriptionList } from '@proton/payments/core/subscription/multi-subscription-context';
 import { isOrganization, isOrganizationB2B } from '@proton/shared/lib/organization/helper';
 import { canPay, isAdmin, isDelinquent, isFree, isMember, isPaid } from '@proton/shared/lib/user/helpers';
+import { useFlag } from '@proton/unleash/useFlag';
 
+import { type LumoOffer, getBuyableLumoPlans, getLumoOffer } from '../features/plan/lumoOffer';
+import { type LumoTier, getLumoTier, getTierUpgrades } from '../features/plan/lumoTier';
 import { LUMO_USER_TYPE } from '../types';
+import { isNativeMobileApp } from '../util/userAgent';
 import { useIsGuest } from './IsGuestProvider';
 
 const getUserType = (isGuest: boolean, hasLumoSeat: boolean, isVisionary: boolean): LUMO_USER_TYPE => {
@@ -32,12 +38,21 @@ export interface LumoPlanData {
     isVisionary: boolean;
     hasLumoPlus: boolean;
     hasOrganization: boolean;
+    /** For the plan tag and upsells. Limits don't come from the tier. */
+    lumoTier: LumoTier;
 
     // Upsell eligibility
     canShowLumoUpsellFree: boolean;
     canShowLumoUpsellB2C: boolean;
     canShowLumoUpsellB2B: boolean;
     canShowTalkToAdminLumoUpsell: boolean;
+    /**
+     * What the user can do to get more: buy a plan, ask their admin, or nothing (`getLumoOffer`). `undefined` while the
+     * plan loads, so upsells don't show "Got it" before the real offer is known.
+     */
+    offer?: LumoOffer;
+    /** The Lumo plans the user can buy here, lowest first; `undefined` while loading. See `useLumoPlanOptions`. */
+    buyableLumoPlans?: LumoTierPlan[];
 
     // Management capabilities
     hasLumoAndCanManageSubscription: boolean;
@@ -68,12 +83,15 @@ const GuestLumoPlanProvider = ({ children }: { children: ReactNode }) => {
         isVisionary: false,
         hasLumoPlus: false,
         hasOrganization: false,
+        lumoTier: 'guest',
 
         // Upsell eligibility
         canShowLumoUpsellFree: false,
         canShowLumoUpsellB2C: false,
         canShowLumoUpsellB2B: false,
         canShowTalkToAdminLumoUpsell: false,
+        offer: { kind: 'none' },
+        buyableLumoPlans: [],
 
         // Management capabilities
         hasLumoAndCanManageSubscription: false,
@@ -94,6 +112,7 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
     const [subscription, isSubscriptionLoading] = useSubscription();
     const [organization, isOrganizationLoading] = useOrganization();
     const [, isMemberLoading] = useMember();
+    const isLumoPlans2026 = useFlag('LumoPlans2026');
 
     const isLoading = isUserLoading || isSubscriptionLoading || isOrganizationLoading || isMemberLoading;
 
@@ -112,12 +131,14 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
             isVisionary: false,
             hasLumoPlus: user?.NumLumo ? user.NumLumo > 0 : false,
             hasOrganization: false,
+            lumoTier: 'free',
 
             // Upsell eligibility
             canShowLumoUpsellFree: false,
             canShowLumoUpsellB2C: false,
             canShowLumoUpsellB2B: false,
             canShowTalkToAdminLumoUpsell: false,
+            offer: undefined,
 
             // Management capabilities
             hasLumoAndCanManageSubscription: false,
@@ -170,6 +191,21 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
             organization?.PlanName === PLANS.LUMO_BUSINESS || organization?.PlanName === PLANS.BUNDLE_BIZ_2025;
         const showForBusinessLink = !hasB2BPlanWithLumoSeatIncluded;
 
+        const subscriptions = toSubscriptionList(subscription);
+        const lumoTier = getLumoTier({ isGuest: false, hasLumoSeat, hasLumoB2B, isVisionary, subscriptions });
+        const buyableLumoPlans = getBuyableLumoPlans({
+            isLumoPlans2026,
+            isNativeMobileApp: isNativeMobileApp(),
+            tierUpgrades: getTierUpgrades(subscriptions),
+        });
+        const offer = getLumoOffer({
+            tier: lumoTier,
+            canBuyLumoSeat: showLumoUpsellFree || showLumoUpsellB2C || showLumoUpsellB2B,
+            canAskAdminForSeat: showTalkToAdminLumoUpsell && !hasLumoPlus,
+            canPay: userCanPay,
+            buyablePlans: buyableLumoPlans,
+        });
+
         return {
             // Basic user classification
             lumoUserType,
@@ -182,12 +218,15 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
             isVisionary,
             hasLumoPlus,
             hasOrganization,
+            lumoTier,
 
             // Upsell eligibility
             canShowLumoUpsellFree: showLumoUpsellFree,
             canShowLumoUpsellB2C: showLumoUpsellB2C,
             canShowLumoUpsellB2B: showLumoUpsellB2B,
             canShowTalkToAdminLumoUpsell: showTalkToAdminLumoUpsell,
+            offer,
+            buyableLumoPlans,
 
             // Management capabilities
             hasLumoAndCanManageSubscription,
@@ -201,7 +240,7 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
             userIsMember,
             showForBusinessLink,
         };
-    }, [user, subscription, organization, isLoading, loadingDefaults]); // Only recalculate when these change
+    }, [user, subscription, organization, isLoading, loadingDefaults, isLumoPlans2026]); // Only recalculate when these change
 
     // Use the memoized value (which handles both loading and loaded states)
     return <LumoPlanContext.Provider value={value}>{children}</LumoPlanContext.Provider>;

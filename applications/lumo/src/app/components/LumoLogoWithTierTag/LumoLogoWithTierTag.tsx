@@ -6,6 +6,7 @@ import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import lumoLogov6Dark from '@proton/styles/assets/img/lumo/lumo-logo-v6-dark.svg';
 import lumoLogov6 from '@proton/styles/assets/img/lumo/lumo-logo-v6.svg';
 
+import type { LumoTier } from '../../features/plan/lumoTier';
 import { useLumoPlan } from '../../providers/LumoPlanProvider';
 import { ThemeTypes, useLumoTheme } from '../../providers/LumoThemeProvider';
 
@@ -13,28 +14,43 @@ import './LumoLogoWithTierTag.scss';
 
 export const LOGO_HEIGHT = '18px';
 
-export type LumoTierTag = 'pro' | 'plus';
+export type LumoTierTag = 'pro' | 'basic' | 'plus' | 'ultra';
+
+/** Tag labels are plan names, which are not translated. */
+const TIER_TAG_LABELS: Record<LumoTierTag, string> = {
+    pro: 'Pro',
+    basic: 'Basic',
+    plus: 'Plus',
+    ultra: 'Ultra',
+};
 
 export const getLogoSrc = (theme: ThemeTypes) => {
     return theme === ThemeTypes.LumoDark ? lumoLogov6Dark : lumoLogov6;
 };
 
-const getTierTag = (hasLumoB2B: boolean, hasLumoSeat: boolean): LumoTierTag | null => {
-    if (hasLumoB2B) {
-        return 'pro';
+const getTierTag = (lumoTier: LumoTier, hasLumoSeat: boolean): LumoTierTag | null => {
+    switch (lumoTier) {
+        case 'business':
+            return 'pro';
+        case 'basic':
+        case 'ultra':
+            return lumoTier;
+        case 'plus':
+            return 'plus';
+        case 'visionary':
+            // As before the Lumo 2026 plans: tagged only with a Lumo seat.
+            return hasLumoSeat ? 'plus' : null;
+        default:
+            return null;
     }
-    if (hasLumoSeat) {
-        return 'plus';
-    }
-    return null;
 };
 
 const getAltText = (tierTag: LumoTierTag | null) => {
     if (tierTag === 'pro') {
         return `${LUMO_SHORT_APP_NAME} Business`;
     }
-    if (tierTag === 'plus') {
-        return `${LUMO_SHORT_APP_NAME} Plus`;
+    if (tierTag) {
+        return `${LUMO_SHORT_APP_NAME} ${TIER_TAG_LABELS[tierTag]}`;
     }
     return LUMO_SHORT_APP_NAME;
 };
@@ -49,7 +65,7 @@ interface LumoLogoWithTierTagProps {
 
 export const LumoLogoWithTierTag = ({ tierTag, height = LOGO_HEIGHT, className, alt }: LumoLogoWithTierTagProps) => {
     const { theme } = useLumoTheme();
-    const { hasLumoSeat, hasLumoB2B } = useLumoPlan();
+    const { lumoTier, hasLumoSeat } = useLumoPlan();
 
     const logoSrc = useMemo(() => {
         return getLogoSrc(theme);
@@ -59,8 +75,8 @@ export const LumoLogoWithTierTag = ({ tierTag, height = LOGO_HEIGHT, className, 
         if (tierTag !== undefined) {
             return tierTag;
         }
-        return getTierTag(hasLumoB2B, hasLumoSeat);
-    }, [tierTag, hasLumoB2B, hasLumoSeat]);
+        return getTierTag(lumoTier, hasLumoSeat);
+    }, [tierTag, lumoTier, hasLumoSeat]);
 
     const resolvedAlt = alt ?? getAltText(resolvedTierTag);
 
@@ -71,11 +87,11 @@ export const LumoLogoWithTierTag = ({ tierTag, height = LOGO_HEIGHT, className, 
                 <span
                     className={clsx(
                         'tier-tag block px-1 py-0.5 radius-4 lumo-label-small',
+                        // Basic, Plus and Ultra share one grey tag (Figma "Web/Logo with plan tag"); only Pro has its own colors.
                         resolvedTierTag === 'pro' ? 'pro' : 'plus'
                     )}
                 >
-                    {/* Do not translate these strings */}
-                    {resolvedTierTag === 'pro' ? 'Pro' : 'Plus'}
+                    {TIER_TAG_LABELS[resolvedTierTag]}
                 </span>
             )}
         </div>
