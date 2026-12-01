@@ -480,8 +480,10 @@ export const getAccountAppRoutes = ({
     const hasSplitStorage =
         getHasStorageSplit(user) && !allSubscriptions.some(getHasVpnB2BPlan) && app !== APPS.PROTONVPN_SETTINGS;
 
+    // External users have no Proton address to import mail into, but can still import files into Drive
+    const isDriveOnlyEasySwitch = app === APPS.PROTONDRIVE && flags.isDriveEasySwitchNewUIEnabled;
     const showEasySwitchSection =
-        (!isExternalUser || isBYOEUser) &&
+        (!isExternalUser || isBYOEUser || isDriveOnlyEasySwitch) &&
         !(
             app === APPS.PROTONPASS ||
             app === APPS.PROTONMEET ||

@@ -61,7 +61,7 @@ const StepSuccess = () => {
     const importerData = useEasySwitchSelector(selectOauthImportStateImporterData);
     const isCurrentLocationImportPage = IA_PATHNAME_REGEX.test(location.pathname);
 
-    const toEmail = importerData?.emails?.fields?.importAddress.Email;
+    const toEmail = importerData?.emails?.fields?.importAddress?.Email;
     const fromEmail = importerData?.importedEmail;
 
     const importProgressLink = (
@@ -76,7 +76,11 @@ const StepSuccess = () => {
                     <img src={importStartedSvg} alt="" className="max-w-4/5" />
                     <h3 className="mb-4">{c('Info').t`Import in progress`}</h3>
                     <section className="flex flex-column gap-2 items-center">
-                        <p className="m-0">{c('Info').t`Importing your data from ${fromEmail} to ${toEmail}.`}</p>
+                        <p className="m-0">
+                            {toEmail
+                                ? c('Info').t`Importing your data from ${fromEmail} to ${toEmail}.`
+                                : c('Info').t`Importing your data from ${fromEmail}.`}
+                        </p>
                         <p className="py-2 px-4 my-4 rounded bg-info" style={{ width: 'fit-content' }}>
                             <p className="m-0 mb-2">{c('Info').t`We'll email you once import is complete.`}</p>
                             <p className="m-0">{c('Info').t`You can close the tab or browser in the meantime.`}</p>

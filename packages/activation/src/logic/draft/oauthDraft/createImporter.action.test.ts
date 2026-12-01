@@ -1,5 +1,6 @@
 import { vi } from 'vitest';
 
+import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 
 import {
@@ -11,21 +12,21 @@ import {
     OAUTH_PROVIDER,
 } from '../../../interface';
 import { createImporterThunk } from './createImporter.action';
+import { MISSING_ADDRESS_ERROR_MESSAGE } from './importAddress.helpers';
 
 const mockApi = vi.fn();
 
-const runDriveImport = () =>
+const runImport = (products: ImportType[], availableAddresses: Address[] = []) =>
     createImporterThunk({
         oAuthProps: { Code: 'code', Provider: OAUTH_PROVIDER.GOOGLE, RedirectUri: 'https://account.proton.me' },
         source: EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS,
-        availableAddresses: [],
+        availableAddresses,
         user: {} as UserModel,
-    })(
-        vi.fn(),
-        () =>
-            ({ oauthDraft: { provider: ImportProvider.GOOGLE, mailImport: { products: [ImportType.DRIVE] } } }) as any,
-        { api: mockApi } as any
-    );
+    })(vi.fn(), () => ({ oauthDraft: { provider: ImportProvider.GOOGLE, mailImport: { products } } }) as any, {
+        api: mockApi,
+    } as any);
+
+const runDriveImport = () => runImport([ImportType.DRIVE]);
 
 const mockDrivePreflightError = (Code: number, Error: string) => {
     mockApi
@@ -73,4 +74,29 @@ describe('createImporterThunk, Drive pre-flight errors', () => {
             message: "Proton can't connect to your external account",
         });
     });
+});
+
+describe('createImporterThunk, import address', () => {
+    beforeEach(() => {
+        mockApi.mockReset();
+    });
+
+    it('creates the token for a Drive-only import without an available address', async () => {
+        mockApi.mockRejectedValueOnce(new Error('stop here'));
+
+        await runImport([ImportType.DRIVE], []);
+
+        expect(mockApi).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([[[ImportType.MAIL]], [[ImportType.CALENDAR]], [[ImportType.DRIVE, ImportType.MAIL]]])(
+        'rejects before any API call for products %j without an available address',
+        async (products) => {
+            const result = await runImport(products, []);
+
+            expect(result.type).toBe(createImporterThunk.rejected.type);
+            expect((result as any).error.message).toBe(MISSING_ADDRESS_ERROR_MESSAGE);
+            expect(mockApi).not.toHaveBeenCalled();
+        }
+    );
 });
