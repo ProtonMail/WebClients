@@ -619,6 +619,9 @@
       "Delete your account": [
         "अपने खाते को नष्ट करें"
       ],
+      "Deny": [
+        "अस्वीकार करें"
+      ],
       "Deny access": [
         "पहुंच अस्वीकार करें"
       ],
@@ -6974,6 +6977,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, लेकिन आपके ${ RecoveryContactsLink } के साथ रिकवर किया जा सकता है:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } दिन",
+        "${ daysRemaining } दिन"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% छूट"
       ],
@@ -8002,6 +8009,9 @@
       ],
       "Forgot password?": [
         "पासवर्ड भूल गए?"
+      ],
+      "Free forever": [
+        "हमेशा मुफ्त"
       ],
       "Free trial": [
         "मुफ्त ट्रायल"
@@ -13592,6 +13602,10 @@
       ]
     },
     "pass_signup_2024: Info": {
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } तिजोरी",
+        "${ PASS_BASIC_VAULTS } तिजोरी"
+      ],
       "Activity log": [
         "गतिविधि लॉग"
       ],

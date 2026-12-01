@@ -168,8 +168,14 @@
       "Mnemonic": [
         "Μνημονικό"
       ],
+      "Onboarding checklist": [
+        "Λίστα ελέγχου ένταξης"
+      ],
       "One-time code": [
         "Κωδικός μίας χρήσης"
+      ],
+      "Pass Professional trial": [
+        "Δοκιμή Pass Professional"
       ],
       "Password reminder": [
         "Υπενθύμιση κωδικού πρόσβασης"
@@ -658,6 +664,9 @@
       "Delete your account": [
         "Διαγραφή του λογαριασμού σας"
       ],
+      "Deny": [
+        "Απόρριψη"
+      ],
       "Deny access": [
         "Άρνηση πρόσβασης"
       ],
@@ -708,6 +717,9 @@
       ],
       "Done": [
         "Ολοκληρώθηκε"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "υποβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Λήψη"
@@ -1497,6 +1509,9 @@
       ],
       "Support": [
         "Υποστήριξη"
+      ],
+      "Switch": [
+        "Αλλαγή"
       ],
       "Switch account": [
         "Εναλλαγή λογαριασμού"
@@ -3845,6 +3860,9 @@
       ],
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Φαίνεται ότι από το αρχείο σας λείπει η '${ options.fieldName }' κεφαλίδα."
+      ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Οι χρήστες στο πρόγραμμά σας μπορούν να προσκληθούν μόνο μέσω μηνύματος ηλεκτρονικού ταχυδρομείου. Αφαιρέστε τη στήλη \"Κωδικός πρόσβασης\" και δοκιμάστε ξανά."
       ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Εντοπίσαμε σφάλματα σε πολλές σειρές κατά την εισαγωγή, παρακαλούμε ελέγξτε το αρχείο CSV σας."
@@ -7266,6 +7284,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, αλλά ανακτήσιμα με το ${ RecoveryContactsLink }:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } ημέρα",
+        "${ daysRemaining } ημέρες"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% έκπτωση"
       ],
@@ -7482,6 +7504,9 @@
       ],
       "(formerly Twitter)": [
         "(πρώην Twitter)"
+      ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "Το **${ email }** δε θα μπορέσει να επαναφέρει τον κωδικό πρόσβασής του με αυτό το αίτημα. Είστε σίγουροι;"
       ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "Η διεύθυνση **${ emailAddress }** χρησιμοποιείται επίσης για τη σύνδεση σε έναν ξεχωριστό λογαριασμό ${ BRAND_NAME }, εκτός της εφαρμογής ${ MAIL_APP_NAME }."
@@ -8360,6 +8385,9 @@
       ],
       "Forgot password?": [
         "Ξεχάσατε τον κωδικό πρόσβασης;"
+      ],
+      "Free forever": [
+        "Δωρεάν για πάντα"
       ],
       "Free trial": [
         "Δωρεάν δοκιμή"
@@ -10157,6 +10185,9 @@
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "Οι λογαριασμοί σας ${ VPN_APP_NAME } και ${ MAIL_APP_NAME } συνδέονται. Για να διαγράψετε και τους δύο, παρακαλούμε συνδεθείτε στο ${ loginLink } και διαγράψτε τον εκεί λογαριασμό σας."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Η πρόσβασή σας σύντομα θα περιοριστεί. ${ subscribeLink } για να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ή ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Ο λογαριασμός σας έχει τουλάχιστον ένα εκπρόθεσμο τιμολόγιο. Η πρόσβαση σας σύντομα θα περιοριστεί. ${ payInvoiceLink }"
       ],
@@ -10192,6 +10223,9 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "Η δωρεάν δοκιμή σας περιλαμβάνει 1 αποκλειστικό διακομιστή."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Το Gmail σας συνδέεται με αυτή τη ${ MAIL_APP_NAME } διεύθυνση"
@@ -12270,6 +12304,57 @@
         "Είσοδος"
       ]
     },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } ζήτησε επαναφορά κωδικού πρόσβασης για τον λογαριασμό του στο ${ BRAND_NAME }."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } μέλος χρειάζεται την έγκρισή σας.",
+        "${ n } μέλη χρειάζονται την έγκρισή σας."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } μέλος ζήτησε επαναφορά κωδικού πρόσβασης.",
+        "${ n } μέλη ζήτησαν επαναφορά κωδικού πρόσβασης."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } χρήστης περιμένει την έγκρισή σας.",
+        "${ n } χρήστες περιμένουν την έγκρισή σας."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } χρήστης ζήτησε επαναφορά κωδικού πρόσβασης για τον λογαριασμό του στο ${ BRAND_NAME }.",
+        "${ n } χρήστες ζήτησαν επαναφορά κωδικού πρόσβασης για τον λογαριασμό τους στο ${ BRAND_NAME }."
+      ],
+      "Approve": [
+        "Έγκριση"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Εγκρίνετε μόνο εάν έχετε επιβεβαιώσει αυτό το αίτημα με τον χρήστη. Στη συνέχεια, ο χρήστης θα ορίσει νέο κωδικό πρόσβασης."
+      ],
+      "Approve password reset?": [
+        "Έγκριση επαναφοράς κωδικού πρόσβασης;"
+      ],
+      "Approve password resets?": [
+        "Έγκριση επαναφορών κωδικού πρόσβασης;"
+      ],
+      "Approve requests?": [
+        "Έγκριση αιτημάτων;"
+      ],
+      "Deny": [
+        "Απόρριψη"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Εισαγάγετε τον κωδικό επιβεβαίωσης που εμφανίζεται στην οθόνη του χρήστη."
+      ],
+      "Password reset request approved": [
+        "Το αίτημα επαναφοράς κωδικού πρόσβασης εγκρίθηκε"
+      ],
+      "Password reset request denied": [
+        "Το αίτημα επαναφοράς κωδικού πρόσβασης απορρίφθηκε"
+      ],
+      "Requested at": [
+        "Ζητήθηκε στις"
+      ]
+    },
     "Members table usage": {
       "Gateway Monitor is off": [
         "Η Παρακολούθηση Πυλών είναι απενεργοποιημένη"
@@ -12537,6 +12622,10 @@
       "${ n } custom email domain": [
         "${ n } προσαρμοσμένος τομέας ηλεκτρονικού ταχυδρομείου",
         "${ n } προσαρμοσμένοι τομείς ηλεκτρονικού ταχυδρομείου"
+      ],
+      "${ n } device": [
+        "${ n } συσκευή",
+        "${ n } συσκευές"
       ],
       "${ n } email address": [
         "${ n } διεύθυνση email",
@@ -13083,6 +13172,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Για διαχείριση κωδικών πρόσβασης και προστασία ταυτότητας επόμενου επιπέδου."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Δωρεάν για πάντα, για μικρές ομάδες, ώστε να μοιράζονται λογαριασμούς με ασφάλεια και να διαχειρίζονται χρήστες."
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Εάν διαγράψετε τον λογαριασμό σας, θα χάσετε όλα τα οφέλη του πλάνου ${ visionary } και δε θα είναι διαθέσιμο εάν δημιουργήσετε έναν νέο λογαριασμό."
@@ -14243,10 +14335,41 @@
         "${ upsellPlanTitle } πλάνο"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Επιβεβαιώστε την υποβάθμιση"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Διατήρηση ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } λογαριασμός χρήστη",
         "${ n } λογαριασμοί χρηστών"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } συσκευή",
+        "${ PASS_BASIC_DEVICES } συσκευές"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } συσκευή ανά χρήστη",
+        "${ PASS_BASIC_DEVICES } συσκευές ανά χρήστη"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων",
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } κρύπτη",
+        "${ PASS_BASIC_VAULTS } κρύπτες"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } κρύπτη ανά χρήστη",
+        "${ PASS_BASIC_VAULTS } κρύπτες ανά χρήστη"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "Το ${ passBasicPlanTitle } είναι δωρεάν. Ο λογαριασμός σας παραμένει ενεργός. Οι κωδικοί πρόσβασης, τα κλειδιά πρόσβασης και οι σημειώσεις σας είναι ασφαλή στην κρύπτη σας, έτοιμα για αυτόματη συμπλήρωση."
       ],
       "Activity log": [
         "Αρχείο δραστηριοτήτων"
@@ -14257,11 +14380,52 @@
       "Advanced account protection": [
         "Προηγμένη προστασία λογαριασμού"
       ],
+      "Detailed activity logs": [
+        "Αναλυτικά αρχεία καταγραφής δραστηριότητας"
+      ],
+      "Enterprise policies": [
+        "Επιχειρηματικές πολιτικές"
+      ],
       "File attachments (up to 10GB)": [
         "Συνημμένα αρχεία (έως 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Όχι ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Καμία διαχείριση πολιτικών"
+      ],
+      "No reporting": [
+        "Καμία αναφορά"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Ή παραμείνετε στο ${ PLAN_NAMES[PLANS.PASS_BASIC] }, δωρεάν για πάντα: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO και SCIM"
+      ],
       "Team policies": [
         "Πολιτικές ομάδας"
+      ],
+      "Unlimited devices": [
+        "Απεριόριστες συσκευές"
+      ],
+      "Unlimited seats": [
+        "Απεριόριστες θέσεις"
+      ],
+      "Unlimited vaults": [
+        "Απεριόριστες κρύπτες"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Αναβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Θα χάσετε την πρόσβαση σε:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Υποβάθμιση σε ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -18067,6 +18231,9 @@
       "/user per month": [
         "/χρήστη ανά μήνα"
       ],
+      "/user/month": [
+        "/χρήστη/μήνα"
+      ],
       "/year": [
         "/έτος"
       ]
@@ -18750,6 +18917,9 @@
       ],
       "Deny access to user?": [
         "Άρνηση πρόσβασης στο χρήστη;"
+      ],
+      "Deny password reset?": [
+        "Απόρριψη επαναφοράς κωδικού πρόσβασης;"
       ],
       "Deploy device profile to your devices": [
         "Ανάπτυξη προφίλ συσκευής στις συσκευές σας"

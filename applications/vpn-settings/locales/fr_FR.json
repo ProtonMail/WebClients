@@ -39,11 +39,17 @@
       "Account events": [
         "Événements du compte"
       ],
+      "Active sessions": [
+        "Sessions actives"
+      ],
       "Advanced account protection": [
         "Protection avancée des comptes"
       ],
       "AI assistant": [
         "Assistant IA"
+      ],
+      "Allow list": [
+        "Liste blanche"
       ],
       "Audit log": [
         "Journal d'audit"
@@ -60,8 +66,14 @@
       "Block sender for the organization": [
         "Bloquer l'expéditeur pour l'organisation"
       ],
+      "Blog articles": [
+        "Articles de blog"
+      ],
       "Bulk user import": [
         "Importation en masse d'utilisateurs"
+      ],
+      "Business referral link": [
+        "Lien de parrainage professionnel"
       ],
       "Cancel plan": [
         "Annuler l'abonnement"
@@ -84,11 +96,26 @@
       "Custom domain": [
         "Domaine personnalisé"
       ],
+      "Customer support": [
+        "Service client"
+      ],
+      "Dark mode": [
+        "Thème sombre"
+      ],
+      "Desktop and mobile apps": [
+        "Applications mobiles et de bureau"
+      ],
       "Downgrade to Free": [
         "Rétrograder à la version gratuite"
       ],
+      "Download recovery file": [
+        "Télécharger le fichier de récupération"
+      ],
       "Enable or disable apps for members": [
         "Activer ou désactiver des applications pour les membres"
+      ],
+      "Encryption backup file": [
+        "Fichier de sauvegarde du chiffrement"
       ],
       "Encryption backup in this browser": [
         "Sauvegarde du chiffrement dans ce navigateur"
@@ -111,11 +138,26 @@
       "Join organization": [
         "Rejoindre l'organisation"
       ],
+      "Leaked password": [
+        "Mot de passe fuité"
+      ],
       "Leave group": [
         "Quitter le groupe"
       ],
+      "Leave organization": [
+        "Quitter l'organisation"
+      ],
       "Light mode": [
         "Thème clair"
+      ],
+      "Mnemonic": [
+        "Phrase de récupération"
+      ],
+      "Pass Professional trial": [
+        "Version d'essai Pass Professional"
+      ],
+      "Password reminder": [
+        "Rappel de mot de passe"
       ],
       "Password reminders": [
         "Rappels de mot de passe"
@@ -123,14 +165,32 @@
       "Password reset request": [
         "Demande de réinitialisation de mot de passe"
       ],
+      "Permanently delete data": [
+        "Supprimer définitivement les données"
+      ],
+      "Privacy services": [
+        "Services de confidentialité"
+      ],
       "Protection from cyber attacks": [
         "Protection contre les cyberattaques"
+      ],
+      "Receive misaddressed emails": [
+        "Recevoir des messages mal adressés"
+      ],
+      "Recovery email address": [
+        "Adresse e-mail de récupération"
       ],
       "Recovery phone number": [
         "Numéro de téléphone de récupération"
       ],
       "Recovery score": [
         "Score de récupération"
+      ],
+      "Redeem discount code": [
+        "Utiliser le code de réduction"
+      ],
+      "Referral credits": [
+        "Crédits de parrainage"
       ],
       "Referral link": [
         "Lien de parrainage"
@@ -140,6 +200,9 @@
       ],
       "Reminder": [
         "Rappel"
+      ],
+      "Reset member password": [
+        "Réinitialiser le mot de passe de l'utilisateur"
       ],
       "Restrict app access": [
         "Restreindre l'accès aux applications"
@@ -153,11 +216,23 @@
       "Shared server access": [
         "Accès au serveur partagé"
       ],
+      "Sign out other devices": [
+        "Se déconnecter des autres appareils"
+      ],
       "Sign-in history": [
         "Historique de connexion"
       ],
+      "Stop subscription renewal": [
+        "Arrêter le renouvellement de l'abonnement"
+      ],
       "Storage space": [
         "Espace de stockage"
+      ],
+      "Storage usage": [
+        "Utilisation du stockage"
+      ],
+      "Subscription end date": [
+        "Date de fin d'abonnement"
       ],
       "Subscription status": [
         "État de l'abonnement"
@@ -177,8 +252,14 @@
       "Verify password": [
         "Vérifier le mot de passe"
       ],
+      "Video conferencing": [
+        "Vidéoconférence"
+      ],
       "VPN session details": [
         "Informations de la session VPN"
+      ],
+      "Writing assistant": [
+        "Assistant d'écriture"
       ]
     },
     "Accounts": {
@@ -559,6 +640,9 @@
       "Delete your account": [
         "Supprimer votre compte"
       ],
+      "Deny": [
+        "Refuser"
+      ],
       "Deny access": [
         "Refuser l'accès"
       ],
@@ -606,6 +690,9 @@
       ],
       "Done": [
         "Terminé"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Télécharger"
@@ -675,6 +762,9 @@
       ],
       "Edit phone number": [
         "Modifier le numéro de téléphone"
+      ],
+      "Edit security key ${ keyName }": [
+        "Modifier la clé de sécurité ${ keyName }"
       ],
       "Edit servers": [
         "Modifier les serveurs"
@@ -1090,6 +1180,9 @@
       "Remove gift code": [
         "Retirer le code-cadeau"
       ],
+      "Remove pending server ${ serverLocation }": [
+        "Retirer le serveur en attente ${ serverLocation }"
+      ],
       "Removed ${ memberName } as group owner": [
         "${ memberName } a été retiré des propriétaires du groupe."
       ],
@@ -1368,6 +1461,9 @@
       ],
       "Support": [
         "Support"
+      ],
+      "Switch": [
+        "Basculer"
       ],
       "Switch account": [
         "Changer de compte"
@@ -2215,6 +2311,9 @@
       "Then ${ price }, for ${ cycle } month": [
         "Puis ${ price } pour ${ cycle } mois",
         "Puis ${ price } pour ${ cycle } mois"
+      ],
+      "Will be replaced by your upcoming subscription on ${ replacementDate }": [
+        "Sera remplacé par votre prochain abonnement le ${ replacementDate }"
       ]
     },
     "Billing cycle option": {
@@ -4863,6 +4962,9 @@
       "They may ask to access your account in case of an emergency.": [
         "Ils peuvent demander à accéder à votre compte en cas d'urgence."
       ],
+      "They will receive access automatically **today**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
+        "Ils recevront automatiquement l'accès dans **aujourd'hui**, le **${ formattedAccessibleAt }**. Vous pouvez rejeter leur demande ou leur accorder l'accès immédiatement à tout moment."
+      ],
       "They will receive access automatically in **${ days } day**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
         "Ils recevront automatiquement l'accès dans **${ days } jour**, le **${ formattedAccessibleAt }**. Vous pouvez rejeter leur demande ou leur accorder l'accès immédiatement à tout moment.",
         "Ils recevront automatiquement l'accès dans **${ days } jours**, le **${ formattedAccessibleAt }**. Vous pouvez rejeter leur demande ou leur accorder l'accès immédiatement à tout moment."
@@ -4956,6 +5058,9 @@
         "Vous aurez accès à leur compte dans **${ days } jour** ou lorsqu'ils approuveront votre demande.",
         "Vous aurez accès à leur compte dans **${ days } jours** ou lorsqu'ils approuveront votre demande."
       ],
+      "Your data is still locked from a password reset. A contact added now won't be able to restore it.": [
+        "Vos données sont toujours verrouillées par une réinitialisation de mot de passe. Un contact ajouté maintenant ne pourrait pas les restaurer."
+      ],
       "Your recovery contact has helped you recover data.": [
         "Votre contact de récupération vous a aidé à récupérer des données."
       ],
@@ -4983,6 +5088,9 @@
       ],
       "A group with this name already exists": [
         "Un groupe avec ce nom existe déjà."
+      ],
+      "Add and verify a custom domain to create service accounts.": [
+        "Ajoutez et vérifiez un domaine personnalisé pour créer des comptes de service."
       ],
       "Address cannot be yours": [
         "L'adresse ne peut pas être la vôtre"
@@ -5208,6 +5316,9 @@
       ],
       "No emails found to import - the account does not have an inbox": [
         "Aucun message n'a été trouvé pour l'importation, le compte n'a pas de boite de réception."
+      ],
+      "No free address was found for this name. Try another name.": [
+        "Aucune adresse gratuite n'a été trouvée à ce nom. Essayez-en un autre."
       ],
       "No image selected": [
         "Aucune image n'est sélectionnée."
@@ -5492,6 +5603,12 @@
       "This label name is not available. Please choose a different name.": [
         "Ce nom de label n'est pas disponible, veuillez en choisir un autre."
       ],
+      "This manager has no encryption keys. Ask them to finish setting up their account.": [
+        "Ce gestionnaire n'a aucune clé de chiffrement. Demandez-lui de terminer la configuration de son compte."
+      ],
+      "This name does not make a valid address. Try another name.": [
+        "Ce nom de produit pas une adresse valide. Essayez un autre nom."
+      ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Cette phrase ne permet pas de récupérer votre compte. Vous pouvez en générer une nouvelle afin de vous assurer de pouvoir récupérer votre compte à l'avenir."
       ],
@@ -5524,6 +5641,12 @@
       ],
       "Unknown payment token status": [
         "Le statut du jeton de paiement est inconnu."
+      ],
+      "Unlock your organization key to assign managers.": [
+        "Déverrouillez votre clé d'organisation pour attribuer les gestionnaires."
+      ],
+      "Unlock your organization key to set up this service account.": [
+        "Déverrouillez votre clé d'organisation pour configurer ce compte de service."
       ],
       "Uploaded file is not a valid private key. Please verify and try again.": [
         "Le fichier chargé n'est pas une clé privée valide. Nous vous invitons à vérifier et à réessayer."
@@ -5563,6 +5686,12 @@
       ],
       "You do not have permission to delete service accounts.": [
         "Vous n'avez pas la permission de supprimer des comptes de service."
+      ],
+      "You do not have permission to make these changes.": [
+        "Vous n'avez pas l'autorisation de faire ces changements."
+      ],
+      "You do not have permission to update service accounts.": [
+        "Vous n'avez pas la permission de modifier des comptes de service."
       ],
       "You have reached the maximum number of calendars.": [
         "Vous avez atteint le nombre maximum de calendriers."
@@ -6451,6 +6580,12 @@
       "Get real-time connection insights, monitor suspicious activity and export data to SIEM tools for your private gateways": [
         "Obtenez des insights de connexion en direct, suivez les activités suspectes et exportez les données vers des outils SIEM pour vos passerelles privées."
       ],
+      "In addition to connection monitoring, private gateways let you grant access by user or group - all running on dedicated servers with static IPs.": [
+        "Outre la surveillance des connexions, les passerelles privées vous permettent d'accorder l'accès par utilisateur ou par groupe, le tout sur des serveurs dédiés dotés d'adresses IP statiques."
+      ],
+      "Monitor gateway connections with VPN Professional": [
+        "Surveiller les connexions aux passerelles avec VPN Professional"
+      ],
       "Real-time connection insights": [
         "Insights de connexion en direct"
       ],
@@ -7066,6 +7201,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, mais récupérable avec vos ${ RecoveryContactsLink } :"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } jour",
+        "${ daysRemaining } jours"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent } % de réduction"
       ],
@@ -7125,9 +7264,19 @@
       "${ MEET_APP_NAME } seats": [
         "accès ${ MEET_APP_NAME }"
       ],
+      "${ membersWithoutRecovery } member has not set up a recovery method.": [
+        "${ membersWithoutRecovery } membre n'a pas configuré de méthode de récupération",
+        "${ membersWithoutRecovery } membres n'ont pas configuré de méthode de récupération"
+      ],
       "${ n } address": [
         "${ n } adresse",
         "${ n } adresses"
+      ],
+      "${ nameElement } will be removed from your allow list.": [
+        "${ nameElement } sera retiré de votre liste d'adresses autorisées."
+      ],
+      "${ nameElement } will be removed from your block list.": [
+        "${ nameElement } sera retiré de votre liste d'adresses bloquées."
       ],
       "${ none }: do not quarantine or reject unauthorized emails. Usually, people only use this policy to troubleshoot or test.": [
         "${ none } : ne met pas en quarantaine ou ne rejette pas les messages non autorisés. Cette règle est généralement utilisée à des fins de dépannage ou de test."
@@ -7270,6 +7419,9 @@
       "(formerly Twitter)": [
         "(anciennement Twitter)"
       ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** ne pourra pas réinitialiser son mot de passe avec cette demande. Êtes-vous certain de vouloir poursuivre ?"
+      ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }** est aussi utilisée pour se connecter à un compte ${ BRAND_NAME } séparé, en dehors de ${ MAIL_APP_NAME }."
       ],
@@ -7327,6 +7479,9 @@
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un numéro de téléphone ne peut être utilisé que pour vérifier un seul compte ${ BRAND_NAME }."
+      ],
+      "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
+        "Un compte de service est une identité machine qui appartient à votre organisation plutôt qu'à un unique utilisateur. Utilisez-le pour automatiser les services ${ BRAND_NAME } par CLI ou API. Personne ne peut se connecter à un compte de service, il agit uniquement grâce aux jetons d'accès."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utilisateur est un compte associé à un seul nom d'utilisateur, une seule boite aux lettres et une seule personne."
@@ -7617,6 +7772,9 @@
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**.": [
         "En activant cette fonctionnalité, vous pourrez uniquement vous connecter grâce à votre nom d'utilisateur, **${ username }**, ou avec l'une des adresses email suivantes : **${ firstEmail }** ou **${ secondEmail }**."
       ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**.": [
+        "En activant ce paramètre, vous ne pourrez vous connecter qu'avec votre nom d'utilisateur, **${ username }**, ou avec **${ firstEmail }**, **${ secondEmail }** ou **${ thirdEmail }**."
+      ],
       "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
         "En activant cette fonctionnalité, vous pourrez uniquement vous connecter grâce à votre nom d'utilisateur, **${ username }**, ou avec **${ firstEmail }**."
       ],
@@ -7834,6 +7992,9 @@
       ],
       "Disabled on ${ boldValue }": [
         "Désactivé le ${ boldValue }"
+      ],
+      "Disabling ${ name } will stop it from accessing ${ BRAND_NAME } services.": [
+        "En désactivant ${ name }, il ne pourra plus accéder aux services ${ BRAND_NAME }."
       ],
       "Disabling authenticator app 2FA will make your account less secure. Only proceed if absolutely necessary.": [
         "La désactivation de votre application d'authentification A2F rendra votre compte moins sécurisé. Ne procédez que si c'est absolument nécessaire."
@@ -8124,6 +8285,9 @@
       "Forgot password?": [
         "Mot de passe oublié ?"
       ],
+      "Free forever": [
+        "Gratuit pour toujours"
+      ],
       "Free trial": [
         "Essai gratuit"
       ],
@@ -8216,6 +8380,9 @@
       ],
       "If disabled, ${ BRAND_NAME } will still use your recovery phone to send security notifications.": [
         "Si elle est désactivée, ${ BRAND_NAME } utilisera tout de même votre numéro de récupération pour vous envoyer des notifications de sécurité."
+      ],
+      "If enabled, members can't reset their password without an administrator's approval.": [
+        "Lorsque cette fonctionnalité est activée, les membres ne peuvent pas réinitialiser leur mot de passe sans l'approbation d'un administrateur."
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "Si possible, lors de la connexion, utilisez un appareil ou un navigateur où vous vous êtes déjà connecté."
@@ -8443,6 +8610,9 @@
       ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Assurez-vous d'${ addARecoveryMethod } pour pouvoir vous reconnecter à votre compte si vous oubliez votre mot de passe."
+      ],
+      "Manage account recovery settings for your organization members.": [
+        "Gérez les paramètres de récupération pour les membres de votre organisation."
       ],
       "Manage groups in your identity provider": [
         "Gérez les groupes dans votre fournisseur d'identité"
@@ -9111,6 +9281,9 @@
       "The securest way to browse, stream, and be online.": [
         "Le moyen le plus sûr de naviguer, de faire du streaming et d'être en ligne."
       ],
+      "The service account was created. Retry saving to finish setting up its keys and managers.": [
+        "Ce compte de service a été créé. Réessayez de l'enregistrer afin de finir de configurer de ses clés et gestionnaires."
+      ],
       "The unpublished changes you made will be lost.": [
         "Les modifications non publiées que vous avez apportées seront perdues."
       ],
@@ -9432,6 +9605,9 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Utilisez une méthode de récupération pour désactiver vos méthodes d'authentification à deux facteurs."
       ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Utilisez une adresse e-mail existante ou créez une adresse ${ protonDomain } gratuitement."
+      ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "Utilisez plusieurs adresses e-mail avec ${ MAIL_APP_NAME }. Ajoutez une nouvelle adresse ${ BRAND_NAME } ou connectez un autre compte de messagerie pour tout gérer depuis une seule boite de réception."
       ],
@@ -9603,11 +9779,17 @@
       "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**. Your other email addresses won’t work for sign-in.": [
         "Lorsque la connexion est restreinte, vous ne pouvez vous connecter qu'avec votre nom d'utilisateur, **${ username }**, ou avec **${ firstEmail }** ou **@${ secondEmail }**. Vos autres adresses e-mail ne fonctionneront pas pour vous connecter."
       ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**. Your other email addresses won’t work for sign-in.": [
+        "Lorsque la connexion est restreinte, vous ne pouvez vous connecter qu'avec votre nom d'utilisateur, **${ username }**, ou avec **${ firstEmail }**, **${ secondEmail }** ou **${ thirdEmail }**. Vos autres adresses e-mail ne fonctionneront pas pour vous connecter."
+      ],
       "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**. Your other email addresses won’t work for sign-in.": [
         "Lorsque la connexion est restreinte, vous ne pouvez vous connecter qu'avec votre nom d'utilisateur, **${ username }**, ou avec **${ firstEmail }**. Vos autres adresses e-mail ne fonctionneront pas pour vous connecter."
       ],
       "When you cancel, your subscription won't be renewed, but you can still enjoy plan benefits until the end of the subscription period. After that, you will be downgraded to the ${ BRAND_NAME } Free plan.": [
         "Lorsque vous annulez votre abonnement, ce dernier ne sera pas renouvelé. Toutefois, vous pourrez toujours profiter des avantages jusqu'à la fin de la période. Après cela, vous passerez à un abonnement ${ BRAND_NAME } Free."
+      ],
+      "When you cancel, your subscription won't start after the trial period.": [
+        "Lorsque vous annulez, votre abonnement ne commencera pas après la période d'essai."
       ],
       "When you cancel, your subscription won't start, but you can still enjoy plan benefits until the end of the trial period. After that, you will be downgraded to the ${ BRAND_NAME } Free plan.": [
         "Lorsque vous annulez votre abonnement, ce dernier ne démarrera pas. Toutefois, vous pourrez toujours profiter des avantages jusqu'à la fin de la période d'essai. Après cela, vous passerez à un abonnement ${ BRAND_NAME } Free."
@@ -9896,6 +10078,9 @@
       "Your account is currently configured to apply the reverse charge scheme. This is not supported for the selected plan. To proceed, either remove the VAT number from the billing address or select a different plan.": [
         "Votre compte est actuellement configuré pour appliquer le régime de TVA intracommunautaire. Ceci n’est pas pris en charge pour l'abonnement sélectionné. Pour continuer, retirez le numéro de TVA de l'adresse de facturation ou sélectionnez un autre abonnement."
       ],
+      "Your account was created, but we couldn't finish setting up your plan.": [
+        "Votre compte a été créé, mais nous n'avons pas pu terminer de configurer votre abonnement."
+      ],
       "Your account was successfully updated with this promotion": [
         "Votre compte a été mis à jour avec cette promotion."
       ],
@@ -9940,6 +10125,9 @@
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "Votre prochaine date de facturation est le ${ renewalTime }. Vous pouvez annuler à tout moment. Veuillez contacter le support si vous avez besoin d'un changement de plan immédiat."
+      ],
+      "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
+        "Votre organisation a désactivé la création de jetons d'accès personnels. Activez-la avant d'ajouter des comptes de service."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Votre organisation utilise une authentification unique (SSO). Appuyez sur Se connecter pour continuer avec votre fournisseur d'authentification unique (SSO)."
@@ -10987,6 +11175,12 @@
       "Require 2FA for everyone": [
         "Exiger l'A2F pour tout le monde"
       ],
+      "Require admin approval": [
+        "Ceci nécessite l'approbation de votre administrateur."
+      ],
+      "Require password check-ins": [
+        "Rendre obligatoire les rappels de mot de passe"
+      ],
       "Restrict sign-in to email address": [
         "Restreindre la connexion à l'adresse e-mail"
       ],
@@ -11031,6 +11225,9 @@
       ],
       "Server name": [
         "Nom du serveur"
+      ],
+      "Service name": [
+        "Nom de service"
       ],
       "Share your invite link": [
         "Partagez votre lien d'invitation"
@@ -11910,6 +12107,57 @@
         "Se connecter"
       ]
     },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } a demandé la réinitialisation du mot de passe pour son compte ${ BRAND_NAME }."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } membre attend votre validation.",
+        "${ n } membres attendent votre validation."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } membre a demandé la réinitialisation de son mot de passe.",
+        "${ n } membres ont demandé la réinitialisation de leur mot de passe."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } utilisateur est dans l'attente de votre approbation.",
+        "${ n } utilisateurs sont dans l'attente de votre approbation."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } utilisateur a demandé la réinitialisation du mot de passe pour son compte ${ BRAND_NAME }.",
+        "${ n } utilisateurs ont demandé la réinitialisation du mot de passe pour leur compte ${ BRAND_NAME }."
+      ],
+      "Approve": [
+        "Approuver"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Veuillez approuver uniquement si vous avez confirmé la demande auprès de l'utilisateur. Il pourra alors configurer un nouveau mot de passe."
+      ],
+      "Approve password reset?": [
+        "Souhaitez-vous approuver la réinitialisation du mot de passe ?"
+      ],
+      "Approve password resets?": [
+        "Souhaitez-vous approuver la réinitialisation du mot de passe ?"
+      ],
+      "Approve requests?": [
+        "Souhaitez-vous approuver ces demandes ?"
+      ],
+      "Deny": [
+        "Refuser"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Entrez le code de confirmation qui apparaît sur l'écran de l'utilisateur."
+      ],
+      "Password reset request approved": [
+        "La demande de réinitialisation du mot de passe a été approuvée"
+      ],
+      "Password reset request denied": [
+        "Votre demande de réinitialisation du mot de passe a été refusée."
+      ],
+      "Requested at": [
+        "Demandé à"
+      ]
+    },
     "Members table usage": {
       "Gateway Monitor is off": [
         "La surveillance des passerelles est désactivée."
@@ -12171,6 +12419,10 @@
       "${ n } custom email domain": [
         "${ n } domaine de messagerie personnalisé",
         "${ n } domaines de messagerie personnalisés"
+      ],
+      "${ n } device": [
+        "${ n } appareil",
+        "${ n } appareils"
       ],
       "${ n } email address": [
         "${ n } adresse e-mail",
@@ -13235,6 +13487,9 @@
       "Key copied to the clipboard": [
         "La clé a été copiée dans le presse-papiers."
       ],
+      "Members can now reset their password with their recovery phrase": [
+        "Les membres peuvent maintenant réinitialiser leur mot de passe avec leur phrase de récupération."
+      ],
       "Monitoring disabled": [
         "La surveillance a été désactivée."
       ],
@@ -13249,6 +13504,12 @@
       ],
       "Password check-ins are not required anymore": [
         "Les rappels de mot de passe ne sont désormais plus obligatoires."
+      ],
+      "Password check-ins are now required for all members": [
+        "Les rappels de mot de passe sont désormais obligatoires pour tous les membres."
+      ],
+      "Password resets now require administrator approval": [
+        "La réinitialisation des mots de passe nécessite maintenant l'approbation d'un administrateur."
       ],
       "Reminder has been sent": [
         "Le rappel a été envoyé."
@@ -13643,8 +13904,20 @@
       ]
     },
     "organization key reset": {
+      "An unprivatization request is sent by email to the converted users": [
+        "Une demande de mis en public est envoyée par e-mail aux utilisateurs concernés."
+      ],
+      "Before continuing, **let your users know they'll receive an admin access request by email**, so they're not caught off guard.": [
+        "Avant de continuer, **informez vos utilisateurs qu'ils recevront une demande d'accès administrateur par e-mail** afin qu'ils ne soient pas surpris."
+      ],
       "Can you reach out to other administrators?": [
         "Pouvez-vous contacter d'autres administrateurs ?"
+      ],
+      "Converting users to private": [
+        "Mise en privé des utilisateurs en cours"
+      ],
+      "Copy email list": [
+        "Copier la liste d'e-mails"
       ],
       "Could not send the unprivatization request to ${ n } user. It will be retried automatically.": [
         "La demande de déprivatisation n'a pas pu être envoyée à ${ n } utilisateur. Une nouvelle demande sera automatiquement renvoyée.",
@@ -13652,6 +13925,12 @@
       ],
       "Get in touch with your other administrators, to see if they can help. They will be able to restore your privileges after using a data recovery method.": [
         "Prenez contact avec vos administrateurs afin de savoir s'ils peuvent vous aider. Ils pourront restaurer vos accès après avoir utilisé une méthode de récupération des données."
+      ],
+      "I've notified my users that they'll receive an unprivatization request.": [
+        "J'ai informé mes utilisateurs qu'ils vont recevoir une demande de mise en public."
+      ],
+      "Non-private users": [
+        "Utilisateurs non privés"
       ],
       "Organization key reset": [
         "La clé de l'organisation a été réinitialisée"
@@ -13675,6 +13954,12 @@
       "See users": [
         "Voir les utilisateurs"
       ],
+      "Send unprivatization requests": [
+        "Envoyer les demandes de mise en public"
+      ],
+      "The non-private users are converted to private": [
+        "Les utilisateurs qui ne sont pas privés sont mis en privé."
+      ],
       "The organization key is reset": [
         "La clé de l'organisation est réinitialisée"
       ],
@@ -13696,6 +13981,9 @@
       "To reset the organization key, the users will be converted to private, and will receive an email invitation to become non-private again.": [
         "Pour réinitialiser la clé d'organisation, les utilisateurs passeront en privé, et recevront un e-mail d'invitation pour repasser en public."
       ],
+      "To restore your privileges, use a data recovery method.": [
+        "Pour restaurer vos droits, utilisez une méthode de récupération des données."
+      ],
       "Try another way": [
         "Essayez une autre façon"
       ],
@@ -13705,6 +13993,12 @@
       ],
       "You can reset your organization key to restore your administrator privileges. Then, you'll be able to create non-private users and access their accounts.": [
         "Vous pouvez réinitialiser la clef de votre organisation afin de restaurer vos droits administrateur. Par la suite, vous pourrez créer des utilisateurs publics et accéder à leurs comptes."
+      ],
+      "Your administrator privileges have been restored. You can now manage non-private users.": [
+        "Vos droits d'administrateur ont été restaurés. Vous pouvez désormais gérer des utilisateurs qui ne sont pas en privé."
+      ],
+      "Your users will receive an email to accept the unprivatization request.": [
+        "Vos utilisateurs vont recevoir un e-mail pour accepter une demande de mise en public."
       ]
     },
     "Organization logo upload": {
@@ -13817,10 +14111,31 @@
         "Abonnement ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmer le passage à un abonnement inférieur"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } compte utilisateur",
         "${ n } comptes utilisateur"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } appareil",
+        "${ PASS_BASIC_DEVICES } appareils"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } appareil par utilisateur",
+        "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } coffre-fort",
+        "${ PASS_BASIC_VAULTS } coffres-forts"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
+        "${ PASS_BASIC_VAULTS } coffres-forts par utilisateur"
       ],
       "Activity log": [
         "Journal d'activités"
@@ -13831,11 +14146,40 @@
       "Advanced account protection": [
         "Protection avancée des comptes"
       ],
+      "Enterprise policies": [
+        "Politiques de l'entreprise"
+      ],
       "File attachments (up to 10GB)": [
         "Fichiers joints (jusqu'à 10 Go)"
       ],
+      "No reporting": [
+        "Aucun rapport"
+      ],
+      "SSO and SCIM": [
+        "SSO et SCIM"
+      ],
       "Team policies": [
         "Règles d'équipe"
+      ],
+      "Unlimited devices": [
+        "Nombre illimité d'appareils"
+      ],
+      "Unlimited seats": [
+        "Nombre illimité d'accès"
+      ],
+      "Unlimited vaults": [
+        "Nombre illimité de coffres-forts"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Passer à ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Vous perdrez l'accès à :"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Passer à un abonnement inférieur à ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15638,6 +15982,9 @@
       ],
       "To re-enable syncing with your identity provider, you need to complete the SCIM integration again.": [
         "Pour réactiver la synchronisation avec votre fournisseur d'identité, vous devez finaliser à nouveau l'intégration SCIM."
+      ],
+      "When you disable SCIM:": [
+        "Lorsque vous désactivez SCIM :"
       ]
     },
     "scim: Label": {
@@ -17333,6 +17680,9 @@
     "Subscription term": {
       "${ startTime } – ${ endTime }": [
         "${ startTime } – ${ endTime }"
+      ],
+      "From ${ startTime }": [
+        "À partir de ${ startTime }"
       ]
     },
     "Subtitle": {
@@ -17530,6 +17880,9 @@
       "Service account enabled": [
         "Compte de service activé"
       ],
+      "Service account saved": [
+        "Compte de service enregistré"
+      ],
       "Session revoked": [
         "La session a été révoquée."
       ],
@@ -17631,6 +17984,9 @@
       ],
       "/user per month": [
         "par utilisateur et par mois"
+      ],
+      "/user/month": [
+        "/utilisateur/mois"
       ],
       "/year": [
         "/ an"
@@ -18309,6 +18665,9 @@
       ],
       "Deny access to user?": [
         "Voulez-vous refuser l'accès à l'utilisateur ?"
+      ],
+      "Deny password reset?": [
+        "Refuser la réinitialisation du mot de passe ?"
       ],
       "Deploy device profile to your devices": [
         "Déployez le profil d’appareil sur vos appareils"
@@ -19341,6 +19700,9 @@
       ],
       "Status": [
         "Statut"
+      ],
+      "Subscription term": [
+        "Modalités de l'abonnement"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -19579,6 +19941,9 @@
       ],
       "Disables end-to-end email encryption for this group": [
         "Désactive le chiffrement de messages de bout en bout pour ce groupe"
+      ],
+      "External address - cannot be granted the roles and permissions assigned to this group.": [
+        "Adresse externe - les rôles et autorisations attribués à ce groupe ne peuvent pas lui être accordés."
       ],
       "External address - disables end-to-end email encryption for this group, and no encrypted resources will be shared with this user.": [
         "Adresse externe - désactive le chiffrement de bout en bout des e-mails pour ce groupe et aucune ressource chiffrée ne sera partagée avec cet utilisateur."
@@ -20048,8 +20413,14 @@
       ]
     },
     "Visionary upsell": {
+      "${ meet }, ${ lumo } and Scribe included": [
+        "${ meet }, ${ lumo } et Scribe inclus"
+      ],
       "${ visionaryStorage } storage": [
         "${ visionaryStorage } d'espace de stockage"
+      ],
+      "${ yearlyTotal } billed every 12 months.": [
+        "${ yearlyTotal }, facturé tous les 12 mois."
       ],
       "10 years": [
         "10 ans"
@@ -20063,14 +20434,26 @@
       "Email addresses": [
         "Adresses e-mail"
       ],
+      "Everything in ${ unlimitedName }, plus:": [
+        "Tout ce qui est inclus dans ${ unlimitedName }, ainsi que :"
+      ],
       "Feature": [
         "Fonctionalité"
+      ],
+      "Group plans": [
+        "Offres groupées"
       ],
       "Hide-my-email aliases": [
         "Alias hide-my-email"
       ],
       "Included": [
         "Inclus"
+      ],
+      "Includes Ultra servers, reserved for you": [
+        "Inclus des serveurs Ultra, réservés pour vous"
+      ],
+      "New services at no extra cost, and early access to what we build next.": [
+        "Nouveaux services sans aucun surcoût, et accès anticipé aux prochaines fonctionnalités."
       ],
       "Not included": [
         "Non inclus"
@@ -20083,6 +20466,9 @@
       ],
       "Previous versions": [
         "Version précédente"
+      ],
+      "Privacy suite with secure email, ${ VPN_SHORT_APP_NAME }, cloud storage, and password manager in one bundle.": [
+        "Suite de confidentialité avec une boite mail sécurisée, ${ VPN_SHORT_APP_NAME }, un espace de stockage cloud et un gestionnaire de mots de passe en une seule offre groupée."
       ],
       "Storage": [
         "Espace de stockage"

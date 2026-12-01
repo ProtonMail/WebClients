@@ -407,7 +407,7 @@
         "Conectar"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect Gmail address": [
         "Ligar endereço do Gmail"
@@ -550,6 +550,9 @@
       "Delete your account": [
         "Eliminar a sua conta"
       ],
+      "Deny": [
+        "Recusar"
+      ],
       "Deny access": [
         "Negar o acesso"
       ],
@@ -597,6 +600,9 @@
       ],
       "Done": [
         "Feito"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "mudar para ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Transferir"
@@ -955,6 +961,9 @@
       "Next": [
         "Seguinte"
       ],
+      "Next contact": [
+        "Novo contacto"
+      ],
       "Next month": [
         "Mês seguinte"
       ],
@@ -1008,6 +1017,9 @@
       ],
       "Previous": [
         "Anterior"
+      ],
+      "Previous contact": [
+        "Contacto anterior"
       ],
       "Previous month": [
         "Mês anterior"
@@ -1359,6 +1371,9 @@
       ],
       "Support": [
         "Apoio ao cliente"
+      ],
+      "Switch": [
+        "Mudar"
       ],
       "Switch account": [
         "Trocar de conta"
@@ -1880,7 +1895,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Eleve a produtividade do e-mail a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o ajude a escrever, responder e revisar os seus e-mails."
+        "Leve a produtividade do ''e-mail'' a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o(a) ajude a escrever, responder e fazer a revisão de texto das suas mensagens."
       ]
     },
     "Attached ics file error": {
@@ -2032,7 +2047,7 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Aplicação para desktop ${ MAIL_APP_NAME }"
+        "Aplicação para computador ${ MAIL_APP_NAME }"
       ],
       "${ storageSize } storage": [
         "${ storageSize } de armazenamento"
@@ -2428,6 +2443,11 @@
       ],
       "Take a tour": [
         "Visita guiada"
+      ]
+    },
+    "BYOE": {
+      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
+        "As suas mensagens mais recentes serão importadas primeiro. As mensagens que já importou não serão copiadas novamente."
       ]
     },
     "Cancellation upsell": {
@@ -3636,6 +3656,9 @@
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Parece que o seu ficheiro não tem o cabeçalho '${ options.fieldName }'."
       ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Os utilizadores do seu plano só podem ser convidados por ''e-mail''. Remova a coluna 'Palavra-passe'' e tente novamente."
+      ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Detetámos erros em várias linhas durante a importação. Verifique o seu arquivo CSV."
       ]
@@ -3684,6 +3707,11 @@
       ],
       "/user per month": [
         "/utilizador por mês"
+      ]
+    },
+    "dark_web_monitoring: Action": {
+      "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
+        "Atualize para ativar ${ DARK_WEB_MONITORING_NAME }"
       ]
     },
     "Default display name vcard": {
@@ -3852,7 +3880,7 @@
         "Receba até ${ credits } em créditos ao convidar amigos para ${ BRAND_NAME }."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
-        "Ajude a sua equipa a armazenar de forma segura as palavras-passe para informações confidenciais de negócios e clientes."
+        "Ajude a sua equipa a guardar com segurança as palavras-passe de informações empresariais e de clientes sensíveis."
       ],
       "How our customer support team got our VPN app directly into people's hands.": [
         "Como a nossa equipa de apoio ao cliente colocou a nossa aplicação VPN diretamente nas mãos das pessoas."
@@ -4115,7 +4143,7 @@
         "Encontrei uma VPN com melhores funcionalidades."
       ],
       "I have not managed to connect": [
-        "Não consegui conectar-me"
+        "Eu não consegui ligar"
       ],
       "I only needed a VPN short-term": [
         "Eu só precisava de uma VPN por um período curto."
@@ -5278,6 +5306,9 @@
         "Não foi possível concluir a atribuição de funções para ${ failedCount } utilizador",
         "Não foi possível concluir a atribuição de funções para ${ failedCount } utilizadores"
       ],
+      "Select a user from your organization.": [
+        "Selecione um utilizador da sua organização."
+      ],
       "Server not found": [
         "Servidor não encontrado"
       ],
@@ -5793,7 +5824,7 @@
         "As contas Lifetime não podem aderir a um plano de família."
       ],
       "Manage addresses": [
-        "Gerir endereços"
+        "Gerir os endereços"
       ],
       "Manage user accounts": [
         "Gerir as contas dos utilizadores"
@@ -6424,6 +6455,9 @@
       "Event": [
         "Evento"
       ],
+      "Good to know before you connect": [
+        "É bom saber antes de você ligar"
+      ],
       "IP address": [
         "Endereço IP"
       ],
@@ -6921,6 +6955,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, mas recuperáveis com os seus ${ RecoveryContactsLink }:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dias"
+      ],
       "${ discountPercent }% discount": [
         "Desconto de ${ discountPercent }%"
       ],
@@ -7094,6 +7132,12 @@
       "${ storage } storage": [
         "${ storage } de armazenamento"
       ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para evitar perder o acesso. ${ learnMoreLink }"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para continuar a sua subscrição. ${ learnMoreLink }"
+      ],
       "${ total } user found": [
         "${ total } utilizador encontrado",
         "${ total } utilizadores encontrados"
@@ -7131,6 +7175,9 @@
       ],
       "(formerly Twitter)": [
         "(anteriormente Twitter)"
+      ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** não poderá redefinir a sua palavra-passe com este pedido. Tem a certeza?"
       ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }** também é utilizado para iniciar a sessão numa conta separada ${ BRAND_NAME }, fora do ${ MAIL_APP_NAME }."
@@ -7650,10 +7697,13 @@
         "Desativado em ${ boldValue }"
       ],
       "Disabling authenticator app 2FA will make your account less secure. Only proceed if absolutely necessary.": [
-        "Desativar a 2FA da aplicação de autenticação tornará a sua conta menos segura. Apenas prossiga se for absolutamente necessário."
+        "Desativar a 2FA da aplicação de autenticação tornará a sua conta menos segura. Prossiga apenas se for absolutamente necessário."
       ],
       "Disabling the data backup on this device will prevent you from automatically unlocking your encrypted data after a password reset.": [
         "Desativar a cópia de segurança de dados neste dispositivo irá impedi-lo de desbloquear automaticamente os seus dados encriptados após uma reposição de palavra-passe."
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Os descontos baseiam-se no preço mensal padrão. A sua subscrição será renovada à tarifa anual padrão quando o ciclo de faturação terminar."
       ],
       "Discover new features unlocked and start using them right away!": [
         "Descubra novas funcionalidades desbloqueadas e comece a usá-las imediatamente!"
@@ -7914,6 +7964,9 @@
       "Forgot password?": [
         "Esqueceu-se da palavra-passe?"
       ],
+      "Free forever": [
+        "Grátis para sempre"
+      ],
       "Free trial": [
         "Período de testes gratuito"
       ],
@@ -7979,6 +8032,9 @@
       ],
       "here": [
         "aqui"
+      ],
+      "Here's what happens when you continue:": [
+        "Eis o que acontece quando continuar:"
       ],
       "High Priority": [
         "Prioridade alta"
@@ -8167,6 +8223,9 @@
       ],
       "Learn more about Gateways": [
         "Saiba mais sobre as portas de entrada"
+      ],
+      "Learn more about groups": [
+        "Saiba mais sobre os grupos"
       ],
       "Learn more about single sign-on": [
         "Saiba mais sobre a autenticação única"
@@ -8883,6 +8942,9 @@
       "This data recovery method requires a password reset option (email or SMS)": [
         "Este método de recuperação de dados requer uma opção de reposição de palavra-passe (e-mail ou SMS)"
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Esta funcionalidade não é suportada no seu plano. Contacte o seu administrador para obter acesso."
+      ],
       "This file is too large to preview": [
         "Este ficheiro é muito grande para pré-visualizar"
       ],
@@ -9118,7 +9180,7 @@
         "Envie o seu ficheiro CSV preenchido para criar contas"
       ],
       "Upload your organization’s logo to boost your brand identity and create a personalized experience for your users.": [
-        "Envie o logo da sua organização para impulsionar a identidade da sua marca e criar uma experiência personalizada para os seus utilizadores."
+        "Envie o logótipo da sua organização para melhorar a identidade da sua marca e criar uma experiência personalizada para os seus utilizadores."
       ],
       "Uploaded file is not a valid private key. Please verify and try again.": [
         "O ficheiro enviado não é uma chave privada válida. Verifique e tente novamente."
@@ -9239,6 +9301,9 @@
       ],
       "We use 3-D Secure to protect your payments": [
         "Utilizamos 3-D Secure para proteger os seus pagamentos."
+      ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Nós iremos redirecioná-lo(a) para um novo separador ${ IDEAL_WERO_BRAND_NAME } no navegador, para concluir esta transação. Se utiliza bloqueadores de janelas, por favor, desative-os para continuar."
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "A página será redirecionada para um novo separador PayPal no seu navegador, para concluir a transação. Se utiliza bloqueadores de janelas, desative-os."
@@ -9450,6 +9515,9 @@
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "Tem uma subscrição ${ planTitle } de avaliação. Nenhum pagamento é exigido neste momento. A sua subscrição será renovada automaticamente no final do período de avaliação."
       ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Tem uma fatura em aberto ${ payInvoiceLink }"
+      ],
       "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
         "Tem uma fatura em aberto com vencimento em ${ dueDate } ${ payInvoiceLink }"
       ],
@@ -9551,6 +9619,9 @@
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "As suas contas ${ VPN_APP_NAME } e ${ MAIL_APP_NAME } estão ligadas. Para eliminar ambas, inicie sessão em ${ loginLink } e elimine a sua conta lá."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "O seu acesso será em breve restringido. ${ subscribeLink } para manter as vantagens do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ou ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "A sua conta tem pelo menos uma fatura em atraso. O acesso em breve será restrito. ${ payInvoiceLink }"
       ],
@@ -9583,6 +9654,9 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "O seu período de testes gratuito inclui 1 servidor dedicado."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "O seu período de testes gratuito termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter os seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "O seu Gmail liga a este endereço ${ MAIL_APP_NAME }"
@@ -9838,6 +9912,9 @@
       ],
       "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } desktop app": [
         "aplicação de ambiente de trabalho ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME }"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Palavra-passe da conta ${ BRAND_NAME }"
       ],
       "${ BRAND_NAME } for Business": [
         "${ BRAND_NAME } for Business"
@@ -10471,6 +10548,9 @@
       "No filter": [
         "Sem filtro"
       ],
+      "No manager": [
+        "Nenhum gestor"
+      ],
       "Non-standard ports": [
         "Portas não padrão"
       ],
@@ -10512,6 +10592,9 @@
       ],
       "Organization password": [
         "Palavra-passe da organização"
+      ],
+      "Organization user": [
+        "Utilizador da organização"
       ],
       "Other": [
         "Outro"
@@ -11010,7 +11093,7 @@
         "Encriptação e chaves"
       ],
       "Enforcing 2FA for organizations": [
-        "Aplicação da A2F para as organizações"
+        "Aplicação de 2FA para organizações"
       ],
       "Forgot email?": [
         "Esqueceu o seu e-mail?"
@@ -11309,6 +11392,41 @@
         "Ativar os eventos detalhados"
       ]
     },
+    "lumo_2026: feature": {
+      "5x Plus usage": [
+        "5x mais utilização Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Acesso à API, com um crédito de ${ credit } por mês"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Acesso à API, com um crédito de ${ credit } por mês por utilizador"
+      ],
+      "Everything in Basic, and:": [
+        "Tudo o que está incluído no plano Básico, e:"
+      ],
+      "Everything in Free, and:": [
+        "Tudo o que está incluído no plano Gratuito, e:"
+      ],
+      "Includes:": [
+        "Incluí:"
+      ],
+      "Limited messages and chat history": [
+        "Mensagens e histórico de conversas limitados"
+      ],
+      "Maximum image generation": [
+        "Geração de imagem máxima"
+      ],
+      "Maximum Skills and Projects": [
+        "Competências e Projetos Máximos"
+      ],
+      "More image generation": [
+        "Mais geração de imagem"
+      ],
+      "More usage": [
+        "Mais utilização"
+      ]
+    },
     "lumo_signup_2025: Info": {
       "Protect your entire business. Get ${ LUMO_SHORT_APP_NAME } Professional with all ${ BRAND_NAME } for Business apps and premium features.": [
         "Proteja toda a sua empresa. Obtenha o ${ LUMO_SHORT_APP_NAME } Professional com todas as aplicações do ${ BRAND_NAME } for Business e funcionalidades premium."
@@ -11532,6 +11650,39 @@
       ],
       "Sign in": [
         "Iniciar sessão"
+      ]
+    },
+    "member_password_reset": {
+      "${ n } member needs your approval.": [
+        "${ n } membro precisa da sua aprovação.",
+        "${ n } membros precisam da sua aprovação."
+      ],
+      "Approve": [
+        "Aprovar"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Aprove apenas se tiver confirmado este pedido com o utilizador. Depois, o utilizador irá definir uma nova palavra-passe."
+      ],
+      "Approve password reset?": [
+        "Aprovar redefinição de palavra-passe?"
+      ],
+      "Approve password resets?": [
+        "Aprovar redefinições de palavra-passe?"
+      ],
+      "Approve requests?": [
+        "Aprovar pedidos?"
+      ],
+      "Deny": [
+        "Negar"
+      ],
+      "Password reset request approved": [
+        "Pedido de redefinição de palavra-passe aprovada"
+      ],
+      "Password reset request denied": [
+        "Pedido de redefinição da palavra-passe negado"
+      ],
+      "Requested at": [
+        "Solicitado em"
       ]
     },
     "Members table usage": {
@@ -11780,6 +11931,10 @@
       "${ n } custom email domain": [
         "${ n } domínio de e-mail personalizado",
         "${ n } domínios de e-mail personalizados"
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ],
       "${ n } email address": [
         "${ n } endereço de e-mail",
@@ -12114,7 +12269,7 @@
         "Suporte para router"
       ],
       "Save time emailing": [
-        "Economize tempo ao enviar e-mails"
+        "Poupe tempo ao enviar mensagens"
       ],
       "Schedule and snooze emails for any time": [
         "Agende e adie e-mails para quando quiser"
@@ -12642,7 +12797,7 @@
         "Suporte para protocolos de partilha de ficheiros, como o BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "Envie o logo da sua empresa para personalizar a experiência das suas equipas nas aplicações Web da ${ BRAND_NAME }."
+        "Envie o logótipo da sua empresa para personalizar a experiência das suas equipas nas aplicações da Web da ${ BRAND_NAME }."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "Utilize os seus próprios endereços de domínio de e-mail personalizado. Por exemplo: você@oseunome.pt"
@@ -13063,6 +13218,9 @@
       "Once your full subscription starts...": [
         "Assim que a sua subscrição completa começar..."
       ],
+      "to keep using all of the features after your trial ends.": [
+        "para continuar a utilizar todas as funcionalidades, depois do período de testes terminar."
+      ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "pode cancelar no prazo de 30 dias e receber um reembolso proporcional."
       ],
@@ -13402,10 +13560,37 @@
         "Plano ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar mudança para plano inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Manter ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } conta de utilizador",
         "${ n } contas de utilizador"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } dispositivo",
+        "${ PASS_BASIC_DEVICES } dispositivos"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por utilizador",
+        "${ PASS_BASIC_DEVICES } dispositivos por utilizador"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } cofre",
+        "${ PASS_BASIC_VAULTS } cofres"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cofre por utilizador",
+        "${ PASS_BASIC_VAULTS } cofres por utilizador"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } é gratuito. A sua conta continua ativa. As suas palavras-passe, chaves de acesso e as notas estão seguras no seu cofre, prontas para autopreencher."
       ],
       "Activity log": [
         "Registo de atividades"
@@ -13416,11 +13601,46 @@
       "Advanced account protection": [
         "Proteção avançada de conta"
       ],
+      "Detailed activity logs": [
+        "Registos de atividade detalhados"
+      ],
+      "Enterprise policies": [
+        "Políticas empresariais"
+      ],
       "File attachments (up to 10GB)": [
         "Anexos de ficheiro (até 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sem ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sem gestão de política"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Ou fique no ${ PLAN_NAMES[PLANS.PASS_BASIC] }, grátis para sempre: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO e SCIM"
+      ],
       "Team policies": [
         "Regras da equipa"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited vaults": [
+        "Cofres ilimitados"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Atualizar para ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Irá perder o acesso a:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "mudar para ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -13706,7 +13926,7 @@
         "Depois, será renovado automaticamente por ${ renewPriceStr } durante ${ renewalLength } meses. Pode cancelar a qualquer momento."
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
-        "Esta ação expande a sua subscrição atual. Ser-lhe-á cobrado apenas o valor dos novos extras e do tempo restante do ciclo de faturação atual. A data de renovação da sua subscrição não será alterada."
+        "Esta ação expande a subscrição atual. Ser-lhe-á cobrado apenas o valor dos novos complementos e do tempo restante do ciclo de faturação atual. A data de renovação da sua subscrição não será alterada."
       ],
       "This offer is not available with your current plan.": [
         "Esta oferta não está disponível com o seu plano atual."
@@ -13789,7 +14009,12 @@
         "Crédito pela parte não utilizada no plano anterior da sua subscrição"
       ],
       "Credits will be added to your balance": [
-        "Serão adicionados créditos ao seu saldo"
+        "Os créditos serão adicionados ao seu saldo"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Alterar a sua morada de faturação pode afetar os impostos das faturas futuras."
       ]
     },
     "Payments.Lifetime Subscription": {
@@ -13837,6 +14062,9 @@
       ]
     },
     "Payments.Saved payment method details": {
+      "Apple Pay - card ending in ${ Last4 }": [
+        "Apple Pay - cartão que termina em ${ Last4 }"
+      ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - cartão terminado em ${ Last4 }"
       ]
@@ -13952,6 +14180,9 @@
       ],
       "Enter a name": [
         "Introduzir um nome"
+      ],
+      "Enter name or email address": [
+        "Insira o nome ou endereço de correio eletrónico"
       ],
       "example@domain.com": [
         "exemplo@domínio.com"
@@ -15281,6 +15512,9 @@
     "Service account status": {
       "Active": [
         "Ativo"
+      ],
+      "No manager": [
+        "Nenhum gestor"
       ]
     },
     "Service provider": {
@@ -16569,7 +16803,7 @@
         "Privacidade e segurança completas"
       ],
       "Desktop app and email client support (via IMAP)": [
-        "Suporte para aplicações desktop e clientes de e-mail (via IMAP)"
+        "Suporte para aplicações de computador e clientes de ''e-mail'' (via IMAP)"
       ],
       "Direct contribution to our mission": [
         "Contribuição direta à nossa missão"
@@ -16752,10 +16986,10 @@
         "Alertas de violação de dados ${ strongArgument }"
       ],
       "Desktop app": [
-        "Aplicação de desktop"
+        "Aplicação para computador"
       ],
       "Help us keep the internet safe and private for everyone. Upgrade to a paid plan.": [
-        "Ajude-nos a manter a internet segura e privada para todos. Escolha um plano pago."
+        "Ajude-nos a manter a Internet segura e privada para todos. Atualize para um plano pago."
       ],
       "No ads or tracking": [
         "Sem anúncios ou rastreamento"
@@ -17117,6 +17351,9 @@
       "/user per month": [
         "/utilizador por mês"
       ],
+      "/user/month": [
+        "/user/month"
+      ],
       "/year": [
         "/ano"
       ]
@@ -17167,6 +17404,9 @@
     "Table header": {
       "Actions": [
         "Acções"
+      ],
+      "Managers": [
+        "Gestores"
       ],
       "Status": [
         "Estado"
@@ -17593,7 +17833,7 @@
         "Ligar um endereço do Gmail"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect organization": [
         "Conectar a organização"
@@ -17764,6 +18004,9 @@
       ],
       "Deny access to user?": [
         "Recusar o acesso ao utilizador?"
+      ],
+      "Deny password reset?": [
+        "Negar redefinição da palavra-passe?"
       ],
       "Description": [
         "Descrição"
@@ -19431,6 +19674,53 @@
       ],
       "Replay video": [
         "Reproduzir o vídeo novamente"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } por utilizador"
+      ],
+      "10 years": [
+        "10 anos"
+      ],
+      "Calendars": [
+        "Calendários"
+      ],
+      "Custom email domains": [
+        "Domínios de ''e-mail'' personalizados"
+      ],
+      "Email addresses": [
+        "Endereços de correio electrónico"
+      ],
+      "Hide-my-email aliases": [
+        "Pseudónimos Hide-my-email"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Novos serviços de ${ BRAND_NAME } sem custos adicionais"
+      ],
+      "Password vaults": [
+        "Cofres de palavras-passe"
+      ],
+      "Previous versions": [
+        "Versões anteriores"
+      ],
+      "Storage": [
+        "Armazenamento"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra servidores, reservados para si"
+      ],
+      "Unlimited": [
+        "Ilimitado"
+      ],
+      "Up to ${ limit }": [
+        "Até ${ limit }"
+      ],
+      "Users": [
+        "Utilizadores"
+      ],
+      "VPN devices at once": [
+        "Dispositivos VPN em simultâneo"
       ]
     },
     "VPN B2B cancellation reason": {

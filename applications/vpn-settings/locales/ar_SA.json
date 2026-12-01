@@ -370,6 +370,9 @@
       "Delete your account": [
         "حذف الحساب الخاص بك"
       ],
+      "Deny": [
+        "رفض"
+      ],
       "Deny access": [
         "رفض الوصول"
       ],
@@ -1120,6 +1123,9 @@
       "Spam": [
         "البريد العشوائي"
       ],
+      "Special Offer": [
+        "عرض خاص"
+      ],
       "Start import": [
         "بدء الاستيراد"
       ],
@@ -1152,6 +1158,9 @@
       ],
       "Switch or add account": [
         "التبديل أو إضافة حساب"
+      ],
+      "Switch to ${ planName }": [
+        "التبديل إلى ${ planName }"
       ],
       "Switch to free plan": [
         "الانتقال إلى الخطة المجانية"
@@ -1299,6 +1308,9 @@
       ],
       "View all reports": [
         "عرض كل التقارير"
+      ],
+      "View guide": [
+        "عرض الدليل"
       ],
       "View invoice": [
         "عرض الفاتورة"
@@ -1748,6 +1760,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
         "يمكنك الحصول على ما يصل إلى ${ TRIAL_MAX_LUMO_SEATS } مقعدًا في ${ LUMO_SHORT_APP_NAME } خلال الفترة التجريبية."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "يمكنك الحصول على ما يصل إلى ${ TRIAL_MAX_SCRIBE_SEATS } مقاعد لمساعد الكتابة من ${ LUMO_SHORT_APP_NAME } خلال الفترة التجريبية."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "يمكنك الحصول على ما يصل إلى ${ TRIAL_MAX_SCRIBE_SEATS } مقعد Scribe خلال الفترة التجريبية"
@@ -2278,6 +2293,15 @@
         "${ users } مستخدمين",
         "${ users } مستخدمين",
         "${ users } مستخدمين"
+      ],
+      "Amount due": [
+        "المبلغ المستحق"
+      ],
+      "Amount due after trial": [
+        "المبلغ المستحق بعد انتهاء الفترة التجريبية"
+      ],
+      "Amount due now": [
+        "المبلغ المستحق الآن"
       ],
       "Subtotal": [
         "المجموع الفرعي"
@@ -4743,6 +4767,9 @@
       "Company name or personal name is required": [
         "اسم الشركة أو الاسم الشخصي مطلوب"
       ],
+      "Could not grant access to the organization key": [
+        "تعذّر منح صلاحية الوصول إلى مفتاح المؤسسة"
+      ],
       "Couldn't load invoices. Please try again later.": [
         "تعذر تحميل الفواتير. يُرجى المحاولة مرة أخرى لاحقًا."
       ],
@@ -5262,6 +5289,9 @@
       ],
       "You must set a name": [
         "يجب عليك تعيين اسم"
+      ],
+      "You reached the maximum number of connected addresses": [
+        "لقد بلغت الحد الأقصى لعدد العناوين المرتبطة"
       ],
       "Your account or organization has an overdue invoice. Please pay all unpaid invoices.": [
         "حسابك أو مؤسستك لديها فاتورة متأخرة. يرجى دفع جميع الفواتير المتأخرة."
@@ -5939,6 +5969,9 @@
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "تم إلغاء طلب مفتاح الأمان أو انتهت مهلته. يرجى المحاولة مجددًا."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "لا يدعم هذا المتصفح مفاتيح الأمان. جرّب متصفحًا آخر."
       ],
       "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
         "تعذّر على جهازك إكمال طلب مفتاح الأمان. حاول مجددًا، أو قم بتسجيل المفتاح من جهاز آخر."
@@ -6861,6 +6894,9 @@
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "يتضمن ${ LUMO_APP_NAME } مساعد الكتابة ${ BRAND_NAME } Scribe"
       ],
+      "${ LUMO_APP_NAME } includes the writing assistant": [
+        "يتضمن ${ LUMO_APP_NAME } مساعد الكتابة"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "مساعد الكتابة من ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -7640,6 +7676,9 @@
       "Disabling the data backup on this device will prevent you from automatically unlocking your encrypted data after a password reset.": [
         "يؤدي تعطيل النسخ الاحتياطي للبيانات على هذا الجهاز إلى منع إلغاء قفل البيانات المشفرة تلقائيًا بعد إعادة تعيين كلمة المرور."
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "إذا واصلت استخدام الخدمة بعد انتهاء الفترة التجريبية،"
+      ],
       "Discover new features unlocked and start using them right away!": [
         "اكتشف الميزات الجديدة التي تم فتحها وابدأ في استخدامها على الفور!"
       ],
@@ -7890,6 +7929,9 @@
       ],
       "Forgot password?": [
         "هل نسيت كلمة المرور؟"
+      ],
+      "Free forever": [
+        "مجاني للأبد"
       ],
       "Free trial": [
         "فترة تجريبية مجانية"
@@ -9490,6 +9532,12 @@
       ],
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "لديك اشتراك تجريبي في ${ planTitle }. لا يلزم الدفع في هذا الوقت. سيتم تجديد اشتراكك تلقائيًا في نهاية الفترة التجريبية."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "لديك فاتورة غير مدفوعة ${ payInvoiceLink }"
+      ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "لديك فاتورة غير مدفوعة بتاريخ ${ dueDate } ${ payInvoiceLink }"
       ],
       "You have no invoices.": [
         "ليس لديك فواتير"
@@ -11394,6 +11442,9 @@
       "Add ${ BRAND_NAME } Scribe writing assistant": [
         "أضف مساعد الكتابة ${ BRAND_NAME } Scribe"
       ],
+      "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "إضافة مساعد الكتابة ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Add-on with free trial": [
         "إضافة مع فترة تجريبية مجانية"
       ],
@@ -11838,6 +11889,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "مساعد الكتابة من ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } مع صلاحيات وصول موسّعة"
       ],
       "${ n } calendars": [
         "${ n } تقويم",
@@ -12961,6 +13015,11 @@
         "قائمة التحقق من الاسترداد"
       ]
     },
+    "ngc_access_banner: action": {
+      "Try it now": [
+        "جرّبه الآن"
+      ]
+    },
     "ngc_access_banner: info": {
       "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
         "أصبح بإمكانك الآن الوصول إلى تطبيق ${ CALENDAR_APP_NAME } الجديد. ${ link }"
@@ -13198,6 +13257,9 @@
       "**Add a payment method** to keep using all of the features after your trial ends.": [
         "**أضف وسيلة دفع** لمواصلة استخدام جميع الميزات بعد انتهاء فترتك التجريبية."
       ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**يمكنك الإلغاء في أي وقت قبل ذلك.** وستتمكن من استخدام ${ planTitle } حتى انتهاء الفترة التجريبية مجانًا."
+      ],
       "Add a payment method": [
         "إضافة وسيلة دفع"
       ],
@@ -13221,6 +13283,9 @@
       ],
       "Once your full subscription starts...": [
         "بمجرد أن يبدأ اشتراكك الكامل..."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "يمكنك الإلغاء خلال 30 يومًا واسترداد جزء من المبلغ يتناسب مع المدة المتبقية."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "لا يزال بإمكانك الإلغاء في غضون 30 يومًا واسترداد المبلغ بشكل تناسبي."
@@ -13702,6 +13767,9 @@
       "Billing Country": [
         "بلد الفوترة"
       ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "عند التبديل، فإنك توافق على ${ termsLink }."
+      ],
       "Card number": [
         "رقم البطاقة"
       ],
@@ -13741,8 +13809,14 @@
       "More plans are available in other currencies": [
         "تتوفر خطط أخرى بعملات أخرى"
       ],
+      "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
+        "ادفع باستخدام ${ IDEAL_WERO_BRAND_NAME }"
+      ],
       "Payment method required for the subscription to be activated after the trial ends.": [
         "طريقة الدفع مطلوبة لتفعيل الاشتراك بعد انتهاء الفترة التجريبية."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "يتعذّر التبديل إلى هذه الخطة للأسباب التالية:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "يُرجى إعادة تفعيل اشتراكك أولاً لتقليل عدد الإضافات."
@@ -13881,6 +13955,9 @@
       "Invalid security code": [
         "رمز أمان غير صالح"
       ],
+      "Please enter the account holder name": [
+        "يُرجى إدخال اسم صاحب الحساب"
+      ],
       "Something went wrong. Please try again later.": [
         "حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا."
       ],
@@ -13907,6 +13984,11 @@
       ],
       "Credits will be added to your balance": [
         "ستتم إضافة الأرصدة إلى رصيدك"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "قد يؤثر تغيير عنوان الفوترة في الضرائب على الفواتير المستقبلية."
       ]
     },
     "Payments.Lifetime Subscription": {
@@ -18336,6 +18418,9 @@
       "Groups": [
         "المجموعات"
       ],
+      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
+        "تنبيه: حساب Gmail هذا مرتبط بحساب آخر لدى ${ BRAND_NAME }."
+      ],
       "Help and feedback": [
         "المساعدة والملاحظات"
       ],
@@ -19698,6 +19783,9 @@
       ],
       "This will create a new ${ MAIL_APP_NAME } address.": [
         "سيؤدي هذا إلى إنشاء عنوان ${ MAIL_APP_NAME } جديد."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "قم بالترقية إلى خطة تدعم أدوار المشرفين لاستخدامها."
       ],
       "User created": [
         "تم إنشاء المستخدم"

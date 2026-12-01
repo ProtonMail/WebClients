@@ -168,8 +168,14 @@
       "Mnemonic": [
         "Mnemónico"
       ],
+      "Onboarding checklist": [
+        "Lista de primeros pasos"
+      ],
       "One-time code": [
         "Código de un solo uso"
+      ],
+      "Pass Professional trial": [
+        "Prueba de Pass Professional"
       ],
       "Password reminder": [
         "Recordatorio de contraseña"
@@ -658,6 +664,9 @@
       "Delete your account": [
         "Elimine la cuenta"
       ],
+      "Deny": [
+        "Denegar"
+      ],
       "Deny access": [
         "Denegar el acceso"
       ],
@@ -708,6 +717,9 @@
       ],
       "Done": [
         "Hecho"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "bajar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Descargar"
@@ -1497,6 +1509,9 @@
       ],
       "Support": [
         "Soporte"
+      ],
+      "Switch": [
+        "Cambiar"
       ],
       "Switch account": [
         "Cambiar cuenta"
@@ -3845,6 +3860,9 @@
       ],
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Parece que al archivo le falta el encabezado '${ options.fieldName }'."
+      ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "A los usuarios de su plan solo se les puede invitar por correo electrónico. Elimine la columna «Contraseña» e intente de nuevo."
       ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Hemos detectado errores en varias filas durante la importación, revise el archivo CSV."
@@ -7269,6 +7287,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, pero recuperable con sus ${ RecoveryContactsLink }:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } día",
+        "${ daysRemaining } días"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% de descuento"
       ],
@@ -7485,6 +7507,9 @@
       ],
       "(formerly Twitter)": [
         "(anteriormente Twitter)"
+      ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** no podrá restablecer la contraseña con esta solicitud. ¿Continuar?"
       ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }** también se usa para iniciar sesión en una cuenta separada de ${ BRAND_NAME }, fuera de ${ MAIL_APP_NAME }."
@@ -8363,6 +8388,9 @@
       ],
       "Forgot password?": [
         "¿Contraseña olvidada?"
+      ],
+      "Free forever": [
+        "Gratis para siempre"
       ],
       "Free trial": [
         "Prueba gratuita"
@@ -10160,6 +10188,9 @@
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "Las cuentas de ${ VPN_APP_NAME } y ${ MAIL_APP_NAME } están vinculadas. Para eliminar ambas, inicie sesión en ${ loginLink } y elimine la cuenta allí."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Su acceso se restringirá pronto. ${ subscribeLink } para mantener los beneficios de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "La cuenta tiene al menos una factura atrasada. Su acceso pronto será restringido. ${ payInvoiceLink }"
       ],
@@ -10195,6 +10226,9 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "Su prueba gratuita incluye 1 servidor dedicado."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Su prueba gratuita finalizará en ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para mantener los beneficios de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Su Gmail se conecta a esta dirección de ${ MAIL_APP_NAME }"
@@ -12273,6 +12307,57 @@
         "Iniciar sesión"
       ]
     },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } solicitó un restablecimiento de contraseña para su cuenta de ${ BRAND_NAME }."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } miembro necesita su aprobación.",
+        "${ n } miembros necesitan su aprobación."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } miembro solicitó un restablecimiento de contraseña.",
+        "${ n } miembros solicitaron un restablecimiento de contraseña."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } usuario espera su aprobación.",
+        "${ n } usuarios esperan su aprobación."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } usuario solicitó un restablecimiento de contraseña para su cuenta de ${ BRAND_NAME }.",
+        "${ n } usuarios solicitaron un restablecimiento de contraseña para sus cuentas de ${ BRAND_NAME }."
+      ],
+      "Approve": [
+        "Aprobar"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Apruebe solo si ha confirmado esta solicitud con el usuario. Después podrá establecer una contraseña nueva."
+      ],
+      "Approve password reset?": [
+        "¿Aprobar restablecimiento de contraseña?"
+      ],
+      "Approve password resets?": [
+        "¿Aprobar restablecimientos de contraseña?"
+      ],
+      "Approve requests?": [
+        "¿Aprobar solicitudes?"
+      ],
+      "Deny": [
+        "Denegar"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Ingrese el código de confirmación que aparece en la pantalla del usuario."
+      ],
+      "Password reset request approved": [
+        "Solicitud de restablecimiento de contraseña aprobada"
+      ],
+      "Password reset request denied": [
+        "Solicitud de restablecimiento de contraseña denegada"
+      ],
+      "Requested at": [
+        "Solicitado el"
+      ]
+    },
     "Members table usage": {
       "Gateway Monitor is off": [
         "Monitoreo de puerta de enlace desactivado"
@@ -12540,6 +12625,10 @@
       "${ n } custom email domain": [
         "${ n } dominio de correo electrónico personalizado",
         "${ n } dominios de correo electrónico personalizados"
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ],
       "${ n } email address": [
         "${ n } dirección de correo",
@@ -13086,6 +13175,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Para la gestión de contraseñas y protección de la identidad a otro nivel."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis para siempre para que los equipos pequeños compartan cuentas de forma segura y gestionar usuarios."
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Si elimina la cuenta, perderá todas las ventajas que tiene ser ${ visionary } y no podrá volver al mismo plan creando otra cuenta."
@@ -14246,10 +14338,41 @@
         "Plan ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar el cambio"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Seguir en ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } cuenta de usuario",
         "${ n } cuentas de usuario"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } dispositivo",
+        "${ PASS_BASIC_DEVICES } dispositivos"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuario",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuario"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencia",
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencias"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } bóveda",
+        "${ PASS_BASIC_VAULTS } bóvedas"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } bóveda por usuario",
+        "${ PASS_BASIC_VAULTS } bóvedas por usuario"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } es gratis. Su cuenta sigue activa. Sus contraseñas, claves de acceso y notas están a salvo en su bóveda, listas para completarse automáticamente."
       ],
       "Activity log": [
         "Registro de actividad"
@@ -14260,11 +14383,52 @@
       "Advanced account protection": [
         "Protección de cuentas avanzada"
       ],
+      "Detailed activity logs": [
+        "Registros de actividad detallados"
+      ],
+      "Enterprise policies": [
+        "Políticas empresariales"
+      ],
       "File attachments (up to 10GB)": [
         "Archivos adjuntos (hasta 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sin ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sin gestión de políticas"
+      ],
+      "No reporting": [
+        "Sin informes"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "O permanezca en ${ PLAN_NAMES[PLANS.PASS_BASIC] } gratis para siempre: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO y SCIM"
+      ],
       "Team policies": [
         "Políticas de equipo"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licencias ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Bóvedas ilimitadas"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Actualizar a ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Perderá el acceso a:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Bajar a ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -18070,6 +18234,9 @@
       "/user per month": [
         "/usuario al mes"
       ],
+      "/user/month": [
+        "/usuario/mes"
+      ],
       "/year": [
         "/año"
       ]
@@ -18753,6 +18920,9 @@
       ],
       "Deny access to user?": [
         "¿Denegar acceso al usuario?"
+      ],
+      "Deny password reset?": [
+        "¿Denegar el restablecimiento de la contraseña?"
       ],
       "Deploy device profile to your devices": [
         "Implemente el perfil del dispositivo en todos sus dispositivos"
