@@ -36,7 +36,10 @@ export const PermissionsBlockedCameraModal = () => {
             }
             title={c('Title').t`Camera is blocked`}
             message={c('Error').t`To use your camera, allow it in your browser settings, then rejoin the call.`}
-            primaryText={c('Action').t`Continue without camera`}
+            primaryText={
+                // translator: "it" is the camera
+                c('Action for camera').t`Continue without it`
+            }
             onPrimaryAction={handleContinueWithout}
             onClose={handleContinueWithout}
         />
