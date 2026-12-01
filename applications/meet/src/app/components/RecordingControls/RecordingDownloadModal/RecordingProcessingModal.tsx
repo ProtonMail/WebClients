@@ -13,7 +13,7 @@ export const RecordingProcessingModal = () => {
             size="small"
             className="large-meet-radius border border-norm overflow-y-auto"
         >
-            <div className="flex flex-column flex-nowrap justify-center items-center gap-4 text-center grow p-6 overflow-hidden">
+            <div className="flex flex-column flex-nowrap justify-center items-center gap-4 text-center grow shrink-0 p-6 overflow-hidden">
                 <CircleLoader size="large" />
                 <div className="text-3xl text-semibold">{c('Title').t`Preparing your recording…`}</div>
             </div>
