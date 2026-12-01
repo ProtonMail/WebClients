@@ -92,8 +92,8 @@ export const VisionaryWarningModal = ({ onConfirm, type, ...rest }: Props) => {
     );
 };
 
-export type DiscountWarningProps = Props & { type: 'downgrade' | 'delete' };
-export const DiscountWarningModal = ({ onConfirm, type, ...rest }: DiscountWarningProps) => {
+export type DiscountWarningProps = Props & { type: 'downgrade' | 'delete'; subscriptionCount: number };
+export const DiscountWarningModal = ({ onConfirm, type, subscriptionCount, ...rest }: DiscountWarningProps) => {
     return (
         <Prompt
             title={(() => {
@@ -128,6 +128,10 @@ export const DiscountWarningModal = ({ onConfirm, type, ...rest }: DiscountWarni
             {...rest}
         >
             {(() => {
+                if (type === 'delete' && subscriptionCount > 1) {
+                    return c('new_plans: info')
+                        .t`You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.`;
+                }
                 if (type === 'delete') {
                     return c('new_plans: info')
                         .t`You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.`;

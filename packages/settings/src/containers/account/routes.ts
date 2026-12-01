@@ -24,6 +24,7 @@ import { IcPassGroup } from '@proton/icons/icons/IcPassGroup';
 import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcSquaresInSquare } from '@proton/icons/icons/IcSquaresInSquare';
 import { IcUser } from '@proton/icons/icons/IcUser';
+import { PLANS } from '@proton/payments/core/constants';
 import { isCancelSubscriptionSectionAvailable } from '@proton/payments/core/subscription/cancellable-subscriptions';
 import {
     getHasVpnB2BPlan,
@@ -31,6 +32,7 @@ import {
     isCancellableOnlyViaSupport,
     isManagedExternally,
 } from '@proton/payments/core/subscription/helpers';
+import { getPlanNamesOfSubscriptions } from '@proton/payments/core/subscription/plan-names';
 import { SessionAccessTypeFlag } from '@proton/shared/lib/authentication/sessionAccessType';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import {
@@ -446,12 +448,13 @@ export const getAccountAppRoutes = ({
     const isFamilyOrg = !!organization && getOrganizationDenomination(organization) === 'familyGroup';
     const isFamilyOrDuoPlanMember = isFamilyOrg && isMember && isPaid;
 
-    const isPassConsumerOrPassFamilyOrg = getIsConsumerPassPlan(organization?.PlanName);
+    const planNamesOfOrganization = getPlanNamesOfSubscriptions(allSubscriptions, organization?.PlanName ?? PLANS.FREE);
+    const hasConsumerPassPlan = planNamesOfOrganization.some(getIsConsumerPassPlan);
     const showPassB2BOnboarding = getShowPassOrgSetupChecklist({ app, isAdmin, entitlements });
 
     const showStorageSection = !(
-        isPassConsumerOrPassFamilyOrg ||
-        hasPassBasic(subscription) ||
+        hasConsumerPassPlan ||
+        allSubscriptions.some(hasPassBasic) ||
         (isFree && app === APPS.PROTONPASS) ||
         (isFree && app === APPS.PROTONLUMO) ||
         (isFree && app === APPS.PROTONMEET)
@@ -475,7 +478,7 @@ export const getAccountAppRoutes = ({
     const isBYOEUser = getIsBYOEAccount(user);
 
     const hasSplitStorage =
-        getHasStorageSplit(user) && !getHasVpnB2BPlan(subscription) && app !== APPS.PROTONVPN_SETTINGS;
+        getHasStorageSplit(user) && !allSubscriptions.some(getHasVpnB2BPlan) && app !== APPS.PROTONVPN_SETTINGS;
 
     const showEasySwitchSection =
         (!isExternalUser || isBYOEUser) &&

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
@@ -28,13 +28,16 @@ const DeleteSection = (props: Props) => {
     const { deleteButtonFullWidth = false, deleteButtonText = c('Action').t`Delete your account` } = props;
 
     const [addresses, loadingAddresses] = useAddresses();
-    const [subscription, loadingSubscription] = useSubscription();
+    const [subscriptions = [], loadingSubscriptions] = useAllSubscriptions();
     const { APP_NAME } = useConfig();
     const [deleteAccountModalProps, setDeleteAccountModalOpen, renderDeleteAccountModal] = useModalState();
     const [migrationDiscountModalProps, setMigrationDiscountModal, renderDiscountModal] = useModalState();
     const [visionaryLossModalProps, setVisionaryLossModal, renderVisionaryLossModal] = useModalState();
 
-    if (loadingAddresses || loadingSubscription) {
+    const hasVisionarySubscription = subscriptions.some(hasVisionary);
+    const hasMigrationDiscountSubscription = subscriptions.some(hasMigrationDiscount);
+
+    if (loadingAddresses || loadingSubscriptions) {
         return <Loader />;
     }
 
@@ -64,9 +67,10 @@ const DeleteSection = (props: Props) => {
             {renderDiscountModal && (
                 <DiscountWarningModal
                     type="delete"
+                    subscriptionCount={subscriptions.length}
                     {...migrationDiscountModalProps}
                     onConfirm={() => {
-                        if (hasVisionary(subscription)) {
+                        if (hasVisionarySubscription) {
                             setVisionaryLossModal(true);
                             return;
                         }
@@ -97,11 +101,11 @@ const DeleteSection = (props: Props) => {
                         id="deleteButton"
                         fullWidth={deleteButtonFullWidth}
                         onClick={() => {
-                            if (hasMigrationDiscount(subscription)) {
+                            if (hasMigrationDiscountSubscription) {
                                 setMigrationDiscountModal(true);
                                 return;
                             }
-                            if (hasVisionary(subscription)) {
+                            if (hasVisionarySubscription) {
                                 setVisionaryLossModal(true);
                                 return;
                             }
