@@ -82,7 +82,9 @@ describe('cancel subscription', () => {
         await expect(hookRef.hook?.cancelSubscription({ subscription: FREE_SUBSCRIPTION })).resolves.toEqual({
             status: 'kept',
         });
-        expect(await screen.findByText('You already have a free account')).toBeInTheDocument();
+        expect(
+            await screen.findByText('You already have a free account', { selector: '.notification__content' })
+        ).toBeInTheDocument();
         expect(apiMock).not.toHaveBeenCalledWith(expect.objectContaining({ method: 'put' }));
     });
 

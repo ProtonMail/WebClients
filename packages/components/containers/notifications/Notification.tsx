@@ -1,4 +1,4 @@
-import type { AnimationEvent, MouseEvent, ReactNode, Ref } from 'react';
+import type { AnimationEvent, ReactNode, Ref } from 'react';
 import { cloneElement, forwardRef, isValidElement } from 'react';
 
 import type { CustomNotificationProps, NotificationType } from '@proton/app-context/notifications/interfaces';
@@ -33,7 +33,6 @@ interface Props {
     isClosing: boolean;
     isDuplicate?: boolean;
     onExit: () => void;
-    onClick?: (e: MouseEvent<HTMLElement>) => void;
     onClose?: () => void;
     onEnter: () => void;
     showCloseButton?: boolean;
@@ -49,7 +48,6 @@ const NotificationBase = (
         top,
         isClosing,
         isDuplicate,
-        onClick,
         showCloseButton,
         onClose,
         onExit,
@@ -68,11 +66,10 @@ const NotificationBase = (
         }
     };
 
+    // No live region role: the container announces the text through the live announcer.
     return (
         <div
             ref={ref}
-            aria-atomic="true"
-            role="alert"
             className={clsx([
                 CLASSES.NOTIFICATION,
                 CLASSES.NOTIFICATION_IN,
@@ -81,7 +78,6 @@ const NotificationBase = (
                 !!Icon && 'notification--has-icon',
                 onClose && 'notification--has-close-button',
             ])}
-            onClick={onClick}
             onAnimationEnd={handleAnimationEnd}
             style={{
                 '--top-custom': top === undefined ? '-999px' : `${top}px`,
