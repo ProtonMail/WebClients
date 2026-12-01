@@ -21,6 +21,7 @@ im.$media-expressions: $media-expressions;
 		animation: none;
 		background: var(--transparent-background);
 		inline-size: 90%;
+		min-block-size: min(22rem, 100%);
 
 		@include im.media('>medium') {
 			inline-size: 24.5rem !important;

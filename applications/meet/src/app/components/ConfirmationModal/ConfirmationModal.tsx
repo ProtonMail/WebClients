@@ -99,10 +99,9 @@ const ConfirmationModalContent = ({
                 </Button>
             )}
             <div
-                className="flex flex-column flex-nowrap justify-end items-center gap-4 text-center grow shrink-0 p-6 pt-custom overflow-hidden min-h-custom"
+                className="flex flex-column flex-nowrap justify-end items-center gap-4 text-center grow shrink-0 p-6 pt-custom overflow-hidden"
                 style={{
                     '--pt-custom': '3rem',
-                    '--min-h-custom': '22rem',
                 }}
             >
                 {icon}
