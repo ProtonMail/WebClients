@@ -274,6 +274,7 @@ enum LumoFeatureFlag {
     LumoCustomAgents = 'LumoCustomAgents',
     LumoCustomize = 'LumoCustomize',
     LumoDarkMode = 'LumoDarkMode',
+    LumoDebugPanel = 'LumoDebugPanel',
     LumoAnswerNow = 'LumoAnswerNow',
     LumoAnswerNowQuietThreshold = 'LumoAnswerNowQuietThreshold',
     LumoAnswerNowFallback = 'LumoAnswerNowFallback',

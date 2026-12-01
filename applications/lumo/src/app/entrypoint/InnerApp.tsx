@@ -9,7 +9,7 @@ import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools
 import ConversationSkeleton from '../components/ConversationSkeleton';
 import { DesktopAppOnboardingProvider } from '../features/desktopAppOnboarding/DesktopAppOnboardingProvider';
 import { DesktopOnboardingProvider } from '../features/desktopOnboarding/DesktopOnboardingProvider';
-import DebugView from '../features/dev/DebugView';
+import { DebugViewLoader } from '../features/dev/DebugViewLoader';
 import { useSkillsSync } from '../features/skills/useSkillsSync';
 import { useLumoFlags } from '../hooks/useLumoFlags';
 import { MainLayout } from '../layouts/MainLayout';
@@ -149,7 +149,7 @@ export function InnerApp() {
                                         </Switch>
                                     </Suspense>
                                 </MainLayout>
-                                <DebugView />
+                                <DebugViewLoader />
                             </Route>
                         </Switch>
                     </DesktopAppOnboardingProvider>
