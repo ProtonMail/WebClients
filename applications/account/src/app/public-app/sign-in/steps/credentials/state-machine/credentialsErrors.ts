@@ -32,6 +32,11 @@ export class InvalidLoginError extends CredentialsApiError {
     name = 'InvalidLoginError';
 }
 
+/** The right password, of an account that can't sign in here: shown like a wrong one, without marking the password. */
+export class AccountRefusedError extends InvalidLoginError {
+    name = 'AccountRefusedError';
+}
+
 /** A username the password sign-in can't accept, which `/auth/info` let through: it's the username to fix. */
 export class InvalidUsernameError extends CredentialsApiError {
     name = 'InvalidUsernameError';
@@ -61,8 +66,10 @@ export const rethrowCredentialsError = (error: unknown): never => {
 /**
  * Like `rethrowCredentialsError`, for the password sign-in (`POST /auth`), which also refuses with a 422 the user should
  * read on the form: `INVALID_VALUE` for a username it can't accept ("Invalid username", or "Invalid email address" for
- * an `@` one), and `NOT_ALLOWED` for an account that can't sign in here ("Account setup incomplete…", "Use of this
- * client requires permissions…"). Its other answers with these codes are 400s.
+ * an `@` one). After the password is accepted, it refuses an account that can't sign in here with `NOT_ALLOWED`
+ * ("Account setup incomplete…", "Use of this client requires permissions…") or `SESSION_LIMIT_REACHED` (at its device
+ * limit, which only clients the API doesn't count as the web account app get here, e.g. the Pass desktop app, which
+ * signs in on these pages with its own app version). Its other answers with these codes are 400s.
  */
 export const rethrowPasswordLoginError = (error: unknown): never => {
     const { status, code } = getApiError(error);
@@ -70,8 +77,8 @@ export const rethrowPasswordLoginError = (error: unknown): never => {
         if (code === API_CUSTOM_ERROR_CODES.INVALID_VALUE) {
             throw new InvalidUsernameError(error);
         }
-        if (code === API_CUSTOM_ERROR_CODES.NOT_ALLOWED) {
-            throw new InvalidLoginError(error);
+        if (code === API_CUSTOM_ERROR_CODES.NOT_ALLOWED || code === API_CUSTOM_ERROR_CODES.SESSION_LIMIT_REACHED) {
+            throw new AccountRefusedError(error);
         }
     }
     return rethrowCredentialsError(error);

@@ -21,7 +21,7 @@ import type {
     PrimaryAuthResult,
     SSOProviderResult,
 } from './state-machine/credentialsActors';
-import { InvalidLoginError, SSOSignInRejectedError } from './state-machine/credentialsErrors';
+import { AccountRefusedError, InvalidLoginError, SSOSignInRejectedError } from './state-machine/credentialsErrors';
 import { credentialsStateMachine } from './state-machine/credentialsStateMachine';
 
 vi.mock('./useLoginChallenge', () => ({
@@ -207,6 +207,30 @@ describe('the credentials screens', () => {
         await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
         expect(await screen.findByTestId('login:error-block')).toHaveTextContent('Wrong password');
+        expect(screen.getByLabelText('Enter your password').closest('.field-two--invalid')).not.toBeNull();
+        await user.type(screen.getByLabelText('Enter your password'), 'x');
+        await waitFor(() => expect(screen.queryByTestId('login:error-block')).not.toBeInTheDocument());
+    });
+
+    it('shows a refusal of the right password inline, without marking it, and clears it when the user edits it', async () => {
+        const message = 'You have reached the maximum number of active sessions';
+        renderForm({
+            authenticateWithPassword: vi.fn(() =>
+                Promise.reject(
+                    new AccountRefusedError({
+                        status: 422,
+                        data: { Code: API_CUSTOM_ERROR_CODES.SESSION_LIMIT_REACHED, Error: message },
+                    })
+                )
+            ),
+        });
+        const user = userEvent.setup();
+
+        await user.type(await continueToPassword(user), 'secret');
+        await user.click(screen.getByRole('button', { name: 'Sign in' }));
+
+        expect(await screen.findByTestId('login:error-block')).toHaveTextContent(message);
+        expect(screen.getByLabelText('Enter your password').closest('.field-two--invalid')).toBeNull();
         await user.type(screen.getByLabelText('Enter your password'), 'x');
         await waitFor(() => expect(screen.queryByTestId('login:error-block')).not.toBeInTheDocument());
     });

@@ -281,16 +281,23 @@ describe('createCredentialsActors', () => {
             await expect(signIn).rejects.toThrow('Invalid username');
         });
 
-        it('fails with an account the API does not allow to sign in as a wrong password, with its message', async () => {
-            mockLoginWithPassword.mockRejectedValueOnce({
-                status: 422,
-                data: { Code: API_CUSTOM_ERROR_CODES.NOT_ALLOWED, Error: 'Account setup incomplete' },
-            });
+        it.each([
+            ['it does not allow to sign in', API_CUSTOM_ERROR_CODES.NOT_ALLOWED, 'Account setup incomplete'],
+            [
+                'at its device limit',
+                API_CUSTOM_ERROR_CODES.SESSION_LIMIT_REACHED,
+                'You have reached the maximum number of active sessions',
+            ],
+        ])(
+            'fails with an account %s as a refusal of the right password, with its message',
+            async (_, code, message) => {
+                mockLoginWithPassword.mockRejectedValueOnce({ status: 422, data: { Code: code, Error: message } });
 
-            await expect(run()).rejects.toEqual(
-                expect.objectContaining({ name: 'InvalidLoginError', message: 'Account setup incomplete' })
-            );
-        });
+                const signIn = run();
+                await expect(signIn).rejects.toThrow(InvalidLoginError);
+                await expect(signIn).rejects.toEqual(expect.objectContaining({ name: 'AccountRefusedError', message }));
+            }
+        );
 
         it('fails with its other invalid values as they are', async () => {
             const invalidInput = {

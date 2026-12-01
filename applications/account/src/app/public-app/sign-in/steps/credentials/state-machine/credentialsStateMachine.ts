@@ -33,6 +33,7 @@ import type {
     UsernameFormValues,
 } from './credentialsActors';
 import {
+    AccountRefusedError,
     InvalidLoginError,
     InvalidUsernameError,
     SSOSignInRejectedError,
@@ -94,6 +95,8 @@ interface CredentialsMachineContext {
     claimedAddresses: ClaimedAddressID[];
     /** Shown inline in the credentials form (wrong username or password, or the API refused the SSO sign-in). */
     errorMessage: string | undefined;
+    /** The error is about the field it's shown with; `AccountRefusedError` comes after the right password. */
+    errorMarksField: boolean;
     /**
      * The session expired under the attempt, which went back to the form: shown like the error, without marking a
      * field, until the next submission or edit.
@@ -205,6 +208,7 @@ const credentialsSetup = setup({
                 params.error instanceof SSOSignInRejectedError
                     ? params.error.message
                     : undefined,
+            errorMarksField: !(params.error instanceof AccountRefusedError),
         })),
         /** Also the session expiry, which shows the same way. */
         clearErrorMessage: assign({ errorMessage: undefined, sessionExpired: false }),
@@ -470,6 +474,7 @@ export const credentialsStateMachine = credentialsSetup.createMachine({
         ssoProviderResult: undefined,
         claimedAddresses: [],
         errorMessage: undefined,
+        errorMarksField: true,
         sessionExpired: false,
         authInfo: undefined,
         challengePayload: undefined,
@@ -831,6 +836,9 @@ export const selectAwaitingProvider = (snapshot: CredentialsSnapshot) =>
 
 /** Shown inline in the form: a wrong username or password, or why the API refused the SSO sign-in. */
 export const selectErrorMessage = (snapshot: CredentialsSnapshot) => snapshot.context.errorMessage;
+
+/** The error marks the field it's shown with; `AccountRefusedError` doesn't mark the password. */
+export const selectErrorMarksField = (snapshot: CredentialsSnapshot) => snapshot.context.errorMarksField;
 
 /** The session expired under the attempt, which went back to the form: shown like the error, marking no field. */
 export const selectSessionExpired = (snapshot: CredentialsSnapshot) => snapshot.context.sessionExpired;
