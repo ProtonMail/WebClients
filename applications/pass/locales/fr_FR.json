@@ -842,6 +842,12 @@
       ],
       "Your password manager is not here? Request it.": [
         "Vous ne trouvez pas votre gestionnaire de mots de passe ? Demandez-le."
+      ],
+      "Open item": [
+        "Ouvrir l'élément"
+      ],
+      "Toggle section": [
+        "Activer/Désactiver la section"
       ]
     },
     "Activity": {
@@ -1003,6 +1009,12 @@
       ],
       "Your personal info was leaked in a data breach of a third-party service.": [
         "Vos informations personnelles ont été divulguées dans une fuite de données provenant d'un service tiers."
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } est disponible avec l'abonnement ${ unlimited }. Changez d'abonnement pour un accès instantané."
+      ],
+      "Check if you're reusing passwords": [
+        "Vérifiez si vous réutilisez des mots de passe"
       ]
     },
     "Email": {
@@ -3046,6 +3058,18 @@
       ],
       "Your session could not be authorized.": [
         "Votre session n'a pas pu être autorisée."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Facultatif. Choisissez des coffres-forts et attribuez un rôle à chacun : Lecture est en lecture seule ; Éditeur peut créer, modifier et supprimer des éléments mais ne peut pas partager les coffres-forts ou gérer les membres. Vous pouvez modifier cela ultérieurement."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "Démarrer ${ PASS_APP_NAME } hors-ligne demandera votre mot de passe supplémentaire."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "Démarrer ${ PASS_APP_NAME } hors-ligne demandera votre deuxième mot de passe."
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Vous pouvez désactiver le mode hors-ligne à tout moment dans les paramètres ${ BRAND_NAME } Pass."
       ]
     },
     "Keyboard key": {
@@ -4393,6 +4417,9 @@
       ],
       "SSO and SCIM": [
         "SSO et SCIM"
+      ],
+      "Folders and subfolders": [
+        "Dossiers et sous-dossiers"
       ]
     },
     "Notification": {
@@ -5890,6 +5917,9 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Votre abonnement ne vous permet pas de créer plusieurs coffres-forts. Tous les éléments seront importés dans votre premier coffre-fort. Changez d'abonnement pour pouvoir importer dans plusieurs coffres-forts."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Le jeton d'accès a été créé, mais certaines permissions de coffre-fort n'ont pas pu être appliquées. Utilisez Gérer l'accès au coffre-fort pour réessayer."
       ]
     }
   }

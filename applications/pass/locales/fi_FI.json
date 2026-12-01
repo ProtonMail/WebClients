@@ -2839,6 +2839,9 @@
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Organisaatiosi vaatii, että suojaat pääsysi ${ PASS_APP_NAME }:iin"
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Tämä toiminto ei sisälly tilaukseesi. Päivittämällä tilauksesi saat sen käyttöösi organisaatiollesi."
       ]
     },
     "Keyboard key": {
@@ -4090,6 +4093,12 @@
       ],
       "ZIP or Postal code": [
         "Postinumero"
+      ],
+      "Folders": [
+        "Kansiot"
+      ],
+      "Windows": [
+        "Windows"
       ]
     },
     "Link": {
@@ -4147,6 +4156,9 @@
     "new_plans: feature": {
       "Advanced account protection": [
         "Edistynyt tilin suojaus"
+      ],
+      "SSH agent": [
+        "SSH-agentti"
       ]
     },
     "Notification": {
@@ -4427,6 +4439,9 @@
       ],
       "Used on ${ url }": [
         "Käytetään osoitteessa ${ url }"
+      ],
+      "Folder name": [
+        "Kansion nimi"
       ]
     },
     "Result": {
@@ -5140,6 +5155,12 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Olet poistamassa ${ aliasCount } aliaksen pysyvästi.",
         "Olet poistamassa ${ aliasCount } aliasta pysyvästi."
+      ],
+      "Not included in your plan": [
+        "Ei sisälly tilaukseesi"
+      ],
+      "Upgrade your plan": [
+        "Päivitä tilauksesi"
       ]
     },
     "Title_cloned_item": {

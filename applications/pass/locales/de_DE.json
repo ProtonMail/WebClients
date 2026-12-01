@@ -3097,6 +3097,21 @@
       ],
       "Your session could not be authorized.": [
         "Deine Sitzung konnte nicht autorisiert werden."
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } ausgewählt"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Wähle Tresore für „${ token.Name }\" aus und lege für jeden Betrachter oder Bearbeiter fest. Manager-Zugriff (falls vorhanden) wird schreibgeschützt angezeigt."
+      ],
+      "No vault access": [
+        "Kein Tresorzugriff"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Optional. Wähle Tresore aus und lege für jeden eine Rolle fest: Betrachter haben nur Lesezugriff; Bearbeiter können Einträge erstellen, bearbeiten und löschen, aber keine Tresore teilen oder Mitglieder verwalten. Du kannst das später ändern."
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Unbegrenzte Aliasse, 2FA, Dark-Web-Überwachung"
       ]
     },
     "Keyboard key": {
@@ -5554,6 +5569,9 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Du bist dabei, ${ aliasCount } Alias dauerhaft zu löschen.",
         "Du bist dabei, ${ aliasCount } Aliasse dauerhaft zu löschen."
+      ],
+      "Unlock Pass Plus": [
+        "Pass Plus freischalten"
       ]
     },
     "Title_cloned_item": {
@@ -5953,6 +5971,9 @@
       ],
       "Your subscription does not allow you to create multiple vaults. All items will be imported to your first vault. To import into multiple vaults upgrade your subscription.": [
         "Dein Abonnement erlaubt es dir nicht, mehrere Tresore zu erstellen. Alle Einträge werden in deinen ersten Tresor importiert. Um in mehrere Tresore zu importieren, musst du dein Abonnement upgraden."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Zugriffstoken erstellt, aber einige Tresorberechtigungen konnten nicht angewendet werden. Verwende „Tresorzugriff verwalten“, um es erneut zu versuchen."
       ]
     }
   }
