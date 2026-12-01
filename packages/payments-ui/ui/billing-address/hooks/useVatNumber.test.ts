@@ -47,7 +47,6 @@ vi.mock('@proton/shared/lib/payments/plan/helpers', () => ({
         const b2bPlans = new Set([
             PLANS.MAIL_PRO,
             PLANS.MAIL_BUSINESS,
-            PLANS.DRIVE_PRO,
             PLANS.DRIVE_BUSINESS,
             PLANS.BUNDLE_PRO,
             PLANS.BUNDLE_PRO_2024,

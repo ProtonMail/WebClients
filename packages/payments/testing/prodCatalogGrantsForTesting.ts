@@ -95,12 +95,6 @@ export const prodCatalogGrantsForTesting = {
         EntitlementName.CustomOrganizationLogo,
         maxRevisionDays(3650),
     ],
-    [PLANS.DRIVE_PRO]: [
-        EntitlementName.FlagsDrive,
-        EntitlementName.Business,
-        EntitlementName.MultiUser,
-        maxRevisionDays(3650),
-    ],
     [PLANS.DRIVE_BUSINESS]: [
         EntitlementName.FlagsDrive,
         EntitlementName.Business,

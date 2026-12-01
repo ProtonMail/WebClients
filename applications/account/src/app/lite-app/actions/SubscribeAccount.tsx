@@ -213,7 +213,7 @@ const SubscribeAccount = ({
             };
         }
 
-        if ([PLANS.DRIVE, PLANS.DRIVE_PRO].includes(plan as any)) {
+        if (plan === PLANS.DRIVE || plan === PLANS.DRIVE_BUSINESS) {
             return {
                 bgClassName: 'subscribe-account--bf-bg subscribe-account--drive-bg',
                 logo: <Logo className="subscribe-account-logo" appName={APPS.PROTONDRIVE} />,

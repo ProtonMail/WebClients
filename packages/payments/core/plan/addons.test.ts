@@ -131,17 +131,6 @@ describe('getSupportedAddons', () => {
             expect(result).toEqual(expected);
         });
 
-        it('should return correct addons for PLANS.DRIVE_PRO', () => {
-            const planIDs: PlanIDs = { [PLANS.DRIVE_PRO]: 1 };
-            const result = getSupportedAddons(planIDs);
-            const expected: SupportedAddons = {
-                [ADDON_NAMES.MEMBER_DRIVE_PRO]: true,
-                [ADDON_NAMES.LUMO_DRIVE_PRO]: true,
-                [ADDON_NAMES.MEET_DRIVE_PRO]: true,
-            };
-            expect(result).toEqual(expected);
-        });
-
         it('should return correct addons for PLANS.DRIVE_BUSINESS', () => {
             const planIDs: PlanIDs = { [PLANS.DRIVE_BUSINESS]: 1 };
             const result = getSupportedAddons(planIDs);
@@ -372,7 +361,6 @@ describe('getSupportedAddons', () => {
                 // B2B plans
                 PLANS.MAIL_PRO,
                 PLANS.MAIL_BUSINESS,
-                PLANS.DRIVE_PRO,
                 PLANS.DRIVE_BUSINESS,
                 PLANS.BUNDLE_PRO,
                 PLANS.BUNDLE_PRO_2024,

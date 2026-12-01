@@ -80,7 +80,7 @@ describe('SMTPSubmissionSection', () => {
         expect(screen.getByRole('button', { name: 'Generate token' })).toBeInTheDocument();
     });
 
-    it.each([PLANS.VPN2024, PLANS.DRIVE_PRO, PLANS.PASS, PLANS.MEET_BUSINESS] as const)(
+    it.each([PLANS.VPN2024, PLANS.DRIVE_BUSINESS, PLANS.PASS, PLANS.MEET_BUSINESS] as const)(
         'shows the upsell without loading tokens for %s',
         (plan) => {
             const { api } = renderSection({ subscriptionPlans: [plan] });

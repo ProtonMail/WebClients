@@ -6,7 +6,6 @@ import {
     hasBundleBiz2025,
     hasDeprecatedVPN,
     hasDriveBusiness,
-    hasDrivePro,
     hasMailBusiness,
     hasMailPro,
     hasMeet,
@@ -37,7 +36,7 @@ export const getHasPassB2BPlan = (subscription: MaybeFreeSubscription) => {
 };
 
 export const getHasDriveB2BPlan = (subscription: MaybeFreeSubscription) => {
-    return hasDrivePro(subscription) || hasDriveBusiness(subscription);
+    return hasDriveBusiness(subscription);
 };
 
 export const getHasMeetIncludedInPlan = (subscription: MaybeFreeSubscription) => {
@@ -47,7 +46,6 @@ export const getHasMeetIncludedInPlan = (subscription: MaybeFreeSubscription) =>
 const externalMemberB2BPlans: Set<PLANS | ADDON_NAMES> = new Set([
     PLANS.VPN_PRO,
     PLANS.VPN_BUSINESS,
-    PLANS.DRIVE_PRO,
     PLANS.DRIVE_BUSINESS,
     PLANS.PASS_PRO,
     PLANS.PASS_BUSINESS,

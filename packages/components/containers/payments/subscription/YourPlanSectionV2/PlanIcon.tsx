@@ -12,7 +12,6 @@ import {
     hasDrive1TB,
     hasDriveBusiness,
     hasDriveLite,
-    hasDrivePro,
     hasDuo,
     hasFamily,
     hasFree,
@@ -219,14 +218,6 @@ export const PlanIcon = ({
         return (
             <LogoIconShape border={false} size={size}>
                 <CustomLogo planName={PLANS.BUNDLE_BIZ_2025} app={app} size={size} />
-            </LogoIconShape>
-        );
-    }
-
-    if (hasDrivePro(subscription) || planName === PLANS.DRIVE_PRO) {
-        return (
-            <LogoIconShape size={size}>
-                <CustomLogo planName={PLANS.DRIVE_PRO} app={app} size={size} />
             </LogoIconShape>
         );
     }

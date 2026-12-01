@@ -64,7 +64,6 @@ import {
     hasDrive,
     hasDrive1TB,
     hasDriveBusiness,
-    hasDrivePro,
     hasDuo,
     hasLumoBusiness,
     hasMail,
@@ -939,7 +938,7 @@ export const resolveUpsellsToDisplay = ({
                 return [getBundleBizUpsell({ ...upsellsPayload, description, isRecommended: true })];
             }
 
-            case hasDriveBusiness(subscription) || hasDrivePro(subscription) || hasMeetBusiness(subscription):
+            case hasDriveBusiness(subscription) || hasMeetBusiness(subscription):
                 return [getBundleBizUpsell({ ...upsellsPayload, isRecommended: true })];
 
             // If user has the old bundlepro2022 and there is bundlebiz2025 available then it means that we renamed our

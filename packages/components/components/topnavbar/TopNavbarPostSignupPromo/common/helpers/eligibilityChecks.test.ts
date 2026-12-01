@@ -233,8 +233,8 @@ describe('eligibilityChecker helpers', () => {
         it('returns false if subscription has an addon plan instead of a base plan', () => {
             const subWithAddonPlan = buildSubscription({
                 planIDs: {
-                    [PLANS.DRIVE_PRO]: 1,
-                    [ADDON_NAMES.MEMBER_DRIVE_PRO]: 1,
+                    [PLANS.DRIVE_BUSINESS]: 1,
+                    [ADDON_NAMES.MEMBER_DRIVE_BUSINESS]: 1,
                 },
                 cycle: CYCLE.YEARLY,
                 currency: 'USD',

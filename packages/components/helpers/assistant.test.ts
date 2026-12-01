@@ -109,16 +109,11 @@ describe('assistant helpers', () => {
         });
 
         it('should be false for other B2B plans', () => {
-            [
-                PLANS.VPN_PRO,
-                PLANS.VPN_BUSINESS,
-                PLANS.PASS_PRO,
-                PLANS.PASS_BUSINESS,
-                PLANS.DRIVE_PRO,
-                PLANS.DRIVE_BUSINESS,
-            ].forEach((plan) => {
-                expect(canPurchaseScribe({ PlanName: plan } as Organization)).toBe(false);
-            });
+            [PLANS.VPN_PRO, PLANS.VPN_BUSINESS, PLANS.PASS_PRO, PLANS.PASS_BUSINESS, PLANS.DRIVE_BUSINESS].forEach(
+                (plan) => {
+                    expect(canPurchaseScribe({ PlanName: plan } as Organization)).toBe(false);
+                }
+            );
         });
     });
 });
