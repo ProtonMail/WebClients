@@ -13,7 +13,7 @@ import { isMobile } from '@proton/shared/lib/helpers/browser';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
-import { deferred } from '../contentSearch/integration/import/testFakes';
+import { deferred } from '../contentSearch/testing/settlement';
 import { getESFreeBlobKey } from '../helpers/encryptedSearch/esUtils';
 import { api } from '../helpers/tests/api';
 import { getStoreWrapper } from '../helpers/tests/render';

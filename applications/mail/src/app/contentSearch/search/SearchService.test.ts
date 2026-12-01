@@ -3,8 +3,8 @@ import type { Mock, MockInstance, Mocked } from 'vitest';
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 
 import { TabLocalDatabaseLock } from '../coordination/TabLocalDatabaseLock';
-import { deferred, flushPromises } from '../integration/import/testFakes';
 import type { MetricService } from '../metrics/MetricService';
+import { deferred, flush } from '../testing/settlement';
 import { LoggerProxy } from '../utils/logger';
 import type { SearchOutcome } from './Search';
 import { SearchService } from './SearchService';
@@ -43,9 +43,7 @@ describe('SearchService metrics', () => {
             async () => [],
             new TabLocalDatabaseLock(),
             new LoggerProxy(undefined),
-            metricService,
-            true,
-            async () => {}
+            metricService
         );
         // The worker is only handed to `Search`, which is faked here.
         vi.spyOn(searchService as any, 'getWorkerAndMessageCacheDeps').mockResolvedValue(undefined);
@@ -62,7 +60,7 @@ describe('SearchService metrics', () => {
         searchService.search(params);
         searches[0].instance.results = [{}, {}];
         searches[0].end('completed');
-        await flushPromises();
+        await flush();
 
         expect(metricService.searchCompleted).toHaveBeenCalledWith({
             hasResults: true,
@@ -74,7 +72,7 @@ describe('SearchService metrics', () => {
     it('reports a failed search as an error', async () => {
         searchService.search(params);
         searches[0].end('failed');
-        await flushPromises();
+        await flush();
 
         expect(metricService.searchCompleted).toHaveBeenCalledWith({
             hasResults: false,
@@ -86,7 +84,7 @@ describe('SearchService metrics', () => {
     it('cancels a search that found no index', async () => {
         searchService.search(params);
         searches[0].end('no-index');
-        await flushPromises();
+        await flush();
 
         expect(metricService.searchCancelled).toHaveBeenCalledTimes(1);
         expect(metricService.searchCompleted).not.toHaveBeenCalled();
@@ -96,12 +94,12 @@ describe('SearchService metrics', () => {
         searchService.search(params);
         searchService.search(params);
         searches[0].end('completed');
-        await flushPromises();
+        await flush();
 
         expect(metricService.searchCompleted).not.toHaveBeenCalled();
 
         searches[1].end('completed');
-        await flushPromises();
+        await flush();
 
         expect(metricService.searchCompleted).toHaveBeenCalledTimes(1);
     });
@@ -120,9 +118,7 @@ describe('SearchService worker connection', () => {
             async () => [],
             new TabLocalDatabaseLock(),
             new LoggerProxy(undefined),
-            fakeMetricService(),
-            true,
-            async () => {}
+            fakeMetricService()
         );
         createWorker = vi.spyOn(searchService as any, 'createAndInitNewWorkerInstance').mockImplementation(async () => {
             const rawWorker = { terminate: vi.fn() };
@@ -138,7 +134,7 @@ describe('SearchService worker connection', () => {
     it('starts a new worker for the next warm-up once the connection is closed', async () => {
         await searchService.warmUp();
         closeConnection(rawWorkers[0]);
-        await flushPromises();
+        await flush();
 
         await searchService.warmUp();
 
@@ -148,13 +144,13 @@ describe('SearchService worker connection', () => {
 
     it('terminates the worker only once the running search settles', async () => {
         searchService.search(params);
-        await flushPromises();
+        await flush();
         closeConnection(rawWorkers[0]);
-        await flushPromises();
+        await flush();
         expect(rawWorkers[0].terminate).not.toHaveBeenCalled();
 
         searches[0].end('failed');
-        await flushPromises();
+        await flush();
 
         expect(rawWorkers[0].terminate).toHaveBeenCalledTimes(1);
     });

@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { deleteDB } from 'idb';
+import { deleteDB, openDB } from 'idb';
 
 import { openContentSearchDB } from './open';
 import { getDBName } from './schema';
@@ -30,5 +30,39 @@ describe('openContentSearchDB', () => {
         await deleteDB(getDBName('closed-user'));
 
         expect(onClosed).toHaveBeenCalledTimes(1);
+    });
+
+    it('drops the store of the import from v1 when upgrading a version 3 database', async () => {
+        const name = getDBName('upgrading-user');
+        const v3 = await openDB(name, 3, {
+            upgrade: (db) => {
+                for (const store of [
+                    'config',
+                    'index_blobs',
+                    'outdated_import_ids',
+                    'anchors',
+                    'event_cursor',
+                    'message_cache',
+                ]) {
+                    db.createObjectStore(store);
+                }
+            },
+        });
+        await v3.put('config', 'enabled', 'status');
+        v3.close();
+
+        const db = await openContentSearchDB('upgrading-user');
+        try {
+            expect([...db.objectStoreNames].sort()).toEqual([
+                'anchors',
+                'config',
+                'event_cursor',
+                'index_blobs',
+                'message_cache',
+            ]);
+            expect(await db.get('config', 'status')).toBe('enabled');
+        } finally {
+            db.close();
+        }
     });
 });

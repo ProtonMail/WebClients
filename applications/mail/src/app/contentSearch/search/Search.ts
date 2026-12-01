@@ -1,53 +1,16 @@
 import * as Comlink from 'comlink';
-import type { IDBPDatabase } from 'idb';
 import isDeepEqual from 'lodash/isEqual';
 
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 import createListeners from '@proton/shared/lib/helpers/listeners';
-import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
 
 import { sort as sortElements } from '../../helpers/elements';
 import type { DatabaseLock } from '../db/DatabaseLock';
 import { openContentSearchDB } from '../db/open.ts';
-import type { Database } from '../db/schema.ts';
-import { EncryptedSearchReader } from '../import/EncryptedSearchReader.ts';
 import { MessageCache, type MessageCacheEntry } from '../indexation/MessageCache.ts';
 import type { ExpressionUpdates, ExpressionUpdatesListener } from '../indexation/OpenSearchSubscriptions.ts';
 import type { Logger } from '../utils/logger.ts';
 import type SearchWorker from './SearchWorker';
-
-interface SearchMessageCache {
-    readMessages(ids: string[], db: IDBPDatabase<Database>): Promise<Map<string, MessageCacheEntry>>;
-    close(): void;
-}
-
-class V2MessageCache implements SearchMessageCache {
-    constructor(private readonly messageCache: MessageCache) {}
-
-    readMessages(ids: string[], db: IDBPDatabase<Database>): Promise<Map<string, MessageCacheEntry>> {
-        return this.messageCache.readMessages(ids, db);
-    }
-
-    close() {}
-}
-
-class V1MessageCache implements SearchMessageCache {
-    constructor(private readonly encryptedReader: EncryptedSearchReader) {}
-
-    async readMessages(ids: string[]): Promise<Map<string, MessageCacheEntry>> {
-        const messages = await this.encryptedReader.readMessages(ids);
-        const messagesWithBody = messages.filter((m) => m.decryptedBody !== undefined);
-        return new Map(
-            messagesWithBody.map((m) => {
-                return [m.ID, m as MessageCacheEntry];
-            })
-        );
-    }
-
-    close() {
-        this.encryptedReader.close();
-    }
-}
 
 type SearchResult = MessageCacheEntry;
 
@@ -109,7 +72,7 @@ export class Search {
     /** a run again is queued and hasn't started: another missed-updates report has nothing to add */
     private runAgainQueued = false;
     /** how updates read the messages they add or update */
-    private updatesMessageCache?: SearchMessageCache;
+    private updatesMessageCache?: MessageCache;
 
     constructor(
         private readonly params: NormalizedSearchParams,
@@ -118,8 +81,6 @@ export class Search {
             | {
                   worker: Comlink.Remote<SearchWorker>;
                   indexKey: CryptoKey;
-                  useV2Indexing: boolean;
-                  userKeys: DecryptedKey[] | undefined;
               }
             | undefined
         >,
@@ -176,8 +137,7 @@ export class Search {
     /**
      * Run a search against the content-search-v2 index and return the matching messages
      * as elements, ready to be handed to the encrypted-search results callback. The hit
-     * ids are resolved into renderable metadata via the legacy encrypted-search store,
-     * which V2 seeds from and therefore always exists alongside it.
+     * ids are resolved into renderable metadata via the message cache the indexer writes.
      */
     private async execute(): Promise<SearchOutcome> {
         const result = await this.workerPromise;
@@ -187,39 +147,25 @@ export class Search {
         if (!result) {
             return 'no-index';
         }
-        const { worker, indexKey, useV2Indexing, userKeys } = result;
+        const { worker, indexKey } = result;
 
-        let messageCache: SearchMessageCache;
-        if (useV2Indexing) {
-            messageCache = new V2MessageCache(new MessageCache(indexKey));
-            // before the search runs, so no index change falls in between
-            await this.subscribeToUpdates(worker, messageCache);
-        } else {
-            const reader = await EncryptedSearchReader.open(this.userId, userKeys!);
-            if (reader) {
-                messageCache = new V1MessageCache(reader);
-            } else {
-                return 'no-index';
-            }
-        }
+        const messageCache = new MessageCache(indexKey);
+        // before the search runs, so no index change falls in between
+        await this.subscribeToUpdates(worker, messageCache);
 
-        try {
-            performance.mark('search-worker-start');
-            await this.runQuery(worker, messageCache, (foundMessages) => {
-                this.foundResults = this.foundResults ? this.foundResults.concat(foundMessages) : foundMessages;
-                this.publishResults();
-            });
-            this.logger.info(`ran search with ${this.foundResults?.length} results`);
-        } finally {
-            messageCache.close();
-        }
+        performance.mark('search-worker-start');
+        await this.runQuery(worker, messageCache, (foundMessages) => {
+            this.foundResults = this.foundResults ? this.foundResults.concat(foundMessages) : foundMessages;
+            this.publishResults();
+        });
+        this.logger.info(`ran search with ${this.foundResults?.length} results`);
         return 'completed';
     }
 
     /** runs the query in the worker, and hands over the messages it finds as they come in */
     private async runQuery(
         worker: Comlink.Remote<SearchWorker>,
-        messageCache: SearchMessageCache,
+        messageCache: MessageCache,
         onFound: (messages: SearchResult[]) => void
     ) {
         const promises: Promise<void>[] = [];
@@ -247,7 +193,7 @@ export class Search {
      * Runs the query again and replaces the results, for when the leader may have stopped seeing this search for a
      * while, so updates may have been missed. Queued like the updates: those that come in meanwhile apply after it.
      */
-    private async runAgain(worker: Comlink.Remote<SearchWorker>, messageCache: SearchMessageCache) {
+    private async runAgain(worker: Comlink.Remote<SearchWorker>, messageCache: MessageCache) {
         this.runAgainQueued = false;
         if (this.disposed) {
             return;
@@ -265,7 +211,7 @@ export class Search {
         this.logger.info(`ran search again with ${found.length} results, as it may have missed index updates`);
     }
 
-    private async subscribeToUpdates(worker: Comlink.Remote<SearchWorker>, messageCache: SearchMessageCache) {
+    private async subscribeToUpdates(worker: Comlink.Remote<SearchWorker>, messageCache: MessageCache) {
         if (!this.subscribeToExpressionUpdates) {
             return;
         }
@@ -359,7 +305,7 @@ export class Search {
         this.publishResults();
     }
 
-    private async readMessages(ids: string[], messageCache: SearchMessageCache) {
+    private async readMessages(ids: string[], messageCache: MessageCache) {
         if (ids.length === 0) {
             return new Map<string, SearchResult>();
         }

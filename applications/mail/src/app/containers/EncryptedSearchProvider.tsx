@@ -92,9 +92,7 @@ const EncryptedSearchProvider = ({ children }: Props) => {
     // for the session, read once at mount: a flip mid-session would route events and searches to an
     // engine whose index this session didn't set up. A change applies on the next load.
     const contentSearchFlag = useFlag('ContentSearch');
-    const contentSearchIndexationFlag = useFlag('ContentSearchIndexation');
     const [isContentSearchEnabled] = useState(contentSearchFlag);
-    const [isContentSearchIndexationEnabled] = useState(contentSearchIndexationFlag);
     const [searchVersion] = useLocalStateSync<'v1' | 'v2'>('v2', 'OVERRIDE_SEARCH_V2');
     // Which engine is in charge this session. The `OVERRIDE_SEARCH_V2` debug toggle reloads the app
     // when it changes (see `ContentSearchVersionToggle`), so this is settled for the session too.
@@ -121,11 +119,7 @@ const EncryptedSearchProvider = ({ children }: Props) => {
     const esLibraryFunctionsV2 = useContentSearch({
         refreshMask: EVENT_ERRORS.MAIL,
         esCallbacks,
-        // Keep the legacy ES index in sync while v2 is active by forwarding events to its handler
-        esLibraryFunctionsV1,
         isActive: isV2Active,
-        isContentSearchEnabled,
-        isIndexationPath: isContentSearchIndexationEnabled,
         metricService: metricService.current,
     });
 
@@ -270,17 +264,8 @@ const EncryptedSearchProvider = ({ children }: Props) => {
 
     useSubscribeEventManager(async (event: Event) => {
         ESDeletedConversationsCache.listenEvents(event);
-        // Import path (`ContentSearchIndexation` off): events go to v2's handler whenever content
-        // search is enabled, even when the debug toggle points searches at v1. It forwards every event
-        // to v1 first, so v1's index stays in sync either way, and then records which messages changed.
-        // That recording is what lets a later v2 session import the updates and deletions it slept
-        // through — the import's own src/dst diff only finds messages that were never imported, not
-        // ones that changed or went away.
-        // Indexation path (`ContentSearchIndexation` on): v2's indexer doesn't forward events to v1,
-        // so events only go to v2 when it is the active engine, and to v1 otherwise.
-        // Without the `ContentSearch` flag v2 must not be touched at all: its handler creates the v2 database.
-        const shouldRouteEventsToV2 = isContentSearchEnabled && (isV2Active || !isContentSearchIndexationEnabled);
-        const handleEvent = shouldRouteEventsToV2 ? esLibraryFunctionsV2.handleEvent : esLibraryFunctionsV1.handleEvent;
+        // Each engine keeps its own index: events only go to the one in charge this session.
+        const handleEvent = isV2Active ? esLibraryFunctionsV2.handleEvent : esLibraryFunctionsV1.handleEvent;
         void handleEvent(convertEventType(event, addresses?.length || 0));
     });
 

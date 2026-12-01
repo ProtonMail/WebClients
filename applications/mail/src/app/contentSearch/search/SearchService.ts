@@ -51,9 +51,6 @@ export class SearchService {
         private readonly dbLock: DatabaseLock,
         private readonly logger: Logger,
         private readonly metricService: MetricService,
-        private readonly useV2Indexing: boolean,
-        /** See `IndexService.waitForDbReset`: the key must come from the database this session's path uses. */
-        private readonly waitForDbReset: () => Promise<void>,
         /** keeps the results of the searches up to date as the index changes, when this session indexes */
         private readonly subscribeToExpressionUpdates?: SubscribeToExpressionUpdates
     ) {}
@@ -68,16 +65,12 @@ export class SearchService {
     }
 
     search(params: NormalizedSearchParams): Search {
-        const workerCacheParamsPromise = this.getWorkerAndMessageCacheDeps().then(async (result) => {
+        const workerCacheParamsPromise = this.getWorkerAndMessageCacheDeps().then((result) => {
             if (!result) {
                 return undefined;
             }
             const { worker, indexKey } = result;
-            let userKeys: DecryptedKey[] | undefined;
-            if (!this.useV2Indexing) {
-                userKeys = await this.getUserKeys();
-            }
-            return { userKeys, indexKey, worker, useV2Indexing: this.useV2Indexing };
+            return { indexKey, worker };
         });
         const search = new Search(
             params,
@@ -203,7 +196,6 @@ export class SearchService {
     }
 
     private async getIndexKey() {
-        await this.waitForDbReset();
         const db = await openContentSearchDB(this.userId);
         try {
             return await getIndexKey(db, await this.getUserKeys());

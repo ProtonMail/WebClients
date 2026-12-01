@@ -186,7 +186,7 @@ describe.each(lockFactories)('DatabaseLock contract: %s', (_name, createLock) =>
                 lock.runIndexing(async () => {
                     runs++;
                     started.resolve();
-                    // races the abort against its own completion (as ImportHandle does), and this
+                    // races the abort against its own completion (as IndexService.runWorker does), and this
                     // time completion wins: the run ends normally despite the abort being requested
                     await finishIndexing.promise;
                 })
