@@ -1,18 +1,18 @@
 import { c } from 'ttag';
 
-import { COUPON_CODES, CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
+import { type COUPON_CODES, CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import type { SupportedPlans } from './interface';
 
-export const defaultOfferUpsellConfig = {
+export const getOfferUpsellConfig = (coupon: COUPON_CODES) => ({
     step: SUBSCRIPTION_STEPS.CHECKOUT,
-    coupon: COUPON_CODES.ANNUALOFFER25,
+    coupon,
     cycle: CYCLE.YEARLY,
     maximumCycle: CYCLE.YEARLY,
     minimumCycle: CYCLE.YEARLY,
-};
+});
 
 // We need this method so the translation is evaluated and sent to Crowdin
 export const getPlanCopy = (plan: SupportedPlans) => {

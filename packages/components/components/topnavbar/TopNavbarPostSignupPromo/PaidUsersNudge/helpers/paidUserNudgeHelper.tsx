@@ -4,15 +4,15 @@ import { startOfDay } from 'date-fns/startOfDay';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
 
-import { HIDE_OFFER, OfferDuration, ReminderDates, ReminderMaxHours } from '../helpers/interface';
+import { HIDE_OFFER, OfferDuration, ReminderCoupons, ReminderDates, ReminderMaxHours } from '../helpers/interface';
 
 export const isLastDayOfWindow = (subscriptionAge: number) => {
     return Object.values(ReminderDates).some((value) => value + OfferDuration - 1 === subscriptionAge);
 };
 
-export const shouldOpenReminder = (subScriptionStart: number, lastReminder: number) => {
+export const shouldOpenReminder = (subscriptionCreateTime: number, lastReminder: number) => {
     const today = Date.now();
-    const subscriptionAge = differenceInDays(today, fromUnixTime(subScriptionStart));
+    const subscriptionAge = differenceInDays(today, fromUnixTime(subscriptionCreateTime));
     const isLastDay = isLastDayOfWindow(subscriptionAge);
 
     if (!isLastDay || lastReminder === HIDE_OFFER) {
@@ -87,6 +87,21 @@ export const getWindowEndDate = (subscriptionAge: number) => {
     return startOfDay(addDays(Date.now(), daysRemainingInWindow));
 };
 
+/**
+ * Days since the subscription was created. It is based on `CreateTime` and not `PeriodStart`, since the latter is
+ * reset at every renewal and a monthly subscription would never reach the later windows.
+ */
 export const getSubscriptionAge = (subscription: MaybeFreeSubscription) => {
-    return differenceInDays(Date.now(), fromUnixTime(isPaidSubscription(subscription) ? subscription.PeriodStart : 0));
+    return differenceInDays(Date.now(), fromUnixTime(isPaidSubscription(subscription) ? subscription.CreateTime : 0));
+};
+
+/**
+ * Coupon of the window the subscription age falls in, or null when outside of any window.
+ */
+export const getWindowCoupon = (subscriptionAge: number) => {
+    const currentWindow = Object.entries(ReminderDates).find(([, value]) => {
+        return subscriptionAge >= value && subscriptionAge <= value + OfferDuration;
+    });
+
+    return currentWindow ? (ReminderCoupons[currentWindow[0]] ?? null) : null;
 };
