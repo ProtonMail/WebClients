@@ -11,7 +11,8 @@
         "lint": "oxlint --quiet",
         "start": "vite",
         "test:browser": "vitest run --project browser",
-        "test:browser:ui": "vitest --project browser --browser.headless=false --standalone"
+        "test:browser:ui": "vitest --project browser --browser.headless=false --standalone",
+        "test:ci": "vitest run --project browser"
     },
     "dependencies": {
         "@proton/styles": "workspace:^",

@@ -53,6 +53,8 @@ export function useRecents({
   // Only the latest load ends the updating state: an aborted one ends after the load that replaced it has started.
   const latestLoad = useRef<AbortSignal>(undefined)
   const trashedFolderUids = useRef(new Set<string>())
+  // Documents a trash event took out of the recents: their restore event brings them back.
+  const trashedDocumentUids = useRef(new Set<string>())
 
   const messages = useHomepageMessages()
   // Read when called: as a callback dependency, a locale change would reload the recents and resubscribe to events.
@@ -232,6 +234,9 @@ export function useRecents({
             }
             removeChildrenOf(node.uid)
           } else {
+            if (useRecentsStore.getState().recentDocuments[node.uid]) {
+              trashedDocumentUids.current.add(node.uid)
+            }
             removeDocument(node.uid)
           }
         } else {
@@ -239,7 +244,10 @@ export function useRecents({
             const { recentDocuments } = useRecentsStore.getState()
             const document = recentDocuments[node.uid]
             if (!document) {
-              // Updated document is not in recents list - ignore
+              // Not in the recents: ignore it, unless a trash event took it out of them
+              if (trashedDocumentUids.current.delete(node.uid)) {
+                reloadRecents()
+              }
               return
             }
             updateDocument(await loadDocument(drive, event.nodeUid, getMessages().names, document))

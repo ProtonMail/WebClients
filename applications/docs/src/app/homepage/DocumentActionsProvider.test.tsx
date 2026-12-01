@@ -31,6 +31,7 @@ function renderDocumentActions() {
   const reportTelemetry = vi.fn()
   const updateMovedDocuments = vi.fn()
   const removeDocuments = vi.fn()
+  const updateRecentDocuments = vi.fn(async () => {})
   // As the host's, an app's address on its own subdomain.
   const getAppHref = (path: string, app: string) => `https://${app.replace('proton-', '')}.proton.me${path}`
 
@@ -41,6 +42,7 @@ function renderDocumentActions() {
           {
             updateMovedDocuments,
             removeDocuments,
+            updateRecentDocuments,
             reportTelemetry,
             createNotification,
             getAppHref,
@@ -55,7 +57,7 @@ function renderDocumentActions() {
     ),
   })
 
-  return { result, createNotification, reportTelemetry, updateMovedDocuments, removeDocuments }
+  return { result, createNotification, reportTelemetry, updateMovedDocuments, removeDocuments, updateRecentDocuments }
 }
 
 function deferred() {
@@ -96,8 +98,8 @@ describe('DocumentActionsProvider', () => {
     expect(reportTelemetry).toHaveBeenCalledWith(TelemetryEvent.document_moved)
   })
 
-  test('trash sets and clears currentlyTrashingId, notifies listeners and sends telemetry', async () => {
-    const { result, reportTelemetry } = renderDocumentActions()
+  test('trash sets and clears currentlyTrashingId, notifies listeners, reloads the recents and sends telemetry', async () => {
+    const { result, reportTelemetry, updateRecentDocuments } = renderDocumentActions()
     const trashing = deferred()
     vi.mocked(trashDocument).mockReturnValue(trashing.promise)
     const listener = subscribe(result.current.subscribeToTrashed)
@@ -113,12 +115,13 @@ describe('DocumentActionsProvider', () => {
 
     expect(result.current.currentlyTrashingId).toBeUndefined()
     expect(listener).toHaveBeenCalledWith(recentDocument.uniqueId())
+    expect(updateRecentDocuments).toHaveBeenCalledOnce()
     expect(reportTelemetry).toHaveBeenCalledWith(TelemetryEvent.document_trashed)
     expect(trashDocument).toHaveBeenCalledWith(drive, nodeUid)
   })
 
-  test('restore sets and clears currentlyRestoringId, notifies listeners and sends telemetry', async () => {
-    const { result, reportTelemetry } = renderDocumentActions()
+  test('restore sets and clears currentlyRestoringId, notifies listeners, reloads the recents and sends telemetry', async () => {
+    const { result, reportTelemetry, updateRecentDocuments } = renderDocumentActions()
     const restoring = deferred()
     vi.mocked(restoreDocument).mockReturnValue(restoring.promise)
     const listener = subscribe(result.current.subscribeToRestored)
@@ -134,6 +137,7 @@ describe('DocumentActionsProvider', () => {
 
     expect(result.current.currentlyRestoringId).toBeUndefined()
     expect(listener).toHaveBeenCalledWith(recentDocument.uniqueId())
+    expect(updateRecentDocuments).toHaveBeenCalledOnce()
     expect(reportTelemetry).toHaveBeenCalledWith(TelemetryEvent.document_restored)
     expect(restoreDocument).toHaveBeenCalledWith(drive, nodeUid)
   })

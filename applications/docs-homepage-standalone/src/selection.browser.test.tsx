@@ -1,4 +1,4 @@
-import { page, userEvent } from 'vitest/browser';
+import { type Locator, commands, page, userEvent } from 'vitest/browser';
 
 import { recentsDependencies } from './mocks/recents';
 import { activator, checkbox, documentRow, openHomepage, selectedCount, sidebar } from './test/browser';
@@ -29,6 +29,11 @@ const teamNotes = {
 const featureFlags = { bulkTrash: true, bulkMove: true };
 
 const selectAll = page.getByRole('checkbox', { name: 'Select all' });
+
+/** Taps `target` with a finger. */
+function tap(target: Locator) {
+    return commands.tap(target.selector);
+}
 
 /** Waits until exactly the rows that show `names` are selected. */
 async function expectSelected(names: string[]) {
@@ -184,5 +189,38 @@ describe('Selection', () => {
 
         await expect.element(checkbox('Project plan')).not.toBeChecked();
         await expect.element(selectedCount).not.toBeInTheDocument();
+    });
+
+    describe('On a touch screen', () => {
+        // Narrow, where the selection controls move to the table's head.
+        beforeEach(async () => {
+            await page.viewport(600, 800);
+        });
+
+        afterEach(async () => {
+            await page.viewport(1280, 720);
+        });
+
+        // The table hides its "Created by" column, by which `documentRow` finds it.
+        const row = (name: string) => page.getByRole('main').getByRole('row').filter({ hasText: name });
+        const narrowActivator = (name: string) => row(name).getByTestId('row-activator');
+
+        it('selects a row on a tap, trashes it from the table’s head, and opens a row on a double tap', async () => {
+            const open = vi.spyOn(window, 'open').mockReturnValue(null);
+            openWithFiles();
+
+            await tap(narrowActivator('Project plan'));
+            await expect.element(selectedCount).toHaveTextContent('1 selected');
+            expect(open).not.toHaveBeenCalled();
+
+            const trashButton = page.getByRole('columnheader').first().getByRole('button', { name: 'Move to trash' });
+            await tap(trashButton);
+            await expect.element(page.getByRole('status').filter({ hasText: 'moved to trash' })).toBeVisible();
+            await expect.element(row('Project plan')).not.toBeInTheDocument();
+
+            await tap(narrowActivator('Budget'));
+            await tap(narrowActivator('Budget'));
+            expect(open).toHaveBeenCalledExactlyOnceWith('/sheet?mode=open&volumeId=volume&linkId=budget');
+        });
     });
 });

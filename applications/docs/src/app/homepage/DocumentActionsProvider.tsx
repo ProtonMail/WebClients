@@ -39,11 +39,19 @@ export function DocumentActionsProvider({
   const [currentlyTrashingId, setCurrentlyTrashingId] = useState<string | undefined>(undefined)
   const [currentlyRestoringId, setCurrentlyRestoringId] = useState<string | undefined>(undefined)
 
-  const { reportTelemetry, createNotification, getAppHref, errorTracking, removeDocuments } = useHomepageView()
+  const { reportTelemetry, createNotification, getAppHref, errorTracking, removeDocuments, updateRecentDocuments } =
+    useHomepageView()
   const { documentActions: messages, trash: trashMessages } = useHomepageMessages()
   const [documentToDelete, setDocumentToDelete] = useState<RecentDocumentsItem>()
   const { trash: bulkTrash, isTrashing: isBulkTrashing } = useBulkTrash({ drive })
   const { move: bulkMove } = useBulkMove({ openMoveItemsModal })
+
+  // Reloads here rather than in the row menu that listens, which leaves with the table once the recents are empty.
+  const emit = useEvent((listeners: Set<(id: string) => void>, id: string) => {
+    listeners.forEach((listener) => listener(id))
+    // TODO (after SDK is fully rolled-out): use optimistic update, do not reload everything
+    void updateRecentDocuments()
+  })
 
   const open = useEvent(({ type, volumeId, linkId }: RecentDocumentsItem, source = 'normal') => {
     const pathname = type === 'spreadsheet' ? 'sheet' : 'doc'
@@ -114,7 +122,7 @@ export function DocumentActionsProvider({
   const trash = useEvent(async (document: RecentDocumentsItem) => {
     setCurrentlyTrashingId(document.uniqueId())
 
-    const emitRestored = () => RESTORED_LISTENERS.forEach((listener) => listener(document.uniqueId()))
+    const emitRestored = () => emit(RESTORED_LISTENERS, document.uniqueId())
 
     try {
       const nodeUid = generateNodeUid(document.volumeId, document.linkId)
@@ -138,7 +146,7 @@ export function DocumentActionsProvider({
     }
 
     setCurrentlyTrashingId(undefined)
-    TRASHED_LISTENERS.forEach((listener) => listener(document.uniqueId()))
+    emit(TRASHED_LISTENERS, document.uniqueId())
     reportTelemetry(TelemetryEvent.document_trashed)
   })
 
@@ -152,7 +160,7 @@ export function DocumentActionsProvider({
   const restore = useEvent(async (document: RecentDocumentsItem) => {
     setCurrentlyRestoringId(document.uniqueId())
 
-    const emitTrashed = () => TRASHED_LISTENERS.forEach((listener) => listener(document.uniqueId()))
+    const emitTrashed = () => emit(TRASHED_LISTENERS, document.uniqueId())
 
     try {
       const nodeUid = generateNodeUid(document.volumeId, document.linkId)
@@ -164,7 +172,7 @@ export function DocumentActionsProvider({
     }
 
     setCurrentlyRestoringId(undefined)
-    RESTORED_LISTENERS.forEach((listener) => listener(document.uniqueId()))
+    emit(RESTORED_LISTENERS, document.uniqueId())
     reportTelemetry(TelemetryEvent.document_restored)
   })
 
