@@ -40,6 +40,7 @@ import { usePresenceBridge } from '../__utils/usePresenceBridge'
 import { useRealtimeClient } from '../__utils/useRealtimeClient'
 import { useRetryOnActivity } from '../__utils/useRetryOnActivity'
 import { useSessionNotices } from '../__utils/useSessionNotices'
+import { useSessionTelemetry } from '../__utils/useSessionTelemetry'
 import { useStopFollowUps } from '../__utils/useStopFollowUps'
 import { BootstrapErrorPage } from './BootstrapErrorPage'
 import { DocumentDebugMenu } from './DocumentDebugMenu'
@@ -230,6 +231,7 @@ export function DocumentViewerV2({
   usePauseWhileAway(session)
   const waitingForActivity = useRetryOnActivity(session)
   useStopFollowUps(session, showModal)
+  useSessionTelemetry(session, 'private')
   useLeaveWarning(session)
   useEditorBasicsInSync(exportInvoker, { isDarkMode, userName, suggestionsEnabled })
   usePrintShortcut(exportInvoker ? print : undefined)

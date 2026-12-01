@@ -526,7 +526,13 @@ class LoaderRun {
       return
     }
     session.connect().catch((error) => {
-      if (!this.io.signal.aborted) {
+      if (this.io.signal.aborted) {
+        return
+      }
+      // A stop is useSessionTelemetry's to report to Sentry, with its condition; any other rejection is a bug
+      if (session.getSnapshot().status.name === 'stopped') {
+        this.deps.logger.warn('Failed to connect the document session', error)
+      } else {
         this.deps.logger.error('Failed to connect the document session', error)
       }
     })

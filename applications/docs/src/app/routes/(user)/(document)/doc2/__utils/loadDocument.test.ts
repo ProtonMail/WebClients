@@ -846,9 +846,23 @@ describe('loadDocument', () => {
       expect(load.statuses).toHaveLength(dispatched)
     })
 
-    test('a connect that rejects is logged, and the run waits', async () => {
+    test('a connect that rejects with a stop is logged as a warning, and the run waits', async () => {
       const load = startLoad()
-      load.fake.mocks.connect.mockRejectedValueOnce(new Error('Client rejected'))
+      load.fake.mocks.connect.mockImplementationOnce(async () => {
+        load.fake.setSnapshot({ status: { name: 'stopped', condition: 'clientRejected', retryable: false } })
+        throw new Error('Client rejected')
+      })
+
+      await waitFor(() =>
+        expect(load.logger.warn).toHaveBeenCalledWith('Failed to connect the document session', expect.any(Error)),
+      )
+      expect(load.logger.error).not.toHaveBeenCalledWith('Failed to connect the document session', expect.any(Error))
+      expect(load.latest()).toMatchObject({ name: 'stopped', step: 'catchUp' })
+    })
+
+    test('a connect that rejects without a stop is logged as an error', async () => {
+      const load = startLoad()
+      load.fake.mocks.connect.mockRejectedValueOnce(new Error('Not valid from this status'))
 
       await waitFor(() =>
         expect(load.logger.error).toHaveBeenCalledWith('Failed to connect the document session', expect.any(Error)),

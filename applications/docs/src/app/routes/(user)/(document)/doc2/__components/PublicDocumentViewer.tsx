@@ -52,6 +52,7 @@ import { usePresenceBridge } from '../__utils/usePresenceBridge'
 import { usePublicRealtimeClient } from '../__utils/usePublicRealtimeClient'
 import { useRetryOnActivity } from '../__utils/useRetryOnActivity'
 import { useSessionNotices } from '../__utils/useSessionNotices'
+import { useSessionTelemetry } from '../__utils/useSessionTelemetry'
 import { useStopFollowUps } from '../__utils/useStopFollowUps'
 import { BootstrapErrorPage } from './BootstrapErrorPage'
 import { DocumentHeaderV2 } from './DocumentHeaderV2'
@@ -276,6 +277,7 @@ export function PublicDocumentViewer({
   usePauseWhileAway(liveSession)
   const waitingForActivity = useRetryOnActivity(liveSession)
   useStopFollowUps(liveSession, showModal)
+  useSessionTelemetry(liveSession, 'public')
   useLeaveWarning(liveSession)
   useEditorBasicsInSync(exportInvoker, { isDarkMode, userName, suggestionsEnabled: false })
   usePrintShortcut(exportInvoker ? print : undefined)
