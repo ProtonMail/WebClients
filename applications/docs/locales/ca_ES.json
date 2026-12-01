@@ -961,6 +961,12 @@
       ],
       "Skip to main content": [
         "Ves al contingut principal"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "baixeu de categoria a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Subscribe": [
+        "Subscriu-me"
       ]
     },
     "Actions message": {
@@ -3651,6 +3657,60 @@
       ],
       "We couldn't check whether you can take it out of trash.": [
         "No hem pogut comprovar si ho podeu recuperar de la paperera."
+      ],
+      "The comment thread wasn't deleted.": [
+        "No s'ha eliminat el fil de comentaris."
+      ],
+      "The comment thread wasn't reopened.": [
+        "No s'ha tornat a obrir el fil de comentaris."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "No s'ha tornat a obrir el fil de comentaris: s'ha eliminat."
+      ],
+      "The comment thread wasn't resolved.": [
+        "No s'ha resolt el fil de comentaris."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "No s'ha resolt el fil de comentaris: s'ha eliminat."
+      ],
+      "The comment wasn't deleted.": [
+        "No s'ha eliminat el comentari."
+      ],
+      "The suggestion wasn't accepted.": [
+        "No s'ha acceptat el suggeriment."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "No s'ha acceptat el suggeriment: se n'ha eliminat el fil."
+      ],
+      "The suggestion wasn't rejected.": [
+        "No s'ha rebutjat el suggeriment."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "No s'ha rebutjat el suggeriment: se n'ha eliminat el fil."
+      ],
+      "The suggestion wasn't restored.": [
+        "No s'ha restaurat el suggeriment."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "No s'ha restaurat el suggeriment: se n'ha eliminat el fil."
+      ],
+      "Your comment wasn't saved.": [
+        "No s'ha desat el vostre comentari."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "No s'ha desat la vostra edició d'un comentari."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "No s'ha desat la vostra edició: s'ha eliminat el comentari o el seu fil."
+      ],
+      "Your reply wasn't saved.": [
+        "No s'ha desat la vostra resposta."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "No s'ha desat la vostra resposta: s'ha eliminat el fil de comentaris."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "No s'ha desat el vostre suggeriment, de manera que ningú no el pot acceptar ni rebutjar."
       ]
     },
     "error": {
@@ -4942,7 +5002,7 @@
         "Si heu perdut l'accés a la vostra aplicació d'autenticació, podeu fer servir 1 dels 16 codis de recuperació de seguretat que se us van proporcionar quan vau configurar l'autenticació de doble factor. ${ learnMoreLink }"
       ],
       "If you remove yourself, you’ll lose access to \"${ fileName }\" and won’t be able to open it again unless the owner shares it with you.": [
-        "Si us elimineu, perdreu l'accés a \"${ fileName }\" i no podreu tornar a obrir el fitxer tret que el propietari us el torni a compartir."
+        "Si us elimineu, perdreu l'accés a «${ fileName }» i no podreu tornar a obrir el fitxer tret que el propietari us el torni a compartir."
       ],
       "Import ${ calendarCount } of ${ totalCalendarsCount } calendar": [
         "Importa ${ calendarCount } calendari de ${ totalCalendarsCount }",
@@ -5756,6 +5816,28 @@
       ],
       "Your current document will be replaced with this version.": [
         "El vostre document actual se substituirà per aquesta versió."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dies"
+      ],
+      "Copy “${ version }” to clipboard": [
+        "Copia «${ version }» al porta-retalls"
+      ],
+      "Create the copy you asked for.": [
+        "Creeu la còpia que heu demanat."
+      ],
+      "Encrypted": [
+        "Xifrat"
+      ],
+      "What you wrote:": [
+        "El que heu escrit:"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "El vostre accés es restringirà aviat. ${ subscribeLink } per mantenir els avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La vostra prova gratuïta acabarà d'aquí a ${ daysRemainingText }. ${ subscribeLink } abans del ${ trialEndsOnFormatted } per mantenir els vostres avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -7176,6 +7258,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Escanegem el web fosc per a comprovar si les vostres adreces o àlies de ${ BRAND_NAME } s'han filtrat i us avisem immediatament si trobem alguna cosa."
+      ],
+      "${ n } device": [
+        "${ n } dispositiu",
+        "${ n } dispositius"
       ]
     },
     "new_plans: feature highlight": {
@@ -7270,6 +7356,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privadesa il·limitada i més emmagatzematge per a fins a 2 persones."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuït per sempre perquè els equips petits comparteixin comptes de manera segura i gestionin usuaris."
       ]
     },
     "new_plans: Subtext": {
@@ -7497,6 +7586,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Podeu tenir més d'un administrador. Tots els administradors poden afegir i gestionar usuaris, però només l'administrador principal té control sobre la facturació."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Creeu, editeu i col·laboreu en documents xifrats d'extrem a extrem."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Creeu, editeu i col·laboreu en fulls de càlcul xifrats d'extrem a extrem."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -7754,6 +7849,9 @@
       ],
       "Your settings have been changed successfully": [
         "La configuració s'ha modificat."
+      ],
+      "Document deleted permanently": [
+        "S'ha eliminat el document permanentment"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -8035,6 +8133,42 @@
       ],
       "Team policies": [
         "Polítiques d'equip"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositiu per usuari",
+        "${ PASS_BASIC_DEVICES } dispositius per usuari"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicència",
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicències"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } caixa forta per usuari",
+        "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sense ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sense gestió de polítiques"
+      ],
+      "No reporting": [
+        "Sense informes"
+      ],
+      "Unlimited devices": [
+        "Nombre il·limitat de dispositius"
+      ],
+      "Unlimited seats": [
+        "Llicències il·limitades"
+      ],
+      "Unlimited vaults": [
+        "Caixes fortes il·limitades"
+      ],
+      "You'll lose access to:": [
+        "Perdreu l'accés a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -9939,6 +10073,9 @@
       ],
       "Verify it’s you": [
         "Verifiqueu que sou vós"
+      ],
+      "Captcha": [
+        "Captcha"
       ]
     },
     "Title header for keys table": {
@@ -10053,6 +10190,27 @@
       ],
       "We have sent them an invite to access the item.": [
         "Els hem enviat una invitació per accedir a l'element."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Genereu una frase de recuperació per protegir el compte davant la pèrdua de dades."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per a desbloquejar-les."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "El fitxer de recuperació ha caducat. Descarregueu-ne un de nou perquè pugueu recuperar les dades."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "La frase de recuperació ha caducat. Aconseguiu-ne una de nova per a poder recuperar les dades."
       ]
     },
     "tooltip": {
@@ -10332,6 +10490,19 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "La vostra prova finalitzarà el ${ textDate }. No se us cobrarà si cancel·leu abans del ${ textDate }. ${ action }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirma el pas a un pla inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Seguiu amb ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Baixeu de categoria a ${ passBasicPlanTitle }"
       ]
     }
   }

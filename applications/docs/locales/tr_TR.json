@@ -958,6 +958,12 @@
       ],
       "Skip to main content": [
         "Ana içeriğe git"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } tarifesine düşür"
+      ],
+      "Subscribe": [
+        "Abone ol"
       ]
     },
     "Actions message": {
@@ -3648,6 +3654,60 @@
       ],
       "We couldn't check whether you can take it out of trash.": [
         "Onu çöpten çıkarabilme durumunuz denetlenemedi."
+      ],
+      "The comment thread wasn't deleted.": [
+        "Yorum yazışması silinmedi."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Yorum yazışması yeniden açılmadı."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Yorum yazışması yeniden açılamadı: Silinmiş."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Yorum yazışması çözümlenmedi."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Yorum yazışması çözümlenmedi: Silinmiş."
+      ],
+      "The comment wasn't deleted.": [
+        "Yorum silinmedi."
+      ],
+      "The suggestion wasn't accepted.": [
+        "Öneri kabul edilmedi."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Öneri kabul edilmedi: İlgili yazışma silindi."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Öneri reddedilmedi."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Öneri reddedilmedi: İlgili yazışma silindi."
+      ],
+      "The suggestion wasn't restored.": [
+        "Öneri geri yüklenmedi."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Öneri geri yüklenemedi: İlgili yazışma silindi."
+      ],
+      "Your comment wasn't saved.": [
+        "Yorumunuz kaydedilmedi."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Yoruma yaptığınız düzenleme kaydedilmedi."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Düzenlemeniz kaydedilemedi: Yorum ya da ilgili yazışma silindi."
+      ],
+      "Your reply wasn't saved.": [
+        "Yanıtınız kaydedilmedi."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Yanıtınız kaydedilmedi: Yorum yazışması silinmiş."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Öneriniz kaydedilmedi, bu yüzden kimse onu kabul edemez veya reddedemez."
       ]
     },
     "error": {
@@ -5753,6 +5813,28 @@
       ],
       "Your current document will be replaced with this version.": [
         "Geçerli belgeniz bu sürümle değiştirilecek."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } gün",
+        "${ daysRemaining } gün"
+      ],
+      "Copy “${ version }” to clipboard": [
+        "“${ version }” sürümünü panoya kopyala"
+      ],
+      "Create the copy you asked for.": [
+        "İstediğiniz kopyayı oluşturun."
+      ],
+      "Encrypted": [
+        "Şifrelenmiş"
+      ],
+      "What you wrote:": [
+        "Yazdıklarınız:"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Erişiminiz yakında kısıtlanacak. ${ subscribeLink } ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini koruyun ya da ${ downgradeLink }yın."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Ücretsiz deneme süreniz ${ daysRemainingText } sonra bitecek. ${ trialEndsOnFormatted } önce ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerinizi korumak için ${ subscribeLink }."
       ]
     },
     "info": {
@@ -7173,6 +7255,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "${ BRAND_NAME } adreslerinizin veya takma adlarınızın sızıp sızmadığını denetlemek için karanlık ağı tararız ve herhangi bir şey bulursak sizi hemen uyarırız."
+      ],
+      "${ n } device": [
+        "${ n } aygıt",
+        "${ n } aygıt"
       ]
     },
     "new_plans: feature highlight": {
@@ -7267,6 +7353,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "2 kişi için sınırsız gizlilik ve daha fazla depolama alanı."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Küçük ekiplerde hesapları güvenle paylaşmak ve kullanıcıları yönetmek için sonsuza dek ücretsiz."
       ]
     },
     "new_plans: Subtext": {
@@ -7494,6 +7583,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Birden fazla yöneticiniz olabilir. Tüm yöneticiler kullanıcıları ekleyebilir ve yönetebilir. Ancak yalnızca birincil yönetici faturalama işlemlerini yönetebilir."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Uçtan uca şifrelenmiş belgeler oluşturun, düzenleyin ve bu belgeler üzerinde birlikte çalışın."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Uçtan uca şifrelenmiş elektronik tablolar oluşturun, düzenleyin ve üzerinde birlikte çalışın."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -7751,6 +7846,9 @@
       ],
       "Your settings have been changed successfully": [
         "Ayarlarınız değiştirildi"
+      ],
+      "Document deleted permanently": [
+        "Belge kalıcı olarak silindi"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -8032,6 +8130,42 @@
       ],
       "Team policies": [
         "Ekip ilkeleri"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt",
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı",
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa",
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } ücretsizdir. Hesabınız etkin kalır. Parolalarınız, geçiş anahtarlarınız ve notlarınız kasanızda güvendedir ve otomatik olarak doldurulmaya hazırdır."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME } özelliği yok"
+      ],
+      "No policy management": [
+        "Herhangi bir ilke yönetimi yok"
+      ],
+      "No reporting": [
+        "Raporlama yok"
+      ],
+      "Unlimited devices": [
+        "Sınırsız sayıda aygıt"
+      ],
+      "Unlimited seats": [
+        "Sınırsız sayıda koltuk"
+      ],
+      "Unlimited vaults": [
+        "Sınırsız sayıda kasa"
+      ],
+      "You'll lose access to:": [
+        "Erişiminizi kaybedeceğiniz özellikler:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -9936,6 +10070,9 @@
       ],
       "Verify it’s you": [
         "Siz olduğunuzu doğrulayın"
+      ],
+      "Captcha": [
+        "Captcha"
       ]
     },
     "Title header for keys table": {
@@ -10050,6 +10187,27 @@
       ],
       "We have sent them an invite to access the item.": [
         "Dosyaya erişebilmeleri için bir davetiye gönderdik."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Parolanızı unutursanız verilerinize erişebilmek için bir veri kurtarma yöntemi ekleyin."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Parolanızı unuttuğunuzda sıfırlayabilmeniz için bir kurtarma e-posta adresi veya telefon numarası ekleyin."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Parolanızı unutursanız verilerinizi geri alabilmek için bir kurtarma ifadesi oluşturun."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Hesabınızdaki verilerin kaybolmasını engellemek için bir kurtarma ifadesi oluşturun."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Verilerinizin bir kısmı kilitli. Kilidi açmak için bir kurtarma yöntemi kullanın."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Kurtarma dosyanız güncel değil. Verilerinizi kurtarabilmek için yeni bir dosya indirin."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Kurtarma ifadenizin geçerlilik süresi doldu. Verilerinizi kurtarabilmek için yeni bir tane alın."
       ]
     },
     "tooltip": {
@@ -10329,6 +10487,19 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deneme süreniz ${ textDate } tarihinde sona erecek. ${ textDate } tarihinden önce iptal ederseniz sizden ücret alınmayacak. ${ action }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Tarifeyi düşürmeyi onayla"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } tarifesinde kal"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } tarifesine düşür"
       ]
     }
   }

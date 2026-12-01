@@ -961,6 +961,12 @@
       ],
       "Skip to main content": [
         "Omitir al contenido principal"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "pasar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Subscribe": [
+        "Suscribirse"
       ]
     },
     "Actions message": {
@@ -3647,6 +3653,60 @@
       ],
       "We couldn't check whether you can take it out of trash.": [
         "No pudimos verificar si puede usted sacarlo de la papelera o no."
+      ],
+      "The comment thread wasn't deleted.": [
+        "No se ha eliminado el hilo de comentarios."
+      ],
+      "The comment thread wasn't reopened.": [
+        "No se ha vuelto a abrir el hilo de comentarios."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "No se ha podido volver a abrir el hilo de comentarios: se ha eliminado."
+      ],
+      "The comment thread wasn't resolved.": [
+        "No se ha podido resolver el hilo de comentarios."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "No se ha podido resolver el hilo de comentarios: se ha eliminado."
+      ],
+      "The comment wasn't deleted.": [
+        "No se ha eliminado el comentario."
+      ],
+      "The suggestion wasn't accepted.": [
+        "No se ha podido aceptar la sugerencia."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "No se ha aceptado la sugerencia: su hilo se ha eliminado."
+      ],
+      "The suggestion wasn't rejected.": [
+        "No se ha podido rechazar la sugerencia."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "No se ha rechazado la sugerencia: su hilo se ha eliminado."
+      ],
+      "The suggestion wasn't restored.": [
+        "No se ha podido restaurar la sugerencia."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "No se ha podido restaurar la sugerencia: su hilo se ha eliminado."
+      ],
+      "Your comment wasn't saved.": [
+        "No se ha guardado tu comentario."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "No se ha guardado tu edición del comentario."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "No se ha guardado tu edición: el comentario o su hilo se ha eliminado."
+      ],
+      "Your reply wasn't saved.": [
+        "No se ha guardado tu respuesta."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "No se ha podido guardar tu respuesta: el hilo de comentarios se ha eliminado."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "No se ha guardado tu sugerencia, así que nadie puede aceptarla ni rechazarla."
       ]
     },
     "error": {
@@ -4696,7 +4756,7 @@
         "Cierra esta pantalla para salir."
       ],
       "Comments are not available yet": [
-        "/fe-docs/source-file-full.xliff\n4c44c717ae4338647f573cedb6161b082fac2d81\ncontexto. info\nSociedad:\n-drive\nArchivos:\n- /src/app/routes/(user)/(document)/doc2/__components/DocumentHeaderV2.tsx:68\nArchivo: docs-webapp.xliff"
+        "Los comentarios todavía no están disponibles"
       ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Conéctate a ${ VPN_APP_NAME } para navegar de forma privada."
@@ -5752,6 +5812,28 @@
       ],
       "Your current document will be replaced with this version.": [
         "Esta versión sustituirá a tu documento actual."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } día",
+        "${ daysRemaining } días"
+      ],
+      "Copy “${ version }” to clipboard": [
+        "Copiar “${ version }” al portapapeles"
+      ],
+      "Create the copy you asked for.": [
+        "Crea la copia que has solicitado."
+      ],
+      "Encrypted": [
+        "Cifrado"
+      ],
+      "What you wrote:": [
+        "Lo que escribiste:"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Tu acceso se restringirá pronto. ${ subscribeLink } para mantener las ventajas de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Tu periodo de prueba gratuito termina en ${ daysRemainingText }. ${ subscribeLink } antes del ${ trialEndsOnFormatted } para mantener tus ventajas de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -7172,6 +7254,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Escaneamos la red oscura para verificar si tus direcciones o alias de ${ BRAND_NAME } han sido filtrados y alertarte de inmediato si encontramos algo."
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
       ]
     },
     "new_plans: feature highlight": {
@@ -7266,6 +7352,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privacidad ilimitada y más almacenamiento para hasta 2 personas."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis para siempre para equipos pequeños que quieran compartir cuentas de forma segura y gestionar usuarios."
       ]
     },
     "new_plans: Subtext": {
@@ -7493,6 +7582,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Puedes tener varios administradores. Todos tienen permiso para añadir y gestionar usuarios, pero solo el administrador principal puede controlar la facturación."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: crea, edita y colabora en documentos cifrados de extremo a extremo."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: crea, edita y colabora en hojas de cálculo cifradas de extremo a extremo."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -7750,6 +7845,9 @@
       ],
       "Your settings have been changed successfully": [
         "Se ha modificado tu configuración."
+      ],
+      "Document deleted permanently": [
+        "Documento eliminado permanentemente"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -8031,6 +8129,42 @@
       ],
       "Team policies": [
         "Políticas de equipo"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuario",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuario"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencia",
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencias"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } caja fuerte por usuario",
+        "${ PASS_BASIC_VAULTS } cajas fuertes por usuario"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } es gratis. Tu cuenta sigue activa. Tus contraseñas, claves de acceso y notas están a salvo en tu caja fuerte, listas para autorrellenarse."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sin ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sin gestión de políticas"
+      ],
+      "No reporting": [
+        "Sin informes"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licencias ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Cajas fuertes ilimitadas"
+      ],
+      "You'll lose access to:": [
+        "Perderás el acceso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -9935,6 +10069,9 @@
       ],
       "Verify it’s you": [
         "Verifica que eres tú"
+      ],
+      "Captcha": [
+        "Captcha"
       ]
     },
     "Title header for keys table": {
@@ -10049,6 +10186,27 @@
       ],
       "We have sent them an invite to access the item.": [
         "Hemos enviado una invitación para acceder al elemento."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Añade un método de recuperación de datos para desbloquearlos si olvidas tu contraseña."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Añade un correo electrónico o teléfono de recuperación para poder restablecer tu contraseña si la olvidas."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crea una frase de recuperación para poder recuperar tus datos si olvidas tu contraseña."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Genera una frase de recuperación para proteger tu cuenta frente a la pérdida de datos."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Algunos de tus datos están bloqueados. Usa un método de recuperación para desbloquearlos."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Tu archivo de recuperación está obsoleto. Descarga uno nuevo para poder seguir recuperando tus datos."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tu frase de recuperación está obsoleta. Genera una nueva para poder seguir recuperando tus datos."
       ]
     },
     "tooltip": {
@@ -10328,6 +10486,19 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Tu prueba terminará el ${ textDate }. No se te cobrará si cancelas antes del ${ textDate }. ${ action }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar el paso a un plan inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Mantener ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Pasar a ${ passBasicPlanTitle }"
       ]
     }
   }

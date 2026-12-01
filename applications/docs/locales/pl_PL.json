@@ -914,6 +914,9 @@
       ],
       "Skip to main content": [
         "Przejdź do głównej treści"
+      ],
+      "Subscribe": [
+        "Subskrybuj"
       ]
     },
     "Actions message": {
@@ -1032,6 +1035,9 @@
       ],
       "Writing assistant seats": [
         "Licencje asystenta pisania"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organizacje posiadające dodatek „Managed Service Provider” mogą tworzyć organizacje zależne i zarządzać nimi."
       ]
     },
     "Alert": {
@@ -1101,6 +1107,9 @@
       ],
       "You cannot add custom domains during the trial period.": [
         "Nie możesz dodać niestandardowych domen w okresie próbnym."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "W trakcie okresu próbnego możesz korzystać z maksymalnie ${ TRIAL_MAX_SCRIBE_SEATS } licencji w asystencie pisania ${ LUMO_SHORT_APP_NAME }."
       ]
     },
     "b2b_trials_Action": {
@@ -5371,6 +5380,12 @@
       ],
       "Beta": [
         "Beta"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Masz otwartą fakturę ${ payInvoiceLink }"
       ]
     },
     "info": {
@@ -5953,6 +5968,9 @@
       ],
       "What’s this?": [
         "Co to jest?"
+      ],
+      "Pay it": [
+        "Opłać"
       ]
     },
     "List title": {
@@ -6052,6 +6070,9 @@
       ],
       "Add-on with free trial": [
         "Dodatek z darmową wersją próbną"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
       ]
     },
     "meet_2025: Addon": {
@@ -6072,6 +6093,9 @@
         "${ seats } licencje ${ MEET_APP_NAME }",
         "${ seats } licencji ${ MEET_APP_NAME }",
         "${ seats } licencji ${ MEET_APP_NAME }"
+      ],
+      "${ price } per seat": [
+        "${ price } za licencję"
       ]
     },
     "meet_2025: Feature": {
@@ -6727,6 +6751,12 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skanujemy dark web, aby sprawdzić, czy adresy lub aliasy ${ BRAND_NAME } zostały ujawnione. W przypadku wycieku danych zostaniesz powiadomiony."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ]
     },
     "new_plans: feature highlight": {
@@ -7476,6 +7506,12 @@
       ],
       "Add a payment method": [
         "Dodaj metodę płatności"
+      ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
+      ],
+      "If you continue after your trial,": [
+        "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
       ]
     },
     "Option": {
@@ -9621,6 +9657,15 @@
       ],
       "We have sent them an invite to access the item.": [
         "Wysłaliśmy zaproszenie do elementu."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Dodaj pomocniczy adres e-mail lub numer telefonu, aby móc zresetować hasło jeśli je zapomnisz."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Wygeneruj hasło odzyskiwania, aby zabezpieczyć swoje konto przed utratą danych."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
       ]
     },
     "tooltip": {
@@ -9686,6 +9731,9 @@
     "user_modal": {
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nie możesz samodzielnie zmieniać swoich ról. Poproś innego administratora o ich zmianę."
       ]
     },
     "Validation": {
