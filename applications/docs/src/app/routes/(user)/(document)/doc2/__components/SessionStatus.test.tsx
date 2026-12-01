@@ -28,6 +28,7 @@ function snapshotOf(change: Partial<SessionSnapshot> = {}): SessionSnapshot {
     caughtUp: true,
     participants: [],
     tokenPreferences: {},
+    squashSignatureCheck: undefined,
     ...change,
   }
 }

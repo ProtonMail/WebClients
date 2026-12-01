@@ -30,6 +30,7 @@ export function createFakeSession(
     caughtUp: false,
     participants: [],
     tokenPreferences: {},
+    squashSignatureCheck: undefined,
     ...snapshot,
   }
 
@@ -69,8 +70,10 @@ export function createFakeSession(
     pause: vi.fn(async () => {}),
     resume: vi.fn(async () => {}),
     retry: vi.fn(async () => {}),
-    // A public session never squashes, so it has no squash to call
-    ...(options.publicLink ? {} : { squash: vi.fn(async () => {}) }),
+    // A public session never squashes, so it has no squash to call, nor a squash's question to answer
+    ...(options.publicLink
+      ? {}
+      : { squash: vi.fn(async () => {}), answerSquashSignatureCheck: vi.fn((_answer: 'continue' | 'abort') => {}) }),
     sendUpdate: vi.fn(),
     setPresence: vi.fn(),
     comments: comments.comments,
