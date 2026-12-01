@@ -1826,6 +1826,12 @@
         "Адпісацца ад ${ selectedCount }",
         "Адпісацца ад ${ selectedCount }",
         "Адпісацца ад ${ selectedCount }"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "панізіць да ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Trust key": [
+        "Давяраць ключу"
       ]
     },
     "action": {
@@ -12267,6 +12273,9 @@
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Больш навыкаў, праектаў і запланаваных заданняў"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Абмежаваныя навыкі, праект і запланаваныя задачы"
       ]
     },
     "lumo_2026: Info": {
@@ -18581,6 +18590,9 @@
       ],
       "Password vaults": [
         "Сховішчы пароляў"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Новыя сэрвісы ${ BRAND_NAME } без дадатковай платы"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -19126,6 +19138,12 @@
         "${ count } лісты за апошнія 30 дзён. Адкрываліся час ад часу.",
         "${ count } лістоў за апошнія 30 дзён. Адкрываліся час ад часу.",
         "${ count } лістоў за апошнія 30 дзён. Адкрываліся час ад часу."
+      ],
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } ліст за апошнія 30 дзён. Не адкрыта.",
+        "${ count } лісты за апошнія 30 дзён. Не адкрыта.",
+        "${ count } лістоў за апошнія 30 дзён. Не адкрыта.",
+        "${ count } лістоў за апошнія 30 дзён. Не адкрыта."
       ]
     },
     "pass_signup_2024: Action": {

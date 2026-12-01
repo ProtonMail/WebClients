@@ -10115,11 +10115,11 @@
         "Isso significa cerca de ${ emailCount } e-mails a menos por mês, e os e-mails anteriores continuam aqui mesmo."
       ],
       "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
-        "Reunimos ${ count } newsletter e a agrupamos por remetente. Veja com que frequência cada uma envia e-mails para você; depois, decida se quer mantê-las, movê-las ou cancelar a inscrição — tudo com um único clique.",
-        "Reunimos mais de ${ count } newsletters e as agrupamos por remetente. Veja com que frequência cada uma envia e-mails para você; depois, decida se quer mantê-las, movê-las ou cancelar a inscrição — tudo com um clique."
+        "Reunimos ${ count } boletim e a agrupamos por remetente. Veja com que frequência cada uma envia e-mails para você; depois, decida se quer mantê-las, movê-las ou cancelar a inscrição — tudo com um único clique.",
+        "Reunimos mais de ${ count } boletins e as agrupamos por remetente. Veja com que frequência cada uma envia e-mails para você; depois, decida se quer mantê-las, movê-las ou cancelar a inscrição — tudo com um clique."
       ],
       "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
-        "Adicionamos as newsletters provenientes da sua importação do Gmail às listas de e-mail, agrupadas por remetente. Leia, guarde ou interrompa o recebimento - tudo em um só lugar."
+        "Adicionamos os boletins provenientes da sua importação do Gmail às listas de e-mail, agrupadas por remetente. Leia, guarde ou interrompa o recebimento - tudo em um só lugar."
       ],
       "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "Você não receberá e-mails em ${ count } dos seus domínios até ativar o ${ MAIL_APP_NAME }. Você pode fazer isso a qualquer momento em Configurações > Nomes de domínio.",
@@ -10143,7 +10143,13 @@
         "Sua avaliação gratuita termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
-        "Suas newsletters no Gmail agora estão agrupadas por remetente, separadas das suas mensagens pessoais. Leia, guarde ou cancele o recebimento - tudo em um só lugar."
+        "Seus boletins no Gmail agora estão agrupadas por remetente, separadas das suas mensagens pessoais. Leia, guarde ou cancele o recebimento - tudo em um só lugar."
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Você quer salbar este anexo mesmo assim?"
+      ],
+      "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Você não receberá e-mails em ${ domainName } até ativar o ${ MAIL_APP_NAME }. Você pode fazer isso a qualquer momento em Configurações > Nomes de domínio."
       ]
     },
     "info": {
@@ -13970,6 +13976,12 @@
       ],
       "You'll lose access to:": [
         "Você perderá acesso a:"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nenhum ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No reporting": [
+        "Nenhum relatório"
       ]
     },
     "PassFamilyPlan2024": {
@@ -17907,6 +17919,9 @@
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
         "Gere uma frase de recuperação para proteger sua conta contra a perda de dados."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Seu arquivo de recuperação está desatualizada. Baixe uma nova para que você ainda possa recuperar seus dados."
       ]
     },
     "tooltip": {
