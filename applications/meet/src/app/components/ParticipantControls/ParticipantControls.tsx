@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 import { useLocalParticipant } from '@livekit/components-react';
 import { c } from 'ttag';
 
+import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useLoading from '@proton/hooks/useLoading';
 import { useToolbarRovingFocus } from '@proton/hooks/useToolbarRovingFocus';
@@ -41,7 +42,6 @@ import { AudioSettings } from '../AudioSettings/AudioSettings';
 import { ChatButton } from '../ChatButton';
 import { EmojiReactionButton } from '../EmojiReactionButton/EmojiReactionButton';
 import { LeaveMeetingPopup } from '../LeaveMeetingPopup/LeaveMeetingPopup';
-import { MeetingDebug } from '../MeetingDebug/MeetingDebug';
 import { useDetachedWindow } from '../MeetingDebug/useDetachedWindow';
 import { MeetingName } from '../MeetingName/MeetingName';
 import { MeetingSnackbars } from '../MeetingSnackbars/MeetingSnackbars';
@@ -56,6 +56,12 @@ import { useDebugMenuActions } from './DebugMenu/useDebugMenuActions';
 import { MoreMenu } from './MoreMenu/MoreMenu';
 
 import './ParticipantControls.scss';
+
+const MeetingDebug = lazy(() =>
+    import(/* webpackChunkName: "MeetingDebug" */ '../MeetingDebug/MeetingDebug').then(({ MeetingDebug }) => ({
+        default: MeetingDebug,
+    }))
+);
 
 export const ParticipantControls = () => {
     const dispatch = useMeetDispatch();
@@ -295,7 +301,11 @@ export const ParticipantControls = () => {
                         className="p-4 overflow-auto max-h-custom"
                         style={{ '--max-h-custom': '100vh' } as React.CSSProperties}
                     >
-                        <MeetingDebug />
+                        <ErrorBoundary component={null}>
+                            <Suspense fallback={null}>
+                                <MeetingDebug />
+                            </Suspense>
+                        </ErrorBoundary>
                     </div>,
                     meetingDebugContainer
                 )}
