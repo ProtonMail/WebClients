@@ -65,18 +65,17 @@ export const parseWhiteboardEvent = (payload: string): WhiteboardEvent | null =>
     } catch {
         return null;
     }
-    if (!isRecord(value) || typeof value.boardId !== 'string') {
+    if (!isRecord(value)) {
         return null;
     }
     if (value.kind !== 'snapshot' && payloadBytes > WHITEBOARD_LIMITS.maxEventBytes) {
         return null;
     }
-    const { boardId } = value;
     switch (value.kind) {
         case 'update':
         case 'snapshot': {
             const elements = parseElements(value.elements);
-            return elements && { kind: value.kind, boardId, elements };
+            return elements && { kind: value.kind, elements };
         }
         case 'stroke': {
             const { id, version, fromIndex, points } = value;
@@ -89,7 +88,7 @@ export const parseWhiteboardEvent = (payload: string): WhiteboardEvent | null =>
             ) {
                 return null;
             }
-            return { kind: 'stroke', boardId, id, version, fromIndex: fromIndex as number, points };
+            return { kind: 'stroke', id, version, fromIndex: fromIndex as number, points };
         }
         case 'cursor': {
             const { x, y, tool, button } = value;
@@ -101,14 +100,14 @@ export const parseWhiteboardEvent = (payload: string): WhiteboardEvent | null =>
             ) {
                 return null;
             }
-            return { kind: 'cursor', boardId, x, y, tool, button };
+            return { kind: 'cursor', x, y, tool, button };
         }
         case 'sceneFingerprint':
             return isFiniteNumber(value.fingerprint)
-                ? { kind: 'sceneFingerprint', boardId, fingerprint: value.fingerprint }
+                ? { kind: 'sceneFingerprint', fingerprint: value.fingerprint }
                 : null;
         case 'syncRequest':
-            return { kind: 'syncRequest', boardId };
+            return { kind: 'syncRequest' };
         default:
             return null;
     }

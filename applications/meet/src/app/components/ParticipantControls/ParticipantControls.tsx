@@ -50,6 +50,7 @@ import { ParticipantsButton } from '../ParticipantsButton';
 import { ScreenShareButton } from '../ScreenShareButton';
 import { ToggleButton } from '../ToggleButton/ToggleButton';
 import { VideoSettings } from '../VideoSettings/VideoSettings';
+import { WhiteboardButton } from '../Whiteboard/WhiteboardButton';
 import { DebugMenu } from './DebugMenu/DebugMenu';
 import { useDebugMenuActions } from './DebugMenu/useDebugMenuActions';
 import { MoreMenu } from './MoreMenu/MoreMenu';
@@ -259,6 +260,7 @@ export const ParticipantControls = () => {
                     ) : (
                         <>
                             <ScreenShareButton />
+                            <WhiteboardButton />
                             <ParticipantsButton />
                             <ChatButton />
                             <EmojiReactionButton />

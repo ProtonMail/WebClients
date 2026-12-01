@@ -25,6 +25,7 @@ export enum PublishableDataTypes {
     RaiseHand = 'raiseHand',
     LowerHandAdmin = 'lowerHandAdmin',
     ChatMessageReaction = 'chatMessageReaction',
+    Whiteboard = 'whiteboard',
 }
 
 export type ToggleVideoType = (params: {

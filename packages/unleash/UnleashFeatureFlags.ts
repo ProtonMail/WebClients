@@ -428,6 +428,7 @@ enum MeetFeatureFlag {
     MeetVp9 = 'MeetVp9',
     MeetWaitingRoom = 'MeetWaitingRoom',
     MeetWebClientDebug = 'MeetWebClientDebug',
+    MeetWhiteboard = 'MeetWhiteboard',
     MeetParticipantCountMismatch = 'MeetParticipantCountMismatch',
     MeetTranscription = 'MeetTranscription',
     MeetExtendedTelemetry = 'MeetExtendedTelemetry',

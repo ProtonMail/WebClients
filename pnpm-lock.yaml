@@ -236,6 +236,9 @@ catalogs:
     '@emoji-mart/data':
       specifier: ^1.0.3
       version: 1.2.1
+    '@excalidraw/excalidraw':
+      specifier: 0.18.1
+      version: 0.18.1
     '@floating-ui/dom':
       specifier: ^1.8.0
       version: 1.8.0
@@ -948,7 +951,7 @@ overrides:
   xlsx@^0.18.5: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
   yaml@^1.7.2: 1.10.3
 
-packageExtensionsChecksum: sha256-BoSLXgNprRVV6ZQg8c/EqGUPgVL2R6C3Qypq3dH9dlg=
+packageExtensionsChecksum: sha256-/FA6mmFvamG2iNjirTvrGoWomkbeR4NoodlnRRuD5uo=
 
 patchedDependencies:
   '@lexical/code-prism@0.44.0': 2d3d9d268e3e560fdf8d4a736c32041b0fd4683b7e346729b45b40c6d6150886
@@ -3774,6 +3777,9 @@ importers:
       '@emoji-mart/data':
         specifier: 'catalog:'
         version: 1.2.1
+      '@excalidraw/excalidraw':
+        specifier: 'catalog:'
+        version: 0.18.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(immer@11.2.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@floating-ui/dom':
         specifier: 'catalog:'
         version: 1.8.0
@@ -3994,6 +4000,9 @@ importers:
       '@vitest/ui':
         specifier: 'catalog:'
         version: 5.1.1(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1)(@vitest/coverage-v8@5.1.1)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.6)(@typescript/typescript6@6.0.2))(vitest@5.1.1)
+      copy-webpack-plugin:
+        specifier: 'catalog:'
+        version: 14.0.0(webpack@5.113.0)
       dotenv:
         specifier: 'catalog:'
         version: 17.4.2
@@ -9515,7 +9524,7 @@ importers:
   packages/meet:
     dependencies:
       '@excalidraw/excalidraw':
-        specifier: 0.18.1
+        specifier: 'catalog:'
         version: 0.18.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(immer@11.2.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@proton/account':
         specifier: workspace:^
@@ -29075,6 +29084,8 @@ packages:
 
   tunnel-rat@0.1.2:
     resolution: {integrity: sha512-lR5VHmkPhzdhrM092lI2nACsLO4QubF0/yoOhzX7c+wIpbN1GjHNzCc91QlpxBi+cnx8vVJ+Ur6vL5cEoQPFpQ==}
+    peerDependencies:
+      react: '*'
 
   turbo@2.11.13:
     resolution: {integrity: sha512-2EZ8StW6tqaj71HGF60oUOmJrPQHidmZ5dcwv2VORofya9JthVrfZhxbzRMx/QxjPwYi754i2h5RFsZSDzpnaQ==}
@@ -49158,11 +49169,11 @@ snapshots:
 
   tunnel-rat@0.1.2(@types/react@18.3.31)(immer@11.2.10)(react@18.3.1):
     dependencies:
+      react: 18.3.1
       zustand: 4.5.7(@types/react@18.3.31)(immer@11.2.10)(react@18.3.1)
     transitivePeerDependencies:
       - '@types/react'
       - immer
-      - react
 
   turbo@2.11.13:
     optionalDependencies:
