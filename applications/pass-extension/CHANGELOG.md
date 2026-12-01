@@ -1,3 +1,24 @@
+### Version 1.45.0
+
+- Support the Pass Basic plan for businesses
+- Support unlocking the Safari extension with Touch ID
+- Improve extension sign-in with a detached session
+- Warn before autosaving your Proton account credentials
+- Suggest adding the website to an existing login when autosaving on a related website (gradual rollout)
+- Name new logins after the website when autosaving (gradual rollout)
+- Apply "Never fill" rules to passkey suggestions
+- Copy secure links to the clipboard automatically after creating them
+- Access tokens can have a different role for each vault
+- Fix autosave not recognizing a saved username with different letter case
+- Fix Basic Auth logins being filled on proxy sign-in prompts
+- Fix white corners around the autofill dropdown on dark websites in Firefox
+- Fix the order of right-to-left folder names in the sidebar
+
+### Version 1.44.1
+
+- Support saving an alias by pressing Enter after entering its title
+- Fix retrying biometric unlock from the autofill dropdown after cancelling
+
 ### Version 1.44.0
 
 - Support importing from mSecure
