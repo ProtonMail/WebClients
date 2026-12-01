@@ -1,4 +1,5 @@
 import type * as ReactModule from 'react'
+import type * as Metrics from '@proton/shared/lib/helpers/metrics'
 import type * as UseDocumentFileActions from '../__utils/useDocumentFileActions'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -9,6 +10,7 @@ import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresCl
 import type { RtsMessagePayload } from '@proton/docs-shared/Doc/RtsMessagePayload'
 import { MemberRole, generateInvitationUid, getDrive } from '@proton/drive/sdk'
 import { getNewWindow } from '@proton/shared/lib/helpers/window'
+import { TelemetryDocsEditorEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 import { DocsApiError, SeedError, decodeAwarenessUpdate, encodeAwarenessUpdate } from '@proton-docs/realtime-sdk'
@@ -132,6 +134,22 @@ vi.mock('../__utils/getMyFilesNodeMeta', () => ({
 }))
 const mockApi = vi.fn(async (_request: unknown): Promise<unknown> => ({}))
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => mockApi }))
+const mockSendTelemetryReport = vi.fn()
+vi.mock('@proton/shared/lib/helpers/metrics', async (importOriginal) => ({
+  ...(await importOriginal<typeof Metrics>()),
+  sendTelemetryReport: (...args: unknown[]) => mockSendTelemetryReport(...args),
+}))
+/** The Docs editor telemetry events sent, in order, each with the page's API and no delay */
+function docsEditorEventsSent() {
+  return mockSendTelemetryReport.mock.calls
+    .map(([report]) => report)
+    .filter((report) => report.measurementGroup === TelemetryMeasurementGroups.docsEditor)
+    .map(({ api, event, delay }) => {
+      expect(api).toBe(mockApi)
+      expect(delay).toBe(false)
+      return event
+    })
+}
 vi.mock('./DocumentHeaderV2', () => ({
   DocumentHeaderV2: ({
     node,
@@ -1381,14 +1399,23 @@ describe('DocumentViewerV2', () => {
       )
     })
 
-    test('a failed download is logged, not thrown', async () => {
+    test('a failed download is logged, not thrown, and reports nothing', async () => {
       const error = new Error('Editor did not answer exportData')
       mockExportAndDownload.mockRejectedValueOnce(error)
       const { logger } = await renderShown(createSession())
 
-      await act(() => mockClientHandler.handleFileMenuAction({ type: 'download', format: 'docx' }))
+      await act(() => mockClientHandler.handleFileMenuAction({ type: 'download', format: 'odt' }))
 
       await waitFor(() => expect(logger.error).toHaveBeenCalledWith('Failed to download the document', error))
+      expect(docsEditorEventsSent()).toEqual([])
+    })
+
+    test('an .odt download reports odt.downloaded once saved', async () => {
+      await renderShown(createSession())
+
+      await act(() => mockClientHandler.handleFileMenuAction({ type: 'download', format: 'odt' }))
+
+      await waitFor(() => expect(docsEditorEventsSent()).toEqual([TelemetryDocsEditorEvents.odt_downloaded]))
     })
 
     test("answers the editor's external images through the image proxy, for this session", async () => {
@@ -1801,7 +1828,7 @@ describe('DocumentViewerV2', () => {
       await waitFor(() => expect(mockExportAndDownload).toHaveBeenCalledWith(mockRevisionInvoker, 'Plans', 'docx'))
     })
 
-    test('exports it as odt with the DocsODTEnabled flag', async () => {
+    test('exports it as odt with the DocsODTEnabled flag, reporting odt.version_downloaded once saved', async () => {
       mockIsODTEnabled = true
       const fake = createSession()
       fake.mocks.getHistory.mockReturnValue(historyLog(25))
@@ -1811,6 +1838,23 @@ describe('DocumentViewerV2', () => {
       await userEvent.click(within(modal()).getByTestId('export-revision-odt'))
 
       await waitFor(() => expect(mockExportAndDownload).toHaveBeenCalledWith(mockRevisionInvoker, 'Plans', 'odt'))
+      await waitFor(() => expect(docsEditorEventsSent()).toEqual([TelemetryDocsEditorEvents.odt_version_downloaded]))
+    })
+
+    test('a failed odt export of a version reports nothing', async () => {
+      mockIsODTEnabled = true
+      mockExportAndDownload.mockRejectedValueOnce(new Error('Editor did not answer exportData'))
+      const fake = createSession()
+      fake.mocks.getHistory.mockReturnValue(historyLog(25))
+      const { logger } = await renderRevealed(fake)
+      await userEvent.click(screen.getByRole('button', { name: 'See version history' }))
+      await userEvent.click(timeline()[1])
+
+      await waitFor(() => expect(within(modal()).getByTestId('export-revision-odt')).toBeEnabled())
+      await userEvent.click(within(modal()).getByTestId('export-revision-odt'))
+
+      await waitFor(() => expect(logger.error).toHaveBeenCalledWith('Failed to export the version', expect.any(Error)))
+      expect(docsEditorEventsSent()).toEqual([])
     })
 
     test('a failed export is logged, not thrown', async () => {

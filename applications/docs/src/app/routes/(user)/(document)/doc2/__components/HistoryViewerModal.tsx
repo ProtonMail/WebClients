@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { NOTIFICATION_DEFAULT_EXPIRATION_TIME } from '@proton/app-context/notifications/constants'
+import { useApi } from '@proton/app-context/useApi'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { Button } from '@proton/atoms/Button/Button'
 import { Input } from '@proton/atoms/Input/Input'
@@ -18,6 +19,7 @@ import useLoading from '@proton/hooks/useLoading'
 import { IcClockRotateLeft } from '@proton/icons/icons/IcClockRotateLeft'
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig'
 import { IcEye } from '@proton/icons/icons/IcEye'
+import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import downloadFile from '@proton/shared/lib/helpers/downloadFile'
 import type { SerializedEditorState } from 'lexical'
 import { c } from 'ttag'
@@ -30,6 +32,7 @@ import { useIsODTEnabled } from '~/utils/flags'
 import { getSafeFileName } from '~/utils/safeFileName'
 
 import { exportAndDownload } from '../__utils/downloadExport'
+import { reportOdtDownloaded } from '../__utils/reportOdtDownloaded'
 import type { EditorInvoker } from '../__utils/EditorInvoker'
 import type { NativeVersionHistory } from '../__utils/NativeVersionHistory'
 import { HistoryTimeline } from './HistoryTimeline'
@@ -56,6 +59,7 @@ function HistoryViewerModalContent({
   isMakingACopy,
 }: HistoryViewerModalContentProps) {
   const { logger } = useApplication()
+  const api = useApi()
   const { isDebugMode } = useDebugMode()
   const isODTEnabled = useIsODTEnabled()
 
@@ -216,7 +220,11 @@ function HistoryViewerModalContent({
   }
 
   const exportAs = (format: DataTypesThatDocumentCanBeExportedAs) =>
-    exportVersion((invoker) => exportAndDownload(invoker, documentName, format))
+    exportVersion((invoker) =>
+      exportAndDownload(invoker, documentName, format).then(() =>
+        reportOdtDownloaded(api, format, TelemetryDocsEditorEvents.odt_version_downloaded),
+      ),
+    )
 
   return (
     <div className="grid h-full grid-cols-[2fr,_minmax(18.75rem,_auto)]">

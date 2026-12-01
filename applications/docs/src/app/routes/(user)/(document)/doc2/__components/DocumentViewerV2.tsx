@@ -10,6 +10,7 @@ import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAler
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { DataTypesThatDocumentCanBeExportedAs } from '@proton/docs-shared/ExportableDataType'
 import { getDrive } from '@proton/drive/sdk'
+import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { useGetFlag } from '@proton/unleash/useGetFlag'
 import type { PrivateNodeMeta } from '@proton-docs/realtime-sdk'
 
@@ -22,6 +23,7 @@ import { usePrintShortcut } from '~/utils/printShortcut'
 import { acceptInvitation, findPendingInvitations, hasInviteAccepted, takeInviteAccepted } from '../__utils/invitations'
 import { type CommentChangeFailure, notifyCommentChangeFailure } from '../__utils/comments/commentChangeFailures'
 import { exportAndDownload } from '../__utils/downloadExport'
+import { reportOdtDownloaded } from '../__utils/reportOdtDownloaded'
 import { fetchExternalImageAsBase64 } from '../__utils/fetchExternalImageAsBase64'
 import { useSuggestionsAllowed } from '../__utils/flags'
 import { getNodeName } from '../__utils/getNodeName'
@@ -214,9 +216,9 @@ export function DocumentViewerV2({
     if (!exportInvoker || !name) {
       return
     }
-    exportAndDownload(exportInvoker, name, format).catch((error) =>
-      logger.error('Failed to download the document', error),
-    )
+    exportAndDownload(exportInvoker, name, format)
+      .then(() => reportOdtDownloaded(api, format, TelemetryDocsEditorEvents.odt_downloaded))
+      .catch((error) => logger.error('Failed to download the document', error))
   }
   // The version history, read from the session's History Log as it opens, once the editor shows the document. A
   // restore replaces the live editor's state: an ordinary edit, sent as the editor's own are.
