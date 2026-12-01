@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import isEqual from 'lodash/isEqual';
 
@@ -19,6 +19,7 @@ import { useLumoDispatch, useLumoMemoSelector, useLumoSelector } from '../redux/
 import { selectContextFilters, selectMessagesByConversationId } from '../redux/selectors';
 import type { LumoDispatch } from '../redux/store';
 import { type Attachment, type Message, Role, SpaceType, getSpaceDek } from '../types';
+import { trackRepeat } from '../util/loopDetector';
 import { useRequestBudget } from './useContextLimits';
 import { useLumoFlags } from './useLumoFlags';
 import { useLumoPlan } from './useLumoPlan';
@@ -167,6 +168,9 @@ export function useEffectiveContextUsageWithFilters(
     const [definitions, setDefinitions] = useState<DefinitionSnapshot>();
     const [failedInputs, setFailedInputs] = useState<object>();
     const [connectorRevision, setConnectorRevision] = useState(0);
+    const instanceId = useId();
+    const previousDefinitionsRef = useRef<{ inputs: Record<string, unknown>; scope: string }>(undefined);
+    const changedFieldCountsRef = useRef<Record<string, number>>({});
     useEffect(() => subscribeDesktopConnectors(() => setConnectorRevision((revision) => revision + 1)), []);
 
     // Streamed assistant text changes the estimate, but doesn't require reloading instructions or schemas.
@@ -249,6 +253,35 @@ export function useEffectiveContextUsageWithFilters(
     );
 
     useEffect(() => {
+        // Each run decrypts attachments and resolves instructions/tools, so it should only rerun
+        // when the conversation or its settings change. Report a loop with the fields that changed.
+        const inputs = definitionInputs as Record<string, unknown>;
+        const previous = previousDefinitionsRef.current;
+        previousDefinitionsRef.current = { inputs, scope };
+        if (previous) {
+            const changedFields = Object.keys(inputs).filter((field) => {
+                return previous.inputs[field] !== inputs[field];
+            });
+            if (previous.scope !== scope) {
+                changedFields.push('scope');
+            }
+            for (const field of changedFields) {
+                changedFieldCountsRef.current[field] = (changedFieldCountsRef.current[field] ?? 0) + 1;
+            }
+            trackRepeat({
+                name: 'context-usage-definitions',
+                key: `context-usage-definitions:${instanceId}`,
+                threshold: 30,
+                tags: { lumoRequestSource: 'context-usage' },
+                getDetails: () => {
+                    return {
+                        changedFieldCountsSinceMount: { ...changedFieldCountsRef.current },
+                        lastChangedFields: changedFields,
+                    };
+                },
+            });
+        }
+
         let active = true;
         const context = requestContextRef.current;
         const load = acquireRequestDefinitions(dispatch, { api, ...definitionInputs }, async (signal) => {
@@ -297,7 +330,7 @@ export function useEffectiveContextUsageWithFilters(
             active = false;
             load.release();
         };
-    }, [api, dispatch, definitionInputs, scope]);
+    }, [api, dispatch, definitionInputs, scope, instanceId]);
 
     return useMemo(() => {
         const currentDefinitions = definitions?.scope === scope ? definitions : undefined;
@@ -311,6 +344,9 @@ export function useEffectiveContextUsageWithFilters(
             messageMap,
             budget,
             clientTools: currentDefinitions?.clientTools,
+            // Only the usage is read: images are counted, their bytes aren't needed.
+            estimateOnly: true,
+            source: 'context-usage',
         });
         const hasError = failedInputs === definitionInputs;
         return {

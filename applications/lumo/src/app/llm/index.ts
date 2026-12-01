@@ -48,6 +48,7 @@ import {
     type Turn,
 } from '../types';
 import type { GenerationResponseMessage, WireImage } from '../types-api';
+import { trackRepeat } from '../util/loopDetector';
 import {
     countOmittedImageAttachments,
     formatOmittedImagePlaceholders,
@@ -98,8 +99,9 @@ function imageToBase64(data: Uint8Array<ArrayBuffer>): string {
  * Convert image attachment to WireImage format
  */
 function attachmentToWireImage(attachment: Attachment): WireImage {
-    // Get data from cache since it's not stored in Redux
-    const data = attachmentDataCache.getData(attachment.id);
+    // Binary data lives in the cache, not in Redux. Attachments filled from IndexedDB
+    // (`fillAttachmentData`) carry it on the object instead, so fall back to that.
+    const data = attachmentDataCache.getData(attachment.id) ?? attachment.data;
     if (!data) {
         throw new Error(`Attachment ${attachment.id} has no data in cache`);
     }
@@ -189,11 +191,34 @@ export type PrepareRequestOptions = {
     retrievalInstructions?: string;
     retryInstructions?: string;
     clientTools?: ChatCompletionsFunctionTool[];
+    /**
+     * Only the context usage is needed (e.g. the composer's context indicator): count images
+     * without reading or base64-encoding their bytes. The returned turns must not be sent.
+     */
+    estimateOnly?: boolean;
+    /** Who builds the request, reported by the loop detector (`util/loopDetector`). */
+    source?: PrepareRequestSource;
 };
+
+type PrepareRequestSource = 'context-usage' | 'send';
 
 export type PreparedRequest = { turns: Turn[]; usage: EffectiveContextUsage };
 
-export function prepareRequest({
+// Set for the duration of a (synchronous) `prepareRequest` call, so image conversion failures can
+// be attributed to their caller without threading it through every helper.
+let currentSource: PrepareRequestSource | 'unknown' = 'unknown';
+
+export function prepareRequest(options: PrepareRequestOptions): PreparedRequest {
+    const previousSource = currentSource;
+    currentSource = options.source ?? 'unknown';
+    try {
+        return buildPreparedRequest(options);
+    } finally {
+        currentSource = previousSource;
+    }
+}
+
+function buildPreparedRequest({
     messageChain,
     personalization,
     projectInstructions,
@@ -212,6 +237,7 @@ export function prepareRequest({
     retrievalInstructions,
     retryInstructions,
     clientTools = [],
+    estimateOnly = false,
 }: PrepareRequestOptions): PreparedRequest {
     const summarizedIds = getSummarizedMessageIds(messageChain, messageMap);
     const attachedIds = new Set(messageChain.flatMap((message) => message.attachments?.map((file) => file.id) ?? []));
@@ -340,7 +366,8 @@ export function prepareRequest({
                     { ...lastTurn, attachments: filteredAttachments },
                     requestAttachments,
                     keptImageIds,
-                    omittedImageCount
+                    omittedImageCount,
+                    estimateOnly
                 )
             );
         }
@@ -377,8 +404,29 @@ function tryConvertToWireImage(attachment: Attachment): WireImage | null {
         return attachmentToWireImage(attachment);
     } catch (error) {
         console.error(`Failed to convert attachment ${attachment.id} to WireImage:`, error);
+        // A send fails at most once per image; dozens of failures for one image in a minute is a loop.
+        trackRepeat({
+            name: 'wireimage-conversion',
+            key: `wireimage-conversion:${attachment.id}`,
+            threshold: 20,
+            tags: { lumoRequestSource: currentSource },
+            getDetails: () => {
+                return { inCache: attachmentDataCache.getData(attachment.id) !== undefined };
+            },
+        });
         return null;
     }
+}
+
+/**
+ * The WireImage for an image attachment. For an estimate only the image count matters
+ * (see `estimateRequestContextUsage`), so the bytes are neither read nor encoded.
+ */
+function toWireImage(attachment: Attachment, estimateOnly: boolean): WireImage | null {
+    if (estimateOnly) {
+        return { encrypted: false, image_id: attachment.id, data: '' };
+    }
+    return tryConvertToWireImage(attachment);
 }
 
 /**
@@ -411,7 +459,8 @@ function formatTextAttachmentContent(attachment: Attachment): string | null {
 function createTextAttachmentTurn(
     shallowAttachment: ShallowAttachment,
     allAttachments: Attachment[],
-    keptImageIds: Set<string>
+    keptImageIds: Set<string>,
+    estimateOnly: boolean
 ): Turn | null {
     const fullAttachment = allAttachments.find((a) => a.id === shallowAttachment.id);
     if (!fullAttachment) return null;
@@ -428,7 +477,7 @@ function createTextAttachmentTurn(
     const markers: string[] = [];
     for (const ref of pages) {
         try {
-            images.push({ encrypted: false, image_id: ref.id, data: imageToBase64(ref.data) });
+            images.push({ encrypted: false, image_id: ref.id, data: estimateOnly ? '' : imageToBase64(ref.data) });
             markers.push(lumoImageMarker(ref.id, 'user', `${fullAttachment.filename} (page ${ref.page})`));
         } catch (error) {
             console.error(`Failed to convert page ${ref.page} of ${fullAttachment.id} to WireImage:`, error);
@@ -459,7 +508,8 @@ function createGroupedImageTurn(
     shallowAttachments: ShallowAttachment[],
     allAttachments: Attachment[],
     role: Role,
-    keptImageIds: Set<string>
+    keptImageIds: Set<string>,
+    estimateOnly: boolean
 ): Turn | null {
     const refs: string[] = [];
     const images: WireImage[] = [];
@@ -474,7 +524,7 @@ function createGroupedImageTurn(
         // Drop images beyond the most-recent-images limit so they aren't sent.
         if (!keptImageIds.has(shallow.id)) continue;
 
-        const wireImage = tryConvertToWireImage(fullAttachment);
+        const wireImage = toWireImage(fullAttachment, estimateOnly);
         if (!wireImage) continue;
 
         const ref = lumoImageMarker(
@@ -518,18 +568,19 @@ function expandAttachmentsIntoTurns(
     turn: TurnInProgress,
     allAttachments: Attachment[],
     keptImageIds: Set<string>,
-    omittedImageCount = 0
+    omittedImageCount = 0,
+    estimateOnly = false
 ): ContextTurn[] {
     const { attachments, ...baseTurn } = turn;
     const shallowAttachments = attachments ?? [];
     const omittedText = formatOmittedImagePlaceholders(omittedImageCount);
 
     const textTurns: ContextTurn[] = shallowAttachments
-        .map((att) => createTextAttachmentTurn(att, allAttachments, keptImageIds))
+        .map((att) => createTextAttachmentTurn(att, allAttachments, keptImageIds, estimateOnly))
         .filter((t): t is Turn => t !== null)
         .map((turn) => ({ ...turn, contextCategory: 'files' }));
 
-    const imageTurn = createGroupedImageTurn(shallowAttachments, allAttachments, turn.role, keptImageIds);
+    const imageTurn = createGroupedImageTurn(shallowAttachments, allAttachments, turn.role, keptImageIds, estimateOnly);
 
     const withOmittedText = (contentParts: (string | undefined)[]) => {
         const content = [...contentParts, omittedText].filter(Boolean).join('\n');

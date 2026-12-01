@@ -825,6 +825,7 @@ export function resolveConversationRequest({
                     reasoning: ui.enableReasoning,
                     conversationId: context.conversationId,
                 }),
+                source: 'send',
             });
         };
         return { buildRequest, toolOptions, options };
