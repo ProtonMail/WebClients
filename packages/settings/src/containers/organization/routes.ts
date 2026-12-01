@@ -5,6 +5,7 @@ import { isScribeSupported } from '@proton/components/helpers/assistant';
 import { getAccessControlPageAvailability } from '@proton/console/organization/getAccessControlPageAvailability';
 import { getActivityMonitorPageAvailability } from '@proton/console/organization/getActivityMonitorPageAvailability';
 import { getAlwaysOnVpnPageAvailability } from '@proton/console/organization/getAlwaysOnVpnPageAvailability';
+import { getDataRetentionPageAvailability } from '@proton/console/organization/getDataRetentionPageAvailability';
 import { getGatewaysPageAvailability } from '@proton/console/organization/getGatewaysPageAvailability';
 import { getGroupsPageAvailability } from '@proton/console/organization/getGroupsPageAvailability';
 import { getOrganizationKeysPageAvailability } from '@proton/console/organization/getOrganizationKeysPageAvailability';
@@ -27,7 +28,6 @@ import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcSliders } from '@proton/icons/icons/IcSliders';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
 import { IcVault } from '@proton/icons/icons/IcVault';
-import { PLANS } from '@proton/payments/core/constants';
 import {
     APPS,
     BRAND_NAME,
@@ -37,11 +37,7 @@ import {
 } from '@proton/shared/lib/constants';
 import { hasOrganizationSetup, hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organization';
 import { canScheduleOrganizationPhoneCalls } from '@proton/shared/lib/helpers/support';
-import {
-    getOrganizationDenomination,
-    isOrganizationOneOf,
-    isOrganizationPassFamily,
-} from '@proton/shared/lib/organization/helper';
+import { getOrganizationDenomination, isOrganizationPassFamily } from '@proton/shared/lib/organization/helper';
 
 import type { OrganizationRouterParams } from '../../router-params';
 
@@ -150,14 +146,12 @@ export const getOrganizationAppRoutes = ({
         isLumoApiEnabled,
     });
 
-    const canShowRetentionPolicies =
-        isRetentionPoliciesEnabled &&
-        permissions['account.data_retention.read'] &&
-        app !== APPS.PROTONVPN_SETTINGS &&
-        // retention policies management is a B2B feature, only show if org is elligible for it
-        isOrgActive &&
-        isOrgConfigured &&
-        isOrganizationOneOf(organization, [PLANS.BUNDLE_BIZ_2025, PLANS.VISIONARY, PLANS.BUNDLE_PRO_2024]);
+    const { dataRetention: canShowRetentionPolicies } = getDataRetentionPageAvailability({
+        app,
+        organization,
+        permissions,
+        isRetentionPoliciesEnabled,
+    });
 
     const securityPageAvailability = getSecurityPageAvailability({ organization, entitlements, permissions });
     const organizationKeysPageAvailability = getOrganizationKeysPageAvailability({
