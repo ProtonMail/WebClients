@@ -134,13 +134,24 @@ describe('publicAppStateMachine', () => {
         expect(replaceLocation).toHaveBeenCalledWith(expect.stringContaining(ACCOUNT_PATHS.LOGIN));
     });
 
-    it('shows the error of a failed fork', async () => {
-        const { actor } = start({
+    it('shows the error of a failed fork, and forgets the saved fork so a reload does not fail again', async () => {
+        const { actor, forgetFork } = start({
             pathname: ACCOUNT_PATHS.DESKTOP_SIGN_IN,
             resolve: () => Promise.reject(new Error('Invalid app specified')),
         });
         await waitFor(actor, (state) => state.matches({ page: 'failed' }));
         expect(actor.getSnapshot().context.errorMessage).toBe('Invalid app specified');
+        expect(forgetFork).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the saved fork when the page fails to open on a connection issue, so a reload can try again', async () => {
+        const error = Object.assign(new Error('Servers are unreachable'), { name: 'OfflineError' });
+        const { actor, forgetFork } = start({
+            pathname: ACCOUNT_PATHS.DESKTOP_SIGN_IN,
+            resolve: () => Promise.reject(error),
+        });
+        await waitFor(actor, (state) => state.matches({ page: 'failed' }));
+        expect(forgetFork).not.toHaveBeenCalled();
     });
 
     it('updates the sessions, and signs out of the ones the user picks', () => {
@@ -509,8 +520,21 @@ describe('publicAppStateMachine', () => {
             { name: 'leaves for the app', result: doneResult, forgotten: true },
             {
                 name: 'ends on the desktop result',
-                result: { type: 'auth-desktop', location: '/auth-desktop', payload: {} } as unknown as LoginResult,
+                result: {
+                    type: 'auth-desktop',
+                    location: '/auth-desktop',
+                    payload: { result: { type: 'success' } },
+                } as unknown as LoginResult,
                 forgotten: true,
+            },
+            {
+                name: 'fails to reach the desktop app',
+                result: {
+                    type: 'auth-desktop',
+                    location: '/auth-desktop',
+                    payload: { result: { type: 'error', errorMessage: 'Network error' } },
+                } as unknown as LoginResult,
+                forgotten: false,
             },
             {
                 name: 'ends on the app being unsupported',

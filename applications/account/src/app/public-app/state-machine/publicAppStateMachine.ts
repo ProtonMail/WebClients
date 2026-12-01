@@ -17,6 +17,7 @@ import {
     spawnChild,
 } from 'xstate';
 
+import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 import { getIsLumoApp, getIsPassApp, getIsVPNApp, getToAppName } from '@proton/shared/lib/authentication/apps';
 import { InvalidPersistentSessionError } from '@proton/shared/lib/authentication/error';
@@ -505,13 +506,15 @@ export const publicAppStateMachine = setup({
         isLoginDone: (_, { result }: { result: LoginResult }) => result.type === 'done',
         /**
          * A login that leaves for the app, or ends on the desktop or extension result, used up the fork. One that ends on
-         * the app being unsupported (e.g. blocked for the organization) can't use it.
+         * the app being unsupported (e.g. blocked for the organization) can't use it. A desktop push that failed keeps it,
+         * so a reload can try again while the device's code is valid.
          */
         endsFork: (_, { result }: { result: LoginResult }) =>
             result.type === 'done' ||
-            result.type === 'auth-desktop' ||
+            (result.type === 'auth-desktop' && result.payload.result.type !== 'error') ||
             result.type === 'auth-ext' ||
             (result.type === 'app-switcher' && result.payload.error?.type === 'unsupported-app'),
+        isConnectionIssue: (_, { error }: { error: unknown }) => getIsConnectionIssue(error),
         /** Only the consent the page shows can be confirmed or cancelled. */
         isShownConsent: ({ context, event }) =>
             (event.type === 'consent.confirmed' || event.type === 'consent.cancelled') &&
@@ -665,7 +668,14 @@ export const publicAppStateMachine = setup({
                                     params: ({ context }) => ({ path: getPublicAppPaths(context).login }),
                                 },
                             },
-                            { target: 'failed', actions: reportActorError },
+                            // A reload can try again
+                            {
+                                guard: { type: 'isConnectionIssue', params: ({ event }) => ({ error: event.error }) },
+                                target: 'failed',
+                                actions: reportActorError,
+                            },
+                            // Any other error would fail the same way on every reload, e.g. an expired OAuth flow
+                            { target: 'failed', actions: [reportActorError, 'forgetFork'] },
                         ],
                     },
                 },
