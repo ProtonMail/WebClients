@@ -1,13 +1,17 @@
+/** The stretch of time a timelines request asks for. */
+export interface GatewayTimelineRange {
+    /** Unix seconds at the start of the first slot. */
+    Start: number;
+    /** Unix seconds at the end of the last slot, exclusive. */
+    End: number;
+}
+
 /**
  * The stretch of time a timeline covers, cut into fixed slots.
  *
  * @example { Start: 1_700_000_000, End: 1_700_001_200, PointSeconds: 300 } — four slots.
  */
-export interface GatewayTimelineSpan {
-    /** Unix seconds at the start of the first slot. */
-    Start: number;
-    /** Unix seconds at the end of the last slot, exclusive. */
-    End: number;
+export interface GatewayTimelineSpan extends GatewayTimelineRange {
     /** How many seconds one slot covers. */
     PointSeconds: number;
 }
@@ -60,10 +64,11 @@ export interface TimelineSeries {
     serverId: string;
     removed: boolean;
     peak: number | null;
-    /** The readings to draw, oldest first, gaps cut rather than filled. */
+    /** One point per slot, oldest first. */
     points: {
         /** Unix seconds at the start of the slot this reading covers. */
         timestamp: number;
-        value: number;
+        /** `null` where the server missed the slot. */
+        value: number | null;
     }[];
 }

@@ -1,42 +1,45 @@
 import { Card } from '@proton/atoms/Card/Card';
-import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
-import { getLocalizedCountryByAbbr } from '@proton/payments/core/countries';
+import { VisibilityTracker } from '@proton/components/components/visibility/VisibilityTracker';
 
 import type { Gateway } from '../../../types/Gateway';
-import { useGatewaysChartViewContext } from './GatewaysChartViewContext';
+import { ServerLoadCard } from './ServerLoadCard';
+import { getLogicalServerPairs } from './getLogicalServerPairs';
+import { useGatewayTimelines } from './useGatewayTimelines';
 
 interface Props {
     gateway: Gateway;
 }
 
 export const GatewayCard = ({ gateway }: Props) => {
-    const { countryOptions } = useGatewaysChartViewContext();
+    const { state, load } = useGatewayTimelines(gateway);
 
-    const logicalServerPair = (gateway.Logicals ?? []).flatMap((logical) =>
-        (logical.Servers ?? []).map((server) => ({ logical, server }))
-    );
+    const logicalServerPairs = getLogicalServerPairs(gateway);
+    const serverIds = logicalServerPairs.map(({ server }) => server.ID).join();
 
     return (
-        <Card as="section" rounded="xl" bordered={false} aria-label={gateway.Name} className="flex flex-column gap-4">
-            <h3 className="text-lg text-semibold text-ellipsis" title={gateway.Name}>
-                {gateway.Name}
-            </h3>
+        <VisibilityTracker
+            key={serverIds}
+            as="section"
+            aria-label={gateway.Name}
+            threshold="any"
+            marginAroundTarget="50% 0px"
+            onEnter={load}
+        >
+            <Card rounded="xl" bordered={false} className="flex flex-column gap-4">
+                <h3 className="text-lg text-semibold text-ellipsis" title={gateway.Name}>
+                    {gateway.Name}
+                </h3>
 
-            {logicalServerPair.length > 0 && (
-                <ul className="unstyled">
-                    {logicalServerPair.map(({ logical, server }) => {
-                        const countryName = getLocalizedCountryByAbbr(logical.ExitCountry, countryOptions);
-                        const place = logical.City ? `${countryName} - ${logical.City}` : countryName;
-
-                        return (
+                {logicalServerPairs.length > 0 && (
+                    <ul className="unstyled">
+                        {logicalServerPairs.map(({ logical, server }) => (
                             <li key={server.ID}>
-                                <CountryFlagAndName countryCode={logical.ExitCountry} countryName={place} />
-                                <span className="user-select">{server.ExitIPv4}</span>
+                                <ServerLoadCard logical={logical} server={server} timelinesState={state} />
                             </li>
-                        );
-                    })}
-                </ul>
-            )}
-        </Card>
+                        ))}
+                    </ul>
+                )}
+            </Card>
+        </VisibilityTracker>
     );
 };
