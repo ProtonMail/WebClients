@@ -68,6 +68,7 @@ export interface Props {
     initialDescription?: string;
     /** Matched case-insensitively against an option's untranslated `value`; falls back to the app default. */
     initialCategory?: string;
+    isPaidUser?: boolean;
 }
 
 const BugModal = ({
@@ -81,6 +82,7 @@ const BugModal = ({
     reportDescriptionContext,
     initialDescription,
     initialCategory,
+    isPaidUser = false,
 }: Props) => {
     const api = useApi();
     const location = useLocation();
@@ -137,7 +139,7 @@ const BugModal = ({
     const { collectLogs, collectLogsInboxDesktop, includeLogs, setIncludeLogs, setPreloadedLogs, getLogAttachments } =
         useBugModalLogs(app);
     const { showDisclaimer, showOptOut, aiAgentConsent, setAIAgentConsent, hasAIAgentConsent } =
-        useBugModalAIAgentConsent(APP_NAME);
+        useBugModalAIAgentConsent(APP_NAME, isPaidUser);
 
     const link = <Href key="linkClearCache" href={clearCacheLink}>{c('Link').t`clearing your browser cache`}</Href>;
 
