@@ -698,6 +698,7 @@ patchedDependencies:
   '@lexical/yjs@0.34.0': 174e2de7411f3d0b43c0fb831d2f855a1363972b521e79e5666bec3861bb8b56
   '@mlc-ai/web-llm@0.2.32': f2db861fd9b2307065c0dd450cb8471d7a1aff76a29cd7e383fb2555e831b1eb
   '@pdf-lib/standard-fonts@1.0.0': d6f2355d44f27790cc3b1497d17218c245fcceb9d07c5c7f48b7419c6d4b41f6
+  '@proton-docs/sheets-editor@0.3.2': c6c6b8239f584b12c036609a8d9e1fb0203be5faec47761b54c1606b0a7fe45a
   html2canvas@1.4.1: 14946dac2dd4766cee981ebec008513f15e668c07fab63fb78bdaccb4439704f
   mdast-util-gfm-autolink-literal@2.0.1: 0ef34f0227e6b109bae17f973b8ac48f689d36efc267ebe77775474d6862a314
   rfc2047@2.0.1: ebba2756caede0901db62e58251e1e0b72540dae6f8a6e2c60ccac1ebdf5fdd9
@@ -2062,7 +2063,7 @@ importers:
         version: 0.9.1(@lexical/clipboard@0.34.0)(@lexical/code@0.34.0(patch_hash=e7952434f1376a289e419585ad80be67ea26c2ff0b5f1bbef815d8123ea7a462))(@lexical/hashtag@0.34.0)(@lexical/headless@0.34.0)(@lexical/html@0.34.0)(@lexical/link@0.34.0)(@lexical/list@0.34.0)(@lexical/markdown@0.34.0)(@lexical/overflow@0.34.0)(@lexical/react@0.34.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(yjs@13.6.27))(@lexical/rich-text@0.34.0)(@lexical/selection@0.34.0(patch_hash=bf613713bc01a04ce55554fa70adf7794be0105aae303bb81f14fde223dc9436))(@lexical/table@0.34.0(patch_hash=063c1a4ca60955066036e10f953aeb0944f18fbfdfa4571d00ee3f2cb51ba249))(@lexical/text@0.34.0)(@lexical/utils@0.34.0)(@lexical/yjs@0.34.0(patch_hash=174e2de7411f3d0b43c0fb831d2f855a1363972b521e79e5666bec3861bb8b56)(yjs@13.6.27))(@types/node@26.6.6)(@typescript/typescript6@6.0.2)(lexical@0.34.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
       '@proton-docs/sheets-editor':
         specifier: 0.3.2
-        version: 0.3.2(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
+        version: 0.3.2(patch_hash=c6c6b8239f584b12c036609a8d9e1fb0203be5faec47761b54c1606b0a7fe45a)(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
       '@proton/account':
         specifier: workspace:^
         version: link:../../packages/account
@@ -34091,7 +34092,7 @@ snapshots:
       - '@types/node'
       - typescript
 
-  '@proton-docs/sheets-editor@0.3.2(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)':
+  '@proton-docs/sheets-editor@0.3.2(patch_hash=c6c6b8239f584b12c036609a8d9e1fb0203be5faec47761b54c1606b0a7fe45a)(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)':
     dependencies:
       '@ariakit/react': 0.4.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@ariakit/react-components': 0.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)

@@ -1,0 +1,35 @@
+diff --git a/dist/index-Ds-bI72-.js b/dist/index-Ds-bI72-.js
+index 0fce38b2f7dc6dd0b8206630c58520506f6105b5..15628f18ea5aea1244afd5775fb53f2c01291f79 100644
+--- a/dist/index-Ds-bI72-.js
++++ b/dist/index-Ds-bI72-.js
+@@ -70251,11 +70251,11 @@ const Qd = (t) => t ? [
+ }), Nf = typeof window < "u" && typeof document < "u" && typeof window.document < "u", wf = (t) => {
+   const e = t;
+   return e?.ownerDocument ? e.ownerDocument : e?.nodeType === 9 ? e : Nf ? document : void 0;
+-}, Sje = (t) => wf(t)?.defaultView ?? (Nf ? window : void 0), B3t = (t) => t.split(",").map((e) => {
++}, Sje = (t) => wf(t)?.defaultView ?? (Nf ? window : void 0), R564Keywords = /* @__PURE__ */ new Set(["inherit", "initial", "unset", "revert", "revert-layer", "default"]), B3t = (t) => t.split(",").map((e) => {
+   const n = e.trim().replace(/^["']|["']$/g, "");
+-  return n ? /^[a-zA-Z][a-zA-Z0-9-]*$/.test(n) ? n : `"${n.replace(/"/g, "")}"` : "";
++  return n ? /^[a-zA-Z][a-zA-Z0-9-]*$/.test(n) && !R564Keywords.has(n.toLowerCase()) ? n : `"${n.replace(/"/g, "")}"` : "";
+ }).filter(Boolean).join(", "), V3t = 1.2, H3t = 2, Aje = ({ fontFamily: t, fontSize: e, fontWeight: n, fontStyle: r }) => {
+-  const o = t ? `${B3t(String(t))}, sans-serif` : "sans-serif";
++  const f = t ? B3t(String(t)) : "", o = f ? `${f}, sans-serif` : "sans-serif";
+   return `${r || "normal"} ${n || "normal"} ${e}px ${o}`;
+ }, Mhe = /* @__PURE__ */ new Map();
+ let Loe;
+@@ -70285,7 +70285,14 @@ const $3t = () => {
+   if (!Number.isFinite(s) || s <= 0)
+     return;
+   const l = Nf ? document.fonts : void 0;
+-  return (!l || typeof l.check != "function" || l.check(t)) && Mhe.set(t, s), s;
++  let c = !0;
++  if (l && typeof l.check == "function")
++    try {
++      c = l.check(t);
++    } catch {
++      return;
++    }
++  return c && Mhe.set(t, s), s;
+ }, Rje = (t, e = "fontMetrics", n = 1, r = G3t()) => {
+   const o = e === "fontMetrics" ? z3t(Aje(t), r) : void 0;
+   if (o === void 0) {
