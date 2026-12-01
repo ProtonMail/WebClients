@@ -1830,6 +1830,15 @@
       ],
       "Open Mailing lists": [
         "Öppna e-postlistor"
+      ],
+      "No, it wasn't me": [
+        "Nej, det var inte jag"
+      ],
+      "review your active sessions": [
+        "granska dina aktiva sessioner"
+      ],
+      "Yes, it was me": [
+        "Ja, det var jag"
       ]
     },
     "action": {
@@ -5764,6 +5773,9 @@
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "Inte nog med ${ DRIVE_SHORT_APP_NAME } lagringsutrymme för att spara den här bilagan. Frigör utrymme i ${ DRIVE_SHORT_APP_NAME } eller kontakta din administratör för att få mer lagringsutrymme."
+      ],
+      "An error occurred": [
+        "Ett fel uppstod"
       ]
     },
     "error": {
@@ -5791,7 +5803,7 @@
         "Skickade meddelanden kan inte flyttas till inkorg"
       ],
       "Sent messages cannot be moved to Spam": [
-        "Skickade meddelanden kan inte flyttas till skräppost"
+        "Skickade meddelanden kan inte flyttas till Skräppost"
       ],
       "This action cannot be performed": [
         "Denna åtgärd kan inte utföras"
@@ -6613,6 +6625,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Vilket är huvudskälet till att du gick med i ${ MAIL_APP_NAME }?"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tid"
       ]
     },
     "Hint": {
@@ -6639,6 +6657,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
       ]
     },
     "ICS event error": {
@@ -8175,7 +8196,8 @@
         "Initierar …"
       ],
       "Insert image": [
-        "Infoga bild"
+        "Infoga bild",
+        "Infoga bilder"
       ],
       "Insert link": [
         "Infoga länk"
@@ -10160,6 +10182,24 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Dina nyhetsbrev i Gmail grupperas nu efter avsändare, åtskilda från din personliga e-post. Läs, spara eller avsluta dem – allt på ett och samma ställe."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Ett inloggningsförsök till ditt ${ BRAND_NAME }-konto gjordes med ditt lösenord. Bekräfta att det var du för att fortsätta."
+      ],
+      "Sign-in approved": [
+        "Inloggning godkänd"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Eftersom någon annan kan känna till ditt lösenord bör du byta det nu och ${ reviewSessions } för att säkerställa att ingen annan har åtkomst."
+      ],
+      "Unknown app": [
+        "Okänd app"
+      ],
+      "View request": [
+        "Visa förfrågan"
       ]
     },
     "info": {
@@ -11548,6 +11588,9 @@
       ],
       "Write-chain drain after last line": [
         "Skriv kedjeavlopp"
+      ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17745,6 +17788,12 @@
       ],
       "Your inbox just got lighter": [
         "Din inkorg blev just lättare"
+      ],
+      "Are you trying to sign in?": [
+        "Försöker du logga in?"
+      ],
+      "Sign-in blocked": [
+        "Inloggning blockerad"
       ]
     },
     "Title header for keys table": {

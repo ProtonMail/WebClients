@@ -1791,7 +1791,7 @@
         "Descarta la notificació"
       ],
       "Go to today": [
-        "Va a avui"
+        "Ves a avui"
       ],
       "Next contact": [
         "Següent contacte"
@@ -1829,6 +1829,15 @@
       ],
       "Open Mailing lists": [
         "Obriu les Llistes de correu"
+      ],
+      "No, it wasn't me": [
+        "No, no he estat jo"
+      ],
+      "review your active sessions": [
+        "reviseu les vostres sessions actives"
+      ],
+      "Yes, it was me": [
+        "Sí, era jo"
       ]
     },
     "action": {
@@ -5783,6 +5792,9 @@
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per desar aquest fitxer adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } o contacteu amb el vostre administrador per obtenir més emmagatzematge."
+      ],
+      "An error occurred": [
+        "S'ha produït un error"
       ]
     },
     "error": {
@@ -6635,6 +6647,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Quina és la raó principal per la qual us heu unit a ${ MAIL_APP_NAME }?"
+      ],
+      "App": [
+        "Applicació"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Hint": {
@@ -6661,6 +6679,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applicacions de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -8272,7 +8293,8 @@
         "S'està inicialitzant…"
       ],
       "Insert image": [
-        "Insereix una imatge"
+        "Insereix una imatge",
+        "Insereix imatges"
       ],
       "Insert link": [
         "Insereix un enllaç"
@@ -10154,7 +10176,7 @@
         "Heu canviat d'opinió? Trobeu-ho a ${ unsubscribedLink }."
       ],
       "Do you want to save this attachment anyway?": [
-        "Voleu desar aquest fitxer adjunt de totes maneres?"
+        "Voleu desar aquest adjunt igualment?"
       ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
         "Premeu ${ shortcut } per a tenir ${ MAIL_APP_NAME } a un clic."
@@ -10188,6 +10210,37 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Ara els vostres butlletins de Gmail s'agrupen per remitent, allunyats del vostre correu personal. Llegiu-los, conserveu-los o doneu-los de baixa en un sol lloc."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació.",
+        "${ requestCount } inicis de sessió nous al vostre compte de ${ BRAND_NAME } necessiten la vostra aprovació."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "S'ha intentat un inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que heu estat vosaltres per continuar."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hi ha cap detall disponible sobre el dispositiu ni la ubicació d'aquest inici de sessió. Confirmeu-lo només si esteu iniciant la sessió ara mateix."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "El nostre assistent d'IA us pot demanar informació i oferir solucions ràpides sempre que sigui possible abans de passar la vostra sol·licitud a un assessor humà. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "S'ha aprovat l'inici de sessió"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per assegurar-vos que ningú més hi tingui accés."
+      ],
+      "This sign-in request is no longer pending": [
+        "Aquesta sol·licitud d'inici de sessió ja no està pendent"
+      ],
+      "Unknown app": [
+        "Aplicació desconeguda"
+      ],
+      "View request": [
+        "Visualitzeu la sol·licitud"
       ]
     },
     "info": {
@@ -11579,6 +11632,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Contrasenya del compte de ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13632,7 +13688,7 @@
         "Ja no vull fer servir les grans tecnològiques."
       ],
       "I need a new email address": [
-        "Necessito una nova adreça de correu electrònic"
+        "Necessito una adreça de correu electrònic nova"
       ],
       "I use other Proton apps, or want them all in one place": [
         "Faig servir altres aplicacions de Proton, o bé les vull totes en un mateix lloc"
@@ -15598,10 +15654,10 @@
         "El vostre correu electrònic de pm.me està actiu."
       ],
       "Keep your inbox this tidy": [
-        "Mantingueu la safata d'entrada així d'endreçada"
+        "Manteniu la safata d'entrada així d'endreçada"
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
-        "Subscriviu-vos a butlletins amb un àlies en lloc de la vostra adreça real. Si se us acumulen els correus, desactiveu l'àlies."
+        "Subscriviu-vos a butlletins amb un àlies en lloc de la vostra adreça real. Si s'acumulen els correus electrònics, desactiveu l'àlies."
       ]
     },
     "sso": {
@@ -17855,6 +17911,12 @@
       ],
       "Your inbox just got lighter": [
         "La vostra safata d'entrada ara és més lleugera"
+      ],
+      "Are you trying to sign in?": [
+        "Esteu intentant iniciar la sessió?"
+      ],
+      "Sign-in blocked": [
+        "S'ha bloquejat l'inici de sessió"
       ]
     },
     "Title header for keys table": {
@@ -18282,7 +18344,7 @@
         "La vostra prova finalitzarà el ${ textDate }. No se us cobrarà si cancel·leu abans del ${ textDate }. ${ action }"
       ],
       "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
-        "Ha fallat la verificació de la signatura del fitxer adjunt. Encara el podeu desar a ${ DRIVE_APP_NAME }, però podria ser que s'hagués manipulat."
+        "Ha fallat la verificació de la signatura de l'adjunt. Encara el podeu desar a ${ DRIVE_APP_NAME }, però podria ser que s'hagués manipulat."
       ]
     },
     "WeekDay": {
