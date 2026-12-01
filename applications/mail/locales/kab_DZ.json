@@ -1257,6 +1257,18 @@
       ],
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
         "Sekles ${ name } ɣer ${ DRIVE_APP_NAME }"
+      ],
+      "Explore ${ VPN_APP_NAME }": [
+        "Snirem ${ VPN_APP_NAME }"
+      ],
+      "Most frequent": [
+        "I d-yettuɣalen aṭas"
+      ],
+      "Select date and time": [
+        "Fren azemz d wakud"
+      ],
+      "Stop": [
+        "Seḥbes"
       ]
     },
     "action": {
@@ -1270,6 +1282,9 @@
       ],
       "Skip": [
         "Zger"
+      ],
+      "Next": [
+        "Ɣer zdat"
       ]
     },
     "Actions message": {
@@ -5945,6 +5960,21 @@
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Ad termseḍ arraz n usmad 1 n wayyur sdeffir ma yelteɣ umdakkel-ik ɣer uɣawas aseggasan, akked 2 n wayyuren sdeffir ma yelteɣ ɣer uɣawas ayyuran."
+      ],
+      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Azul a Lumo, ad ruḥeɣ deg yimuras yerna bɣiɣ ad sbeddeɣ tiririt tawurmant n tilin beṛṛa n tnarit. Suter-iyi-d izmazen d wayen i ilaq ad t-id-tini, syin sken-iyi-d izen uqbel ad tt-tessermedeḍ."
+      ],
+      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Azul a Lumo, segzu-iyi-d amek i tzemreḍ ad iyi-tɛiwneḍ deg tenaka-inu n yimaylen. D acu n tɣawsiwin i zemreɣ ad ak-ssutreɣ ad tent-txedmeḍ, yerna deg wacu ur tezmireḍ ara ad iyi-tɛiwneḍ?"
+      ],
+      "Rename this folder": [
+        "Snifel isem i ukaram-a"
+      ],
+      "Star emails": [
+        "Zmel imaylen s yitri"
+      ],
+      "The original sender of this message is no longer valid. Your message will be sent from your default address ${ defaultEmail }.": [
+        "Amazan aneṣli n yizen-a dayen ur yelli ara d ameɣtu. Izen-ik ad yettwazen seg tansa-ik tamezwert ${ defaultEmail }."
       ]
     },
     "info": {
@@ -6839,6 +6869,15 @@
       ],
       "Return on": [
         "Tuɣalin deg"
+      ],
+      "Context total": [
+        "Asatal uɣrid"
+      ],
+      "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
+        "Bḍu astufu-ik s yisebtar n tuṭṭfa n yisuhar deg ${ CALENDAR_APP_NAME }, yerna suddes timliliyin tuɣlisin s ${ MEET_APP_NAME }."
+      ],
+      "Transactions": [
+        "Tinigawin"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -7779,6 +7818,9 @@
       ],
       "Others (tell us)": [
         "Wiyiḍ (ini-aɣ-d)"
+      ],
+      "Clear out deleted and spam emails after 30 days.": [
+        "Sfeḍ imaylen yettwakksen d yispamen deffir 30 n wussan."
       ]
     },
     "Onboarding Proton": {
@@ -9786,6 +9828,15 @@
       "We protected you from ${ trackersCount } tracker": [
         "Nemmesten-ik seg ${ trackersCount } n umḍfaṛ",
         "Nemmesten-ik seg ${ trackersCount } n yimḍfaṛen"
+      ],
+      "Mark messages as unread": [
+        "\"Creḍ iznan amzun ur ttwaɣran ara"
+      ],
+      "Send with encryption disabled?": [
+        "Ad tazneḍ s uwgelhen yettwasensen?"
+      ],
+      "Upgrade to keep your premium benefits.": [
+        "Sali aswir akken ad teḥrzeḍ taseglut-ik tunnigt."
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -10348,6 +10399,9 @@
       "Friend subscribed": [
         "Amdakkel yelteɣ",
         "Imddukal letɣen"
+      ],
+      "More sharing options": [
+        "Ugar n textiṛiyin n beṭṭu"
       ]
     },
     "collider_2025: feature": {

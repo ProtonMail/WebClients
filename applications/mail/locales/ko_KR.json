@@ -1763,6 +1763,9 @@
       ],
       "Use “${ label }” setting": [
         "\"${ label }\" 설정값 사용"
+      ],
+      "Special Offer": [
+        "특별 제안"
       ]
     },
     "action": {
@@ -5604,6 +5607,9 @@
       ],
       "You do not have access to this shared item": [
         "해당 항목에 대한 접근 권한이 없습니다."
+      ],
+      "You reached the maximum number of connected addresses": [
+        "연결 가능한 주소 개수를 초과했습니다"
       ]
     },
     "error": {
@@ -9670,6 +9676,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Gmail이 이 ${ MAIL_APP_NAME } 주소에 연결됩니다"
+      ],
+      "${ currentStep } of ${ steps }": [
+        "${ steps }단계 중 ${ currentStep }단계"
       ]
     },
     "info": {
@@ -11378,6 +11387,9 @@
       ],
       "Activate": [
         "활성화"
+      ],
+      "Unsubscribed": [
+        "구독 취소됨"
       ]
     },
     "Link to calendar event": {
@@ -14826,6 +14838,9 @@
       ],
       "Your pm.me email is active": [
         "pm.me 이메일이 활성 상태입니다"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "실제 주소 대신 이메일 별칭으로 뉴스레터를 구독해 보세요. 만약 이메일이 노출되었다면, 별칭을 끄기만 하면 그만이죠."
       ]
     },
     "sso": {
@@ -17085,6 +17100,15 @@
       ],
       "Version 6 OpenPGP key": [
         "버전 6 OpenPGP 키"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "일부 데이터가 잠겨 있습니다. 복구 방법을 사용하여 잠금 해제해야 합니다."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "복구 파일이 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 파일을 다운로드하십시오."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "복구 키가 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 키를 생성하십시오."
       ]
     },
     "tooltip": {
