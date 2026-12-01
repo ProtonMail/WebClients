@@ -2,9 +2,15 @@ import type { PersonalizationSettings } from '../redux/slices/personalization';
 import { attachmentDataCache } from '../services/attachmentDataCache';
 import type { Attachment, Message } from '../types';
 import { Role } from '../types';
+import { trackRepeat } from '../util/loopDetector';
 import { MAX_IMAGES_PER_REQUEST, OMITTED_IMAGE_PLACEHOLDER } from './attachments';
+import { IMAGE_TOKEN_ESTIMATE } from './compaction/constants';
 import { ENABLE_U2L_ENCRYPTION } from './config';
 import { type PrepareRequestOptions, prepareRequest } from './index';
+
+vi.mock('../util/loopDetector', () => {
+    return { trackRepeat: vi.fn() };
+});
 
 describe('llm encryption configuration', () => {
     it('enables U2L encryption', () => {
@@ -476,5 +482,81 @@ describe('prepareRequest — image attachments', () => {
         expect(omittedTurns).toHaveLength(2);
         expect(omittedTurns.every((t) => t.content?.endsWith(OMITTED_IMAGE_PLACEHOLDER))).toBe(true);
         expect(omittedTurns.every((t) => t.images === undefined)).toBe(true);
+    });
+
+    describe('when the image bytes are not in the cache', () => {
+        beforeEach(() => {
+            vi.spyOn(attachmentDataCache, 'getData').mockImplementation(() => {
+                return undefined;
+            });
+        });
+
+        it('uses the bytes on a filled attachment', () => {
+            const filled = { ...makeImageAttachment('a'), data: new Uint8Array([1, 2, 3]) } as Attachment;
+            const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+            const turns = prepareRequest({
+                messageChain: [makeImageMessage('a')],
+                personalization,
+                ...makeContext([filled]),
+            }).turns;
+
+            const images = turns.flatMap((t) => {
+                return t.images ?? [];
+            });
+            expect(images).toHaveLength(1);
+            expect(images[0].data).not.toBe('');
+            expect(errorSpy).not.toHaveBeenCalled();
+        });
+
+        it('drops the image and logs when the attachment has no bytes either', () => {
+            const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+            const turns = prepareRequest({
+                messageChain: [makeImageMessage('a')],
+                personalization,
+                ...makeContext([makeImageAttachment('a')]),
+                source: 'send',
+            }).turns;
+
+            expect(
+                turns.flatMap((t) => {
+                    return t.images ?? [];
+                })
+            ).toHaveLength(0);
+            expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('to WireImage'), expect.any(Error));
+            // The failure is counted for the loop detector, attributed to its caller.
+            expect(trackRepeat).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    name: 'wireimage-conversion',
+                    tags: { lumoRequestSource: 'send' },
+                })
+            );
+        });
+
+        it('counts the image without its bytes for an estimate', () => {
+            const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+            const withImage = prepareRequest({
+                messageChain: [makeImageMessage('a')],
+                personalization,
+                ...makeContext([makeImageAttachment('a')]),
+                estimateOnly: true,
+            });
+            const withoutImage = prepareRequest({
+                messageChain: [{ ...makeImageMessage('a'), attachments: [] } as Message],
+                personalization,
+                estimateOnly: true,
+            });
+
+            const images = withImage.turns.flatMap((t) => {
+                return t.images ?? [];
+            });
+            expect(images).toEqual([{ encrypted: false, image_id: 'a', data: '' }]);
+            expect(withImage.usage.usedTokens - withoutImage.usage.usedTokens).toBeGreaterThanOrEqual(
+                IMAGE_TOKEN_ESTIMATE
+            );
+            expect(attachmentDataCache.getData).not.toHaveBeenCalled();
+            expect(errorSpy).not.toHaveBeenCalled();
+        });
     });
 });
