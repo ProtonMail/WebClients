@@ -11727,6 +11727,9 @@
       "Simplify password management": [
         "簡化的密碼管理器"
       ],
+      "Special offer": [
+        "特別優惠"
+      ],
       "Start a new import": [
         "開始新匯入"
       ],
@@ -12002,6 +12005,9 @@
       ],
       "Version 6 OpenPGP key": [
         "Version 6 OpenPGP 金鑰"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的復原短語已過時。取得一個新的以確保您復原您的資料。"
       ]
     },
     "tooltip": {
@@ -12018,6 +12024,14 @@
       ],
       "Shared end-to-end encrypted with verified contact": [
         "與已驗證的聯絡人分享端到端加密"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "穩定版本"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "此版本的 Tor 瀏覽器已經不被支援。請更新到最新版 ${ stableRelease }"
       ]
     },
     "tryduo2026: Action": {

@@ -875,6 +875,9 @@
       "Skip verification": [
         "Pomiń weryfikację"
       ],
+      "Special Offer": [
+        "Oferta specjalna"
+      ],
       "Start import": [
         "Rozpocznij importowanie"
       ],
@@ -895,6 +898,9 @@
       ],
       "Switch or add account": [
         "Przełącz lub dodaj konto"
+      ],
+      "Switch to ${ planName }": [
+        "Zmień na ${ planName }"
       ],
       "Take a tour": [
         "Otwórz przewodnik"
@@ -1281,6 +1287,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
         "W okresie próbnym możesz mieć do ${ TRIAL_MAX_LUMO_SEATS } licencji ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "W trakcie okresu próbnego możesz korzystać z maksymalnie ${ TRIAL_MAX_SCRIBE_SEATS } licencji w asystencie pisania ${ LUMO_SHORT_APP_NAME }."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Możesz mieć do ${ TRIAL_MAX_SCRIBE_SEATS } miejsc Scribe w okresie próbnym."
@@ -1868,6 +1877,12 @@
         "${ users } użytkowników",
         "${ users } użytkowników",
         "${ users } użytkowników"
+      ],
+      "Amount due after trial": [
+        "Kwota należna po zakończeniu okresu próbnego"
+      ],
+      "Amount due now": [
+        "Do zapłaty teraz"
       ],
       "Subtotal": [
         "Suma częściowa"
@@ -5129,8 +5144,14 @@
         "${ groupCounts } znalezionych grup",
         "${ groupCounts } znalezionych grup"
       ],
+      "${ IDEAL_WERO_BRAND_NAME } mark": [
+        "Oznacz ${ IDEAL_WERO_BRAND_NAME }"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } zawiera asystenta pisania ${ BRAND_NAME } Scribe"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
       ],
       "${ MEET_APP_NAME } is an end-to-end encrypted video conferencing solution. Add it to your plan to host secure meetings.": [
         "${ MEET_APP_NAME } to rozwiązanie do wideokonferencji zaszyfrowane end-to-end. Dodaj je do swojego planu, aby organizować bezpieczne spotkania."
@@ -5873,6 +5894,9 @@
       "No payment is required at this time.": [
         "Płatność nie jest wymagana."
       ],
+      "No payment is required.": [
+        "Płatność nie jest wymagana."
+      ],
       "No results found": [
         "Nie znaleziono żadnych wyników"
       ],
@@ -6329,6 +6353,9 @@
       "We use 3-D Secure to protect your payments": [
         "Korzystamy z 3-D Secure, aby zabezpieczyć Twoje płatności"
       ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Nastąpi przekierowanie do strony ${ IDEAL_WERO_BRAND_NAME } w nowej karcie przeglądarki, gdzie można sfinalizować transakcję. Jeśli korzystasz z programów blokujących wyskakujące okienka, należy je wyłączyć przed przejściem dalej."
+      ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Zostaniesz przekierowany na stronę PayPal w celu dokończenia transakcji. Jeśli używasz opcji blokowania wyskakujących okien, wyłącz ją, aby kontynuować."
       ],
@@ -6472,6 +6499,9 @@
       ],
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "Masz wersję próbną subskrypcji ${ planTitle }. Płatność nie jest wymagana. Subskrypcja zostanie automatycznie odnowiona na koniec wersji próbnej."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Masz otwartą fakturę ${ payInvoiceLink }"
       ],
       "You have reactivated your keys and events linked to the following calendars can now be decrypted.": [
         "Reaktywowano klucze, więc wydarzenia z następujących kalendarzy mogą zostać odszyfrowane."
@@ -7675,6 +7705,9 @@
       "${ BRAND_NAME } Scribe writing assistant": [
         "Asystent pisania ${ BRAND_NAME } Scribe"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
       "Add ${ BRAND_NAME } Scribe writing assistant": [
         "Dodaj asystenta pisania ${ BRAND_NAME } Scribe"
       ],
@@ -7697,6 +7730,9 @@
       ],
       "${ MEET_APP_NAME } seats": [
         "Licencje ${ MEET_APP_NAME }"
+      ],
+      "${ price } per seat": [
+        "${ price } za licencję"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } licencja ${ MEET_APP_NAME }",
@@ -8051,6 +8087,12 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } i ${ PROTON_SENTINEL_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ],
       "${ n } calendar": [
         "${ n } kalendarz",
@@ -9330,6 +9372,9 @@
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
       ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
+      ],
       "Add a payment method": [
         "Dodaj metodę płatności"
       ],
@@ -9347,6 +9392,9 @@
       ],
       "help center": [
         "centrum pomocy"
+      ],
+      "If you continue after your trial,": [
+        "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
       ],
       "If you need help,": [
         "Jeśli potrzebujesz pomocy,"
@@ -9632,6 +9680,9 @@
       "More plans are available in other currencies": [
         "Więcej planów jest dostępnych w innych walutach"
       ],
+      "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
+        "Zapłać za pomocą ${ IDEAL_WERO_BRAND_NAME }"
+      ],
       "Payment method required for the subscription to be activated after the trial ends.": [
         "Metoda płatności jest wymagana, aby aktywować subskrypcję po zakończeniu wersji próbnej."
       ],
@@ -9704,6 +9755,9 @@
       "This payment method will become your new default for all future renewals.": [
         "Metoda płatności stanie się domyślna dla przyszłych odnowień."
       ],
+      "This subscription can’t be completed right now. Please try again.": [
+        "W tej chwili nie można sfinalizować tej subskrypcji. Spróbuj ponownie."
+      ],
       "Timeout exceeded": [
         "Limit czasu został przekroczony"
       ],
@@ -9733,6 +9787,9 @@
       ]
     },
     "Payments.Error": {
+      "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
+        "Nie udało się zainicjować ${ IDEAL_WERO_BRAND_NAME }. Spróbuj ponownie później."
+      ],
       "Invalid card number": [
         "Numer karty jest nieprawidłowy"
       ],
@@ -12339,11 +12396,17 @@
       "Simplify password management": [
         "Uprość zarządzanie hasłami"
       ],
+      "Special offer": [
+        "Oferta specjalna"
+      ],
       "Start a new import": [
         "Rozpocznij nowy import"
       ],
       "Start import process": [
         "Rozpocznij proces importowania"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Subskrybuj ${ planTitle }"
       ],
       "Subscription canceled": [
         "Subskrypcja została anulowana"
@@ -12567,6 +12630,9 @@
       "Encrypted data with verified digital signature": [
         "Zaszyfrowane dane ze zweryfikowanym podpisem cyfrowym"
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Wygeneruj hasło odzyskiwania, aby zabezpieczyć swoje konto przed utratą danych."
+      ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail automatycznie dodaje kategorie (jak Społeczności lub Oferty) do niektórych wiadomości. Wybierz, gdzie zaimportować te wiadomości."
       ],
@@ -12614,6 +12680,9 @@
       ],
       "Version 6 OpenPGP key": [
         "Klucz OpenPGP w wersji 6"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
       ]
     },
     "tooltip": {
@@ -12630,6 +12699,14 @@
       ],
       "Shared end-to-end encrypted with verified contact": [
         "Udostępniono z szyfrowaniem end-to-end do zweryfikowanego kontaktu"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "wersji stabilnej"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Ta wersja przeglądarki Tor nie jest obsługiwana. Zaktualizuj ją do najnowszej ${ stableRelease }"
       ]
     },
     "tryduo2026: Action": {
@@ -12685,6 +12762,9 @@
       ]
     },
     "user_modal": {
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nie możesz samodzielnie zmieniać swoich ról. Poproś innego administratora o ich zmianę."
+      ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."
       ]

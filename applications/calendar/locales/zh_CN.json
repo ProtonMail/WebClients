@@ -12220,6 +12220,14 @@
         "与经过验证的联系人端对端加密共享"
       ]
     },
+    "Tor out of date": {
+      "stable release": [
+        "稳定版"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "不支持此版本的 Tor 浏览器，请更新至最新版本 ${ stableRelease }"
+      ]
+    },
     "tryduo2026: Action": {
       "Get ${ discount }% off ${ planName }": [
         "开通 ${ planName }，享 ${ discount }% 优惠"

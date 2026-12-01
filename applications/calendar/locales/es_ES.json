@@ -359,6 +359,9 @@
       "Done": [
         "Hecho"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "pasar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Descargar"
       ],
@@ -5103,6 +5106,10 @@
         "${ contactsLength } contacto",
         "${ contactsLength } contactos"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } día",
+        "${ daysRemaining } días"
+      ],
       "${ firstItems } and ${ lastItem }": [
         "${ firstItems } y ${ lastItem }"
       ],
@@ -6528,6 +6535,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Tu suscripción ${ plan } será reemplazada por ${ PASS_SHORT_APP_NAME } de por vida. El saldo restante de tu suscripción se añadirá a tu cuenta. La oferta de por vida de ${ PASS_SHORT_APP_NAME } no tiene precio de renovación. Es un pago único para acceder de por vida a ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Tu acceso se restringirá pronto. ${ subscribeLink } para mantener las ventajas de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Tu cuenta tiene al menos una factura atrasada. Tu acceso pronto será restringido. ${ payInvoiceLink }"
       ],
@@ -6566,6 +6576,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Tu prueba gratuita se convirtió correctamente en una suscripción mensual. Tu fecha de renovación es ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Tu periodo de prueba gratuito termina en ${ daysRemainingText }. ${ subscribeLink } antes del ${ trialEndsOnFormatted } para mantener tus ventajas de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Se han encontrado tus datos el ${ displayedDate }."
@@ -8122,6 +8135,10 @@
         "${ n } dominio de correo electrónico personalizado",
         "${ n } dominios de correo electrónico personalizados"
       ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
+      ],
       "${ n } email address": [
         "${ n } dirección de correo electrónico",
         "${ n } direcciones/alias de correo electrónico"
@@ -8628,6 +8645,9 @@
       "For next-level password management and identity protection.": [
         "Para una gestión de contraseñas e identidad del más alto nivel."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis para siempre para equipos pequeños que quieran compartir cuentas de forma segura y gestionar usuarios."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Paga una vez y asegura tus contraseñas e identidad para siempre."
       ],
@@ -8687,11 +8707,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Protege tu calendario con cifrado de extremo a extremo. Incluye soporte para calendarios personalizados, calendarios compartidos y mucho más."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: crea, edita y colabora en documentos cifrados de extremo a extremo."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Protege tus archivos con almacenamiento cifrado en la nube. Incluye sincronización automática, intercambio de archivos cifrado y más."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Protege tus correos con cifrado de extremo a extremo. Incluye soporte para dominios de correo personalizados, 15 direcciones de correo, alias hide-my-email ilimitados y mucho más."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: crea, edita y colabora en hojas de cálculo cifradas de extremo a extremo."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Accede a contenidos bloqueados y navega de forma privada. Incluye ${ serversAndCountries }, las velocidades VPN más altas, acceso a servicios de streaming en todo el mundo, bloqueador de malware y publicidad, descargas rápidas de BitTorrent y más."
@@ -9474,10 +9500,33 @@
         "Plan ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar el paso a un plan inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Mantener ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } cuenta de usuario",
         "${ n } cuentas de usuario"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuario",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuario"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencia",
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencias"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } caja fuerte por usuario",
+        "${ PASS_BASIC_VAULTS } cajas fuertes por usuario"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } es gratis. Tu cuenta sigue activa. Tus contraseñas, claves de acceso y notas están a salvo en tu caja fuerte, listas para autorrellenarse."
       ],
       "Activity log": [
         "Registro de actividad"
@@ -9491,8 +9540,34 @@
       "File attachments (up to 10GB)": [
         "Archivos adjuntos (hasta 10GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sin ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sin gestión de políticas"
+      ],
+      "No reporting": [
+        "Sin informes"
+      ],
       "Team policies": [
         "Políticas de equipo"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licencias ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Cajas fuertes ilimitadas"
+      ],
+      "You'll lose access to:": [
+        "Perderás el acceso a:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Pasar a ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -11744,6 +11819,9 @@
       "Cannot create more Booking pages": [
         "No puedes crear más páginas de reservas"
       ],
+      "Captcha": [
+        "Captcha"
+      ],
       "Card verification": [
         "Verificación de la tarjeta"
       ],
@@ -12443,6 +12521,12 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Añade un método de recuperación de datos para desbloquearlos si olvidas tu contraseña."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Añade un correo electrónico o teléfono de recuperación para poder restablecer tu contraseña si la olvidas."
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "Automático: indica que formato se utiliza en el editor para enviar a este usuario. Texto plano indica que el mensaje siempre se convertirá a texto plano al enviarlo."
       ],
@@ -12451,6 +12535,9 @@
       ],
       "Change start date to unselect": [
         "Cambia la fecha de inicio para anular la selección."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crea una frase de recuperación para poder recuperar tus datos si olvidas tu contraseña."
       ],
       "Customize import to reduce the number of folders": [
         "Personaliza la importación para reducir el número de carpetas."
@@ -12479,6 +12566,9 @@
       "Encrypted data with verified digital signature": [
         "Datos cifrados con firma digital verificada"
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Genera una frase de recuperación para proteger tu cuenta frente a la pérdida de datos."
+      ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail asigna categorías automáticamente a algunos correos como Redes Sociales o Promociones. Puedes seleccionar a dónde importar estos correos."
       ],
@@ -12503,6 +12593,9 @@
       "Show side panel": [
         "Mostrar el panel lateral"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Algunos de tus datos están bloqueados. Usa un método de recuperación para desbloquearlos."
+      ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Las carpetas secundarias del sistema se mostrarán como carpetas separadas en ${ MAIL_APP_NAME }."
       ],
@@ -12526,6 +12619,12 @@
       ],
       "Version 6 OpenPGP key": [
         "Clave OpenPGP versión 6"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Tu archivo de recuperación está obsoleto. Descarga uno nuevo para poder seguir recuperando tus datos."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tu frase de recuperación está obsoleta. Genera una nueva para poder seguir recuperando tus datos."
       ]
     },
     "tooltip": {
@@ -12542,6 +12641,14 @@
       ],
       "Shared end-to-end encrypted with verified contact": [
         "Compartido con cifrado de extremo a extremo con contacto verificado"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "versión estable"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Esta versión del navegador Tor no es compatible. Actualiza a la última ${ stableRelease }."
       ]
     },
     "tryduo2026: Action": {

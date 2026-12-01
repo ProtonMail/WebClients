@@ -5036,6 +5036,10 @@
         "${ contactsLength } संपर्क",
         "${ contactsLength } संपर्क"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } दिन",
+        "${ daysRemaining } दिन"
+      ],
       "${ firstItems } and ${ lastItem }": [
         "${ firstItems } और ${ lastItem }"
       ],
@@ -12349,6 +12353,14 @@
       ],
       "Shared end-to-end encrypted with verified contact": [
         "सत्यापित संपर्क के साथ शुरु-से-आखिर तक एन्क्रिप्ट किये तरीके से शेयर किया"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "स्थिर रिलीज़"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Tor ब्राउज़र का यह संस्करण समर्थित नहीं है। कृपया नवीनतम ${ stableRelease } में अपडेट करें"
       ]
     },
     "tryduo2026: Action": {

@@ -365,6 +365,9 @@
       "Done": [
         "Hotovo"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "znížte úroveň na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Stiahnuť"
       ],
@@ -5243,6 +5246,12 @@
         "${ contactsLength } kontaktov",
         "${ contactsLength } kontaktov"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } deň",
+        "${ daysRemaining } dni",
+        "${ daysRemaining } dní",
+        "${ daysRemaining } dní"
+      ],
       "${ firstItems } and ${ lastItem }": [
         "${ firstItems } a ${ lastItem }"
       ],
@@ -6716,6 +6725,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Vaše ${ plan } predplatné bude nahradené predplatným ${ PASS_SHORT_APP_NAME } Lifetime. Zostávajúci zostatok vášho predplatného bude pripísaný na váš účet. Dohoda o ${ PASS_SHORT_APP_NAME } doživotnom predplatnom nemá žiadnu cenu za obnovenie, je to jednorazová platba za doživotný prístup k ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Váš prístup bude čoskoro obmedzený. ${ subscribeLink }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, alebo ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Váš účet má aspoň jednu faktúru po splatnosti. Váš prístup bude čoskoro obmedzený. ${ payInvoiceLink }"
       ],
@@ -6754,6 +6766,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Vaša bezplatná skúšobná verzia bola úspešne konvertovaná na mesačné predplatné. Váš dátum obnovenia je ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Vaše bezplatné skúšobné obdobie sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Vaše informácie boli nájdené dňa ${ displayedDate }"
@@ -8362,6 +8377,12 @@
         "${ n } vlastných emailových domén",
         "${ n } vlastných emailových domén"
       ],
+      "${ n } device": [
+        "${ n } zariadenie",
+        "${ n } zariadenia",
+        "${ n } zariadení",
+        "${ n } zariadení"
+      ],
       "${ n } email address": [
         "${ n } emailová adresa",
         "${ n } emailové adresy/aliasy",
@@ -8909,6 +8930,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Pre správu hesiel a ochranu identity ďalšej úrovne."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Navždy zadarmo pre malé tímy na bezpečné zdieľanie účtov a správu používateľov."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Zaplaťte raz a zabezpečte navždy svoje heslá a identity."
@@ -9818,12 +9842,41 @@
         "${ upsellPlanTitle } plán"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Potvrdiť zníženie úrovne"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Ponechať ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } používateľský účet",
         "${ n } používateľské účty",
         "${ n } používateľských účtov",
         "${ n } používateľských účtov"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } zariadenie na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadení na používateľa"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } trezor na používateľa",
+        "${ PASS_BASIC_VAULTS } trezory na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } je zadarmo. Váš účet zostane aktívny. Vaše heslá, prístupové kľúče a poznámky sú v bezpečí vo vašom trezore a pripravené na automatické vypĺňanie."
       ],
       "Activity log": [
         "Záznam aktivity"
@@ -9837,8 +9890,34 @@
       "File attachments (up to 10GB)": [
         "Súborové prílohy (až do 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Bez ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Bez správy zásad"
+      ],
+      "No reporting": [
+        "Bez prehľadov"
+      ],
       "Team policies": [
         "Tímové zásady"
+      ],
+      "Unlimited devices": [
+        "Neobmedzený počet zariadení"
+      ],
+      "Unlimited seats": [
+        "Neobmedzený počet licencií"
+      ],
+      "Unlimited vaults": [
+        "Neobmedzený počet trezorov"
+      ],
+      "You'll lose access to:": [
+        "Stratíte prístup k:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Znížiť úroveň na ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -13032,6 +13111,14 @@
       ],
       "Shared end-to-end encrypted with verified contact": [
         "Zdieľané end-to-end šifrované s overeným kontaktom"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "stabilná verzia"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Táto verzia Tor browsera nie je podporovaná. Aktualizujte na najnovšiu verziu ${ stableRelease }, prosím."
       ]
     },
     "tryduo2026: Action": {

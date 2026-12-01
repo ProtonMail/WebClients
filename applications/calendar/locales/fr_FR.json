@@ -356,6 +356,9 @@
       "Done": [
         "Terminé"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Télécharger"
       ],
@@ -5078,6 +5081,10 @@
         "${ contactsLength } contact",
         "${ contactsLength } contacts"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } jour",
+        "${ daysRemaining } jours"
+      ],
       "${ firstItems } and ${ lastItem }": [
         "${ firstItems } et ${ lastItem }"
       ],
@@ -8015,6 +8022,10 @@
         "${ n } domaine de messagerie personnalisé",
         "${ n } domaines de messagerie personnalisés"
       ],
+      "${ n } device": [
+        "${ n } appareil",
+        "${ n } appareils"
+      ],
       "${ n } email address": [
         "${ n } adresse e-mail",
         "${ n } adresses e-mail/alias"
@@ -9373,10 +9384,23 @@
         "Abonnement ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmer le passage à un abonnement inférieur"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } compte utilisateur",
         "${ n } comptes utilisateur"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } appareil par utilisateur",
+        "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
+        "${ PASS_BASIC_VAULTS } coffres-forts par utilisateur"
       ],
       "Activity log": [
         "Journal d'activités"
@@ -9390,8 +9414,28 @@
       "File attachments (up to 10GB)": [
         "Fichiers joints (jusqu'à 10 Go)"
       ],
+      "No reporting": [
+        "Aucun rapport"
+      ],
       "Team policies": [
         "Règles d'équipe"
+      ],
+      "Unlimited devices": [
+        "Nombre illimité d'appareils"
+      ],
+      "Unlimited seats": [
+        "Nombre illimité d'accès"
+      ],
+      "Unlimited vaults": [
+        "Nombre illimité de coffres-forts"
+      ],
+      "You'll lose access to:": [
+        "Vous perdrez l'accès à :"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Passer à un abonnement inférieur à ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -12465,6 +12509,14 @@
       ],
       "Shared end-to-end encrypted with verified contact": [
         "Partagé avec un chiffrement de bout en bout avec un contact vérifié"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "version stable"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Cette version du navigateur Tor n'est pas prise en charge. Nous vous invitons à mettre à jour avec la dernière ${ stableRelease }."
       ]
     },
     "tryduo2026: Action": {

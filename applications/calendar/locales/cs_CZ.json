@@ -7703,6 +7703,9 @@
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } licencí"
       ],
+      "${ price } per seat": [
+        "${ price } za licenci"
+      ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } ${ MEET_APP_NAME } licence",
         "${ seats } ${ MEET_APP_NAME } licence",
@@ -12629,6 +12632,14 @@
       ],
       "Shared end-to-end encrypted with verified contact": [
         "Sdíleno koncově šifrované s ověřeným kontaktem"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "stabilní verze"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Tato verze prohlížeče Tor není podporována. Prosím aktualizujte na poslední ${ stableRelease }"
       ]
     },
     "tryduo2026: Action": {

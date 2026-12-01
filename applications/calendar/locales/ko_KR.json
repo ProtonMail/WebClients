@@ -875,6 +875,9 @@
       "Skip verification": [
         "인증 건너뛰기"
       ],
+      "Special Offer": [
+        "특별 제안"
+      ],
       "Start import": [
         "가져오기 시작"
       ],
@@ -4048,6 +4051,9 @@
       ],
       "You must set a name": [
         "이름을 반드시 설정해야 합니다"
+      ],
+      "You reached the maximum number of connected addresses": [
+        "연결 가능한 주소 개수를 초과했습니다"
       ],
       "Your import will not be processed.": [
         "가져오기가 처리되지 않았습니다."
@@ -12098,6 +12104,9 @@
       "Show side panel": [
         "사이드 패널 열기"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "일부 데이터가 잠겨 있습니다. 복구 방법을 사용하여 잠금 해제해야 합니다."
+      ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME }의 시스템 하위폴더가 별도로 폴더를 표시합니다"
       ],
@@ -12121,6 +12130,12 @@
       ],
       "Version 6 OpenPGP key": [
         "버전 6 OpenPGP 키"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "복구 파일이 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 파일을 다운로드하십시오."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "복구 키가 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 키를 생성하십시오."
       ]
     },
     "tooltip": {
@@ -12137,6 +12152,14 @@
       ],
       "Shared end-to-end encrypted with verified contact": [
         "인증된 연락처의 종단 간 암호화로 공유됨"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "안정 배포판"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "이 버전의 Tor 브라우저가 지원되지 않습니다. 최신 ${ stableRelease }(으)로 업데이트 해주세요"
       ]
     },
     "tryduo2026: Action": {
