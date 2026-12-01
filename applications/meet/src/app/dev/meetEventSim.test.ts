@@ -3,6 +3,7 @@ import { configureStore, createListenerMiddleware } from '@reduxjs/toolkit';
 import { ConnectionQuality, ConnectionState, type Room, Track, VideoQuality } from 'livekit-client';
 import { EventEmitter } from 'node:events';
 
+import { addChatMessages } from '@proton/meet/store/slices/chatAndReactionsSlice';
 import { setIsWebsocketReconnecting } from '@proton/meet/store/slices/connectionSlice';
 import { currentMeetingReducer, selectMlsGroupState, setMlsGroupState } from '@proton/meet/store/slices/currentMeeting';
 import { participantCountMismatchListener } from '@proton/meet/store/slices/participantCountMismatchListener';
@@ -94,6 +95,59 @@ describe('meetEventSim.setLocalParticipantHost', () => {
 
         expect(window.meetEventSim?.setLocalParticipantHost()).toBe(false);
         expect(dispatch).not.toHaveBeenCalled();
+    });
+});
+
+describe('meetEventSim.chatMessage', () => {
+    let cleanup: () => void;
+
+    afterEach(() => {
+        cleanup?.();
+        vi.useRealTimers();
+    });
+
+    const dispatchedMessage = (dispatch: ReturnType<typeof vi.fn>) =>
+        dispatch.mock.calls.map(([action]) => action).find(addChatMessages.match)?.payload[0];
+
+    it('adds a root message when no message to reply to is given', () => {
+        const dispatch = vi.fn();
+        cleanup = init({ dispatch });
+
+        window.meetEventSim?.chatMessage('Alice', 'Hello');
+
+        expect(dispatchedMessage(dispatch)).toMatchObject({ message: 'Hello', type: 'message' });
+        expect(dispatchedMessage(dispatch)?.topicId).toBeUndefined();
+        expect(dispatchedMessage(dispatch)?.inReplyToId).toBeUndefined();
+    });
+
+    it('adds a reply in the thread of the given root message', () => {
+        const dispatch = vi.fn();
+        cleanup = init({ dispatch });
+
+        window.meetEventSim?.chatMessage('Alice', 'A reply', 'root-message-id');
+
+        expect(dispatchedMessage(dispatch)).toMatchObject({
+            message: 'A reply',
+            topicId: 'root-message-id',
+            inReplyToId: 'root-message-id',
+        });
+    });
+
+    it('gives a different id to each message sent in the same millisecond', () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-01-01T10:00:00Z'));
+        const dispatch = vi.fn();
+        cleanup = init({ dispatch });
+
+        window.meetEventSim?.chatMessage('Alice', 'Root');
+        window.meetEventSim?.chatMessage('Bob', 'Reply');
+
+        const ids = dispatch.mock.calls
+            .map(([action]) => action)
+            .filter(addChatMessages.match)
+            .map((action) => action.payload[0].id);
+        expect(ids).toHaveLength(2);
+        expect(ids[0]).not.toBe(ids[1]);
     });
 });
 
