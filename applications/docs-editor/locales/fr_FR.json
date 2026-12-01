@@ -2186,6 +2186,11 @@
         "Plus de lignes en bas"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Certaines images n'ont pas pu être collées. Copiez l'image elle-même ou téléchargez-la, puis collez le fichier."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Appliquer"
@@ -2398,11 +2403,23 @@
       "Horizontal axis title": [
         "Titre de l'axe horizontal"
       ],
+      "Labels": [
+        "Labels"
+      ],
+      "Level ${ level }": [
+        "Niveau ${ level }"
+      ],
       "Name": [
         "Nom"
       ],
+      "Parent labels": [
+        "Labels parent"
+      ],
       "Range": [
         "Plage"
+      ],
+      "Remove level ${ level }": [
+        "Retirer le niveau ${ level }"
       ],
       "Save": [
         "Enregistrer"
@@ -2427,6 +2444,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Afficher les données dans les lignes et colonnes masquées"
+      ],
+      "Size": [
+        "Taille"
+      ],
+      "Use first row as headers": [
+        "Utiliser la première ligne comme en-tête"
       ],
       "Value": [
         "Valeur"

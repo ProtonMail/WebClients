@@ -107,6 +107,9 @@
       "Delete thread": [
         "Выдаліць гутарку"
       ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
       "Divider": [
         "Раздзяляльнік"
       ],
@@ -700,6 +703,18 @@
     "sheets_2025:Sheet tab rename": {
       "A sheet with this name already exists": [
         "Аркуш з такой назвай ужо існуе"
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "Гісторыя — гэта зарэзерваваная назва, і яе нельга выкарыстоўваць для аркуша"
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "Назвы аркушаў не могуць перавышаць 31 сімвал"
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "Назва аркуша не можа змяшчаць сімвалы \\ / ? * [ ] або :"
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "Назва аркуша не можа пачынацца або завяршацца апострафам"
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -793,6 +808,9 @@
       ],
       "General": [
         "Агульныя"
+      ],
+      "General format cells have no specific number format.": [
+        "Ячэйкі агульнага фармату не маюць пэўнага лічбавага фармату."
       ],
       "Left": [
         "Злева"
@@ -2242,6 +2260,12 @@
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Паказаць у панэлі стану"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, не прымяніма"
+      ],
       "Average": [
         "Сярэдняе значэнне"
       ],
@@ -2257,17 +2281,32 @@
       "Count": [
         "Колькасць"
       ],
+      "Count numbers": [
+        "Колькасць лічбаў"
+      ],
+      "Detach from selection": [
+        "Адлучыць ад раздзела"
+      ],
       "Max": [
         "Максімум"
       ],
       "Min": [
         "Хв"
       ],
+      "Pin by the selection": [
+        "Замацаваць па выбраных"
+      ],
+      "Selection summary": [
+        "Зводка па выбару"
+      ],
       "Sum": [
         "Сума"
       ],
       "Summary": [
         "Зводка"
+      ],
+      "Unpin from selection": [
+        "Адмацаваць ад выбранага"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2405,11 +2444,23 @@
       "Horizontal axis title": [
         "Назва гарызантальнай восі"
       ],
+      "Labels": [
+        "Меткі"
+      ],
+      "Level ${ level }": [
+        "Узровень ${ level }"
+      ],
       "Name": [
         "Назва"
       ],
+      "Parent labels": [
+        "Бацькоўскія меткі"
+      ],
       "Range": [
         "Дыяпазон"
+      ],
+      "Remove level ${ level }": [
+        "Выдаліць узровень ${ level }"
       ],
       "Save": [
         "Захаваць"
@@ -2434,6 +2485,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Паказаць даныя ў схаваных радках і слупках"
+      ],
+      "Size": [
+        "Памер"
+      ],
+      "Use first row as headers": [
+        "Выкарыстоўваць першы радок як загалоўкі"
       ],
       "Value": [
         "Значэнне"

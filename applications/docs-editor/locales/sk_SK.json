@@ -2217,6 +2217,11 @@
         "ďalšie riadky v spodnej časti"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Niektoré obrázky sa nepodarilo vložiť. Skopírujte samotný obrázok alebo ho stiahnite a vložte súbor."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Použiť"
@@ -2456,11 +2461,23 @@
       "Horizontal axis title": [
         "Názov vodorovnej osi"
       ],
+      "Labels": [
+        "Štítky"
+      ],
+      "Level ${ level }": [
+        "Úroveň ${ level }"
+      ],
       "Name": [
         "Názov"
       ],
+      "Parent labels": [
+        "Nadradené štítky"
+      ],
       "Range": [
         "Rozsah"
+      ],
+      "Remove level ${ level }": [
+        "Odstrániť úroveň ${ level }"
       ],
       "Save": [
         "Uložiť"
@@ -2485,6 +2502,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Zobraziť skryté riadky a stĺpce s údajmi"
+      ],
+      "Size": [
+        "Veľkosť"
+      ],
+      "Use first row as headers": [
+        "Použiť prvý riadok ako hlavičky"
       ],
       "Value": [
         "Hodnota"

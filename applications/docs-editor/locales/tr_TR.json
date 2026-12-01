@@ -2207,6 +2207,11 @@
         "satır daha altta"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Bazı görseller yapıştırılamadı. Görselin kendisini kopyalayın veya indirip dosyayı yapıştırın."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Uygula"
@@ -2446,11 +2451,23 @@
       "Horizontal axis title": [
         "Yatay eksen başlığı"
       ],
+      "Labels": [
+        "Etiketler"
+      ],
+      "Level ${ level }": [
+        "${ level }. düzey"
+      ],
       "Name": [
         "Ad"
       ],
+      "Parent labels": [
+        "Üst etiketler"
+      ],
       "Range": [
         "Aralık"
+      ],
+      "Remove level ${ level }": [
+        "${ level }. düzeyi kaldır"
       ],
       "Save": [
         "Kaydet"
@@ -2475,6 +2492,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Gizli satır ve sütunlardaki verileri görüntüle"
+      ],
+      "Size": [
+        "Boyut"
+      ],
+      "Use first row as headers": [
+        "İlk satır başlık olarak kullanılsın"
       ],
       "Value": [
         "Değer"
