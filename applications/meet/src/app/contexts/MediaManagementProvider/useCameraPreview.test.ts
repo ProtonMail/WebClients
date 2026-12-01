@@ -9,7 +9,7 @@ const livekitClient = vi.hoisted(() => ({
 }));
 vi.mock('livekit-client', () => livekitClient);
 
-vi.mock('@proton/shared/lib/helpers/browser', () => ({ isChrome: () => false, isMobile: () => false }));
+vi.mock('@proton/shared/lib/helpers/browser', () => ({ isMobile: () => false }));
 
 vi.mock('@proton/shared/lib/helpers/promise', () => ({ wait: () => Promise.resolve() }));
 
@@ -77,6 +77,17 @@ const startBlurredPreview = async (trackPublications = new Map()) => {
 describe('useCameraPreview', () => {
     afterEach(() => {
         vi.clearAllMocks();
+    });
+
+    it('should not ask the camera for 4K in the preview', async () => {
+        livekitClient.createLocalVideoTrack.mockResolvedValue(createTrack());
+
+        const { result } = setup();
+        await result.current.handlePreviewCameraToggle(document.createElement('video'));
+
+        expect(livekitClient.createLocalVideoTrack).toHaveBeenCalledWith(
+            expect.not.objectContaining({ resolution: expect.anything() })
+        );
     });
 
     it('should report the preview warmup before joining', async () => {
