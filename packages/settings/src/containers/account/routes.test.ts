@@ -12,6 +12,7 @@ import {
 import { regularAdmin } from '@proton/payments/testing/regularAdmin';
 import { APPS } from '@proton/shared/lib/constants';
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
+import { UserType } from '@proton/shared/lib/interfaces/User';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
@@ -399,6 +400,44 @@ describe('getAccountAppRoutes', () => {
                     flags: { isDriveEasySwitchNewUIEnabled: true },
                 })
             ).toBe(true);
+        });
+
+        describe.each([
+            ['an external user', () => buildUser({ Type: UserType.EXTERNAL })],
+            [
+                'a user with the no-proton-address flag',
+                () => buildUser({ Flags: { ...buildUser().Flags, 'no-proton-address': true } }),
+            ],
+        ])('for %s', (_, getUser) => {
+            it('is shown in Drive when the Drive import UI is on', () => {
+                expect(
+                    getAvailability({
+                        app: APPS.PROTONDRIVE,
+                        user: getUser(),
+                        flags: { isDriveEasySwitchNewUIEnabled: true },
+                    })
+                ).toBe(true);
+            });
+
+            it('is hidden in Drive when the Drive import UI is off', () => {
+                expect(
+                    getAvailability({
+                        app: APPS.PROTONDRIVE,
+                        user: getUser(),
+                        flags: { isDriveEasySwitchNewUIEnabled: false },
+                    })
+                ).toBe(false);
+            });
+
+            it('is hidden in Mail', () => {
+                expect(
+                    getAvailability({
+                        app: APPS.PROTONMAIL,
+                        user: getUser(),
+                        flags: { isDriveEasySwitchNewUIEnabled: true },
+                    })
+                ).toBe(false);
+            });
         });
 
         it('is shown in Mail for a B2B user', () => {
