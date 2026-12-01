@@ -5,7 +5,7 @@ import { createLocalVideoTrack } from 'livekit-client';
 
 import type { BackgroundEffect } from '@proton/meet/store/slices/backgroundSlice';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
-import { isChrome, isMobile } from '@proton/shared/lib/helpers/browser';
+import { isMobile } from '@proton/shared/lib/helpers/browser';
 import { wait } from '@proton/shared/lib/helpers/promise';
 
 import {
@@ -182,18 +182,7 @@ export const useCameraPreview = ({
         const deviceIdToUse = isMobile() ? undefined : selectedCameraId;
 
         const executeToggle = async (deviceId?: string) => {
-            const videoTrack = await createLocalVideoTrack({
-                deviceId,
-                facingMode,
-                ...(isChrome() &&
-                    !isMobile() && {
-                        resolution: {
-                            width: 3840,
-                            height: 2160,
-                            aspectRatio: 16 / 9,
-                        },
-                    }),
-            });
+            const videoTrack = await createLocalVideoTrack({ deviceId, facingMode });
 
             if (!videoElement || !videoTrack) {
                 return false;
