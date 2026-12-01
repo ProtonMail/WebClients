@@ -77,7 +77,7 @@ interface MeetEventSim {
     reaction(emoji?: string, name?: string): void;
     recordingStarted(): void;
     recordingStopped(): void;
-    chatMessage(name?: string, message?: string): void;
+    chatMessage(name?: string, message?: string, replyToId?: string): void;
     sendChatMessage(message?: string): Promise<boolean>;
     setLocalParticipantHost(isHost?: boolean): boolean;
     setWebsocketReconnecting(isReconnecting?: boolean): void;
@@ -243,17 +243,19 @@ export const initMeetEventSim = ({
             dispatch(removeParticipantRecording(SIM_RECORDING_IDENTITY));
         },
 
-        chatMessage(name = 'Simulated User', message = 'Simulated message') {
+        chatMessage(name = 'Simulated User', message = 'Simulated message', replyToId) {
             const identity = nextIdentity();
             dispatch(mergeParticipantDecryptedNameMap({ [identity]: name }));
             dispatch(
                 addChatMessages([
                     {
-                        id: `sim-msg-${Date.now()}`,
+                        id: `sim-msg-${identity}`,
                         identity,
                         message,
                         timestamp: Date.now(),
                         type: 'message',
+                        topicId: replyToId,
+                        inReplyToId: replyToId,
                     },
                 ])
             );
