@@ -3,6 +3,13 @@
         "max-b2bips": "MaxB2bIps"
     },
     "descriptions": {},
-    "releaseCandidates": ["lumo-api", "lumo-credits", "max-service-accounts"],
+    "releaseCandidates": [
+        "lumo-api",
+        "lumo-credits",
+        "max-service-accounts",
+        "lumo-max-projects",
+        "lumo-max-skills",
+        "lumo-max-schedules"
+    ],
     "removed": ["sso-keyless"]
 }
