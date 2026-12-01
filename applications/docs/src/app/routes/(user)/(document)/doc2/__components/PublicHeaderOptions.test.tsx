@@ -133,12 +133,23 @@ describe('PublicHeaderOptions', () => {
     expect(screen.getByTestId('make-a-copy-button')).toBeInTheDocument()
   })
 
-  test('an editor gets the comments button, disabled, as a public session has no comments; a viewer none', () => {
-    const { rerender } = renderOptions({ role: 'Editor' })
+  test("a session with comments, a public editor's, gets the comments button; one without, a viewer's, none", () => {
+    const { rerender } = renderOptions({ role: 'Editor', hasComments: true })
+    expect(screen.getByTestId('comments-button')).toBeInTheDocument()
+
+    rerender(optionsElement({ role: 'Viewer', hasComments: false }))
+    expect(screen.queryByTestId('comments-button')).not.toBeInTheDocument()
+  })
+
+  test('the comments button opens the panel once it can, and shows the unread dot', async () => {
+    const onShowComments = vi.fn()
+    const { rerender } = renderOptions({ role: 'Editor', hasComments: true })
     expect(screen.getByTestId('comments-button')).toBeDisabled()
 
-    rerender(optionsElement({ role: 'Viewer' }))
-    expect(screen.queryByTestId('comments-button')).not.toBeInTheDocument()
+    rerender(optionsElement({ role: 'Editor', hasComments: true, hasUnreadComments: true, onShowComments }))
+    expect(screen.getByTestId('comments-unread-dot')).toBeInTheDocument()
+    await userEvent.click(screen.getByTestId('comments-button'))
+    expect(onShowComments).toHaveBeenCalledTimes(1)
   })
 
   describe('back from sign-in, the action in the address', () => {
@@ -249,6 +260,8 @@ function optionsElement(props: Partial<PublicHeaderOptionsProps>) {
       user={undefined}
       linkInfo={{ ...DOCUMENT_LINK, customPassword: 'custom' }}
       showSignupFlowModal={mockShowSignupFlowModal}
+      hasComments={false}
+      hasUnreadComments={false}
       {...props}
     />
   )

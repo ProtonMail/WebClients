@@ -21,7 +21,10 @@ import type { PublicLinkHandoff } from './__utils/publicLink'
 import PublicDocumentPageV2 from './publicPage'
 
 let mockPublicEditing = true
-vi.mock('./__utils/flags', () => ({ usePublicEditingEnabled: () => mockPublicEditing }))
+vi.mock('./__utils/flags', () => ({
+  usePublicEditingEnabled: () => mockPublicEditing,
+  useSuggestionsAllowed: () => true,
+}))
 vi.mock('~/utils/flags', () => ({
   useIsSheetsEnabled: () => true,
   useIsDarkThemeEnabled: () => false,
@@ -90,18 +93,34 @@ describe('PublicDocumentPageV2', () => {
   })
 
   test.each([
-    { link: 'an editor link', permissions: SHARE_URL_PERMISSIONS.EDITOR, frame: 'editor-frame-edit' },
-    { link: 'a viewer link', permissions: SHARE_URL_PERMISSIONS.VIEWER, frame: 'editor-frame-public-view' },
-  ])('$link opens through the share link, with public editing on', async ({ permissions, frame }) => {
+    { link: 'an editor link', permissions: SHARE_URL_PERMISSIONS.EDITOR, frame: 'editor-frame-edit', comments: true },
+    {
+      link: 'a viewer link',
+      permissions: SHARE_URL_PERMISSIONS.VIEWER,
+      frame: 'editor-frame-public-view',
+      comments: false,
+    },
+  ])('$link opens through the share link, with public editing on', async ({ permissions, frame, comments }) => {
     start({ permissions })
 
     await waitFor(() => expect(mockCreateSession).toHaveBeenCalled())
     expect(getPublicNode).toHaveBeenCalledWith(NODE_UID)
+    // A public editor's session has comments, as on /doc; a viewer's none
     expect(mockCreateSession).toHaveBeenCalledWith({
       documentType: 'doc',
       nodeMeta: { token: 'TOKEN', linkId: 'LINK' },
+      ...(comments && { comments: { getDocumentNameForEmails: expect.any(Function) } }),
     })
     expect(screen.getByTestId(frame)).toBeInTheDocument()
+  })
+
+  test("an editor link's header has the comments button, from the session's comments", async () => {
+    start({ permissions: SHARE_URL_PERMISSIONS.EDITOR })
+
+    await screen.findByText('Document header for a Editor')
+    await waitFor(() =>
+      expect(mockHeaderProps?.publicOptions).toMatchObject({ props: { hasComments: true, hasUnreadComments: false } }),
+    )
   })
 
   test("the page's log lines leave out the share token", async () => {

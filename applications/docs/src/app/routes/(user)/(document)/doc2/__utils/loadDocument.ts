@@ -51,7 +51,7 @@ export type LoaderFailure = 'unsupported' | 'unreadableUpdate' | 'editorFailed' 
 /** A member's session, or a visitor's at a share link, which has no squash */
 export type DocumentSession = Session | PublicSession
 
-/** The session's comments, when on: a public session has none, as public links have no comments yet */
+/** The session's comments, when on: a member's as an admin or editor, a visitor's as a public editor */
 export function commentsOf(session: DocumentSession | undefined): Session['comments'] | undefined {
   return session && 'comments' in session ? session.comments : undefined
 }
@@ -122,6 +122,8 @@ export type PublicLinkLoaderDeps = {
   isEditorLink: boolean
   /** `DocsPublicEditing`, read once Unleash is ready: off, the visitor views the latest commit and nothing connects */
   publicEditing: boolean
+  /** The document's name as it is now, for the comment notification emails */
+  getDocumentName: () => string | undefined
   /** Whether a signed-in visitor can reach the document as a member; always false for an anonymous one */
   hasAccessOfOwn: (node: NodeEntity) => Promise<boolean>
   /** Leaves for the document's private URL, `/doc2?mode=open`, saying whether the visitor just accepted an invite */
@@ -341,7 +343,15 @@ class LoaderRun {
     }
     // The link's role is read once, from the share-URL sign-in, so a rebootstrap doesn't read it again
     await this.step('bootstrap', () =>
-      this.bootstrap(() => link.client.createSession({ documentType: LOADER_DOCUMENT_TYPE, nodeMeta: link.nodeMeta })),
+      this.bootstrap(() =>
+        link.client.createSession({
+          documentType: LOADER_DOCUMENT_TYPE,
+          nodeMeta: link.nodeMeta,
+          // Comments for a public editor, as /doc loads them behind `DocsPublicEditing`, which an editor needs. A
+          // viewer gets none, as a member viewer: /doc fetches a public viewer's and never shows them.
+          ...(this.role === 'Editor' && { comments: { getDocumentNameForEmails: link.getDocumentName } }),
+        }),
+      ),
     )
     return true
   }

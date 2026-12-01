@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { c } from 'ttag'
 
 import { useGetAddresses } from '@proton/account/addresses/hooks'
@@ -29,11 +29,13 @@ import { useEvent } from '~/utils/misc'
 import { usePrintShortcut } from '~/utils/printShortcut'
 
 import type { EditorInvoker } from '../__utils/EditorInvoker'
+import { type CommentChangeFailure, notifyCommentChangeFailure } from '../__utils/comments/commentChangeFailures'
+import { useSuggestionsAllowed } from '../__utils/flags'
 import { acceptInvitation, findPendingInvitations, markInviteAccepted } from '../__utils/invitations'
 import { exportAndDownload } from '../__utils/downloadExport'
 import { getNodeName } from '../__utils/getNodeName'
 import { handleFileMenuAction, openHelp } from '../__utils/handleFileMenuAction'
-import type { LoaderDeps } from '../__utils/loadDocument'
+import { type LoaderDeps, commentsOf } from '../__utils/loadDocument'
 import { LOADER_DOCUMENT_TYPE } from '../__utils/loaderDocumentType'
 import { getLoadingScreenStatus } from '../__utils/loadingScreen'
 import {
@@ -109,14 +111,25 @@ export function PublicDocumentViewer({
   const [signupFlowModal, showSignupFlowModal] = useSignupFlowModal()
   // The name a public rename gave, which the node from the Loader doesn't follow, for the copy's name
   const [renamedName, setRenamedName] = useState<string>()
+  // The name as it is now, renamed or not, for the comment notification emails
+  const documentName = useRef<string>(undefined)
   const addresses = useVisitorAddresses(handoff.user)
   const { toggleDebugMode } = useDebugMode()
   const isDarkMode = useIsEditorDarkMode()
   const userName = handoff.user ? getUserName(handoff.user) : AnonymousUserDisplayName
+  const { createNotification, removeNotification } = useNotifications()
+  const suggestionsAllowed = useSuggestionsAllowed()
   // Stable, as the Loader builds the bridge with them once: each runs the latest render's code
-  const sendBasics = useEvent<LoaderDeps['sendEditorBasics']>((editorInvoker) =>
-    // No Suggesting until a public session has comments, where a suggestion's thread is kept
-    sendEditorBasics(editorInvoker, { isDarkMode, userName, suggestionsEnabled: false }, logger),
+  const sendBasics = useEvent<LoaderDeps['sendEditorBasics']>((editorInvoker, { hasComments }) =>
+    // Suggesting needs the session's comments, which keep a suggestion's thread: only a public editor's has them
+    sendEditorBasics(
+      editorInvoker,
+      { isDarkMode, userName, suggestionsEnabled: suggestionsAllowed && hasComments },
+      logger,
+    ),
+  )
+  const onCommentChangeFailed = useEvent((failure: CommentChangeFailure) =>
+    notifyCommentChangeFailure(createNotification, failure),
   )
   const checkFlag = useEvent(isFlagEnabled)
   const onWordCount = useEvent(setWordCountInfo)
@@ -159,6 +172,7 @@ export function PublicDocumentViewer({
       client,
       nodeMeta: { token, linkId: handoff.linkInfo.linkId },
       getNode: () => handoff.publicDrive.getNode(generateNodeUid(handoff.linkInfo.volumeId, handoff.linkInfo.linkId)),
+      getDocumentName: () => documentName.current,
       isEditorLink,
       publicEditing,
       hasAccessOfOwn: (node) => hasAccessOfOwn(handoff.linkInfo, node),
@@ -189,8 +203,7 @@ export function PublicDocumentViewer({
       onToolbarClicked,
       // As /doc's public view, which has no image proxy: an export leaves external images out
       fetchExternalImageAsBase64: async () => undefined,
-      // A public session has no comments to change
-      onCommentChangeFailed: () => {},
+      onCommentChangeFailed,
       logger,
     },
   }))
@@ -203,7 +216,17 @@ export function PublicDocumentViewer({
   const revealed = status.name === 'revealed'
   const role = ('role' in status && status.role) || linkRole
   const node = 'node' in status ? status.node : undefined
+  useEffect(() => {
+    documentName.current = renamedName ?? (node && getNodeName(node))
+  }, [renamedName, node])
   const snapshot = useSyncExternalStore(session?.subscribe ?? subscribeToNothing, session?.getSnapshot ?? getNothing)
+  // A public editor's session has comments, as on /doc; a viewer's has none
+  const sessionComments = commentsOf(session)
+  const suggestionsEnabled = suggestionsAllowed && sessionComments !== undefined
+  const comments = useSyncExternalStore(
+    sessionComments?.subscribe ?? subscribeToNothing,
+    sessionComments?.getSnapshot ?? getNothing,
+  )
 
   const retryConnection = () => {
     if (liveSession?.getSnapshot().status.name !== 'stopped') {
@@ -216,6 +239,9 @@ export function PublicDocumentViewer({
   const exportInvoker = revealed ? editorInvoker : undefined
   const print = () => {
     exportInvoker?.printAsPDF().catch((error) => logger.warn('Failed to print the document', error))
+  }
+  const showComments = () => {
+    exportInvoker?.showCommentsPanel().catch((error) => logger.warn('Failed to show the comments panel', error))
   }
   const download = (format: DataTypesThatDocumentCanBeExportedAs) => {
     const name = renamedName ?? (node && getNodeName(node))
@@ -246,7 +272,6 @@ export function PublicDocumentViewer({
   const onCreateCopy = exportInvoker ? requestCopy : undefined
   // The copy asked for before signing in, offered for a click, as a window opened without one is a blocked popup: a
   // viewer gets the welcome splash, which offers it, and an editor, who can already edit, a notification with the button
-  const { createNotification, removeNotification } = useNotifications()
   const resumeCopy = () => {
     if (linkRole === 'Viewer') {
       openSplashModal({ onCreateCopy })
@@ -279,7 +304,7 @@ export function PublicDocumentViewer({
   useStopFollowUps(liveSession, showModal)
   useSessionTelemetry(liveSession, 'public')
   useLeaveWarning(liveSession)
-  useEditorBasicsInSync(exportInvoker, { isDarkMode, userName, suggestionsEnabled: false })
+  useEditorBasicsInSync(exportInvoker, { isDarkMode, userName, suggestionsEnabled })
   usePrintShortcut(exportInvoker ? print : undefined)
   const receivePresenceFromEditor = usePresenceBridge(liveSession, editorInvoker)
 
@@ -337,6 +362,9 @@ export function PublicDocumentViewer({
           onCreateCopy={onCreateCopy}
           onResumeCopy={resumeCopy}
           showSignupFlowModal={showSignupFlowModal}
+          hasComments={Boolean(sessionComments)}
+          hasUnreadComments={comments?.hasUnread ?? false}
+          onShowComments={exportInvoker && sessionComments && showComments}
         />
       }
       status={
