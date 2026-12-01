@@ -1784,6 +1784,9 @@
       ],
       "Zoom out": [
         "缩小"
+      ],
+      "Unsubscribe from ${ selectedCount }": [
+        "退订 ${ selectedCount } 项"
       ]
     },
     "action": {
@@ -5662,6 +5665,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "搜索结果过多，请缩小搜索范围后再试。"
+      ],
+      "An error occurred": [
+        "发生错误"
       ]
     },
     "error": {
@@ -9854,6 +9860,30 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "只需几步即可拥有清爽收件箱"
+      ],
+      "${ n } unread message": [
+        "${ n } 封未读邮件"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有 ${ requestCount } 次新的登录需要您批准。"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "激活 ${ MAIL_APP_NAME }，即可开始在您的 ${ count } 个域名上接收邮件。"
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "这样每月大约会少收到 ${ emailCount } 封邮件，而过往邮件仍会保留在这里。"
+      ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "我们导入了 ${ count } 份通讯，并按发件人进行了分组。查看每份通讯的发送频率，然后一键保留、移动或退订。"
+      ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "在激活 ${ MAIL_APP_NAME } 之前，您的 ${ count } 个域名将无法接收邮件。您可以随时在设置 > 域名中完成激活。"
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "您已退订 ${ unsubscribedCount } 个邮件列表，过往邮件仍会保留在这里。"
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "您已退订 ${ unsubscribedCount } 个邮件列表。"
       ]
     },
     "info": {
@@ -17763,6 +17793,17 @@
       ],
       "Passcode:": [
         "密码："
+      ]
+    },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "过去 30 天内有 ${ count } 封邮件。从未打开。"
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "过去 30 天内有 ${ count } 封邮件。经常打开。"
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "过去 30 天内有 ${ count } 封邮件。偶尔打开。"
       ]
     }
   }
