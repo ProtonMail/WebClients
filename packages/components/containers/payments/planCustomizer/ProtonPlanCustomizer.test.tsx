@@ -83,10 +83,6 @@ it.each([
         expectedCustomizers: [lumoAddonBannerTestId],
     },
     {
-        plan: PLANS.DRIVE_PRO,
-        expectedCustomizers: [`${ADDON_NAMES.MEMBER_DRIVE_PRO}-customizer`, lumoAddonBannerTestId],
-    },
-    {
         plan: PLANS.DRIVE_BUSINESS,
         expectedCustomizers: [`${ADDON_NAMES.MEMBER_DRIVE_BUSINESS}-customizer`, lumoAddonBannerTestId],
     },

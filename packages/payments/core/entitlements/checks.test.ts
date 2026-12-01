@@ -313,7 +313,7 @@ describe('hasOrgMailboxMigration', () => {
 });
 
 describe('isDriveB2B', () => {
-    it.each([PLANS.DRIVE_PRO, PLANS.DRIVE_BUSINESS, PLANS.BUNDLE_PRO_2024] as const)('returns true for %s', (plan) => {
+    it.each([PLANS.DRIVE_BUSINESS, PLANS.BUNDLE_PRO_2024] as const)('returns true for %s', (plan) => {
         expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).isDriveB2B).toBe(true);
     });
 
@@ -494,7 +494,7 @@ describe('hasSmtpSubmission', () => {
         expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).hasSmtpSubmission).toBe(true);
     });
 
-    it.each([PLANS.DRIVE_PRO, PLANS.VPN2024, PLANS.PASS, PLANS.MEET_BUSINESS, PLANS.VPN_BUSINESS] as const)(
+    it.each([PLANS.DRIVE_BUSINESS, PLANS.VPN2024, PLANS.PASS, PLANS.MEET_BUSINESS, PLANS.VPN_BUSINESS] as const)(
         'returns false for %s',
         (plan) => {
             expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).hasSmtpSubmission).toBe(false);

@@ -18,13 +18,10 @@ describe('getRenewCycle', () => {
         }
     );
 
-    it.each([PLANS.FREE, PLANS.DRIVE, PLANS.DRIVE_PRO, PLANS.PASS])(
-        'should keep TWO_YEARS cycle for %s plan',
-        (plan) => {
-            const result = getRenewCycle(plan, CYCLE.TWO_YEARS);
-            expect(result).toBe(CYCLE.TWO_YEARS);
-        }
-    );
+    it.each([PLANS.FREE, PLANS.DRIVE, PLANS.PASS])('should keep TWO_YEARS cycle for %s plan', (plan) => {
+        const result = getRenewCycle(plan, CYCLE.TWO_YEARS);
+        expect(result).toBe(CYCLE.TWO_YEARS);
+    });
 
     it('should handle plan as PlanIDs object', () => {
         // Mock PlanIDs object that will be converted to PLANS.MAIL by getPlanNameFromIDs

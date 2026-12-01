@@ -733,7 +733,7 @@ describe('Chargebee Bitcoin', () => {
         expect(getNewMethods(methods).some((method) => method.type === 'chargebee-bitcoin')).toBe(false);
     });
 
-    it.each([PLANS.MAIL_PRO, PLANS.DRIVE_PRO, PLANS.BUNDLE_PRO, PLANS.BUNDLE_PRO_2024])(
+    it.each([PLANS.MAIL_PRO, PLANS.DRIVE_BUSINESS, PLANS.BUNDLE_PRO, PLANS.BUNDLE_PRO_2024])(
         'should not display bitcoin for b2b plans',
         (plan) => {
             const flow: PaymentMethodFlow = 'subscription';

@@ -104,11 +104,6 @@ export enum ADDON_PREFIXES {
 }
 
 export enum ADDON_NAMES {
-    // drivepro2022
-    MEMBER_DRIVE_PRO = `${ADDON_PREFIXES.MEMBER}-drivepro2022`,
-    LUMO_DRIVE_PRO = `${ADDON_PREFIXES.LUMO}-drivepro2022`,
-    MEET_DRIVE_PRO = `${ADDON_PREFIXES.MEET}-drivepro2022`,
-
     // drivebiz2024
     MEMBER_DRIVE_BUSINESS = `${ADDON_PREFIXES.MEMBER}-drivebiz2024`,
     LUMO_DRIVE_BUSINESS = `${ADDON_PREFIXES.LUMO}-drivebiz2024`,
@@ -243,7 +238,6 @@ export enum PLANS {
     FREE = 'free',
     DRIVE = 'drive2022',
     DRIVE_1TB = 'drive1tb2025',
-    DRIVE_PRO = 'drivepro2022',
     DRIVE_BUSINESS = 'drivebiz2024',
     DRIVE_LITE = 'drivelite2024',
     PASS = 'pass2023',
@@ -299,7 +293,6 @@ export const PLAN_NAMES: Record<PLANS, string> = {
     [PLANS.VPN2024]: 'VPN Plus',
     [PLANS.DRIVE]: 'Drive Plus 200 GB',
     [PLANS.DRIVE_1TB]: 'Drive Plus 1 TB',
-    [PLANS.DRIVE_PRO]: 'Drive Essentials',
     [PLANS.DRIVE_BUSINESS]: 'Drive Professional',
     [PLANS.DRIVE_LITE]: 'Drive Lite',
     [PLANS.PASS]: 'Pass Plus',

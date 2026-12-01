@@ -6,7 +6,6 @@ import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import bundle from './logo/plan-bundle.svg';
 import driveBusiness from './logo/plan-drive-business.svg';
 import driveFree from './logo/plan-drive-free.svg';
-import drivePro from './logo/plan-drive-pro.svg';
 import drive from './logo/plan-drive.svg';
 import duo from './logo/plan-duo.svg';
 import family from './logo/plan-family.svg';
@@ -64,7 +63,6 @@ export type CustomLogoPlanName =
     | PLANS.LUMO
     | PLANS.LUMO_BUSINESS
     | PLANS.VPN_PRO
-    | PLANS.DRIVE_PRO
     | PLANS.DRIVE_BUSINESS;
 
 interface Props extends ComponentPropsWithoutRef<'img'> {
@@ -138,9 +136,6 @@ const getSrc = ({ planName, app, dark }: Pick<Props, 'planName' | 'app' | 'dark'
     }
     if (planName === PLANS.VPN_PRO) {
         return vpnPro;
-    }
-    if (planName === PLANS.DRIVE_PRO) {
-        return drivePro;
     }
     if (planName === PLANS.DRIVE_BUSINESS) {
         return driveBusiness;

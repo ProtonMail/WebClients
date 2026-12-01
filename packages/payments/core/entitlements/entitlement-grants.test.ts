@@ -88,13 +88,13 @@ describe('getEntitlementsPerPlan', () => {
 
     it('multiplies Sum merge quantity by the number of times the addon is bought', () => {
         const catalog = makeCatalog(
-            [{ Name: PLANS.DRIVE_PRO, Entitlements: [valueEntry(EntitlementName.MaxSpace, 100)] }],
-            [{ Name: ADDON_NAMES.MEMBER_DRIVE_PRO, Entitlements: [valueEntry(EntitlementName.MaxSpace, 50)] }]
+            [{ Name: PLANS.DRIVE_BUSINESS, Entitlements: [valueEntry(EntitlementName.MaxSpace, 100)] }],
+            [{ Name: ADDON_NAMES.MEMBER_DRIVE_BUSINESS, Entitlements: [valueEntry(EntitlementName.MaxSpace, 50)] }]
         );
 
         const result = getEntitlementsPerPlan(catalog, {
-            [PLANS.DRIVE_PRO]: 1,
-            [ADDON_NAMES.MEMBER_DRIVE_PRO]: 2,
+            [PLANS.DRIVE_BUSINESS]: 1,
+            [ADDON_NAMES.MEMBER_DRIVE_BUSINESS]: 2,
         });
 
         expect(result).toEqual([
@@ -116,21 +116,21 @@ describe('getEntitlementsPerPlan', () => {
         const catalog = makeCatalog(
             [
                 {
-                    Name: PLANS.DRIVE_PRO,
+                    Name: PLANS.DRIVE_BUSINESS,
                     Entitlements: [valueEntry(EntitlementName.MaxDedicatedIps, 1, EntitlementMergeStrategy.Max)],
                 },
             ],
             [
                 {
-                    Name: ADDON_NAMES.MEMBER_DRIVE_PRO,
+                    Name: ADDON_NAMES.MEMBER_DRIVE_BUSINESS,
                     Entitlements: [valueEntry(EntitlementName.MaxDedicatedIps, 2, EntitlementMergeStrategy.Max)],
                 },
             ]
         );
 
         const result = getEntitlementsPerPlan(catalog, {
-            [PLANS.DRIVE_PRO]: 1,
-            [ADDON_NAMES.MEMBER_DRIVE_PRO]: 2,
+            [PLANS.DRIVE_BUSINESS]: 1,
+            [ADDON_NAMES.MEMBER_DRIVE_BUSINESS]: 2,
         });
 
         expect(result).toEqual([
@@ -160,12 +160,18 @@ describe('getEntitlementsPerPlan', () => {
 
     it('returns the same result when the same catalog object is used twice', () => {
         const catalog = makeCatalog(
-            [{ Name: PLANS.DRIVE_PRO, Entitlements: [valueEntry(EntitlementName.MaxSpace, 100)] }],
-            [{ Name: ADDON_NAMES.MEMBER_DRIVE_PRO, Entitlements: [valueEntry(EntitlementName.MaxSpace, 50)] }]
+            [{ Name: PLANS.DRIVE_BUSINESS, Entitlements: [valueEntry(EntitlementName.MaxSpace, 100)] }],
+            [{ Name: ADDON_NAMES.MEMBER_DRIVE_BUSINESS, Entitlements: [valueEntry(EntitlementName.MaxSpace, 50)] }]
         );
 
-        const first = getEntitlementsPerPlan(catalog, { [PLANS.DRIVE_PRO]: 1, [ADDON_NAMES.MEMBER_DRIVE_PRO]: 2 });
-        const second = getEntitlementsPerPlan(catalog, { [PLANS.DRIVE_PRO]: 1, [ADDON_NAMES.MEMBER_DRIVE_PRO]: 2 });
+        const first = getEntitlementsPerPlan(catalog, {
+            [PLANS.DRIVE_BUSINESS]: 1,
+            [ADDON_NAMES.MEMBER_DRIVE_BUSINESS]: 2,
+        });
+        const second = getEntitlementsPerPlan(catalog, {
+            [PLANS.DRIVE_BUSINESS]: 1,
+            [ADDON_NAMES.MEMBER_DRIVE_BUSINESS]: 2,
+        });
 
         expect(first).toEqual([
             { name: EntitlementName.MaxSpace, quantity: 200, scope: EntitlementScope.Organization },
@@ -212,31 +218,36 @@ describe('getEntitlementsPerPlan merge strategies', () => {
             [],
             [
                 {
-                    Name: ADDON_NAMES.MEMBER_DRIVE_PRO,
+                    Name: ADDON_NAMES.MEMBER_DRIVE_BUSINESS,
                     Entitlements: [valueEntry(EntitlementName.MaxSpace, 100, unknownStrategy)],
                 },
             ]
         );
 
-        expect(getEntitlementsPerPlan(catalog, { [ADDON_NAMES.MEMBER_DRIVE_PRO]: 3 })).toEqual([
+        expect(getEntitlementsPerPlan(catalog, { [ADDON_NAMES.MEMBER_DRIVE_BUSINESS]: 3 })).toEqual([
             { name: EntitlementName.MaxSpace, quantity: 100, scope: EntitlementScope.Organization },
         ]);
     });
 
     it('falls back to Max when the first entry declares an unknown merge strategy', () => {
         const catalog = makeCatalog(
-            [{ Name: PLANS.DRIVE_PRO, Entitlements: [valueEntry(EntitlementName.MaxSpace, 100, unknownStrategy)] }],
             [
                 {
-                    Name: ADDON_NAMES.MEMBER_DRIVE_PRO,
+                    Name: PLANS.DRIVE_BUSINESS,
+                    Entitlements: [valueEntry(EntitlementName.MaxSpace, 100, unknownStrategy)],
+                },
+            ],
+            [
+                {
+                    Name: ADDON_NAMES.MEMBER_DRIVE_BUSINESS,
                     Entitlements: [valueEntry(EntitlementName.MaxSpace, 250, unknownStrategy)],
                 },
             ]
         );
 
-        expect(getEntitlementsPerPlan(catalog, { [PLANS.DRIVE_PRO]: 1, [ADDON_NAMES.MEMBER_DRIVE_PRO]: 2 })).toEqual([
-            { name: EntitlementName.MaxSpace, quantity: 250, scope: EntitlementScope.Organization },
-        ]);
+        expect(
+            getEntitlementsPerPlan(catalog, { [PLANS.DRIVE_BUSINESS]: 1, [ADDON_NAMES.MEMBER_DRIVE_BUSINESS]: 2 })
+        ).toEqual([{ name: EntitlementName.MaxSpace, quantity: 250, scope: EntitlementScope.Organization }]);
     });
 
     it('maxes the addon contribution when the plan entry declares Max and the addon declares Sum', () => {

@@ -27,8 +27,6 @@ const useUpgradableOptions = (variant: 'user' | 'organization') => {
         switch (currentPlan) {
             case PLANS.VPN_PRO:
                 return [PLANS.VPN_BUSINESS];
-            case PLANS.DRIVE_PRO:
-                return [PLANS.DRIVE_BUSINESS];
             case PLANS.PASS_PRO:
                 return [PLANS.PASS_BUSINESS];
             case PLANS.MAIL_PRO:

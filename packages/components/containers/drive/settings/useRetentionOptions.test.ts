@@ -66,21 +66,17 @@ describe('useRetentionOptions', () => {
         });
     });
 
-    it.each([
-        PLANS.DRIVE,
-        PLANS.BUNDLE,
-        PLANS.FAMILY,
-        PLANS.DRIVE_PRO,
-        PLANS.BUNDLE_PRO_2024,
-        PLANS.BUNDLE_BIZ_2025,
-    ] as const)('enables every option for %s', (plan) => {
-        expect(renderRetentionOptions({ subscriptionPlans: [plan], revisionRetentionDays: 30 })).toEqual({
-            disabled: [],
-            upsell: [],
-            canUpsellFree: false,
-            canContactSalesForLongerHistory: false,
-        });
-    });
+    it.each([PLANS.DRIVE, PLANS.BUNDLE, PLANS.FAMILY, PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_BIZ_2025] as const)(
+        'enables every option for %s',
+        (plan) => {
+            expect(renderRetentionOptions({ subscriptionPlans: [plan], revisionRetentionDays: 30 })).toEqual({
+                disabled: [],
+                upsell: [],
+                canUpsellFree: false,
+                canContactSalesForLongerHistory: false,
+            });
+        }
+    );
 
     it('disables and upsells 10 years for a drivebiz2024 admin', () => {
         expect(

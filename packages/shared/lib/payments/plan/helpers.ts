@@ -83,7 +83,6 @@ export function getAddonNameByPlan(addonPrefix: ADDON_PREFIXES, planName: PLANS)
 const b2bPlans: Set<PLANS | ADDON_NAMES> = new Set([
     PLANS.MAIL_PRO,
     PLANS.MAIL_BUSINESS,
-    PLANS.DRIVE_PRO,
     PLANS.DRIVE_BUSINESS,
     PLANS.BUNDLE_PRO,
     PLANS.BUNDLE_PRO_2024,
@@ -216,27 +215,6 @@ export const getIsSsoAvailable = ({
 
 export const getHasSsoUpsell = (subscriptions: SubscriptionWithPlanNames[]) =>
     hasSubscriptionWithPlan(subscriptions, ssoUpsellPlans);
-
-export const getHasProPlan = (planName?: PLANS) => {
-    return (
-        planName &&
-        [PLANS.VPN_PRO, PLANS.PASS_PRO, PLANS.MAIL_PRO, PLANS.DRIVE_PRO].some((ssoPlanName) => ssoPlanName === planName)
-    );
-};
-
-export const getHasBusinessProductPlan = (planName?: PLANS) => {
-    return (
-        planName &&
-        [
-            PLANS.MAIL_BUSINESS,
-            PLANS.PASS_BUSINESS,
-            PLANS.VPN_BUSINESS,
-            PLANS.LUMO_BUSINESS,
-            PLANS.VPN_PASS_BUNDLE_BUSINESS,
-            PLANS.MEET_BUSINESS,
-        ].some((otherPlanName) => otherPlanName === planName)
-    );
-};
 
 export const getHasSomeDrivePlusPlan = (planName?: PLANS | ADDON_NAMES) => {
     return planName && [PLANS.DRIVE, PLANS.DRIVE_1TB].some((otherPlanName) => otherPlanName === planName);

@@ -23,7 +23,7 @@ const getDefaultInitialStorage = (organization: Organization | undefined) => {
     if (isFamilyOrg || organization?.PlanName === PLANS.VISIONARY) {
         return 500 * sizeUnits.GB;
     }
-    if ([PLANS.DRIVE_PRO, PLANS.DRIVE_BUSINESS].includes(organization?.PlanName as any)) {
+    if (organization?.PlanName === PLANS.DRIVE_BUSINESS) {
         return sizeUnits.TB;
     }
     return 5 * sizeUnits.GB;

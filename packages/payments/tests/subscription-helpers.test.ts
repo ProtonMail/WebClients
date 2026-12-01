@@ -191,7 +191,7 @@ describe('hasSomeAddOn', () => {
 
         const result = hasSomeAddonOrPlan(subscription, [
             ADDON_NAMES.MEMBER_SCRIBE_BUNDLE_PRO,
-            ADDON_NAMES.MEMBER_DRIVE_PRO,
+            ADDON_NAMES.MEMBER_DRIVE_BUSINESS,
         ]);
         expect(result).toEqual(true);
     });
@@ -202,7 +202,10 @@ describe('hasSomeAddOn', () => {
             Plans: [...subscription.Plans, { ...defaultPlan, Name: ADDON_NAMES.MEMBER_SCRIBE_BUNDLE_PRO, Quantity: 1 }],
         };
 
-        const result = hasSomeAddonOrPlan(subscription, [ADDON_NAMES.MEMBER_DRIVE_PRO, ADDON_NAMES.MEMBER_VPN_PRO]);
+        const result = hasSomeAddonOrPlan(subscription, [
+            ADDON_NAMES.MEMBER_DRIVE_BUSINESS,
+            ADDON_NAMES.MEMBER_VPN_PRO,
+        ]);
         expect(result).toEqual(false);
     });
 });
@@ -273,7 +276,6 @@ describe('isCancellableOnlyViaSupport', () => {
             PLANS.BUNDLE_PRO_2024,
             PLANS.BUNDLE_BIZ_2025,
             PLANS.DRIVE,
-            PLANS.DRIVE_PRO,
             PLANS.DUO,
             PLANS.FAMILY,
             PLANS.FREE,
