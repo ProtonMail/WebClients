@@ -63,27 +63,40 @@ describe('toTimelineSeries', () => {
         });
     });
 
-    describe('a timeline span with gaps, where the last unbroken run survives', () => {
+    describe('a timeline span with gaps, where every missed slot is kept as a gap', () => {
         it.each([
-            { shape: 'a gap at the start', reported: [GAP, GAP, 5, 6], drawn: { s2: 5, s3: 6 } },
-            { shape: 'a hole in the middle', reported: [1, 2, GAP, 7, 8], drawn: { s3: 7, s4: 8 } },
-            { shape: 'several holes', reported: [1, GAP, 2, GAP, 3, 4], drawn: { s4: 3, s5: 4 } },
-            { shape: 'a gap at the end', reported: [1, 2, GAP, GAP], drawn: { s0: 1, s1: 2 } },
-            { shape: 'a gap at each end', reported: [GAP, 1, 2, GAP], drawn: { s1: 1, s2: 2 } },
-            { shape: 'a hole and then a gap at the end', reported: [1, GAP, 9, GAP], drawn: { s2: 9 } },
+            { shape: 'a gap at the start', reported: [GAP, GAP, 5, 6], drawn: { s0: GAP, s1: GAP, s2: 5, s3: 6 } },
+            {
+                shape: 'a hole in the middle',
+                reported: [1, 2, GAP, 7, 8],
+                drawn: { s0: 1, s1: 2, s2: GAP, s3: 7, s4: 8 },
+            },
+            {
+                shape: 'several holes',
+                reported: [1, GAP, 2, GAP, 3, 4],
+                drawn: { s0: 1, s1: GAP, s2: 2, s3: GAP, s4: 3, s5: 4 },
+            },
+            { shape: 'a gap at the end', reported: [1, 2, GAP, GAP], drawn: { s0: 1, s1: 2, s2: GAP, s3: GAP } },
+            { shape: 'a gap at each end', reported: [GAP, 1, 2, GAP], drawn: { s0: GAP, s1: 1, s2: 2, s3: GAP } },
+            {
+                shape: 'a hole and then a gap at the end',
+                reported: [1, GAP, 9, GAP],
+                drawn: { s0: 1, s1: GAP, s2: 9, s3: GAP },
+            },
             { shape: 'one lone reading', reported: [3], drawn: { s0: 3 } },
-            { shape: 'nothing but gaps', reported: [GAP, GAP], drawn: NOTHING_DRAWN },
+            { shape: 'nothing but gaps', reported: [GAP, GAP], drawn: { s0: GAP, s1: GAP } },
             { shape: 'no slots at all', reported: [], drawn: NOTHING_DRAWN },
-        ])('resolves a server reporting $shape', ({ reported, drawn }) => {
+        ])('keeps every slot of a server reporting $shape', ({ reported, drawn }) => {
             expect(drawnFrom(reported)).toEqual(drawn);
         });
 
-        it('timestamps a surviving reading from its own slot, not from its place in the line', () => {
-            const { points } = toTimelineSeries(serverReporting([GAP, GAP, GAP, 4, 5]), timelineSpanOf(5));
+        it('timestamps every slot from its own place in the timeline span, a gap included', () => {
+            const { points } = toTimelineSeries(serverReporting([4, GAP, 5]), timelineSpanOf(3));
 
             expect(points).toEqual([
-                { timestamp: startOfSlot(3), value: 4 },
-                { timestamp: startOfSlot(4), value: 5 },
+                { timestamp: startOfSlot(0), value: 4 },
+                { timestamp: startOfSlot(1), value: GAP },
+                { timestamp: startOfSlot(2), value: 5 },
             ]);
         });
     });
@@ -97,7 +110,7 @@ describe('toTimelineSeries', () => {
                 drawn: { s0: 1, s1: 2, s2: 3, s3: 4 },
             },
             { shape: 'fewer readings than slots', reported: [1, 2], slots: 5, drawn: { s0: 1, s1: 2 } },
-        ])('draws only the slots the timeline span declares, given $shape', ({ reported, slots, drawn }) => {
+        ])('draws only slots both the span and the response hold, given $shape', ({ reported, slots, drawn }) => {
             expect(drawnFrom(reported, timelineSpanOf(slots))).toEqual(drawn);
         });
 
