@@ -29,7 +29,7 @@ import { CURRENCIES, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
 import type { Currency, PaymentStatus } from '@proton/payments/core/interface';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import { getHas2025OfferCoupon, getUpgradedPlan, getValidCycle } from '@proton/payments/core/subscription/helpers';
-import { canStartPurchase } from '@proton/payments/core/subscription/purchase-eligibility';
+import { isCheckoutBlockedByStoreSubscriptions } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { getApiError, getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
@@ -307,7 +307,7 @@ const SubscribeAccount = ({
         return <PromotionAlreadyApplied />;
     }
 
-    if (!canStartPurchase(multiSubscriptionContext, plan)) {
+    if (isCheckoutBlockedByStoreSubscriptions(multiSubscriptionContext, plan)) {
         return (
             <div className="h-full flex flex-column justify-center items-center bg-norm text-center">
                 <div className="max-w-custom p-11" style={{ '--max-w-custom': '33.3rem' }}>
