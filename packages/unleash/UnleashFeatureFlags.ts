@@ -39,7 +39,6 @@ enum AccountFeatureFlag {
     ServiceAccounts = 'ServiceAccounts',
     SessionVerificationViaNotification = 'SessionVerificationViaNotification',
     ShowLiteAppCheckoutV2 = 'ShowLiteAppCheckoutV2',
-    ShowSignInRestrictionToggle = 'ShowSignInRestrictionToggle',
     SpacesAvailable = 'SpacesAvailable',
     VisionarySignup = 'VisionarySignup',
     VpnBitcoinPaymentMethod = 'VpnBitcoinPaymentMethod',

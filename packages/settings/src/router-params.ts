@@ -58,7 +58,6 @@ export type Flags = {
     isReferralProgramEnabled: boolean;
     isReferralBusinessEnabled: boolean;
     isDriveEasySwitchNewUIEnabled: boolean;
-    showSignInRestrictionToggle: boolean;
     isMemberResetEnabled: boolean;
 };
 

@@ -63,7 +63,6 @@ import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/Organi
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { getIsNonDefault, sortAddresses } from '@proton/shared/lib/mail/addresses';
 import addressesImg from '@proton/styles/assets/img/illustrations/new-upsells-img/addresses.svg';
-import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 import move from '@proton/utils/move';
 
@@ -194,8 +193,7 @@ const AddressesUser = ({
         useModalState();
     const { byoeAddressesAvailableCount, maxBYOEAddresses } = useBYOEAddressesCounts();
     const [userSettings] = useUserSettings();
-    const showSignInRestrictionToggle = useFlag('ShowSignInRestrictionToggle');
-    const isSignInRestricted = showSignInRestrictionToggle && getIsSignInRestricted(userSettings.LoginIdentifierPolicy);
+    const isSignInRestricted = getIsSignInRestricted(userSettings.LoginIdentifierPolicy);
 
     const showClaimProtonAddressButton =
         getIsBYOEOnlyAccount(addresses) && user.isFree && getIsBYOEOnlyAccount(addresses);

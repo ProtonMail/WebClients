@@ -18,7 +18,6 @@ export const defaultFlags: Flags = {
     isReferralProgramEnabled: false,
     isReferralBusinessEnabled: false,
     isDriveEasySwitchNewUIEnabled: false,
-    showSignInRestrictionToggle: false,
     isMemberResetEnabled: false,
     canDisplayNonPrivateEmailPhone: false,
     isScribeEnabled: false,
