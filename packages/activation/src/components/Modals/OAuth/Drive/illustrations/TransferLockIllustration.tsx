@@ -24,7 +24,6 @@ interface Palette {
     arrowOpacity: number;
     lock: string;
     lockLight: string;
-    surface: string;
     cursor: string;
     cursorRim: string;
     button: string;
@@ -39,7 +38,6 @@ const LIGHT_PALETTE: Palette = {
     arrowOpacity: 0.5,
     lock: '#39BA71',
     lockLight: '#E7FEE9',
-    surface: '#FFFFFF',
     cursor: '#16161A',
     cursorRim: '#FFFFFF',
     button: '#FFFFFF',
@@ -54,7 +52,6 @@ const DARK_PALETTE: Palette = {
     arrowOpacity: 1,
     lock: '#39BA71',
     lockLight: '#143627',
-    surface: '#000000',
     cursor: '#F5F5F5',
     cursorRim: '#0B0B0C',
     button: '#1F1F26',
@@ -291,6 +288,7 @@ const abs = (ms: number) => ms / DURATION;
 const OUTRO_FROM = INTRO_DONE + LOCK_HOLD;
 const OUTRO_TO = OUTRO_FROM + 480;
 
+/** Render on a `bg-weak` surface: the ring around the lock badge is drawn in `--background-weak`. */
 export const TransferLockIllustration = () => {
     const { information } = useTheme();
 
@@ -1095,7 +1093,8 @@ export const TransferLockIllustration = () => {
                                             fill="none"
                                             className="absolute inset-0 w-full h-full block"
                                         >
-                                            <circle cx="20" cy="20" r="20" fill={palette.surface} />
+                                            {/* Same colour as the panel behind the illustration, so the ring reads as a gap, not a halo */}
+                                            <circle cx="20" cy="20" r="20" style={{ fill: 'var(--background-weak)' }} />
                                         </svg>
                                     </div>
 

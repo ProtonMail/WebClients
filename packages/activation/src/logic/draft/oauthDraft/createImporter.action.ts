@@ -227,13 +227,7 @@ export const createImporterThunk = createAsyncThunk<ImporterData, Props, EasySwi
                                     errorCode: code,
                                 };
                             }
-                            if (code === IMPORT_ERROR.ACCOUNT_DOES_NOT_EXIST) {
-                                return {
-                                    importType: product,
-                                    error: c('Error').t`No drive found to import`,
-                                    errorCode: code,
-                                };
-                            }
+                            // The server message is translated. Code 2011 means NOT_ALLOWED here, not ACCOUNT_DOES_NOT_EXIST.
                             return {
                                 importType: product,
                                 error: message || c('Error').t`Unexpected error, we can't import the files`,
