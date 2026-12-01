@@ -81,6 +81,9 @@
       "Close": [
         "Sluiten"
       ],
+      "Close this banner": [
+        "Sluit deze banner"
+      ],
       "Collaborate on documents": [
         "Samenwerken aan documenten"
       ],
@@ -147,6 +150,9 @@
       ],
       "Don't ask again for this tool": [
         "Vraag niet opnieuw voor deze tool"
+      ],
+      "Don't show this again": [
+        "Laat dit niet meer zien"
       ],
       "Done": [
         "Klaar"
@@ -2329,9 +2335,6 @@
       ],
       "Thinking mode": [
         "Denkmodus"
-      ],
-      "Tool calls": [
-        "Tool-aanroepen"
       ],
       "Total tokens": [
         "Totaal tokens"
@@ -6812,6 +6815,9 @@
       "default email address": [
         "standaard e-mailadres"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Kortingen zijn gebaseerd op de standaard maandelijkse prijzen. Uw abonnement wordt verlengd tegen het standaard jaartarief wanneer de factureringscyclus eindigt."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Ontdek nieuwe functies ontgrendeld en begin direct met het gebruik ervan!"
       ],
@@ -9390,6 +9396,10 @@
       "${ cycle } month": [
         "${ cycle } maand",
         "${ cycle } maanden"
+      ],
+      "${ months } month plan": [
+        "${ months } maand abonnement",
+        "${ months } maanden abonnement"
       ]
     },
     "plus_block": {

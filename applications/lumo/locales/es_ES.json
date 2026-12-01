@@ -90,6 +90,9 @@
       "Close": [
         "Cerrar"
       ],
+      "Close this banner": [
+        "Cerrar este banner"
+      ],
       "Collaborate on documents": [
         "Colabora en documentos"
       ],
@@ -156,6 +159,9 @@
       ],
       "Don't ask again for this tool": [
         "No volver a preguntar por esta herramienta"
+      ],
+      "Don't show this again": [
+        "No mostrar esto de nuevo"
       ],
       "Done": [
         "Hecho"
@@ -411,6 +417,9 @@
       ],
       "Sign out of all accounts": [
         "Cerrar sesión en todas las cuentas"
+      ],
+      "Special Offer": [
+        "Oferta especial"
       ],
       "Submit": [
         "Enviar"
@@ -1027,9 +1036,15 @@
       "Add": [
         "Añadir"
       ],
+      "Add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }": [
+        "Agregue ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }"
+      ],
       "Add ${ selectedCount } sheet": [
         "Añadir ${ selectedCount } hoja",
         "Añadir ${ selectedCount } hojas"
+      ],
+      "Add API credits": [
+        "Agregar créditos API"
       ],
       "Add file to ${ DRIVE_APP_NAME }": [
         "Añadir archivo a ${ DRIVE_APP_NAME }"
@@ -1175,6 +1190,12 @@
       "Manage Subscription": [
         "Gestionar suscripción"
       ],
+      "Manage subscription": [
+        "Gestionar suscripción"
+      ],
+      "Mixed tools example": [
+        "Ejemplo de herramientas combinadas"
+      ],
       "New chat": [
         "Nuevo chat"
       ],
@@ -1214,6 +1235,9 @@
       "Send message": [
         "Enviar mensaje"
       ],
+      "Server-side tools example": [
+        "Ejemplo de herramientas del lado del servidor"
+      ],
       "Set up a connector": [
         "Configurar un conector"
       ],
@@ -1249,6 +1273,9 @@
       ],
       "Toggle API access for ${ member.name }": [
         "Activar o desactivar el acceso a la API de ${ member.name }"
+      ],
+      "Toggle API access for everyone": [
+        "Acceso intercambiable de API para todos"
       ],
       "Top up balance": [
         "Recargar saldo"
@@ -1315,6 +1342,9 @@
       ]
     },
     "collider_2025: Badge": {
+      "${ BRAND_NAME } Business": [
+        "${ BRAND_NAME } Negocios"
+      ],
       "Beta": [
         "Beta"
       ],
@@ -1598,6 +1628,9 @@
       ],
       "Create and revoke keys for your own programmatic access. Each key is shown only once.": [
         "Crea y revoca claves para tu acceso programático. Cada clave solo se muestra una vez."
+      ],
+      "Download your full chat history as a ZIP archive.": [
+        "Descarga tu historial completo de chat en un archivo ZIP."
       ],
       "Enable web search by default in new chats.": [
         "Activa la búsqueda web de forma predeterminada en los nuevos chats."
@@ -2240,9 +2273,18 @@
         "${ LUMO_SHORT_APP_NAME } puede buscar en ${ searchableFiles } de ${ totalFiles } archivo en esta carpeta. Vincula una carpeta más pequeña para incluir el resto.",
         "${ LUMO_SHORT_APP_NAME } puede buscar en ${ searchableFiles } de los ${ totalFiles } archivos de esta carpeta. Vincula una carpeta más pequeña para incluir el resto."
       ],
+      "${ LUMO_SHORT_APP_NAME } never runs your functions. When the model wants one, the response ends with ${ toolCallsReason } and lists the calls with their JSON-encoded arguments. Run them, then repeat the request with the assistant message you received and one ${ toolRole } message per call, matched by ${ toolCallId }. Send the same tools again, and loop until the model stops asking.": [
+        "${ LUMO_SHORT_APP_NAME } nunca ejecuta sus funciones. Cuando el modelo requiere una, la respuesta termina con ${ toolCallsReason } y enlista las llamadas con sus argumentos JSON cifrados. Ejecútelos y luego repita la solicitud con el mensaje del asistente que recibió y un mensaje ${ toolRole } por llamada, combinado por ${ toolCallId }. Envíe las mismas herramientas otra vez y repita hasta que el modelo deje de preguntar."
+      ],
       "${ onDemandCount } large file is read on demand: ${ LUMO_SHORT_APP_NAME } looks up the parts it needs instead of loading it all.": [
         "${ onDemandCount } archivo grande se lee bajo demanda: ${ LUMO_SHORT_APP_NAME } busca las partes que necesita en lugar de cargarlo todo.",
         "${ onDemandCount } archivos grandes se leen bajo demanda: ${ LUMO_SHORT_APP_NAME } busca las partes que necesita en lugar de cargarlos todos."
+      ],
+      "${ planName } doesn't include ${ LUMO_SHORT_APP_NAME }": [
+        "${ planName } no incluye ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ planName } doesn't include a ${ LUMO_SHORT_APP_NAME } plan": [
+        "${ planName } no incluye un plan ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ unchangedCount } chat-based memory stays the same.": [
         "${ unchangedCount } recuerdo basado en el chat se mantiene igual.",
@@ -2270,6 +2312,9 @@
       ],
       "Add ${ LUMO_APP_NAME }": [
         "Añadir ${ LUMO_APP_NAME }"
+      ],
+      "Add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } for your organization.": [
+        "Agregue ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } a su organización."
       ],
       "Add from ${ DRIVE_SHORT_APP_NAME }": [
         "Añadir desde ${ DRIVE_SHORT_APP_NAME }"
@@ -2310,6 +2355,9 @@
       "Ask your organization administrator to assign a ${ LUMO_SHORT_APP_NAME } seat to your account to use the API.": [
         "Pide al administrador de tu organización que asigne una licencia de ${ LUMO_SHORT_APP_NAME } a tu cuenta para usar la API."
       ],
+      "Ask your organization's admin to assign you a seat.": [
+        "Consulte con el administrador de su organización para asignarle un lugar."
+      ],
       "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
         "Asigna una licencia de ${ LUMO_SHORT_APP_NAME } para crear una clave de API personal."
       ],
@@ -2330,6 +2378,12 @@
       ],
       "Be cautious of unfamiliar domains or excessive subdomains": [
         "Ten precaución con dominios desconocidos o subdominios excesivos"
+      ],
+      "Besides standard chunks, a streamed response can contain ${ toolCallEvent } events when a server-side tool call starts and ${ toolResultEvent } events when it finishes, paired by id. ${ LUMO_SHORT_APP_NAME } has already run those tools: use the events to show progress or sources. Calls to your own functions only arrive in ${ toolCallsDelta }. Skip any event you do not recognise.": [
+        "Además de los bloques estándar, una respuesta emitida puede contener eventos ${ toolCallEvent } cuando una llamada de la herramienta del lado del servidor comienza y eventos ${ toolResultEvent } cuando termina, combinado con id. ${ LUMO_SHORT_APP_NAME } ya ha ejecutado esas herramientas: utilice los eventos para mostrar el progreso o las fuentes. Las llamadas a sus propias funciones solamente llegan en ${ toolCallsDelta }. Excluya cualquier evento que no reconozca."
+      ],
+      "Bought on ${ storeName }. Manage or cancel it there.": [
+        "Comprado en ${ storeName }. Gestiónelo o cancélelo allá."
       ],
       "Build privacy-first assistants with streaming and persistent context.": [
         "Crea asistentes que priorizan la privacidad con streaming y contexto persistente."
@@ -2484,6 +2538,9 @@
       "Generate them from your recent chats, or add one with + above.": [
         "Genéralos desde tus chats recientes o añade uno con el botón + de arriba."
       ],
+      "Generated and edited images arrive as ${ imageDataEvent } stream events holding a base64-encoded PNG, so enable streaming when you use the image tools: a request without streaming that produces an image fails.": [
+        "Las imágenes generadas y editadas llegan como eventos de transmisión ${ imageDataEvent } que mantienen un cifrado PNG base 64, así que habilite usted la transmisión cuando utilice las herramientas de imágenes: una petición que produce una imagen sin transmisión falla."
+      ],
       "Generating…": [
         "Generando…"
       ],
@@ -2501,6 +2558,9 @@
       ],
       "In the generated code, use Authorization: Bearer, model \"auto\", stream: true, and null-safe parsing of choices[].delta (delta may be null; only append string content).": [
         "En el código generado, usa Authorization: Bearer, model \"auto\", stream: true y un análisis seguro de nulos de choices[].delta (delta puede ser null; solo añade el contenido de texto)."
+      ],
+      "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
+        "Inactiva. No puede utilizar la API ${ LUMO_APP_NAME }."
       ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Ingesta el mensaje de un cliente, clasifica la urgencia y el tema con ${ LUMO_SHORT_APP_NAME }, bifurca según si requiere escalación y, a continuación, redacta un borrador de respuesta o derívalo a un agente humano."
@@ -2529,6 +2589,9 @@
       "Loading balance…": [
         "Cargando saldo…"
       ],
+      "Loading subscription details": [
+        "Cargando los detalles de la suscripción"
+      ],
       "Loading usage…": [
         "Cargando uso…"
       ],
@@ -2543,6 +2606,9 @@
       ],
       "Manage keys after you sign in": [
         "Administra las claves después de iniciar sesión"
+      ],
+      "Managed by your organization": [
+        "Gestionado por su organización"
       ],
       "Matching files": [
         "Archivos coincidentes"
@@ -2573,6 +2639,9 @@
       ],
       "More than a year left at current usage": [
         "Queda más de un año con el uso actual"
+      ],
+      "Need more usage? Add API credits.": [
+        "¿Requiere más utilización? Agregue créditos API."
       ],
       "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
         "Nunca incrustes claves de API en paquetes del lado del cliente. Usa variables de entorno y un proxy del lado del servidor en producción."
@@ -2628,6 +2697,9 @@
       "Over capacity": [
         "Capacidad superada"
       ],
+      "Part of your family's plan": [
+        "Parte de su plan familiar"
+      ],
       "Partial content": [
         "Contenido parcial"
       ],
@@ -2651,6 +2723,9 @@
       ],
       "PDF export failed — opened the print view instead. Choose “Save as PDF” in the print dialog.": [
         "Error al exportar el PDF; se ha abierto la vista de impresión. Elige «Guardar como PDF» en el cuadro de diálogo de impresión."
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Invitación pendiente. No puede usar la ${ LUMO_APP_NAME } API hasta que lo acepten."
       ],
       "Please share what you expected": [
         "Comparte lo que esperabas"
@@ -2730,6 +2805,9 @@
       "Secure connection (encrypted)": [
         "Conexión segura (cifrada)"
       ],
+      "Send images as ${ imageUrlPart } content parts holding a base64 data URL (PNG, JPEG, GIF or WebP); remote URLs are not supported. Every image gets an ID, which the image tools take. To choose it, put one ${ imageMarker } marker per image in the text of the same message: markers are matched to images by position. Images without a marker get a generated ID. To keep working on an image ${ LUMO_SHORT_APP_NAME } generated, send it back in the assistant message that produced it, with the id from its ${ imageDataEvent } event. Keep to 10 images or fewer per request.": [
+        "Envíe imágenes como partes de contenido ${ imageUrlPart } que conserven información URL base 64 (PNG, JPEG, GIF o WebP); URLs remotas no están soportadas. Cada imagen adquiere un ID, que es el que toma la herramienta de imágenes. Para seleccionarla, coloque un marcador ${ imageMarker } por imagen en el texto del mismo mensaje: los marcadores se adjuntan a las imágenes por posición. Las imágenes sin marcador generan un ID. Para seguir trabajando en una imagen ${ LUMO_SHORT_APP_NAME } generada, envíela de regreso al mensaje del asistente que la produjo, con el id de su evento ${ imageDataEvent }. Utilice 10 imágenes o menos por petición."
+      ],
       "Set up billing and authentication before making your first API request.": [
         "Configura la facturación y la autenticación antes de hacer tu primera solicitud a la API."
       ],
@@ -2787,6 +2865,9 @@
       "Telling us which language you speak helps dictation transcribe your voice accurately.": [
         "Indicarnos qué idioma hablas ayuda al dictado a transcribir tu voz con precisión."
       ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "La API ${ LUMO_APP_NAME } está desactivada para su organización."
+      ],
       "The ${ LUMO_SHORT_APP_NAME } API gives you programmatic access to language models with ${ BRAND_NAME }'s privacy architecture built in. No data training on your requests. No tracking.": [
         "La API de ${ LUMO_SHORT_APP_NAME } te ofrece acceso programático a modelos de lenguaje con la arquitectura de privacidad de ${ BRAND_NAME } integrada. Sin entrenamiento de datos con tus solicitudes. Sin rastreo."
       ],
@@ -2835,6 +2916,21 @@
       "This shares your general sentiment and response metadata with ${ BRAND_NAME }. Your prompt and the response are not included.": [
         "Esto comparte tu opinión general y los metadatos de la respuesta con ${ BRAND_NAME }. Tu petición y la respuesta no se incluyen."
       ],
+      "To change your plan, contact your organization's admin.": [
+        "Para cambiar su plan, contacte al administrador de su organización."
+      ],
+      "To change your plan, please ask your family admin.": [
+        "Para cambiar su plan, favor de preguntar al administrador familiar."
+      ],
+      "To continue a streamed conversation, add the server-side tool calls to the messages you send next: an assistant message with the text streamed before the calls and their ${ toolCallsField } (arguments as a JSON string), one ${ toolRole } message per result (content as a JSON string), then the text streamed after the results as another assistant message.": [
+        "Para continuar una conversación transmitida, agregue las llamadas de la herramienta del lado del servidor a los mensajes que envíe a continuación: un mensaje del asistente con el texto transmitido antes de las llamadas y su ${ toolCallsField } (argumentos como una cadena JSON), un ${ toolRole } mensaje por resultado (contenido como una cadena JSON), después el texto transmitido después de los resultados como otro mensje del asistente."
+      ],
+      "To get ${ LUMO_SHORT_APP_NAME }, ask your organization's admin to add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }.": [
+        "Para obtener ${ LUMO_SHORT_APP_NAME }, consulte con el administrador de su organización para agregar ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }."
+      ],
+      "To get a ${ LUMO_SHORT_APP_NAME } plan, please ask your family admin.": [
+        "Para obtener un plan ${ LUMO_SHORT_APP_NAME }, favor de consultar con el administrador del plan familiar."
+      ],
       "To get started, please open ${ DRIVE_APP_NAME } to set up your secure storage.": [
         "Para empezar, por favor, abre ${ DRIVE_APP_NAME } para configurar tu almacenamiento seguro."
       ],
@@ -2847,17 +2943,20 @@
       "Tools": [
         "Herramientas"
       ],
+      "Tools let the model look things up, fetch live data, or act in your application. List them in the tools field of a chat completion. Server-side tools are run by ${ LUMO_SHORT_APP_NAME } and enabled by name, e.g. ${ nameOnlyTool }. Custom tools are functions in your own code, described with the OpenAI function format ${ functionTool }. Both kinds can be mixed in one request.": [
+        "Las herramientas permiten al modelo buscar cosas, encontrar datos en tiempo real, o tomar acciones en su aplicación. Las herramientas del lado del servidor y son ejecutadas por ${ LUMO_SHORT_APP_NAME } y habilitadas por nombre, por ejemplo ${ nameOnlyTool }. Las herramientas personalizadas son funciones en su propio código, descritas con el formato de función de OpenAI ${ functionTool }. Ambas se pueden combinar en una solicitud."
+      ],
       "Top up from your default payment method when your balance runs low.": [
         "Recarga desde tu método de pago predeterminado cuando tu saldo sea bajo."
       ],
       "Top up your API balance so requests can run without interruption.": [
         "Recarga tu saldo de API para que las solicitudes se ejecuten sin interrupciones."
       ],
+      "Treat tool arguments as untrusted input. Validate them before acting, and ask the user to confirm anything destructive or costly.": [
+        "Maneje las herramientas de argumentos como entradas no confiables. Valídelas antes de tomar acciones, y pida al usuario que confirme cualquier cosa destructiva o costosa."
+      ],
       "Trying...": [
         "Intentando..."
-      ],
-      "Turn on the ${ LUMO_APP_NAME } API for your organization first.": [
-        "Primero active la API ${ LUMO_APP_NAME } para su organización."
       ],
       "Unable to parse this file as a table.": [
         "No se puede analizar este archivo como una tabla."
@@ -2907,6 +3006,9 @@
       "We can help you get started with using the ${ LUMO_SHORT_APP_NAME } API. Describe what you want to automate. ${ LUMO_SHORT_APP_NAME } returns a workflow graph and sample code that calls the ${ LUMO_SHORT_APP_NAME } API.": [
         "Podemos ayudarte a dar tus primeros pasos con la API de ${ LUMO_SHORT_APP_NAME }. Describe lo que quieres automatizar. ${ LUMO_SHORT_APP_NAME } devolverá un gráfico del flujo de trabajo y un código de ejemplo que llama a la API de ${ LUMO_SHORT_APP_NAME }."
       ],
+      "When the model calls a server-side tool, ${ LUMO_SHORT_APP_NAME } runs it and the model carries on with its answer within the same request. You implement nothing. Each entry in tools must be an object: a bare string is rejected.": [
+        "Cuando el modelo llama a una herramienta del lado del servidor, ${ LUMO_SHORT_APP_NAME } lo ejecuta y el modelo continúa con su respuesta dentro de la misma petición. Usted no implementa nada. Cada entrada en las herramientas debe ser un objeto: una cadena sola se rechaza."
+      ],
       "When you submit feedback, your prompt and this response are sent to ${ BRAND_NAME } for analysis and improvement.": [
         "Cuando envíes tus comentarios, tu solicitud y esta respuesta se enviarán a ${ BRAND_NAME } para su análisis y mejora."
       ],
@@ -2918,6 +3020,12 @@
       ],
       "You have many saved memories. Optimize merges duplicate chat-based entries and keeps the list focused.": [
         "Tienes muchos recuerdos guardados. Optimizar combina las entradas duplicadas basadas en chats y mantiene la lista ordenada."
+      ],
+      "You manage this add-on for your organization": [
+        "Usted gestiona este complemento para su organización"
+      ],
+      "You manage this plan for your organization": [
+        "Usted gestiona este plan para su organización"
       ],
       "You've reached your image limit for this period.": [
         "Has alcanzado tu límite de imágenes para este periodo."
@@ -2934,8 +3042,14 @@
       "Your memories are already well organized.": [
         "Tus recuerdos ya están bien organizados."
       ],
+      "Your organization already has ${ LUMO_SHORT_APP_NAME }": [
+        "Su organización ya tiene ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Your organization has not allowed API access for your account. Contact your organization administrator to request access.": [
         "Tu organización no ha permitido el acceso a la API para tu cuenta. Contacta con el administrador de tu organización para solicitar acceso."
+      ],
+      "Your organization's plan doesn't include ${ LUMO_SHORT_APP_NAME }": [
+        "El plan de su organización no incluye ${ LUMO_SHORT_APP_NAME }"
       ],
       "Your plan doesn't include API access.": [
         "Tu plan no incluye acceso a la API."
@@ -2981,6 +3095,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ billingCycle } · ${ storeName }": [
+        "${ billingCycle } · ${ storeName }"
+      ],
       "${ formattedAmount } per 1M tokens": [
         "${ formattedAmount } por 1 M de tokens"
       ],
@@ -3007,6 +3124,9 @@
       ],
       "API access": [
         "Acceso API"
+      ],
+      "API access for everyone": [
+        "Acceso API para todos"
       ],
       "API calls": [
         "Llamadas a la API"
@@ -3052,6 +3172,9 @@
       ],
       "Context": [
         "Contexto"
+      ],
+      "Custom tools": [
+        "Herramientas personalizadas"
       ],
       "Default: ": [
         "Por defecto: "
@@ -3118,6 +3241,9 @@
       ],
       "Model and response mode": [
         "Modelo y modo de respuesta"
+      ],
+      "Monthly": [
+        "Mensualmente"
       ],
       "Monthly spending limit": [
         "Límite de gasto mensual"
@@ -3191,6 +3317,9 @@
       "Search members": [
         "Buscar miembros"
       ],
+      "Server-side tools": [
+        "Herramientas del lado del servidor"
+      ],
       "Status": [
         "Estado"
       ],
@@ -3205,9 +3334,6 @@
       ],
       "Token type": [
         "Tipo de token"
-      ],
-      "Tool calls": [
-        "Llamadas a herramientas"
       ],
       "Top up by": [
         "Recargar en"
@@ -3229,6 +3355,9 @@
       ],
       "When balance reaches": [
         "Cuando el balance alcance"
+      ],
+      "Yearly": [
+        "Anualmente"
       ],
       "You": [
         "Tú"
@@ -3314,6 +3443,9 @@
       ],
       "Overview": [
         "Información general"
+      ],
+      "Tools": [
+        "Herramientas"
       ]
     },
     "collider_2025: Notification": {
@@ -3532,6 +3664,14 @@
         "El saldo de la API de tu organización se está agotando. Ponte en contacto con el administrador de tu organización para evitar interrupciones."
       ]
     },
+    "collider_2025: Store name": {
+      "Apple App Store": [
+        "Apple App Store"
+      ],
+      "Google Play": [
+        "Google Play"
+      ]
+    },
     "collider_2025: Success": {
       "Added ${ added } memory from your chats": [
         "Se ha añadido ${ added } recuerdo de tus chats",
@@ -3603,8 +3743,17 @@
       "${ LUMO_SHORT_APP_NAME } Desktop settings": [
         "Ajustes de escritorio de ${ LUMO_SHORT_APP_NAME }"
       ],
+      "${ LUMO_SHORT_APP_NAME } Free": [
+        "${ LUMO_SHORT_APP_NAME } Gratuito"
+      ],
       "${ LUMO_SHORT_APP_NAME } Plus": [
         "${ LUMO_SHORT_APP_NAME } Plus"
+      ],
+      "${ LUMO_SHORT_APP_NAME }, included in ${ planName }": [
+        "${ LUMO_SHORT_APP_NAME }, incluido en ${ planName }"
+      ],
+      "${ LUMO_SHORT_APP_NAME }, included in your business plan": [
+        "${ LUMO_SHORT_APP_NAME }, incluido en su plan de negocio."
       ],
       "About ${ LUMO_SHORT_APP_NAME }": [
         "Acerca de ${ LUMO_SHORT_APP_NAME }"
@@ -3693,6 +3842,12 @@
       "Creations": [
         "Creaciones"
       ],
+      "Custom tools": [
+        "Herramientas personalizadas"
+      ],
+      "Data tools": [
+        "Herramientas de datos"
+      ],
       "Data visualizations": [
         "Visualizaciones de datos"
       ],
@@ -3707,6 +3862,9 @@
       ],
       "Don't lose the thread": [
         "No pierdas el hilo"
+      ],
+      "Export all chats": [
+        "Exportar todos los chats"
       ],
       "Generate an API key": [
         "Generar una clave de API"
@@ -3731,6 +3889,12 @@
       ],
       "Help improve open-source AI": [
         "Ayuda a mejorar la IA de código abierto"
+      ],
+      "Image tools": [
+        "Herramientas de imagen"
+      ],
+      "Included in your plan": [
+        "Incluido en su plan"
       ],
       "Invalid Link": [
         "Enlace no válido"
@@ -3834,11 +3998,20 @@
       "Security note:": [
         "Nota de seguridad:"
       ],
+      "Server-side tools": [
+        "Herramientas del lado del servidor"
+      ],
       "Set tasks to repeat": [
         "Establecer tareas que se repiten"
       ],
       "Skills": [
         "Habilidades"
+      ],
+      "Streaming events": [
+        "Flujo de eventos"
+      ],
+      "Subscription": [
+        "Suscripción"
       ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "Enseña a ${ LUMO_SHORT_APP_NAME } cómo trabajas"
@@ -4447,6 +4620,9 @@
       "Export": [
         "Exportar"
       ],
+      "Export available messages": [
+        "Exportar los mensajes disponibles"
+      ],
       "Favorite": [
         "Añadir a favoritos"
       ],
@@ -4623,6 +4799,9 @@
       ],
       "PowerPoint (.pptx)": [
         "PowerPoint (.pptx)"
+      ],
+      "Preparing export…": [
+        "Preparando la exportación…"
       ],
       "Preview": [
         "Vista previa"
@@ -5079,6 +5258,9 @@
       ],
       "Summarize what you achieved, what is still open, and what comes next.": [
         "Resume lo que has conseguido, lo que aún queda pendiente y cuáles son los próximos pasos."
+      ],
+      "Try ${ LUMO_SHORT_APP_NAME }": [
+        "Pruebe ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "collider_2025:Disclaimer": {
@@ -5213,6 +5395,15 @@
       ],
       "Could not upload the skill": [
         "No se ha podido subir la habilidad"
+      ],
+      "Couldn't export chat history. Try again.": [
+        "No se ha podido exportar el historial de chat. Inténtalo de nuevo."
+      ],
+      "Couldn't export this chat. Try again.": [
+        "No se ha podido exportar este chat. Inténtalo de nuevo."
+      ],
+      "Couldn't load your chat history. Check your connection and try again.": [
+        "No se ha podido cargar tu historial de chat. Comprueba tu conexión e inténtalo de nuevo."
       ],
       "Couldn't move the chat. Please try again.": [
         "No se ha podido mover el chat. Inténtalo de nuevo."
@@ -5352,8 +5543,14 @@
       "The uploaded file is not valid JSON.": [
         "El archivo subido no es un JSON válido."
       ],
+      "There are no chats to export.": [
+        "No hay chats que exportar."
+      ],
       "This archive could not be opened.": [
         "No se ha podido abrir este archivo comprimido."
+      ],
+      "This chat has no messages to export.": [
+        "Este chat no tiene mensajes que exportar."
       ],
       "This does not look like a ChatGPT or Claude export.": [
         "Esto no parece una exportación de ChatGPT ni de Claude."
@@ -5363,6 +5560,9 @@
       ],
       "This file could not be read.": [
         "No se ha podido leer este archivo."
+      ],
+      "This project has no chats to export.": [
+        "Este proyecto no tiene chats que exportar."
       ],
       "This scheduled task no longer exists. Reload the page and try again.": [
         "Esta tarea programada ya no existe. Vuelve a cargar la página e inténtalo de nuevo."
@@ -5467,9 +5667,16 @@
       "\"${ skillName }\" and its files will be deleted. This cannot be undone.": [
         "\"${ skillName }\" y sus archivos se eliminarán. Esta acción no se puede deshacer."
       ],
+      "\"${ title }\": this chat could not be exported.": [
+        "\"${ title }\": no se ha podido exportar este chat."
+      ],
       "${ activeSkillCount } skill is turned on, but your plan includes ${ maxActiveSkills }.": [
         "Hay ${ activeSkillCount } habilidad activada, pero tu plan incluye hasta un máximo de ${ maxActiveSkills }.",
         "Hay ${ activeSkillCount } habilidades activadas, pero tu plan incluye hasta un máximo de ${ maxActiveSkills }."
+      ],
+      "${ completed } of ${ total } chat prepared": [
+        "${ completed } de ${ total } chat preparado",
+        "${ completed } de ${ total } chats preparados"
       ],
       "${ connectedCount } of ${ total } connected": [
         "${ connectedCount } de ${ total } conectados"
@@ -5481,6 +5688,9 @@
       "${ fileCount } file": [
         "${ fileCount } archivo",
         "${ fileCount } archivos"
+      ],
+      "${ filename }: only the messages available on this device were exported.": [
+        "${ filename }: solo se han exportado los mensajes disponibles en este dispositivo."
       ],
       "${ finding.path }, line ${ finding.line }": [
         "${ finding.path }, línea ${ finding.line }"
@@ -5717,6 +5927,9 @@
       "Changed a selection": [
         "Selección modificada"
       ],
+      "Chats exported. Some chats are incomplete; see ${ logFilename }.": [
+        "Chats exportados. Algunos chats están incompletos; consulta ${ logFilename }."
+      ],
       "Chats from your projects will appear here.": [
         "Los chats de tus proyectos aparecerán aquí."
       ],
@@ -5734,6 +5947,12 @@
       ],
       "Checking your skills, try again in a moment.": [
         "Comprobando tus habilidades. Inténtalo de nuevo en un momento."
+      ],
+      "Choose a format for the chat files from \"${ projectTitle }\". They'll be downloaded in a ZIP archive.": [
+        "Elige un formato para los archivos de chat de \"${ projectTitle }\". Se descargarán en un archivo ZIP."
+      ],
+      "Choose a format for your chat files. They'll be downloaded in a ZIP archive.": [
+        "Elige un formato para tus archivos de chat. Se descargarán en un archivo ZIP."
       ],
       "Choose a format to export \"${ conversation.title }\":": [
         "Elige un formato para exportar «${ conversation.title }»:"
@@ -6115,6 +6334,9 @@
       "Only chats in this project can look up its chats and files.": [
         "Solo los participantes en este proyecto pueden consultar sus chats y archivos."
       ],
+      "Only messages available on this device will be exported. The export may be incomplete.": [
+        "Solo se exportarán los mensajes disponibles en este dispositivo. La exportación puede estar incompleta."
+      ],
       "Only the chat you're in.": [
         "Solo el chat en el que estás."
       ],
@@ -6274,6 +6496,9 @@
       ],
       "Skipped": [
         "Omitida"
+      ],
+      "Some chats could not be fully exported:": [
+        "No se han podido exportar completamente algunos chats:"
       ],
       "Some content, such as images and attachments, may not be included in the exported file.": [
         "Es posible que algunos contenidos, como imágenes y archivos adjuntos, no se incluyan en el archivo exportado."
@@ -6539,6 +6764,9 @@
       ],
       "You're viewing version ${ versionNumber } of ${ versionCount }, from ${ time }.": [
         "Estás viendo la versión ${ versionNumber } de ${ versionCount }, de ${ time }."
+      ],
+      "Your chat history is still loading. Try again in a moment.": [
+        "Tu historial de chat sigue cargándose. Inténtalo de nuevo en un momento."
       ],
       "Your current plan includes ${ maxActiveSkills } skill and doesn't support skill sets. Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to add them. Browse previews to see what they can do.": [
         "Tu plan actual incluye ${ maxActiveSkills } habilidad y no soporta sets de habilidades. Pide al administrador de tu organización un ${ LUMO_SHORT_APP_NAME } puesto para agregarlas. Mira las demostraciones para saber que hacen.",
@@ -7272,6 +7500,9 @@
       "S": [
         "S"
       ],
+      "Save ${ percentage }": [
+        "Ahorre ${ percentage }"
+      ],
       "Save report on this device to view it later": [
         "Guarda el informe en este dispositivo para verlo más tarde"
       ],
@@ -7529,6 +7760,9 @@
       ],
       "Day ${ day }": [
         "Día ${ day }"
+      ],
+      "Export": [
+        "Exportar"
       ],
       "Favorites": [
         "Favoritos"
@@ -8595,6 +8829,9 @@
       "Chat moved to ${ projectName }": [
         "El chat se ha movido a ${ projectName }"
       ],
+      "Chats exported": [
+        "Chats exportados"
+      ],
       "Conversation exported": [
         "Conversación exportada"
       ],
@@ -8832,6 +9069,9 @@
       "Export conversation": [
         "Exportar conversación"
       ],
+      "Export project chats": [
+        "Exportar chats del proyecto"
+      ],
       "Favorites": [
         "Favoritos"
       ],
@@ -8843,6 +9083,9 @@
       ],
       "Follow a topic": [
         "Seguir un tema"
+      ],
+      "Free": [
+        "Gratis"
       ],
       "Get started by creating a new project": [
         "Empieza creando un proyecto nuevo"
@@ -11118,6 +11361,9 @@
       "default email address": [
         "dirección de correo electrónico por defecto"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Los descuentos se calculan sobre el precio mensual estándar. Tu suscripción se renovará a la tarifa anual estándar cuando finalice el ciclo de facturación."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Descubre las nuevas funciones desbloqueadas y empieza a usarlas de inmediato."
       ],
@@ -12630,6 +12876,10 @@
         "${ n } dominio de correo electrónico personalizado",
         "${ n } dominios de correo electrónico personalizados"
       ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
+      ],
       "${ n } email address": [
         "${ n } dirección de correo electrónico",
         "${ n } direcciones/alias de correo electrónico"
@@ -13083,6 +13333,9 @@
       "For next-level password management and identity protection.": [
         "Para una gestión de contraseñas e identidad del más alto nivel."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis para siempre para equipos pequeños que quieran compartir cuentas de forma segura y gestionar usuarios."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Paga una vez y asegura tus contraseñas e identidad para siempre."
       ],
@@ -13126,11 +13379,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Protege tu calendario con cifrado de extremo a extremo. Incluye soporte para calendarios personalizados, calendarios compartidos y mucho más."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: crea, edita y colabora en documentos cifrados de extremo a extremo."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Protege tus archivos con almacenamiento cifrado en la nube. Incluye sincronización automática, intercambio de archivos cifrado y más."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Protege tus correos con cifrado de extremo a extremo. Incluye soporte para dominios de correo personalizados, 15 direcciones de correo, alias hide-my-email ilimitados y mucho más."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: crea, edita y colabora en hojas de cálculo cifradas de extremo a extremo."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Accede a contenidos bloqueados y navega de forma privada. Incluye ${ serversAndCountries }, las velocidades VPN más altas, acceso a servicios de streaming en todo el mundo, bloqueador de malware y publicidad, descargas rápidas de BitTorrent y más."
@@ -13967,6 +14226,10 @@
       "${ cycle } month": [
         "${ cycle } mes",
         "${ cycle } meses"
+      ],
+      "${ months } month plan": [
+        "Plan por ${ months } mes",
+        "Plan por ${ months } meses"
       ]
     },
     "plus_block": {
@@ -14616,6 +14879,9 @@
       "Cancel subscription?": [
         "¿Cancelar suscripción?"
       ],
+      "Captcha": [
+        "Captcha"
+      ],
       "Card verification": [
         "Verificación de la tarjeta"
       ],
@@ -14753,6 +15019,9 @@
       ],
       "Simplify password management": [
         "Simplifica la gestión de contraseñas"
+      ],
+      "Special offer": [
+        "Oferta especial"
       ],
       "Summary": [
         "Resumen"
