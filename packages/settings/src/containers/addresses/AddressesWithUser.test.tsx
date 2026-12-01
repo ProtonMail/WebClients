@@ -260,7 +260,6 @@ describe('addresses with user', () => {
 
         afterEach(() => {
             mockedUseAddresses.mockReturnValue([addresses, false]);
-            mockedUseFlag.mockReturnValue(true);
             mockLoginIdentifierPolicy(LOGIN_IDENTIFIER_POLICY.ALL);
         });
 
@@ -277,16 +276,6 @@ describe('addresses with user', () => {
         });
 
         it('keeps the current labels when not restricted', () => {
-            const { getSignInPill, getSignInOnlyLabel } = renderAddresses();
-
-            expect(getSignInPill('a@proton.me')).toBeNull();
-            expect(getSignInOnlyLabel('a@foo.bar')).not.toBeNull();
-        });
-
-        it('keeps the current labels when restricted but the flag is off', () => {
-            mockLoginIdentifierPolicy(RESTRICTED_LOGIN_IDENTIFIER_POLICY);
-            mockedUseFlag.mockReturnValue(false);
-
             const { getSignInPill, getSignInOnlyLabel } = renderAddresses();
 
             expect(getSignInPill('a@proton.me')).toBeNull();

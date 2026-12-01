@@ -314,7 +314,7 @@ export const getRoutes = ({
                 {
                     text: c('Title').t`Sign-in protection`,
                     id: 'sign-in-protection',
-                    available: flags.showSignInRestrictionToggle && getCanShowSignInRestriction({ user, addresses }),
+                    available: getCanShowSignInRestriction({ user, addresses }),
                     variant: SettingsLayoutVariant.Card,
                 },
                 {

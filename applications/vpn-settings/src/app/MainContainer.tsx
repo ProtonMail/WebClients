@@ -145,7 +145,6 @@ const MainContainerContent: FunctionComponent = () => {
     const isZoomIntegrationEnabled = !isZoomIntegrationDisabled;
     const isProtonMeetIntegrationEnabled = useFlag('NewScheduleOption');
     const isSsoForPbsEnabled = useFlag('SsoForPbs');
-    const showSignInRestrictionToggle = useFlag('ShowSignInRestrictionToggle');
     const isMemberResetEnabled = useFlag('MemberResetLink');
     const isRetentionPoliciesEnabled = useFlag('DataRetentionPolicy');
     const isAlwaysOnVpnEnabled = useFlag('B2BAlwaysOnEnabled');
@@ -201,7 +200,6 @@ const MainContainerContent: FunctionComponent = () => {
         isReferralProgramEnabled,
         isReferralBusinessEnabled: false,
         isDriveEasySwitchNewUIEnabled: false,
-        showSignInRestrictionToggle,
         isMemberResetEnabled,
     };
 

@@ -454,7 +454,6 @@ const routesDefinition = {
                             text: () => c('Title').t`Sign-in protection`,
                             to: 'sign-in-protection',
                             isVisible: ({ context }) =>
-                                !!context.flags.ShowSignInRestrictionToggle &&
                                 getCanShowSignInRestriction({
                                     user: context.user,
                                     addresses: context.addresses,

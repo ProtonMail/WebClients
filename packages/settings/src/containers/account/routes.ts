@@ -924,8 +924,7 @@ export const getAccountAppRoutes = ({
                     {
                         text: c('Title').t`Sign-in protection`,
                         id: 'sign-in-protection',
-                        available:
-                            flags.showSignInRestrictionToggle && getCanShowSignInRestriction({ user, addresses }),
+                        available: getCanShowSignInRestriction({ user, addresses }),
                         keywords: [
                             c('Label').t`Restrict sign-in to username and matching ${BRAND_NAME} addresses`,
                             c('Label').t`Restrict sign-in to username`,
