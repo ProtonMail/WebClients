@@ -360,6 +360,9 @@
       "Dismiss notification": [
         "Luk notifikation"
       ],
+      "Don't show this again": [
+        "Vis ikke igen"
+      ],
       "Done": [
         "Udført"
       ],
@@ -634,6 +637,9 @@
       "Rejoin meeting": [
         "Deltag i mødet igen"
       ],
+      "Reload": [
+        "Genindlæs"
+      ],
       "Remove ${ name }": [
         "Fjern ${ name }"
       ],
@@ -742,6 +748,9 @@
       ],
       "Speaker": [
         "Taler"
+      ],
+      "Special Offer": [
+        "Særtilbud"
       ],
       "Start an instant meeting": [
         "Start et hurtigt møde"
@@ -2580,6 +2589,12 @@
       "${ participantName } is recording": [
         "${ participantName } optager"
       ],
+      "${ participantName } joined": [
+        "${ participantName } tilsluttede sig"
+      ],
+      "${ participantName } left": [
+        "${ participantName } forlod mødet"
+      ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (dig) præsenterer"
       ],
@@ -2618,6 +2633,12 @@
       ],
       "1 reply draft": [
         "1 kladde til svar"
+      ],
+      "A participant joined": [
+        "En deltager tilsluttede sig"
+      ],
+      "A participant left": [
+        "En deltager forlod mødet"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Et telefonnummer kan kun bruges til at bekræfte én ${ BRAND_NAME }-konto"
@@ -2748,6 +2769,9 @@
       "Delete room": [
         "Slet rum"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Rabatter beregnes ud fra den normale månedspris. Dit abonnement fornyes til den årlige standardpris når faktureringsperioden udløber."
+      ],
       "Do you want people to hear you in the meeting?": [
         "Ønsker du at folk kan høre dig i mødet?"
       ],
@@ -2804,6 +2828,15 @@
       ],
       "Enter your own password (as trusted contact).": [
         "Indtast din egen adgangskode (som betroet kontakt)."
+      ],
+      "Epoch ${ epoch }": [
+        "Epoch ${ epoch }"
+      ],
+      "Epoch ${ previousEpoch } → ${ epoch }": [
+        "Epoch ${ previousEpoch } → ${ epoch }"
+      ],
+      "Error at epoch ${ epoch }": [
+        "Fejl ved epoch ${ epoch }"
       ],
       "Everyone has been disconnected from the call.": [
         "Alle er blevet afbrudt fra opkaldet."
@@ -3386,6 +3419,9 @@
       ],
       "You have too many meetings in progress": [
         "Du har for mange igangværende møder"
+      ],
+      "You joined": [
+        "Du tilsluttede dig"
       ],
       "You left ${ meetingName }": [
         "Du forlod ${ meetingName }"
@@ -4498,6 +4534,9 @@
       ],
       "Sign out": [
         "Log ud"
+      ],
+      "Special offer": [
+        "Special tilbud"
       ],
       "Starting meeting as the first participant…": [
         "Starter mødet som den første deltager…"

@@ -29,6 +29,9 @@
       "microphone muted": [
         "mikrofon tystad"
       ],
+      "Microphone muted": [
+        "Mikrofon tystad"
+      ],
       "Microphone on": [
         "Mikrofon på"
       ],
@@ -85,6 +88,9 @@
       "Background removed": [
         "Bakgrund borttagen"
       ],
+      "Blurred background applied": [
+        "Oskarp bakgrund tillämpad"
+      ],
       "Connection lost. Reconnecting…": [
         "Anslutning förlorad. Återansluter …"
       ],
@@ -99,6 +105,9 @@
       ],
       "Light ${ BRAND_NAME } background applied": [
         "Ljus ${ BRAND_NAME }-bakgrund tillämpad"
+      ],
+      "Live captions turned off": [
+        "Textning i realtid avstängd"
       ],
       "New chat message: ${ message }": [
         "Nytt chattmeddelande: ${ message }"
@@ -328,6 +337,9 @@
       "Dismiss notification": [
         "Avfärda avisering"
       ],
+      "Don't show this again": [
+        "Visa inte detta igen"
+      ],
       "Done": [
         "Klar"
       ],
@@ -427,6 +439,12 @@
       "Join": [
         "Gå med"
       ],
+      "Join and leave sounds": [
+        "Gå med och lämna ljud"
+      ],
+      "Join from ${ MEET_APP_NAME } app": [
+        "Gå med från ${ MEET_APP_NAME }-app"
+      ],
       "Join in browser": [
         "Gå med i webbläsare"
       ],
@@ -454,11 +472,17 @@
       "Leave meeting": [
         "Lämna möte"
       ],
+      "Live captions": [
+        "Textning i realtid"
+      ],
       "Lock meeting": [
         "Lås möte"
       ],
       "Lower hand": [
         "Sänk handen"
+      ],
+      "Meeting debug": [
+        "Felsökning av möte"
       ],
       "Meeting info": [
         "Mötesinfo"
@@ -468,6 +492,9 @@
       ],
       "Minimize preview": [
         "Minimera förhandsgranskning"
+      ],
+      "Mirror self view": [
+        "Spegla egen vy"
       ],
       "More info": [
         "Mer info"
@@ -519,6 +546,9 @@
       ],
       "Picture-in-picture while sharing": [
         "Bild-i-bild vid delning"
+      ],
+      "Playing back...": [
+        "Spelar tillbaka..."
       ],
       "Playing sound...": [
         "Spelar ljud …"
@@ -574,6 +604,9 @@
       ],
       "Rejoin meeting": [
         "Gå med i möte igen"
+      ],
+      "Reload": [
+        "Ladda om"
       ],
       "Remove ${ name }": [
         "Ta bort ${ name }"
@@ -645,6 +678,9 @@
       "Share screen": [
         "Dela skärm"
       ],
+      "Show captions": [
+        "Visa textning i realtid"
+      ],
       "Show options": [
         "Visa alternativ"
       ],
@@ -671,6 +707,9 @@
       ],
       "Skip to main content": [
         "Hoppa över till huvudinnehåll"
+      ],
+      "Special Offer": [
+        "Specialerbjudande"
       ],
       "Start an instant meeting": [
         "Starta ett omedelbart möte"
@@ -800,6 +839,9 @@
       ]
     },
     "Alt": {
+      "Allow live captions": [
+        "Tillåt undertexter i realtid"
+      ],
       "Audio settings": [
         "Ljudinställningar"
       ],
@@ -830,6 +872,9 @@
       "Incoming video": [
         "Inkommande video"
       ],
+      "Join and leave sounds": [
+        "Gå med och lämna ljud"
+      ],
       "Leave Meeting": [
         "Lämna möte"
       ],
@@ -838,6 +883,9 @@
       ],
       "Meeting timer": [
         "Mötestimer"
+      ],
+      "Mirror self view": [
+        "Spegla egen vy"
       ],
       "More options": [
         "Fler alternativ"
@@ -899,6 +947,9 @@
       ],
       "Backgrounds": [
         "Bakgrunder"
+      ],
+      "Blur and personal": [
+        "Oskärpa och personligt"
       ],
       "Chat": [
         "Chatt"
@@ -2005,6 +2056,9 @@
       "Could not load sharing details": [
         "Kunde inte ladda delningsdetaljer"
       ],
+      "Could not load the image preview: ${ message }": [
+        "Kunde inte ladda förhandsbilden: ${ message }"
+      ],
       "Could not read part of this file: ${ message }": [
         "Kunde inte läsa del av denna fil: ${ message }"
       ],
@@ -2429,6 +2483,9 @@
       "This image can’t be opened. Pick another one.": [
         "Denna bild kunde inte öppnas. Välj en annan."
       ],
+      "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
+        "Den här bilden är för stor. Välj en som är högst ${ maxEdge } pixlar bred och hög."
+      ],
       "This item has no image preview": [
         "Detta objekt har ingen bild förhandsgranskning"
       ],
@@ -2803,6 +2860,12 @@
       "Adding ${ name }": [
         "Lägger till ${ name }"
       ],
+      "Admit": [
+        "Släpp in"
+      ],
+      "Admitting": [
+        "Tillåter"
+      ],
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Efter uppdatering, din Mac kan komma att fråga efter ett lösenord. Skriv lösenordet du använder för att låsa upp din Mac, klicka sedan på Tillåt Alltid för att fortsätta vara inloggad. ${ learnMore }"
       ],
@@ -2833,6 +2896,9 @@
       "Attention required": [
         "Uppmärksamhet krävs"
       ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "Ljudet slutade fungera. Du kan inte höra andra och de kan inte höra dig."
+      ],
       "Author is not provided on public link": [
         "Författare är inte angiven på offentlig länk"
       ],
@@ -2854,11 +2920,17 @@
       "Camera effects": [
         "Kameraeffekter"
       ],
+      "Camera is starting": [
+        "Kamera startar"
+      ],
       "Changes are staged. Apply to rebuild the preview with the new constants.": [
         "Ändringarna är redo. Tillämpa för att bygga om förhandsgranskningen med de nya konstanterna."
       ],
       "Chat with everyone": [
         "Chatta med alla"
+      ],
+      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
+        "Kontrollera din internetanslutning och försök igen. Om det inte fungerar, prova en annan webbläsare."
       ],
       "Check your system settings to make sure that a camera is available.": [
         "Kontrollera dina systeminställningar för att se till att en kamera är tillgänglig."
@@ -2916,6 +2988,15 @@
       ],
       "Delete room": [
         "Ta bort rum"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
+      ],
+      "Do you want people to hear you in the meeting?": [
+        "Vill du att folk ska höra dig i mötet?"
+      ],
+      "Do you want people to see you in the meeting?": [
+        "Vill du att folk ska se dig i mötet?"
       ],
       "Download current logs": [
         "Ladda ner nuvarande loggar"
@@ -3010,11 +3091,17 @@
       "Get a secure meeting link then add it to your calendar": [
         "Skaffa en säker möteslänk och lägg sedan till den i din kalender"
       ],
+      "Get the best experience with the ${ protonMeet } desktop app": [
+        "Få den bästa upplevelsen med ${ protonMeet }-appen för stationär dator"
+      ],
       "Host": [
         "Värd"
       ],
       "Host has another meeting in progress": [
         "Värden har ett annat möte som pågår"
+      ],
+      "Host has disabled live captions for this meeting.": [
+        "Värden har inaktiverat textning i realtid för det här mötet."
       ],
       "Host your own secure meeting. Start a call in ${ MEET_APP_NAME } and share the link to invite anyone to join. Simple, secure, and free.": [
         "Håll ditt eget säkra möte. Starta ett samtal i ${ MEET_APP_NAME } och dela länken för att bjuda in vem som helst att gå med. Enkelt, säkert och gratis."
@@ -3066,6 +3153,9 @@
       ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Läser in kalender, vänta. Du kommer att omdirigeras till vår schemaläggningsplattform Calendly i en ny flik."
+      ],
+      "Loading captions…": [
+        "Laddar textning i realtid"
       ],
       "Loading meeting details...": [
         "Laddar mötesdetaljer …"
@@ -3144,6 +3234,9 @@
       ],
       "Microphone effects": [
         "Mikrofoneffekter"
+      ],
+      "Microphone is starting": [
+        "Mikrofon startar"
       ],
       "More options": [
         "Fler alternativ"
@@ -3229,11 +3322,20 @@
       "Participant counts don’t match": [
         "Deltagarantal matchar inte"
       ],
+      "Participants can’t use live captions": [
+        "Deltagare kan inte använda undertexter i realtid"
+      ],
+      "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
+        "Deltagare visar vilka som är anslutna just nu. MLS-medlemmar visar vilka som ingår i mötets säkerhetsgrupp. Dessa siffror kan skilja sig åt under en kort stund, men den här skillnaden har varat längre än väntat."
+      ],
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "Klistra in din ${ MEET_APP_NAME }-länk för att gå med i ett säkert möte."
       ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Aktivera åtkomst till din ${ microphoneLinkButton }${ andString }${ cameraLinkButton } för den bästa upplevelsen."
+      ],
+      "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
+        "Uppdatera ${ MEET_APP_NAME } för att fortsätta använda appen. ${ downloadUpdate }"
       ],
       "Poor connection": [
         "Dålig anslutning"
@@ -3304,6 +3406,9 @@
       "Room deleted": [
         "Rum borttaget"
       ],
+      "Run your live camera through the custom background processor. Upload an image to use as the background.": [
+        "Kör din livekamera genom processorn för anpassad bakgrund. Ladda upp en bild som ska användas som bakgrund."
+      ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "Schemalägg ditt nästa möte. Skapa ett konto för att schemalägga möten med din kalender."
       ],
@@ -3328,8 +3433,14 @@
       "Selected microphone and camera have disconnected.": [
         "Vald mikrofon och kamera har kopplats från."
       ],
+      "Selected microphone and speaker have disconnected.": [
+        "Vald mikrofon och högtalare har kopplats från."
+      ],
       "Selected microphone has disconnected.": [
         "Vald mikrofon har kopplats från."
+      ],
+      "Selected speaker and camera have disconnected.": [
+        "Vald högtalare och kamera har kopplats från."
       ],
       "Selected speaker has disconnected.": [
         "Vald högtalare har kopplats från."
@@ -3343,8 +3454,14 @@
       "Set up a permanent meeting room for your team or clients": [
         "Ställ in ett permanent mötesrum för ditt team eller klienter"
       ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Ställ in din enhet så att datum och tid uppdateras automatiskt, och försök sedan igen."
+      ],
       "Share screen": [
         "Dela skärm"
+      ],
+      "Show live captions?": [
+        "Visa textning i realtid?"
       ],
       "Sign in": [
         "Logga in"
@@ -3405,6 +3522,9 @@
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
         "Det här mötet har nått tidsgränsen för ett kostnadsfritt paket. Uppgradera för att förlänga din möteslängd i framtida samtal."
+      ],
+      "This meeting reached the time limit.": [
+        "Mötet nådde tidsgränsen."
       ],
       "This recording will be permanently deleted from this device. This action cannot be undone.": [
         "Denna inspelning kommer att tas bort permanent från denna enhet. Denna åtgärd kan inte ångras."
@@ -3481,6 +3601,9 @@
       "Virtual background initializing": [
         "Virtuell bakgrund initieras"
       ],
+      "Waiting for speech…": [
+        "Väntar på tal..."
+      ],
       "Waiting since ${ receivedTime }": [
         "Väntar sedan ${ receivedTime }"
       ],
@@ -3538,6 +3661,9 @@
       "You need a paid ${ MEET_SHORT_APP_NAME } or Workspace plan for this feature. Contact your organization admin to upgrade.": [
         "Du behöver ett betalt ${ MEET_SHORT_APP_NAME }- eller Workspace-paket för denna funktion. Kontakta din organisationsadministratör för att uppgradera."
       ],
+      "You were removed from ${ meetingName }": [
+        "Du togs bort från ${ meetingName }"
+      ],
       "You were removed from the meeting": [
         "Du togs bort från mötet"
       ],
@@ -3553,11 +3679,17 @@
       "Your always available meeting room": [
         "Ditt alltid åtkomliga mötesrum"
       ],
+      "Your camera is still starting": [
+        "Din kamera startar fortfarande"
+      ],
       "Your email will only be used for this one-time verification.": [
         "Din e-post kommer endast användas för denna engångsverifiering."
       ],
       "Your meeting is ready": [
         "Ditt möte är redo"
+      ],
+      "Your microphone is still starting": [
+        "Din mikrofon startar fortfarande"
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ditt telefonnummer kommer endast att användas för denna engångsverifiering."
@@ -3741,6 +3873,12 @@
       ],
       "Light ${ BRAND_NAME } background": [
         "Ljus ${ BRAND_NAME }-bakgrund"
+      ],
+      "Live caption agent": [
+        "Agent för textning i realtid"
+      ],
+      "Live captions": [
+        "Textning i realtid"
       ],
       "Manage recordings": [
         "Hantera inspelningar"
@@ -3926,6 +4064,9 @@
       "Cheers": [
         "Tack"
       ],
+      "Chef's kiss": [
+        "Perfekt"
+      ],
       "Coffee": [
         "Kaffe"
       ],
@@ -3947,6 +4088,12 @@
       "Love": [
         "Kärlek"
       ],
+      "Mild panic": [
+        "Mild panik"
+      ],
+      "Mind blown": [
+        "Överväldigad"
+      ],
       "Nine lives": [
         "Nio liv"
       ],
@@ -3965,11 +4112,20 @@
       "Sad": [
         "Ledsen"
       ],
+      "Schrödinger in a box": [
+        "Schrödinger i en låda"
+      ],
+      "Schrödinger out of the box": [
+        "Schrödinger direkt ur lådan"
+      ],
       "Search": [
         "Sök"
       ],
       "Sit": [
         "Sitt"
+      ],
+      "Slay": [
+        "Stanna"
       ],
       "Sleepy": [
         "Sömnig"
@@ -3979,6 +4135,9 @@
       ],
       "Thank you": [
         "Tack"
+      ],
+      "Think": [
+        "Tänk"
       ],
       "This is fine": [
         "Det här är bra"
@@ -4021,11 +4180,30 @@
       ]
     },
     "Meeting schedule": {
+      "${ leadingWeekdays } and ${ lastWeekday }": [
+        "${ leadingWeekdays } och ${ lastWeekday }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endDateLabel }, ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } till ${ endDateLabel }, ${ endTimeLabel }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } till ${ endTimeLabel }"
+      ],
       "Repeats daily": [
         "Upprepas dagligen"
       ],
+      "Repeats every ${ interval } day": [
+        "Upprepas ${ interval } om dagen",
+        "Upprepas var ${ interval }:e dag"
+      ],
       "Repeats every ${ weekdayName }": [
         "Upprepas varje ${ weekdayName }"
+      ],
+      "Repeats every weekday": [
+        "Upprepas varje veckodag"
+      ],
+      "Repeats every year on ${ monthDay }": [
+        "Upprepas varje år på (${ monthDay }"
       ],
       "Repeats monthly": [
         "Upprepas månadsvis"
@@ -4041,6 +4219,11 @@
       ],
       "Tomorrow · ${ monthDay }": [
         "Imorgon · ${ monthDay }"
+      ]
+    },
+    "Meeting schedule, several weekdays": {
+      "Repeats every ${ weekdayList }": [
+        "Upprepas varje ${ weekdayList }"
       ]
     },
     "Notification": {
@@ -4349,6 +4532,9 @@
       "Assign a new host": [
         "Tilldela en ny värd"
       ],
+      "Audio Output Testing": [
+        "Testning av ljudutmatning"
+      ],
       "Available Cameras": [
         "Tillgängliga kameror"
       ],
@@ -4361,8 +4547,14 @@
       "Background": [
         "Bakgrund"
       ],
+      "Background blur preview": [
+        "Förhandsvisning av bakgrundsoskärpa"
+      ],
       "Backgrounds": [
         "Bakgrunder"
+      ],
+      "Blur and personal": [
+        "Oskärpa och personligt"
       ],
       "Browser not supported": [
         "Webbläsare stöds inte"
@@ -4387,6 +4579,12 @@
       ],
       "Constants": [
         "Konstanter"
+      ],
+      "Couldn’t join the meeting": [
+        "Kunde inte gå med i mötet"
+      ],
+      "Couldn’t start the meeting": [
+        "Kunde inte starta mötet"
       ],
       "Create new room": [
         "Skapa nytt rum"
@@ -4430,6 +4628,12 @@
       "Human verification": [
         "Mänsklig verifiering"
       ],
+      "Incorrect date and time": [
+        "Fel datum och tid"
+      ],
+      "Incorrect meeting password": [
+        "Fel möteslösenord"
+      ],
       "Info": [
         "Info"
       ],
@@ -4444,6 +4648,9 @@
       ],
       "Join meeting": [
         "Gå med i möte"
+      ],
+      "Join request expired": [
+        "Anslutningsbegäran har löpt ut"
       ],
       "Joined at epoch ${ log.epoch }": [
         "Gick med på epoch ${ log.epoch }"
@@ -4475,6 +4682,9 @@
       ],
       "Meeting locked": [
         "Möte låstes"
+      ],
+      "Meeting out of date": [
+        "Mötet är inaktuellt"
       ],
       "Messaging Layer Security": [
         "Messaging Layer Security"
@@ -4518,6 +4728,9 @@
       "Publications": [
         "Publikationer"
       ],
+      "Quick reactions": [
+        "Snabba reaktioner"
+      ],
       "Reconnection Testing": [
         "Test av återanslutning"
       ],
@@ -4559,6 +4772,9 @@
       ],
       "Sign out": [
         "Logga ut"
+      ],
+      "Special offer": [
+        "Specialerbjudande"
       ],
       "Starting meeting as the first participant…": [
         "Startar möte som den första deltagaren …"
@@ -4614,6 +4830,9 @@
       ],
       "Instant AI assistance, human expert on hand!": [
         "Omedelbar AI-assistans, mänsklig expert nära till hands!"
+      ],
+      "People included in meeting's MLS group": [
+        "Personer som ingår i mötets MLS-grupp"
       ],
       "Recurring meeting": [
         "Återkommande möte"

@@ -369,6 +369,9 @@
       "Dismiss notification": [
         "Descartar notificación"
       ],
+      "Don't show this again": [
+        "No mostrar esto de nuevo"
+      ],
       "Done": [
         "Hecho"
       ],
@@ -528,6 +531,9 @@
       "Minimize preview": [
         "Minimizar vista previa"
       ],
+      "Mirror self view": [
+        "Ver mi imagen en espejo"
+      ],
       "More info": [
         "Más información"
       ],
@@ -643,6 +649,9 @@
       "Rejoin meeting": [
         "Volver a unirse a la reunión"
       ],
+      "Reload": [
+        "Recargar"
+      ],
       "Remove ${ name }": [
         "Eliminar ${ name }"
       ],
@@ -751,6 +760,9 @@
       ],
       "Speaker": [
         "Orador"
+      ],
+      "Special Offer": [
+        "Oferta especial"
       ],
       "Start an instant meeting": [
         "Iniciar una reunión instantánea"
@@ -927,6 +939,9 @@
       ],
       "Meeting timer": [
         "Temporizador de reunión"
+      ],
+      "Mirror self view": [
+        "Ver mi imagen en espejo"
       ],
       "More options": [
         "Más opciones"
@@ -2821,6 +2836,10 @@
       " and ": [
         " y "
       ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } persona tiene acceso pero no está en la llamada",
+        "${ count } personas tienen acceso pero no están en la llamada"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Conferencia casi llena"
       ],
@@ -2964,6 +2983,9 @@
       "Attention required": [
         "Atención requerida"
       ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "El audio ha dejado de funcionar. No puedes oír a los demás y ellos no te oyen."
+      ],
       "Author is not provided on public link": [
         "El enlace público no incluye el autor"
       ],
@@ -3062,6 +3084,9 @@
       ],
       "Delete room": [
         "Eliminar sala"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Los descuentos se calculan sobre el precio mensual estándar. Tu suscripción se renovará a la tarifa anual estándar cuando finalice el ciclo de facturación."
       ],
       "Do you want people to hear you in the meeting?": [
         "¿Quieres que la gente te escuche en la reunión?"
@@ -3585,8 +3610,14 @@
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
         "El servicio de subtitulado usa el audio de la reunión. Solo tú puedes ver los subtítulos y no se guardan."
       ],
+      "The host has another meeting in progress.": [
+        "El anfitrión tiene otra reunión en curso."
+      ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "El anfitrión te ha retirado de esta reunión. Si ha sido un error, pídele que vuelva a invitarte."
+      ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "El anfitrión no está en la reunión en este momento. Los recuentos de participantes volverán a coincidir cuando el anfitrión se una."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Este navegador no soporta encriptación de principio a fin ${ MEET_APP_NAME } se utiliza para proteger las reuniones."
@@ -4693,6 +4724,9 @@
       "Can’t join from this browser": [
         "No se puede unir desde este navegador"
       ],
+      "Captcha": [
+        "Captcha"
+      ],
       "Chat": [
         "Chat"
       ],
@@ -4894,6 +4928,9 @@
       ],
       "Sign out": [
         "Cerrar sesión"
+      ],
+      "Special offer": [
+        "Oferta especial"
       ],
       "Starting meeting as the first participant…": [
         "Iniciando la reunión como el primer participante…"
