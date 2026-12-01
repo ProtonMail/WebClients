@@ -8,6 +8,7 @@ import { getAlwaysOnVpnPageAvailability } from '@proton/console/organization/get
 import { getDataRetentionPageAvailability } from '@proton/console/organization/getDataRetentionPageAvailability';
 import { getGatewaysPageAvailability } from '@proton/console/organization/getGatewaysPageAvailability';
 import { getGroupsPageAvailability } from '@proton/console/organization/getGroupsPageAvailability';
+import { getOrganizationFiltersPageAvailability } from '@proton/console/organization/getOrganizationFiltersPageAvailability';
 import { getOrganizationKeysPageAvailability } from '@proton/console/organization/getOrganizationKeysPageAvailability';
 import { getSecurityPageAvailability } from '@proton/console/organization/getSecurityPageAvailability';
 import { getSharedServersPageAvailability } from '@proton/console/organization/getSharedServersPageAvailability';
@@ -37,7 +38,7 @@ import {
 } from '@proton/shared/lib/constants';
 import { hasOrganizationSetup, hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organization';
 import { canScheduleOrganizationPhoneCalls } from '@proton/shared/lib/helpers/support';
-import { getOrganizationDenomination, isOrganizationPassFamily } from '@proton/shared/lib/organization/helper';
+import { getOrganizationDenomination } from '@proton/shared/lib/organization/helper';
 
 import type { OrganizationRouterParams } from '../../router-params';
 
@@ -103,7 +104,6 @@ export const getOrganizationAppRoutes = ({
 
     //Change the title of the section when managing a family and avoid weird UI jump when no subscription is present
     const isPartOfFamily = getOrganizationDenomination(organization) === 'familyGroup';
-    const isPassFamilyPlan = isOrganizationPassFamily(organization);
 
     const groupsPageAvailability = getGroupsPageAvailability({
         organization,
@@ -406,13 +406,8 @@ export const getOrganizationAppRoutes = ({
             text: c('Title').t`Organization filters`,
             to: '/organization-filters',
             icon: IcFilter,
-            available:
-                permissions['account.organization_filter.read'] &&
-                app !== APPS.PROTONVPN_SETTINGS &&
-                !hasExternalMemberCapableB2BPlan &&
-                !isPassFamilyPlan &&
-                !entitlements.isPassB2BWithoutMail &&
-                (hasActiveOrganizationKey || hasActiveOrganization),
+            available: getOrganizationFiltersPageAvailability({ app, organization, entitlements, permissions })
+                .organizationFilters,
             subsections: [
                 {
                     text: c('Title').t`Spam, block, and allow lists`,
