@@ -55,6 +55,12 @@
       ]
     },
     "account_search_index": {
+      "Onboarding checklist": [
+        "初期設定チェックリスト"
+      ],
+      "Pass Professional trial": [
+        "Pass Professionalのトライアル"
+      ],
       "Reminder": [
         "リマインダー"
       ],
@@ -425,6 +431,9 @@
       "Continue with this password": [
         "このパスワードで続行する"
       ],
+      "Continue with trial - no payment required": [
+        "トライアルを続ける - 支払いは不要です"
+      ],
       "Copy address": [
         "アドレスをコピー"
       ],
@@ -575,6 +584,9 @@
       "Deleting label": [
         "ラベルを削除中"
       ],
+      "Deny": [
+        "拒否"
+      ],
       "Deny access": [
         "アクセスを拒否"
       ],
@@ -631,6 +643,9 @@
       ],
       "Done": [
         "完了"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } へダウングレード"
       ],
       "Download": [
         "ダウンロード"
@@ -1016,6 +1031,9 @@
       "Invite members": [
         "メンバーを招待"
       ],
+      "Invite teammates": [
+        "チームメンバーを招待"
+      ],
       "Invite user": [
         "ユーザーを招待"
       ],
@@ -1079,6 +1097,9 @@
       "Manage": [
         "管理"
       ],
+      "Manage account": [
+        "アカウント管理"
+      ],
       "Manage addresses": [
         "アドレスの管理"
       ],
@@ -1105,6 +1126,9 @@
       ],
       "Manage users/addresses": [
         "ユーザー/アドレスの管理"
+      ],
+      "Manage vaults": [
+        "保管庫を管理"
       ],
       "Mark as default": [
         "既定として設定"
@@ -1168,6 +1192,9 @@
       ],
       "No thanks": [
         "いいえ結構です"
+      ],
+      "No thanks, opt out of the trial": [
+        "いいえ、トライアルを利用しません"
       ],
       "No, thanks": [
         "いいえ"
@@ -1403,6 +1430,9 @@
       "Review changes": [
         "変更を確認"
       ],
+      "Review policies": [
+        "ポリシーを確認する"
+      ],
       "Review recovery options": [
         "復旧オプションを確認"
       ],
@@ -1568,6 +1598,9 @@
       "Set up email forwarding": [
         "メール転送の設定"
       ],
+      "Set up SSO": [
+        "SSOを設定する"
+      ],
       "Settings": [
         "設定"
       ],
@@ -1684,6 +1717,9 @@
       ],
       "Support": [
         "サポート"
+      ],
+      "Switch": [
+        "切り替え"
       ],
       "Switch account": [
         "アカウントを切り替え"
@@ -5510,8 +5546,8 @@
       "Advanced protection that goes beyond industry standards": [
         "業界標準を超えた高度な保護"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "既に${ BRAND_NAME }のセキュリティの恩恵を受けている 50,000 以上の組織に参加しましょう。"
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "既に${ BRAND_NAME }のセキュリティの恩恵を受けている 100,000 以上の組織に参加しましょう。"
       ],
       "Protect sensitive business information and collaborate securely": [
         "機密ビジネス情報を保護し、安全に共同作業"
@@ -9480,8 +9516,14 @@
       "${ countriesCount } country enabled": [
         "${ countriesCount } か国が有効"
       ],
+      "${ current } of ${ total }": [
+        "${ current } / ${ total }"
+      ],
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }、ただし ${ RecoveryContactsLink } により回復可能："
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 日"
       ],
       "${ discountPercent }% discount": [
         "${ discountPercent }%割引"
@@ -9767,6 +9809,9 @@
       ],
       "A ${ protonSubdomain } is hosted by ${ BRAND_NAME }, which allows you to quickly set up a subdomain. ${ learnMoreLink }": [
         "${ protonSubdomain }は${ BRAND_NAME }によってホストされており、迅速にサブドメインの設定ができます。詳しくは${ learnMoreLink }"
+      ],
+      "A few quick steps to get your organization protected.": [
+        "組織を保護するための簡単なステップです。"
       ],
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "名前をつけることで何に使用しているか判別しやすくなり、簡単に失効させたり期限を延長したりできます。"
@@ -10197,6 +10242,9 @@
       "Center": [
         "中央揃え"
       ],
+      "Changed your mind?": [
+        "気が変わりましたか？"
+      ],
       "Check your network and try again.": [
         "ネットワーク接続を確認し、もう一度お試しください。"
       ],
@@ -10310,6 +10358,9 @@
       ],
       "Create a secure cloud for ${ memberCount } member": [
         "${ memberCount } 人のメンバーのために安全なクラウドを作成"
+      ],
+      "Create account": [
+        "アカウントを作成"
       ],
       "Create an account": [
         "アカウントを作成"
@@ -10707,6 +10758,9 @@
       "Expires on ${ ExpMonth }/${ ExpYear }": [
         "有効期限: ${ ExpMonth }/${ ExpYear }"
       ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "無制限のエイリアス、チーム保管庫、SSO、管理者ポリシーを契約なしでご利用いただけます。"
+      ],
       "Facebook": [
         "Facebook"
       ],
@@ -10739,6 +10793,9 @@
       ],
       "Filters work on all emails, including incoming as well as sent emails. Each filter must contain at least a name, a condition and an action.": [
         "フィルターは送信したメールと受信したメールを含むすべてのメールで動作します。各フィルターには少なくとも有効な名前、条件、動作が含まれている必要があります。"
+      ],
+      "Find your files": [
+        "ファイルを探す"
       ],
       "for ${ price }": [
         "${ price }で"
@@ -11070,6 +11127,9 @@
       "Invite your partner, a friend, or whoever you're sharing your ${ protonDuoPlanName } plan with.": [
         "あなたのパートナー、友人、またはあなたの ${ protonDuoPlanName } プランを共有している人を招待してください。"
       ],
+      "Invite your team to join": [
+        "チームメンバーを招待"
+      ],
       "Invited": [
         "招待済み"
       ],
@@ -11136,6 +11196,9 @@
       "Let your contacts know you care about their privacy.": [
         "連絡先にプライバシーを重視していることを伝えてください。"
       ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "チームのメンバーが、${ PASS_APP_NAME } 専用のパスワードではなく既存のIDプロバイダーを使用してサインインできるようにします。"
+      ],
       "Let's get started by pressing the New group button above": [
         "始めるには上の新しいグループボタンを押してください"
       ],
@@ -11201,6 +11264,9 @@
       ],
       "Manage groups in your identity provider": [
         "アイデンティティプロバイダでグループを管理する"
+      ],
+      "Manage passwords & vaults": [
+        "パスワードと保管庫を管理"
       ],
       "Manage which ${ BRAND_NAME } applications the members of your organization can access. If disabled, only administrators will have access.": [
         "組織のメンバーがアクセスできる ${ BRAND_NAME } アプリケーションを管理します。無効にすると、管理者のみがアクセスできます。"
@@ -11352,6 +11418,9 @@
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "お使いの別の ${ BRAND_NAME } アカウントに変更はありません。"
       ],
+      "Nothing happens automatically.": [
+        "自動的に実行される処理はありません。"
+      ],
       "Number of dedicated servers in the organization": [
         "組織内の専用サーバー数"
       ],
@@ -11406,6 +11475,9 @@
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Safariの拡張機能設定を開き、${ BRAND_NAME } ドメインに対するサイトのアクセス許可が有効になっていることをご確認ください"
       ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "いつでも解約できます。無料の ${ freePlanName } プランに戻ります。無料プランの上限を超えるアイテムは引き続き表示されますが、読み取り専用になります。"
+      ],
       "or ${ selectFileButton }": [
         "または ${ selectFileButton }"
       ],
@@ -11429,6 +11501,9 @@
       ],
       "Organization size": [
         "組織の規模"
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "ログイン情報を共有保管庫に整理して、チームの誰がどの保管庫にアクセスできるかを管理します。"
       ],
       "Organize your dedicated servers into Gateways and decide which members can access them.": [
         "専用サーバーをゲートウェイに編成し、どのメンバーがアクセスできるかを決定します。"
@@ -11688,8 +11763,14 @@
       "Restore": [
         "復元"
       ],
+      "Review your policies": [
+        "ポリシーを確認する"
+      ],
       "Right to Left": [
         "右から左に"
+      ],
+      "Runs in the background": [
+        "バックグラウンドで実行"
       ],
       "SAML configuration saved": [
         "SAML設定が保存されました"
@@ -11774,6 +11855,9 @@
       ],
       "Set password": [
         "パスワードを設定"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "パスワードの要件、2要素認証の必須化、共有ルールを設定して、チームの保管庫を安全に保ちます。"
       ],
       "Set up a custom domain to use service accounts": [
         "サービスアカウントを使用するには、カスタムドメインを設定してください"
@@ -11876,6 +11960,9 @@
       ],
       "Step ${ step }/${ totalSteps }": [
         "ステップ ${ step }/${ totalSteps }"
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "メールやチャットでパスワードを共有するのはやめましょう。同僚を暗号化されたチーム保管庫に招待し、アクセス権を一か所で管理できます。"
       ],
       "Storage allocated to other users in this organisation": [
         "この組織の他のユーザーに割り当てられたストレージ"
@@ -12059,6 +12146,9 @@
       ],
       "These credentials cannot be used to sign in to our official ${ VPN_APP_NAME } apps. ${ learnMore }": [
         "これらの認証情報は、公式 ${ VPN_APP_NAME } アプリへのサインインには使用できません。 ${ learnMore }"
+      ],
+      "They'll be in a new folder in My files.": [
+        "マイファイル内の新しいフォルダーに保存されます。"
       ],
       "This account has been suspended due to a potential policy violation.": [
         "このアカウントは、ポリシー違反の可能性があるため停止されています。"
@@ -12309,8 +12399,14 @@
       "Try ${ productName } totally risk free - if for any reason you change your mind, you'll receive a full refund. No questions asked.": [
         "${ productName } を完全にリスクなしでお試しください もし何らかの理由で気が変わった場合には、質問なしで全額返金を受け取ることができます。"
       ],
+      "Try everything free until ${ formattedDate }.": [
+        "${ formattedDate } まで、すべての機能を無料でお試しいただけます。"
+      ],
       "Try recovering your account from a **device or browser where you have signed in before**, as it may be possible from there:": [
         "以前サインインしたことのある**デバイスまたはブラウザ**から、アカウントの回復を試みてください。そこから回復できる可能性があります："
+      ],
+      "Turn on SSO": [
+        "SSOを有効にする"
       ],
       "Two-factor authentication": [
         "2要素認証"
@@ -12552,6 +12648,9 @@
       "We'll send a new verification code to ${ strong }": [
         "新しい認証コードを ${ strong } に送信しました"
       ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Google Drive から ${ DRIVE_APP_NAME } へファイルをコピーしています。"
+      ],
       "Web sessions detected:": [
         "検出されたウェブセッション："
       ],
@@ -12566,6 +12665,9 @@
       ],
       "Welcome": [
         "ようこそ"
+      ],
+      "Welcome offer": [
+        "ウェルカム特典"
       ],
       "We’ll send a reset code to ${ boldValue }.": [
         "${ boldValue }にリセットコードを送ります。"
@@ -12704,6 +12806,9 @@
       ],
       "You can close the tab or browser in the meantime.": [
         "このタブやブラウザを閉じても構いません。"
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "この画面を閉じても引き続き ${ DRIVE_APP_NAME } をご利用いただけます。"
       ],
       "You can define the policies of ${ PASS_APP_NAME } for the organization members.": [
         "組織メンバーのために ${ PASS_APP_NAME } のポリシーを定義することができます。"
@@ -12906,6 +13011,9 @@
       "You're now signed in on your TV.": [
         "TV でのサインインが完了しました。"
       ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "${ PASS_APP_NAME } for Businessのアカウントを作成しました。ここからすべてが始まります。保管庫、チームメンバー、すべてのログイン情報を1か所にまとめられます。"
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "${ MAX_SYNC_PAID_USER } 個の Gmail アドレスで転送が有効になっています。別のアドレスを追加するには、まずいずれか 1 つを無効化してください。"
       ],
@@ -12932,6 +13040,9 @@
       ],
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "${ VPN_APP_NAME } と ${ MAIL_APP_NAME } のアカウントはリンクしています。両アカウントを削除するには ${ loginLink } へログインしてアカウントを削除してください。"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "まもなくアクセスが制限されます。${ PLAN_NAMES[PLANS.PASS_BUSINESS] }の特典を引き続き利用するには、${ subscribeLink } または ${ downgradeLink }。"
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "アカウントに少なくとも1つの期限切れの請求書があるため、アクセスが制限されます。${ payInvoiceLink }"
@@ -12975,8 +13086,14 @@
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "お客様の無料トライアルは月額サブスクリプションに移行されました。お客様の更新日は ${ nextBillingDate } です。"
       ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "無料トライアルはあと ${ daysRemainingText } で終了します。${ trialEndsOnFormatted } までに ${ subscribeLink } すると、${ PLAN_NAMES[PLANS.PASS_BUSINESS] } の特典を維持できます。"
+      ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "お使いの Gmail はこの ${ MAIL_APP_NAME } アドレスと連携します"
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "インポートを開始しましたが、ストレージがいっぱいになると一時停止します。今すぐアップグレードして、すべてのファイルを移行しましょう。"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "あなたの情報は安全です。 サービスの提供に必要な場合にのみ、お客様に連絡します。"
@@ -13043,6 +13160,9 @@
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "トライアルは${ timeRemaining }に終了します。"
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "トライアルは明示的な同意がない限り有料プランに自動的に移行しません。終了前にお知らせします。"
       ],
       "YouTube": [
         "YouTube"
@@ -16678,6 +16798,9 @@
       "${ n } custom email domain": [
         "${ n } 件の独自メールドメイン"
       ],
+      "${ n } device": [
+        "${ n } 台のデバイス"
+      ],
       "${ n } email address": [
         "${ n } 件のメールアドレス / エイリアス"
       ],
@@ -17210,6 +17333,9 @@
       ],
       "For next-level password management and identity protection.": [
         "次のレベルのパスワード管理とアイデンティティ保護のために。"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小規模チーム向けの永久無料プラン。アカウントを安全に共有し、ユーザーを管理できます。"
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "アカウントをダウン削除をすると、すべての ${ visionary } プランの特典は失われ、新しいアカウントを作成しても利用できなくなります。"
@@ -18706,6 +18832,9 @@
       "Encrypted password manager that also protects your identity": [
         "個人情報も保護する暗号化パスワード・マネージャー"
       ],
+      "End-to-end encrypted": [
+        "エンドツーエンド暗号化"
+      ],
       "Enter a display name for **${ username }**. This is what your users will see when you change their permissions or share data with them.": [
         "**${ username }** の表示名を入力します。 これは、ユーザーの権限を変更したり、ユーザーとデータを共有したりするときに表示されます。"
       ],
@@ -18757,11 +18886,17 @@
       "Open source and audited": [
         "オープンソースで監査済み"
       ],
+      "Open source and independently audited": [
+        "オープンソースかつ独立監査済み"
+      ],
       "Open-source and audited": [
         "オープンソースで監査済み"
       ],
       "Passkeys supported on all devices": [
         "全てのデバイスでパスキーはサポートされています"
+      ],
+      "Password security your whole team will actually use": [
+        "チーム全員が実際に使えるパスワードセキュリティ"
       ],
       "per month": [
         "月あたり"
@@ -18778,11 +18913,17 @@
       "Preparing your recovery phrase": [
         "回復フレーズを準備中"
       ],
+      "Protected by Swiss privacy law": [
+        "スイスプライバシー法によって保護"
+      ],
       "Protected by Swiss privacy laws": [
         "スイスのプライバシー法によって保護されています"
       ],
       "Save your recovery phrase to continue": [
         "続行するには回復フレーズを保存してください"
+      ],
+      "Secure account sharing for teams": [
+        "チームでの安全なアカウント共有"
       ],
       "Secure vault sharing": [
         "安全な保管庫共有"
@@ -18804,6 +18945,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME }を始めましょう"
+      ],
+      "Strong unique passwords in one click": [
+        "ワンクリックで強力かつ固有のパスワードを生成"
       ],
       "The offer you selected is not available for ${ currentPlanTitle } subscribers.": [
         "選択したオファーは、${ currentPlanTitle } サブスクリプションには利用できません。"
@@ -18867,9 +19011,35 @@
         "個人向け"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "ダウングレードの確認"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } を使い続ける"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } 個のユーザーアカウント"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } 台のデバイス"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "ユーザー1人あたり${ PASS_BASIC_DEVICES }台のデバイス"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最大${ PASS_BASIC_MAX_USERS }ユーザーまで"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } 個の保管庫"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "ユーザー1人あたり${ PASS_BASIC_VAULTS }個の保管庫"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } は無料です。アカウントは引き続き有効です。パスワード、パスキー、メモは保管庫に安全に保存され、いつでも自動入力できます。"
       ],
       "Activity log": [
         "アクティビティログ"
@@ -18883,14 +19053,55 @@
       "Advanced alias features (powered by SimpleLogin)": [
         "高度なエイリアス機能(シンプルログインによる提供)"
       ],
+      "Detailed activity logs": [
+        "詳細なアクティビティログ"
+      ],
+      "Enterprise policies": [
+        "エンタープライズポリシー"
+      ],
       "File attachments (up to 10GB)": [
         "添付ファイル (最大10GBまで)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME }なし"
+      ],
+      "No policy management": [
+        "ポリシー管理なし"
+      ],
+      "No reporting": [
+        "報告なし"
       ],
       "One-time payment, lifetime deal": [
         "1回払い、永久利用"
       ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "または、${ PLAN_NAMES[PLANS.PASS_BASIC] } を永久無料で継続：${ devices }、${ vaults }。${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO と SCIM"
+      ],
       "Team policies": [
         "チームポリシー"
+      ],
+      "Unlimited devices": [
+        "無制限のデバイス"
+      ],
+      "Unlimited seats": [
+        "無制限のシート"
+      ],
+      "Unlimited vaults": [
+        "無制限の保管庫"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BUSINESS] }にアップグレード"
+      ],
+      "You'll lose access to:": [
+        "以下の機能にアクセスできなくなります："
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } へダウングレード"
       ]
     },
     "PassFamilyPlan2024": {
@@ -19748,6 +19959,11 @@
       ],
       "Secondary time zone": [
         "第二のタイムゾーン"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } / ${ total }"
       ]
     },
     "Property": {
@@ -22627,6 +22843,11 @@
         "プライベートなカレンダーリンクの取得方法の詳細"
       ]
     },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "URL を入力して、外部または公開カレンダーを購読できます。購読すると、そのカレンダーの読み取り専用バージョンが「その他のカレンダー」に追加されます。"
+      ]
+    },
     "Subscribed calendar section description": {
       "Add public, external, or shared calendars.": [
         "公開カレンダー、外部カレンダー、共有カレンダーなどを追加できます。"
@@ -24190,6 +24411,9 @@
       "Create a new password": [
         "新しいパスワードの作成"
       ],
+      "Create account": [
+        "アカウントの作成"
+      ],
       "Create Gateway": [
         "ゲートウェイ作成"
       ],
@@ -24595,6 +24819,9 @@
       "Find email or username": [
         "メールアドレスまたはユーザー名を探す"
       ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "${ PASS_APP_NAME } の設定を完了する"
+      ],
       "Folders": [
         "フォルダー"
       ],
@@ -24642,6 +24869,9 @@
       ],
       "Get ${ planMaxSpace } storage for your files, photos and documents with ${ planName }. ${ upgradeButton }": [
         "${ planName }プランで、ファイル、写真、ドキュメント用に${ planMaxSpace }のストレージをご利用いただけます。${ upgradeButton }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "${ formattedDate } まで ${ trialPlanName } を無料で利用できます。"
       ],
       "Get ${ VPN_APP_NAME } on your TV": [
         "テレビで${ VPN_APP_NAME }を利用する"
@@ -24790,6 +25020,9 @@
       "Invite friends. Get credits.": [
         "友達を招待。クレジットを獲得。"
       ],
+      "Invite your team": [
+        "チームを招待する"
+      ],
       "Invoices": [
         "請求書"
       ],
@@ -24843,6 +25076,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "Windows、Mac、Android、iOSのデバイス間でファイルを管理します。"
+      ],
+      "Manage passwords & vaults": [
+        "パスワードと保管庫を管理"
       ],
       "Messages": [
         "メッセージ"
@@ -24912,6 +25148,9 @@
       ],
       "No need to empty the trash": [
         "ゴミ箱を空にする必要はありません"
+      ],
+      "Nothing to import": [
+        "インポートするものがありません"
       ],
       "Notifications": [
         "通知"
@@ -25141,6 +25380,9 @@
       "Reverse charge not supported": [
         "リバースチャージはサポートされていません"
       ],
+      "Review your organization's policies": [
+        "組織のポリシーを確認"
+      ],
       "Revoke certificate?": [
         "証明書を失効させますか？"
       ],
@@ -25209,6 +25451,9 @@
       ],
       "Service accounts": [
         "サービスアカウント"
+      ],
+      "Session limit reached": [
+        "セッション制限に達しました"
       ],
       "Session management": [
         "セッション管理"
@@ -25431,6 +25676,9 @@
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } をオンにする"
+      ],
+      "Turn on single sign-on": [
+        "シングルサインオンを有効にする"
       ],
       "Two-factor authentication": [
         "2 要素認証"

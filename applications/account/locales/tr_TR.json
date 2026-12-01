@@ -238,6 +238,9 @@
       "Mnemonic": [
         "Anımsatıcı"
       ],
+      "Onboarding checklist": [
+        "İşe başlama kontrol listesi"
+      ],
       "One-time code": [
         "Tek kullanımlık kod"
       ],
@@ -246,6 +249,9 @@
       ],
       "Outlook, Apple Mail, and Thunderbird": [
         "Outlook, Apple Mail ve Thunderbird"
+      ],
+      "Pass Professional trial": [
+        "Pass Professional deneme"
       ],
       "Password reminder": [
         "Parola anımsatıcı"
@@ -761,6 +767,9 @@
       "Continue with this password": [
         "Bu parolayı kullanmayı sürdür"
       ],
+      "Continue with trial - no payment required": [
+        "Denemeye başla – Ödeme gerekmez"
+      ],
       "Copy address": [
         "Adresi kopyala"
       ],
@@ -932,6 +941,9 @@
       "Deleting label": [
         "Etiket siliniyor"
       ],
+      "Deny": [
+        "Reddet"
+      ],
       "Deny access": [
         "İzin verme"
       ],
@@ -991,6 +1003,9 @@
       ],
       "Done": [
         "Tamam"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } tarifesine düşür"
       ],
       "Download": [
         "İndir"
@@ -1421,6 +1436,9 @@
       "Invite members": [
         "Üyeleri davet edin"
       ],
+      "Invite teammates": [
+        "Ekip arkadaşlarınızı davet edin"
+      ],
       "Invite user": [
         "Kullanıcı davet et"
       ],
@@ -1487,6 +1505,9 @@
       "Manage": [
         "Yönetim"
       ],
+      "Manage account": [
+        "Hesap yönetimi"
+      ],
       "Manage addresses": [
         "Adres yönetimi"
       ],
@@ -1516,6 +1537,9 @@
       ],
       "Manage users/addresses": [
         "Kullanıcıları/adresleri yönetin"
+      ],
+      "Manage vaults": [
+        "Kasa yönetimi"
       ],
       "Mark as default": [
         "Varsayılan olarak işaretle"
@@ -1591,6 +1615,9 @@
       ],
       "No thanks": [
         "Hayır, teşekkürler"
+      ],
+      "No thanks, opt out of the trial": [
+        "Hayır teşekkürler, denemeden çık"
       ],
       "No, thanks": [
         "Hayır, teşekkürler"
@@ -1856,6 +1883,9 @@
       "Review changes": [
         "Değişiklikleri inceleyin"
       ],
+      "Review policies": [
+        "İlkeleri gözden geçirin"
+      ],
       "Review recovery options": [
         "Kurtarma seçeneklerini gözden geçir"
       ],
@@ -2024,6 +2054,9 @@
       "Set up email forwarding": [
         "E-posta iletmeyi ayarlayın"
       ],
+      "Set up SSO": [
+        "Tek oturum açmayı ayarla"
+      ],
       "Settings": [
         "Ayarlar"
       ],
@@ -2105,6 +2138,9 @@
       "Skip": [
         "Atla"
       ],
+      "Skip for now": [
+        "Şimdilik atla"
+      ],
       "Skip to main content": [
         "Ana içeriğe git"
       ],
@@ -2158,6 +2194,9 @@
       ],
       "Support": [
         "Destek"
+      ],
+      "Switch": [
+        "Değiştir"
       ],
       "Switch account": [
         "Hesap değiştir"
@@ -5349,6 +5388,9 @@
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Dosyanızda '${ options.fieldName }' başlığı eksik gibi görünüyor."
       ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Tarifenizdeki kullanıcılar yalnızca e-posta ile davet edilebilir. 'Parola' sütununu kaldırıp yeniden deneyin."
+      ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "İçe aktarma sırasında birkaç satırda sorunlar bulundu. Lütfen CSV dosyanızı gözden geçirin."
       ]
@@ -5435,7 +5477,7 @@
     },
     "dark_web_monitoring: Action": {
       "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
-        "${ DARK_WEB_MONITORING_NAME } özelliğini etkinleştirmek için yükseltin"
+        "${ DARK_WEB_MONITORING_NAME } özelliğini açmak için tarifenizi yükseltin"
       ]
     },
     "Dashboard": {
@@ -6263,8 +6305,8 @@
       "Advanced protection that goes beyond industry standards": [
         "Endüstri standartlarının ötesine geçen gelişmiş koruma"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "${ BRAND_NAME } güvenliğinden yararlanan 50.000 üzerinde kuruluşa katılın"
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "${ BRAND_NAME } güvenlik çözümlerinden şu anda faydalanan 100.000 üzerinde kuruluşa katılın"
       ],
       "Protect sensitive business information and collaborate securely": [
         "Önemli iş bilgilerinizi koruyun ve güvende kalarak işbirliği yapın"
@@ -10526,6 +10568,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText } ancak ${ RecoveryContactsLink } ile kurtarılabilir:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } gün",
+        "${ daysRemaining } gün"
+      ],
       "${ discountPercent }% discount": [
         "%${ discountPercent } indirim"
       ],
@@ -10595,8 +10641,8 @@
         "${ MEET_APP_NAME } koltukları"
       ],
       "${ membersWithoutRecovery } member has not set up a recovery method.": [
-        "${ membersWithoutRecovery } üye kurtarma yöntemi ayarlamamış.",
-        "${ membersWithoutRecovery } üye kurtarma yöntemi ayarlamamış."
+        "${ membersWithoutRecovery } üye bir kurtarma yöntemi ayarlamamış.",
+        "${ membersWithoutRecovery } üye bir kurtarma yöntemi ayarlamamış."
       ],
       "${ n } address": [
         "${ n } adres",
@@ -10815,6 +10861,9 @@
       "**${ appName }** is not supported.": [
         "**${ appName }** desteklenmiyor."
       ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** bu istek ile parolasını sıfırlayamayacak. Emin misiniz?"
+      ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }**, ${ MAIL_APP_NAME } dışında ayrı bir ${ BRAND_NAME } hesabında oturum açmak için de kullanılır."
       ],
@@ -10875,6 +10924,9 @@
       ],
       "A ${ protonSubdomain } is hosted by ${ BRAND_NAME }, which allows you to quickly set up a subdomain. ${ learnMoreLink }": [
         "${ BRAND_NAME } tarafından sunulan bir ${ protonSubdomain }, hızlıca bir alt etki alanı kurmanızı sağlar. ${ learnMoreLink }"
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Kuruluşunuzu korumak için birkaç hızlı adım."
       ],
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Daha sonra sertifikayı kolayca geçersiz kılmaya ya da uzatmaya yardımcı olacak bir ad."
@@ -11385,6 +11437,9 @@
       "Center": [
         "Ortaya"
       ],
+      "Changed your mind?": [
+        "Fikrinizi mi değiştirdiniz?"
+      ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Varsayılan dil ve saat ayarlarındaki değişiklikler siteye de yansıtılır. Mobil uygulamalardaki varsayılan ayarları değiştirmek için aygıtınızdaki ayarlara gidin."
       ],
@@ -11530,6 +11585,9 @@
       "Create a secure cloud for ${ memberCount } member": [
         "${ memberCount } üye için güvenli bir bulut oluşturun",
         "${ memberCount } üye için güvenli bir bulut oluşturun"
+      ],
+      "Create account": [
+        "Hesap aç"
       ],
       "Create an account": [
         "Hesap açın"
@@ -12000,6 +12058,9 @@
       "Expires on ${ ExpMonth }/${ ExpYear }": [
         "${ ExpMonth }/${ ExpYear } tarihinde sona erecek"
       ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "Sınırsız takma ad, ekip kasaları, tek oturum açma ve yönetici ilkelerini keşfedin. Taahhüt yok."
+      ],
       "Facebook": [
         "Facebook"
       ],
@@ -12226,7 +12287,7 @@
         "Kapatıldığında, kuruluş üyeleri geçiş anahtarlarını ${ PASS_APP_NAME } içine kaydedemez veya onlarla oturum açamaz. Hiçbir şey silinmedi."
       ],
       "If enabled, members can't reset their password without an administrator's approval.": [
-        "Etkinleştirildiğinde üyeler yönetici onayı olmadan parolalarını sıfırlayamazlar."
+        "Açıldığında, üyeler yönetici onayı olmadan parolalarını sıfırlayamaz."
       ],
       "If enabled, organization members will be able to share individual items in addition to vaults.": [
         "Bu seçenek açıksa, kuruluş üyeleri kasalara ek olarak tekil ögeleri de paylaşabilir."
@@ -12417,6 +12478,9 @@
       "Invite your partner, a friend, or whoever you're sharing your ${ protonDuoPlanName } plan with.": [
         "${ protonDuoPlanName } tarifenizi paylaşmak istediğiniz eşinizi, arkadaşınızı veya istediğiniz herhangi birini davet edin."
       ],
+      "Invite your team to join": [
+        "Ekibinizi katılmaya davet edin"
+      ],
       "Invited": [
         "Davet edilmiş"
       ],
@@ -12501,6 +12565,9 @@
       "Let your contacts know you care about their privacy.": [
         "Kişilerinize, onların gizliliğine önem verdiğinizi gösterin."
       ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "Ekibinizin ayrı bir ${ PASS_APP_NAME } parolası kullanması yerine var olan kimlik hizmeti sağlayıcınızla oturum açmasına izin verin."
+      ],
       "Let's get started by pressing the New group button above": [
         "Yukarıdaki Yeni grup düğmesine tıklayarak başlayalım"
       ],
@@ -12565,13 +12632,16 @@
         "Parolanızı unutursanız hesabınıza erişebileceğinizden emin olmak için ${ addARecoveryMethod }."
       ],
       "Manage account recovery settings for your organization members.": [
-        "Kuruluşunuzun üyeleri için hesap kurtarma ayarlarını yönetin."
+        "Kuruluş üyelerinizin hesap kurtarma ayarlarını yönetin."
       ],
       "Manage groups in your identity provider": [
         "Kimlik hizmeti sağlayıcınızdaki grupları yönetin"
       ],
       "Manage how users can access your ${ BRAND_NAME } organization with single sign-on.": [
         "Tek oturum açma özelliği ile kullanıcıların ${ BRAND_NAME } kuruluşunuza nasıl erişebileceğini yönetin."
+      ],
+      "Manage passwords & vaults": [
+        "Parola ve kasa yönetimi"
       ],
       "Manage the companies you're responsible for.": [
         "Sorumlu olduğunuz birimleri yönetin."
@@ -12753,6 +12823,9 @@
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "Diğer ${ BRAND_NAME } hesabınızda hiçbir şey değişmez."
       ],
+      "Nothing happens automatically.": [
+        "Hiçbir şey kendiliğinden olmaz."
+      ],
       "Number of dedicated servers in the organization": [
         "Kuruluşunuza ayrılmış sunucu sayısı"
       ],
@@ -12819,6 +12892,9 @@
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Eklenti için Safari ayarlarını açın ve site izinlerinin ${ BRAND_NAME } etki alanı için açık olduğunu doğrulayın"
       ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "İstediğiniz zaman ayrılabilirsiniz. O durumda ücretsiz ${ freePlanName } tarifesine geri dönersiniz. Ücretsiz tarifenin sınırlarını aşan tüm ögeler görünür ancak salt okunur olarak kalır."
+      ],
       "or ${ selectFileButton }": [
         "ya da ${ selectFileButton }un"
       ],
@@ -12847,6 +12923,9 @@
       ],
       "Organization size": [
         "Kuruluş boyutu"
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "Oturum açma bilgilerini paylaşılan kasalarda düzenleyin ve ekibinizden kimlerin bunlara erişebileceğini kontrol edin."
       ],
       "Organize your dedicated servers into Gateways and decide which members can access them.": [
         "Özel sunucularınızı ağ geçitleri olarak düzenleyin ve hangi üyelerin bunlara erişebileceğini belirleyin."
@@ -13132,11 +13211,14 @@
       "Review and export the data for reporting or client invoicing.": [
         "Verileri gözden geçirin ve raporlama veya müşteri faturaları için dışa aktarın."
       ],
+      "Review your policies": [
+        "İlkelerinizi gözden geçirin"
+      ],
       "Right to Left": [
         "Sağdan sola"
       ],
       "Runs in the background": [
-        "Arka planda çalışır"
+        "Arka planda yürütülür"
       ],
       "SAML configuration saved": [
         "SAML yapılandırması kaydedildi"
@@ -13233,6 +13315,9 @@
       ],
       "Set password": [
         "Parola ayarla"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "Ekibinizin kasalarını güvende tutmak için parola gereksinimleri, iki adımlı doğrulama zorunluluğu ve paylaşım kuralları belirleyin."
       ],
       "Set the name and allocated licenses": [
         "Adı ve atanacak lisansları ayarlayın"
@@ -13355,6 +13440,9 @@
       ],
       "Step ${ step }/${ totalSteps }": [
         "${ step }/${ totalSteps }. adım"
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "E-posta veya sohbet ile parola paylaşmayı bırakın. İş arkadaşlarınızı şifrelenmiş bir ekip kasasına davet edin ve erişimi tek bir yerden yönetin."
       ],
       "Storage allocated to other users in this organisation": [
         "Bu kuruluştaki diğer kullanıcılara ayrılmış depolama alanı"
@@ -13557,7 +13645,7 @@
         "Uçtan uca şifrelenmiş e-posta, depolama alanı ve iş birliği araçlarından yararlanıyorlar"
       ],
       "They'll be in a new folder in My files.": [
-        "Dosyalarımdaki yeni bir klasörde olacaklar."
+        "Dosyalarım içinde yeni bir klasörde olacaklar."
       ],
       "This account has been suspended due to a potential policy violation.": [
         "Bu hesap, ilkeye aykırı kullanım olasılığı nedeniyle askıya alınmış."
@@ -13584,7 +13672,7 @@
         "Bu özellik, e-postalarınızı göndermeyi geciktirerek belirtilen süre içinde göndermeyi geri alma olanağı sağlar."
       ],
       "This feature is not supported in your plan. Contact your admin to gain access.": [
-        "Bu özellik tarifenizde desteklenmiyor. Erişmek için yöneticinize başvurun."
+        "Tarifeniz bu özelliği desteklemiyor. Bu özelliğe erişmek için yöneticiniz ile görüşün."
       ],
       "This file is too large to preview": [
         "Bu dosya ön izleme için çok büyük"
@@ -13880,8 +13968,14 @@
       "Try ${ productName } totally risk free - if for any reason you change your mind, you'll receive a full refund. No questions asked.": [
         "${ productName } uygulamasını risk almadan deneyin. Herhangi bir nedenle fikrinizi değiştirirseniz tam geri ödeme alabilirsiniz. Herhangi bir soru sorulmaz."
       ],
+      "Try everything free until ${ formattedDate }.": [
+        "${ formattedDate } tarihine kadar her şeyi ücretsiz deneyin."
+      ],
       "Try recovering your account from a **device or browser where you have signed in before**, as it may be possible from there:": [
         "Hesabınızı **daha önce oturum açmış olduğunuz bir aygıttan veya tarayıcıdan** kurtarmayı deneyin. Şuradan yapabilirsiniz gibi görünüyor:"
+      ],
+      "Turn on SSO": [
+        "Tek oturum açmayı aç"
       ],
       "Two-factor authentication": [
         "İki adımlı doğrulama"
@@ -14190,7 +14284,7 @@
         "Kuruluşunuzu yönetmeniz için yeni bir yöntem geliştiriyoruz. Bir görüntülü aramaya katılabilecek ve bir erken sürümü deneyebilecek belirli kullanıcılar arıyoruz. Uygun olup olmayacağınızı merak ediyor musunuz? Katılıp katılamayacağınızı görmek için birkaç soruyu yanıtlayın."
       ],
       "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
-        "Dosyalarınızı Google Drive'dan ${ DRIVE_APP_NAME } hesabınıza kopyalıyoruz."
+        "Dosyalarınız Google Drive üzerinden ${ DRIVE_APP_NAME } hesabınıza kopyalanıyor."
       ],
       "We've noticed some users have not claimed their ${ BRAND_NAME } accounts.": [
         "Bazı kullanıcıların henüz ${ BRAND_NAME } hesaplarını almadıklarını fark ettik."
@@ -14209,6 +14303,9 @@
       ],
       "Welcome": [
         "Hoş geldiniz"
+      ],
+      "Welcome offer": [
+        "Karşılama teklifi"
       ],
       "We’ll send a reset code to ${ boldValue }.": [
         "${ boldValue } adresine sıfırlama kodu göndereceğiz."
@@ -14389,7 +14486,7 @@
         "Bu sırada sekmeyi veya tarayıcıyı kapatabilirsiniz."
       ],
       "You can close this and keep using ${ DRIVE_APP_NAME }.": [
-        "Bunu kapatabilir ve ${ DRIVE_APP_NAME } kullanmaya devam edebilirsiniz."
+        "Bu bildirimi kapatabilir ve ${ DRIVE_APP_NAME } kullanmayı sürdürebilirsiniz."
       ],
       "You can define the policies of ${ PASS_APP_NAME } for the organization members.": [
         "Kuruluş üyeleri için ${ PASS_APP_NAME } ilkeleri tanımlayabilirsiniz."
@@ -14619,6 +14716,9 @@
       "You're now signed in on your TV.": [
         "Televizyonunuzda oturum açtınız."
       ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "${ PASS_APP_NAME } for Business hesabınızı oluşturdunuz. Her şey burada başlıyor: Kasalar, ekip arkadaşları ve tüm oturum açma işlemleri tek bir yerde."
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "${ MAX_SYNC_PAID_USER } Gmail adresi için iletmeyi kullanıyorsunuz. Başka bir adres eklemek için önce bunlardan birini kullanımdan kaldırın.",
         "${ MAX_SYNC_PAID_USER } Gmail adresi için iletmeyi kullanıyorsunuz. Başka bir adres eklemek için önce bunlardan birini kullanımdan kaldırın."
@@ -14646,6 +14746,9 @@
       ],
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "${ VPN_APP_NAME } ve ${ MAIL_APP_NAME } hesaplarınız birbirine bağlıdır. İkisini de silmek için lütfen ${ loginLink } adresinden oturum açarak hesabınızı silin."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Erişiminiz yakında kısıtlanacak. ${ subscribeLink } ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini koruyun ya da ${ downgradeLink }yın."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Hesabınızda süresi geçmiş en az bir fatura var. Erişiminiz yakında kısıtlanacak. ${ payInvoiceLink }"
@@ -14716,6 +14819,9 @@
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Ücretsiz deneme süreniz aylık aboneliğe dönüştürüldü. Yenilenme tarihi ${ nextBillingDate }."
       ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Ücretsiz deneme süreniz ${ daysRemainingText } sonra bitecek. ${ trialEndsOnFormatted } önce ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerinizi korumak için ${ subscribeLink }."
+      ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Gmail hesabınız bu ${ MAIL_APP_NAME } adresine bağlanır"
       ],
@@ -14723,7 +14829,7 @@
         "Google Drive depolama alanınız boş olabilir veya yalnızca desteklenmeyen dosyaları içeriyor olabilir."
       ],
       "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
-        "İçe aktarmanız başladı ancak depolama alanınız dolduğunda duraklayacak. Tüm dosyalarınızı getirmek için şimdi yükseltin."
+        "İçe aktarma işleminiz başladı ancak depolama alanınız dolduğunda duraklatılacak. Tüm dosyalarınızı almak için şimdi tarifenizi yükseltin."
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Bilgileriniz bizimle güvende olur. Sizinle yalnızca hizmetlerimizi sağlamak için gerekli olduğunda iletişim kuracağız."
@@ -14797,6 +14903,9 @@
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Deneme süreniz ${ timeRemaining } sonra sona erecek."
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "Açıkça onay vermediğiniz sürece deneme süreniz otomatik olarak ücretli bir tarifeye geçmez. Süresi dolmadan önce size anımsatıcı göndereceğiz."
       ],
       "YouTube": [
         "YouTube"
@@ -16788,7 +16897,7 @@
         "İki adımlı doğrulama herkes için zorunlu olsun"
       ],
       "Require admin approval": [
-        "Yönetici onayı gerektirir"
+        "Yönetici onayı gerekir"
       ],
       "Require password check-ins": [
         "Parola denetimi zorunlu olsun"
@@ -18230,6 +18339,57 @@
         "Oturum aç"
       ]
     },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress }, ${ BRAND_NAME } hesabının parolasını sıfırlama isteğinde bulundu."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } üye onayınızı bekliyor.",
+        "${ n } üye onayınızı bekliyor."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } üye parola sıfırlama isteğinde bulundu.",
+        "${ n } üye parola sıfırlama isteğinde bulundu."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } kullanıcı onayınızı bekliyor.",
+        "${ n } kullanıcı onayınızı bekliyor."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } kullanıcı ${ BRAND_NAME } hesabının parolasını sıfırlama isteğinde bulundu.",
+        "${ n } kullanıcı ${ BRAND_NAME } hesabının parolasını sıfırlama isteğinde bulundu."
+      ],
+      "Approve": [
+        "Onayla"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Bu isteği yalnızca kullanıcı ile doğruladıysanız onaylayın. Onayınızdan sonra parolasını değiştirebilir."
+      ],
+      "Approve password reset?": [
+        "Parola sıfırlama onaylansın mı?"
+      ],
+      "Approve password resets?": [
+        "Parola sıfırlamaları onaylansın mı?"
+      ],
+      "Approve requests?": [
+        "İstekler onaylansın mı?"
+      ],
+      "Deny": [
+        "Reddet"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Kullanıcının ekranında görüntülenen onay kodunu yazın."
+      ],
+      "Password reset request approved": [
+        "Parola sıfırlama isteği onaylandı"
+      ],
+      "Password reset request denied": [
+        "Parola sıfırlama isteği reddedildi"
+      ],
+      "Requested at": [
+        "İstekte bulunulan saat"
+      ]
+    },
     "Members table usage": {
       "Gateway Monitor is off": [
         "Ağ geçidi izlemesi kapalı"
@@ -18732,6 +18892,10 @@
       "${ n } custom email domain": [
         "${ n } özel e-posta etki alanı",
         "${ n } özel e-posta etki alanı"
+      ],
+      "${ n } device": [
+        "${ n } aygıt",
+        "${ n } aygıt"
       ],
       "${ n } email address": [
         "${ n } e-posta adresi",
@@ -19288,6 +19452,9 @@
       "For next-level password management and identity protection.": [
         "Gelecek nesil parola yönetimi ve kimlik koruması için."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Küçük ekiplerde hesapları güvenle paylaşmak ve kullanıcıları yönetmek için sonsuza dek ücretsiz."
+      ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Hesabınızı silerseniz tüm ${ visionary } tarifesi ek faydalarını kaybedersiniz ve daha sonra yeni bir hesap açtığınızda yeniden abone olamazsınız."
       ],
@@ -19437,7 +19604,7 @@
         "${ MAIL_APP_NAME }: E-postalarınızı uçtan uca şifrelemeyle koruyun. Özel e-posta etki alanları, 15 e-posta adresi, sınırsız hide-my-email takma adları ve diğer özellikler."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Uçtan uca şifrelenmiş tablolar oluşturun, düzenleyin ve üzerinde birlikte çalışın."
+        "${ SHEETS_APP_NAME }: Uçtan uca şifrelenmiş elektronik tablolar oluşturun, düzenleyin ve üzerinde birlikte çalışın."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Engellenen içeriğe erişin ve gizliliğinizi koruyarak gezinin. ${ serversAndCountries }, en yüksek VPN hızları, tüm Dünya'daki yayın akışı hizmetlerine erişim, kötü amaçlı yazılım ve reklam engelleyici, hızlı BitTorrent indirmeleri ve diğer özellikler."
@@ -19842,7 +20009,7 @@
         "Bağlantı panoya kopyalandı"
       ],
       "Members can now reset their password with their recovery phrase": [
-        "Üyeler artık kurtarma ifadesi kullanarak parolalarını sıfırlayabilirler"
+        "Üyeler artık kurtarma ifadeleri ile parolalarını sıfırlayabilir"
       ],
       "Monitoring disabled": [
         "İzleme kapalı"
@@ -19863,7 +20030,7 @@
         "Parola denetimi özelliği artık tüm üyeler için zorunlu"
       ],
       "Password resets now require administrator approval": [
-        "Parola sıfırlama işlemleri artık yönetici onayı gerektiriyor"
+        "Parola sıfırlama işlemleri için artık yönetici onayı gerekiyor"
       ],
       "Reminder has been sent": [
         "Anımsatıcı gönderildi"
@@ -20920,6 +21087,9 @@
       "Encrypted password manager that also protects your identity": [
         "Şifrelenmiş parola yöneticisi kimliğinizi de korur"
       ],
+      "End-to-end encrypted": [
+        "Uçtan uca şifrelenmiş"
+      ],
       "Enter a display name for **${ username }**. This is what your users will see when you change their permissions or share data with them.": [
         "**${ username }** için görüntülenecek adı yazın. Bu ad, izinlerini değiştirdiğinizde ya da onlarla veri paylaştığınızda kullanıcılarınıza görüntülenir."
       ],
@@ -20971,11 +21141,17 @@
       "Open source and audited": [
         "Açık kaynaklı ve denetlenmiş"
       ],
+      "Open source and independently audited": [
+        "Açık kaynaklıdır ve bağımsız olarak denetlenir"
+      ],
       "Open-source and audited": [
         "Açık kaynaklı ve denetlenmiş"
       ],
       "Passkeys supported on all devices": [
         "Tüm aygıtlar için geçiş anahtarı desteği"
+      ],
+      "Password security your whole team will actually use": [
+        "Tüm ekibinizin gerçekten kullanacağı parola güvenliği"
       ],
       "per month": [
         "aylık"
@@ -20992,11 +21168,17 @@
       "Preparing your recovery phrase": [
         "Kurtarma ifadeniz hazırlanıyor"
       ],
+      "Protected by Swiss privacy law": [
+        "İsviçre gizlilik yasaları kapsamında korunur"
+      ],
       "Protected by Swiss privacy laws": [
         "İsviçre gizlilik yasaları tarafından korunur"
       ],
       "Save your recovery phrase to continue": [
         "İlerlemek için kurtarma ifadenizi kaydedin"
+      ],
+      "Secure account sharing for teams": [
+        "Ekipler için güvenli hesap paylaşımı"
       ],
       "Secure vault sharing": [
         "Güvenli kasa paylaşımı"
@@ -21018,6 +21200,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME } ile başla"
+      ],
+      "Strong unique passwords in one click": [
+        "Tek tıklamayla güçlü ve benzersiz parolalar"
       ],
       "The offer you selected is not available for ${ currentPlanTitle } subscribers.": [
         "Seçtiğiniz teklif, ${ currentPlanTitle } abonelerine sunulmuyor."
@@ -21081,10 +21266,41 @@
         "Bireyler için"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Tarifeyi düşürmeyi onayla"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } tarifesinde kal"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } kullanıcı hesabı",
         "${ n } kullanıcı hesabı"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } aygıt",
+        "${ PASS_BASIC_DEVICES } aygıt"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt",
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı",
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } kasa",
+        "${ PASS_BASIC_VAULTS } kasa"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa",
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } ücretsizdir. Hesabınız etkin kalır. Parolalarınız, geçiş anahtarlarınız ve notlarınız kasanızda güvendedir ve otomatik olarak doldurulmaya hazırdır."
       ],
       "Activity log": [
         "Etkinlik günlüğü"
@@ -21098,14 +21314,55 @@
       "Advanced alias features (powered by SimpleLogin)": [
         "Gelişmiş takma ad özellikleri (SimpleLogin tarafından sağlanır)"
       ],
+      "Detailed activity logs": [
+        "Ayrıntılı etkinlik günlükleri"
+      ],
+      "Enterprise policies": [
+        "Kuruluş ilkeleri"
+      ],
       "File attachments (up to 10GB)": [
         "Ek dosyalar (10GB boyutuna kadar)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME } özelliği yok"
+      ],
+      "No policy management": [
+        "Herhangi bir ilke yönetimi yok"
+      ],
+      "No reporting": [
+        "Raporlama yok"
       ],
       "One-time payment, lifetime deal": [
         "Bir kez ödemeli ömür boyu kullanım fırsatı"
       ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Ya da ${ PLAN_NAMES[PLANS.PASS_BASIC] } tarifesinde kalın. Sonsuza kadar ücretsiz: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "Tek oturum açma ve SCIM"
+      ],
       "Team policies": [
         "Ekip ilkeleri"
+      ],
+      "Unlimited devices": [
+        "Sınırsız sayıda aygıt"
+      ],
+      "Unlimited seats": [
+        "Sınırsız sayıda koltuk"
+      ],
+      "Unlimited vaults": [
+        "Sınırsız sayıda kasa"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BUSINESS] } tarifesine yükselt"
+      ],
+      "You'll lose access to:": [
+        "Erişiminizi kaybedeceğiniz özellikler:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } tarifesine düşür"
       ]
     },
     "PassFamilyPlan2024": {
@@ -22026,6 +22283,11 @@
       ],
       "Secondary time zone": [
         "İkincil saat dilimi"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } / ${ total }"
       ]
     },
     "Property": {
@@ -25229,6 +25491,11 @@
         "Kişisel takvim bağlantısını nasıl edineceğinizi öğrenin."
       ]
     },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Dışarıdaki veya herkese açık bir takvime ve güncellemelerine abone olmak için bağlantıyı yazın. Takvimin salt okunur bir sürümü Diğer takvimler bölümünüze eklenecek."
+      ]
+    },
     "Subscribed calendar section description": {
       "Add public, external, or shared calendars.": [
         "Herkese açık, dış ya da paylaşılmış takvimler ekleyin."
@@ -26957,6 +27224,9 @@
       "Create a new password": [
         "Yeni bir parola oluşturun"
       ],
+      "Create account": [
+        "Hesap aç"
+      ],
       "Create Gateway": [
         "Ağ geçidi ekle"
       ],
@@ -27131,6 +27401,9 @@
       ],
       "Deny access to user?": [
         "Kullanıcının erişme izni reddedilsin mi?"
+      ],
+      "Deny password reset?": [
+        "Parola sıfırlama reddedilsin mi?"
       ],
       "Deploy device profile to your devices": [
         "Aygıt profilini aygıtlarınıza dağıtın"
@@ -27406,6 +27679,9 @@
       "Find email or username": [
         "E-posta adresi veya kullanıcı adı bulun"
       ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "${ PASS_APP_NAME } kurulumu tamamlanıyor"
+      ],
       "Folders": [
         "Klasörler"
       ],
@@ -27453,6 +27729,9 @@
       ],
       "Get ${ planMaxSpace } storage for your files, photos and documents with ${ planName }. ${ upgradeButton }": [
         "${ planName } ile dosyalarınız, fotoğraflarınız ve belgeleriniz için ${ planMaxSpace } depolama alanı edinin. ${ upgradeButton }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "${ trialPlanName } tarifesini ${ formattedDate } tarihine kadar ücretsiz olarak kullanın."
       ],
       "Get ${ VPN_APP_NAME } on your TV": [
         "Televizyonunuz için ${ VPN_APP_NAME } uygulamasını edinin"
@@ -27629,6 +27908,9 @@
       "Invite friends. Get credits.": [
         "Arkadaşlarınızı davet edin. Kredi kazanın."
       ],
+      "Invite your team": [
+        "Ekibinizi davet edin"
+      ],
       "Invoices": [
         "Faturalar"
       ],
@@ -27688,6 +27970,9 @@
       ],
       "Manage managers": [
         "Yönetici yönetimi"
+      ],
+      "Manage passwords & vaults": [
+        "Parola ve kasa yönetimi"
       ],
       "Messages": [
         "İletiler"
@@ -28049,6 +28334,9 @@
       "Reverse charge not supported": [
         "Tersine KDV uygulaması desteklenmiyor"
       ],
+      "Review your organization's policies": [
+        "Kuruluşunuzun ilkelerini gözden geçirin"
+      ],
       "Revoke certificate?": [
         "Sertifika geçersiz kılınsın mı?"
       ],
@@ -28123,6 +28411,9 @@
       ],
       "Service accounts": [
         "Hizmet hesapları"
+      ],
+      "Session limit reached": [
+        "Oturum sınırına ulaşıldı"
       ],
       "Session management": [
         "Oturum yönetimi"
@@ -28391,6 +28682,9 @@
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } özelliğini açın"
+      ],
+      "Turn on single sign-on": [
+        "Tek oturum açmayı aç"
       ],
       "Two-factor authentication": [
         "İki adımlı doğrulama"
@@ -28789,10 +29083,10 @@
         "Hesap bağlantısı kesildi"
       ],
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Parolanızı unutursanız verilerinize erişebilmek için veri kurtarma yöntemi ekleyin."
+        "Parolanızı unutursanız verilerinize erişebilmek için bir veri kurtarma yöntemi ekleyin."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
-        "Parolanızı unuttuğunuzda sıfırlayabilmeniz için yedek e-posta adresi veya telefon numarası ekleyin."
+        "Parolanızı unuttuğunuzda sıfırlayabilmeniz için bir kurtarma e-posta adresi veya telefon numarası ekleyin."
       ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "Tarifenize eklendi: ${ mergedAddonTitles }"
@@ -28843,7 +29137,7 @@
         "Bu adresi kopyalayıp kimlik hizmeti sağlayıcınızın Entity ID alanına yapıştırın"
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Parolanızı unutursanız verilerinizi geri alabilmek için kurtarma ifadesi oluşturun."
+        "Parolanızı unutursanız verilerinizi geri alabilmek için bir kurtarma ifadesi oluşturun."
       ],
       "Customize import to reduce the number of folders": [
         "Klasör sayısını azaltmak için içe aktarmayı özelleştirin"
@@ -28906,7 +29200,7 @@
         "**parola, qwerty** gibi."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
-        "Hesabınızı veri kaybına karşı korumak için kurtarma ifadesi oluşturun."
+        "Hesabınızdaki verilerin kaybolmasını engellemek için bir kurtarma ifadesi oluşturun."
       ],
       "Get productivity and security tips to help you make the most of ${ MAIL_APP_NAME } and beyond.": [
         "${ MAIL_APP_NAME } ve diğer uygulamalardan en iyi şekilde yararlanmanızı sağlayacak üretkenlik ve güvenlik ipuçları alın."
@@ -29002,7 +29296,7 @@
         "Bu anahtar tarafından oluşturulan imzalar geçersiz olarak kabul edilir ve bu anahtar şifreleme için kullanılamaz"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "Verilerinizin bir kısmı kilitli. Kilidi açmak için kurtarma yöntemi kullanın."
+        "Verilerinizin bir kısmı kilitli. Kilidi açmak için bir kurtarma yöntemi kullanın."
       ],
       "Specify the domain which is allowed to authenticate with SAML SSO": [
         "SAML tek oturum açma ile kimlik doğrulamasına izin verilecek alanı belirtin"
@@ -29138,7 +29432,7 @@
         "Kurtarma dosyanız güncel değil. Verilerinizi kurtarabilmek için yeni bir dosya indirin."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
-        "Geri alma ifadenizin geçerlilik süresi doldu. Verilerinizi geri alabilmek için yeni bir tane alın."
+        "Kurtarma ifadenizin geçerlilik süresi doldu. Verilerinizi kurtarabilmek için yeni bir tane alın."
       ]
     },
     "tooltip": {

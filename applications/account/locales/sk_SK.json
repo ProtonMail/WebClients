@@ -238,6 +238,9 @@
       "Mnemonic": [
         "Slovné vyjadrenie"
       ],
+      "Onboarding checklist": [
+        "Kontrolný zoznam na začiatok"
+      ],
       "One-time code": [
         "Jednorazový kód"
       ],
@@ -246,6 +249,9 @@
       ],
       "Outlook, Apple Mail, and Thunderbird": [
         "Outlook, Apple Mail a Thunderbird"
+      ],
+      "Pass Professional trial": [
+        "Skúšobné obdobie Pass Professional"
       ],
       "Password reminder": [
         "Pripomienka hesla"
@@ -761,6 +767,9 @@
       "Continue with this password": [
         "Pokračovať s týmto heslom"
       ],
+      "Continue with trial - no payment required": [
+        "Pokračovať v skúšobnom období – bez platby"
+      ],
       "Copy address": [
         "Kopírovať adresu"
       ],
@@ -932,6 +941,9 @@
       "Deleting label": [
         "Mazanie štítku"
       ],
+      "Deny": [
+        "Odmietnuť"
+      ],
       "Deny access": [
         "Zamietnuť prístup"
       ],
@@ -991,6 +1003,9 @@
       ],
       "Done": [
         "Hotovo"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "znížte úroveň na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Stiahnuť"
@@ -1421,6 +1436,9 @@
       "Invite members": [
         "Pozvite členov"
       ],
+      "Invite teammates": [
+        "Pozvať kolegov"
+      ],
       "Invite user": [
         "Pozvať používateľa"
       ],
@@ -1487,6 +1505,9 @@
       "Manage": [
         "Spravovať"
       ],
+      "Manage account": [
+        "Spravovať účet"
+      ],
       "Manage addresses": [
         "Spravovať adresy"
       ],
@@ -1516,6 +1537,9 @@
       ],
       "Manage users/addresses": [
         "Spravovať používateľov/adresy"
+      ],
+      "Manage vaults": [
+        "Spravovať trezory"
       ],
       "Mark as default": [
         "Označiť ako predvolené"
@@ -1591,6 +1615,9 @@
       ],
       "No thanks": [
         "Nie, ďakujem."
+      ],
+      "No thanks, opt out of the trial": [
+        "Nie, ďakujem, odhlásiť sa zo skúšobného obdobia"
       ],
       "No, thanks": [
         "Nie, ďakujem"
@@ -1856,6 +1883,9 @@
       "Review changes": [
         "Skontrolovať zmeny"
       ],
+      "Review policies": [
+        "Skontrolovať zásady"
+      ],
       "Review recovery options": [
         "Skontrolovať možnosti obnovy"
       ],
@@ -2024,6 +2054,9 @@
       "Set up email forwarding": [
         "Nastavenie preposielania emailov"
       ],
+      "Set up SSO": [
+        "Nastaviť SSO"
+      ],
       "Settings": [
         "Nastavenia"
       ],
@@ -2105,6 +2138,9 @@
       "Skip": [
         "Preskočiť"
       ],
+      "Skip for now": [
+        "Nateraz preskočiť"
+      ],
       "Skip to main content": [
         "Prejsť na hlavný obsah"
       ],
@@ -2158,6 +2194,9 @@
       ],
       "Support": [
         "Podpora"
+      ],
+      "Switch": [
+        "Prejsť"
       ],
       "Switch account": [
         "Prepnúť účet"
@@ -5409,6 +5448,9 @@
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Zdá sa, že vášmu súboru chýba hlavička '${ options.fieldName }'."
       ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Používateľov vo vašom pláne je možné pozvať iba emailom. Odstráňte stĺpec „Password“ a skúste to znova."
+      ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Počas importu sme zistili chyby vo viacerých riadkoch. Skontrolujte svoj CSV súbor."
       ]
@@ -5499,6 +5541,11 @@
         "Každé ${ interval } dni, ${ untilString }",
         "Každých ${ interval } dní, ${ untilString }",
         "Každých ${ interval } dní, ${ untilString }"
+      ]
+    },
+    "dark_web_monitoring: Action": {
+      "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
+        "Ak chcete povoliť ${ DARK_WEB_MONITORING_NAME }, zvýšte úroveň"
       ]
     },
     "Dashboard": {
@@ -6336,8 +6383,8 @@
       "Advanced protection that goes beyond industry standards": [
         "Pokročilá ochrana presahujúca priemyselné štandardy"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "Pridajte sa k viac ako 50 000 organizáciám, ktoré už využívajú výhody zabezpečenia od spoločnosti ${ BRAND_NAME }"
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "Pridajte sa k viac ako 100 000 organizáciám, ktoré už využívajú zabezpečenie od ${ BRAND_NAME }"
       ],
       "Protect sensitive business information and collaborate securely": [
         "Chráňte citlivé obchodné informácie a bezpečne spolupracujte"
@@ -10693,8 +10740,17 @@
         "${ countriesCount } krajín povolených",
         "${ countriesCount } krajín povolených"
       ],
+      "${ current } of ${ total }": [
+        "${ current } z ${ total }"
+      ],
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, ale obnoviteľné pomocou vašich ${ RecoveryContactsLink }:"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } deň",
+        "${ daysRemaining } dni",
+        "${ daysRemaining } dní",
+        "${ daysRemaining } dní"
       ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% zľava"
@@ -11035,6 +11091,9 @@
       "**${ appName }** is not supported.": [
         "Aplikácia **${ appName }** nie je podporovaná."
       ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** si pomocou tejto žiadosti nebude môcť resetovať heslo. Naozaj chcete pokračovať?"
+      ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }** sa používa aj na prihlásenie do samostatného účtu ${ BRAND_NAME } mimo aplikácie ${ MAIL_APP_NAME }."
       ],
@@ -11097,6 +11156,9 @@
       ],
       "A ${ protonSubdomain } is hosted by ${ BRAND_NAME }, which allows you to quickly set up a subdomain. ${ learnMoreLink }": [
         "${ protonSubdomain } hosťuje ${ BRAND_NAME }, čo umožňuje rýchle sprevádzkovanie subdomény. ${ learnMoreLink }"
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Niekoľko rýchlych krokov k ochrane vašej organizácie."
       ],
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Názov, ktorý vám pomôže identifikovať, kde ho používate, aby ste ho mohli neskôr jednoducho odvolať alebo predĺžiť."
@@ -11623,6 +11685,9 @@
       "Center": [
         "Vycentrovať"
       ],
+      "Changed your mind?": [
+        "Zmenili ste názor?"
+      ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Zmeny predvoleného jazyka a času sa prejavia na webe. Ak chcete zmeniť predvolené nastavenia v mobilných aplikáciách, prejdite do nastavení svojho zariadenia."
       ],
@@ -11772,6 +11837,9 @@
         "Vytvoriť bezpečný cloud pre ${ memberCount } členov",
         "Vytvoriť bezpečný cloud pre ${ memberCount } členov",
         "Vytvoriť bezpečný cloud pre ${ memberCount } členov"
+      ],
+      "Create account": [
+        "Vytvoriť účet"
       ],
       "Create an account": [
         "Vytvoriť účet"
@@ -12250,6 +12318,9 @@
       "Expires on ${ ExpMonth }/${ ExpYear }": [
         "Vyprší ${ ExpMonth }/${ ExpYear }"
       ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "Vyskúšajte neobmedzené aliasy, tímové trezory, SSO a zásady správcu – bez záväzkov."
+      ],
       "Facebook": [
         "Facebook"
       ],
@@ -12288,6 +12359,9 @@
       ],
       "Find out what can be migrated.": [
         "Zistite, čo je možné preniesť."
+      ],
+      "Find your files": [
+        "Nájdite svoje súbory"
       ],
       "Folders are where your messages are stored. A message can only be in one folder.": [
         "V priečinkoch sú uložené vaše správy. Správa môže byť iba v jednom priečinku."
@@ -12670,6 +12744,9 @@
       "Invite your partner, a friend, or whoever you're sharing your ${ protonDuoPlanName } plan with.": [
         "Pozvite svojho partnera, priateľa alebo kohokoľvek, s kým zdieľate svoj plán ${ protonDuoPlanName }."
       ],
+      "Invite your team to join": [
+        "Pozvite svoj tím"
+      ],
       "Invited": [
         "Pozvaný/á"
       ],
@@ -12754,6 +12831,9 @@
       "Let your contacts know you care about their privacy.": [
         "Dajte vedieť svojim kontaktom, že vám záleží na ich súkromí."
       ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "Umožnite svojmu tímu prihlasovať sa cez vášho existujúceho poskytovateľa identity namiesto samostatného hesla do ${ PASS_APP_NAME }."
+      ],
       "Let's get started by pressing the New group button above": [
         "Začnime stlačením vyššie uvedeného tlačidla Nová skupina"
       ],
@@ -12825,6 +12905,9 @@
       ],
       "Manage how users can access your ${ BRAND_NAME } organization with single sign-on.": [
         "Nastavte, ako môžu používatelia pristupovať k vašej organizácii ${ BRAND_NAME } pomocou jednotného prihlásenia."
+      ],
+      "Manage passwords & vaults": [
+        "Spravovať heslá a trezory"
       ],
       "Manage the companies you're responsible for.": [
         "Spravujte spoločnosti, za ktoré zodpovedáte."
@@ -13006,6 +13089,9 @@
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "Na vašich ostatných ${ BRAND_NAME } účtoch sa nič nemení."
       ],
+      "Nothing happens automatically.": [
+        "Nič sa nestane automaticky."
+      ],
       "Number of dedicated servers in the organization": [
         "Počet dedikovaných serverov v organizácii"
       ],
@@ -13072,6 +13158,9 @@
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Otvorte nastavenia rozšírenia v prehliadači Safari a skontrolujte, či sú povolenia pre domény ${ BRAND_NAME } povolené."
       ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "Zo skúšobného obdobia sa môžete kedykoľvek odhlásiť – vrátite sa na bezplatný plán ${ freePlanName }. Položky nad limit bezplatného plánu zostanú viditeľné, ale iba na čítanie."
+      ],
       "or ${ selectFileButton }": [
         "alebo ${ selectFileButton }"
       ],
@@ -13104,6 +13193,9 @@
       ],
       "Organization size": [
         "Veľkosť organizácie"
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "Usporiadajte prihlasovacie údaje do zdieľaných trezorov a určte, kto z vášho tímu má prístup ku ktorému z nich."
       ],
       "Organize your dedicated servers into Gateways and decide which members can access them.": [
         "Usporiadajte dedikované servery do brán a rozhodnite, ktorí členovia k nim môžu pristupovať."
@@ -13393,8 +13485,14 @@
       "Review and export the data for reporting or client invoicing.": [
         "Prezerajte a exportujte údaje na účely vykazovania alebo fakturácie klientom."
       ],
+      "Review your policies": [
+        "Skontrolujte svoje zásady"
+      ],
       "Right to Left": [
         "Sprava doľava"
+      ],
+      "Runs in the background": [
+        "Prebieha na pozadí"
       ],
       "SAML configuration saved": [
         "Konfigurácia SAML bola uložená"
@@ -13491,6 +13589,9 @@
       ],
       "Set password": [
         "Nastaviť heslo"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "Nastavte požiadavky na heslá, vynucovanie 2FA a pravidlá zdieľania, aby boli trezory vášho tímu v bezpečí."
       ],
       "Set the name and allocated licenses": [
         "Nastavte názov a pridelené licencie"
@@ -13617,6 +13718,9 @@
       ],
       "Step ${ step }/${ totalSteps }": [
         "Krok ${ step }/${ totalSteps }"
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "Prestaňte zdieľať heslá cez email alebo chat. Pozvite kolegov do šifrovaného tímového trezora a spravujte prístup z jedného miesta."
       ],
       "Storage allocated to other users in this organisation": [
         "Úložisko pridelené iným používateľom v tejto organizácii"
@@ -13828,6 +13932,9 @@
       "They get end-to-end encrypted email, storage, and collaboration tools": [
         "Majú k dispozícii email, úložisko a nástroje na spoluprácu s end-to-end šifrovaním"
       ],
+      "They'll be in a new folder in My files.": [
+        "Nájdete ich v novom priečinku v časti Moje súbory."
+      ],
       "This account has been suspended due to a potential policy violation.": [
         "Tento účet bol zablokovaný kvôli možnému porušeniu pravidiel."
       ],
@@ -13851,6 +13958,9 @@
       ],
       "This feature delays sending your emails, giving you the opportunity to undo send during the selected time frame.": [
         "Táto funkcia oneskoruje odosielanie emailov a dáva vám možnosť zrušiť odoslanie počas zvoleného časového rámca."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Táto funkcia nie je vo vašom pláne podporovaná. Ak k nej chcete získať prístup, kontaktujte svojho správcu."
       ],
       "This file is too large to preview": [
         "Tento súbor je príliš veľký na zobrazenie náhľadu"
@@ -14146,8 +14256,14 @@
       "Try ${ productName } totally risk free - if for any reason you change your mind, you'll receive a full refund. No questions asked.": [
         "Vyskúšajte ${ productName } úplne bez rizika - ak si to z akéhokoľvek dôvodu rozmyslíte, dostanete plnú náhradu. Bez otázok."
       ],
+      "Try everything free until ${ formattedDate }.": [
+        "Vyskúšajte všetko zadarmo do ${ formattedDate }."
+      ],
       "Try recovering your account from a **device or browser where you have signed in before**, as it may be possible from there:": [
         "Skúste obnoviť svoj účet zo **zariadenia alebo prehliadača, kde ste sa už predtým prihlásili**, pretože odtiaľ to môže byť možné:"
+      ],
+      "Turn on SSO": [
+        "Zapnúť SSO"
       ],
       "Two-factor authentication": [
         "Dvojstupňové overenie"
@@ -14455,6 +14571,9 @@
       "We're building a new way for you to manage your organization, and we're looking for specific users to join a video call and try an early version. Curious if you'd be a good match? Answer a few quick questions to see if you can participate.": [
         "Pripravujeme pre vás nový spôsob riadenia vašej organizácie a hľadáme konkrétnych používateľov, ktorí by sa zapojili do videohovoru a vyskúšali si predbežnú verziu. Zaujíma vás, či by ste sa na to hodili? Odpovedzte na niekoľko rýchlych otázok a zistite, či sa môžete zapojiť."
       ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Kopírujeme vaše súbory z Disku Google do ${ DRIVE_APP_NAME }."
+      ],
       "We've noticed some users have not claimed their ${ BRAND_NAME } accounts.": [
         "Zistili sme, že niektorí používatelia si ešte neaktivovali svoje ${ BRAND_NAME } účty."
       ],
@@ -14472,6 +14591,9 @@
       ],
       "Welcome": [
         "Vitajte"
+      ],
+      "Welcome offer": [
+        "Uvítacia ponuka"
       ],
       "We’ll send a reset code to ${ boldValue }.": [
         "Odošleme resetovací kód na adresu ${ boldValue }."
@@ -14658,6 +14780,9 @@
       ],
       "You can close the tab or browser in the meantime.": [
         "Medzitým môžete túto záložku alebo prehliadač zatvoriť."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Toto okno môžete zavrieť a ďalej používať ${ DRIVE_APP_NAME }."
       ],
       "You can define the policies of ${ PASS_APP_NAME } for the organization members.": [
         "Môžete definovať zásady ${ PASS_APP_NAME } pre členov organizácie."
@@ -14899,6 +15024,9 @@
       "You're now signed in on your TV.": [
         "Teraz ste prihlásený/-á v televízii."
       ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "Vytvorili ste si účet ${ PASS_APP_NAME } for Business. Tu sa všetko začína – trezory, kolegovia a všetky prihlasovacie údaje na jednom mieste."
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "Povolili ste preposielanie na ${ MAX_SYNC_PAID_USER } adrese Gmail. Ak chcete pridať ďalšiu, najprv jednu z nich deaktivujte.",
         "Povolili ste preposielanie na ${ MAX_SYNC_PAID_USER } adresách Gmail. Ak chcete pridať ďalšiu, najprv jednu z nich deaktivujte.",
@@ -14928,6 +15056,9 @@
       ],
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "Vaše účty ${ VPN_APP_NAME } a ${ MAIL_APP_NAME } sú prepojené. Ak chcete obidva odstrániť, prihláste sa na ${ loginLink } a odstráňte tam svoj účet."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Váš prístup bude čoskoro obmedzený. ${ subscribeLink }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, alebo ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Váš účet má aspoň jednu faktúru po splatnosti. Váš prístup bude čoskoro obmedzený. ${ payInvoiceLink }"
@@ -14998,11 +15129,17 @@
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Vaša bezplatná skúšobná verzia bola úspešne konvertovaná na mesačné predplatné. Váš dátum obnovenia je ${ nextBillingDate }."
       ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Vaše bezplatné skúšobné obdobie sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Váš Gmail sa pripája k tejto adrese ${ MAIL_APP_NAME }"
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Váš Google Drive môže byť prázdny alebo môže obsahovať iba súbory, ktoré nie sú podporované."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Import sa začal, ale keď sa zaplní úložisko, pozastaví sa. Zvýšte úroveň teraz a preneste všetky svoje súbory."
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Vaše informácie sú u nás v bezpečí. Budeme vás kontaktovať len vtedy, keď to bude potrebné na poskytovanie našich služieb."
@@ -15078,6 +15215,9 @@
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Vaše skúšobné obdobie končí ${ timeRemaining }."
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "Skúšobné obdobie sa bez vášho výslovného súhlasu nezmení na platený plán. Pred jeho koncom vám to pripomenieme."
       ],
       "YouTube": [
         "YouTube"
@@ -18563,6 +18703,65 @@
         "Prihlásiť sa"
       ]
     },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } žiada o resetovanie hesla k svojmu účtu ${ BRAND_NAME }."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } člen potrebuje vaše schválenie.",
+        "${ n } členovia potrebujú vaše schválenie.",
+        "${ n } členov potrebuje vaše schválenie.",
+        "${ n } členov potrebuje vaše schválenie."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } člen požiadal o resetovanie hesla.",
+        "${ n } členovia požiadali o resetovanie hesla.",
+        "${ n } členov požiadalo o resetovanie hesla.",
+        "${ n } členov požiadalo o resetovanie hesla."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } používateľ čaká na vaše schválenie.",
+        "${ n } používatelia čakajú na vaše schválenie.",
+        "${ n } používateľov čaká na vaše schválenie.",
+        "${ n } používateľov čaká na vaše schválenie."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } používateľ požiadal o resetovanie hesla k svojmu účtu ${ BRAND_NAME }.",
+        "${ n } používatelia požiadali o resetovanie hesla k svojmu účtu ${ BRAND_NAME }.",
+        "${ n } používateľov požiadalo o resetovanie hesla k svojmu účtu ${ BRAND_NAME }.",
+        "${ n } používateľov požiadalo o resetovanie hesla k svojmu účtu ${ BRAND_NAME }."
+      ],
+      "Approve": [
+        "Schváliť"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Schvaľujte iba vtedy, ak ste si túto žiadosť overili priamo u používateľa. Potom si nastaví nové heslo."
+      ],
+      "Approve password reset?": [
+        "Schváliť resetovanie hesla?"
+      ],
+      "Approve password resets?": [
+        "Schváliť resetovanie hesiel?"
+      ],
+      "Approve requests?": [
+        "Schváliť žiadosti?"
+      ],
+      "Deny": [
+        "Zamietnuť"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Zadajte potvrdzovací kód zobrazený na obrazovke používateľa."
+      ],
+      "Password reset request approved": [
+        "Žiadosť o resetovanie hesla bola schválená"
+      ],
+      "Password reset request denied": [
+        "Žiadosť o resetovanie hesla bola zamietnutá"
+      ],
+      "Requested at": [
+        "Čas žiadosti"
+      ]
+    },
     "Members table usage": {
       "Gateway Monitor is off": [
         "Monitorovanie brány je vypnuté"
@@ -19077,6 +19276,12 @@
         "${ n } vlastné emailové domény",
         "${ n } vlastných emailových domén",
         "${ n } vlastných emailových domén"
+      ],
+      "${ n } device": [
+        "${ n } zariadenie",
+        "${ n } zariadenia",
+        "${ n } zariadení",
+        "${ n } zariadení"
       ],
       "${ n } email address": [
         "${ n } emailová adresa",
@@ -19676,6 +19881,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Pre správu hesiel a ochranu identity ďalšej úrovne."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Navždy zadarmo pre malé tímy na bezpečné zdieľanie účtov a správu používateľov."
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Ak svoj účet odstránite, stratíte všetky výhody plánu ${ visionary } a tie už nebudú k dispozícii po opätovnom vytvorení nového účtu."
@@ -21345,6 +21553,9 @@
       "Encrypted password manager that also protects your identity": [
         "Šifrovaný správca hesiel, ktorý chráni aj vašu identitu"
       ],
+      "End-to-end encrypted": [
+        "End-to-end šifrované"
+      ],
       "Enter a display name for **${ username }**. This is what your users will see when you change their permissions or share data with them.": [
         "Zadajte zobrazované meno pre **${ username }**. Toto uvidia vaši používatelia, keď zmeníte ich oprávnenia alebo s nimi budete zdieľať údaje."
       ],
@@ -21396,11 +21607,17 @@
       "Open source and audited": [
         "Open source a auditovaný"
       ],
+      "Open source and independently audited": [
+        "Open source a nezávisle auditované"
+      ],
       "Open-source and audited": [
         "Open-source a auditovaný"
       ],
       "Passkeys supported on all devices": [
         "Prístupové kľúče sú podporované na všetkých zariadeniach"
+      ],
+      "Password security your whole team will actually use": [
+        "Zabezpečenie hesiel, ktoré bude naozaj používať celý váš tím"
       ],
       "per month": [
         "mesačne"
@@ -21417,11 +21634,17 @@
       "Preparing your recovery phrase": [
         "Príprava frázy na obnovenie"
       ],
+      "Protected by Swiss privacy law": [
+        "Chránené švajčiarskymi zákonmi o ochrane súkromia"
+      ],
       "Protected by Swiss privacy laws": [
         "Chránené švajčiarskymi zákonmi o ochrane osobných údajov"
       ],
       "Save your recovery phrase to continue": [
         "Uložte si frázu na obnovenie pre pokračovanie"
+      ],
+      "Secure account sharing for teams": [
+        "Bezpečné zdieľanie účtov pre tímy"
       ],
       "Secure vault sharing": [
         "Bezpečné zdieľanie trezoru"
@@ -21443,6 +21666,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Začnite používať ${ PASS_APP_NAME }"
+      ],
+      "Strong unique passwords in one click": [
+        "Silné jedinečné heslá jedným kliknutím"
       ],
       "The offer you selected is not available for ${ currentPlanTitle } subscribers.": [
         "Zvolená ponuka nie je k dispozícii pre ${ currentPlanTitle } predplatiteľov."
@@ -21506,12 +21732,53 @@
         "Pre jednotlivcov"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Potvrdiť zníženie úrovne"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Ponechať ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } používateľský účet",
         "${ n } používateľské účty",
         "${ n } používateľských účtov",
         "${ n } používateľských účtov"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } zariadenie",
+        "${ PASS_BASIC_DEVICES } zariadenia",
+        "${ PASS_BASIC_DEVICES } zariadení",
+        "${ PASS_BASIC_DEVICES } zariadení"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } zariadenie na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadení na používateľa"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } trezor",
+        "${ PASS_BASIC_VAULTS } trezory",
+        "${ PASS_BASIC_VAULTS } trezora",
+        "${ PASS_BASIC_VAULTS } trezorov"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } trezor na používateľa",
+        "${ PASS_BASIC_VAULTS } trezory na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } je zadarmo. Váš účet zostane aktívny. Vaše heslá, prístupové kľúče a poznámky sú v bezpečí vo vašom trezore a pripravené na automatické vypĺňanie."
       ],
       "Activity log": [
         "Záznam aktivity"
@@ -21525,14 +21792,55 @@
       "Advanced alias features (powered by SimpleLogin)": [
         "Pokročilé funkcie aliasov (založené na SimpleLogin)"
       ],
+      "Detailed activity logs": [
+        "Podrobné záznamy aktivít"
+      ],
+      "Enterprise policies": [
+        "Podnikové zásady"
+      ],
       "File attachments (up to 10GB)": [
         "Súborové prílohy (až do 10 GB)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Bez ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Bez správy zásad"
+      ],
+      "No reporting": [
+        "Bez prehľadov"
       ],
       "One-time payment, lifetime deal": [
         "Jednorazová platba, doživotný prístup"
       ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Alebo zostaňte na pláne ${ PLAN_NAMES[PLANS.PASS_BASIC] }, ktorý je navždy zadarmo: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO a SCIM"
+      ],
       "Team policies": [
         "Tímové zásady"
+      ],
+      "Unlimited devices": [
+        "Neobmedzený počet zariadení"
+      ],
+      "Unlimited seats": [
+        "Neobmedzený počet licencií"
+      ],
+      "Unlimited vaults": [
+        "Neobmedzený počet trezorov"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Zvýšiť úroveň na ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Stratíte prístup k:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Znížiť úroveň na ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -22471,6 +22779,11 @@
       ],
       "Secondary time zone": [
         "Sekundárne časové pásmo"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } z ${ total }"
       ]
     },
     "Property": {
@@ -25792,6 +26105,11 @@
         "Zistiť, ako získať odkaz na súkromný kalendár."
       ]
     },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Ak sa chcete prihlásiť na odber externého alebo verejného kalendára a jeho aktualizácií, zadajte URL adresu. Verzia kalendára len na čítanie sa pridá do vašich Iných kalendárov."
+      ]
+    },
     "Subscribed calendar section description": {
       "Add public, external, or shared calendars.": [
         "Pridať verejné, externé alebo zdieľané kalendáre."
@@ -27598,6 +27916,9 @@
       "Create a new password": [
         "Vytvorte si nové heslo"
       ],
+      "Create account": [
+        "Vytvoriť účet"
+      ],
       "Create Gateway": [
         "Vytvoriť bránu"
       ],
@@ -27774,6 +28095,9 @@
       ],
       "Deny access to user?": [
         "Zamietnuť prístup užívateľovi?"
+      ],
+      "Deny password reset?": [
+        "Zamietnuť resetovanie hesla?"
       ],
       "Deploy device profile to your devices": [
         "Nainštalujte profil zariadenia do vašich zariadení"
@@ -28051,6 +28375,9 @@
       "Find email or username": [
         "Nájsť email alebo používateľské meno"
       ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "Dokončite nastavenie ${ PASS_APP_NAME }"
+      ],
       "Folders": [
         "Priečinky"
       ],
@@ -28098,6 +28425,9 @@
       ],
       "Get ${ planMaxSpace } storage for your files, photos and documents with ${ planName }. ${ upgradeButton }": [
         "Získajte ${ planMaxSpace } úložného priestoru pre svoje súbory, fotografie a dokumenty s ${ planName }. ${ upgradeButton }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Získajte ${ trialPlanName } zadarmo do ${ formattedDate }."
       ],
       "Get ${ VPN_APP_NAME } on your TV": [
         "Získajte ${ VPN_APP_NAME } do svojej TV"
@@ -28276,6 +28606,9 @@
       "Invite friends. Get credits.": [
         "Pozvite priateľov. Získajte kredity."
       ],
+      "Invite your team": [
+        "Pozvať tím"
+      ],
       "Invoices": [
         "Faktúry"
       ],
@@ -28335,6 +28668,9 @@
       ],
       "Manage managers": [
         "Spravovať správcov"
+      ],
+      "Manage passwords & vaults": [
+        "Spravovať heslá a trezory"
       ],
       "Messages": [
         "Správy"
@@ -28425,6 +28761,9 @@
       ],
       "No need to empty the trash": [
         "Kôš nie je potrebné vyprázdniť"
+      ],
+      "Nothing to import": [
+        "Nie je čo importovať"
       ],
       "Notifications": [
         "Notifikácie"
@@ -28693,6 +29032,9 @@
       "Reverse charge not supported": [
         "Obrátené zdanenie nie je podporované"
       ],
+      "Review your organization's policies": [
+        "Skontrolujte zásady svojej organizácie"
+      ],
       "Revoke certificate?": [
         "Zrušiť certifikát?"
       ],
@@ -28767,6 +29109,9 @@
       ],
       "Service accounts": [
         "Servisné účty"
+      ],
+      "Session limit reached": [
+        "Dosiahli ste limit relácií"
       ],
       "Session management": [
         "Správca relácií"
@@ -29037,6 +29382,9 @@
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Zapnúť ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Turn on single sign-on": [
+        "Zapnúť jednotné prihlásenie (SSO)"
       ],
       "Two-factor authentication": [
         "Dvojstupňové overenie"

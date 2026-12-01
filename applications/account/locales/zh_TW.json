@@ -543,6 +543,9 @@
       "Deleting label": [
         "刪除標籤"
       ],
+      "Deny": [
+        "拒絕"
+      ],
       "Deny access": [
         "拒絕存取"
       ],
@@ -5405,9 +5408,6 @@
       "Advanced protection that goes beyond industry standards": [
         "超越業界標準的進階保護"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "已有超過 50,000 間組織受益於 ${ BRAND_NAME } 的高安全性，快加入我們的行列吧。"
-      ],
       "Protect sensitive business information and collaborate securely": [
         "保護敏感的商業資訊並安全地進行協作"
       ],
@@ -9577,7 +9577,7 @@
         "一切您所作的變更將會消失。"
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
-        "所有聯絡人將被匯入，至多 ${ maxContact }"
+        "所有聯絡人將被匯入，上限至多 ${ maxContact }"
       ],
       "Allocated": [
         "已分配"
@@ -12530,6 +12530,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "您的免費試用已成功轉換為每月訂購授權。您的續訂日期為 ${ nextBillingDate }。"
+      ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "您的 Gmail 連線至此 ${ MAIL_APP_NAME } 位址"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "您可以放心提供資訊，我們只在某些服務要求與您驗證時才會連絡您。"
@@ -18602,10 +18605,10 @@
         "合約條款"
       ],
       "The discount is valid for ${ renewalsWithCoupon } renewal.": [
-        "此折扣可適用續約訂購 ${ renewalsWithCoupon } 。"
+        "此折扣可適用續約訂購 ${ renewalsWithCoupon }。"
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "特殊折扣將套用於 ${ couponRedemptions } 個月。其後以 1 個月 ${ renewPriceStr } 自動續約。您可以在任何時候取消。"
+        "享受特惠折扣價長達 ${ couponRedemptions } 個月。其後每 1 個月將以 ${ renewPriceStr } 自動續約。您可以在任何時候取消。"
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "前 ${ subscriptionLength } 個月可享優惠價格。"
@@ -24696,6 +24699,9 @@
       "Spam, block, and allow lists": [
         "垃圾郵件、攔截和允許清單"
       ],
+      "Special offer": [
+        "特別優惠"
+      ],
       "Special Offer": [
         "特別優惠"
       ],
@@ -25421,6 +25427,9 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "您的外部帳號可能已達其24小時頻寬限制。${ BRAND_NAME } 將會盡快重試匯入。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的復原短語已過時。取得一個新的以確保您復原您的資料。"
       ]
     },
     "tooltip": {
