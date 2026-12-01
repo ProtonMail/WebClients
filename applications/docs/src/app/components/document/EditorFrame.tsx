@@ -8,11 +8,17 @@ import {
   EDITOR_REQUESTS_TOTAL_CLIENT_RELOAD,
   EDITOR_CONFIRMS_VERSIONS_MATCH,
 } from '@proton/docs-shared/Bridge/EditorTagInfoEvent'
+import { flushSync } from 'react-dom'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { versionCookieAtLoad } from '@proton/account/earlyAccess/versionCookie'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { getCookie } from '@proton/shared/lib/helpers/cookies'
+import {
+  EDITOR_MODAL_BACKDROP_EVENT,
+  EditorModalBackdrop,
+  type EditorModalBackdropMessage,
+} from './EditorModalBackdrop'
 
 // normalize 'default' tag to undefined, only pass valid early access tags
 const earlyAccessTag =
@@ -57,6 +63,7 @@ export function EditorFrame({ onFrameReady, documentType = 'doc', systemMode, lo
   const [url] = useState(() => getEditorUrl(systemMode, documentType, isDarkMode))
   const initialUrlRef = useRef(url)
   const didAlreadyLoad = useRef(false)
+  const [editorModalOpen, setEditorModalOpen] = useState(false)
 
   useEffect(() => {
     if (url !== initialUrlRef.current) {
@@ -159,6 +166,13 @@ export function EditorFrame({ onFrameReady, documentType = 'doc', systemMode, lo
         pollForContentWindow()
       }
 
+      if (typeof event.data === 'object' && event.data?.type === EDITOR_MODAL_BACKDROP_EVENT) {
+        const { open } = event.data as EditorModalBackdropMessage
+        // Now, not on React's schedule: the dim comes and goes in the same frame as the editor's modal.
+        flushSync(() => setEditorModalOpen(open === true))
+        return
+      }
+
       if (event.data === EDITOR_IFRAME_FOCUS_EVENT) {
         document.dispatchEvent(new CustomEvent('dropdownclose'))
       }
@@ -175,15 +189,18 @@ export function EditorFrame({ onFrameReady, documentType = 'doc', systemMode, lo
   }, [iframe, logger, onReady, handleContentWindowReady, systemMode])
 
   return (
-    <iframe
-      id="editor-frame"
-      title="Docs Editor"
-      src={url}
-      style={{ width: '100%', height: '100%' }}
-      ref={setIframe}
-      sandbox={SANDBOX_OPTIONS}
-      allow="clipboard-write; clipboard-read"
-      data-testid={`editor-frame-${systemMode}`}
-    ></iframe>
+    <>
+      {editorModalOpen && iframe && <EditorModalBackdrop iframe={iframe} />}
+      <iframe
+        id="editor-frame"
+        title="Docs Editor"
+        src={url}
+        style={{ width: '100%', height: '100%' }}
+        ref={setIframe}
+        sandbox={SANDBOX_OPTIONS}
+        allow="clipboard-write; clipboard-read"
+        data-testid={`editor-frame-${systemMode}`}
+      ></iframe>
+    </>
   )
 }

@@ -12,6 +12,7 @@ export function useSyncedState() {
     application.syncedState.getProperty('receivedEverythingFromRTS'),
   )
   const [canOrganize, setCanOrganize] = useState(application.syncedState.getProperty('canOrganize'))
+  const [wordCountEnabled, setWordCountEnabled] = useState(application.syncedState.getProperty('wordCountEnabled'))
 
   useEffect(() => {
     return application.syncedState.subscribeToProperty('userName', (userName) => {
@@ -37,10 +38,17 @@ export function useSyncedState() {
     })
   }, [application.syncedState])
 
+  useEffect(() => {
+    return application.syncedState.subscribeToProperty('wordCountEnabled', (wordCountEnabled) => {
+      setWordCountEnabled(wordCountEnabled)
+    })
+  }, [application.syncedState])
+
   return {
     userName,
     suggestionsEnabled,
     receivedEverythingFromRTS,
     canOrganize,
+    wordCountEnabled,
   }
 }

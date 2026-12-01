@@ -28,6 +28,7 @@ import { toCollaboratorCursorNavigationDestination } from './utils/collaborator-
 import { toStoredSheetsActionType } from './utils/sheets-action-adapter'
 import { useSheetsFeatureFlags } from './utils/use-sheets-feature-flags'
 import type { SheetsEditorSource } from './sheets-editor-source'
+import { showHostBackdrop } from '../../../Bridge/HostBackdrop'
 
 type SheetsAdapterProps = PropsWithChildren<{
   clientInvoker: EditorRequiresClientMethods
@@ -103,6 +104,7 @@ export function SheetsAdapter({ children, clientInvoker, sheetsEditor }: SheetsA
       },
       hasBasePatchesStored: () => clientInvoker.hasBasePatchesStored(),
       fetchExternalImage: (url) => clientInvoker.fetchExternalImageAsBase64(url),
+      showHostBackdrop,
       showGenericInfoModal: (props) => {
         clientInvoker.showGenericInfoModal(props)
       },

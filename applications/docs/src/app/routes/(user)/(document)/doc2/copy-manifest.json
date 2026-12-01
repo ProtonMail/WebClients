@@ -361,15 +361,6 @@
     "notes": "The copy comes in as a prop instead of from docs-core's editor controller and document state; Create a copy is disabled without one."
   },
   {
-    "doc2": "__components/WordCount.tsx",
-    "doc2Symbol": "WordCountOverlay",
-    "kind": "copy",
-    "source": "applications/docs/src/app/components/document/WordCount.tsx",
-    "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
-    "copiedIn": "e9d9094265f2b5eed14614224bcdca1e068553b3",
-    "notes": "Takes the counts as a prop instead of reading docs-core's event bus."
-  },
-  {
     "doc2": "__utils/BatchDocumentUpdates.ts",
     "kind": "copy",
     "source": "packages/docs-core/lib/VersionHistory/BatchDocumentUpdates.ts",
