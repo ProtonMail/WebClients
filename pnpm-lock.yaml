@@ -5221,6 +5221,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../../packages/atoms
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../../packages/charts
       '@proton/colors':
         specifier: workspace:^
         version: link:../../packages/colors
@@ -5299,9 +5302,6 @@ importers:
       '@types/react-router-dom':
         specifier: 'catalog:'
         version: 5.3.3(@types/react@18.3.31)
-      chart.js:
-        specifier: 'catalog:'
-        version: 4.6.1
       cross-env:
         specifier: 'catalog:'
         version: 10.1.0
@@ -5320,9 +5320,6 @@ importers:
       react:
         specifier: 'catalog:'
         version: 18.3.1
-      react-chartjs-2:
-        specifier: 'catalog:'
-        version: 5.3.1(chart.js@4.6.1)(react@18.3.1)
       react-dom:
         specifier: 'catalog:'
         version: 18.3.1(react@18.3.1)
