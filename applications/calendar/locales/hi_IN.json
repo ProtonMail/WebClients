@@ -6549,6 +6549,10 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "आप बुकिंग स्लॉट की सीमा तक पहुँच चुके हैं (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } दिन",
+        "${ daysRemaining } दिन"
       ]
     },
     "info": {
@@ -12969,6 +12973,14 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "ऑफर अनुपलब्ध"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "स्थिर रिलीज़"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Tor ब्राउज़र का यह संस्करण समर्थित नहीं है। कृपया नवीनतम ${ stableRelease } में अपडेट करें"
       ]
     }
   }

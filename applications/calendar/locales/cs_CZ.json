@@ -7718,6 +7718,9 @@
         "${ seats } ${ MEET_APP_NAME } licence",
         "${ seats } ${ MEET_APP_NAME } licencí",
         "${ seats } ${ MEET_APP_NAME } licencí"
+      ],
+      "${ price } per seat": [
+        "${ price } za licenci"
       ]
     },
     "meet_2025: Feature": {
@@ -13270,6 +13273,14 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Nabídka je nedostupná"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "stabilní verze"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Tato verze prohlížeče Tor není podporována. Prosím aktualizujte na poslední ${ stableRelease }"
       ]
     }
   }
