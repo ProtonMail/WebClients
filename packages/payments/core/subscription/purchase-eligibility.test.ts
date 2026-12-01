@@ -13,11 +13,11 @@ import type { Subscription } from './interface';
 import { toSubscriptionList } from './multi-subscription-context';
 import {
     canModify,
-    canStartPurchase,
     getAvailableSubscriptionActions,
     getChangedSubscription,
     getPurchaseOutcome,
     getSubscriptionChangedByPlan,
+    isCheckoutBlockedByStoreSubscriptions,
     isDangerouslyAllowedSubscriptionEstimation,
     isForbiddenModification,
     isPlanOffered,
@@ -232,45 +232,51 @@ describe('canModify with the Lumo purchase rules', () => {
     });
 });
 
-describe('canStartPurchase', () => {
+describe('isCheckoutBlockedByStoreSubscriptions', () => {
     const storeMailPlus = buildSubscription(PLANS.MAIL, { External: SubscriptionPlatform.iOS });
     const withFlagOn = buildMultiSubscriptionContext(toSubscriptionList(storeMailPlus));
 
-    it('lets a store Mail Plus subscriber start buying a Lumo tier with the flag on', () => {
-        expect(canStartPurchase(withFlagOn, PLANS.LUMO_BASIC)).toBe(true);
-        expect(canStartPurchase(withFlagOn, PLANS.LUMO)).toBe(true);
-        expect(canStartPurchase(withFlagOn, PLANS.LUMO_ULTRA)).toBe(true);
+    it('does not block a store Mail Plus subscriber from buying a Lumo tier with the flag on', () => {
+        expect(isCheckoutBlockedByStoreSubscriptions(withFlagOn, PLANS.LUMO_BASIC)).toBe(false);
+        expect(isCheckoutBlockedByStoreSubscriptions(withFlagOn, PLANS.LUMO)).toBe(false);
+        expect(isCheckoutBlockedByStoreSubscriptions(withFlagOn, PLANS.LUMO_ULTRA)).toBe(false);
     });
 
-    it('keeps a store Mail Plus subscriber away from every other plan', () => {
-        expect(canStartPurchase(withFlagOn, PLANS.MAIL)).toBe(false);
-        expect(canStartPurchase(withFlagOn, PLANS.BUNDLE)).toBe(false);
-        expect(canStartPurchase(withFlagOn, PLANS.DUO)).toBe(false);
-        expect(canStartPurchase(withFlagOn, undefined)).toBe(false);
+    it('blocks a store Mail Plus subscriber from every other plan', () => {
+        expect(isCheckoutBlockedByStoreSubscriptions(withFlagOn, PLANS.MAIL)).toBe(true);
+        expect(isCheckoutBlockedByStoreSubscriptions(withFlagOn, PLANS.BUNDLE)).toBe(true);
+        expect(isCheckoutBlockedByStoreSubscriptions(withFlagOn, PLANS.DUO)).toBe(true);
+        expect(isCheckoutBlockedByStoreSubscriptions(withFlagOn, undefined)).toBe(true);
     });
 
-    it('keeps a store Mail Plus subscriber away from Lumo tiers with the flag off', () => {
-        expect(canStartPurchase(buildMultiSubscriptionContextFromSubscription(storeMailPlus), PLANS.LUMO_BASIC)).toBe(
-            false
-        );
+    it('blocks a store Mail Plus subscriber from Lumo tiers with the flag off', () => {
+        expect(
+            isCheckoutBlockedByStoreSubscriptions(
+                buildMultiSubscriptionContextFromSubscription(storeMailPlus),
+                PLANS.LUMO_BASIC
+            )
+        ).toBe(true);
     });
 
-    it('keeps a user with a store Lumo subscription next to a store Mail Plus away from other Lumo tiers', () => {
+    it('blocks a user with a store Lumo subscription next to a store Mail Plus from other Lumo tiers', () => {
         const subscription = buildLumoSubscription(PLANS.LUMO_BASIC, {
             External: SubscriptionPlatform.iOS,
             SecondarySubscriptions: [storeMailPlus],
         });
 
         expect(
-            canStartPurchase(buildMultiSubscriptionContext(toSubscriptionList(subscription)), PLANS.LUMO_ULTRA)
-        ).toBe(false);
+            isCheckoutBlockedByStoreSubscriptions(
+                buildMultiSubscriptionContext(toSubscriptionList(subscription)),
+                PLANS.LUMO_ULTRA
+            )
+        ).toBe(true);
     });
 
-    it('lets a web subscriber start any purchase', () => {
+    it('does not block a web subscriber from any purchase', () => {
         const context = buildMultiSubscriptionContext(toSubscriptionList(buildSubscription(PLANS.MAIL)));
 
-        expect(canStartPurchase(context, PLANS.BUNDLE)).toBe(true);
-        expect(canStartPurchase(context, undefined)).toBe(true);
+        expect(isCheckoutBlockedByStoreSubscriptions(context, PLANS.BUNDLE)).toBe(false);
+        expect(isCheckoutBlockedByStoreSubscriptions(context, undefined)).toBe(false);
     });
 });
 

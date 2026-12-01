@@ -33,13 +33,13 @@ export function canModify(multiSubscriptionContext: MultiSubscriptionContext) {
     );
 }
 
-export function canStartPurchase(
+export function isCheckoutBlockedByStoreSubscriptions(
     multiSubscriptionContext: MultiSubscriptionContext,
     requestedPlanName: PLANS | ADDON_NAMES | undefined
 ): boolean {
     return (
-        canModify(multiSubscriptionContext) ||
-        (canSelectB2CLumoPlan(multiSubscriptionContext) && isB2CLumoPlan(multiSubscriptionContext, requestedPlanName))
+        !canModify(multiSubscriptionContext) &&
+        !(canSelectB2CLumoPlan(multiSubscriptionContext) && isB2CLumoPlan(multiSubscriptionContext, requestedPlanName))
     );
 }
 

@@ -27,7 +27,7 @@ import type { EntitlementCatalog } from '@proton/payments/core/entitlements/inte
 import type { FreeSubscription, PaymentStatus } from '@proton/payments/core/interface';
 import { getHas2025OfferCoupon } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { canStartPurchase } from '@proton/payments/core/subscription/purchase-eligibility';
+import { isCheckoutBlockedByStoreSubscriptions } from '@proton/payments/core/subscription/purchase-eligibility';
 import {
     SUBSCRIPTION_STEPS,
     subscriptionModalClassName,
@@ -88,7 +88,7 @@ const SubscriptionModal = ({
     const { sendReportDrivePostSignup } = useDrivePostSignupOneDollarTelemetry();
     const { sendDrivePurchaseReport } = usePaidUsersNudgeTelemetry({ plan: PLANS.DRIVE });
 
-    if (!canStartPurchase(multiSubscriptionContext, getRequestedPlanName(subscriptionProps))) {
+    if (isCheckoutBlockedByStoreSubscriptions(multiSubscriptionContext, getRequestedPlanName(subscriptionProps))) {
         return <InAppPurchaseModal subscription={subscription} {...modalState} />;
     } else if (isBilledUser(user)) {
         return <BilledUserModal user={user} {...modalState} />;
