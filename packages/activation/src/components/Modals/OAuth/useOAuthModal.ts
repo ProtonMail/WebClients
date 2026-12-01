@@ -56,12 +56,11 @@ const useOAuthModal = () => {
             scope: finalScopes || '',
             features,
             callback: async (oAuthProps: OAuthProps) => {
-                if (!availableAddresses?.length) {
-                    throw new Error('Missing address');
-                }
                 const source = storeSource ?? EASY_SWITCH_SOURCES.UNKNOWN;
                 dispatch(changeOAuthStep('loading-importer'));
-                const result = await dispatch(createImporterThunk({ oAuthProps, source, user, availableAddresses }));
+                const result = await dispatch(
+                    createImporterThunk({ oAuthProps, source, user, availableAddresses: availableAddresses ?? [] })
+                );
                 if (createImporterThunk.rejected.match(result)) {
                     trackAccountImportEasySwitchError({ provider, products, errorStep: 'importer_creation' });
                 }
