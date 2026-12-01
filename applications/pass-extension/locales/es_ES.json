@@ -367,11 +367,11 @@
       "Edit vault": [
         "Editar la caja fuerte"
       ],
-      "Enable": [
-        "Activar"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Activa ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Activar el modo sin conexión"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Activar este alias para recibir correos enviados al mismo"
@@ -415,9 +415,6 @@
       "Get mobile apps": [
         "Descargar las aplicaciones móviles"
       ],
-      "Get Pass Business": [
-        "Obtén Pass Business"
-      ],
       "Get Pass Plus": [
         "Consigue Pass Plus"
       ],
@@ -426,6 +423,9 @@
       ],
       "Go to today": [
         "Ir al día de hoy"
+      ],
+      "Got it": [
+        "Entendido"
       ],
       "Hide": [
         "Ocultar"
@@ -934,6 +934,9 @@
         "${ count } más",
         "${ count } más"
       ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } está disponible con ${ unlimited }. Ascienda para tener acceso inmediato."
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } está disponible con un plan de pago. Mejora para obtener acceso inmediato."
       ],
@@ -1062,8 +1065,17 @@
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "La aplicación de escritorio de ${ PASS_APP_NAME } no ha respondido a tiempo."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } no responde."
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "No se ha podido analizar el archivo de ${ provider }. ${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "Ya hay una comprobación de desbloqueo biométrico en curso."
       ],
       "A desktop unlock check is already in progress.": [
         "Ya hay una comprobación de desbloqueo de escritorio en curso."
@@ -1924,6 +1936,9 @@
         "${ forwardedEmailsCount } reenvío",
         "${ forwardedEmailsCount } reenvíos"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } seleccionados"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Esto no impide que los visualizadores obtengan las contraseñas por otros medios."
       ],
@@ -1946,6 +1961,9 @@
       "${ n } item": [
         "${ n } elemento",
         "${ n } elementos"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } quiere desbloquear la extensión del navegador"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } siempre será accesible."
@@ -2004,9 +2022,6 @@
         "${ row.breachCount } vulneración detectada",
         "${ row.breachCount } vulneraciones detectadas"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } seleccionados"
-      ],
       "${ trialDaysLeft } day left": [
         "${ trialDaysLeft } día restante",
         "${ trialDaysLeft } días restantes"
@@ -2062,6 +2077,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Los tokens de acceso, que se usan junto con ${ passCliLink }, te permiten automatizar la CI/CD o darle a tu agente de IA un acceso acotado a lo que necesita para ejecutar sus tareas."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Activa el modo sin conexión para acceder a tus datos de ${ PASS_SHORT_APP_NAME } si pierdes la conexión a internet o si no se puede establecer contacto con los servidores de ${ BRAND_NAME }."
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Accede a tus contraseñas sobre la marcha con nuestras aplicaciones móviles."
@@ -2222,6 +2240,9 @@
       "Choose a saved passkey to sign-in to ${ domain }": [
         "Selecciona una clave de acceso guardada para iniciar sesión en ${ domain }."
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Elige cajas fuertes para «${ token.Name }» y asigna Visor o Editor a cada una. El acceso de gestor (si lo hay) se muestra en modo de solo lectura."
+      ],
       "Close this window in order to use a security key or another passkey.": [
         "Cierra esta ventana para usar una clave de seguridad u otra clave de acceso."
       ],
@@ -2233,6 +2254,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "Felicitaciones. Se ha confirmado tu acceso."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Ponte en contacto con tu administrador para crear tokens de acceso y usar ${ PASS_APP_NAME } de forma programática."
       ],
       "Copied to clipboard": [
         "Copiada al portapapeles"
@@ -2470,6 +2494,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Obtén alias ilimitados, disfruta de funciones exclusivas y apóyanos al suscribirte a Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Obtenga aliases ilimitados, disfrute de funcionalidades exclusivas, y desbloquee los servicios todo premium ${ BRAND_NAME } al ascender a ${ unlimited }."
+      ],
       "Here you will find all the necessary information to get you started.": [
         "Aquí encontrarás la información necesaria para comenzar."
       ],
@@ -2664,6 +2691,9 @@
       "No network connection": [
         "No hay conexión a la red."
       ],
+      "No vault access": [
+        "Sin acceso a cajas fuertes"
+      ],
       "No vaults available.": [
         "No hay cajas fuertes disponibles."
       ],
@@ -2716,6 +2746,9 @@
       ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Abre los ajustes de Safari, encuentra ${ PASS_APP_NAME }, ve a \"Permisos\" y activa los permisos del sitio."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opcional. Elige cajas fuertes y asigna un rol a cada una: Visor es de solo lectura; Editor puede crear, editar y eliminar elementos, pero no compartir cajas fuertes ni gestionar miembros. Puedes cambiarlo más adelante."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Nuestras alertas ponen la seguridad en primer lugar. Si no reconoces la información vulnerada, puedes ignorar este informe."
@@ -2979,9 +3012,6 @@
       "Select destination vault": [
         "Selecciona la caja fuerte de destino"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Selecciona las cajas fuertes que puede leer '${ token.Name }'."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "Selecciona dónde quieres guardar tus cajas fuertes importadas."
       ],
@@ -3121,6 +3151,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Esta funcionalidad es experimental en Linux por el momento. Comprueba que tu sistema está al día."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Esta función no está disponible en tu plan. Ponte en contacto con tu administrador para obtener acceso."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Esta función no está disponible en tu plan. Mejora el plan para desbloquearla en tu organización."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Esta función requiere que la aplicación de escritorio de ${ PASS_APP_NAME } esté instalada y en ejecución durante la configuración."
       ],
@@ -3147,9 +3183,6 @@
       ],
       "This setting is enforced by your organization": [
         "La organización aplica esta configuración."
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Este token tiene acceso de solo lectura a las cajas fuertes que seleccionas. Puede leer elementos, pero no editarlos, compartir cajas fuertes ni invitar a otras personas. Puedes cambiar esto más adelante."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Esta caja fuerte ya no se comparte con nadie. Invita a personas para compartirla con otros."
@@ -3190,6 +3223,9 @@
       "Unconfigured": [
         "Sin configuración"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Alias ilimitados, 2FA, monitoreo de la Dark Web"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Número ilimitado de alias ​​hide-my-email y administración avanzada de alias"
       ],
@@ -3217,6 +3253,9 @@
       "Unlock it with your PIN to access the settings": [
         "Desbloquéala con tu código PIN para acceder a los ajustes."
       ],
+      "unlock the browser extension": [
+        "desbloquear la extensión del navegador"
+      ],
       "Unpinning item...": [
         "Desanclando el elemento..."
       ],
@@ -3243,6 +3282,9 @@
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
         "Mejora a un plan de pago para crear varias cajas fuertes."
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Mejora tu plan para crear tokens de acceso y usar ${ PASS_APP_NAME } de forma programática."
       ],
       "Use biometrics to unlock": [
         "Utilizar biometría para desbloquear"
@@ -3280,9 +3322,6 @@
       ],
       "Verification code sent.": [
         "Se ha enviado el código de verificación."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Consulta tus elementos de ${ PASS_SHORT_APP_NAME } sin conexión. Necesitas tu contraseña para activarlo."
       ],
       "Viewer": [
         "Lector"
@@ -3335,6 +3374,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Ya puedes usar tu segunda contraseña para acceder a ${ PASS_SHORT_APP_NAME } en modo local"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Puedes activar el modo sin conexión en cualquier momento en los ajustes de ${ BRAND_NAME } Pass"
       ],
       "You cannot change the mailboxes for this alias.": [
         "No puedes cambiar los buzones para este alias."
@@ -4013,6 +4055,9 @@
       "Imported on : ": [
         "Importado el: "
       ],
+      "In the past week": [
+        "La semana pasada"
+      ],
       "Include numbers": [
         "Incluir números"
       ],
@@ -4078,9 +4123,6 @@
       ],
       "Last updated": [
         "Última actualización:"
-      ],
-      "Last week": [
-        "La semana pasada"
       ],
       "Latest import": [
         "Última importación"
@@ -4737,11 +4779,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Requerir 2FA para la organización"
+      "Advanced account protection": [
+        "Protección de cuenta avanzada"
       ],
-      "SSO integration": [
-        "Integración SSO"
+      "Command line interface (CLI)": [
+        "Interfaz de la línea de comando (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Bitácoras detalladas de actividad"
+      ],
+      "Enterprise policies": [
+        "Políticas de la organización"
+      ],
+      "File attachment": [
+        "Archivo adjunto"
+      ],
+      "Folders and subfolders": [
+        "Carpetas y subcarpetas"
+      ],
+      "Group sharing": [
+        "Compartir grupo"
+      ],
+      "SIEM integration": [
+        "Integración SIEM"
+      ],
+      "SSH agent": [
+        "Agente SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO y SCIM"
       ]
     },
     "Notification": {
@@ -4904,6 +4970,11 @@
       ],
       "You may close this window after saving the file.": [
         "Puedes cerrar esta ventana después de guardar el archivo."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Obtenga ${ planName }"
       ]
     },
     "Permission": {
@@ -5235,6 +5306,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Los tokens de acceso no están incluidos en tu plan"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Los tokens de acceso requieren ${ PASS_APP_NAME } Plus"
@@ -5653,6 +5727,9 @@
       "None of your items could be imported. See the details below.": [
         "No se ha podido importar ninguno de tus elementos. Consulta los detalles abajo."
       ],
+      "Not included in your plan": [
+        "No incluido en tu plan"
+      ],
       "Open pagination": [
         "Abrir paginación"
       ],
@@ -5826,6 +5903,9 @@
       "Unlock ${ brandNameJSX }": [
         "Desbloquear ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Desbloquear Pass Plus"
+      ],
       "Unverified": [
         "Sin verificar"
       ],
@@ -5835,8 +5915,14 @@
       "Upgrade to check for compromised passwords": [
         "Mejora tu plan para comprobar contraseñas comprometidas"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Mejora tu plan para comprobar los 2FA inactivos"
+      ],
       "Upgrade to check for reused passwords": [
         "Mejora para comprobar contraseñas reutilizadas"
+      ],
+      "Upgrade your plan": [
+        "Mejora tu plan"
       ],
       "Upload": [
         "Cargar"
@@ -5980,6 +6066,9 @@
       ]
     },
     "Warning": {
+      "${ BRAND_NAME } does not recommend saving your ${ BRAND_NAME } password only in ${ PASS_APP_NAME }. If you forget it, you won't be able to sign in to ${ PASS_APP_NAME }.": [
+        "${ BRAND_NAME } no recomienda guardar tu contraseña de ${ BRAND_NAME } solo en ${ PASS_APP_NAME }. Si la olvidas, no podrás iniciar sesión en ${ PASS_APP_NAME }."
+      ],
       "${ BRAND_NAME } password is required": [
         "Se necesita la contraseña de ${ BRAND_NAME }."
       ],
@@ -6010,6 +6099,9 @@
       ],
       "A description of the problem is required": [
         "Se requiere una descripción del problema."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Se ha creado el token de acceso, pero no se han podido aplicar algunos permisos de las cajas fuertes. Usa «Gestionar acceso a cajas fuertes» para volver a intentarlo."
       ],
       "Addresses already invited.": [
         "Ya se han invitado las direcciones."
