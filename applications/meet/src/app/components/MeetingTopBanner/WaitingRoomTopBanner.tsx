@@ -21,7 +21,10 @@ export const WaitingRoomTopBanner = ({ waitingRoomParticipantsCount }: { waiting
                     dispatch(openWaitingRoomSideBar());
                 }}
             >
-                View
+                {
+                    // translator: button next to "X people are waiting" in the in-call banner; it opens the list of people in the waiting room
+                    c('Action').t`View`
+                }
             </InlineLinkButton>
         </div>
     );
