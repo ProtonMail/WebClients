@@ -97,6 +97,7 @@
             "project": ["src/**/*.{ts,tsx}"]
         },
         "applications/lumo": {
+            "ignore": ["src/app/features/plan/useLumoPlanOptions.ts"],
             "entry": [
                 "src/app/index.{ts,tsx}",
                 "src/app/services/workers/fileProcessingWorker.ts",
