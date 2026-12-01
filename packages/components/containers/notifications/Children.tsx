@@ -16,6 +16,8 @@ const NotificationsChildren = () => {
             removeDuplicate={manager.removeDuplicate}
             removeNotification={manager.removeNotification}
             hideNotification={manager.hideNotification}
+            pauseAll={manager.pauseAll}
+            resumeAll={manager.resumeAll}
         />
     );
 };

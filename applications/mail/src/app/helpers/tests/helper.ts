@@ -89,7 +89,7 @@ export const getDropdown = () =>
 export const waitForNotification = (content: string, timeout = 8000) =>
     waitFor(
         () => {
-            const notifications = document.querySelectorAll('div[role="alert"].notification');
+            const notifications = document.querySelectorAll('div.notification');
             const matchingNotification = [...notifications].find((notification) =>
                 notification.textContent?.includes(content)
             );
@@ -107,7 +107,7 @@ export const waitForNotification = (content: string, timeout = 8000) =>
 export const waitForNoNotification = (timeout = 8000) =>
     waitFor(
         () => {
-            const notifications = document.querySelectorAll('div[role="alert"].notification:not(.notification--out)');
+            const notifications = document.querySelectorAll('div.notification:not(.notification--out)');
             if (notifications.length === 0) {
                 return;
             }

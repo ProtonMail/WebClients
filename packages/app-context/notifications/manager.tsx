@@ -13,22 +13,22 @@ function createNotificationManager(
     setNotificationOffset: Dispatch<NotificationOffset | undefined>
 ) {
     let idx = 1;
-    const intervalIds = new Map<number, any>();
+    // While the user hovers or focuses the notifications, every dismiss timer is stopped (WCAG 2.2.1).
+    let isPaused = false;
+    // `timeoutId` is undefined while paused, or always when `expiration` is -1 (never expires).
+    const timers = new Map<number, { expiration: number; timeoutId?: ReturnType<typeof setTimeout> }>();
 
     const removeInterval = (id: number) => {
-        const intervalId = intervalIds.get(id);
-        if (!intervalId) {
+        const timer = timers.get(id);
+        if (!timer) {
             return;
         }
-        if (intervalId !== -1) {
-            clearTimeout(intervalId);
-        }
-        intervalIds.delete(id);
+        clearTimeout(timer.timeoutId);
+        timers.delete(id);
     };
 
     const removeNotification = (id: number) => {
-        const intervalId = intervalIds.get(id);
-        if (!intervalId) {
+        if (!timers.has(id)) {
             return;
         }
         removeInterval(id);
@@ -57,6 +57,29 @@ function createNotificationManager(
         });
     };
 
+    const startTimer = (id: number) => {
+        const timer = timers.get(id);
+        if (!timer || isPaused || timer.expiration === -1 || timer.timeoutId !== undefined) {
+            return;
+        }
+        timer.timeoutId = setTimeout(() => hideNotification(id), timer.expiration);
+    };
+
+    // Stops every dismiss timer. Notifications created while paused wait too.
+    const pauseAll = () => {
+        isPaused = true;
+        timers.forEach((timer) => {
+            clearTimeout(timer.timeoutId);
+            timer.timeoutId = undefined;
+        });
+    };
+
+    // Restarts every timer with its full expiration rather than the time left, so the user gets a full read again.
+    const resumeAll = () => {
+        isPaused = false;
+        timers.forEach((_, id) => startTimer(id));
+    };
+
     const createNotification = ({
         id = idx++,
         key,
@@ -69,7 +92,7 @@ function createNotificationManager(
         deduplicate = true,
         ...rest
     }: CreateNotificationOptions) => {
-        if (intervalIds.has(id)) {
+        if (timers.has(id)) {
             throw new Error('notification already exists');
         }
 
@@ -154,7 +177,8 @@ function createNotificationManager(
             return [newNotification, ...oldNotifications];
         });
 
-        intervalIds.set(id, expiration === -1 ? -1 : setTimeout(() => hideNotification(id), expiration));
+        timers.set(id, { expiration });
+        startTimer(id);
 
         return id;
     };
@@ -178,11 +202,11 @@ function createNotificationManager(
     };
 
     const clearNotifications = () => {
-        intervalIds.forEach((intervalId) => {
-            clearTimeout(intervalId);
+        timers.forEach(({ timeoutId }) => {
+            clearTimeout(timeoutId);
         });
 
-        intervalIds.clear();
+        timers.clear();
 
         return setNotifications([]);
     };
@@ -193,10 +217,15 @@ function createNotificationManager(
         createNotification,
         removeNotification,
         hideNotification,
+        pauseAll,
+        resumeAll,
         clearNotifications,
     };
 }
 
-export type NotificationsManager = ReturnType<typeof createNotificationManager>;
+type FullNotificationsManager = ReturnType<typeof createNotificationManager>;
+
+export type NotificationsManager = Omit<FullNotificationsManager, 'pauseAll' | 'resumeAll'> &
+    Partial<Pick<FullNotificationsManager, 'pauseAll' | 'resumeAll'>>;
 
 export default createNotificationManager;

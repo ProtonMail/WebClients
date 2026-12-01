@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { act, renderHook } from '@testing-library/react';
+import { vi } from 'vitest';
 
 import noop from '@proton/utils/noop';
 
@@ -332,5 +333,109 @@ describe('notification manager', () => {
                 key: 'Foo <a href="https://foo.bar">text</a>',
             }),
         ]);
+    });
+    describe('pauseAll and resumeAll', () => {
+        beforeEach(() => {
+            vi.useFakeTimers();
+        });
+
+        afterEach(() => {
+            vi.useRealTimers();
+        });
+
+        const setup = () => {
+            const { result } = renderHook(() => useState<Notification[]>([]));
+            const manager = createNotificationManager(result.current[1], noop);
+            const create = (text: string, expiration?: number) => {
+                act(() => {
+                    manager.createNotification({ text, expiration });
+                });
+            };
+            const isClosing = (text: string) => result.current[0].find((n) => n.text === text)?.isClosing;
+            const advance = (ms: number) => {
+                act(() => {
+                    vi.advanceTimersByTime(ms);
+                });
+            };
+            return { manager, create, isClosing, advance };
+        };
+
+        it('should not hide any notification while paused', () => {
+            const { manager, create, isClosing, advance } = setup();
+            create('first', 5000);
+            create('second', 8000);
+
+            advance(2000);
+            manager.pauseAll();
+            advance(60000);
+
+            expect(isClosing('first')).toBe(false);
+            expect(isClosing('second')).toBe(false);
+        });
+
+        it('should restart every timer with its full expiration when resumed', () => {
+            const { manager, create, isClosing, advance } = setup();
+            create('first', 5000);
+            create('second', 8000);
+
+            advance(2000);
+            manager.pauseAll();
+            manager.resumeAll();
+
+            advance(4999);
+            expect(isClosing('first')).toBe(false);
+            advance(1);
+            expect(isClosing('first')).toBe(true);
+
+            advance(2999);
+            expect(isClosing('second')).toBe(false);
+            advance(1);
+            expect(isClosing('second')).toBe(true);
+        });
+
+        it('should keep a notification created while paused until resumed', () => {
+            const { manager, create, isClosing, advance } = setup();
+            manager.pauseAll();
+            create('hello', 5000);
+
+            advance(60000);
+            expect(isClosing('hello')).toBe(false);
+
+            manager.resumeAll();
+            advance(5000);
+            expect(isClosing('hello')).toBe(true);
+        });
+
+        it('should keep a duplicate created while paused until resumed', () => {
+            const { manager, create, isClosing, advance } = setup();
+            create('hello', 5000);
+            manager.pauseAll();
+            create('hello', 5000);
+
+            advance(60000);
+            expect(isClosing('hello')).toBe(false);
+        });
+
+        it('should not start a second timer when resumed twice', () => {
+            const { manager, create, isClosing, advance } = setup();
+            create('hello', 5000);
+
+            manager.resumeAll();
+            manager.pauseAll();
+            advance(60000);
+
+            expect(isClosing('hello')).toBe(false);
+        });
+
+        it('should never hide a notification that does not expire', () => {
+            const { manager, create, isClosing, advance } = setup();
+            create('hello', -1);
+
+            manager.pauseAll();
+            manager.resumeAll();
+            advance(60000);
+
+            expect(isClosing('hello')).toBe(false);
+        });
     });
 });
