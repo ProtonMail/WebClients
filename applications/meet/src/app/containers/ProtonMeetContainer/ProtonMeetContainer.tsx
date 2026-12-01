@@ -10,6 +10,8 @@ import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting'
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { resetMeetingState } from '@proton/meet/store/resetMeetingState';
 import {
+    selectIsConnectionLost,
+    selectIsInMeeting,
     selectIsReconnecting,
     selectJoinedRoom,
     selectPrejoinParticipantCount,
@@ -141,6 +143,8 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     const joinedRoom = useMeetSelector(selectJoinedRoom);
     const isReconnecting = useMeetSelector(selectIsReconnecting);
     const reconnectionFailed = useMeetSelector(selectReconnectionFailed);
+    const isInMeeting = useMeetSelector(selectIsInMeeting);
+    const isConnectionLost = useMeetSelector(selectIsConnectionLost);
     const prejoinParticipantCount = useMeetSelector(selectPrejoinParticipantCount);
 
     const meetingLinkName = useMeetSelector(selectMeetingLinkName);
@@ -494,7 +498,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     return (
         <div className="h-full w-full">
             <WaitingRoomProvider {...waitingRoomProviderProps}>
-                {(joinedRoom || isReconnecting || reconnectionFailed) && room && displayName ? (
+                {isInMeeting && room && displayName ? (
                     <MeetingRecorderProvider>
                         <MeetContainer
                             displayName={displayName}
@@ -531,7 +535,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
                 )}
             </WaitingRoomProvider>
 
-            {reconnectionFailed && (
+            {isConnectionLost && (
                 <ConnectionLostModal
                     onRejoin={() => {
                         dispatch(setReconnectionFailed(false));

@@ -15,9 +15,11 @@ import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
 import { cleanupWasmDependencies } from '../../utils/wasmUtils';
 import { ProtonMeetContainer } from './ProtonMeetContainer';
 
-const { Passthrough, Nothing, meetContainerProps } = vi.hoisted(() => ({
+const { Passthrough, Nothing, PrejoinContainer, ConnectionLostModal, meetContainerProps } = vi.hoisted(() => ({
     Passthrough: ({ children }: { children?: ReactNode }) => children,
     Nothing: () => null,
+    PrejoinContainer: vi.fn(() => null),
+    ConnectionLostModal: vi.fn(() => null),
     meetContainerProps: { current: null as null | { handleMeetingExpired: () => Promise<void> } },
 }));
 
@@ -45,8 +47,8 @@ vi.mock('../MeetContainer', () => ({
         return null;
     },
 }));
-vi.mock('../PrejoinContainer/PrejoinContainer', () => ({ PrejoinContainer: Nothing }));
-vi.mock('../../components/ConnectionLostModal/ConnectionLostModal', () => ({ ConnectionLostModal: Nothing }));
+vi.mock('../PrejoinContainer/PrejoinContainer', () => ({ PrejoinContainer }));
+vi.mock('../../components/ConnectionLostModal/ConnectionLostModal', () => ({ ConnectionLostModal }));
 vi.mock('../../components/JoinErrorModal/JoinErrorModal', () => ({ JoinErrorModal: Nothing }));
 vi.mock('../../components/PiPPreviewVideo/PiPPreviewVideo', () => ({ PiPPreviewVideo: Nothing }));
 vi.mock('../../telemetry/TrackedLoaderPage', () => ({ TrackedLoaderPage: Nothing }));
@@ -155,7 +157,13 @@ const setState = (participants: object, user?: object) => {
         meetUser: { isGuest: !user },
         user,
         participants,
-        connection: { joinedRoom: true, isReconnecting: false, reconnectionFailed: false, prejoinParticipantCount: 0 },
+        connection: {
+            joinedRoom: true,
+            hasJoinedMeeting: true,
+            isReconnecting: false,
+            reconnectionFailed: false,
+            prejoinParticipantCount: 0,
+        },
         currentMeeting: { meetingLinkName: 'meeting-abc', meetingPassword: '' },
         uiState: { joinError: null },
         meetingInfoModel: { value: { meetingName: 'Design Weekly' } },
@@ -172,19 +180,65 @@ const expireMeeting = async () => {
     await act(() => meetContainerProps.current!.handleMeetingExpired());
 };
 
-describe('ProtonMeetContainer meeting expiry', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-        meetContainerProps.current = null;
-        (useHistory as Mock).mockReturnValue(mockHistory);
-        (useLocation as Mock).mockReturnValue({ state: undefined });
-        (useRoomContext as Mock).mockReturnValue(mockRoom);
-        (useMeetDispatch as Mock).mockReturnValue(mockDispatch);
-        (useMeetSelector as Mock).mockImplementation((selector: (state: unknown) => unknown) => selector(mockState));
-        (useMeetStore as Mock).mockReturnValue({ getState: () => mockState });
-        (useMeetCoreClient as Mock).mockReturnValue(mockMeetCoreClient);
+beforeEach(() => {
+    vi.clearAllMocks();
+    meetContainerProps.current = null;
+    (useHistory as Mock).mockReturnValue(mockHistory);
+    (useLocation as Mock).mockReturnValue({ state: undefined });
+    (useRoomContext as Mock).mockReturnValue(mockRoom);
+    (useMeetDispatch as Mock).mockReturnValue(mockDispatch);
+    (useMeetSelector as Mock).mockImplementation((selector: (state: unknown) => unknown) => selector(mockState));
+    (useMeetStore as Mock).mockReturnValue({ getState: () => mockState });
+    (useMeetCoreClient as Mock).mockReturnValue(mockMeetCoreClient);
+});
+
+describe('ProtonMeetContainer connection states', () => {
+    const renderWithConnection = (connection: object) => {
+        setState(participant, { value: {} });
+        mockState.connection = { prejoinParticipantCount: 0, ...connection };
+        render(<ProtonMeetContainer keyProvider={keyProvider} />);
+    };
+
+    it('keeps the prejoin while a rejoin runs before the first join completed', () => {
+        renderWithConnection({
+            joinedRoom: false,
+            hasJoinedMeeting: false,
+            isReconnecting: true,
+            reconnectionFailed: false,
+        });
+
+        expect(PrejoinContainer).toHaveBeenCalled();
+        expect(meetContainerProps.current).toBeNull();
     });
 
+    it('keeps the prejoin without the connection lost modal when that rejoin fails', () => {
+        renderWithConnection({
+            joinedRoom: false,
+            hasJoinedMeeting: false,
+            isReconnecting: false,
+            reconnectionFailed: true,
+        });
+
+        expect(PrejoinContainer).toHaveBeenCalled();
+        expect(meetContainerProps.current).toBeNull();
+        expect(ConnectionLostModal).not.toHaveBeenCalled();
+    });
+
+    it('keeps the meeting with the connection lost modal when a joined call fails to rejoin', () => {
+        renderWithConnection({
+            joinedRoom: false,
+            hasJoinedMeeting: true,
+            isReconnecting: false,
+            reconnectionFailed: true,
+        });
+
+        expect(PrejoinContainer).not.toHaveBeenCalled();
+        expect(meetContainerProps.current).not.toBeNull();
+        expect(ConnectionLostModal).toHaveBeenCalled();
+    });
+});
+
+describe('ProtonMeetContainer meeting expiry', () => {
     it('takes the guest host out of the room to the dashboard when the server does not delete the room', async () => {
         setState(guestHost);
 
