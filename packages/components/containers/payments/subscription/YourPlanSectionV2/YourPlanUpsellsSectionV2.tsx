@@ -10,6 +10,7 @@ import { useConfig } from '@proton/app-context/useConfig';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import useLoading from '@proton/hooks/useLoading';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
+import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { isPaymentsPreloaded, usePayments } from '@proton/payments-hooks/ui/context/paymentsContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, DEFAULT_CYCLE, PLANS } from '@proton/payments/core/constants';
@@ -35,6 +36,7 @@ import {
     hasVisionary,
 } from '@proton/payments/core/subscription/helpers';
 import type { FullPlansMap, Subscription } from '@proton/payments/core/subscription/interface';
+import { isPlanOffered } from '@proton/payments/core/subscription/purchase-eligibility';
 import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
@@ -115,8 +117,13 @@ export type UpsellsHook = {
     user: UserModel;
 };
 
+const groupPlanCycles = [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS];
+
 const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUpsellSectionProps) => {
     const [entitlementCatalog] = useEntitlementCatalog();
+    const multiSubscriptionContext = useMultiSubscriptionContext(subscription, entitlementCatalog);
+    const showsDuo = isPlanOffered(multiSubscriptionContext, { [PLANS.DUO]: 1 }, groupPlanCycles);
+    const showsGroupPlans = showsDuo || isPlanOffered(multiSubscriptionContext, { [PLANS.FAMILY]: 1 }, groupPlanCycles);
     const isFree = user.isFree;
 
     const vpnVariant = useVariant('VPNDashboard');
@@ -260,7 +267,9 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             enabled: showVisionaryAfterOwnOffer && hasBundle(subscription),
             element: (
                 <>
-                    <ExploreGroupPlansBanner app={app} subscription={subscription as Subscription} />
+                    {showsGroupPlans && (
+                        <ExploreGroupPlansBanner app={app} subscription={subscription as Subscription} />
+                    )}
                     {visionarySolo}
                 </>
             ),
@@ -421,7 +430,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
-                    <DuoBanner app={app} subscription={subscription as Subscription} />
+                    {showsDuo && <DuoBanner app={app} subscription={subscription as Subscription} />}
                 </>
             ),
         },
@@ -725,7 +734,9 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             element: (
                 <>
                     <MeetAddonBanner />
-                    <ExploreGroupPlansBanner app={app} subscription={subscription as Subscription} />
+                    {showsGroupPlans && (
+                        <ExploreGroupPlansBanner app={app} subscription={subscription as Subscription} />
+                    )}
                 </>
             ),
         },
