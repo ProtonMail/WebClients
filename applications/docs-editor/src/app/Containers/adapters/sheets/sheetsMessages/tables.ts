@@ -3,7 +3,7 @@ import type { SheetsMessages } from '@proton-docs/sheets-editor'
 
 export function createTablesMessages(): Pick<
   SheetsMessages,
-  'namedRangeEditorDialog' | 'sidebarDialog' | 'tableEditorDialog'
+  'namedRangeEditorDialog' | 'sidebarDialog' | 'tableEditorDialog' | 'tableStyles'
 > {
   return {
     namedRangeEditorDialog: {
@@ -37,6 +37,14 @@ export function createTablesMessages(): Pick<
       'Show filter button': c('sheets_2025:Spreadsheet sidebar table editor dialog').t`Show filter button`,
       Cancel: c('sheets_2025:Spreadsheet sidebar table editor dialog').t`Cancel`,
       Save: c('sheets_2025:Spreadsheet sidebar table editor dialog').t`Save`,
+    },
+    tableStyles: {
+      'Table style': c('sheets_2025:Spreadsheet table style menu').t`Table style`,
+      Plain: c('sheets_2025:Spreadsheet table style menu (style name)').t`Plain`,
+      Blue: c('sheets_2025:Spreadsheet table style menu (style name)').t`Blue`,
+      Green: c('sheets_2025:Spreadsheet table style menu (style name)').t`Green`,
+      Orange: c('sheets_2025:Spreadsheet table style menu (style name)').t`Orange`,
+      Grey: c('sheets_2025:Spreadsheet table style menu (style name)').t`Grey`,
     },
   }
 }
