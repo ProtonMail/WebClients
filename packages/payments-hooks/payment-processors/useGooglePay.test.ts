@@ -48,7 +48,7 @@ const renderGooglePay = ({
         )
     );
 
-    result.current.googlePayIframeLoadedRef.current = iframeLoaded;
+    result.current.iframeLoadedRef.current = iframeLoaded;
 
     return { result, handles, googlePayModalHandles, onChargeable, verifyPayment, fire, isSubscribed, removed };
 };

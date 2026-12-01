@@ -56,7 +56,7 @@ export type ChargebeeIdealProcessorHook = Omit<PaymentProcessorHook, keyof Overr
     initializing: boolean;
     initializationError: boolean;
     initialize: (abortSignal: AbortSignal) => Promise<void>;
-    idealIframeLoadedRef: React.MutableRefObject<boolean>;
+    iframeLoadedRef: React.MutableRefObject<boolean>;
     accountHolderName: string;
     setAccountHolderName: (accountHolderName: string) => void;
     accountHolderNameError: string;
@@ -70,7 +70,7 @@ export const useChargebeeIdeal = (
     { amountAndCurrency, onChargeable }: Props,
     { api, handles, events, chargebeeIdealModalHandles }: Dependencies
 ): ChargebeeIdealProcessorHook => {
-    const idealIframeLoadedRef = useRef(false);
+    const iframeLoadedRef = useRef(false);
     const fetchedPaymentTokenRef = useRef<ChargebeeFetchedPaymentToken | null>(null);
     const paymentIntentRef = useRef<PaymentIntent | null>(null);
     const removeEventListenersRef = useRef<RemoveEventListener[]>([]);
@@ -233,7 +233,7 @@ export const useChargebeeIdeal = (
             amountAndCurrency.Currency
         );
 
-        if (!idealIframeLoadedRef.current || !currencySupported) {
+        if (!iframeLoadedRef.current || !currencySupported) {
             return;
         }
 
@@ -260,7 +260,7 @@ export const useChargebeeIdeal = (
         initialize,
         initializing,
         initializationError,
-        idealIframeLoadedRef,
+        iframeLoadedRef,
         accountHolderName,
         setAccountHolderName,
         accountHolderNameError: accountHolderNameTouched ? requiredValidator(trimmedAccountHolderName) : '',

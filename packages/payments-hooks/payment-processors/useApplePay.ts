@@ -30,8 +30,7 @@ export interface Dependencies {
     applePayModalHandles: ApplePayModalHandles | undefined;
 }
 
-export type ApplePayProcessorHook = Omit<WalletProcessorHook, 'iframeLoadedRef' | 'meta'> & {
-    applePayIframeLoadedRef: React.MutableRefObject<boolean>;
+export type ApplePayProcessorHook = Omit<WalletProcessorHook, 'meta'> & {
     meta: { type: PAYMENT_METHOD_TYPES.APPLE_PAY };
 };
 
@@ -39,7 +38,7 @@ export const useApplePay = (
     props: Props,
     { api, handles, events, applePayModalHandles }: Dependencies
 ): ApplePayProcessorHook => {
-    const { iframeLoadedRef, ...wallet } = useChargebeeWallet(applePayWalletConfig, props, {
+    const wallet = useChargebeeWallet(applePayWalletConfig, props, {
         api,
         handles,
         events,
@@ -48,7 +47,6 @@ export const useApplePay = (
 
     return {
         ...wallet,
-        applePayIframeLoadedRef: iframeLoadedRef,
         meta: { type: applePayWalletConfig.type as PAYMENT_METHOD_TYPES.APPLE_PAY },
     };
 };

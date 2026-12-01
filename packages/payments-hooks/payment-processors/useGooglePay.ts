@@ -33,8 +33,7 @@ export interface Dependencies {
     verifyPayment: PaymentVerificatorV5;
 }
 
-export type GooglePayProcessorHook = Omit<WalletProcessorHook, 'iframeLoadedRef' | 'meta'> & {
-    googlePayIframeLoadedRef: React.MutableRefObject<boolean>;
+export type GooglePayProcessorHook = Omit<WalletProcessorHook, 'meta'> & {
     meta: { type: PAYMENT_METHOD_TYPES.GOOGLE_PAY };
 };
 
@@ -42,7 +41,7 @@ export const useGooglePay = (
     props: Props,
     { api, handles, events, googlePayModalHandles, verifyPayment }: Dependencies
 ): GooglePayProcessorHook => {
-    const { iframeLoadedRef, ...wallet } = useChargebeeWallet(googlePayWalletConfig, props, {
+    const wallet = useChargebeeWallet(googlePayWalletConfig, props, {
         api,
         handles,
         events,
@@ -52,7 +51,6 @@ export const useGooglePay = (
 
     return {
         ...wallet,
-        googlePayIframeLoadedRef: iframeLoadedRef,
         meta: { type: googlePayWalletConfig.type as PAYMENT_METHOD_TYPES.GOOGLE_PAY },
     };
 };

@@ -37,7 +37,7 @@ const renderApplePay = ({
         useApplePay({ amountAndCurrency, onChargeable }, { api: apiMock, handles, events, applePayModalHandles })
     );
 
-    result.current.applePayIframeLoadedRef.current = iframeLoaded;
+    result.current.iframeLoadedRef.current = iframeLoaded;
 
     return { result, handles, applePayModalHandles, onChargeable, fire, isSubscribed, removed };
 };

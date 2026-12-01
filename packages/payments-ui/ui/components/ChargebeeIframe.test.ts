@@ -4,6 +4,7 @@ import { act, fireEvent, render, renderHook, screen } from '@testing-library/rea
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import type { PaymentIntent } from '@proton/chargebee/lib/types';
+import type { ChargebeeIdealProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeIdeal';
 import { capturePaymentMessage } from '@proton/payments/sentry/capture';
 import { InactiveSessionError } from '@proton/shared/lib/api/helpers/errors';
 import { createApiError } from '@proton/shared/lib/fetch/ApiError';
@@ -503,5 +504,186 @@ describe('card setup timeout report', () => {
         await act(() => vi.advanceTimersByTimeAsync(20000));
 
         expect(getReportedMessages()).toEqual([CARD_SETUP_TIMEOUT_REPORT]);
+    });
+});
+
+describe('ChargebeeIframe per type', () => {
+    type IframeProps = Parameters<typeof ChargebeeIframe>[0];
+
+    const processorIframeTypes = [
+        { type: 'paypal', prop: 'chargebeePaypal', clicked: 'onPaypalClicked' },
+        { type: 'apple-pay', prop: 'applePay', clicked: 'onApplePayClicked' },
+        { type: 'google-pay', prop: 'googlePay', clicked: 'onGooglePayClicked' },
+        { type: 'ideal', prop: 'chargebeeIdeal', clicked: 'onIdealClicked' },
+    ] as const;
+
+    const handleIframeTypes = [
+        { type: 'card', handle: 'initializeCreditCard' },
+        { type: 'saved-card', handle: 'initializeSavedCreditCard' },
+        { type: 'direct-debit', handle: 'initializeDirectDebit' },
+    ] as const;
+
+    beforeEach(() => {
+        vi.useFakeTimers();
+        vi.mocked(capturePaymentMessage).mockClear();
+    });
+
+    afterEach(() => {
+        vi.clearAllTimers();
+        vi.useRealTimers();
+    });
+
+    const makeProcessor = () => {
+        const processor = {
+            iframeLoadedRef: { current: false },
+            reset: vi.fn(),
+            initialize: vi.fn((_signal: AbortSignal) => {
+                processor.loadedWhenInitialized = processor.iframeLoadedRef.current;
+                return Promise.resolve();
+            }),
+            loadedWhenInitialized: undefined as boolean | undefined,
+        };
+        return processor satisfies Pick<ChargebeeIdealProcessorHook, 'iframeLoadedRef' | 'initialize' | 'reset'>;
+    };
+
+    const renderIframe = async (
+        type: IframeProps['type'],
+        { withoutProcessor }: { withoutProcessor?: (typeof processorIframeTypes)[number]['prop'] } = {}
+    ) => {
+        const removeClickListener = vi.fn();
+        const events = Object.fromEntries(
+            processorIframeTypes.map(({ clicked }) => [clicked, vi.fn(() => removeClickListener)])
+        );
+        const handles = {
+            initializeCreditCard: vi.fn(() => Promise.resolve()),
+            initializeSavedCreditCard: vi.fn(() => Promise.resolve()),
+            initializeDirectDebit: vi.fn(() => Promise.resolve()),
+            getHeight: vi.fn(() => Promise.resolve({ status: 'success', data: { height: 100 } })),
+            changeRenderMode: vi.fn(() => Promise.resolve()),
+            updateFields: vi.fn(() => Promise.resolve()),
+        };
+        const iframeHandles = {
+            handles,
+            events,
+            iframeRef: { current: null },
+            iframeSrc: 'about:blank',
+            iframeLoadedRef: { current: true },
+            notifyIframeLoaded: vi.fn(),
+            notifyIframeUnloaded: vi.fn(),
+        } as unknown as IframeProps['iframeHandles'];
+        const processors = Object.fromEntries(
+            processorIframeTypes.map(({ prop }) => [prop, makeProcessor()])
+        ) as Record<(typeof processorIframeTypes)[number]['prop'], ReturnType<typeof makeProcessor>>;
+        const otherProcessors = { chargebeeCard: { reset: vi.fn() }, directDebit: { reset: vi.fn() } };
+        const onClick = vi.fn();
+        const onInitialized = vi.fn();
+
+        const iframe = createElement(ChargebeeIframe, {
+            type,
+            iframeHandles,
+            onClick,
+            onInitialized,
+            ...(Object.fromEntries(
+                Object.entries(processors).filter(([prop]) => prop !== withoutProcessor)
+            ) as unknown as Partial<IframeProps>),
+            ...(otherProcessors as unknown as Partial<IframeProps>),
+        });
+        const view = render(iframe);
+        fireEvent.load(screen.getByTestId('chargebee-iframe'));
+        await flushPromises();
+
+        return {
+            ...view,
+            handles,
+            events,
+            iframeHandles,
+            processors,
+            otherProcessors,
+            onClick,
+            onInitialized,
+            removeClickListener,
+        };
+    };
+
+    describe.each(processorIframeTypes)('$type', ({ type, prop, clicked }) => {
+        it('marks its processor loaded, then initializes only that processor once', async () => {
+            const { processors, handles, onInitialized } = await renderIframe(type);
+
+            expect(processors[prop].loadedWhenInitialized).toBe(true);
+            expect(processors[prop].initialize).toHaveBeenCalledTimes(1);
+            expect(processors[prop].initialize.mock.calls[0][0]).toBeInstanceOf(AbortSignal);
+            Object.entries(processors)
+                .filter(([key]) => key !== prop)
+                .forEach(([, other]) => expect(other.initialize).not.toHaveBeenCalled());
+            Object.values(handles).forEach((handle) => {
+                if (handle !== handles.getHeight) {
+                    expect(handle).not.toHaveBeenCalled();
+                }
+            });
+            expect(onInitialized).toHaveBeenCalledTimes(1);
+            expect(capturePaymentMessage).not.toHaveBeenCalled();
+        });
+
+        it('still loads and forwards clicks when its processor is not passed', async () => {
+            const { processors, events, onInitialized } = await renderIframe(type, { withoutProcessor: prop });
+
+            Object.values(processors).forEach(({ initialize }) => expect(initialize).not.toHaveBeenCalled());
+            expect(events[clicked]).toHaveBeenCalledTimes(1);
+            expect(onInitialized).toHaveBeenCalledTimes(1);
+            expect(capturePaymentMessage).not.toHaveBeenCalled();
+        });
+
+        it('forwards its click event and stops listening on unmount', async () => {
+            const { events, onClick, removeClickListener, unmount } = await renderIframe(type);
+
+            expect(events[clicked]).toHaveBeenCalledTimes(1);
+            Object.entries(events)
+                .filter(([key]) => key !== clicked)
+                .forEach(([, other]) => expect(other).not.toHaveBeenCalled());
+            const [[forwardClick]] = events[clicked].mock.calls as unknown as [[() => void]];
+            forwardClick();
+            expect(onClick).toHaveBeenCalledTimes(1);
+
+            unmount();
+
+            expect(removeClickListener).toHaveBeenCalledTimes(1);
+        });
+
+        it('marks its processor unloaded, aborts the initialization and resets every processor on unmount', async () => {
+            const { processors, otherProcessors, iframeHandles, unmount } = await renderIframe(type);
+            const signal = processors[prop].initialize.mock.calls[0][0];
+
+            unmount();
+
+            expect(processors[prop].iframeLoadedRef.current).toBe(false);
+            expect(signal.aborted).toBe(true);
+            [...Object.values(processors), ...Object.values(otherProcessors)].forEach(({ reset }) =>
+                expect(reset).toHaveBeenCalledTimes(1)
+            );
+            expect(iframeHandles.notifyIframeUnloaded).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe.each(handleIframeTypes)('$type', ({ type, handle }) => {
+        it('initializes through its own iframe handle and no processor', async () => {
+            const { handles, processors, events, onInitialized } = await renderIframe(type);
+
+            expect(handles[handle]).toHaveBeenCalledTimes(1);
+            Object.values(processors).forEach(({ initialize }) => expect(initialize).not.toHaveBeenCalled());
+            Object.values(events).forEach((event) => expect(event).not.toHaveBeenCalled());
+            expect(onInitialized).toHaveBeenCalledTimes(1);
+            expect(capturePaymentMessage).not.toHaveBeenCalled();
+        });
+
+        it('resets every processor on unmount', async () => {
+            const { processors, otherProcessors, iframeHandles, unmount } = await renderIframe(type);
+
+            unmount();
+
+            [...Object.values(processors), ...Object.values(otherProcessors)].forEach(({ reset }) =>
+                expect(reset).toHaveBeenCalledTimes(1)
+            );
+            expect(iframeHandles.notifyIframeUnloaded).toHaveBeenCalledTimes(1);
+        });
     });
 });
