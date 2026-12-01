@@ -9,6 +9,9 @@ export const isB2BEvent =
     (event: B2BEvent): event is B2BEvent<T> =>
         event.name === name;
 
-/** Pass Essentials and Pass Basic are reported as Plus, so they are matched by plan name */
+/** Pass Essentials and Pass Basic are reported as Plus, so Pass plans are also matched by name */
 export const isPassB2BPlan = (plan: PassPlanResponse) =>
-    plan.Type === PlanType.BUSINESS || plan.InternalName === PLANS.PASS_PRO || plan.InternalName === PLANS.PASS_BASIC;
+    plan.Type === PlanType.BUSINESS ||
+    plan.InternalName === PLANS.PASS_PRO ||
+    plan.InternalName === PLANS.PASS_BASIC ||
+    plan.InternalName === PLANS.PASS_BUSINESS;

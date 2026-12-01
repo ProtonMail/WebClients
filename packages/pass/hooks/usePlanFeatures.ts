@@ -4,8 +4,7 @@ import { useSelector } from 'react-redux';
 import { getPlanFeatures } from '../components/Monitor/utils';
 import type { UpsellType } from '../components/Upsell/UpsellingModal';
 import type { FeatureType } from '../components/Upsell/types';
-import { isPassB2BPlan } from '../lib/user/user.plan';
-import { selectPassPlan, selectUserPlan } from '../store/selectors/user';
+import { selectIsPassB2BPlan, selectPassPlan } from '../store/selectors/user';
 
 type UpsellPlanFeatures = {
     features: FeatureType[];
@@ -15,7 +14,7 @@ type UpsellPlanFeatures = {
 
 export const useUpsellPlanFeatures = () => {
     const plan = useSelector(selectPassPlan);
-    const b2b = isPassB2BPlan(useSelector(selectUserPlan));
+    const b2b = useSelector(selectIsPassB2BPlan);
     const planFeatures = useMemo(() => getPlanFeatures(), []);
 
     return useMemo(() => {

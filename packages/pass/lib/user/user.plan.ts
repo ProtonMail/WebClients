@@ -27,10 +27,3 @@ export const shouldUpsellUnlimited = (plan?: MaybeNull<PassPlanResponse>): boole
     const name = plan.InternalName as PLANS;
     return Boolean(name) && name !== PLANS.FREE && !getIsB2BAudienceFromPlan(name);
 };
-
-/** Pass B2B plans, matched by name too as Pass Essentials is not typed as business.
- * Other B2B plans (Mail Professional...) are excluded: Pass Professional is not their upgrade. */
-export const isPassB2BPlan = (plan?: MaybeNull<PassPlanResponse>): boolean =>
-    getPassPlan(plan) === UserPassPlan.BUSINESS ||
-    plan?.InternalName === PLANS.PASS_PRO ||
-    plan?.InternalName === PLANS.PASS_BUSINESS;

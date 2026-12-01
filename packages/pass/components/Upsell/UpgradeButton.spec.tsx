@@ -108,6 +108,14 @@ describe('UpsellingModal', () => {
         expect(url.searchParams.get('plan')).toBe(PLANS.PASS_BASIC);
     });
 
+    test.each([PLANS.PASS_BASIC, PLANS.PASS_PRO])('lists Pass Professional features to %s admins', (plan) => {
+        renderModal(getUser(USER_ROLES.ADMIN_ROLE, plan));
+
+        expect(screen.getByText('SSO and SCIM')).toBeInTheDocument();
+        expect(screen.getByText('SSH agent')).toBeInTheDocument();
+        expect(screen.queryByText(/hide-my-email aliases/)).toBeNull();
+    });
+
     test('asks B2B members to contact their admin', () => {
         renderModal(getUser(USER_ROLES.MEMBER_ROLE, PLANS.PASS_BASIC));
 
@@ -119,5 +127,6 @@ describe('UpsellingModal', () => {
         renderModal(getUser(USER_ROLES.ADMIN_ROLE, PLANS.PASS, PlanType.PLUS));
 
         expect(screen.getByText('Stay safer online')).toBeInTheDocument();
+        expect(screen.queryByText('SSO and SCIM')).toBeNull();
     });
 });
