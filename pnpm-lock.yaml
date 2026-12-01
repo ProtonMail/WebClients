@@ -2026,6 +2026,9 @@ importers:
       '@proton/icons':
         specifier: workspace:^
         version: link:../../packages/icons
+      '@proton/mail-settings':
+        specifier: workspace:^
+        version: link:../../packages/mail-settings
       '@proton/offers-delivery':
         specifier: workspace:^
         version: link:../../packages/offers-delivery
