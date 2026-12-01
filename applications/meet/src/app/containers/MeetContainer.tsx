@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useMemo } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo } from 'react';
 
 import type { ConnectionState } from 'livekit-client';
 
+import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { resetMeetingState } from '@proton/meet/store/resetMeetingState';
 import {
@@ -15,7 +16,7 @@ import { clearRecording } from '@proton/meet/store/slices/recordingsSlice';
 import { isSafari } from '@proton/shared/lib/helpers/browser';
 
 import { AutoCloseMeetingModal } from '../components/AutoCloseMeetingModal/AutoCloseMeetingModal';
-import { DebugOverlay, useDebugOverlay } from '../components/DebugOverlay/DebugOverlay';
+import { useDebugOverlay } from '../components/DebugOverlay/useDebugOverlay';
 import { MeetingAnnouncer } from '../components/MeetingAnnouncer/MeetingAnnouncer';
 import { MeetingBody } from '../components/MeetingBody/MeetingBody';
 import { ScreenShareErrorModal } from '../components/ScreenShareErrorModal/ScreenShareErrorModal';
@@ -26,6 +27,12 @@ import { useCurrentScreenShare } from '../hooks/screenShare/useCurrentScreenShar
 import { useMeetingTelemetry } from '../hooks/telemetry/useMeetingTelemetry';
 import { useConnectionStatus } from '../hooks/useConnectionStatus/useConnectionStatus';
 import { useStableCallback } from '../hooks/useStableCallback';
+
+const DebugOverlay = lazy(() =>
+    import(/* webpackChunkName: "DebugOverlay" */ '../components/DebugOverlay/DebugOverlay').then(
+        ({ DebugOverlay }) => ({ default: DebugOverlay })
+    )
+);
 
 interface MeetContainerProps {
     displayName: string;
@@ -185,11 +192,15 @@ export const MeetContainer = ({
                 <MeetingAnnouncer connectionStatus={connectionStatus}>
                     <MeetContext.Provider value={meetContextValue}>
                         {debugOverlay.isOpen && (
-                            <DebugOverlay
-                                isOpen={debugOverlay.isOpen}
-                                onClose={debugOverlay.close}
-                                onSimulateReconnection={onSimulateReconnection}
-                            />
+                            <ErrorBoundary component={null}>
+                                <Suspense fallback={null}>
+                                    <DebugOverlay
+                                        isOpen={debugOverlay.isOpen}
+                                        onClose={debugOverlay.close}
+                                        onSimulateReconnection={onSimulateReconnection}
+                                    />
+                                </Suspense>
+                            </ErrorBoundary>
                         )}
                         <MeetingBody connectionStatus={connectionStatus} />
                     </MeetContext.Provider>

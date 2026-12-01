@@ -30,7 +30,6 @@ import {
 import { selectParticipantDecryptedNameMap } from '@proton/meet/store/slices/participants/participantsSlice';
 import type { SerializableDeviceInfo } from '@proton/meet/utils/deviceUtils';
 import { getBrowser, getOS } from '@proton/shared/lib/helpers/browser';
-import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
 import { useMediaManagementContext } from '../../contexts/MediaManagementProvider/MediaManagementContext';
@@ -1163,50 +1162,4 @@ export const DebugOverlay = ({ isOpen, onClose, onSimulateReconnection }: DebugO
             </div>
         </div>
     );
-};
-
-export const useDebugOverlay = () => {
-    const isDebugModeEnabled = useFlag('MeetDebugMode');
-    const [isOpen, setIsOpen] = useState(false);
-
-    const toggle = useCallback(() => {
-        if (isDebugModeEnabled) {
-            setIsOpen((prev) => !prev);
-        }
-    }, [isDebugModeEnabled]);
-
-    const open = useCallback(() => {
-        if (isDebugModeEnabled) {
-            setIsOpen(true);
-        }
-    }, [isDebugModeEnabled]);
-
-    const close = useCallback(() => {
-        setIsOpen(false);
-    }, []);
-
-    // Keyboard shortcut: Ctrl+Shift+D
-    useEffect(() => {
-        if (!isDebugModeEnabled) {
-            return;
-        }
-
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'd') {
-                e.preventDefault();
-                toggle();
-            }
-        };
-
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isDebugModeEnabled, toggle]);
-
-    return {
-        isOpen,
-        isEnabled: isDebugModeEnabled,
-        toggle,
-        open,
-        close,
-    };
 };
