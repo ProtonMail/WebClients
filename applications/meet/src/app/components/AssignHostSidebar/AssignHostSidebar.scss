@@ -12,8 +12,8 @@
 
 	.assign-button-container {
 		backdrop-filter: blur(6px);
-		border-end-start-radius: 1.5rem;
-		border-end-end-radius: 1.5rem;
+		border-end-start-radius: var(--border-radius-xxl);
+		border-end-end-radius: var(--border-radius-xxl);
 
 		button {
 			background-color: var(--interaction-norm);

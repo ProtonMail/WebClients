@@ -17,7 +17,7 @@
 }
 
 .radius-small {
-	border-radius: 1rem;
+	border-radius: var(--border-radius-xl);
 }
 
 .participant-tile-name,

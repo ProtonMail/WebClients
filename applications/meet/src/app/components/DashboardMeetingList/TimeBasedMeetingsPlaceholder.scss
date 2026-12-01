@@ -1,6 +1,6 @@
 .placeholder-button {
 	position: relative;
-	border-radius: 1.5rem;
+	border-radius: var(--border-radius-xxl);
 	border: 1px dashed var(--border-card);
 	background: var(--meeting-list-placeholder-button-background);
 

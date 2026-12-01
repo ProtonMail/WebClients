@@ -24,7 +24,7 @@
 
 	.create-meeting-dropdown-menu {
 		min-block-size: 2.813rem;
-		border-radius: 1rem;
+		border-radius: var(--border-radius-xl);
 		color: var(--text-weak);
 		font-size: 0.875rem;
 		font-weight: 500;

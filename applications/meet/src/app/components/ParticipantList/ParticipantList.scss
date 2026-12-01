@@ -56,7 +56,7 @@
 
 .participants-button-tooltip {
 	background-color: var(--interaction-weak-minor-3) !important;
-	border-radius: 0.75rem !important;
+	border-radius: var(--border-radius-lg) !important;
 	transform: translateX(1rem);
 	padding-block: 0.5rem;
 	padding-inline: 1rem;

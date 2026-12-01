@@ -139,7 +139,7 @@ $profile-colors:
 }
 
 .meet-radius {
-	border-radius: 1.5rem;
+	border-radius: var(--border-radius-xxl);
 }
 
 .large-meet-radius {
@@ -223,7 +223,7 @@ $notification-max-inline-size: min(30rem, calc(100vw - 2rem));
 	max-inline-size: $notification-max-inline-size;
 	box-shadow: none;
 	min-block-size: 3.5rem;
-	border-radius: 1rem;
+	border-radius: var(--border-radius-xl);
 
 	@include im.media('<=xsmall') {
 		&:has(.notification__content .notification__button:not(.button-for-icon)) {
@@ -250,7 +250,7 @@ $notification-max-inline-size: min(30rem, calc(100vw - 2rem));
 	}
 
 	.notification__close-button {
-		border-radius: 1.5rem;
+		border-radius: var(--border-radius-xxl);
 		padding: 0.625rem;
 		margin-inline-end: 0.313rem;
 	}
@@ -261,7 +261,7 @@ $notification-max-inline-size: min(30rem, calc(100vw - 2rem));
 
 	.notification__button:not(.button-for-icon) {
 		border: 1px solid;
-		border-radius: 1.5rem;
+		border-radius: var(--border-radius-xxl);
 		color: var(--text-invert);
 	}
 }
