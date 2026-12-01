@@ -46,7 +46,7 @@
 	.input,
 	.select {
 		background-color: var(--background-card) !important;
-		border-radius: 1.5rem !important;
+		border-radius: var(--border-radius-xxl) !important;
 		padding: 0.5rem !important;
 		border-width: 1px !important;
 		border-style: solid;
@@ -250,7 +250,7 @@
 	}
 
 	.dropdown-content {
-		border-radius: 1rem !important;
+		border-radius: var(--border-radius-xl) !important;
 	}
 
 	.dropdown-item-button {

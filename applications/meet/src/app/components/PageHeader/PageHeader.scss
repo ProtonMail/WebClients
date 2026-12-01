@@ -154,11 +154,11 @@ im.$media-expressions: $media-expressions;
 
 .userDropdown {
 	box-shadow: none !important;
-	border-radius: 1.5rem !important;
+	border-radius: var(--border-radius-xxl) !important;
 
 	button,
 	a.button {
-		border-radius: 1.5rem;
+		border-radius: var(--border-radius-xxl);
 	}
 
 	.user-initials-active {
@@ -173,7 +173,7 @@ im.$media-expressions: $media-expressions;
 
 .apps-dropdown {
 	box-shadow: none !important;
-	border-radius: 1.5rem !important;
+	border-radius: var(--border-radius-xxl) !important;
 }
 
 .dropdown {

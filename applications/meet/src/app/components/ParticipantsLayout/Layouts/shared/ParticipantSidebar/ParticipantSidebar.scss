@@ -65,9 +65,9 @@
 		inset-block-start: -4rem;
 		block-size: 4rem;
 		z-index: 15;
-		border-start-end-radius: 1.5rem;
+		border-start-end-radius: var(--border-radius-xxl);
 		border-end-end-radius: 0;
-		border-start-start-radius: 1.5rem;
+		border-start-start-radius: var(--border-radius-xxl);
 		border-end-start-radius: 0;
 	}
 }
