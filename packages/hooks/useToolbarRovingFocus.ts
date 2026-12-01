@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent } from 'react';
 
 type ToolbarOrientation = 'horizontal' | 'vertical' | 'both';
@@ -9,6 +9,10 @@ interface UseToolbarRovingFocusOptions {
      * matching a left-to-right control bar.
      */
     orientation?: ToolbarOrientation;
+    /**
+     * The elements that take part in the roving focus. Defaults to the enabled buttons.
+     */
+    itemSelector?: string;
 }
 
 const belongsToToolbar = (toolbar: HTMLElement, el: HTMLElement) => {
@@ -17,13 +21,13 @@ const belongsToToolbar = (toolbar: HTMLElement, el: HTMLElement) => {
 };
 
 /**
- * Returns the toolbar's own enabled, currently visible buttons (not those of a dialog
+ * Returns the toolbar's own currently visible items (enabled buttons by default) (not those of a dialog
  * or toolbar nested in it), in DOM order.
  * Visibility is checked via `offsetParent` so controls hidden through responsive
  * CSS (e.g. `hidden lg:flex`) are excluded from the roving order.
  */
-const getFocusableItems = (toolbar: HTMLElement): HTMLElement[] =>
-    Array.from(toolbar.querySelectorAll<HTMLElement>('button:not([disabled])')).filter(
+const getFocusableItems = (toolbar: HTMLElement, itemSelector: string): HTMLElement[] =>
+    Array.from(toolbar.querySelectorAll<HTMLElement>(itemSelector)).filter(
         (el) => el.offsetParent !== null && belongsToToolbar(toolbar, el)
     );
 
@@ -38,30 +42,34 @@ const getFocusableItems = (toolbar: HTMLElement): HTMLElement[] =>
  */
 export const useToolbarRovingFocus = <T extends HTMLElement = HTMLDivElement>({
     orientation = 'horizontal',
+    itemSelector = 'button:not([disabled])',
 }: UseToolbarRovingFocusOptions = {}) => {
-    const toolbarRef = useRef<T>(null);
+    const [toolbarElement, setToolbarElement] = useState<T | null>(null);
+    const focusedItemRef = useRef<{ item: HTMLElement; index: number } | null>(null);
 
     // Keep exactly one visible item in the tab order (tabIndex 0); the rest are -1.
-    const syncTabStops = useCallback((preferredActive?: HTMLElement) => {
-        const toolbar = toolbarRef.current;
-        if (!toolbar) {
-            return;
-        }
+    const syncTabStops = useCallback(
+        (preferredActive?: HTMLElement) => {
+            if (!toolbarElement) {
+                return;
+            }
 
-        const items = getFocusableItems(toolbar);
-        if (!items.length) {
-            return;
-        }
+            const items = getFocusableItems(toolbarElement, itemSelector);
+            if (!items.length) {
+                return;
+            }
 
-        const active =
-            (preferredActive && items.includes(preferredActive) && preferredActive) ||
-            items.find((item) => item.tabIndex === 0) ||
-            items[0];
+            const active =
+                (preferredActive && items.includes(preferredActive) && preferredActive) ||
+                items.find((item) => item.getAttribute('tabindex') === '0') ||
+                items[0];
 
-        items.forEach((item) => {
-            item.tabIndex = item === active ? 0 : -1;
-        });
-    }, []);
+            items.forEach((item) => {
+                item.tabIndex = item === active ? 0 : -1;
+            });
+        },
+        [toolbarElement, itemSelector]
+    );
 
     // Re-sync after every render: this component re-renders on the breakpoint and
     // state changes that add/remove/hide controls, so this keeps a valid tab stop
@@ -70,15 +78,67 @@ export const useToolbarRovingFocus = <T extends HTMLElement = HTMLDivElement>({
         syncTabStops();
     });
 
+    // Items can mount, unmount or be disabled by children that re-render on their own.
+    useEffect(() => {
+        if (!toolbarElement) {
+            return;
+        }
+
+        // When the focused item is removed, move focus to the item that took its place instead of the body.
+        const trackFocusedItem = () => {
+            const focused = focusedItemRef.current;
+            if (!focused) {
+                return;
+            }
+            const items = getFocusableItems(toolbarElement, itemSelector);
+            if (focused.item.isConnected) {
+                const index = items.indexOf(focused.item);
+                if (index !== -1) {
+                    focused.index = index;
+                }
+                return;
+            }
+            focusedItemRef.current = null;
+            if (document.activeElement === document.body) {
+                items[Math.min(focused.index, items.length - 1)]?.focus();
+            }
+        };
+
+        const observer = new MutationObserver(() => {
+            syncTabStops();
+            trackFocusedItem();
+        });
+        observer.observe(toolbarElement, {
+            childList: true,
+            subtree: true,
+            attributeFilter: ['disabled'],
+        });
+        return () => {
+            observer.disconnect();
+            focusedItemRef.current = null;
+        };
+    }, [toolbarElement, itemSelector, syncTabStops]);
+
     const handleFocus = useCallback(
         (event: FocusEvent<T>) => {
             const target = event.target as HTMLElement;
-            if (target.tagName === 'BUTTON') {
+            if (target.matches(itemSelector)) {
                 syncTabStops(target);
+                focusedItemRef.current = {
+                    item: target,
+                    index: getFocusableItems(event.currentTarget, itemSelector).indexOf(target),
+                };
             }
         },
-        [syncTabStops]
+        [itemSelector, syncTabStops]
     );
+
+    const handleBlur = useCallback((event: FocusEvent<T>) => {
+        const leftForElsewhere = !event.currentTarget.contains(event.relatedTarget as Node | null);
+        if (leftForElsewhere && (event.target as HTMLElement).isConnected) {
+            focusedItemRef.current = null;
+        }
+    }, []);
 
     const handleKeyDown = useCallback(
         (event: KeyboardEvent<T>) => {
@@ -96,12 +156,7 @@ export const useToolbarRovingFocus = <T extends HTMLElement = HTMLDivElement>({
                 return;
             }
 
-            const toolbar = toolbarRef.current;
-            if (!toolbar) {
-                return;
-            }
-
-            const items = getFocusableItems(toolbar);
+            const items = getFocusableItems(event.currentTarget, itemSelector);
             if (!items.length) {
                 return;
             }
@@ -128,15 +183,15 @@ export const useToolbarRovingFocus = <T extends HTMLElement = HTMLDivElement>({
             syncTabStops(nextItem);
             nextItem.focus();
         },
-        [orientation, syncTabStops]
+        [itemSelector, orientation, syncTabStops]
     );
 
     return {
-        toolbarRef,
         toolbarProps: {
-            ref: toolbarRef,
+            ref: setToolbarElement,
             onKeyDown: handleKeyDown,
             onFocus: handleFocus,
+            onBlur: handleBlur,
         },
     };
 };

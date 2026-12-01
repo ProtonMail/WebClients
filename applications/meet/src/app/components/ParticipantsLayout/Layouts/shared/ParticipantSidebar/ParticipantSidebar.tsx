@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { inertProps } from '@proton/atoms/helpers/inertProps';
 import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { IcMeetParticipants } from '@proton/icons/icons/IcMeetParticipants';
 import { PARTICIPANTS_SIDE_BAR_PAGE_SIZE } from '@proton/meet/constants';
@@ -21,6 +22,7 @@ import { Pagination } from '../../../../../atoms/Pagination/Pagination';
 import { useSidebarPagedParticipants } from '../../../../../contexts/ParticipantsProvider/SortedParticipantsProvider';
 import { ParticipantTile } from '../ParticipantTile/ParticipantTile';
 import { ScreenShareTile } from '../ScreenShareTile';
+import { useTileRovingFocus } from '../useTileRovingFocus';
 
 import './ParticipantSidebar.scss';
 
@@ -33,6 +35,8 @@ export const ParticipantSidebar = () => {
     const showsScreenShareInSidebar = useMeetSelector(selectShowsScreenShareInSidebar);
 
     const sidebarParticipants = useSidebarPagedParticipants();
+
+    const tileRovingFocusProps = useTileRovingFocus();
 
     const setPage = (page: number) => dispatch(setPageAction(page));
 
@@ -51,7 +55,14 @@ export const ParticipantSidebar = () => {
             >
                 <ButtonIcon size={6} />
             </Button>
-            <div className={clsx('participant-sidebar__list hide-scrollbar', !participantSideBarOpen && 'inactive')}>
+            <div
+                aria-label={c('Accessibility').t`Participants`}
+                aria-orientation="vertical"
+                className={clsx('participant-sidebar__list hide-scrollbar', !participantSideBarOpen && 'inactive')}
+                role="toolbar"
+                {...inertProps(!participantSideBarOpen)}
+                {...tileRovingFocusProps}
+            >
                 {pageCount > 1 && (
                     <div
                         className={clsx(

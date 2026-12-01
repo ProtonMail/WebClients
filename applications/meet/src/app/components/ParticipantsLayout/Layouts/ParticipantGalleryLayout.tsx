@@ -1,5 +1,7 @@
 import { useCallback, useMemo, useRef } from 'react';
 
+import { c } from 'ttag';
+
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { useMeetSelector } from '@proton/meet/store/hooks';
 import { selectPagedIdentities } from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
@@ -11,6 +13,7 @@ import { useFittingPageSize } from '../../../hooks/useFittingPageSize';
 import { GRID_GAP, TILE_ASPECT_RATIO, calculateBestGridLayout } from '../../../utils/calculateBestGridLayout';
 import { ParticipantTile } from './shared/ParticipantTile/ParticipantTile';
 import { ScreenShareTile } from './shared/ScreenShareTile';
+import { useTileRovingFocus } from './shared/useTileRovingFocus';
 
 export const ParticipantGalleryLayout = () => {
     const pagedParticipantIdentities = useMeetSelector(selectPagedIdentities);
@@ -22,6 +25,8 @@ export const ParticipantGalleryLayout = () => {
     const screenShareTileCount = isScreenShare ? 1 : 0;
 
     const containerRef = useRef<HTMLDivElement>(null);
+
+    const tileRovingFocusProps = useTileRovingFocus();
 
     const size = useElementSize(containerRef);
 
@@ -94,7 +99,13 @@ export const ParticipantGalleryLayout = () => {
 
     return (
         <div ref={containerRef} className="flex-1 min-h-0 overflow-y-auto h-full">
-            <div className="grid justify-center w-full h-full" style={gridStyle}>
+            <div
+                aria-label={c('Accessibility').t`Participants`}
+                className="grid justify-center w-full h-full"
+                role="toolbar"
+                style={gridStyle}
+                {...tileRovingFocusProps}
+            >
                 {isScreenShare && <ScreenShareTile />}
                 {pagedParticipants.map((participant) => {
                     return <ParticipantTile key={participant.identity} participant={participant} viewSize={viewSize} />;
