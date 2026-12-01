@@ -15,13 +15,14 @@ import type {
 } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { getActiveSessions, resumeSession } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { removePersistedSession } from '@proton/shared/lib/authentication/persistedSessionStorage';
-import { APPS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { withUIDHeaders } from '@proton/shared/lib/fetch/headers';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { removeDeviceRecovery } from '@proton/shared/lib/recoveryFile/storage';
 import type { UnleashClient } from '@proton/unleash/UnleashClient';
 import noop from '@proton/utils/noop';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import type { ProduceForkData } from '../actions/forkInterface';
 import { getActiveSessionLoginResult } from '../actions/getActiveSessionLoginResult';
 import { getLoginResult } from '../actions/getLoginResult';
@@ -30,6 +31,7 @@ import type { AuthSession } from '../authSession';
 import { handleDesktopFork } from '../fork/handleDesktopFork';
 import { handleOAuthFork } from '../fork/handleOAuthFork';
 import { handleProtonFork } from '../fork/handleProtonFork';
+import type { SavedInterruptions } from '../fork/persistedForkState';
 import type { Paths } from '../helper';
 import { stripLocaleTagPrefix } from '../localePrefix';
 import {
@@ -64,7 +66,8 @@ const resolveActiveSessions = async (
     { api }: LoginServices,
     context: PublicAppMachineContext,
     sessionsResult: GetActiveSessionsResult,
-    forkState: ProduceForkData | null
+    forkState: ProduceForkData | null,
+    savedInterruptions?: SavedInterruptions
 ): Promise<ResolvedSession> => ({
     forkState,
     sessions: sessionsResult.sessions,
@@ -72,6 +75,7 @@ const resolveActiveSessions = async (
         api,
         sessionsResult,
         forkState,
+        savedInterruptions,
         localRedirect: context.localRedirect,
         initialSearchParams: context.initialSearchParams,
         preAppIntent: getPublicAppPreAppIntent(context, forkState),
@@ -80,10 +84,10 @@ const resolveActiveSessions = async (
 });
 
 const handleForkPath = ({ api, pathname, paths }: LoginServices & { pathname: string; paths: Paths }) => {
-    if (pathname === SSO_PATHS.OAUTH_AUTHORIZE) {
+    if (pathname === ACCOUNT_PATHS.OAUTH_AUTHORIZE) {
         return handleOAuthFork({ api, paths });
     }
-    if (pathname === SSO_PATHS.AUTHORIZE) {
+    if (pathname === ACCOUNT_PATHS.AUTHORIZE) {
         return handleProtonFork({ api, paths });
     }
     return handleDesktopFork({ api, paths });
@@ -102,7 +106,8 @@ export const createPublicAppActors = ({
     resolve: fromPromise<ResolvedSession, PublicAppMachineContext>(async ({ input }) => {
         if (!forkPaths.includes(input.pathname)) {
             const sessionsResult = await getPublicAppActiveSessions(api, input.initialSearchParams);
-            return resolveActiveSessions({ api }, input, sessionsResult, input.forkState);
+            // Only the fork saved before the reload comes with what its session went through
+            return resolveActiveSessions({ api }, input, sessionsResult, input.forkState, input.savedInterruptions);
         }
         const result = await handleForkPath({ api, pathname: input.pathname, paths: getPublicAppPaths(input) });
         if (result.type === 'invalid') {

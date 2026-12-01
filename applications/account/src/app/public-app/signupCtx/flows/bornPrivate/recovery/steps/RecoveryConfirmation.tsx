@@ -4,8 +4,8 @@ import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { IcCheckmarkCircle } from '@proton/icons/icons/IcCheckmarkCircle';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../../../../../accountPaths';
 import BornPrivateHeader from '../../components/BornPrivateHeader';
 import BornPrivateLayout from '../../components/BornPrivateLayout';
 import BornPrivateMain from '../../components/BornPrivateMain';
@@ -28,7 +28,7 @@ const RecoveryConfirmation = () => {
                     </p>
                     <ButtonLike
                         as={Link}
-                        to={SSO_PATHS.BORN_PRIVATE_ACTIVATE}
+                        to={ACCOUNT_PATHS.BORN_PRIVATE_ACTIVATE}
                         color="weak"
                         shape="outline"
                         size="large"

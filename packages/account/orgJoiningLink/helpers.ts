@@ -2,8 +2,10 @@ import { CryptoProxy, type PrivateKeyReference, type PublicKeyReference } from '
 import { utf8StringToUint8Array } from '@protontech/crypto/utils';
 
 import { getAppHref } from '@proton/shared/lib/apps/helper';
-import { APPS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { binaryStringToUint8Array, uint8ArrayToBinaryString } from '@proton/shared/lib/helpers/encoding';
+
+export const JOIN_ORG_PATH = '/join-org';
 
 export const encryptTemporaryPassword = async (password: string, publicKey: PublicKeyReference) => {
     const { message } = await CryptoProxy.encryptMessage({
@@ -29,7 +31,7 @@ export const getJoiningLinkHref = (config: {
     organizationName: string | undefined;
     domainName: string | undefined;
 }) => {
-    const accountPath = getAppHref(SSO_PATHS.JOIN_ORG, APPS.PROTONACCOUNT);
+    const accountPath = getAppHref(JOIN_ORG_PATH, APPS.PROTONACCOUNT);
 
     const hashParams = {
         t: config.token,

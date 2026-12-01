@@ -31,6 +31,7 @@ import type { AuthenticationStore } from '@proton/shared/lib/authentication/crea
 import createAuthenticationStore from '@proton/shared/lib/authentication/createAuthenticationStore';
 import createSecureSessionStorage from '@proton/shared/lib/authentication/createSecureSessionStorage';
 import { InvalidPersistentSessionError } from '@proton/shared/lib/authentication/error';
+import { FORK_PATH } from '@proton/shared/lib/authentication/fork/constants';
 import { consumeFork, removeHashParameters } from '@proton/shared/lib/authentication/fork/consume';
 import { getParsedCurrentUrl } from '@proton/shared/lib/authentication/fork/forkState';
 import { getConsumeForkParameters } from '@proton/shared/lib/authentication/fork/getConsumeForkParameters';
@@ -47,7 +48,6 @@ import { getReturnUrlParameter } from '@proton/shared/lib/authentication/returnU
 import { newVersionUpdater } from '@proton/shared/lib/busy/busy';
 import { getProdId, setVcalProdId } from '@proton/shared/lib/calendar/vcalConfig';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 import { resumeSessionDrawerApp } from '@proton/shared/lib/drawer/session';
 import createCompatEventManager from '@proton/shared/lib/eventManager/compatEventManager';
 import createEventManager from '@proton/shared/lib/eventManager/eventManager';
@@ -236,7 +236,7 @@ export const loadSession = async <IncludeUser extends boolean = false>({
 
     try {
         if (localID === undefined) {
-            if (pathname.startsWith(SSO_PATHS.FORK)) {
+            if (pathname.startsWith(FORK_PATH)) {
                 performanceMeasure?.consumeFork.start();
                 const result = await maybeConsumeFork({ api, mode: authentication.mode });
                 performanceMeasure?.consumeFork.end();

@@ -2,8 +2,8 @@ import { Route, Switch, useHistory, useLocation } from 'react-router-dom';
 
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../../../accountPaths';
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider } from '../../context/SignupContext';
 import getAvailablePlansWithCycles from '../../helpers/getAvailablePlansWithCycles';
@@ -31,7 +31,7 @@ const BusinessReferralRouter = () => {
 
     return (
         <Switch>
-            <Route path={SSO_PATHS.BUSINESS_REFERRAL_SIGNUP}>
+            <Route path={ACCOUNT_PATHS.BUSINESS_REFERRAL_SIGNUP}>
                 <CheckoutStep />
             </Route>
             <Route>
@@ -88,7 +88,7 @@ const BusinessReferralSignup = (props: BaseSignupContextProps) => {
                     : undefined
             }
             onReferralCheckError={() => {
-                history.replace(SSO_PATHS.BUSINESS_SIGNUP_GENERIC);
+                history.replace(ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC);
             }}
         >
             <BusinessReferralRouter />

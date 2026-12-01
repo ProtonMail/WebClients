@@ -22,7 +22,7 @@ import { getHas2025OfferCoupon, getIsVPNPassPromotion } from '@proton/payments/c
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { TelemetryAccountSignupEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { getWelcomeToText } from '@proton/shared/lib/apps/text';
-import { type APP_NAMES, SSO_PATHS, VPN_APP_NAME } from '@proton/shared/lib/constants';
+import { type APP_NAMES, VPN_APP_NAME } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import { wait } from '@proton/shared/lib/helpers/promise';
 import {
@@ -34,6 +34,7 @@ import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/const
 import onboardingVPNWelcome from '@proton/styles/assets/img/onboarding/vpn-welcome.svg';
 import noop from '@proton/utils/noop';
 
+import { ACCOUNT_PATHS } from '../../../../accountPaths';
 import type { OnLoginCallback } from '../../../authSession';
 import useLocationWithoutLocale from '../../../hooks/useLocationWithoutLocale';
 import type { MetaTags } from '../../../hooks/useMetaTags';
@@ -593,7 +594,7 @@ const VpnSignup = ({ onLogin, onPreSubmit, onStartAuth, onSessionExpired, toApp,
                 onPreSubmit={onPreSubmit}
                 onStartAuth={onStartAuth}
                 onSessionExpired={onSessionExpired}
-                loginUrl={SSO_PATHS.LOGIN}
+                loginUrl={ACCOUNT_PATHS.LOGIN}
                 onLogin={(session, loginPassword) =>
                     onLogin({ data: session, loginPassword, flow: 'signup', appIntent: undefined })
                 }

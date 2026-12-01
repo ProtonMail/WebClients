@@ -29,7 +29,7 @@ import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcEyeSlash } from '@proton/icons/icons/IcEyeSlash';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import { APPS, MEET_APP_NAME, MEET_SHORT_APP_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS, MEET_APP_NAME, MEET_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 import { everythingInPlanOrAppNamePlusText } from '@proton/shared/lib/i18n/ttag';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
@@ -37,6 +37,7 @@ import type { Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface'
 import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
 
+import { ACCOUNT_PATHS } from '../../../accountPaths';
 import { SignupType } from '../../signup/interfaces';
 import type { BenefitItem } from '../Benefits';
 import Benefits from '../Benefits';
@@ -332,7 +333,7 @@ export const getMeetConfiguration = ({
             {
                 value: Audience.B2B,
                 locationDescriptor: {
-                    pathname: SSO_PATHS.MEET_SIGNUP_B2B,
+                    pathname: ACCOUNT_PATHS.MEET_SIGNUP_B2B,
                 },
                 title: c('meet_signup_2025: title').t`For businesses`,
                 defaultPlan: PLANS.BUNDLE_PRO_2024,

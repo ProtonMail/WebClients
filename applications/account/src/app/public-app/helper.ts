@@ -16,59 +16,60 @@ import {
     getIsWalletApp,
 } from '@proton/shared/lib/authentication/apps';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { BRAND_NAME, SSO_PATHS, VPN_TV_SIGNUP_REDIRECT } from '@proton/shared/lib/constants';
+import { BRAND_NAME, VPN_TV_SIGNUP_REDIRECT } from '@proton/shared/lib/constants';
 import { getTermsURL, stringifySearchParams } from '@proton/shared/lib/helpers/url';
 import { localeCode } from '@proton/shared/lib/i18n';
 
+import { ACCOUNT_PATHS } from '../accountPaths';
 import { type ProduceForkData, SSOType } from './actions/forkInterface';
 import { getLocalePathPrefix } from './hooks/useLocationWithoutLocale';
 import type { LocalRedirect } from './localRedirect';
 import { getLocaleMapping } from './localePrefix';
 
-const getLoginUrl = (localePath: string, app: APP_NAMES | undefined) => {
+export const getLoginUrl = (localePath: string, app: APP_NAMES | undefined) => {
     const { path } = (() => {
         if (getIsMailApp(app)) {
-            return { path: SSO_PATHS.MAIL_SIGN_IN };
+            return { path: ACCOUNT_PATHS.MAIL_SIGN_IN };
         }
         if (getIsCalendarApp(app)) {
-            return { path: SSO_PATHS.CALENDAR_SIGN_IN };
+            return { path: ACCOUNT_PATHS.CALENDAR_SIGN_IN };
         }
         if (getIsDriveApp(app)) {
-            return { path: SSO_PATHS.DRIVE_SIGN_IN };
+            return { path: ACCOUNT_PATHS.DRIVE_SIGN_IN };
         }
         if (getIsDocsApp(app)) {
-            return { path: SSO_PATHS.DOCS_SIGN_IN };
+            return { path: ACCOUNT_PATHS.DOCS_SIGN_IN };
         }
         if (getIsPassApp(app)) {
-            return { path: SSO_PATHS.PASS_SIGN_IN };
+            return { path: ACCOUNT_PATHS.PASS_SIGN_IN };
         }
         if (getIsVPNApp(app)) {
-            return { path: SSO_PATHS.VPN_SIGN_IN };
+            return { path: ACCOUNT_PATHS.VPN_SIGN_IN };
         }
         if (getIsWalletApp(app)) {
-            return { path: SSO_PATHS.WALLET_SIGN_IN };
+            return { path: ACCOUNT_PATHS.WALLET_SIGN_IN };
         }
         if (getIsLumoApp(app)) {
-            return { path: SSO_PATHS.LUMO_SIGN_IN };
+            return { path: ACCOUNT_PATHS.LUMO_SIGN_IN };
         }
         if (getIsMeetApp(app)) {
-            return { path: SSO_PATHS.MEET_SIGN_IN };
+            return { path: ACCOUNT_PATHS.MEET_SIGN_IN };
         }
         if (getIsSpacesApp(app)) {
-            return { path: SSO_PATHS.SPACES_SIGN_IN };
+            return { path: ACCOUNT_PATHS.SPACES_SIGN_IN };
         }
 
-        return { path: SSO_PATHS.LOGIN };
+        return { path: ACCOUNT_PATHS.LOGIN };
     })();
     return `${localePath}${path}`;
 };
 
 const getReauthUrl = (localePath: string) => {
-    return `${localePath}${SSO_PATHS.REAUTH}`;
+    return `${localePath}${ACCOUNT_PATHS.REAUTH}`;
 };
 
 const getAppSwitcherUrl = (localePath: string) => {
-    return `${localePath}${SSO_PATHS.APP_SWITCHER}`;
+    return `${localePath}${ACCOUNT_PATHS.APP_SWITCHER}`;
 };
 
 const getSignupUrl = (
@@ -80,7 +81,7 @@ const getSignupUrl = (
 ) => {
     const { path, params } = (() => {
         if (forkState?.type === SSOType.OAuth) {
-            return { path: SSO_PATHS.SIGNUP, params: {} };
+            return { path: ACCOUNT_PATHS.SIGNUP, params: {} };
         }
 
         let params: { [key: string]: string | null } = {};
@@ -94,40 +95,40 @@ const getSignupUrl = (
         }
 
         if (getIsMailApp(app)) {
-            return { path: SSO_PATHS.MAIL_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.MAIL_SIGNUP, params };
         }
         if (getIsCalendarApp(app)) {
-            return { path: SSO_PATHS.CALENDAR_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.CALENDAR_SIGNUP, params };
         }
         if (getIsDriveApp(app)) {
-            return { path: SSO_PATHS.DRIVE_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.DRIVE_SIGNUP, params };
         }
         if (getIsDocsApp(app)) {
-            return { path: SSO_PATHS.DOCS_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.DOCS_SIGNUP, params };
         }
         if (getIsPassApp(app)) {
-            return { path: SSO_PATHS.PASS_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.PASS_SIGNUP, params };
         }
         if (getIsVPNApp(app)) {
-            return { path: SSO_PATHS.VPN_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.VPN_SIGNUP, params };
         }
         if (getIsWalletApp(app)) {
-            return { path: SSO_PATHS.WALLET_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.WALLET_SIGNUP, params };
         }
         if (getIsLumoApp(app)) {
-            return { path: SSO_PATHS.LUMO_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.LUMO_SIGNUP, params };
         }
         if (getIsMeetApp(app)) {
-            return { path: SSO_PATHS.MEET_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.MEET_SIGNUP, params };
         }
         if (getIsSpacesApp(app)) {
-            return { path: SSO_PATHS.SPACES_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.SPACES_SIGNUP, params };
         }
 
         if (productParam === 'business') {
-            return { path: SSO_PATHS.BUSINESS_SIGNUP, params };
+            return { path: ACCOUNT_PATHS.BUSINESS_SIGNUP, params };
         }
-        return { path: SSO_PATHS.SIGNUP, params };
+        return { path: ACCOUNT_PATHS.SIGNUP, params };
     })();
 
     return `${localePath}${path}${stringifySearchParams(params, '?')}`;
@@ -166,14 +167,14 @@ export const getPaths = ({
     const prefix = getLocalePathPrefix(localePrefix);
     return {
         login: getLoginUrl(prefix, app),
-        switch: `${prefix}${SSO_PATHS.SWITCH}`,
+        switch: `${prefix}${ACCOUNT_PATHS.SWITCH}`,
         reauth: getReauthUrl(prefix),
         appSwitcher: getAppSwitcherUrl(prefix),
         signup: getSignupUrl(prefix, forkState, app, productParam, searchParams),
-        forgotUsername: `${prefix}${SSO_PATHS.FORGOT_USERNAME}`,
-        reset: `${prefix}${SSO_PATHS.RESET_PASSWORD}`,
-        signinHelp: `${prefix}${SSO_PATHS.SIGNIN_HELP}`,
-        signinAnotherDevice: `${prefix}${SSO_PATHS.SIGN_IN_WITH_ANOTHER_DEVICE}`,
+        forgotUsername: `${prefix}${ACCOUNT_PATHS.FORGOT_USERNAME}`,
+        reset: `${prefix}${ACCOUNT_PATHS.RESET_PASSWORD}`,
+        signinHelp: `${prefix}${ACCOUNT_PATHS.SIGNIN_HELP}`,
+        signinAnotherDevice: `${prefix}${ACCOUNT_PATHS.SIGN_IN_WITH_ANOTHER_DEVICE}`,
         tvSignup: `${VPN_TV_SIGNUP_REDIRECT}`,
     };
 };

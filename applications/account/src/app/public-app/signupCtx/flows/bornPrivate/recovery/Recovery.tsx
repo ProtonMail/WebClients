@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import { SSO_PATHS } from '@proton/shared/lib/constants';
-
+import { ACCOUNT_PATHS } from '../../../../../accountPaths';
 import { type MetaTags, useMetaTags } from '../../../../hooks/useMetaTags';
 import type { ActivationFormState } from '../activation/ActivationForm';
 import RecoveryConfirmation from './steps/RecoveryConfirmation';
@@ -59,7 +58,7 @@ const Recovery = ({ metaTags }: RecoveryProps) => {
 
     const handleBackToActivation = () => {
         history.push({
-            pathname: SSO_PATHS.BORN_PRIVATE_ACTIVATE,
+            pathname: ACCOUNT_PATHS.BORN_PRIVATE_ACTIVATE,
             state: { formState: activationFormState },
         });
     };

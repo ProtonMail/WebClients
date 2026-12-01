@@ -30,11 +30,12 @@ import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import { IcMapPin } from '@proton/icons/icons/IcMapPin';
 import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
-import { APPS, BRAND_NAME, LUMO_APP_NAME, LUMO_SHORT_APP_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS, BRAND_NAME, LUMO_APP_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { FreePlanDefault, PlansMap } from '@proton/shared/lib/payments/plan/interface';
 import isTruthy from '@proton/utils/isTruthy';
 
+import { ACCOUNT_PATHS } from '../../../accountPaths';
 import { SignupType } from '../../signup/interfaces';
 import type { BenefitItem } from '../Benefits';
 import Benefits from '../Benefits';
@@ -357,7 +358,7 @@ export const getLumoConfiguration = ({
             {
                 value: Audience.B2C,
                 locationDescriptor: {
-                    pathname: SSO_PATHS.LUMO_SIGNUP,
+                    pathname: ACCOUNT_PATHS.LUMO_SIGNUP,
                 },
                 title: c('lumo_signup_2025: title').t`For individuals`,
                 defaultPlan: PLANS.LUMO,
@@ -365,7 +366,7 @@ export const getLumoConfiguration = ({
             {
                 value: Audience.B2B,
                 locationDescriptor: {
-                    pathname: SSO_PATHS.LUMO_SIGNUP_B2B,
+                    pathname: ACCOUNT_PATHS.LUMO_SIGNUP_B2B,
                 },
                 title: c('lumo_signup_2025: title').t`For businesses`,
                 defaultPlan: PLANS.BUNDLE_PRO_2024,

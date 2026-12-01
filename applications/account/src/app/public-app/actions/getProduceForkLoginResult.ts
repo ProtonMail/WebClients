@@ -8,13 +8,14 @@ import { produceExtensionFork } from '@proton/shared/lib/authentication/fork/ext
 import { getValidatedProtonProtocol } from '@proton/shared/lib/authentication/fork/getValidatedProtonProtocol';
 import { getProduceForkUrl, getShouldReAuth, produceFork } from '@proton/shared/lib/authentication/fork/produce';
 import type { ForkCodeLocation, PushForkResponse } from '@proton/shared/lib/authentication/interface';
-import { type APP_NAMES, APPS, HTTP_STATUS_CODE, SSO_PATHS } from '@proton/shared/lib/constants';
+import { type APP_NAMES, APPS, HTTP_STATUS_CODE } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { getRequiresAddressSetup, getRequiresProtonAddressFromAdmin } from '@proton/shared/lib/keys/setupAddress';
 import { canPay } from '@proton/shared/lib/user/helpers';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { type OAuthLastAccess, getOAuthLastAccess } from '../../api/oauth';
 import type { AuthSession } from '../authSession';
 import type { AuthDesktopState } from '../fork/AuthDesktop';
@@ -52,7 +53,7 @@ const getSessionLimitLoginResult = ({
 }): LoginResult => {
     return {
         type: 'session-limit',
-        location: '/session-limit',
+        location: ACCOUNT_PATHS.SESSION_LIMIT,
         payload: {
             app,
             errorMessage: getNonEmptyErrorMessage(error),
@@ -143,7 +144,7 @@ export const getProduceForkLoginResult = async ({
                 return {
                     type: 'auth-ext',
                     payload: state,
-                    location: '/auth-ext',
+                    location: ACCOUNT_PATHS.AUTH_EXTENSION,
                 };
             }
 
@@ -151,7 +152,7 @@ export const getProduceForkLoginResult = async ({
                 const getAuthDesktopResult = (result: AuthDesktopState['result']): LoginResult => ({
                     type: 'auth-desktop',
                     payload: { app, desktopForkParameters, result },
-                    location: '/auth-desktop',
+                    location: ACCOUNT_PATHS.AUTH_DESKTOP,
                 });
 
                 if (!hasInterruption(session, 'desktop-fork-consent')) {
@@ -172,7 +173,7 @@ export const getProduceForkLoginResult = async ({
                     }
                     return {
                         type: 'desktop-fork-consent',
-                        location: '/auth-desktop/confirm',
+                        location: ACCOUNT_PATHS.AUTH_DESKTOP_CONSENT,
                         payload: { session, app, childClientId, location },
                     };
                 }
@@ -205,7 +206,7 @@ export const getProduceForkLoginResult = async ({
             if (!hasInterruption(session, 'desktop-fork-consent') && redirectUrl?.consent === 'desktop') {
                 return {
                     type: 'desktop-fork-consent',
-                    location: '/auth-desktop/confirm',
+                    location: ACCOUNT_PATHS.AUTH_DESKTOP_CONSENT,
                     payload: { session, app, childClientId: forkParameters.childClientID || getClientID(app) },
                 };
             }
@@ -213,7 +214,7 @@ export const getProduceForkLoginResult = async ({
             if (!hasInterruption(session, 'fork-redirect-consent') && redirectUrl?.consent === 'redirect') {
                 return {
                     type: 'fork-redirect-consent',
-                    location: SSO_PATHS.AUTHORIZE_REDIRECT_CONSENT,
+                    location: ACCOUNT_PATHS.AUTHORIZE_REDIRECT_CONSENT,
                     payload: {
                         session,
                         redirectUrl: redirectUrl.url.href,
@@ -262,7 +263,7 @@ export const getProduceForkLoginResult = async ({
             if (!Accepted) {
                 return {
                     type: 'oauth-consent',
-                    location: SSO_PATHS.OAUTH_AUTHORIZE_CONSENT,
+                    location: ACCOUNT_PATHS.OAUTH_AUTHORIZE_CONSENT,
                     payload: {
                         data,
                         session,

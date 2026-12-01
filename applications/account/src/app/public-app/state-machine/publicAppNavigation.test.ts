@@ -1,8 +1,7 @@
 import { createMemoryHistory } from 'history';
 import { createActor, fromCallback } from 'xstate';
 
-import { SSO_PATHS } from '@proton/shared/lib/constants';
-
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { createPublicAppNavigation } from './publicAppNavigation';
 import { publicAppStateMachine } from './publicAppStateMachine';
 
@@ -19,9 +18,15 @@ describe('createPublicAppNavigation', () => {
             }),
             {
                 input: {
-                    location: { pathname: SSO_PATHS.SIGNUP, search: '', hash: '', state: undefined, localePrefix: '' },
+                    location: {
+                        pathname: ACCOUNT_PATHS.SIGNUP,
+                        search: '',
+                        hash: '',
+                        state: undefined,
+                        localePrefix: '',
+                    },
                     initialSessionsLength: 0,
-                    forkState: null,
+                    savedFork: null,
                 },
             }
         ).start();
@@ -30,32 +35,32 @@ describe('createPublicAppNavigation', () => {
 
         actor.send({
             type: 'login.resulted',
-            result: { type: 'sessions-switcher', location: SSO_PATHS.SWITCH, payload: null },
+            result: { type: 'sessions-switcher', location: ACCOUNT_PATHS.SWITCH, payload: null },
         });
         expect(order).toEqual([]);
 
         await Promise.resolve();
-        expect(order).toEqual([SSO_PATHS.SWITCH, 'render']);
+        expect(order).toEqual([ACCOUNT_PATHS.SWITCH, 'render']);
     });
 
     it('pushes a location, so going back returns to the page it left', async () => {
-        const history = createMemoryHistory({ initialEntries: [SSO_PATHS.APP_SWITCHER] });
+        const history = createMemoryHistory({ initialEntries: [ACCOUNT_PATHS.APP_SWITCHER] });
         const { pushLocation } = createPublicAppNavigation(history);
 
-        pushLocation(undefined, { path: SSO_PATHS.SWITCH });
+        pushLocation(undefined, { path: ACCOUNT_PATHS.SWITCH });
         await Promise.resolve();
-        expect(history.location.pathname).toBe(SSO_PATHS.SWITCH);
+        expect(history.location.pathname).toBe(ACCOUNT_PATHS.SWITCH);
         history.goBack();
 
-        expect(history.location.pathname).toBe(SSO_PATHS.APP_SWITCHER);
+        expect(history.location.pathname).toBe(ACCOUNT_PATHS.APP_SWITCHER);
     });
 
     it('replaces a fork URL it leaves, so going back skips it', async () => {
-        const history = createMemoryHistory({ initialEntries: ['/start', SSO_PATHS.AUTHORIZE] });
+        const history = createMemoryHistory({ initialEntries: ['/start', ACCOUNT_PATHS.AUTHORIZE] });
         const { followLoginResult } = createPublicAppNavigation(history);
 
         followLoginResult(undefined, {
-            result: { type: 'sessions-switcher', location: SSO_PATHS.SWITCH, payload: null },
+            result: { type: 'sessions-switcher', location: ACCOUNT_PATHS.SWITCH, payload: null },
         });
         await Promise.resolve();
         history.goBack();

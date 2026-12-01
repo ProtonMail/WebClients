@@ -1,8 +1,9 @@
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import type { AuthenticationStore } from '@proton/shared/lib/authentication/createAuthenticationStore';
+import { FORK_PATH } from '@proton/shared/lib/authentication/fork/constants';
 import { clearSession } from '@proton/shared/lib/authentication/handleLogoutFromURL';
 import { getPersistedSessions } from '@proton/shared/lib/authentication/persistedSessionStorage';
-import { APPS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { replaceUrl } from '@proton/shared/lib/helpers/browser';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
@@ -42,7 +43,7 @@ const stripNativeSwitchParam = (params: URLSearchParams): void => {
  * dropping the login. The fragment there belongs to the fork params, so leave it alone.
  */
 export const consumeNativeSwitchLocalID = (pathname: string): number | undefined => {
-    if (typeof window === 'undefined' || pathname.startsWith(SSO_PATHS.FORK)) {
+    if (typeof window === 'undefined' || pathname.startsWith(FORK_PATH)) {
         return undefined;
     }
     const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
@@ -166,7 +167,7 @@ export const maybeMigrateLegacySessionToNative = async ({
     // bootstrap pushes it. Don't "optimise" that into a mark here — native only records an account
     // as forked by adopting a push, and it won't emit a switch for one it hasn't
     // (LumoAccountRepository.switchAccounts).
-    if (pathname.startsWith(SSO_PATHS.FORK)) {
+    if (pathname.startsWith(FORK_PATH)) {
         return;
     }
 

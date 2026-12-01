@@ -6,6 +6,9 @@ import { PassFeature } from './types/api/features';
  * than the minimum state version specified by these constants */
 export const MIN_CACHE_VERSION = '1.10.0';
 
+/** The account page the extension opens once installed */
+export const PASS_EXTENSION_ONBOARDING_PATH = '/pass/extension-onboarding';
+
 export const MAX_MAX_BATCH_PER_REQUEST = 100;
 export const MIN_MAX_BATCH_PER_REQUEST = 10;
 export const MAX_BATCH_PER_IMPORT_REQUEST = 50;

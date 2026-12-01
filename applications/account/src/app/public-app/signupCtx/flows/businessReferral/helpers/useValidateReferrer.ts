@@ -3,8 +3,8 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { useNotifyErrorHandler } from '@proton/components/hooks/useErrorHandler';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../../../../accountPaths';
 import { getReferralIdentifier } from '../../../helpers/signupSearchParams';
 import { InvalidReferrerError, validateReferrer } from '../../../helpers/validateReferrer';
 
@@ -30,7 +30,7 @@ export const useValidateReferrer = ({ optional = false }: { optional?: boolean }
         }
         validateReferrer(silentApi, referralIdentifier || '').catch((error) => {
             if (error instanceof InvalidReferrerError) {
-                history.replace(SSO_PATHS.BUSINESS_SIGNUP_GENERIC);
+                history.replace(ACCOUNT_PATHS.BUSINESS_SIGNUP_GENERIC);
                 return;
             }
             notifyError(error);

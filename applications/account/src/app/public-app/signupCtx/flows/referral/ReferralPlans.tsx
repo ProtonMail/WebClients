@@ -6,8 +6,9 @@ import { c } from 'ttag';
 import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { TRIAL_DURATION_DAYS } from '@proton/payments/core/constants';
-import { BRAND_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { BRAND_NAME } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../../../accountPaths';
 import { getReferrerName } from '../../helpers/signupSearchParams';
 import * as signupSearchParams from '../../helpers/signupSearchParams';
 import { Footer } from './components/Layout/Footer';
@@ -80,7 +81,7 @@ const ReferralPlans = () => {
                         }}
                         onCTAClick={() => {
                             history.push({
-                                pathname: SSO_PATHS.REFERRAL_SIGNUP,
+                                pathname: ACCOUNT_PATHS.REFERRAL_SIGNUP,
                                 search: location.search,
                             });
                         }}

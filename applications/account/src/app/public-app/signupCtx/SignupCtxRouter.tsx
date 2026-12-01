@@ -1,8 +1,8 @@
 import { Redirect, Route, Switch } from 'react-router-dom';
 
 import { PaymentsContextOptimisticProvider } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import { cachedPlans } from '../signup/defaultPlans';
 import type { BaseSignupContextProps } from './context/SignupContext';
 import BusinessReferralSignup from './flows/businessReferral/BusinessReferralSignup';
@@ -18,7 +18,7 @@ import { SpacesSignup } from './flows/spacesFlows';
 
 const DriveSignupController = (props: BaseSignupContextProps) => (
     <Switch>
-        <Route path={`${SSO_PATHS.DRIVE_SIGNUP}/pricing`}>
+        <Route path={`${ACCOUNT_PATHS.DRIVE_SIGNUP}/pricing`}>
             <DrivePricing />
         </Route>
         <Route>
@@ -36,7 +36,7 @@ const GenericSignupController = (props: BaseSignupContextProps) => {
      */
     return (
         <Switch>
-            <Route path={SSO_PATHS.START}>
+            <Route path={ACCOUNT_PATHS.START}>
                 <GenericStartSignup {...props} />
             </Route>
             <Route>
@@ -50,29 +50,29 @@ const SignupCtxRouter = (props: BaseSignupContextProps) => {
     return (
         <PaymentsContextOptimisticProvider preload={false} authenticated={false} cachedPlans={cachedPlans}>
             <Switch>
-                <Route path={SSO_PATHS.DRIVE_SIGNUP}>
+                <Route path={ACCOUNT_PATHS.DRIVE_SIGNUP}>
                     <DriveSignupController {...props} />
                 </Route>
-                <Route path={SSO_PATHS.REFERRAL_PLAN_SELECTION}>
+                <Route path={ACCOUNT_PATHS.REFERRAL_PLAN_SELECTION}>
                     <ReferralSignup {...props} />
                 </Route>
-                <Route path={SSO_PATHS.BUSINESS_REFERRAL}>
+                <Route path={ACCOUNT_PATHS.BUSINESS_REFERRAL}>
                     <BusinessReferralSignup {...props} />
                 </Route>
-                <Route path={SSO_PATHS.PASS_SIGNUP}>
+                <Route path={ACCOUNT_PATHS.PASS_SIGNUP}>
                     <PassSignup {...props} />
                 </Route>
-                <Route path={SSO_PATHS.MEET_SIGNUP_B2C}>
+                <Route path={ACCOUNT_PATHS.MEET_SIGNUP_B2C}>
                     <MeetB2CPlanSignup {...props} />
                 </Route>
-                <Route path={SSO_PATHS.MEET_SIGNUP}>
+                <Route path={ACCOUNT_PATHS.MEET_SIGNUP}>
                     <MeetB2CSignup {...props} />
                 </Route>
-                <Route path={SSO_PATHS.MAIL_SIGNUP}>
+                <Route path={ACCOUNT_PATHS.MAIL_SIGNUP}>
                     <MailSignup {...props} />
                 </Route>
                 {SpacesSignup && (
-                    <Route path={SSO_PATHS.SPACES_SIGNUP}>
+                    <Route path={ACCOUNT_PATHS.SPACES_SIGNUP}>
                         <SpacesSignup {...props} />
                     </Route>
                 )}

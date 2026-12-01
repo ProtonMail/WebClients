@@ -1,7 +1,6 @@
 // @vitest-environment happy-dom
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 
-import { getJoiningLinkHref, parseJoiningLinkConfig } from './helpers';
+import { JOIN_ORG_PATH, getJoiningLinkHref, parseJoiningLinkConfig } from './helpers';
 
 vi.mock('@protontech/crypto', () => ({}));
 
@@ -16,7 +15,7 @@ describe('getJoiningLinkHref', () => {
 
         const url = new URL(href);
 
-        expect(url.pathname).toBe(SSO_PATHS.JOIN_ORG);
+        expect(url.pathname).toBe(JOIN_ORG_PATH);
         expect(url.hash).not.toBe('');
     });
 });

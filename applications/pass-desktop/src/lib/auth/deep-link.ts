@@ -29,7 +29,7 @@ export const handleDeepLink = (url: string, ctx: PassElectronContext) => {
         return;
     }
 
-    /** `deepLinkAuthCallback` must stay in sync with `SSO_PATHS.FORK`: account
+    /** `deepLinkAuthCallback` must stay in sync with `FORK_PATH`: account
      * discards the redirect url path and rebuilds the deep link from it, so a
      * rename there lands here instead of the branch above. Logged without the
      * query or fragment, which can carry fork parameters. */

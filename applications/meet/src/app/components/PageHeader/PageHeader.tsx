@@ -18,7 +18,7 @@ import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { ForkType } from '@proton/shared/lib/authentication/fork/constants';
 import { requestFork } from '@proton/shared/lib/authentication/fork/consume';
 import { stripLocalBasenameFromPathname } from '@proton/shared/lib/authentication/pathnameHelper';
-import { APPS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { isElectronMeet, isElectronOnMac } from '@proton/shared/lib/helpers/desktop';
 import logo from '@proton/styles/assets/img/meet/brand-dual-colors.svg';
 import clsx from '@proton/utils/clsx';
@@ -47,7 +47,7 @@ export const PageHeader = ({ showAppSwitcher = true, isInstantJoin = false, upse
     const { ref: signInLabelRef, isTruncated: isSignInTruncated } = useIsTextTruncated<HTMLSpanElement>();
 
     const handleSignUpClick = () => {
-        const returnUrl = getAppHref(SSO_PATHS.MEET_SIGNUP, APPS.PROTONACCOUNT);
+        const returnUrl = getAppHref('/meet/signup', APPS.PROTONACCOUNT);
         if (isElectronMeet) {
             openLinkInBrowser(returnUrl);
             return;

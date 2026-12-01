@@ -1,14 +1,14 @@
 import type * as H from 'history';
 
-import { UNAUTHENTICATED_ROUTES } from '@proton/settings/helpers/unauthenticatedRoutes';
 import { getRoutesWithoutSlug } from '@proton/settings/routesWithoutSlug';
 import { DEFAULT_APP, getAppFromPathname, getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
 import { ForkSearchParameters } from '@proton/shared/lib/authentication/fork/constants';
 import { getParsedPathWithoutLocalIDBasename } from '@proton/shared/lib/authentication/pathnameHelper';
 import { getReturnUrl } from '@proton/shared/lib/authentication/returnUrl';
-import { APPS, type APP_NAMES, SSO_PATHS, VPN_TV_PATHS } from '@proton/shared/lib/constants';
+import { APPS, type APP_NAMES, VPN_TV_PATHS } from '@proton/shared/lib/constants';
 import { getPathFromLocation, joinPaths } from '@proton/shared/lib/helpers/url';
 
+import { ACCOUNT_PATHS, UNAUTHENTICATED_ROUTES } from '../accountPaths';
 import type { ProductParams } from './signup/searchParams';
 
 const getContinueToUrl = (searchParams: URLSearchParams) => {
@@ -71,12 +71,12 @@ export const getLocalRedirect = (location: H.Location, productParams: ProductPar
             toApp: returnUrl.context === 'public' ? productParams.product || DEFAULT_APP : toApp,
         };
     }
-    const isSSOPathname = Object.values<string>(SSO_PATHS).includes(location.pathname);
+    const isSSOPathname = Object.values<string>(ACCOUNT_PATHS).includes(location.pathname);
     if (isSSOPathname) {
         return;
     }
-    // TODO: Make this better and remove the SSO_PATHS.INVITE special condition due to it containing several paths
-    const isUnauthenticatedPathname = [...Object.values<string>(UNAUTHENTICATED_ROUTES), SSO_PATHS.INVITE].some(
+    // TODO: Make this better and remove the ACCOUNT_PATHS.INVITE special condition due to it containing several paths
+    const isUnauthenticatedPathname = [...Object.values<string>(UNAUTHENTICATED_ROUTES), ACCOUNT_PATHS.INVITE].some(
         (route) => location.pathname.startsWith(route)
     );
     if (isUnauthenticatedPathname) {

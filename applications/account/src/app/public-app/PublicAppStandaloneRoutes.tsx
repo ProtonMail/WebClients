@@ -4,17 +4,15 @@ import { Route, Switch } from 'react-router-dom';
 import { c } from 'ttag';
 
 import UnauthenticatedApiProvider from '@proton/components/containers/api/UnauthenticatedApiProvider';
-import { UNAUTHENTICATED_ROUTES } from '@proton/settings/helpers/unauthenticatedRoutes';
 import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 
 import AccountLoaderPage from '../AccountLoaderPage';
+import { ACCOUNT_PATHS, UNAUTHENTICATED_ROUTES } from '../accountPaths';
 import { signOutAllExternalSessions } from '../lite-app/actions/sign-out/api';
 import AuthDesktop from './fork/AuthDesktop';
 import AuthExtension from './fork/AuthExtension';
 import ExternalSSOConsumer from './fork/ExternalSSOConsumer';
 import SessionLimit from './fork/SessionLimit';
-import { saveForkState } from './fork/persistedForkState';
 import useLocationWithoutLocale from './hooks/useLocationWithoutLocale';
 import OAuthPartnersContainer from './oauthPartners/OAuthPartnersContainer';
 import { PassAccountOnboarding } from './pass/PassAccountOnboarding';
@@ -43,7 +41,7 @@ const PublicAppStandaloneRoutes = ({ children }: { children: ReactNode }) => {
 
     return (
         <Switch location={location}>
-            <Route path={[SSO_PATHS.EXTERNAL_SSO_LOGIN, SSO_PATHS.EXTERNAL_SSO_REAUTH]}>
+            <Route path={[ACCOUNT_PATHS.EXTERNAL_SSO_LOGIN, ACCOUNT_PATHS.EXTERNAL_SSO_REAUTH]}>
                 <ExternalSSOConsumer
                     onOAuthLogin={({ token, uid }) =>
                         publicApp.send({ type: 'externalSSO.partnerSignedIn', token, uid })
@@ -92,17 +90,17 @@ const PublicAppStandaloneRoutes = ({ children }: { children: ReactNode }) => {
                 <AccountLoaderPage text={c('Info').t`Setting up your access…`} />
             </Route>
             {locationState?.type === 'auth-ext' && (
-                <Route path="/auth-ext">
+                <Route path={ACCOUNT_PATHS.AUTH_EXTENSION}>
                     <AuthExtension state={locationState.payload} />
                 </Route>
             )}
             {locationState?.type === 'auth-desktop' && (
-                <Route path="/auth-desktop">
+                <Route path={ACCOUNT_PATHS.AUTH_DESKTOP}>
                     <AuthDesktop state={locationState.payload} />
                 </Route>
             )}
             {locationState?.type === 'session-limit' && (
-                <Route path="/session-limit">
+                <Route path={ACCOUNT_PATHS.SESSION_LIMIT}>
                     <SessionLimit
                         state={locationState.payload}
                         // The session is signed in, so Back offers it again or another account
@@ -118,31 +116,24 @@ const PublicAppStandaloneRoutes = ({ children }: { children: ReactNode }) => {
                                 silence: true,
                             })
                         }
-                        onUpgrade={() => {
-                            // The upgrade shows in the same tab, the desktop apps show it in the same view: the next page
-                            // load signs in with it again.
-                            // shortcut: a desktop fork's key for the device's payload is stored unencrypted, encrypt it
-                            // with the session's client key if it has to stay longer than the upgrade
-                            const { forkState } = publicApp.getSnapshot().context;
-                            if (forkState) {
-                                saveForkState(forkState);
-                            }
-                        }}
+                        onUpgrade={() =>
+                            publicApp.send({ type: 'upgrade.started', session: locationState.payload.session })
+                        }
                     />
                 </Route>
             )}
             {locationState?.type === 'oauth-partners' && (
-                <Route path={SSO_PATHS.OAUTH_PARTNERS}>
+                <Route path={ACCOUNT_PATHS.OAUTH_PARTNERS}>
                     <OAuthPartnersContainer state={locationState.payload} />
                 </Route>
             )}
             <Route path="/call-scheduled">
                 <CallScheduledPage />
             </Route>
-            <Route path={SSO_PATHS.PASS_EXTENSION_ONBOARDING}>
+            <Route path={ACCOUNT_PATHS.PASS_EXTENSION_ONBOARDING}>
                 <PassExtensionOnboarding />
             </Route>
-            <Route path={SSO_PATHS.PASS_ACCOUNT_ONBOARDING}>
+            <Route path={ACCOUNT_PATHS.PASS_ACCOUNT_ONBOARDING}>
                 <PassAccountOnboarding />
             </Route>
             <Route path="*">{children}</Route>

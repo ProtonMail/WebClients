@@ -6,10 +6,12 @@ import {
     GetActiveSessionType,
     type GetActiveSessionsResult,
 } from '@proton/shared/lib/authentication/persistedSessionHelper';
-import { type APP_NAMES, SSO_PATHS, VPN_TV_PATH_WITH_CODE } from '@proton/shared/lib/constants';
+import { type APP_NAMES, VPN_TV_PATH_WITH_CODE } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import type { AuthSession } from '../authSession';
+import type { SavedInterruptions } from '../fork/persistedForkState';
 import type { Paths } from '../helper';
 import type { LocalRedirect } from '../localRedirect';
 import type { OAuthPartnersInitiateState } from '../oauthPartners/oauthPartners';
@@ -22,6 +24,7 @@ import type { LoginResult } from './interface';
 export const getActiveSessionLoginResult = async ({
     api,
     forkState,
+    savedInterruptions,
     sessionsResult,
     localRedirect,
     initialSearchParams,
@@ -29,6 +32,8 @@ export const getActiveSessionLoginResult = async ({
     paths,
 }: {
     forkState: ProduceForkData | undefined | null;
+    /** What the session already went through for this fork, before the page reloaded. */
+    savedInterruptions?: SavedInterruptions;
     sessionsResult: GetActiveSessionsResult;
     api: Api;
     localRedirect?: LocalRedirect;
@@ -70,7 +75,7 @@ export const getActiveSessionLoginResult = async ({
             return {
                 type: 'oauth-partners',
                 payload,
-                location: SSO_PATHS.OAUTH_PARTNERS,
+                location: ACCOUNT_PATHS.OAUTH_PARTNERS,
             };
         }
 
@@ -85,7 +90,15 @@ export const getActiveSessionLoginResult = async ({
         }
 
         if (autoSignIn && forkParameters.forkType === undefined) {
-            const session: AuthSession = { data: sessionsResult.session, flow: 'auto-resume' };
+            const session: AuthSession = {
+                data: sessionsResult.session,
+                flow: 'auto-resume',
+                // Only for the session that went through them
+                interruptions:
+                    savedInterruptions?.UID === sessionsResult.session.UID
+                        ? savedInterruptions.interruptions
+                        : undefined,
+            };
             return getProduceForkLoginResult({
                 api,
                 data: {

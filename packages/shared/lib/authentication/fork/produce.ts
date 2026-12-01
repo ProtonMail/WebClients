@@ -4,7 +4,6 @@ import { importKey } from '@protontech/crypto/subtle/aesGcm.ts';
 import { pushForkSession } from '../../api/auth';
 import { getAppHref, getClientID } from '../../apps/helper';
 import type { APP_CLIENT_IDS, APP_NAMES } from '../../constants';
-import { SSO_PATHS } from '../../constants';
 import type { Api } from '../../interfaces/Api';
 import { SessionSource } from '../SessionInterface';
 import type { PushForkResponse } from '../interface';
@@ -12,7 +11,7 @@ import type { ResumedSessionResult } from '../persistedSessionHelper';
 import { type ReturnUrlResult, getReturnUrl } from '../returnUrl';
 import { getForkBlobData, getForkEncryptedBlob } from './blob';
 import type { ForkPayloadVersion, ForkType } from './constants';
-import { ForkSearchParameters } from './constants';
+import { FORK_PATH, ForkSearchParameters } from './constants';
 import { type ValidatedRedirectUrl, getRedirectForkUrl, getValidatedRedirectUrl } from './getValidatedRedirectUrl';
 import {
     getEmailSessionForkSearchParameter,
@@ -137,7 +136,7 @@ const produceForkConsumption = (
     const search = searchParamsString ? `?${searchParamsString}` : '';
     const fragment = `#${fragmentSearchParams.toString()}`;
 
-    return getAppHref(`${SSO_PATHS.FORK}${search}${fragment}`, app);
+    return getAppHref(`${FORK_PATH}${search}${fragment}`, app);
 };
 
 export const getProduceForkUrl = (
@@ -197,7 +196,7 @@ export const getForkRedirectUrl = (value: string | null | undefined, app: APP_NA
     if (!app || !value || !URL.canParse(value)) {
         return null;
     }
-    const forkUrl = new URL(getAppHref(SSO_PATHS.FORK, app));
+    const forkUrl = new URL(getAppHref(FORK_PATH, app));
     return getValidatedRedirectUrl({ redirectUrl: new URL(value), url: forkUrl, app }) ?? null;
 };
 

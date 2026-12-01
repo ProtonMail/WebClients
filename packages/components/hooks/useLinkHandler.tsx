@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useHandler } from '@proton/hooks/useHandler';
-import { PROTON_DOMAINS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { PROTON_DOMAINS } from '@proton/shared/lib/constants';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { getSecondLevelDomain, isSubDomain } from '@proton/shared/lib/helpers/url';
 import type { MailSettings } from '@proton/shared/lib/interfaces/MailSettings';
@@ -69,7 +69,7 @@ export const useLinkHandler: UseLinkHandler = (
         // In Electron mail, born-private links must open in the browser (child account creation is not supported in the app)
         if (isElectronMail) {
             try {
-                if (new URL(src.encoded).pathname.startsWith(SSO_PATHS.BORN_PRIVATE)) {
+                if (new URL(src.encoded).pathname.startsWith('/born-private')) {
                     event.preventDefault();
                     event.stopPropagation();
                     openLinkInBrowser(src.encoded);

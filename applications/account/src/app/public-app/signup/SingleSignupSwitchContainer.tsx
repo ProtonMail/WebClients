@@ -2,8 +2,7 @@ import { Redirect, useHistory, useLocation } from 'react-router-dom';
 
 import isDeepEqual from 'lodash/isEqual';
 
-import { SSO_PATHS } from '@proton/shared/lib/constants';
-
+import { ACCOUNT_PATHS } from '../../accountPaths';
 import type { OnLoginCallback } from '../authSession';
 import { usePublicAppAuth } from '../publicAppAuth';
 import SignupCtxRouter from '../signupCtx/SignupCtxRouter';
@@ -55,10 +54,10 @@ const SingleSignupSwitchContainer = () => {
 
     const renderContextSignup =
         searchParams.get('mode') === 'ctx' ||
-        location.pathname === SSO_PATHS.START ||
-        location.pathname === SSO_PATHS.MEET_SIGNUP ||
-        location.pathname === SSO_PATHS.MEET_SIGNUP_B2C ||
-        location.pathname === SSO_PATHS.SPACES_SIGNUP ||
+        location.pathname === ACCOUNT_PATHS.START ||
+        location.pathname === ACCOUNT_PATHS.MEET_SIGNUP ||
+        location.pathname === ACCOUNT_PATHS.MEET_SIGNUP_B2C ||
+        location.pathname === ACCOUNT_PATHS.SPACES_SIGNUP ||
         isReferral ||
         isBusinessReferralSignup(location);
 

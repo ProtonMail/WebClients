@@ -1,6 +1,6 @@
 import type { Permissions, Runtime } from 'webextension-polyfill';
 
-import { MIN_CACHE_VERSION, RUNTIME_RELOAD_THROTTLE } from '@proton/pass/constants';
+import { MIN_CACHE_VERSION, PASS_EXTENSION_ONBOARDING_PATH, RUNTIME_RELOAD_THROTTLE } from '@proton/pass/constants';
 import { api } from '@proton/pass/lib/api/api';
 import type { AuthSession } from '@proton/pass/lib/auth/session';
 import { authStore } from '@proton/pass/lib/auth/store';
@@ -20,7 +20,6 @@ import { safeAsyncCall } from '@proton/pass/utils/fp/safe-call';
 import { logger } from '@proton/pass/utils/logger';
 import { UNIX_HOUR } from '@proton/pass/utils/time/constants';
 import { getEpoch } from '@proton/pass/utils/time/epoch';
-import { SSO_PATHS } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';
 import { semver } from '@proton/utils/semver';
 
@@ -137,7 +136,7 @@ export const createActivationService = () => {
             await ctx.service.injection.updateScripts();
 
             if (!hasSession) {
-                const url = `${config.SSO_URL}${SSO_PATHS.PASS_EXTENSION_ONBOARDING}`;
+                const url = `${config.SSO_URL}${PASS_EXTENSION_ONBOARDING_PATH}`;
 
                 await browser.tabs.create({ url }).catch(noop);
                 void ctx.service.settings.onInstall();
