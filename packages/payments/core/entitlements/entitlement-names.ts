@@ -50,6 +50,9 @@ export enum EntitlementName {
     LoyaltyBonusSpace = 'loyalty-bonus-space',
     LumoApi = 'lumo-api',
     LumoCredits = 'lumo-credits',
+    LumoMaxProjects = 'lumo-max-projects',
+    LumoMaxSchedules = 'lumo-max-schedules',
+    LumoMaxSkills = 'lumo-max-skills',
     /** Indicates whether this plan supports managed members. */
     ManagedMembers = 'managed-members',
     /** The maximum amount of active meetings */
