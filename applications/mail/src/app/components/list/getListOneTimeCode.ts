@@ -3,6 +3,7 @@ import OneTimeCodeDetector from '@proton/mail-message/helpers/message/otp/OneTim
 import { getOtpGate, isRecentEmail } from '@proton/mail-message/helpers/message/otp/shouldRunOtpExtraction';
 import { isThirdPartyRegistration } from '@proton/shared/lib/mail/messages';
 
+import { getNumMessages } from '../../helpers/conversation';
 import { getDate, isElementConversation } from '../../helpers/elements';
 import type { Element } from '../../models/element';
 import type { SavedOneTimeCode } from '../../store/oneTimeCodes/oneTimeCodesSlice';
@@ -56,9 +57,11 @@ export const getListOneTimeCode = ({
 
     const title = OneTimeCodeDetector.extractFromTitle({ subject, timestamp: Math.floor(time / 1000) });
     const savedCodeValue = savedCode && isRecentEmail(savedCode.timestampMs, now) ? savedCode.code : null;
+    // The conversation subject only changes to a shorter one, so with several messages it can hold an older code.
+    const isTitleCodeShown = !isConversation || getNumMessages(element, labelID) <= 1;
 
     return {
-        code: title.code ?? savedCodeValue,
+        code: (isTitleCodeShown ? title.code : null) ?? savedCodeValue,
         titleCodeSource: title.source,
         gateSource,
         codeToSave: isConversation ? null : title.code,

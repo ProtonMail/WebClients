@@ -25,11 +25,19 @@ const buildMessage = ({
     return { ID: 'm1', ConversationID: 'c1', Subject: subject, Time: timeMs / 1000, Flags: flags } as Message;
 };
 
-const buildConversation = ({ subject, timeMs = RECENT_MS }: { subject: string; timeMs?: number }): Conversation => {
+const buildConversation = ({
+    subject,
+    timeMs = RECENT_MS,
+    numMessages = 1,
+}: {
+    subject: string;
+    timeMs?: number;
+    numMessages?: number;
+}): Conversation => {
     return {
         ID: 'c1',
         Subject: subject,
-        Labels: [{ ID: LABEL_ID, ContextTime: timeMs / 1000, ContextNumMessages: 1 }],
+        Labels: [{ ID: LABEL_ID, ContextTime: timeMs / 1000, ContextNumMessages: numMessages }],
     } as Conversation;
 };
 
@@ -147,5 +155,22 @@ describe('getListOneTimeCode', () => {
             gateSource: OtpGateSource.THIRD_PARTY_REGISTRATION,
             codeToSave: null,
         });
+    });
+
+    it('shows no title code for a conversation with more than one message in the label, as its subject can be an older message', () => {
+        const element = buildConversation({ subject: 'Your code is 123456', numMessages: 2 });
+
+        expect(resolve({ element })).toEqual({
+            code: null,
+            titleCodeSource: OneTimeCodeSource.TITLE,
+            gateSource: OtpGateSource.SUBJECT,
+            codeToSave: null,
+        });
+    });
+
+    it('shows the saved code of the latest message for a conversation with more than one message in the label', () => {
+        const element = buildConversation({ subject: 'Your code is 123456', numMessages: 2 });
+
+        expect(resolve({ element, savedCode: saved('654321') })?.code).toBe('654321');
     });
 });
