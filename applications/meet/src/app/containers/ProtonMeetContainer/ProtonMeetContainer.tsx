@@ -412,20 +412,21 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     useBeforeUnload(joinedRoom || isReconnecting);
 
     useEffect(() => {
-        const handleUnload = () => {
-            if (joinedRoom) {
-                try {
-                    void room.disconnect();
-                    void meetCoreClient.leaveMeeting();
-                } catch (error) {
-                    reportMeetError('Error leaving meeting', { context: { error } });
-                }
-            }
+        if (!joinedRoom) {
+            return;
+        }
+
+        // Not `unload`: Chromium-based browsers block unload listeners by default, `pagehide` runs on every page exit
+        const handlePageHide = () => {
+            void room.disconnect();
+            meetCoreClient.leaveMeeting().catch((error: unknown) => {
+                reportMeetError('Error leaving meeting', { context: { error } });
+            });
         };
 
-        window.addEventListener('unload', handleUnload);
+        window.addEventListener('pagehide', handlePageHide);
         return () => {
-            window.removeEventListener('unload', handleUnload);
+            window.removeEventListener('pagehide', handlePageHide);
         };
     }, [joinedRoom, room, meetCoreClient, reportMeetError]);
 

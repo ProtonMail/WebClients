@@ -15,13 +15,16 @@ import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
 import { cleanupWasmDependencies } from '../../utils/wasmUtils';
 import { ProtonMeetContainer } from './ProtonMeetContainer';
 
-const { Passthrough, Nothing, PrejoinContainer, ConnectionLostModal, meetContainerProps } = vi.hoisted(() => ({
-    Passthrough: ({ children }: { children?: ReactNode }) => children,
-    Nothing: () => null,
-    PrejoinContainer: vi.fn(() => null),
-    ConnectionLostModal: vi.fn(() => null),
-    meetContainerProps: { current: null as null | { handleMeetingExpired: () => Promise<void> } },
-}));
+const { Passthrough, Nothing, PrejoinContainer, ConnectionLostModal, meetContainerProps, reportMeetError } = vi.hoisted(
+    () => ({
+        Passthrough: ({ children }: { children?: ReactNode }) => children,
+        Nothing: () => null,
+        PrejoinContainer: vi.fn(() => null),
+        ConnectionLostModal: vi.fn(() => null),
+        meetContainerProps: { current: null as null | { handleMeetingExpired: () => Promise<void> } },
+        reportMeetError: vi.fn(),
+    })
+);
 
 vi.mock('react-router-dom', () => ({ useHistory: vi.fn(), useLocation: vi.fn() }));
 vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn() }));
@@ -33,7 +36,7 @@ vi.mock('@proton/meet/store/hooks', () => ({
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }));
 vi.mock('@proton/components/hooks/useBeforeUnload', () => ({ default: () => {} }));
 vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
-    useMeetErrorReporting: () => ({ reportMeetError: vi.fn(), clearSentryReportErrorCounts: vi.fn() }),
+    useMeetErrorReporting: () => ({ reportMeetError, clearSentryReportErrorCounts: vi.fn() }),
 }));
 vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
 vi.mock('../../contexts/MediaManagementProvider/MediaManagementContext', () => ({
@@ -289,5 +292,41 @@ describe('ProtonMeetContainer meeting expiry', () => {
         expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
         expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
         expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+    });
+});
+
+describe('ProtonMeetContainer page exit', () => {
+    const hidePage = () => act(() => window.dispatchEvent(new Event('pagehide')));
+
+    it('leaves the room and the meeting when the page is hidden during a call', async () => {
+        setState(participant, { value: {} });
+        render(<ProtonMeetContainer keyProvider={keyProvider} />);
+
+        await hidePage();
+
+        expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+        expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+    });
+
+    it('does nothing when the page is hidden outside a call', async () => {
+        setState(participant, { value: {} });
+        mockState.connection = { ...(mockState.connection as object), joinedRoom: false };
+        render(<ProtonMeetContainer keyProvider={keyProvider} />);
+
+        await hidePage();
+
+        expect(mockRoom.disconnect).not.toHaveBeenCalled();
+        expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
+    });
+
+    it('reports a failed meeting leave instead of leaving it unhandled', async () => {
+        setState(participant, { value: {} });
+        const error = new Error('leave failed');
+        mockMeetCoreClient.leaveMeeting.mockRejectedValueOnce(error);
+        render(<ProtonMeetContainer keyProvider={keyProvider} />);
+
+        await hidePage();
+
+        expect(reportMeetError).toHaveBeenCalledWith('Error leaving meeting', { context: { error } });
     });
 });
