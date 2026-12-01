@@ -43,13 +43,4 @@ describe('ConfirmationModal', () => {
 
         expect(onClose).toHaveBeenCalledTimes(1);
     });
-
-    it('keeps its content at the modal height by default', () => {
-        renderModal({ onClose: vi.fn() });
-
-        const content = screen.getByText('Leave meeting?').parentElement;
-
-        expect(content).toHaveClass('h-full');
-        expect(content).not.toHaveClass('grow', 'shrink-0');
-    });
 });

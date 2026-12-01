@@ -177,7 +177,6 @@ export const JoinErrorModal = ({ joinError, onRetry, onClose }: JoinErrorModalPr
                 onPrimaryAction={onClose}
                 showCloseButton={false}
                 onClose={onClose}
-                growWithContent
             />
         );
     }
@@ -195,7 +194,6 @@ export const JoinErrorModal = ({ joinError, onRetry, onClose }: JoinErrorModalPr
             onSecondaryAction={onClose}
             showCloseButton={false}
             onClose={onClose}
-            growWithContent
         />
     );
 };
