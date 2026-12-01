@@ -3469,6 +3469,12 @@
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Sua organização exige que você proteja seu acesso ao ${ PASS_APP_NAME }"
+      ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } selecionado"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } deseja desbloquear a extensão do navegador"
       ]
     },
     "Keyboard key": {

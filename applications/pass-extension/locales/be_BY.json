@@ -1653,6 +1653,9 @@
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
         "Ваш PIN-код быў выдалены ў іншым кліенце ${ PASS_APP_NAME }"
+      ],
+      "Failed updating monitoring status for this item": [
+        "Не ўдалося абнавіць статус маніторынгу для гэтага элемента"
       ]
     },
     "Error message": {
@@ -3481,6 +3484,12 @@
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Ваша арганізацыя патрабуе, каб вы забяспечылі доступ да ${ PASS_APP_NAME }"
+      ],
+      "Moving an item to another vault will erase its secure links.": [
+        "Перамяшчэнне элемента ў іншае сховішча прывядзе да сцірання яго бяспечных спасылак"
+      ],
+      "Moving items to another vault will erase their secure links.": [
+        "Перамяшчэнне элементаў у іншае сховішча прывядзе да сцірання іх бяспечных спасылак."
       ]
     },
     "Keyboard key": {
