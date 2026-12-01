@@ -1379,6 +1379,9 @@
       ],
       "Don't show this again": [
         "다시 보지 않기"
+      ],
+      "Special Offer": [
+        "특별 제안"
       ]
     },
     "Action: Docs": {
@@ -4516,6 +4519,9 @@
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "잘못된 복구 키입니다. 다시 시도하거나 다른 복구 방법을 사용하세요."
+      ],
+      "You reached the maximum number of connected addresses": [
+        "연결 가능한 주소 개수를 초과했습니다"
       ]
     },
     "error": {
@@ -7944,7 +7950,7 @@
         "불러오기가 완료되면 이메일로 알려드립니다. 불러온 파일은 ${ DRIVE_APP_NAME }의 폴더에서 찾을 수 있습니다."
       ],
       "Your files are encrypted and securely stored in ${ DRIVE_APP_NAME }.": [
-        "파일이 암호화되어 안전하게 ${ DRIVE_APP_NAME }에 저장되었습니다."
+        "파일이 암호화되어 안전하게 ${ DRIVE_APP_NAME }에 저장됩니다."
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Google Drive 저장공간이 비어있거나 지원되지 않는 파일로 구성되어 있습니다."
@@ -7963,6 +7969,21 @@
       ],
       "No payment is required.": [
         "결제 필요 없음."
+      ],
+      "Find your files": [
+        "내 파일 찾기"
+      ],
+      "Runs in the background": [
+        "백그라운드에서 실행"
+      ],
+      "They'll be in a new folder in My files.": [
+        "내 파일 내의 새로운 폴더에서 찾을 수 있습니다."
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Google Drive에서 ${ DRIVE_APP_NAME }로 파일을 복사하고 있습니다."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "이 창을 닫고 계속 ${ DRIVE_APP_NAME }를 사용할 수 있습니다."
       ]
     },
     "info": {
@@ -14789,6 +14810,15 @@
       ],
       "This link has expired. Please extend expiration date": [
         "링크가 만료되었습니다. 만료일을 연장해 주세요."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "일부 데이터가 잠겨 있습니다. 복구 방법을 사용하여 잠금 해제해야 합니다."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "복구 파일이 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 파일을 다운로드하십시오."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "복구 키가 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 키를 생성하십시오."
       ]
     },
     "tooltip": {
