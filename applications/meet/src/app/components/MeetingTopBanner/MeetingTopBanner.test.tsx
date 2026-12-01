@@ -18,6 +18,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { MeetingTopBanner } from './MeetingTopBanner';
 import { ParticipantCountMismatchTopBanner } from './ParticipantCountMismatchTopBanner';
 import type * as ParticipantCountMismatchTopBannerModule from './ParticipantCountMismatchTopBanner';
+import { RecordingTopBanner } from './RecordingTopBanner';
 
 vi.mock('@proton/meet/store/hooks', () => ({
     useMeetSelector: vi.fn(),
@@ -127,5 +128,34 @@ describe('MeetingTopBanner', () => {
         clearMismatch();
 
         expect(ParticipantCountMismatchTopBanner).toHaveBeenCalledTimes(0);
+    });
+});
+
+describe('RecordingTopBanner', () => {
+    it.each([
+        ['one person records with a known name', ['Alice'], 'Recording in progress · Alice is recording'],
+        ['one person records with no name', [undefined], 'Recording in progress'],
+        ['one person records with an empty name', [''], 'Recording in progress'],
+        [
+            'several people record and only a later one has a name',
+            [undefined, 'Bob', ''],
+            'Recording in progress · Bob and 2 others are recording',
+        ],
+        ['several people record with no name', [undefined, ''], 'Recording in progress'],
+        ['one person records and their name is still decrypting', ['Loading…'], 'Recording in progress'],
+        [
+            'several people record and the first name is still decrypting',
+            ['Loading…', 'Bob'],
+            'Recording in progress · Bob and 1 others are recording',
+        ],
+        ['several people record and no name is decrypted yet', ['Loading…', undefined], 'Recording in progress'],
+    ])('shows the banner when %s', (_, recordingParticipantNames, expectedText) => {
+        vi.mocked(useMeetSelector).mockImplementation((selector) =>
+            selector === selectRecordingParticipantNames ? recordingParticipantNames : undefined
+        );
+
+        const { container } = render(<RecordingTopBanner />);
+
+        expect(container.textContent).toBe(expectedText);
     });
 });

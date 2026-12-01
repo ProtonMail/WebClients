@@ -2,7 +2,6 @@ import { type RefObject, useCallback, useEffect, useRef } from 'react';
 
 import { useLocalParticipant, useRoomContext } from '@livekit/components-react';
 import type { Participant } from 'livekit-client';
-import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
@@ -22,6 +21,8 @@ import { decryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { queryParticipants, queryParticipantsCount } from '@proton/shared/lib/api/meet';
 import isTruthy from '@proton/utils/isTruthy';
+
+import { getPendingDisplayName } from '../utils/pendingDisplayName';
 
 const FETCH_TIME_CONSTRAINT_MS = 5000;
 const PARTICIPANT_COUNT_THRESHOLD = 10;
@@ -72,7 +73,7 @@ export const useParticipantNameMap = (meetingLinkName: string, decryptionKeyRef?
                         // Skip if already resolved, unless we can now decrypt an encrypted name
                         // (e.g. session key wasn't available on a previous fetch)
                         const cached = participantDecryptedNameMapRef.current[participant.ParticipantUUID];
-                        const pendingName = c('Display name').t`Loading…`;
+                        const pendingName = getPendingDisplayName();
                         // Only re-decrypt if the cached value is still the unencrypted fallback
                         if (cached && cached !== pendingName) {
                             return cached;
