@@ -47,7 +47,6 @@ export const TimeInput = ({
     const [isOpen, setIsOpen] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
     const [inputBuffer, setInputBuffer] = useState('');
-    const skipBlurRef = useRef(false);
     const anchorRef = useRef<HTMLInputElement>(null);
     const activeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -67,9 +66,9 @@ export const TimeInput = ({
         }
     }, [isOpen]);
 
-    const handleOptionClick = (option: string) => {
-        skipBlurRef.current = true;
-        onChange(option);
+    const handleOptionClick = (option: { value: string; label: string }) => {
+        onChange(option.value);
+        setInputBuffer(option.label);
         setIsOpen(false);
     };
 
@@ -80,10 +79,7 @@ export const TimeInput = ({
 
     const handleBlur = () => {
         setIsFocused(false);
-        if (skipBlurRef.current) {
-            skipBlurRef.current = false;
-            return;
-        }
+        setIsOpen(false);
         if (inputBuffer === displayValue) {
             return;
         }
@@ -113,7 +109,12 @@ export const TimeInput = ({
                 availablePlacements={['bottom-start']}
                 disableFocusTrap={true}
             >
-                <div className="flex flex-column max-h-custom" style={{ '--max-h-custom': '15rem' }}>
+                {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+                <div
+                    className="flex flex-column max-h-custom"
+                    style={{ '--max-h-custom': '15rem' }}
+                    onMouseDown={(event) => event.preventDefault()}
+                >
                     <div className="overflow-y-auto w-full h-full p-2">
                         {options.map((option) => (
                             <button
@@ -124,7 +125,7 @@ export const TimeInput = ({
                                     'time-input-option text-left px-3 py-2 rounded-sm outline-none w-full rounded-xl',
                                     activeOption?.value === option.value && 'time-input-active-option'
                                 )}
-                                onMouseDown={() => handleOptionClick(option.value)}
+                                onMouseDown={() => handleOptionClick(option)}
                             >
                                 {option.label}
                             </button>
