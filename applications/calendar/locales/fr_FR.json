@@ -1049,6 +1049,9 @@
       ],
       "Don't show this again": [
         "Ne plus afficher"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "action": {
@@ -6592,6 +6595,10 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Pour garantir la sécurité de votre compte, veuillez confirmer que c'est bien vous avant de continuer."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } jour",
+        "${ daysRemaining } jours"
       ]
     },
     "info": {
@@ -8455,6 +8462,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Nous analysons le dark web et vérifions si vos adresses ou vos alias ${ BRAND_NAME } ont été divulgués et nous vous informons immédiatement des résultats."
+      ],
+      "${ n } device": [
+        "${ n } appareil",
+        "${ n } appareils"
       ]
     },
     "new_plans: feature highlight": {
@@ -8792,6 +8803,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Vous pouvez avoir plusieurs administrateurs. Tous les administrateurs peuvent ajouter et gérer les utilisateurs, mais seul l'administrateur principal contrôle la facturation."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME } : Créez, modifiez et collaborez sur des documents chiffrés de bout en bout."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME } : Créez, modifiez et collaborez sur des feuilles de calcul chiffrées de bout en bout."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -9388,6 +9405,29 @@
       ],
       "Team policies": [
         "Règles d'équipe"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } appareil par utilisateur",
+        "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
+        "${ PASS_BASIC_VAULTS } coffres-forts par utilisateur"
+      ],
+      "No reporting": [
+        "Aucun rapport"
+      ],
+      "Unlimited devices": [
+        "Nombre illimité d'appareils"
+      ],
+      "Unlimited seats": [
+        "Nombre illimité d'accès"
+      ],
+      "Unlimited vaults": [
+        "Nombre illimité de coffres-forts"
+      ],
+      "You'll lose access to:": [
+        "Vous perdrez l'accès à :"
       ]
     },
     "PassFamilyPlan2024": {
@@ -12440,6 +12480,27 @@
       ],
       "Version 6 OpenPGP key": [
         "Clé OpenPGP version 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Ajoutez une méthode de récupération des données pour déverrouiller vos données si vous oubliez votre mot de passe."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Ajoutez une adresse e-mail ou un numéro de téléphone de récupération afin de pouvoir réinitialiser votre mot de passe si vous l'oubliez."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Créez une phrase de récupération afin de pouvoir récupérer vos données si vous oubliez votre mot de passe."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Créez une phrase de récupération pour protéger votre compte contre toute perte de données."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Certaines de vos données sont verrouillées. Utilisez une méthode de récupération pour les déverrouiller."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Votre fichier de récupération n'est plus à jour. Téléchargez-en un nouveau afin de pouvoir récupérer vos données."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Votre phrase de récupération n'est plus valide. Générez-en une nouvelle afin de pouvoir continuer à récupérer vos données."
       ]
     },
     "tooltip": {
@@ -13025,6 +13086,24 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Offre non disponible"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmer le passage à un abonnement inférieur"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Passer à un abonnement inférieur à ${ passBasicPlanTitle }"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "version stable"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Cette version du navigateur Tor n'est pas prise en charge. Nous vous invitons à mettre à jour avec la dernière ${ stableRelease }."
       ]
     }
   }

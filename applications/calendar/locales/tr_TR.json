@@ -1064,6 +1064,9 @@
       ],
       "Don't show this again": [
         "Bunu yeniden gösterme"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } tarifesine düşür"
       ]
     },
     "action": {
@@ -6633,6 +6636,16 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Hesabınızın güvenliğini sağlamak için ilerlemeden önce gerçekten siz olduğunuzu doğrulayın."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } gün",
+        "${ daysRemaining } gün"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Erişiminiz yakında kısıtlanacak. ${ subscribeLink } ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini koruyun ya da ${ downgradeLink }yın."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Ücretsiz deneme süreniz ${ daysRemainingText } sonra bitecek. ${ trialEndsOnFormatted } önce ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerinizi korumak için ${ subscribeLink }."
       ]
     },
     "info": {
@@ -8566,6 +8579,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "${ BRAND_NAME } adreslerinizin veya takma adlarınızın sızıp sızmadığını denetlemek için karanlık ağı tararız ve herhangi bir şey bulursak sizi hemen uyarırız."
+      ],
+      "${ n } device": [
+        "${ n } aygıt",
+        "${ n } aygıt"
       ]
     },
     "new_plans: feature highlight": {
@@ -8663,6 +8680,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "2 kişi için sınırsız gizlilik ve daha fazla depolama alanı."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Küçük ekiplerde hesapları güvenle paylaşmak ve kullanıcıları yönetmek için sonsuza dek ücretsiz."
       ]
     },
     "new_plans: label": {
@@ -8903,6 +8923,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Birden fazla yöneticiniz olabilir. Tüm yöneticiler kullanıcıları ekleyebilir ve yönetebilir. Ancak yalnızca birincil yönetici faturalama işlemlerini yönetebilir."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Uçtan uca şifrelenmiş belgeler oluşturun, düzenleyin ve bu belgeler üzerinde birlikte çalışın."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Uçtan uca şifrelenmiş elektronik tablolar oluşturun, düzenleyin ve üzerinde birlikte çalışın."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -9499,6 +9525,42 @@
       ],
       "Team policies": [
         "Ekip ilkeleri"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt",
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı",
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa",
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } ücretsizdir. Hesabınız etkin kalır. Parolalarınız, geçiş anahtarlarınız ve notlarınız kasanızda güvendedir ve otomatik olarak doldurulmaya hazırdır."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME } özelliği yok"
+      ],
+      "No policy management": [
+        "Herhangi bir ilke yönetimi yok"
+      ],
+      "No reporting": [
+        "Raporlama yok"
+      ],
+      "Unlimited devices": [
+        "Sınırsız sayıda aygıt"
+      ],
+      "Unlimited seats": [
+        "Sınırsız sayıda koltuk"
+      ],
+      "Unlimited vaults": [
+        "Sınırsız sayıda kasa"
+      ],
+      "You'll lose access to:": [
+        "Erişiminizi kaybedeceğiniz özellikler:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -12551,6 +12613,27 @@
       ],
       "Version 6 OpenPGP key": [
         "6. sürüm OpenPGP anahtarı"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Parolanızı unutursanız verilerinize erişebilmek için bir veri kurtarma yöntemi ekleyin."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Parolanızı unuttuğunuzda sıfırlayabilmeniz için bir kurtarma e-posta adresi veya telefon numarası ekleyin."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Parolanızı unutursanız verilerinizi geri alabilmek için bir kurtarma ifadesi oluşturun."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Hesabınızdaki verilerin kaybolmasını engellemek için bir kurtarma ifadesi oluşturun."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Verilerinizin bir kısmı kilitli. Kilidi açmak için bir kurtarma yöntemi kullanın."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Kurtarma dosyanız güncel değil. Verilerinizi kurtarabilmek için yeni bir dosya indirin."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Kurtarma ifadenizin geçerlilik süresi doldu. Verilerinizi kurtarabilmek için yeni bir tane alın."
       ]
     },
     "tooltip": {
@@ -13166,6 +13249,27 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Teklif kullanılamıyor"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Tarifeyi düşürmeyi onayla"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } tarifesinde kal"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } tarifesine düşür"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "kararlı sürüm"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Bu Tor Browser sürümü desteklenmiyor. Lütfen son ${ stableRelease } sürüme güncelleyin"
       ]
     }
   }

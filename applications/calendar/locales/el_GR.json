@@ -1064,6 +1064,9 @@
       ],
       "Don't show this again": [
         "Να μην εμφανιστεί ξανά"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "υποβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "action": {
@@ -6633,6 +6636,16 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Για να διατηρήσετε τον λογαριασμό σας ασφαλή, επιβεβαιώστε ότι είστε όντως εσείς πριν συνεχίσετε."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } ημέρα",
+        "${ daysRemaining } ημέρες"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Η πρόσβασή σας σύντομα θα περιοριστεί. ${ subscribeLink } για να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ή ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -8566,6 +8579,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Σαρώνουμε τον σκοτεινό ιστό για να ελέγξουμε εάν οι διευθύνσεις ή τα ψευδώνυμά σας ${ BRAND_NAME } έχουν διαρρεύσει και σας ειδοποιούμε αμέσως αν βρούμε κάτι."
+      ],
+      "${ n } device": [
+        "${ n } συσκευή",
+        "${ n } συσκευές"
       ]
     },
     "new_plans: feature highlight": {
@@ -8663,6 +8680,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Απεριόριστο απόρρητο και περισσότερο χώρο αποθήκευσης για έως και 2 άτομα."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Δωρεάν για πάντα, για μικρές ομάδες, ώστε να μοιράζονται λογαριασμούς με ασφάλεια και να διαχειρίζονται χρήστες."
       ]
     },
     "new_plans: label": {
@@ -8903,6 +8923,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Μπορείτε να έχετε περισσότερους από έναν διαχειριστές. Όλοι οι διαχειριστές μπορούν να προσθέτουν και να διαχειρίζονται χρήστες, αλλά μόνο ο κύριος διαχειριστής έχει τον έλεγχο της χρέωσης."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Δημιουργήστε, επεξεργαστείτε και συνεργαστείτε σε έγγραφα με διατερματική κρυπτογράφηση."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Δημιουργήστε, επεξεργαστείτε και συνεργαστείτε σε υπολογιστικά φύλλα με διατερματική κρυπτογράφηση."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -9499,6 +9525,42 @@
       ],
       "Team policies": [
         "Πολιτικές ομάδας"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } συσκευή ανά χρήστη",
+        "${ PASS_BASIC_DEVICES } συσκευές ανά χρήστη"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων",
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } κρύπτη ανά χρήστη",
+        "${ PASS_BASIC_VAULTS } κρύπτες ανά χρήστη"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "Το ${ passBasicPlanTitle } είναι δωρεάν. Ο λογαριασμός σας παραμένει ενεργός. Οι κωδικοί πρόσβασης, τα κλειδιά πρόσβασης και οι σημειώσεις σας είναι ασφαλή στην κρύπτη σας, έτοιμα για αυτόματη συμπλήρωση."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Όχι ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Καμία διαχείριση πολιτικών"
+      ],
+      "No reporting": [
+        "Καμία αναφορά"
+      ],
+      "Unlimited devices": [
+        "Απεριόριστες συσκευές"
+      ],
+      "Unlimited seats": [
+        "Απεριόριστες θέσεις"
+      ],
+      "Unlimited vaults": [
+        "Απεριόριστες κρύπτες"
+      ],
+      "You'll lose access to:": [
+        "Θα χάσετε την πρόσβαση σε:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -12551,6 +12613,27 @@
       ],
       "Version 6 OpenPGP key": [
         "Κλειδί OpenPGP έκδοσης 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Προσθέστε μια μέθοδο ανάκτησης δεδομένων για να ξεκλειδώσετε τα δεδομένα σας, σε περίπτωση που ξεχάσετε τον κωδικό πρόσβασής σας."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Προσθέστε μια διεύθυνση ηλεκτρονικού ταχυδρομείου ή έναν αριθμό τηλεφώνου ανάκτησης, ώστε να μπορείτε να επαναφέρετε τον κωδικό πρόσβασής σας αν τον ξεχάσετε."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Δημιουργήστε μια φράση ανάκτησης, ώστε να μπορείτε να ανακτήσετε τα δεδομένα σας αν ξεχάσετε τον κωδικό πρόσβασής σας."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Δημιουργήστε μια φράση ανάκτησης για να προστατεύσετε τον λογαριασμό σας από απώλεια δεδομένων."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Ορισμένα από τα δεδομένα σας είναι κλειδωμένα. Χρησιμοποιήστε μια μέθοδο ανάκτησης για να τα ξεκλειδώσετε."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Το αρχείο αποκατάστασής σας δεν είναι ενημερωμένο. Κατεβάστε ένα νέο, ώστε να μπορείτε ακόμα να ανακτήσετε τα δεδομένα σας."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Η φράση ανάκτησής σας δεν είναι πλέον έγκυρη. Αποκτήστε μια νέα, ώστε να μπορείτε να ανακτήσετε τα δεδομένα σας."
       ]
     },
     "tooltip": {
@@ -13166,6 +13249,27 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Η προσφορά δεν είναι διαθέσιμη"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Επιβεβαιώστε την υποβάθμιση"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Διατήρηση ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Υποβάθμιση σε ${ passBasicPlanTitle }"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "ευσταθή έκδοση"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Αυτή η έκδοση του περιηγητή Tor δεν υποστηρίζεται. Παρακαλούμε ενημερώστε στην τελευταία ${ stableRelease }"
       ]
     }
   }

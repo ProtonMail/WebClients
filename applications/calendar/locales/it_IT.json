@@ -1064,6 +1064,9 @@
       ],
       "Don't show this again": [
         "Non mostrare più"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "effettua il downgrade a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "action": {
@@ -6633,6 +6636,16 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Per contribuire a mantenere il tuo account al sicuro, conferma di essere davvero tu prima di continuare."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } giorno",
+        "${ daysRemaining } giorni"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Il tuo accesso verrà presto limitato. Clicca ${ subscribeLink } per mantenere i vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } oppure effettua il downgrade su ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La tua prova gratuita terminerà tra ${ daysRemainingText }. Iscriviti a ${ subscribeLink } prima di ${ trialEndsOnFormatted } per mantenere i tuoi vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -8566,6 +8579,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Monitoriamo il dark web per verificare se i tuoi indirizzi o alias ${ BRAND_NAME } vengono diffusi e ti avvisiamo immediatamente se troviamo qualcosa."
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivi"
       ]
     },
     "new_plans: feature highlight": {
@@ -8663,6 +8680,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privacy illimitata e più spazio di archiviazione fino a 2 persone."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis per sempre per i piccoli team che desiderano condividere account e gestire gli utenti in modo sicuro."
       ]
     },
     "new_plans: label": {
@@ -8903,6 +8923,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Puoi avere più di un amministratore. Tutti gli amministratori possono aggiungere e gestire gli utenti, ma solo l'amministratore principale ha il controllo sulla fatturazione."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Crea, modifica e collabora su documenti crittografati end-to-end."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Crea, modifica e collabora su fogli crittografati end-to-end."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -9499,6 +9525,42 @@
       ],
       "Team policies": [
         "Politiche del Team"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo per utente",
+        "${ PASS_BASIC_DEVICES } dispositivi per utente"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze",
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cassaforte per utente",
+        "${ PASS_BASIC_VAULTS } casseforti per utente"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } è gratuito. Il tuo account rimane attivo. Le tue password, le tue passkey e le tue note sono al sicuro nella tua cassaforte e pronte per il riempimento automatico."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nessun ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Nessuna gestione delle politiche"
+      ],
+      "No reporting": [
+        "Nessuna segnalazione"
+      ],
+      "Unlimited devices": [
+        "Dispositivi illimitati"
+      ],
+      "Unlimited seats": [
+        "Licenze illimitate"
+      ],
+      "Unlimited vaults": [
+        "Casseforti illimitate"
+      ],
+      "You'll lose access to:": [
+        "Perderai l'accesso a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -12551,6 +12613,27 @@
       ],
       "Version 6 OpenPGP key": [
         "Chiave OpenPGP versione 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Aggiungi un metodo di recupero dati per sbloccare i tuoi dati nel caso in cui dimenticassi la password."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Aggiungi un indirizzo email o un numero di telefono di recupero per poter reimpostare la password nel caso in cui la dimenticassi."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crea una frase di recupero per poter recuperare i tuoi dati nel caso in cui dimenticassi la password."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Genera una frase di recupero per proteggere il tuo account dalla perdita di dati."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Alcuni dei tuoi dati sono bloccati. Utilizza un metodo di recupero per sbloccarli."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Il tuo file di ripristino non è aggiornato. Scaricane uno nuovo per poter recuperare i tuoi dati."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "La tua frase di recupero è scaduta. Richiedine una nuova per poter recuperare i tuoi dati."
       ]
     },
     "tooltip": {
@@ -13166,6 +13249,27 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Offerta non disponibile"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Conferma il downgrade"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Mantieni ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Effettua l'upgrade a ${ passBasicPlanTitle }"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "versione stabile"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Questa versione di Tor Browser non è supportata. Aggiornala all'ultima ${ stableRelease }"
       ]
     }
   }

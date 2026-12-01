@@ -12748,6 +12748,19 @@
       "Offer unavailable": [
         "Tarjous ei ole saatavilla"
       ]
+    },
+    "Event popover close button": {
+      "Close": [
+        "Sulje"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "vakaaseen versioon"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Tätä Tor-selaimen versiota ei tueta. Päivitä viimeisimpään ${ stableRelease }"
+      ]
     }
   }
 }

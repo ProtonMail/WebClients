@@ -1027,6 +1027,9 @@
       ],
       "Don't show this again": [
         "다시 보지 않기"
+      ],
+      "Special Offer": [
+        "특별 제안"
       ]
     },
     "action": {
@@ -4053,6 +4056,9 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Zoom 연결이 만료되었습니다. 계속하려면 재연결하십시오."
+      ],
+      "You reached the maximum number of connected addresses": [
+        "연결 가능한 주소 개수를 초과했습니다"
       ]
     },
     "error": {
@@ -12135,6 +12141,15 @@
       ],
       "Version 6 OpenPGP key": [
         "버전 6 OpenPGP 키"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "일부 데이터가 잠겨 있습니다. 복구 방법을 사용하여 잠금 해제해야 합니다."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "복구 파일이 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 파일을 다운로드하십시오."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "복구 키가 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 키를 생성하십시오."
       ]
     },
     "tooltip": {
@@ -12638,6 +12653,14 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "제안 사용 불가"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "안정 배포판"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "이 버전의 Tor 브라우저가 지원되지 않습니다. 최신 ${ stableRelease }(으)로 업데이트 해주세요"
       ]
     }
   }

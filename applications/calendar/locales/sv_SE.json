@@ -31,7 +31,7 @@
         "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vita åtgärd. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
@@ -1064,6 +1064,9 @@
       ],
       "Don't show this again": [
         "Visa inte detta igen"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgradera till ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "action": {
@@ -6024,7 +6027,7 @@
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
-        "Registrerar din prenumeration …"
+        "Registrerar din prenumeration…"
       ],
       "Removed participants will be notified.": [
         "Borttagna deltagare kommer att meddelas."
@@ -6619,6 +6622,16 @@
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Vi kommer att omdirigera dig till ${ IDEAL_WERO_BRAND_NAME } i en ny webbläsarflik för att slutföra denna transaktion. Om du använder några popup-blockerare, inaktivera dem för att fortsätta."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagar"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
       ]
     },
     "info": {
@@ -8552,6 +8565,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi skannar den mörka webben för att kontrollera om dina ${ BRAND_NAME }-adresser eller alias har läckt och varnar dig omedelbart om vi hittar något."
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ]
     },
     "new_plans: feature highlight": {
@@ -8649,6 +8666,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Obegränsad integritet och mer lagringsutrymme för upp till 2 personer."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis för alltid för små team för att säkert dela konton och hantera användare."
       ]
     },
     "new_plans: label": {
@@ -8889,6 +8909,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Du kan ha mer än en administratör. Alla administratörer kan lägga till och hantera användare men endast den primära administratören har kontroll över fakturering."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
       ]
     },
     "new_plans: Upsell attribute": {
@@ -9485,6 +9511,42 @@
       ],
       "Team policies": [
         "Policy för team"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per användare",
+        "${ PASS_BASIC_DEVICES } enheter per användare"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }-platsgräns",
+        "${ PASS_BASIC_MAX_USERS }-platsgränser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } valv per användare",
+        "${ PASS_BASIC_VAULTS } valv per användare"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } är gratis. Ditt konto förblir aktivt. Dina lösenord, passkeys och anteckningar är säkra i ditt valv, redo att fyllas i automatiskt."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen policyhantering"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Unlimited devices": [
+        "Obegränsat antal enheter"
+      ],
+      "Unlimited seats": [
+        "Obegränsat antal användarplatser"
+      ],
+      "Unlimited vaults": [
+        "Obegränsat antal valv"
+      ],
+      "You'll lose access to:": [
+        "Du förlorar åtkomst till:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -12538,6 +12600,27 @@
       ],
       "Version 6 OpenPGP key": [
         "OpenPGP-nyckel version 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Lägg till en dataåterställningsmetod för att låsa upp din data om du glömmer bort ditt lösenord."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Lägg till en e-post för återställning eller telefon så att du kan återställa ditt lösenord om du glömmer det."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Skapa en återställningsfras så att du kan återställa dina data om du glömmer ditt lösenord."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
       ]
     },
     "tooltip": {
@@ -12617,6 +12700,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Du kommer att kunna tilldela roller när användaren har accepterat inbjudan."
+      ],
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
       ]
     },
     "Validation": {
@@ -13136,6 +13222,15 @@
       ],
       "VPN devices at once": [
         "VPN-enheter samtidigt"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "En nivå av ${ VPN_APP_NAME }-servrar med högre kapacitet: betydligt färre användare delar på varje server, och de använder IP-adresser som ägs av ${ BRAND_NAME }. Snabb Anslutning väljer dem automatiskt när de finns tillgängliga."
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Uppkallad efter de finansiärer inom crowdfunding som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } möjlig 2014. Alla premiumtjänster från ${ BRAND_NAME } – samlade i ett paket."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Ny ${ BRAND_NAME }-tjänst utan extra kostnad"
       ]
     },
     "bf2023: Action": {
@@ -13151,6 +13246,27 @@
     "Payments.InfoBanner": {
       "Changing your billing address may affect taxes on future invoices.": [
         "Att ändra din fakturaadress kan påverka skatter på kommande fakturor."
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekräfta nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behåll ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgradera till ${ passBasicPlanTitle }"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "stabil utgåva"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Denna version av Tor-webbläsaren stöds inte. Uppdatera till senaste ${ stableRelease }"
       ]
     }
   }

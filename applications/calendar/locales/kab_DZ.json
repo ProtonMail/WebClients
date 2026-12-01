@@ -747,6 +747,9 @@
       ],
       "Writing assistant seats": [
         "Imukan n umalal n tira"
+      ],
+      "Users": [
+        "Iseqdacen"
       ]
     },
     "Alarm notification": {
@@ -3031,6 +3034,9 @@
       "View the invitation": [
         "Wali tinnubga",
         "Wali tinnubgiwin"
+      ],
+      "Family plans do not currently support external accounts. Create a ${ BRAND_NAME } address before joining. ${ link }": [
+        "Iɣawasen n twacult ur ssedduyen ara tura imiḍanen izɣarayen. Snulfu-d tansa ${ BRAND_NAME } uqbel ad terneḍ ɣer-s. ${ link }"
       ]
     },
     "familyOffer_2023:Onboarding Proton": {
@@ -4115,6 +4121,19 @@
       ],
       "Writing assistant": [
         "Amallal n tira"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
+        "Rnu ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
+      ],
+      "Create a secure cloud for ${ memberCount } member": [
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n uɛeggal",
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n yiɛeggalen"
+      ],
+      "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
+        "Ad termseḍ arraz n usmad 1 n wayyur sdeffir ma yelteɣ umdakkel-ik ɣer uɣawas aseggasan, akked 2 n wayyuren sdeffir ma yelteɣ ɣer uɣawas ayyuran."
       ]
     },
     "info": {
@@ -4192,6 +4211,9 @@
     "Keyboard shortcut section name": {
       "Basic actions": [
         "Tigawin tizadurin"
+      ],
+      "Desktop app navigation": [
+        "Tunigin deg usnas n tnarit"
       ]
     },
     "Knowledge base link label": {
@@ -4709,6 +4731,9 @@
       ],
       "What’s this?": [
         "D acu-t wa?"
+      ],
+      "Resume now": [
+        "Kemmel tura"
       ]
     },
     "Link label (optional)": {
@@ -4774,6 +4799,9 @@
     "mail_signup_2024: Info": {
       "for ${ price }": [
         "i ${ price }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Message display when a new app version is available": {
@@ -5284,6 +5312,10 @@
       "Support for ${ n } custom email domain": [
         "Asefrek i ${ n } taɣult n yimayl udmawan",
         "Asefrek i ${ n } tiɣula n yimayl udmawan"
+      ],
+      "${ n } country": [
+        "${ n } tmurt",
+        "${ n } tmura"
       ]
     },
     "Note": {
@@ -5609,6 +5641,16 @@
       ],
       "MM/YY": [
         "MM/YY"
+      ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "Yedda ${ rate }\\% n tewsiwin:${ taxAmountElement }"
+      ],
+      "Taxes ${ rate }%": [
+        "Tiwsiwin ${ rate }%"
+      ],
+      "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
+        "Atig yettwasenqsen s wudem uzzig yeṣleḥ i ${ subscriptionLength } n wayyur amezwaru.",
+        "Atig yettwasenqsen s wudem uzzig yeṣleḥ i ${ subscriptionLength } n wayyuren imezwura."
       ]
     },
     "Payments.Error": {
@@ -6947,6 +6989,9 @@
       ],
       "Your account is protected": [
         "Amiḍan-ik yettummesten"
+      ],
+      "Upgrade to keep your premium benefits.": [
+        "Sali aswir akken ad teḥrzeḍ taseglut-ik tunnigt."
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -7032,6 +7077,9 @@
       ],
       "Upload a public key to enable sending end-to-end encrypted emails to this email": [
         "Sali-d tasarut tazayezt i wakken ad tremdeḍ tuzna n yimaylen yettwawgelhen seg yixef ɣer yixef ɣer yimayl-a"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tafyirt-ik n tririt d taqdimt. Awi-d yiwet tamaynut akken mazal ad tizmireḍ ad d-terreḍ isefka-ik."
       ]
     },
     "Tooltip; share calendar modal ": {
@@ -7203,6 +7251,9 @@
       ],
       "Your free trial ends on ${ textDate }. ${ action }": [
         "Aneɛruḍ-ik n baṭel ad ifakk deg ${ textDate }. ${ action }"
+      ],
+      "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
+        "Taremt-ik ad tfakk deg ${ textDate }. Ur tettxelliṣeḍ ara ma yella tsemmteḍ uqbel ${ textDate }.${ action }"
       ]
     },
     "Weekly recurring event, frequency": {
@@ -7465,11 +7516,44 @@
       "Friend joined": [
         "Yerna-d umeddakel",
         "Rnan-d imeddukal"
+      ],
+      "Friend subscribed": [
+        "Amdakkel yelteɣ",
+        "Imddukal letɣen"
+      ],
+      "More sharing options": [
+        "Ugar n textiṛiyin n beṭṭu"
       ]
     },
     "bf2023: Action": {
       "Close": [
         "Mdel"
+      ]
+    },
+    "collider_2025: feature": {
+      "Basic chat history": [
+        "Azray n udiwenni agejdan"
+      ],
+      "Unlimited daily chats": [
+        "Idiwenniten n yal ass war tilisa"
+      ]
+    },
+    "meet_2025: Addon": {
+      "${ price } per seat": [
+        "${ price } i teɣsert"
+      ]
+    },
+    "Provider option": {
+      "Yahoo": [
+        "Yahoo"
+      ]
+    },
+    "Tor out of date": {
+      "stable release": [
+        "lqem urkid"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Lqem-agi n yiminig Tor ur yettwadhel ara. Ma ulac uɣilif leqqem ɣer ${ stableRelease } aneggaru"
       ]
     }
   }
