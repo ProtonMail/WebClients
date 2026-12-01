@@ -5,7 +5,7 @@ import useLoading from '@proton/hooks/useLoading';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import { getCheckoutUi } from '@proton/payments/core/checkout';
-import { COUPON_CODES, CYCLE, type PLANS } from '@proton/payments/core/constants';
+import { type COUPON_CODES, CYCLE, type PLANS } from '@proton/payments/core/constants';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 
 import type { PriceData } from '../helpers/interface';
@@ -13,9 +13,10 @@ import { roundToLower, roundToUpper } from '../helpers/paidUserNudgeHelper';
 
 interface Props {
     plan: PLANS;
+    coupon: COUPON_CODES;
 }
 
-export const useGetPlanPriceWithCoupon = ({ plan }: Props) => {
+export const useGetPlanPriceWithCoupon = ({ plan, coupon }: Props) => {
     const [plans] = usePlans();
     const { paymentsApi } = usePaymentsApi();
     const [currency] = useAutomaticCurrency();
@@ -39,7 +40,7 @@ export const useGetPlanPriceWithCoupon = ({ plan }: Props) => {
                 Plans: { [plan]: 1 },
                 Currency: currency,
                 Cycle: CYCLE.YEARLY,
-                CouponCode: COUPON_CODES.ANNUALOFFER25,
+                CouponCode: coupon,
             });
 
             const plansMap = getPlansMap(plans.plans, currency, false);
@@ -63,7 +64,7 @@ export const useGetPlanPriceWithCoupon = ({ plan }: Props) => {
         };
 
         void withLoading(getPrices);
-    }, [currency, plans]);
+    }, [currency, plans, coupon]);
 
     return {
         loading,
