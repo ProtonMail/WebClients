@@ -19,6 +19,7 @@ import { SubmitButton, getSignInButtonText } from '../fields/SubmitButton';
 import { getHelpLinks } from '../helpLinks';
 import {
     selectCanGoBack,
+    selectErrorMarksField,
     selectErrorMessage,
     selectPersistent,
     selectSessionExpired,
@@ -31,6 +32,7 @@ export const AutoPasswordScreen: SignInScreen = ({ onBack }: SignInScreenProps) 
     const { layout, paths, compactForm, showContinueTo, toAppName } = useSignInProps();
     const actorRef = CredentialsContext.useActorRef();
     const errorMessage = CredentialsContext.useSelector(selectErrorMessage);
+    const errorMarksField = CredentialsContext.useSelector(selectErrorMarksField);
     const sessionExpired = CredentialsContext.useSelector(selectSessionExpired);
     // Shown the same way, but the password isn't wrong
     const blockMessage = errorMessage || (sessionExpired ? getSessionExpiredMessage() : undefined);
@@ -79,7 +81,7 @@ export const AutoPasswordScreen: SignInScreen = ({ onBack }: SignInScreenProps) 
                         label={c('Label').t`Enter your password`}
                         value={password}
                         onValue={setPassword}
-                        error={validator([requiredValidator(password)]) || !!errorMessage}
+                        error={validator([requiredValidator(password)]) || (!!errorMessage && errorMarksField)}
                         disabled={submitting}
                         autoFocus
                         onChange={() => {
