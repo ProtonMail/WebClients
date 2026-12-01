@@ -747,6 +747,9 @@
       ],
       "Writing assistant seats": [
         "Imukan n umalal n tira"
+      ],
+      "Users": [
+        "Iseqdacen"
       ]
     },
     "Alarm notification": {
@@ -3041,6 +3044,9 @@
       ],
       "You have been invited to join ${ bannerOrganization }. ${ viewInviteButton }": [
         "Tettwanecdeḍ ad ternuḍ i${ bannerOrganization }. ${ viewInviteButton }"
+      ],
+      "Family plans do not currently support external accounts. Create a ${ BRAND_NAME } address before joining. ${ link }": [
+        "Iɣawasen n twacult ur ssedduyen ara tura imiḍanen izɣarayen. Snulfu-d tansa ${ BRAND_NAME } uqbel ad terneḍ ɣer-s. ${ link }"
       ]
     },
     "familyOffer_2023:Onboarding Proton": {
@@ -4128,6 +4134,16 @@
       ],
       "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
         "Rnu ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Create a secure cloud for ${ memberCount } member": [
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n uɛeggal",
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n yiɛeggalen"
+      ],
+      "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
+        "Ad termseḍ arraz n usmad 1 n wayyur sdeffir ma yelteɣ umdakkel-ik ɣer uɣawas aseggasan, akked 2 n wayyuren sdeffir ma yelteɣ ɣer uɣawas ayyuran."
       ]
     },
     "info": {
@@ -4725,6 +4741,9 @@
       ],
       "What’s this?": [
         "D acu-t wa?"
+      ],
+      "Resume now": [
+        "Kemmel tura"
       ]
     },
     "Link label (optional)": {
@@ -4790,6 +4809,9 @@
     "mail_signup_2024: Info": {
       "for ${ price }": [
         "i ${ price }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "meet_2025: Feature": {
@@ -5306,6 +5328,10 @@
       "Support for ${ n } custom email domain": [
         "Asefrek i ${ n } taɣult n yimayl udmawan",
         "Asefrek i ${ n } tiɣula n yimayl udmawan"
+      ],
+      "${ n } country": [
+        "${ n } tmurt",
+        "${ n } tmura"
       ]
     },
     "Note": {
@@ -5638,6 +5664,9 @@
       ],
       "Taxes ${ rate }%": [
         "Tiwsiwin ${ rate }%"
+      ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "Yedda ${ rate }\\% n tewsiwin:${ taxAmountElement }"
       ]
     },
     "Payments.Error": {
@@ -5864,6 +5893,9 @@
       "Friend subscribed": [
         "Amdakkel yelteɣ",
         "Imddukal letɣen"
+      ],
+      "More sharing options": [
+        "Ugar n textiṛiyin n beṭṭu"
       ]
     },
     "Reload event button tooltip": {
@@ -6979,6 +7011,9 @@
       ],
       "Your plan": [
         "Aɣawas-ik·im"
+      ],
+      "Upgrade to keep your premium benefits.": [
+        "Sali aswir akken ad teḥrzeḍ taseglut-ik tunnigt."
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -7064,6 +7099,9 @@
       ],
       "Upload a public key to enable sending end-to-end encrypted emails to this email": [
         "Sali-d tasarut tazayezt i wakken ad tremdeḍ tuzna n yimaylen yettwawgelhen seg yixef ɣer yixef ɣer yimayl-a"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tafyirt-ik n tririt d taqdimt. Awi-d yiwet tamaynut akken mazal ad tizmireḍ ad d-terreḍ isefka-ik."
       ]
     },
     "Tooltip; share calendar modal ": {
@@ -7504,6 +7542,11 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "Lqem-agi n yiminig Tor ur yettwadhel ara. Ma ulac uɣilif leqqem ɣer ${ stableRelease } aneggaru"
+      ]
+    },
+    "meet_2025: Addon": {
+      "${ price } per seat": [
+        "${ price } i teɣsert"
       ]
     }
   }

@@ -1061,6 +1061,9 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "La prova gratuïta de l'aplicació d'escriptori finalitza el ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "baixeu de categoria a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ]
     },
     "action": {
@@ -6631,6 +6634,16 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Heu arribat al límit de franges de reserva (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dies"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "El vostre accés es restringirà aviat. ${ subscribeLink } per mantenir els avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La vostra prova gratuïta acabarà d'aquí a ${ daysRemainingText }. ${ subscribeLink } abans del ${ trialEndsOnFormatted } per mantenir els vostres avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -8564,6 +8577,10 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Escanegem el web fosc per a comprovar si les vostres adreces o àlies de ${ BRAND_NAME } s'han filtrat i us avisem immediatament si trobem alguna cosa."
+      ],
+      "${ n } device": [
+        "${ n } dispositiu",
+        "${ n } dispositius"
       ]
     },
     "new_plans: feature highlight": {
@@ -8661,6 +8678,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privadesa il·limitada i més emmagatzematge per a fins a 2 persones."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuït per sempre perquè els equips petits comparteixin comptes de manera segura i gestionin usuaris."
       ]
     },
     "new_plans: label": {
@@ -9503,6 +9523,42 @@
       ],
       "Team policies": [
         "Polítiques d'equip"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositiu per usuari",
+        "${ PASS_BASIC_DEVICES } dispositius per usuari"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicència",
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicències"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } caixa forta per usuari",
+        "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sense ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sense gestió de polítiques"
+      ],
+      "No reporting": [
+        "Sense informes"
+      ],
+      "Unlimited devices": [
+        "Nombre il·limitat de dispositius"
+      ],
+      "Unlimited seats": [
+        "Llicències il·limitades"
+      ],
+      "Unlimited vaults": [
+        "Caixes fortes il·limitades"
+      ],
+      "You'll lose access to:": [
+        "Perdreu l'accés a:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -13173,6 +13229,19 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "Aquesta versió del Navegador Tor no és compatible. Actualitzeu a la darrera ${ stableRelease }."
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirma el pas a un pla inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Seguiu amb ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Baixeu de categoria a ${ passBasicPlanTitle }"
       ]
     }
   }
