@@ -1,5 +1,5 @@
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { SessionKey } from '@protontech/crypto'
 import type { PrimaryAddressKeys } from '../DriveSDK/getDocumentKeys'
 import { getDocumentKeys } from '../DriveSDK/getDocumentKeys'

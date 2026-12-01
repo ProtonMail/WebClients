@@ -19,7 +19,7 @@ import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS } from '@proton/shared/lib/constants'
 import { getCanWrite } from '@proton/shared/lib/drive/permissions'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import { useGetFlag } from '@proton/unleash/useGetFlag'
 
 import { EditorFrame } from '~/components/document/EditorFrame'

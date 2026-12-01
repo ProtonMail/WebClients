@@ -13,7 +13,7 @@ import type { YjsState } from '@proton/docs-shared/YjsState'
 import { BridgeOriginProvider } from '@proton/docs-shared/Bridge/BridgeOriginProvider'
 import { EditorBridgeMessageType } from '@proton/docs-shared/Bridge/EditorBridgeMessageType'
 import { GenerateUUID } from '@proton/docs-shared/GenerateUuid'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { SerializedEditorState } from 'lexical'
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
 

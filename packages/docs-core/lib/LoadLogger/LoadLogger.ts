@@ -1,4 +1,4 @@
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 
 let instance: LoadLogger | undefined
 

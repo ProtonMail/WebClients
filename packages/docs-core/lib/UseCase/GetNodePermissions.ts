@@ -6,7 +6,7 @@ import { getErrorString } from '../Util/GetErrorString'
 import type { CacheService } from '../Services/CacheService'
 import type { CachableResult } from './CachableResult'
 import { rawPermissionToRole } from '../Types/DocumentEntitlements'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import { getSharingPermissions } from '../DriveSDK/getSharingPermissions'
 
 type GetNodePermissionsResult = CachableResult & {

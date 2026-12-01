@@ -5,7 +5,7 @@ import { nodeMetaUniqueId, type AnyNodeMeta } from '@proton/docs-shared/NodeMeta
 import { Result } from '@proton/docs-shared/Result'
 import type { EncryptionContext } from './Encryption/EncryptionContext'
 import type { EncryptionService } from './Encryption/EncryptionService'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { DatabaseSchema } from '../Database/Schema'
 import type { IndexedDatabase } from '../Database/IndexedDB'
 import { Commit } from '@proton/docs-proto/Generated/Commit'

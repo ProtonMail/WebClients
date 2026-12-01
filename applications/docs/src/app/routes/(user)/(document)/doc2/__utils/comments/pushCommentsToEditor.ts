@@ -1,4 +1,4 @@
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { CommentsEvents, CommentsSnapshot, SessionComments } from '@proton-docs/realtime-sdk'
 
 import type { EditorInvoker } from '../EditorInvoker'

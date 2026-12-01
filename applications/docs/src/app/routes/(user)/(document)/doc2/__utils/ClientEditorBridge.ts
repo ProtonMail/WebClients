@@ -7,7 +7,7 @@ import type {
   EditorToClientInvokationMessage,
   EditorToClientReplyMessage,
 } from '@proton/docs-shared/Bridge/EditorToClientMessage'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 
 import { EditorInvoker } from './EditorInvoker'
 import type { ClientHandler } from './createClientHandler'

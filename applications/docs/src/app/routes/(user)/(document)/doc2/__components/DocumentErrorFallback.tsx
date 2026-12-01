@@ -1,7 +1,7 @@
 import { useUser } from '@proton/account/user/hooks'
 import { Button } from '@proton/atoms/Button/Button'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
-import { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { getParsedPathWithoutLocalIDBasename } from '@proton/shared/lib/authentication/pathnameHelper'
 import { APPS, DRIVE_APP_NAME, SSO_PATHS } from '@proton/shared/lib/constants'

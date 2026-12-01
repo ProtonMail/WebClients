@@ -1,4 +1,4 @@
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import { AckLedger } from './AckLedger'
 import type { ClientMessageWithDocumentUpdates } from '@proton/docs-proto/Generated/ClientMessage'
 import type { ServerMessageWithMessageAcks } from '@proton/docs-proto/Generated/ServerMessage'

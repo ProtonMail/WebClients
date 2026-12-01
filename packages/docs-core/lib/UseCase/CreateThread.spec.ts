@@ -12,7 +12,7 @@ import type { DecryptComment } from './DecryptComment'
 import type { LocalCommentsState } from '../Services/Comments/LocalCommentsState'
 import { CreateThread } from './CreateThread'
 import type { DocsApi } from '../Api/DocsApi'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { DocumentEntitlements } from '../Types/DocumentEntitlements'
 
 vi.mock('@proton/docs-shared/GenerateUuid', async () => ({

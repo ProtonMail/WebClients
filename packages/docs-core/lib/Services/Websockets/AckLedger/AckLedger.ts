@@ -1,4 +1,4 @@
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { ClientMessageWithDocumentUpdates } from '@proton/docs-proto/Generated/ClientMessage'
 import type { DocumentUpdate } from '@proton/docs-proto/Generated/DocumentUpdate'
 import type { ServerMessageWithMessageAcks } from '@proton/docs-proto/Generated/ServerMessage'

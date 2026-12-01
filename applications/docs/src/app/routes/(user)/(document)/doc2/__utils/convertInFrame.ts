@@ -1,5 +1,5 @@
 import { GenerateUUID } from '@proton/docs-shared/GenerateUuid'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { FeatureFlag } from '@proton/unleash/Flags'
 
 import { ClientEditorBridge } from './ClientEditorBridge'

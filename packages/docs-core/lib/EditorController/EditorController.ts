@@ -1,4 +1,4 @@
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { DocumentType } from '@proton/docs-shared/BasicTypes'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { EditorInitializationConfig } from '@proton/docs-shared/EditorInitializationConfig'

@@ -9,7 +9,7 @@ import { VERIFICATION_STATUS } from '@protontech/crypto'
 import type { CommentResponseDto } from '../Api/Types/CommentResponseDto'
 import type { EncryptionContext } from '../Services/Encryption/EncryptionContext'
 import type { EncryptionService } from '../Services/Encryption/EncryptionService'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { SignedPlaintextContent } from '@proton/docs-proto/Generated/DocumentUpdate'
 
 vi.mock('./GetAdditionalEncryptionData', async () => ({

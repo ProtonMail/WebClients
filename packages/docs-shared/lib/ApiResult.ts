@@ -1,4 +1,4 @@
-import type { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import type { DocsApiErrorCode } from './DocsApiErrorCode'
 
 export type DocsApiError = {
   code: DocsApiErrorCode

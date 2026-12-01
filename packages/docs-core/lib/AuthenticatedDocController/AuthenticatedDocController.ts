@@ -19,12 +19,12 @@ import {
   SquashVerificationObjectionDecision,
   type SquashVerificationObjectionCallback,
 } from '../Types/SquashVerificationObjection'
-import { getPlatformFriendlyDateForFileName } from '@proton/shared/lib/docs/utils/getPlatformFriendlyDateForFileName'
-import { getDefaultDocumentName } from '@proton/shared/lib/docs/utils/isDefaultDocumentName'
+import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatformFriendlyDateForFileName'
+import { getDefaultDocumentName } from '@proton/docs-shared/isDefaultDocumentName'
 import { MAX_DOC_SIZE } from '../Models/Constants'
 import type { GetNode } from '../UseCase/GetNode'
 import { isDocumentState, type DocumentState } from '../State/DocumentState'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import { getErrorString } from '../Util/GetErrorString'
 import { isProtonDocsSpreadsheet } from '@proton/shared/lib/helpers/mimetype'
 import type { DocumentUpdate } from '@proton/docs-proto/Generated/DocumentUpdate'

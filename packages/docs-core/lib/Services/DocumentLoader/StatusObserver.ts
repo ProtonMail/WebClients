@@ -1,4 +1,4 @@
-import type { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import type { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import type { AuthenticatedDocControllerInterface } from '../../AuthenticatedDocController/AuthenticatedDocControllerInterface'
 import type { EditorControllerInterface } from '../../EditorController/EditorController'
 import type { DocumentState, PublicDocumentState } from '../../State/DocumentState'

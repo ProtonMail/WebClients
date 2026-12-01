@@ -6,9 +6,9 @@ import {
   isConvertibleToProtonDocsDocument,
   isConvertibleToProtonDocsSpreadsheet,
 } from '@proton/shared/lib/helpers/mimetype'
-import { getPlatformFriendlyDateForFileName } from '@proton/shared/lib/docs/utils/getPlatformFriendlyDateForFileName'
-import { getDefaultDocumentName } from '@proton/shared/lib/docs/utils/isDefaultDocumentName'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatformFriendlyDateForFileName'
+import { getDefaultDocumentName } from '@proton/docs-shared/isDefaultDocumentName'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import mergeUint8Arrays from '@proton/utils/mergeUint8Arrays'
 import { DocsApiError, SeedError } from '@proton-docs/realtime-sdk'
 

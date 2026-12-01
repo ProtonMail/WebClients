@@ -1,5 +1,5 @@
 import { BroadcastSource } from '@proton/docs-shared/Bridge/BroadcastSource'
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 
 import { ConversionFailure } from './convertFile'
 import { convertInFrame, createConversionClientHandler } from './convertInFrame'

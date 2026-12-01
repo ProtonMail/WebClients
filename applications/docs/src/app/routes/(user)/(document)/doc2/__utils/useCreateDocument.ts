@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom-v5-compat'
 
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import useEffectOnce from '@proton/hooks/useEffectOnce'
-import { getPlatformFriendlyDateForFileName } from '@proton/shared/lib/docs/utils/getPlatformFriendlyDateForFileName'
+import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatformFriendlyDateForFileName'
 import { c } from 'ttag'
 
 import { useApplication } from '~/utils/application-context'

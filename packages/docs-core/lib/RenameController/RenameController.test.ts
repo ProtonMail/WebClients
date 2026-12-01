@@ -1,4 +1,4 @@
-import type { LoggerInterface } from '@proton/shared/lib/logs'
+import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { DocumentState, PublicDocumentState } from '../State/DocumentState'
 import type { GetNode } from '../UseCase/GetNode'
 import { PrivateRenameController, PublicRenameController } from './RenameController'

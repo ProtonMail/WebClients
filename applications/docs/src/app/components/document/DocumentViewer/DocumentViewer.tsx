@@ -42,7 +42,7 @@ import { generateNodeUid, getDrive, ValidationError, type DriveEvent, type NodeE
 import { useDocumentWindowAction } from '@proton/docs-shared/Hooks/useOpenDocument'
 import { tmpConvertNewDocTypeToOld } from '@proton/docs-shared/Doc/convert-doc-type'
 import { IcLockFilled } from '@proton/icons/icons/IcLockFilled'
-import { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS, SHEETS_APP_NAME } from '@proton/shared/lib/constants'
 import { isLocalEnvironment } from '@proton/shared/lib/env'

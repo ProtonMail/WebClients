@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader'
 import type { FileToDocConversionResult } from '@proton/docs-core/Types/FileToDocConversionResult'
-import { getPlatformFriendlyDateForFileName } from '@proton/shared/lib/docs/utils/getPlatformFriendlyDateForFileName'
+import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatformFriendlyDateForFileName'
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import type { DocumentAction } from '@proton/docs-shared/DocumentAction'
 import type { EditorInitializationConfig } from '@proton/docs-shared/EditorInitializationConfig'

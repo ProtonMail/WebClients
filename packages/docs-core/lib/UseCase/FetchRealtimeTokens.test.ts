@@ -1,5 +1,5 @@
 import { ApiResult } from '@proton/docs-shared/ApiResult'
-import { DocsApiErrorCode } from '@proton/shared/lib/api/docs'
+import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import metrics from '@proton/metrics/metricsInstance'
 import { FetchRealtimeToken } from './FetchRealtimeToken'
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
