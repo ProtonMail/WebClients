@@ -109,7 +109,13 @@ describe('useEditorBasicsInSync', () => {
   test('does nothing before the editor is open', () => {
     expect(() =>
       renderHook(
-        () => useEditorBasicsInSync(undefined, { isDarkMode: true, userName: 'Alice', suggestionsEnabled: true }),
+        () =>
+          useEditorBasicsInSync(undefined, {
+            isDarkMode: true,
+            userName: 'Alice',
+            suggestionsEnabled: true,
+            wordCountEnabled: true,
+          }),
         {
           wrapper: wrapperFor(),
         },
@@ -117,23 +123,26 @@ describe('useEditorBasicsInSync', () => {
     ).not.toThrow()
   })
 
-  test('gives an open editor the theme, the user name and Suggesting each time they change', () => {
+  test('gives an open editor the theme, the user name, Suggesting and the word count pill each time they change', () => {
     const invoker = createInvoker()
     const { rerender } = renderHook((basics) => useEditorBasicsInSync(invoker, basics), {
       wrapper: wrapperFor(),
-      initialProps: { isDarkMode: false, userName: 'Alice', suggestionsEnabled: true },
+      initialProps: { isDarkMode: false, userName: 'Alice', suggestionsEnabled: true, wordCountEnabled: false },
     })
 
-    rerender({ isDarkMode: true, userName: 'Alice', suggestionsEnabled: true })
-    rerender({ isDarkMode: true, userName: 'Alice B.', suggestionsEnabled: true })
-    rerender({ isDarkMode: true, userName: 'Alice B.', suggestionsEnabled: false })
+    rerender({ isDarkMode: true, userName: 'Alice', suggestionsEnabled: true, wordCountEnabled: false })
+    rerender({ isDarkMode: true, userName: 'Alice B.', suggestionsEnabled: true, wordCountEnabled: false })
+    rerender({ isDarkMode: true, userName: 'Alice B.', suggestionsEnabled: false, wordCountEnabled: false })
+    rerender({ isDarkMode: true, userName: 'Alice B.', suggestionsEnabled: false, wordCountEnabled: true })
 
     expect(invoker.setDarkMode.mock.calls).toEqual([[false], [true]])
     expect(invoker.syncProperty.mock.calls).toEqual([
       ['userName', 'Alice'],
       ['suggestionsEnabled', true],
+      ['wordCountEnabled', false],
       ['userName', 'Alice B.'],
       ['suggestionsEnabled', false],
+      ['wordCountEnabled', true],
     ])
   })
 })

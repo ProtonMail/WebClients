@@ -68,7 +68,6 @@ import { usePrintShortcut } from '~/utils/printShortcut'
 import type { ProviderType } from '../../../provider-type'
 import TracerAlert from '../../../tracer/TracerAlert'
 import { EditorFrame } from '../EditorFrame'
-import { WordCountOverlay } from '../WordCount'
 import { useWelcomeSplashModal } from '../public/WelcomeSplashModal'
 import { useChangeAddressWhenPubliclyShared } from '../useChangeAddressWhenPubliclyShared'
 import { DebugMenu } from './DebugMenu'
@@ -833,8 +832,6 @@ export function DocumentViewer({
           documentType={tmpConvertNewDocTypeToOld(openAction.type)}
         />
       )}
-
-      {ready && <WordCountOverlay />}
 
       {(!documentState || !editorController) && <Loader documentType={documentType} />}
 

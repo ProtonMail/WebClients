@@ -69,7 +69,7 @@ import { PublicHeaderOptions } from './PublicHeaderOptions'
 import { useSignupFlowModal } from './SignupFlowModal'
 import { SessionStatus } from './SessionStatus'
 import { useWelcomeSplashModal } from './WelcomeSplashModal'
-import { WordCountOverlay, useWordCountState } from './WordCount'
+import { useWordCountState } from './WordCount'
 
 export type PublicDocumentViewerProps = {
   /** The share URL's token */
@@ -308,7 +308,12 @@ export function PublicDocumentViewer({
   useStopFollowUps(liveSession, showModal)
   useSessionTelemetry(liveSession, 'public')
   useLeaveWarning(liveSession)
-  useEditorBasicsInSync(exportInvoker, { isDarkMode, userName, suggestionsEnabled })
+  useEditorBasicsInSync(exportInvoker, {
+    isDarkMode,
+    userName,
+    suggestionsEnabled,
+    wordCountEnabled: wordCount.isShown,
+  })
   usePrintShortcut(exportInvoker ? print : undefined)
   const receivePresenceFromEditor = usePresenceBridge(liveSession, editorInvoker)
 
@@ -401,7 +406,6 @@ export function PublicDocumentViewer({
           />
           {waitingForActivity && <IdleActivityCatcher />}
         </div>
-        {revealed && <WordCountOverlay wordCount={wordCount} />}
         {modal}
         {splashModal}
         {signupFlowModal}

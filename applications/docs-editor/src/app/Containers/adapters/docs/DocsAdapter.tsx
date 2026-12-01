@@ -23,6 +23,7 @@ import { useContactEmails } from '../../../Hooks/useContactEmails'
 import { createDocsCommentsService } from './create-docs-comments-service'
 import { toDocsDateFormat } from './toDocsDateFormat'
 import { useDocsLocalization } from './useDocsLocalization'
+import { showHostBackdrop } from '../../../Bridge/HostBackdrop'
 
 const hostTelemetryEvents: Record<DocsEditorTelemetryEvent, TelemetryDocsEditorEvents> = {
   [DocsEditorTelemetryEvents.table_of_contents_available]: TelemetryDocsEditorEvents.table_of_contents_available,
@@ -65,7 +66,7 @@ export function DocsAdapter({
   clientInvoker: EditorRequiresClientMethods
 }>) {
   const { application } = useApplication()
-  const { userName, suggestionsEnabled } = useSyncedState()
+  const { userName, suggestionsEnabled, wordCountEnabled } = useSyncedState()
   const { displayNameForEmail } = useContactEmails()
   const role = application.getRole()
   const canEdit = role.canEdit()
@@ -176,6 +177,7 @@ export function DocsAdapter({
       showAlert,
       reportToolbarInteraction,
       reportWordCount,
+      wordCountEnabled,
       subscribeToCollaboratorCursorNavigation,
       createSuggestionThread,
       getAllThreads,
@@ -185,6 +187,7 @@ export function DocsAdapter({
       replaceDocumentUrl,
       reportTelemetry,
       isDevOrBlack,
+      showHostBackdrop,
     }),
     [
       userName,
@@ -209,6 +212,7 @@ export function DocsAdapter({
       showAlert,
       reportToolbarInteraction,
       reportWordCount,
+      wordCountEnabled,
       subscribeToCollaboratorCursorNavigation,
       createSuggestionThread,
       getAllThreads,

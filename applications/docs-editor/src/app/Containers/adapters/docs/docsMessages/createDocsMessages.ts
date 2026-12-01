@@ -14,6 +14,8 @@ import { createSuggestionsMessages } from './suggestions'
 import { createTableOfContentsMessages } from './tableOfContents'
 import { createTableMessages } from './table'
 import { createToolbarMessages } from './toolbar'
+import { createWhatsNewMessages } from './whatsNew'
+import { createWordCountMessages } from './wordCount'
 
 /** Recreate after the host activates a locale. All feature groups are mandatory. */
 export function createDocsMessages(): DocsMessages {
@@ -33,5 +35,7 @@ export function createDocsMessages(): DocsMessages {
     ...createSafeLexicalComposerMessages(),
     ...createDocsLayoutMessages(),
     ...createShortcutKbdMessages(),
+    ...createWhatsNewMessages(),
+    ...createWordCountMessages(),
   }
 }

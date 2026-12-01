@@ -487,7 +487,7 @@ describe('DocumentTitleMenu', () => {
     expect(menuItem('Show table of contents')).toBeInTheDocument()
   })
 
-  test('the word count menu shows the counts the editor reported, and shows the floating count', async () => {
+  test("the word count menu shows the counts the editor reported, and turns the editor's word count pill on", async () => {
     const { result } = renderHook(() => useWordCountState())
     act(() => result.current[1]({ document: { wordCount: 2, characterCount: 9, nonWhitespaceCharacterCount: 8 } }))
     await openMenu('Viewer', { wordCount: result.current[0] })

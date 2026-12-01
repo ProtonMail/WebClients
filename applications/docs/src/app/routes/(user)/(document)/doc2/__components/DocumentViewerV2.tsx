@@ -55,7 +55,7 @@ import { LoadingScreen } from './LoadingScreen'
 import { OpenActionError } from './OpenActionError'
 import { SessionStatus } from './SessionStatus'
 import { SquashSignatureCheckModal } from './SquashSignatureCheckModal'
-import { WordCountOverlay, useWordCountState } from './WordCount'
+import { useWordCountState } from './WordCount'
 import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 
 export type DocumentViewerV2Props = {
@@ -236,7 +236,12 @@ export function DocumentViewerV2({
   useStopFollowUps(session, showModal)
   useSessionTelemetry(session, 'private')
   useLeaveWarning(session)
-  useEditorBasicsInSync(exportInvoker, { isDarkMode, userName, suggestionsEnabled })
+  useEditorBasicsInSync(exportInvoker, {
+    isDarkMode,
+    userName,
+    suggestionsEnabled,
+    wordCountEnabled: wordCount.isShown,
+  })
   usePrintShortcut(exportInvoker ? print : undefined)
   const receivePresenceFromEditor = usePresenceBridge(session, editorInvoker)
 
@@ -309,7 +314,6 @@ export function DocumentViewerV2({
           />
           {waitingForActivity && <IdleActivityCatcher />}
         </div>
-        {revealed && <WordCountOverlay wordCount={wordCount} />}
         {isDebugMode && session && 'squash' in session && snapshot && exportInvoker && (
           <DocumentDebugMenu session={session} snapshot={snapshot} editorInvoker={exportInvoker} />
         )}

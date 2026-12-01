@@ -164,6 +164,17 @@ describe('DocsAdapter runtime services', () => {
     expect(host.dependencies.isDevOrBlack()).toBe(true)
   })
 
+  it("turns the editor's word count on and off as the host syncs it, off until then", () => {
+    const host = setup()
+    expect(host.dependencies.wordCountEnabled).toBe(false)
+
+    act(() => host.application.syncedState.setProperty('wordCountEnabled', true))
+    expect(host.dependencies.wordCountEnabled).toBe(true)
+
+    act(() => host.application.syncedState.setProperty('wordCountEnabled', false))
+    expect(host.dependencies.wordCountEnabled).toBe(false)
+  })
+
   it('turns page breaks on from the DocsPageBreaksEnabled flag', async () => {
     const host = setup({ enabledFlags: ['DocsPageBreaksEnabled'] })
 

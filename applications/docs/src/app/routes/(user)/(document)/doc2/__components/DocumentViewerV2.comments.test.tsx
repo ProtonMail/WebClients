@@ -409,13 +409,15 @@ describe('DocumentViewerV2 comments', () => {
   })
 
   test('Suggesting follows DocsSuggestionsDisabled while the page is open', async () => {
+    const lastSuggestionsCall = () =>
+      mockEditor.syncProperty.mock.calls.filter(([property]) => property === 'suggestionsEnabled').at(-1)
     const view = await renderRevealed()
-    expect(mockEditor.syncProperty).toHaveBeenLastCalledWith('suggestionsEnabled', true)
+    expect(lastSuggestionsCall()).toEqual(['suggestionsEnabled', true])
 
     mockFlags.add('DocsSuggestionsDisabled')
     view.rerender()
 
-    await waitFor(() => expect(mockEditor.syncProperty).toHaveBeenLastCalledWith('suggestionsEnabled', false))
+    await waitFor(() => expect(lastSuggestionsCall()).toEqual(['suggestionsEnabled', false]))
   })
 
   test("the editor's suggestion calls reach the session's comments, and answer once the server takes them", async () => {

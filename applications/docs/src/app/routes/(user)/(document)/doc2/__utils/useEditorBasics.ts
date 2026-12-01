@@ -70,12 +70,17 @@ export function sendEditorBasics(
 }
 
 /**
- * Keeps an open editor's theme, the user's name and whether it offers Suggesting in sync with the app's, once the
- * Loader has given it them. Its first run repeats them, which changes nothing.
+ * Keeps an open editor's theme, the user's name, whether it offers Suggesting and whether it draws its word count pill
+ * in sync with the app's, once the Loader has given it them. Its first run repeats them, which changes nothing.
  */
 export function useEditorBasicsInSync(
   editorInvoker: BasicsEditor | undefined,
-  { isDarkMode, userName, suggestionsEnabled }: Pick<EditorBasics, 'isDarkMode' | 'userName' | 'suggestionsEnabled'>,
+  {
+    isDarkMode,
+    userName,
+    suggestionsEnabled,
+    wordCountEnabled,
+  }: Pick<EditorBasics, 'isDarkMode' | 'userName' | 'suggestionsEnabled'> & { wordCountEnabled: boolean },
 ) {
   const { logger } = useApplication()
 
@@ -94,4 +99,10 @@ export function useEditorBasicsInSync(
       ?.syncProperty('suggestionsEnabled', suggestionsEnabled)
       .catch((error) => logger.warn('Failed to give the editor the suggestions setting', error))
   }, [editorInvoker, logger, suggestionsEnabled])
+
+  useEffect(() => {
+    editorInvoker
+      ?.syncProperty('wordCountEnabled', wordCountEnabled)
+      .catch((error) => logger.warn('Failed to give the editor the word count setting', error))
+  }, [editorInvoker, logger, wordCountEnabled])
 }

@@ -21,7 +21,7 @@ const domFiles = [
   'src/app/routes/**/doc2/__utils/comments/verifyCommentSignature.test.ts',
   'src/app/components/document/public/utils.test.ts',
   // Hook specs that render with Testing Library or read window
-  'src/app/**/{useDriveSharing,useSyncCanOrganizeToEditor,useDocsBookmarks,useChangeAddressWhenPubliclyShared,useRowSelection,useUnloadGuardedApi,useDoubleClick,useIsNarrow,useIsDarkThemeMode,useHomepageLocalization}.test.ts',
+  'src/app/**/{useDriveSharing,useSyncToEditor,useDocsBookmarks,useChangeAddressWhenPubliclyShared,useRowSelection,useUnloadGuardedApi,useDoubleClick,useIsNarrow,useIsDarkThemeMode,useHomepageLocalization}.test.ts',
 ]
 
 // The projects do not use `extends: true`: it measured 4-6x slower on import (see docs-core).

@@ -46,7 +46,7 @@ vi.mock('@proton/drive/public/moveItemsModal', () => ({
   useMoveItemsModal: () => ({ moveItemsModal: null, showMoveItemsModal: vi.fn() }),
 }))
 vi.mock('./useDriveSharing', () => ({ useDriveSharing: () => ({ sharing: undefined, failed: false, retry: vi.fn() }) }))
-vi.mock('./useSyncCanOrganizeToEditor', () => ({ useSyncCanOrganizeToEditor: () => {} }))
+vi.mock('./useSyncToEditor', () => ({ useSyncToEditor: () => {} }))
 
 const mockExportAndDownload = vi.fn(async (..._args: unknown[]) => {})
 const editorController = {

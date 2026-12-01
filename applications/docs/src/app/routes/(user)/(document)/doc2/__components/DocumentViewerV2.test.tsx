@@ -158,6 +158,7 @@ vi.mock('./DocumentHeaderV2', () => ({
     exportInvoker,
     status,
     onFileMenuAction,
+    wordCount,
   }: {
     node: { uid: string }
     role: string
@@ -165,12 +166,15 @@ vi.mock('./DocumentHeaderV2', () => ({
     exportInvoker?: object
     status?: ReactNode
     onFileMenuAction: (action: FileMenuAction) => void
+    wordCount: { setIsShown: (update: (shown: boolean) => boolean) => void }
   }) => (
     <div>
       {`Header for ${node.uid} as ${role}, ${editorInvoker ? 'with' : 'without'} the editor`}
       <span data-testid="header-exports">{exportInvoker ? 'exports enabled' : 'exports disabled'}</span>
       {/* The title menu's item, which its own tests show disabled until the editor shows the document */}
       <button onClick={() => onFileMenuAction({ type: 'see-version-history' })}>See version history</button>
+      {/* The title menu's word count toggle, as its own tests show it */}
+      <button onClick={() => wordCount.setIsShown((shown) => !shown)}>Display word count</button>
       {status}
     </div>
   ),
@@ -612,6 +616,28 @@ describe('DocumentViewerV2', () => {
 
     expect(mockEditorCalls.indexOf('syncProperty:userName')).toBeGreaterThan(-1)
     expect(mockEditorCalls.indexOf('syncProperty:userName')).toBeLessThan(mockEditorCalls.indexOf('initializeEditor'))
+  })
+
+  test("draws no word count pill of its own, and the title menu's toggle turns the editor's on and off", async () => {
+    await renderRevealed(createSession())
+    const { editorInvoker } = vi.mocked(ClientEditorBridge).mock.results.at(-1)!.value
+    const wordCountEnabledCalls = () =>
+      editorInvoker.syncProperty.mock.calls.filter(([property]: [string]) => property === 'wordCountEnabled')
+    await act(async () =>
+      mockClientHandler.reportWordCount({
+        document: { wordCount: 2, characterCount: 9, nonWhitespaceCharacterCount: 8 },
+      }),
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Display word count' }))
+    expect(screen.queryByTestId('word-count-overlay')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Display word count' }))
+
+    expect(wordCountEnabledCalls()).toEqual([
+      ['wordCountEnabled', false],
+      ['wordCountEnabled', true],
+      ['wordCountEnabled', false],
+    ])
   })
 
   test.each<[SessionStatus, string]>([

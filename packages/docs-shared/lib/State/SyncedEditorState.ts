@@ -20,6 +20,8 @@ export interface SyncedEditorStateValues {
    * folder shared with them, never one shared with them directly. The client asks Drive, so it is false until Drive answers.
    */
   canOrganize: boolean
+  /** Whether the editor draws the word count pill: the document title menu's toggle, off by default */
+  wordCountEnabled: boolean
 }
 
 const DefaultValues: SyncedEditorStateValues = {
@@ -28,6 +30,7 @@ const DefaultValues: SyncedEditorStateValues = {
   suggestionsEnabled: true,
   receivedEverythingFromRTS: false,
   canOrganize: false,
+  wordCountEnabled: false,
 }
 
 /**

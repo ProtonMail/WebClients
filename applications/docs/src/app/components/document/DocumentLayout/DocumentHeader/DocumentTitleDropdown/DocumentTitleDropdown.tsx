@@ -65,7 +65,7 @@ import { WordCountIcon } from '../icons'
 import { BetaFeatureBadge } from '../BetaFeatureBadge'
 import { useSheetImportModal } from './SheetImportModal'
 import { useDriveSharing } from './useDriveSharing'
-import { useSyncCanOrganizeToEditor } from './useSyncCanOrganizeToEditor'
+import { useSyncToEditor } from './useSyncToEditor'
 import { downloadLogsAsJSON } from '~/utils/downloadLogs'
 import { useEvent } from '~/utils/misc'
 import { useIsSheetsEnabled, useIsDownloadLogsAllowed, useIsODTEnabled } from '~/utils/flags'
@@ -130,7 +130,8 @@ export function DocumentTitleDropdown({
   // The homepage's `DocContextMenu.tsx` `canOrganize`, for documents and spreadsheets alike. Until Drive answers, moving,
   // renaming and trashing wait
   const canOrganize = documentState.getProperty('userRole').canEdit() && sharing?.isSharedDirectly === false
-  useSyncCanOrganizeToEditor(documentState, application.syncedEditorState, canOrganize)
+  useSyncToEditor(documentState, application.syncedEditorState, 'canOrganize', canOrganize)
+  useSyncToEditor(documentState, application.syncedEditorState, 'wordCountEnabled', wordCount.enabled)
   // Drive refuses to restore a document shared with the user, however it was shared: only its owner restores it
   const canRestore = sharing?.isSharedWithMe === false
 
