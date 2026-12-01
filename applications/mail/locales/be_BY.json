@@ -384,6 +384,9 @@
       "Create alias": [
         "Стварыць псеўданім"
       ],
+      "Create an alias": [
+        "Стварыць псеўданім"
+      ],
       "Create and copy alias": [
         "Стварыць і скапіяваць псеўданім"
       ],
@@ -483,6 +486,9 @@
       "Dismiss": [
         "Адхіліць"
       ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
       "Display navigation bar": [
         "Паказваць панэль навігацыі"
       ],
@@ -494,6 +500,9 @@
       ],
       "Done": [
         "Гатова"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "панізіць да ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Спампаваць"
@@ -683,6 +692,9 @@
       ],
       "Go to label": [
         "Перайсці ў меткі"
+      ],
+      "Go to my inbox": [
+        "Перайсці ў паштовую скрыню"
       ],
       "Go to next page": [
         "Перайсці на наступную старонку"
@@ -1056,6 +1068,9 @@
       "Next": [
         "Далей"
       ],
+      "Next contact": [
+        "Наступны кантакт"
+      ],
       "Next conversation": [
         "Наступная размова"
       ],
@@ -1097,6 +1112,9 @@
       ],
       "Open debug menu": [
         "Адкрыць меню адладкі"
+      ],
+      "Open Mailing lists": [
+        "Адкрыць спіс рассылак"
       ],
       "Open navigation": [
         "Адкрыць панэль навігацыі"
@@ -1599,6 +1617,9 @@
       "Trust": [
         "Давяраць"
       ],
+      "Trust key": [
+        "Давяраць ключу"
+      ],
       "Trust public key": [
         "Давяраць адкрытаму ключу"
       ],
@@ -1643,6 +1664,12 @@
       ],
       "Unsubscribe": [
         "Адпісацца"
+      ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Адпісацца ад ${ selectedCount }",
+        "Адпісацца ад ${ selectedCount }",
+        "Адпісацца ад ${ selectedCount }",
+        "Адпісацца ад ${ selectedCount }"
       ],
       "Unsubscribed": [
         "Падпіска скасавана"
@@ -5139,6 +5166,9 @@
       "Failed to load subscription data. Please try again later.": [
         "Не ўдалося загрузіць даныя падпіскі. Паўтарыце спробу пазней."
       ],
+      "Failed to load the membership": [
+        "Не ўдалося загрузіць удзел"
+      ],
       "Failed to load the membership data": [
         "Не ўдалося загрузіць даныя ўдзелу"
       ],
@@ -7168,6 +7198,12 @@
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } у ${ formattedTime }"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } дзень",
+        "${ daysRemaining } дні",
+        "${ daysRemaining } дзён",
+        "${ daysRemaining } дзён"
+      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } размова будзе пазначана як:",
         "${ elementsCount } размовы будзе пазначана як:",
@@ -7287,6 +7323,12 @@
         "${ n } непрачытаныя размовы",
         "${ n } непрачытаных размоў",
         "${ n } непрачытаных размоў"
+      ],
+      "${ n } unread message": [
+        "${ n } непрачытанае паведамленне",
+        "${ n } непрачытаныя паведамленні",
+        "${ n } непрачытаных паведамленняў",
+        "${ n } непрачытаных паведамленняў"
       ],
       "${ name } in ${ parentName }": [
         "${ name } у ${ parentName }"
@@ -7498,9 +7540,6 @@
       "1 vault per user": [
         "1 сховішча на карыстальніка"
       ],
-      "A new or separate address": [
-        "Новы асобны адрас"
-      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Нумар тэлефона можа быць выкарыстаны для спраўджання аднаго ўліковага запісу ${ BRAND_NAME }"
       ],
@@ -7512,9 +7551,6 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Бяспечнае падключэнне неабходна пры аддаленай працы. VPN абараняе даныя кампаніі ад кіберпагроз і захоўвае прыватнасць вашай працы."
-      ],
-      "A specific feature (tell us)": [
-        "Пэўная функцыя (падзяліцеся з намі)"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Карыстальнік - гэта ўліковы запіс, які звязаны з асобным імем карыстальніка, паштовай скрыняй і асобай"
@@ -7759,6 +7795,9 @@
       "Balance from your previous subscription": [
         "Баланс з вашай папярэдняй падпіскі"
       ],
+      "Based only on which emails you've opened.": [
+        "Заснавана толькі на тым, якія лісты вы адкрывалі."
+      ],
       "Basic navigation and actions remain available regardless of keyboard shortcuts being active or not in the settings.": [
         "Асноўныя функцыі навігацыі і дзеянні застаюцца даступнымі незалежна ад таго, актыўныя спалучэнні клавіш у наладах або не."
       ],
@@ -7818,6 +7857,9 @@
       ],
       "Change your theme": [
         "Змяніце тэму"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Перадумалі? Знайдзіце яго ў ${ unsubscribedLink }"
       ],
       "Checked Proton support": [
         "Праверана падтрымкай Proton"
@@ -7884,6 +7926,9 @@
       ],
       "Copied to clipboard": [
         "Скапіявана ў буфер абмену"
+      ],
+      "Copy one-time codes from recent emails in one click": [
+        "Капіяванне аднаразовых кодаў з нядаўніх лістоў адным націскам"
       ],
       "Copy the link to clipboard": [
         "Скапіяваць спасылку ў буфер абмену"
@@ -8022,6 +8067,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Вы сапраўды хочаце паўторна падпісаць кантактныя звесткі?"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Вы сапраўды хочаце захаваць гэта далучэнне?"
       ],
       "Document lookup failed": [
         "Збой пошуку дакумента"
@@ -8356,12 +8404,6 @@
       "How hide-my-email aliases works": [
         "Як працуюць псеўданімы Hide-my-email"
       ],
-      "I didn't have one": [
-        "Няма нічога з гэтага"
-      ],
-      "I use other Proton products": [
-        "Я выкарыстоўваю іншыя прадукты Proton"
-      ],
       "I'll go through last week's mail and pull out what actually needs a reply, so you can deal with it in one go.": [
         "Я прагледжу пошту мінулага тыдня і выберу толькі тыя лісты, на якія сапраўды варта адказаць. Такім чынам вы зможаце разабрацца з імі адразу."
       ],
@@ -8517,9 +8559,6 @@
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Даведайцеся, што рабіць ${ dataLeakedLink }"
-      ],
-      "Leave Big Tech": [
-        "Развітайцеся з буйнымі тэхналагічнымі кампаніямі"
       ],
       "Left to Right": [
         "Злева направа"
@@ -8689,9 +8728,6 @@
       "No action selected": [
         "Дзеянне не выбрана"
       ],
-      "No ads": [
-        "Без рэкламы"
-      ],
       "No booking pages yet": [
         "Старонкі браніравання пакуль адсутнічаюць"
       ],
@@ -8829,9 +8865,6 @@
       ],
       "Organization size": [
         "Памер арганізацыі"
-      ],
-      "Other (tell us)": [
-        "Іншае (падзяліцеся з намі)"
       ],
       "Other accounts": [
         "Іншыя ўліковыя запісы"
@@ -8985,9 +9018,6 @@
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "Абараняйце сваю электронную пошту ад уцечкі ў спіс рассылкі або спамераў з дапамогай ${ hideMyEmailAliasesLink }."
-      ],
-      "Protection from hackers and leaks": [
-        "Абарона ад хакераў і ўцечак"
       ],
       "Public sharing of documents is not yet supported.": [
         "Публічнае абагульванне дакументаў пакуль не падтрымліваецца."
@@ -9310,9 +9340,6 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Некаторыя вэб-сайты і сэрвісы з трансляцыямі блакіруюць змесціва па рэгіёнах. VPN дазваляе абысці гэтыя абмежаванні і атрымаць свабодны доступ у інтэрнэт."
       ],
-      "Someone recommended it": [
-        "Нехта рэкамендаваў гэта"
-      ],
       "Sorry, this message does not exist or has already expired.": [
         "Прабачце, але гэтага паведамлення не існуе або яно ўжо пратэрмінавана."
       ],
@@ -9336,9 +9363,6 @@
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Уключыце наступныя налады VPN, каб заставацца падключанымі без асаблівых намаганняў:"
-      ],
-      "Stop companies reading my emails": [
-        "Забараніць кампаніям чытаць мае лісты"
       ],
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Магчымасці сховішча не падтрымліваюцца ў гэтым браўзеры. Гэта падтрымка неабходна, каб уключыць пошук па змесціве."
@@ -9387,9 +9411,6 @@
       ],
       "Sync and manage files with the ${ DRIVE_APP_NAME } app. Create and share documents in ${ DOCS_APP_NAME }, and securely store them. All on ${ ios }, ${ android } and ${ desktop }.": [
         "Сінхранізуйце і кіруйце файламі з дапамогай праграмы ${ DRIVE_APP_NAME }. Стварайце і абагульвайце дакументы ў ${ DOCS_APP_NAME }, а потым бяспечна захоўвайце іх. Праграмы даступны для ${ ios }, ${ android } і ${ desktop }."
-      ],
-      "Tell us more (optional)": [
-        "Падзяліцеся дадатковай інфармацыяй (неабавязкова)"
       ],
       "Temporarily unavailable due to high demand. Please try again later.": [
         "Часова недаступна з прычыны высокага попыту. Паўтарыце спробу пазней."
@@ -9943,17 +9964,8 @@
       "When you're traveling or using public WiFi, connect to ${ VPN_APP_NAME } to prevent anyone from tracking your online activity or stealing your data. It's free.": [
         "Падключайцеся да ${ VPN_APP_NAME }, каб прадухіліць адсочванне вашай актыўнасці ў інтэрнэце або крадзеж вашых даных падчас падарожжаў або выкарыстання публічных сетак Wi-Fi. Гэта абсалютна бясплатна."
       ],
-      "Which feature? (optional)": [
-        "Якую функцыю? (неабавязкова)"
-      ],
-      "Which provider?": [
-        "Які пастаўшчык?"
-      ],
       "With new email categories, only important messages land in your primary inbox. Everything else is organized into categories.": [
         "З новымі катэгорыямі электроннай пошты толькі важныя паведамленні трапляюць у асноўную паштовую скрыню. Усё астатняе размяркоўваецца па катэгорыях."
-      ],
-      "Work or business": [
-        "Праца або бізнес"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "Ці хочаце вы атрымаць новы код спраўджання або скарыстацца альтэрнатыўным спосабам праверкі?"
@@ -9966,6 +9978,9 @@
       ],
       "writing assistant iframe": [
         "iframe памочніка ў напісанні"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Ліцэнзіі на памочніка ў напісанні больш не прадаюцца."
       ],
       "Yearly": [
         "Штогод"
@@ -10212,6 +10227,9 @@
       ],
       "You've reached the maximum number of booking pages available in your plan.": [
         "Вы дасягнулі максімальнай колькасці старонак браніравання, якія даступны на вашым тарыфным плане."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Вы былі адпісаны ад ${ name }."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Ваш уліковы запіс ${ BRAND_NAME } у цяперашні час прыпынены. На 29 дзень лісты больш не будуць трапляць у вашу паштовую скрыню, а абагуленыя спасылкі на воблачным дыску будуць заблакіраваны, і вы больш не зможаце запампоўваць новыя файлы. Для ўзнаўлення звычайнага абслугоўвання, аплаціце ўсе неаплачаныя рахункі."
@@ -10652,6 +10670,9 @@
       ],
       "${ boldActive } Move all messages to ${ boldFolderName }": [
         "${ boldActive } Перамясціць усе паведамленні ў ${ boldFolderName }"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Пароль уліковага запісу ${ BRAND_NAME }"
       ],
       "${ BRAND_NAME } username": [
         "Імя карыстальніка ${ BRAND_NAME }"
@@ -11494,7 +11515,7 @@
         "Адпраўнік"
       ],
       "Share your availability with booking pages in ${ CALENDAR_APP_NAME }, and host secure meetings with ${ MEET_APP_NAME }.": [
-        "Абагуляйце сваю даступнасць з дапамогай старонак браніравання ў ${ CALENDAR_APP_NAME } і праводзьце бяспечныя сустрэчы з ${ MEET_APP_NAME }."
+        "Абагуліце сваю даступнасць з дапамогай старонак браніравання ў ${ CALENDAR_APP_NAME } і праводзьце бяспечныя сустрэчы з ${ MEET_APP_NAME }."
       ],
       "Sieve script": [
         "Сцэнарый Sieve"
@@ -12055,6 +12076,9 @@
       "Types of recovery methods": [
         "Тыпы спосабаў аднаўлення"
       ],
+      "Unsubscribed": [
+        "скасаванай падпісцы"
+      ],
       "Views": [
         "Прагляды"
       ],
@@ -12157,6 +12181,21 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "Двухкратнае выкарыстанне Basic"
+      ],
+      "5x Plus usage": [
+        "Выкарыстанне 5x Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту за карыстальніка"
+      ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
       ],
@@ -12175,19 +12214,37 @@
       "Limited image generation": [
         "Абмежаваная колькасць генерацый відарысаў"
       ],
+      "Limited messages and chat history": [
+        "Абмежаваная колькасць паведамленняў і гісторыі чата"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Абмежаваныя навыкі, праект і запланаваныя задачы"
+      ],
       "Maximum image generation": [
         "Максімальная колькасць генерацый відарысаў"
       ],
       "Maximum Skills and Projects": [
         "Максімальная колькасць навыкаў і праектаў"
       ],
+      "More image generation": [
+        "Больш генерацый відарысаў"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Больш навыкаў, праектаў і запланаваных заданняў"
+      ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
       ]
     },
     "lumo_2026: Info": {
+      "For coding and building": [
+        "Для праграмавання і распрацоўкі"
+      ],
       "For everyday chats": [
         "Для штодзённых чатаў"
+      ],
+      "For getting more done": [
+        "Для таго, каб зрабіць больш працы"
       ]
     },
     "Mail import summary": {
@@ -12647,6 +12704,12 @@
         "${ n } карыстальніцкія дамены электроннай пошты",
         "${ n } карыстальніцкіх даменаў электроннай пошты",
         "${ n } карыстальніцкіх даменаў электроннай пошты"
+      ],
+      "${ n } device": [
+        "${ n } прылада",
+        "${ n } прылады",
+        "${ n } прылад",
+        "${ n } прылад"
       ],
       "${ n } email address": [
         "${ n } адрас электроннай пошты",
@@ -13510,6 +13573,29 @@
         "Падтрымка для ${ n } карыстальніцкіх даменаў электроннай пошты"
       ]
     },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } ліст за апошнія 30 дзён. Не адкрыта.",
+        "${ count } лісты за апошнія 30 дзён. Не адкрыта.",
+        "${ count } лістоў за апошнія 30 дзён. Не адкрыта.",
+        "${ count } лістоў за апошнія 30 дзён. Не адкрыта."
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "${ count } ліст за апошнія 30 дзён. Часта адкрываўся.",
+        "${ count } лісты за апошнія 30 дзён. Часта адкрываліся.",
+        "${ count } лістоў за апошнія 30 дзён. Часта адкрываліся.",
+        "${ count } лістоў за апошнія 30 дзён. Часта адкрываліся."
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "${ count } ліст за апошнія 30 дзён. Адкрываўся час ад часу.",
+        "${ count } лісты за апошнія 30 дзён. Адкрываліся час ад часу.",
+        "${ count } лістоў за апошнія 30 дзён. Адкрываліся час ад часу.",
+        "${ count } лістоў за апошнія 30 дзён. Адкрываліся час ад часу."
+      ],
+      "No emails in the last 30 days.": [
+        "Няма лістоў за апошнія 30 дзён."
+      ]
+    },
     "ngc_access_banner: action": {
       "Try it now": [
         "Паспрабуйце цяпер"
@@ -13779,6 +13865,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "Іншы сэрвіс прыватнай электроннай пошты (напрыклад, Tuta)"
+      ],
       "Anytime, anywhere access": [
         "Доступ у любы час і ў любым месцы"
       ],
@@ -13787,6 +13876,9 @@
       ],
       "browser": [
         "браўзер"
+      ],
+      "Choose your inbox layout": [
+        "Выберыце макет для папкі Уваходныя"
       ],
       "Clear out deleted and spam emails after 30 days.": [
         "Выдаленне перамешчаных у сметніцу лістоў і спаму пасля 30 дзён."
@@ -13815,6 +13907,21 @@
       "Get notified if your password is compromised.": [
         "Атрымлівайце апавяшчэнні, калі ваш пароль будзе скампраметаваны."
       ],
+      "I don't want to use Big Tech anymore": [
+        "Я больш не хачу карыстацца буйнымі тэхналагічнымі кампаніямі"
+      ],
+      "I need a new email address": [
+        "Мне патрэбны новы адрас электроннай пошты"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Я карыстаюся іншымі праграмамі Proton або хачу, каб яны былі ўсе ў адным месцы"
+      ],
+      "I want an inbox without ads or spam": [
+        "Я хачу паштовую скрыню без рэкламы або спама"
+      ],
+      "I want my emails private and secure": [
+        "Я хачу, каб мае лісты заставаліся прыватнымі і абароненымі."
+      ],
       "Industry-leading spam protection": [
         "Адна з лепшых абарон ад спаму ў прамысловай галіне"
       ],
@@ -13833,6 +13940,15 @@
       "Next": [
         "Далей"
       ],
+      "None, this is my first email": [
+        "Не, гэта мой першы адрас электроннай пошты."
+      ],
+      "Others (tell us)": [
+        "Іншае (падзяліцеся з намі)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook або Hotmail"
+      ],
       "Protection from trackers": [
         "Абарона ад праграм сачэння"
       ],
@@ -13847,6 +13963,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Выбірайце кароткі і запамінальны адрас электроннай пошты."
+      ],
+      "Tell us in a few words": [
+        "Раскажыце нам у некалькіх словах"
       ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Для таго, каб пачаць працу выберыце бачнае імя. Менавіта яго ўбачаць карыстальнікі, калі вы адправіце ім ліст, запрашэнне на падзею або абагулены файл."
@@ -14132,12 +14251,32 @@
         "Тарыфны план ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Пацвердзіць паніжэнне тарыфнага плана"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Пакінуць ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } уліковы запіс карыстальніка",
         "${ n } уліковыя запісы карыстальніка",
         "${ n } уліковых запісаў карыстальніка",
         "${ n } уліковых запісаў карыстальніка"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } прылада на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылады на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } сховішча на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішчы на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка"
       ],
       "Activity log": [
         "Журнал актыўнасці"
@@ -14151,8 +14290,34 @@
       "File attachments (up to 10GB)": [
         "Далучаныя файлы (да 10 ГБ)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Без ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Адсутнічае кіраванне палітыкай"
+      ],
+      "No reporting": [
+        "Без справаздачы"
+      ],
       "Team policies": [
         "Палітыка каманды"
+      ],
+      "Unlimited devices": [
+        "Неабмежаваная колькасць прылад"
+      ],
+      "Unlimited seats": [
+        "Неабмежаваная колькасць ліцэнзій"
+      ],
+      "Unlimited vaults": [
+        "Неабмежаваная колькасць сховішчаў"
+      ],
+      "You'll lose access to:": [
+        "Вы страціце доступ да:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Панізіць да ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15768,6 +15933,9 @@
       "Email tracking protection": [
         "Абарона ад праграм сачэння электроннай пошты"
       ],
+      "Keep your inbox this tidy": [
+        "Падтрыманне парадку ў вашай паштовай скрыні"
+      ],
       "Schedule send": [
         "Запланаваць адпраўку"
       ],
@@ -16355,6 +16523,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "Файл «${ name }» захаваны ў ${ DRIVE_APP_NAME }"
+      ],
       "${ count } conversation deleted": [
         "Выдалена ${ count } размова",
         "Выдалена ${ count } размовы",
@@ -16501,6 +16672,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } AI assistant disabled": [
         "Памочнік ШІ ${ LUMO_SHORT_APP_NAME } адключаны"
+      ],
+      "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
+        "Памочнік ШІ ${ LUMO_SHORT_APP_NAME } уключаны"
       ],
       "Address copied to clipboard": [
         "Адрас скапіяваны ў буфер абмену"
@@ -17415,6 +17589,9 @@
       "Help center": [
         "Даведачны цэнтр"
       ],
+      "Hide this reminder?": [
+        "Схаваць гэты напамін?"
+      ],
       "Hide your email with ${ PASS_APP_NAME }": [
         "Схавайце сваю электронную пошту з дапамогай ${ PASS_APP_NAME }"
       ],
@@ -17544,6 +17721,9 @@
       "Mark messages as unread": [
         "Пазначыць паведамленні як непрачытаныя"
       ],
+      "Meet Mailing lists": [
+        "Пазнаёмцеся са спісам рассылак"
+      ],
       "Merge contacts": [
         "Аб'яднанне кантактаў"
       ],
@@ -17672,6 +17852,9 @@
       ],
       "No-reply address detected": [
         "Выяўлены адрас без адказу"
+      ],
+      "Not opened in a while": [
+        "Даўно не адкрываліся"
       ],
       "Notes": [
         "Нататкі"
@@ -17910,6 +18093,9 @@
       "Snooze:": [
         "Адкладанне:"
       ],
+      "Special offer": [
+        "Спецыяльная прапанова"
+      ],
       "Start a new import": [
         "Пачаць новае імпартаванне"
       ],
@@ -18063,6 +18249,12 @@
       "You can now create unlimited folders and labels": [
         "Цяпер вы можаце ствараць неабмежаваную колькасць папак і метак"
       ],
+      "You open these sometimes": [
+        "Часам вы іх адкрываеце"
+      ],
+      "You read these often": [
+        "Вы часта чытаеце гэта"
+      ],
       "You're in control": [
         "Цяпер вы кантралюеце сітуацыю"
       ],
@@ -18083,6 +18275,15 @@
       ],
       "Your free trial has ended": [
         "Час пробнага перыяду завяршыўся"
+      ],
+      "Your Gmail newsletters are here": [
+        "Ваша рассылка Gmail знаходзіцца тут"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "Цяпер кіраваць вашымі рассылкамі Gmail стала прасцей"
+      ],
+      "Your inbox just got lighter": [
+        "Цяпер непатрэбных лістоў у вашай паштовай скрыні стала менш"
       ],
       "Your inbox, automatically organized": [
         "Ваша паштовая скрыня, аўтаматычна арганізаваная"
@@ -18342,6 +18543,21 @@
       "Calendars": [
         "Календары"
       ],
+      "Custom email domains": [
+        "Карыстальніцкія дамены электроннай пошты"
+      ],
+      "Email addresses": [
+        "Адрасы электроннай пошты"
+      ],
+      "Hide-my-email aliases": [
+        "Псеўданімы Hide-my-email"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Новыя сэрвісы ${ BRAND_NAME } без дадатковай платы"
+      ],
+      "Password vaults": [
+        "Сховішчы пароляў"
+      ],
       "Premium Mail, Calendar, Drive and Pass": [
         "Прэміяльныя Mail, Calendar, Drive і Pass"
       ],
@@ -18353,6 +18569,12 @@
       ],
       "Subscribers only": [
         "Толькі падпісчыкі"
+      ],
+      "Ultra servers": [
+        "Серверы Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Уключае серверы Ultra, якія зарэзерваваныя для вас"
       ],
       "Unlimited": [
         "Неабмежавана"

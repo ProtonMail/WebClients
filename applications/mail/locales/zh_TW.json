@@ -1239,6 +1239,9 @@
       "Save": [
         "儲存"
       ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "儲存 ${ name } 至 ${ DRIVE_APP_NAME }"
+      ],
       "Saving${ ellipsis }": [
         "正在儲存${ ellipsis }"
       ],
@@ -6912,9 +6915,6 @@
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "遠端工作時，安全連線至關重要。VPN 可保護公司資料免受網路威脅，並保持您的工作私密。"
       ],
-      "A specific feature (tell us)": [
-        "一個特定功能(告訴我們)"
-      ],
       "A user is an account associated with a single username, mailbox, and person": [
         "一位使用者意味著一個帳號與單一使用者名稱、信箱及個人對應"
       ],
@@ -7009,7 +7009,7 @@
         "一切您所作的變更將會消失。"
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
-        "所有聯絡人將被匯入，至多 ${ maxContact }"
+        "所有聯絡人將被匯入，上限至多 ${ maxContact }"
       ],
       "American Express SafeKey logo": [
         "American Express SafeKey 標誌"
@@ -7923,9 +7923,6 @@
       "No action selected": [
         "未選取任何動作"
       ],
-      "No ads": [
-        "無廣告"
-      ],
       "No booking pages yet": [
         "尚無預定頁面"
       ],
@@ -8048,9 +8045,6 @@
       ],
       "Organization size": [
         "組織規模"
-      ],
-      "Other (tell us)": [
-        "其它 (告訴我們)"
       ],
       "Other accounts": [
         "其他帳號"
@@ -8501,6 +8495,9 @@
       ],
       "Surveillance": [
         "監視"
+      ],
+      "Survey answers are not end-to-end encrypted, please do not share any sensitive information.": [
+        "表單回復未使用端到端加密，請不要傳送任何敏感資訊。"
       ],
       "Symbols (#$&)": [
         "符號(#$&)"
@@ -9018,9 +9015,6 @@
       "When you're traveling or using public WiFi, connect to ${ VPN_APP_NAME } to prevent anyone from tracking your online activity or stealing your data. It's free.": [
         "當您旅遊或使用公共無線網路，連接至${ VPN_APP_NAME }以避免其他人追蹤您連線活動或竊取資料。它是免費的。"
       ],
-      "Which provider?": [
-        "哪個供應商?"
-      ],
       "With new email categories, only important messages land in your primary inbox. Everything else is organized into categories.": [
         "透過新的電子郵件分類，只有重要郵件會進入您的主要收件匣。其它訊息將被整理到不同的分類中。"
       ],
@@ -9245,6 +9239,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "您的免費試用已成功轉換為每月訂購授權。您的續訂日期為 ${ nextBillingDate }。"
+      ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "您的 Gmail 連線至此 ${ MAIL_APP_NAME } 位址"
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "您的硬體無法在本地運行寫作助手。嘗試在伺服器執行。"
@@ -10728,6 +10725,9 @@
       ]
     },
     "Link": {
+      "Activate": [
+        "啟用"
+      ],
       "Add a gift code": [
         "加入禮品代碼"
       ],
@@ -12488,6 +12488,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "其他私有電子郵件服務 (如 Tuta)"
+      ],
       "Anytime, anywhere access": [
         "任何時間，任何地點存取"
       ],
@@ -12542,6 +12545,12 @@
       "Next": [
         "下一步"
       ],
+      "Others (tell us)": [
+        "其它 (告訴我們)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook 或 Hotmail"
+      ],
       "Protection from trackers": [
         "保護免於追蹤"
       ],
@@ -12568,6 +12577,9 @@
       ],
       "You are all set!": [
         "設置完成！"
+      ],
+      "You can change this anytime in settings.": [
+        "您隨時都可以在您的設定中變更。"
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "您的網域${ domain }和${ subscriptionName }訂閱已就緒。"
@@ -12994,10 +13006,10 @@
         "合約條款"
       ],
       "The discount is valid for ${ renewalsWithCoupon } renewal.": [
-        "此折扣可適用續約訂購 ${ renewalsWithCoupon } 。"
+        "此折扣可適用續約訂購 ${ renewalsWithCoupon }。"
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "特殊折扣將套用於 ${ couponRedemptions } 個月。其後以 1 個月 ${ renewPriceStr } 自動續約。您可以在任何時候取消。"
+        "享受特惠折扣價長達 ${ couponRedemptions } 個月。其後每 1 個月將以 ${ renewPriceStr } 自動續約。您可以在任何時候取消。"
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "前 ${ subscriptionLength } 個月可享優惠價格。"
@@ -14314,6 +14326,9 @@
       "Email tracking protection": [
         "電郵追蹤防護"
       ],
+      "Keep your inbox this tidy": [
+        "保持您的收件匣如此整齊"
+      ],
       "Schedule send": [
         "排程送出"
       ],
@@ -14865,6 +14880,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "「儲存 ${ name } 」至 ${ DRIVE_APP_NAME }"
+      ],
       "${ count } conversation deleted": [
         "${ count } 則往來對話已刪除"
       ],
@@ -16252,6 +16270,9 @@
       "Snooze:": [
         "延後:"
       ],
+      "Special offer": [
+        "特別優惠"
+      ],
       "Start a new import": [
         "開始新匯入"
       ],
@@ -16551,6 +16572,9 @@
       ],
       "Version 6 OpenPGP key": [
         "Version 6 OpenPGP 金鑰"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的復原短語已過時。取得一個新的以確保您復原您的資料。"
       ]
     },
     "tooltip": {

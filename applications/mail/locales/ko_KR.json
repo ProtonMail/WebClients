@@ -1458,6 +1458,9 @@
       "Snooze": [
         "방해금지"
       ],
+      "Special Offer": [
+        "특별 제안"
+      ],
       "Star": [
         "별표"
       ],
@@ -5579,6 +5582,9 @@
       "You must set a name": [
         "이름을 반드시 설정해야 합니다"
       ],
+      "You reached the maximum number of connected addresses": [
+        "연결 가능한 주소 개수를 초과했습니다"
+      ],
       "You've reached the maximum character number. Please shorten your message.": [
         "최대 메시지 글자수 도달. 메시지의 글자 수를 줄여보세요."
       ],
@@ -6843,6 +6849,9 @@
       "${ currentProgress } out of ${ totalProgress }": [
         "${ currentProgress } / ${ totalProgress }"
       ],
+      "${ currentStep } of ${ steps }": [
+        "${ steps }단계 중 ${ currentStep }단계"
+      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } ${ formattedTime }"
       ],
@@ -7070,9 +7079,6 @@
       ],
       "1 vault per user": [
         "사용자 당 금고 1개"
-      ],
-      "A new or separate address": [
-        "새로운 혹은 별개 주소"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "전화번호는 오직 하나의 ${ BRAND_NAME } 계정의 인증에만 사용할 수 있습니다"
@@ -7851,9 +7857,6 @@
       "How hide-my-email aliases works": [
         "Hide-my-email 별칭 동작 원리"
       ],
-      "I use other Proton products": [
-        "다른 Proton 제품을 사용합니다"
-      ],
       "I'll go through last week's mail and pull out what actually needs a reply, so you can deal with it in one go.": [
         "지난 주 메일을 검토하여 실제로 답변이 필요한 것을 찾아드릴게요. 그러면 한 번에 처리하실 수 있습니다."
       ],
@@ -8175,9 +8178,6 @@
       "No action selected": [
         "선택한 액션 없음"
       ],
-      "No ads": [
-        "광고 없음"
-      ],
       "No booking pages yet": [
         "아직 설정된 예약 페이지가 없습니다"
       ],
@@ -8312,9 +8312,6 @@
       ],
       "Organization size": [
         "조직 크기"
-      ],
-      "Other (tell us)": [
-        "기타 (저희에게 알려주세요)"
       ],
       "Other accounts": [
         "다른 계정"
@@ -8462,9 +8459,6 @@
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "${ hideMyEmailAliasesLink }로 메일링 리스트나 스패머로 이메일이 유출되지 않도록 보호하세요."
-      ],
-      "Protection from hackers and leaks": [
-        "해킹과 유출로부터 보호"
       ],
       "Public sharing of documents is not yet supported.": [
         "문서의 공개 공유가 아직 지원되지 않습니다."
@@ -8747,9 +8741,6 @@
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "일부 웹사이트와 스트리밍 서비스는 지역별로 콘텐츠를 차단합니다. VPN을 사용하면 이러한 제한을 우회하고 인터넷에 자유롭게 접속할 수 있습니다."
-      ],
-      "Someone recommended it": [
-        "누군가 추천했어요"
       ],
       "Sorry, this message does not exist or has already expired.": [
         "죄송합니다. 이 메시지가 존재하지 않거나 이미 만료되었습니다."
@@ -9350,9 +9341,6 @@
       ],
       "With new email categories, only important messages land in your primary inbox. Everything else is organized into categories.": [
         "새로운 이메일 카테고리를 사용하면 중요한 메시지만 우선 순위 받은 편지함에 저장됩니다. 다른 모든 메시지는 카테고리로 정리됩니다."
-      ],
-      "Work or business": [
-        "업무 또는 비지니스"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "새 인증 코드를 받거나 다른 인증 방법을 사용하시겠습니까?"
@@ -11339,6 +11327,9 @@
       ],
       "Types of recovery methods": [
         "복구 방법 유형"
+      ],
+      "Unsubscribed": [
+        "구독 취소됨"
       ],
       "Views": [
         "보기"
@@ -14792,6 +14783,9 @@
       "Schedule send": [
         "예약 전송"
       ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "실제 주소 대신 이메일 별칭으로 뉴스레터를 구독해 보세요. 만약 이메일이 노출되었다면, 별칭을 끄기만 하면 그만이죠."
+      ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "이 이메일이 이제 회원님의 기본 주소입니다. 다른 주소에서 전송하려면 드롭다운을 여세요. "
       ],
@@ -15624,12 +15618,6 @@
       ],
       "Undo in progress": [
         "실행 취소 중"
-      ],
-      "Unsubscribed from ${ count } mailing list and moved its messages to Archive.": [
-        "${ count }개 메일링 리스트에서 구독을 취소했으며 메시지를 보관함으로 보냈습니다."
-      ],
-      "Unsubscribed from ${ count } mailing list.": [
-        "${ count }개 메일링 리스트에서 구독을 취소했습니다."
       ],
       "Verification successful": [
         "인증 성공"
@@ -17015,6 +17003,9 @@
       "Show side panel": [
         "사이드 패널 열기"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "일부 데이터가 잠겨 있습니다. 복구 방법을 사용하여 잠금 해제해야 합니다."
+      ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME }의 시스템 하위폴더가 별도로 폴더를 표시합니다"
       ],
@@ -17050,6 +17041,12 @@
       ],
       "Version 6 OpenPGP key": [
         "버전 6 OpenPGP 키"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "복구 파일이 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 파일을 다운로드하십시오."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "복구 키가 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 키를 생성하십시오."
       ]
     },
     "tooltip": {

@@ -375,6 +375,9 @@
       "Create alias": [
         "エイリアスを作成"
       ],
+      "Create an alias": [
+        "エイリアスを作成"
+      ],
       "Create and copy alias": [
         "エイリアスを作成してコピー"
       ],
@@ -479,6 +482,9 @@
       ],
       "Done": [
         "完了"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } へダウングレード"
       ],
       "Download": [
         "ダウンロード"
@@ -1077,6 +1083,9 @@
       "Open debug menu": [
         "デバッグメニューを開く"
       ],
+      "Open Mailing lists": [
+        "メーリングリストを開く"
+      ],
       "Open navigation": [
         "ナビゲーションを開く"
       ],
@@ -1574,6 +1583,9 @@
       ],
       "Trust": [
         "信頼する"
+      ],
+      "Trust key": [
+        "信頼された鍵"
       ],
       "Trust public key": [
         "公開鍵を信頼"
@@ -4904,6 +4916,9 @@
       "Could not unlock this item": [
         "このアイテムをアンロックできませんでした"
       ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "添付ファイルを ${ DRIVE_APP_NAME } に保存できませんでした。もう一度お試しください。"
+      ],
       "Creating documents in non-folders is not allowed": [
         "フォルダー以外の場所にドキュメントを作成することはできません"
       ],
@@ -5197,6 +5212,12 @@
       ],
       "Not a valid number": [
         "無効な番号です"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "この添付ファイルを保存するには、${ DRIVE_SHORT_APP_NAME } のストレージが不足しています。${ DRIVE_SHORT_APP_NAME } で空き容量を確保してから、もう一度お試しください。"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "この添付ファイルを保存するには、${ DRIVE_SHORT_APP_NAME } のストレージが不足しています。${ DRIVE_SHORT_APP_NAME } で空き容量を確保するか、管理者に問い合わせてストレージを追加してください。"
       ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "一部の連絡先にメールアドレスがありません: ${ noEmailsContactNamesList } "
@@ -6918,6 +6939,9 @@
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } の ${ formattedTime }"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 日"
+      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } 件の会話に次のラベルを付けます:"
       ],
@@ -7628,6 +7652,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "連絡先の詳細に再署名しますか?"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "この添付ファイルを保存しますか？"
       ],
       "Document in foundation-search index": [
         "foundation-search インデックス内のドキュメント"
@@ -8519,6 +8546,9 @@
       ],
       "Preferences updated": [
         "設定が更新されました"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "${ shortcut }を押すと${ MAIL_APP_NAME } をワンクリックで開けます。"
       ],
       "Preview failed to be loaded": [
         "プレビューの読み込みに失敗しました"
@@ -9429,6 +9459,9 @@
       "We'll send a new verification code to ${ strong }": [
         "新しい認証コードを ${ strong } に送信しました"
       ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Gmailからインポートしたニュースレターを、送信者ごとにまとめてメーリングリストに追加しました。ニュースレターの閲覧、受信の継続、配信の停止を1か所で行えます。"
+      ],
       "Web URL": [
         "Web URL"
       ],
@@ -9678,6 +9711,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } サブスクリプションは ${ PASS_SHORT_APP_NAME } Lifetime に置き換えられます。サブスクリプションの残高は、お客様のアカウントに追加されます。${ PASS_SHORT_APP_NAME } Lifetimeプランには更新価格はなく、1度の支払いで${ PASS_SHORT_APP_NAME } への生涯アクセスが得られます。"
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "まもなくアクセスが制限されます。${ PLAN_NAMES[PLANS.PASS_BUSINESS] }の特典を引き続き利用するには、${ subscribeLink } または ${ downgradeLink }。"
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "アカウントに少なくとも1つの期限切れの請求書があるため、アクセスが制限されます。${ payInvoiceLink }"
       ],
@@ -9711,8 +9747,14 @@
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "お客様の無料トライアルは月額サブスクリプションに移行されました。お客様の更新日は ${ nextBillingDate } です。"
       ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "無料トライアルはあと ${ daysRemainingText } で終了します。${ trialEndsOnFormatted } までに ${ subscribeLink } すると、${ PLAN_NAMES[PLANS.PASS_BUSINESS] } の特典を維持できます。"
+      ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "お使いの Gmail はこの ${ MAIL_APP_NAME } アドレスと連携します"
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Gmailのニュースレターは、個人のメールとは別に、送信者ごとにまとめられました。ニュースレターの閲覧、受信の継続、配信の停止を1か所で行えます。"
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "お客様のハードウェアはローカルでの執筆アシスタントの実行をサポートしていません。サーバーでの実行をお試しください。"
@@ -11986,6 +12028,9 @@
       "${ n } custom email domain": [
         "${ n } 件の独自メールドメイン"
       ],
+      "${ n } device": [
+        "${ n } 台のデバイス"
+      ],
       "${ n } email address": [
         "${ n } 件のメールアドレス / エイリアス"
       ],
@@ -12470,6 +12515,9 @@
       ],
       "For next-level password management and identity protection.": [
         "次のレベルのパスワード管理とアイデンティティ保護のために。"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小規模チーム向けの永久無料プラン。アカウントを安全に共有し、ユーザーを管理できます。"
       ],
       "Pay once, secure your passwords and identity forever.": [
         "一度だけの支払いで、パスワードとアイデンティティを永遠に保護します。"
@@ -13065,6 +13113,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "他のプライベートメールサービス（例：Tuta）"
+      ],
       "Anytime, anywhere access": [
         "いつでもどこでもアクセス"
       ],
@@ -13101,6 +13152,21 @@
       "Get notified if your password is compromised.": [
         "パスワードの安全性が損なわれた場合に通知を受け取る"
       ],
+      "I don't want to use Big Tech anymore": [
+        "もう大手テクノロジー企業のサービスを使いたくない"
+      ],
+      "I need a new email address": [
+        "新しいメールアドレスが必要です"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Protonの他のアプリを使っている、またはすべてを1か所にまとめたい"
+      ],
+      "I want an inbox without ads or spam": [
+        "広告や迷惑メールのない受信トレイが欲しい"
+      ],
+      "I want my emails private and secure": [
+        "メールのプライバシーと安全性を確保したい"
+      ],
       "Industry-leading spam protection": [
         "業界をリードするスパム対策"
       ],
@@ -13119,6 +13185,15 @@
       "Next": [
         "次"
       ],
+      "None, this is my first email": [
+        "いいえ、これが最初のメールです"
+      ],
+      "Others (tell us)": [
+        "その他（ご記入ください）"
+      ],
+      "Outlook or Hotmail": [
+        "OutlookまたはHotmail"
+      ],
       "Protection from trackers": [
         "トラッカーからの保護"
       ],
@@ -13133,6 +13208,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "より短く、覚えやすいメールアドレスを使い始めましょう。"
+      ],
+      "Tell us in a few words": [
+        "簡単に教えてください"
       ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "利用開始の前に、表示名を設定してください。あなたがメール送信した人や予定に招待した人、ファイルを共有した人に表示されます。"
@@ -13412,9 +13490,29 @@
         "${ upsellPlanTitle } プラン"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "ダウングレードの確認"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } を使い続ける"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } 個のユーザーアカウント"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "ユーザー1人あたり${ PASS_BASIC_DEVICES }台のデバイス"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最大${ PASS_BASIC_MAX_USERS }ユーザーまで"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "ユーザー1人あたり${ PASS_BASIC_VAULTS }個の保管庫"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } は無料です。アカウントは引き続き有効です。パスワード、パスキー、メモは保管庫に安全に保存され、いつでも自動入力できます。"
       ],
       "Activity log": [
         "アクティビティログ"
@@ -13428,8 +13526,34 @@
       "File attachments (up to 10GB)": [
         "添付ファイル (最大10GBまで)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME }なし"
+      ],
+      "No policy management": [
+        "ポリシー管理なし"
+      ],
+      "No reporting": [
+        "報告なし"
+      ],
       "Team policies": [
         "チームポリシー"
+      ],
+      "Unlimited devices": [
+        "無制限のデバイス"
+      ],
+      "Unlimited seats": [
+        "無制限のシート"
+      ],
+      "Unlimited vaults": [
+        "無制限の保管庫"
+      ],
+      "You'll lose access to:": [
+        "以下の機能にアクセスできなくなります："
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } へダウングレード"
       ]
     },
     "PassFamilyPlan2024": {
@@ -14937,8 +15061,14 @@
       "Email tracking protection": [
         "メールトラッキング防止"
       ],
+      "Keep your inbox this tidy": [
+        "受信トレイをすっきり保つ"
+      ],
       "Schedule send": [
         "送信予約"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "実際のメールアドレスの代わりにエイリアスを使用して、ニュースレターを購読しましょう。メールが増えすぎたらエイリアスを無効にできます。"
       ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "これは現在の既定のアドレスです。別のアドレスから送信する場合はドロップダウンを開いてください。 "
@@ -15488,6 +15618,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "「${ name }」を ${ DRIVE_APP_NAME } に保存しました"
+      ],
       "${ count } conversation deleted": [
         "${ count } 件の会話が削除されました"
       ],
@@ -15769,12 +15902,6 @@
       ],
       "Undo in progress": [
         "取り消し中"
-      ],
-      "Unsubscribed from ${ count } mailing list and moved its messages to Archive.": [
-        "${ count }件のメーリングリストを登録解除し、アーカイブに移動しました。"
-      ],
-      "Unsubscribed from ${ count } mailing list.": [
-        "メーリングリストから ${ count } 件を登録解除しました。"
       ],
       "Verification successful": [
         "検証に成功しました"
@@ -16109,6 +16236,9 @@
       ],
       "Block sender": [
         "差出人をブロック"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "プライバシーへのショートカットをブックマーク"
       ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Gmailを${ MAIL_APP_NAME }に取り込む"
@@ -16526,6 +16656,9 @@
       ],
       "Mark messages as unread": [
         "メッセージを未読にする"
+      ],
+      "Meet Mailing lists": [
+        "メーリングリストのご紹介"
       ],
       "Merge contacts": [
         "連絡先の統合"
@@ -17073,6 +17206,9 @@
       "Your free trial has ended": [
         "無料トライアルが終了しました"
       ],
+      "Your Gmail newsletters are here": [
+        "Gmailのニュースレターを取り込みました"
+      ],
       "Your Gmail newsletters, now easier to manage": [
         "Gmailのニュースレターをもっと簡単に管理"
       ],
@@ -17445,6 +17581,9 @@
       ],
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
         "添付ファイルの署名の検証に失敗しました。\n添付ファイルはダウンロードできますが、改ざんされている可能性があります。"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "添付ファイルの署名の検証に失敗しました。${ DRIVE_APP_NAME }に保存することはできますが、改ざんされている可能性があります。"
       ],
       "The contact data is corrupted and cannot be displayed.": [
         "連絡先データが壊れているため表示できません。"
