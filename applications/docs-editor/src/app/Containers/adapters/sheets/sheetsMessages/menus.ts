@@ -142,7 +142,6 @@ export function createMenusMessages(): Pick<
     },
     formatMenu: {
       Theme: c('sheets_2025:Spreadsheet editor menubar format menu').t`Theme`,
-      'Table formatting': c('sheets_2025:Spreadsheet editor menubar format menu').t`Table formatting`,
       'Cell styles': c('sheets_2025:Spreadsheet editor menubar format menu').t`Cell styles`,
       Number: c('sheets_2025:Spreadsheet editor menubar format menu').t`Number`,
       Text: c('sheets_2025:Spreadsheet editor menubar format menu').t`Text`,
@@ -163,6 +162,7 @@ export function createMenusMessages(): Pick<
       Clip: c('sheets_2025:Spreadsheet editor menubar format menu (wrapping)').t`Clip`,
       'Font size': c('sheets_2025:Spreadsheet editor menubar format menu').t`Font size`,
       'Merge cells': c('sheets_2025:Spreadsheet editor cell merge options').t`Merge cells`,
+      'Convert to table': c('sheets_2025:Spreadsheet editor menubar format menu').t`Convert to table`,
       'Conditional formatting': c('sheets_2025:Spreadsheet editor menubar format menu').t`Conditional formatting`,
       Clear: c('sheets_2025:Spreadsheet editor menubar format menu').t`Clear`,
       'Clear formatting': c('sheets_2025:Spreadsheet editor menubar format menu').t`Clear formatting`,
