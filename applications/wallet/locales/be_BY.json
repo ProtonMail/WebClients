@@ -130,6 +130,12 @@
       "Dismiss": [
         "Адхіліць"
       ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
+      "Don't show this again": [
+        "Больш не паказваць"
+      ],
       "Done": [
         "Гатова"
       ],
@@ -366,6 +372,9 @@
       ],
       "Skip to main content": [
         "Перайсці да асноўнага змесціва"
+      ],
+      "Special Offer": [
+        "Спецыяльная прапанова"
       ],
       "Submit": [
         "Адправіць"
@@ -2937,6 +2946,9 @@
       "default email address": [
         "прадвызначаны адрас электроннай пошты"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Скідкі разлічваюцца на падставе стандартнай платы за месяц. Ваша падпіска будзе аўтаматычна падаўжацца па стандартнай гадавой стаўцы пасля заканчэння перыяду аплаты."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Пазнаёмцеся з новымі функцыямі і пачніце выкарыстоўваць іх неадкладна!"
       ],
@@ -3231,6 +3243,9 @@
       "Writing assistant": [
         "Памочнік у напісанні"
       ],
+      "Writing assistant seats are no longer sold.": [
+        "Ліцэнзіі на памочніка ў напісанні больш не прадаюцца."
+      ],
       "You already have a free account": [
         "У вас ужо ёсць бясплатны ўліковы запіс"
       ],
@@ -3341,6 +3356,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Пароль уліковага запісу ${ BRAND_NAME }"
+      ],
       "${ BRAND_NAME } username": [
         "Імя карыстальніка ${ BRAND_NAME }"
       ],
@@ -3712,6 +3730,21 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "Двухкратнае выкарыстанне Basic"
+      ],
+      "5x Plus usage": [
+        "Выкарыстанне 5x Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту за карыстальніка"
+      ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
       ],
@@ -3730,19 +3763,37 @@
       "Limited image generation": [
         "Абмежаваная колькасць генерацый відарысаў"
       ],
+      "Limited messages and chat history": [
+        "Абмежаваная колькасць паведамленняў і гісторыі чата"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Абмежаваныя навыкі, праект і запланаваныя задачы"
+      ],
       "Maximum image generation": [
         "Максімальная колькасць генерацый відарысаў"
       ],
       "Maximum Skills and Projects": [
         "Максімальная колькасць навыкаў і праектаў"
       ],
+      "More image generation": [
+        "Больш генерацый відарысаў"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Больш навыкаў, праектаў і запланаваных заданняў"
+      ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
       ]
     },
     "lumo_2026: Info": {
+      "For coding and building": [
+        "Для праграмавання і распрацоўкі"
+      ],
       "For everyday chats": [
         "Для штодзённых чатаў"
+      ],
+      "For getting more done": [
+        "Для таго, каб зрабіць больш працы"
       ]
     },
     "mail_signup_2024: Info": {
@@ -3930,6 +3981,12 @@
         "${ n } карыстальніцкія дамены электроннай пошты",
         "${ n } карыстальніцкіх даменаў электроннай пошты",
         "${ n } карыстальніцкіх даменаў электроннай пошты"
+      ],
+      "${ n } device": [
+        "${ n } прылада",
+        "${ n } прылады",
+        "${ n } прылад",
+        "${ n } прылад"
       ],
       "${ n } email address": [
         "${ n } адрас электроннай пошты",
@@ -5965,6 +6022,9 @@
       "Simplify password management": [
         "Спрасціць кіраванне паролямі"
       ],
+      "Special offer": [
+        "Спецыяльная прапанова"
+      ],
       "Summary": [
         "Зводка"
       ],
@@ -6128,6 +6188,21 @@
       "Calendars": [
         "Календары"
       ],
+      "Custom email domains": [
+        "Карыстальніцкія дамены электроннай пошты"
+      ],
+      "Email addresses": [
+        "Адрасы электроннай пошты"
+      ],
+      "Hide-my-email aliases": [
+        "Псеўданімы Hide-my-email"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Новыя сэрвісы ${ BRAND_NAME } без дадатковай платы"
+      ],
+      "Password vaults": [
+        "Сховішчы пароляў"
+      ],
       "Premium Mail, Calendar, Drive and Pass": [
         "Прэміяльныя Mail, Calendar, Drive і Pass"
       ],
@@ -6139,6 +6214,12 @@
       ],
       "Subscribers only": [
         "Толькі падпісчыкі"
+      ],
+      "Ultra servers": [
+        "Серверы Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Уключае серверы Ultra, якія зарэзерваваныя для вас"
       ],
       "Unlimited": [
         "Неабмежавана"

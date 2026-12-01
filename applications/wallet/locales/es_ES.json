@@ -133,6 +133,9 @@
       "Dismiss notification": [
         "Descartar notificación"
       ],
+      "Don't show this again": [
+        "No mostrar esto de nuevo"
+      ],
       "Done": [
         "Hecho"
       ],
@@ -369,6 +372,9 @@
       ],
       "Skip to main content": [
         "Omitir al contenido principal"
+      ],
+      "Special Offer": [
+        "Oferta especial"
       ],
       "Submit": [
         "Enviar"
@@ -2905,6 +2911,9 @@
       "default email address": [
         "dirección de correo electrónico por defecto"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Los descuentos se calculan sobre el precio mensual estándar. Tu suscripción se renovará a la tarifa anual estándar cuando finalice el ciclo de facturación."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Descubre las nuevas funciones desbloqueadas y empieza a usarlas de inmediato."
       ],
@@ -3910,6 +3919,10 @@
         "${ n } dominio de correo electrónico personalizado",
         "${ n } dominios de correo electrónico personalizados"
       ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
+      ],
       "${ n } email address": [
         "${ n } dirección de correo electrónico",
         "${ n } direcciones/alias de correo electrónico"
@@ -4363,6 +4376,9 @@
       "For next-level password management and identity protection.": [
         "Para una gestión de contraseñas e identidad del más alto nivel."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis para siempre para equipos pequeños que quieran compartir cuentas de forma segura y gestionar usuarios."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Paga una vez y asegura tus contraseñas e identidad para siempre."
       ],
@@ -4406,11 +4422,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Protege tu calendario con cifrado de extremo a extremo. Incluye soporte para calendarios personalizados, calendarios compartidos y mucho más."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: crea, edita y colabora en documentos cifrados de extremo a extremo."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Protege tus archivos con almacenamiento cifrado en la nube. Incluye sincronización automática, intercambio de archivos cifrado y más."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Protege tus correos con cifrado de extremo a extremo. Incluye soporte para dominios de correo personalizados, 15 direcciones de correo, alias hide-my-email ilimitados y mucho más."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: crea, edita y colabora en hojas de cálculo cifradas de extremo a extremo."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Accede a contenidos bloqueados y navega de forma privada. Incluye ${ serversAndCountries }, las velocidades VPN más altas, acceso a servicios de streaming en todo el mundo, bloqueador de malware y publicidad, descargas rápidas de BitTorrent y más."
@@ -5741,6 +5763,9 @@
       "Cancel subscription?": [
         "¿Cancelar suscripción?"
       ],
+      "Captcha": [
+        "Captcha"
+      ],
       "Card verification": [
         "Verificación de la tarjeta"
       ],
@@ -5864,6 +5889,9 @@
       "Simplify password management": [
         "Simplifica la gestión de contraseñas"
       ],
+      "Special offer": [
+        "Oferta especial"
+      ],
       "Summary": [
         "Resumen"
       ],
@@ -5915,23 +5943,44 @@
         "Hoy"
       ]
     },
-    "tooltip": {
-      "${ LUMO_APP_NAME }: AI assistant that respects your privacy": [
-        "${ LUMO_APP_NAME }: Asistente de IA que respeta tu privacidad"
-      ],
-      "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }: Inicio de sesión seguro en todos tus dispositivos. Incluye alias ilimitados, uso compartido, 2FA integrado y más."
-      ]
-    },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Añade un método de recuperación de datos para desbloquearlos si olvidas tu contraseña."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Añade un correo electrónico o teléfono de recuperación para poder restablecer tu contraseña si la olvidas."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crea una frase de recuperación para poder recuperar tus datos si olvidas tu contraseña."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Genera una frase de recuperación para proteger tu cuenta frente a la pérdida de datos."
+      ],
       "If you purchased a gift code or received one from our support team, you can enter it here.": [
         "Si has comprado un código de regalo o recibido uno de nuestro equipo de soporte, puedes introducirlo aquí."
       ],
       "Instant AI assistance, human expert on hand!": [
         "Asistencia de IA al instante y un experto humano a tu disposición."
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Algunos de tus datos están bloqueados. Usa un método de recuperación para desbloquearlos."
+      ],
       "The new subscription cycle starts on ${ formattedTime }": [
         "El nuevo ciclo de suscripción comienza el ${ formattedTime }"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Tu archivo de recuperación está obsoleto. Descarga uno nuevo para poder seguir recuperando tus datos."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tu frase de recuperación está obsoleta. Genera una nueva para poder seguir recuperando tus datos."
+      ]
+    },
+    "tooltip": {
+      "${ LUMO_APP_NAME }: AI assistant that respects your privacy": [
+        "${ LUMO_APP_NAME }: Asistente de IA que respeta tu privacidad"
+      ],
+      "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
+        "${ PASS_APP_NAME }: Inicio de sesión seguro en todos tus dispositivos. Incluye alias ilimitados, uso compartido, 2FA integrado y más."
       ]
     },
     "Unknown sender": {

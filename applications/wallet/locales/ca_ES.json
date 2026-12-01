@@ -133,6 +133,9 @@
       "Dismiss notification": [
         "Descarta la notificació"
       ],
+      "Don't show this again": [
+        "No ho tornis a mostrar"
+      ],
       "Done": [
         "Fet"
       ],
@@ -369,6 +372,9 @@
       ],
       "Skip to main content": [
         "Ves al contingut principal"
+      ],
+      "Special Offer": [
+        "Oferta especial"
       ],
       "Submit": [
         "Envia"
@@ -1079,7 +1085,7 @@
         "Compra en curs"
       ],
       "Thank you for your purchase attempt for an Azteco voucher.\nAs soon as we receive your payment, we will create and redeem the voucher based on BTC price at that time.\nThen Azteco will send the BTC to your wallet.": [
-        "Gràcies per la compra d'un val Azteco.\nTan bon punt rebem el vostre pagament, crearem i bescanviarem el val en funció del preu BTC en aquell moment.\nAleshores, Azteco enviarà el BTC a la vostra cartera."
+        "Gràcies per l'intent de compra d'un cupó d'Azteco.\nTan bon punt rebem el pagament, crearem i bescanviarem el cupó en funció del preu del BTC en aquell moment.\nAleshores, Azteco enviarà els BTC a la vostra cartera."
       ]
     },
     "Cancellation upsell": {
@@ -2909,6 +2915,9 @@
       "default email address": [
         "adreça de correu electrònic per defecte"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Els descomptes es basen en el preu mensual estàndard. La vostra subscripció es renovarà a la tarifa anual estàndard quan finalitzi el cicle de facturació."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Descobriu les noves característiques desbloquejades i comenceu a utilitzar-les de seguida!"
       ],
@@ -3914,6 +3923,10 @@
         "${ n } domini de correu electrònic personalitzat",
         "${ n } dominis de correu electrònic personalitzats"
       ],
+      "${ n } device": [
+        "${ n } dispositiu",
+        "${ n } dispositius"
+      ],
       "${ n } email address": [
         "${ n } adreça de correu electrònic",
         "${ n } adreces de correu electrònic / àlies"
@@ -4366,6 +4379,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Per a una gestió de contrasenyes i protecció de la identitat de nivell superior."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuït per sempre perquè els equips petits comparteixin comptes de manera segura i gestionin usuaris."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Pagueu una vegada i protegiu les contrasenyes i la identitat per a sempre."
@@ -5877,6 +5893,9 @@
       "Simplify password management": [
         "Simplificació de la gestió de contrasenyes"
       ],
+      "Special offer": [
+        "Oferta especial"
+      ],
       "Summary": [
         "Resum"
       ],
@@ -5933,7 +5952,7 @@
         "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
-        "Afegiu un correu electrònic o un telèfon de recuperació per poder restablir la contrasenya si l'oblideu."
+        "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
         "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
@@ -5948,7 +5967,7 @@
         "Assistència d'IA instantània, amb una persona experta a la vostra disposició!"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per desbloquejar-les."
+        "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per a desbloquejar-les."
       ],
       "The new subscription cycle starts on ${ formattedTime }": [
         "El nou cicle de subscripció comença el ${ formattedTime }"
@@ -7132,7 +7151,7 @@
         "Mostra'n més"
       ],
       "We are currently experiencing difficulties in calculating network fees. Please try again later. If the issue persists, contact our support team for assistance.": [
-        "Actualment estem tenint dificultats per calcular les tarifes de xarxa. Proveu de nou més tard Si el problema continua, poseu-vos en contacte amb el nostre equip d'assistència per obtenir ajuda."
+        "Actualment estem tenint dificultats per a calcular les comissions de xarxa. Proveu de nou més tard. Si el problema continua, poseu-vos en contacte amb el nostre equip d'assistència per a obtenir ajuda."
       ],
       "You received": [
         "Heu rebut"
