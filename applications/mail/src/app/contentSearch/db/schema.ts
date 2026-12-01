@@ -33,22 +33,6 @@ export interface Database extends DBSchema {
         key: string;
         value: Uint8Array<ArrayBuffer>;
     };
-    outdated_import_ids:
-        | {
-              //message id
-              key: string;
-              value: {
-                  // message has been update or deleted?
-                  deleted: boolean;
-              };
-          }
-        // we also store the refresh flag in this store
-        // which is global, not tied to a message id
-        // so the value is a bit different
-        | {
-              key: 'refresh';
-              value: '';
-          };
     anchors: {
         key: 'historic';
         value: Anchor;

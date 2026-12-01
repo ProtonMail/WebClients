@@ -3,14 +3,10 @@ import type { AesGcmCryptoKey } from '@protontech/crypto/subtle/aesGcm.js';
 import * as Comlink from 'comlink';
 import { deleteDB } from 'idb';
 
-import { ES_SYNC_ACTIONS } from '@proton/encrypted-search/constants';
-import { getIndexKey as getIndexKeyV1 } from '@proton/encrypted-search/esHelpers/esBuild';
-import { hasESDB } from '@proton/encrypted-search/esIDB/indexedDB';
 import type { ESEvent } from '@proton/encrypted-search/models/interfaces';
 import type { GetMessageKeys } from '@proton/mail-message/store/messages/messagesTypes';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
-import noop from '@proton/utils/noop';
 
 import type { ESBaseMessage } from '../../models/encryptedSearch';
 import { LeaderElection } from '../coordination/LeaderElection';
@@ -21,16 +17,12 @@ import type { DatabaseLock } from '../db/DatabaseLock';
 import { deleteContentSearchDB } from '../db/delete';
 import { openContentSearchDB } from '../db/open';
 import type { IndexStatus } from '../db/schema';
-import { ImportHandle } from '../import/ImportHandle';
-import type { MetricService } from '../metrics/MetricService';
 import { AsyncAbort, isAbortedFrom } from '../utils/AsyncAbort';
-import { AsyncInit } from '../utils/AsyncInit';
 import type { LogLevel, Logger } from '../utils/logger';
 import { EventUpdateMapper } from './EventUpdateMapper';
 import { MailApiBridge } from './MailApiBridge';
 import { type ExpressionUpdatesListener, OpenSearchSubscriptions } from './OpenSearchSubscriptions';
 import { createBatchBodyDecryptor } from './batchBodyDecryptor';
-import { dropImportedIndex, dropIndexationIndex } from './switchIndexPath';
 import type { IndexWorker, TaskName, WorkerIndexListener } from './worker/IndexWorker';
 import type { IndexWorkerFactory } from './worker/index.worker';
 
@@ -44,16 +36,7 @@ export interface IndexListener extends Omit<
 type WorkerCallback = (worker: Comlink.Remote<IndexWorker>) => Promise<boolean>;
 
 export class IndexService {
-    private importHandle?: AsyncInit<ImportHandle | undefined>;
-    /** Promise to drop the database when `ContentSearchIndexation` switches. */
-    private dbReset: Promise<void> = Promise.resolve();
     private indexationPromise?: Promise<void>;
-    /**
-     * The Metric service is intialized once in the `useContentSearch` hook.
-     * But the `getSharedIndexService` singleton could be called at different times by different callers.
-     * A public setter allows callers to update it after construction.
-     */
-    public metricService: MetricService | undefined;
     private pauseController?: AbortController;
     private worker?: Comlink.Remote<IndexWorker>;
     private workerQueue: WorkerCallback[] = [];
@@ -149,8 +132,8 @@ export class IndexService {
         this.logger.info(`another tab set the index ${status ?? 'deleted'}`);
         if (status === 'enabled') {
             // Reads it back with whether the index is complete, and has the leader start its worker. Only in a tab
-            // that initialized its index service: initializing joins the election, which a tab on the import path,
-            // or answering searches with v1, must stay out of.
+            // that initialized its index service: initializing joins the election, which a tab answering searches
+            // with v1 must stay out of.
             if (this.initialized) {
                 await this.initialize();
             }
@@ -166,7 +149,6 @@ export class IndexService {
 
     /** the leader startup: a tab only takes part in the election once `initialize()` read the status */
     private async startLeading() {
-        await this.dbReset;
         // the previous leader may have changed it since this tab read it
         const statusAndHistoricalFinished = await this.readStatus();
         this.status = statusAndHistoricalFinished?.status;
@@ -220,10 +202,9 @@ export class IndexService {
         });
     }
 
-    /** Takes the service down for good: stops indexing and the import, and leaves the other tabs to it. */
+    /** Takes the service down for good: stops indexing, and leaves the other tabs to it. */
     dispose() {
         this.logger.info('disposing the index service');
-        this.importHandle?.value?.stop();
         this.workerQueue = [];
         this.pauseController?.abort();
         this.election.stop();
@@ -261,60 +242,6 @@ export class IndexService {
     private enqueueForNextWorker(callback: WorkerCallback) {
         this.workerQueue.push(callback);
         this.startWorker();
-    }
-
-    /**
-     * Neither the import path nor the indexation path can use the database the other one built: call once per
-     * session, when the path is settled, before anything opens the database. On the indexation path, an imported
-     * index is replaced with an empty enabled one when v1 search is enabled, so it gets rebuilt from scratch.
-     * Temporary, until the import path goes: a failed reset fails everything waiting on it until the next load.
-     */
-    resetDbBetweenFeatureFlagSwitches(isIndexationPath: boolean) {
-        this.dbReset = isIndexationPath
-            ? dropImportedIndex(this.userId, this.logger)
-            : dropIndexationIndex(this.userId, this.logger, () => {
-                  // a tab still on the indexation path stops indexing, as when the data is cleared
-                  this.logger.info('dropping the index built by the indexer, telling the other tabs first');
-                  this.channel.post({ type: 'status', status: undefined });
-              });
-        this.dbReset.catch((err) => {
-            this.logger.error('failed to reset the database between feature flag switches', err);
-        });
-    }
-
-    /** Everything that opens the database waits for this first, see {@link resetDbBetweenFeatureFlagSwitches}. */
-    waitForDbReset() {
-        return this.dbReset;
-    }
-
-    /**
-     * Record what an event touched, so a later import knows what to refresh.
-     * Returns whether it recorded anything: the mail event loop ticks every 30s or so and most of
-     * those events carry no message changes, which is not worth an import (each one spawns a worker
-     * and rescans both indexes to discover it has nothing to do).
-     */
-    async recordOutdatedMessages(event: ESEvent<ESBaseMessage>): Promise<boolean> {
-        if (!event.Items?.length && !event.Refresh) {
-            return false;
-        }
-        await this.dbReset;
-        const db = await openContentSearchDB(this.userId);
-        try {
-            const txn = db.transaction('outdated_import_ids', 'readwrite');
-            const outdatedStore = txn.objectStore('outdated_import_ids');
-            if (event.Items) {
-                for (const i of event.Items) {
-                    void outdatedStore.put({ deleted: i.Action === ES_SYNC_ACTIONS.DELETE }, i.ID);
-                }
-            }
-            if (event.Refresh) {
-                void outdatedStore.put('', 'refresh');
-            }
-            await txn.done;
-        } finally {
-            db.close();
-        }
-        return true;
     }
 
     private async readStatus(): Promise<{ status: IndexStatus; historicalFinished: boolean } | undefined> {
@@ -368,7 +295,6 @@ export class IndexService {
     /** emits reportStatusUpdate and reportIndexComplete if the index is usable as is */
     public async initialize() {
         this.initialized = true;
-        await this.dbReset;
         const statusAndHistoricalFinished = await this.readStatus();
         // Initialized, this tab takes part in electing the one that indexes. Does nothing when it already does.
         this.election.start();
@@ -390,7 +316,6 @@ export class IndexService {
     }
 
     async enable() {
-        await this.dbReset;
         if (this.status !== 'enabled') {
             await this.writeStatus('enabled');
             await this.initialize();
@@ -535,65 +460,6 @@ export class IndexService {
         );
     }
 
-    /**
-     * @param isFreshIndex Reports `mailbox_index_completed` when set and `metricService` is available
-     * — only appropriate for the first full historic pass, never a refresh, limit extension, or a
-     * debug-triggered manual reindex (see `useImporter`, which always leaves this `false`).
-     */
-    async importFromEncryptedSearch(isFreshIndex = false): Promise<ImportHandle | undefined> {
-        if (!this.importHandle || this.importHandle.failed) {
-            this.importHandle = new AsyncInit(async () => {
-                await this.dbReset;
-                // The v1 ES DB is the import source. Bail out before touching any v1 read helper
-                // when it doesn't exist: those helpers go through openESDB, which *creates* the DB
-                // if absent, leaving an empty shell. That shell makes hasESDB report true, so a
-                // later enableEncryptedSearch takes the resume branch and fails instead of building
-                // a fresh, initialized DB. No v1 DB means there is nothing to import anyway.
-                if (!(await hasESDB(this.userId))) {
-                    this.importHandle = undefined;
-                    return;
-                }
-                const userKeys = await this.getUserKeys();
-                const newIndexKey = await this.getKeyAndDropIndexIfNeeded(userKeys);
-                const oldIndexKey = await getIndexKeyV1(userKeys, this.userId);
-                if (!oldIndexKey) {
-                    this.importHandle = undefined;
-                    return;
-                }
-
-                if (isFreshIndex) {
-                    this.metricService?.startIndexing();
-                }
-
-                const keys = {
-                    indexV1Key: oldIndexKey,
-                    indexV2Key: newIndexKey,
-                };
-                const importHandle = new ImportHandle(this.userId, keys, this.dbLock, this.logger);
-
-                // errors are handled inside start
-                void importHandle.start().finally(() => {
-                    this.importHandle = undefined;
-                });
-
-                importHandle.done
-                    .then((outcome) => {
-                        if (isFreshIndex && outcome === 'completed') {
-                            this.metricService?.mailboxIndexCompleted({
-                                status: 'success',
-                                totalMessagesIndexed: importHandle.completed,
-                            });
-                        }
-                    })
-                    .catch((err) => {
-                        this.logger.error('failed to report import outcome', err);
-                    });
-                return importHandle;
-            });
-        }
-        return this.importHandle.promise;
-    }
-
     private async getKeyAndDropIndexIfNeeded(userKeys: DecryptedKey<PrivateKeyReference>[]): Promise<AesGcmCryptoKey> {
         {
             const db = await openContentSearchDB(this.userId);
@@ -626,16 +492,7 @@ export class IndexService {
         }
     }
 
-    get currentImport(): ImportHandle | undefined {
-        return this.importHandle?.value;
-    }
-
     async deleteIndex(): Promise<void> {
-        // An in-flight path switch could recreate the database after we delete it. Its failure must not stop
-        // the user from clearing their data, see `resetDbBetweenFeatureFlagSwitches`.
-        await this.dbReset.catch(noop);
-        // Cancel any running import to avoid blocked connections
-        this.importHandle?.value?.stop();
         this.workerQueue = [];
         this.pauseController?.abort();
         await this.indexationPromise;

@@ -87,7 +87,7 @@ export class MetricService {
         mutate(this.session);
     }
 
-    /** Call once, when the v1+v2 indexing pipeline begins — see `ESAdapter.startIndexingJob`. */
+    /** Call once, when indexing begins — see `onIndexingStarted` in `EncryptedSearchProvider` (v1 only for now). */
     startIndexing() {
         this.indexingStartedAt = Date.now();
     }

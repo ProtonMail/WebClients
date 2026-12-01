@@ -73,7 +73,7 @@ describe('TimeEstimation', () => {
         const estimation = new TimeEstimation(0);
 
         // ESAdapter sets the baseline from the first progress report and estimates off the same
-        // one, so no per-item average exists yet; useImporter renders a missing estimate as '∞'
+        // one, so no per-item average exists yet
         estimation.setInitialAmountIfNotSet(500);
 
         expect(estimation.remainingMinutes(MINUTE, 500, 1100)).toBe(Infinity);

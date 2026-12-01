@@ -1,5 +1,5 @@
 // AsyncAbort turns one or more AbortSignals into a promise that can be raced against real work
-// (see ImportHandle), so what matters is that it stays pending until an abort actually happens,
+// (see IndexService.runWorker), so what matters is that it stays pending until an abort actually happens,
 // rejects with the reason of the signal that aborted, and stops listening after dispose().
 // Nothing here awaits the abort promise directly: a promise that never settles has to fail an
 // assertion rather than hang the test, so it's observed through a settlement tracker instead.
@@ -128,7 +128,7 @@ describe('AsyncAbort', () => {
 
         controller.abort(new Error('stopped'));
         await flush();
-        // ImportHandle disposes in a finally block, so this runs on the abort path too
+        // IndexService.runWorker disposes in a finally block, so this runs on the abort path too
         asyncAbort.dispose();
         asyncAbort.dispose();
 
