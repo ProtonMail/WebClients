@@ -238,6 +238,15 @@
       ],
       "Header row": [
         "Rubrikrad"
+      ],
+      "Close outline": [
+        "Stäng disposition"
+      ],
+      "Header column": [
+        "Rubrikkolumn"
+      ],
+      "Open outline": [
+        "Öppna disposition"
       ]
     },
     "color": {
@@ -350,6 +359,9 @@
       ],
       "Failed to import OpenDocument file due to unknown error.": [
         "Misslyckades med att importera OpenDocument-fil på grund av ett okänt fel."
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Misslyckades med att importera dokumentet på grund av ett filformat som inte stöds."
       ]
     },
     "Error message": {
@@ -472,7 +484,10 @@
         "Ingen emoji hittades"
       ],
       "Open the link to download the image, then use \"Insert image\" to add it to this document.": [
-        "Öppna länken för att ladda ned bilden, använd sedan \"infoga bild\" för att lägga till den i det här dokumentet."
+        "Öppna länken för att ladda ner bilden och använd sedan “Infoga bild“ för att lägga till den i detta dokument."
+      ],
+      "Loading spreadsheet content...": [
+        "Läser in innehåll i kalkylbladet..."
       ]
     },
     "Label": {
@@ -601,6 +616,9 @@
       ],
       "Emoji suggestions": [
         "Emojiförslag"
+      ],
+      "Resize outline": [
+        "Ändra storlek på disposition"
       ]
     },
     "Placeholder": {
@@ -810,6 +828,18 @@
       ],
       "Wrap": [
         "Radbryt"
+      ],
+      "Currency formats are used for general monetary values.": [
+        "Valutaformat används för allmänna penningvärden."
+      ],
+      "Date formats display date and time serial numbers as date values.": [
+        "Datumformat visar datum- och tidsserienummer som datumvärden."
+      ],
+      "General format cells have no specific number format.": [
+        "Celler med formatet Allmänt har inget specifikt talformat."
+      ],
+      "Number is used for general display of numbers.": [
+        "\nNummer används för allmän visning av tal."
       ]
     },
     "sheets_2025:Spreadsheet chartAggregates": {
@@ -861,6 +891,18 @@
       ],
       "Pie": [
         "Paj"
+      ],
+      "Clustered Column": [
+        "Grupperat Stapeldiagram"
+      ],
+      "Smooth line": [
+        "Mjuk linje"
+      ],
+      "Stacked line": [
+        "Staplad linje"
+      ],
+      "Sunburst": [
+        "Solsken"
       ]
     },
     "sheets_2025:Spreadsheet conditions": {
@@ -1073,6 +1115,24 @@
       ],
       "Top N percent": [
         "Topp N procent"
+      ],
+      "Bottom N items": [
+        "Botten N objekt"
+      ],
+      "Custom formula": [
+        "Anpassad formel"
+      ],
+      "Dropdown (from a range)": [
+        "Rullgardinsmeny (från ett intervall)"
+      ],
+      "Less than or equal to": [
+        "Mindre än eller lika med"
+      ],
+      "Less than or equal to previous": [
+        "Mindre än eller lika med tidigare"
+      ],
+      "Top N items": [
+        "Topp N objekt"
       ]
     },
     "sheets_2025:Spreadsheet context menu": {
@@ -1249,6 +1309,9 @@
       ],
       "Values only": [
         "Endast värden"
+      ],
+      "(Blanks)": [
+        "(Tomma fält)"
       ]
     },
     "sheets_2025:Spreadsheet context menu (columns/rows)": {
@@ -2125,6 +2188,9 @@
     "sheets_2025:Spreadsheet gridFooter": {
       "Add": [
         "Lägg till"
+      ],
+      "more rows at the bottom": [
+        "fler rader längst ner"
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -2173,6 +2239,12 @@
       ],
       "Specify row height (px)": [
         "Specificera radhöjd (px)"
+      ],
+      "Resize column ${ title }": [
+        "Ändra storlek på kolumn ${ title }"
+      ],
+      "Resize row ${ title }": [
+        "Ändra storlek på rad ${ title }"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
@@ -2395,6 +2467,30 @@
       ],
       "Series ${ seriesNumber } Name": [
         "Serier ${ seriesNumber } Namn"
+      ],
+      "Labels": [
+        "Etiketter"
+      ],
+      "Level ${ level }": [
+        "Nivå ${ level }"
+      ],
+      "Parent labels": [
+        "Överordnade etiketter"
+      ],
+      "Remove level ${ level }": [
+        "Ta bort nivå ${ level }"
+      ],
+      "Series ${ seriesNumber } Aggregate": [
+        "Serie ${ seriesNumber } Aggregerad"
+      ],
+      "Series ${ seriesNumber } Range": [
+        "\nSerie ${ seriesNumber } Intervall"
+      ],
+      "Size": [
+        "Storlek"
+      ],
+      "Use first row as headers": [
+        "Använd första raden som rubriker"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2688,6 +2784,9 @@
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
         "Ge förslag inuti kodblock stöds inte"
+      ],
+      "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
+        "Det går inte att klistra in bilder från externa källor. Ladda ned bilden och använd ”Infoga bild” i stället."
       ]
     },
     "sheets_2025:Sheet tab rename": {
@@ -2702,6 +2801,14 @@
       ],
       "Sheet names can't start or end with an apostrophe": [
         "Bladnamn kan inte börja eller sluta med en apostrof"
+      ],
+      "A sheet with this name already exists": [
+        "Ett blad med detta namn finns redan"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Vissa bilder kunde inte klistras in. Kopiera själva bilden, eller ladda ner den och klistra in filen."
       ]
     }
   }

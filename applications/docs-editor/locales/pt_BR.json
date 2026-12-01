@@ -2291,6 +2291,30 @@
       ],
       "Copy value": [
         "Copiar valor"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Mostrar na barra de status"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, não aplicável"
+      ],
+      "Copy formula": [
+        "Copiar formula"
+      ],
+      "Count numbers": [
+        "Contar números"
+      ],
+      "Pin by the selection": [
+        "Fixado por seleção"
+      ],
+      "Selection summary": [
+        "Resumo da seleção"
+      ],
+      "Summary": [
+        "Resumo"
+      ],
+      "Unpin from selection": [
+        "Desafixar da seleção"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2463,6 +2487,24 @@
       ],
       "Vertical axis title": [
         "Título do eixo vertical"
+      ],
+      "Labels": [
+        "Marcadores"
+      ],
+      "Level ${ level }": [
+        "Nível ${ level }"
+      ],
+      "Parent labels": [
+        "Etiquetas principais"
+      ],
+      "Remove level ${ level }": [
+        "Remover nível ${ level }"
+      ],
+      "Size": [
+        "Tamanho"
+      ],
+      "Use first row as headers": [
+        "Usar a primeira linha como cabeçalhos"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2759,6 +2801,11 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "Não é possível colar imagens remotas. Baixe a imagem e use \"Inserir imagem\"."
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Algumas imagens não puderam ser coladas. Copie a própria imagem ou baixe-a e cole o arquivo."
       ]
     }
   }

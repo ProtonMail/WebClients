@@ -461,6 +461,9 @@
       ],
       "You cannot undo this action.": [
         "Et voi kumota toimintoa."
+      ],
+      "Loading spreadsheet content...": [
+        "Ladataan laskentataulukon sisältöä..."
       ]
     },
     "Label": {
@@ -785,6 +788,12 @@
       ],
       "Wrap": [
         "Rivitys"
+      ],
+      "Date": [
+        "Päivämäärä"
+      ],
+      "Text": [
+        "Teksti"
       ]
     },
     "sheets_2025:Spreadsheet chartAggregates": {
@@ -993,7 +1002,7 @@
         "Linkki kopioitiin leikepöydälle"
       ],
       "Convert to table": [
-        "Tämän laskentataulukon asetukset"
+        "Muunna taulukoksi"
       ],
       "Copy": [
         "Kopioi"
@@ -1354,7 +1363,7 @@
         "Kaikkia rivejä ei voi poistaa"
       ],
       "Find in sheet": [
-        "Pyöristetty valuutta"
+        "Hae taulukosta"
       ]
     },
     "sheets_2025:Spreadsheet editor cell merge options": {
@@ -1379,7 +1388,7 @@
         "Luo suodatin"
       ],
       "Data validation": [
-        "Tietojen kelpoisuuden tarkistaminen"
+        "Tarkista data"
       ],
       "Protect range": [
         "Vaakasuora tasaus"
@@ -1431,7 +1440,7 @@
         "Liitä"
       ],
       "Paste special": [
-        "Sovita automaattisesti tietoihin"
+        "Liitä määräten"
       ],
       "Redo": [
         "Tee uudelleen"
@@ -1713,7 +1722,7 @@
         "Kirjanpito"
       ],
       "CN¥ Chinese Yuan": [
-        "Kopioi muotoilu"
+        "¥ Kiinan juan"
       ],
       "Currency": [
         "Valuutta"
@@ -1807,7 +1816,7 @@
         "Laskentataulukon asetukset"
       ],
       "This affects formatting details such as functions, dates and currency": [
-        "Valuuttasymboli"
+        "Vaikuttaa muotoiluun funktioissa, päivämäärissä ja valuutoissa"
       ]
     },
     "sheets_2025:Spreadsheet editor toolbar": {
@@ -1890,7 +1899,7 @@
         "Lisää muistiinpano"
       ],
       "Italic": [
-        "Kursivointi"
+        "Kursivoi"
       ],
       "Merge cells": [
         "Väriasteikko"
@@ -1920,7 +1929,7 @@
         "Tekstin rivitys"
       ],
       "Underline": [
-        "Alleviivaus"
+        "Alleviivaa"
       ],
       "Undo": [
         "Kumoa"
@@ -1932,7 +1941,7 @@
         "Tasaa pystysuunnassa"
       ],
       "Zoom": [
-        "Näytä suodatinpainike"
+        "Suurennos"
       ]
     },
     "sheets_2025:Spreadsheet filter menu": {
@@ -2075,6 +2084,9 @@
       ],
       "Sum": [
         "Summa"
+      ],
+      "Copy": [
+        "Kopioi"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2235,6 +2247,12 @@
       ],
       "Vertical axis title": [
         "Liitä määräten"
+      ],
+      "Labels": [
+        "Tunnisteet"
+      ],
+      "Size": [
+        "Koko"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2368,7 +2386,7 @@
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
       "Add another named range": [
-        "Katkaise"
+        "Lisää toinen väli"
       ],
       "Add another range": [
         "Lisää toinen väli"
@@ -2380,13 +2398,13 @@
         "Salli tyhjät"
       ],
       "Apply to range": [
-        "Ylivuoto"
+        "Käytä väliä"
       ],
       "Cancel": [
         "Peruuta"
       ],
       "Data validation": [
-        "Minimipiste"
+        "Tietojen tarkistus"
       ],
       "Delete data validation rule": [
         "Lajittele taulukko järjestyksessä Z–A"
@@ -2407,7 +2425,7 @@
         "Lisää toinen alue"
       ],
       "Validation rules": [
-        "Vahvistussäännöt"
+        "Tarkistussäännöt"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2528,6 +2546,11 @@
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
         "Koodilohkojen sisälle ei ole mahdollista tehdä ehdotuksia"
+      ]
+    },
+    "sheets_2025:Spreadsheet editingDisabledButton": {
+      "Edit": [
+        "Muokkaa"
       ]
     }
   }

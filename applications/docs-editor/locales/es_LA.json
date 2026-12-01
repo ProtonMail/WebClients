@@ -2285,6 +2285,39 @@
       ],
       "Sum": [
         "Suma"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Mostrar en la barra de estado"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, no aplicable"
+      ],
+      "Copy": [
+        "Copia"
+      ],
+      "Copy formula": [
+        "Copiar fórmula"
+      ],
+      "Copy value": [
+        "Copiar valor"
+      ],
+      "Count numbers": [
+        "Contar números"
+      ],
+      "Detach from selection": [
+        "Desfijar de la selección"
+      ],
+      "Pin by the selection": [
+        "Fijado por la selección"
+      ],
+      "Selection summary": [
+        "Resumen de la selección"
+      ],
+      "Summary": [
+        "Resumen"
+      ],
+      "Unpin from selection": [
+        "Desfijar de la selección"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2457,6 +2490,24 @@
       ],
       "Vertical axis title": [
         "Título del eje vertical"
+      ],
+      "Labels": [
+        "Etiquetas"
+      ],
+      "Level ${ level }": [
+        "Nivel ${ level }"
+      ],
+      "Parent labels": [
+        "Etiquetas principales"
+      ],
+      "Remove level ${ level }": [
+        "Eliminar nivel ${ level }"
+      ],
+      "Size": [
+        "Tamaño"
+      ],
+      "Use first row as headers": [
+        "Usar la primera fila como encabezados"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2753,6 +2804,11 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "No se admite pegar imágenes remotas. Descargue la imagen y use «Insertar imagen» en su lugar."
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "No se pudieron pegar algunas imágenes. Copie la imagen, o descárguela y pegue el archivo."
       ]
     }
   }

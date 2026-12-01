@@ -226,6 +226,9 @@
       ],
       "Undo": [
         "Visszavonás"
+      ],
+      "Header row": [
+        "Fejlécsor"
       ]
     },
     "color": {
@@ -282,6 +285,9 @@
       ],
       "Symbols": [
         "Jelek"
+      ],
+      "Food and drink": [
+        "Étel és ital"
       ]
     },
     "Error": {
@@ -407,6 +413,9 @@
       ],
       "You cannot undo this action.": [
         "Ez a művelet nem vonható vissza."
+      ],
+      "Loading emoji…": [
+        "Hangulatjelek betöltése…"
       ]
     },
     "Label": {
@@ -520,6 +529,9 @@
       ],
       "with \"${ replaceWith }\"": [
         "a „${ replaceWith }”-vel"
+      ],
+      "Search results": [
+        "Keresési eredmények"
       ]
     },
     "Placeholder": {
@@ -542,6 +554,9 @@
     "sheets_2025:Bottom bar": {
       "New sheet": [
         "Új lap"
+      ],
+      "All sheets": [
+        "Összes lap"
       ]
     },
     "sheets_2025:Color picker": {
@@ -563,6 +578,12 @@
       ],
       "Right border": [
         "Jobb szegély"
+      ],
+      "Horizontal borders": [
+        "Horizontális szegélyek"
+      ],
+      "Vertical borders": [
+        "Vertikális szegélyek"
       ]
     },
     "sheets_2025:Spreadsheet cellFormatOptions": {
@@ -577,6 +598,12 @@
       ],
       "Percentage": [
         "Százalék"
+      ],
+      "Number": [
+        "Szám"
+      ],
+      "Right": [
+        "Jobb"
       ]
     },
     "sheets_2025:Spreadsheet chartAggregates": {
@@ -585,6 +612,9 @@
       ],
       "Median": [
         "Medián"
+      ],
+      "Max": [
+        "Maximum"
       ]
     },
     "sheets_2025:Spreadsheet chartTypes": {
@@ -602,6 +632,9 @@
       ],
       "Pie": [
         "Körcikk"
+      ],
+      "Column": [
+        "Oszlop"
       ]
     },
     "sheets_2025:Spreadsheet conditions": {
@@ -661,6 +694,21 @@
       ],
       "Yesterday": [
         "Tegnap"
+      ],
+      "January": [
+        "Január"
+      ],
+      "Not equal to": [
+        "Nem egyenlő"
+      ],
+      "October": [
+        "Október"
+      ],
+      "September": [
+        "Szeptember"
+      ],
+      "This week": [
+        "Ez a hét"
       ]
     },
     "sheets_2025:Spreadsheet context menu": {
@@ -690,6 +738,15 @@
       ],
       "Values only": [
         "Csak érték"
+      ],
+      "Clear": [
+        "Törlés"
+      ],
+      "Delete row": [
+        "Sor törlése"
+      ],
+      "Period": [
+        "Időszak"
       ]
     },
     "sheets_2025:Spreadsheet context menu (columns/rows)": {
@@ -700,11 +757,17 @@
       "${ numberOfRows } row": [
         "${ numberOfRows } sor",
         "${ numberOfRows } sor"
+      ],
+      "above": [
+        "felett"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Alkalmaz"
+      ],
+      "Format": [
+        "Formátum"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats editor": {
@@ -728,6 +791,15 @@
       ],
       "Minute": [
         "Perc"
+      ],
+      "Elapsed minutes": [
+        "Eltelt percek"
+      ],
+      "Hour": [
+        "Óra"
+      ],
+      "Month": [
+        "Hónap"
       ]
     },
     "sheets_2025:Spreadsheet editor cell merge options": {
@@ -763,6 +835,9 @@
       ],
       "Values only": [
         "Csak érték"
+      ],
+      "Undo": [
+        "Visszavon"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar file menu": {
@@ -815,6 +890,12 @@
       ],
       "Wrapping": [
         "Csomagolás"
+      ],
+      "Font size": [
+        "Betűméret"
+      ],
+      "Underline": [
+        "Aláhúzás"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
@@ -831,6 +912,12 @@
       ],
       "Rows": [
         "Sorok"
+      ],
+      "Columns": [
+        "Oszlopok"
+      ],
+      "Sheet": [
+        "Lap"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar insert menu (columns/rows submenus)": {
@@ -880,6 +967,9 @@
     "sheets_2025:Spreadsheet editor menubar view menu (freeze submenu)": {
       "column ${ columnLetter }": [
         "oszlop ${ columnLetter }"
+      ],
+      "Up to": [
+        "-ig"
       ]
     },
     "sheets_2025:Spreadsheet editor number formats menu": {
@@ -897,11 +987,20 @@
       ],
       "¥ Yen": [
         "¥ jen"
+      ],
+      "Long date": [
+        "Hosszú dátum"
+      ],
+      "€ Euro": [
+        "€ Euró"
       ]
     },
     "sheets_2025:Spreadsheet editor search dialog": {
       "Go to previous": [
         "Ugrás az előzőre"
+      ],
+      "Close": [
+        "Bezár"
       ]
     },
     "sheets_2025:Spreadsheet editor spreadsheet settings dialog": {
@@ -950,11 +1049,23 @@
       ],
       "Select all": [
         "Összes kijelölése"
+      ],
+      "Cancel": [
+        "Mégse"
+      ],
+      "Sort A → Z": [
+        "Rendezés A → Z"
+      ],
+      "Sort Z → A": [
+        "Rendezés Z → A"
       ]
     },
     "sheets_2025:Spreadsheet formulaBar": {
       "Edit": [
         "Szerkesztés"
+      ],
+      "Remove": [
+        "Eltávolít"
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -965,6 +1076,9 @@
     "sheets_2025:Spreadsheet link tooltip": {
       "Edit link": [
         "Hivatkozás szerkesztése"
+      ],
+      "Link removed": [
+        "Hivatkozás eltávolítva"
       ]
     },
     "sheets_2025:Spreadsheet resize dimension dialog": {
@@ -984,6 +1098,9 @@
       ],
       "Sum": [
         "Összeg"
+      ],
+      "Summary": [
+        "Összefoglaló"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -1025,6 +1142,15 @@
       ],
       "Vertical Alignment": [
         "Függőleges igazítás"
+      ],
+      "Choose Category": [
+        "Válasszon kategóriát"
+      ],
+      "Color": [
+        "Szín"
+      ],
+      "Indent": [
+        "Bekezdés"
       ]
     },
     "sheets_2025:Spreadsheet sidebar chart editor dialog": {
@@ -1042,6 +1168,12 @@
       ],
       "Value": [
         "Érték"
+      ],
+      "Add": [
+        "Hozzáad"
+      ],
+      "Range": [
+        "Tartomány"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -1062,6 +1194,9 @@
       ],
       "Single color": [
         "Egyszínű"
+      ],
+      "Close": [
+        "Bezár"
       ]
     },
     "sheets_2025:Spreadsheet sidebar custom number format dialog": {
@@ -1070,6 +1205,9 @@
       ],
       "Zero": [
         "Nulla"
+      ],
+      "Sample": [
+        "Minta"
       ]
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
@@ -1108,6 +1246,29 @@
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
         "A kódblokkon belüli javaslatok készítése nem támogatott"
+      ]
+    },
+    "sheets_2025:Spreadsheet cell tooltip": {
+      "Error": [
+        "Hiba"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar view menu (hidden sheets submenu)": {
+      "Hidden sheets": [
+        "Rejtett lapok"
+      ]
+    },
+    "sheets_2025:Spreadsheet sidebar dialog": {
+      "Close": [
+        "Bezár"
+      ]
+    },
+    "sheets_2025:Spreadsheet sidebar named ranges dialog": {
+      "Apply to range": [
+        "Alkalmazás tartományra"
+      ],
+      "Cancel": [
+        "Mégsem"
       ]
     }
   }
