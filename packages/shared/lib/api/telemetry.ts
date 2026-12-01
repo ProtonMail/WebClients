@@ -526,6 +526,8 @@ export enum TelemetryDocsEditorEvents {
     superscript_applied = 'superscript.applied',
     page_break_inserted = 'page_break.inserted',
     odt_imported = 'odt.imported',
+    odt_downloaded = 'odt.downloaded',
+    odt_version_downloaded = 'odt.version_downloaded',
 }
 
 export enum TelemetryDocsHomepageEvents {

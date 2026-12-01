@@ -34,6 +34,8 @@ import { downloadExport } from '@proton/docs-core/UseCase/ExportAndDownload'
 import { downloadJSONFile } from '~/utils/download-json-file'
 import downloadFile from '@proton/shared/lib/helpers/downloadFile'
 import { useIsODTEnabled } from '~/utils/flags'
+import { useApplication } from '~/utils/application-context'
+import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { getSafeFileName } from '~/utils/safeFileName'
 import { useOpenDocument } from '@proton/docs-shared/Hooks/useOpenDocument'
 
@@ -58,6 +60,7 @@ function HistoryViewerModalContent({
 }: HistoryViewerModalContentProps) {
   const { isDebugMode } = useDebugMode()
   const isODTEnabled = useIsODTEnabled()
+  const application = useApplication()
 
   const [batchThreshold, setBatchThreshold] = useState(() => versionHistory.batchThreshold)
   const [selectedBatchIndex, setSelectedBatchIndex] = useState(() => versionHistory.batches.length - 1)
@@ -377,6 +380,7 @@ function HistoryViewerModalContent({
                         void withExporting(async () => {
                           const data = await editorInvoker.exportData('odt')
                           downloadExport(data, documentState.getProperty('documentName'), 'odt')
+                          application.metrics.reportEditorTelemetry(TelemetryDocsEditorEvents.odt_version_downloaded)
                         })
                       }}
                     >

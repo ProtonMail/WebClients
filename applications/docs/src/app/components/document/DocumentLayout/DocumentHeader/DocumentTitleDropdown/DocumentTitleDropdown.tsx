@@ -51,6 +51,7 @@ import { APPS, APPS_CONFIGURATION, DRIVE_APP_NAME } from '@proton/shared/lib/con
 import { isDefaultDocumentName } from '@proton/docs-shared/isDefaultDocumentName'
 import { traceErrorSDK } from '@proton/docs-core/DriveSDK/traceErrorSDK'
 import { getStaticURL } from '@proton/shared/lib/helpers/url'
+import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { useApplication } from '~/utils/application-context'
 import { constructDriveFolderUrl } from '~/utils/open-drive-folder'
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
@@ -899,7 +900,9 @@ export function DocumentTitleDropdown({
                   <DropdownMenuButton
                     className="flex items-center text-left"
                     onClick={() => {
-                      void editorController.exportAndDownload('odt')
+                      void editorController
+                        .exportAndDownload('odt')
+                        .then(() => application.metrics.reportEditorTelemetry(TelemetryDocsEditorEvents.odt_downloaded))
                     }}
                     data-testid="download-odt"
                   >

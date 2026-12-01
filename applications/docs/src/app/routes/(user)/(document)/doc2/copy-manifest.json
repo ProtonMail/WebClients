@@ -1038,5 +1038,15 @@
     "sourceCommit": "a17d32178e57d6766d1b529417172ef5e174e7f0",
     "copiedIn": "bead371a44edc4486e9b4ef9c08473433a23fd71",
     "notes": "The public app's bootstrap and providers around doc2's public root, which hands over to PublicAppRootContainer while DocsRealtimeSdkEnabled is off. No drawer state, which the public app never reads."
+  },
+  {
+    "doc2": "__utils/reportOdtDownloaded.ts",
+    "doc2Symbol": "reportOdtDownloaded",
+    "kind": "mirror",
+    "source": "packages/docs-core/lib/Services/Metrics/MetricService.ts",
+    "sourceSymbol": "reportEditorTelemetry",
+    "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
+    "copiedIn": "54d76385305e53c6805a15af4088351d7acea2d7",
+    "notes": "Sends a Docs editor telemetry event as docs-core's MetricService does, for an .odt download only, with the API from useApi instead of the Application."
   }
 ]

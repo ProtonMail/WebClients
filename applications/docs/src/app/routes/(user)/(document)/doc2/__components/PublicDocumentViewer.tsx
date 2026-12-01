@@ -15,6 +15,7 @@ import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAler
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { DataTypesThatDocumentCanBeExportedAs } from '@proton/docs-shared/ExportableDataType'
 import { generateNodeUid } from '@proton/drive/sdk'
+import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS } from '@proton/shared/lib/constants'
 import { getCanWrite } from '@proton/shared/lib/drive/permissions'
@@ -33,6 +34,7 @@ import { type CommentChangeFailure, notifyCommentChangeFailure } from '../__util
 import { useSuggestionsAllowed } from '../__utils/flags'
 import { acceptInvitation, findPendingInvitations, markInviteAccepted } from '../__utils/invitations'
 import { exportAndDownload } from '../__utils/downloadExport'
+import { reportOdtDownloaded } from '../__utils/reportOdtDownloaded'
 import { getNodeName } from '../__utils/getNodeName'
 import { handleFileMenuAction, openHelp } from '../__utils/handleFileMenuAction'
 import { type LoaderDeps, commentsOf } from '../__utils/loadDocument'
@@ -246,7 +248,9 @@ export function PublicDocumentViewer({
   const download = (format: DataTypesThatDocumentCanBeExportedAs) => {
     const name = renamedName ?? (node && getNodeName(node))
     if (exportInvoker && name) {
-      void saveExport(exportInvoker, name, format, logger)
+      void saveExport(exportInvoker, name, format, logger).then(
+        (saved) => saved && reportOdtDownloaded(api, format, TelemetryDocsEditorEvents.odt_downloaded),
+      )
     }
   }
 
