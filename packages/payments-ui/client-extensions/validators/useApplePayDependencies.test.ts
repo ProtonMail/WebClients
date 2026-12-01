@@ -32,7 +32,7 @@ const modalHandles = {
     onPaymentFailure: vi.fn(),
     onVerificationCancelled: vi.fn(),
     onVerificationSuccess: vi.fn(),
-    onQrPendingModalClosed: vi.fn(),
+    onPendingModalClosed: vi.fn(),
 };
 
 const renderAndSettle = async () => {
@@ -181,18 +181,19 @@ describe('useApplePayDependencies', () => {
             return result;
         };
 
-        it('is not shown for the native flow', async () => {
-            setNativeApplePaySession(true);
-            mockedUseFlag.mockReturnValue(true);
+        const getModal = () => {
+            const [[modal]] = createModal.mock.calls as unknown as [
+                [React.ReactElement<{ onClose: () => void; hasRedirect: boolean }>],
+            ];
+            return modal;
+        };
 
-            await clickApplePay();
-
-            expect(createModal).not.toHaveBeenCalled();
-        });
-
-        describe('in the QR flow', () => {
+        describe.each([
+            { flow: 'native', hasNativeSession: true, hasRedirect: false },
+            { flow: 'QR', hasNativeSession: false, hasRedirect: true },
+        ])('in the $flow flow', ({ hasNativeSession, hasRedirect }) => {
             beforeEach(() => {
-                setNativeApplePaySession(false);
+                setNativeApplePaySession(hasNativeSession);
                 mockedUseFlag.mockReturnValue(true);
             });
 
@@ -200,6 +201,12 @@ describe('useApplePayDependencies', () => {
                 await clickApplePay();
 
                 expect(createModal).toHaveBeenCalledTimes(1);
+            });
+
+            it('mentions a redirect only when there is one', async () => {
+                await clickApplePay();
+
+                expect(getModal().props.hasRedirect).toBe(hasRedirect);
             });
 
             it.each(['onAuthorize', 'onCancel', 'onFailure', 'onMountFailure'] as const)(
@@ -215,13 +222,12 @@ describe('useApplePayDependencies', () => {
 
             it('reports a cancellation and asks for a retry when the user closes it', async () => {
                 await clickApplePay();
-                const [[modal]] = createModal.mock.calls as unknown as [[React.ReactElement<{ onClose: () => void }>]];
 
-                act(() => modal.props.onClose());
+                act(() => getModal().props.onClose());
 
                 expect(removeModal).toHaveBeenCalledWith('modal-id');
                 expect(modalHandles.onVerificationCancelled).toHaveBeenCalledTimes(1);
-                expect(modalHandles.onQrPendingModalClosed).toHaveBeenCalledTimes(1);
+                expect(modalHandles.onPendingModalClosed).toHaveBeenCalledTimes(1);
             });
         });
     });

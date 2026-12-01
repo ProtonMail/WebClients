@@ -190,7 +190,7 @@ export const usePaymentFacade = ({
     const [applePayAttempt, setApplePayAttempt] = useState(0);
     const { canUseApplePay, applePayModalHandles } = useApplePayDependencies(chargebeeHandles, {
         ...paymentEventReportersFor(PAYMENT_METHOD_TYPES.APPLE_PAY),
-        onQrPendingModalClosed: () => setApplePayAttempt((attempt) => attempt + 1),
+        onPendingModalClosed: () => setApplePayAttempt((attempt) => attempt + 1),
     });
 
     const { googlePayModalHandles } = useGooglePayDependencies(
