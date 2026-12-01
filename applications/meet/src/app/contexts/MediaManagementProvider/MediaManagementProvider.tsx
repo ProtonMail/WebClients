@@ -70,6 +70,7 @@ import { CustomBackgroundsProvider } from '../CustomBackgroundsContext';
 import { MediaManagementContext } from './MediaManagementContext';
 import { PermissionsModal } from './PermissionsModal/PermissionsModal';
 import { useAudioToggle } from './mediaToggle/useAudioToggle';
+import { useSilentMicrophoneReport } from './mediaToggle/useSilentMicrophoneReport';
 import { useVideoToggle } from './mediaToggle/useVideoToggle';
 import { useCameraPreview } from './useCameraPreview';
 import { useAudioContextOutput } from './useDeviceManagement/useAudioContextOutput';
@@ -254,6 +255,8 @@ export const MediaManagementProvider = ({
 
     const { toggleAudio, noiseFilter, toggleNoiseFilter, isAudioEnabled, initialMicrophoneNoiseSuppression } =
         useAudioToggle(switchActiveDevice, meetAudioContext);
+
+    useSilentMicrophoneReport();
 
     const { permissionsLoading } = useDeviceManagement({ toggleAudio, toggleVideo, switchActiveDevice });
 
