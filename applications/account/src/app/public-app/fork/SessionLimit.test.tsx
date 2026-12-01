@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
+import { fireEvent, screen } from '@testing-library/react';
+
+import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
 import { APPS } from '@proton/shared/lib/constants';
 
-import { getSignOutLink, getUpgradeUrl } from './SessionLimit';
+import type { AuthSession } from '../authSession';
+import SessionLimit, { type SessionLimitState, getSignOutLink, getUpgradeUrl } from './SessionLimit';
+
+vi.mock('../../locales', () => vi.importActual('../../locales'));
+vi.mock('../localePrefix', () => vi.importActual('../localePrefix'));
 
 const getParams = (url: string) => Object.fromEntries(new URL(url, 'https://a.b').searchParams);
 
@@ -59,5 +66,55 @@ describe('getSignOutLink', () => {
     it('returns HTML, so the text shows as written once the link is gone', () => {
         const { html } = getSignOutLink(message.replace('existing session', 'existing session & device'));
         expect(html).toBe(text.replace('existing session', 'existing session &amp; device'));
+    });
+});
+
+describe('SessionLimit', () => {
+    const getState = (): SessionLimitState => ({
+        app: APPS.PROTONPASS,
+        errorMessage:
+            "You have reached the maximum number of active sessions. <a href='https://account.proton.me/lite?action=sign-out#token=the-token'>Manage account</a>",
+        localID: 3,
+        canPay: false,
+        session: {} as AuthSession,
+    });
+
+    const renderPage = (state = getState()) => {
+        const onSignOutOthers = vi.fn(async () => {});
+        const onRetry = vi.fn(async () => {});
+        const props = { onBack: vi.fn(), onRetry, onSignOutOthers, onUpgrade: vi.fn() };
+        const { rerender } = renderWithProviders(<SessionLimit state={state} {...props} />);
+        return {
+            onSignOutOthers,
+            onRetry,
+            rerender: (next: SessionLimitState) => rerender(<SessionLimit state={next} {...props} />),
+        };
+    };
+
+    it('only signs out on the first step, and signs in once the user continues', async () => {
+        const { onSignOutOthers, onRetry } = renderPage();
+        fireEvent.click(screen.getByRole('button', { name: 'Sign out of all other devices' }));
+        expect(await screen.findByRole('heading', { name: 'Other devices signed out' })).toBeVisible();
+        expect(onSignOutOthers).toHaveBeenCalledWith('the-token');
+        expect(onRetry).not.toHaveBeenCalled();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Continue to Proton Pass' }));
+        expect(onRetry).toHaveBeenCalledTimes(1);
+    });
+
+    it('stays on the first step with the error when the sign-out fails', async () => {
+        const { onSignOutOthers } = renderPage();
+        onSignOutOthers.mockRejectedValueOnce(new Error('Invalid token'));
+        fireEvent.click(screen.getByRole('button', { name: 'Sign out of all other devices' }));
+        expect(await screen.findByRole('alert')).toHaveTextContent('Invalid token');
+        expect(screen.getByRole('heading', { name: 'Session limit reached' })).toBeVisible();
+    });
+
+    it('asks again when the sign-in reaches the limit again', async () => {
+        const { rerender } = renderPage();
+        fireEvent.click(screen.getByRole('button', { name: 'Sign out of all other devices' }));
+        await screen.findByRole('heading', { name: 'Other devices signed out' });
+        rerender(getState());
+        expect(screen.getByRole('heading', { name: 'Session limit reached' })).toBeVisible();
     });
 });

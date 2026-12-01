@@ -4,11 +4,13 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
+import { getAppName } from '@proton/shared/lib/apps/helper';
 import { ForkSearchParameters } from '@proton/shared/lib/authentication/fork/constants';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
-import { wait } from '@proton/shared/lib/helpers/promise';
+import { continueToPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
 import signOutDevicesImg from '@proton/styles/assets/img/illustrations/sign-out-devices.svg';
+import signedOutDevicesImg from '@proton/styles/assets/img/illustrations/signed-out-devices.svg';
 
 import { SupportedActions, getAppSearchParam, getSessionLimitReturnUrl } from '../../lite-app/helper';
 import type { AuthSession } from '../authSession';
@@ -88,31 +90,55 @@ interface Props {
 const SessionLimit = ({ state, onBack, onRetry, onSignOutOthers, onUpgrade }: Props) => {
     const { app, errorMessage, localID, canPay } = state;
     const { html, token } = getSignOutLink(errorMessage);
-    const [signOutStep, setSignOutStep] = useState<'signing-out' | 'signing-in'>();
-    const signingOut = signOutStep !== undefined;
+    // The sign-out and the sign-in that follows are separate steps, so the user sees the other devices signed out first.
+    // A sign-in that reaches the limit again comes back with a new state, which asks again.
+    const [signedOutState, setSignedOutState] = useState<SessionLimitState>();
+    const signedOut = signedOutState === state;
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string>();
 
-    const signOutOthers = async (token: string) => {
+    const run = async (action: () => Promise<unknown>) => {
         setError(undefined);
+        setLoading(true);
         try {
-            setSignOutStep('signing-out');
-            // Each step shows long enough to read what the button does; the sign-in leaves the page once it's done
-            await Promise.all([onSignOutOthers(token), wait(500)]);
-            setSignOutStep('signing-in');
-            await wait(500);
-            await onRetry();
+            await action();
         } catch (error) {
             setError(getNonEmptyErrorMessage(error));
         } finally {
-            setSignOutStep(undefined);
+            setLoading(false);
         }
     };
 
-    let signOutLabel = c('Action').t`Sign out of all other devices`;
-    if (signOutStep === 'signing-out') {
-        signOutLabel = c('Info').t`Signing out of other devices`;
-    } else if (signOutStep === 'signing-in') {
-        signOutLabel = c('Info').t`Signing in`;
+    const errorAlert = error && (
+        <div className="color-danger text-sm mt-4" role="alert">
+            {error}
+        </div>
+    );
+
+    if (signedOut) {
+        const appName = getAppName(app);
+        return (
+            <Layout toApp={app} hasDecoration={false} onBack={onBack}>
+                <Main>
+                    <Header onBack={onBack} />
+                    <Content className="text-center">
+                        <div className="text-center my-8">
+                            <img className="m-auto" src={signedOutDevicesImg} width="172" height="124" alt="" />
+                        </div>
+                        <h1 className="h3 text-bold mb-0 mt-2 md:mt-0">{c('Title').t`Other devices signed out`}</h1>
+                        <Text margin="small" className="mt-4">
+                            {c('Description')
+                                .t`Your other sessions have been ended. You can now continue signing in to ${appName}.`}
+                        </Text>
+                        {/* The sign-in leaves the page once it's done */}
+                        <Button size="large" color="norm" fullWidth loading={loading} onClick={() => run(onRetry)}>
+                            {loading ? c('Info').t`Signing in` : continueToPlanOrAppNameText(appName)}
+                        </Button>
+                        {errorAlert}
+                    </Content>
+                </Main>
+            </Layout>
+        );
     }
 
     return (
@@ -133,10 +159,17 @@ const SessionLimit = ({ state, onBack, onRetry, onSignOutOthers, onUpgrade }: Pr
                             color="norm"
                             fullWidth
                             className="mb-4"
-                            loading={signingOut}
-                            onClick={() => signOutOthers(token)}
+                            loading={loading}
+                            onClick={() =>
+                                run(async () => {
+                                    await onSignOutOthers(token);
+                                    setSignedOutState(state);
+                                })
+                            }
                         >
-                            {signOutLabel}
+                            {loading
+                                ? c('Info').t`Signing out of other devices`
+                                : c('Action').t`Sign out of all other devices`}
                         </Button>
                     )}
                     {canPay && (
@@ -150,11 +183,7 @@ const SessionLimit = ({ state, onBack, onRetry, onSignOutOthers, onUpgrade }: Pr
                             {c('Action').t`Upgrade to 2 devices or more`}
                         </ButtonLike>
                     )}
-                    {error && (
-                        <div className="color-danger text-sm mt-4" role="alert">
-                            {error}
-                        </div>
-                    )}
+                    {errorAlert}
                 </Content>
             </Main>
         </Layout>
