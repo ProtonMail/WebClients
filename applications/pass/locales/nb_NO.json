@@ -319,6 +319,9 @@
       "Dismiss": [
         "Avvis"
       ],
+      "Dismiss notification": [
+        "Lukk varsel"
+      ],
       "Do not show again": [
         "Ikke vis igjen"
       ],
@@ -349,11 +352,11 @@
       "Edit vault": [
         "Rediger hvelv"
       ],
-      "Enable": [
-        "Aktiver"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktiver ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Aktiver frakoblet modus"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Aktiver dette aliaset for å motta e-poster sendt til dette aliaset"
@@ -397,9 +400,6 @@
       "Get mobile apps": [
         "Skaff deg mobilapper"
       ],
-      "Get Pass Business": [
-        "Skaff deg Pass Business"
-      ],
       "Get Pass Plus": [
         "Skaff deg Pass Plus"
       ],
@@ -408,6 +408,12 @@
       ],
       "Go back": [
         "Gå tilbake"
+      ],
+      "Go to today": [
+        "Gå til i dag"
+      ],
+      "Got it": [
+        "Skjønner"
       ],
       "Hide": [
         "Skjul"
@@ -903,6 +909,9 @@
       "${ count } more": [
         "${ count } til",
         "${ count } til"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } er tilgjengelige med ${ unlimited }. Oppgrader for umiddelbar tilgang."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } er tilgjengelige med en betalt plan. Oppgrader for umiddelbar tilgang."
@@ -1688,6 +1697,9 @@
         "${ forwardedEmailsCount } videresendt",
         "${ forwardedEmailsCount } videresendte"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } valgt"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Dette hindrer ikke brukere i å få tak i passord på andre måter."
       ],
@@ -1750,9 +1762,6 @@
         "${ row.breachCount } brudd oppdaget",
         "${ row.breachCount } brudd oppdaget"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } valgt"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } medlem)",
         "(${ memberCount } medlemmer)"
@@ -1795,6 +1804,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Tilgangstokener, brukt sammen med ${ passCliLink }, lar deg automatisere CI/CD eller gi KI-agenten din tilgang til det den trenger for å kjøre jobben sin."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Få tilgang til ${ PASS_SHORT_APP_NAME }-dataene dine hvis du mister internettforbindelsen eller hvis ${ BRAND_NAME }-serverne ikke kan nås."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Legg til en betalingsmåte, slik at abonnementet ditt fortsetter når prøveperioden er over."
@@ -1940,11 +1952,17 @@
       "Choose how you want to sign in": [
         "Velg hvordan du vil logge på"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Velg hvelv for \"${ token.Name }\" og angi Leser eller Redigerer for hver. Administratortilgang (hvis noen) vises skrivebeskyttet."
+      ],
       "Confirm your extra password to proceed with its removal.": [
         "Bekreft det ekstra passordet ditt for å fortsette med fjerningen."
       ],
       "Congratulations, your access has been confirmed": [
         "Gratulerer, tilgangen din er bekreftet"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Kontakt administratoren din for å opprette tilgangstokener og bruke ${ PASS_APP_NAME } programmatisk."
       ],
       "Copied to clipboard": [
         "Kopiert til utklippstavlen"
@@ -2167,6 +2185,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Få ubegrensede aliaser, nyt eksklusive funksjoner og støtt oss ved å abonnere på Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Få ubegrensede aliaser, eksklusive funksjoner og tilgang til alle premiumtjenestene fra ${ BRAND_NAME } ved å oppgradere til ${ unlimited }."
+      ],
       "Here's how it works:": [
         "Slik fungerer det:"
       ],
@@ -2316,6 +2337,9 @@
       "Moving all items from \"${ payload.content.name }\"": [
         "Flytter alle elementer fra \"${ payload.content.name }\""
       ],
+      "Moving an item to another vault will erase its secure links.": [
+        "Hvis du flytter et element til et annet hvelv, slettes de sikre koblingene."
+      ],
       "Moving items": [
         "Flytter elementer"
       ],
@@ -2345,6 +2369,9 @@
       ],
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Ingen SSH-nøkler funnet i ${ PASS_SHORT_APP_NAME }. Opprett SSH-nøkkelelementer som skal brukes med agenten."
+      ],
+      "No vault access": [
+        "Ingen hvelvtilgang"
       ],
       "No vaults available.": [
         "Ingen hvelv tilgjengelig."
@@ -2401,6 +2428,9 @@
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Åpne Safari-innstillingene for utvidelsen og kontroller at nettstedstillatelser er aktivert for ${ BRAND_NAME }-domener"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Valgfri. Velg hvelv og angi en rolle for hver: Leser er skrivebeskyttet; Redigerer kan opprette, redigere og slette elementer, men kan ikke dele hvelv eller administrere medlemmer. Du kan endre dette senere."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Våre varsler prioriterer sikkerhet. Hvis du ikke gjenkjenner noe av informasjonen som er brutt, kan du trygt ignorere denne rapporten."
@@ -2628,9 +2658,6 @@
       "Select destination vault": [
         "Velg destinasjonshvelv"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Velg hvelvene \"${ token.Name }\" kan lese."
-      ],
       "Select vault to share": [
         "Velg hvelv å dele"
       ],
@@ -2779,6 +2806,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Denne funksjonen er for øyeblikket eksperimentell på Linux. Forsikre deg om at systemet ditt er oppdatert."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Denne funksjonen støttes ikke i planen din. Kontakt administratoren din for å få tilgang."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Denne funksjonen støttes ikke i planen din. Oppgrader for å låse opp for organisasjonen din."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Denne funksjonen krever at ${ PASS_APP_NAME }-skrivebordsappen er installert og kjører under oppsettet."
       ],
@@ -2805,9 +2838,6 @@
       ],
       "This setting is enforced by your organization": [
         "Denne innstillingen er håndhevet av organisasjonen din"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Dette tokenet får skrivebeskyttet tilgang til hvelvene du velger. Den kan lese elementer, men kan ikke redigere dem, dele hvelv eller invitere andre. Du kan endre dette senere."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Hvelvet er for øyeblikket ikke delt med noen. Inviter folk til å dele det med andre."
@@ -2851,6 +2881,9 @@
       "Unconfigured": [
         "Ikke konfigurert"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Ubegrensede aliaser, 2FA, overvåking av mørkenettet"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Ubegrenset antall hide-my-email-aliaser og avansert aliasadministrasjon"
       ],
@@ -2893,6 +2926,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Oppgrader til en betalt plan for å opprette flere hvelv."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Oppgrader planen din for å opprette tilgangstokener og bruke ${ PASS_APP_NAME } programmatisk."
+      ],
       "User's access removed": [
         "Brukerens tilgang fjernet"
       ],
@@ -2923,9 +2959,6 @@
       ],
       "Verification code sent.": [
         "Verifiseringskode sendt."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Se ${ PASS_SHORT_APP_NAME }-elementene dine uten nett. Krever passord for å aktiveres."
       ],
       "Viewer": [
         "Leser"
@@ -2978,6 +3011,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Du kan nå bruke ditt andre passord for å få tilgang til ${ PASS_SHORT_APP_NAME } uten nett"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Du kan slå på frakoblet modus når som helst i innstillingene for ${ BRAND_NAME } Pass"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Du kan ikke endre postboksene for dette aliaset."
@@ -3653,6 +3689,9 @@
       "Imported on : ": [
         "Importert den : "
       ],
+      "In the past week": [
+        "I den siste uken"
+      ],
       "Include numbers": [
         "Inkluder tall"
       ],
@@ -3721,9 +3760,6 @@
       ],
       "Last updated": [
         "Sist oppdatert"
-      ],
-      "Last week": [
-        "Forrige uke"
       ],
       "Latest import": [
         "Seneste import"
@@ -4406,11 +4442,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Krev 2FA for organisasjonen"
+      "Advanced account protection": [
+        "Avansert kontobeskyttelse"
       ],
-      "SSO integration": [
-        "SSO-integrasjon"
+      "Command line interface (CLI)": [
+        "Kommandolinjegrensesnitt (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Detaljerte aktivitetslogger"
+      ],
+      "Enterprise policies": [
+        "Retningslinjer for bedrifter"
+      ],
+      "File attachment": [
+        "Filvedlegg"
+      ],
+      "Folders and subfolders": [
+        "Mapper og undermapper"
+      ],
+      "Group sharing": [
+        "Gruppedeling"
+      ],
+      "SIEM integration": [
+        "SIEM-integrasjon"
+      ],
+      "SSH agent": [
+        "SSH-agent"
+      ],
+      "SSO and SCIM": [
+        "SSO og SCIM"
       ]
     },
     "Notification": {
@@ -4562,6 +4622,11 @@
       ],
       "You can attach files to items for a better organization": [
         "Du kan legge ved filer til elementer for en bedre organisering"
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Skaff deg ${ planName }"
       ]
     },
     "PassOnboardingOffer": {
@@ -4898,6 +4963,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Tilgangstokener er ikke inkludert i planen din"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Tilgangstokener krever ${ PASS_APP_NAME } Plus"
@@ -5253,6 +5321,9 @@
       "No shared secure links": [
         "Ingen delte sikre koblinger"
       ],
+      "Not included in your plan": [
+        "Ikke inkludert i planen din"
+      ],
       "Open pagination": [
         "Åpne sidenummerering"
       ],
@@ -5423,6 +5494,9 @@
       "Unlock ${ brandNameJSX }": [
         "Lås opp ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Lås opp Pass Plus"
+      ],
       "Unverified": [
         "Uverifisert"
       ],
@@ -5432,8 +5506,14 @@
       "Upgrade to check for compromised passwords": [
         "Oppgrader for å sjekke etter kompromitterte passord"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Oppgrader for å se etter inaktive 2FA-er"
+      ],
       "Upgrade to check for reused passwords": [
         "Oppgrader for å sjekke etter gjenbrukte passord"
+      ],
+      "Upgrade your plan": [
+        "Oppgrader planen din"
       ],
       "URL matching": [
         "URL-samsvar"
@@ -5591,6 +5671,9 @@
       ],
       "A description of the problem is required": [
         "En beskrivelse av problemet er nødvendig"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Tilgangstoken er opprettet, men enkelte hvelvtillatelser kunne ikke brukes. Bruk Administrer hvelvtilgang for å prøve igjen."
       ],
       "Addresses already invited.": [
         "Adresser allerede invitert."

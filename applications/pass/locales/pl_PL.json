@@ -337,9 +337,6 @@
       "Edit vault": [
         "Edytuj sejf"
       ],
-      "Enable": [
-        "Włącz"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Włącz ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -382,9 +379,6 @@
       "Get mobile apps": [
         "Pobierz aplikację mobilną"
       ],
-      "Get Pass Business": [
-        "Wybierz plan Pass Business"
-      ],
       "Get Pass Plus": [
         "Wybierz plan Pass Plus"
       ],
@@ -393,6 +387,9 @@
       ],
       "Go back": [
         "Wróć"
+      ],
+      "Got it": [
+        "Ok"
       ],
       "Hide": [
         "Ukryj"
@@ -1701,9 +1698,6 @@
         "Wykryto ${ row.breachCount } wycieków",
         "Wykryto ${ row.breachCount } wycieków"
       ],
-      "${ selectedShareIds.size } selected": [
-        "Wybrano: ${ selectedShareIds.size }"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } członek)",
         "(${ memberCount } członków)",
@@ -2520,9 +2514,6 @@
       "Select destination vault": [
         "Wybierz docelowy sejf"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Wybierz sejfy, które token „${ token.Name }” może czytać."
-      ],
       "Select vault to share": [
         "Wybierz sejf do udostępnienia"
       ],
@@ -2684,9 +2675,6 @@
       ],
       "This setting is enforced by your organization": [
         "Ustawienie jest wymuszone przez organizację"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Ten token uzyskuje dostęp tylko do odczytu do wybranych przez Ciebie sejfów. Może czytać elementy, ale nie może ich edytować, udostępniać sejfów ani zapraszać innych osób. Możesz to zmienić później."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Sejf nie jest udostępniony. Zaproś do niego użytkowników."
@@ -3601,9 +3589,6 @@
       "Last updated": [
         "Ostatnia aktualizacja"
       ],
-      "Last week": [
-        "Ostatni tydzień"
-      ],
       "Latest import": [
         "Ostatni import"
       ],
@@ -4289,11 +4274,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Wymagaj uwierzytelniania dwustopniowego w organizacji"
-      ],
-      "SSO integration": [
-        "Logowanie SSO"
+      "Advanced account protection": [
+        "Zaawansowana ochrona konta"
       ]
     },
     "Notification": {

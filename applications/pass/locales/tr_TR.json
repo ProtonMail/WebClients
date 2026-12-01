@@ -352,11 +352,11 @@
       "Edit vault": [
         "Kasayı düzenle"
       ],
-      "Enable": [
-        "Aç"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } özelliğini aç"
+      ],
+      "Enable offline mode": [
+        "Çevrim dışı kipi aç"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Bu takma adı kullanıma alarak bu takma ada gönderilen e-postaları alın"
@@ -400,9 +400,6 @@
       "Get mobile apps": [
         "Mobil uygulamaları edinin"
       ],
-      "Get Pass Business": [
-        "Pass Business edinin"
-      ],
       "Get Pass Plus": [
         "Pass Plus edinin"
       ],
@@ -414,6 +411,9 @@
       ],
       "Go to today": [
         "Bugüne git"
+      ],
+      "Got it": [
+        "Anladım"
       ],
       "Hide": [
         "Gizle"
@@ -909,6 +909,9 @@
       "${ count } more": [
         "${ count } diğer",
         "${ count } diğer"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } ${ unlimited } ile kullanılabilir. Hemen erimek için tarifenizi yükseltin."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } ücretli bir tarife kullanılabilir. Hemen erişmek için tarifenizi yükseltin."
@@ -1694,6 +1697,9 @@
         "${ forwardedEmailsCount } iletildi",
         "${ forwardedEmailsCount } iletildi"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } seçilmiş"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Bu önlem, izleyicilerin parolaları başka yollarla almasını engellemez."
       ],
@@ -1756,9 +1762,6 @@
         "${ row.breachCount } veri sızıntısı bulundu",
         "${ row.breachCount } veri sızıntısı bulundu"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } seçilmiş"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } üye)",
         "(${ memberCount } üye)"
@@ -1801,6 +1804,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "${ passCliLink } ile kullanılan erişim kodları CI/CD otomatikleştirmesini veya yapay zeka aracınıza işini yürütmesi için gerekenlere kapsamlı erişimi vermenizi sağlar."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "İnternet bağlantınızı kaybederseniz veya ${ BRAND_NAME } sunucularına ulaşılamıyorsa ${ PASS_SHORT_APP_NAME } verilerinize erişin."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Deneme süreniz sona erdiğinde aboneliğinizin sürmesi için bir ödeme yöntemi ekleyin."
@@ -1946,11 +1952,17 @@
       "Choose how you want to sign in": [
         "Nasıl oturum açmak istediğinizi seçin"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "\"${ token.Name }\" için kasaları seçin ve her biri için Görüntüleyici veya Düzenleyici iznini verin. Yönetici erişimi (varsa) salt okunur olarak görüntülenir."
+      ],
       "Confirm your extra password to proceed with its removal.": [
         "Kaldırma işlemini tamamlamak için ek parolanızı doğrulayın."
       ],
       "Congratulations, your access has been confirmed": [
         "Tebrikler erişiminiz onaylandı"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Erişim kodları oluşturmak ve ${ PASS_APP_NAME } uygulamasını programlama ile kullanmak için yöneticiniz ile görüşün."
       ],
       "Copied to clipboard": [
         "Panoya kopyalandı"
@@ -2173,6 +2185,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Sınırsız sayıda takma ad edinin, ücretli özelliklerin tadını çıkarın ve Pass Plus tarifesine abone olarak bizi destekleyin."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "${ unlimited } tarifesine geçerek sınırsız sayıda takma ad edinin, yeni özelliklerin tadını çıkarın ve tüm ${ BRAND_NAME } ücretli hizmetlerine erişin."
+      ],
       "Here's how it works:": [
         "Şöyle çalışır:"
       ],
@@ -2323,8 +2338,7 @@
         "\"${ payload.content.name }\" içindeki tüm ögeler taşınıyor"
       ],
       "Moving an item to another vault will erase its secure links.": [
-        "Bir öğeyi başka bir kasaya taşıdığınızda ilgili öğenin güvenli bağlantıları silinir.",
-        "Öğeleri başka bir kasaya taşıdığınızda ilgili öğenin güvenli bağlantıları silinir."
+        "Bir ögeyi başka bir kasaya taşımak bu ögenin güvenli bağlantılarını siler."
       ],
       "Moving items": [
         "Ögeler taşınıyor"
@@ -2355,6 +2369,9 @@
       ],
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "${ PASS_SHORT_APP_NAME } içinde SSH anahtarı bulunamadı. Aracı ile kullanılacak SSH anahtarı ögeleri oluşturun."
+      ],
+      "No vault access": [
+        "Herhangi bir kasa erişimi yok"
       ],
       "No vaults available.": [
         "Kullanılabilecek bir kasa yok."
@@ -2411,6 +2428,9 @@
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Eklenti için Safari ayarlarını açın ve site izinlerinin ${ BRAND_NAME } etki alanı için açık olduğunu doğrulayın"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "İsteğe bağlı. Kasaları seçin ve her biri için bir rol belirleyin: Görüntüleyici rolü salt okunur; Düzenleyici rolündeki kullanıcılar ögeler oluşturabilir, düzenleyebilir ve silebilir ancak kasaları paylaşamaz veya üyeleri yönetemez. Bunu daha sonra değiştirebilirsiniz."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Uyarılarımız güvenliğe öncelik verir. Sızdırılmış bilgiler size tanıdık gelmiyorsa, bu raporu güvenle yok sayabilirsiniz."
@@ -2638,9 +2658,6 @@
       "Select destination vault": [
         "Hedef kasayı seçin"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "\"${ token.Name }\" kodunun okuyabileceği kasaları seçin."
-      ],
       "Select vault to share": [
         "Paylaşılacak kasayı seçin"
       ],
@@ -2789,6 +2806,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Bu özellik şu anda Linux üzerinde deneyseldir. Lütfen sisteminizin güncel olduğundan emin olun."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Tarifeniz bu özelliği desteklemiyor. Bu özelliğe erişmek için yöneticiniz ile görüşün."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Bu özellik kullandığınız tarifede desteklenmiyor. Kuruluşunuzda bu özelliği kullanabilmek için tarifenizi yükeltin."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Bu özelliğin kullanılabilmesi için kurulum sırasında ${ PASS_APP_NAME } bilgisayar uygulamasının kurulmuş ve çalışıyor olması gerekir."
       ],
@@ -2815,9 +2838,6 @@
       ],
       "This setting is enforced by your organization": [
         "Bu ayar kuruluşunuz tarafından zorunlu kılınmış"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Bu kod seçtiğiniz kasalara salt okunur erişim sağlar. Ögeleri okuyabilir ancak bunları düzenleyemez, kasaları paylaşamaz veya başkalarını davet edemez. Bunu daha sonra değiştirebilirsiniz."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Kasa şu anda hiç kimseyle paylaşılmıyor. Kişişleri çağırarak başkalarıyla paylaşın."
@@ -2861,6 +2881,9 @@
       "Unconfigured": [
         "Yapılandırılmamış"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Sınırsız sayıda takma ad, iki adımlı doğrulama, karanlık ağ izleme"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Sınırsız hide-my-email takma adı ve gelişmiş takma ad yönetimi"
       ],
@@ -2903,6 +2926,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Birden çok kasa oluşturabilmek için ücretli bir tarifeye geçin."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Erişim kodları oluşturmak ve ${ PASS_APP_NAME } uygulamasını programlama ile kullanmak için tarifenizi yükseltin."
+      ],
       "User's access removed": [
         "Kullanıcının erişimi kaldırıldı"
       ],
@@ -2933,9 +2959,6 @@
       ],
       "Verification code sent.": [
         "Doğrulama kodu gönderildi."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "${ PASS_SHORT_APP_NAME } ögelerinizi çevrim dışı görüntüleyin. Açmak için parolanız gerekir."
       ],
       "Viewer": [
         "Görüntüleyici"
@@ -2988,6 +3011,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Artık ikinci parolanız ile ${ PASS_SHORT_APP_NAME } uygulamasına çevrim dışı erişebilirsiniz"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "${ BRAND_NAME } Pass ayarlarından istediğiniz zaman çevrim dışı kipi açabilirsiniz"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Bu takma adın e-posta kutularını değiştiremezsiniz."
@@ -3663,6 +3689,9 @@
       "Imported on : ": [
         "Şu zamanda içe aktarıldı: "
       ],
+      "In the past week": [
+        "Geçen haftada"
+      ],
       "Include numbers": [
         "Sayılar katılsın"
       ],
@@ -3731,9 +3760,6 @@
       ],
       "Last updated": [
         "Son güncelleme"
-      ],
-      "Last week": [
-        "Son bir hafta"
       ],
       "Latest import": [
         "Son içe aktarma"
@@ -4416,11 +4442,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Kuruluş çapında iki adımlı doğrulamayı zorlama"
+      "Advanced account protection": [
+        "Gelişmiş hesap koruması"
       ],
-      "SSO integration": [
-        "Tek oturum açma bütünleştirmesi"
+      "Command line interface (CLI)": [
+        "Komut satırı arayüzü (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Ayrıntılı etkinlik günlükleri"
+      ],
+      "Enterprise policies": [
+        "Kuruluş ilkeleri"
+      ],
+      "File attachment": [
+        "Ek dosya"
+      ],
+      "Folders and subfolders": [
+        "Klasörler ve alt klasörler"
+      ],
+      "Group sharing": [
+        "Grup paylaşımı"
+      ],
+      "SIEM integration": [
+        "SIEM bütünleştirmesi"
+      ],
+      "SSH agent": [
+        "SSH aracısı"
+      ],
+      "SSO and SCIM": [
+        "SSO ve SCIM"
       ]
     },
     "Notification": {
@@ -4572,6 +4622,11 @@
       ],
       "You can attach files to items for a better organization": [
         "Daha iyi bir düzen için ögelere dosyalar ekleyebilirsiniz"
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "${ planName } edinin"
       ]
     },
     "PassOnboardingOffer": {
@@ -4908,6 +4963,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Erişim kodları tarifenizde bulunmuyor"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Erişim kodları ${ PASS_APP_NAME } Plus tarifesi ile kullanılabilir"
@@ -5263,6 +5321,9 @@
       "No shared secure links": [
         "Paylaşılan bir güvenli bağlantı yok"
       ],
+      "Not included in your plan": [
+        "Tarifenizde bulunmuyor"
+      ],
       "Open pagination": [
         "Sayfalandırmayı aç"
       ],
@@ -5433,6 +5494,9 @@
       "Unlock ${ brandNameJSX }": [
         "${ brandNameJSX } kilidini aç"
       ],
+      "Unlock Pass Plus": [
+        "Pass Plus kilidini aç"
+      ],
       "Unverified": [
         "Doğrulanmamış"
       ],
@@ -5442,8 +5506,14 @@
       "Upgrade to check for compromised passwords": [
         "Açığa çıkmış parolaları kontrol etmek için tarifenizi yükseltin"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Etkin olmayan iki adımlı doğrulamaları kontrol etmek için tarifenizi yükseltin"
+      ],
       "Upgrade to check for reused passwords": [
         "Yeniden kullanılan parolaları denetlemek için tarifenizi yükseltin"
+      ],
+      "Upgrade your plan": [
+        "Tarifenizi yükseltin"
       ],
       "URL matching": [
         "Adres eşleştirme"
@@ -5601,6 +5671,9 @@
       ],
       "A description of the problem is required": [
         "Sorunun açıklamasının yazılması zorunludur"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Erişim kodu oluşturuldu ancak bazı kasa izinleri uygulanamadı. Yeniden denemek için kasa erişimi yönetimini kullanın."
       ],
       "Addresses already invited.": [
         "Adresler zaten davet edilmiş."
