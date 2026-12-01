@@ -2437,6 +2437,15 @@
       ],
       "Zoom out": [
         "Verkleinern"
+      ],
+      "Next contact": [
+        "Nächster Kontakt"
+      ],
+      "Previous contact": [
+        "Vorheriger Kontakt"
+      ],
+      "Remove logo": [
+        "Logo entfernen"
       ]
     },
     "action": {
@@ -19270,6 +19279,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Bei deinem aktuellen Abonnement profitierst du von einem Sonderangebotspreis. Wenn du dein Konto downgradest, können wir ihn dir nicht mehr ermöglichen, wenn du ein neues Abonnement abschließt."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Für immer kostenlos für kleine Teams, um Konten sicher zu teilen und Benutzer zu verwalten."
       ]
     },
     "new_plans: Info": {
@@ -28648,6 +28660,9 @@
       ],
       "Your subscriptions": [
         "Deine Abonnements"
+      ],
+      "Captcha": [
+        "Captcha"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30469,6 +30484,55 @@
       ],
       "Yearly, ${ untilString }": [
         "Jährlich, ${ untilString }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2-fache Nutzung von Basic"
+      ],
+      "5x Plus usage": [
+        "5-fache Nutzung von Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "API-Zugriff mit ${ credit } Guthaben pro Monat"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "API-Zugriff mit ${ credit } Guthaben pro Monat und Benutzer"
+      ],
+      "Extended image generation": [
+        "Erweiterte Bildgenerierung"
+      ],
+      "Includes:": [
+        "Enthält:"
+      ],
+      "Limited image generation": [
+        "Begrenzte Bildgenerierung"
+      ],
+      "Limited messages and chat history": [
+        "Begrenzte Nachrichten und Chatverlauf"
+      ],
+      "Maximum image generation": [
+        "Maximale Bildgenerierung"
+      ],
+      "More image generation": [
+        "Mehr Bildgenerierung"
+      ],
+      "More usage": [
+        "Mehr Nutzung"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Zum Programmieren und Entwickeln"
+      ],
+      "For everyday chats": [
+        "Für alltägliche Chats"
+      ],
+      "For getting more done": [
+        "Um mehr zu erledigen"
       ]
     }
   }

@@ -117,6 +117,18 @@
       ],
       "Verify domain": [
         "Vahvista verkkotunnus"
+      ],
+      "Add address": [
+        "Lisää osoite"
+      ],
+      "Cancel plan": [
+        "Peru tilaus"
+      ],
+      "Dark mode": [
+        "Tumma tila"
+      ],
+      "Leave group": [
+        "Poistu ryhmästä"
       ]
     },
     "Accounts": {
@@ -1951,6 +1963,18 @@
       ],
       "Zoom out": [
         "Loitonna"
+      ],
+      "Change plan": [
+        "Muuta tilausta"
+      ],
+      "Dropbox": [
+        "Dropbox"
+      ],
+      "Install app": [
+        "Asenna sovellus"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ]
     },
     "action": {
@@ -5917,6 +5941,9 @@
       ],
       "Set up email forwarding": [
         "Määritä sähköpostin välitys"
+      ],
+      "Edit": [
+        "Muokkaa"
       ]
     },
     "email_forwarding_2023: Error": {
@@ -6591,6 +6618,9 @@
       ],
       "Your recovery contacts should be people you know and can contact easily.": [
         "Palautusyhteyshenkilöidenne tulisi olla ihmisiä, jotka tunnette ja joihin voitte ottaa helposti yhteyttä."
+      ],
+      "Add contact": [
+        "Lisää yhteystieto"
       ]
     },
     "Empty group name": {
@@ -8237,6 +8267,9 @@
     "Filter": {
       "All": [
         "Kaikki"
+      ],
+      "In progress": [
+        "Käynnissä"
       ]
     },
     "Filter Actions": {
@@ -12802,6 +12835,12 @@
       ],
       "Zoom meeting": [
         "Zoom-kokousta"
+      ],
+      "Choose one:": [
+        "Valitse yksi:"
+      ],
+      "Turn on SSO": [
+        "Ota SSO käyttöön"
       ]
     },
     "info": {
@@ -15053,6 +15092,12 @@
       ],
       "ZIP code": [
         "Postinumero"
+      ],
+      "In progress": [
+        "Käynnissä"
+      ],
+      "Mail": [
+        "Mail"
       ]
     },
     "label": {
@@ -15473,6 +15518,9 @@
       ],
       "What’s this?": [
         "Mikä tämä on?"
+      ],
+      "invite link": [
+        "kutsulinkki"
       ]
     },
     "Link (Scribe)": {
@@ -18181,6 +18229,9 @@
       "User (${ n })": [
         "Käyttäjä (${ n })",
         "Käyttäjät (${ n })"
+      ],
+      "Reset key": [
+        "Nollaa avain"
       ]
     },
     "Organization logo upload": {
@@ -22166,6 +22217,9 @@
     "State": {
       "Canceling your subscription, please wait": [
         "Tilaustasi perutaan. Odota."
+      ],
+      "Disabled": [
+        "Pois käytöstä"
       ]
     },
     "Status": {
@@ -23295,6 +23349,9 @@
       ],
       "/year": [
         "/vuosi"
+      ],
+      "/user/month": [
+        "/käyttäjä/kuukausi"
       ]
     },
     "Suffix for price": {
@@ -25455,6 +25512,9 @@
       ],
       "Your subscriptions": [
         "Tilauksesi"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27030,6 +27090,27 @@
       ],
       "Yearly, ${ untilString }": [
         "Vuosittain, ${ untilString }"
+      ]
+    },
+    "Payment method": {
+      "Credit card": [
+        "Maksukortti"
+      ]
+    },
+    "Service account status": {
+      "Disabled": [
+        "Pois käytöstä"
+      ]
+    },
+    "Visionary upsell": {
+      "Calendars": [
+        "Kalenterit"
+      ],
+      "Group plans": [
+        "Ryhmätilaukset"
+      ],
+      "Storage": [
+        "Tallennustila"
       ]
     }
   }

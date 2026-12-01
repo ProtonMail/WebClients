@@ -369,6 +369,9 @@
       ],
       "Zoom meeting links": [
         "Links da reunião do Zoom"
+      ],
+      "Onboarding checklist": [
+        "Lista de verificação de integração"
       ]
     },
     "Accounts": {
@@ -2452,6 +2455,9 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "No thanks, opt out of the trial": [
+        "Não, obrigado, não quero a avaliação"
       ]
     },
     "action": {
@@ -7387,6 +7393,9 @@
       ],
       "Your recovery contacts should be people you know and can contact easily.": [
         "Seus contatos de recuperação devem ser pessoas que você conhece e com quem pode entrar em contato facilmente."
+      ],
+      "To access their account, sign in to ${ ACCOUNT_APP_NAME } in a browser.": [
+        "Para acessar a conta, inicie a sessão no ${ ACCOUNT_APP_NAME } em um navegador."
       ]
     },
     "Empty group name": {
@@ -8480,6 +8489,21 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "No free address was found for this name. Try another name.": [
+        "Não foi encontrado um endereço disponível para este usuário. Tente outro nome."
+      ],
+      "Organization users could not be loaded. Please try again.": [
+        "Não foi possível carregar os usuários da organização. Tente novamente."
+      ],
+      "Service accounts could not be loaded.": [
+        "Não foi possível carregar as contas de serviço."
+      ],
+      "Some service account keys could not be decrypted.": [
+        "Algumas chaves de conta de serviço não puderam ser descriptografadas."
+      ],
+      "Unlock your organization key to set up this service account.": [
+        "Desbloqueie a chave da sua organização para configurar esta conta de serviço."
       ]
     },
     "error": {
@@ -14803,6 +14827,24 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ nameElement } will be removed from your allow list.": [
+        "${ nameElement } será removido da sua lista de permitidos."
+      ],
+      "Deleting ${ name } will revoke all its access tokens and remove its managers.": [
+        "Excluir ${ name }, revogará todos os seus tokens de acesso e removerá seus gerentes."
+      ],
+      "Invite your team to join": [
+        "Convide sua equipe para se juntar"
+      ],
+      "Nothing happens automatically.": [
+        "Nada acontece automaticamente."
+      ],
+      "Set up a custom domain to use service accounts": [
+        "Configure um domínio personalizado para usar contas de serviço"
+      ],
+      "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
+        "Sua organização desativou a criação de token de acesso pessoal. Ative antes de adicionar contas de serviço."
       ]
     },
     "info": {
@@ -21081,6 +21123,12 @@
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Sua organização tem acesso a ${ free }. Se você deseja acesso a recursos premium do ${ appName }, solicite a atualização ao administrador da sua organização."
+      ],
+      "Open source and independently audited": [
+        "Código aberto e auditado de forma independente"
+      ],
+      "Secure account sharing for teams": [
+        "Contas compartilhadas de forma segura para equipes"
       ]
     },
     "pass_signup_2023: Title": {
@@ -21188,6 +21236,15 @@
       ],
       "You'll lose access to:": [
         "Você perderá acesso a:"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nenhum ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No reporting": [
+        "Nenhum relatório"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Faça upgrade para ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
       ]
     },
     "pass_signup_2024: Title": {
@@ -28788,6 +28845,9 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "Turn on single sign-on": [
+        "Ativar autenticação única"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
