@@ -1,9 +1,5 @@
 import { c } from 'ttag';
 
-import { Button } from '@proton/atoms/Button/Button';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
-import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { PermissionBlockedError, showPermissionsModal } from '@proton/meet/store/slices/deviceManagementSlice';
 import { selectActiveCameraId } from '@proton/meet/store/slices/deviceManagementSlice/selectors';
@@ -18,8 +14,7 @@ import { isSafari } from '@proton/shared/lib/helpers/browser';
 
 import { useMediaManagementContext } from '../../contexts/MediaManagementProvider/MediaManagementContext';
 import { requestPermissionWithTelemetry } from '../../telemetry/permissions';
-
-import './PermissionRequest.scss';
+import { ConfirmationModal } from '../ConfirmationModal/ConfirmationModal';
 
 export const PermissionRequest = () => {
     const dispatch = useMeetDispatch();
@@ -85,56 +80,30 @@ export const PermissionRequest = () => {
         return null;
     }
 
-    const deviceNameAction =
-        permissionPromptStatus === PermissionPromptStatus.CAMERA
-            ? c('Action').t`Use camera`
-            : c('Action').t`Use microphone`;
+    const isCamera = permissionPromptStatus === PermissionPromptStatus.CAMERA;
+    // translator: button that closes the modal without the device; "it" is the camera or the microphone, whichever the modal is about, so use a wording that fits both
+    const continueWithoutLabel = c('Action').t`Continue without it`;
 
-    const continueWithoutDeviceAction =
-        permissionPromptStatus === PermissionPromptStatus.CAMERA
-            ? c('Action').t`Continue without camera`
-            : c('Action').t`Continue without microphone`;
-
-    const title =
-        permissionPromptStatus === PermissionPromptStatus.CAMERA
-            ? c('Info').t`Do you want people to see you in the meeting?`
-            : c('Info').t`Do you want people to hear you in the meeting?`;
+    const close = () => {
+        dispatch(setPermissionPromptStatus(PermissionPromptStatus.CLOSED));
+    };
 
     return (
-        <ModalTwo
-            open={true}
-            onClose={() => {
-                dispatch(setPermissionPromptStatus(PermissionPromptStatus.CLOSED));
-            }}
-            rootClassName="permission-request-backdrop"
-            className="permission-request-modal border border-norm"
-        >
-            <ModalTwoHeader />
-            <ModalTwoContent className="flex flex-column justify-center gap-4 text-center ">
-                <div className="text-3xl text-semibold my-2">{title}</div>
-
-                <div className="color-weak mb-8">{c('Info')
-                    .t`You can still turn off your microphone and camera anytime in the meeting`}</div>
-
-                <Button
-                    color="norm"
-                    className="request-permission-button w-full rounded-full color-invert px-6 py-4 text-semibold"
-                    size="large"
-                    onClick={() =>
-                        askForPermission(permissionPromptStatus === PermissionPromptStatus.CAMERA ? 'video' : 'audio')
-                    }
-                >
-                    {deviceNameAction}
-                </Button>
-
-                <Button
-                    className="do-not-request-permission-button text-bold color-primary w-full rounded-full text-semibold"
-                    shape="ghost"
-                    onClick={() => dispatch(setPermissionPromptStatus(PermissionPromptStatus.CLOSED))}
-                >
-                    {continueWithoutDeviceAction}
-                </Button>
-            </ModalTwoContent>
-        </ModalTwo>
+        <ConfirmationModal
+            title={isCamera ? c('Title').t`Use your camera?` : c('Title').t`Use your microphone?`}
+            message={
+                isCamera
+                    ? c('Info').t`Others will see you. You can turn it off anytime.`
+                    : c('Info').t`Others will hear you. You can turn it off anytime.`
+            }
+            primaryText={isCamera ? c('Action').t`Use camera` : c('Action').t`Use microphone`}
+            primaryButtonClass="secondary"
+            onPrimaryAction={() => askForPermission(isCamera ? 'video' : 'audio')}
+            secondaryText={continueWithoutLabel}
+            secondaryButtonClass="tertiary"
+            onSecondaryAction={close}
+            onClose={close}
+            showCloseButton={false}
+        />
     );
 };
