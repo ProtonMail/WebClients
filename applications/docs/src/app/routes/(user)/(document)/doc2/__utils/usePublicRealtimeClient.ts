@@ -13,6 +13,8 @@ import { type DocumentKeys, type PublicNodeMeta, createClient } from '@proton-do
 
 import { useApplication } from '~/utils/application-context'
 
+import { useGetVerificationKey } from './comments/useGetVerificationKey'
+import { createVerifyCommentSignature } from './comments/verifyCommentSignature'
 import { createDocsApiFetch } from './createDocsApiFetch'
 import { getMyFilesRootFolder } from './getMyFilesNodeMeta'
 import { getWebSocketServerURL } from './getWebSocketServerURL'
@@ -33,6 +35,7 @@ export function usePublicRealtimeClient({
   const { API_URL, APP_NAME, APP_VERSION } = useConfig()
   const api = useApi()
   const getDefaultShareAddressKeys = useGetDefaultShareAddressKeys()
+  const getVerificationKey = useGetVerificationKey(api)
 
   const [client] = useState(() => {
     // The x-pm-appversion value the docs-core api and websocket send, such as `web-docs@0.0.2.89`
@@ -71,6 +74,15 @@ export function usePublicRealtimeClient({
           ])
           return { documentContentKey, ...addressKeys }
         },
+      },
+      // A public editor's session has comments. Only a signed-in visitor verifies signatures, with the private client's
+      // key lookup; an anonymous visitor can look up no keys, so every comment reads unavailable to them, as in
+      // docs-core's `DecryptComment`, whatever the SDK asks.
+      comments: {
+        verifySignature:
+          providerType === 'public-unauthenticated'
+            ? async () => 'unavailable'
+            : createVerifyCommentSignature(getVerificationKey, application.logger),
       },
       logging: { enabled: true, sink: (line) => application.logger.info(line) },
     })

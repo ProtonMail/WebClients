@@ -22,7 +22,10 @@ import type { PublicLinkHandoff } from './__utils/publicLink'
 import PublicDocumentPageV2 from './publicPage'
 
 let mockPublicEditing = false
-vi.mock('./__utils/flags', () => ({ usePublicEditingEnabled: () => mockPublicEditing }))
+vi.mock('./__utils/flags', () => ({
+  usePublicEditingEnabled: () => mockPublicEditing,
+  useSuggestionsAllowed: () => true,
+}))
 vi.mock('~/utils/flags', () => ({
   useIsSheetsEnabled: () => true,
   useIsDarkThemeEnabled: () => false,

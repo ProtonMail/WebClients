@@ -8,8 +8,8 @@ export function usePublicEditingEnabled() {
 
 /**
  * Whether Suggesting is on, as /doc decides it: unless `DocsSuggestionsDisabled`, and always in a local environment.
- * The editor offers it only with the session's comments, which keep a suggestion's thread, so never to a viewer or a
- * public link's visitor.
+ * The editor offers it only with the session's comments, which keep a suggestion's thread: an admin's or editor's, or a
+ * public link's editor's, never a viewer's.
  */
 export function useSuggestionsAllowed(): boolean {
   const isDisabled = useFlag('DocsSuggestionsDisabled')

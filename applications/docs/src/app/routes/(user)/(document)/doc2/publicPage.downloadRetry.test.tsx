@@ -31,7 +31,7 @@ vi.mock('./__components/PublicDocumentViewer', async () => {
     },
   }
 })
-vi.mock('./__utils/flags', () => ({ usePublicEditingEnabled: () => false }))
+vi.mock('./__utils/flags', () => ({ usePublicEditingEnabled: () => false, useSuggestionsAllowed: () => true }))
 vi.mock('~/utils/flags', () => ({ useIsSheetsEnabled: () => true }))
 vi.mock('@proton-docs/realtime-sdk', async () => ({
   ...(await vi.importActual('@proton-docs/realtime-sdk')),

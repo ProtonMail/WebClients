@@ -47,9 +47,9 @@ import { DocumentActiveUsers, type DocumentActiveUsersProps } from './DocumentAc
 import type { useSignupFlowModal } from './SignupFlowModal'
 
 // Adapted from `applications/docs/src/app/components/document/public/HeaderPublicOptions.tsx`, which reads docs-core's
-// public document state, editor controller and link info: the visitor's role, the user, the link and the copy come in
-// as props. The comments button is disabled with a tooltip, as a public session has no comments, and Create a copy is
-// disabled until it is given a copy to make.
+// public document state, editor controller and link info: the visitor's role, the user, the link, the comments and the
+// copy come in as props. The comments button shows for a session with comments, as /doc's for `canComment()`, and
+// Create a copy is disabled until it is given a copy to make.
 
 type UserInfoProps = {
   user: UserModel
@@ -161,13 +161,19 @@ export type PublicHeaderOptionsProps = Pick<DocumentActiveUsersProps, 'participa
   onResumeCopy?: () => void
   /** Opens the page's one sign-up modal, which an anonymous visitor's Save for later goes through */
   showSignupFlowModal: ReturnType<typeof useSignupFlowModal>[1]
+  /** Whether the session has comments, a public editor's: only then is there a comments button */
+  hasComments: boolean
+  hasUnreadComments: boolean
+  /** Opens the comments panel; without it the comments button is disabled */
+  onShowComments?: () => void
 }
 
 /**
  * A share link visitor's side of the header, as /doc's public header: the active users, Create a copy, Save for later
  * (Open in Drive once saved, never for a link to a folder), Sign up for an anonymous visitor and the account switcher for
- * a signed-in one, and the comments button for an editor. An anonymous visitor's Create a copy and Save for later go
- * through the sign-up modal, and resume when the visitor comes back with the action in the address.
+ * a signed-in one, and the comments button for an editor, whose session has comments. An anonymous visitor's Create a
+ * copy and Save for later go through the sign-up modal, and resume when the visitor comes back with the action in the
+ * address.
  */
 export function PublicHeaderOptions({
   participants,
@@ -178,6 +184,9 @@ export function PublicHeaderOptions({
   onCreateCopy,
   onResumeCopy,
   showSignupFlowModal,
+  hasComments,
+  hasUnreadComments,
+  onShowComments,
 }: PublicHeaderOptionsProps) {
   const { logger } = useApplication()
   const { removeActionFromUrl } = useDocsUrlBar()
@@ -332,13 +341,7 @@ export function PublicHeaderOptions({
         >{c('Action').t`Sign up`}</ButtonLike>
       )}
 
-      {role !== 'Viewer' && (
-        <Tooltip title={c('Info').t`Comments are not available yet`}>
-          <span className="flex" data-testid="public-comments-button">
-            <CommentsButton hasUnread={false} />
-          </span>
-        </Tooltip>
-      )}
+      {hasComments && <CommentsButton hasUnread={hasUnreadComments} onShowComments={onShowComments} />}
 
       {user && <UserInfo user={user} />}
 

@@ -1171,6 +1171,7 @@ function startPublicLoad({
     client: { createSession: vi.fn((_config: unknown) => fake.session) },
     nodeMeta: { token: 'TOKEN', linkId: 'LINK' },
     getNode: vi.fn(async () => ({ uid: NODE_UID, mediaType })),
+    getDocumentName: () => 'Plans',
     isEditorLink,
     publicEditing,
     hasAccessOfOwn: vi.fn(async () => accessOfOwn),
@@ -1201,6 +1202,7 @@ function startPublicLoad({
   return {
     fake,
     publicLink,
+    deps,
     statuses,
     controller,
     done,
@@ -1230,12 +1232,18 @@ describe('loadDocument through a share link', () => {
       await waitFor(() => expect(load.latest().name).toBe('revealed'))
 
       expect([...new Set(load.steps())]).toEqual(PUBLIC_STEPS)
+      // Comments for a public editor, as /doc loads them; none for a viewer, as for a member viewer
       expect(load.publicLink.client.createSession).toHaveBeenCalledWith({
         documentType: 'doc',
         nodeMeta: { token: 'TOKEN', linkId: 'LINK' },
+        ...(role === 'Editor' && { comments: { getDocumentNameForEmails: load.publicLink.getDocumentName } }),
       })
       expect(mockEditorCalls).toContain(`initializeEditor:${role}`)
       expect(load.latest()).toMatchObject({ name: 'revealed', role, node: { uid: NODE_UID } })
+      if (role === 'Editor') {
+        // So the page offers a public editor Suggesting, on the session's comments
+        expect(load.deps.sendEditorBasics).toHaveBeenCalledWith(expect.anything(), { hasComments: true })
+      }
       expect(load.publicLink.openPrivately).not.toHaveBeenCalled()
     })
   })

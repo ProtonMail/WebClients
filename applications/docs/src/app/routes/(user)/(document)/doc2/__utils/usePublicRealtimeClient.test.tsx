@@ -2,6 +2,7 @@ import { useGetAddresses } from '@proton/account/addresses/hooks'
 import { useGetAddressKeys } from '@proton/account/addressKeys/hooks'
 import { ApiContext } from '@proton/app-context/apiContext'
 import { ConfigContext } from '@proton/app-context/configContext'
+import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import { type ProtonDrivePublicLinkClient, generateNodeUid, getDrive } from '@proton/drive/sdk'
 import { ADDRESS_STATUS } from '@proton/shared/lib/constants'
 import { SHARE_URL_PERMISSIONS } from '@proton/shared/lib/drive/permissions'
@@ -37,7 +38,9 @@ const application = { logger: { info: vi.fn(), warn: vi.fn() } } as unknown as C
 const wrapper = ({ children }: { children: ReactNode }) => (
   <ConfigContext.Provider value={config}>
     <ApiContext.Provider value={api}>
-      <ApplicationProvider application={application}>{children}</ApplicationProvider>
+      <AuthenticationContext.Provider value={{ UID: 'share-session-uid' } as any}>
+        <ApplicationProvider application={application}>{children}</ApplicationProvider>
+      </AuthenticationContext.Provider>
     </ApiContext.Provider>
   </ConfigContext.Provider>
 )
@@ -91,6 +94,34 @@ describe('usePublicRealtimeClient', () => {
       uid: 'share-session-uid',
       fetch: expect.any(Function),
     })
+  })
+
+  test("verifies comment signatures, so a public editor's session can turn comments on", () => {
+    const { result } = render('public-unauthenticated')
+
+    expect(result.current.config.comments?.verifySignature).toEqual(expect.any(Function))
+    expect(() =>
+      result.current.createSession({
+        documentType: 'doc',
+        nodeMeta: { token: 'TOKEN', linkId: 'link-1' },
+        comments: { getDocumentNameForEmails: () => 'Plans' },
+      }),
+    ).not.toThrow()
+  })
+
+  test("an anonymous visitor's client verifies no comment signature, and looks up no key", async () => {
+    const { result } = render('public-unauthenticated')
+
+    await expect(
+      result.current.config.comments?.verifySignature({
+        plaintext: new Uint8Array(),
+        signature: new Uint8Array([1]),
+        signatureContext: 'docs.comment.author@example.com.mark',
+        authorAddress: 'author@example.com',
+      }),
+    ).resolves.toBe('unavailable')
+    expect(getAddresses).not.toHaveBeenCalled()
+    expect(api).not.toHaveBeenCalled()
   })
 
   test("sends Docs API requests through the app API with the share-URL session's headers", async () => {
