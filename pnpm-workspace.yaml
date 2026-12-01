@@ -42,6 +42,7 @@ catalog:
     '@electron-forge/shared-types': ^8.0.1
     '@electron/fuses': ^2.1.3
     '@emoji-mart/data': ^1.0.3
+    '@excalidraw/excalidraw': 0.18.1
     '@floating-ui/dom': ^1.8.0
     '@inquirer/prompts': ^7.10.1
     # Meet's Lexical. Docs takes its own from the `docs` catalog. `lexical` and every `@lexical/*`
@@ -403,6 +404,11 @@ packageExtensions:
     # the `react19` catalog, a second copy in the React 18 apps ("Invalid hook call" in UnleashToolbarFlagProvider).
     # As a peer it uses the React of @proton/unleash, and the react19 apps alias it to theirs.
     '@unleash/toolbar@1':
+        peerDependencies:
+            react: '*'
+    # An Excalidraw dependency that imports react without declaring it, so it took React 19's in Meet, which is on
+    # React 18: the whiteboard crashed on open with "Cannot read properties of null (reading 'useLayoutEffect')".
+    tunnel-rat@0:
         peerDependencies:
             react: '*'
 

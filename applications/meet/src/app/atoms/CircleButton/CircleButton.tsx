@@ -18,6 +18,8 @@ type IndicatorStatus = 'warning' | 'default' | 'success' | 'danger';
 interface CircleButtonProps {
     IconComponent: (props: Pick<IconComponentProps, 'viewBox' | 'size'>) => ReactNode;
     onClick?: () => void;
+    onPointerEnter?: () => void;
+    onFocus?: () => void;
     className?: string;
     indicatorContent?: string | ReactNode;
     indicatorStatus?: IndicatorStatus;
@@ -43,6 +45,8 @@ interface CircleButtonProps {
 export const CircleButton = ({
     IconComponent,
     onClick,
+    onPointerEnter,
+    onFocus,
     className,
     indicatorContent,
     indicatorStatus = 'default',
@@ -103,6 +107,8 @@ export const CircleButton = ({
                         onClick?.();
                     }
                 }}
+                onPointerEnter={onPointerEnter}
+                onFocus={onFocus}
                 aria-label={ariaLabel}
                 aria-pressed={ariaPressed}
                 aria-expanded={ariaExpanded}

@@ -90,7 +90,7 @@
         "test:watch": "pnpm run test --watch"
     },
     "dependencies": {
-        "@excalidraw/excalidraw": "0.18.1",
+        "@excalidraw/excalidraw": "catalog:",
         "@proton/account": "workspace:^",
         "@proton/app-context": "workspace:^",
         "@proton/payments": "workspace:^",

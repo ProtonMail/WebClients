@@ -17,7 +17,6 @@ vi.hoisted(() => {
     HTMLCanvasElement.prototype.getContext = vi.fn(() => ({})) as unknown as HTMLCanvasElement['getContext'];
 });
 
-const boardId = 'board-1';
 const idleAppState = { newElement: null } as unknown as AppState;
 
 const makeElement = (overrides: Record<string, unknown>): ExcalidrawElement => {
@@ -74,13 +73,24 @@ const createFakeTransport = () => {
             };
         },
     };
-    const receive = (event: object, sender = 'bob') => handler?.(JSON.stringify({ boardId, ...event }), sender);
+    const receive = (event: object, sender = 'bob') => handler?.(JSON.stringify(event), sender);
     const sentOfKind = <Kind extends WhiteboardEvent['kind']>(kind: Kind) =>
         sent.filter((entry): entry is typeof entry & { event: Extract<WhiteboardEvent, { kind: Kind }> } => {
             return entry.event.kind === kind;
         });
     return { transport, sent, receive, sentOfKind };
 };
+
+const createSync = (transport: WhiteboardTransport, getRemoteHolders: () => string[]) =>
+    createWhiteboardSync({
+        transport,
+        getRemoteHolders,
+        getCollaboratorInfo: (identity) => ({
+            username: identity,
+            color: { background: '#ffffff', stroke: '#000000' },
+        }),
+        onBoardFull: vi.fn(),
+    });
 
 const createFakeEditor = () => {
     let elements: readonly ExcalidrawElement[] = [];
@@ -123,7 +133,6 @@ const createNetwork = () => {
             transport,
             onBoardFull,
             sync: createWhiteboardSync({
-                boardId,
                 transport: transport.transport,
                 getRemoteHolders: () => peers.map((other) => other.identity).filter((other) => other !== identity),
                 getCollaboratorInfo: (other) => ({
@@ -208,24 +217,12 @@ describe('createWhiteboardSync', () => {
     let fake: ReturnType<typeof createFakeTransport>;
     let remoteHolders: string[];
     let sync: WhiteboardSync;
-    const createAliceSync = (initialElements?: ExcalidrawElement[]) =>
-        createWhiteboardSync({
-            boardId,
-            transport: fake.transport,
-            getRemoteHolders: () => remoteHolders,
-            getCollaboratorInfo: (identity) => ({
-                username: identity,
-                color: { background: '#ffffff', stroke: '#000000' },
-            }),
-            initialElements,
-            onBoardFull: vi.fn(),
-        });
 
     beforeEach(() => {
         vi.useFakeTimers();
         fake = createFakeTransport();
         remoteHolders = ['dave', 'bob', 'carol'];
-        sync = createAliceSync();
+        sync = createSync(fake.transport, () => remoteHolders);
     });
 
     afterEach(() => {
@@ -286,29 +283,6 @@ describe('createWhiteboardSync', () => {
         });
     });
 
-    describe('elements carried over from another board', () => {
-        const carried = [makeElement({ id: 'carried', index: 'a0' })];
-
-        it('exposes them and sends them to the other holders as an update', () => {
-            sync.dispose();
-            sync = createAliceSync(carried);
-            vi.advanceTimersByTime(80);
-
-            expect(sync.getElements().map(({ id }) => id)).toEqual(['carried']);
-            expect(fake.sentOfKind('update').map(({ event }) => event.elements.map(({ id }) => id))).toEqual([
-                ['carried'],
-            ]);
-        });
-
-        it('merges them with the snapshot of a holder of the new board', () => {
-            sync.dispose();
-            sync = createAliceSync(carried);
-            fake.receive({ kind: 'snapshot', elements: [makeElement({ id: 'held', index: 'a1' })] });
-
-            expect(sync.getElements().map(({ id }) => id)).toEqual(['carried', 'held']);
-        });
-    });
-
     describe('remote merge without the editor', () => {
         it('keeps the higher version and breaks ties with the lower versionNonce', () => {
             const receiveVersion = (version: number, versionNonce: number, x: number) =>
@@ -328,16 +302,7 @@ describe('createWhiteboardSync', () => {
 
         it('keeps the sender z-order when an update holds elements out of index order', () => {
             const bob = createFakeTransport();
-            const bobSync = createWhiteboardSync({
-                boardId,
-                transport: bob.transport,
-                getRemoteHolders: () => ['alice'],
-                getCollaboratorInfo: (identity) => ({
-                    username: identity,
-                    color: { background: '#ffffff', stroke: '#000000' },
-                }),
-                onBoardFull: vi.fn(),
-            });
+            const bobSync = createSync(bob.transport, () => ['alice']);
             const forwardAliceUpdates = () => {
                 for (const { event } of fake.sentOfKind('update')) {
                     bob.receive(event, 'alice');
@@ -370,16 +335,7 @@ describe('createWhiteboardSync', () => {
 
         it('hands a late joiner the same scene when two people added shapes at the same index', () => {
             const carol = createFakeTransport();
-            const carolSync = createWhiteboardSync({
-                boardId,
-                transport: carol.transport,
-                getRemoteHolders: () => ['alice'],
-                getCollaboratorInfo: (identity) => ({
-                    username: identity,
-                    color: { background: '#ffffff', stroke: '#000000' },
-                }),
-                onBoardFull: vi.fn(),
-            });
+            const carolSync = createSync(carol.transport, () => ['alice']);
             sync.handleEditorChange([makeElement({ id: 'from-alice', index: 'a1', versionNonce: 7 })], idleAppState);
             fake.receive({ kind: 'update', elements: [makeElement({ id: 'from-bob', index: 'a1', versionNonce: 8 })] });
 
@@ -658,16 +614,7 @@ describe('createWhiteboardSync', () => {
             sync.handleEditorChange(strokes, idleAppState);
             expect(JSON.stringify(sync.getElements()).length).toBeGreaterThan(WHITEBOARD_LIMITS.maxSnapshotBytes);
             const carol = createFakeTransport();
-            const carolSync = createWhiteboardSync({
-                boardId,
-                transport: carol.transport,
-                getRemoteHolders: () => ['alice', 'bob'],
-                getCollaboratorInfo: (identity) => ({
-                    username: identity,
-                    color: { background: '#ffffff', stroke: '#000000' },
-                }),
-                onBoardFull: vi.fn(),
-            });
+            const carolSync = createSync(carol.transport, () => ['alice', 'bob']);
 
             carolSync.requestSync();
             fake.receive({ kind: 'syncRequest' }, 'carol');
@@ -749,12 +696,6 @@ describe('createWhiteboardSync', () => {
     });
 
     describe('incoming events', () => {
-        it('ignores events from other boards', () => {
-            fake.receive({ kind: 'update', boardId: 'board-2', elements: [makeElement({ id: 'other' })] });
-
-            expect(sync.getElements()).toHaveLength(0);
-        });
-
         it('drops image elements and strips links and custom data', () => {
             fake.receive({
                 kind: 'update',

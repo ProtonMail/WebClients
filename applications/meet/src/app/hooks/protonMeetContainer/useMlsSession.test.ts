@@ -6,6 +6,7 @@ import { STT_AGENT_PREFIX } from '@proton/meet/utils/agents';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { subscribeToGroupKey } from '../../utils/groupKeyChanges';
 import { setupAgentLeftEvent, setupAgentPendingEvent } from '../../utils/wasmUtils';
 import type { MeetCoreClient } from '../../wasm/MeetCoreClient';
 import { useLiveCaptionsFeatureEnabled } from '../captions/useLiveCaptionsFeatureEnabled';
@@ -196,6 +197,16 @@ describe('useMlsSession', () => {
             ).rejects.toMatchObject({ coreError: error, userNotified: false });
             expect(notifyError).not.toHaveBeenCalled();
         });
+    });
+
+    it('publishes the group key of the joined session', async () => {
+        const listener = vi.fn();
+        const unsubscribe = subscribeToGroupKey(listener);
+
+        await setup();
+        unsubscribe();
+
+        expect(listener).toHaveBeenCalledWith('group-key', 1n);
     });
 
     it('starts the pending agents sweep only after the join read the group state', async () => {

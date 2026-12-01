@@ -9,6 +9,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { useMeetCoreClient } from '../contexts/MeetCoreClientContext';
 import type { ProtonMeetKeyProvider } from '../utils/ProtonMeetKeyProvider';
 import { KeyRotationScheduler } from '../utils/SeamlessKeyRotationScheduler';
+import { publishGroupKey } from '../utils/groupKeyChanges';
 import { useMlsGroupState } from './useMlsGroupState';
 
 interface UseKeyManagementParams {
@@ -74,6 +75,7 @@ export const useKeyManagement = ({ keyProvider }: UseKeyManagementParams): UseKe
                 throw new Error('Group key info is unavailable');
             }
             currentKeyRef.current = newGroupKeyInfo.key;
+            publishGroupKey(newGroupKeyInfo.key, newGroupKeyInfo.epoch);
             await refreshMlsGroupState(newGroupKeyInfo.epoch);
             return { key: newGroupKeyInfo.key, epoch: newGroupKeyInfo.epoch };
         } catch (error) {

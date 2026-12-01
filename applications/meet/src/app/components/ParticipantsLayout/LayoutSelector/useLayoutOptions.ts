@@ -3,10 +3,12 @@ import { c } from 'ttag';
 import { IcMeetLayoutGallery } from '@proton/icons/icons/IcMeetLayoutGallery';
 import { IcMeetLayoutScreenShare } from '@proton/icons/icons/IcMeetLayoutScreenShare';
 import { IcMeetLayoutSpeaker } from '@proton/icons/icons/IcMeetLayoutSpeaker';
+import { IcPenSquare } from '@proton/icons/icons/IcPenSquare';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import {
     ParticipantsLayouts,
     SpotlightSources,
+    selectIsWhiteboardShown,
     selectParticipantsLayout,
     selectSpotlightSource,
     setParticipantsLayout,
@@ -14,6 +16,7 @@ import {
 } from '@proton/meet/store/slices/layoutSlice';
 import { selectTotalParticipantCount } from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
 import { selectIsScreenShare } from '@proton/meet/store/slices/screenShareStatusSlice';
+import { selectIsWhiteboardOpen } from '@proton/meet/store/slices/whiteboardSlice';
 
 export const useLayoutOptions = () => {
     const dispatch = useMeetDispatch();
@@ -21,6 +24,8 @@ export const useLayoutOptions = () => {
     const participantsLayout = useMeetSelector(selectParticipantsLayout);
     const spotlightSource = useMeetSelector(selectSpotlightSource);
     const isScreenShare = useMeetSelector(selectIsScreenShare);
+    const isWhiteboardOpen = useMeetSelector(selectIsWhiteboardOpen);
+    const isWhiteboardShown = useMeetSelector(selectIsWhiteboardShown);
     const totalParticipantCount = useMeetSelector(selectTotalParticipantCount);
 
     const hasOtherParticipants = totalParticipantCount > 1;
@@ -44,7 +49,10 @@ export const useLayoutOptions = () => {
                       key: 'speaker',
                       label: c('Action').t`Speaker`,
                       Icon: IcMeetLayoutSpeaker,
-                      isSelected: participantsLayout === ParticipantsLayouts.Speaker && !isShowingScreenShare,
+                      isSelected:
+                          participantsLayout === ParticipantsLayouts.Speaker &&
+                          !isShowingScreenShare &&
+                          !isWhiteboardShown,
                       onSelect: () => dispatch(setSpotlightSource(SpotlightSources.ActiveSpeaker)),
                   },
               ]
@@ -57,6 +65,17 @@ export const useLayoutOptions = () => {
                       Icon: IcMeetLayoutScreenShare,
                       isSelected: isShowingScreenShare,
                       onSelect: () => dispatch(setSpotlightSource(SpotlightSources.ScreenShare)),
+                  },
+              ]
+            : []),
+        ...(isWhiteboardOpen
+            ? [
+                  {
+                      key: 'whiteboard',
+                      label: c('Action').t`Whiteboard`,
+                      Icon: IcPenSquare,
+                      isSelected: isWhiteboardShown,
+                      onSelect: () => dispatch(setSpotlightSource(SpotlightSources.Whiteboard)),
                   },
               ]
             : []),
