@@ -28,8 +28,7 @@ export interface Dependencies {
     chargebeePaypalModalHandles: ChargebeePaypalModalHandles | undefined;
 }
 
-export type ChargebeePaypalProcessorHook = Omit<WalletProcessorHook, 'iframeLoadedRef' | 'meta'> & {
-    paypalIframeLoadedRef: React.MutableRefObject<boolean>;
+export type ChargebeePaypalProcessorHook = Omit<WalletProcessorHook, 'meta'> & {
     meta: { type: 'chargebee-paypal' };
 };
 
@@ -37,7 +36,7 @@ export const useChargebeePaypal = (
     props: Props,
     { api, handles, events, chargebeePaypalModalHandles }: Dependencies
 ): ChargebeePaypalProcessorHook => {
-    const { iframeLoadedRef, ...wallet } = useChargebeeWallet(paypalWalletConfig, props, {
+    const wallet = useChargebeeWallet(paypalWalletConfig, props, {
         api,
         handles,
         events,
@@ -46,7 +45,6 @@ export const useChargebeePaypal = (
 
     return {
         ...wallet,
-        paypalIframeLoadedRef: iframeLoadedRef,
         meta: { type: 'chargebee-paypal' },
     };
 };

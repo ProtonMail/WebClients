@@ -40,7 +40,7 @@ const renderPaypal = ({
         )
     );
 
-    result.current.paypalIframeLoadedRef.current = iframeLoaded;
+    result.current.iframeLoadedRef.current = iframeLoaded;
 
     return { result, handles, chargebeePaypalModalHandles, onChargeable, fire, isSubscribed, removed };
 };
@@ -224,7 +224,7 @@ describe('useChargebeePaypal', () => {
                     ),
                 { initialProps: { amount: oldAmount } }
             );
-            result.current.paypalIframeLoadedRef.current = true;
+            result.current.iframeLoadedRef.current = true;
 
             const startSetup = async (abortSignal = new AbortController().signal) => {
                 await act(async () => {

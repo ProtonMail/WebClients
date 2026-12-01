@@ -1002,23 +1002,32 @@ export const ChargebeeIframe = ({
     ...rest
 }: ChargebeeIframeProps) => {
     const [initialized, setInitialized] = useState(false);
-    const paypalAbortRef = useRef<AbortController | null>(null);
-    const idealAbortRef = useRef<AbortController | null>(null);
-    const applePayAbortRef = useRef<AbortController | null>(null);
-    const googlePayAbortRef = useRef<AbortController | null>(null);
+    const processorIframes: Partial<
+        Record<
+            ChargebeeIframeProps['type'],
+            {
+                processor?: {
+                    iframeLoadedRef: MutableRefObject<boolean>;
+                    initialize: (abortSignal: AbortSignal) => Promise<void>;
+                };
+                clickedEvent: 'onPaypalClicked' | 'onApplePayClicked' | 'onGooglePayClicked' | 'onIdealClicked';
+            }
+        >
+    > = {
+        paypal: { processor: chargebeePaypal, clickedEvent: 'onPaypalClicked' },
+        'apple-pay': { processor: applePay, clickedEvent: 'onApplePayClicked' },
+        'google-pay': { processor: googlePay, clickedEvent: 'onGooglePayClicked' },
+        ideal: { processor: chargebeeIdeal, clickedEvent: 'onIdealClicked' },
+    };
+    const processorIframe = processorIframes[type];
+    const abortRef = useRef<AbortController | null>(null);
     const loadingTimeoutRef = useRef<any>(null);
     const isMounted = useIsMounted();
 
     useEffect(() => {
         return () => {
-            if (type === 'paypal' && chargebeePaypal) {
-                chargebeePaypal.paypalIframeLoadedRef.current = false;
-            } else if (type === 'apple-pay' && applePay) {
-                applePay.applePayIframeLoadedRef.current = false;
-            } else if (type === 'google-pay' && googlePay) {
-                googlePay.googlePayIframeLoadedRef.current = false;
-            } else if (type === 'ideal' && chargebeeIdeal) {
-                chargebeeIdeal.idealIframeLoadedRef.current = false;
+            if (processorIframe?.processor) {
+                processorIframe.processor.iframeLoadedRef.current = false;
             }
         };
     }, []);
@@ -1026,14 +1035,8 @@ export const ChargebeeIframe = ({
     useEffect(function initializeEventListeners() {
         const eventListeners: RemoveEventListener[] = [];
 
-        if (type === 'paypal') {
-            eventListeners.push(iframeHandles.events.onPaypalClicked(() => onClick?.()));
-        } else if (type === 'apple-pay') {
-            eventListeners.push(iframeHandles.events.onApplePayClicked(() => onClick?.()));
-        } else if (type === 'google-pay') {
-            eventListeners.push(iframeHandles.events.onGooglePayClicked(() => onClick?.()));
-        } else if (type === 'ideal') {
-            eventListeners.push(iframeHandles.events.onIdealClicked(() => onClick?.()));
+        if (processorIframe) {
+            eventListeners.push(iframeHandles.events[processorIframe.clickedEvent](() => onClick?.()));
         }
 
         return () => {
@@ -1099,29 +1102,17 @@ export const ChargebeeIframe = ({
 
         clearTimeout(loadingTimeoutRef.current);
 
-        // initialization of paypal is called in the facade, and others are called here, at least for now
+        // The facade also initializes the processor-backed types when the selection, amount or currency changes
         if (type === 'card') {
             await iframeHandles.handles.initializeCreditCard({ isNarrow: !!isNarrow });
         } else if (type === 'saved-card') {
             await iframeHandles.handles.initializeSavedCreditCard();
-        } else if (type === 'paypal' && chargebeePaypal) {
-            chargebeePaypal.paypalIframeLoadedRef.current = true;
-            paypalAbortRef.current = new AbortController();
-            await chargebeePaypal.initialize(paypalAbortRef.current.signal);
         } else if (type === 'direct-debit') {
             await iframeHandles.handles.initializeDirectDebit();
-        } else if (type === 'apple-pay' && applePay) {
-            applePay.applePayIframeLoadedRef.current = true;
-            applePayAbortRef.current = new AbortController();
-            await applePay.initialize(applePayAbortRef.current.signal);
-        } else if (type === 'google-pay' && googlePay) {
-            googlePay.googlePayIframeLoadedRef.current = true;
-            googlePayAbortRef.current = new AbortController();
-            await googlePay.initialize(googlePayAbortRef.current.signal);
-        } else if (type === 'ideal' && chargebeeIdeal) {
-            chargebeeIdeal.idealIframeLoadedRef.current = true;
-            idealAbortRef.current = new AbortController();
-            await chargebeeIdeal.initialize(idealAbortRef.current.signal);
+        } else if (processorIframe?.processor) {
+            processorIframe.processor.iframeLoadedRef.current = true;
+            abortRef.current = new AbortController();
+            await processorIframe.processor.initialize(abortRef.current.signal);
         }
 
         if (!iframeRef.current) {
@@ -1151,14 +1142,8 @@ export const ChargebeeIframe = ({
 
     useEffect(
         () => () => {
-            paypalAbortRef.current?.abort();
-            paypalAbortRef.current = null;
-            applePayAbortRef.current?.abort();
-            applePayAbortRef.current = null;
-            googlePayAbortRef.current?.abort();
-            googlePayAbortRef.current = null;
-            idealAbortRef.current?.abort();
-            idealAbortRef.current = null;
+            abortRef.current?.abort();
+            abortRef.current = null;
             chargebeeCard?.reset();
             chargebeePaypal?.reset();
             chargebeeIdeal?.reset();

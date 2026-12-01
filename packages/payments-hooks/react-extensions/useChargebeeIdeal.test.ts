@@ -22,7 +22,7 @@ const renderIdealHook = (amountAndCurrency: AmountAndCurrency, handles: Chargebe
         { initialProps: { amountAndCurrency } }
     );
 
-    result.current.idealIframeLoadedRef.current = true;
+    result.current.iframeLoadedRef.current = true;
 
     return { result, rerender };
 };
