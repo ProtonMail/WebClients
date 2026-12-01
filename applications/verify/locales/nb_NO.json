@@ -23,6 +23,9 @@
       "Dismiss": [
         "Avvis"
       ],
+      "Dismiss notification": [
+        "Lukk varsel"
+      ],
       "Edit email address": [
         "Rediger e-postadresse"
       ],
@@ -948,8 +951,14 @@
       "Something went wrong authenticating with your security key. Please try again.": [
         "Noe gikk galt med autentiseringen av sikkerhetsnøkkelen din. Prøv igjen."
       ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Prøv igjen."
+      ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Denne nettleseren støtter ikke sikkerhetsnøkler. Prøv en annen nettleser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Enheten din kunne ikke fullføre forespørselen om sikkerhetsnøkkel. Prøv på nytt, eller bruk en annen påloggingsmetode."
       ]
     },
     "fido2: Info": {
@@ -1135,6 +1144,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+      ],
       "To remove restrictions, you can upgrade to a paid plan.": [
         "For å fjerne begrensninger kan du oppgradere til en betalt plan."
       ],
@@ -1164,6 +1176,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Passord for ${ BRAND_NAME }-kontoen"
+      ],
       "Authenticator app": [
         "Autentiseringsapp"
       ],
@@ -1437,11 +1452,17 @@
       ]
     },
     "new_plans: tooltip": {
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte dokumenter."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Sikre filene dine med kryptert skylagring. Inkluderer automatisk synkronisering, kryptert fildeling og mer."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: sikre e-postene dine med ende-til-ende-kryptering. Inkluderer støtte for egendefinerte e-postdomener, 15 e-postadresser, ubegrensede hide-my-email-aliaser og mer."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte regneark."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
         "Få tilgang til ${ MAIL_APP_NAME } og ${ CALENDAR_APP_NAME } fra skrivebordets bekvemmelighet."
@@ -1588,6 +1609,9 @@
       ],
       "Account temporarily locked": [
         "Konto midlertidig låst"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Human verification": [
         "Menneskelig verifisering"
