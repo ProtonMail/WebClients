@@ -52,6 +52,7 @@ import { IdleActivityCatcher } from './IdleActivityCatcher'
 import { LoadingScreen } from './LoadingScreen'
 import { OpenActionError } from './OpenActionError'
 import { SessionStatus } from './SessionStatus'
+import { SquashSignatureCheckModal } from './SquashSignatureCheckModal'
 import { WordCountOverlay, useWordCountState } from './WordCount'
 import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 
@@ -317,6 +318,13 @@ export function DocumentViewerV2({
           session={session}
           onDownloadCopy={exportInvoker && (() => onFileMenuAction({ type: 'download', format: 'docx' }))}
         />
+        {session && 'answerSquashSignatureCheck' in session && (
+          <SquashSignatureCheckModal
+            // From the Reveal Point: a modal open as the editor shows takes the focus the editor asks for
+            check={revealed ? snapshot?.squashSignatureCheck : undefined}
+            onAnswer={(answer) => session.answerSquashSignatureCheck(answer)}
+          />
+        )}
       </div>
     </DocumentShell>
   )

@@ -301,6 +301,14 @@
     "notes": "The error page's title and message, as the pill for a share link turned off while the document is open (the SDK's linkRevoked stop)."
   },
   {
+    "doc2": "__components/SignatureCheckFailedModal.tsx",
+    "kind": "copy",
+    "source": "applications/docs/src/app/components/document/DocumentViewer/SignatureCheckFailedModal.tsx",
+    "sourceCommit": "53874fc893123e2dc194fdaac0c9e15e82484619",
+    "copiedIn": "4bf4d222807ec4146cd6b8a27e2df33802788815",
+    "notes": "Verbatim: the strings, the two options and Mark as verified by default. Exported as the modal instead of a useModalTwoStatic hook, so the snapshot's squashSignatureCheck opens and closes it (SquashSignatureCheckModal)."
+  },
+  {
     "doc2": "__components/SignupFlowModal.tsx",
     "kind": "copy",
     "source": "applications/docs/src/app/components/document/public/SignupFlowModal.tsx",
@@ -967,6 +975,23 @@
     "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
     "copiedIn": "6df02b0f3f5cd088f66796bec0934c9f96003100",
     "notes": "Only the encryptionFailed alert's message text."
+  },
+  {
+    "doc2": "__utils/verifySignature.ts",
+    "kind": "adaptation",
+    "source": "packages/docs-core/lib/UseCase/VerifyMessages.ts",
+    "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
+    "copiedIn": "4bf4d222807ec4146cd6b8a27e2df33802788815",
+    "notes": "The SDK's verifySignature, one document update per call: SIGNED_AND_VALID is verified, any other status or no keys invalid. Where VerifyMessages throws, a key lookup that fails is unavailable and a signature that doesn't parse invalid (ADR-0022)."
+  },
+  {
+    "doc2": "__utils/verifySignature.ts",
+    "kind": "adaptation",
+    "source": "packages/docs-core/lib/Services/Encryption/EncryptionService.ts",
+    "sourceSymbol": "verifyData",
+    "sourceCommit": "8c4eb60c8291d84c82fb85091acf0ed17fa81f3f",
+    "copiedIn": "4bf4d222807ec4146cd6b8a27e2df33802788815",
+    "notes": "The verifyMessage options, with the SDK's whole signature context, required."
   },
   {
     "doc2": "page.tsx",

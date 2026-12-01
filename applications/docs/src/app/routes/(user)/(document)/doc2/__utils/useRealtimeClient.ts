@@ -16,6 +16,7 @@ import { createDocsApiFetch } from './createDocsApiFetch'
 import { getWebSocketServerURL } from './getWebSocketServerURL'
 import { useGetMemberAddressKeys } from './useGetMemberAddressKeys'
 import { signRealtimeDocumentUpdate } from './signRealtimeDocumentUpdate'
+import { createVerifySignature } from './verifySignature'
 
 export function useRealtimeClient() {
   const application = useApplication()
@@ -56,6 +57,7 @@ export function useRealtimeClient() {
           return { documentContentKey, ...memberAddressKeys }
         },
       },
+      verifySignature: createVerifySignature(getVerificationKey, application.logger),
       comments: { verifySignature: createVerifyCommentSignature(getVerificationKey, application.logger) },
       logging: { enabled: true, sink: (line) => application.logger.info(line) },
     })

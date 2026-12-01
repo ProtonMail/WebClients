@@ -1458,6 +1458,105 @@ describe('DocumentViewerV2', () => {
     expect(await screen.findByText('Document Size Limit Exceeded')).toBeInTheDocument()
   })
 
+  describe("a squash's failed signature check", () => {
+    const CHECK = {
+      failed: [{ uuid: 'update-1', authorAddress: 'peer@example.com', timestamp: 1_763_900_000_000 }],
+      expiresAt: 1_763_900_240_000,
+    }
+
+    function radio(name: string) {
+      return screen.getByRole('radio', { name: new RegExp(name), hidden: true })
+    }
+
+    test("opens /doc's modal while the snapshot asks, with Mark as verified chosen, which answers continue", async () => {
+      const fake = createSession()
+      await renderShown(fake, { role: 'Editor' })
+      expect(screen.queryByText('Document verification failed')).not.toBeInTheDocument()
+
+      act(() => fake.setSnapshot({ squashSignatureCheck: CHECK }))
+
+      expect(await screen.findByText('Document verification failed')).toBeInTheDocument()
+      expect(
+        screen.getByText(
+          'The authorship of edits in the document could not be verified. Do you want to mark this document as verified? You can choose to Ignore to decide later.',
+        ),
+      ).toBeInTheDocument()
+      expect(radio('Mark as verified')).toBeChecked()
+      expect(radio('Ignore')).not.toBeChecked()
+
+      await userEvent.click(screen.getByRole('button', { name: 'Continue', hidden: true }))
+
+      expect(fake.mocks.answerSquashSignatureCheck).toHaveBeenCalledTimes(1)
+      expect(fake.mocks.answerSquashSignatureCheck).toHaveBeenCalledWith('continue')
+      act(() => fake.setSnapshot({ squashSignatureCheck: undefined }))
+      await waitFor(() => expect(screen.queryByText('Document verification failed')).not.toBeInTheDocument())
+    })
+
+    test('Ignore answers abort', async () => {
+      const fake = createSession()
+      await renderShown(fake, { role: 'Editor' })
+      act(() => fake.setSnapshot({ squashSignatureCheck: CHECK }))
+      await screen.findByText('Document verification failed')
+
+      await userEvent.click(radio('Ignore'))
+      await userEvent.click(screen.getByRole('button', { name: 'Continue', hidden: true }))
+
+      expect(fake.mocks.answerSquashSignatureCheck).toHaveBeenCalledTimes(1)
+      expect(fake.mocks.answerSquashSignatureCheck).toHaveBeenCalledWith('abort')
+      act(() => fake.setSnapshot({ squashSignatureCheck: undefined }))
+      await waitFor(() => expect(screen.queryByText('Document verification failed')).not.toBeInTheDocument())
+    })
+
+    test('closing the modal answers abort', async () => {
+      const fake = createSession()
+      await renderShown(fake, { role: 'Editor' })
+      act(() => fake.setSnapshot({ squashSignatureCheck: CHECK }))
+      await screen.findByText('Document verification failed')
+
+      await userEvent.click(screen.getByRole('button', { name: 'Close', hidden: true }))
+
+      expect(fake.mocks.answerSquashSignatureCheck).toHaveBeenCalledTimes(1)
+      expect(fake.mocks.answerSquashSignatureCheck).toHaveBeenCalledWith('abort')
+      act(() => fake.setSnapshot({ squashSignatureCheck: undefined }))
+      await waitFor(() => expect(screen.queryByText('Document verification failed')).not.toBeInTheDocument())
+    })
+
+    test('closes, unanswered, once the snapshot clears the question, and opens again on the next one', async () => {
+      const fake = createSession()
+      await renderShown(fake, { role: 'Editor' })
+      act(() => fake.setSnapshot({ squashSignatureCheck: CHECK }))
+      await screen.findByText('Document verification failed')
+      await userEvent.click(radio('Ignore'))
+
+      // Expired, or withdrawn
+      act(() => fake.setSnapshot({ squashSignatureCheck: undefined }))
+
+      await waitFor(() => expect(screen.queryByText('Document verification failed')).not.toBeInTheDocument())
+      expect(fake.mocks.answerSquashSignatureCheck).not.toHaveBeenCalled()
+
+      act(() => fake.setSnapshot({ squashSignatureCheck: { ...CHECK, expiresAt: CHECK.expiresAt + 60_000 } }))
+
+      expect(await screen.findByText('Document verification failed')).toBeInTheDocument()
+      expect(radio('Mark as verified')).toBeChecked()
+    })
+
+    test('waits for the editor to show the document, the Reveal Point, to open', async () => {
+      const fake = createSession()
+      renderViewer(fake, { role: 'Editor' })
+      await waitFor(() => expect(fake.mocks.connect).toHaveBeenCalled())
+
+      act(() => fake.setSnapshot({ squashSignatureCheck: CHECK }))
+      await act(async () => {})
+      expect(screen.queryByText('Document verification failed')).not.toBeInTheDocument()
+
+      act(() => fake.setSnapshot({ status: { name: 'connected' }, caughtUp: true }))
+      await waitFor(() => expect(mockEditorCalls).toContain('showEditor'))
+      await act(async () => mockClientHandler.updateFrameSize(480))
+
+      expect(await screen.findByText('Document verification failed')).toBeInTheDocument()
+    })
+  })
+
   describe('version history', () => {
     const NOW = Date.now()
     const DAY_MS = 24 * 60 * 60 * 1000
