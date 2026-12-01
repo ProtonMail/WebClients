@@ -90,7 +90,6 @@ export function DocContextMenu({
   })
 
   const {
-    updateRecentDocuments,
     state: { view },
   } = useHomepageView()
   const isTrash = view === 'trash'
@@ -100,8 +99,6 @@ export function DocContextMenu({
     if (currentDocument?.uniqueId() === id) {
       close()
     }
-    // TODO (after SDK is fully rolled-out): use optimistic update, do not reload everything
-    void updateRecentDocuments()
   })
   useEffect(() => {
     return documentActions.subscribeToTrashed(trashedListener)
@@ -111,8 +108,6 @@ export function DocContextMenu({
     if (currentDocument?.uniqueId() === id) {
       close()
     }
-    // TODO (after SDK is fully rolled-out): use optimistic update, do not reload everything
-    void updateRecentDocuments()
   })
   useEffect(() => {
     return documentActions.subscribeToRestored(restoredListener)

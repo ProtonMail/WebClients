@@ -5,6 +5,7 @@ import './fonts.css';
 import 'proton-docs/homepage/tailwind.scss';
 import {
     HomepageContent,
+    type HomepageDependencies,
     HomepageDependenciesProvider,
     HomepageHeader,
     type HomepageNavigation,
@@ -39,8 +40,8 @@ const empty = () => null;
 
 export type StandaloneHomepageProps = {
     navigation: HomepageNavigation;
-    /** Replaces the empty mocks, as the browser tests' data. */
-    overrides?: Partial<MockDependencies>;
+    /** Replaces the empty mocks, as the browser tests' data, and the dummy move modal, as a test's own. */
+    overrides?: Partial<MockDependencies & Pick<HomepageDependencies, 'openMoveItemsModal'>>;
 };
 
 /**
@@ -60,12 +61,12 @@ export function StandaloneHomepage({ navigation, overrides }: StandaloneHomepage
                 <SidebarStateProvider>
                     <HomepageDependenciesProvider
                         dependencies={{
+                            openMoveItemsModal: () => showDummyModal('Move'),
                             ...mockDependencies,
                             ...overrides,
                             navigation,
                             createNotification: createDummyNotification,
                             openShareModal: () => showDummyModal('Share'),
-                            openMoveItemsModal: () => showDummyModal('Move'),
                         }}
                     >
                         <HomepageLayout

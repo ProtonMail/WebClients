@@ -222,6 +222,24 @@ describe('Document actions', () => {
             await expect.element(documentsTable.getByRole('textbox')).not.toBeInTheDocument();
         });
 
+        it('refuses a name with a slash, and a name of only spaces, and leaves the name box open', async () => {
+            const dependencies = recentsDependencies([projectPlan]);
+            const renameNode = vi.spyOn(dependencies.drive, 'renameNode');
+            openHomepage('/recents', dependencies);
+            await pickAction('Project plan', 'Rename');
+
+            for (const [name, error] of [
+                ['Plans/2027', 'Name must not contain slashes (/)'],
+                ['   ', 'Name must not be empty'],
+            ]) {
+                await userEvent.fill(documentsTable.getByRole('textbox'), name);
+                await userEvent.keyboard('{Enter}');
+                await expect.element(page.getByRole('alert').filter({ hasText: error })).toBeVisible();
+                await expect.element(documentsTable.getByRole('textbox')).toHaveValue(name);
+            }
+            expect(renameNode).not.toHaveBeenCalled();
+        });
+
         it('cancels on Escape, without renaming', async () => {
             const dependencies = recentsDependencies([projectPlan]);
             const renameNode = vi.spyOn(dependencies.drive, 'renameNode');
@@ -309,6 +327,46 @@ describe('Document actions', () => {
             await expect.element(page.getByRole('dialog', { name: 'Move' })).toBeVisible();
             expect(reportTelemetry.mock.calls.filter(([event]) => event === 'document.moved')).toHaveLength(2);
         });
+
+        describe('Moved by the move modal', () => {
+            const projects = { linkId: 'projects', name: 'projects' };
+
+            /** Recents with the folder `projects`, whose move modal moves the documents there, as the Docs app's. */
+            function openWithMoveModal() {
+                const dependencies = recentsDependencies([projectPlan, budget, { ...roadmap, path: [projects] }]);
+                openHomepage('/recents', {
+                    ...dependencies,
+                    featureFlags,
+                    openMoveItemsModal: async ({ nodeUids, onMoved }) => {
+                        const results = await Array.fromAsync(dependencies.drive.moveNodes(nodeUids, uid('projects')));
+                        onMoved?.({ movedUids: results.filter(({ ok }) => ok).map((result) => result.uid) });
+                    },
+                });
+            }
+
+            it('shows a document in its new folder', async () => {
+                openWithMoveModal();
+
+                await pickAction('Project plan', 'Move');
+
+                await expect
+                    .element(documentRow('Project plan').getByRole('button', { name: 'projects' }))
+                    .toBeVisible();
+            });
+
+            it('shows the selected documents in their new folder', async () => {
+                openWithMoveModal();
+                await userEvent.click(checkbox('Project plan'));
+                await userEvent.click(checkbox('Budget'));
+
+                await userEvent.click(page.getByRole('button', { name: 'Move', exact: true }));
+
+                await expect
+                    .element(documentRow('Project plan').getByRole('button', { name: 'projects' }))
+                    .toBeVisible();
+                await expect.element(documentRow('Budget').getByRole('button', { name: 'projects' })).toBeVisible();
+            });
+        });
     });
 
     describe('Move to trash', () => {
@@ -336,6 +394,17 @@ describe('Document actions', () => {
 
             await userEvent.click(sidebar.getByRole('link', { name: 'All' }));
             await expect.element(documentsTable.getByText('Project plan', { exact: true })).toBeVisible();
+        });
+
+        // The recents empty, the table and its menu go: the homepage itself has to show the document again.
+        it('brings the only document back to the recents on undo', async () => {
+            openHomepage('/recents', recentsDependencies([projectPlan]));
+
+            await pickAction('Project plan', 'Move to trash');
+            await expect.element(documentRow('Project plan')).not.toBeInTheDocument();
+            await userEvent.click(page.getByRole('button', { name: 'Undo' }));
+
+            await expect.element(documentRow('Project plan')).toBeVisible();
         });
 
         it('reports a trashed document', async () => {

@@ -175,6 +175,13 @@ export function recentsDependencies(
                 }
                 await emitEvents([nodeUid], { type: 'node_updated', isTrashed: false });
             },
+            // No event: the homepage shows its own moves without waiting for Drive's.
+            moveNodes: async function* (nodeUids: string[], newParentUid: string) {
+                for (const moved of nodes.filter((candidate) => nodeUids.includes(candidate.uid))) {
+                    moved.parentUid = newParentUid;
+                }
+                yield* nodeUids.map((nodeUid) => ({ uid: nodeUid, ok: true }));
+            },
             trashNodes: async function* (nodeUids: string[]) {
                 nodeUids.forEach((nodeUid) => trashedUids.add(nodeUid));
                 yield* nodeUids.map((nodeUid) => ({ uid: nodeUid, ok: true }));

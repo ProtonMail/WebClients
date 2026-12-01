@@ -62,6 +62,16 @@ describe('Updates from elsewhere', () => {
         await expect.element(documentsTable.getByText('Project plan', { exact: true })).toBeVisible();
     });
 
+    it('brings a document back to the recents when it is restored', async () => {
+        const dependencies = await openSubscribed('/recents', [projectPlan, budget]);
+        await Array.fromAsync(dependencies.drive.trashNodes([uid('plan')]));
+        await expect.element(documentRow('Project plan')).not.toBeInTheDocument();
+
+        await Array.fromAsync(dependencies.drive.restoreNodes([uid('plan')]));
+
+        await expect.element(documentRow('Project plan')).toBeVisible();
+    });
+
     it('removes a document from the trash when it is deleted permanently', async () => {
         const dependencies = await openSubscribed('/trash', [
             { ...projectPlan, trashed: true },
@@ -114,7 +124,7 @@ describe('Updates from elsewhere', () => {
         await expect.element(page.getByRole('tooltip')).toHaveTextContent('plans / world domination');
     });
 
-    it('reloads the recents on the host’s core events, such as a document shared with me', async () => {
+    it('reloads the recents on the host’s core events, such as a document shared with me, then its share revoked', async () => {
         const dependencies = recentsDependencies([projectPlan, budget]);
         // The Docs API lists Budget once it's shared with me.
         let isBudgetShared = false;
@@ -144,6 +154,13 @@ describe('Updates from elsewhere', () => {
         coreListener?.();
 
         await expect.element(documentRow('Budget')).toBeVisible();
+
+        // Its share revoked, the Docs API no longer lists it.
+        isBudgetShared = false;
+        coreListener?.();
+
+        await expect.element(documentRow('Budget')).not.toBeInTheDocument();
+        await expect.element(documentRow('Project plan')).toBeVisible();
     });
 
     it('listens to Drive’s events on each document shared with me', async () => {

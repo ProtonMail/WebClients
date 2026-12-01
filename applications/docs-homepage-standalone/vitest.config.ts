@@ -1,6 +1,7 @@
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig, mergeConfig } from 'vitest/config';
 
+import { tap } from './src/test/commands.ts';
 import viteConfig from './vite.config.ts';
 
 // The same browser project as the standalone editors' (realtime's packages/docs-editor), on the page's Vite config,
@@ -42,11 +43,14 @@ export default mergeConfig(
                                     slowMo: recordTests ? Number(process.env.RECORD_TESTS_SLOW_MO ?? 200) : undefined,
                                 },
                                 contextOptions: {
+                                    // For the touch tests' taps.
+                                    hasTouch: true,
                                     ...(recordTests && { viewport, recordVideo: { dir: recordTests, size: viewport } }),
                                 },
                             }),
                             instances: [{ browser: 'chromium' }],
                             viewport,
+                            commands: { tap },
                         },
                     },
                 },
