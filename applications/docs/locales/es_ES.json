@@ -178,6 +178,9 @@
       "Dismiss notification": [
         "Descartar notificación"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "pasar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Descargar"
       ],
@@ -561,6 +564,9 @@
       ],
       "Submit": [
         "Enviar"
+      ],
+      "Subscribe": [
+        "Suscribirse"
       ],
       "Subscribe now": [
         "Suscríbete ahora"
@@ -2691,6 +2697,24 @@
       "The address might be misspelled": [
         "La dirección podría estar mal escrita."
       ],
+      "The comment thread wasn't deleted.": [
+        "No se ha eliminado el hilo de comentarios."
+      ],
+      "The comment thread wasn't reopened.": [
+        "No se ha vuelto a abrir el hilo de comentarios."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "No se ha podido volver a abrir el hilo de comentarios: se ha eliminado."
+      ],
+      "The comment thread wasn't resolved.": [
+        "No se ha podido resolver el hilo de comentarios."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "No se ha podido resolver el hilo de comentarios: se ha eliminado."
+      ],
+      "The comment wasn't deleted.": [
+        "No se ha eliminado el comentario."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "El documento que intentas convertir es demasiado grande. Esto puede ocurrir si el documento tiene muchas imágenes u otra multimedia. Intenta de nuevo con un documento más pequeño."
       ],
@@ -2702,6 +2726,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Error al eliminar el enlace a tu elemento"
+      ],
+      "The suggestion wasn't accepted.": [
+        "No se ha podido aceptar la sugerencia."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "No se ha aceptado la sugerencia: su hilo se ha eliminado."
+      ],
+      "The suggestion wasn't rejected.": [
+        "No se ha podido rechazar la sugerencia."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "No se ha rechazado la sugerencia: su hilo se ha eliminado."
+      ],
+      "The suggestion wasn't restored.": [
+        "No se ha podido restaurar la sugerencia."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "No se ha podido restaurar la sugerencia: su hilo se ha eliminado."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "El archivo cargado no coincide con el original. Inténtalo de nuevo."
@@ -2823,8 +2865,26 @@
       "You do not have access to this shared item": [
         "No tienes acceso a este elemento compartido"
       ],
+      "Your comment wasn't saved.": [
+        "No se ha guardado tu comentario."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "No se ha guardado tu edición del comentario."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "No se ha guardado tu edición: el comentario o su hilo se ha eliminado."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Tu último cambio es demasiado grande para guardarse, por lo que la edición está desactivada. Copia el trabajo que necesites y vuelve a cargar la página."
+      ],
+      "Your reply wasn't saved.": [
+        "No se ha guardado tu respuesta."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "No se ha podido guardar tu respuesta: el hilo de comentarios se ha eliminado."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "No se ha guardado tu sugerencia, así que nadie puede aceptarla ni rechazarla."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Dispositivo indescifrable"
@@ -3051,6 +3111,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "La tecnología de cifrado de ${ BRAND_NAME } conlleva que nadie tiene acceso a tu contraseña - ni siquiera nosotros."
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } día",
+        "${ daysRemaining } días"
+      ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } te permite colaborar en tiempo real con cifrado de extremo a extremo para una completa privacidad. Crea una copia para empezar a editar o pide al propietario que te dé acceso para editar."
       ],
@@ -3195,6 +3259,9 @@
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Haz clic en \"Solicitar nuevo código\" para enviarte un nuevo código de verificación a ${ strong }. Si esta dirección de correo electrónico es incorrecta, haz clic en \"Editar\" para corregirla."
       ],
+      "Comments are not available yet": [
+        "Los comentarios todavía no están disponibles"
+      ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Conéctate a ${ VPN_APP_NAME } para navegar de forma privada."
       ],
@@ -3210,6 +3277,9 @@
       "Copy your referral link": [
         "Copia tu enlace de referido"
       ],
+      "Copy “${ version }” to clipboard": [
+        "Copiar “${ version }” al portapapeles"
+      ],
       "Country code": [
         "Código de país"
       ],
@@ -3222,6 +3292,9 @@
       ],
       "Create end-to-end encrypted documents and spreadsheets.": [
         "Crea documentos y hojas de cálculo cifrados de extremo a extremo."
+      ],
+      "Create the copy you asked for.": [
+        "Crea la copia que has solicitado."
       ],
       "Creating new document...": [
         "Creando un nuevo documento..."
@@ -3276,6 +3349,9 @@
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
         "El alojamiento de correo electrónico solo está disponible para dominios que posees. El registro de dominios no está disponible a través de ${ BRAND_NAME }. Puedes alojar correos electrónicos para dominios registrados en cualquier registrador de dominios."
+      ],
+      "Encrypted": [
+        "Cifrado"
       ],
       "End-to-end encrypted": [
         "Cifrado de extremo a extremo"
@@ -3828,6 +3904,9 @@
       "What do you want to do?": [
         "¿Qué quieres hacer?"
       ],
+      "What you wrote:": [
+        "Lo que escribiste:"
+      ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Cuando la ventana de diálogo esté abierta, selecciona «Destino», elige «Guardar como PDF» y haz clic en Guardar."
       ],
@@ -3916,12 +3995,6 @@
         "A continuación, se te cobrarán ${ renewAmountStr } cada ${ renewCycle } mes. Puedes cancelar en cualquier momento.",
         "A continuación, se te cobrarán ${ renewAmountStr } cada ${ renewCycle } meses. Puedes cancelar en cualquier momento."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Estás a punto de rechazar la invitación para unirte al álbum ${ invitationName }. Si sigues, no podrás acceder a él a menos que el propietario te vuelva a invitar. ¿Estás seguro de que quieres continuar?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Estás a punto de rechazar la invitación para unirte a la carpeta ${ invitationName }. Si sigues, no podrás acceder a él a menos que el propietario te vuelva a invitar. ¿Estás seguro de que quieres continuar?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Estás a punto de rechazar la invitación para unirte al elemento ${ invitationName }. Si sigues, no podrás acceder a él a menos que el propietario te vuelva a invitar. ¿Estás seguro de que quieres continuar?"
       ],
@@ -3930,6 +4003,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Tu suscripción ${ plan } será reemplazada por ${ PASS_SHORT_APP_NAME } de por vida. El saldo restante de tu suscripción se añadirá a tu cuenta. La oferta de por vida de ${ PASS_SHORT_APP_NAME } no tiene precio de renovación. Es un pago único para acceder de por vida a ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Tu acceso se restringirá pronto. ${ subscribeLink } para mantener las ventajas de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Tu cuenta tiene al menos una factura atrasada. Tu acceso pronto será restringido. ${ payInvoiceLink }"
@@ -3957,6 +4033,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "Tu correo electrónico se utilizará solo para esta verificación única."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Tu periodo de prueba gratuito termina en ${ daysRemainingText }. ${ subscribeLink } antes del ${ trialEndsOnFormatted } para mantener tus ventajas de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Se han encontrado tus datos el ${ displayedDate }."
@@ -4660,6 +4739,10 @@
         "${ n } dominio de correo electrónico personalizado",
         "${ n } dominios de correo electrónico personalizados"
       ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
+      ],
       "${ n } email address": [
         "${ n } dirección de correo electrónico",
         "${ n } direcciones/alias de correo electrónico"
@@ -5163,6 +5246,9 @@
       "For next-level password management and identity protection.": [
         "Para una gestión de contraseñas e identidad del más alto nivel."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis para siempre para equipos pequeños que quieran compartir cuentas de forma segura y gestionar usuarios."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Paga una vez y asegura tus contraseñas e identidad para siempre."
       ],
@@ -5209,11 +5295,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Protege tu calendario con cifrado de extremo a extremo. Incluye soporte para calendarios personalizados, calendarios compartidos y mucho más."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: crea, edita y colabora en documentos cifrados de extremo a extremo."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Protege tus archivos con almacenamiento cifrado en la nube. Incluye sincronización automática, intercambio de archivos cifrado y más."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Protege tus correos con cifrado de extremo a extremo. Incluye soporte para dominios de correo personalizados, 15 direcciones de correo, alias hide-my-email ilimitados y mucho más."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: crea, edita y colabora en hojas de cálculo cifradas de extremo a extremo."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Accede a contenidos bloqueados y navega de forma privada. Incluye ${ serversAndCountries }, las velocidades VPN más altas, acceso a servicios de streaming en todo el mundo, bloqueador de malware y publicidad, descargas rápidas de BitTorrent y más."
@@ -5481,9 +5573,6 @@
       "\"${ newName }\" renamed successfully": [
         "Se ha renombrado \"${ newName }\"."
       ],
-      "\"Document deleted permanently": [
-        "\"Documento eliminado permanentemente"
-      ],
       "${ count } item could not be moved to trash": [
         "No se ha podido mover ${ count } elemento a la papelera",
         "No se han podido mover ${ count } elementos a la papelera"
@@ -5522,23 +5611,20 @@
       "Cannot load next page": [
         "Error al cargar la siguiente página"
       ],
+      "Document deleted permanently": [
+        "Documento eliminado permanentemente"
+      ],
       "Document moved to trash": [
         "Se ha movido el documento a la papelera"
       ],
       "Document restored from trash": [
         "Documento restaurado de la papelera"
       ],
-      "Failed to accept share invitation": [
-        "Se ha producido un error al aceptar la invitación compartida"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "No se ha podido aplicar el archivo. Comprueba el archivo e inténtalo de nuevo."
       ],
       "Failed to delete document": [
         "No se ha podido eliminar el documento"
-      ],
-      "Failed to load invitation details": [
-        "No se ha podido cargar los detalles de la invitación."
       ],
       "Failed to load saved items": [
         "Error al cargar los elementos guardados"
@@ -5548,9 +5634,6 @@
       ],
       "Failed to reject invitation": [
         "No se ha podido rechazar la invitación"
-      ],
-      "Failed to reject share invitation": [
-        "Se ha producido un error al rechazar la invitación compartida."
       ],
       "Failed to rename document": [
         "No se ha podido cambiar el nombre del documento"
@@ -5596,12 +5679,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Configuración actualizada. Los editores no pueden cambiar los permisos ni compartir."
-      ],
-      "Share invitation accepted successfully": [
-        "Se ha aceptado la invitación compartida."
-      ],
-      "Share invitation declined": [
-        "Se ha rechazado la invitación compartida."
       ],
       "The link to your item was deleted": [
         "Se ha eliminado el enlace a tu elemento."
@@ -5828,10 +5905,33 @@
         "Comparte tus cajas fuertes y credenciales de forma segura"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar el paso a un plan inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Mantener ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } cuenta de usuario",
         "${ n } cuentas de usuario"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuario",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuario"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencia",
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencias"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } caja fuerte por usuario",
+        "${ PASS_BASIC_VAULTS } cajas fuertes por usuario"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } es gratis. Tu cuenta sigue activa. Tus contraseñas, claves de acceso y notas están a salvo en tu caja fuerte, listas para autorrellenarse."
       ],
       "Activity log": [
         "Registro de actividad"
@@ -5845,8 +5945,34 @@
       "File attachments (up to 10GB)": [
         "Archivos adjuntos (hasta 10GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sin ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sin gestión de políticas"
+      ],
+      "No reporting": [
+        "Sin informes"
+      ],
       "Team policies": [
         "Políticas de equipo"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licencias ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Cajas fuertes ilimitadas"
+      ],
+      "You'll lose access to:": [
+        "Perderás el acceso a:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Pasar a ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -6964,6 +7090,9 @@
       "Cancel subscription?": [
         "¿Cancelar suscripción?"
       ],
+      "Captcha": [
+        "Captcha"
+      ],
       "Change access to viewer?": [
         "¿Cambiar el acceso a lector?"
       ],
@@ -7307,6 +7436,12 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Añade un método de recuperación de datos para desbloquearlos si olvidas tu contraseña."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Añade un correo electrónico o teléfono de recuperación para poder restablecer tu contraseña si la olvidas."
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "Añade este archivo compartido a tu ${ DRIVE_APP_NAME } para un acceso fácil después."
       ],
@@ -7315,6 +7450,12 @@
       ],
       "Change shared item settings": [
         "Cambiar ajustes de archivos compartidos"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crea una frase de recuperación para poder recuperar tus datos si olvidas tu contraseña."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Genera una frase de recuperación para proteger tu cuenta frente a la pérdida de datos."
       ],
       "Instant AI assistance, human expert on hand!": [
         "Asistencia de IA al instante y un experto humano a tu disposición."
@@ -7328,6 +7469,9 @@
       "Shared with end-to-end encryption": [
         "Compartido con cifrado de extremo a extremo"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Algunos de tus datos están bloqueados. Usa un método de recuperación para desbloquearlos."
+      ],
       "This link has expired. Please extend expiration date": [
         "Este enlace ha caducado. Amplía la fecha de caducidad"
       ],
@@ -7336,6 +7480,12 @@
       ],
       "We have sent them an invite to access the item.": [
         "Hemos enviado una invitación para acceder al elemento."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Tu archivo de recuperación está obsoleto. Descarga uno nuevo para poder seguir recuperando tus datos."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tu frase de recuperación está obsoleta. Genera una nueva para poder seguir recuperando tus datos."
       ]
     },
     "tooltip": {

@@ -541,6 +541,9 @@
       "Submit": [
         "提交"
       ],
+      "Subscribe": [
+        "订阅"
+      ],
       "Subscribe now": [
         "立即订阅"
       ],
@@ -3743,12 +3746,6 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "之后每 ${ renewCycle } 个月按 ${ renewAmountStr } 收费，您可以随时取消。"
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "您即将拒绝加入 ${ invitationName } 相册的邀请。继续操作后，除非相册所有者重新邀请，否则您将无法查看该相册内容。确定要执行此操作吗？"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "您即将拒绝加入 ${ invitationName } 文件夹的邀请。继续操作后，除非文件夹所有者重新邀请，否则您将无法查看该文件夹内容。确定要执行此操作吗？"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "您即将拒绝加入${ invitationName }项目的邀请。继续操作后，除非项目所有者重新邀请，否则您将无法访问该项目内容。确定要执行此操作吗？"
       ],
@@ -5179,12 +5176,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName } 重命名成功"
       ],
-      "\"Document deleted permanently": [
-        "文档已永久删除"
-      ],
-      "${ count } item failed to be decrypted": [
-        "${ count } 个项目解密失败"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } 个项目已移动"
       ],
@@ -5218,26 +5209,17 @@
       "Document restored from trash": [
         "文档已从回收站还原"
       ],
-      "Failed to accept share invitation": [
-        "无法接受共享邀请"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "应用文件失败，请检查文件并重试。"
       ],
       "Failed to delete document": [
         "删除文档失败"
       ],
-      "Failed to load invitation details": [
-        "载入邀请信息失败"
-      ],
       "Failed to load sharing details": [
         "加载共享详情失败"
       ],
       "Failed to reject invitation": [
         "拒绝邀请失败"
-      ],
-      "Failed to reject share invitation": [
-        "拒绝分享邀请失败"
       ],
       "Failed to rename document": [
         "重命名文档失败"
@@ -5277,12 +5259,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "设置已更新，编辑者无法更改权限或共享。"
-      ],
-      "Share invitation accepted successfully": [
-        "已成功接受共享邀请"
-      ],
-      "Share invitation declined": [
-        "分享邀请被拒绝"
       ],
       "The link to your item was deleted": [
         "共享链接已删除"

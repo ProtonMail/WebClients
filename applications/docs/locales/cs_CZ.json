@@ -523,6 +523,9 @@
       "Submit": [
         "Odeslat"
       ],
+      "Subscribe": [
+        "Předplatit"
+      ],
       "Subscribe now": [
         "Předplatit si nyní"
       ],
@@ -3504,12 +3507,6 @@
         "Poté vám bude každých ${ renewCycle } měsíců účtováno ${ renewAmountStr }. Zrušit můžete kdykoli.",
         "Poté vám bude každých ${ renewCycle } měsíců účtováno ${ renewAmountStr }. Zrušit můžete kdykoli."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Chystáte se odmítnout pozvánku k připojení do alba ${ invitationName }. Pokud budete pokračovat, nebudete k němu mít přístup, dokud vás vlastník znovu nepozve. Jste si jisti, že chcete pokračovat?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Chystáte se odmítnout pozvánku k připojení do složky ${ invitationName }. Pokud budete pokračovat, nebudete k ní mít přístup, dokud vás vlastník znovu nepozve. Jste si jisti, že chcete pokračovat?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Chystáte se odmítnout pozvánku k připojení k položce ${ invitationName }. Pokud budete pokračovat, nebudete k ní mít přístup, dokud vás vlastník znovu nepozve. Jste si jisti, že chcete pokračovat?"
       ],
@@ -3985,6 +3982,9 @@
       ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } licencí"
+      ],
+      "${ price } per seat": [
+        "${ price } za licenci"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } ${ MEET_APP_NAME } licence",
@@ -5041,23 +5041,14 @@
       "Document restored from trash": [
         "Dokument byl obnoven z koše"
       ],
-      "Failed to accept share invitation": [
-        "Přijetí pozvánky ke sdílení selhalo"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Nepodařilo se použít soubor. Zkontrolujte soubor a zkuste to znovu."
-      ],
-      "Failed to load invitation details": [
-        "Nepodařilo se načíst detaily pozvánky"
       ],
       "Failed to load saved items": [
         "Načtení uložených položek selhalo"
       ],
       "Failed to load sharing details": [
         "Nepodařilo se načíst detaily sdílení"
-      ],
-      "Failed to reject share invitation": [
-        "Odmítnutí pozvánky ke sdílení selhalo"
       ],
       "Failed to rename document": [
         "Přejmenování dokumentu selhalo"
@@ -5097,12 +5088,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Nastavení aktualizováno. Editoři nemohou měnit oprávnění nebo sdílet."
-      ],
-      "Share invitation accepted successfully": [
-        "Pozvánka ke sdílení úspěšně přijata"
-      ],
-      "Share invitation declined": [
-        "Pozvánka sdílení byla odmítnuta"
       ],
       "The link to your item was deleted": [
         "Odkaz na položku byl odstraněn"

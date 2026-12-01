@@ -535,6 +535,9 @@
       "Submit": [
         "제출"
       ],
+      "Subscribe": [
+        "구독"
+      ],
       "Subscribe now": [
         "지금 구독하기"
       ],
@@ -3718,12 +3721,6 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "매 ${ renewCycle }개월마다 ${ renewAmountStr }(으)로 청구됩니다. 언제든지 취소할 수 있습니다."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "${ invitationName } 앨범에 가입하는 초대를 거절하려고 합니다. 계속 진행하면 소유자가 다시 초대하지 않는 한 접근할 수 없습니다. 정말 계속하시겠어요?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "${ invitationName } 폴더에 가입하는 초대를 거절하려고 합니다. 계속 진행하면 소유자가 다시 초대하지 않는 한 접근할 수 없습니다. 정말 계속하시겠어요?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "${ invitationName } 항목에 가입하는 초대를 거절하려고 합니다. 계속 진행하면 소유자가 다시 초대하지 않는 한 접근할 수 없습니다. 정말 계속하시겠어요?"
       ],
@@ -5151,12 +5148,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\"의 이름을 성공적으로 변경하였습니다"
       ],
-      "\"Document deleted permanently": [
-        "\"문서가 영구적으로 삭제되었습니다"
-      ],
-      "${ count } item failed to be decrypted": [
-        "${ count }개 암호화 해독 실패"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems }개 항목 이동"
       ],
@@ -5190,23 +5181,14 @@
       "Document restored from trash": [
         "문서가 휴지통에서 복원되었습니다"
       ],
-      "Failed to accept share invitation": [
-        "초대장 공유 수락 실패"
-      ],
       "Failed to delete document": [
         "문서 삭제에 실패하였습니다."
-      ],
-      "Failed to load invitation details": [
-        "초대 상세 정보를 불러오지 못했습니다"
       ],
       "Failed to load sharing details": [
         "공유 상세 정보를 불러올 수 없음"
       ],
       "Failed to reject invitation": [
         "초대장 거절 실패"
-      ],
-      "Failed to reject share invitation": [
-        "초대장 공유 거절 실패"
       ],
       "Failed to rename document": [
         "문서 이름 변경 실패"
@@ -5246,12 +5228,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "설정이 업데이트되었습니다. 편집자는 권한이나 공유 사항을 변경할 수 없습니다."
-      ],
-      "Share invitation accepted successfully": [
-        "초대장 공유가 성공적으로 수락되었습니다."
-      ],
-      "Share invitation declined": [
-        "캘린더 공유 거부됨"
       ],
       "The link to your item was deleted": [
         "항목의 링크가 삭제되었습니다"
@@ -6934,6 +6910,9 @@
       "Shared with end-to-end encryption": [
         "종단간 암호화로 공유됨"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "일부 데이터가 잠겨 있습니다. 복구 방법을 사용하여 잠금 해제해야 합니다."
+      ],
       "This link has expired. Please extend expiration date": [
         "링크가 만료되었습니다. 만료일을 연장해 주세요."
       ],
@@ -6942,6 +6921,12 @@
       ],
       "We have sent them an invite to access the item.": [
         "이 항목에 대한 접근을 초대하도록 초대장을 전송했습니다."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "복구 파일이 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 파일을 다운로드하십시오."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "복구 키가 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 키를 생성하십시오."
       ]
     },
     "tooltip": {

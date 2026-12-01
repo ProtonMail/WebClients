@@ -178,6 +178,9 @@
       "Dismiss notification": [
         "Descartar notificación"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "bajar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Descargar"
       ],
@@ -561,6 +564,9 @@
       ],
       "Submit": [
         "Enviar"
+      ],
+      "Subscribe": [
+        "Suscribirse"
       ],
       "Subscribe now": [
         "Suscríbase ahora"
@@ -2695,6 +2701,24 @@
       "The address might be misspelled": [
         "La dirección podría estar mal escrita"
       ],
+      "The comment thread wasn't deleted.": [
+        "No se eliminó el hilo de comentarios."
+      ],
+      "The comment thread wasn't reopened.": [
+        "No se reabrió el hilo de comentarios."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "No se reabrió el hilo de comentarios: fue eliminado."
+      ],
+      "The comment thread wasn't resolved.": [
+        "No se resolvió el hilo de comentarios."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "No se resolvió el hilo de comentarios: fue eliminado."
+      ],
+      "The comment wasn't deleted.": [
+        "No se eliminó el comentario."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "El documento que intenta convertir es demasiado grande. Esto puede ocurrir si el documento tiene muchas imágenes u otra multimedia. Intente de nuevo con un documento pequeño."
       ],
@@ -2706,6 +2730,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Error al eliminar el enlace a su elemento"
+      ],
+      "The suggestion wasn't accepted.": [
+        "No se aceptó la sugerencia."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "La sugerencia no fue aceptada: su hilo fue eliminado."
+      ],
+      "The suggestion wasn't rejected.": [
+        "La sugerencia no fue rechazada."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "La sugerencia no fue rechazada: su hilo fue eliminado."
+      ],
+      "The suggestion wasn't restored.": [
+        "La sugerencia no fue restaurada."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "La sugerencia no fue restaurada: su hilo fue eliminado."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "El archivo cargado no coincide con el original. Intente de nuevo."
@@ -2827,8 +2869,26 @@
       "You do not have access to this shared item": [
         "No tiene acceso a este elemento compartido"
       ],
+      "Your comment wasn't saved.": [
+        "No se guardó su comentario."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "No se guardó su edición del comentario."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Su edición no fue guardada: el comentario o el hilo fue eliminado."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Su último cambio es demasiado grande para guardarse así que se desactivó la edición. Copie cualquier cambio que necesite y luego recargue la página."
+      ],
+      "Your reply wasn't saved.": [
+        "No se guardó su respuesta."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Su respuesta no fue guardada: el hilo de comentarios fue eliminado."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "No se guardó su sugerencia, así que nadie puede aceptarla o rechazarla."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Dispositivo indescifrable"
@@ -3054,6 +3114,10 @@
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "La tecnología de cifrado de ${ BRAND_NAME } significa que nadie tiene acceso a la contraseña, ni siquiera nosotros."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } día",
+        "${ daysRemaining } días"
       ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } le permite colaborar en tiempo real con cifrado de extremo a extremo para una completa privacidad. Cree una copia para empezar a editar o pida acceso de edición al propietario."
@@ -3844,6 +3908,9 @@
       "What do you want to do?": [
         "¿Qué quiere hacer?"
       ],
+      "What you wrote:": [
+        "Lo que escribió:"
+      ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Cuando la ventana de diálogo esté abierta, seleccione «Destino», elija «Guardar como PDF» y pulse en Guardar."
       ],
@@ -3932,12 +3999,6 @@
         "Después se le cobrará ${ renewAmountStr } cada ${ renewCycle } mes. Puede cancelar en cualquier momento.",
         "Después se le cobrarán ${ renewAmountStr } cada ${ renewCycle } meses. Puede cancelar en cualquier momento."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Está a punto de rechazar la invitación para unirse al álbum ${ invitationName }. Si continúa, no podrá acceder a él a menos que el propietario le vuelva a invitar. ¿Realmente desea continuar?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Está a punto de rechazar la invitación para unirse a la carpeta ${ invitationName }. Si continúa, no podrá acceder a él a menos que el propietario le vuelva a invitar. ¿Realmente desea continuar?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Está a punto de rechazar la invitación para unirse al elemento ${ invitationName }. Si continúa, no podrá acceder a él a menos que el propietario le vuelva a invitar. ¿Realmente desea continuar?"
       ],
@@ -3946,6 +4007,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Su suscripción de ${ plan } será reemplazada por ${ PASS_SHORT_APP_NAME } de por vida. El saldo restante de su suscripción se añadirá a su cuenta. La oferta de por vida de ${ PASS_SHORT_APP_NAME } no tiene precio de renovación. Es un pago único para acceder de por vida a ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Su acceso se restringirá pronto. ${ subscribeLink } para mantener los beneficios de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "La cuenta tiene al menos una factura atrasada. Su acceso pronto será restringido. ${ payInvoiceLink }"
@@ -3973,6 +4037,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "El correo electrónico sólo se usará para esta verificación única."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Su prueba gratuita finalizará en ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para mantener los beneficios de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Los datos fueron encontrados en ${ displayedDate }"
@@ -4676,6 +4743,10 @@
         "${ n } dominio de correo electrónico personalizado",
         "${ n } dominios de correo electrónico personalizados"
       ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
+      ],
       "${ n } email address": [
         "${ n } dirección de correo",
         "${ n } direcciones/alias de correo"
@@ -5179,6 +5250,9 @@
       "For next-level password management and identity protection.": [
         "Para la gestión de contraseñas y protección de la identidad a otro nivel."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis para siempre para que los equipos pequeños compartan cuentas de forma segura y gestionar usuarios."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Pague una vez, asegure sus contraseñas e identidad para siempre."
       ],
@@ -5503,9 +5577,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" renombrado"
       ],
-      "\"Document deleted permanently": [
-        "«Documento eliminado de forma permanente"
-      ],
       "${ count } item could not be moved to trash": [
         "No se pudo mover ${ count } elemento a la papelera",
         "No se pudieron mover ${ count } elementos a la papelera"
@@ -5544,23 +5615,20 @@
       "Cannot load next page": [
         "Error al cargar la página siguiente"
       ],
+      "Document deleted permanently": [
+        "Documento eliminado permanentemente"
+      ],
       "Document moved to trash": [
         "Documento movido a la papelera"
       ],
       "Document restored from trash": [
         "Documento restaurado de la papelera"
       ],
-      "Failed to accept share invitation": [
-        "Ocurrió un error al aceptar la invitación compartida"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Error al aplicar el archivo. Revise el archivo e intente de nuevo."
       ],
       "Failed to delete document": [
         "Error al eliminar el documento"
-      ],
-      "Failed to load invitation details": [
-        "Error al cargar los detalles de la invitación"
       ],
       "Failed to load saved items": [
         "Error al cargar los elementos guardados"
@@ -5570,9 +5638,6 @@
       ],
       "Failed to reject invitation": [
         "Error al rechazar la invitación"
-      ],
-      "Failed to reject share invitation": [
-        "Ocurrió un error al rechazar la invitación compartida"
       ],
       "Failed to rename document": [
         "Error al cambiar el nombre del documento"
@@ -5618,12 +5683,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Configuración actualizada. Los editores no pueden compartir ni cambiar los permisos."
-      ],
-      "Share invitation accepted successfully": [
-        "La invitación compartida fue aceptada."
-      ],
-      "Share invitation declined": [
-        "Invitación compartida rechazada"
       ],
       "The link to your item was deleted": [
         "El enlace al elemento fue eliminado"
@@ -5850,10 +5909,33 @@
         "Comparta sus bóvedas y credenciales de forma segura"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar el cambio"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Seguir en ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } cuenta de usuario",
         "${ n } cuentas de usuario"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por usuario",
+        "${ PASS_BASIC_DEVICES } dispositivos por usuario"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencia",
+        "Límite de ${ PASS_BASIC_MAX_USERS } licencias"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } bóveda por usuario",
+        "${ PASS_BASIC_VAULTS } bóvedas por usuario"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } es gratis. Su cuenta sigue activa. Sus contraseñas, claves de acceso y notas están a salvo en su bóveda, listas para completarse automáticamente."
       ],
       "Activity log": [
         "Registro de actividad"
@@ -5867,8 +5949,34 @@
       "File attachments (up to 10GB)": [
         "Archivos adjuntos (hasta 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sin ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sin gestión de políticas"
+      ],
+      "No reporting": [
+        "Sin informes"
+      ],
       "Team policies": [
         "Políticas de equipo"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licencias ilimitadas"
+      ],
+      "Unlimited vaults": [
+        "Bóvedas ilimitadas"
+      ],
+      "You'll lose access to:": [
+        "Perderá el acceso a:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Bajar a ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {

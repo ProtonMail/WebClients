@@ -556,6 +556,9 @@
       "Submit": [
         "Indsend"
       ],
+      "Subscribe": [
+        "Abonnér"
+      ],
       "Subscribe now": [
         "Abonnér nu"
       ],
@@ -3880,12 +3883,6 @@
         "Du vil derefter blive faktureret hver ${ renewCycle } måned med ${ renewAmountStr }. Du kan til enhver tid annullere.",
         "Du vil derefter blive faktureret hver ${ renewCycle } måned til ${ renewAmountStr }. Du kan annullere når som helst."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Du er ved at afvise invitationen til at deltage i albummet ${ invitationName }. Hvis du fortsætter, vil du ikke kunne få adgang til det, medmindre ejeren inviterer dig igen. Er du sikker på, at du vil fortsætte?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Du er ved at afvise invitationen til at deltage i mappen ${ invitationName }. Hvis du fortsætter, vil du ikke kunne få adgang til den, medmindre ejeren inviterer dig igen. Er du sikker på, at du vil fortsætte?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Du er ved at afvise invitationen til at deltage i ${ invitationName }-elementet. Hvis du fortsætter, vil du ikke kunne få adgang til det, medmindre ejeren inviterer dig igen. Er du sikker på, at du vil fortsætte?"
       ],
@@ -5439,9 +5436,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" omdøbt"
       ],
-      "\"Document deleted permanently": [
-        "\"Dokument slettet permanent"
-      ],
       "${ count } item could not be moved to trash": [
         "${ count } element kunne ikke flyttes til papirkurven",
         "${ count } elementer kunne ikke flyttes til papirkurven"
@@ -5486,17 +5480,11 @@
       "Document restored from trash": [
         "Dokument gendannet fra papirkurven"
       ],
-      "Failed to accept share invitation": [
-        "Kunne ikke acceptere invitation til at dele"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Kunne ikke anvende filen. Kontrollér filen og prøv igen."
       ],
       "Failed to delete document": [
         "Kunne ikke slette dokumentet"
-      ],
-      "Failed to load invitation details": [
-        "Kunne ikke indlæse invitationsdetaljer"
       ],
       "Failed to load saved items": [
         "Kunne ikke indlæse gemte elementer"
@@ -5506,9 +5494,6 @@
       ],
       "Failed to reject invitation": [
         "Kunne ikke afvise invitationen"
-      ],
-      "Failed to reject share invitation": [
-        "Kunne ikke afvise invitation til at dele"
       ],
       "Failed to rename document": [
         "Kunne ikke omdøbe dokumentet"
@@ -5554,12 +5539,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Indstilling opdateret. Redaktører kan ikke ændre tilladelser eller dele."
-      ],
-      "Share invitation accepted successfully": [
-        "Delingsinvitation accepteret"
-      ],
-      "Share invitation declined": [
-        "Afvist invitation til at dele"
       ],
       "The link to your item was deleted": [
         "Linket til dit element blev slettet"

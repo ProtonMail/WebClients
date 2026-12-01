@@ -529,6 +529,9 @@
       "Submit": [
         "Відправити"
       ],
+      "Subscribe": [
+        "Підписатися"
+      ],
       "Subscribe now": [
         "Підписатися зараз"
       ],
@@ -3732,12 +3735,6 @@
         "Потім вам буде виставлятися рахунок кожні ${ renewCycle } місяців на суму ${ renewAmountStr }. Ви можете скасувати її в будь-який час.",
         "Потім вам буде виставлятися рахунок кожні ${ renewCycle } місяця на суму ${ renewAmountStr }. Ви можете скасувати її в будь-який час."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Ви збираєтеся відхилити запрошення приєднатися до альбому ${ invitationName }. Якщо ви продовжите, ви не зможете отримати доступ до нього, якщо власник не запросить вас знову. Ви впевнені, що хочете продовжити?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Ви збираєтеся відхилити запрошення приєднатися до папки ${ invitationName }. Якщо ви продовжите, ви не зможете отримати доступ до неї, якщо власник не запросить вас знову. Ви впевнені, що хочете продовжити?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Ви збираєтеся відхилити запрошення приєднатися до елемента ${ invitationName }. Якщо ви продовжите, ви не зможете отримати доступ до нього, якщо власник не запросить вас знову. Ви впевнені, що хочете продовжити?"
       ],
@@ -5339,17 +5336,8 @@
       "Document restored from trash": [
         "Документ відновлено зі Смітника"
       ],
-      "Failed to accept share invitation": [
-        "Не вдалося прийняти запрошення на спільний доступ"
-      ],
-      "Failed to load invitation details": [
-        "Не вдалося завантажити деталі запрошення"
-      ],
       "Failed to load sharing details": [
         "Не вдалося завантажити подробиці спільного доступу"
-      ],
-      "Failed to reject share invitation": [
-        "Не вдалося відхилити запрошення, яким поділилися"
       ],
       "Failed to rename document": [
         "Не вдалося перейменувати документ"
@@ -5386,12 +5374,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Налаштування оновлено. Редактори не можуть змінювати дозволи або ділитись."
-      ],
-      "Share invitation accepted successfully": [
-        "Запрошення на спільний доступ прийнято"
-      ],
-      "Share invitation declined": [
-        "Запрошення, яким поділилися, відхилено"
       ],
       "The link to your item was deleted": [
         "Посилання на ваш елемент було видалено"

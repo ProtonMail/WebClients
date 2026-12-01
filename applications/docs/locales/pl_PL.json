@@ -523,6 +523,9 @@
       "Submit": [
         "Wyślij"
       ],
+      "Subscribe": [
+        "Subskrybuj"
+      ],
       "Subscribe now": [
         "Subskrybuj teraz"
       ],
@@ -763,6 +766,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
         "W okresie próbnym możesz mieć do ${ TRIAL_MAX_LUMO_SEATS } licencji ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "W trakcie okresu próbnego możesz korzystać z maksymalnie ${ TRIAL_MAX_SCRIBE_SEATS } licencji w asystencie pisania ${ LUMO_SHORT_APP_NAME }."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Możesz mieć do ${ TRIAL_MAX_SCRIBE_SEATS } miejsc Scribe w okresie próbnym."
@@ -2758,6 +2764,9 @@
       "${ DOCS_SHORT_APP_NAME } in": [
         "${ DOCS_SHORT_APP_NAME } w"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Dożywotnia oferta ${ PASS_SHORT_APP_NAME } nie ma ceny odnowienia. Jest to jednorazowa płatność za dożywotni dostęp do ${ PASS_SHORT_APP_NAME }."
       ],
@@ -3466,6 +3475,9 @@
       "You don't have access": [
         "Nie masz dostępu"
       ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Masz otwartą fakturę ${ payInvoiceLink }"
+      ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
         "Nie masz uprawnień do odczytania dokumentu. Spróbuj użyć innego konta lub skontaktuj się z właścicielem pliku."
       ],
@@ -3486,12 +3498,6 @@
         "Następnie zapłacisz co ${ renewCycle } miesiące ${ renewAmountStr }. Możesz anulować w dowolnym momencie.",
         "Następnie zapłacisz co ${ renewCycle } miesięcy ${ renewAmountStr }. Możesz anulować w dowolnym momencie.",
         "Następnie zapłacisz co ${ renewCycle } miesięcy ${ renewAmountStr }. Możesz anulować w dowolnym momencie."
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Zamierzasz odrzucić zaproszenie dołączenia do albumu ${ invitationName }. Spowoduje to utratę dostępu do albumu, chyba że właściciel zaprosi Cię ponownie. Czy na pewno chcesz kontynuować?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Zamierzasz odrzucić zaproszenie dołączenia do folderu ${ invitationName }. Spowoduje to utratę dostępu do folderu, chyba że właściciel zaprosi Cię ponownie. Czy na pewno chcesz kontynuować?"
       ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Zamierzasz odrzucić zaproszenie dołączenia do elementu ${ invitationName }. Spowoduje to utratę dostępu do elementu, chyba że właściciel zaprosi Cię ponownie. Czy na pewno chcesz kontynuować?"
@@ -3955,6 +3961,9 @@
       "${ BRAND_NAME } Scribe writing assistant": [
         "Asystent pisania ${ BRAND_NAME } Scribe"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
       "Add-on with free trial": [
         "Dodatek z darmową wersją próbną"
       ]
@@ -3971,6 +3980,9 @@
       ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } liczby licencji"
+      ],
+      "${ price } per seat": [
+        "${ price } za licencję"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } licencja ${ MEET_APP_NAME }",
@@ -4098,6 +4110,12 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } i ${ PROTON_SENTINEL_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ],
       "${ n } calendar": [
         "${ n } kalendarz",
@@ -5021,17 +5039,8 @@
       "Document restored from trash": [
         "Przywrócono dokument z kosza"
       ],
-      "Failed to accept share invitation": [
-        "Nie udało się zaakceptować zaproszenia"
-      ],
-      "Failed to load invitation details": [
-        "Nie udało się załadować szczegółów zaproszenia"
-      ],
       "Failed to load sharing details": [
         "Nie udało się załadować szczegółów udostępniania"
-      ],
-      "Failed to reject share invitation": [
-        "Nie udało się odrzucić zaproszenia"
       ],
       "Failed to rename document": [
         "Nie udało się zmienić nazwy dokumentu"
@@ -5068,12 +5077,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Ustawienie zaktualizowane. Osoby edytujące nie mogą zmieniać uprawnień ani udostępniać."
-      ],
-      "Share invitation accepted successfully": [
-        "Zaproszenie zostało zaakceptowane"
-      ],
-      "Share invitation declined": [
-        "Zaproszenie zostało odrzucone"
       ],
       "The link to your item was deleted": [
         "Link do elementu został usunięty"
@@ -5217,6 +5220,9 @@
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
       ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
+      ],
       "Add a payment method": [
         "Dodaj metodę płatności"
       ],
@@ -5234,6 +5240,9 @@
       ],
       "help center": [
         "centrum pomocy"
+      ],
+      "If you continue after your trial,": [
+        "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
       ],
       "If you need help,": [
         "Jeśli potrzebujesz pomocy,"
@@ -6802,6 +6811,9 @@
       "Change shared item settings": [
         "Zmień ustawienia udostępnionego elementu"
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Wygeneruj hasło odzyskiwania, aby zabezpieczyć swoje konto przed utratą danych."
+      ],
       "Instant AI assistance, human expert on hand!": [
         "Błyskawiczna pomoc AI, ludzki ekspert pod ręką!"
       ],
@@ -6819,6 +6831,9 @@
       ],
       "We have sent them an invite to access the item.": [
         "Wysłaliśmy zaproszenie do elementu."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
       ]
     },
     "tooltip": {
@@ -6882,6 +6897,9 @@
       ]
     },
     "user_modal": {
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nie możesz samodzielnie zmieniać swoich ról. Poproś innego administratora o ich zmianę."
+      ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."
       ]

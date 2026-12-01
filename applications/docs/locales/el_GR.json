@@ -178,6 +178,9 @@
       "Dismiss notification": [
         "Απόρριψη ειδοποίησης"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "υποβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Λήψη"
       ],
@@ -558,6 +561,9 @@
       ],
       "Submit": [
         "Υποβολή"
+      ],
+      "Subscribe": [
+        "Εγγραφή"
       ],
       "Subscribe now": [
         "Εγγραφείτε τώρα"
@@ -2692,6 +2698,24 @@
       "The address might be misspelled": [
         "Η διεύθυνση μπορεί να έχει ορθογραφικά λάθη"
       ],
+      "The comment thread wasn't deleted.": [
+        "Η συζήτηση στα σχόλια δεν διαγράφηκε."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Η συζήτηση στα σχόλια δεν άνοιξε ξανά."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Η συζήτηση στα σχόλια δεν άνοιξε ξανά: διαγράφηκε."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Η συζήτηση στα σχόλια δεν επιλύθηκε."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Η συζήτηση στα σχόλια δεν επιλύθηκε: διαγράφηκε."
+      ],
+      "The comment wasn't deleted.": [
+        "Το σχόλιο δεν διαγράφηκε."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Το έγγραφο που προσπαθείτε να μετατρέψετε είναι πολύ μεγάλο. Αυτό μπορεί να συμβεί εάν το έγγραφο έχει μεγάλο αριθμό εικόνων ή άλλων μέσων. Δοκιμάστε ξανά με ένα μικρότερο έγγραφο."
       ],
@@ -2703,6 +2727,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Αποτυχία διαγραφής του συνδέσμου για το στοιχείο σας"
+      ],
+      "The suggestion wasn't accepted.": [
+        "Η πρόταση δεν έγινε δεκτή."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Η πρόταση δεν έγινε δεκτή: η συζήτησή της διαγράφηκε."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Η πρόταση δεν απορρίφθηκε."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Η πρότασή σας απορρίφθηκε: το νήμα της έχει διαγραφεί."
+      ],
+      "The suggestion wasn't restored.": [
+        "Η πρόταση δεν αποκαταστάθηκε."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Η πρόταση δεν αποκαταστάθηκε: η συζήτησή της διαγράφηκε."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Το μεταφορτωμένο αρχείο δεν ταιριάζει με το πρωτότυπο. Παρακαλούμε δοκιμάστε ξανά."
@@ -2824,8 +2866,26 @@
       "You do not have access to this shared item": [
         "Δεν έχετε πρόσβαση σε αυτό το κοινόχρηστο στοιχείο"
       ],
+      "Your comment wasn't saved.": [
+        "Το σχόλιό σας δεν αποθηκεύτηκε."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Η τροποποίηση ενός σχολίου σας δεν αποθηκεύτηκε."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Η τροποποίησή σας δεν αποθηκεύτηκε: το σχόλιο ή το νήμα του έχουν διαγραφεί."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Η τελευταία σας αλλαγή είναι πολύ μεγάλη για να αποθηκευτεί, επομένως η επεξεργασία έχει απενεργοποιηθεί. Αντιγράψτε όποιο περιεχόμενο χρειάζεστε και, στη συνέχεια, επαναφορτώστε τη σελίδα."
+      ],
+      "Your reply wasn't saved.": [
+        "Η απάντησή σας δεν αποθηκεύτηκε."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Η απάντησή σας δεν αποθηκεύτηκε: η συζήτηση σχολίων διαγράφηκε."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Η πρότασή σας δεν αποθηκεύτηκε, επομένως κανείς δεν μπορεί να την αποδεχτεί ή να την απορρίψει."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Μη αποκρυπτογραφήσιμη συσκευή"
@@ -3051,6 +3111,10 @@
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "Η τεχνολογία κρυπτογράφησης του ${ BRAND_NAME } σημαίνει ότι κανείς δεν μπορεί να έχει πρόσβαση στον κωδικό πρόσβασής σας - ούτε καν εμείς."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } ημέρα",
+        "${ daysRemaining } ημέρες"
       ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "Το ${ DOCS_APP_NAME } σας επιτρέπει να συνεργάζεστε σε πραγματικό χρόνο με κρυπτογράφηση από άκρο σε άκρο για πλήρη προστασία της ιδιωτικής ζωής. Δημιουργήστε ένα αντίγραφο για να ξεκινήσετε την επεξεργασία ή ζητήστε από τον κάτοχο πρόσβαση επεξεργασίας."
@@ -3841,6 +3905,9 @@
       "What do you want to do?": [
         "Τι θέλετε να κάνετε;"
       ],
+      "What you wrote:": [
+        "Τι γράψατε:"
+      ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Όταν ανοίξει ο διάλογος, αλλάξτε τον \"Προορισμό\" σε \"Αποθήκευση ως PDF\" και, στη συνέχεια, πατήστε Αποθήκευση."
       ],
@@ -3929,12 +3996,6 @@
         "Στη συνέχεια, θα χρεώνεστε κάθε ${ renewCycle } μήνα στα ${ renewAmountStr }. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή.",
         "Στη συνέχεια, θα χρεώνεστε κάθε ${ renewCycle } μήνες στα ${ renewAmountStr }. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Πρόκειται να απορρίψετε την πρόσκληση συμμετοχής στο άλμπουμ ${ invitationName }. Αν συνεχίσετε, δε θα έχετε πρόσβαση σε αυτό, εκτός εάν ο κάτοχος σας προσκαλέσει ξανά. Είστε σίγουροι ότι θέλετε να συνεχίσετε;"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Πρόκειται να απορρίψετε την πρόσκληση συμμετοχής στο φάκελο ${ invitationName }. Αν συνεχίσετε, δε θα έχετε πρόσβαση σε αυτό, εκτός εάν ο κάτοχος σας προσκαλέσει ξανά. Είστε σίγουροι ότι θέλετε να συνεχίσετε;"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Πρόκειται να απορρίψετε την πρόσκληση συμμετοχής στο στοιχείο ${ invitationName }. Αν συνεχίσετε, δε θα έχετε πρόσβαση σε αυτό, εκτός εάν ο κάτοχος σας προσκαλέσει ξανά. Είστε σίγουροι ότι θέλετε να συνεχίσετε;"
       ],
@@ -3943,6 +4004,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Η συνδρομή σας ${ plan } θα αντικατασταθεί με ${ PASS_SHORT_APP_NAME } διάρκειας ζωής. Το υπόλοιπο της συνδρομής σας θα προστεθεί στον λογαριασμό σας. Η προσφορά ${ PASS_SHORT_APP_NAME } διάρκειας ζωής δεν έχει τιμή ανανέωσης, είναι μια εφάπαξ πληρωμή για πρόσβαση εφ' όρου ζωής στο ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Η πρόσβασή σας σύντομα θα περιοριστεί. ${ subscribeLink } για να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ή ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Ο λογαριασμός σας έχει τουλάχιστον ένα εκπρόθεσμο τιμολόγιο. Η πρόσβαση σας σύντομα θα περιοριστεί. ${ payInvoiceLink }"
@@ -3970,6 +4034,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "Το email σας θα χρησιμοποιηθεί μόνο για αυτή την εφάπαξ επαλήθευση."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Οι πληροφορίες σας βρέθηκαν στις ${ displayedDate }"
@@ -4673,6 +4740,10 @@
         "${ n } προσαρμοσμένος τομέας ηλεκτρονικού ταχυδρομείου",
         "${ n } προσαρμοσμένοι τομείς ηλεκτρονικού ταχυδρομείου"
       ],
+      "${ n } device": [
+        "${ n } συσκευή",
+        "${ n } συσκευές"
+      ],
       "${ n } email address": [
         "${ n } διεύθυνση email",
         "${ n } διεύθυνσεις email/ψευδώνυμα"
@@ -5176,6 +5247,9 @@
       "For next-level password management and identity protection.": [
         "Για διαχείριση κωδικών πρόσβασης και προστασία ταυτότητας επόμενου επιπέδου."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Δωρεάν για πάντα, για μικρές ομάδες, ώστε να μοιράζονται λογαριασμούς με ασφάλεια και να διαχειρίζονται χρήστες."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Πληρώστε μία φορά, ασφαλίστε τους κωδικούς πρόσβασης και την ταυτότητά σας για πάντα."
       ],
@@ -5500,9 +5574,6 @@
       "\"${ newName }\" renamed successfully": [
         "Επιτυχής μετονομασία σε \"${ newName }\""
       ],
-      "\"Document deleted permanently": [
-        "\"Το έγγραφο διαγράφηκε οριστικά"
-      ],
       "${ count } item could not be moved to trash": [
         "Δεν ήταν δυνατή η μετακίνηση ${ count } στοιχείου στον κάδο απορριμμάτων",
         "Δεν ήταν δυνατή η μετακίνηση ${ count } στοιχείων στον κάδο απορριμμάτων"
@@ -5541,23 +5612,20 @@
       "Cannot load next page": [
         "Η επόμενη σελίδα απέτυχε να φορτωθεί"
       ],
+      "Document deleted permanently": [
+        "Το έγγραφο διαγράφηκε οριστικά"
+      ],
       "Document moved to trash": [
         "Το έγγραφο μετακινήθηκε στα διαγραμμένα"
       ],
       "Document restored from trash": [
         "Το έγγραφο επαναφέρθηκε από τα διαγραμμένα"
       ],
-      "Failed to accept share invitation": [
-        "Αποτυχία αποδοχής πρόσκλησης κοινής χρήσης"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Αποτυχία εφαρμογής του αρχείου. Ελέγξτε το αρχείο και δοκιμάστε ξανά."
       ],
       "Failed to delete document": [
         "Αποτυχία διαγραφής εγγράφου"
-      ],
-      "Failed to load invitation details": [
-        "Αποτυχία φόρτωσης λεπτομερειών πρόσκλησης"
       ],
       "Failed to load saved items": [
         "Αποτυχία φόρτωσης αποθηκευμένων στοιχείων"
@@ -5567,9 +5635,6 @@
       ],
       "Failed to reject invitation": [
         "Αποτυχία απόρριψης πρόσκλησης"
-      ],
-      "Failed to reject share invitation": [
-        "Αποτυχία απόρριψης πρόσκλησης κοινής χρήσης"
       ],
       "Failed to rename document": [
         "Αποτυχία μετονομασίας εγγράφου"
@@ -5615,12 +5680,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Η ρύθμιση ενημερώθηκε. Οι συντάκτες δε μπορούν να αλλάξουν τα δικαιώματα ή να κοινοποιήσουν."
-      ],
-      "Share invitation accepted successfully": [
-        "Η πρόσκληση κοινής χρήσης έγινε αποδεκτή"
-      ],
-      "Share invitation declined": [
-        "Η πρόσκληση κοινής χρήσης απορρίφθηκε"
       ],
       "The link to your item was deleted": [
         "Ο σύνδεσμος προς το στοιχείο σας διαγράφηκε"
@@ -5847,10 +5906,33 @@
         "Ασβαλής κρύπτη, στοιχεία και κοινοποίηση συνδέσμων"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Επιβεβαιώστε την υποβάθμιση"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Διατήρηση ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } λογαριασμός χρήστη",
         "${ n } λογαριασμοί χρηστών"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } συσκευή ανά χρήστη",
+        "${ PASS_BASIC_DEVICES } συσκευές ανά χρήστη"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων",
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } κρύπτη ανά χρήστη",
+        "${ PASS_BASIC_VAULTS } κρύπτες ανά χρήστη"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "Το ${ passBasicPlanTitle } είναι δωρεάν. Ο λογαριασμός σας παραμένει ενεργός. Οι κωδικοί πρόσβασης, τα κλειδιά πρόσβασης και οι σημειώσεις σας είναι ασφαλή στην κρύπτη σας, έτοιμα για αυτόματη συμπλήρωση."
       ],
       "Activity log": [
         "Αρχείο δραστηριοτήτων"
@@ -5864,8 +5946,34 @@
       "File attachments (up to 10GB)": [
         "Συνημμένα αρχεία (έως 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Όχι ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Καμία διαχείριση πολιτικών"
+      ],
+      "No reporting": [
+        "Καμία αναφορά"
+      ],
       "Team policies": [
         "Πολιτικές ομάδας"
+      ],
+      "Unlimited devices": [
+        "Απεριόριστες συσκευές"
+      ],
+      "Unlimited seats": [
+        "Απεριόριστες θέσεις"
+      ],
+      "Unlimited vaults": [
+        "Απεριόριστες κρύπτες"
+      ],
+      "You'll lose access to:": [
+        "Θα χάσετε την πρόσβαση σε:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Υποβάθμιση σε ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {

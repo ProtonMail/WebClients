@@ -541,6 +541,9 @@
       "Submit": [
         "Versturen"
       ],
+      "Subscribe": [
+        "Abonneren"
+      ],
       "Subscribe now": [
         "Abonneer nu"
       ],
@@ -3785,12 +3788,6 @@
         "U wordt dan elke ${ renewCycle } maand voor ${ renewAmountStr } gefactureerd. U kunt op elk moment annuleren.",
         "U wordt dan elke ${ renewCycle } maanden voor ${ renewAmountStr } gefactureerd. U kunt op elk moment annuleren."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "U staat op het punt de uitnodiging om deel te nemen aan het album ${ invitationName } af te wijzen. Als u doorgaat, zult u geen toegang meer hebben, tenzij de eigenaar u opnieuw uitnodigt. Weet u zeker dat u wilt doorgaan?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "U staat op het punt de uitnodiging te weigeren om deel te nemen aan de ${ invitationName } folder. Als u doorgaat, zult u geen toegang meer hebben, tenzij de eigenaar u opnieuw uitnodigt. Weet u zeker dat u wilt doorgaan?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "U staat op het punt de uitnodiging te weigeren om deel te nemen aan het ${ invitationName } item. Als u doorgaat, zult u geen toegang meer hebben, tenzij de eigenaar u opnieuw uitnodigt. Weet u zeker dat u wilt doorgaan?"
       ],
@@ -5291,9 +5288,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" succesvol hernoemd"
       ],
-      "\"Document deleted permanently": [
-        "\"Document definitief verwijderd"
-      ],
       "${ count } item could not be moved to trash": [
         "${ count } item kon niet naar de prullenbak worden verplaatst",
         "${ count } items konden niet naar de prullenbak worden verplaatst"
@@ -5338,14 +5332,8 @@
       "Document restored from trash": [
         "Document hersteld uit prullenbak"
       ],
-      "Failed to accept share invitation": [
-        "Accepteren van uitnodiging mislukt"
-      ],
       "Failed to delete document": [
         "Verwijderen van document mislukt"
-      ],
-      "Failed to load invitation details": [
-        "Fout bij het laden van uitnodigingsdetails"
       ],
       "Failed to load saved items": [
         "Laden van opgeslagen items mislukt."
@@ -5355,9 +5343,6 @@
       ],
       "Failed to reject invitation": [
         "Kan uitnodiging niet weigeren"
-      ],
-      "Failed to reject share invitation": [
-        "Weigeren van deel-uitnodiging mislukt"
       ],
       "Failed to rename document": [
         "Kan document niet hernoemen"
@@ -5400,12 +5385,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Instelling bijgewerkt. Bewerkers kunnen geen machtigingen wijzigen of delen."
-      ],
-      "Share invitation accepted successfully": [
-        "Uitnodiging met succes geaccepteerd"
-      ],
-      "Share invitation declined": [
-        "Deel-uitnodiging afgewezen"
       ],
       "The link to your item was deleted": [
         "De link naar uw item werd verwijderd"

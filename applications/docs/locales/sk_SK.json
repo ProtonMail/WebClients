@@ -178,6 +178,9 @@
       "Dismiss notification": [
         "Zavrieť notifikáciu"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "znížte úroveň na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Stiahnuť"
       ],
@@ -558,6 +561,9 @@
       ],
       "Submit": [
         "Potvrdiť"
+      ],
+      "Subscribe": [
+        "Predplatiť"
       ],
       "Subscribe now": [
         "Predplaťte si teraz"
@@ -2730,6 +2736,24 @@
       "The address might be misspelled": [
         "Adresa môže obsahovať preklep"
       ],
+      "The comment thread wasn't deleted.": [
+        "Vlákno komentárov sa nepodarilo vymazať."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Vlákno komentárov sa nepodarilo znova otvoriť."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Vlákno komentárov sa nepodarilo znova otvoriť: bolo vymazané."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Vlákno komentárov sa nepodarilo vyriešiť."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Vlákno komentárov sa nepodarilo vyriešiť: bolo vymazané."
+      ],
+      "The comment wasn't deleted.": [
+        "Komentár sa nepodarilo vymazať."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Dokument, ktorý sa snažíte prekonvertovať, je príliš veľký. Môže sa to stať, ak dokument obsahuje veľký počet obrázkov alebo iných médií. Skúste to znova s menším dokumentom, prosím."
       ],
@@ -2741,6 +2765,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Odkaz na vašu položku sa nepodarilo zmazať"
+      ],
+      "The suggestion wasn't accepted.": [
+        "Návrh sa nepodarilo prijať."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Návrh sa nepodarilo prijať: jeho vlákno bolo vymazané."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Návrh sa nepodarilo zamietnuť."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Návrh sa nepodarilo zamietnuť: jeho vlákno bolo vymazané."
+      ],
+      "The suggestion wasn't restored.": [
+        "Návrh sa nepodarilo obnoviť."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Návrh sa nepodarilo obnoviť: jeho vlákno bolo vymazané."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Nahratý súbor nezodpovedá originálu. Skúste to znova, prosím."
@@ -2862,8 +2904,26 @@
       "You do not have access to this shared item": [
         "K tejto zdieľanej položke nemáte prístup"
       ],
+      "Your comment wasn't saved.": [
+        "Váš komentár sa neuložil."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Vaša úprava komentára sa neuložila."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Vaša úprava sa neuložila: komentár alebo jeho vlákno bolo vymazané."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Vaša posledná zmena je príliš rozsiahla na to, aby sa dala uložiť, preto je úprava deaktivovaná. Skopírujte si všetko, čo potrebujete, a potom stránku znovu načítajte."
+      ],
+      "Your reply wasn't saved.": [
+        "Vaša odpoveď sa neuložila."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Vaša odpoveď sa neuložila: vlákno komentárov bolo vymazané."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Váš návrh sa neuložil, takže ho nikto nemôže prijať ani zamietnuť."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Nerozšifrovateľné zariadenie"
@@ -3103,6 +3163,12 @@
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "Šifrovacia technológia ${ BRAND_NAME } znamená, že nikto nemá prístup k vášmu heslu – dokonca ani my."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } deň",
+        "${ daysRemaining } dni",
+        "${ daysRemaining } dní",
+        "${ daysRemaining } dní"
       ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } umožňuje spoluprácu v reálnom čase s end-to-end šifrovaním pre dokonalé súkromie. Vytvorte kópiu a začnite upravovať alebo požiadajte vlastníka o prístup k úpravám."
@@ -3905,6 +3971,9 @@
       "What do you want to do?": [
         "Čo si prajete urobiť?"
       ],
+      "What you wrote:": [
+        "Čo ste napísali:"
+      ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Keď sa otvorí dialógové okno, zmeňte položku \"Umiestnenie\" na \"Uložiť ako PDF\" a potom stlačte tlačidlo Uložiť."
       ],
@@ -3995,12 +4064,6 @@
         "Potom vám bude každých ${ renewCycle } mesiacov fakturovaná suma ${ renewAmountStr }. Zrušiť môžete kedykoľvek.",
         "Potom vám bude každých ${ renewCycle } mesiacov fakturovaná suma ${ renewAmountStr }. Zrušiť môžete kedykoľvek."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Chystáte sa odmietnuť pozvánku do albumu ${ invitationName }. Ak budete pokračovať, nebudete mať k nemu prístup, pokiaľ vás vlastník znovu nepozve. Skutočne chcete pokračovať?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Chystáte sa odmietnuť pozvánku do priečinka ${ invitationName }. Ak budete pokračovať, nebudete mať k nemu prístup, pokiaľ vás vlastník znovu nepozve. Skutočne chcete pokračovať?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Chystáte sa odmietnuť pozvánku k položke ${ invitationName }. Ak budete pokračovať, nebudete mať k nej prístup, pokiaľ vás vlastník znovu nepozve. Skutočne chcete pokračovať?"
       ],
@@ -4009,6 +4072,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Vaše ${ plan } predplatné bude nahradené predplatným ${ PASS_SHORT_APP_NAME } Lifetime. Zostávajúci zostatok vášho predplatného bude pripísaný na váš účet. Dohoda o ${ PASS_SHORT_APP_NAME } doživotnom predplatnom nemá žiadnu cenu za obnovenie, je to jednorazová platba za doživotný prístup k ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Váš prístup bude čoskoro obmedzený. ${ subscribeLink }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, alebo ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Váš účet má aspoň jednu faktúru po splatnosti. Váš prístup bude čoskoro obmedzený. ${ payInvoiceLink }"
@@ -4036,6 +4102,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "Váš email bude použitý iba pre toto jednorazové overenie."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Vaše bezplatné skúšobné obdobie sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Vaše informácie boli nájdené dňa ${ displayedDate }"
@@ -4761,6 +4830,12 @@
         "${ n } vlastných emailových domén",
         "${ n } vlastných emailových domén"
       ],
+      "${ n } device": [
+        "${ n } zariadenie",
+        "${ n } zariadenia",
+        "${ n } zariadení",
+        "${ n } zariadení"
+      ],
       "${ n } email address": [
         "${ n } emailová adresa",
         "${ n } emailové adresy/aliasy",
@@ -5306,6 +5381,9 @@
       "For next-level password management and identity protection.": [
         "Pre správu hesiel a ochranu identity ďalšej úrovne."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Navždy zadarmo pre malé tímy na bezpečné zdieľanie účtov a správu používateľov."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Zaplaťte raz a zabezpečte navždy svoje heslá a identity."
       ],
@@ -5636,9 +5714,6 @@
       "\"${ newName }\" renamed successfully": [
         "Premenovanie „${ newName }“ úspešné"
       ],
-      "\"Document deleted permanently": [
-        "Dokument bol trvalo odstránený"
-      ],
       "${ count } item could not be moved to trash": [
         "${ count } položka nemohla byť presunutá do koša",
         "${ count } položky nemohli byť presunuté do koša",
@@ -5687,23 +5762,20 @@
       "Cannot load next page": [
         "Nepodarilo sa načítať ďalšiu stránku"
       ],
+      "Document deleted permanently": [
+        "Dokument bol natrvalo vymazaný"
+      ],
       "Document moved to trash": [
         "Dokument bol presunutý do koša"
       ],
       "Document restored from trash": [
         "Dokument z koša bol obnovený"
       ],
-      "Failed to accept share invitation": [
-        "Prijatie pozvania na zdieľanie zlyhalo"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Nepodarilo sa použiť súbor. Skontrolujte súbor a skúste to znova."
       ],
       "Failed to delete document": [
         "Vymazanie dokumentu zlyhalo"
-      ],
-      "Failed to load invitation details": [
-        "Nepodarilo sa načítať detaily pozvánky"
       ],
       "Failed to load saved items": [
         "Nepodarilo sa načítať uložené položky"
@@ -5713,9 +5785,6 @@
       ],
       "Failed to reject invitation": [
         "Odmietnutie pozvánky zlyhalo"
-      ],
-      "Failed to reject share invitation": [
-        "Odmietnutie pozvania na zdieľanie zlyhalo"
       ],
       "Failed to rename document": [
         "Premenovanie dokumentu zlyhalo"
@@ -5767,12 +5836,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Nastavenie aktualizované. Editori nemôžu meniť oprávnenia ani zdieľať."
-      ],
-      "Share invitation accepted successfully": [
-        "Pozvanie na zdieľanie bolo úspešne prijaté"
-      ],
-      "Share invitation declined": [
-        "Pozvánka na zdieľanie odmietnutá"
       ],
       "The link to your item was deleted": [
         "Odkaz na vašu položku bol zmazaný"
@@ -5999,12 +6062,41 @@
         "Zabezpečený trezor, položky a zdieľanie odkazov"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Potvrdiť zníženie úrovne"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Ponechať ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } používateľský účet",
         "${ n } používateľské účty",
         "${ n } používateľských účtov",
         "${ n } používateľských účtov"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } zariadenie na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadenia na používateľa",
+        "${ PASS_BASIC_DEVICES } zariadení na používateľa"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencie",
+        "Limit ${ PASS_BASIC_MAX_USERS } licencií"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } trezor na používateľa",
+        "${ PASS_BASIC_VAULTS } trezory na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa",
+        "${ PASS_BASIC_VAULTS } trezorov na používateľa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } je zadarmo. Váš účet zostane aktívny. Vaše heslá, prístupové kľúče a poznámky sú v bezpečí vo vašom trezore a pripravené na automatické vypĺňanie."
       ],
       "Activity log": [
         "Záznam aktivity"
@@ -6018,8 +6110,34 @@
       "File attachments (up to 10GB)": [
         "Súborové prílohy (až do 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Bez ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Bez správy zásad"
+      ],
+      "No reporting": [
+        "Bez prehľadov"
+      ],
       "Team policies": [
         "Tímové zásady"
+      ],
+      "Unlimited devices": [
+        "Neobmedzený počet zariadení"
+      ],
+      "Unlimited seats": [
+        "Neobmedzený počet licencií"
+      ],
+      "Unlimited vaults": [
+        "Neobmedzený počet trezorov"
+      ],
+      "You'll lose access to:": [
+        "Stratíte prístup k:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Znížiť úroveň na ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {

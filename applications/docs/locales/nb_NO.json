@@ -175,6 +175,12 @@
       "Dismiss": [
         "Avvis"
       ],
+      "Dismiss notification": [
+        "Lukk varsel"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Last ned"
       ],
@@ -255,6 +261,9 @@
       ],
       "Go to ${ planOrAppName }": [
         "Gå til ${ planOrAppName }"
+      ],
+      "Go to today": [
+        "Gå til i dag"
       ],
       "Got it": [
         "Skjønner"
@@ -553,6 +562,9 @@
       "Submit": [
         "Send inn"
       ],
+      "Subscribe": [
+        "Abonner"
+      ],
       "Subscribe now": [
         "Abonner nå"
       ],
@@ -690,6 +702,9 @@
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (for ${ quantity } bruker)",
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (for ${ quantity } brukere)"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
+      ],
       "${ price } per dedicated server": [
         "${ price } per dedikert server"
       ],
@@ -713,6 +728,10 @@
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME } sete",
         "${ seats } ${ LUMO_APP_NAME } seter"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent sete",
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } sete",
@@ -812,6 +831,11 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium passordbehandler"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
       ]
     },
     "BF2024: Deal details": {
@@ -2447,6 +2471,9 @@
       "Failed to fetch sharing info": [
         "Kunne ikke hente delingsinfo"
       ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente nøklene til den inviterte"
+      ],
       "Failed to get inviter keys": [
         "Kunne ikke hente invitasjonsnøkler"
       ],
@@ -2455,6 +2482,12 @@
       ],
       "Failed to load recent documents": [
         "Kunne ikke laste inn nylige dokumenter"
+      ],
+      "Failed to load the membership": [
+        "Kunne ikke laste medlemskapet"
+      ],
+      "Failed to load the membership data": [
+        "Kunne ikke laste inn medlemskapsdataene"
       ],
       "Failed to remove older revisions": [
         "Fjerning av eldre revisjoner mislyktes"
@@ -2479,6 +2512,9 @@
       ],
       "Failed to verify invitation": [
         "Kunne ikke bekrefte invitasjonen"
+      ],
+      "Failed to verify membership": [
+        "Kunne ikke bekrefte medlemskapet"
       ],
       "File download failed due to empty response": [
         "Filnedlasting mislyktes på grunn av tomt svar"
@@ -2632,6 +2668,9 @@
       "Some file parts failed to upload. Please try again.": [
         "Deler av filen kunne ikke lastes opp. Prøv igjen."
       ],
+      "Some invitations could not be loaded": [
+        "Noen invitasjoner kunne ikke lastes inn"
+      ],
       "Some items could not be loaded": [
         "Kunne ikke laste inn enkelte dokumenter"
       ],
@@ -2659,6 +2698,24 @@
       "The address might be misspelled": [
         "Adressen kan være feilstavet."
       ],
+      "The comment thread wasn't deleted.": [
+        "Kommentartråden ble ikke slettet."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Kommentartråden ble ikke gjenåpnet."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Kommentartråden ble ikke gjenåpnet: den ble slettet."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Kommentartråden ble ikke løst."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Kommentartråden ble ikke løst: den ble slettet."
+      ],
+      "The comment wasn't deleted.": [
+        "Kommentaren ble ikke slettet."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Dokumentet du prøver å konvertere er for stort. Dette kan skje hvis dokumentet har et stort antall bilder eller andre medier. Prøv igjen med et mindre dokument."
       ],
@@ -2670,6 +2727,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Koblingen til elementet ditt kunne ikke slettes"
+      ],
+      "The suggestion wasn't accepted.": [
+        "Forslaget ble ikke akseptert."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Forslaget ble ikke godtatt: tråden dens ble slettet."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Forslaget ble ikke avvist."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Forslaget ble ikke avvist: tråden dens ble slettet."
+      ],
+      "The suggestion wasn't restored.": [
+        "Forslaget ble ikke gjenopprettet."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Forslaget ble ikke gjenopprettet: tråden ble slettet."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Den opplastede filen samsvarer ikke med originalen. Prøv på nytt."
@@ -2791,8 +2866,26 @@
       "You do not have access to this shared item": [
         "Du har ikke tilgang til dette delte elementet"
       ],
+      "Your comment wasn't saved.": [
+        "Kommentaren din ble ikke lagret."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Redigeringen din av en kommentar ble ikke lagret."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Redigeringen din ble ikke lagret: kommentaren eller dens tråd ble slettet."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Den siste endringen din er for stor til å lagres, så redigering er slått av. Kopier det du trenger, og last deretter inn på nytt."
+      ],
+      "Your reply wasn't saved.": [
+        "Svaret ditt ble ikke lagret."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Svaret ditt ble ikke lagret: kommentartråden ble slettet."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Forslaget ditt ble ikke lagret, så ingen kan godta eller avvise det."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Enhet som ikke kan dekrypteres"
@@ -2852,8 +2945,14 @@
       "Something went wrong authenticating with your security key. Please try again.": [
         "Noe gikk galt med autentiseringen av sikkerhetsnøkkelen din. Prøv igjen."
       ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Prøv igjen."
+      ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Denne nettleseren støtter ikke sikkerhetsnøkler. Prøv en annen nettleser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Enheten din kunne ikke fullføre forespørselen om sikkerhetsnøkkel. Prøv på nytt, eller bruk en annen påloggingsmetode."
       ]
     },
     "fido2: Info": {
@@ -3012,6 +3111,10 @@
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME }s krypteringsteknologi betyr at ingen kan få tilgang til ditt passord - ikke engang vi."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dager"
       ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } lar deg samarbeide i sanntid med ende-til-ende-kryptering for fullstendig personvern. Opprett en kopi for å begynne å redigere, eller be eieren om redigeringstilgang."
@@ -3736,6 +3839,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+      ],
       "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
         "For å hjelpe til med feilsøkingen lastes feilsøkingsinformasjon opp til Drive-kontoen og deles på en sikker måte med kundestøtteteamet til ${ BRAND_NAME }. Informasjonen kan inneholde filinnhold. Du kan når som helst stoppe delingen, og de delte dataene slettes når gjennomgangen er fullført."
       ],
@@ -3799,6 +3905,9 @@
       "What do you want to do?": [
         "Hva ønsker du å gjøre?"
       ],
+      "What you wrote:": [
+        "Hva du skrev:"
+      ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Når dialogboksen åpnes, endre \"Destinasjon\" til \"Lagre som PDF\", og trykk deretter på Lagre."
       ],
@@ -3828,6 +3937,9 @@
       ],
       "Writing assistant": [
         "Skriveassistent"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Det selges ikke lenger skriveassistentseter."
       ],
       "you": [
         "du"
@@ -3884,12 +3996,6 @@
         "Du vil da bli fakturert hver ${ renewCycle } måned for ${ renewAmountStr }. Du kan avbryte når som helst.",
         "Du vil da bli fakturert hver ${ renewCycle } måned for ${ renewAmountStr }. Du kan avbryte når som helst."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Du er i ferd med å avslå invitasjonen til å bli med i ${ invitationName }-albumet. Hvis du fortsetter, får du ikke tilgang til det med mindre eieren inviterer deg på nytt. Er du sikker på at du vil fortsette?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Du er i ferd med å avslå invitasjonen til å bli med i ${ invitationName }-mappen. Hvis du fortsetter, får du ikke tilgang til den med mindre eieren inviterer deg på nytt. Er du sikker på at du vil fortsette?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Du er i ferd med å avslå invitasjonen til å bli med i ${ invitationName }-elementet. Hvis du fortsetter, får du ikke tilgang til det med mindre eieren inviterer deg på nytt. Er du sikker på at du vil fortsette?"
       ],
@@ -3898,6 +4004,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Ditt ${ plan }-abonnement vil bli erstattet med ${ PASS_SHORT_APP_NAME } Lifetime. Den gjenværende saldoen på abonnementet ditt vil bli lagt til kontoen din. ${ PASS_SHORT_APP_NAME } Lifetime har ingen fornyelsespris, det er en engangsbetaling for livstidstilgang til ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Tilgangen din blir snart begrenset. ${ subscribeLink } for å beholde fordelene med ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Kontoen din har minst en forfalt faktura. Din tilgang vil snart bli begrenset. ${ payInvoiceLink }"
@@ -3925,6 +4034,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "E-posten din vil kun bli brukt til denne engangsbekreftelsen."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveperiode avsluttes om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for å beholde dine ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } fordeler."
       ],
       "Your information was found on ${ displayedDate }": [
         "Informasjonen din ble funnet den ${ displayedDate }."
@@ -3980,6 +4092,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Passord for ${ BRAND_NAME }-kontoen"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME }-brukernavn"
       ],
@@ -4276,6 +4391,9 @@
       "clearing your browser cache": [
         "tømmer hurtigbufferen til nettleseren"
       ],
+      "Customer Support": [
+        "Kundestøtte"
+      ],
       "Enforcing 2FA for organizations": [
         "Anvendelse av A2F for organisasjoner"
       ],
@@ -4392,6 +4510,73 @@
     "Log preference": {
       "Enable ${ reason }": [
         "Aktiver ${ reason }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2x så mye bruk som Basic"
+      ],
+      "5x Plus usage": [
+        "5x Plus bruk"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "API-tilgang med ${ credit } i månedlig kreditt"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "API-tilgang med ${ credit } i månedlig kreditt per bruker"
+      ],
+      "Everything in Basic, and:": [
+        "Alt i Basic, og:"
+      ],
+      "Everything in Free, and:": [
+        "Alt i Free-planen, og:"
+      ],
+      "Everything in Plus, and:": [
+        "Alt i Plus, og:"
+      ],
+      "Extended image generation": [
+        "Utvidet bildegenerering"
+      ],
+      "Includes:": [
+        "Inkluderer:"
+      ],
+      "Limited image generation": [
+        "Begrenset bildegenerering"
+      ],
+      "Limited messages and chat history": [
+        "Begrenset antall meldinger og chathistorikk"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenset antall ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "Maximum image generation": [
+        "Maksimalt antall bildegenereringer"
+      ],
+      "Maximum Skills and Projects": [
+        "Maksimalt antall ferdigheter og prosjekter"
+      ],
+      "More image generation": [
+        "Mer bildegenerering"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Flere ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "More usage": [
+        "Mer bruk"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "For koding og bygging"
+      ],
+      "For everyday chats": [
+        "For hverdagschatter"
+      ],
+      "For getting more done": [
+        "For å få gjort mer"
       ]
     },
     "mail_signup_2024: Info": {
@@ -4554,6 +4739,10 @@
       "${ n } custom email domain": [
         "${ n } egendefinert e-postdomene",
         "${ n } egendefinerte e-postdomener"
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ],
       "${ n } email address": [
         "${ n } e-postadresse",
@@ -5058,6 +5247,9 @@
       "For next-level password management and identity protection.": [
         "For neste-nivå passordbehandlig og identitetbeskyttelse."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for alltid for små team til å dele kontoer og administrere brukere på en sikker måte."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Betal én gang, sikre passordene og identiteten din for alltid."
       ],
@@ -5104,11 +5296,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: sikre tidsplanen din med ende-til-ende-kryptering. Inkluderer støtte for tilpassede kalendere, kalenderdeling og mer."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte dokumenter."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Sikre filene dine med kryptert skylagring. Inkluderer automatisk synkronisering, kryptert fildeling og mer."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: sikre e-postene dine med ende-til-ende-kryptering. Inkluderer støtte for egendefinerte e-postdomener, 15 e-postadresser, ubegrensede hide-my-email-aliaser og mer."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte regneark."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få tilgang til blokkert innhold og surf privat. Inkluderer ${ serversAndCountries }, høyeste VPN-hastigheter, tilgang til strømmetjenester verden over, skadevare og annonseblokkering, raske BitTorrent-nedlastinger og mer."
@@ -5376,9 +5574,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" har fått nytt navn"
       ],
-      "\"Document deleted permanently": [
-        "\"Dokument slettet permanent\""
-      ],
       "${ count } item could not be moved to trash": [
         "${ count } element kunne ikke flyttes til papirkurven",
         "${ count } elementer kunne ikke flyttes til papirkurven"
@@ -5417,23 +5612,20 @@
       "Cannot load next page": [
         "Kan ikke laste inn neste side"
       ],
+      "Document deleted permanently": [
+        "Dokument slettet permanent"
+      ],
       "Document moved to trash": [
         "Dokument flyttet til papirkurven"
       ],
       "Document restored from trash": [
         "Dokument gjenopprettet fra papirkurven"
       ],
-      "Failed to accept share invitation": [
-        "Kunne ikke godta delingsinvitasjonen"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Kunne ikke bruke filen. Sjekk filen og prøv igjen."
       ],
       "Failed to delete document": [
         "Kunne ikke slette dokumentet"
-      ],
-      "Failed to load invitation details": [
-        "Kunne ikke laste inn invitasjonsdetaljer"
       ],
       "Failed to load saved items": [
         "Kunne ikke laste lagrede elementer"
@@ -5443,9 +5635,6 @@
       ],
       "Failed to reject invitation": [
         "Kunne ikke avvise invitasjonen"
-      ],
-      "Failed to reject share invitation": [
-        "Kunne ikke avvise delingsinvitasjon"
       ],
       "Failed to rename document": [
         "Kunne ikke endre navn på dokumentet"
@@ -5491,12 +5680,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Innstillingen er oppdatert. Redigeringspersoner kan ikke endre tillatelser eller dele."
-      ],
-      "Share invitation accepted successfully": [
-        "Delingsinvitasjonen ble godtatt"
-      ],
-      "Share invitation declined": [
-        "Delingsinvitasjon avslått"
       ],
       "The link to your item was deleted": [
         "Koblingen til elementet ditt ble slettet"
@@ -5723,10 +5906,33 @@
         "Sikker deling av hvelv, elementer og koblinger"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekreft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } brukerkonto",
         "${ n } brukerkontoer"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per bruker",
+        "${ PASS_BASIC_DEVICES } enheter per bruker"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Grense på ${ PASS_BASIC_MAX_USERS } sete",
+        "Grense på ${ PASS_BASIC_MAX_USERS } seter"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } hvelv per bruker",
+        "${ PASS_BASIC_VAULTS } hvelv per bruker"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Kontoen din forblir aktiv. Passordene, passordene og notatene dine er trygge i hvelvet ditt, klare til å fylles ut automatisk."
       ],
       "Activity log": [
         "Aktivitetslogg"
@@ -5740,8 +5946,34 @@
       "File attachments (up to 10GB)": [
         "Filvedlegg (opptil 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen administrasjon av retningslinjer"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
       "Team policies": [
         "Retningslinjer for teamet"
+      ],
+      "Unlimited devices": [
+        "Ubegrenset antall enheter"
+      ],
+      "Unlimited seats": [
+        "Ubegrenset antall seter"
+      ],
+      "Unlimited vaults": [
+        "Ubegrenset antall hvelv"
+      ],
+      "You'll lose access to:": [
+        "Du mister tilgangen til:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -6858,6 +7090,9 @@
       ],
       "Cancel subscription?": [
         "Avbryte abonnement?"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Change access to viewer?": [
         "Endre tilgang til kun visning?"

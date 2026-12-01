@@ -15,7 +15,7 @@
         "En potentiell läcka på ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details and take action. ${ link }": [
-        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vita åtgärd. ${ link }"
+        "En potentiell läcka från ${ name } upptäcktes. Slå på ${ DARK_WEB_MONITORING_NAME } för att visa detaljer och vidta åtgärd. ${ link }"
       ],
       "A potential leak from ${ name } was detected. Turn on ${ DARK_WEB_MONITORING_NAME } to view details. ${ link }": [
         "En potentiell läcka från ${ name } upptäcktes. Aktivera ${ DARK_WEB_MONITORING_NAME } för att se detaljer. ${ link }"
@@ -178,6 +178,9 @@
       "Dismiss notification": [
         "Avfärda avisering"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgradera till ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Ladda ner"
       ],
@@ -252,6 +255,9 @@
       ],
       "Go back": [
         "Gå tillbaka"
+      ],
+      "Go to ${ DOCS_SHORT_APP_NAME } home": [
+        "Gå till ${ DOCS_SHORT_APP_NAME } hem"
       ],
       "Go to ${ planOrAppName }": [
         "Gå till ${ planOrAppName }"
@@ -555,6 +561,9 @@
       ],
       "Submit": [
         "Skicka"
+      ],
+      "Subscribe": [
+        "Prenumerera"
       ],
       "Subscribe now": [
         "Prenumerera nu"
@@ -2381,6 +2390,9 @@
       "Could not load sharing details": [
         "Kunde inte ladda delningsdetaljer"
       ],
+      "Could not load the image preview: ${ message }": [
+        "Kunde inte ladda förhandsbilden: ${ message }"
+      ],
       "Could not read part of this file: ${ message }": [
         "Kunde inte läsa del av denna fil: ${ message }"
       ],
@@ -2665,6 +2677,9 @@
       "Some of the document could not be read, so your changes can't be saved.": [
         "En del av dokumentet kunde inte läsas, så dina ändringar kan inte sparas."
       ],
+      "Some of your recent changes could not be saved, so editing is disabled. Copy any work you need, then reload.": [
+        "Några av dina senaste ändringar kunde inte sparas, så redigering är inaktiverad. Kopiera det arbete du behöver och ladda sedan om."
+      ],
       "Some trashed documents could not be loaded": [
         "Några kastade dokument kunde inte laddas"
       ],
@@ -2683,6 +2698,24 @@
       "The address might be misspelled": [
         "Adressen kan vara felstavad"
       ],
+      "The comment thread wasn't deleted.": [
+        "Kommentarstråden togs inte bort."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Kommentarstråden öppnades inte på nytt."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Kommentarstråden öppnades inte på nytt: den togs bort."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Kommentarstråden löstes inte."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Kommentarstråden löstes inte: den togs bort."
+      ],
+      "The comment wasn't deleted.": [
+        "Kommentaren togs inte bort."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Dokumentet du försöker konvertera är för stort. Detta kan inträffa om dokumentet har ett stort antal bilder eller andra media. Försök igen med ett mindre dokument."
       ],
@@ -2694,6 +2727,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Länken till ditt objekt misslyckades att tas bort"
+      ],
+      "The suggestion wasn't accepted.": [
+        "Förslaget var inte accepterat."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Förslaget accepterades inte: dess tråd togs bort."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Förslaget avvisades inte."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Förslaget avvisades inte: dess tråd togs bort."
+      ],
+      "The suggestion wasn't restored.": [
+        "Förslaget återställdes inte."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Förslaget återställdes inte: dess tråd togs bort."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Den uppladdade filen matchar inte originalet. Försök igen."
@@ -2815,8 +2866,26 @@
       "You do not have access to this shared item": [
         "Du har inte åtkomst till detta delade objekt"
       ],
+      "Your comment wasn't saved.": [
+        "Din kommentar sparades inte."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Din redigering av en kommentar sparades inte."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Din redigering sparades inte: kommentaren eller dess tråd togs bort."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Din sista ändring är för stor för att sparas, så redigering är inaktiverad. Kopiera det arbete du behöver och ladda sedan om."
+      ],
+      "Your reply wasn't saved.": [
+        "Ditt svar sparades inte."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Ditt svar sparades inte: kommentarstråden togs bort."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Ditt förslag sparades inte, så ingen kan acceptera eller avvisa det."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Okrypterbar enhet"
@@ -3040,6 +3109,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME }s krypteringsteknologi innebär att ingen kan få åtkomst till dina lösenord - inte ens vi."
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagar"
+      ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } låter dig samarbeta i realtid med end-to-end-kryptering för fullständig integritet. Skapa en kopia för att börja redigera, eller be ägaren om redigeringsåtkomst."
       ],
@@ -3061,6 +3134,10 @@
       ],
       "${ planName } expires today.": [
         "${ planName } löper ut idag."
+      ],
+      "${ selection.selectedIds.length } selected": [
+        "${ selection.selectedIds.length } vald ",
+        "${ selection.selectedIds.length } valda"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "${ timeRemaining } kvar av din provperiod. ${ addPaymentMethodLink } för att undvika att förlora åtkomst. ${ learnMoreLink }"
@@ -3762,6 +3839,9 @@
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "För att hjälpa dig att hålla ditt konto säkert, bekräfta att det verkligen är du innan du fortsätter."
       ],
+      "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
+        "För att underlätta felsökningen laddas felsökningsinformation upp till din Drive och delas på ett säkert sätt med supportteamet för ${ BRAND_NAME }. Informationen kan innehålla filinnehåll. Du kan när som helst avbryta delningen, och den delade informationen raderas när granskningen är slutförd."
+      ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "För att hjälpa dig att komma ihåg ditt lösenord kommer vi att be dig ange det regelbundet. Vi ber dig att ange det mindre med tiden."
       ],
@@ -3821,6 +3901,9 @@
       ],
       "What do you want to do?": [
         "Vad vill du göra?"
+      ],
+      "What you wrote:": [
+        "Det du skrev:"
       ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "När dialogen öppnas, andra \"Destination\" till \"Spara som PDF\" och tryck på Spara."
@@ -3907,14 +3990,8 @@
         "Du får kreditbelöningen 1 månad efter att din vän har börjat prenumerera på ett årspaket, och 2 månader efter att de har börjat prenumerera på ett månadspaket."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Du kommer sedan att faktureras varje ${ renewCycle } månad med ${ renewAmountStr }. Du kan avbryt när som helst.",
-        "Du kommer sedan att faktureras var ${ renewCycle }:e månad med ${ renewAmountStr }. Du kan avbryt när som helst."
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Du är på väg att avböja inbjudan att gå med i albumet ${ invitationName }. Om du fortsätter kommer du inte att kunna komma åt det om inte ägaren bjuder in dig igen. Är du säker på att du vill fortsätta?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Du är på väg att avböja inbjudan att gå med i mappen ${ invitationName }. Om du fortsätter kommer du inte att kunna komma åt den om inte ägaren bjuder in dig igen. Är du säker på att du vill fortsätta?"
+        "Du kommer sedan att faktureras varje ${ renewCycle } månad med ${ renewAmountStr }. Du kan avbryta när som helst.",
+        "Du kommer sedan att faktureras var ${ renewCycle }:e månader med ${ renewAmountStr }. Du kan avbryta när som helst."
       ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Du är på väg att avböja inbjudan att gå med i objektet ${ invitationName }. Om du fortsätter kommer du inte att kunna komma åt det om inte ägaren bjuder in dig igen. Är du säker på att du vill fortsätta?"
@@ -3924,6 +4001,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Din prenumeration på ${ plan } kommer att ersättas med ${ PASS_SHORT_APP_NAME } Lifetime. Det återstående saldot på din prenumeration kommer att läggas till på ditt konto. Lifetime-erbjudandet för ${ PASS_SHORT_APP_NAME } har inget förnyelsepris – det är en engångsbetalning för att få livstids åtkomst till ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din åtkomst kommer snart att begränsas. ${ subscribeLink } för att behålla förmånerna i ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }, eller ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Ditt konto har minst en försenad faktura. Din åtkomst kommer snart att begränsas. ${ payInvoiceLink }"
@@ -3951,6 +4031,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "Din e-post kommer endast användas för denna engångsverifiering."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
       ],
       "Your information was found on ${ displayedDate }": [
         "Din information hittades den ${ displayedDate }"
@@ -4654,6 +4737,10 @@
         "${ n } anpassad e-postdomän",
         "${ n } anpassade e-postdomäner"
       ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
+      ],
       "${ n } email address": [
         "${ n } e-postadress",
         "${ n } e-postadresser/alias"
@@ -5157,6 +5244,9 @@
       "For next-level password management and identity protection.": [
         "För nästa nivå av lösenordshantering och identitetsskydd."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis för alltid för små team för att säkert dela konton och hantera användare."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Betala en gång, säkra dina lösenord och din identitet för alltid."
       ],
@@ -5204,7 +5294,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        " ${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -5481,8 +5571,9 @@
       "\"${ newName }\" renamed successfully": [
         "“${ newName }“ namnändrades utan problem"
       ],
-      "\"Document deleted permanently": [
-        "”Dokument borttaget permanent"
+      "${ count } item could not be moved to trash": [
+        "${ count } objekt kunde inte flyttas till Papperskorgen",
+        "${ count } objekt kunde inte flyttas till Papperskorgen"
       ],
       "${ count } item failed to be decrypted": [
         "${ count } objekt kunde inte dekrypteras",
@@ -5518,23 +5609,20 @@
       "Cannot load next page": [
         "Kan inte ladda nästa sida"
       ],
+      "Document deleted permanently": [
+        "Dokumentet är borttaget permanent"
+      ],
       "Document moved to trash": [
         "Dokument flyttat till papperskorg"
       ],
       "Document restored from trash": [
         "Dokument återställd från papperskorg"
       ],
-      "Failed to accept share invitation": [
-        "Misslyckades att acceptera delningsinbjudan"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Misslyckades med att tillämpa fil. Kontrollera filen och försök igen."
       ],
       "Failed to delete document": [
         "Misslyckades att ta bort dokument"
-      ],
-      "Failed to load invitation details": [
-        "Misslyckades att ladda inbjudningsdetaljer"
       ],
       "Failed to load saved items": [
         "Misslyckades med att ladda sparade objekt"
@@ -5544,9 +5632,6 @@
       ],
       "Failed to reject invitation": [
         "Misslyckades att avvisa inbjudan"
-      ],
-      "Failed to reject share invitation": [
-        "Misslyckades att avvisa delningsinbjudan"
       ],
       "Failed to rename document": [
         "Misslyckades att byta namn på dokument"
@@ -5592,12 +5677,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Inställning uppdaterad. Redaktörer kan inte ändra behörigheter eller dela."
-      ],
-      "Share invitation accepted successfully": [
-        "Delningsinbjudan accepterades"
-      ],
-      "Share invitation declined": [
-        "Delningsinbjudan avböjd"
       ],
       "The link to your item was deleted": [
         "Länken till ditt objekt togs bort"
@@ -5824,10 +5903,33 @@
         "Säker delning av valv, objekt och länk"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekräfta nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behåll ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } användarkonto",
         "${ n } användarkonton"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per användare",
+        "${ PASS_BASIC_DEVICES } enheter per användare"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }-platsgräns",
+        "${ PASS_BASIC_MAX_USERS }-platsgränser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } valv per användare",
+        "${ PASS_BASIC_VAULTS } valv per användare"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } är gratis. Ditt konto förblir aktivt. Dina lösenord, passkeys och anteckningar är säkra i ditt valv, redo att fyllas i automatiskt."
       ],
       "Activity log": [
         "Aktivitetslogg"
@@ -5841,8 +5943,34 @@
       "File attachments (up to 10GB)": [
         "Filbilagor (upp till 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen policyhantering"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
       "Team policies": [
         "Policy för team"
+      ],
+      "Unlimited devices": [
+        "Obegränsat antal enheter"
+      ],
+      "Unlimited seats": [
+        "Obegränsat antal användarplatser"
+      ],
+      "Unlimited vaults": [
+        "Obegränsat antal valv"
+      ],
+      "You'll lose access to:": [
+        "Du förlorar åtkomst till:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgradera till ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -5918,8 +6046,8 @@
         "Rabatten är giltig för ${ renewalsWithCoupon } förnyelser."
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
-        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
+        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Det speciellt rabatterade priset är giltigt för den första ${ subscriptionLength } månaden.",
@@ -7306,6 +7434,9 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Lägg till en dataåterställningsmetod för att låsa upp din data om du glömmer bort ditt lösenord."
+      ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Lägg till en e-post för återställning eller telefon så att du kan återställa ditt lösenord om du glömmer det."
       ],
@@ -7317,6 +7448,12 @@
       ],
       "Change shared item settings": [
         "Ändra inställningar för delat objekt"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Skapa en återställningsfras så att du kan återställa dina data om du glömmer ditt lösenord."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
       ],
       "Instant AI assistance, human expert on hand!": [
         "Omedelbar AI-assistans, mänsklig expert nära till hands!"
@@ -7330,6 +7467,9 @@
       "Shared with end-to-end encryption": [
         "Delat med end-to-end-kryptering"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+      ],
       "This link has expired. Please extend expiration date": [
         "Denna länk har löpt ut. Förläng utgångsdatumet."
       ],
@@ -7338,6 +7478,12 @@
       ],
       "We have sent them an invite to access the item.": [
         "Vi har skickat dem en inbjudan att komma åt objektet."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
       ]
     },
     "tooltip": {
@@ -7401,6 +7547,9 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "Uppgradera till en stödd version för att använda administratörroller."
       ],
@@ -7528,6 +7677,9 @@
       ]
     },
     "Warning": {
+      "A change from another editor could not be read and is missing from this page.": [
+        "En ändring från en annan redigerare kunde inte läsas in och saknas på den här sidan."
+      ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
         "Rapporter är inte end-to-end-krypterade, skicka ingen känslig information."
       ],
