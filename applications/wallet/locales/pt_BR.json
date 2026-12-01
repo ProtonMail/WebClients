@@ -133,6 +133,9 @@
       "Dismiss notification": [
         "Descartar notificação"
       ],
+      "Don't show this again": [
+        "Não mostrar isso novamente"
+      ],
       "Done": [
         "Concluído"
       ],
@@ -369,6 +372,9 @@
       ],
       "Skip to main content": [
         "Pular para o conteúdo principal"
+      ],
+      "Special Offer": [
+        "Oferta especial"
       ],
       "Submit": [
         "Enviar"
@@ -2903,6 +2909,9 @@
       "default email address": [
         "endereço de e-mail padrão"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Os descontos são baseados no preço mensal padrão. Sua assinatura será renovada pela taxa anual padrão quando o ciclo de faturamento terminar."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Descubra novos recursos desbloqueados e comece a usá-los agora mesmo!"
       ],
@@ -3908,6 +3917,10 @@
         "${ n } domínio de e-mail personalizado",
         "${ n } domínios de e-mail personalizados"
       ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
+      ],
       "${ n } email address": [
         "${ n } endereço de e-mail",
         "${ n } endereços de e-mail/aliases"
@@ -4404,11 +4417,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Proteja sua agenda com criptografia de ponta a ponta. Inclui suporte para calendários personalizados, compartilhamento de calendário e muito mais."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Crie, edite e colabore em documentos com criptografia de ponta a ponta."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: proteja seus arquivos criptografados com armazenamento na nuvem. Inclui sincronização automática, compartilhamento de arquivos criptografados e muito mais."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Proteja seus e-mails com criptografia de ponta a ponta. Inclui suporte para domínios de e-mail personalizados, 15 endereços de e-mail, aliases ilimitados hide-my-email e muito mais."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Crie, edite e colabore em planilhas com criptografia de ponta a ponta."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Acesse conteúdo bloqueado e navegue com privacidade. ${ serversAndCountries } inclui VPN de altíssima velocidade, acesso a serviços de streaming de todo o mundo, bloqueador de anúncios e malwares, downloads BitTorrent mais rápidos, e muito mais."
@@ -5871,6 +5890,9 @@
       "Simplify password management": [
         "Facilite o gerenciamento de senhas"
       ],
+      "Special offer": [
+        "Oferta especial"
+      ],
       "Summary": [
         "Resumo"
       ],
@@ -5923,6 +5945,15 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Adicione um método de recuperação para recuperação de seus dados se você esquecer sua senha."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Adicione um e-mail ou telefone de recuperação para que você possa redefinir sua senha caso a esqueça."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Gere uma frase de recuperação para proteger sua conta contra a perda de dados."
+      ],
       "If you purchased a gift code or received one from our support team, you can enter it here.": [
         "Se você comprou um código de vale-presente ou recebeu um da nossa equipe de suporte, você pode inserir o código aqui."
       ],
@@ -5931,6 +5962,9 @@
       ],
       "The new subscription cycle starts on ${ formattedTime }": [
         "O novo ciclo de assinatura começa em ${ formattedTime }"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Seu arquivo de recuperação está desatualizada. Baixe uma nova para que você ainda possa recuperar seus dados."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."

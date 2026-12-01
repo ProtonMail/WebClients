@@ -90,6 +90,9 @@
       "Close": [
         "Fechar"
       ],
+      "Close this banner": [
+        "Fechar este painel"
+      ],
       "Collaborate on documents": [
         "Colaborar em documentos"
       ],
@@ -156,6 +159,9 @@
       ],
       "Don't ask again for this tool": [
         "Não pergunte novamente por esta ferramenta"
+      ],
+      "Don't show this again": [
+        "Não mostrar isso novamente"
       ],
       "Done": [
         "Concluído"
@@ -411,6 +417,9 @@
       ],
       "Sign out of all accounts": [
         "Encerrar sessão de todas as contas"
+      ],
+      "Special Offer": [
+        "Oferta especial"
       ],
       "Submit": [
         "Enviar"
@@ -1031,9 +1040,15 @@
       "Add": [
         "Adicionar"
       ],
+      "Add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }": [
+        "Adicionar ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }"
+      ],
       "Add ${ selectedCount } sheet": [
         "Adicionar ${ selectedCount } planilha",
         "Adicionar ${ selectedCount } planilhas"
+      ],
+      "Add API credits": [
+        "Adicionar créditos de API"
       ],
       "Add file to ${ DRIVE_APP_NAME }": [
         "Adicionar arquivo para o ${ DRIVE_APP_NAME }"
@@ -1179,6 +1194,9 @@
       "Manage Subscription": [
         "Gerenciar assinatura"
       ],
+      "Manage subscription": [
+        "Gerenciar assinatura"
+      ],
       "New chat": [
         "Novo bate-papo"
       ],
@@ -1319,6 +1337,9 @@
       ]
     },
     "collider_2025: Badge": {
+      "${ BRAND_NAME } Business": [
+        "${ BRAND_NAME } Business"
+      ],
       "Beta": [
         "Beta"
       ],
@@ -2230,6 +2251,12 @@
         "${ onDemandCount } arquivo grande é lido sob demanda: o ${ LUMO_SHORT_APP_NAME } consulta as partes necessárias em vez de carregar tudo.",
         "${ onDemandCount } arquivos grandes são lidos sob demanda: o ${ LUMO_SHORT_APP_NAME } consulta as partes necessárias em vez de carregar tudo."
       ],
+      "${ planName } doesn't include ${ LUMO_SHORT_APP_NAME }": [
+        "${ planName } não inclui ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ planName } doesn't include a ${ LUMO_SHORT_APP_NAME } plan": [
+        "${ planName } não inclui um plano ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ unchangedCount } chat-based memory stays the same.": [
         "${ unchangedCount } memória baseada em conversas permanece igual.",
         "${ unchangedCount } memórias baseadas em conversas permanecem iguais."
@@ -2256,6 +2283,9 @@
       ],
       "Add ${ LUMO_APP_NAME }": [
         "Adicionar ${ LUMO_APP_NAME }"
+      ],
+      "Add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } for your organization.": [
+        "Adicionar ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } para a sua organização."
       ],
       "Add from ${ DRIVE_SHORT_APP_NAME }": [
         "Adicionar do ${ DRIVE_SHORT_APP_NAME }"
@@ -2292,6 +2322,9 @@
       ],
       "Ask anything to ${ LUMO_SHORT_APP_NAME }": [
         "Pergunte qualquer coisa ao ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Ask your organization's admin to assign you a seat.": [
+        "Peça para seu administrador da sua organização que atribuía sua licença."
       ],
       "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
         "Atribua uma licença do ${ LUMO_SHORT_APP_NAME } para criar uma chave de API pessoal."
@@ -2485,6 +2518,9 @@
       "In the generated code, use Authorization: Bearer, model \"auto\", stream: true, and null-safe parsing of choices[].delta (delta may be null; only append string content).": [
         "No código gerado, use Authorization: Bearer, model \"auto\", stream: true e análise segura de nulos (null-safe) de choices[].delta (delta pode ser nulo; apenas anexe o conteúdo da string)."
       ],
+      "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
+        "Inativa. Não pode usar a API do ${ LUMO_APP_NAME }."
+      ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Receba uma mensagem do cliente, classifique a urgência e o tópico com ${ LUMO_SHORT_APP_NAME }, determine se é necessário escaloná-la e, em seguida, redija uma resposta ou a encaminhe para um atendente humano."
       ],
@@ -2512,6 +2548,9 @@
       "Loading balance…": [
         "Carregando saldo…"
       ],
+      "Loading subscription details": [
+        "Carregando os detalhes da assinatura"
+      ],
       "Loading usage…": [
         "Carregando uso…"
       ],
@@ -2526,6 +2565,9 @@
       ],
       "Manage keys after you sign in": [
         "Gerenciar chaves após o início de sessão"
+      ],
+      "Managed by your organization": [
+        "Gerenciado pela sua organização"
       ],
       "Matching files": [
         "Arquivos correspodentes"
@@ -2556,6 +2598,9 @@
       ],
       "More than a year left at current usage": [
         "Mais de um ano de duração, com o consumo atual"
+      ],
+      "Need more usage? Add API credits.": [
+        "Precisa de mais uso? Adicione créditos de API."
       ],
       "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
         "Nunca inclua chaves de API em pacotes do lado do cliente. Em produção, utilize variáveis ​​de ambiente e um proxy do lado do servidor."
@@ -2610,6 +2655,9 @@
       ],
       "Over capacity": [
         "Excesso de capacidade"
+      ],
+      "Part of your family's plan": [
+        "Parte do seu plano familiar"
       ],
       "Partial content": [
         "Conteúdo parcial"
@@ -2767,6 +2815,9 @@
       "Telling us which language you speak helps dictation transcribe your voice accurately.": [
         "Informar o idioma que você fala ajuda o ditado a transcrever sua voz com precisão."
       ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "A API do ${ LUMO_APP_NAME } está desativada na sua organização."
+      ],
       "The ${ LUMO_SHORT_APP_NAME } API gives you programmatic access to language models with ${ BRAND_NAME }'s privacy architecture built in. No data training on your requests. No tracking.": [
         "A API do ${ LUMO_SHORT_APP_NAME } oferece a você acesso programático a modelos de linguagem com a arquitetura de privacidade integrada da ${ BRAND_NAME }. Sem treinamento de dados com as suas solicitações. Sem rastreamento."
       ],
@@ -2815,6 +2866,15 @@
       "This shares your general sentiment and response metadata with ${ BRAND_NAME }. Your prompt and the response are not included.": [
         "Isso compartilha seus metadados gerais de sentimento e resposta com a ${ BRAND_NAME }. Sua solicitação e a resposta não são incluídas."
       ],
+      "To change your plan, contact your organization's admin.": [
+        "Para alterar seu plano, entre em contato com seu administrador da sua organização."
+      ],
+      "To change your plan, please ask your family admin.": [
+        "Para alterar seu plano, pergunte para o administrador da sua família."
+      ],
+      "To get a ${ LUMO_SHORT_APP_NAME } plan, please ask your family admin.": [
+        "Para obter um plano do ${ LUMO_SHORT_APP_NAME }, peça ao seu administrador da família."
+      ],
       "To get started, please open ${ DRIVE_APP_NAME } to set up your secure storage.": [
         "Para começar, abra ${ DRIVE_APP_NAME } para configurar o armazenamento seguro."
       ],
@@ -2835,9 +2895,6 @@
       ],
       "Trying...": [
         "Tentando..."
-      ],
-      "Turn on the ${ LUMO_APP_NAME } API for your organization first.": [
-        "Ative primeiro la API do ${ LUMO_APP_NAME } para sua organização."
       ],
       "Unable to parse this file as a table.": [
         "Não foi possível analisar este arquivo como uma tabela."
@@ -2914,6 +2971,9 @@
       "Your memories are already well organized.": [
         "Suas memórias já estão bem organizadas."
       ],
+      "Your organization already has ${ LUMO_SHORT_APP_NAME }": [
+        "Sua organização já tem o ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Your organization has not allowed API access for your account. Contact your organization administrator to request access.": [
         "Sua organização não permitiu o acesso à API para sua conta. Entre em contato com o administrador da organização para solicitar acesso."
       ],
@@ -2961,6 +3021,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ billingCycle } · ${ storeName }": [
+        "${ billingCycle } · ${ storeName }"
+      ],
       "${ formattedAmount } per 1M tokens": [
         "${ formattedAmount } por 1M de tokens"
       ],
@@ -2987,6 +3050,9 @@
       ],
       "API access": [
         "Acesso à API"
+      ],
+      "API access for everyone": [
+        "Acesso à API para todos"
       ],
       "API calls": [
         "Chamadas de API"
@@ -3032,6 +3098,9 @@
       ],
       "Context": [
         "Contexto"
+      ],
+      "Custom tools": [
+        "Ferramentas personalizadas"
       ],
       "Default: ": [
         "Padrão: "
@@ -3098,6 +3167,9 @@
       ],
       "Model and response mode": [
         "Modelo e modo de resposta"
+      ],
+      "Monthly": [
+        "Mensalmente"
       ],
       "Monthly spending limit": [
         "Limite de gasto mensal"
@@ -3186,9 +3258,6 @@
       "Token type": [
         "Tipo de token"
       ],
-      "Tool calls": [
-        "Chamadas de ferramenta"
-      ],
       "Top up by": [
         "Recarregar"
       ],
@@ -3209,6 +3278,9 @@
       ],
       "When balance reaches": [
         "Quando o saldo atingir"
+      ],
+      "Yearly": [
+        "Anualmente"
       ],
       "You": [
         "Você"
@@ -3294,6 +3366,9 @@
       ],
       "Overview": [
         "Visão geral"
+      ],
+      "Tools": [
+        "Ferramentas"
       ]
     },
     "collider_2025: Notification": {
@@ -3512,6 +3587,14 @@
         "O saldo da API da sua organização está acabando. Entre em contato com o administrador para evitar interrupções."
       ]
     },
+    "collider_2025: Store name": {
+      "Apple App Store": [
+        "Apple App Store"
+      ],
+      "Google Play": [
+        "Google Play"
+      ]
+    },
     "collider_2025: Success": {
       "Added ${ added } memory from your chats": [
         "Adicionado ${ added } memória de seus bate-papos",
@@ -3583,8 +3666,14 @@
       "${ LUMO_SHORT_APP_NAME } Desktop settings": [
         "Configurações do ${ LUMO_SHORT_APP_NAME } para computador"
       ],
+      "${ LUMO_SHORT_APP_NAME } Free": [
+        "${ LUMO_SHORT_APP_NAME } Free"
+      ],
       "${ LUMO_SHORT_APP_NAME } Plus": [
         "${ LUMO_SHORT_APP_NAME } Plus"
+      ],
+      "${ LUMO_SHORT_APP_NAME }, included in ${ planName }": [
+        "${ LUMO_SHORT_APP_NAME }, incluído no ${ planName }"
       ],
       "About ${ LUMO_SHORT_APP_NAME }": [
         "Sobre o ${ LUMO_SHORT_APP_NAME }"
@@ -3673,6 +3762,12 @@
       "Creations": [
         "Criações"
       ],
+      "Custom tools": [
+        "Ferramentas personalizadas"
+      ],
+      "Data tools": [
+        "Ferramentas de dados"
+      ],
       "Data visualizations": [
         "Visualizações de dados"
       ],
@@ -3687,6 +3782,9 @@
       ],
       "Don't lose the thread": [
         "Não perca o fio"
+      ],
+      "Export all chats": [
+        "Exportar todas os bate-papos"
       ],
       "Generate an API key": [
         "Gerar uma chave de API"
@@ -3711,6 +3809,9 @@
       ],
       "Help improve open-source AI": [
         "Ajude a melhorar a IA de código aberto"
+      ],
+      "Included in your plan": [
+        "Incluído em seu plano"
       ],
       "Invalid Link": [
         "Link inválido"
@@ -3819,6 +3920,9 @@
       ],
       "Skills": [
         "Habilidades"
+      ],
+      "Subscription": [
+        "Assinatura"
       ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "Ensine ${ LUMO_SHORT_APP_NAME } como você trabalha"
@@ -4423,6 +4527,9 @@
       ],
       "Export": [
         "Exportar"
+      ],
+      "Export available messages": [
+        "Exportar mensagens disponíveis"
       ],
       "Favorite": [
         "Favorito"
@@ -5059,6 +5166,9 @@
       ],
       "Summarize what you achieved, what is still open, and what comes next.": [
         "Resuma suas conquistas, o que ainda está pendente e os próximos passos."
+      ],
+      "Try ${ LUMO_SHORT_APP_NAME }": [
+        "Experimente ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "collider_2025:Disclaimer": {
@@ -5193,6 +5303,12 @@
       ],
       "Could not upload the skill": [
         "Não foi possível enviar as habilidades"
+      ],
+      "Couldn't export chat history. Try again.": [
+        "Não foi possível exportar o histórico do bate-papo. Tente novamente."
+      ],
+      "Couldn't export this chat. Try again.": [
+        "Não foi possível exportar este bate-papo. Tente novamente."
       ],
       "Couldn't move the chat. Please try again.": [
         "Não foi possível mover a conversa. Tente novamente."
@@ -5335,6 +5451,9 @@
       "This archive could not be opened.": [
         "Não foi possível abrir este arquivo compactado."
       ],
+      "This chat has no messages to export.": [
+        "Este bate-papo não tem mensagens para exportar."
+      ],
       "This does not look like a ChatGPT or Claude export.": [
         "Isto não parece ser uma exportação do ChatGPT ou do Claude."
       ],
@@ -5450,6 +5569,10 @@
       "${ activeSkillCount } skill is turned on, but your plan includes ${ maxActiveSkills }.": [
         "${ activeSkillCount } habilidade está ativada, mas seu plano inclui ${ maxActiveSkills }.",
         "${ activeSkillCount } habilidades estão ativadas, mas seu plano inclui ${ maxActiveSkills }."
+      ],
+      "${ completed } of ${ total } chat prepared": [
+        "${ completed } de ${ total } bate-papo preparado",
+        "${ completed } de ${ total } bate-papos preparados"
       ],
       "${ connectedCount } of ${ total } connected": [
         "${ connectedCount } de ${ total } conectadas"
@@ -6094,6 +6217,9 @@
       ],
       "Open a skill you made, click ${ more } and choose ${ download }.": [
         "Abra uma habilidade feita por você, clique em ${ more } e escolha ${ download }."
+      ],
+      "Open a skill you made, click ${ more } and choose ${ download }. You get a .zip file.": [
+        "Abra uma habilidade feita por você, clique em ${ more } e escolha ${ download }. Você recebe um arquivo .zip."
       ],
       "Open in panel • v${ versionNumber }": [
         "Abrir no painel • v${ versionNumber }"
@@ -7234,6 +7360,9 @@
       "S": [
         "S"
       ],
+      "Save ${ percentage }": [
+        "Economize ${ percentage }"
+      ],
       "Save report on this device to view it later": [
         "Salve o relatório neste dispositivo para visualizá-la mais tarde"
       ],
@@ -7491,6 +7620,9 @@
       ],
       "Day ${ day }": [
         "Dia ${ day }"
+      ],
+      "Export": [
+        "Exportar"
       ],
       "Favorites": [
         "Favoritos"
@@ -8554,6 +8686,9 @@
       "Chat moved to ${ projectName }": [
         "Conversa movida para ${ projectName }"
       ],
+      "Chats exported": [
+        "Bate-papos exportados"
+      ],
       "Conversation exported": [
         "Conversa exportada"
       ],
@@ -8802,6 +8937,9 @@
       ],
       "Follow a topic": [
         "Seguir um tópico"
+      ],
+      "Free": [
+        "Free"
       ],
       "Get started by creating a new project": [
         "Comece criando um projeto"
@@ -11052,6 +11190,9 @@
       "default email address": [
         "endereço de e-mail padrão"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Os descontos são baseados no preço mensal padrão. Sua assinatura será renovada pela taxa anual padrão quando o ciclo de faturamento terminar."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Descubra novos recursos desbloqueados e comece a usá-los agora mesmo!"
       ],
@@ -12564,6 +12705,10 @@
         "${ n } domínio de e-mail personalizado",
         "${ n } domínios de e-mail personalizados"
       ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
+      ],
       "${ n } email address": [
         "${ n } endereço de e-mail",
         "${ n } endereços de e-mail/aliases"
@@ -13060,11 +13205,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Proteja sua agenda com criptografia de ponta a ponta. Inclui suporte para calendários personalizados, compartilhamento de calendário e muito mais."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Crie, edite e colabore em documentos com criptografia de ponta a ponta."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: proteja seus arquivos criptografados com armazenamento na nuvem. Inclui sincronização automática, compartilhamento de arquivos criptografados e muito mais."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Proteja seus e-mails com criptografia de ponta a ponta. Inclui suporte para domínios de e-mail personalizados, 15 endereços de e-mail, aliases ilimitados hide-my-email e muito mais."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Crie, edite e colabore em planilhas com criptografia de ponta a ponta."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Acesse conteúdo bloqueado e navegue com privacidade. ${ serversAndCountries } inclui VPN de altíssima velocidade, acesso a serviços de streaming de todo o mundo, bloqueador de anúncios e malwares, downloads BitTorrent mais rápidos, e muito mais."
@@ -13907,6 +14058,10 @@
       "${ cycle } month": [
         "${ cycle } mês",
         "${ cycle } meses"
+      ],
+      "${ months } month plan": [
+        "Plano de ${ months } mês",
+        "Plano de ${ months } meses"
       ]
     },
     "plus_block": {
@@ -14696,6 +14851,9 @@
       ],
       "Simplify password management": [
         "Facilite o gerenciamento de senhas"
+      ],
+      "Special offer": [
+        "Oferta especial"
       ],
       "Summary": [
         "Resumo"

@@ -367,11 +367,11 @@
       "Edit vault": [
         "Editare seif"
       ],
-      "Enable": [
-        "Activare"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Activare ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Activare mod local"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Activare acest alias pentru a primi mesajele trimise către acesta"
@@ -415,9 +415,6 @@
       "Get mobile apps": [
         "Luați aplicații mobile"
       ],
-      "Get Pass Business": [
-        "Luați Pass Business"
-      ],
       "Get Pass Plus": [
         "Luați Pass Plus"
       ],
@@ -426,6 +423,9 @@
       ],
       "Go to today": [
         "Salt la astăzi"
+      ],
+      "Got it": [
+        "Am înțeles"
       ],
       "Hide": [
         "Ascundere"
@@ -937,6 +937,9 @@
         "Încă ${ count }",
         "Încă ${ count }",
         "Încă ${ count }"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } este disponibilă cu planul ${ unlimited }. Modificați-vă planul pentru a avea acces imediat."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } este disponibilă cu un plan plătit. Îmbunătățiți-vă planul pentru a avea acces imediat."
@@ -1953,6 +1956,9 @@
         "Transferate: ${ forwardedEmailsCount }",
         "Transferate: ${ forwardedEmailsCount }"
       ],
+      "${ grantsByShareId.size } selected": [
+        "Selectate: ${ grantsByShareId.size }"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Acest lucru nu îi împiedică pe spectatori să obțină parolele prin alte mijloace."
       ],
@@ -2041,9 +2047,6 @@
         "${ row.breachCount } breșe detectate",
         "${ row.breachCount } de breșe detectate"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } selectate"
-      ],
       "${ trialDaysLeft } day left": [
         "A mai rămas ${ trialDaysLeft } zi",
         "Au mai rămas ${ trialDaysLeft } zile",
@@ -2101,6 +2104,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Codurile de acces, utilizate împreună cu ${ passCliLink }, vă permit să automatizați CI/CD sau să acordați agentului de inteligență artificială acces limitat la ceea ce are nevoie pentru a-și executa sarcina."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Accesați ${ PASS_SHORT_APP_NAME } dacă pierdeți conexiunea la internet sau dacă serverele ${ BRAND_NAME } nu sunt accesibile."
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Accesați parolele din mers cu aplicațiile mobile."
@@ -2261,6 +2267,9 @@
       "Choose a saved passkey to sign-in to ${ domain }": [
         "Alegeți o cheie de acces salvată pentru a vă conecta la ${ domain }"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Alegeți seifurile pentru „${ token.Name }” și stabiliți rolul de spectator sau editor pentru fiecare dintre acestea. Accesul de tip manager (dacă există) este afișat în mod „doar citire”."
+      ],
       "Close this window in order to use a security key or another passkey.": [
         "Închideți această fereastră pentru a utiliza o cheie de securitate sau o altă cheie de acces."
       ],
@@ -2272,6 +2281,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "Accesul v-a fost confirmat."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Contactați-vă administratorul pentru a crea coduri de acces și a folosi ${ PASS_APP_NAME } programatic."
       ],
       "Copied to clipboard": [
         "Copiat în memorie."
@@ -2511,6 +2523,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Obțineți pseudonime nelimitate, bucurați-vă de funcții exclusive și sprijiniți-ne abonându-vă la Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Obține aliasuri nelimitate, bucurați-vă de funcții exclusive și deblocați toate serviciile premium ${ BRAND_NAME } trecând la ${ unlimited }."
+      ],
       "Here you will find all the necessary information to get you started.": [
         "Aici veți găsi toate informațiile necesare pentru a începe."
       ],
@@ -2707,6 +2722,9 @@
       "No network connection": [
         "Nu există conexiune la rețea."
       ],
+      "No vault access": [
+        "Fără acces la seif"
+      ],
       "No vaults available.": [
         "Nu există seifuri disponibile."
       ],
@@ -2761,6 +2779,9 @@
       ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Deschideți setările Safari, găsiți ${ PASS_APP_NAME }, accesați „Permisiuni” și activați permisiunile pentru site."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opțional. Alegeți seifurile și stabiliți un rol pentru fiecare: „spectator” are acces doar pentru citire; „editor” poate crea, edita și șterge articole, dar nu poate partaja seifuri și nici gestiona membri. Puteți modifica acest lucru ulterior."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Alertele noastre au ca prioritate siguranța. Dacă nu recunoașteți niciuna dintre informațiile divulgate, puteți ignora acest raport."
@@ -3025,9 +3046,6 @@
       "Select destination vault": [
         "Selectare seif destinație"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Selectați seifurile pe care „${ token.Name }” le poate citi."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "Selectați unde doriți să fie salvate seifurile importate."
       ],
@@ -3168,6 +3186,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Această funcție este în prezent experimentală pe Linux. Asigurați-vă că sistemul este actualizat."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Această funcție nu este acceptată în abonamentul actual. Contactați administratorul pentru a obține acces."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Această funcție nu este disponibilă în planul actual. Treceți la un plan superior pentru a o debloca pentru organizație."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Această funcție necesită ca aplicația desktop ${ PASS_APP_NAME } să fie instalată și rulată în timpul configurării."
       ],
@@ -3194,9 +3218,6 @@
       ],
       "This setting is enforced by your organization": [
         "Această setare este aplicată de organizația proprie"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Acest cod de acces are acces doar pentru citire la seifurile pe care le selectați. Poate citi articolele, dar nu le poate edita, partaja seifuri sau invita alte persoane. Puteți schimba acest lucru ulterior."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Acest seif nu este partajat momentan cu nimeni. Invitați oameni pentru a-l partaja cu ei."
@@ -3236,6 +3257,9 @@
       ],
       "Unconfigured": [
         "Neconfigurat"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Aliasuri nelimitate, A2F, monitorizare dark web"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Aliasuri hide-my-email nelimitate și gestionare avansată aliasuri"
@@ -3294,6 +3318,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Treceți la un plan cu plată pentru a putea crea seifuri multiple."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Modificați planul pentru a crea coduri de acces și a folosi ${ PASS_APP_NAME } programatic."
+      ],
       "Use biometrics to unlock": [
         "Folosire biometrie pentru deblocare"
       ],
@@ -3331,9 +3358,6 @@
       ],
       "Verification code sent.": [
         "Codul de verificare a fost trimis."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Vizualizare locală articole din ${ PASS_SHORT_APP_NAME }. Necesită parola pentru activare."
       ],
       "Viewer": [
         "Utilizator"
@@ -3387,6 +3411,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Acum vă puteți folosi parola secundară pentru a accesa ${ PASS_SHORT_APP_NAME } în mod deconectat."
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Puteți activa oricând accesul local în setările din ${ BRAND_NAME } Pass"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Nu se poate modifica adresa reală pentru acest alias."
@@ -4081,6 +4108,9 @@
       "Imported on : ": [
         "Importat la data: "
       ],
+      "In the past week": [
+        "În ultima săptămână"
+      ],
       "Include numbers": [
         "Includere cifre"
       ],
@@ -4146,9 +4176,6 @@
       ],
       "Last updated": [
         "Ultima actualizare"
-      ],
-      "Last week": [
-        "Săptămâna trecută"
       ],
       "Latest import": [
         "Ultima importare"
@@ -4807,11 +4834,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Este necesară A2F pentru organizație"
+      "Advanced account protection": [
+        "Protecție avansată a contului"
       ],
-      "SSO integration": [
-        "Integrare SSO"
+      "Command line interface (CLI)": [
+        "Interfață în linie de comandă (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Jurnale detaliate activitate"
+      ],
+      "Enterprise policies": [
+        "Politici întreprindere"
+      ],
+      "File attachment": [
+        "Fișiere atașate"
+      ],
+      "Folders and subfolders": [
+        "Foldere și subfoldere"
+      ],
+      "Group sharing": [
+        "Partajare în grup"
+      ],
+      "SIEM integration": [
+        "Integrare SIEM"
+      ],
+      "SSH agent": [
+        "Agent SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO și SCIM"
       ]
     },
     "Notification": {
@@ -4975,6 +5026,11 @@
       ],
       "You may close this window after saving the file.": [
         "Puteți închide această fereastră după salvarea fișierului."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Luați ${ planName }"
       ]
     },
     "Permission": {
@@ -5308,6 +5364,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Tokenurile de acces nu sunt incluse în planul actual"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Codurile de acces necesită planul ${ PASS_APP_NAME } Plus"
@@ -5729,6 +5788,9 @@
       "None of your items could be imported. See the details below.": [
         "Niciunul dintre articole nu a putut fi importat. Consultați detaliile de mai jos."
       ],
+      "Not included in your plan": [
+        "Neinclus în planul actual"
+      ],
       "Open pagination": [
         "Deschidere paginare"
       ],
@@ -5904,6 +5966,9 @@
       "Unlock ${ brandNameJSX }": [
         "Deblocare ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Deblocați Pass Plus"
+      ],
       "Unverified": [
         "Neverificat"
       ],
@@ -5913,8 +5978,14 @@
       "Upgrade to check for compromised passwords": [
         "Modificați contul pentru a putea verifica parolele compromise"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Modificați planul pentru a verifica A2F inactive"
+      ],
       "Upgrade to check for reused passwords": [
         "Modificați contul pentru a putea verifica parolele reutilizate"
+      ],
+      "Upgrade your plan": [
+        "Modificați-vă planul"
       ],
       "Upload": [
         "Încărcare"
@@ -6099,6 +6170,9 @@
       ],
       "A description of the problem is required": [
         "Este necesară o descriere a problemei."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Tokenul de acces a fost creat, dar unele permisiuni pentru seif nu au putut fi aplicate. Utilizați opțiunea „Gestionare acces la seif” pentru a reîncerca."
       ],
       "Addresses already invited.": [
         "Adrese deja invitate."

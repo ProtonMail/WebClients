@@ -172,6 +172,9 @@
       "Dismiss": [
         "Annuler"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Télécharger"
       ],
@@ -546,6 +549,9 @@
       ],
       "Submit": [
         "Envoyer"
+      ],
+      "Subscribe": [
+        "S'abonner"
       ],
       "Subscribe now": [
         "S'abonner maintenant"
@@ -2298,6 +2304,9 @@
         "${ failureItems.length } élément n'a pas pu être déplacé.",
         "${ failureItems.length } éléments n'ont pas pu être déplacés."
       ],
+      "A message is required when reporting copyright infringement or stolen data": [
+        "Un message est nécessaire lors du signalement d'une violation de copyright ou d'un vol de données."
+      ],
       "Already a member of this share": [
         "Déjà membre de ce partage"
       ],
@@ -2322,11 +2331,20 @@
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Ce document se trouvant dans un dossier partagé, seul le propriétaire du dossier peut le restaurer."
       ],
+      "Bookmark password is not available": [
+        "La mise en épingle d'un mot de passe n'est pas disponible."
+      ],
       "Cannot add photo to album without a valid name": [
         "Il n'est pas possible d'ajouter une photo à un album sans un nom valide."
       ],
+      "Cannot download a folder": [
+        "Le dossier ne peut pas être téléchargé."
+      ],
       "Cannot find move target": [
         "Impossible de trouver la cible du déplacement"
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "Impossible de déplacer un élément dont le nom n'est pas valable. Vous devez d'abord le renommer."
       ],
       "Cannot share root folder": [
         "Le dossier racine ne peut pas être partagé."
@@ -2352,6 +2370,9 @@
       "Could not load sharing details": [
         "Les informations du partage n'ont pas pu être chargées."
       ],
+      "Could not load the image preview: ${ message }": [
+        "L'aperçu de l'image n'a pas pu être chargé : ${ message }"
+      ],
       "Could not read part of this file: ${ message }": [
         "Une partie de ce fichier n'a pas pu être lue : ${ message }"
       ],
@@ -2360,6 +2381,9 @@
       ],
       "Could not unlock this item": [
         "Cet élément n'a pas pu être déverrouillé."
+      ],
+      "Creating documents in non-folders is not allowed": [
+        "Vous ne pouvez pas créer de document dans un élément qui n'est pas un dossier."
       ],
       "Creating files in non-folders is not allowed": [
         "Vous ne pouvez pas créer de fichier dans un élément qui n'est pas un dossier."
@@ -2399,6 +2423,9 @@
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "La clé de signet n'a pas pu être déchiffrée : ${ message }"
+      ],
+      "Failed to decrypt bookmark name: ${ message }": [
+        "Le nom du signet n'a pas pu être déchiffré : ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
         "Le mot de passe du signet n'a pas pu être déchiffré : ${ message }"
@@ -2498,6 +2525,12 @@
       ],
       "Missing signature": [
         "Il manque la signature."
+      ],
+      "Missing signature for ${ signatureType }": [
+        "Il manque la signature pour ${ signatureType }."
+      ],
+      "Move operation aborted": [
+        "L'opération de déplacement a été interrompue"
       ],
       "Moving item to a non-folder is not allowed": [
         "Vous ne pouvez pas déplacer d'élément dans un élément qui n'est pas un dossier."
@@ -2678,6 +2711,9 @@
       "This version could not be loaded. Close the history and try again.": [
         "Cette version n'a pas pu être chargée. Fermez l'historique et réessayez."
       ],
+      "Too many server errors, please try again later": [
+        "Il y a eu trop d'erreurs du serveur. Veuillez réessayer plus tard."
+      ],
       "Too many server requests, please try again later": [
         "Le nombre de requêtes serveur est trop important. Veuillez réessayer plus tard."
       ],
@@ -2737,6 +2773,9 @@
       ],
       "You can only leave items that are shared with you": [
         "Vous pouvez quitter des éléments uniquement s'ils sont partagés avec vous."
+      ],
+      "You can only upload a new version to a file": [
+        "Vous ne pouvez mettre à jour un fichier qu'avec une nouvelle version"
       ],
       "You can update a public link for your own files only": [
         "Vous pouvez uniquement mettre à jour les liens publics pour vos propres fichiers."
@@ -2968,6 +3007,10 @@
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "Avec la technologie de chiffrement de ${ BRAND_NAME }, personne ne peut accéder à votre mot de passe, pas même nous."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } jour",
+        "${ daysRemaining } jours"
       ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } vous permet de collaborer en temps réel avec un chiffrement de bout en bout pour une confidentialité totale. Créez une copie pour la modifier ou demander au propriétaire d'y accéder."
@@ -3789,12 +3832,6 @@
         "Vous serez ensuite facturé tous les ${ renewCycle } mois à ${ renewAmountStr }. Vous pouvez annuler à tout moment.",
         "Vous serez ensuite facturé tous les ${ renewCycle } mois à ${ renewAmountStr }. Vous pouvez annuler à tout moment."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Vous êtes sur le point de refuser l'invitation à rejoindre l'album ${ invitationName }. Si vous continuez, vous ne pourrez plus y accéder, sauf si le propriétaire vous invite de nouveau. Voulez-vous vraiment continuer ?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Vous êtes sur le point de refuser l'invitation à rejoindre le dossier ${ invitationName }. Si vous continuez, vous ne pourrez plus y accéder, sauf si le propriétaire vous invite de nouveau. Voulez-vous vraiment continuer ?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Vous êtes sur le point de refuser l'invitation à rejoindre l'élément ${ invitationName }. Si vous continuez, vous ne pourrez plus y accéder, sauf si le propriétaire vous invite de nouveau. Voulez-vous vraiment continuer ?"
       ],
@@ -4450,6 +4487,10 @@
       "${ n } custom email domain": [
         "${ n } domaine de messagerie personnalisé",
         "${ n } domaines de messagerie personnalisés"
+      ],
+      "${ n } device": [
+        "${ n } appareil",
+        "${ n } appareils"
       ],
       "${ n } email address": [
         "${ n } adresse e-mail",
@@ -5278,9 +5319,6 @@
       "\"${ newName }\" renamed successfully": [
         "« ${ newName } » a été renommé."
       ],
-      "\"Document deleted permanently": [
-        "« Document définitivement supprimé"
-      ],
       "${ count } item failed to be decrypted": [
         "${ count } élément n'a pas pu être déchiffré.",
         "${ count } éléments n'ont pas pu être déchiffrés."
@@ -5315,14 +5353,14 @@
       "Cannot load next page": [
         "Impossible de charger la page suivante"
       ],
+      "Document deleted permanently": [
+        "Le document a définitivement été supprimé"
+      ],
       "Document moved to trash": [
         "Le document a été mis à la corbeille."
       ],
       "Document restored from trash": [
         "Le document a été restauré depuis la corbeille."
-      ],
-      "Failed to accept share invitation": [
-        "L'invitation au partage n'a pas pu être acceptée."
       ],
       "Failed to apply file. Check the file and try again.": [
         "Appliquer le fichier n'a pas abouti. Vérifiez le fichier et réessayez."
@@ -5330,17 +5368,11 @@
       "Failed to delete document": [
         "Impossible de supprimer le document"
       ],
-      "Failed to load invitation details": [
-        "Le chargement des informations de l'invitation n'a pas abouti."
-      ],
       "Failed to load sharing details": [
         "Les informations du partage n'ont pas pu être chargés"
       ],
       "Failed to reject invitation": [
         "L'invitation n'a pas pu être refusée."
-      ],
-      "Failed to reject share invitation": [
-        "L'invitation au partage n'a pas pu être refusée."
       ],
       "Failed to rename document": [
         "Le document n'a pas pu être renommé."
@@ -5377,12 +5409,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Les paramètres ont été mis à jour. Les éditeurs ne peuvent pas modifier les autorisations ni partager."
-      ],
-      "Share invitation accepted successfully": [
-        "L'invitation partagée a été acceptée."
-      ],
-      "Share invitation declined": [
-        "L'invitation au partage a été refusée."
       ],
       "The link to your item was deleted": [
         "Le lien vers votre élément a été supprimé."
@@ -5609,10 +5635,23 @@
         "Partage sécurisé de coffre-forts, éléments et liens"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmer le passage à un abonnement inférieur"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } compte utilisateur",
         "${ n } comptes utilisateur"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } appareil par utilisateur",
+        "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
+        "${ PASS_BASIC_VAULTS } coffres-forts par utilisateur"
       ],
       "Activity log": [
         "Journal d'activités"
@@ -5626,8 +5665,28 @@
       "File attachments (up to 10GB)": [
         "Fichiers joints (jusqu'à 10 Go)"
       ],
+      "No reporting": [
+        "Aucun rapport"
+      ],
       "Team policies": [
         "Règles d'équipe"
+      ],
+      "Unlimited devices": [
+        "Nombre illimité d'appareils"
+      ],
+      "Unlimited seats": [
+        "Nombre illimité d'accès"
+      ],
+      "Unlimited vaults": [
+        "Nombre illimité de coffres-forts"
+      ],
+      "You'll lose access to:": [
+        "Vous perdrez l'accès à :"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Passer à un abonnement inférieur à ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {

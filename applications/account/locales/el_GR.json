@@ -238,6 +238,9 @@
       "Mnemonic": [
         "Μνημονικό"
       ],
+      "Onboarding checklist": [
+        "Λίστα ελέγχου ένταξης"
+      ],
       "One-time code": [
         "Κωδικός μίας χρήσης"
       ],
@@ -246,6 +249,9 @@
       ],
       "Outlook, Apple Mail, and Thunderbird": [
         "Outlook, Apple Mail, και Thunderbird"
+      ],
+      "Pass Professional trial": [
+        "Δοκιμή Pass Professional"
       ],
       "Password reminder": [
         "Υπενθύμιση κωδικού πρόσβασης"
@@ -761,6 +767,9 @@
       "Continue with this password": [
         "Συνεχίστε με αυτόν τον κωδικό πρόσβασης"
       ],
+      "Continue with trial - no payment required": [
+        "Συνέχιση της δοκιμής - δεν απαιτείται πληρωμή"
+      ],
       "Copy address": [
         "Αντιγραφή διεύθυνσης"
       ],
@@ -932,6 +941,9 @@
       "Deleting label": [
         "Διαγραφή ετικέτας"
       ],
+      "Deny": [
+        "Απόρριψη"
+      ],
       "Deny access": [
         "Άρνηση πρόσβασης"
       ],
@@ -991,6 +1003,9 @@
       ],
       "Done": [
         "Ολοκληρώθηκε"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "υποβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Λήψη"
@@ -1421,6 +1436,9 @@
       "Invite members": [
         "Προσκαλέστε μέλη"
       ],
+      "Invite teammates": [
+        "Προσκαλέστε συνεργάτες"
+      ],
       "Invite user": [
         "Πρόσκληση χρήστη"
       ],
@@ -1487,6 +1505,9 @@
       "Manage": [
         "Διαχείριση"
       ],
+      "Manage account": [
+        "Διαχείριση λογαριασμού"
+      ],
       "Manage addresses": [
         "Διαχείριση διευθύνσεων"
       ],
@@ -1516,6 +1537,9 @@
       ],
       "Manage users/addresses": [
         "Διαχείριση χρηστών/διευθύνσεων"
+      ],
+      "Manage vaults": [
+        "Διαχείριση κρυπτών"
       ],
       "Mark as default": [
         "Ορισμός ως προεπιλογή"
@@ -1591,6 +1615,9 @@
       ],
       "No thanks": [
         "Όχι ευχαριστώ"
+      ],
+      "No thanks, opt out of the trial": [
+        "Όχι ευχαριστώ, εξαίρεση από τη δοκιμαστική περίοδο"
       ],
       "No, thanks": [
         "Όχι, ευχαριστώ"
@@ -1856,6 +1883,9 @@
       "Review changes": [
         "Επισκόπιση αλλαγών"
       ],
+      "Review policies": [
+        "Πολιτικές αξιολόγησης"
+      ],
       "Review recovery options": [
         "Εξέταση επιλογών ανάκτησης"
       ],
@@ -2024,6 +2054,9 @@
       "Set up email forwarding": [
         "Ρύθμιση προώθησης μηνυμάτων ηλεκτρονικού ταχυδρομείου"
       ],
+      "Set up SSO": [
+        "Ρύθμιση SSO"
+      ],
       "Settings": [
         "Ρυθμίσεις"
       ],
@@ -2105,6 +2138,9 @@
       "Skip": [
         "Παράλειψη"
       ],
+      "Skip for now": [
+        "Αγνοήστε για τώρα"
+      ],
       "Skip to main content": [
         "Μετάβαση στο κύριο περιεχόμενο"
       ],
@@ -2158,6 +2194,9 @@
       ],
       "Support": [
         "Υποστήριξη"
+      ],
+      "Switch": [
+        "Αλλαγή"
       ],
       "Switch account": [
         "Εναλλαγή λογαριασμού"
@@ -5349,6 +5388,9 @@
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Φαίνεται ότι από το αρχείο σας λείπει η '${ options.fieldName }' κεφαλίδα."
       ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Οι χρήστες στο πρόγραμμά σας μπορούν να προσκληθούν μόνο μέσω μηνύματος ηλεκτρονικού ταχυδρομείου. Αφαιρέστε τη στήλη \"Κωδικός πρόσβασης\" και δοκιμάστε ξανά."
+      ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Εντοπίσαμε σφάλματα σε πολλές σειρές κατά την εισαγωγή, παρακαλούμε ελέγξτε το αρχείο CSV σας."
       ]
@@ -6263,8 +6305,8 @@
       "Advanced protection that goes beyond industry standards": [
         "Προηγμένη προστασία που υπερβαίνει τα βιομηχανικά πρότυπα"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "Γίνετε μέλος των 50.000+ οργανισμών που επωφελούνται ήδη από την ασφάλεια του ${ BRAND_NAME }"
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "Γίνετε μέλος των 100.000+ οργανισμών που επωφελούνται ήδη από την ασφάλεια του ${ BRAND_NAME }"
       ],
       "Protect sensitive business information and collaborate securely": [
         "Προστατεύστε τις ευαίσθητες επιχειρηματικές πληροφορίες και συνεργαστείτε με ασφάλεια"
@@ -10526,6 +10568,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, αλλά ανακτήσιμα με το ${ RecoveryContactsLink }:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } ημέρα",
+        "${ daysRemaining } ημέρες"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% έκπτωση"
       ],
@@ -10815,6 +10861,9 @@
       "**${ appName }** is not supported.": [
         "**${ appName }** δεν υποστηρίζεται."
       ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "Το **${ email }** δε θα μπορέσει να επαναφέρει τον κωδικό πρόσβασής του με αυτό το αίτημα. Είστε σίγουροι;"
+      ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "Η διεύθυνση **${ emailAddress }** χρησιμοποιείται επίσης για τη σύνδεση σε έναν ξεχωριστό λογαριασμό ${ BRAND_NAME }, εκτός της εφαρμογής ${ MAIL_APP_NAME }."
       ],
@@ -10875,6 +10924,9 @@
       ],
       "A ${ protonSubdomain } is hosted by ${ BRAND_NAME }, which allows you to quickly set up a subdomain. ${ learnMoreLink }": [
         "Ένα ${ protonSubdomain } φιλοξενείται από το ${ BRAND_NAME }, το οποίο σας επιτρέπει να ρυθμίσετε γρήγορα έναν υποτομέα. ${ learnMoreLink }"
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Μερικά γρήγορα βήματα για να προστατέψετε τον οργανισμό σας."
       ],
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Ένα όνομα που σας βοηθά να αναγνωρίζετε πού το χρησιμοποιείτε, ώστε αργότερα να μπορείτε εύκολα να το ανακαλέσετε ή επεκτείνετε."
@@ -11385,6 +11437,9 @@
       "Center": [
         "Κέντρο"
       ],
+      "Changed your mind?": [
+        "Αλλάξατε γνώμη;"
+      ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Οι αλλαγές στην προεπιλεγμένη γλώσσα και ώρα αντικατοπτρίζονται στον ιστό. Για να αλλάξετε την προεπιλογή για τις εφαρμογές για κινητά, μεταβείτε στις ρυθμίσεις της συσκευής σας."
       ],
@@ -11530,6 +11585,9 @@
       "Create a secure cloud for ${ memberCount } member": [
         "Δημιουργήστε ένα ασφαλές cloud για ${ memberCount } μέλος",
         "Δημιουργήστε ένα ασφαλές cloud για ${ memberCount } μέλη"
+      ],
+      "Create account": [
+        "Δημιουργία Λογαριασμού"
       ],
       "Create an account": [
         "Δημιουργία λογαριασμού"
@@ -12000,6 +12058,9 @@
       "Expires on ${ ExpMonth }/${ ExpYear }": [
         "Λήγει τον ${ ExpMonth }/${ ExpYear }"
       ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "Εξερευνήστε απεριόριστα ψευδώνυμα, κρύπτες ομάδας, SSO και πολιτικές διαχειριστή - χωρίς καμία δέσμευση."
+      ],
       "Facebook": [
         "Facebook"
       ],
@@ -12417,6 +12478,9 @@
       "Invite your partner, a friend, or whoever you're sharing your ${ protonDuoPlanName } plan with.": [
         "Προσκαλέστε τον σύντροφό σας, έναν φίλο ή οποιονδήποτε μοιράζεστε το πλάνο ${ protonDuoPlanName }."
       ],
+      "Invite your team to join": [
+        "Προσκαλέστε την ομάδα σας να συμμετάσχει"
+      ],
       "Invited": [
         "Προσκεκλημένοι"
       ],
@@ -12501,6 +12565,9 @@
       "Let your contacts know you care about their privacy.": [
         "Ενημερώστε τις επαφές σας ότι ενδιαφέρεστε για την ιδιωτικότητά τους."
       ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "Επιτρέψτε στην ομάδα σας να συνδεθεί χρησιμοποιώντας τον υπάρχοντα πάροχο ταυτότητας, αντί για ξεχωριστό κωδικό πρόσβασης για το ${ PASS_APP_NAME }."
+      ],
       "Let's get started by pressing the New group button above": [
         "Ας ξεκινήσουμε πατώντας το κουμπί Νέα ομάδα παραπάνω"
       ],
@@ -12572,6 +12639,9 @@
       ],
       "Manage how users can access your ${ BRAND_NAME } organization with single sign-on.": [
         "Διαχειριστείτε τον τρόπο με τον οποίο οι χρήστες μπορούν να έχουν πρόσβαση στον οργανισμό σας ${ BRAND_NAME } με ενιαία σύνδεση."
+      ],
+      "Manage passwords & vaults": [
+        "Διαχείριση κωδικών πρόσβασης και κρυπτών"
       ],
       "Manage the companies you're responsible for.": [
         "Διαχειριστείτε τις εταιρείες για τις οποίες είστε υπεύθυνοι."
@@ -12753,6 +12823,9 @@
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "Δεν αλλάζει τίποτα στον άλλον ${ BRAND_NAME } λογαριασμό σας."
       ],
+      "Nothing happens automatically.": [
+        "Τίποτα δε γίνεται αυτόματα."
+      ],
       "Number of dedicated servers in the organization": [
         "Αριθμός αποκλειστικών διακομιστών στον οργανισμό"
       ],
@@ -12819,6 +12892,9 @@
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Ανοίξτε τις ρυθμίσεις του Safari για την προέκταση και βεβαιωθείτε ότι τα δικαιώματα πρόσβασης στον ιστότοπο είναι ενεργοποιημένα για τους τομείς ${ BRAND_NAME }."
       ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "Μπορείτε να αποχωρήσετε ανά πάσα στιγμή - θα επιστρέψετε στο δωρεάν πλάνο ${ freePlanName }. Τυχόν στοιχεία που υπερβαίνουν τα όρια του δωρεάν πλάνου θα παραμείνουν ορατά, αλλά θα είναι προσβάσιμα μόνο για ανάγνωση."
+      ],
       "or ${ selectFileButton }": [
         "ή ${ selectFileButton }"
       ],
@@ -12847,6 +12923,9 @@
       ],
       "Organization size": [
         "Μέγεθος οργανισμού"
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "Οργανώστε τα στοιχεία σύνδεσης σε κοινόχρηστες κρύπτες και ελέγξτε ποια μέλη της ομάδας σας έχουν πρόσβαση στην κάθε μία από αυτές."
       ],
       "Organize your dedicated servers into Gateways and decide which members can access them.": [
         "Οργανώστε τους αποκλειστικούς διακομιστές σας σε Πύλες και αποφασίστε ποια μέλη μπορούν να έχουν πρόσβαση σε αυτούς."
@@ -13132,6 +13211,9 @@
       "Review and export the data for reporting or client invoicing.": [
         "Εξετάστε και εξαγάγετε τα δεδομένα για αναφορά ή τιμολόγηση πελατών."
       ],
+      "Review your policies": [
+        "Ελέγξτε τις πολιτικές σας"
+      ],
       "Right to Left": [
         "Δεξιά προς Αριστερά"
       ],
@@ -13233,6 +13315,9 @@
       ],
       "Set password": [
         "Ορισμός κωδικού"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "Ορίστε απαιτήσεις κωδικών πρόσβασης, επιβάλετε τη χρήση ελέγχου ταυτότητας δύο παραγόντων (2FA) και καθορίστε κανόνες κοινής χρήσης, ώστε να διατηρήσετε ασφαλείς τις κρύπτες της ομάδας σας."
       ],
       "Set the name and allocated licenses": [
         "Ορίστε το όνομα και τις εκχωρημένες άδειες"
@@ -13355,6 +13440,9 @@
       ],
       "Step ${ step }/${ totalSteps }": [
         "Βήμα ${ step }/${ totalSteps }"
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "Σταματήστε να μοιράζεστε κωδικούς πρόσβασης μέσω ηλεκτρονικών μηνυμάτων ή συνομιλίας. Προσκαλέστε τους συναδέλφους σας σε μία κρυπτογραφημένη κρύπτη και διαχειριστείτε την πρόσβαση από ένα κεντρικό σημείο."
       ],
       "Storage allocated to other users in this organisation": [
         "Κατανεμημένος αποθηκευτικός χώρος σε άλλους χρήστες αυτού του οργανισμού"
@@ -13880,8 +13968,14 @@
       "Try ${ productName } totally risk free - if for any reason you change your mind, you'll receive a full refund. No questions asked.": [
         "Δοκιμάστε το ${ productName } εντελώς χωρίς κίνδυνο - εάν για οποιονδήποτε λόγο αλλάξετε γνώμη, θα λάβετε πλήρη επιστροφή χρημάτων. Χωρίς ερωτήσεις."
       ],
+      "Try everything free until ${ formattedDate }.": [
+        "Δοκιμάστε τα πάντα δωρεάν μέχρι ${ formattedDate }."
+      ],
       "Try recovering your account from a **device or browser where you have signed in before**, as it may be possible from there:": [
         "Δοκιμάστε να ανακτήσετε τον λογαριασμό σας από μια **συσκευή ή πρόγραμμα περιήγησης όπου έχετε συνδεθεί στο παρελθόν**, καθώς ενδέχεται να είναι δυνατό από εκεί:"
+      ],
+      "Turn on SSO": [
+        "Ενεργοποίηση SSO"
       ],
       "Two-factor authentication": [
         "Ταυτοποίηση δύο παραγόντων"
@@ -14209,6 +14303,9 @@
       ],
       "Welcome": [
         "Καλώς ήρθατε"
+      ],
+      "Welcome offer": [
+        "Προσφορά καλωσορίσματος"
       ],
       "We’ll send a reset code to ${ boldValue }.": [
         "Θα στείλουμε έναν κωδικό επαναφοράς στο ${ boldValue }."
@@ -14619,6 +14716,9 @@
       "You're now signed in on your TV.": [
         "Έχετε συνδεθεί στην τηλεόρασή σας."
       ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "Δημιουργήσατε τον λογαριασμό σας στο ${ PASS_APP_NAME } για Business. Εδώ ξεκινούν όλα: κρύπτες, συνεργάτες και όλα τα στοιχεία σύνδεσης, συγκεντρωμένα σε ένα σημείο."
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "Έχετε ενεργοποιήσει την προώθηση σε ${ MAX_SYNC_PAID_USER } διεύθυνση Gmail. Για να προσθέσετε ακόμα μία, απενεργοποιήστε πρώτα μία από αυτές.",
         "Έχετε ενεργοποιήσει την προώθηση σε ${ MAX_SYNC_PAID_USER } διευθύνσεις Gmail. Για να προσθέσετε ακόμα μία, απενεργοποιήστε πρώτα μία από αυτές."
@@ -14646,6 +14746,9 @@
       ],
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "Οι λογαριασμοί σας ${ VPN_APP_NAME } και ${ MAIL_APP_NAME } συνδέονται. Για να διαγράψετε και τους δύο, παρακαλούμε συνδεθείτε στο ${ loginLink } και διαγράψτε τον εκεί λογαριασμό σας."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Η πρόσβασή σας σύντομα θα περιοριστεί. ${ subscribeLink } για να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ή ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Ο λογαριασμός σας έχει τουλάχιστον ένα εκπρόθεσμο τιμολόγιο. Η πρόσβαση σας σύντομα θα περιοριστεί. ${ payInvoiceLink }"
@@ -14715,6 +14818,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Η δωρεάν δοκιμή σας μετατράπηκε επιτυχώς σε μηνιαία συνδρομή. Η ημερομηνία ανανέωσής σας είναι ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Το Gmail σας συνδέεται με αυτή τη ${ MAIL_APP_NAME } διεύθυνση"
@@ -14797,6 +14903,9 @@
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Η δοκιμή σας θα τελειώσει σε ${ timeRemaining }."
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "Η δοκιμαστική περίοδός σας δε θα μετατραπεί σε πρόγραμμα επί πληρωμή χωρίς τη ρητή συγκατάθεσή σας. Θα σας ειδοποιήσουμε πριν από τη λήξη της."
       ],
       "YouTube": [
         "YouTube"
@@ -18230,6 +18339,57 @@
         "Είσοδος"
       ]
     },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } ζήτησε επαναφορά κωδικού πρόσβασης για τον λογαριασμό του στο ${ BRAND_NAME }."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } μέλος χρειάζεται την έγκρισή σας.",
+        "${ n } μέλη χρειάζονται την έγκρισή σας."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } μέλος ζήτησε επαναφορά κωδικού πρόσβασης.",
+        "${ n } μέλη ζήτησαν επαναφορά κωδικού πρόσβασης."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } χρήστης περιμένει την έγκρισή σας.",
+        "${ n } χρήστες περιμένουν την έγκρισή σας."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } χρήστης ζήτησε επαναφορά κωδικού πρόσβασης για τον λογαριασμό του στο ${ BRAND_NAME }.",
+        "${ n } χρήστες ζήτησαν επαναφορά κωδικού πρόσβασης για τον λογαριασμό τους στο ${ BRAND_NAME }."
+      ],
+      "Approve": [
+        "Έγκριση"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Εγκρίνετε μόνο εάν έχετε επιβεβαιώσει αυτό το αίτημα με τον χρήστη. Στη συνέχεια, ο χρήστης θα ορίσει νέο κωδικό πρόσβασης."
+      ],
+      "Approve password reset?": [
+        "Έγκριση επαναφοράς κωδικού πρόσβασης;"
+      ],
+      "Approve password resets?": [
+        "Έγκριση επαναφορών κωδικού πρόσβασης;"
+      ],
+      "Approve requests?": [
+        "Έγκριση αιτημάτων;"
+      ],
+      "Deny": [
+        "Απόρριψη"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Εισαγάγετε τον κωδικό επιβεβαίωσης που εμφανίζεται στην οθόνη του χρήστη."
+      ],
+      "Password reset request approved": [
+        "Το αίτημα επαναφοράς κωδικού πρόσβασης εγκρίθηκε"
+      ],
+      "Password reset request denied": [
+        "Το αίτημα επαναφοράς κωδικού πρόσβασης απορρίφθηκε"
+      ],
+      "Requested at": [
+        "Ζητήθηκε στις"
+      ]
+    },
     "Members table usage": {
       "Gateway Monitor is off": [
         "Η Παρακολούθηση Πυλών είναι απενεργοποιημένη"
@@ -18732,6 +18892,10 @@
       "${ n } custom email domain": [
         "${ n } προσαρμοσμένος τομέας ηλεκτρονικού ταχυδρομείου",
         "${ n } προσαρμοσμένοι τομείς ηλεκτρονικού ταχυδρομείου"
+      ],
+      "${ n } device": [
+        "${ n } συσκευή",
+        "${ n } συσκευές"
       ],
       "${ n } email address": [
         "${ n } διεύθυνση email",
@@ -19287,6 +19451,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Για διαχείριση κωδικών πρόσβασης και προστασία ταυτότητας επόμενου επιπέδου."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Δωρεάν για πάντα, για μικρές ομάδες, ώστε να μοιράζονται λογαριασμούς με ασφάλεια και να διαχειρίζονται χρήστες."
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Εάν διαγράψετε τον λογαριασμό σας, θα χάσετε όλα τα οφέλη του πλάνου ${ visionary } και δε θα είναι διαθέσιμο εάν δημιουργήσετε έναν νέο λογαριασμό."
@@ -20920,6 +21087,9 @@
       "Encrypted password manager that also protects your identity": [
         "Κρυπτογραφημένος διαχειριστής κωδικών πρόσβασης που προστατεύει επίσης την ιδιωτικότητά σας"
       ],
+      "End-to-end encrypted": [
+        "Διατερματικά κρυπτογραφημένο"
+      ],
       "Enter a display name for **${ username }**. This is what your users will see when you change their permissions or share data with them.": [
         "Εισαγάγετε ένα εμφανιζόμενο όνομα για το **${ username }**. Αυτό θα βλέπουν οι χρήστες σας όταν αλλάζετε τα δικαιώματά τους ή μοιράζεστε δεδομένα μαζί τους."
       ],
@@ -20971,11 +21141,17 @@
       "Open source and audited": [
         "Ανοιχτού κώδικα και ελεγμένο"
       ],
+      "Open source and independently audited": [
+        "Ανοιχτού κώδικα και με ανεξάρτητο έλεγχο"
+      ],
       "Open-source and audited": [
         "Ανοιχτού κώδικα και ελεγμένο"
       ],
       "Passkeys supported on all devices": [
         "Τα κλειδιά πρόσβασης υποστηρίζονται σε όλες τις συσκευές"
+      ],
+      "Password security your whole team will actually use": [
+        "Ασφάλεια κωδικών πρόσβασης που όλη η ομάδα σας θα χρησιμοποιεί πραγματικά"
       ],
       "per month": [
         "ανά μήνα"
@@ -20992,11 +21168,17 @@
       "Preparing your recovery phrase": [
         "Προετοιμασία της φράσης ανάκτησης σας"
       ],
+      "Protected by Swiss privacy law": [
+        "Προστατεύεται από τους Ελβετικούς νόμους περί απορρήτου"
+      ],
       "Protected by Swiss privacy laws": [
         "Προστατεύεται από τους Ελβετικούς νόμους περί απορρήτου"
       ],
       "Save your recovery phrase to continue": [
         "Αποθηκεύστε τη φράση ανάκτησης σας για να συνεχίσετε"
+      ],
+      "Secure account sharing for teams": [
+        "Ασφαλής διαμοιρασμός λογαριασμών για ομάδες"
       ],
       "Secure vault sharing": [
         "Ασφαλής κοινή χρήση κρύπτης"
@@ -21018,6 +21200,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Αρχίστε να χρησιμοποιείτε το ${ PASS_APP_NAME }"
+      ],
+      "Strong unique passwords in one click": [
+        "Ισχυροί, μοναδικοί κωδικοί πρόσβασης με ένα κλικ"
       ],
       "The offer you selected is not available for ${ currentPlanTitle } subscribers.": [
         "Η προσφορά που επιλέξατε δεν είναι διαθέσιμη για συνδρομητές του ${ currentPlanTitle }."
@@ -21081,10 +21266,41 @@
         "Για ιδιώτες"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Επιβεβαιώστε την υποβάθμιση"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Διατήρηση ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } λογαριασμός χρήστη",
         "${ n } λογαριασμοί χρηστών"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } συσκευή",
+        "${ PASS_BASIC_DEVICES } συσκευές"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } συσκευή ανά χρήστη",
+        "${ PASS_BASIC_DEVICES } συσκευές ανά χρήστη"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων",
+        "${ PASS_BASIC_MAX_USERS } όριο θέσεων"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } κρύπτη",
+        "${ PASS_BASIC_VAULTS } κρύπτες"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } κρύπτη ανά χρήστη",
+        "${ PASS_BASIC_VAULTS } κρύπτες ανά χρήστη"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "Το ${ passBasicPlanTitle } είναι δωρεάν. Ο λογαριασμός σας παραμένει ενεργός. Οι κωδικοί πρόσβασης, τα κλειδιά πρόσβασης και οι σημειώσεις σας είναι ασφαλή στην κρύπτη σας, έτοιμα για αυτόματη συμπλήρωση."
       ],
       "Activity log": [
         "Αρχείο δραστηριοτήτων"
@@ -21098,14 +21314,55 @@
       "Advanced alias features (powered by SimpleLogin)": [
         "Προηγμένες δυνατότητες ψευδωνύμων (υποστηρίζεται από τη SimpleLogin)"
       ],
+      "Detailed activity logs": [
+        "Αναλυτικά αρχεία καταγραφής δραστηριότητας"
+      ],
+      "Enterprise policies": [
+        "Επιχειρηματικές πολιτικές"
+      ],
       "File attachments (up to 10GB)": [
         "Συνημμένα αρχεία (έως 10 GB)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Όχι ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Καμία διαχείριση πολιτικών"
+      ],
+      "No reporting": [
+        "Καμία αναφορά"
       ],
       "One-time payment, lifetime deal": [
         "Εφάπαξ πληρωμή, συμφωνία εφ' όρου ζωής"
       ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Ή παραμείνετε στο ${ PLAN_NAMES[PLANS.PASS_BASIC] }, δωρεάν για πάντα: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO και SCIM"
+      ],
       "Team policies": [
         "Πολιτικές ομάδας"
+      ],
+      "Unlimited devices": [
+        "Απεριόριστες συσκευές"
+      ],
+      "Unlimited seats": [
+        "Απεριόριστες θέσεις"
+      ],
+      "Unlimited vaults": [
+        "Απεριόριστες κρύπτες"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Αναβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Θα χάσετε την πρόσβαση σε:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Υποβάθμιση σε ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -22026,6 +22283,11 @@
       ],
       "Secondary time zone": [
         "Δευτερεύουσα ζώνη ώρας"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } από ${ total }"
       ]
     },
     "Property": {
@@ -25229,6 +25491,11 @@
         "Μάθετε πώς μπορείτε να αποκτήσετε ένα σύνδεσμο ιδιωτικού ημερολογίου."
       ]
     },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Για να εγγραφείτε σε ένα εξωτερικό ή δημόσιο ημερολόγιο και τις ενημερώσεις του, εισάγετε τη διεύθυνση URL. Μια έκδοση μόνο-για-ανάγνωση του ημερολογίου θα προστεθεί στα ´Άλλα ημερολόγια."
+      ]
+    },
     "Subscribed calendar section description": {
       "Add public, external, or shared calendars.": [
         "Προσθέστε δημόσια, εξωτερικά ή κοινόχρηστα ημερολόγια."
@@ -26957,6 +27224,9 @@
       "Create a new password": [
         "Δημιουργία νέου κωδικού πρόσβασης"
       ],
+      "Create account": [
+        "Δημιουργία Λογαριασμού"
+      ],
       "Create Gateway": [
         "Δημιουργία Πύλης"
       ],
@@ -27131,6 +27401,9 @@
       ],
       "Deny access to user?": [
         "Άρνηση πρόσβασης στο χρήστη;"
+      ],
+      "Deny password reset?": [
+        "Απόρριψη επαναφοράς κωδικού πρόσβασης;"
       ],
       "Deploy device profile to your devices": [
         "Ανάπτυξη προφίλ συσκευής στις συσκευές σας"
@@ -27406,6 +27679,9 @@
       "Find email or username": [
         "Αναζήτηση E-mail ή όνομα χρήστη"
       ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "Ολοκληρώστε τη ρύθμιση του ${ PASS_APP_NAME }"
+      ],
       "Folders": [
         "Φάκελοι"
       ],
@@ -27453,6 +27729,9 @@
       ],
       "Get ${ planMaxSpace } storage for your files, photos and documents with ${ planName }. ${ upgradeButton }": [
         "Αποκτήστε ${ planMaxSpace } αποθηκευτικό χώρο για τα αρχεία, τις φωτογραφίες και τα έγγραφά σας με το ${ planName }. ${ upgradeButton }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Αποκτήστε το ${ trialPlanName } δωρεάν έως τις ${ formattedDate }."
       ],
       "Get ${ VPN_APP_NAME } on your TV": [
         "Αποκτήστε το ${ VPN_APP_NAME } στην τηλεόρασή σας"
@@ -27629,6 +27908,9 @@
       "Invite friends. Get credits.": [
         "Προσκαλέστε φίλους. Λάβετε πιστώσεις."
       ],
+      "Invite your team": [
+        "Προσκαλέστε την ομάδα σας"
+      ],
       "Invoices": [
         "Τιμολόγια"
       ],
@@ -27688,6 +27970,9 @@
       ],
       "Manage managers": [
         "Διαχείριση διαχειριστών"
+      ],
+      "Manage passwords & vaults": [
+        "Διαχείριση κωδικών πρόσβασης και κρυπτών"
       ],
       "Messages": [
         "Μηνύματα"
@@ -28049,6 +28334,9 @@
       "Reverse charge not supported": [
         "Αντιστροφή χρέωσης δεν υποστηρίζεται"
       ],
+      "Review your organization's policies": [
+        "Εξετάστε τις πολιτικές του οργανισμού σας"
+      ],
       "Revoke certificate?": [
         "Ανάκληση πιστοποιητικού;"
       ],
@@ -28123,6 +28411,9 @@
       ],
       "Service accounts": [
         "Λογαριασμοί υπηρεσίας"
+      ],
+      "Session limit reached": [
+        "Το όριο συνεδριών έχει επιτευχθεί"
       ],
       "Session management": [
         "Διαχείριση συνεδρίας"
@@ -28391,6 +28682,9 @@
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Ενεργοποίηση ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Turn on single sign-on": [
+        "Ενεργοποίηση ενιαίας σύνδεσης"
       ],
       "Two-factor authentication": [
         "Έλεγχος ταυτότητας δύο παραγόντων"

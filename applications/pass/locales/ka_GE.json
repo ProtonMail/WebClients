@@ -331,9 +331,6 @@
       "Edit vault": [
         "საცავის ჩასწორება"
       ],
-      "Enable": [
-        "ჩართვა"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME }-ის ჩართვა"
       ],
@@ -376,9 +373,6 @@
       "Get mobile apps": [
         "მობილური აპების დაყენება"
       ],
-      "Get Pass Business": [
-        "მიიღეთ Pass Business"
-      ],
       "Get Pass Plus": [
         "მიიღეთ Pass Plus"
       ],
@@ -387,6 +381,9 @@
       ],
       "Go back": [
         "უკან დაბრუნება"
+      ],
+      "Got it": [
+        "გავიგე"
       ],
       "Hide": [
         "დამალვა"
@@ -1623,9 +1620,6 @@
         "აღმოჩენილია ${ row.breachCount } გაჟონვა",
         "აღმოჩენილია ${ row.breachCount } გაჟონვა"
       ],
-      "${ selectedShareIds.size } selected": [
-        "მონიშნულია ${ selectedShareIds.size }"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } წევრი)",
         "(${ memberCount } წევრი)"
@@ -2412,9 +2406,6 @@
       "Select destination vault": [
         "აირჩიეთ სამიზნე საცავი"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "აირჩიეთ სეიფები, რომელთა წაკითხვაც შეუძლია \"${ token.Name }\"-ს."
-      ],
       "Select vault to share": [
         "აირჩიეთ გასაზიარებელი საცავი"
       ],
@@ -2565,9 +2556,6 @@
       ],
       "This setting is enforced by your organization": [
         "ეს პარამეტრი ნაძალადევია თქვენი ორგანიზაციის მიერ"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "ეს ტოკენი იღებს მხოლოდ წაკითხვის წვდომას თქვენ მიერ არჩეულ სეიფებზე. მას შეუძლია ელემენტების წაკითხვა, მაგრამ არ შეუძლია მათი რედაქტირება, სეიფების გაზიარება ან სხვების მოწვევა. ამის შეცვლა მოგვიანებითაც შეგიძლიათ."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "ეს საცავი, ამჟამად, გაზიარებული არაა. მოიწვიეთ ხალხი და გაუზიარეთ ის მათ."
@@ -3437,9 +3425,6 @@
       "Last updated": [
         "უკანასკნელი განახლება"
       ],
-      "Last week": [
-        "გასულ კვირას"
-      ],
       "Latest import": [
         "ბოლოს შემოტანილი"
       ],
@@ -4112,11 +4097,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "2FA-ის მოთხოვნა ორგანიზაციისთვის"
-      ],
-      "SSO integration": [
-        "SSO-ის ინტეგრაცია"
+      "Advanced account protection": [
+        "დამატებითი ანგარიშის დაცვის პროგრამა"
       ]
     },
     "Notification": {

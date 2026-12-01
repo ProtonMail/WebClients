@@ -133,6 +133,9 @@
       "Dismiss notification": [
         "Avfärda avisering"
       ],
+      "Don't show this again": [
+        "Visa inte detta igen"
+      ],
       "Done": [
         "Klar"
       ],
@@ -369,6 +372,9 @@
       ],
       "Skip to main content": [
         "Hoppa över till huvudinnehåll"
+      ],
+      "Special Offer": [
+        "Specialerbjudande"
       ],
       "Submit": [
         "Skicka"
@@ -2906,6 +2912,9 @@
       "default email address": [
         "standard e-postadress"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Upptäck nya funktioner upplåsta och börja använda dem direkt!"
       ],
@@ -3081,7 +3090,7 @@
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
       "Registering your subscription…": [
-        "Registrerar din prenumeration …"
+        "Registrerar din prenumeration…"
       ],
       "SEPA payments are not available at the moment. Please try again later.": [
         "SEPA-betalningar är inte tillgängliga just nu. Försök igen senare."
@@ -3246,8 +3255,8 @@
         "Du kommer förlora åtkomst till ${ planTitle }-funktioner på detta datum."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Du kommer sedan att faktureras varje ${ renewCycle } månad med ${ renewAmountStr }. Du kan avbryt när som helst.",
-        "Du kommer sedan att faktureras var ${ renewCycle }:e månad med ${ renewAmountStr }. Du kan avbryt när som helst."
+        "Du kommer sedan att faktureras varje ${ renewCycle } månad med ${ renewAmountStr }. Du kan avbryta när som helst.",
+        "Du kommer sedan att faktureras var ${ renewCycle }:e månader med ${ renewAmountStr }. Du kan avbryta när som helst."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Ditt ${ BRAND_NAME }-konto är för närvarande avstängt. Efter 28 dagar kommer e-post inte längre att levereras till din inkorg, dina delade länkar från Drive kommer att blockeras och du kommer inte att kunna ladda upp nya filer. För att återuppta tjänsten som vanligt, betala eventuella förfallna fakturor."
@@ -3911,6 +3920,10 @@
         "${ n } anpassad e-postdomän",
         "${ n } anpassade e-postdomäner"
       ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
+      ],
       "${ n } email address": [
         "${ n } e-postadress",
         "${ n } e-postadresser/alias"
@@ -4364,6 +4377,9 @@
       "For next-level password management and identity protection.": [
         "För nästa nivå av lösenordshantering och identitetsskydd."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis för alltid för små team för att säkert dela konton och hantera användare."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Betala en gång, säkra dina lösenord och din identitet för alltid."
       ],
@@ -4408,7 +4424,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        " ${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -4908,8 +4924,8 @@
         "Rabatten är giltig för ${ renewalsWithCoupon } förnyelser."
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
-        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
-        "Det speciellt rabatterade priset är giltig för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
+        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månad. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst.",
+        "Det speciellt rabatterade priset är giltigt för ${ couponRedemptions } månader. Sedan kommer det förnyas automatiskt med ${ renewPriceStr } för 1 månad. Du kan avbryta när som helst."
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Det speciellt rabatterade priset är giltigt för den första ${ subscriptionLength } månaden.",
@@ -5880,6 +5896,9 @@
       "Simplify password management": [
         "Förenkla lösenordshantering"
       ],
+      "Special offer": [
+        "Specialerbjudande"
+      ],
       "Summary": [
         "Sammanfattning"
       ],
@@ -5932,8 +5951,17 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Lägg till en dataåterställningsmetod för att låsa upp din data om du glömmer bort ditt lösenord."
+      ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Lägg till en e-post för återställning eller telefon så att du kan återställa ditt lösenord om du glömmer det."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Skapa en återställningsfras så att du kan återställa dina data om du glömmer ditt lösenord."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generera en återställningsfras för att skydda ditt konto mot dataförlust."
       ],
       "If you purchased a gift code or received one from our support team, you can enter it here.": [
         "Om du har köpt en presentkod eller fått en från vårt supportteam kan du ange den här."
@@ -5941,8 +5969,17 @@
       "Instant AI assistance, human expert on hand!": [
         "Omedelbar AI-assistans, mänsklig expert nära till hands!"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "En del av din data är låst. Använd en återställningsmetod för att låsa upp den."
+      ],
       "The new subscription cycle starts on ${ formattedTime }": [
         "Den nya prenumerationscykeln startar den ${ formattedTime }"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din återställningsfil är föråldrad. Ladda ner en ny så att du fortfarande kan återställa dina data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
       ]
     },
     "tooltip": {
@@ -6009,6 +6046,9 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "Uppgradera till en stödd version för att använda administratörroller."
       ],
@@ -6039,6 +6079,9 @@
       "10 years": [
         "10 år"
       ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "En nivå av ${ VPN_APP_NAME }-servrar med högre kapacitet: betydligt färre användare delar på varje server, och de använder IP-adresser som ägs av ${ BRAND_NAME }. Snabb Anslutning väljer dem automatiskt när de finns tillgängliga."
+      ],
       "Calendars": [
         "Kalendrar"
       ],
@@ -6050,6 +6093,12 @@
       ],
       "Hide-my-email aliases": [
         "Hide-my-email-alias"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Uppkallad efter de finansiärer inom crowdfunding som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } möjlig 2014. Alla premiumtjänster från ${ BRAND_NAME } – samlade i ett paket."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Ny ${ BRAND_NAME }-tjänst utan extra kostnad"
       ],
       "Password vaults": [
         "Lösenords-valv"

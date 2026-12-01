@@ -523,6 +523,9 @@
       "Submit": [
         "Kirim"
       ],
+      "Subscribe": [
+        "Berlangganan"
+      ],
       "Subscribe now": [
         "Langgan sekarang"
       ],
@@ -3385,12 +3388,6 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Tagihan akan dibebankan setiap ${ renewCycle } bulan pada harga ${ renewAmountStr }. Anda dapat membatalkan kapan saja."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Anda akan menolak undangan untuk bergabung ke album ${ invitationName }. Jika Anda melanjutkan, Anda tidak akan dapat mengaksesnya kecuali pemiliknya mengundang Anda lagi. Apakah Anda yakin ingin melanjutkan?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Anda akan menolak undangan untuk bergabung ke folder ${ invitationName }. Jika Anda melanjutkan, Anda tidak akan dapat mengaksesnya kecuali pemiliknya mengundang Anda lagi. Apakah Anda yakin ingin melanjutkan?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Anda akan menolak undangan untuk bergabung ke item ${ invitationName }. Jika Anda melanjutkan, Anda tidak akan dapat mengaksesnya kecuali pemiliknya mengundang Anda lagi. Apakah Anda yakin ingin melanjutkan?"
       ],
@@ -4774,9 +4771,6 @@
       "\"${ newName }\" renamed successfully": [
         "Nama \"${ newName }\" berhasil diubah"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } item gagal didekripsi"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } item dipindahkan"
       ],
@@ -4807,17 +4801,8 @@
       "Document restored from trash": [
         "Dokumen dipulihkan dari sampah"
       ],
-      "Failed to accept share invitation": [
-        "Gagal menerima undangan pembagian"
-      ],
-      "Failed to load invitation details": [
-        "Rincian undangan gagal dimuat"
-      ],
       "Failed to load sharing details": [
         "Gagal memuat rincian berbagi"
-      ],
-      "Failed to reject share invitation": [
-        "Undangan untuk berbagi gagal ditolak"
       ],
       "Failed to rename document": [
         "Gagal mengubah nama dokumen"
@@ -4845,12 +4830,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Pengaturan diperbarui. Editor tidak dapat mengubah izin atau membagikan."
-      ],
-      "Share invitation accepted successfully": [
-        "Undangan pembagian berhasil diterima"
-      ],
-      "Share invitation declined": [
-        "Undangan untuk berbagi ditolak"
       ],
       "The link to your item was deleted": [
         "Tautan ke item Anda telah dihapus"

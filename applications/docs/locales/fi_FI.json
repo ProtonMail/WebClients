@@ -529,6 +529,9 @@
       "Submit": [
         "Lähetä"
       ],
+      "Subscribe": [
+        "Tilaa"
+      ],
       "Subscribe now": [
         "Tilaa nyt"
       ],
@@ -3492,12 +3495,6 @@
         "Silloin sinua laskutetaan joka ${ renewCycle } kuukausi ${ renewAmountStr }. Voit peruuttaa tilauksen milloin tahansa.",
         "Silloin sinua laskutetaan joka ${ renewCycle } kuukausi ${ renewAmountStr }. Voit peruuttaa milloin tahansa."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Olet kieltäytymässä albumin ${ invitationName } liittymiskutsusta. Jos jatkat, et voi käyttää sitä, ellei omistaja kutsu sinua uudelleen. Haluatko varmasti jatkaa?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Olet kieltäytymässä kansion ${ invitationName } liittymiskutsusta. Jos jatkat, et voi käyttää sitä, ellei omistaja kutsu sinua uudelleen. Haluatko varmasti jatkaa?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Olet kieltäytymässä kohteen ${ invitationName } liittymiskutsusta. Jos jatkat, et voi käyttää sitä, ellei omistaja kutsu sinua uudelleen. Haluatko varmasti jatkaa?"
       ],
@@ -4935,9 +4932,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" nimettiin uudelleen"
       ],
-      "\"Document deleted permanently": [
-        "\"Tiedosto poistettiin pysyvästi"
-      ],
       "${ count } item failed to be decrypted": [
         "${ count } kohteen salauksen purku epäonnistui",
         "${ count } kohteen salauksen purku epäonnistui"
@@ -4978,14 +4972,8 @@
       "Document restored from trash": [
         "Asiakirja palautettu roskakorista"
       ],
-      "Failed to accept share invitation": [
-        "Jakokutsun hyväksyntä epäonnistui"
-      ],
       "Failed to delete document": [
         "Tiedoston poistaminen epäonnistui"
-      ],
-      "Failed to load invitation details": [
-        "Kutsun tietojen lataaminen epäonnistui"
       ],
       "Failed to load saved items": [
         "Tallennettujen kohteiden lataus epäonnistui"
@@ -4995,9 +4983,6 @@
       ],
       "Failed to reject invitation": [
         "Kutsun hylkääminen epäonnistui"
-      ],
-      "Failed to reject share invitation": [
-        "Jakokutsusta kieltäytyminen epäonnistui"
       ],
       "Failed to rename document": [
         "Asiakirjan uudelleennimeäminen epäonnistui"
@@ -5040,12 +5025,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Asetus päivitetty. Muokkaajat eivät voi muuttaa käyttöoikeuksia tai jakaa sisältöä."
-      ],
-      "Share invitation accepted successfully": [
-        "Jakokutsu hyväksyttiin"
-      ],
-      "Share invitation declined": [
-        "Kieltäydyit jakokutsusta"
       ],
       "The link to your item was deleted": [
         "Kohteen linkki poistettiin"

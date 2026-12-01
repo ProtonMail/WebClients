@@ -2207,6 +2207,11 @@
         "més files a la part inferior"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Algunes imatges no s'han pogut enganxar. Copieu la imatge mateixa o descarregueu-la i enganxeu el fitxer."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Aplica"
@@ -2446,11 +2451,23 @@
       "Horizontal axis title": [
         "Títol de l'eix horitzontal"
       ],
+      "Labels": [
+        "Etiquetes"
+      ],
+      "Level ${ level }": [
+        "Nivell ${ level }"
+      ],
       "Name": [
         "Nom"
       ],
+      "Parent labels": [
+        "Etiquetes principals"
+      ],
       "Range": [
         "Interval"
+      ],
+      "Remove level ${ level }": [
+        "Esborra el nivell ${ level }"
       ],
       "Save": [
         "Desa"
@@ -2475,6 +2492,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Mostra les dades de les files i columnes amagades"
+      ],
+      "Size": [
+        "Mida"
+      ],
+      "Use first row as headers": [
+        "Utilitza la primera fila com a capçalera"
       ],
       "Value": [
         "Valor"

@@ -331,6 +331,9 @@
       "Dismiss": [
         "Verwerfen"
       ],
+      "Dismiss notification": [
+        "Benachrichtigung schließen"
+      ],
       "Do not show again": [
         "Nicht erneut anzeigen"
       ],
@@ -364,11 +367,11 @@
       "Edit vault": [
         "Tresor bearbeiten"
       ],
-      "Enable": [
-        "Aktivieren"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } aktivieren"
+      ],
+      "Enable offline mode": [
+        "Offline-Modus aktivieren"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Aktiviere diesen Alias, um E-Mails zu empfangen, die an diesen Alias gesendet werden"
@@ -412,14 +415,17 @@
       "Get mobile apps": [
         "Mobile Apps holen"
       ],
-      "Get Pass Business": [
-        "Pass Business holen"
-      ],
       "Get Pass Plus": [
         "Pass Plus holen"
       ],
       "Get Started": [
         "Erste Schritte"
+      ],
+      "Go to today": [
+        "Zu heute"
+      ],
+      "Got it": [
+        "Verstanden"
       ],
       "Hide": [
         "Ausblenden"
@@ -927,6 +933,9 @@
       "${ count } more": [
         "${ count } weitere",
         "${ count } weitere"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } ist mit ${ unlimited } verfügbar. Steige um, um sofortigen Zugriff zu erhalten."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } ist mit einem kostenpflichtigen Abonnement verfügbar. Upgrade für sofortigen Zugriff."
@@ -2010,9 +2019,6 @@
         "${ row.breachCount } Datendiebstahl entdeckt",
         "${ row.breachCount } Datendiebstähle entdeckt"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } ausgewählt"
-      ],
       "${ trialDaysLeft } day left": [
         "${ trialDaysLeft } verbleibender Tag",
         "${ trialDaysLeft } verbleibende Tage"
@@ -2068,6 +2074,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Mit Zugangstoken, die zusammen mit ${ passCliLink } verwendet werden, kannst du CI/CD automatisieren oder deinem KI-Agenten einen begrenzten Zugriff auf die Ressourcen gewähren, die er zur Ausführung seiner Aufgabe benötigt."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Greife auf deine ${ PASS_SHORT_APP_NAME }-Daten zu, falls die Internetverbindung unterbrochen wird oder die Server von ${ BRAND_NAME } nicht erreichbar sind."
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Greife mit unseren mobilen Apps auch unterwegs auf deine Passwörter zu."
@@ -2239,6 +2248,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "Gratulation, dein Zugriff wurde bestätigt."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Bitte deinen Administrator, Zugriffstoken zu erstellen, damit du ${ PASS_APP_NAME } programmgesteuert nutzen kannst."
       ],
       "Copied to clipboard": [
         "In die Zwischenablage kopiert"
@@ -2475,6 +2487,9 @@
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Erhalte unbegrenzte Aliasse, genieße exklusive Funktionen und unterstütze uns, indem du Pass Plus abonnierst."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Sichere dir unbegrenzte Anzahl an Aliasnamen, nutze exklusive Funktionen und schalte alle Premium-Dienste von ${ BRAND_NAME } frei, indem du auf ${ unlimited } umsteigst."
       ],
       "Here you will find all the necessary information to get you started.": [
         "Nachfolgend findest du alle notwendigen Informationen für den Einstieg."
@@ -2982,9 +2997,6 @@
       "Select destination vault": [
         "Zieltresor auswählen:"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Tresore auswählen, auf die „${ token.Name }“ Zugriff haben soll."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "Wähle aus, wo die importierten Tresore gespeichert werden sollen."
       ],
@@ -3124,6 +3136,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Diese Funktion ist unter Linux noch experimentell. Bitte stelle sicher, dass dein System auf dem neuesten Stand ist."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Diese Funktion ist in deinem Abonnement nicht enthalten. Wende dich an deinen Administrator, um Zugang zu erhalten."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Diese Funktion wird in deinem Abonnement nicht unterstützt. Bitte erweitere es, um sie für deine Organisation freizuschalten."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Diese Funktion erfordert, dass die Desktop-App ${ PASS_APP_NAME } während der Einrichtung installiert und ausgeführt wird."
       ],
@@ -3150,9 +3168,6 @@
       ],
       "This setting is enforced by your organization": [
         "Diese Einstellung wird von deiner Organisation erzwungen."
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Dieses Token erhält Lesezugriff auf die von dir ausgewählten Tresore. Es kann Elemente lesen, aber nicht bearbeiten, Tresore nicht freigeben und keine anderen Personen einladen. Du kannst dies später ändern."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Dieser Tresor wird derzeit mit niemandem geteilt. Lade Personen ein, um ihn mit diesen zu teilen."
@@ -3250,6 +3265,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Upgrade auf ein kostenpflichtiges Abonnement, um mehrere Tresore zu erstellen."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Wechsle dein Abonnement, um Zugriffstoken erstellen und ${ PASS_APP_NAME } programmgesteuert nutzen zu können."
+      ],
       "Use biometrics to unlock": [
         "Biometrie zum Entsperren verwenden"
       ],
@@ -3286,9 +3304,6 @@
       ],
       "Verification code sent.": [
         "Bestätigungscode gesendet."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Deine ${ PASS_SHORT_APP_NAME }-Einträge offline anzeigen. Zur Aktivierung ist dein Passwort erforderlich."
       ],
       "Viewer": [
         "Betrachter"
@@ -3341,6 +3356,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Du kannst jetzt dein zweites Passwort verwenden, um offline auf ${ PASS_SHORT_APP_NAME } zuzugreifen"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Der Offline-Modus kann jederzeit in den Einstellungen von ${ BRAND_NAME } Pass aktiviert"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Du kannst die Postfächer für diesen Alias nicht ändern."
@@ -4019,6 +4037,9 @@
       "Imported on : ": [
         "Importiert am: "
       ],
+      "In the past week": [
+        "In der vergangenen Woche"
+      ],
       "Include numbers": [
         "Zahlen einschließen"
       ],
@@ -4084,9 +4105,6 @@
       ],
       "Last updated": [
         "Zuletzt aktualisiert"
-      ],
-      "Last week": [
-        "Letzte Woche"
       ],
       "Latest import": [
         "Letzter Import"
@@ -4743,11 +4761,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "2FA für die Organisation erforderlich"
+      "Advanced account protection": [
+        "Erweiterter Kontoschutz"
       ],
-      "SSO integration": [
-        "SSO-Integration"
+      "Command line interface (CLI)": [
+        "Befehlszeilenschnittstelle (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Detaillierte Aktivitätsprotokolle"
+      ],
+      "Enterprise policies": [
+        "Unternehmensrichtlinien"
+      ],
+      "File attachment": [
+        "Dateianhang"
+      ],
+      "Folders and subfolders": [
+        "Ordner und Unterordner"
+      ],
+      "Group sharing": [
+        "Gruppenfreigabe"
+      ],
+      "SIEM integration": [
+        "SIEM-Integration"
+      ],
+      "SSH agent": [
+        "SSH-Agent"
+      ],
+      "SSO and SCIM": [
+        "SSO und SCIM"
       ]
     },
     "Notification": {
@@ -4910,6 +4952,11 @@
       ],
       "You may close this window after saving the file.": [
         "Du kannst dieses Fenster nach dem Speichern der Datei schließen."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Hol dir ${ planName }"
       ]
     },
     "Permission": {
@@ -5241,6 +5288,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Zugriffstoken sind in deinem Abonnement nicht enthalten"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Zugangstoken erfordern ${ PASS_APP_NAME } Plus"
@@ -5659,6 +5709,9 @@
       "None of your items could be imported. See the details below.": [
         "Keiner deiner Einträge konnte importiert werden. Siehe nachfolgende Details."
       ],
+      "Not included in your plan": [
+        "Nicht in deinem Abonnement enthalten"
+      ],
       "Open pagination": [
         "Seitennummerierung öffnen"
       ],
@@ -5841,8 +5894,14 @@
       "Upgrade to check for compromised passwords": [
         "Führe ein Upgrade durch, um nach kompromittierten Passwörtern zu suchen"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Erweitere dein Abo, um nach inaktiven 2FA suchen zu können"
+      ],
       "Upgrade to check for reused passwords": [
         "Umsteigen, um auf wiederverwendete Passwörter prüfen zu können"
+      ],
+      "Upgrade your plan": [
+        "Abonnement erweitern"
       ],
       "Upload": [
         "Hochladen"

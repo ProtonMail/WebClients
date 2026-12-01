@@ -383,6 +383,9 @@
       "Dismiss": [
         "Verwerfen"
       ],
+      "Dismiss notification": [
+        "Benachrichtigung schließen"
+      ],
       "Display navigation bar": [
         "Navigationsleiste anzeigen"
       ],
@@ -397,6 +400,9 @@
       ],
       "Done": [
         "Fertig"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "herabstufen auf ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Herunterladen"
@@ -550,6 +556,9 @@
       ],
       "Go to settings": [
         "Einstellungen öffnen"
+      ],
+      "Go to today": [
+        "Zu heute"
       ],
       "Google Drive": [
         "Google Drive"
@@ -1347,14 +1356,14 @@
         "${ LUMO_APP_NAME } KI-Lizenz"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } Lizenzen"
+        "${ LUMO_APP_NAME } Benutzerlizenzen"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME } Schreibassistent (für ${ quantity } Benutzer)",
         "${ LUMO_SHORT_APP_NAME } Schreibassistent (für ${ quantity } Benutzer)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "Plätze für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten"
+        "Benutzerlizenzen für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten"
       ],
       "${ price } per dedicated server": [
         "${ price } pro dediziertem Server"
@@ -1363,7 +1372,7 @@
         "${ price } pro Domain"
       ],
       "${ price } per seat": [
-        "${ price } pro Benutzer"
+        "${ price } pro Benutzerlizenz"
       ],
       "${ price } per user": [
         "${ price } pro Benutzer"
@@ -1380,13 +1389,17 @@
         "${ seats } ${ LUMO_APP_NAME } Benutzerlizenz",
         "${ seats } ${ LUMO_APP_NAME } Benutzerlizenzen"
       ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } Benutzerlizenz für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten",
+        "${ seats } Benutzerlizenzen für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten"
+      ],
       "${ seats } ${ MEET_APP_NAME } license": [
-        "${ seats } ${ MEET_APP_NAME } Lizenz",
-        "${ seats } ${ MEET_APP_NAME } Lizenzen"
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenz",
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenzen"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } Lizenz für den Schreibassistenten",
-        "${ seats } Lizenzen für den Schreibassistenten"
+        "${ seats } Benutzerlizenz für den Schreibassistenten",
+        "${ seats } Benutzerlizenzen für den Schreibassistenten"
       ],
       "${ users } user": [
         "${ users } Benutzer",
@@ -1414,7 +1427,7 @@
         "Schreibassistent"
       ],
       "Writing assistant seats": [
-        "Lizenzen für Schreibassistenten"
+        "Benutzerlizenzen für Schreibassistenten"
       ]
     },
     "Alert": {
@@ -1475,10 +1488,10 @@
         "Du kannst während des Testzeitraums bis zu ${ TRIAL_MAX_DEDICATED_IPS } dedizierte Server haben."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kannst während des Testzeitraums bis zu ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME }-Lizenzen haben."
+        "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } Lizenzplätze zur Verfügung."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Du kannst während der Testphase bis zu ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } Schreibassistenten-Lizenzen haben."
+        "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Du kannst während des Testzeitraums bis zu ${ TRIAL_MAX_SCRIBE_SEATS } Scribe-Lizenzen haben."
@@ -5144,6 +5157,10 @@
         "${ contactsLength } Kontakt",
         "${ contactsLength } Kontakte"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } Tag",
+        "${ daysRemaining } Tage"
+      ],
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
         "${ DOCS_APP_NAME }- und ${ SHEETS_APP_NAME }-Dateien können nicht direkt heruntergeladen werden und werden nicht in diesem Download enthalten sein. Du kannst die anderen Dateien herunterladen, indem du auf „Download fortsetzen“ klickst."
       ],
@@ -5203,7 +5220,7 @@
         "${ MEET_APP_NAME } ist eine Ende-zu-Ende-verschlüsselte Videokonferenzlösung. Deinem Abonnement hinzufügen, um sichere Meetings abzuhalten."
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } Lizenzen"
+        "${ MEET_APP_NAME } Benutzerlizenzen"
       ],
       "${ normalizedProgress }% completed": [
         "${ normalizedProgress } % abgeschlossen"
@@ -6974,6 +6991,9 @@
       "Writing assistant": [
         "Schreibassistent"
       ],
+      "Writing assistant seats are no longer sold.": [
+        "Benutzerlizenzen für den Schreibassistenten werden nicht mehr verkauft."
+      ],
       "Yes": [
         "Ja"
       ],
@@ -7111,6 +7131,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Dein ${ plan }-Abonnement wird durch ${ PASS_SHORT_APP_NAME } Lifetime ersetzt. Der verbleibende Restbetrag deines Abonnements wird deinem Konto gutgeschrieben. Der ${ PASS_SHORT_APP_NAME } Lifetime Deal hat keine Verlängerungskosten, es handelt sich um eine einmalige Zahlung für lebenslangen Zugang zu ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Dein Zugang wird in Kürze eingeschränkt. Klicke auf ${ subscribeLink }, um die Vorteile von ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } weiterhin nutzen zu können, oder klicke auf ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Dein Konto weist mindestens eine überfällige Rechnung auf. Dein Zugang wird in Kürze eingeschränkt. ${ payInvoiceLink }"
       ],
@@ -7161,6 +7184,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Deine kostenlose Testversion wurde erfolgreich in ein monatliches Abonnement umgewandelt. Dein Verlängerungsdatum ist der ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Deine kostenlose Testphase endet in ${ daysRemainingText }. Klicke auf ${ subscribeLink } vor dem ${ trialEndsOnFormatted }, um deine ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }-Vorteile weiterhin nutzen zu können."
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Möglicherweise ist dein Google Drive leer oder enthält nur Dateien, die nicht unterstützt werden."
@@ -8332,14 +8358,14 @@
         "${ MEET_APP_NAME } Lizenz"
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } Lizenzen"
+        "${ MEET_APP_NAME } Benutzerlizenzen"
       ],
       "${ price } per seat": [
-        "${ price } pro Lizenz"
+        "${ price } pro Benutzerlizenz"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
-        "${ seats } ${ MEET_APP_NAME } Lizenz",
-        "${ seats } ${ MEET_APP_NAME } Lizenzen"
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenz",
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenzen"
       ]
     },
     "meet_2025: Feature": {
@@ -8402,11 +8428,11 @@
     },
     "meet_2025: Info": {
       "${ seats } seat included": [
-        "${ seats } Lizenz enthalten",
-        "${ seats } Lizenzen enthalten"
+        "${ seats } Benutzerlizenz enthalten",
+        "${ seats } Benutzerlizenzen enthalten"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kannst während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-Lizenzen haben."
+        "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
       ]
     },
     "Message": {
@@ -8760,6 +8786,10 @@
       "${ n } custom email domain": [
         "${ n } eigene E-Mail-Domain",
         "${ n } eigene E-Mail-Domains"
+      ],
+      "${ n } device": [
+        "${ n } Gerät",
+        "${ n } Geräte"
       ],
       "${ n } email address": [
         "${ n } E-Mail-Adresse",
@@ -10259,10 +10289,33 @@
         "${ upsellPlanTitle } Abonnement"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Herabstufung bestätigen"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } beibehalten"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } Benutzerkonto",
         "${ n } Benutzerkonten"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } Gerät pro Benutzer",
+        "${ PASS_BASIC_DEVICES } Geräte pro Benutzer"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Bis zu ${ PASS_BASIC_MAX_USERS } Benutzerlizenz(en)",
+        "Bis zu ${ PASS_BASIC_MAX_USERS } Benutzerlizenz(en)"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } Tresor pro Benutzer",
+        "${ PASS_BASIC_VAULTS } Tresore pro Benutzer"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } ist kostenlos. Dein Konto bleibt aktiv. Deine Passwörter, Passkeys und Notizen sind in deinem Tresor sicher gespeichert und jederzeit zum automatischen Ausfüllen bereit."
       ],
       "Activity log": [
         "Ereignisprotokoll"
@@ -10276,8 +10329,34 @@
       "File attachments (up to 10GB)": [
         "Dateianhänge (bis zu 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Kein ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Keine Richtlinienverwaltung"
+      ],
+      "No reporting": [
+        "Nicht gemeldet"
+      ],
       "Team policies": [
         "Gruppenrichtlinien"
+      ],
+      "Unlimited devices": [
+        "Unbegrenzte Anzahl an Geräten"
+      ],
+      "Unlimited seats": [
+        "Unbegrenzte Anzahl an Benutzerlizenzen"
+      ],
+      "Unlimited vaults": [
+        "Unbegrenzte Anzahl Tresore"
+      ],
+      "You'll lose access to:": [
+        "Du verlierst Zugang zu:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Herabstufen auf ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {

@@ -352,9 +352,6 @@
       "Edit vault": [
         "금고 편집"
       ],
-      "Enable": [
-        "활성화"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } 활성화"
       ],
@@ -397,14 +394,14 @@
       "Get mobile apps": [
         "모바일 앱 다운로드"
       ],
-      "Get Pass Business": [
-        "Pass Business 구매"
-      ],
       "Get Pass Plus": [
         "Pass Plus 구매하기"
       ],
       "Get Started": [
         "시작하기"
+      ],
+      "Got it": [
+        "확인"
       ],
       "Hide": [
         "숨기기"
@@ -1726,9 +1723,6 @@
       "${ row.breachCount } breach detected": [
         "${ row.breachCount }개 침해 사례 감지됨"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size }개 선택됨"
-      ],
       "${ trialDaysLeft } day left": [
         "${ trialDaysLeft }일 남음"
       ],
@@ -2647,9 +2641,6 @@
       "Select destination vault": [
         "대상 금고 선택"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "\"${ token.Name }\"이(가) 읽을 수 있는 금고를 선택하세요."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "불러온 금고들을 저장할 곳을 선택하세요."
       ],
@@ -2800,9 +2791,6 @@
       "This setting is enforced by your organization": [
         "이 설정은 사용자의 조직에 의해 강제되어 있습니다."
       ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "선택한 금고에 대한 이 토큰은 읽기 전용입니다. 금고 내 항목을 읽을 수 있으나 편집하거나 공유하거나 타인을 초대할 수는 없습니다. 이 설정을 추후 변경할 수 있습니다."
-      ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "이 금고는 모두에게 공유되지 않습니다. 다른 사람과 공유하려면 사람을 초대하세요."
       ],
@@ -2925,9 +2913,6 @@
       ],
       "Verification code sent.": [
         "인증 코드가 전송되었습니다."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "${ PASS_SHORT_APP_NAME } 항목을 오프라인 상태에서도 확인합니다. 활성화하려면 비밀번호가 필요합니다."
       ],
       "Viewer": [
         "보기"
@@ -3689,9 +3674,6 @@
       "Last updated": [
         "최종 업데이트됨"
       ],
-      "Last week": [
-        "지난 주"
-      ],
       "Latest import": [
         "최근 불러오기"
       ],
@@ -4333,11 +4315,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "조직에 2단계 인증 요구"
-      ],
-      "SSO integration": [
-        "SSO 통합"
+      "Advanced account protection": [
+        "향상된 계정 보호 기능"
       ]
     },
     "Notification": {

@@ -884,6 +884,9 @@
       "Deleting label": [
         "लेबल मिटाया जा रहा है"
       ],
+      "Deny": [
+        "अस्वीकार करें"
+      ],
       "Deny access": [
         "पहुंच अस्वीकार करें"
       ],
@@ -6025,9 +6028,6 @@
       "Advanced protection that goes beyond industry standards": [
         "उन्नत सुरक्षा जो उद्योग मानकों से आगे है"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "50,000+ संगठनों में शामिल हों जो पहले से ही ${ BRAND_NAME } की सुरक्षा से लाभ प्राप्त कर रहे हैं"
-      ],
       "Protect sensitive business information and collaborate securely": [
         "संवेदनशील व्यावसायिक जानकारी की सुरक्षा करें और सुरक्षित रूप से सहयोग करें"
       ],
@@ -10088,6 +10088,10 @@
       ],
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, लेकिन आपके ${ RecoveryContactsLink } के साथ रिकवर किया जा सकता है:"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } दिन",
+        "${ daysRemaining } दिन"
       ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% छूट"
@@ -20142,6 +20146,10 @@
       ]
     },
     "pass_signup_2024: Info": {
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } तिजोरी",
+        "${ PASS_BASIC_VAULTS } तिजोरी"
+      ],
       "Activity log": [
         "गतिविधि लॉग"
       ],

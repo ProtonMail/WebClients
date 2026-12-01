@@ -238,6 +238,9 @@
       "Mnemonic": [
         "Mnemonico"
       ],
+      "Onboarding checklist": [
+        "Checklist di onboarding"
+      ],
       "One-time code": [
         "Codice monouso"
       ],
@@ -246,6 +249,9 @@
       ],
       "Outlook, Apple Mail, and Thunderbird": [
         "Outlook, Apple Mail e Thunderbird"
+      ],
+      "Pass Professional trial": [
+        "Prova gratuita di Pass Professional"
       ],
       "Password reminder": [
         "Promemoria password"
@@ -761,6 +767,9 @@
       "Continue with this password": [
         "Continua con questa password"
       ],
+      "Continue with trial - no payment required": [
+        "Continua con la prova gratuita, senza alcun costo."
+      ],
       "Copy address": [
         "Copia l'indirizzo"
       ],
@@ -932,6 +941,9 @@
       "Deleting label": [
         "Eliminazione dell'etichetta"
       ],
+      "Deny": [
+        "Nega"
+      ],
       "Deny access": [
         "Nega l'accesso"
       ],
@@ -991,6 +1003,9 @@
       ],
       "Done": [
         "Fatto"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "effettua il downgrade a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Scarica"
@@ -1421,6 +1436,9 @@
       "Invite members": [
         "Invita membri"
       ],
+      "Invite teammates": [
+        "Invita colleghi"
+      ],
       "Invite user": [
         "Invita utente"
       ],
@@ -1487,6 +1505,9 @@
       "Manage": [
         "Gestisci"
       ],
+      "Manage account": [
+        "Gestisci account"
+      ],
       "Manage addresses": [
         "Gestisci indirizzi"
       ],
@@ -1516,6 +1537,9 @@
       ],
       "Manage users/addresses": [
         "Gestisci utenti/indirizzi"
+      ],
+      "Manage vaults": [
+        "Gestisci casseforti"
       ],
       "Mark as default": [
         "Segna come predefinito"
@@ -1591,6 +1615,9 @@
       ],
       "No thanks": [
         "No, grazie"
+      ],
+      "No thanks, opt out of the trial": [
+        "No grazie, preferisco rinunciare alla prova gratuita"
       ],
       "No, thanks": [
         "No, grazie"
@@ -1856,6 +1883,9 @@
       "Review changes": [
         "Rivedi le modifiche"
       ],
+      "Review policies": [
+        "Revisiona le politiche"
+      ],
       "Review recovery options": [
         "Esamina le opzioni di recupero"
       ],
@@ -2024,6 +2054,9 @@
       "Set up email forwarding": [
         "Configura l'inoltro delle email"
       ],
+      "Set up SSO": [
+        "Configura SSO"
+      ],
       "Settings": [
         "Consenti"
       ],
@@ -2105,6 +2138,9 @@
       "Skip": [
         "Salta"
       ],
+      "Skip for now": [
+        "Salta per ora"
+      ],
       "Skip to main content": [
         "Passa direttamente al contenuto principale"
       ],
@@ -2158,6 +2194,9 @@
       ],
       "Support": [
         "Supporto"
+      ],
+      "Switch": [
+        "Cambia"
       ],
       "Switch account": [
         "Cambia account"
@@ -5349,6 +5388,9 @@
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Sembra che al tuo file manchi l'intestazione '${ options.fieldName }'."
       ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Gli utenti del tuo piano possono essere invitati solo tramite email. Rimuovi la colonna \"Password\" e riprova."
+      ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Abbiamo rilevato errori in più righe. Controlla il tuo file CSV."
       ]
@@ -6263,8 +6305,8 @@
       "Advanced protection that goes beyond industry standards": [
         "Protezione avanzata che va oltre gli standard aziendali"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "Unisciti alle oltre 50.000 organizzazioni che già si affidano alla sicurezza di ${ BRAND_NAME }"
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "Unisciti alle oltre 100.000 organizzazioni che già beneficiano della sicurezza di ${ BRAND_NAME }"
       ],
       "Protect sensitive business information and collaborate securely": [
         "Proteggi le informazioni aziendali sensibili e collabora in modo sicuro"
@@ -10526,6 +10568,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, ma recuperabile con i tuoi ${ RecoveryContactsLink }:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } giorno",
+        "${ daysRemaining } giorni"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% di sconto"
       ],
@@ -10815,6 +10861,9 @@
       "**${ appName }** is not supported.": [
         "**${ appName }** non è supportato."
       ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** non potrà reimpostare la propria password con questa richiesta. Sei sicuro?"
+      ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }** viene utilizzato anche per accedere a un account ${ BRAND_NAME } separato, al di fuori di ${ MAIL_APP_NAME }."
       ],
@@ -10875,6 +10924,9 @@
       ],
       "A ${ protonSubdomain } is hosted by ${ BRAND_NAME }, which allows you to quickly set up a subdomain. ${ learnMoreLink }": [
         "Un ${ protonSubdomain } è ospitato da ${ BRAND_NAME }, che ti permette di configurare velocemente un sottodominio. ${ learnMoreLink }"
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Bastano pochi semplici passaggi per proteggere la tua organizzazione."
       ],
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Un nome che ti aiuta a identificare dove viene usato, in modo che potrai revocarlo o estenderlo in futuro."
@@ -11385,6 +11437,9 @@
       "Center": [
         "Centra"
       ],
+      "Changed your mind?": [
+        "Hai cambiato idea?"
+      ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Le modifiche alla lingua e al fuso orario predefiniti saranno applicate sul web. Per cambiare le impostazioni predefinite sulle app mobili, vai nelle impostazioni del tuo dispositivo."
       ],
@@ -11530,6 +11585,9 @@
       "Create a secure cloud for ${ memberCount } member": [
         "Crea un cloud sicuro per ${ memberCount } membro",
         "Crea un cloud sicuro per ${ memberCount } membri"
+      ],
+      "Create account": [
+        "Crea account"
       ],
       "Create an account": [
         "Crea un account"
@@ -12000,6 +12058,9 @@
       "Expires on ${ ExpMonth }/${ ExpYear }": [
         "Scade il ${ ExpMonth }/${ ExpYear }"
       ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "Scopri alias illimitati, casseforti di gruppo, SSO e criteri di amministrazione. Il tutto senza alcun impegno."
+      ],
       "Facebook": [
         "Facebook"
       ],
@@ -12417,6 +12478,9 @@
       "Invite your partner, a friend, or whoever you're sharing your ${ protonDuoPlanName } plan with.": [
         "Invita il tuo partner, un amico, o chiunque altro con cui condividere il tuo piano ${ protonDuoPlanName }."
       ],
+      "Invite your team to join": [
+        "Invita il tuo team a unirsi"
+      ],
       "Invited": [
         "Invitato"
       ],
@@ -12501,6 +12565,9 @@
       "Let your contacts know you care about their privacy.": [
         "Fai sapere ai tuoi contatti che ti interessa la loro privacy."
       ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "Consenti al tuo team di accedere con il provider di identità esistente anziché con una password separata ${ PASS_APP_NAME }."
+      ],
       "Let's get started by pressing the New group button above": [
         "Iniziamo premendo il pulsante Nuovo gruppo qui sopra"
       ],
@@ -12572,6 +12639,9 @@
       ],
       "Manage how users can access your ${ BRAND_NAME } organization with single sign-on.": [
         "Gestisci la modalità di accesso degli utenti alla tua organizzazione ${ BRAND_NAME } tramite single sign-on."
+      ],
+      "Manage passwords & vaults": [
+        "Gestisci password e casseforti"
       ],
       "Manage the companies you're responsible for.": [
         "Gestisci le aziende di cui sei responsabile"
@@ -12753,6 +12823,9 @@
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "Il tuo altro account ${ BRAND_NAME } rimane invariato."
       ],
+      "Nothing happens automatically.": [
+        "Nulla avviene automaticamente."
+      ],
       "Number of dedicated servers in the organization": [
         "Numero di server dedicati nell'organizzazione"
       ],
@@ -12819,6 +12892,9 @@
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Apri le tue impostazioni di Safari per l'estensione e verifica che i permessi del sito siano attivati per i domini di ${ BRAND_NAME }"
       ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "Puoi disattivare l'abbonamento in qualsiasi momento: tornerai al piano gratuito ${ freePlanName }. Tutti gli elementi che superano i limiti del piano gratuito rimarranno visibili in sola lettura."
+      ],
       "or ${ selectFileButton }": [
         "o ${ selectFileButton }"
       ],
@@ -12847,6 +12923,9 @@
       ],
       "Organization size": [
         "Dimensione dell'organizzazione"
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "Organizza gli accessi in casseforti condivise e controlla chi, all'interno del tuo team, può accedervi."
       ],
       "Organize your dedicated servers into Gateways and decide which members can access them.": [
         "Organizza i tuoi server dedicati in Gateway e decidi quali membri possono accedervi."
@@ -13132,6 +13211,9 @@
       "Review and export the data for reporting or client invoicing.": [
         "Controlla ed esporta i dati per la rendicontazione o la fatturazione ai clienti."
       ],
+      "Review your policies": [
+        "Revisiona le tue politiche"
+      ],
       "Right to Left": [
         "Da destra a sinistra"
       ],
@@ -13233,6 +13315,9 @@
       ],
       "Set password": [
         "Imposta la password"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "Imposta i requisiti per le password, l'applicazione dell'autenticazione a due fattori e le regole di condivisione per proteggere le casseforti del tuo team."
       ],
       "Set the name and allocated licenses": [
         "Imposta il nome e le licenze assegnate"
@@ -13355,6 +13440,9 @@
       ],
       "Step ${ step }/${ totalSteps }": [
         "Passo ${ step }/${ totalSteps }"
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "Smetti di condividere le password via email o chat. Invita i colleghi a una cassaforte di gruppo crittografata e gestisci l'accesso da un'unica piattaforma."
       ],
       "Storage allocated to other users in this organisation": [
         "Spazio di archiviazione allocato ad altri utenti in questa organizzazione"
@@ -13880,8 +13968,14 @@
       "Try ${ productName } totally risk free - if for any reason you change your mind, you'll receive a full refund. No questions asked.": [
         "Prova ${ productName } senza alcun rischio: se per qualsiasi motivo cambi idea, riceverai un rimborso completo. Nessuna domanda."
       ],
+      "Try everything free until ${ formattedDate }.": [
+        "Prova tutto gratuitamente fino al ${ formattedDate }."
+      ],
       "Try recovering your account from a **device or browser where you have signed in before**, as it may be possible from there:": [
         "Prova a recuperare il tuo account da un **dispositivo o browser in cui ti sei già autenticato**, poiché potrebbe essere possibile da lì:"
+      ],
+      "Turn on SSO": [
+        "Attiva SSO"
       ],
       "Two-factor authentication": [
         "Autenticazione a due fattori"
@@ -14209,6 +14303,9 @@
       ],
       "Welcome": [
         "Ti diamo il benvenuto"
+      ],
+      "Welcome offer": [
+        "Offerta di benvenuto"
       ],
       "We’ll send a reset code to ${ boldValue }.": [
         "Invieremo un codice di reimpostazione a ${ boldValue }."
@@ -14619,6 +14716,9 @@
       "You're now signed in on your TV.": [
         "Ora hai effettuato l'accesso sulla tua TV."
       ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "Hai creato il tuo ${ PASS_APP_NAME } per account Business. È qui che tutto ha inizio: casseforti, colleghi e tutti gli accessi in un unico posto."
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "Hai attivato l'inoltro su ${ MAX_SYNC_PAID_USER } indirizzo Gmail. Per aggiungerne un altro, prima disattiva uno di questi.",
         "Hai attivato l'inoltro su ${ MAX_SYNC_PAID_USER } indirizzi Gmail. Per aggiungerne un altro, prima disattiva uno di questi."
@@ -14646,6 +14746,9 @@
       ],
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "I tuoi account ${ VPN_APP_NAME } e ${ MAIL_APP_NAME } sono collegati. Per eliminarli entrambi, accedi a ${ loginLink } ed elimina il tuo account da lì."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Il tuo accesso verrà presto limitato. Clicca ${ subscribeLink } per mantenere i vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } oppure effettua il downgrade su ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Il tuo account ha una fattura scaduta. Il tuo accesso sarà presto limitato. ${ payInvoiceLink }"
@@ -14715,6 +14818,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "La tua prova gratuita è stata convertita con successo in un abbonamento mensile. La tua data di rinnovo è il ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La tua prova gratuita terminerà tra ${ daysRemainingText }. Iscriviti a ${ subscribeLink } prima di ${ trialEndsOnFormatted } per mantenere i tuoi vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Il tuo account Gmail è collegato a questo indirizzo ${ MAIL_APP_NAME }"
@@ -14797,6 +14903,9 @@
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "La tua prova terminerà tra ${ timeRemaining }."
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "La prova gratuita non si trasformerà automaticamente in un piano a pagamento senza il tuo esplicito consenso. Ti verrà inviata una notifica prima della scadenza."
       ],
       "YouTube": [
         "YouTube"
@@ -18230,6 +18339,57 @@
         "Accedi"
       ]
     },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } ha richiesto la reimpostazione della password per il proprio account ${ BRAND_NAME }."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } membro ha bisogno della tua approvazione.",
+        "${ n } membri hanno bisogno della tua approvazione."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } membro ha richiesto la reimpostazione della password.",
+        "${ n } membri hanno richiesto la reimpostazione della password."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } è in attesa della tua approvazione.",
+        "${ n } utenti sono in attesa della tua approvazione."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } utente ha richiesto la reimpostazione della password per il proprio account ${ BRAND_NAME }.",
+        "${ n } utenti hanno richiesto la reimpostazione della password per il loro account ${ BRAND_NAME }."
+      ],
+      "Approve": [
+        "Approva"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Approva solo dopo aver confermato la richiesta con l'utente. Quest'ultimo potrà quindi impostare una nuova password."
+      ],
+      "Approve password reset?": [
+        "Approvare la reimpostazione della password?"
+      ],
+      "Approve password resets?": [
+        "Approvare la reimpostazione della password?"
+      ],
+      "Approve requests?": [
+        "Approvare le richieste?"
+      ],
+      "Deny": [
+        "Nega"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Inserisci il codice di conferma visualizzato sullo schermo dell'utente."
+      ],
+      "Password reset request approved": [
+        "Richiesta di reimpostazione della password approvata"
+      ],
+      "Password reset request denied": [
+        "Richiesta di reimpostazione della password negata"
+      ],
+      "Requested at": [
+        "Richiesto alle"
+      ]
+    },
     "Members table usage": {
       "Gateway Monitor is off": [
         "Il monitoraggio dei gateway è disabilitato"
@@ -18732,6 +18892,10 @@
       "${ n } custom email domain": [
         "${ n } dominio email personalizzato",
         "${ n } domini email personalizzati"
+      ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivi"
       ],
       "${ n } email address": [
         "${ n } indirizzo email",
@@ -19287,6 +19451,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Per una gestione delle password e protezione dell'identità di livello superiore."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis per sempre per i piccoli team che desiderano condividere account e gestire gli utenti in modo sicuro."
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Se elimini il tuo account, perdi tutti i vantaggi del piano ${ visionary } e non sarà più disponibile se crei un nuovo account."
@@ -20920,6 +21087,9 @@
       "Encrypted password manager that also protects your identity": [
         "Gestore di password crittografato che protegge anche la tua identità"
       ],
+      "End-to-end encrypted": [
+        "Crittografato end-to-end"
+      ],
       "Enter a display name for **${ username }**. This is what your users will see when you change their permissions or share data with them.": [
         "Inserisci un nome per **${ username }**. Verrà mostrato ai tuoi utenti quando cambi le loro autorizzazioni o condividi dati con loro."
       ],
@@ -20971,11 +21141,17 @@
       "Open source and audited": [
         "Open source e verificato"
       ],
+      "Open source and independently audited": [
+        "Software open source e sottoposto a verifica indipendente."
+      ],
       "Open-source and audited": [
         "Codice open source ed esaminabile"
       ],
       "Passkeys supported on all devices": [
         "Passkey supportate su tutti i dispositivi"
+      ],
+      "Password security your whole team will actually use": [
+        "Sicurezza delle password che tutto il tuo team utilizzerà effettivamente"
       ],
       "per month": [
         "al mese"
@@ -20992,11 +21168,17 @@
       "Preparing your recovery phrase": [
         "Preparazione della tua frase di recupero"
       ],
+      "Protected by Swiss privacy law": [
+        "Protetto dalla legge svizzera sulla privacy"
+      ],
       "Protected by Swiss privacy laws": [
         "Ti protegge la legislazione svizzera sulla privacy"
       ],
       "Save your recovery phrase to continue": [
         "Salva la tua frase di recupero per continuare"
+      ],
+      "Secure account sharing for teams": [
+        "Condivisione sicura degli account per i team"
       ],
       "Secure vault sharing": [
         "Condivisione sicura della cassaforte"
@@ -21018,6 +21200,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Inizia a utilizzare ${ PASS_APP_NAME }"
+      ],
+      "Strong unique passwords in one click": [
+        "Password sicure e univoche con un solo clic"
       ],
       "The offer you selected is not available for ${ currentPlanTitle } subscribers.": [
         "L'offerta che hai selezionato non è disponibile per gli abbonati a ${ currentPlanTitle }."
@@ -21081,10 +21266,41 @@
         "Per gli individui"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Conferma il downgrade"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Mantieni ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } account utente",
         "${ n } account utente"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } dispositivo",
+        "${ PASS_BASIC_DEVICES } dispositivi"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo per utente",
+        "${ PASS_BASIC_DEVICES } dispositivi per utente"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze",
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } cassaforte",
+        "${ PASS_BASIC_VAULTS } casseforti"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cassaforte per utente",
+        "${ PASS_BASIC_VAULTS } casseforti per utente"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } è gratuito. Il tuo account rimane attivo. Le tue password, le tue passkey e le tue note sono al sicuro nella tua cassaforte e pronte per il riempimento automatico."
       ],
       "Activity log": [
         "Registro delle attività"
@@ -21098,14 +21314,55 @@
       "Advanced alias features (powered by SimpleLogin)": [
         "Funzionalità alias avanzate (fornite da SimpleLogin)"
       ],
+      "Detailed activity logs": [
+        "Log dettagliati delle attività"
+      ],
+      "Enterprise policies": [
+        "Politiche aziendali"
+      ],
       "File attachments (up to 10GB)": [
         "Allegati di file (fino a 10 GB)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nessun ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Nessuna gestione delle politiche"
+      ],
+      "No reporting": [
+        "Nessuna segnalazione"
       ],
       "One-time payment, lifetime deal": [
         "Pagamento una tantum, promo per sempre"
       ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Oppure rimani su ${ PLAN_NAMES[PLANS.PASS_BASIC] }, gratis per sempre: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO e SCIM"
+      ],
       "Team policies": [
         "Politiche del Team"
+      ],
+      "Unlimited devices": [
+        "Dispositivi illimitati"
+      ],
+      "Unlimited seats": [
+        "Licenze illimitate"
+      ],
+      "Unlimited vaults": [
+        "Casseforti illimitate"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Effettua l’upgrade a ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Perderai l'accesso a:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Effettua l'upgrade a ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -22026,6 +22283,11 @@
       ],
       "Secondary time zone": [
         "Fuso orario secondario"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } di ${ total }"
       ]
     },
     "Property": {
@@ -25229,6 +25491,11 @@
         "Scopri come ottenere un link per il calendario privato."
       ]
     },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Per iscriverti a un calendario esterno o pubblico e ai suoi aggiornamenti, inserisci l'URL. Una versione di sola lettura del calendario verrà aggiunta alla sezione Altri calendari."
+      ]
+    },
     "Subscribed calendar section description": {
       "Add public, external, or shared calendars.": [
         "Aggiungi calendari pubblici, esterni o condivisi."
@@ -26957,6 +27224,9 @@
       "Create a new password": [
         "Crea una nuova password"
       ],
+      "Create account": [
+        "Crea account"
+      ],
       "Create Gateway": [
         "Crea Gateway"
       ],
@@ -27131,6 +27401,9 @@
       ],
       "Deny access to user?": [
         "Negare l'accesso all'utente?"
+      ],
+      "Deny password reset?": [
+        "Negare la reimpostazione della password?"
       ],
       "Deploy device profile to your devices": [
         "Distribuisci il profilo del dispositivo sui tuoi dispositivi"
@@ -27406,6 +27679,9 @@
       "Find email or username": [
         "Trova email o nome utente"
       ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "Completare la configurazione di ${ PASS_APP_NAME }"
+      ],
       "Folders": [
         "Cartelle"
       ],
@@ -27453,6 +27729,9 @@
       ],
       "Get ${ planMaxSpace } storage for your files, photos and documents with ${ planName }. ${ upgradeButton }": [
         "Ottieni ${ planMaxSpace } archiviazione per i tuoi file, foto e documenti con ${ planName }. ${ upgradeButton }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Ottieni ${ trialPlanName } gratuitamente fino al ${ formattedDate }."
       ],
       "Get ${ VPN_APP_NAME } on your TV": [
         "Ottieni ${ VPN_APP_NAME } sulla tua TV"
@@ -27629,6 +27908,9 @@
       "Invite friends. Get credits.": [
         "Invita amici. Ottieni crediti."
       ],
+      "Invite your team": [
+        "Invita il tuo team"
+      ],
       "Invoices": [
         "Fatture"
       ],
@@ -27688,6 +27970,9 @@
       ],
       "Manage managers": [
         "Gestisci i manager"
+      ],
+      "Manage passwords & vaults": [
+        "Gestisci password e casseforti"
       ],
       "Messages": [
         "Messaggi"
@@ -28049,6 +28334,9 @@
       "Reverse charge not supported": [
         "Inversione contabile non supportata"
       ],
+      "Review your organization's policies": [
+        "Revisiona le politiche della tua organizzazione"
+      ],
       "Revoke certificate?": [
         "Revoca il certificato?"
       ],
@@ -28123,6 +28411,9 @@
       ],
       "Service accounts": [
         "Account di servizio"
+      ],
+      "Session limit reached": [
+        "Limite di sessioni raggiunto"
       ],
       "Session management": [
         "Gestione delle sessioni"
@@ -28391,6 +28682,9 @@
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Attiva ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Turn on single sign-on": [
+        "Attiva single sign-on"
       ],
       "Two-factor authentication": [
         "Autenticazione a due fattori"

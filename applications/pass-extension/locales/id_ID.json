@@ -343,9 +343,6 @@
       "Edit vault": [
         "Sunting brankas"
       ],
-      "Enable": [
-        "Aktifkan"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktifkan ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -388,14 +385,14 @@
       "Get mobile apps": [
         "Dapatkan aplikasi seluler"
       ],
-      "Get Pass Business": [
-        "Dapatkan Pass Business"
-      ],
       "Get Pass Plus": [
         "Dapatkan Pass Plus"
       ],
       "Get Started": [
         "Mulai"
+      ],
+      "Got it": [
+        "Dimengerti"
       ],
       "Hide": [
         "Sembunyikan"
@@ -1675,9 +1672,6 @@
       "${ row.breachCount } breach detected": [
         "${ row.breachCount } pembobolan terdeteksi"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } dipilih"
-      ],
       "${ trialDaysLeft } day left": [
         "${ trialDaysLeft } hari tersisa"
       ],
@@ -2560,9 +2554,6 @@
       "Select destination vault": [
         "Pilih brankas tujuan"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Pilih brankas yang dapat dibaca oleh \"${ token.Name }\"."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "Pilih lokasi penyimpanan brankas yang Anda impor."
       ],
@@ -2709,9 +2700,6 @@
       ],
       "This setting is enforced by your organization": [
         "Pengaturan ini diwajibkan oleh organisasi Anda"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Token ini mendapatkan akses baca saja ke brankas yang dipilih. Token ini dapat membaca item, tetapi tidak dapat mengedit, membagikan brankas, atau mengundang orang lain. Setelan ini dapat diubah nanti."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Brankas ini sedang tidak dibagikan dengan siapa pun. Undang orang untuk membagikannya dengan orang lain."
@@ -3584,9 +3572,6 @@
       "Last updated": [
         "Terakhir diperbarui"
       ],
-      "Last week": [
-        "Minggu lalu"
-      ],
       "Latest import": [
         "Impor terkini"
       ],
@@ -4228,11 +4213,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "2FA wajib bagi organisasi"
-      ],
-      "SSO integration": [
-        "Integrasi SSO"
+      "Advanced account protection": [
+        "Perlindungan akun tingkat lanjut"
       ]
     },
     "Notification": {

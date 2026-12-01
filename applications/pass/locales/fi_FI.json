@@ -340,9 +340,6 @@
       "Edit vault": [
         "Muokkaa holvia"
       ],
-      "Enable": [
-        "Käytä"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Ota ${ DARK_WEB_MONITORING_NAME } käyttöön"
       ],
@@ -385,9 +382,6 @@
       "Get mobile apps": [
         "Hanki mobiilisovellukset"
       ],
-      "Get Pass Business": [
-        "Hanki Pass Business"
-      ],
       "Get Pass Plus": [
         "Hanki Pass Plus"
       ],
@@ -396,6 +390,9 @@
       ],
       "Go back": [
         "Takaisin"
+      ],
+      "Got it": [
+        "Selvä"
       ],
       "Hide": [
         "Piilota"
@@ -1650,9 +1647,6 @@
         "${ row.breachCount } tietomurto on havaittu",
         "${ row.breachCount } tietomurtoa on havaittu"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } valittu"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } jäsen)",
         "(${ memberCount } jäsentä)"
@@ -2451,9 +2445,6 @@
       "Select destination vault": [
         "Valitse kohdeholvi"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Valitkaa holvit, joita tunniste \"${ token.Name }\" voi lukea."
-      ],
       "Select vault to share": [
         "Valitse jaettava holvi"
       ],
@@ -2604,9 +2595,6 @@
       ],
       "This setting is enforced by your organization": [
         "Tämä asetus on organisaatiosi pakottama"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Tämä tunniste saa vain lukuoikeuden valitsemiinne holveihin. Se voi lukea kohteita, mutta ei voi muokata niitä, jakaa holveja tai kutsua muita. Voitte muuttaa tätä myöhemmin."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Holvia ei ole tällä hetkellä jaettu kenellekään. Jaa se muille lähettämällä kutsuja."
@@ -3479,9 +3467,6 @@
       "Last updated": [
         "Päivitetty viimeksi"
       ],
-      "Last week": [
-        "Viikon sisällä"
-      ],
       "Latest import": [
         "Edellinen tuonti"
       ],
@@ -4160,11 +4145,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Vaadi organisaatiolle 2FA"
-      ],
-      "SSO integration": [
-        "SSO-integraatio"
+      "Advanced account protection": [
+        "Edistynyt tilin suojaus"
       ]
     },
     "Notification": {

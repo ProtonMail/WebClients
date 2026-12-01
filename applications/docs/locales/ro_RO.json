@@ -178,6 +178,9 @@
       "Dismiss notification": [
         "Închidere notificare"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "retrogradați la ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Descărcare"
       ],
@@ -558,6 +561,9 @@
       ],
       "Submit": [
         "Trimitere"
+      ],
+      "Subscribe": [
+        "Abonare"
       ],
       "Subscribe now": [
         "Abonați-vă acum"
@@ -2711,6 +2717,24 @@
       "The address might be misspelled": [
         "Adresa ar putea fi scrisă greșit"
       ],
+      "The comment thread wasn't deleted.": [
+        "Firul de comentarii nu a fost șters."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Firul de comentarii nu a fost redeschis."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Firul de comentarii nu a fost redeschis: a fost șters."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Firul de comentarii nu a fost rezolvat."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Firul de comentarii nu a fost soluționat: a fost șters."
+      ],
+      "The comment wasn't deleted.": [
+        "Comentariul nu a fost șters."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Documentul pe care încercați să-l convertiți este prea mare. Acest lucru se poate întâmpla dacă documentul are un număr mare de imagini sau alte fișiere media. Reîncercați cu un document mai mic."
       ],
@@ -2722,6 +2746,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Legătura web către element nu a putut fi ștearsă."
+      ],
+      "The suggestion wasn't accepted.": [
+        "Sugestia nu a fost acceptată."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Sugestia nu a fost acceptată: firul său de conversație a fost șters."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Sugestia nu a fost refuzată."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Sugestia nu a fost respinsă: firul de conversație a fost șters."
+      ],
+      "The suggestion wasn't restored.": [
+        "Sugestia nu a fost restaurată."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Sugestia nu a fost restaurată: firul său de discuție a fost șters."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Fișierul încărcat nu corespunde cu originalul. Reîncercați."
@@ -2843,8 +2885,26 @@
       "You do not have access to this shared item": [
         "Nu aveți acces la acest articol."
       ],
+      "Your comment wasn't saved.": [
+        "Comentariul nu a fost salvat."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Modificarea comentariului nu a fost salvată."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Editarea nu s-a salvat: comentariul sau firul său de conversație a fost șters."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Ultima modificare este prea mare pentru a fi salvată, așa că editarea este dezactivată. Copiați tot ce aveți nevoie, apoi reîncarcați pagina."
+      ],
+      "Your reply wasn't saved.": [
+        "Răspunsul nu a fost salvat."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Răspunsul nu a fost salvat: firul de comentarii a fost șters."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Sugestia nu a fost salvată, așa că nimeni nu o poate accepta sau respinge."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Dispozitiv nedecriptabil"
@@ -3077,6 +3137,11 @@
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "Tehnologia de criptare ${ BRAND_NAME } semnifică faptul că nimeni nu vă poate accesa parola - nici măcar noi."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } zi",
+        "${ daysRemaining } zile",
+        "${ daysRemaining } de zile"
       ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } vă permite să colaborați în timp real cu criptare bilaterală pentru confidențialitate completă. Creați o copie pentru a începe editarea sau cereți proprietarului accesul la editare."
@@ -3873,6 +3938,9 @@
       "What do you want to do?": [
         "Ce doriți să faceți?"
       ],
+      "What you wrote:": [
+        "Ce ați scris:"
+      ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Când se deschide dialogul, modificați „Destinația” cu „Salvare ca PDF”, apoi apăsați pe «Salvare»."
       ],
@@ -3962,12 +4030,6 @@
         "Se va factura apoi la fiecare ${ renewCycle } luni cu ${ renewAmountStr }. Puteți anula oricând.",
         "Se va factura apoi la fiecare ${ renewCycle } de luni cu ${ renewAmountStr }. Puteți anula oricând."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Urmează să refuzați invitația de a vă alătura albumului ${ invitationName }. Dacă veți continua, nu îl veți putea accesa decât dacă proprietarul vă invită din nou. Continuați?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Urmează să refuzați invitația de a accesa folderul „${ invitationName }”. Dacă veți continua, nu îl veți putea accesa decât dacă proprietarul vă invită din nou. Continuați?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Urmează să refuzați invitația de a vă alătura articolului ${ invitationName }. Dacă veți continua, nu îl veți putea accesa decât dacă proprietarul vă invită din nou. Continuați?"
       ],
@@ -3976,6 +4038,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Abonamentul ${ plan } va fi înlocuit cu ${ PASS_SHORT_APP_NAME } pe viață. Soldul rămas din abonament va fi restituit în cont. Oferta pe viață ${ PASS_SHORT_APP_NAME } nu are preț de reînnoire, este o plată unică pentru acces pe viață la ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Accesul vă va fi restricționat în curând. ${ subscribeLink } pentru a păstra beneficiile ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } sau ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Acest cont are cel puțin o factură restantă. În curând accesul va fi restricționat. ${ payInvoiceLink }"
@@ -4003,6 +4068,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "Adresa va fi folosită doar pentru această verificare unică."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Perioada de probare gratuită se va încheia peste ${ daysRemainingText }. ${ subscribeLink } înainte de ${ trialEndsOnFormatted } pentru a păstra beneficiile din ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Informațiile v-au fost găsite la ${ displayedDate }"
@@ -4717,6 +4785,11 @@
         "${ n } domenii personale de e-mail",
         "${ n } de domenii personale de e-mail"
       ],
+      "${ n } device": [
+        "Dispozitive: ${ n }",
+        "Dispozitive: ${ n }",
+        "Dispozitive: ${ n }"
+      ],
       "${ n } email address": [
         "O adresă de e-mail",
         "${ n } adrese de e-mail/aliasuri",
@@ -5241,6 +5314,9 @@
       "For next-level password management and identity protection.": [
         "Pentru gestionarea parolelor și protejării identității la un nivel superior."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuit pe termen nelimitat pentru echipele mici, pentru a partaja conturi în mod securizat și a gestiona utilizatori."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Plătiți o dată, vă securizați parolele și identitatea permanent."
       ],
@@ -5568,9 +5644,6 @@
       "\"${ newName }\" renamed successfully": [
         "„${ newName }” a fost redenumit."
       ],
-      "\"Document deleted permanently": [
-        "Documentul a fost șters permanent."
-      ],
       "${ count } item could not be moved to trash": [
         "Articole care nu s-au putut muta: ${ count }",
         "Articole care nu s-au putut muta: ${ count }",
@@ -5614,23 +5687,20 @@
       "Cannot load next page": [
         "Nu s-a putut încărca pagina următoare."
       ],
+      "Document deleted permanently": [
+        "Documentul a fost șters permanent."
+      ],
       "Document moved to trash": [
         "Documentul a fost mutat în gunoi."
       ],
       "Document restored from trash": [
         "Documentul a fost restaurat din gunoi."
       ],
-      "Failed to accept share invitation": [
-        "Eșuare acceptare invitație partajată"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Aplicarea fișierului a eșuat. Verificați fișierul și reîncercați."
       ],
       "Failed to delete document": [
         "Ștergerea documentului a eșuat."
-      ],
-      "Failed to load invitation details": [
-        "Încărcarea detaliilor invitației a eșuat."
       ],
       "Failed to load saved items": [
         "Încărcarea articolelor salvate a eșuat."
@@ -5640,9 +5710,6 @@
       ],
       "Failed to reject invitation": [
         "Refuzarea invitației a eșuat."
-      ],
-      "Failed to reject share invitation": [
-        "Eșuare refuzare invitație la partajare."
       ],
       "Failed to rename document": [
         "Redenumirea documentului a eșuat."
@@ -5691,12 +5758,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Setare actualizată. Editorii nu pot schimba permisiunile sau partaja."
-      ],
-      "Share invitation accepted successfully": [
-        "Invitația partajată a fost acceptată"
-      ],
-      "Share invitation declined": [
-        "Invitația la partajare a fost refuzată."
       ],
       "The link to your item was deleted": [
         "Legătura către element a fost ștearsă."
@@ -5923,11 +5984,37 @@
         "Partajare sigură seif, articole și legături web"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmare modificare la plan inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Păstrez ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "Conturi de utilizatori: ${ n }",
         "Conturi de utilizatori: ${ n }",
         "Conturi de utilizatori: ${ n }"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispozitiv per utilizator",
+        "${ PASS_BASIC_DEVICES } dispozitive per utilizator",
+        "${ PASS_BASIC_DEVICES } de dispozitive per utilizator"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limită de ${ PASS_BASIC_MAX_USERS } licență",
+        "Limită de ${ PASS_BASIC_MAX_USERS } licențe",
+        "Limită de ${ PASS_BASIC_MAX_USERS } de licențe"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } seif per utilizator",
+        "${ PASS_BASIC_VAULTS } seifuri per utilizator",
+        "${ PASS_BASIC_VAULTS } de seifuri per utilizator"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } este gratuit. Contul vă rămâne activ. Parolele, cheile de acces și notițele vă sunt în siguranță în seiful personal, gata pentru completarea automată."
       ],
       "Activity log": [
         "Jurnal activitate"
@@ -5941,8 +6028,34 @@
       "File attachments (up to 10GB)": [
         "Fișiere atașate (până la 10 GiB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Fără ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Fără gestionare politici"
+      ],
+      "No reporting": [
+        "Fără raportare"
+      ],
       "Team policies": [
         "Politicile echipei"
+      ],
+      "Unlimited devices": [
+        "Dispozitive nelimitate"
+      ],
+      "Unlimited seats": [
+        "Licențe nelimitate"
+      ],
+      "Unlimited vaults": [
+        "Seifuri nelimitate"
+      ],
+      "You'll lose access to:": [
+        "Veți pierde accesul la:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Retrogradare la ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {

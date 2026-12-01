@@ -2207,6 +2207,11 @@
         "más filas en la parte inferior"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "No se han podido pegar algunas imágenes. Copia la imagen o descárgala y pega el archivo."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Aplicar"
@@ -2262,11 +2267,32 @@
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Mostrar en la barra de estado"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, no aplicable"
+      ],
       "Average": [
         "Promedio"
       ],
+      "Copy": [
+        "Copiar"
+      ],
+      "Copy formula": [
+        "Copiar fórmula"
+      ],
+      "Copy value": [
+        "Copiar valor"
+      ],
       "Count": [
         "Recuento"
+      ],
+      "Count numbers": [
+        "Contar números"
+      ],
+      "Detach from selection": [
+        "Desvincular de la selección"
       ],
       "Max": [
         "Máx"
@@ -2274,8 +2300,20 @@
       "Min": [
         "Mín"
       ],
+      "Pin by the selection": [
+        "Anclar a la selección"
+      ],
+      "Selection summary": [
+        "Resumen de la selección"
+      ],
       "Sum": [
         "Suma"
+      ],
+      "Summary": [
+        "Resumen"
+      ],
+      "Unpin from selection": [
+        "Desanclar de la selección"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2413,11 +2451,23 @@
       "Horizontal axis title": [
         "Título del eje horizontal"
       ],
+      "Labels": [
+        "Etiquetas"
+      ],
+      "Level ${ level }": [
+        "Nivel ${ level }"
+      ],
       "Name": [
         "Nombre"
       ],
+      "Parent labels": [
+        "Etiquetas principales"
+      ],
       "Range": [
         "Rango"
+      ],
+      "Remove level ${ level }": [
+        "Eliminar nivel ${ level }"
       ],
       "Save": [
         "Guardar"
@@ -2442,6 +2492,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Mostrar datos en filas y columnas ocultas"
+      ],
+      "Size": [
+        "Tamaño"
+      ],
+      "Use first row as headers": [
+        "Usar la primera fila como encabezados"
       ],
       "Value": [
         "Valor"

@@ -355,9 +355,6 @@
       "Edit vault": [
         "Редагувати сховище"
       ],
-      "Enable": [
-        "Увімкнути"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Увімкнути ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -403,9 +400,6 @@
       "Get mobile apps": [
         "Отримати програму для мобільного пристрою"
       ],
-      "Get Pass Business": [
-        "Отримати Pass Business"
-      ],
       "Get Pass Plus": [
         "Отримати Pass Plus"
       ],
@@ -417,6 +411,9 @@
       ],
       "Go to today": [
         "Перейти до сьогоднішнього дня"
+      ],
+      "Got it": [
+        "Зрозуміло"
       ],
       "Hide": [
         "Сховати"
@@ -1747,9 +1744,6 @@
         "Виявлено ${ row.breachCount } витоків",
         "Виявлено ${ row.breachCount } витоків"
       ],
-      "${ selectedShareIds.size } selected": [
-        "Вибрано: ${ selectedShareIds.size }"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } учасник)",
         "(${ memberCount } учасники)",
@@ -2581,9 +2575,6 @@
       "Select destination vault": [
         "Виберіть місце призначення"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Виберіть сховища, які \"${ token.Name }\" може читати."
-      ],
       "Select vault to share": [
         "Виберіть сховище для спільного доступу"
       ],
@@ -2742,9 +2733,6 @@
       ],
       "This setting is enforced by your organization": [
         "Це налаштування активовано до вашої організації"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Цей токен отримує доступ лише для читання до вибраних вами сховищ. Він може читати елементи, але не може змінювати їх, ділитися сховищами або запрошувати інших. Ви зможете змінити це пізніше."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Це сховище зараз не поділене з ким-небудь. Запросіть людей поділитися ним з іншими."
@@ -3680,9 +3668,6 @@
       "Last updated": [
         "Востаннє оновлено"
       ],
-      "Last week": [
-        "Минулого тижня"
-      ],
       "Latest import": [
         "Останній імпорт"
       ],
@@ -4389,11 +4374,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Вимагати двоетапну автентифікацію для організації"
-      ],
-      "SSO integration": [
-        "Інтеграція SSO"
+      "Advanced account protection": [
+        "Розширений захист облікового запису"
       ]
     },
     "Notification": {

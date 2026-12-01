@@ -523,6 +523,9 @@
       "Submit": [
         "დამტკიცება"
       ],
+      "Subscribe": [
+        "გამოწერა"
+      ],
       "Subscribe now": [
         "გამოიწერეთ ახლავე"
       ],
@@ -3414,12 +3417,6 @@
         "ამის შემდეგ გადახდა განხორციელდება ყოველ ${ renewCycle } თვეში, ${ renewAmountStr } ოდენობით. შეგიძლიათ გააუქმოთ ნებისმიერ დროს.",
         "ამის შემდეგ გადახდა განხორციელდება ყოველ ${ renewCycle } თვეში, ${ renewAmountStr } ოდენობით. შეგიძლიათ გააუქმოთ ნებისმიერ დროს."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "თქვენ აპირებთ უარყოთ მოწვევა ალბომში „${ invitationName }“ გასაწევრიანებლად. თუ გააგრძელებთ, მასზე წვდომას ვერ შეძლებთ, სანამ მფლობელი ხელახლა არ მოგიწვევთ. დარწმუნებული ხართ, რომ გსურთ გაგრძელება?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "თქვენ აპირებთ უარყოთ მოწვევა საქაღალდეში „${ invitationName }“ გასაწევრიანებლად. თუ გააგრძელებთ, მასზე წვდომას ვერ შეძლებთ, სანამ მფლობელი ხელახლა არ მოგიწვევთ. დარწმუნებული ხართ, რომ გსურთ გაგრძელება?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "თქვენ აპირებთ უარყოთ მოწვევა ელემენტთან „${ invitationName }“ გასაერთიანებლად. თუ გააგრძელებთ, მასზე წვდომას ვერ შეძლებთ, სანამ მფლობელი ხელახლა არ მოგიწვევთ. დარწმუნებული ხართ, რომ გსურთ გაგრძელება?"
       ],
@@ -4867,17 +4864,8 @@
       "Document restored from trash": [
         "დოკუმენტი აღდგენილია ნაგვიდან"
       ],
-      "Failed to accept share invitation": [
-        "ზიარის მოსაწვევზე დათანხმება ჩავარდა"
-      ],
-      "Failed to load invitation details": [
-        "მოწვევის დეტალების ჩატვირთვა ჩავარდა"
-      ],
       "Failed to load sharing details": [
         "გაზიარების დეტალების ჩატვირთვა ჩავარდა"
-      ],
-      "Failed to reject share invitation": [
-        "ზიარის მოსაწვეის უარყოფა ჩავარდა"
       ],
       "Failed to rename document": [
         "დოკუმენტისთვის სახელის გადარქმევა ვერ მოხერხდა"
@@ -4908,12 +4896,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "პარამეტრი განახლდა. რედაქტორებს არ შეუძლიათ ნებართვების შეცვლა ან გაზიარება."
-      ],
-      "Share invitation accepted successfully": [
-        "ზიარის მოსაწვევზე დათანხმება წარმატებულია"
-      ],
-      "Share invitation declined": [
-        "გაზიარების მოსაწვევი უარყოფილია"
       ],
       "The link to your item was deleted": [
         "ბმული თქვენს ელემენტამდე წაიშალა"

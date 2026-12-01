@@ -90,6 +90,9 @@
       "Close": [
         "Kapat"
       ],
+      "Close this banner": [
+        "Bu uyarıyı kapat"
+      ],
       "Collaborate on documents": [
         "Belgeler üzerinde iş birliği yapın"
       ],
@@ -156,6 +159,9 @@
       ],
       "Don't ask again for this tool": [
         "Bu araç için bir daha sorulmasın"
+      ],
+      "Don't show this again": [
+        "Bunu yeniden gösterme"
       ],
       "Done": [
         "Tamam"
@@ -411,6 +417,9 @@
       ],
       "Sign out of all accounts": [
         "Tüm hesapların oturumunu kapat"
+      ],
+      "Special Offer": [
+        "Özel teklif"
       ],
       "Submit": [
         "Gönder"
@@ -1031,9 +1040,15 @@
       "Add": [
         "Ekle"
       ],
+      "Add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }": [
+        "${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } ekle"
+      ],
       "Add ${ selectedCount } sheet": [
         "${ selectedCount } çalışma sayfası ekle",
         "${ selectedCount } çalışma sayfası ekle"
+      ],
+      "Add API credits": [
+        "API kredisi ekle"
       ],
       "Add file to ${ DRIVE_APP_NAME }": [
         "Dosyayı ${ DRIVE_APP_NAME } uygulamasına ekle"
@@ -1179,6 +1194,12 @@
       "Manage Subscription": [
         "Abonelik yönetimi"
       ],
+      "Manage subscription": [
+        "Abonelik yönetimi"
+      ],
+      "Mixed tools example": [
+        "Karışık araçlar örneği"
+      ],
       "New chat": [
         "Yeni sohbet"
       ],
@@ -1218,6 +1239,9 @@
       "Send message": [
         "İletiyi gönder"
       ],
+      "Server-side tools example": [
+        "Sunucu tarafı araçlar örneği"
+      ],
       "Set up a connector": [
         "Bir bağlayıcı ayarlayın"
       ],
@@ -1253,6 +1277,9 @@
       ],
       "Toggle API access for ${ member.name }": [
         "${ member.name } için API erişimini aç/kapat"
+      ],
+      "Toggle API access for everyone": [
+        "Herkes için API erişimini aç/kapat"
       ],
       "Top up balance": [
         "Hesap tutarına ekleme yap"
@@ -1319,6 +1346,9 @@
       ]
     },
     "collider_2025: Badge": {
+      "${ BRAND_NAME } Business": [
+        "${ BRAND_NAME } Business"
+      ],
       "Beta": [
         "Beta"
       ],
@@ -1602,6 +1632,9 @@
       ],
       "Create and revoke keys for your own programmatic access. Each key is shown only once.": [
         "Programlama ile erişim için anahtarlarlarınızı oluşturun veya geçersiz kılın. Her anahtar yalnızca bir kez görüntülenir."
+      ],
+      "Download your full chat history as a ZIP archive.": [
+        "Tüm sohbet geçmişinizi bir ZIP arşivi olarak indirin."
       ],
       "Enable web search by default in new chats.": [
         "İnternet aramasını yeni sohbetlerde varsayılan olarak kullanır."
@@ -2244,9 +2277,18 @@
         "${ LUMO_SHORT_APP_NAME }, bu klasördeki ${ totalFiles } dosyanın içindeki ${ searchableFiles } dosyayı arayabilir. Kalan dosyaların da katılması için daha küçük bir klasörün bağlantısını ekleyin.",
         "${ LUMO_SHORT_APP_NAME }, bu klasördeki ${ totalFiles } dosyanın içindeki ${ searchableFiles } dosyayı arayabilir. Kalan dosyaların da katılması için daha küçük bir klasörün bağlantısını ekleyin."
       ],
+      "${ LUMO_SHORT_APP_NAME } never runs your functions. When the model wants one, the response ends with ${ toolCallsReason } and lists the calls with their JSON-encoded arguments. Run them, then repeat the request with the assistant message you received and one ${ toolRole } message per call, matched by ${ toolCallId }. Send the same tools again, and loop until the model stops asking.": [
+        "${ LUMO_SHORT_APP_NAME } işlevlerinizi asla yürütmez. Model bir işlev istediğinde yanıt ${ toolCallsReason } ile biter ve çağrıları JSON biçimli argümanlarıyla birlikte listeler. Bunları yürütün ardından aldığınız yardımcı iletisi ve her çağrı için ${ toolCallId } ile eşleşen bir ${ toolRole } iletisini ekleyerek isteği yineleyin. Aynı araçları yeniden gönderin ve model istemeyi bırakana kadar bu işlemi yineleyin."
+      ],
       "${ onDemandCount } large file is read on demand: ${ LUMO_SHORT_APP_NAME } looks up the parts it needs instead of loading it all.": [
         "${ onDemandCount } büyük dosya istek üzerine okundu: ${ LUMO_SHORT_APP_NAME } tümünü yüklemek yerine gerek duyduğu parçaları arar.",
         "${ onDemandCount } büyük dosya istek üzerine okundu: ${ LUMO_SHORT_APP_NAME } tümünü yüklemek yerine gerek duyduğu parçaları arar."
+      ],
+      "${ planName } doesn't include ${ LUMO_SHORT_APP_NAME }": [
+        "${ planName } tarifesinde ${ LUMO_SHORT_APP_NAME } bulunmuyor"
+      ],
+      "${ planName } doesn't include a ${ LUMO_SHORT_APP_NAME } plan": [
+        "${ planName } tarifesinde ${ LUMO_SHORT_APP_NAME } bulunmuyor"
       ],
       "${ unchangedCount } chat-based memory stays the same.": [
         "${ unchangedCount } sohbet temelli bellek aynı kalır.",
@@ -2274,6 +2316,9 @@
       ],
       "Add ${ LUMO_APP_NAME }": [
         "${ LUMO_APP_NAME } uygulamasını ekle"
+      ],
+      "Add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } for your organization.": [
+        "Kuruluşunuza ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } ekleyin."
       ],
       "Add from ${ DRIVE_SHORT_APP_NAME }": [
         "${ DRIVE_SHORT_APP_NAME } üzerinden ekle"
@@ -2314,6 +2359,9 @@
       "Ask your organization administrator to assign a ${ LUMO_SHORT_APP_NAME } seat to your account to use the API.": [
         "API kullanabilmek için kuruluş yöneticinizden hesabınıza ${ LUMO_SHORT_APP_NAME } koltuğu atamasını isteyin."
       ],
+      "Ask your organization's admin to assign you a seat.": [
+        "Kuruluşunuzun yöneticisinden size bir lisans atamasını isteyin."
+      ],
       "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
         "Kişisel bir API anahtarı oluşturmak için bir ${ LUMO_SHORT_APP_NAME } koltuğu atayın."
       ],
@@ -2334,6 +2382,12 @@
       ],
       "Be cautious of unfamiliar domains or excessive subdomains": [
         "Tanıdık olmayan etki alanlarına veya abartılı alt etki alanlarına karşı dikkatli olun"
+      ],
+      "Besides standard chunks, a streamed response can contain ${ toolCallEvent } events when a server-side tool call starts and ${ toolResultEvent } events when it finishes, paired by id. ${ LUMO_SHORT_APP_NAME } has already run those tools: use the events to show progress or sources. Calls to your own functions only arrive in ${ toolCallsDelta }. Skip any event you do not recognise.": [
+        "Standart parçaların yanı sıra akışlı bir yanıt sunucu tarafında araç çağrısı başladığında ${ toolCallEvent } etkinliklerini ve bittiğinde ${ toolResultEvent } etkinlikleri içerebilir. Bunlar kimliğe göre eşleştirilir. ${ LUMO_SHORT_APP_NAME } bu araçları zaten yürüttü: İlerleme durumunu veya kaynakları göstermek için bu etkinlikleri kullanın. Kendi işlevlerinize yapılan çağrılar yalnızca ${ toolCallsDelta } içinde yer alır. Tanımadığınız etkinlikleri atlayın."
+      ],
+      "Bought on ${ storeName }. Manage or cancel it there.": [
+        "${ storeName } üzerinden satın alınmış. Siparişinizi oradan yönetebilir veya iptal edebilirsiniz."
       ],
       "Build privacy-first assistants with streaming and persistent context.": [
         "Yayın akışı ve kalıcı bağlam özellikleriyle gizlilik odaklı yardımcılar oluşturun."
@@ -2488,6 +2542,9 @@
       "Generate them from your recent chats, or add one with + above.": [
         "Son sohbetlerinizden oluşturun ya da yukarıdaki + ile yeni bir tane ekleyin."
       ],
+      "Generated and edited images arrive as ${ imageDataEvent } stream events holding a base64-encoded PNG, so enable streaming when you use the image tools: a request without streaming that produces an image fails.": [
+        "Oluşturulan ve düzenlenmiş görseller base64 kodlamalı PNG dosyasını içeren ${ imageDataEvent } akış olayları olarak gelir. Bu nedenle görsel araçlarını kullanırken akış özelliğini açın: Akış özelliği etkinleştirilmeden yapılan ve görsel üreten istek başarısız olur."
+      ],
       "Generating…": [
         "Oluşturuluyor…"
       ],
@@ -2505,6 +2562,9 @@
       ],
       "In the generated code, use Authorization: Bearer, model \"auto\", stream: true, and null-safe parsing of choices[].delta (delta may be null; only append string content).": [
         "Oluşturulan kodda, Authorization: Bearer, model \"auto\", stream: true ve choices[].delta (delta null olabilir; yalnızca dizge içeriğini ekleyin) işlenmesinde null-safe kullanın."
+      ],
+      "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
+        "Etkin değil. ${ LUMO_APP_NAME } API uygulamasını kullanamazsınız."
       ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Bir müşteri iletisini al, ${ LUMO_SHORT_APP_NAME } ile önceliğini ve konusunu sınıflandır, bir üste çıkarmak gerekip gerekmediğine karar ver, ardından bir yanıt taslağı oluştur veya bir insana devret."
@@ -2533,6 +2593,9 @@
       "Loading balance…": [
         "Hesabınızdaki tutar yükleniyor…"
       ],
+      "Loading subscription details": [
+        "Abonelik ayrıntıları yükleniyor"
+      ],
       "Loading usage…": [
         "Kullanım yükleniyor…"
       ],
@@ -2547,6 +2610,9 @@
       ],
       "Manage keys after you sign in": [
         "Oturum açtıktan sonra anahtarları yönetin"
+      ],
+      "Managed by your organization": [
+        "Kuruluşunuz tarafından yönetiliyor"
       ],
       "Matching files": [
         "Eşleşen dosyalar"
@@ -2577,6 +2643,9 @@
       ],
       "More than a year left at current usage": [
         "Geçerli kullanım düzeyi ile bir yıldan fazla süre kaldı"
+      ],
+      "Need more usage? Add API credits.": [
+        "Daha fazla kullanmaya mı gerek duyuyorsunuz? API kredisi ekleyin."
       ],
       "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
         "API anahtarlarını asla istemci tarafındaki paketlere eklemeyin. Üretim ortamında ortam değişkenlerini ve sunucu tarafındaki bir vekil sunucunu kullanın."
@@ -2632,6 +2701,9 @@
       "Over capacity": [
         "Kapasite aşıldı"
       ],
+      "Part of your family's plan": [
+        "Aile tarifenizde bulunuyor"
+      ],
       "Partial content": [
         "İçeriği bir bölümü"
       ],
@@ -2655,6 +2727,9 @@
       ],
       "PDF export failed — opened the print view instead. Choose “Save as PDF” in the print dialog.": [
         "PDF olarak dışa aktarılamadı. Bunun yerine yazdırma görünümü açıldı. Yazdırma iletişim kutusunda “PDF olarak kaydet” seçeneğini seçin."
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Davet bekliyor. Kabul edilene kadar ${ LUMO_APP_NAME } API uygulamasını kullanamazsınız."
       ],
       "Please share what you expected": [
         "Lütfen ne beklediğinizi paylaşın"
@@ -2734,6 +2809,9 @@
       "Secure connection (encrypted)": [
         "Güvenli bağlantı (şifrelenmiş)"
       ],
+      "Send images as ${ imageUrlPart } content parts holding a base64 data URL (PNG, JPEG, GIF or WebP); remote URLs are not supported. Every image gets an ID, which the image tools take. To choose it, put one ${ imageMarker } marker per image in the text of the same message: markers are matched to images by position. Images without a marker get a generated ID. To keep working on an image ${ LUMO_SHORT_APP_NAME } generated, send it back in the assistant message that produced it, with the id from its ${ imageDataEvent } event. Keep to 10 images or fewer per request.": [
+        "Görselleri, base64 veri bağlantısı (PNG, JPEG, GIF veya WebP) içeren ${ imageUrlPart } içerik parçaları olarak gönderin. Uzak bağlantılar desteklenmez. Her görsele, görsel araçlarının kullandığı bir kimlik atanır. Bu kimliği seçmek için aynı iletinin yazısına görsel başına bir tane ${ imageMarker } işareti ekleyin: İşaretler konumlarına göre görseller ile eşleştirilir. İşareti olmayan görsellere otomatik olarak bir kimlik atanır. ${ LUMO_SHORT_APP_NAME } tarafından oluşturulan bir görsel üzerinde çalışmayı sürdürmek için onu oluşturan yardımcı iletisinde ${ imageDataEvent } olayındaki kimliği ile birlikte geri gönderin. Bir istek için en fazla 10 görsel gönderin."
+      ],
       "Set up billing and authentication before making your first API request.": [
         "İlk API isteğinizi yapmadan önce faturalama ve kimlik doğrulamayı ayarlayın."
       ],
@@ -2791,6 +2869,9 @@
       "Telling us which language you speak helps dictation transcribe your voice accurately.": [
         "Bize hangi dili konuştuğunuzu söylemeniz, yazıya dönüştürmenin sesinizi doğru şekilde kopyalamasına yardımcı olur."
       ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "${ LUMO_APP_NAME } API uygulamasını kuruluşunuz için kapatıldı."
+      ],
       "The ${ LUMO_SHORT_APP_NAME } API gives you programmatic access to language models with ${ BRAND_NAME }'s privacy architecture built in. No data training on your requests. No tracking.": [
         "${ LUMO_SHORT_APP_NAME } API, gizlilik mimarisi ${ BRAND_NAME } tarafından hazır gelen dil modellerine programlama ile erişim sağlar. İstekleriniz ile veriler eğitilmez. İzleme yoktur."
       ],
@@ -2839,6 +2920,21 @@
       "This shares your general sentiment and response metadata with ${ BRAND_NAME }. Your prompt and the response are not included.": [
         "Bu işlem, genel duyarlılığınızı ve yanıt üst verilerinizi ${ BRAND_NAME } ile paylaşır. İsteminiz ve yanıtınız katılmaz."
       ],
+      "To change your plan, contact your organization's admin.": [
+        "Tarifenizi değiştirmek için kuruluşunuzun yöneticisi ile görüşün."
+      ],
+      "To change your plan, please ask your family admin.": [
+        "Tarifenizi değiştirmesi için aile yöneticiniz ile görüşün."
+      ],
+      "To continue a streamed conversation, add the server-side tool calls to the messages you send next: an assistant message with the text streamed before the calls and their ${ toolCallsField } (arguments as a JSON string), one ${ toolRole } message per result (content as a JSON string), then the text streamed after the results as another assistant message.": [
+        "Akan bir yazışmayı sürdürmek için bundan sonra göndereceğiniz iletilere sunucu tarafındaki araç çağrılarını ekleyin: Çağrılardan önce akışa alınan yazının bulunduğu bir yardımcı ileti ve bu çağrıların ${ toolCallsField } alanı (JSON dizgesi biçiminde argümanlar), her sonuç için bir adet ${ toolRole } iletisi (içerik JSON dizgesi biçiminde) ve ardından sonuçlardan sonra akışa alınan yazının bulunduğu başka bir yardımcı ileti."
+      ],
+      "To get ${ LUMO_SHORT_APP_NAME }, ask your organization's admin to add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }.": [
+        "${ LUMO_SHORT_APP_NAME } edinmek için kuruluşunuzun yöneticisinden ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } eklemesini isteyin."
+      ],
+      "To get a ${ LUMO_SHORT_APP_NAME } plan, please ask your family admin.": [
+        "Bir ${ LUMO_SHORT_APP_NAME } tarifesi almak için lütfen aile yöneticiniz ile görüşün."
+      ],
       "To get started, please open ${ DRIVE_APP_NAME } to set up your secure storage.": [
         "Başlamak için, güvenli depolama alanınızı ayarlamak üzere lütfen ${ DRIVE_APP_NAME } uygulamasını açın."
       ],
@@ -2851,17 +2947,20 @@
       "Tools": [
         "Araçlar"
       ],
+      "Tools let the model look things up, fetch live data, or act in your application. List them in the tools field of a chat completion. Server-side tools are run by ${ LUMO_SHORT_APP_NAME } and enabled by name, e.g. ${ nameOnlyTool }. Custom tools are functions in your own code, described with the OpenAI function format ${ functionTool }. Both kinds can be mixed in one request.": [
+        "Araçlar modelin bilgileri aramasını, gerçek zamanlı verileri almasını veya uygulamanızda işlemler yapmasını sağlar. Bunları sohbet tamamlama işleminin araçlar alanında listeleyin. Sunucu tarafı araçlar ${ LUMO_SHORT_APP_NAME } tarafından yürütülür ve adlarıyla etkinleştirilir. Örneğin, ${ nameOnlyTool }. Özel araçlar ise kendi kodunuzdaki işlevlerdir ve OpenAI işlev biçimi olan ${ functionTool } ile tanımlanır. Her iki tür de tek bir istekte bir arada kullanılabilir."
+      ],
       "Top up from your default payment method when your balance runs low.": [
         "Belirteçleriniz azaldığında varsayılan ödeme yönteminiz ile hesap tutarına ekleme yapın."
       ],
       "Top up your API balance so requests can run without interruption.": [
         "API hesabınızdaki tutara ekleme yapın. Böylece istekler kesintisiz olarak işlenebilir."
       ],
+      "Treat tool arguments as untrusted input. Validate them before acting, and ask the user to confirm anything destructive or costly.": [
+        "Araç argümanlarını güvenilir olmayan giriş olarak değerlendirin. İşlem yapmadan önce bunları doğrulayın ve kullanıcıdan zararlı veya maliyetli herhangi bir işlemi onaylamasını isteyin."
+      ],
       "Trying...": [
         "Deneniyor..."
-      ],
-      "Turn on the ${ LUMO_APP_NAME } API for your organization first.": [
-        "Öncelikle kuruluşunuz için ${ LUMO_APP_NAME } API uygulamasını açın."
       ],
       "Unable to parse this file as a table.": [
         "Bu dosya bir tablo olarak işlenemedi."
@@ -2911,6 +3010,9 @@
       "We can help you get started with using the ${ LUMO_SHORT_APP_NAME } API. Describe what you want to automate. ${ LUMO_SHORT_APP_NAME } returns a workflow graph and sample code that calls the ${ LUMO_SHORT_APP_NAME } API.": [
         "${ LUMO_SHORT_APP_NAME } API uygulamasını kullanmaya başlamanıza yardımcı olabiliriz. Otomatikleştirmek istediğiniz şeyi açıklayın. ${ LUMO_SHORT_APP_NAME }, bir iş akışı çizelgesi ve ${ LUMO_SHORT_APP_NAME } API uygulamasını çağıran bir örnek kod döndürür."
       ],
+      "When the model calls a server-side tool, ${ LUMO_SHORT_APP_NAME } runs it and the model carries on with its answer within the same request. You implement nothing. Each entry in tools must be an object: a bare string is rejected.": [
+        "Model, sunucu tarafındaki bir aracı çağırdığında ${ LUMO_SHORT_APP_NAME } bu aracı yürütür ve aynı istek kapsamında yanıt vermeyi sürdürür. Sizin herhangi bir şey yapmanız gerekmez. Araçların içindeki her bir giriş bir nesne olmalıdır: Salt dizge kabul edilmez."
+      ],
       "When you submit feedback, your prompt and this response are sent to ${ BRAND_NAME } for analysis and improvement.": [
         "Geri bildirim gönderdiğinizde, isteminiz ve bu yanıt inceleme ve iyileştirme için ${ BRAND_NAME } üzerine gönderilir."
       ],
@@ -2922,6 +3024,12 @@
       ],
       "You have many saved memories. Optimize merges duplicate chat-based entries and keeps the list focused.": [
         "Kaydedilmiş birçok anınız var. İyileştirmek, yinelenen sohbet temelli kayıtları birleştirir ve listeyi odaklanmış tutar."
+      ],
+      "You manage this add-on for your organization": [
+        "Bu eklentiyi kuruluşunuz adına siz yönetiyorsunuz"
+      ],
+      "You manage this plan for your organization": [
+        "Bu tarifeyi kuruluşunuz adına siz yönetiyorsunuz"
       ],
       "You've reached your image limit for this period.": [
         "Bu dönem için görsel sayısı sınırınıza ulaştınız."
@@ -2938,8 +3046,14 @@
       "Your memories are already well organized.": [
         "Bellekleriniz zaten iyi düzenlenmiş durumda."
       ],
+      "Your organization already has ${ LUMO_SHORT_APP_NAME }": [
+        "Kuruluşunuzda ${ LUMO_SHORT_APP_NAME } zaten var"
+      ],
       "Your organization has not allowed API access for your account. Contact your organization administrator to request access.": [
         "Kuruluşunuz hesabınız için API erişimine izin vermiyor. Erişim istemek için kuruluş yöneticiniz ile görüşün."
+      ],
+      "Your organization's plan doesn't include ${ LUMO_SHORT_APP_NAME }": [
+        "Kuruluşunuzun tarifesinde ${ LUMO_SHORT_APP_NAME } bulunmuyor"
       ],
       "Your plan doesn't include API access.": [
         "Tarifenizde API erişimi özelliği yok."
@@ -2985,6 +3099,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ billingCycle } · ${ storeName }": [
+        "${ billingCycle } · ${ storeName }"
+      ],
       "${ formattedAmount } per 1M tokens": [
         "1 milyon belirteç başına ${ formattedAmount }"
       ],
@@ -3011,6 +3128,9 @@
       ],
       "API access": [
         "API erişimi"
+      ],
+      "API access for everyone": [
+        "Herkes için API erişimi"
       ],
       "API calls": [
         "API çağrıları"
@@ -3056,6 +3176,9 @@
       ],
       "Context": [
         "Bağlam"
+      ],
+      "Custom tools": [
+        "Özel araçlar"
       ],
       "Default: ": [
         "Varsayılan: "
@@ -3122,6 +3245,9 @@
       ],
       "Model and response mode": [
         "Model ve yanıt kipi"
+      ],
+      "Monthly": [
+        "Aylık"
       ],
       "Monthly spending limit": [
         "Aylık harcama sınırı"
@@ -3195,6 +3321,9 @@
       "Search members": [
         "Üye ara"
       ],
+      "Server-side tools": [
+        "Sunucu tarafı araçları"
+      ],
       "Status": [
         "Durum"
       ],
@@ -3209,9 +3338,6 @@
       ],
       "Token type": [
         "Belirteç türü"
-      ],
-      "Tool calls": [
-        "Araç çağrıları"
       ],
       "Top up by": [
         "Hesabınıza şununla ekleme yapın"
@@ -3233,6 +3359,9 @@
       ],
       "When balance reaches": [
         "Hesap tutarı şu olduğunda"
+      ],
+      "Yearly": [
+        "Yıllık"
       ],
       "You": [
         "Siz"
@@ -3318,6 +3447,9 @@
       ],
       "Overview": [
         "Özet"
+      ],
+      "Tools": [
+        "Araçlar"
       ]
     },
     "collider_2025: Notification": {
@@ -3536,6 +3668,14 @@
         "Kuruluşunuzun API hesabındaki tutar azalıyor. Kesintileri önlemek için kuruluş yöneticiniz ile görüşün."
       ]
     },
+    "collider_2025: Store name": {
+      "Apple App Store": [
+        "Apple App Store"
+      ],
+      "Google Play": [
+        "Google Play"
+      ]
+    },
     "collider_2025: Success": {
       "Added ${ added } memory from your chats": [
         "Sohbetlerinizden ${ added } bellek eklendi",
@@ -3607,8 +3747,17 @@
       "${ LUMO_SHORT_APP_NAME } Desktop settings": [
         "${ LUMO_SHORT_APP_NAME } bilgisayar ayarları"
       ],
+      "${ LUMO_SHORT_APP_NAME } Free": [
+        "${ LUMO_SHORT_APP_NAME } Free"
+      ],
       "${ LUMO_SHORT_APP_NAME } Plus": [
         "${ LUMO_SHORT_APP_NAME } Plus"
+      ],
+      "${ LUMO_SHORT_APP_NAME }, included in ${ planName }": [
+        "${ LUMO_SHORT_APP_NAME }, ${ planName } tarifesinde bulunuyor"
+      ],
+      "${ LUMO_SHORT_APP_NAME }, included in your business plan": [
+        "${ LUMO_SHORT_APP_NAME }, Business tarifenizde bulunuyor"
       ],
       "About ${ LUMO_SHORT_APP_NAME }": [
         "${ LUMO_SHORT_APP_NAME } hakkında"
@@ -3697,6 +3846,12 @@
       "Creations": [
         "Yapıtlar"
       ],
+      "Custom tools": [
+        "Özel araçlar"
+      ],
+      "Data tools": [
+        "Veri araçları"
+      ],
       "Data visualizations": [
         "Veri görselleştirmeleri"
       ],
@@ -3711,6 +3866,9 @@
       ],
       "Don't lose the thread": [
         "Konudan uzaklaşmayın"
+      ],
+      "Export all chats": [
+        "Tüm sohbetleri dışa aktar"
       ],
       "Generate an API key": [
         "API anahtarı oluştur"
@@ -3735,6 +3893,12 @@
       ],
       "Help improve open-source AI": [
         "Açık kaynaklı yapay zekanın geliştirilmesine yardımcı olun"
+      ],
+      "Image tools": [
+        "Görsel araçları"
+      ],
+      "Included in your plan": [
+        "Tarifenizde bulunanlar"
       ],
       "Invalid Link": [
         "Bağlantı geçersiz"
@@ -3838,11 +4002,20 @@
       "Security note:": [
         "Güvenlik notu:"
       ],
+      "Server-side tools": [
+        "Sunucu tarafı araçlar"
+      ],
       "Set tasks to repeat": [
         "Yinelenecek görevleri ayarlayın"
       ],
       "Skills": [
         "Yetenekler"
+      ],
+      "Streaming events": [
+        "Yayın akışı etkinlikleri"
+      ],
+      "Subscription": [
+        "Abonelik"
       ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "${ LUMO_SHORT_APP_NAME } uygulamasına nasıl çalıştığınızı öğretin"
@@ -4452,7 +4625,7 @@
         "Dışa aktar"
       ],
       "Export available messages": [
-        "Mevcut mesajları dışa aktar"
+        "Var olan iletileri dışa aktar"
       ],
       "Favorite": [
         "Sık kullanılanlara ekle"
@@ -5089,6 +5262,9 @@
       ],
       "Summarize what you achieved, what is still open, and what comes next.": [
         "Tamamladıklarınızı, henüz sonuçlanmamış konuları ve bundan sonra neler olacağını özetleyin."
+      ],
+      "Try ${ LUMO_SHORT_APP_NAME }": [
+        "${ LUMO_SHORT_APP_NAME } deneyin"
       ]
     },
     "collider_2025:Disclaimer": {
@@ -5224,8 +5400,14 @@
       "Could not upload the skill": [
         "Yetenek yüklenemedi"
       ],
+      "Couldn't export chat history. Try again.": [
+        "Sohbet geçmişi dışa aktarılamadı. Yeniden deneyin."
+      ],
       "Couldn't export this chat. Try again.": [
-        "Bu sohbet dışa aktarılamadı. Lütfen tekrar deneyin."
+        "Bu sohbet dışa aktarılamadı. Lütfen yeniden deneyin."
+      ],
+      "Couldn't load your chat history. Check your connection and try again.": [
+        "Sohbet geçmişiniz yüklenemedi. Bağlantınızı denetleyip yeniden deneyin."
       ],
       "Couldn't move the chat. Please try again.": [
         "Sohbet taşınamadı. Lütfen yeniden deneyin."
@@ -5365,11 +5547,14 @@
       "The uploaded file is not valid JSON.": [
         "Yüklenen dosya geçerli bir JSON kodu değil."
       ],
+      "There are no chats to export.": [
+        "Dışa aktarılacak bir sohbet yok."
+      ],
       "This archive could not be opened.": [
         "Bu arşiv açılamadı."
       ],
       "This chat has no messages to export.": [
-        "Bu sohbette dışa aktarılacak mesaj yok."
+        "Bu sohbette dışa aktarılacak bir ileti yok."
       ],
       "This does not look like a ChatGPT or Claude export.": [
         "Bu bir ChatGPT veya Claude dışa aktarması gibi görünmüyor."
@@ -5379,6 +5564,9 @@
       ],
       "This file could not be read.": [
         "Bu dosya okunamadı."
+      ],
+      "This project has no chats to export.": [
+        "Bu projede dışa aktarılacak bir sohbet yok."
       ],
       "This scheduled task no longer exists. Reload the page and try again.": [
         "Bu zamanlanmış görev artık yok. Sayfayı yeniden yükleyip yeniden deneyin."
@@ -5483,9 +5671,16 @@
       "\"${ skillName }\" and its files will be deleted. This cannot be undone.": [
         "\"${ skillName }\" ve dosyaları silinecek. Bu işlem geri alınamaz."
       ],
+      "\"${ title }\": this chat could not be exported.": [
+        "\"${ title }\": Bu sohbet dışa aktarılamadı."
+      ],
       "${ activeSkillCount } skill is turned on, but your plan includes ${ maxActiveSkills }.": [
         "${ activeSkillCount } yetenek açık. Ancak tarifenizde ${ maxActiveSkills } yetenek bulunuyor.",
         "${ activeSkillCount } yetenek açık. Ancak tarifenizde ${ maxActiveSkills } yetenek bulunuyor."
+      ],
+      "${ completed } of ${ total } chat prepared": [
+        "${ completed } / ${ total } sohbet hazırlandı",
+        "${ completed } / ${ total } sohbet hazırlandı"
       ],
       "${ connectedCount } of ${ total } connected": [
         "${ connectedCount } / ${ total } bağlı"
@@ -5497,6 +5692,9 @@
       "${ fileCount } file": [
         "${ fileCount } dosya",
         "${ fileCount } dosya"
+      ],
+      "${ filename }: only the messages available on this device were exported.": [
+        "${ filename }: Yalnızca bu aygıttaki iletiler dışa aktarıldı."
       ],
       "${ finding.path }, line ${ finding.line }": [
         "${ finding.path }, ${ finding.line }. satır"
@@ -5733,6 +5931,9 @@
       "Changed a selection": [
         "Bir seçim değiştirildi"
       ],
+      "Chats exported. Some chats are incomplete; see ${ logFilename }.": [
+        "Sohbetler dışa aktarıldı. Bazı sohbetler eksik. Ayrıntılı bilgi almak için: ${ logFilename }."
+      ],
       "Chats from your projects will appear here.": [
         "Projelerinizdeki sohbetler burada görüntülenecek."
       ],
@@ -5750,6 +5951,12 @@
       ],
       "Checking your skills, try again in a moment.": [
         "Yetenekleriniz denetleniyor. Lütfen biraz sonra yeniden deneyin."
+      ],
+      "Choose a format for the chat files from \"${ projectTitle }\". They'll be downloaded in a ZIP archive.": [
+        "\"${ projectTitle }\" projesindeki sohbet dosyalarının biçimini seçin. Bir ZIP arşivi olarak indirilecekler."
+      ],
+      "Choose a format for your chat files. They'll be downloaded in a ZIP archive.": [
+        "Sohbet dosyalarınızın biçimini seçin. Bir ZIP arşivi olarak indirilecekler."
       ],
       "Choose a format to export \"${ conversation.title }\":": [
         "\"${ conversation.title }\" dosyasının dışa aktarılacağı bir biçim seçin:"
@@ -6132,7 +6339,7 @@
         "Yalnızca bu projedeki sohbetler kendi sohbetlerini ve dosyalarını görüntüleyebilir."
       ],
       "Only messages available on this device will be exported. The export may be incomplete.": [
-        "Yalnızca bu aygıtta bulunan mesajlar dışa aktarılacak. Dışa aktarma işlemi eksik olabilir."
+        "Yalnızca bu aygıtta bulunan iletiler dışa aktarılacak. Dışa aktarılan veriler eksik olabilir."
       ],
       "Only the chat you're in.": [
         "Yalnızca içinde bulunduğunuz sohbet."
@@ -6293,6 +6500,9 @@
       ],
       "Skipped": [
         "Atlandı"
+      ],
+      "Some chats could not be fully exported:": [
+        "Bazı sohbetler tam olarak dışa aktarılamadı:"
       ],
       "Some content, such as images and attachments, may not be included in the exported file.": [
         "Görseller ve ek dosyaları gibi bazı içerikler dışa aktarılan dosyaya eklenmeyebilir."
@@ -6558,6 +6768,9 @@
       ],
       "You're viewing version ${ versionNumber } of ${ versionCount }, from ${ time }.": [
         "${ time } zamanındaki ${ versionNumber } / ${ versionCount }. sürümü görüntülüyorsunuz."
+      ],
+      "Your chat history is still loading. Try again in a moment.": [
+        "Sohbet geçmişinizin yüklenmesi sürüyor. Birazdan yeniden deneyin."
       ],
       "Your current plan includes ${ maxActiveSkills } skill and doesn't support skill sets. Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to add them. Browse previews to see what they can do.": [
         "Geçerli tarifenizde ${ maxActiveSkills } yetenek bulunuyor ve yetenek grupları desteklenmiyor. Kuruluşunuzun yöneticisinden bunları eklemesi için bir ${ LUMO_SHORT_APP_NAME } koltuğu isteyin. Neler yapabileceklerini görmek için yetenek ön izlemelerine göz atın.",
@@ -7291,6 +7504,9 @@
       "S": [
         "G"
       ],
+      "Save ${ percentage }": [
+        "${ percentage } indirim"
+      ],
       "Save report on this device to view it later": [
         "Raporu daha sonra görüntülemek için bu aygıta kaydedin"
       ],
@@ -7548,6 +7764,9 @@
       ],
       "Day ${ day }": [
         "${ day }. gün"
+      ],
+      "Export": [
+        "Dışa aktar"
       ],
       "Favorites": [
         "Sık kullanılanlar"
@@ -8614,6 +8833,9 @@
       "Chat moved to ${ projectName }": [
         "Sohbet ${ projectName } üzerine taşındı"
       ],
+      "Chats exported": [
+        "Sohbetler dışa aktarıldı"
+      ],
       "Conversation exported": [
         "Yazışma dışa aktarıldı"
       ],
@@ -8851,6 +9073,9 @@
       "Export conversation": [
         "Yazışmayı dışa aktar"
       ],
+      "Export project chats": [
+        "Proje sohbetlerini dışa aktar"
+      ],
       "Favorites": [
         "Beğenilenler"
       ],
@@ -8862,6 +9087,9 @@
       ],
       "Follow a topic": [
         "Bir konuyu izle"
+      ],
+      "Free": [
+        "Free"
       ],
       "Get started by creating a new project": [
         "Yeni bir proje oluşturarak başlayın"
@@ -11137,6 +11365,9 @@
       "default email address": [
         "varsayılan e-posta adresi"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "İndirimler standart aylık fiyatlandırma üzerinden hesaplanır. Aboneliğiniz, fatura dönemi bittiğinde standart yıllık ücret ile yenilenir."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Erişebileceğiniz yeni özellikleri keşfedin ve hemen kullanmaya başlayın!"
       ],
@@ -12649,6 +12880,10 @@
         "${ n } özel e-posta etki alanı",
         "${ n } özel e-posta etki alanı"
       ],
+      "${ n } device": [
+        "${ n } aygıt",
+        "${ n } aygıt"
+      ],
       "${ n } email address": [
         "${ n } e-posta adresi",
         "${ n } e-posta adresi"
@@ -13102,6 +13337,9 @@
       "For next-level password management and identity protection.": [
         "Gelecek nesil parola yönetimi ve kimlik koruması için."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Küçük ekiplerde hesapları güvenle paylaşmak ve kullanıcıları yönetmek için sonsuza dek ücretsiz."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Bir kez ödeyin, parolalarınızı ve kimliğinizi sonsuza kadar koruyun."
       ],
@@ -13155,7 +13393,7 @@
         "${ MAIL_APP_NAME }: E-postalarınızı uçtan uca şifrelemeyle koruyun. Özel e-posta etki alanları, 15 e-posta adresi, sınırsız hide-my-email takma adları ve diğer özellikler."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Uçtan uca şifrelenmiş tablolar oluşturun, düzenleyin ve üzerinde birlikte çalışın."
+        "${ SHEETS_APP_NAME }: Uçtan uca şifrelenmiş elektronik tablolar oluşturun, düzenleyin ve üzerinde birlikte çalışın."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Engellenen içeriğe erişin ve gizliliğinizi koruyarak gezinin. ${ serversAndCountries }, en yüksek VPN hızları, tüm Dünya'daki yayın akışı hizmetlerine erişim, kötü amaçlı yazılım ve reklam engelleyici, hızlı BitTorrent indirmeleri ve diğer özellikler."
@@ -13992,6 +14230,10 @@
       "${ cycle } month": [
         "${ cycle } ay",
         "${ cycle } ay"
+      ],
+      "${ months } month plan": [
+        "${ months } aylık tarife",
+        "${ months } aylık tarife"
       ]
     },
     "plus_block": {
@@ -14781,6 +15023,9 @@
       ],
       "Simplify password management": [
         "Parola yönetimini kolaylaştırın"
+      ],
+      "Special offer": [
+        "Özel teklif"
       ],
       "Summary": [
         "Özet"

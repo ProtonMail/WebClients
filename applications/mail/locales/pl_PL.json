@@ -810,6 +810,9 @@
       "Later this week": [
         "W tym tygodniu"
       ],
+      "Learn how this works": [
+        "Dowiedz się, jak to działa"
+      ],
       "Learn more": [
         "Dowiedz się więcej"
       ],
@@ -1236,8 +1239,14 @@
       "Run on ${ BRAND_NAME } servers": [
         "Włącz na serwerach ${ BRAND_NAME }"
       ],
+      "Run realistic session": [
+        "Przeprowadź rzeczywistą sesję"
+      ],
       "Save": [
         "Zapisz"
+      ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "Zapisz ${ name } w aplikacji ${ DRIVE_APP_NAME }"
       ],
       "Saving${ ellipsis }": [
         "Zapisywanie${ ellipsis }"
@@ -1440,6 +1449,9 @@
       "Snooze": [
         "Odłóż"
       ],
+      "Special Offer": [
+        "Oferta specjalna"
+      ],
       "Star": [
         "Oznacz gwiazdką"
       ],
@@ -1484,6 +1496,9 @@
       ],
       "Switch or add account": [
         "Przełącz lub dodaj konto"
+      ],
+      "Switch to ${ planName }": [
+        "Zmień na ${ planName }"
       ],
       "Take a tour": [
         "Otwórz przewodnik"
@@ -2048,6 +2063,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
         "W okresie próbnym możesz mieć do ${ TRIAL_MAX_LUMO_SEATS } licencji ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "W trakcie okresu próbnego możesz korzystać z maksymalnie ${ TRIAL_MAX_SCRIBE_SEATS } licencji w asystencie pisania ${ LUMO_SHORT_APP_NAME }."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Możesz mieć do ${ TRIAL_MAX_SCRIBE_SEATS } miejsc Scribe w okresie próbnym."
@@ -2723,6 +2741,12 @@
         "${ users } użytkowników",
         "${ users } użytkowników",
         "${ users } użytkowników"
+      ],
+      "Amount due after trial": [
+        "Kwota należna po zakończeniu okresu próbnego"
+      ],
+      "Amount due now": [
+        "Do zapłaty teraz"
       ],
       "Subtotal": [
         "Suma częściowa"
@@ -4226,6 +4250,9 @@
       "Merging contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "Trwa scalanie kontaktów... Proces może potrwać kilka minut. Kiedy się zakończy, możesz zamknąć okno."
       ],
+      "Move emails to the right category to improve categorization.": [
+        "Przenieś wiadomości do właściwej kategorii, aby usprawnić ich klasyfikację."
+      ],
       "New emails from ${ senderEmailAddress } and ${ otherSendersCount } other won't be delivered and will be permanently deleted.": [
         "Nowe wiadomości z adresu ${ senderEmailAddress } i ${ otherSendersCount } innego nie zostaną dostarczone i zostaną trwale usunięte.",
         "Nowe wiadomości z adresu ${ senderEmailAddress } i ${ otherSendersCount } innych nie zostaną dostarczone i zostaną trwale usunięte.",
@@ -4306,6 +4333,9 @@
       ],
       "To start, give your organization a name.": [
         "Rozpocznij od nazwania organizacji."
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
+        "Aby korzystać z ${ LUMO_SHORT_APP_NAME } w aplikacji ${ MAIL_APP_NAME }, dodaj go do swojej subskrypcji."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Włącz ochronę przed śledzeniem wiadomości, aby uniemożliwić reklamodawcom i innym firmom śledzenie Twojej lokalizacji i aktywności online."
@@ -4817,6 +4847,9 @@
       "Contact signature not verified": [
         "Podpis kontaktu nie został zweryfikowany"
       ],
+      "Contact your administrator to start a migration.": [
+        "Aby rozpocząć migrację, skontaktuj się z administratorem."
+      ],
       "Contact your organization’s administrator to resolve this": [
         "Skontaktuj się z administratorem swojej organizacji, aby rozwiązać ten problem"
       ],
@@ -4834,6 +4867,9 @@
       ],
       "Could not unlock this item": [
         "Nie można odblokować elementu"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Nie można zapisać załącznika w ${ DRIVE_APP_NAME }. Spróbuj ponownie."
       ],
       "Decryption error: decryption of this message's encrypted content failed.": [
         "Błąd odszyfrowywania: odszyfrowanie tej wiadomości nie powiodło się."
@@ -5044,6 +5080,12 @@
       ],
       "Not a valid number": [
         "Numer telefonu nie jest prawidłowy"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "W ${ DRIVE_SHORT_APP_NAME } nie ma wystarczającej ilości miejsca, aby zapisać ten załącznik. Zwolnij miejsce w ${ DRIVE_SHORT_APP_NAME } i spróbuj ponownie."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "W ${ DRIVE_SHORT_APP_NAME } nie ma wystarczającej ilości miejsca, aby zapisać ten załącznik. Zwolnij miejsce w ${ DRIVE_SHORT_APP_NAME } lub skontaktuj się z administratorem, aby uzyskać więcej miejsca."
       ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "Kontakt ${ noEmailsContactNamesList } nie posiada adresu e-mail",
@@ -6234,6 +6276,9 @@
       ]
     },
     "Header": {
+      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
+        "Przed ${ MAIL_APP_NAME } z jakiej poczty e-mail korzystałeś najczęściej?"
+      ],
       "Contacts": [
         "Kontakty"
       ],
@@ -6756,6 +6801,9 @@
       "${ currentStep } of ${ steps }": [
         "${ currentStep } z ${ steps }"
       ],
+      "${ dateString } at ${ formattedTime }": [
+        "${ dateString } o ${ formattedTime }"
+      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } wątek zostanie oznaczony jako:",
         "${ elementsCount } wątki zostaną oznaczone jako:",
@@ -6834,6 +6882,9 @@
         "${ groupCounts } znalezionych grup",
         "${ groupCounts } znalezionych grup"
       ],
+      "${ IDEAL_WERO_BRAND_NAME } mark": [
+        "Oznacz ${ IDEAL_WERO_BRAND_NAME }"
+      ],
       "${ issues.length } issue during import:": [
         "W trakcie procesu importowania wystąpił ${ issues.length } błąd.",
         "W trakcie procesu importowania wystąpiły ${ issues.length } błędy.",
@@ -6848,6 +6899,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } panel": [
         "Panel ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
       ],
       "${ MAIL_APP_NAME } can protect your business as well.": [
         "${ MAIL_APP_NAME } może chronić również Twój biznes."
@@ -7097,6 +7151,9 @@
       ],
       "Account successfully updated": [
         "Konto zostało zaktualizowane"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć otrzymywać wiadomości e-mail z adresu ${ domainName }. ${ activateLink }"
       ],
       "Activation in progress": [
         "Aktywacja jest w toku"
@@ -7539,6 +7596,9 @@
       "Do you want to re-sign the contact details?": [
         "Czy chcesz ponownie podpisać szczegóły kontaktu?"
       ],
+      "Do you want to save this attachment anyway?": [
+        "Czy mimo to chcesz zapisać ten załącznik?"
+      ],
       "Don't forget to share the password with the recipient": [
         "Nie zapomnij o udostępnieniu hasła odbiorcy"
       ],
@@ -7574,6 +7634,9 @@
       ],
       "Draft": [
         "Szkic"
+      ],
+      "Draft an ${ kind } to ${ recipient }": [
+        "Sporządź ${ kind } do ${ recipient }"
       ],
       "Draft discarded": [
         "Szkic został usunięty"
@@ -7770,6 +7833,9 @@
       "Forgot password?": [
         "Nie pamiętasz hasła?"
       ],
+      "forward": [
+        "przekaż dalej"
+      ],
       "Found ${ count } contact": [
         "Znaleziono ${ count } kontakt",
         "Znaleziono ${ count } kontakty",
@@ -7823,6 +7889,9 @@
       ],
       "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
         "Cześć, Lumo, wyjeżdżam i chcę ustawić wiadomość o nieobecności. Zapytaj mnie o daty i treść wiadomości, a potem przed włączeniem jej pokaż mi ją."
+      ],
+      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hej, Lumo, przeszukaj moje wiadomości z ostatnich siedmiu dni i powiedz mi, na które z nich naprawdę muszę odpowiedzieć. Napisz mi w skrócie, o co chodzi w każdej z nich, a te, które mogę zignorować, pomiń."
       ],
       "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
         "Hej, Lumo, opowiedz mi, jak możesz mi pomóc w zarządzaniu skrzynką pocztową. O jakie rzeczy mogę cię poprosić, a czego nie możesz zrobić?"
@@ -8016,6 +8085,9 @@
       "Manage your labels": [
         "Zarządzaj etykietami"
       ],
+      "Mark ${ emails } as read": [
+        "Oznacz wiadomości (${ emails }) jako odczytane"
+      ],
       "Mark all as read": [
         "Oznacz wszystkie jako przeczytane"
       ],
@@ -8076,6 +8148,9 @@
       "Message will be sent tomorrow at ${ formattedTime }": [
         "Wiadomość zostanie wysłana jutro o godzinie ${ formattedTime }"
       ],
+      "Messages in Spam/Trash will automatically be deleted after 30 days.": [
+        "Wiadomości znajdujące się w folderze „Spam” lub „Kosz” zostaną automatycznie usunięte po upływie 30 dni."
+      ],
       "Messages that have been in trash and spam more than 30 days will be automatically deleted.": [
         "Wiadomości, które znajdują się w koszu lub spamie dłużej niż 30 dni, zostaną automatycznie usunięte."
       ],
@@ -8094,8 +8169,14 @@
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "Większość publicznych sieci Wi-Fi jest bezpieczna, ale niektóre z nich nie posiadają zabezpieczeń, narażając Cię na cyfrowe zagrożenia. VPN zapewnia ochronę, szyfrując ruch."
       ],
+      "Move ${ emails } to ${ destination }": [
+        "Przenieś ${ emails } do ${ destination }"
+      ],
       "Move emails": [
         "Przenieś wiadomości"
+      ],
+      "Move their past emails to Archive. You can still search them.": [
+        "Przenieś ich poprzednie wiadomości do archiwum. Nadal będzie można je przeszukiwać."
       ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
         "Nazwij nowy folder i wybierz folder nadrzędny, do którego chcesz go dodać. Jeśli nie wybierzesz folderu nadrzędnego, nowy folder zostanie utworzony jako folder najwyższego poziomu."
@@ -8112,9 +8193,6 @@
       "No action selected": [
         "Nie wybrano akcji"
       ],
-      "No ads": [
-        "Brak reklam"
-      ],
       "No booking pages yet": [
         "Nie ma jeszcze stron rezerwacyjnych"
       ],
@@ -8123,6 +8201,12 @@
       ],
       "No contacts added yet": [
         "Nie dodano jeszcze żadnych kontaktów"
+      ],
+      "No contacts found": [
+        "Nie znaleziono żadnych kontaktów"
+      ],
+      "No draft open": [
+        "Brak otwartych szkiców"
       ],
       "No email address": [
         "Brak adresu e-mail"
@@ -8154,6 +8238,9 @@
       "No payment is required at this time.": [
         "Płatność nie jest wymagana."
       ],
+      "No payment is required.": [
+        "Płatność nie jest wymagana."
+      ],
       "No results found": [
         "Nie znaleziono żadnych wyników"
       ],
@@ -8174,6 +8261,9 @@
       ],
       "Not connected": [
         "Nie połączono"
+      ],
+      "Not found in the encrypted search index.": [
+        "Nie znaleziono w zaszyfrowanym indeksie wyszukiwania."
       ],
       "Not found in the foundation-search index.": [
         "Nie znaleziono w indeksie wyszukiwania fundacji."
@@ -8210,9 +8300,6 @@
       ],
       "Organization size": [
         "Rozmiar ogranizacji"
-      ],
-      "Other (tell us)": [
-        "Inny (jaki?)"
       ],
       "Other accounts": [
         "Inne konta"
@@ -8328,6 +8415,9 @@
       "Preferences updated": [
         "Ustawienia zostały zaktualizowane"
       ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Naciśnij ${ shortcut }, aby mieć ${ MAIL_APP_NAME } zawsze pod ręką – wystarczy jedno kliknięcie."
+      ],
       "Preview failed to be loaded": [
         "Załadowanie podglądu nie powiodło się"
       ],
@@ -8415,8 +8505,14 @@
       "Rename folder": [
         "Zmień nazwę folderu"
       ],
+      "Rename label": [
+        "Zmień nazwę etykiety"
+      ],
       "Rename this folder": [
         "Zmień nazwę folderu"
+      ],
+      "reply": [
+        "odpowiedz"
       ],
       "Reporting a message as a phishing attempt will send the message to us, so we can analyze it and improve our filters. This means that we will be able to see the contents of the message in full.": [
         "Zgłoszenie wiadomości jako próby wyłudzenia informacji spowoduje wysłanie jej do nas w celu analizy i ulepszania filtrów antyspamowych. Oznacza to, że będziemy mogli zobaczyć pełną treść wiadomości."
@@ -8426,6 +8522,15 @@
       ],
       "Restore": [
         "Przywróć"
+      ],
+      "Results came from the local search.": [
+        "Wyniki pochodzą z wyszukiwania lokalnego."
+      ],
+      "Revise the ${ draft }": [
+        "Popraw otwarty ${ draft }"
+      ],
+      "Rewrote and readdressed": [
+        "Przepisano i zmieniono adres"
       ],
       "Right to Left": [
         "Od prawej do lewej"
@@ -8465,6 +8570,12 @@
       ],
       "Search taking too long? ${ dropdownButton } or ${ toggleOffButton } from this search session.": [
         "Wyszukiwanie trwa zbyt długo? ${ dropdownButton } lub ${ toggleOffButton }."
+      ],
+      "Searched for mail to ${ recipient }": [
+        "Wyszukiwanie wiadomości adresowanych do ${ recipient }"
+      ],
+      "Searched for “${ keyword }”": [
+        "Wyszukano „${ keyword }”"
       ],
       "Secure your files with encrypted cloud storage for free, today.": [
         "Zabezpiecz pliki za darmo, za pomocą szyfrowanej przestrzeni dyskowej w chmurze."
@@ -8523,6 +8634,9 @@
       "Set ${ MAIL_APP_NAME } as your default email application. ${ MAIL_APP_NAME } will open automatically when you click an email link.": [
         "Ustaw ${ MAIL_APP_NAME } jako domyślną aplikację pocztową Aplikacja ${ MAIL_APP_NAME } otworzy się automatycznie po kliknięciu linku do adresu e-mail."
       ],
+      "Set my out of office": [
+        "Ustaw wiadomość o nieobecności"
+      ],
       "Set signature": [
         "Ustaw podpis"
       ],
@@ -8573,6 +8687,9 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Wiadomość nie istnieje lub już wygasła."
+      ],
+      "Source document in encrypted search index": [
+        "Dokument źródłowy w zaszyfrowanym indeksie wyszukiwania"
       ],
       "Star emails": [
         "Oznacz wiadomości gwiazdką"
@@ -8859,6 +8976,9 @@
       "This will sign you out of all accounts currently logged in.": [
         "Ta czynność spowoduje wylogowanie ze wszystkich kont."
       ],
+      "Tidy up my inbox": [
+        "Uporządkuj moją skrzynkę odbiorczą"
+      ],
       "to ${ destinationElement } folder.": [
         "do folderu ${ destinationElement }."
       ],
@@ -8942,6 +9062,9 @@
       ],
       "Try new ${ BRAND_NAME } features, updates and products before they are released to the public. This will reload the application": [
         "Wypróbuj nowe funkcje, aktualizacje i usługi ${ BRAND_NAME } przed ich premierą. Spowoduje to odświeżenie strony"
+      ],
+      "Turn off auto-reply": [
+        "Wyłącz autorespondera"
       ],
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "Nie można uzyskać dostępu do funkcji przechowywania w tej przeglądarce. Potrzebujemy tego dostępu, aby umożliwić wyszukiwanie zawartości wiadomości."
@@ -9099,6 +9222,9 @@
       "We use 3-D Secure to protect your payments": [
         "Korzystamy z 3-D Secure, aby zabezpieczyć Twoje płatności"
       ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Nastąpi przekierowanie do strony ${ IDEAL_WERO_BRAND_NAME } w nowej karcie przeglądarki, gdzie można sfinalizować transakcję. Jeśli korzystasz z programów blokujących wyskakujące okienka, należy je wyłączyć przed przejściem dalej."
+      ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Zostaniesz przekierowany na stronę PayPal w celu dokończenia transakcji. Jeśli używasz opcji blokowania wyskakujących okien, wyłącz ją, aby kontynuować."
       ],
@@ -9117,6 +9243,9 @@
       "We'll send a new verification code to ${ strong }": [
         "Wyślemy nowy kod weryfikacyjny do ${ strong }"
       ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Dodaliśmy biuletyny zaimportowane z konta Gmail do sekcji „Listy mailingowe”, pogrupowane według nadawców. Czytaj, zachowuj lub rezygnuj z nich w jednym miejscu."
+      ],
       "Web URL": [
         "Adres URL"
       ],
@@ -9125,6 +9254,9 @@
       ],
       "What can you do?": [
         "Co umiesz zrobić?"
+      ],
+      "What needs handling?": [
+        "Czym trzeba się zająć?"
       ],
       "When do you want your message to be automatically deleted from the recipient's inbox and your sent folder?": [
         "Kiedy chcesz, aby wiadomość została automatycznie usunięta z folderu Wysłane i skrzynki odbiorczej odbiorcy?"
@@ -9285,6 +9417,9 @@
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "Masz wersję próbną subskrypcji ${ planTitle }. Płatność nie jest wymagana. Subskrypcja zostanie automatycznie odnowiona na koniec wersji próbnej."
       ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Masz otwartą fakturę ${ payInvoiceLink }"
+      ],
       "You have no conversations in this category": [
         "Nie masz wątków w tej kategorii"
       ],
@@ -9381,6 +9516,9 @@
         "Następnie zapłacisz co ${ renewCycle } miesięcy ${ renewAmountStr }. Możesz anulować w dowolnym momencie.",
         "Następnie zapłacisz co ${ renewCycle } miesięcy ${ renewAmountStr }. Możesz anulować w dowolnym momencie."
       ],
+      "You'll use it to sign in from then on. That's the only change.": [
+        "Od tej pory będziesz używać go do logowania. To jedyna zmiana."
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "Włączono przekierowanie ${ MAX_SYNC_PAID_USER } adresu Gmail. Aby dodać kolejne, wyłącz jeden z nich.",
         "Włączono przekierowanie ${ MAX_SYNC_PAID_USER } adresów Gmail. Aby dodać kolejne, wyłącz jeden z nich.",
@@ -9395,6 +9533,12 @@
       ],
       "You've reached the maximum number of booking pages available in your plan.": [
         "Osiągnięto maksymalną liczbę stron rezerwacji dostępnych w Twoim planie."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Zrezygnowano z subskrypcji ${ name }, a wcześniejsze wiadomości pozostaną tutaj."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Wypisano z subskrypcji ${ name }."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Konto ${ BRAND_NAME } zostało zawieszone. Za 28 dni wiadomości nie będą dostarczane do skrzynki odbiorczej. Linki dysku zostaną zablokowane, a możliwość przesyłania nowych plików zostanie wstrzymana. Aby wznowić działanie usługi, ureguluj zobowiązania."
@@ -9431,6 +9575,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Darmowa wersja próbna została pomyślnie przekonwertowana na miesięczną subskrypcję. Data odnowienia to ${ nextBillingDate }."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Biuletyny z Gmaila są teraz pogrupowane według nadawców, oddzielone od poczty osobistej. Możesz je przeglądać, zachowywać lub zrezygnować z nich w jednym miejscu."
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "Twój sprzęt nie obsługuje lokalnego asystenta pisania. Uruchom go na serwerach."
@@ -9630,6 +9777,9 @@
       "Cancel / close": [
         "Anuluj / zamknij"
       ],
+      "Close ${ LUMO_SHORT_APP_NAME }": [
+        "Zamknij ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Close draft": [
         "Zamknij szkic"
       ],
@@ -9728,6 +9878,9 @@
       ],
       "New message": [
         "Nowa wiadomość"
+      ],
+      "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
+        "Otwórz ${ LUMO_SHORT_APP_NAME } / skupienie na polu wprowadzania danych"
       ],
       "Open command panel": [
         "Otwórz panel poleceń"
@@ -10181,6 +10334,9 @@
       "Expires": [
         "Wygasa"
       ],
+      "Export size": [
+        "Rozmiar eksportu"
+      ],
       "Extended address": [
         "Rozszerzony adres"
       ],
@@ -10252,6 +10408,9 @@
       ],
       "Go to Updates": [
         "Przejdź do Powiadomień"
+      ],
+      "Grouped conversations": [
+        "Pogrupowane wątki"
       ],
       "Has attachments": [
         "Zawiera załącznik"
@@ -10333,6 +10492,9 @@
       ],
       "Location": [
         "Lokalizacja"
+      ],
+      "Long tasks (≥ 50 ms)": [
+        "Długotrwałe zadania (≥ 50 ms)"
       ],
       "Mail debugging information": [
         "Informacje diagnostyczne poczty"
@@ -10667,6 +10829,9 @@
       "Time": [
         "Czas"
       ],
+      "To": [
+        "Do"
+      ],
       "To:": [
         "Do:"
       ],
@@ -10690,6 +10855,9 @@
       ],
       "Unsubscribed from ${ truncatedName }.": [
         "Anulowano subskrypcję ${ truncatedName }."
+      ],
+      "Until time": [
+        "Aż do czasu"
       ],
       "Updates": [
         "Powiadomienia"
@@ -10896,6 +11064,9 @@
       ]
     },
     "Link": {
+      "Activate": [
+        "Aktywuj"
+      ],
       "Add a gift code": [
         "Dodaj kod podarunkowy"
       ],
@@ -11234,6 +11405,9 @@
       "${ BRAND_NAME } Scribe writing assistant": [
         "Asystent pisania ${ BRAND_NAME } Scribe"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
       "Add ${ BRAND_NAME } Scribe writing assistant": [
         "Dodaj asystenta pisania ${ BRAND_NAME } Scribe"
       ],
@@ -11270,6 +11444,9 @@
       ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } liczby licencji"
+      ],
+      "${ price } per seat": [
+        "${ price } za licencję"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } licencja ${ MEET_APP_NAME }",
@@ -11625,6 +11802,12 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } i ${ PROTON_SENTINEL_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ],
       "${ n } calendar": [
         "${ n } kalendarz",
@@ -12810,6 +12993,15 @@
       "Next": [
         "Dalej"
       ],
+      "None, this is my first email": [
+        "Żadnego, to mój pierwszy adres e-mail"
+      ],
+      "Others (tell us)": [
+        "Inne (napisz nam)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook lub Hotmail"
+      ],
       "Protection from trackers": [
         "Ochrona przed elementami śledzącymi"
       ],
@@ -12836,6 +13028,9 @@
       ],
       "You are all set!": [
         "Wszystko gotowe!"
+      ],
+      "You can change this anytime in settings.": [
+        "Możesz zmienić to w dowolnym momencie w ustawieniach."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Twoja domena ${ domain } i subskrypcja ${ subscriptionName } są gotowe do użycia."
@@ -12877,6 +13072,9 @@
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
       ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
+      ],
       "Add a payment method": [
         "Dodaj metodę płatności"
       ],
@@ -12894,6 +13092,9 @@
       ],
       "help center": [
         "centrum pomocy"
+      ],
+      "If you continue after your trial,": [
+        "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
       ],
       "If you need help,": [
         "Jeśli potrzebujesz pomocy,"
@@ -13231,6 +13432,9 @@
       "More plans are available in other currencies": [
         "Więcej planów jest dostępnych w innych walutach"
       ],
+      "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
+        "Zapłać za pomocą ${ IDEAL_WERO_BRAND_NAME }"
+      ],
       "Payment method required for the subscription to be activated after the trial ends.": [
         "Metoda płatności jest wymagana, aby aktywować subskrypcję po zakończeniu wersji próbnej."
       ],
@@ -13303,6 +13507,9 @@
       "This payment method will become your new default for all future renewals.": [
         "Metoda płatności stanie się domyślna dla przyszłych odnowień."
       ],
+      "This subscription can’t be completed right now. Please try again.": [
+        "W tej chwili nie można sfinalizować tej subskrypcji. Spróbuj ponownie."
+      ],
       "Timeout exceeded": [
         "Limit czasu został przekroczony"
       ],
@@ -13332,6 +13539,9 @@
       ]
     },
     "Payments.Error": {
+      "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
+        "Nie udało się zainicjować ${ IDEAL_WERO_BRAND_NAME }. Spróbuj ponownie później."
+      ],
       "Invalid card number": [
         "Numer karty jest nieprawidłowy"
       ],
@@ -14649,8 +14859,14 @@
       "Email tracking protection": [
         "Ochrona przed śledzeniem wiadomości"
       ],
+      "Keep your inbox this tidy": [
+        "Dbaj o porządek w swojej skrzynce odbiorczej"
+      ],
       "Schedule send": [
         "Zaplanuj wysyłanie"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Zapisz się do newsletterów, używając aliasu zamiast swojego prawdziwego adresu e-mail. Jeśli liczba wiadomości będzie zbyt dużo, wyłącz ten alias."
       ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "To jest Twój nowy domyślny adres e-mail. Otwórz listę rozwijaną, aby wysyłać z innego adresu. "
@@ -15554,6 +15770,12 @@
       "Moved to ${ label }. Similar messages will be categorized there in the future.": [
         "Przeniesiono do ${ label }. Podobne wiadomości będą w przyszłości trafiać do tej kategorii."
       ],
+      "One-time codes disabled": [
+        "Wyłączono kody jednorazowe"
+      ],
+      "One-time codes enabled": [
+        "Włączono kody jednorazowe"
+      ],
       "Password copied to clipboard": [
         "Hasło zostało skopiowane do schowka"
       ],
@@ -16275,6 +16497,9 @@
       "Groups": [
         "Grupy"
       ],
+      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
+        "Uwaga: to konto Gmail jest powiązane z innym kontem ${ BRAND_NAME }"
+      ],
       "Help and feedback": [
         "Pomoc i opinia"
       ],
@@ -16344,6 +16569,9 @@
       "Invalid verification code": [
         "Kod weryfikacyjny jest nieprawidłowy"
       ],
+      "Keep this banner hidden?": [
+        "Czy to powiadomienie powinno pozostać ukryte?"
+      ],
       "Label as": [
         "Oznacz jako"
       ],
@@ -16373,6 +16601,9 @@
       ],
       "Make a secure connection your default": [
         "Ustaw bezpieczne połączenie jako domyślne"
+      ],
+      "Make your inbox your own": [
+        "Dostosuj swoją skrzynkę odbiorczą do własnych potrzeb"
       ],
       "Mark all messages as read": [
         "Oznacz wszystkie wiadomości jako przeczytane"
@@ -16734,6 +16965,9 @@
       "Settings": [
         "Ustawienia"
       ],
+      "Share your availability": [
+        "Udostępnij swoją dostępność"
+      ],
       "Share your calendar with your team": [
         "Udostępnij kalendarz zespołowi"
       ],
@@ -16761,6 +16995,9 @@
       "Snooze:": [
         "Odłożone:"
       ],
+      "Special offer": [
+        "Oferta specjalna"
+      ],
       "Start a new import": [
         "Rozpocznij nowy import"
       ],
@@ -16772,6 +17009,9 @@
       ],
       "Subject missing": [
         "Brak tematu"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Subskrybuj ${ planTitle }"
       ],
       "Subscription canceled": [
         "Subskrypcja została anulowana"
@@ -16911,6 +17151,12 @@
       "You can now create unlimited folders and labels": [
         "Możesz utworzyć nieograniczoną liczbę folderów i etykiet"
       ],
+      "You open these sometimes": [
+        "Czasami je otwierasz"
+      ],
+      "You read these often": [
+        "Często to czytasz"
+      ],
       "You're in control": [
         "Masz kontrolę"
       ],
@@ -16931,6 +17177,12 @@
       ],
       "Your free trial has ended": [
         "Darmowa wersja próbna zakończyła się"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "Newslettery w Gmailu – teraz łatwiejsze w zarządzaniu"
+      ],
+      "Your inbox just got lighter": [
+        "Twoja skrzynka odbiorcza właśnie stała się lżejsza"
       ],
       "Your inbox, automatically organized": [
         "Twoja skrzynka odbiorcza, automatycznie uporządkowana"
@@ -17007,6 +17259,9 @@
       "Encrypted data with verified digital signature": [
         "Zaszyfrowane dane ze zweryfikowanym podpisem cyfrowym"
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Wygeneruj hasło odzyskiwania, aby zabezpieczyć swoje konto przed utratą danych."
+      ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail automatycznie dodaje kategorie (jak Społeczności lub Oferty) do niektórych wiadomości. Wybierz, gdzie zaimportować te wiadomości."
       ],
@@ -17066,6 +17321,9 @@
       ],
       "Version 6 OpenPGP key": [
         "Klucz OpenPGP w wersji 6"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
       ]
     },
     "tooltip": {
@@ -17148,6 +17406,9 @@
       ]
     },
     "user_modal": {
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nie możesz samodzielnie zmieniać swoich ról. Poproś innego administratora o ich zmianę."
+      ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."
       ]
@@ -17335,6 +17596,9 @@
         "Weryfikacja niektórych podpisów załączników nie powiodła się.\nNadal możesz pobrać te załączniki, ale mogły one zostać naruszone.",
         "Weryfikacja niektórych podpisów załączników nie powiodła się.\nNadal możesz pobrać te załączniki, ale mogły one zostać naruszone.",
         "Weryfikacja niektórych podpisów załączników nie powiodła się.\nNadal możesz pobrać te załączniki, ale mogły one zostać naruszone."
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Nie udało się zweryfikować podpisu załącznika. Nadal możesz go zapisać w ${ DRIVE_APP_NAME }, ale może on być sfałszowany."
       ],
       "The contact data is corrupted and cannot be displayed.": [
         "Dane kontaktu są uszkodzone i nie mogą zostać wyświetlone."

@@ -107,6 +107,9 @@
       "Delete thread": [
         "Slett tråd"
       ],
+      "Dismiss notification": [
+        "Lukk varsel"
+      ],
       "Divider": [
         "Skillelinje"
       ],
@@ -2204,6 +2207,11 @@
         "flere rader nederst"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Noen bilder kunne ikke limes inn. Kopier selve bildet, eller last det ned og lim inn filen."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Bruk"
@@ -2443,11 +2451,23 @@
       "Horizontal axis title": [
         "Tittel på horisontal akse"
       ],
+      "Labels": [
+        "Etiketter"
+      ],
+      "Level ${ level }": [
+        "Nivå ${ level }"
+      ],
       "Name": [
         "Navn"
       ],
+      "Parent labels": [
+        "Overordnede etiketter"
+      ],
       "Range": [
         "Område"
+      ],
+      "Remove level ${ level }": [
+        "Fjern nivå ${ level }"
       ],
       "Save": [
         "Lagre"
@@ -2472,6 +2492,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Vis data i skjulte rader og kolonner"
+      ],
+      "Size": [
+        "Størrelse"
+      ],
+      "Use first row as headers": [
+        "Bruk første rad som overskrifter"
       ],
       "Value": [
         "Verdi"

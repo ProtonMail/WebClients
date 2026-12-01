@@ -12154,6 +12154,14 @@
         "გაზიარებულია გამჭოლი შიფრაციით სანდო კონტაქტთან"
       ]
     },
+    "Tor out of date": {
+      "stable release": [
+        "სტაბილური რელიზი"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Tor Browser-ის ეს ვერსია მხარდაუჭერელია. განაახლეთ უკანასკნელ ვერსიამდე: ${ stableRelease }"
+      ]
+    },
     "tryduo2026: Action": {
       "Get ${ discount }% off ${ planName }": [
         "მიიღეთ ${ discount }% ფასდაკლება ${ planName }-ზე"

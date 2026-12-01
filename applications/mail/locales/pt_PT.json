@@ -305,7 +305,7 @@
         "Confirmar a abertura da hiperligação ${ linkToShow }"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
@@ -381,6 +381,9 @@
       ],
       "Create alias": [
         "Criar um alias"
+      ],
+      "Create an alias": [
+        "Criar um pseudónimo"
       ],
       "Create and copy alias": [
         "Criar e colar alias"
@@ -488,6 +491,9 @@
       ],
       "Done": [
         "Feito"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "mudar para ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Transferir"
@@ -677,6 +683,9 @@
       ],
       "Go to label": [
         "Ir para a etiqueta"
+      ],
+      "Go to my inbox": [
+        "Ir para a minha Caixa de Entrada"
       ],
       "Go to next page": [
         "Ir para a página seguinte"
@@ -902,7 +911,7 @@
         "Marcar como não lido"
       ],
       "mark emails as": [
-        "marcar os e-mails como"
+        "marcar as mensagens como"
       ],
       "Mark for deletion": [
         "Marcar para eliminação"
@@ -1045,6 +1054,9 @@
       "Next": [
         "Seguinte"
       ],
+      "Next contact": [
+        "Novo contacto"
+      ],
       "Next conversation": [
         "Conversa seguinte"
       ],
@@ -1087,6 +1099,9 @@
       "Open debug menu": [
         "Abrir menu de depuração"
       ],
+      "Open Mailing lists": [
+        "Abrir Listas de Correio"
+      ],
       "Open navigation": [
         "Abrir navegação"
       ],
@@ -1122,6 +1137,9 @@
       ],
       "Previous": [
         "Anterior"
+      ],
+      "Previous contact": [
+        "Contacto anterior"
       ],
       "Previous conversation": [
         "Conversa anterior"
@@ -1559,7 +1577,7 @@
         "Alternar aplicação de calendário"
       ],
       "Toggle Contacts app": [
-        "Alternar a aplicação de contactos"
+        "Alternar a aplicação de 'Contactos'"
       ],
       "Toggle referral": [
         "Ativar/desativar recomendação"
@@ -1581,6 +1599,9 @@
       ],
       "Trust": [
         "Confiar"
+      ],
+      "Trust key": [
+        "Confiar na chave"
       ],
       "Trust public key": [
         "Confiar na chave pública"
@@ -1762,6 +1783,9 @@
       ],
       "Yes, I'll attend": [
         "Sim, estarei presente"
+      ],
+      "Yes, organize it": [
+        "Sim, organizar"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Não pode enviar ficheiros vCard de mais de ${ maxAttachments } contactos.",
@@ -1975,7 +1999,7 @@
         "E-mail não lido"
       ],
       "Unstar conversation": [
-        "Desmarcar conversa"
+        "Remover estrela conversação"
       ],
       "Unstar message": [
         "Desmarcar mensagem"
@@ -2044,7 +2068,7 @@
     },
     "Assistant toggle": {
       "Take email productivity to new levels. Let ${ BRAND_NAME } Scribe help you write, reply to, and proofread your emails.": [
-        "Eleve a produtividade do e-mail a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o ajude a escrever, responder e revisar os seus e-mails."
+        "Leve a produtividade do ''e-mail'' a novos níveis. Deixe que o ${ BRAND_NAME } Scribe o(a) ajude a escrever, responder e fazer a revisão de texto das suas mensagens."
       ]
     },
     "Attached ics file error": {
@@ -2142,7 +2166,7 @@
     },
     "BF2024: Deal details": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Aplicação para desktop ${ MAIL_APP_NAME }"
+        "Aplicação para computador ${ MAIL_APP_NAME }"
       ],
       "${ storageSize } storage": [
         "${ storageSize } de armazenamento"
@@ -2431,6 +2455,11 @@
       ],
       "Take a tour": [
         "Visita guiada"
+      ]
+    },
+    "BYOE": {
+      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
+        "As suas mensagens mais recentes serão importadas primeiro. As mensagens que já importou não serão copiadas novamente."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4262,7 +4291,7 @@
         "Seja notificado se a sua palavra-passe ou outros dados tiverem sido divulgados por um serviço de terceiros."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
-        "Ajude a sua equipa a armazenar de forma segura as palavras-passe para informações confidenciais de negócios e clientes."
+        "Ajude a sua equipa a guardar com segurança as palavras-passe de informações empresariais e de clientes sensíveis."
       ],
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Parece que a lista de contactos que está a importar já contém grupos. Reveja como esses grupos devem ser importados."
@@ -4375,7 +4404,7 @@
         "Atualize o seu plano para obter ${ activatePmUser } com um endereço de correio eletrónico mais curto e fácil de lembrar, além do atual."
       ],
       "Use ${ MAIL_APP_NAME } to sign in to online services since, unlike other email providers, we will never track your data and share it with third parties.": [
-        "Utilize o ${ MAIL_APP_NAME } para iniciar sessão em serviços online, visto que, ao contrário de outros fornecedores de e-mail, nunca rastreamos os seus dados nem os partilhamos com terceiros."
+        "Utilize o ${ MAIL_APP_NAME } para iniciar a sessão nos serviços ''on-line'', visto que, ao contrário de outros fornecedores de correio eletrónico, nós nunca iremos rastrear os seus dados, nem o partilhar com terceiros."
       ],
       "Use Drag and Drop to rank merging priority between contacts. Uncheck the contacts you do not want to merge.": [
         "Arraste e largue para alterar a prioridade de união entre contactos. Desmarque os contactos que não deseja unir."
@@ -4505,7 +4534,7 @@
         "Encontrei uma VPN com melhores funcionalidades."
       ],
       "I have not managed to connect": [
-        "Não consegui conectar-me"
+        "Eu não consegui ligar"
       ],
       "I only needed a VPN short-term": [
         "Eu só precisava de uma VPN por um período curto."
@@ -4916,6 +4945,9 @@
       "Could not unlock this item": [
         "Não foi possível desbloquear este item"
       ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Não foi possível guardar o anexo em ${ DRIVE_APP_NAME }. Tente novamente."
+      ],
       "Creating folders in non-folders is not allowed": [
         "Não é permitido criar pastas dentro de elementos que não sejam pastas"
       ],
@@ -4981,11 +5013,14 @@
       "Error while uploading attachments. Message is not sent.": [
         "Erro ao enviar os anexos. A mensagem não foi enviada."
       ],
+      "Expiration date cannot be in the past": [
+        "A data de expiração não pode estar no passado"
+      ],
       "Failed loading group members": [
         "Falha ao carregar membros do grupo"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
-        "Não foi possível descodificar a palavra-passe do marcador: ${ message }"
+        "Não foi possível desencriptar a palavra-passe do marcador: ${ message }"
       ],
       "Failed to decrypt content key: ${ message }": [
         "Não foi possível desencriptar a chave do conteúdo: ${ message }"
@@ -5075,7 +5110,7 @@
         "O código de verificação não é válido."
       ],
       "Invitation not found": [
-        "Convite não foi encontrado."
+        "Convite não foi encontrado"
       ],
       "Item content cannot exceed 40KB": [
         "O conteúdo do item não pode exceder 40 KB."
@@ -5116,6 +5151,9 @@
       ],
       "Missing signature": [
         "Assinatura em falta"
+      ],
+      "Move operation aborted": [
+        "Operação de mover abortada"
       ],
       "Name is required": [
         "É necessário um nome."
@@ -5162,6 +5200,12 @@
       ],
       "Not a valid number": [
         "O número não é válido."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Não há armazenamento suficiente no ${ DRIVE_SHORT_APP_NAME } para guardar este anexo. Liberte espaço no ${ DRIVE_SHORT_APP_NAME } e tente novamente."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Não há armazenamento suficiente no ${ DRIVE_SHORT_APP_NAME } para guardar este anexo. Liberte espaço no ${ DRIVE_SHORT_APP_NAME } ou contacte o seu administrador para obter mais armazenamento."
       ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "Um dos contactos não tem um endereço de e-mail: ${ noEmailsContactNamesList }",
@@ -5293,7 +5337,7 @@
         "Processo abortado"
       ],
       "Public key could not be trusted": [
-        "A chave pública não era de confiança."
+        "Não foi possível confiar na chave pública"
       ],
       "re-activate the previous key": [
         "reativar a chave anterior"
@@ -5337,6 +5381,9 @@
       ],
       "Some groups could not be deleted": [
         "Alguns grupos não puderam ser eliminados"
+      ],
+      "Some mailing lists couldn't be unsubscribed. Try again to finish unsubscribing.": [
+        "Não foi possível cancelar a subscrição de algumas listas de correio. Tente novamente para concluir o cancelamento da subscrição."
       ],
       "Some of your folder names are unavailable. Please customize the import to edit these names.": [
         "Alguns dos seus nomes de pasta estão indisponíveis. Personalize a importação para editar estes nomes."
@@ -5889,7 +5936,7 @@
         "As contas Lifetime não podem aderir a um plano de família."
       ],
       "Manage addresses": [
-        "Gerir endereços"
+        "Gerir os endereços"
       ],
       "Owners of a plan with members cannot join another family plan.": [
         "Os titulares de um plano com membros não podem aderir a outro plano de família."
@@ -6209,7 +6256,7 @@
         "Aplicação de PC ${ MAIL_APP_NAME }"
       ],
       "14-day desktop app trial.": [
-        "14 dias de testes para a aplicação de PC"
+        "14 dias de testes para a aplicação de computador"
       ],
       "Enjoy fast, secure, and distraction-free access to your inbox and calendar.": [
         "Desfrute de acesso rápido, seguro e sem distrações à sua caixa de entrada e calendário."
@@ -6285,7 +6332,7 @@
         "Obter a aplicação móvel do ${ MAIL_APP_NAME }"
       ],
       "Keep using ${ MAIL_APP_NAME } to discover more ways ${ BRAND_NAME } protects your privacy and simplifies emailing.": [
-        "Continue a utilizar ${ MAIL_APP_NAME } para descobrir mais formas da ${ BRAND_NAME } proteger a sua privacidade e simplificar a gestão de e-mails."
+        "Continue a utilizar ${ MAIL_APP_NAME } para descobrir mais formas de a ${ BRAND_NAME } proteger a sua privacidade e simplificar o envio de mensagens."
       ],
       "Learn more": [
         "Mais informação"
@@ -6387,6 +6434,9 @@
       ],
       "Drawer": [
         "Painel lateral"
+      ],
+      "Good to know before you connect": [
+        "É bom saber antes de você ligar"
       ],
       "Hardware not compatible": [
         "O equipamento não é compatível."
@@ -6804,7 +6854,7 @@
         "A tecnologia de encriptação da ${ BRAND_NAME } significa que ninguém pode aceder à sua palavra-passe - nem mesmo nós."
       ],
       "${ BRAND_NAME }'s password manager lets you create, store, and autofill passwords, so you never have to reset them.": [
-        "O gestor de palavras-passe do ${ BRAND_NAME } permite criar, armazenar e preencher automaticamente as palavras-passe, para que nunca tenha de as redefinir."
+        "O gestor de palavras-passe do ${ BRAND_NAME } permite criar, guardar, e preencher automaticamente as palavras-passe, e assim, nunca terá de as repor."
       ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "O ${ CALENDAR_APP_NAME } requer um endereço ${ BRAND_NAME } para a sincronização segura de eventos e para a encriptação. ${ claimAddressButton }."
@@ -6868,6 +6918,10 @@
       ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } às ${ formattedTime }"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dias"
       ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } conversa será etiquetada como:",
@@ -6949,7 +7003,7 @@
         "${ MAIL_APP_NAME } também pode proteger a sua empresa."
       ],
       "${ MAIL_APP_NAME } now automatically sorts your emails into categories like Primary, Social, Promotions, and more, helping you find and manage messages more easily.": [
-        "O ${ MAIL_APP_NAME } organiza agora automaticamente os seus e-mails em categorias como Principal, Social, Promoções e outras, ajudando-o a encontrar e a gerir mensagens mais facilmente."
+        "O ${ MAIL_APP_NAME } organiza agora automaticamente as suas mensagens em categorias, tais como 'Principal', 'Social', 'Promoções' e outras, ajudando-o(a) a encontrar e a gerir as mensagens mais facilmente."
       ],
       "${ MEET_APP_NAME } is an end-to-end encrypted video conferencing solution. Add it to your plan to host secure meetings.": [
         "O ${ MEET_APP_NAME } é uma solução de videoconferência encriptada de ponto a ponto. Adicione-a ao seu plano para realizar reuniões seguras."
@@ -7051,6 +7105,12 @@
         "${ subscription.UnreadMessageCount } não lidos",
         "${ subscription.UnreadMessageCount } não lidos"
       ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para evitar perder o acesso. ${ learnMoreLink }"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Falta ${ timeRemaining } do seu período de testes. ${ addPaymentMethodLink } para continuar a sua subscrição. ${ learnMoreLink }"
+      ],
       "${ total } conversation": [
         "${ total } conversa",
         "${ total } conversas"
@@ -7132,20 +7192,17 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Garantia de reembolso do dinheiro em 30 dias: cancele até 30 dias da sua compra e contacte o nosso ${ customerSupportLink } para obter um reembolso."
       ],
-      "A new or separate address": [
-        "Um endereço novo ou separado"
-      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Um número de telemóvel pode ser utilizado para verificar apenas uma conta ${ BRAND_NAME }"
+      ],
+      "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
+        "Um breve resumo do que eu posso fazer para si na sua caixa de correio, desde encontrar mensagens antigas até redigir respostas, e do que eu não posso fazer."
       ],
       "A request to unsubscribe from this mailing list will be sent to the sender of the newsletter and automatically processed.": [
         "Um pedido para cancelar a inscrição desta lista de discussão será enviado para o remetente do boletim informativo e processado automaticamente."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Uma ligação segura é essencial quando se trabalha remotamente. Uma VPN protege os dados da empresa contra ameaças cibernéticas e mantém o seu trabalho privado."
-      ],
-      "A specific feature (tell us)": [
-        "Uma funcionalidade específica (diga-nos)"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Um utilizador é uma conta associada com um único nome de utilizador, caixa de correio e pessoa."
@@ -7164,6 +7221,9 @@
       ],
       "Account successfully updated": [
         "Conta atualizada"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Ativar ${ MAIL_APP_NAME } para começar a receber mensagens em ${ domainName }. ${ activateLink }"
       ],
       "Activation in progress": [
         "Ativação em curso"
@@ -7204,6 +7264,9 @@
       "Advertisers track your browsing to show targeted ads. ${ VPN_APP_NAME } blocks trackers and ads, making your connection faster and improving your online experience.": [
         "Os anunciantes rastreiam a sua navegação para mostrar anúncios segmentados. O ${ VPN_APP_NAME } bloqueia os rastreadores e os anúncios, tornando a sua ligação mais rápida e melhorando a sua experiência ''on-line''."
       ],
+      "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
+        "Depois da atualização, o seu Mac poderá pedir uma palavra-passe. Insira a palavra-passe que utiliza para desbloquear o Mac e, de seguida, clique em \"Permitir Sempre\" para manter a sessão iniciada. ${ learnMore }"
+      ],
       "AI powered assistant to help you craft better emails, quickly and effortlessly.": [
         "Assistente com tecnologia de IA para ajudá-lo a criar e-mails melhores, de forma rápida e sem esforço."
       ],
@@ -7228,7 +7291,7 @@
         "Todas as mensagens desta lista de correio serão movidas para o arquivo."
       ],
       "All messages from this mailing list will be moved to Trash.": [
-        "Todas as mensagens desta lista de correio serão movidas para o lixo."
+        "Todas as mensagens desta lista de correio serão movidas para o 'Lixo'."
       ],
       "All messages stored in this folder will be permanently deleted.": [
         "Todas as mensagens armazenadas nesta pasta serão permanentemente apagadas."
@@ -7366,6 +7429,9 @@
       "Awaiting transaction": [
         "A aguardar transação"
       ],
+      "Back": [
+        "Voltar"
+      ],
       "Background color": [
         "Cor de fundo"
       ],
@@ -7423,11 +7489,20 @@
       "Change display setting": [
         "Alterar definição de visualização"
       ],
+      "Change how your mail is grouped": [
+        "Altere a forma como o seu correio é agrupado"
+      ],
+      "Change your list density": [
+        "Alterar a densidade da sua lista"
+      ],
       "Change your mailbox layout": [
         "Altere a apresentação da sua caixa de entrada"
       ],
       "Change your theme": [
         "Alterar o seu tema"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Mudou de ideias? Encontre-o em ${ unsubscribedLink }."
       ],
       "Checked Proton support": [
         "Verificado o apoio da Proton"
@@ -7588,7 +7663,7 @@
         "endereço de e-mail padrão"
       ],
       "Default email application": [
-        "Aplicação de e-mail padrão"
+        "Aplicação de ''e-mail'' predefinida"
       ],
       "Detection takes place on your device, so no data from your emails is sent to our servers.": [
         "A deteção ocorre no seu dispositivo, pelo que nenhum dado dos seus e-mails é enviado para os nossos servidores."
@@ -7598,6 +7673,9 @@
       ],
       "Did you know? We've reserved a shorter email address just for you. It's your username followed by “@${ PM_DOMAIN }”.": [
         "Sabia que? Nós reservámos um endereço de correio eletrónico mais curto só para si. É o seu nome de utilizador seguido de “@${ PM_DOMAIN }”."
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Os descontos baseiam-se no preço mensal padrão. A sua subscrição será renovada à tarifa anual padrão quando o ciclo de faturação terminar."
       ],
       "Discover new features unlocked and start using them right away!": [
         "Descubra novas funcionalidades desbloqueadas e comece a usá-las imediatamente!"
@@ -7623,6 +7701,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Deseja assinar novamente os detalhes do contacto?"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Mesmo assim, deseja guardar este anexo?"
       ],
       "Don't forget to share the password with the recipient": [
         "Não se esqueça de partilhar a palavra-passe com o destinatário."
@@ -7660,6 +7741,9 @@
       "Draft": [
         "Rascunho"
       ],
+      "Draft a ${ kind } to ${ recipient }": [
+        "Redigir um ${ kind } para ${ recipient }"
+      ],
       "Draft an ${ kind }": [
         "Redigir um ${ kind }"
       ],
@@ -7671,6 +7755,9 @@
       ],
       "Draft saved.": [
         "Rascunho guardado."
+      ],
+      "Drafted a ${ kind }": [
+        "Redigiu um ${ kind }"
       ],
       "Drop file here to upload": [
         "Solte os ficheiros aqui para os enviar"
@@ -7739,7 +7826,7 @@
         "Os e-mails movidos para o lixo e o spam mais de 30 dias atrás serão apagados automaticamente."
       ],
       "Emails tagged with the label ${ nameDeleted } will not be deleted and can still be found in the respective folder.": [
-        "Os emails marcados com a etiqueta ${ nameDeleted } não serão eliminados e ainda podem ser encontrados na respetiva pasta."
+        "As mensagens marcadas com a etiqueta ${ nameDeleted } não serão eliminados e ainda podem ser encontradas na respetiva pasta."
       ],
       "embedded image": [
         "imagem incorporada",
@@ -7752,7 +7839,7 @@
         "Encriptar a mensagem"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
-        "Desfrute de uma experiência de e-mail mais rápida e focada com a aplicação para desktop."
+        "Desfrute de uma experiência de mensagens mais rápida e focada com a aplicação para PC."
       ],
       "Ensure fully private and encrypted communication. Claim your free ${ BRAND_NAME } email address now.": [
         "Garanta comunicações totalmente privadas e encriptadas. Crie já o seu endereço de e-mail ${ BRAND_NAME } gratuito."
@@ -7903,6 +7990,9 @@
       "Here is my availability:": [
         "Aqui está a minha disponibilidade:"
       ],
+      "Here's what happens when you continue:": [
+        "Eis o que acontece quando continuar:"
+      ],
       "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
         "Olá, Lumo, eu vou ausentar-me e quero configurar uma resposta automática de ausência do escritório. Pergunta-me as datas e o que ela deve dizer e, antes de a ativares, mostra-me a mensagem."
       ],
@@ -7920,12 +8010,6 @@
       ],
       "How hide-my-email aliases works": [
         "Funcionamento dos aliases do Hide-my-email"
-      ],
-      "I didn't have one": [
-        "Eu não tinha uma"
-      ],
-      "I use other Proton products": [
-        "Eu utilizo outros produtos Proton"
       ],
       "I'm sending this message to a non-${ MAIL_APP_NAME } user.": [
         "Estou a enviar esta mensagem para um utilizador que não é ${ MAIL_APP_NAME }."
@@ -8054,6 +8138,9 @@
       "Label ${ emails }": [
         "Etiquetar ${ emails }"
       ],
+      "Label ${ emails } as ${ names }": [
+        "Etiquetar ${ emails } como ${ names }"
+      ],
       "Label all imported messages as": [
         "Etiquetar todas as mensagens importadas como"
       ],
@@ -8102,6 +8189,9 @@
       "Low Priority": [
         "Prioridade baixa"
       ],
+      "Make ${ MAIL_APP_NAME } your default email application.": [
+        "Defina o ${ MAIL_APP_NAME } como a aplicação de mensagens predefinida."
+      ],
       "Manage your folders": [
         "Gerir as suas pastas"
       ],
@@ -8125,6 +8215,12 @@
       ],
       "Mark as unread": [
         "Marcar como não lido"
+      ],
+      "Mark the whole of ${ place } as read": [
+        "Marcar todo o ${ place } como lido"
+      ],
+      "Mark the whole of ${ place } as unread": [
+        "Marcar todo o ${ place } como não lido"
       ],
       "Mastercard SecureCode logo": [
         "Logotipo do MasterCard SecureCode"
@@ -8177,6 +8273,9 @@
       "Message will be sent tomorrow at ${ formattedTime }": [
         "A mensagem será enviada amanhã às ${ formattedTime }"
       ],
+      "Messages in Spam/Trash will automatically be deleted after 30 days.": [
+        "As mensagens em Lixo Eletrónico/Lixo serão eliminadas automaticamente depois de 30 dias."
+      ],
       "Messages that have been in trash and spam more than 30 days will be automatically deleted.": [
         "As mensagens que estiverem no lixo e no spam há mais de 30 dias serão automaticamente eliminadas."
       ],
@@ -8194,6 +8293,9 @@
       ],
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "A maioria das redes WiFi públicas são seguras, mas algumas não têm segurança, expondo-o a ciberameaças. Uma VPN encripta o seu tráfego, mantendo-o protegido."
+      ],
+      "Move ${ emails }": [
+        "Mover ${ emails }"
       ],
       "Move ${ emails } to ${ destination }": [
         "Mover ${ emails } para ${ destination }"
@@ -8224,9 +8326,6 @@
       ],
       "No action selected": [
         "Nenhuma ação selecionada"
-      ],
-      "No ads": [
-        "Sem anúncios"
       ],
       "No booking pages yet": [
         "Ainda sem páginas de reservas"
@@ -8342,6 +8441,9 @@
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Uma ou mais chaves confiáveis foram marcadas como \"comprometidas\" pelo proprietário. Recomendamos que \"desconfie\" dessas chaves."
       ],
+      "open draft": [
+        "abrir rascunho"
+      ],
       "Open shortcut cheat sheet": [
         "Abrir a folha de atalhos"
       ],
@@ -8350,6 +8452,9 @@
       ],
       "Opened ${ location }": [
         "${ location } aberta"
+      ],
+      "Opened a draft": [
+        "Abriu um rascunho"
       ],
       "Opened a problem report": [
         "Criou um relatório do problema"
@@ -8362,9 +8467,6 @@
       ],
       "Organization size": [
         "Tamanho da organização"
-      ],
-      "Other (tell us)": [
-        "Outro (diga-nos)"
       ],
       "Other accounts": [
         "Outras contas"
@@ -8481,6 +8583,9 @@
       "Preferences updated": [
         "As preferências foram atualizadas."
       ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Pressione ${ shortcut } para manter ${ MAIL_APP_NAME } a um clique de distância."
+      ],
       "Preview failed to be loaded": [
         "Erro no carregamento da pré-visualização"
       ],
@@ -8515,10 +8620,7 @@
         "Rever o texto"
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
-        "Evite que o seu e-mail seja incluído em listas de e-mail ou apropriado por spammers com ${ hideMyEmailAliasesLink }."
-      ],
-      "Protection from hackers and leaks": [
-        "Protector contra piratas informáticos e divulgações"
+        "Evite que o seu ''e-mail'' seja divulgado nas listas de correio ou ''spammers'' com ${ hideMyEmailAliasesLink }."
       ],
       "Public sharing of documents is not yet supported.": [
         "A partilha pública de documentos ainda não é suportada."
@@ -8595,6 +8697,9 @@
       ],
       "Remove signature": [
         "Remover assinatura"
+      ],
+      "Remove the star from ${ emails }": [
+        "Remover a estrela de ${ emails }"
       ],
       "Removes all data associated with this app (including downloaded messages, …)": [
         "Remove todos os dados associados a esta aplicação (incluindo mensagens descarregadas, ...)"
@@ -8807,9 +8912,6 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Alguns sítios web e serviços de streaming bloqueiam os conteúdos por região. Uma VPN permite ignorar estas restrições e aceder à internet livremente."
       ],
-      "Someone recommended it": [
-        "Alguém recomendou"
-      ],
       "Sorry, this message does not exist or has already expired.": [
         "Desculpe. Esta mensagem não existe ou já expirou."
       ],
@@ -8824,6 +8926,9 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Comece a partilhá-lo com contactos e utilize-o para serviços online."
+      ],
+      "Start using ${ MAIL_APP_NAME }": [
+        "Comece a utilizar o ${ MAIL_APP_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Comece a utilizar a versão mais curta do seu endereço de e-mail."
@@ -8874,9 +8979,6 @@
       "Sync and manage files with the ${ DRIVE_APP_NAME } app. Create and share documents in ${ DOCS_APP_NAME }, and securely store them. All on ${ ios }, ${ android } and ${ desktop }.": [
         "Sincronize e gire ficheiros com a aplicação ${ DRIVE_APP_NAME }. Crie e partilhe documentos no ${ DOCS_APP_NAME }e armazene-os de forma segura. Tudo em ${ ios }, ${ android } e ${ desktop }."
       ],
-      "Tell us more (optional)": [
-        "Diga-nos mais (opcional)"
-      ],
       "Temporarily unavailable due to high demand. Please try again later.": [
         "Temporariamente indisponível devido à elevada procura. Tente novamente mais tarde."
       ],
@@ -8897,6 +8999,10 @@
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "Obrigado pela subscrição. A navegação segura começa agora."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "São cerca de ${ emailCount } mensagens a menos por mês, e as mensagens anteriores continuam aqui.",
+        "São cerca de ${ emailCount } mensagens a menos por mês, e as mensagens anteriores continuam aqui."
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "Os dados inseridos no rascunho podem não ficar guardados se sair da página."
@@ -9030,7 +9136,7 @@
         "Esta mensagem está assinada por uma chave pública que ainda não foi confiada."
       ],
       "This message is signed by the key attached, that has not been trusted yet.": [
-        "Esta mensagem está assinada pela chave anexada, que ainda não foi confiada."
+        "Esta mensagem está assinada pela chave anexada, que ainda não foi considerada de confiança."
       ],
       "This message will be automatically deleted at ${ value }": [
         "Esta mensagem será apagada automaticamente em ${ value }"
@@ -9088,7 +9194,7 @@
         "Esta chave pública será utilizada automaticamente para encriptar as mensagens enviadas para este endereço."
       ],
       "This sender's public key has not been trusted yet.": [
-        "A chave pública deste remetente ainda não foi confiada."
+        "A chave pública deste remetente ainda não foi considerada de confiança."
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Este código único pode ser utilizado por sítios web e fornecedores de serviços de internet (ISP) para ligar a sua localização e histórico de navegação ao seu dispositivo."
@@ -9148,7 +9254,7 @@
         "Para cancelar a subscrição desta lista de e-mails, será enviada um e-mail de ${ boldFrom } com os seguintes detalhes, conforme definido pelo remetente da newsletter:"
       ],
       "To unsubscribe from this mailing list, you will be taken to the following URL where instructions will be provided by the sender of the newsletter:": [
-        "Para cancelar a subscrição desta lista de ''e-mails'', será encaminhado para o seguinte URL, onde o remetente do boletim informativo fornecerá instruções:"
+        "Para cancelar a subscrição desta lista de correio, será encaminhado para o seguinte URL, onde o remetente do boletim informativo fornecerá instruções:"
       ],
       "To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.": [
         "Para utilizar a verificação de endereço, tem de confiar numa ou mais chaves públicas disponíveis, incluindo a que pretende utilizar para envio. Isto impede que as chaves de encriptação sejam falsificadas."
@@ -9215,6 +9321,9 @@
       ],
       "Unsaved changes": [
         "Alterações não guardadas"
+      ],
+      "Unstar emails": [
+        "Remover estrela das mensagens"
       ],
       "Unsubscribe": [
         "Cancelar a subscrição"
@@ -9361,6 +9470,9 @@
       "We use 3-D Secure to protect your payments": [
         "Utilizamos 3-D Secure para proteger os seus pagamentos."
       ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Nós iremos redirecioná-lo(a) para um novo separador ${ IDEAL_WERO_BRAND_NAME } no navegador, para concluir esta transação. Se utiliza bloqueadores de janelas, por favor, desative-os para continuar."
+      ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "A página será redirecionada para um novo separador PayPal no seu navegador, para concluir a transação. Se utiliza bloqueadores de janelas, desative-os."
       ],
@@ -9378,6 +9490,9 @@
       ],
       "We'll send a new verification code to ${ strong }": [
         "Enviaremos um novo código de verificação para ${ strong }"
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Nós adicionámos os boletins informativos da sua importação do Gmail às 'listas de Correio, agrupadas por remetente. Leia, mantenha ou deixe de receber tudo num só local."
       ],
       "Web URL": [
         "URL da web"
@@ -9407,7 +9522,7 @@
         "Quando se liga a uma VPN, esta utiliza tecnologia de encriptação para ocultar o seu endereço IP (um código único atribuído ao seu dispositivo)."
       ],
       "When you enabled trusted keys for ${ senderName }, the public keys were added to the contact details.": [
-        "Quando ativou as chaves confiadas para ${ senderName }, as chaves públicas foram adicionadas aos detalhes do contacto."
+        "Quando ativou as chaves de confiança para ${ senderName }, as chaves públicas foram adicionadas aos detalhes do contacto."
       ],
       "When you sign up for a newsletter, use an alias instead of your email address. Your identity stays hidden, and you can disable the alias at any time.": [
         "Quando se inscrever para receber uma newsletter, utilize um alias em vez do seu endereço de e-mail. A sua identidade permanece oculta e pode desativar o alias em qualquer altura."
@@ -9415,17 +9530,8 @@
       "When you're traveling or using public WiFi, connect to ${ VPN_APP_NAME } to prevent anyone from tracking your online activity or stealing your data. It's free.": [
         "Quando estiver a viajar ou a utilizar uma rede Wi-Fi pública, ligue-se a ${ VPN_APP_NAME } para impedir que alguém siga a sua atividade online ou roube os seus dados. É grátis."
       ],
-      "Which feature? (optional)": [
-        "Que funcionalidade? (opcional)"
-      ],
-      "Which provider?": [
-        "Que provedor?"
-      ],
       "With new email categories, only important messages land in your primary inbox. Everything else is organized into categories.": [
         "Com as novas categorias de e-mail, apenas as mensagens importantes chegam à sua caixa de entrada principal. Tudo o resto..."
-      ],
-      "Work or business": [
-        "Trabalho ou negócios"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "Deseja receber um novo código de verificação ou utilizar um método de verificação alternativo?"
@@ -9483,6 +9589,9 @@
       ],
       "You can either update your search query or clear it": [
         "Pode atualizar a sua pesquisa ou limpá-la."
+      ],
+      "You can import it as a new foundation-search index for development purposes.": [
+        "Pode importá-lo como um novo índice de pesquisa de base para fins de desenvolvimento."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Pode manter até ${ MAX_CALENDARS_FREE } calendário. Remova ligações de calendários partilhados e qualquer utilizador do ${ BRAND_NAME } com quem partilhou os seus calendários antes de cancelar a sua assinatura do${ MAIL_SHORT_APP_NAME }.",
@@ -9542,6 +9651,9 @@
       ],
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "Tem uma subscrição ${ planTitle } de avaliação. Nenhum pagamento é exigido neste momento. A sua subscrição será renovada automaticamente no final do período de avaliação."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Tem uma fatura em aberto ${ payInvoiceLink }"
       ],
       "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
         "Tem uma fatura em aberto com vencimento em ${ dueDate } ${ payInvoiceLink }"
@@ -9636,11 +9748,28 @@
       "You've reached the maximum number of booking pages available in your plan.": [
         "Atingiu o número máximo de páginas de reserva disponíveis no seu plano."
       ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Cancelou a subscrição de ${ name }, e as mensagens anteriores continuam aqui."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Cancelou a subscrição de ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Cancelou a subscrição de ${ unsubscribedCount } lista de correio, e as mensagens anteriores continuam aqui.",
+        "Cancelou a subscrição de ${ unsubscribedCount } listas de correio, e as mensagens anteriores continuam aqui."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Cancelou a subscrição de ${ unsubscribedCount } lista de correio.",
+        "Cancelou a subscrição de ${ unsubscribedCount } listas de correio."
+      ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "A sua conta ${ BRAND_NAME } está atualmente suspensa. Após 28 dias, os e-mails deixarão de ser entregues na sua caixa de entrada, as ligações de partilha do Drive serão bloqueadas e não poderá carregar novos ficheiros. Para retomar o serviço normal, efetue o pagamento das faturas em atraso."
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "A sua subscrição do ${ plan } será substituída pela do ${ PASS_SHORT_APP_NAME } Lifetime. O saldo restante da sua subscrição será adicionado à sua conta. A oferta vitalícia do ${ PASS_SHORT_APP_NAME } não tem preço de renovação, sendo um pagamento único para acesso vitalício ao ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "O seu acesso será em breve restringido. ${ subscribeLink } para manter as vantagens do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ou ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "A sua conta tem pelo menos uma fatura em atraso. O acesso em breve será restrito. ${ payInvoiceLink }"
@@ -9674,6 +9803,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "A sua avaliação gratuita foi convertida para uma subscrição mensal. A sua data de renovação é o ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "O seu período de testes gratuito termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter os seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "O seu Gmail liga a este endereço ${ MAIL_APP_NAME }"
@@ -9827,7 +9959,7 @@
     },
     "Key pinning": {
       "Clicking \"Trust Key\" will associate this public key with this sender and emails from this address will be automatically cryptographically verified.": [
-        "Ao clicar em \"Chave Confiável\", irá associar esta chave pública a este remetente e as mensagens deste endereço serão automaticamente verificados de forma encriptada."
+        "Ao clicar em \"Confiar na Chave\", esta chave pública será associada a este remetente e as mensagens enviadas deste endereço serão verificadas criptograficamente de forma automática."
       ],
       "Clicking \"Trust Key\" will create a new contact and associate this public key with this sender. Emails from this address will be automatically cryptographically verified.": [
         "Clicar em \"Confiar na Chave\" criará um novo contacto e associará esta chave pública a este remetente. Os e-mails deste endereço serão automaticamente verificados com encriptação."
@@ -9964,6 +10096,9 @@
       "New message": [
         "Nova mensagem"
       ],
+      "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
+        "Abrir ${ LUMO_SHORT_APP_NAME } / focar na entrada"
+      ],
       "Open command panel": [
         "Abrir o painel de comandos"
       ],
@@ -10021,6 +10156,9 @@
       ]
     },
     "Keyboard shortcut section name": {
+      "${ LUMO_SHORT_APP_NAME } shortcuts": [
+        "Atalhos do ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Action shortcuts": [
         "Atalhos de acção"
       ],
@@ -10058,6 +10196,9 @@
       ],
       "${ boldActive } Move all messages to ${ boldFolderName }": [
         "${ boldActive } Mover todas as mensagens para ${ boldFolderName }"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Palavra-passe da conta ${ BRAND_NAME }"
       ],
       "${ BRAND_NAME } username": [
         "Nome de utilizador do ${ BRAND_NAME }"
@@ -10437,6 +10578,9 @@
       "Expires": [
         "Expira"
       ],
+      "Export size": [
+        "Exportar tamanho"
+      ],
       "Extended address": [
         "Endereço completo"
       ],
@@ -10718,6 +10862,9 @@
       ],
       "Notifications are disabled, to enable them change the browser settings.": [
         "As notificações estão desativadas. Para ativá-las, altere as definições do navegador."
+      ],
+      "One-time codes": [
+        "Códigos de utilização única"
       ],
       "Operating system": [
         "Sistema operativo"
@@ -11157,13 +11304,13 @@
         "A carregar as suas subscrições de newsletters..."
       ],
       "Newsletters or mailing lists you unsubscribe from will show up here.": [
-        "Os boletins informativos ou listas de correio das quais cancelar a subscrição aparecerão aqui."
+        "Os boletins informativos ou as listas de correio das quais cancelou a subscrição serão mostradas aqui."
       ],
       "You don't have any active newsletters or mailing list subscriptions.": [
         "Não tem nenhuma subscrição ativa de boletim ou de listas de correio."
       ],
       "You don't have any newsletters or mailing list subscriptions.": [
-        "Não tem nenhuma subscrição de boletim ou de lista de correio."
+        "Não tem quaisquer subscrições da lista de correio ou boletins informativos."
       ]
     },
     "Landmarks": {
@@ -11191,8 +11338,17 @@
       ]
     },
     "Link": {
+      "Activate": [
+        "Ativar"
+      ],
       "Add a gift code": [
         "Adicionar código de oferta"
+      ],
+      "Add formatting, links or images": [
+        "Adicionar formatação, hiperligações ou imagens"
+      ],
+      "Advanced auto-reply options": [
+        "Opções avançadas de resposta automática"
       ],
       "All mail": [
         "Todo o correio"
@@ -11243,7 +11399,7 @@
         "Ative o seu endereço para responder a este convite."
       ],
       "Enforcing 2FA for organizations": [
-        "Aplicação da A2F para as organizações"
+        "Aplicação de 2FA para organizações"
       ],
       "Folders": [
         "Pastas"
@@ -11401,6 +11557,9 @@
       "Types of recovery methods": [
         "Tipos de métodos de recuperação"
       ],
+      "Unsubscribed": [
+        "Subscrição cancelada"
+      ],
       "Views": [
         "Visualizações"
       ],
@@ -11498,6 +11657,41 @@
     "Log preference": {
       "Enable ${ reason }": [
         "Ativar ${ reason }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "5x Plus usage": [
+        "5x mais utilização Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Acesso à API, com um crédito de ${ credit } por mês"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Acesso à API, com um crédito de ${ credit } por mês por utilizador"
+      ],
+      "Everything in Basic, and:": [
+        "Tudo o que está incluído no plano Básico, e:"
+      ],
+      "Everything in Free, and:": [
+        "Tudo o que está incluído no plano Gratuito, e:"
+      ],
+      "Includes:": [
+        "Incluí:"
+      ],
+      "Limited messages and chat history": [
+        "Mensagens e histórico de conversas limitados"
+      ],
+      "Maximum image generation": [
+        "Geração de imagem máxima"
+      ],
+      "Maximum Skills and Projects": [
+        "Competências e Projetos Máximos"
+      ],
+      "More image generation": [
+        "Mais geração de imagem"
+      ],
+      "More usage": [
+        "Mais utilização"
       ]
     },
     "Mail import summary": {
@@ -11916,6 +12110,10 @@
         "${ n } domínio de e-mail personalizado",
         "${ n } domínios de e-mail personalizados"
       ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivos"
+      ],
       "${ n } email address": [
         "${ n } endereço de e-mail",
         "${ n } endereços de e-mail/aliases"
@@ -12225,7 +12423,7 @@
         "Suporte para router"
       ],
       "Save time emailing": [
-        "Economize tempo ao enviar e-mails"
+        "Poupe tempo ao enviar mensagens"
       ],
       "Schedule and snooze emails for any time": [
         "Agende e adie e-mails para quando quiser"
@@ -12675,7 +12873,7 @@
         "Suporte para protocolos de partilha de ficheiros, como o BitTorrent"
       ],
       "Upload your business' logo to customize your teams experience on the ${ BRAND_NAME } web apps": [
-        "Envie o logo da sua empresa para personalizar a experiência das suas equipas nas aplicações Web da ${ BRAND_NAME }."
+        "Envie o logótipo da sua empresa para personalizar a experiência das suas equipas nas aplicações da Web da ${ BRAND_NAME }."
       ],
       "Use your own custom email domain addresses, e.g., you@yourname.com": [
         "Utilize os seus próprios endereços de domínio de e-mail personalizado. Por exemplo: você@oseunome.pt"
@@ -12961,7 +13159,7 @@
         "Transfira os seus e-mails para o ${ MAIL_APP_NAME }"
       ],
       "Bring your existing emails into ${ MAIL_APP_NAME } so you can manage everything from one private inbox.": [
-        "Traga os seus e-mails existentes para o ${ MAIL_APP_NAME } para poder gerir tudo a partir de uma caixa de entrada privada."
+        "Traga as suas mensagens existentes para o ${ MAIL_APP_NAME } para poder gerir tudo a partir de uma caixa de entrada privada."
       ],
       "Choose a provider": [
         "Escolha um fornecedor"
@@ -13016,6 +13214,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "Outro serviço de ''e-mail'' privado (exemplo, Tuta)"
+      ],
       "Anytime, anywhere access": [
         "Acesso a qualquer hora, em qualquer lugar"
       ],
@@ -13055,6 +13256,21 @@
       "Get notified if your password is compromised.": [
         "Seja notificado se a sua palavra-passe estiver comprometida."
       ],
+      "I don't want to use Big Tech anymore": [
+        "Eu já não quero utilizar Big Tech"
+      ],
+      "I need a new email address": [
+        "Eu preciso de um novo endereço de correio eletrónico"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Eu utilizo outras aplicações Proton, ou quero-as todas num único lugar "
+      ],
+      "I want an inbox without ads or spam": [
+        "Eu quero uma caixa de entrada sem anúncios ou lixo eletronico"
+      ],
+      "I want my emails private and secure": [
+        "Eu quero as minhas mensagens privadas e segurras"
+      ],
       "Industry-leading spam protection": [
         "Líder do mercado em proteção contra spam"
       ],
@@ -13073,6 +13289,15 @@
       "Next": [
         "Seguinte"
       ],
+      "None, this is my first email": [
+        "Nenhum, é a minha primeira mensagem"
+      ],
+      "Others (tell us)": [
+        "Outros (diga-nos)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook ou Hotmail"
+      ],
       "Protection from trackers": [
         "Proteção contra rastreadores"
       ],
@@ -13087,6 +13312,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Comece a utilizar a versão mais curta do seu endereço de e-mail."
+      ],
+      "Tell us in a few words": [
+        "Diga-nos em poucas palavras"
       ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Para começar, escolha um nome a mostrar. É isto que as pessoas verão quando enviar um e-mail, as convidar para um evento ou partilhar um ficheiro."
@@ -13178,6 +13406,9 @@
       ],
       "Once your full subscription starts...": [
         "Assim que a sua subscrição completa começar..."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "para continuar a utilizar todas as funcionalidades, depois do período de testes terminar."
       ],
       "you can cancel within 30 days and get a pro-rata refund.": [
         "pode cancelar no prazo de 30 dias e receber um reembolso proporcional."
@@ -13366,10 +13597,29 @@
         "Plano ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmar mudança para plano inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Manter ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } conta de utilizador",
         "${ n } contas de utilizador"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo por utilizador",
+        "${ PASS_BASIC_DEVICES } dispositivos por utilizador"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cofre por utilizador",
+        "${ PASS_BASIC_VAULTS } cofres por utilizador"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } é gratuito. A sua conta continua ativa. As suas palavras-passe, chaves de acesso e as notas estão seguras no seu cofre, prontas para autopreencher."
       ],
       "Activity log": [
         "Registo de atividades"
@@ -13383,8 +13633,28 @@
       "File attachments (up to 10GB)": [
         "Anexos de ficheiro (até 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sem ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sem gestão de política"
+      ],
       "Team policies": [
         "Regras da equipa"
+      ],
+      "Unlimited devices": [
+        "Dispositivos ilimitados"
+      ],
+      "Unlimited vaults": [
+        "Cofres ilimitados"
+      ],
+      "You'll lose access to:": [
+        "Irá perder o acesso a:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "mudar para ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -13582,7 +13852,7 @@
         "Depois, será renovado automaticamente por ${ renewPriceStr } durante ${ renewalLength } meses. Pode cancelar a qualquer momento."
       ],
       "This action expands the existing subscription. You will be charged only for the new add-ons and the remaining time of the current billing cycle. The renewal date of your subscription will not be changed.": [
-        "Esta ação expande a sua subscrição atual. Ser-lhe-á cobrado apenas o valor dos novos extras e do tempo restante do ciclo de faturação atual. A data de renovação da sua subscrição não será alterada."
+        "Esta ação expande a subscrição atual. Ser-lhe-á cobrado apenas o valor dos novos complementos e do tempo restante do ciclo de faturação atual. A data de renovação da sua subscrição não será alterada."
       ],
       "This offer is not available with your current plan.": [
         "Esta oferta não está disponível com o seu plano atual."
@@ -13662,7 +13932,12 @@
         "Crédito pela parte não utilizada no plano anterior da sua subscrição"
       ],
       "Credits will be added to your balance": [
-        "Serão adicionados créditos ao seu saldo"
+        "Os créditos serão adicionados ao seu saldo"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Alterar a sua morada de faturação pode afetar os impostos das faturas futuras."
       ]
     },
     "Payments.ModificationWarning": {
@@ -13702,6 +13977,9 @@
       ]
     },
     "Payments.Saved payment method details": {
+      "Apple Pay - card ending in ${ Last4 }": [
+        "Apple Pay - cartão que termina em ${ Last4 }"
+      ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - cartão terminado em ${ Last4 }"
       ]
@@ -14913,8 +15191,14 @@
       "Email tracking protection": [
         "Proteção contra o rastreamento de e-mail"
       ],
+      "Keep your inbox this tidy": [
+        "Mantenha a sua caixa de entrada organizada"
+      ],
       "Schedule send": [
         "Agendar o envio"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Subscreva os boletins informativos com um pseudónimo em vez do seu endereço real. Se as mensagens se acumularem, desative o pseudónimo."
       ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "Este é agora o seu endereço padrão. Abra o menu suspenso para enviar de um endereço diferente."
@@ -15258,7 +15542,7 @@
         "Privacidade e segurança completas"
       ],
       "Desktop app and email client support (via IMAP)": [
-        "Suporte para aplicações desktop e clientes de e-mail (via IMAP)"
+        "Suporte para aplicações de computador e clientes de ''e-mail'' (via IMAP)"
       ],
       "Direct contribution to our mission": [
         "Contribuição direta à nossa missão"
@@ -15417,10 +15701,10 @@
         "Alertas de violação de dados ${ strongArgument }"
       ],
       "Desktop app": [
-        "Aplicação de desktop"
+        "Aplicação para computador"
       ],
       "Help us keep the internet safe and private for everyone. Upgrade to a paid plan.": [
-        "Ajude-nos a manter a internet segura e privada para todos. Escolha um plano pago."
+        "Ajude-nos a manter a Internet segura e privada para todos. Atualize para um plano pago."
       ],
       "No ads or tracking": [
         "Sem anúncios ou rastreamento"
@@ -15476,6 +15760,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "\"${ name }\" guardado em ${ DRIVE_APP_NAME }"
+      ],
       "${ count } conversation deleted": [
         "${ count } conversa eliminada",
         "${ count } conversas eliminadas"
@@ -15626,7 +15913,7 @@
         "Conversa marcada como lida."
       ],
       "Conversation marked as Starred.": [
-        "Conversa marcada com estrela."
+        "Conversação marcada com Estrela."
       ],
       "Conversation marked as unread.": [
         "Conversa marcada como não lida."
@@ -15775,7 +16062,7 @@
         "Problema comunicado"
       ],
       "Public key trusted": [
-        "Chave pública confiada"
+        "Chave pública considerada de confiança"
       ],
       "Read receipt sent": [
         "Recibo de leitura enviado"
@@ -15791,14 +16078,6 @@
       ],
       "Undo in progress": [
         "Desfazer em curso"
-      ],
-      "Unsubscribed from ${ count } mailing list and moved its messages to Archive.": [
-        "Cancelou a subscrição de ${ count } lista de correio e moveu as respetivas mensagens para o Arquivo.",
-        "Cancelou a subscrição de ${ count } listas de correio e moveu as respetivas mensagens para o Arquivo."
-      ],
-      "Unsubscribed from ${ count } mailing list.": [
-        "Cancelou a subscrição de ${ count } lista de correio.",
-        "Cancelou a subscrição de ${ count } listas de correio."
       ],
       "Verification successful": [
         "A verificação é terminada."
@@ -16148,6 +16427,9 @@
       "Block sender": [
         "Bloquear remetente"
       ],
+      "Bookmark your shortcut to privacy": [
+        "Adicione aos marcadores o seu atalho para privacidade"
+      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Traga o seu Gmail para o ${ MAIL_APP_NAME }"
       ],
@@ -16197,7 +16479,7 @@
         "Ligar um endereço do Gmail"
       ],
       "Connect apps and devices": [
-        "Ligar aplicações e dispositivos"
+        "Conetar aplicações e dispositivos"
       ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
@@ -16328,7 +16610,7 @@
         "Descubra os benefícios da sua subscrição"
       ],
       "Distraction-free emailing": [
-        "Uma caixa de entrada de e-mail sem distrações"
+        "E-mails sem distrações"
       ],
       "Don't give spam a chance": [
         "Não dê oportunidade ao spam"
@@ -16542,6 +16824,9 @@
       "Make a secure connection your default": [
         "Escolha uma ligação segura como opção predeterminada"
       ],
+      "Make your inbox your own": [
+        "Ajuste a sua caixa de entrada ao seu gosto"
+      ],
       "Mark all messages as read": [
         "Marcar todas as mensagens como lidas"
       ],
@@ -16565,6 +16850,9 @@
       ],
       "Mark messages as unread": [
         "Marcar mensagens como não lidas"
+      ],
+      "Meet Mailing lists": [
+        "Conheça as listas de correio"
       ],
       "Merge contacts": [
         "Unir contactos"
@@ -17114,8 +17402,14 @@
       "Your free trial has ended": [
         "Sua avaliação gratuita terminou"
       ],
+      "Your Gmail newsletters are here": [
+        "Os seus boletins informativos do Gmail estão aqui"
+      ],
       "Your Gmail newsletters, now easier to manage": [
         "Os seus boletins informativos do Gmail, agora mais fácil de gerir"
+      ],
+      "Your inbox just got lighter": [
+        "A sua caixa de entrada ficou mais leve"
       ],
       "Your inbox, automatically organized": [
         "A sua caixa de entrada, organizada automaticamente"
@@ -17382,6 +17676,53 @@
         "Reproduzir o vídeo novamente"
       ]
     },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } por utilizador"
+      ],
+      "10 years": [
+        "10 anos"
+      ],
+      "Calendars": [
+        "Calendários"
+      ],
+      "Custom email domains": [
+        "Domínios de ''e-mail'' personalizados"
+      ],
+      "Email addresses": [
+        "Endereços de correio electrónico"
+      ],
+      "Hide-my-email aliases": [
+        "Pseudónimos Hide-my-email"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Novos serviços de ${ BRAND_NAME } sem custos adicionais"
+      ],
+      "Password vaults": [
+        "Cofres de palavras-passe"
+      ],
+      "Previous versions": [
+        "Versões anteriores"
+      ],
+      "Storage": [
+        "Armazenamento"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra servidores, reservados para si"
+      ],
+      "Unlimited": [
+        "Ilimitado"
+      ],
+      "Up to ${ limit }": [
+        "Até ${ limit }"
+      ],
+      "Users": [
+        "Utilizadores"
+      ],
+      "VPN devices at once": [
+        "Dispositivos VPN em simultâneo"
+      ]
+    },
     "VPN B2B cancellation reason": {
       "I found another service that I like better": [
         "Encontrei outro serviço do qual gosto mais"
@@ -17517,6 +17858,9 @@
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
         "Erro de verificação da assinatura do anexo.\nAinda pode transferi-lo, mas pode ter sido adulterado.",
         "Erro de verificação da assinatura do anexo.\nAinda pode transferi-los, mas podem ter sido adulterados."
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "O anexo falhou a verificação da assinatura. Ainda pode guardá-lo no ${ DRIVE_APP_NAME }, mas pode ter sido adulterado."
       ],
       "The contact data is corrupted and cannot be displayed.": [
         "Os dados do contacto estão corrompidos e não podem ser apresentados."

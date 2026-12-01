@@ -948,6 +948,9 @@
       "The security key request was cancelled or timed out. Please try again.": [
         "تم إلغاء طلب مفتاح الأمان أو انتهت مهلته. يرجى المحاولة مجددًا."
       ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "لا يدعم هذا المتصفح مفاتيح الأمان. جرّب متصفحًا آخر."
+      ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
         "تعذّر على جهازك إكمال طلب مفتاح الأمان. حاول مجددًا، أو استخدم طريقة أخرى لتسجيل الدخول."
       ]
@@ -1240,6 +1243,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "مساعد الكتابة من ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } مع صلاحيات وصول موسّعة"
       ],
       "${ n } custom email domains": [
         "${ n } نطاقات بريد إلكتروني مخصصة",

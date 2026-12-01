@@ -33,6 +33,12 @@
       ]
     },
     "account_search_index": {
+      "Onboarding checklist": [
+        "初期設定チェックリスト"
+      ],
+      "Pass Professional trial": [
+        "Pass Professionalのトライアル"
+      ],
       "Reminder": [
         "リマインダー"
       ],
@@ -394,6 +400,9 @@
       "Delete your account": [
         "アカウントを削除"
       ],
+      "Deny": [
+        "拒否"
+      ],
       "Deny access": [
         "アクセスを拒否"
       ],
@@ -441,6 +450,9 @@
       ],
       "Done": [
         "完了"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } へダウングレード"
       ],
       "Download": [
         "ダウンロード"
@@ -1179,6 +1191,9 @@
       ],
       "Support": [
         "サポート"
+      ],
+      "Switch": [
+        "切り替え"
       ],
       "Switch account": [
         "アカウントを切り替え"
@@ -6640,6 +6655,9 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }、ただし ${ RecoveryContactsLink } により回復可能："
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 日"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent }%割引"
       ],
@@ -7578,6 +7596,9 @@
       ],
       "Forgot password?": [
         "パスワードを忘れましたか？"
+      ],
+      "Free forever": [
+        "永久に無料"
       ],
       "Free trial": [
         "無料トライアル"
@@ -9220,6 +9241,9 @@
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "${ VPN_APP_NAME } と ${ MAIL_APP_NAME } のアカウントはリンクしています。両アカウントを削除するには ${ loginLink } へログインしてアカウントを削除してください。"
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "まもなくアクセスが制限されます。${ PLAN_NAMES[PLANS.PASS_BUSINESS] }の特典を引き続き利用するには、${ subscribeLink } または ${ downgradeLink }。"
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "アカウントに少なくとも1つの期限切れの請求書があるため、アクセスが制限されます。${ payInvoiceLink }"
       ],
@@ -9249,6 +9273,9 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "お客様の無料トライアルには1台の専用サーバーが含まれています。"
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "無料トライアルはあと ${ daysRemainingText } で終了します。${ trialEndsOnFormatted } までに ${ subscribeLink } すると、${ PLAN_NAMES[PLANS.PASS_BUSINESS] } の特典を維持できます。"
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "お使いの Gmail はこの ${ MAIL_APP_NAME } アドレスと連携します"
@@ -11407,6 +11434,9 @@
       "${ n } custom email domain": [
         "${ n } 件の独自メールドメイン"
       ],
+      "${ n } device": [
+        "${ n } 台のデバイス"
+      ],
       "${ n } email address": [
         "${ n } 件のメールアドレス / エイリアス"
       ],
@@ -11930,6 +11960,9 @@
       ],
       "For next-level password management and identity protection.": [
         "次のレベルのパスワード管理とアイデンティティ保護のために。"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小規模チーム向けの永久無料プラン。アカウントを安全に共有し、ユーザーを管理できます。"
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "アカウントをダウン削除をすると、すべての ${ visionary } プランの特典は失われ、新しいアカウントを作成しても利用できなくなります。"
@@ -12962,9 +12995,35 @@
         "${ upsellPlanTitle } プラン"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "ダウングレードの確認"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } を使い続ける"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } 個のユーザーアカウント"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } 台のデバイス"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "ユーザー1人あたり${ PASS_BASIC_DEVICES }台のデバイス"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最大${ PASS_BASIC_MAX_USERS }ユーザーまで"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } 個の保管庫"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "ユーザー1人あたり${ PASS_BASIC_VAULTS }個の保管庫"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } は無料です。アカウントは引き続き有効です。パスワード、パスキー、メモは保管庫に安全に保存され、いつでも自動入力できます。"
       ],
       "Activity log": [
         "アクティビティログ"
@@ -12975,11 +13034,52 @@
       "Advanced account protection": [
         "高度なアカウント保護"
       ],
+      "Detailed activity logs": [
+        "詳細なアクティビティログ"
+      ],
+      "Enterprise policies": [
+        "エンタープライズポリシー"
+      ],
       "File attachments (up to 10GB)": [
         "添付ファイル (最大10GBまで)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME }なし"
+      ],
+      "No policy management": [
+        "ポリシー管理なし"
+      ],
+      "No reporting": [
+        "報告なし"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "または、${ PLAN_NAMES[PLANS.PASS_BASIC] } を永久無料で継続：${ devices }、${ vaults }。${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO と SCIM"
+      ],
       "Team policies": [
         "チームポリシー"
+      ],
+      "Unlimited devices": [
+        "無制限のデバイス"
+      ],
+      "Unlimited seats": [
+        "無制限のシート"
+      ],
+      "Unlimited vaults": [
+        "無制限の保管庫"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BUSINESS] }にアップグレード"
+      ],
+      "You'll lose access to:": [
+        "以下の機能にアクセスできなくなります："
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } へダウングレード"
       ]
     },
     "PassFamilyPlan2024": {

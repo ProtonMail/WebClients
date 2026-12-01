@@ -383,6 +383,9 @@
       "Dismiss": [
         "Avvis"
       ],
+      "Dismiss notification": [
+        "Lukk varsel"
+      ],
       "Display navigation bar": [
         "Vis navigasjonslinjen"
       ],
@@ -397,6 +400,9 @@
       ],
       "Done": [
         "Utført"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Last ned"
@@ -550,6 +556,9 @@
       ],
       "Go to settings": [
         "Gå til innstillinger"
+      ],
+      "Go to today": [
+        "Gå til i dag"
       ],
       "Google Drive": [
         "Google Drive"
@@ -752,6 +761,9 @@
       "Next": [
         "Neste"
       ],
+      "Next contact": [
+        "Neste kontakt"
+      ],
       "Next month": [
         "Neste måned"
       ],
@@ -793,6 +805,9 @@
       ],
       "Previous": [
         "Forrige"
+      ],
+      "Previous contact": [
+        "Forrige kontakt"
       ],
       "Previous month": [
         "Forrige måned"
@@ -1353,6 +1368,9 @@
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (for ${ quantity } bruker)",
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (for ${ quantity } brukere)"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
+      ],
       "${ price } per dedicated server": [
         "${ price } per dedikert server"
       ],
@@ -1376,6 +1394,10 @@
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME } sete",
         "${ seats } ${ LUMO_APP_NAME } seter"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent sete",
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-skriveassistent seter"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } sete",
@@ -1516,6 +1538,11 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Premium passordbehandler"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
       ]
     },
     "bf2023: Title": {
@@ -3629,6 +3656,9 @@
       "Failed to get details, please try again later": [
         "Kunne ikke hente detaljer. Prøv igjen senere."
       ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente nøklene til den inviterte"
+      ],
       "Failed to get inviter keys": [
         "Kunne ikke hente invitasjonsnøkler"
       ],
@@ -3637,6 +3667,12 @@
       ],
       "Failed to load subscription data. Please try again later.": [
         "Kunne ikke laste inn abonnementsdata. Prøv på nytt senere."
+      ],
+      "Failed to load the membership": [
+        "Kunne ikke laste medlemskapet"
+      ],
+      "Failed to load the membership data": [
+        "Kunne ikke laste inn medlemskapsdataene"
       ],
       "Failed to load the STL preview": [
         "Kan ikke laste inn STL-forhåndsvisningen"
@@ -3658,6 +3694,9 @@
       ],
       "Failed to verify invitation": [
         "Kunne ikke bekrefte invitasjonen"
+      ],
+      "Failed to verify membership": [
+        "Kunne ikke bekrefte medlemskapet"
       ],
       "File download failed due to empty response": [
         "Filnedlasting mislyktes på grunn av tomt svar"
@@ -3946,6 +3985,9 @@
       ],
       "Some groups could not be deleted": [
         "Noen grupper kunne ikke slettes"
+      ],
+      "Some invitations could not be loaded": [
+        "Noen invitasjoner kunne ikke lastes inn"
       ],
       "Some items could not be loaded": [
         "Kunne ikke laste inn enkelte dokumenter"
@@ -4564,8 +4606,14 @@
       "Something went wrong authenticating with your security key. Please try again.": [
         "Noe gikk galt med autentiseringen av sikkerhetsnøkkelen din. Prøv igjen."
       ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Sikkerhetsnøkkelforespørselen ble kansellert eller tidsavbrutt. Prøv igjen."
+      ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Denne nettleseren støtter ikke sikkerhetsnøkler. Prøv en annen nettleser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Enheten din kunne ikke fullføre forespørselen om sikkerhetsnøkkel. Prøv på nytt, eller bruk en annen påloggingsmetode."
       ]
     },
     "fido2: Info": {
@@ -5121,6 +5169,10 @@
       "${ current } of ${ total }": [
         "${ current } av ${ total }"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dager"
+      ],
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
         "${ DOCS_APP_NAME } og ${ SHEETS_APP_NAME }-filer kan ikke lastes ned direkte og vil ikke bli inkludert i denne nedlastingen. Du kan laste ned de andre filene ved å klikke på 'Fortsett å laste ned'."
       ],
@@ -5293,6 +5345,9 @@
       "1 vault per user": [
         "1 hvelv per bruker"
       ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
+      ],
       "A new version of ${ DRIVE_APP_NAME } is available. Please reload to continue using search.": [
         "En ny versjon av ${ DRIVE_APP_NAME } er tilgjengelig. Last inn på nytt for å fortsette å søke."
       ],
@@ -5367,6 +5422,9 @@
       ],
       "Already in your library": [
         "Allerede i biblioteket ditt"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "Oppgradert allerede? ${ resumeSettingsLink }"
       ],
       "Also try looking in Trash.": [
         "Prøv også å se i papirkurven."
@@ -5758,6 +5816,9 @@
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Bare filer (ingen bilder, ${ DOCS_APP_NAME } eller ${ SHEETS_APP_NAME }) – opptil 100 GB totalt, 100 000 filer og 50 GB per fil"
+      ],
+      "Find your files": [
+        "Finn filene dine"
       ],
       "Folder will not be uploaded": [
         "Mappen blir ikke lastet opp"
@@ -6601,6 +6662,9 @@
       "There is nothing to see here": [
         "Det er ingenting å se her"
       ],
+      "They'll be in a new folder in My files.": [
+        "De vil være i en ny mappe i Mine filer."
+      ],
       "Thinking about this": [
         "Tenker på dette"
       ],
@@ -6702,6 +6766,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+      ],
       "To help protect you, ${ DRIVE_APP_NAME } can scan your files in a privacy-preserving manner and block malicious files. However, it's still best to download files only from trusted sources. ": [
         "For å beskytte deg kan ${ DRIVE_APP_NAME } skanne filene dine på en personvernbevarende måte og blokkere skadelige filer. Det er likevel best å laste ned filer kun fra klarerte kilder. "
       ],
@@ -6755,6 +6822,9 @@
       ],
       "Unfortunately, it appears that the file or some of its data cannot be decrypted.": [
         "Dessverre ser det ut til at filen eller noen av dens data ikke kan dekrypteres."
+      ],
+      "UnionPay logo": [
+        "UnionPay-logo"
       ],
       "Unknown date": [
         "Ukjent dato"
@@ -6896,6 +6966,9 @@
       "We'll send a new verification code to ${ strong }": [
         "Vi vil sende en ny verifiseringskode til ${ strong }"
       ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Vi kopierer filene dine fra Google Disk til ${ DRIVE_APP_NAME }."
+      ],
       "Week": [
         "Uke"
       ],
@@ -6944,6 +7017,9 @@
       ],
       "Writing assistant": [
         "Skriveassistent"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Det selges ikke lenger skriveassistentseter."
       ],
       "Yes": [
         "Ja"
@@ -7085,6 +7161,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Ditt ${ plan }-abonnement vil bli erstattet med ${ PASS_SHORT_APP_NAME } Lifetime. Den gjenværende saldoen på abonnementet ditt vil bli lagt til kontoen din. ${ PASS_SHORT_APP_NAME } Lifetime har ingen fornyelsespris, det er en engangsbetaling for livstidstilgang til ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Tilgangen din blir snart begrenset. ${ subscribeLink } for å beholde fordelene med ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Kontoen din har minst en forfalt faktura. Din tilgang vil snart bli begrenset. ${ payInvoiceLink }"
       ],
@@ -7098,7 +7177,7 @@
         "Dataene dine er klare til import fra ${ importedEmailAddressStrong } til din ${ BRAND_NAME }-konto."
       ],
       "Your Drive is too large to index entirely in this browser, so search looks at your most recent items. Older files may not appear in results.": [
-        "Drive er for stor til å indekseres helt i denne nettleseren, så søk ser på de nyeste elementene. Det kan hende at eldre filer ikke vises i resultatene."
+        "Drive er for stor til å indekseres helt i denne nettleseren, så søk ser på de nyeste elementene. Det kan hende at eldre filer ikke vises i treffene."
       ],
       "Your email address and password were leaked:": [
         "Din e-postadresse og passord ble lekket:"
@@ -7135,6 +7214,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Din gratis prøveperiode ble vellykket konvertert til et månedlig abonnement. Fornyelsesdatoen din er ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveperiode avsluttes om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for å beholde dine ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } fordeler."
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Google Disk kan være tom eller inneholde bare filer som ikke støttes."
@@ -7284,6 +7366,9 @@
       ],
       "${ albumProgress.added } of ${ albumProgress.total }": [
         "${ albumProgress.added } av ${ albumProgress.total }"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Passord for ${ BRAND_NAME }-kontoen"
       ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME }-brukernavn"
@@ -8096,8 +8181,14 @@
       "Albums": [
         "Album"
       ],
+      "Cancel your import in settings": [
+        "Avbryt importen i innstillingene"
+      ],
       "clearing your browser cache": [
         "tømmer hurtigbufferen til nettleseren"
+      ],
+      "Customer Support": [
+        "Kundestøtte"
       ],
       "Enforcing 2FA for organizations": [
         "Anvendelse av A2F for organisasjoner"
@@ -8173,6 +8264,9 @@
       ],
       "Resume now": [
         "Gjenoppta nå"
+      ],
+      "Resume or cancel your import in settings": [
+        "Gjenoppta eller avbryt importen i innstillingene"
       ],
       "settings": [
         "innstillinger"
@@ -8257,6 +8351,73 @@
     "Log preference": {
       "Enable ${ reason }": [
         "Aktiver ${ reason }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2x så mye bruk som Basic"
+      ],
+      "5x Plus usage": [
+        "5x Plus bruk"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "API-tilgang med ${ credit } i månedlig kreditt"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "API-tilgang med ${ credit } i månedlig kreditt per bruker"
+      ],
+      "Everything in Basic, and:": [
+        "Alt i Basic, og:"
+      ],
+      "Everything in Free, and:": [
+        "Alt i Free-planen, og:"
+      ],
+      "Everything in Plus, and:": [
+        "Alt i Plus, og:"
+      ],
+      "Extended image generation": [
+        "Utvidet bildegenerering"
+      ],
+      "Includes:": [
+        "Inkluderer:"
+      ],
+      "Limited image generation": [
+        "Begrenset bildegenerering"
+      ],
+      "Limited messages and chat history": [
+        "Begrenset antall meldinger og chathistorikk"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenset antall ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "Maximum image generation": [
+        "Maksimalt antall bildegenereringer"
+      ],
+      "Maximum Skills and Projects": [
+        "Maksimalt antall ferdigheter og prosjekter"
+      ],
+      "More image generation": [
+        "Mer bildegenerering"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Flere ferdigheter, prosjekter og planlagte oppgaver"
+      ],
+      "More usage": [
+        "Mer bruk"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "For koding og bygging"
+      ],
+      "For everyday chats": [
+        "For hverdagschatter"
+      ],
+      "For getting more done": [
+        "For å få gjort mer"
       ]
     },
     "Mail import summary": {
@@ -8734,6 +8895,10 @@
       "${ n } custom email domain": [
         "${ n } egendefinert e-postdomene",
         "${ n } egendefinerte e-postdomener"
+      ],
+      "${ n } device": [
+        "${ n } enhet",
+        "${ n } enheter"
       ],
       "${ n } email address": [
         "${ n } e-postadresse",
@@ -9241,6 +9406,9 @@
       "For next-level password management and identity protection.": [
         "For neste-nivå passordbehandlig og identitetbeskyttelse."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for alltid for små team til å dele kontoer og administrere brukere på en sikker måte."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Betal én gang, sikre passordene og identiteten din for alltid."
       ],
@@ -9300,11 +9468,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: sikre tidsplanen din med ende-til-ende-kryptering. Inkluderer støtte for tilpassede kalendere, kalenderdeling og mer."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte dokumenter."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Sikre filene dine med kryptert skylagring. Inkluderer automatisk synkronisering, kryptert fildeling og mer."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: sikre e-postene dine med ende-til-ende-kryptering. Inkluderer støtte for egendefinerte e-postdomener, 15 e-postadresser, ubegrensede hide-my-email-aliaser og mer."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opprett, rediger og samarbeid om ende-til-ende-krypterte regneark."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få tilgang til blokkert innhold og surf privat. Inkluderer ${ serversAndCountries }, høyeste VPN-hastigheter, tilgang til strømmetjenester verden over, skadevare og annonseblokkering, raske BitTorrent-nedlastinger og mer."
@@ -10227,10 +10401,33 @@
         "${ upsellPlanTitle } plan"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekreft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } brukerkonto",
         "${ n } brukerkontoer"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhet per bruker",
+        "${ PASS_BASIC_DEVICES } enheter per bruker"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Grense på ${ PASS_BASIC_MAX_USERS } sete",
+        "Grense på ${ PASS_BASIC_MAX_USERS } seter"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } hvelv per bruker",
+        "${ PASS_BASIC_VAULTS } hvelv per bruker"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Kontoen din forblir aktiv. Passordene, passordene og notatene dine er trygge i hvelvet ditt, klare til å fylles ut automatisk."
       ],
       "Activity log": [
         "Aktivitetslogg"
@@ -10244,8 +10441,34 @@
       "File attachments (up to 10GB)": [
         "Filvedlegg (opptil 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen administrasjon av retningslinjer"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
       "Team policies": [
         "Retningslinjer for teamet"
+      ],
+      "Unlimited devices": [
+        "Ubegrenset antall enheter"
+      ],
+      "Unlimited seats": [
+        "Ubegrenset antall seter"
+      ],
+      "Unlimited vaults": [
+        "Ubegrenset antall hvelv"
+      ],
+      "You'll lose access to:": [
+        "Du mister tilgangen til:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -12360,6 +12583,9 @@
       "Cannot add more addresses": [
         "Kan ikke legge til flere adresser"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Card verification": [
         "Verifisering av kort"
       ],
@@ -13547,6 +13773,71 @@
       ],
       "Replay video": [
         "Spill av video på nytt"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per bruker"
+      ],
+      "${ storage } shared": [
+        "${ storage } delt"
+      ],
+      "10 years": [
+        "10 år"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Et nivå av ${ VPN_APP_NAME }-servere med høyere kapasitet: langt færre deler hver server, og de bruker IP-adresser som eies av ${ BRAND_NAME }. Hurtigtilkobling velger dem automatisk der de er tilgjengelige."
+      ],
+      "Calendars": [
+        "Kalendere"
+      ],
+      "Custom email domains": [
+        "Egendefinerte e-postdomener"
+      ],
+      "Email addresses": [
+        "E-postadresser"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliaser"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Oppkalt etter støttespillerne i folkefinansieringen som gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } mulig i 2014. Alle premiumtjenester fra ${ BRAND_NAME } i ett abonnement."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nye ${ BRAND_NAME }-tjenester til ingen ekstra kostnad"
+      ],
+      "Password vaults": [
+        "Passordhvelv"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Calendar, Drive og Pass"
+      ],
+      "Previous versions": [
+        "Tidligere versjoner"
+      ],
+      "Storage": [
+        "Lagringsplass"
+      ],
+      "Subscribers only": [
+        "Kun abonnenter"
+      ],
+      "Ultra servers": [
+        "Ultra-servere"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra-servere, reservert for deg"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "Opptil ${ limit }"
+      ],
+      "Users": [
+        "Brukere"
+      ],
+      "VPN devices at once": [
+        "VPN-enheter på en gang"
       ]
     },
     "VPN B2B cancellation reason": {

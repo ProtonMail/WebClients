@@ -352,11 +352,11 @@
       "Edit vault": [
         "Editar cofre"
       ],
-      "Enable": [
-        "Habilitar"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Ative o ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Ativar modo off-line"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Ativar esse alias para receber e-mails enviados a ele"
@@ -400,9 +400,6 @@
       "Get mobile apps": [
         "Baixar aplicativos móveis"
       ],
-      "Get Pass Business": [
-        "Obtenha o Pass Business"
-      ],
       "Get Pass Plus": [
         "Obter Pass Plus"
       ],
@@ -414,6 +411,9 @@
       ],
       "Go to today": [
         "Ir para hoje"
+      ],
+      "Got it": [
+        "Entendi"
       ],
       "Hide": [
         "Ocultar"
@@ -909,6 +909,9 @@
       "${ count } more": [
         "${ count } mais",
         "${ count } mais"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "O ${ DARK_WEB_MONITORING_NAME } está disponível com o ${ unlimited }. Faça upgrade para acesso imediato."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "O ${ DARK_WEB_MONITORING_NAME } está disponível com um plano pago. Faça upgrade para acesso imediato."
@@ -1753,9 +1756,6 @@
         "${ row.breachCount } violação detectada",
         "${ row.breachCount } violações detectadas"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } selecionado"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } membro)",
         "(${ memberCount } membros)"
@@ -1798,6 +1798,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Os tokens de acesso, usados em conjunto com ${ passCliLink }, permitem automatizar o CI/CD ou conceder ao seu agente de IA acesso restrito ao que ele precisa para executar sua tarefa."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Acesse seus dados do ${ PASS_SHORT_APP_NAME } caso você perca a conexão com a internet ou se os servidores da ${ BRAND_NAME } estiverem inacessíveis."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Adicione um método de pagamento para que sua assinatura continue quando sua avaliação terminar."
@@ -1948,6 +1951,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "Parabéns, seu acesso foi confirmado."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Entre em contato com seu administrador para criar tokens de acesso e usar o ${ PASS_APP_NAME } programaticamente."
       ],
       "Copied to clipboard": [
         "Copiado para a área de transferência"
@@ -2170,6 +2176,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Obtenha aliases ilimitados, aproveite os recursos exclusivos e nos suporte assinando o Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Obtenha aliases ilimitados, desfrute de recursos exclusivos, e desbloqueie todos os serviços Premium da ${ BRAND_NAME } ao fazer upgrade para o ${ unlimited }."
+      ],
       "Here's how it works:": [
         "Veja como funciona:"
       ],
@@ -2320,8 +2329,7 @@
         "Movendo todos os itens de \"${ payload.content.name }\""
       ],
       "Moving an item to another vault will erase its secure links.": [
-        "Movendo um item para outra pasta apagará seus links seguros.",
-        "Mover itens para outro cofre apagará seus links seguros."
+        "Movendo um item para outra pasta apagará seus links seguros."
       ],
       "Moving items": [
         "Movendo itens"
@@ -2352,6 +2360,9 @@
       ],
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Nenhuma chave SSH encontrada no ${ PASS_SHORT_APP_NAME }. Crie itens de chave SSH para usar com o agente."
+      ],
+      "No vault access": [
+        "Nenhum acesso de cofre"
       ],
       "No vaults available.": [
         "Nenhum cofre disponível."
@@ -2635,9 +2646,6 @@
       "Select destination vault": [
         "Selecione o cofre de destino"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Selecione os cofres que \"${ token.Name }\" pode ler."
-      ],
       "Select vault to share": [
         "Selecione cofre para compartilhar"
       ],
@@ -2786,6 +2794,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Este recurso é experimental no Linux por enquanto. Certifique-se de que seu sistema esteja atualizado."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Esse recurso não é suportado no seu plano. Entre em contato com seu administrador para obter acesso."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Este recurso não é suportado no seu plano. Faça upgrade para a desbloquear para sua organização."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Este recurso requer que o aplicativo para área de trabalho do ${ PASS_APP_NAME } esteja instalado e em execução durante a configuração."
       ],
@@ -2812,9 +2826,6 @@
       ],
       "This setting is enforced by your organization": [
         "A configuração é imposta para a sua organização"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Este token tem acesso somente de leitura aos cofres que você selecionar. Pode ler itens, mas não pode editá-los, compartilhar cofres nem convidar outras pessoas. Você pode alterar isso mais tarde."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Este cofre não é mais compartilhado com ninguém. Convide outras pessoas para compartilha-lo."
@@ -2858,6 +2869,9 @@
       "Unconfigured": [
         "Não configurado"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "A|liases ilimitados, A2F, monitoramento de dark web"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Aliases hide-my-email ilimitados e gerenciamento avançado de aliases"
       ],
@@ -2900,6 +2914,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Faça upgrade para um plano pago para criar múltiplos cofres."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Faça o upgrade do seu plano para criar tokens de acesso e usar o ${ PASS_APP_NAME } programaticamente."
+      ],
       "User's access removed": [
         "Acesso do usuário removido"
       ],
@@ -2930,9 +2947,6 @@
       ],
       "Verification code sent.": [
         "Código de verificação enviado."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Veja seus itens do ${ PASS_SHORT_APP_NAME } offline. É preciso informar sua senha para ativar."
       ],
       "Viewer": [
         "Visualizador "
@@ -2985,6 +2999,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Você agora pode usar a segunda senha para acessar o ${ PASS_SHORT_APP_NAME } no modo off-line"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Você pode ativar o modo off-line a qualquer momento nas configurações do ${ BRAND_NAME } Pass."
       ],
       "You cannot change the mailboxes for this alias.": [
         "Você não pode alterar as caixas de entrada para este alias."
@@ -3660,6 +3677,9 @@
       "Imported on : ": [
         "Importado em: "
       ],
+      "In the past week": [
+        "Na semana passada"
+      ],
       "Include numbers": [
         "Incluir números"
       ],
@@ -3728,9 +3748,6 @@
       ],
       "Last updated": [
         "Última atualização:"
-      ],
-      "Last week": [
-        "Última semana"
       ],
       "Latest import": [
         "Última importação"
@@ -4413,11 +4430,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Requer A2F para a organização"
+      "Advanced account protection": [
+        "Proteção avançada de conta"
       ],
-      "SSO integration": [
-        "Integração SSO"
+      "Command line interface (CLI)": [
+        "Interface de linha de comando (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Registos de atividade detalhados"
+      ],
+      "Enterprise policies": [
+        "Políticas empresariais"
+      ],
+      "File attachment": [
+        "Anexo de arquivo"
+      ],
+      "Folders and subfolders": [
+        "Pastas e subpastas"
+      ],
+      "Group sharing": [
+        "Compartilhamento de grupo"
+      ],
+      "SIEM integration": [
+        "Integração SIEM"
+      ],
+      "SSH agent": [
+        "Agente SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO e SCIM"
       ]
     },
     "Notification": {
@@ -4569,6 +4610,11 @@
       ],
       "You can attach files to items for a better organization": [
         "Você pode anexar arquivos aos itens para uma melhor organização"
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Obter ${ planName }"
       ]
     },
     "PassOnboardingOffer": {
@@ -5082,7 +5128,7 @@
         "Verificação da propriedade do domínio"
       ],
       "Enable offline mode": [
-        "Ativar omodo off-line"
+        "Ativar modo off-line"
       ],
       "Encrypted import": [
         "Importação criptografada"
@@ -5260,6 +5306,9 @@
       "No shared secure links": [
         "Nenhum link seguro compartilhado"
       ],
+      "Not included in your plan": [
+        "Não incluído em seu plano"
+      ],
       "Open pagination": [
         "Abrir paginação"
       ],
@@ -5430,6 +5479,9 @@
       "Unlock ${ brandNameJSX }": [
         "Desbloquear ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Desbloquear Pass Plus"
+      ],
       "Unverified": [
         "Não verificado"
       ],
@@ -5439,8 +5491,14 @@
       "Upgrade to check for compromised passwords": [
         "Faça upgrade para verificar se há senhas comprometidas"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Faça upgrade para procurar por A2Fs inativos"
+      ],
       "Upgrade to check for reused passwords": [
         "Faça upgrade para verificar senhas reutilizadas"
+      ],
+      "Upgrade your plan": [
+        "Faça upgrade de seu plano"
       ],
       "URL matching": [
         "Correspondência de URL"

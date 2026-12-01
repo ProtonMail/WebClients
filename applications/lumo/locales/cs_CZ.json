@@ -68,6 +68,9 @@
       "Close": [
         "Zavřít"
       ],
+      "Close this banner": [
+        "Zavřít tento banner"
+      ],
       "Collaborate on documents": [
         "Spolupracovat na dokumentech"
       ],
@@ -130,6 +133,9 @@
       ],
       "Dismiss": [
         "Skrýt"
+      ],
+      "Don't show this again": [
+        "Příště nezobrazovat"
       ],
       "Done": [
         "Hotovo"
@@ -2204,9 +2210,6 @@
       ],
       "Thinking mode": [
         "Režim přemýšlení"
-      ],
-      "Tool calls": [
-        "Volání nástrojů"
       ],
       "TypeScript": [
         "TypeScript"
@@ -6688,6 +6691,9 @@
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } licencí"
       ],
+      "${ price } per seat": [
+        "${ price } za licenci"
+      ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } ${ MEET_APP_NAME } licence",
         "${ seats } ${ MEET_APP_NAME } licence",
@@ -8172,6 +8178,12 @@
         "${ cycle } měsíce",
         "${ cycle } měsíců",
         "${ cycle } měsíců"
+      ],
+      "${ months } month plan": [
+        "${ months }měsíční tarif",
+        "${ months }měsíční tarif",
+        "${ months }měsíční tarif",
+        "${ months }měsíční tarif"
       ]
     },
     "plus_block": {

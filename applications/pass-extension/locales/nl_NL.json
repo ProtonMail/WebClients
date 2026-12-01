@@ -361,9 +361,6 @@
       "Edit vault": [
         "Kluis bewerken"
       ],
-      "Enable": [
-        "Inschakelen"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } inschakelen"
       ],
@@ -406,14 +403,14 @@
       "Get mobile apps": [
         "Download mobiele apps"
       ],
-      "Get Pass Business": [
-        "Kies Pass Business"
-      ],
       "Get Pass Plus": [
         "Neem Pass Plus"
       ],
       "Get Started": [
         "Aan de slag"
+      ],
+      "Got it": [
+        "Begrepen"
       ],
       "Hide": [
         "Verberg"
@@ -1746,9 +1743,6 @@
         "${ row.breachCount } inbreuk gedetecteerd",
         "${ row.breachCount } inbreuken gedetecteerd"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } geselecteerd"
-      ],
       "${ trialDaysLeft } day left": [
         "${ trialDaysLeft } dag over",
         "${ trialDaysLeft } dagen over"
@@ -2653,9 +2647,6 @@
       "Select destination vault": [
         "Kies bestemmingskluis"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Selecteer de kluizen die \"${ token.Name }\" kan lezen."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "Selecteren waar u uw geïmporteerde kluizen wil bewaren."
       ],
@@ -2815,9 +2806,6 @@
       ],
       "This setting is enforced by your organization": [
         "Deze instelling wordt afgedwongen door uw organisatie"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Dit token krijgt alleen-lezen toegang tot de kluizen die u selecteert. Het kan items lezen, maar kan ze niet bewerken, kluizen delen of anderen uitnodigen. U kunt dit later wijzigen."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Deze kluis wordt momenteel met niet gedeeld. Nodig mensen uit om deze met anderen te delen."
@@ -3714,9 +3702,6 @@
       "Last updated": [
         "Voor het laatst bijgewerkt"
       ],
-      "Last week": [
-        "Vorige week"
-      ],
       "Latest import": [
         "Laatste import"
       ],
@@ -4369,11 +4354,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Tweestapsauthenticatie vereist voor organisatie"
-      ],
-      "SSO integration": [
-        "SSO-integratie"
+      "Advanced account protection": [
+        "Geavanceerde accountbeveiliging"
       ]
     },
     "Notification": {

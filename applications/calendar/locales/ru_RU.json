@@ -12609,6 +12609,14 @@
         "Общий доступ со сквозным шифрованием с подтверждённым контактом"
       ]
     },
+    "Tor out of date": {
+      "stable release": [
+        "стабильная версия"
+      ],
+      "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
+        "Эта версия браузера Tor не поддерживается. Пожалуйста, обновите до последней ${ stableRelease }"
+      ]
+    },
     "tryduo2026: Action": {
       "Get ${ discount }% off ${ planName }": [
         "Скидка ${ discount } % на тариф ${ planName }"

@@ -175,6 +175,12 @@
       "Dismiss": [
         "Адхіліць"
       ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "панізіць да ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Спампаваць"
       ],
@@ -216,6 +222,9 @@
       ],
       "Export this version (as docx)": [
         "Экспартаваць гэту версію (у фармаце docx)"
+      ],
+      "Export this version (as odt)": [
+        "Экспартаваць гэту версію (у фармаце odt)"
       ],
       "Export this version (as xlsx)": [
         "Экспартаваць гэту версію (у фармаце xlsx)"
@@ -369,6 +378,9 @@
       ],
       "Open navigation": [
         "Адкрыць панэль навігацыі"
+      ],
+      "OpenDocument Text (.odt)": [
+        "Тэкст OpenDocument (.odt)"
       ],
       "PDF (.pdf)": [
         "PDF (.pdf)"
@@ -553,6 +565,9 @@
       "Submit": [
         "Адправіць"
       ],
+      "Subscribe": [
+        "Падпісацца"
+      ],
       "Subscribe now": [
         "Падпісацца"
       ],
@@ -567,6 +582,9 @@
       ],
       "Toggle debug mode": [
         "Пераключыць рэжым адладкі"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Разгрануць/згарнуць падпапкі ${ itemName }"
       ],
       "Trashing...": [
         "Пярамяшчэнне ў сметніцу..."
@@ -2485,6 +2503,9 @@
       "Failed to load recent documents": [
         "Не ўдалося загрузіць нядаўнія дакументы"
       ],
+      "Failed to load the membership": [
+        "Не ўдалося загрузіць удзел"
+      ],
       "Failed to load the membership data": [
         "Не ўдалося загрузіць даныя ўдзелу"
       ],
@@ -2695,6 +2716,24 @@
       "The address might be misspelled": [
         "Магчыма, што адрас няправільны"
       ],
+      "The comment thread wasn't deleted.": [
+        "Каментарый гутаркі не быў выдалены."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Каментарый гутаркі не быў паўторна адкрыты."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Каментарый гутаркі не быў паўторна адкрыты: ён быў выдалены."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Каментарый гутаркі не быў вырашаны."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Каментарый гутаркі не быў вырашаны: ён быў выдалены."
+      ],
+      "The comment wasn't deleted.": [
+        "Каментарый не быў выдалены."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Дакумент, які вы спрабуеце пераўтварыць занадта вялікі. Прычынай гэтаму можа быць вялікая колькасць відарысаў або іншых медыяфайлаў у дакуменце. Паўтарыце спробу з дакументам меншага памеру."
       ],
@@ -2706,6 +2745,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Не ўдалося выдаліць спасылку на ваш элемент"
+      ],
+      "The suggestion wasn't accepted.": [
+        "Прапанова не была прынята."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Прапанова не была прынята: яе гутарка была выдалена."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Прапанова не была адхілена."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Прапанова не была адхілена: яе гутарка была выдалена."
+      ],
+      "The suggestion wasn't restored.": [
+        "Прапанова не была адноўлена."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Прапанова не была адноўлена: яе гутарка была выдалена."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Запампаваны файл не адпавядае арыгіналу. Паўтарыце спробу."
@@ -2788,6 +2845,9 @@
       "We are having trouble syncing your document. Please refresh the page.": [
         "Праблема падчас сінхранізацыі вашага дакумента. Абнавіце старонку."
       ],
+      "We couldn't check whether you can take it out of trash.": [
+        "Не ўдалося праверыць, ці можна выняць яго са сметніцы."
+      ],
       "We couldn’t import this file into ${ SHEETS_APP_NAME }. You can try to copy and paste the contents into a new ${ SHEETS_APP_NAME }.": [
         "Не ўдалося імпартаваць гэты файл у ${ SHEETS_APP_NAME }. Вы можаце паспрабаваць скапіяваць і ўставіць змесціва ў новы файл ${ SHEETS_APP_NAME }."
       ],
@@ -2817,6 +2877,18 @@
       ],
       "You do not have access to this shared item": [
         "У вас няма доступу да гэтага абагуленага элемента"
+      ],
+      "Your comment wasn't saved.": [
+        "Ваш каментарый не быў захаваны."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Ваша рэдагаванне каментарыя не захавана."
+      ],
+      "Your reply wasn't saved.": [
+        "Ваш адказ не быў захаваны."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Ваш адказ не быў захаваны: каментарый гутаркі быў выдалены."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Прылада не паддаецца расшыфроўцы"
@@ -3048,6 +3120,12 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "Тэхналогія шыфравання ${ BRAND_NAME } азначае, што ніхто не зможа атрымаць доступ да вашага пароля - нават мы."
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } дзень",
+        "${ daysRemaining } дні",
+        "${ daysRemaining } дзён",
+        "${ daysRemaining } дзён"
+      ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } дазваляе вам супрацоўнічаць у рэжыме рэальнага часу з дапамогай скразнога шыфравання для поўнай прыватнасці. Стварыце копію, каб пачаць рэдагаванне, або папрасіце ўладальніка забяспечыць вас правам рэдагавання дакумента."
       ],
@@ -3171,6 +3249,9 @@
       "Can view only": [
         "Можа толькі праглядаць"
       ],
+      "Can't connect": [
+        "Немагчыма падключыцца"
+      ],
       "Can't move a folder into itself": [
         "Немагчыма перамясціць папку ў саму сябе"
       ],
@@ -3189,6 +3270,9 @@
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Націсніце \"Запытаць новы код\", каб атрымаць новы код спраўджання на ${ strong }. Калі нумар тэлефона з'яўляецца няправільным, то неабходна націснуць \"Рэдагаваць\" для яго выпраўлення."
       ],
+      "Comments are not available yet": [
+        "Каментарыі пакуль недаступныя"
+      ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Падключыцеся да ${ VPN_APP_NAME } для прыватнага прагляду"
       ],
@@ -3203,6 +3287,9 @@
       ],
       "Copy your referral link": [
         "Скапіяваць сваю рэферальную спасылку"
+      ],
+      "Copy “${ version }” to clipboard": [
+        "Скапіяваць «${ version }» у буфер абмену"
       ],
       "Country code": [
         "Код краіны"
@@ -3219,8 +3306,14 @@
       "Create end-to-end encrypted documents and spreadsheets.": [
         "Стварайце зашыфраваныя скразным метадам дакументы і электронныя табліцы."
       ],
+      "Create the copy you asked for.": [
+        "Стварыце запытаную копію"
+      ],
       "Creating new document...": [
         "Стварэнне новага дакумента..."
+      ],
+      "Creating new document…": [
+        "Стварэнне новага дакумента…"
       ],
       "Current plan": [
         "Бягучы тарыфны план"
@@ -3666,6 +3759,9 @@
       "Symbols (#$&)": [
         "Сімвалы (#$&)"
       ],
+      "Syncing latest changes…": [
+        "Сінхранізацыя апошніх змяненняў"
+      ],
       "The authorship of edits in the document could not be verified. Do you want to mark this document as verified? You can choose to Ignore to decide later.": [
         "Не ўдалося спраўдзіць аўтарства рэдагаванняў у дакуменце. Вы сапраўды хочаце пазначыць гэты дакумент як спраўджаны? Вы можаце выбраць \"Ігнараваць\", каб прыняць рашэнне пазней."
       ],
@@ -3715,7 +3811,7 @@
         "Магчыма, што гэты дакумент не існуе або сістэма не змагла яго загрузіць. Перазагрузіце старонку і паўтарыце спробу."
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
-        "Магчыма, што ў вас недастаткова правоў для прагляду гэтага дакумента або ён проста не існуе. Паспрабуйце перазагрузіць старонку, каб паглядзець ці засталася праблема або звярніцеся да ўладальніка, каб атрымаць доступ да файла."
+        "Магчыма, што ў вас няма дазволу для прагляду гэтага дакумента або ён проста не існуе. Паспрабуйце перазагрузіць старонку, каб паглядзець ці засталася праблема або звярніцеся да ўладальніка, каб атрымаць доступ да файла."
       ],
       "This is a name or nickname for your organization that your users will see. You can change it anytime.": [
         "Гэта імя або псеўданім для вашай арганізацыі, якое будзе бачнае вашым карыстальнікам. Яго можна змяніць у любы час."
@@ -3798,6 +3894,9 @@
       "What do you want to do?": [
         "Што вы хочаце зрабіць?"
       ],
+      "What you wrote:": [
+        "Што вы пісалі:"
+      ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "У адкрытым дыялогавым акне, змяніце \"Прызначэнне\" на \"Захаваць як PDF\", а потым націсніце \"Захаваць\"."
       ],
@@ -3827,6 +3926,9 @@
       ],
       "Writing assistant": [
         "Памочнік у напісанні"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Ліцэнзіі на памочніка ў напісанні больш не прадаюцца."
       ],
       "you": [
         "вы"
@@ -3862,7 +3964,7 @@
         "У вас ёсць адкрыты рахунак ${ dueDate } ${ payInvoiceLink }"
       ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
-        "Магчыма, што ў вас адсутнічаюць неабходныя правы, каб прагледзець яго з дапамогай выбранага ўліковага запісу. Паспрабуйце іншы ўліковы запіс або звярніцеся да ўладальніка для атрымання доступу."
+        "Магчыма, што ў вас няма дазволаў для прагляду яго з дапамогай выбранага ўліковага запісу. Паспрабуйце іншы ўліковы запіс або звярніцеся да ўладальніка, каб атрымаць доступ."
       ],
       "You will lose access to ${ planTitle } features on this date.": [
         "Вы страціце доступ да функцый тарыфнага плана ${ planTitle } пасля гэтай даты."
@@ -3885,12 +3987,6 @@
         "Пасля гэтага вам будзе выстаўляцца рахунак кожны ${ renewCycle } месяцаў у памеры ${ renewAmountStr }. Скасаваць можна ў любы час.",
         "Пасля гэтага вам будзе выстаўляцца рахунак кожны ${ renewCycle } месяцаў у памеры ${ renewAmountStr }. Скасаваць можна ў любы час."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Вы збіраецеся адхіліць запрашэнне на далучэнне да альбома ${ invitationName }. Калі вы працягніце, то ў вас не будзе магчымасці атрымаць да яго доступ, пакуль уладальнік не адправіць запрашэнне яшчэ раз. Вы сапраўды хочаце працягнуць?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Вы збіраецеся адхіліць запрашэнне на далучэнне да папкі ${ invitationName }. Калі вы працягніце, то ў вас не будзе магчымасці атрымаць да яе доступ, пакуль уладальнік не адправіць запрашэнне яшчэ раз. Вы сапраўды хочаце працягнуць?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Вы збіраецеся адхіліць запрашэнне на далучэнне да элемента ${ invitationName }. Калі вы працягніце, то ў вас не будзе магчымасці атрымаць да яго доступ, пакуль уладальнік не адправіць запрашэнне яшчэ раз. Вы сапраўды хочаце працягнуць?"
       ],
@@ -3911,6 +4007,9 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Не ўдалося сінхранізаваць вашы змяненні. Drive паспрабуе аўтаматычна захаваць змяненні. Не закрывайце вэб-старонку."
+      ],
+      "Your current document will be replaced with this version.": [
+        "Ваш бягучы дакумент быў заменены гэтай версіяй."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Ваш бягучы дакумент будзе заменены гэтай версіяй. Каментарыі і прапановы будуць выдалены з дакумента, але застануцца даступнымі ў гісторыі каментарыяў."
@@ -3980,6 +4079,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Пароль уліковага запісу ${ BRAND_NAME }"
+      ],
       "${ BRAND_NAME } username": [
         "Імя карыстальніка ${ BRAND_NAME }"
       ],
@@ -4398,6 +4500,21 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "Двухкратнае выкарыстанне Basic"
+      ],
+      "5x Plus usage": [
+        "Выкарыстанне 5x Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "Доступ па API з аплатай у ${ credit } месячнага крэдыту за карыстальніка"
+      ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
       ],
@@ -4416,19 +4533,37 @@
       "Limited image generation": [
         "Абмежаваная колькасць генерацый відарысаў"
       ],
+      "Limited messages and chat history": [
+        "Абмежаваная колькасць паведамленняў і гісторыі чата"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Абмежаваныя навыкі, праект і запланаваныя задачы"
+      ],
       "Maximum image generation": [
         "Максімальная колькасць генерацый відарысаў"
       ],
       "Maximum Skills and Projects": [
         "Максімальная колькасць навыкаў і праектаў"
       ],
+      "More image generation": [
+        "Больш генерацый відарысаў"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Больш навыкаў, праектаў і запланаваных заданняў"
+      ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
       ]
     },
     "lumo_2026: Info": {
+      "For coding and building": [
+        "Для праграмавання і распрацоўкі"
+      ],
       "For everyday chats": [
         "Для штодзённых чатаў"
+      ],
+      "For getting more done": [
+        "Для таго, каб зрабіць больш працы"
       ]
     },
     "mail_signup_2024: Info": {
@@ -4611,6 +4746,12 @@
         "${ n } карыстальніцкія дамены электроннай пошты",
         "${ n } карыстальніцкіх даменаў электроннай пошты",
         "${ n } карыстальніцкіх даменаў электроннай пошты"
+      ],
+      "${ n } device": [
+        "${ n } прылада",
+        "${ n } прылады",
+        "${ n } прылад",
+        "${ n } прылад"
       ],
       "${ n } email address": [
         "${ n } адрас электроннай пошты",
@@ -5481,9 +5622,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" паспяхова перайменаваны"
       ],
-      "\"Document deleted permanently": [
-        "\"Дакумент незваротна выдалены"
-      ],
       "${ count } item could not be moved to trash": [
         "Не ўдалося перамясціць ${ count } элемент у сметніцу",
         "Не ўдалося перамясціць ${ count } элементы ў сметніцу",
@@ -5529,23 +5667,20 @@
       "Cannot load next page": [
         "Немагчыма загрузіць наступную старонку"
       ],
+      "Document deleted permanently": [
+        "Дакумент незваротна выдалены"
+      ],
       "Document moved to trash": [
         "Дакумент перамешчаны ў сметніцу"
       ],
       "Document restored from trash": [
         "Дакумент адноўлены са сметніцы"
       ],
-      "Failed to accept share invitation": [
-        "Не ўдалося прыняць абагуленае запрашэнне"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Не ўдалося прымяніць файл. Праверце файл і паўтарыце спробу."
       ],
       "Failed to delete document": [
         "Не ўдалося выдаліць дакумент"
-      ],
-      "Failed to load invitation details": [
-        "Не ўдалося загрузіць падрабязнасці запрашэння"
       ],
       "Failed to load saved items": [
         "Не ўдалося захаваць элементы"
@@ -5555,9 +5690,6 @@
       ],
       "Failed to reject invitation": [
         "Не ўдалося адхіліць запрашэнне"
-      ],
-      "Failed to reject share invitation": [
-        "Не ўдалося адхіліць абагуленае запрашэнне"
       ],
       "Failed to rename document": [
         "Не ўдалося перайменаваць дакумент"
@@ -5609,12 +5741,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Налады абноўлены. Рэдактары не могуць змяняць дазволы і абагульваць."
-      ],
-      "Share invitation accepted successfully": [
-        "Абагуленае запрашэнне паспяхова прынята"
-      ],
-      "Share invitation declined": [
-        "Абагуленае запрашэнне адхілена"
       ],
       "The link to your item was deleted": [
         "Спасылка на ваш элемент была выдалена"
@@ -5841,12 +5967,32 @@
         "Бяспечнае сховішча, элементы і абагульванне спасылак"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Пацвердзіць паніжэнне тарыфнага плана"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Пакінуць ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } уліковы запіс карыстальніка",
         "${ n } уліковыя запісы карыстальніка",
         "${ n } уліковых запісаў карыстальніка",
         "${ n } уліковых запісаў карыстальніка"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } прылада на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылады на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка",
+        "${ PASS_BASIC_DEVICES } прылад на карыстальніка"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } сховішча на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішчы на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка",
+        "${ PASS_BASIC_VAULTS } сховішч на карыстальніка"
       ],
       "Activity log": [
         "Журнал актыўнасці"
@@ -5860,8 +6006,34 @@
       "File attachments (up to 10GB)": [
         "Далучаныя файлы (да 10 ГБ)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Без ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Адсутнічае кіраванне палітыкай"
+      ],
+      "No reporting": [
+        "Без справаздачы"
+      ],
       "Team policies": [
         "Палітыка каманды"
+      ],
+      "Unlimited devices": [
+        "Неабмежаваная колькасць прылад"
+      ],
+      "Unlimited seats": [
+        "Неабмежаваная колькасць ліцэнзій"
+      ],
+      "Unlimited vaults": [
+        "Неабмежаваная колькасць сховішчаў"
+      ],
+      "You'll lose access to:": [
+        "Вы страціце доступ да:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Панізіць да ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {

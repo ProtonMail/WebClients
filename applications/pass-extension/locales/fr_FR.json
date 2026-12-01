@@ -364,11 +364,11 @@
       "Edit vault": [
         "Modifier le coffre-fort"
       ],
-      "Enable": [
-        "Activer"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Activez ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Activer le mode hors ligne"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Activez cet alias pour recevoir les messages qui lui sont adressés."
@@ -412,14 +412,14 @@
       "Get mobile apps": [
         "Télécharger les applications mobiles"
       ],
-      "Get Pass Business": [
-        "Je choisis Pass Business"
-      ],
       "Get Pass Plus": [
         "Je choisis Pass Plus"
       ],
       "Get Started": [
         "Commencer"
+      ],
+      "Got it": [
+        "J'ai compris"
       ],
       "Hide": [
         "Masquer"
@@ -1819,6 +1819,9 @@
         "${ forwardedEmailsCount } transféré",
         "${ forwardedEmailsCount } transférés"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } sélectionné"
+      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } souhaite partager un élément avec un groupe que vous administrez."
       ],
@@ -1895,9 +1898,6 @@
       "${ row.breachCount } breach detected": [
         "${ row.breachCount } fuite de données a été détectée.",
         "${ row.breachCount } fuites de données ont été détectées."
-      ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } sélectionnés"
       ],
       "${ trialDaysLeft } day left": [
         "Il reste ${ trialDaysLeft } jour.",
@@ -2125,6 +2125,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "Votre accès a été confirmé."
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Contactez votre administrateur pour créer des jetons d'accès et utiliser ${ PASS_APP_NAME } programmatiquement."
       ],
       "Copied to clipboard": [
         "Copié dans le presse-papiers"
@@ -2841,6 +2844,9 @@
       "Save passkey": [
         "Enregistrer la clé d'accès"
       ],
+      "Scan to download": [
+        "Scanner pour télécharger"
+      ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
         "Scannez le QR code pour télécharger ${ PASS_APP_NAME } pour iOS et Android."
       ],
@@ -2852,9 +2858,6 @@
       ],
       "Select destination vault": [
         "Sélectionner le coffre-fort de destination"
-      ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Sélectionnez les coffres-forts que « ${ token.Name } » peut consulter."
       ],
       "Select where you want your imported vaults to be saved.": [
         "Sélectionnez l'endroit où vous voulez que vos coffres-forts importés soient enregistrés."
@@ -2983,6 +2986,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Cette fonctionnalité est actuellement expérimentale sous Linux. Veuillez vous assurer que votre système est à jour."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Cette fonctionnalité n'est pas prise en charge dans votre abonnement. Contactez votre administrateur pour y avoir accès."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Cette fonctionnalité n'est pas prise en charge dans votre abonnement. Changez d'abonnement pour la débloquer pour votre organisation."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Cette fonctionnalité nécessite que l'application de bureau ${ PASS_APP_NAME } soit installée et en cours d'exécution pendant la configuration."
       ],
@@ -3009,9 +3018,6 @@
       ],
       "This setting is enforced by your organization": [
         "Ce paramètre est imposé par votre organisation"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Ce jeton dispose d'un accès en lecture seule aux coffres-forts que vous sélectionnez. Il permet de consulter les éléments, mais ne permet pas de les modifier, de partager des coffres ni d'inviter d'autres personnes. Vous pourrez modifier ces paramètres ultérieurement."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Ce coffre-fort n'est partagé avec personne pour le moment. Pour le partager avec d'autres personnes, invitez-les."
@@ -3109,6 +3115,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Passez à un abonnement payant pour créer plusieurs coffres-forts."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Changez votre abonnement afin de créer des jetons d'accès et d'utiliser ${ PASS_APP_NAME } programmatiquement."
+      ],
       "User's access removed": [
         "L'accès de l'utilisateur a été retiré."
       ],
@@ -3142,9 +3151,6 @@
       ],
       "Verification code sent.": [
         "Le code de vérification a été envoyé."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Consultez vos éléments ${ PASS_SHORT_APP_NAME } hors ligne. Votre mot de passe est nécessaire pour l'activer."
       ],
       "Viewer": [
         "Lecteur"
@@ -3869,6 +3875,9 @@
       "Imported on : ": [
         "Importé le : "
       ],
+      "In the past week": [
+        "Durant la semaine passée"
+      ],
       "Include numbers": [
         "Ajouter des chiffres"
       ],
@@ -3934,9 +3943,6 @@
       ],
       "Last updated": [
         "Dernière mise à jour"
-      ],
-      "Last week": [
-        "La semaine dernière"
       ],
       "Latest import": [
         "Dernière importation"
@@ -4593,11 +4599,26 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "A2F requise pour l'organisation"
+      "Advanced account protection": [
+        "Protection avancée des comptes"
       ],
-      "SSO integration": [
-        "Authentification unique (SSO) intégrée"
+      "Command line interface (CLI)": [
+        "Interface de ligne de commande (CLI)"
+      ],
+      "Enterprise policies": [
+        "Politiques de l'entreprise"
+      ],
+      "File attachment": [
+        "Fichier joint"
+      ],
+      "SIEM integration": [
+        "Intégration SIEM"
+      ],
+      "SSH agent": [
+        "Agent SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO et SCIM"
       ]
     },
     "Notification": {
@@ -4760,6 +4781,11 @@
       ],
       "You may close this window after saving the file.": [
         "Vous pouvez fermer cette fenêtre après avoir enregistré le fichier."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Obtenir ${ planName }"
       ]
     },
     "Permission": {
@@ -5088,6 +5114,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Les jetons d'accès ne sont pas inclus dans votre abonnement."
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Les jetons d'accès nécessitent le plan ${ PASS_APP_NAME } Plus."
@@ -5476,6 +5505,9 @@
       "No shared secure links": [
         "Aucun lien sécurisé partagé"
       ],
+      "Not included in your plan": [
+        "Non inclus dans votre abonnement"
+      ],
       "Open pagination": [
         "Ouvrir la pagination"
       ],
@@ -5652,8 +5684,14 @@
       "Upgrade to check for compromised passwords": [
         "Changer d'abonnement pour vérifier si certains mots de passe ont été compromis"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Changer d'abonnement pour détecter les A2F inactives"
+      ],
       "Upgrade to check for reused passwords": [
         "Changer d'abonnement pour vérifier si certains mots de passe ont été réutilisés"
+      ],
+      "Upgrade your plan": [
+        "Changez votre abonnement"
       ],
       "Upload": [
         "Importer"

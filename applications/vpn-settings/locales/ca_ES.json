@@ -168,8 +168,14 @@
       "Mnemonic": [
         "Mnemotècnic"
       ],
+      "Onboarding checklist": [
+        "Llista de comprovació d'incorporació"
+      ],
       "One-time code": [
         "Codi d'un sol ús"
+      ],
+      "Pass Professional trial": [
+        "Prova de Pass Professional"
       ],
       "Password reminder": [
         "Recordatori de contrasenya"
@@ -658,6 +664,9 @@
       "Delete your account": [
         "Elimineu el vostre compte"
       ],
+      "Deny": [
+        "Refusa"
+      ],
       "Deny access": [
         "Denega l'accés"
       ],
@@ -708,6 +717,9 @@
       ],
       "Done": [
         "Fet"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "baixeu de categoria a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Baixa"
@@ -1497,6 +1509,9 @@
       ],
       "Support": [
         "Assistència"
+      ],
+      "Switch": [
+        "Alternar"
       ],
       "Switch account": [
         "Canvia de compte"
@@ -3846,6 +3861,9 @@
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Sembla que el teu fitxer no conté la capçalera '${ options.fieldName }'."
       ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Els usuaris del vostre pla només es poden convidar per correu electrònic. Elimineu la columna \"Contrasenya\" i torneu-ho a provar."
+      ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Hem detectat errors en múltiples files durant la importació. Reviseu el vostre fitxer CSV."
       ]
@@ -3898,7 +3916,7 @@
     },
     "dark_web_monitoring: Action": {
       "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
-        "Milloreu de pla per activar ${ DARK_WEB_MONITORING_NAME }"
+        "Milloreu el pla per a activar ${ DARK_WEB_MONITORING_NAME }"
       ]
     },
     "Default display name vcard": {
@@ -7266,6 +7284,10 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, però recuperable amb el vostre ${ RecoveryContactsLink }:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dia",
+        "${ daysRemaining } dies"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% de descompte"
       ],
@@ -7482,6 +7504,9 @@
       ],
       "(formerly Twitter)": [
         "(abansTwitter)"
+      ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** no podrà restablir la contrasenya amb aquesta sol·licitud. N'esteu segur?"
       ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }** també s'utilitza per a iniciar la sessió en un compte de ${ BRAND_NAME } separat, fora de ${ MAIL_APP_NAME }."
@@ -8360,6 +8385,9 @@
       ],
       "Forgot password?": [
         "Heu oblidat la contrasenya?"
+      ],
+      "Free forever": [
+        "Gratuït per sempre"
       ],
       "Free trial": [
         "Prova gratuïta"
@@ -10157,6 +10185,9 @@
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "Els vostres comptes ${ VPN_APP_NAME } i ${ MAIL_APP_NAME } estan enllaçats. Per eliminar-los, inicieu la sessió a ${ loginLink } i elimineu-hi el compte."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "El vostre accés es restringirà aviat. ${ subscribeLink } per mantenir els avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "El vostre compte té almenys una factura en retard. El vostre accés aviat quedarà restringit. ${ payInvoiceLink }"
       ],
@@ -10192,6 +10223,9 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "La prova gratuïta inclou 1 servidor dedicat."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La vostra prova gratuïta acabarà d'aquí a ${ daysRemainingText }. ${ subscribeLink } abans del ${ trialEndsOnFormatted } per mantenir els vostres avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "El vostre Gmail es connecta a aquesta adreça de ${ MAIL_APP_NAME }"
@@ -12270,6 +12304,57 @@
         "Inicia la sessió"
       ]
     },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } ha sol·licitat un restabliment de contrasenya per al seu compte de ${ BRAND_NAME }."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } membre necessita la vostra aprovació.",
+        "${ n } membres necessiten la vostra aprovació."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } membre ha sol·licitat un restabliment de contrasenya.",
+        "${ n } membres han sol·licitat un restabliment de contrasenya."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } usuari està esperant la vostra aprovació.",
+        "${ n } usuaris estan esperant la vostra aprovació."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } usuari ha sol·licitat un restabliment de contrasenya per al seu compte de ${ BRAND_NAME }.",
+        "${ n } usuaris han sol·licitat un restabliment de contrasenya per al seu compte de ${ BRAND_NAME }."
+      ],
+      "Approve": [
+        "Aprova"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Aproveu-ho només si heu confirmat aquesta sol·licitud amb l'usuari. Tot seguit, establirà una contrasenya nova."
+      ],
+      "Approve password reset?": [
+        "Voleu aprovar el restabliment de contrasenya?"
+      ],
+      "Approve password resets?": [
+        "Voleu aprovar els restabliments de contrasenya?"
+      ],
+      "Approve requests?": [
+        "Voleu aprovar les sol·licituds?"
+      ],
+      "Deny": [
+        "Denegar"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Introduïu el codi de confirmació que es mostra a la pantalla de l'usuari."
+      ],
+      "Password reset request approved": [
+        "S'ha aprovat la sol·licitud de restabliment de contrasenya"
+      ],
+      "Password reset request denied": [
+        "S'ha denegat la sol·licitud de restabliment de contrasenya"
+      ],
+      "Requested at": [
+        "S'ha sol·licitat el"
+      ]
+    },
     "Members table usage": {
       "Gateway Monitor is off": [
         "El seguiment de la passarel·la està desactivat"
@@ -12537,6 +12622,10 @@
       "${ n } custom email domain": [
         "${ n } domini de correu electrònic personalitzat",
         "${ n } dominis de correu electrònic personalitzats"
+      ],
+      "${ n } device": [
+        "${ n } dispositiu",
+        "${ n } dispositius"
       ],
       "${ n } email address": [
         "${ n } adreça de correu electrònic",
@@ -13083,6 +13172,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Per a una gestió de contrasenyes i protecció de la identitat de nivell superior."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuït per sempre perquè els equips petits comparteixin comptes de manera segura i gestionin usuaris."
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Si elimineu el vostre compte, perdeu tots els avantatges del pla ${ visionary } i no estarà disponible si creeu un compte nou."
@@ -14243,10 +14335,41 @@
         "Pla ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirma el pas a un pla inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Seguiu amb ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } compte d'usuari",
         "${ n } comptes d'usuari"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } dispositiu",
+        "${ PASS_BASIC_DEVICES } dispositius"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositiu per usuari",
+        "${ PASS_BASIC_DEVICES } dispositius per usuari"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicència",
+        "Límit de ${ PASS_BASIC_MAX_USERS } llicències"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } caixa forta",
+        "${ PASS_BASIC_VAULTS } caixes fortes"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } caixa forta per usuari",
+        "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
       ],
       "Activity log": [
         "Registre d'activitats"
@@ -14257,11 +14380,52 @@
       "Advanced account protection": [
         "Protecció avançada del compte"
       ],
+      "Detailed activity logs": [
+        "Registres d'activitat detallats"
+      ],
+      "Enterprise policies": [
+        "Polítiques empresarials"
+      ],
       "File attachments (up to 10GB)": [
         "Fitxers adjunts (fins a 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Sense ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Sense gestió de polítiques"
+      ],
+      "No reporting": [
+        "Sense informes"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "O bé continueu amb ${ PLAN_NAMES[PLANS.PASS_BASIC] }, gratuït per sempre: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO i SCIM"
+      ],
       "Team policies": [
         "Polítiques d'equip"
+      ],
+      "Unlimited devices": [
+        "Nombre il·limitat de dispositius"
+      ],
+      "Unlimited seats": [
+        "Llicències il·limitades"
+      ],
+      "Unlimited vaults": [
+        "Caixes fortes il·limitades"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Milloreu el pla a ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Perdreu l'accés a:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Baixeu de categoria a ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -18070,6 +18234,9 @@
       "/user per month": [
         "/usuari per mes"
       ],
+      "/user/month": [
+        "/usuari/mes"
+      ],
       "/year": [
         "/any"
       ]
@@ -18753,6 +18920,9 @@
       ],
       "Deny access to user?": [
         "Voleu denegar l'accés a l'usuari?"
+      ],
+      "Deny password reset?": [
+        "Voleu denegar el restabliment de la contrasenya?"
       ],
       "Deploy device profile to your devices": [
         "Desplegueu el perfil de dispositiu als vostres dispositius"
@@ -19806,7 +19976,7 @@
         "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
-        "Afegiu un correu electrònic o un telèfon de recuperació per poder restablir la contrasenya si l'oblideu."
+        "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
       ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "S'ha afegit al vostre pla: ${ mergedAddonTitles }"
@@ -19947,7 +20117,7 @@
         "Les polítiques de servidor compartit es poden aplicar a cada usuari o a grups."
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per desbloquejar-les."
+        "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per a desbloquejar-les."
       ],
       "Specify the domain which is allowed to authenticate with SAML SSO": [
         "Especifiqueu el domini que es pot autenticar amb SSO basat en SAML"

@@ -74,6 +74,9 @@
       "Close": [
         "Stäng"
       ],
+      "Close outline": [
+        "Stäng disposition"
+      ],
       "Code block": [
         "Kodblock"
       ],
@@ -121,6 +124,9 @@
       ],
       "Fit table to page width": [
         "Passa tabell till sidbredd"
+      ],
+      "Header column": [
+        "Rubrikkolumn"
       ],
       "Header row": [
         "Rubrikrad"
@@ -172,6 +178,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Open outline": [
+        "Öppna disposition"
       ],
       "Options": [
         "Alternativ"
@@ -324,6 +333,9 @@
       "Failed to export document.": [
         "Misslyckades att exportera dokument."
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Misslyckades med att importera dokumentet på grund av ett filformat som inte stöds."
+      ],
       "Failed to import HTML due to unknown error.": [
         "Misslyckades att importera HTML på grund av okänt fel."
       ],
@@ -428,6 +440,9 @@
       ],
       "Loading emoji…": [
         "Laddar emoji …"
+      ],
+      "Loading spreadsheet content...": [
+        "Läser in innehåll i kalkylbladet..."
       ],
       "New": [
         "Ny"
@@ -584,6 +599,9 @@
       "Replace link": [
         "Ersätt länk"
       ],
+      "Resize outline": [
+        "Ändra storlek på disposition"
+      ],
       "Search emoji": [
         "Sök emoji"
       ],
@@ -687,6 +705,9 @@
       ]
     },
     "sheets_2025:Sheet tab rename": {
+      "A sheet with this name already exists": [
+        "Ett blad med detta namn finns redan"
+      ],
       "History is a reserved name and can't be used for a sheet": [
         "Historia är ett reserverat namn och kan inte användas för ett blad"
       ],
@@ -777,11 +798,17 @@
       "Currency": [
         "Valuta"
       ],
+      "Currency formats are used for general monetary values.": [
+        "Valutaformat används för allmänna penningvärden."
+      ],
       "Custom": [
         "Anpassad"
       ],
       "Date": [
         "Datum"
+      ],
+      "Date formats display date and time serial numbers as date values.": [
+        "Datumformat visar datum- och tidsserienummer som datumvärden."
       ],
       "Fraction": [
         "Bråkdel"
@@ -789,11 +816,17 @@
       "General": [
         "Allmänt"
       ],
+      "General format cells have no specific number format.": [
+        "Celler med formatet Allmänt har inget specifikt talformat."
+      ],
       "Left": [
         "Vänster"
       ],
       "Number": [
         "Nummer"
+      ],
+      "Number is used for general display of numbers.": [
+        "\nNummer används för allmän visning av tal."
       ],
       "Overflow": [
         "Överflöde"
@@ -852,6 +885,9 @@
       "2D Pie": [
         "2D Paj"
       ],
+      "Clustered Column": [
+        "Grupperat Stapeldiagram"
+      ],
       "Column": [
         "Kolumn"
       ],
@@ -867,8 +903,17 @@
       "Pie": [
         "Paj"
       ],
+      "Smooth line": [
+        "Mjuk linje"
+      ],
       "Stacked column": [
         "Staplad kolumn"
+      ],
+      "Stacked line": [
+        "Staplad linje"
+      ],
+      "Sunburst": [
+        "Solsken"
       ],
       "Treemap": [
         "Trädkarta"
@@ -890,11 +935,17 @@
       "Between": [
         "Mellan"
       ],
+      "Bottom N items": [
+        "Botten N objekt"
+      ],
       "Bottom N percent": [
         "De nedersta N procenten"
       ],
       "Checkbox": [
         "Kryssruta"
+      ],
+      "Custom formula": [
+        "Anpassad formel"
       ],
       "Date is after": [
         "Datum är efter"
@@ -928,6 +979,9 @@
       ],
       "Dropdown": [
         "Rullgardinsmeny"
+      ],
+      "Dropdown (from a range)": [
+        "Rullgardinsmeny (från ett intervall)"
       ],
       "Equal to": [
         "Lika med"
@@ -982,6 +1036,12 @@
       ],
       "Less than": [
         "Mindre än"
+      ],
+      "Less than or equal to": [
+        "Mindre än eller lika med"
+      ],
+      "Less than or equal to previous": [
+        "Mindre än eller lika med tidigare"
       ],
       "Less than previous": [
         "Mindre än föregående"
@@ -1076,6 +1136,9 @@
       "Tomorrow": [
         "Imorgon"
       ],
+      "Top N items": [
+        "Topp N objekt"
+      ],
       "Top N percent": [
         "Topp N procent"
       ],
@@ -1087,6 +1150,9 @@
       ]
     },
     "sheets_2025:Spreadsheet context menu": {
+      "(Blanks)": [
+        "(Tomma fält)"
+      ],
       "AI Quick Edit": [
         "AI-snabbredigering"
       ],
@@ -2136,6 +2202,14 @@
     "sheets_2025:Spreadsheet gridFooter": {
       "Add": [
         "Lägg till"
+      ],
+      "more rows at the bottom": [
+        "fler rader längst ner"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Vissa bilder kunde inte klistras in. Kopiera själva bilden, eller ladda ner den och klistra in filen."
       ]
     },
     "sheets_2025:Spreadsheet insert link dialog": {
@@ -2178,6 +2252,12 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Resize column ${ title }": [
+        "Ändra storlek på kolumn ${ title }"
+      ],
+      "Resize row ${ title }": [
+        "Ändra storlek på rad ${ title }"
       ],
       "Specify column width (px)": [
         "Specificera kolumnbredd (px)"
@@ -2371,11 +2451,23 @@
       "Horizontal axis title": [
         "Horisontell axelrubrik"
       ],
+      "Labels": [
+        "Etiketter"
+      ],
+      "Level ${ level }": [
+        "Nivå ${ level }"
+      ],
       "Name": [
         "Namn"
       ],
+      "Parent labels": [
+        "Överordnade etiketter"
+      ],
       "Range": [
         "Intervall"
+      ],
+      "Remove level ${ level }": [
+        "Ta bort nivå ${ level }"
       ],
       "Save": [
         "Spara"
@@ -2389,11 +2481,23 @@
       "Series ${ seriesNumber }": [
         "Serie ${ seriesNumber }"
       ],
+      "Series ${ seriesNumber } Aggregate": [
+        "Serie ${ seriesNumber } Aggregerad"
+      ],
       "Series ${ seriesNumber } Name": [
         "Serier ${ seriesNumber } Namn"
       ],
+      "Series ${ seriesNumber } Range": [
+        "\nSerie ${ seriesNumber } Intervall"
+      ],
       "Show data in hidden rows and columns": [
         "Visa data i dolda rader och kolumner"
+      ],
+      "Size": [
+        "Storlek"
+      ],
+      "Use first row as headers": [
+        "Använd första raden som rubriker"
       ],
       "Value": [
         "Värde"
@@ -2693,6 +2797,9 @@
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
         "Ge förslag inuti kodblock stöds inte"
+      ],
+      "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
+        "Det går inte att klistra in bilder från externa källor. Ladda ned bilden och använd ”Infoga bild” i stället."
       ]
     }
   }

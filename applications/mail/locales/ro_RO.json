@@ -383,6 +383,9 @@
       "Create alias": [
         "Creare alias"
       ],
+      "Create an alias": [
+        "Creați un alias"
+      ],
       "Create and copy alias": [
         "Creare și copiere alias"
       ],
@@ -494,6 +497,9 @@
       ],
       "Done": [
         "Gata"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "retrogradați la ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Descărcare"
@@ -683,6 +689,9 @@
       ],
       "Go to label": [
         "Accesare etichetă"
+      ],
+      "Go to my inbox": [
+        "Accesare Primite"
       ],
       "Go to next page": [
         "Pagina următoare"
@@ -1605,9 +1614,7 @@
         "Aprobare"
       ],
       "Trust key": [
-        "Cheie de încredere",
-        "Cheie de încredere",
-        "Chei de încredere"
+        "Aprobare cheie"
       ],
       "Trust public key": [
         "Aprobare cheie publică"
@@ -5026,6 +5033,9 @@
       "Could not unlock this item": [
         "Nu s-a putut debloca acest articol."
       ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Nu s-a putut salva atașamentul în ${ DRIVE_APP_NAME }. Reîncercați."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Crearea de documente în non-foldere nu este permisă."
       ],
@@ -5330,6 +5340,12 @@
       ],
       "Not a valid number": [
         "Nu este un număr valid"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Nu există suficient spațiu de stocare în ${ DRIVE_SHORT_APP_NAME } pentru a salva acest atașament. Eliberați spațiu în ${ DRIVE_SHORT_APP_NAME } și reîncercați."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Nu există suficient spațiu de stocare în ${ DRIVE_SHORT_APP_NAME } pentru a salva acest atașament. Eliberați spațiu în ${ DRIVE_SHORT_APP_NAME } sau contactați administratorul pentru a obține mai mult spațiu de stocare."
       ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "Unul dintre contacte nu are adresă de e-mail: ${ noEmailsContactNamesList }",
@@ -7143,6 +7159,11 @@
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } la ${ formattedTime }"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } zi",
+        "${ daysRemaining } zile",
+        "${ daysRemaining } de zile"
+      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } conversație va fi etichetată cu:",
         "${ elementsCount } conversații vor fi etichetate cu:",
@@ -7450,9 +7471,6 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Garanție de restituire a banilor în 30 de zile: anulați în termen de 30 de zile de la achiziție și contactați ${ customerSupportLink } pentru a obține o rambursare."
       ],
-      "A new or separate address": [
-        "O adresă nouă sau separată"
-      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un număr de telefon poate fi folosit doar pentru verificarea unui cont ${ BRAND_NAME }."
       ],
@@ -7464,9 +7482,6 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "O conexiune securizată este esențială atunci când lucrați la distanță. Un VPN protejează datele companiei de amenințările cibernetice și vă menține activitatea privată."
-      ],
-      "A specific feature (tell us)": [
-        "O funcție specifică (opțional)"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utilizator este un cont asociat cu un singur nume de utilizator, căsuță poștală și persoană."
@@ -7776,6 +7791,9 @@
       "Change your theme": [
         "Modificare temă"
       ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "V-ați răzgândit? Îl găsiți în ${ unsubscribedLink }."
+      ],
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Conversați cu ${ LUMO_SHORT_APP_NAME } pentru a căuta, citi, organiza și schița e-mailuri."
       ],
@@ -7982,6 +8000,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Doriți să reînregistrați datele contactului?"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Doriți totuși să salvați acest atașament?"
       ],
       "Document in foundation-search index": [
         "Document în indexul de căutare al fundației."
@@ -8313,12 +8334,6 @@
       "How hide-my-email aliases works": [
         "Cum funcționează aliasurile hide-my-email"
       ],
-      "I didn't have one": [
-        "Nu am mai avut"
-      ],
-      "I use other Proton products": [
-        "Folosesc alte produse Proton"
-      ],
       "I'll go through last week's mail and pull out what actually needs a reply, so you can deal with it in one go.": [
         "Voi trece prin corespondența de săptămâna trecută și voi selecta ceea ce necesită într-adevăr un răspuns, ca să te poți ocupa de tot deodată."
       ],
@@ -8476,9 +8491,6 @@
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "Aflați ce aveți de făcut ${ dataLeakedLink }"
-      ],
-      "Leave Big Tech": [
-        "Părăsesc marile companii tehnologice"
       ],
       "Left to Right": [
         "De la stânga la dreapta"
@@ -8657,9 +8669,6 @@
       "No action selected": [
         "Nicio acțiune selectată"
       ],
-      "No ads": [
-        "Fără reclame"
-      ],
       "No booking pages yet": [
         "Încă nu există pagini de rezervări"
       ],
@@ -8801,9 +8810,6 @@
       "Organization size": [
         "Mărime organizație"
       ],
-      "Other (tell us)": [
-        "Altul (spuneți-ne)"
-      ],
       "Other accounts": [
         "Alte conturi"
       ],
@@ -8920,6 +8926,9 @@
       "Preferences updated": [
         "Preferințe actualizate"
       ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Apăsați ${ shortcut } pentru a menține ${ MAIL_APP_NAME } la un singur clic distanță."
+      ],
       "Preview failed to be loaded": [
         "Examinarea nu a putut fi încărcată."
       ],
@@ -8955,9 +8964,6 @@
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "Împiedicați divulgarea adresei de e-mail către listele de mesagerie sau indivizii răuvoitori cu ${ hideMyEmailAliasesLink }."
-      ],
-      "Protection from hackers and leaks": [
-        "Protejare împotriva hackerilor și divulgărilor"
       ],
       "Public sharing of documents is not yet supported.": [
         "Partajarea publică a documentelor nu este încă implementată."
@@ -9272,9 +9278,6 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Unele site-uri web și servicii de redare în flux blochează conținutul în funcție de regiune. Un VPN vă permite să ocoliți aceste restricții și să accesați internetul în mod liber."
       ],
-      "Someone recommended it": [
-        "Cineva mi l-a recomandat"
-      ],
       "Sorry, this message does not exist or has already expired.": [
         "Ne pare rău, acest mesaj nu există sau a expirat deja."
       ],
@@ -9298,9 +9301,6 @@
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Păstrați-vă conexiunea fără efort, activând următoarele setări VPN:"
-      ],
-      "Stop companies reading my emails": [
-        "Împiedic companiile să-mi citească mesajele"
       ],
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Capacitatea de stocare nu este acceptată în acest navigator web. Este nevoie de această funcție pentru a activa căutarea în conținutul mesajelor."
@@ -9352,9 +9352,6 @@
       "Tell me when you're away and what you'd like it to say, and you'll see the whole thing before it saves.": [
         "Spune-mi când vei pleca și ce ai vrea să scrie, iar eu îți voi arăta totul înainte de a se salva."
       ],
-      "Tell us more (optional)": [
-        "Spuneți-ne mai multe (opțional)"
-      ],
       "Temporarily unavailable due to high demand. Please try again later.": [
         "Temporar indisponibil din cauza solicitărilor mari. Reîncercați mai târziu."
       ],
@@ -9375,6 +9372,11 @@
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "Vă mulțumim pentru abonare. Navigarea sigură începe acum."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Asta înseamnă cu aproximativ ${ emailCount } e-mail mai puțin pe lună, iar e-mailurile anterioare rămân chiar aici.",
+        "Asta înseamnă cu aproximativ ${ emailCount } e-mailuri mai puțin pe lună, iar e-mailurile anterioare rămân chiar aici.",
+        "Asta înseamnă cu aproximativ ${ emailCount } de e-mailuri mai puțin pe lună, iar e-mailurile anterioare rămân chiar aici."
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "Datele pe care le-ați introdus în ciornă nu pot fi salvate dacă părăsiți pagina."
@@ -9915,17 +9917,8 @@
       "When you're traveling or using public WiFi, connect to ${ VPN_APP_NAME } to prevent anyone from tracking your online activity or stealing your data. It's free.": [
         "Când călătoriți sau folosiți Wi-Fi public, conectați-vă la ${ VPN_APP_NAME } pentru a împiedica pe oricine să vă urmărească activitatea online sau să vă fure datele. Este gratis."
       ],
-      "Which feature? (optional)": [
-        "Ce funcționalitate? (opțional)"
-      ],
-      "Which provider?": [
-        "Care este furnizorul?"
-      ],
       "With new email categories, only important messages land in your primary inbox. Everything else is organized into categories.": [
         "Cu noile categorii de mesaje, doar mesajele importante ajung în folderul principal de mesaje primite. Restul sunt organizate pe categorii."
-      ],
-      "Work or business": [
-        "Serviciu sau afaceri"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "Doriți să primiți un cod nou de verificare sau să folosiți o metodă alternativă de verificare?"
@@ -10182,11 +10175,30 @@
       "You've reached the maximum number of booking pages available in your plan.": [
         "Ați atins numărul maxim de pagini de rezervare disponibile în planul actual."
       ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "V-ați dezabonat de la ${ name }, iar e-mailurile anterioare rămân chiar aici."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "V-ați dezabonat de la ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "V-ați dezabonat de la ${ unsubscribedCount } listă de corespondență, iar e-mailurile anterioare rămân chiar aici.",
+        "V-ați dezabonat de la ${ unsubscribedCount } liste de corespondență, iar e-mailurile anterioare rămân chiar aici.",
+        "V-ați dezabonat de la ${ unsubscribedCount } de liste de corespondență, iar e-mailurile anterioare rămân chiar aici."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "V-ați dezabonat de la ${ unsubscribedCount } listă de corespondență.",
+        "V-ați dezabonat de la ${ unsubscribedCount } liste de corespondență.",
+        "V-ați dezabonat de la ${ unsubscribedCount } de liste de corespondență."
+      ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Acest cont ${ BRAND_NAME } este în prezent suspendat. După 28 de zile, nu veți mai putea primi mesaje, legăturile web de partajare din Drive vor fi blocate și nu veți mai putea încărca fișiere noi. Pentru repornirea serviciului, trebuie să plătiți toate facturile restante."
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Abonamentul ${ plan } va fi înlocuit cu ${ PASS_SHORT_APP_NAME } pe viață. Soldul rămas din abonament va fi restituit în cont. Oferta pe viață ${ PASS_SHORT_APP_NAME } nu are preț de reînnoire, este o plată unică pentru acces pe viață la ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Accesul vă va fi restricționat în curând. ${ subscribeLink } pentru a păstra beneficiile ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } sau ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Acest cont are cel puțin o factură restantă. În curând accesul va fi restricționat. ${ payInvoiceLink }"
@@ -10220,6 +10232,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Probarea gratuită a fost convertită cu un abonament lunar. Data lui de reînnoire este ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Perioada de probare gratuită se va încheia peste ${ daysRemainingText }. ${ subscribeLink } înainte de ${ trialEndsOnFormatted } pentru a păstra beneficiile din ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Contul Gmail vi se conectează la această adresă ${ MAIL_APP_NAME }."
@@ -12026,6 +12041,9 @@
       "Types of recovery methods": [
         "Tipuri de metode de recuperare"
       ],
+      "Unsubscribed": [
+        "dezabonate"
+      ],
       "Views": [
         "Vizualizări"
       ],
@@ -12633,6 +12651,11 @@
         "${ n } domenii personale de e-mail",
         "${ n } de domenii personale de e-mail"
       ],
+      "${ n } device": [
+        "Dispozitive: ${ n }",
+        "Dispozitive: ${ n }",
+        "Dispozitive: ${ n }"
+      ],
       "${ n } email address": [
         "O adresă de e-mail",
         "${ n } adrese de e-mail/aliasuri",
@@ -13159,6 +13182,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Pentru gestionarea parolelor și protejării identității la un nivel superior."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuit pe termen nelimitat pentru echipele mici, pentru a partaja conturi în mod securizat și a gestiona utilizatori."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Plătiți o dată, vă securizați parolele și identitatea permanent."
@@ -13766,6 +13792,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "Un alt serviciu de e-mail privat (de exemplu, Tuta)"
+      ],
       "Anytime, anywhere access": [
         "Acces oricând, oriunde"
       ],
@@ -13805,6 +13834,21 @@
       "Get notified if your password is compromised.": [
         "Primiți notificări dacă vă este compromisă parola."
       ],
+      "I don't want to use Big Tech anymore": [
+        "Nu mai vreau să folosesc de la marile companii tehnologice"
+      ],
+      "I need a new email address": [
+        "Am nevoie de o nouă adresă de e-mail"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Folosesc și alte aplicații Proton sau vreau să le am pe toate într-un singur loc"
+      ],
+      "I want an inbox without ads or spam": [
+        "Vreau un cont fără reclame sau mesaje nedorite"
+      ],
+      "I want my emails private and secure": [
+        "Vreau ca mesajele mele să fie private și sigure"
+      ],
       "Industry-leading spam protection": [
         "Protecția avansată împotriva mesajelor nedorite"
       ],
@@ -13823,6 +13867,15 @@
       "Next": [
         "Următorul"
       ],
+      "None, this is my first email": [
+        "Niciunul, aceasta este primul"
+      ],
+      "Others (tell us)": [
+        "Altul (spuneți-ne)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook sau Hotmail"
+      ],
       "Protection from trackers": [
         "Protecția împotriva monitorizării"
       ],
@@ -13837,6 +13890,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Utilizați versiunea mai scurtă și mai atractivă a adresei de e-mail."
+      ],
+      "Tell us in a few words": [
+        "Spuneți-ne în câteva cuvinte"
       ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Pentru a începe, alegeți un nume de afișare. Acesta va fi văzut de cei cărora le trimiteți un e-mail, îi invitați la un eveniment sau le partajați un fișier."
@@ -14122,11 +14178,37 @@
         "Abonament ${ upsellPlanTitle }"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmare modificare la plan inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Păstrez ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "Conturi de utilizatori: ${ n }",
         "Conturi de utilizatori: ${ n }",
         "Conturi de utilizatori: ${ n }"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispozitiv per utilizator",
+        "${ PASS_BASIC_DEVICES } dispozitive per utilizator",
+        "${ PASS_BASIC_DEVICES } de dispozitive per utilizator"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limită de ${ PASS_BASIC_MAX_USERS } licență",
+        "Limită de ${ PASS_BASIC_MAX_USERS } licențe",
+        "Limită de ${ PASS_BASIC_MAX_USERS } de licențe"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } seif per utilizator",
+        "${ PASS_BASIC_VAULTS } seifuri per utilizator",
+        "${ PASS_BASIC_VAULTS } de seifuri per utilizator"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } este gratuit. Contul vă rămâne activ. Parolele, cheile de acces și notițele vă sunt în siguranță în seiful personal, gata pentru completarea automată."
       ],
       "Activity log": [
         "Jurnal activitate"
@@ -14140,8 +14222,34 @@
       "File attachments (up to 10GB)": [
         "Fișiere atașate (până la 10 GiB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Fără ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Fără gestionare politici"
+      ],
+      "No reporting": [
+        "Fără raportare"
+      ],
       "Team policies": [
         "Politicile echipei"
+      ],
+      "Unlimited devices": [
+        "Dispozitive nelimitate"
+      ],
+      "Unlimited seats": [
+        "Licențe nelimitate"
+      ],
+      "Unlimited vaults": [
+        "Seifuri nelimitate"
+      ],
+      "You'll lose access to:": [
+        "Veți pierde accesul la:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Retrogradare la ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15726,8 +15834,14 @@
       "Email tracking protection": [
         "Protejare e-mail împotriva urmăririi"
       ],
+      "Keep your inbox this tidy": [
+        "Mențineți-vă contul de e-mail atât de ordonat"
+      ],
       "Schedule send": [
         "Planificare trimitere"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Abonați-vă la buletine informative folosind un alias, în loc de adresa reală. Dacă e-mailurile se adună, dezactivați aliasul."
       ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "Aceasta este acum adresa implicită. Deschideți meniul derulant pentru a trimite de la o adresă diferită."
@@ -16301,6 +16415,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "„${ name }” s-a salvat în ${ DRIVE_APP_NAME }"
+      ],
       "${ count } conversation deleted": [
         "Conversații șterse: ${ count }",
         "Conversații șterse: ${ count }",
@@ -16644,16 +16761,6 @@
       ],
       "Undo in progress": [
         "Anulare în desfășurare"
-      ],
-      "Unsubscribed from ${ count } mailing list and moved its messages to Archive.": [
-        "V-ați dezabonat de la ${ count } listă de corespondență și ați mutat mesajele acesteia în Arhivă.",
-        "V-ați dezabonat de la ${ count } liste de corespondență și ați mutat mesajele acestora în Arhivă.",
-        "V-ați dezabonat de la ${ count } de liste de corespondență și ați mutat mesajele acestora în Arhivă."
-      ],
-      "Unsubscribed from ${ count } mailing list.": [
-        "V-ați dezabonat de la ${ count } listă de corespondență.",
-        "V-ați dezabonat de la ${ count } liste de corespondență.",
-        "V-ați dezabonat de la ${ count } de liste de corespondență."
       ],
       "Verification successful": [
         "Verificare reușită"
@@ -17016,6 +17123,9 @@
       ],
       "Block sender": [
         "Blocare expeditor"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Salvați scurtătura către confidențialitate"
       ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Aduceți-vă contul Gmail în ${ MAIL_APP_NAME }"
@@ -18016,6 +18126,9 @@
       "Your Gmail newsletters, now easier to manage": [
         "Buletinele informative din Gmail, acum mai ușor de gestionat"
       ],
+      "Your inbox just got lighter": [
+        "Contul de e-mail tocmai a devenit mai ușor"
+      ],
       "Your inbox, automatically organized": [
         "Contul de e-mail, organizată automat"
       ],
@@ -18496,6 +18609,9 @@
         "Verificarea semnăturii atașamentului a eșuat.\nÎncă puteți descărca acest atașament, dar este posibil să fi fost modificat.",
         "Verificarea semnăturii atașamentelor a eșuat.\nÎncă puteți descărca aceste atașamente, dar este posibil să fi fost modificate.",
         "Verificarea semnăturii atașamentelor a eșuat.\nÎncă puteți descărca aceste atașamente, dar este posibil să fi fost modificate."
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Verificarea semnăturii atașamentului a eșuat. Îl puteți salva în continuare în ${ DRIVE_APP_NAME }, dar este posibil ca acesta să fi fost modificat."
       ],
       "The contact data is corrupted and cannot be displayed.": [
         "Datele de contact sunt corupte și nu pot fi afișate."

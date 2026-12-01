@@ -382,6 +382,9 @@
       "Create alias": [
         "Takma ad oluştur"
       ],
+      "Create an alias": [
+        "Bir takma ad oluşturun"
+      ],
       "Create and copy alias": [
         "Takma ad ekle ve kopyala"
       ],
@@ -491,6 +494,9 @@
       ],
       "Done": [
         "Tamam"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "${ PLAN_NAMES[PLANS.PASS_BASIC] } tarifesine düşür"
       ],
       "Download": [
         "İndir"
@@ -680,6 +686,9 @@
       ],
       "Go to label": [
         "Etikete git"
+      ],
+      "Go to my inbox": [
+        "Gelen kutuma git"
       ],
       "Go to next page": [
         "Sonraki sayfaya git"
@@ -1097,7 +1106,7 @@
         "Hata ayıklama menüsünü aç"
       ],
       "Open Mailing lists": [
-        "E-posta Listelerini aç"
+        "E-posta listelerini aç"
       ],
       "Open navigation": [
         "Gezinmeyi aç"
@@ -1601,8 +1610,7 @@
         "Güven"
       ],
       "Trust key": [
-        "Anahtara güven",
-        "Anahtarlara güven"
+        "Anahtara güven"
       ],
       "Trust public key": [
         "Herkese açık anahtara güven"
@@ -4986,6 +4994,9 @@
       "Could not unlock this item": [
         "Bu ögenin kilidi açılamadı"
       ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Ek dosya ${ DRIVE_APP_NAME } üzerine kaydedilemedi. Lütfen yeniden deneyin."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Klasör olmayan ögelerin içinde belge oluşturulamaz"
       ],
@@ -5286,6 +5297,12 @@
       ],
       "Not a valid number": [
         "Numara geçerli değil"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Bu ek dosyayı kaydetmek için yeterli ${ DRIVE_SHORT_APP_NAME } depolama alanı yok. ${ DRIVE_SHORT_APP_NAME } üzerinde yer açıp yeniden deneyin."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Bu ek dosyayı kaydetmek için yeterli ${ DRIVE_SHORT_APP_NAME } depolama alanı yok. ${ DRIVE_SHORT_APP_NAME } üzerinde yer açın veya daha fazla depolama alanı edinmek için yöneticiniz ile görüşün."
       ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "Kişilerden birinin e-posta adresi yok: ${ noEmailsContactNamesList }",
@@ -7059,6 +7076,10 @@
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } tarihinde ${ formattedTime } saatinde"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } gün",
+        "${ daysRemaining } gün"
+      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } yazışmaya şu etiket eklenecek:",
         "${ elementsCount } yazışmaya şu etiket eklenecek:"
@@ -7328,9 +7349,6 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30 gün içinde iptal edin ve geri ödeme almak için ${ customerSupportLink } ile görüşün."
       ],
-      "A new or separate address": [
-        "Yeni ya da farklı bir adres"
-      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
@@ -7342,9 +7360,6 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Uzaktan çalışırken güvenli bir bağlantı kullanmak şarttır. VPN, şirket verilerini siber tehditlerden korur ve işinizin güvende kalmasını sağlar."
-      ],
-      "A specific feature (tell us)": [
-        "Belirli bir özellik (bize anlatın)"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Bir kullanıcı, tek bir kullanıcı adı, e-posta kutusu ya da kişi ile ilişkili olan bir hesaptır"
@@ -7365,11 +7380,11 @@
         "Hesap güncellendi"
       ],
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
-        "${ MAIL_APP_NAME } hizmetini etkinleştirerek ${ count } etki alanınızda e-posta almaya başlayın.",
-        "${ MAIL_APP_NAME } hizmetini etkinleştirerek ${ count } etki alanınızda e-posta almaya başlayın."
+        "${ MAIL_APP_NAME } hizmetini etkinleştirerek ${ count } etki alanınızdan e-posta almaya başlayın.",
+        "${ MAIL_APP_NAME } hizmetini etkinleştirerek ${ count } etki alanınızdan e-posta almaya başlayın."
       ],
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
-        "${ MAIL_APP_NAME } uygulamasını etkinleştirerek ${ domainName } adresinden e-posta almaya başlayın. ${ activateLink }"
+        "${ MAIL_APP_NAME } uygulamasını etkinleştirerek ${ domainName } etki alanından e-posta almaya başlayın. ${ activateLink }"
       ],
       "Activation in progress": [
         "Kullanıma alınıyor"
@@ -7647,6 +7662,9 @@
       "Change your theme": [
         "Temanızı değiştirin"
       ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Fikrinizi mi değiştirdiniz? ${ unsubscribedLink } altında bulabilirsiniz."
+      ],
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "${ LUMO_SHORT_APP_NAME } ile sohbet ederek e-postalarınızı arayın, okuyun, düzenleyin ve taslaklarını hazırlayın."
       ],
@@ -7850,6 +7868,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Kişi bilgilerini yeniden imzalamak istiyor musunuz?"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Yine de bu ek dosyayı kaydetmek ister misiniz?"
       ],
       "Document in foundation-search index": [
         "Belge temel arama dizininde var"
@@ -8172,12 +8193,6 @@
       "How hide-my-email aliases works": [
         "Hide-my-email adları nasıl çalışır"
       ],
-      "I didn't have one": [
-        "Bende yoktu"
-      ],
-      "I use other Proton products": [
-        "Diğer Proton ürünlerini kullanıyorum"
-      ],
       "I'll go through last week's mail and pull out what actually needs a reply, so you can deal with it in one go.": [
         "Geçen haftanın e-postalarını gözden geçirip gerçekten yanıtlanması gerekenleri ayıracağım. Böylece sen de tümünü tek seferde halledebilirsin."
       ],
@@ -8334,9 +8349,6 @@
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "${ dataLeakedLink } ne yapacağınızı öğrenin"
-      ],
-      "Leave Big Tech": [
-        "Big Tech şirketlerinden ayrılın"
       ],
       "Left to Right": [
         "Soldan sağa"
@@ -8515,9 +8527,6 @@
       "No action selected": [
         "Herhangi bir işlem seçilmemiş"
       ],
-      "No ads": [
-        "Reklamsız"
-      ],
       "No booking pages yet": [
         "Henüz bir rezervasyon sayfası yok"
       ],
@@ -8659,9 +8668,6 @@
       "Organization size": [
         "Kuruluş boyutu"
       ],
-      "Other (tell us)": [
-        "Diğer (bize anlatın)"
-      ],
       "Other accounts": [
         "Diğer hesaplar"
       ],
@@ -8777,6 +8783,9 @@
       "Preferences updated": [
         "Ayarlar güncellendi"
       ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "${ MAIL_APP_NAME } uygulamasına tek tık ile erişmek için ${ shortcut } üzerine basın."
+      ],
       "Preview failed to be loaded": [
         "Ön izleme yüklenemedi"
       ],
@@ -8812,9 +8821,6 @@
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "${ hideMyEmailAliasesLink } ile e-posta adresinizin e-posta listelerine veya istenmeyen posta gönderenlere sızdırılmasını önleyin."
-      ],
-      "Protection from hackers and leaks": [
-        "Bilgisayar korsanlarına ve veri sızıntılarına karşı koruma"
       ],
       "Public sharing of documents is not yet supported.": [
         "Henüz belgeleri herkese açık olarak paylaşma özelliği yok."
@@ -9121,9 +9127,6 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Bazı siteler ve yayın akışı hizmetleri, içeriklerini bölgelere göre engeller. Bir VPN, bu kısıtlamaları aşmanızı ve internete özgürce erişmenizi sağlar."
       ],
-      "Someone recommended it": [
-        "Biri bunu önerdi"
-      ],
       "Sorry, this message does not exist or has already expired.": [
         "Ne yazık ki, bu ileti bulunamadı ya da geçerlilik süresi dolmuş."
       ],
@@ -9147,9 +9150,6 @@
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Aşağıdaki VPN ayarlarını etkinleştirerek kolayca bağlı kalın:"
-      ],
-      "Stop companies reading my emails": [
-        "Şirketlerin e-postalarımı okumasını durdur"
       ],
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "Bu tarayıcıda depolama alanı özelliği desteklenmiyor. İletilerin içeriklerinde arama yapabilmek için bu özellik desteklenmelidir."
@@ -9200,9 +9200,6 @@
       "Tell me when you're away and what you'd like it to say, and you'll see the whole thing before it saves.": [
         "Ne zaman uzakta olacağını ve ne yazılmasını istediğini bana söyle. Kaydetmeden önce tümünü görebileceksin."
       ],
-      "Tell us more (optional)": [
-        "Bize daha fazla bilgi verin (isteğe bağlı)"
-      ],
       "Temporarily unavailable due to high demand. Please try again later.": [
         "Yoğun istek nedeniyle geçici olarak kullanılamıyor. Lütfen bir süre sonra yeniden deneyin."
       ],
@@ -9223,6 +9220,10 @@
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "Abone olduğunuz için teşekkürler. Artık güvenle gezinebilirsiniz."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Bu, ayda yaklaşık ${ emailCount } daha az e-posta demek ve eski e-postalar da tam burada kalır.",
+        "Bu, ayda yaklaşık ${ emailCount } daha az e-posta demek ve eski e-postalar da tam burada kalır."
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "Sayfadan ayrılırsanız taslağa yazdığınız veriler kaydedilmeyebilir."
@@ -9721,7 +9722,7 @@
         "${ strong } alıcısına yeni bir doğrulama kodu göndereceğiz"
       ],
       "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
-        "Gmail'den içe aktardığınız bültenleri gönderenlere göre gruplandırılmış olarak E-posta Listelerine ekledik. Hepsini tek bir yerden okuyabilir, saklayabilir veya aboneliğinizi iptal edebilirsiniz."
+        "Gmail üzerinden içe aktardığınız duyurular, göndericilerine göre gruplanmış olarak e-posta listelerine eklendi. Tümünü tek bir yerde okuyabilir, saklayabilir veya aboneliğinden ayrılabilirsiniz."
       ],
       "Web URL": [
         "Site adresi"
@@ -9759,17 +9760,8 @@
       "When you're traveling or using public WiFi, connect to ${ VPN_APP_NAME } to prevent anyone from tracking your online activity or stealing your data. It's free.": [
         "Seyahat ederken veya herkese açık Wi-Fi ağlarını kullanırken, çevrim içi etkinliğinizin izlenmesini veya verilerinizin çalınmasını önlemek için bağlantınızı ${ VPN_APP_NAME } ile kurun. Ücretsizdir."
       ],
-      "Which feature? (optional)": [
-        "Hangi özellik? (isteğe bağlı)"
-      ],
-      "Which provider?": [
-        "Hangi hizmet sağlayıcı?"
-      ],
       "With new email categories, only important messages land in your primary inbox. Everything else is organized into categories.": [
         "Yeni e-posta kategorileri ile, yalnızca önemli iletiler birincil gelen kutunuza düşer. Diğer her şey kategoriler halinde düzenlenir."
-      ],
-      "Work or business": [
-        "İş veya kurumsal"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "Yeni bir doğrulama kodu almak ya da alternatif bir doğrulama yöntemi kullanmak ister misiniz?"
@@ -9970,11 +9962,11 @@
         "${ trialEndsOnFormatted } tarihinden önce iptal ederseniz ücret ödemezsiniz."
       ],
       "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
-        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ count } etki alanınızla ilgili e-posta almayacaksınız. Bunu Ayarlar > Etki alanları bölümünden istediğiniz zaman yapabilirsiniz.",
-        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ count } etki alanınızla ilgili e-posta almayacaksınız. Bunu Ayarlar > Etki alanları bölümünden istediğiniz zaman yapabilirsiniz."
+        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ count } etki alanınızdan e-posta almayacaksınız. Bu işlemi istediğiniz zaman Ayarlar > Etki alanları bölümünden yapabilirsiniz.",
+        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ count } etki alanınızdan e-posta almayacaksınız. Bu işlemi istediğiniz zaman Ayarlar > Etki alanları bölümünden yapabilirsiniz."
       ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
-        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ domainName } adresine e-posta almayacaksınız. Bunu Ayarlar > Etki alanları bölümünden istediğiniz zaman yapabilirsiniz."
+        "${ MAIL_APP_NAME } uygulamasını etkinleştirene kadar ${ domainName } etki alanından e-posta almayacaksınız. Bu işlemi istediğiniz zaman Ayarlar > Etki alanları bölümünden yapabilirsiniz."
       ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "“${ attachmentsFoundKeyword }” yazdınız ama bir ek dosya eklemediniz. İletinizi yine de göndermek istiyor musunuz?"
@@ -10005,11 +9997,28 @@
       "You've reached the maximum number of booking pages available in your plan.": [
         "Tarifenizle kullanılabilecek en fazla rezervasyon sayfası sayısına ulaştınız."
       ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "${ name } aboneliğinden ayrıldınız ve geçmiş e-postalarınız ise burada kalmayı sürdürüyor."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "${ name } aboneliğinden ayrıldınız."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız. Geçmiş e-postalarınız ise burada kalmayı sürdürüyor.",
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız. Geçmiş e-postalarınız ise burada kalmayı sürdürüyor."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız.",
+        "${ unsubscribedCount } e-posta listesinin aboneliğinden ayrıldınız."
+      ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "${ BRAND_NAME } hesabınız şu anda askıya alınmış. 28 gün sonra e-postalarınız artık gelen kutunuza gönderilmeyecek, Drive paylaşım bağlantılarınız engellenecek ve yeni dosya yükleyemeyeceksiniz. Hizmeti normal şekilde kullanmayı sürdürebilmek için lütfen süresi geçmiş faturalarınızı ödeyin."
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "${ plan } aboneliğiniz ${ PASS_SHORT_APP_NAME } Lifetime aboneliğiyle değiştirilecek. Aboneliğinizin kalan tutarı hesabınıza eklenecek. ${ PASS_SHORT_APP_NAME } Lifetime fırsatının yenileme fiyatı yoktur, ${ PASS_SHORT_APP_NAME } hizmetine ömür boyu erişim için tek seferlik ödeme yapılır."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Erişiminiz yakında kısıtlanacak. ${ subscribeLink } ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerini koruyun ya da ${ downgradeLink }yın."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Hesabınızda süresi geçmiş en az bir fatura var. Erişiminiz yakında kısıtlanacak. ${ payInvoiceLink }"
@@ -10044,11 +10053,14 @@
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Ücretsiz deneme süreniz aylık aboneliğe dönüştürüldü. Yenilenme tarihi ${ nextBillingDate }."
       ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Ücretsiz deneme süreniz ${ daysRemainingText } sonra bitecek. ${ trialEndsOnFormatted } önce ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerinizi korumak için ${ subscribeLink }."
+      ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Gmail hesabınız bu ${ MAIL_APP_NAME } adresine bağlanır"
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
-        "Gmail’deki bültenleriniz artık kişisel e-postalarınızdan ayrı olarak gönderenlere göre gruplandırılıyor. Bunları tek bir yerden okuyabilir, saklayabilir veya aboneliğinizi iptal edebilirsiniz."
+        "Gmail üzerindeki duyurularınız artık kişisel e-postalarınızdan ayrı olarak göndercilere göre gruplanıyor. Bunları tek bir yerde okuyabilir, saklayabilir veya aboneliğinden ayrılabilirsiniz."
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "Donanımınız yazma yardımcısının yerel olarak çalıştırılmasını desteklemiyor. Sunucular üzerinden çalıştırmayı deneyin."
@@ -11839,6 +11851,9 @@
       "Types of recovery methods": [
         "Kurtarma yöntemi türleri"
       ],
+      "Unsubscribed": [
+        "Abonelikten ayrıldınız"
+      ],
       "Views": [
         "Görünümler"
       ],
@@ -12427,6 +12442,10 @@
         "${ n } özel e-posta etki alanı",
         "${ n } özel e-posta etki alanı"
       ],
+      "${ n } device": [
+        "${ n } aygıt",
+        "${ n } aygıt"
+      ],
       "${ n } email address": [
         "${ n } e-posta adresi",
         "${ n } e-posta adresi"
@@ -12933,6 +12952,9 @@
       "For next-level password management and identity protection.": [
         "Gelecek nesil parola yönetimi ve kimlik koruması için."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Küçük ekiplerde hesapları güvenle paylaşmak ve kullanıcıları yönetmek için sonsuza dek ücretsiz."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Bir kez ödeyin, parolalarınızı ve kimliğinizi sonsuza kadar koruyun."
       ],
@@ -13002,7 +13024,7 @@
         "${ MAIL_APP_NAME }: E-postalarınızı uçtan uca şifrelemeyle koruyun. Özel e-posta etki alanları, 15 e-posta adresi, sınırsız hide-my-email takma adları ve diğer özellikler."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME }: Uçtan uca şifrelenmiş tablolar oluşturun, düzenleyin ve üzerinde birlikte çalışın."
+        "${ SHEETS_APP_NAME }: Uçtan uca şifrelenmiş elektronik tablolar oluşturun, düzenleyin ve üzerinde birlikte çalışın."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Engellenen içeriğe erişin ve gizliliğinizi koruyarak gezinin. ${ serversAndCountries }, en yüksek VPN hızları, tüm Dünya'daki yayın akışı hizmetlerine erişim, kötü amaçlı yazılım ve reklam engelleyici, hızlı BitTorrent indirmeleri ve diğer özellikler."
@@ -13533,6 +13555,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "Başka bir gizli e-posta hizmeti (Tuta gibi)"
+      ],
       "Anytime, anywhere access": [
         "Her zaman, her yerden erişim"
       ],
@@ -13572,6 +13597,21 @@
       "Get notified if your password is compromised.": [
         "Parolanız ele geçirildiğinde bildirim alın."
       ],
+      "I don't want to use Big Tech anymore": [
+        "Artık Big Tech şirketlerini kullanmak istemiyorum"
+      ],
+      "I need a new email address": [
+        "Yeni bir e-posta adresine gerek duyuyorum"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "Diğer Proton uygulamalarını kullanıyorum ya da tümünü tek bir yerde toplamak istiyorum"
+      ],
+      "I want an inbox without ads or spam": [
+        "Reklamların ve istenmeyen iletilerin olmadığı bir gelen kutusu istiyorum"
+      ],
+      "I want my emails private and secure": [
+        "E-postalarımın gizliliğinin korunmasını ve güvende olmasını istiyorum"
+      ],
       "Industry-leading spam protection": [
         "Endüstri lideri istenmeyen e-posta koruması"
       ],
@@ -13590,6 +13630,15 @@
       "Next": [
         "İlerle"
       ],
+      "None, this is my first email": [
+        "Yok, bu benim ilk e-postam"
+      ],
+      "Others (tell us)": [
+        "Diğerleri (bize bildirin)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook ya da Hotmail"
+      ],
       "Protection from trackers": [
         "İzleyicilere karşı koruma"
       ],
@@ -13604,6 +13653,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "E-posta adresinizin daha kısa ve kolay sürümünü kullanmaya başlayın."
+      ],
+      "Tell us in a few words": [
+        "Bize birkaç sözcükle anlatın"
       ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Başlamak için görüntülenecek bir ad yazın. Bu ad, e-posta ve etkinlik davetleri ile dosya paylaşımı gönderdiğiniz kişilere görüntülenir."
@@ -13889,10 +13941,33 @@
         "${ upsellPlanTitle } tarifesi"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Tarifeyi düşürmeyi onayla"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } tarifesinde kal"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } kullanıcı hesabı",
         "${ n } kullanıcı hesabı"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt",
+        "Her kullanıcı için ${ PASS_BASIC_DEVICES } aygıt"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı",
+        "${ PASS_BASIC_MAX_USERS } koltuk sayısı sınırı"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa",
+        "Her kullanıcı için ${ PASS_BASIC_VAULTS } kasa"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } ücretsizdir. Hesabınız etkin kalır. Parolalarınız, geçiş anahtarlarınız ve notlarınız kasanızda güvendedir ve otomatik olarak doldurulmaya hazırdır."
       ],
       "Activity log": [
         "Etkinlik günlüğü"
@@ -13906,8 +13981,34 @@
       "File attachments (up to 10GB)": [
         "Ek dosyalar (10GB boyutuna kadar)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "${ DARK_WEB_MONITORING_NAME } özelliği yok"
+      ],
+      "No policy management": [
+        "Herhangi bir ilke yönetimi yok"
+      ],
+      "No reporting": [
+        "Raporlama yok"
+      ],
       "Team policies": [
         "Ekip ilkeleri"
+      ],
+      "Unlimited devices": [
+        "Sınırsız sayıda aygıt"
+      ],
+      "Unlimited seats": [
+        "Sınırsız sayıda koltuk"
+      ],
+      "Unlimited vaults": [
+        "Sınırsız sayıda kasa"
+      ],
+      "You'll lose access to:": [
+        "Erişiminizi kaybedeceğiniz özellikler:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "${ passBasicPlanTitle } tarifesine düşür"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15456,8 +15557,14 @@
       "Email tracking protection": [
         "E-posta izleme koruması"
       ],
+      "Keep your inbox this tidy": [
+        "Gelen kutunuzu bu kadar düzenli tutun"
+      ],
       "Schedule send": [
         "Gönderimi zamanla"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Duyurulara gerçek adresiniz yerine bir takma ad ile abone olun. E-postalar birikirse, takma adı kapatabilirsiniz."
       ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "Bu adres artık varsayılan adresiniz. Farklı bir adresten göndermek isterseniz açılan kutudan seçin. "
@@ -16019,6 +16126,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "\"${ name }\" dosyası ${ DRIVE_APP_NAME } üzerine kaydedildi"
+      ],
       "${ count } conversation deleted": [
         "${ count } yazışma silindi",
         "${ count } yazışma silindi"
@@ -16334,14 +16444,6 @@
       ],
       "Undo in progress": [
         "Geri alınıyor"
-      ],
-      "Unsubscribed from ${ count } mailing list and moved its messages to Archive.": [
-        "${ count } e-posta listesinin aboneliği iptal edildi ve bu listeye ait iletiler Arşive taşındı.",
-        "${ count } e-posta listesinin aboneliği iptal edildi ve bu listeye ait iletiler Arşive taşındı."
-      ],
-      "Unsubscribed from ${ count } mailing list.": [
-        "${ count } e-posta listesinin aboneliği iptal edildi.",
-        "${ count } e-posta listesinin aboneliği iptal edildi."
       ],
       "Verification successful": [
         "Doğrulandı"
@@ -16691,6 +16793,9 @@
       "Block sender": [
         "Göndericiyi engelle"
       ],
+      "Bookmark your shortcut to privacy": [
+        "Gizlilik kısayolunuzu yer imlerine ekleyin"
+      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Gmail e-postalarınızı ${ MAIL_APP_NAME } üzerine taşıyın"
       ],
@@ -16997,7 +17102,7 @@
         "Yardım merkezi"
       ],
       "Hide this reminder?": [
-        "Bu hatırlatıcı gizlensin mi?"
+        "Bu anımsatıcı gizlensin mi?"
       ],
       "Hide your email with ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME } ile e-posta adresinizi gizleyin"
@@ -17125,7 +17230,7 @@
         "İletileri okunmamış olarak işaretle"
       ],
       "Meet Mailing lists": [
-        "E-posta listeleriyle tanışın"
+        "E-posta listeleri ile tanışın"
       ],
       "Merge contacts": [
         "Kişileri birleştir"
@@ -17676,10 +17781,13 @@
         "Ücretsiz deneme süreniz sona erdi"
       ],
       "Your Gmail newsletters are here": [
-        "Gmail bültenleriniz burada"
+        "Gmail duyurularınız burada"
       ],
       "Your Gmail newsletters, now easier to manage": [
         "Gmail duyurularınızı artık daha kolay yönetebilirsiniz"
+      ],
+      "Your inbox just got lighter": [
+        "Gelen kutunuz daha da hafifledi"
       ],
       "Your inbox, automatically organized": [
         "Gelen kutunuz otomatik olarak düzenlendi"
@@ -17721,10 +17829,10 @@
     },
     "Tooltip": {
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Parolanızı unutursanız verilerinize erişebilmek için veri kurtarma yöntemi ekleyin."
+        "Parolanızı unutursanız verilerinize erişebilmek için bir veri kurtarma yöntemi ekleyin."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
-        "Parolanızı unuttuğunuzda sıfırlayabilmeniz için yedek e-posta adresi veya telefon numarası ekleyin."
+        "Parolanızı unuttuğunuzda sıfırlayabilmeniz için bir kurtarma e-posta adresi veya telefon numarası ekleyin."
       ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "Otomatik, bu kullanıcıya gönderim için oluşturucudaki biçimin kullanılacağını belirtir. Düz metin, iletinin gönderim sırasında her zaman düz metne dönüştürüleceğini belirtir."
@@ -17733,7 +17841,7 @@
         "Sisteminizin gündüz veya gece kipinde olmasına göre gündüz ve gece için seçtiğiniz temalar arasında otomatik olarak geçiş yapın"
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Parolanızı unutursanız verilerinizi geri alabilmek için kurtarma ifadesi oluşturun."
+        "Parolanızı unutursanız verilerinizi geri alabilmek için bir kurtarma ifadesi oluşturun."
       ],
       "Customize import to reduce the number of folders": [
         "Klasör sayısını azaltmak için içe aktarmayı özelleştirin"
@@ -17763,7 +17871,7 @@
         "Doğrulanmış dijital imza ile şifrelenmiş veri"
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
-        "Hesabınızı veri kaybına karşı korumak için kurtarma ifadesi oluşturun."
+        "Hesabınızdaki verilerin kaybolmasını engellemek için bir kurtarma ifadesi oluşturun."
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail bazı e-postaları Sosyal ya da Tanıtım gibi kategorilere ayırır. Bu e-postaların nereye içe aktarılacağını seçebilirsiniz."
@@ -17790,7 +17898,7 @@
         "Yan panoyu görüntüle"
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
-        "Verilerinizin bir kısmı kilitli. Kilidi açmak için kurtarma yöntemi kullanın."
+        "Verilerinizin bir kısmı kilitli. Kilidi açmak için bir kurtarma yöntemi kullanın."
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Sistem alt klasörleri ${ MAIL_APP_NAME } üzerinde ayrı klasörler olarak görünecek"
@@ -17832,7 +17940,7 @@
         "Kurtarma dosyanız güncel değil. Verilerinizi kurtarabilmek için yeni bir dosya indirin."
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
-        "Geri alma ifadenizin geçerlilik süresi doldu. Verilerinizi geri alabilmek için yeni bir tane alın."
+        "Kurtarma ifadenizin geçerlilik süresi doldu. Verilerinizi kurtarabilmek için yeni bir tane alın."
       ]
     },
     "tooltip": {
@@ -18146,6 +18254,9 @@
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
         "Ek dosyanın imzası doğrulanamadı.\nBu ek dosyayı yine de indirebilirsiniz, ancak üzerinde oynanmış olabilir.",
         "Bazı ek dosyalarının imzaları doğrulanamadı.\nBu ek dosyaları yine de indirebilirsiniz, ancak üzerlerinde oynanmış olabilirler."
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Ek dosyanın imzası doğrulanamadı. Yine de ${ DRIVE_APP_NAME } üzerine kaydedebilirsiniz. Ancak dosyanın üzerinde oynanmış olabilir."
       ],
       "The contact data is corrupted and cannot be displayed.": [
         "Kişi verileri bozulmuş olduğundan görüntülenemiyor."

@@ -84,6 +84,9 @@
       "Close": [
         "Fermer"
       ],
+      "Close this banner": [
+        "Fermer cette bannière"
+      ],
       "Collaborate on documents": [
         "Collaborer sur des documents"
       ],
@@ -147,6 +150,9 @@
       ],
       "Don't ask again for this tool": [
         "Ne pas me redemander pour cet outil"
+      ],
+      "Don't show this again": [
+        "Ne plus afficher"
       ],
       "Done": [
         "Terminé"
@@ -396,6 +402,9 @@
       ],
       "Sign out of all accounts": [
         "Se déconnecter de tous les comptes"
+      ],
+      "Special Offer": [
+        "Offre spéciale"
       ],
       "Submit": [
         "Envoyer"
@@ -1015,6 +1024,9 @@
         "Ajouter ${ selectedCount } feuille",
         "Ajouter ${ selectedCount } feuilles"
       ],
+      "Add API credits": [
+        "Ajouter des crédits API"
+      ],
       "Add file to ${ DRIVE_APP_NAME }": [
         "Ajouter un fichier à ${ DRIVE_APP_NAME }"
       ],
@@ -1126,6 +1138,9 @@
       "Manage Subscription": [
         "Gérer l'abonnement"
       ],
+      "Manage subscription": [
+        "Gérer l'abonnement"
+      ],
       "New chat": [
         "Nouvelle session de chat"
       ],
@@ -1186,6 +1201,9 @@
       "System": [
         "Système"
       ],
+      "Toggle API access for everyone": [
+        "Activer/Désactiver l'accès à l'API pour toutes et tous."
+      ],
       "Try again": [
         "Essayer à nouveau"
       ],
@@ -1230,6 +1248,9 @@
       ]
     },
     "collider_2025: Badge": {
+      "${ BRAND_NAME } Business": [
+        "${ BRAND_NAME } Business"
+      ],
       "Beta": [
         "Bêta"
       ],
@@ -1953,6 +1974,9 @@
       "Be cautious of unfamiliar domains or excessive subdomains": [
         "Soyez prudent face aux domaines inconnus ou aux sous-domaines excessifs"
       ],
+      "Bought on ${ storeName }. Manage or cancel it there.": [
+        "Acheté sur ${ storeName }. Vous pouvez gérer ou annuler votre abonnement ici."
+      ],
       "Build privacy-first assistants with streaming and persistent context.": [
         "Créez des assistants axés sur la confidentialité avec un flux contextuel et un contexte permanent."
       ],
@@ -2085,6 +2109,9 @@
       "In the generated code, use Authorization: Bearer, model \"auto\", stream: true, and null-safe parsing of choices[].delta (delta may be null; only append string content).": [
         "Dans le code généré, utilisez Authorization: Bearer, le modèle « auto », stream: true, et l'analyse null-safe de choices[].delta (delta peut être null ; ajoutez uniquement le contenu textuel)."
       ],
+      "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
+        "Inactif. Impossible d'utiliser l'API ${ LUMO_APP_NAME }."
+      ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Traitez un message client, déterminez son niveau d'urgence et son sujet à l'aide de ${ LUMO_SHORT_APP_NAME }, décidez s'il doit être transmis à un niveau supérieur, puis rédigez une réponse ou transférez-le à un humain."
       ],
@@ -2103,6 +2130,9 @@
       "Loading balance…": [
         "Chargement du bilan en cours..."
       ],
+      "Loading subscription details": [
+        "Chargement des détails de l'abonnement"
+      ],
       "Loading usage…": [
         "Chargement en cours de l'utilisation…"
       ],
@@ -2117,6 +2147,9 @@
       ],
       "Manage keys after you sign in": [
         "Gérer les clés après vous être connecté"
+      ],
+      "Managed by your organization": [
+        "Géré par votre organisation"
       ],
       "Matching files": [
         "Fichiers correspondants"
@@ -2172,6 +2205,9 @@
       "Over capacity": [
         "Au-dessus de la capacité"
       ],
+      "Part of your family's plan": [
+        "Compris dans votre abonnement familial."
+      ],
       "Partial content": [
         "Contenu partiel"
       ],
@@ -2189,6 +2225,9 @@
       ],
       "PDF export failed — opened the print view instead. Choose “Save as PDF” in the print dialog.": [
         "L'exportation du PDF n'a pas abouti, l'aperçu d'impression a été ouvert à la place. Choisissez « Sauvegarder en PDF » dans la boite de dialogue d'impression."
+      ],
+      "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
+        "Invitation en attente. Impossible d'utiliser l'API ${ LUMO_APP_NAME } tant qu'elle n'a pas été acceptée."
       ],
       "Please share what you expected": [
         "Veuillez partager ce à quoi vous vous attendiez."
@@ -2301,6 +2340,9 @@
       "Telling us which language you speak helps dictation transcribe your voice accurately.": [
         "Nous indiquer quelle langue vous parlez nous aide à effectuer une transcription plus précise de votre voix."
       ],
+      "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
+        "L'API ${ LUMO_APP_NAME } est désactivée pour votre organisation."
+      ],
       "The ${ LUMO_SHORT_APP_NAME } API gives you programmatic access to language models with ${ BRAND_NAME }'s privacy architecture built in. No data training on your requests. No tracking.": [
         "L'API de ${ LUMO_SHORT_APP_NAME } vous offre un accès programmatique aux modèles linguistiques avec l'architecture de confidentialité de ${ BRAND_NAME } intégrée. Aucun apprentissage des données à partir de vos requêtes. Aucun suivi."
       ],
@@ -2336,6 +2378,12 @@
       ],
       "This folder is empty": [
         "Ce dossier est vide"
+      ],
+      "To change your plan, contact your organization's admin.": [
+        "Pour changer d'abonnement, contactez l'administrateur de votre organisation."
+      ],
+      "To change your plan, please ask your family admin.": [
+        "Pour changer d'abonnement, rapprochez-vous de l'administrateur de votre famille."
       ],
       "To get started, please open ${ DRIVE_APP_NAME } to set up your secure storage.": [
         "Pour commencer, veuillez ouvrir ${ DRIVE_APP_NAME } pour configurer votre espace de stockage sécurisé."
@@ -2447,6 +2495,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ billingCycle } · ${ storeName }": [
+        "${ billingCycle } · ${ storeName }"
+      ],
       "Added": [
         "Ajouté"
       ],
@@ -2467,6 +2518,9 @@
       ],
       "API access": [
         "Accès API"
+      ],
+      "API access for everyone": [
+        "Accès API pour toutes et tous."
       ],
       "API calls": [
         "Appels API"
@@ -2549,6 +2603,9 @@
       "Model and response mode": [
         "Modèle et mode de réponse"
       ],
+      "Monthly": [
+        "Chaque mois"
+      ],
       "New": [
         "Nouveau"
       ],
@@ -2606,9 +2663,6 @@
       "Token type": [
         "Type de jeton"
       ],
-      "Tool calls": [
-        "Appels d'outils"
-      ],
       "Total tokens": [
         "Total des jetons"
       ],
@@ -2623,6 +2677,9 @@
       ],
       "When balance reaches": [
         "Lorsque le solde atteint"
+      ],
+      "Yearly": [
+        "Chaque année"
       ],
       "You": [
         "Vous"
@@ -2688,6 +2745,9 @@
       ],
       "Overview": [
         "Vue d'ensemble"
+      ],
+      "Tools": [
+        "Outils"
       ]
     },
     "collider_2025: Notification": {
@@ -2865,6 +2925,14 @@
         "Le dernier paiement n'a pas été pris en compte."
       ]
     },
+    "collider_2025: Store name": {
+      "Apple App Store": [
+        "Apple App Store"
+      ],
+      "Google Play": [
+        "Google Play"
+      ]
+    },
     "collider_2025: Success": {
       "Added ${ added } memory from your chats": [
         "${ added } souvenir a été ajouté depuis vos chats",
@@ -2927,8 +2995,17 @@
       "${ LUMO_SHORT_APP_NAME } Desktop settings": [
         "Paramètres de l'application de bureau ${ LUMO_SHORT_APP_NAME }"
       ],
+      "${ LUMO_SHORT_APP_NAME } Free": [
+        "${ LUMO_SHORT_APP_NAME } Free"
+      ],
       "${ LUMO_SHORT_APP_NAME } Plus": [
         "${ LUMO_SHORT_APP_NAME } Plus"
+      ],
+      "${ LUMO_SHORT_APP_NAME }, included in ${ planName }": [
+        "${ LUMO_SHORT_APP_NAME }, inclus dans ${ planName }"
+      ],
+      "${ LUMO_SHORT_APP_NAME }, included in your business plan": [
+        "${ LUMO_SHORT_APP_NAME }, inclus dans votre abonnement d'entreprise."
       ],
       "About ${ LUMO_SHORT_APP_NAME }": [
         "À propos de ${ LUMO_SHORT_APP_NAME }"
@@ -3002,6 +3079,9 @@
       "Don't lose the thread": [
         "Ne perdez pas le fil"
       ],
+      "Export all chats": [
+        "Exporter tous les discutions"
+      ],
       "Generate an API key": [
         "Générer une clé API"
       ],
@@ -3016,6 +3096,9 @@
       ],
       "Help and support": [
         "Aide et support"
+      ],
+      "Included in your plan": [
+        "Inclus dans votre abonnement"
       ],
       "Invalid Link": [
         "Le lien n'est pas valide."
@@ -3076,6 +3159,9 @@
       ],
       "Security note:": [
         "Remarque de sécurité :"
+      ],
+      "Subscription": [
+        "Abonnement"
       ],
       "Theme": [
         "Thème"
@@ -4059,6 +4145,11 @@
         "Importer depuis l'ordinateur"
       ]
     },
+    "collider_2025:Description": {
+      "Try ${ LUMO_SHORT_APP_NAME }": [
+        "Essayez ${ LUMO_SHORT_APP_NAME }"
+      ]
+    },
     "collider_2025:Disclaimer": {
       "Continuing shares these details with your email app, which may save or sync the draft before you send it. ${ LUMO_SHORT_APP_NAME } does not send the email. Only continue if you trust the recipients and are comfortable sharing this information.": [
         "Si vous continuez, ces informations seront partagées avec votre application de messagerie, qui pourrait enregistrer ou synchroniser le brouillon avant que vous ne l'ayez envoyé. ${ LUMO_SHORT_APP_NAME } n'enverra pas votre e-mail. Continuez uniquement si les destinataires sont dignes de confiance et en accord avec le partage de ces informations."
@@ -4433,7 +4524,7 @@
         "Sur iPhone ou iPad, ouvrez Réglages → Applications → Safari et assurez-vous que l'option « Bloquer tous les cookies » est désactivée, puis actualisez la page."
       ],
       "Only messages available on this device will be exported. The export may be incomplete.": [
-        "Seuls les messages disponibles sur cet appareil seront exportés. L'exportation risque d'être incomplète."
+        "Seuls les messages disponibles sur cet appareil seront exportés. L'exportation pourrait se révéler incomplète."
       ],
       "PASTED": [
         "COLLÉ"
@@ -4966,6 +5057,9 @@
       "Rust File": [
         "Fichier Rust"
       ],
+      "Save ${ percentage }": [
+        "Économisez ${ percentage }."
+      ],
       "SBT File": [
         "Fichier SBT"
       ],
@@ -5083,6 +5177,9 @@
       ],
       "Day ${ day }": [
         "Jour ${ day }"
+      ],
+      "Export": [
+        "Exporter"
       ],
       "Favorites": [
         "Favoris"
@@ -5628,6 +5725,9 @@
       "All files removed from project": [
         "Tous les fichiers ont été retirés du projet."
       ],
+      "Chats exported": [
+        "Les discussions ont été exportés"
+      ],
       "Conversation exported": [
         "La conversation a été exportée"
       ],
@@ -5771,6 +5871,9 @@
       ],
       "File preview": [
         "Aperçu du fichier"
+      ],
+      "Free": [
+        "Gratuit"
       ],
       "Get started by creating a new project": [
         "Commencez par créer un nouveau projet"
@@ -7054,6 +7157,9 @@
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } est votre nom d'utilisateur. Pour créer ${ emailAddress }, dirigez-vous vers Paramètres > Identités et adresses > Domaine court (pm.me)."
       ],
+      "A message is required when reporting copyright infringement or stolen data": [
+        "Un message est nécessaire lors du signalement d'une violation de copyright ou d'un vol de données."
+      ],
       "Amount above the maximum.": [
         "Le montant est supérieur au maximum."
       ],
@@ -7063,8 +7169,17 @@
       "An error occurred": [
         "Une erreur s’est produite."
       ],
+      "Bookmark password is not available": [
+        "La mise en épingle d'un mot de passe n'est pas disponible."
+      ],
       "Cannot add photo to album without a valid name": [
         "Il n'est pas possible d'ajouter une photo à un album sans un nom valide."
+      ],
+      "Cannot download a folder": [
+        "Le dossier ne peut pas être téléchargé."
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "Impossible de déplacer un élément dont le nom n'est pas valable. Vous devez d'abord le renommer."
       ],
       "Cannot share root folder": [
         "Le dossier racine ne peut pas être partagé."
@@ -7096,6 +7211,9 @@
       "Could not load sharing details": [
         "Les informations du partage n'ont pas pu être chargées."
       ],
+      "Could not load the image preview: ${ message }": [
+        "L'aperçu de l'image n'a pas pu être chargé : ${ message }"
+      ],
       "Could not read part of this file: ${ message }": [
         "Une partie de ce fichier n'a pas pu être lue : ${ message }"
       ],
@@ -7104,6 +7222,9 @@
       ],
       "Could not unlock this item": [
         "Cet élément n'a pas pu être déverrouillé."
+      ],
+      "Creating documents in non-folders is not allowed": [
+        "Vous ne pouvez pas créer de document dans un élément qui n'est pas un dossier."
       ],
       "Creating files in non-folders is not allowed": [
         "Vous ne pouvez pas créer de fichier dans un élément qui n'est pas un dossier."
@@ -7137,6 +7258,9 @@
       ],
       "Failed to decrypt bookmark key: ${ message }": [
         "La clé de signet n'a pas pu être déchiffrée : ${ message }"
+      ],
+      "Failed to decrypt bookmark name: ${ message }": [
+        "Le nom du signet n'a pas pu être déchiffré : ${ message }"
       ],
       "Failed to decrypt bookmark password: ${ message }": [
         "Le mot de passe du signet n'a pas pu être déchiffré : ${ message }"
@@ -7215,6 +7339,12 @@
       ],
       "Missing signature": [
         "Il manque la signature."
+      ],
+      "Missing signature for ${ signatureType }": [
+        "Il manque la signature pour ${ signatureType }."
+      ],
+      "Move operation aborted": [
+        "L'opération de déplacement a été interrompue"
       ],
       "Moving item to a non-folder is not allowed": [
         "Vous ne pouvez pas déplacer d'élément dans un élément qui n'est pas un dossier."
@@ -7394,6 +7524,9 @@
       "This item is not shared": [
         "Cet élément n’est pas partagé"
       ],
+      "Too many server errors, please try again later": [
+        "Il y a eu trop d'erreurs du serveur. Veuillez réessayer plus tard."
+      ],
       "Too many server requests, please try again later": [
         "Le nombre de requêtes serveur est trop important. Veuillez réessayer plus tard."
       ],
@@ -7435,6 +7568,9 @@
       ],
       "You can only leave items that are shared with you": [
         "Vous pouvez quitter des éléments uniquement s'ils sont partagés avec vous."
+      ],
+      "You can only upload a new version to a file": [
+        "Vous ne pouvez mettre à jour un fichier qu'avec une nouvelle version"
       ],
       "You can update a public link for your own files only": [
         "Vous pouvez uniquement mettre à jour les liens publics pour vos propres fichiers."
@@ -7777,6 +7913,9 @@
       ],
       "default email address": [
         "adresse e-mail par défaut"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Les réductions sont calculées sur la base du tarif mensuel standard. Votre abonnement sera renouvelé au tarif annuel standard à la fin du cycle de facturation."
       ],
       "Discover new features unlocked and start using them right away!": [
         "Découvrez les nouvelles fonctionnalités disponibles et utilisez-les dès maintenant !"
@@ -9108,6 +9247,10 @@
       "${ n } custom email domain": [
         "${ n } domaine de messagerie personnalisé",
         "${ n } domaines de messagerie personnalisés"
+      ],
+      "${ n } device": [
+        "${ n } appareil",
+        "${ n } appareils"
       ],
       "${ n } email address": [
         "${ n } adresse e-mail",
@@ -10446,6 +10589,10 @@
       "${ cycle } month": [
         "${ cycle } mois",
         "${ cycle } mois"
+      ],
+      "${ months } month plan": [
+        "${ months } mois d'abonnement",
+        "${ months } mois d'abonnement"
       ]
     },
     "plus_block": {
@@ -11232,6 +11379,9 @@
       ],
       "Simplify password management": [
         "Simplifiez la gestion des mots de passe"
+      ],
+      "Special offer": [
+        "Offre spéciale"
       ],
       "Summary": [
         "Résumé"

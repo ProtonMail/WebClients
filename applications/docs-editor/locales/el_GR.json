@@ -2207,6 +2207,11 @@
         "περισσότερες γραμμές στο κάτω μέρος"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Ορισμένες εικόνες δεν ήταν δυνατό να επικολληθούν. Αντιγράψτε την ίδια την εικόνα ή κατεβάστε την και επικολλήστε το αρχείο."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Εφαρμογή"
@@ -2446,11 +2451,23 @@
       "Horizontal axis title": [
         "Τίτλος οριζόντιου άξονα"
       ],
+      "Labels": [
+        "Ετικέτες"
+      ],
+      "Level ${ level }": [
+        "Επίπεδο ${ level }"
+      ],
       "Name": [
         "Ονομα"
       ],
+      "Parent labels": [
+        "Γονικές ετικέτες"
+      ],
       "Range": [
         "Εύρος"
+      ],
+      "Remove level ${ level }": [
+        "Αφαίρεση επιπέδου ${ level }"
       ],
       "Save": [
         "Αποθήκευση"
@@ -2475,6 +2492,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Εμφάνιση δεδομένων σε κρυφές σειρές και στήλες"
+      ],
+      "Size": [
+        "Μέγεθος"
+      ],
+      "Use first row as headers": [
+        "Χρήση της πρώτης σειράς ως κεφαλίδες"
       ],
       "Value": [
         "Ποσό"

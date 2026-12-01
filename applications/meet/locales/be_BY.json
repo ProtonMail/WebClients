@@ -98,16 +98,19 @@
         "Фон пляжнага пейзажу прыменены"
       ],
       "Blurred background applied": [
-        "Прыменена размыццё фону"
+        "Прыменена размытасць фону"
       ],
       "Blurred office background applied": [
-        "Прыменена размыццё фону офіса"
+        "Прыменена размытасць фону офіса"
       ],
       "Connection lost. Reconnecting…": [
         "Падключэнне страчана. Адбываецца перападключэнне..."
       ],
       "Dark ${ BRAND_NAME } background applied": [
         "Цёмны фон ${ BRAND_NAME } прыменены"
+      ],
+      "Disconnected from the meeting": [
+        "Адключаны ад сустрэчы"
       ],
       "Library background applied": [
         "Прыменены фон бібліятэкі"
@@ -265,7 +268,7 @@
         "Фоны і эфекты"
       ],
       "Blur background": [
-        "Размыццё фону"
+        "Размытасць фону"
       ],
       "Cancel": [
         "Скасаваць"
@@ -368,6 +371,12 @@
       ],
       "Dismiss new messages": [
         "Адхіліць новае паведамленне"
+      ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
+      "Don't show this again": [
+        "Больш не паказваць"
       ],
       "Done": [
         "Гатова"
@@ -528,6 +537,9 @@
       "Minimize preview": [
         "Згарнуць папярэдні прагляд"
       ],
+      "Mirror self view": [
+        "Адлюстраваць уласнае відэа"
+      ],
       "More info": [
         "Падрабязней"
       ],
@@ -645,6 +657,9 @@
       "Rejoin meeting": [
         "Паўторна далучыцца да сустрэчы"
       ],
+      "Reload": [
+        "Перазагрузіць"
+      ],
       "Remove ${ name }": [
         "Выдаліць ${ name }"
       ],
@@ -755,6 +770,9 @@
       ],
       "Speaker": [
         "Дынамік"
+      ],
+      "Special Offer": [
+        "Спецыяльная прапанова"
       ],
       "Start an instant meeting": [
         "Пачаць імгненную сустрэчу"
@@ -894,7 +912,7 @@
         "Фоны"
       ],
       "Blur background": [
-        "Размыць фон"
+        "Размыты фон"
       ],
       "Close": [
         "Закрыць"
@@ -931,6 +949,9 @@
       ],
       "Meeting timer": [
         "Таймер сустрэчы"
+      ],
+      "Mirror self view": [
+        "Адлюстраваць уласнае відэа"
       ],
       "More options": [
         "Больш параметраў"
@@ -997,7 +1018,7 @@
         "Фоны"
       ],
       "Blur and personal": [
-        "Размыццё і асабістыя налады"
+        "Размытасць і асабістыя налады"
       ],
       "Chat": [
         "Чат"
@@ -2011,6 +2032,24 @@
       "An error occurred": [
         "Адбылася памылка"
       ],
+      "Background blur failed. Turn it off and on again.": [
+        "Збой размытасці фону. Паспрабуйце выключыць гэту функцыю, а потым зноў уключыць."
+      ],
+      "Background blur isn’t supported in this browser": [
+        "Размытасць фону не падтрымліваецца ў гэтым браўзеры"
+      ],
+      "Background effects aren’t supported in this browser": [
+        "Фонавыя эфекты не падтрымліваюцца ў гэтым браўзеры"
+      ],
+      "Background failed. Pick it again.": [
+        "Збой фону. Выберыце яго паўторна."
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "Дасягнута абмежаванне па колькасці фонаў. Выдаліце які-небудзь фон, а потым дадавайце іншы."
+      ],
+      "Background not added. Try again.": [
+        "Фон не дададзены. Паўтарыце спробу."
+      ],
       "Background not removed. Try again.": [
         "Фон не выдалены. Паўтарыце спробу."
       ],
@@ -2019,6 +2058,12 @@
       ],
       "Bookmark password is not available": [
         "Пароль закладкі недаступны"
+      ],
+      "Camera blocked": [
+        "Камера заблакіравана"
+      ],
+      "Camera didn’t start. Try turning it on again.": [
+        "Камера не запусцілася. Паспрабуйце выключыць яе, а потым зноў уключыць."
       ],
       "Cannot add photo to album without a valid name": [
         "Немагчыма дадаць фатаграфію ў альбом без сапраўднай назвы"
@@ -2037,6 +2082,15 @@
       ],
       "Cannot verify who uploaded this file": [
         "Немагчыма спраўдзіць хто запампаваў гэты файл"
+      ],
+      "Caption language not changed. Try again.": [
+        "Мова цітраў не зменена. Паўтарыце спробу."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "Чат недаступны. Абнавіце старонку, каб выкарыстоўваць яго зноў."
+      ],
+      "Check your audio settings and try again.": [
+        "Праверце свае налады аўдыя і паўтарыце спробу."
       ],
       "Connection lost. Captions will start again when you’re reconnected.": [
         "Падключэнне страчана. Цітры пачнуцца зноў, калі вы перападключыцеся."
@@ -2080,6 +2134,9 @@
       "Couldn’t play the test sound on this speaker.": [
         "Немагчыма прайграць тэставы гук на гэтым дынаміку."
       ],
+      "Couldn’t prepare the recording": [
+        "Не ўдалося падрыхтаваць запіс"
+      ],
       "Couldn’t start the microphone test.": [
         "Немагчыма запусціць тэст мікрафона."
       ],
@@ -2104,11 +2161,26 @@
       "Email is not valid": [
         "Несапраўдная электронная пошта"
       ],
+      "End time must be after start time": [
+        "Час завяршэння павінен быць пазней за час пачатку"
+      ],
       "Enter 6 digits": [
         "Увядзіце 6 лічбаў"
       ],
+      "Enter a date": [
+        "Увядзіце дату"
+      ],
+      "Enter a meeting name": [
+        "Увядзіце назву сустрэчы"
+      ],
+      "Enter a time": [
+        "Увядзіце час"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Увядзіце сваё імя карыстальніка без дамена (@example.com)"
+      ],
+      "Event not deleted. Try again.": [
+        "Падзея не выдалена. Паўтарыце спробу."
       ],
       "Expiration date cannot be in the past": [
         "Дата завяршэння не можа быць у мінулым"
@@ -2149,6 +2221,9 @@
       "Failed to join meeting. Please try again.": [
         "Не ўдалося далучыцца да сустрэчы. Паўтарыце спробу."
       ],
+      "Failed to load the membership": [
+        "Не ўдалося загрузіць удзел"
+      ],
       "Failed to load the membership data": [
         "Не ўдалося загрузіць даныя ўдзелу"
       ],
@@ -2161,6 +2236,9 @@
       "Failed to verify membership": [
         "Не ўдалося спраўдзіць удзел"
       ],
+      "Feedback not sent. Try again.": [
+        "Водгук не адпраўлены. Паўтарыце спробу."
+      ],
       "File download failed due to empty response": [
         "Збой спампоўвання файла. Прычына: пусты адказ"
       ],
@@ -2169,6 +2247,9 @@
       ],
       "Host not changed. Try again.": [
         "Арганізатар не зменены. Паўтарыце спробу."
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "Паспрабуйце далучыцца паўторна, калі лічыце гэта памылкаю."
       ],
       "Image preview not found": [
         "Папярэдні прагляд відарыса не знойдзены"
@@ -2197,11 +2278,56 @@
       "Legacy public link cannot be updated. Please re-create a new public link.": [
         "Састарэлая публічная спасылка не можа быць абноўлена. Паўторна стварыце новую публічную спасылку."
       ],
+      "Link removed": [
+        "Спасылка выдалена"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "Інтэрактыўныя цітры не запусціліся. Уключыце іх, каб паспрабаваць зноў."
+      ],
+      "Live captions failed": [
+        "Збой інтэрактыўных цітраў"
+      ],
       "Live captions not updated. Try again.": [
         "Інтэрактыўныя цітры не абноўлены. Паўтарыце спробу."
       ],
+      "Live captions paused": [
+        "Інтэрактыўныя цітры прыпынены"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "Інтэрактыўныя цітры спынены. Уключыце іх, каб паспрабаваць зноў."
+      ],
+      "Meeting full": [
+        "Сустрэча запоўнена"
+      ],
+      "Meeting link not found": [
+        "Спасылка на сустрэчу не знойдзена"
+      ],
+      "Meeting not created. Try again.": [
+        "Сустрэча не створана. Паўтарыце спробу."
+      ],
+      "Meeting not locked. Try again.": [
+        "Сустрэча не заблакіравана. Паўтарыце спробу."
+      ],
+      "Meeting not unlocked. Try again.": [
+        "Сустрэча не разблакіравана. Паўтарыце спробу."
+      ],
+      "Meeting not updated. Try again.": [
+        "Сустрэча не абноўлена. Паўтарыце спробу."
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "Паведамленне не адпраўлена. Праверце сваё падключэнне да інтэрнэту і паўтарыце спробу."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "Занадта доўгае паведамленне. Скараціце яго і паўтарыце спробу."
+      ],
       "Microphone blocked": [
         "Мікрафон заблакіраваны"
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "Мікрафон заблакіраваны. Дазвольце яго выкарыстанне ў наладах браўзера."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "Мікрафон не запусціўся. Паспрабуйце выключыць яго, а потым зноў уключыць."
       ],
       "Microphone not detected": [
         "Мікрафон не выяўлены"
@@ -2239,11 +2365,17 @@
       "No file data was received. Please try again.": [
         "Ніякія даныя файла не былі атрыманы. Паўтарыце спробу."
       ],
+      "No microphone detected": [
+        "Мікрафон не выяўлены"
+      ],
       "Not a valid number": [
         "Несапраўдны нумар"
       ],
       "Not enough storage space to record. Free up space and try again.": [
         "Не дастаткова прасторы сховішча для запісу. Выдаліце непатрэбныя файлы і паўтарыце спробу."
+      ],
+      "Not sent. Check your connection.": [
+        "Не адпраўлена. Праверце сваё падключэнне."
       ],
       "Only admins can convert external invitations": [
         "Толькі ў адміністратараў ёсць правы для пераўтварэння знешніх запрашэнняў"
@@ -2281,8 +2413,14 @@
       "Picture-in-picture failed. Try again.": [
         "Збой функцыі «Малюнак у малюнку». Паўтарыце спробу."
       ],
+      "Reaction not sent. Try again.": [
+        "Рэакцыя не адпраўлена. Паўтарыце спробу."
+      ],
       "Recording didn’t start. Try again.": [
         "Запіс не пачаты. Паўтарыце спробу."
+      ],
+      "Recording not deleted. Try again.": [
+        "Запіс не выдалены. Паўтарыце спробу."
       ],
       "Renaming root item is not allowed": [
         "Перайменаванне элемента суперкарыстальніка забаронена"
@@ -2293,6 +2431,9 @@
       "Request timed out": [
         "Перавышаны тэрмін чакання запыту"
       ],
+      "Room name not updated. Try again.": [
+        "Назва пакою не абноўлена. Паўтарыце спробу."
+      ],
       "Room not deleted. Try again.": [
         "Пакой не выдалены. Паўтарыце спробу."
       ],
@@ -2301,6 +2442,9 @@
       ],
       "Screen share is not supported on your device": [
         "Абагульванне экрана не падтрымліваецца на вашай прыладзе"
+      ],
+      "Setting not saved. Try again.": [
+        "Налады не захаваны. Паўтарыце спробу."
       ],
       "Signature is missing": [
         "Подпіс адсутнічае"
@@ -2374,6 +2518,9 @@
       "This file version could not be uploaded": [
         "Не ўдалося запампаваць гэтую версію файла"
       ],
+      "This image can’t be opened. Pick another one.": [
+        "Не ўдалося адкрыць гэты відарыс. Выберыце іншы."
+      ],
       "This item has no image preview": [
         "У гэтага элемента адсутнічае папярэдні прагляд відарыса"
       ],
@@ -2413,6 +2560,9 @@
       "Verification keys for ${ signatureType } are not available": [
         "Ключы спраўджання для ${ signatureType } недаступны"
       ],
+      "Waiting room setting not saved. Try again.": [
+        "Налады пакою чакання не захаваны. Паўтарыце спробу."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Немагчыма адправіць код спраўджання з дапамогай гэтага спосабу."
       ],
@@ -2427,6 +2577,9 @@
       ],
       "You can only upload a new version to a file": [
         "Вы можаце толькі запампаваць новую версію ў файл"
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "Вы можаце адпраўляць водгукі толькі для тых сустрэч, да якіх вы далучыліся."
       ],
       "You can update a public link for your own files only": [
         "Вы можаце абнавіць публічную спасылку толькі для вашых уласных файлаў"
@@ -2635,6 +2788,15 @@
       " and ": [
         " і "
       ],
+      "${ count } person has access but isn't in the call": [
+        "У ${ count } асобы ёсць доступ да размовы, але яна не бярэ ўдзел у ім.",
+        "У ${ count } асоб ёсць доступ да размовы, але яны не бяруць удзел у ім.",
+        "У ${ count } асоб ёсць доступ да размовы, але яны не бяруць удзел у ім.",
+        "У ${ count } асоб ёсць доступ да размовы, але яны не бяруць удзел у ім."
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }. Сустрэча запоўнена"
+      ],
       "${ maxParticipants } participant limit reached": [
         "Дасягнута абмежаванне па колькасці ўдзельнікаў (максімум: ${ maxParticipants })"
       ],
@@ -2713,6 +2875,9 @@
       "1 reply draft": [
         "1 чарнавы адказ"
       ],
+      "A participant joined": [
+        "Удзельнік далучыўся"
+      ],
       "A participant left": [
         "Удзельнік выйшаў"
       ],
@@ -2727,6 +2892,9 @@
       ],
       "Admitting": [
         "Прыняцце"
+      ],
+      "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
+        "Пашыраны рэжым: наладзьце кожную канстанту размытасці, а потым прымяніце дзеянні для перабудовы папярэдняга прагляду. Перавызначэнні маюць прыярытэт над значэннямі з файла і Unleash."
       ],
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Ваш Mac можа папрасіць увесці пароль пасля абнаўлення. Увядзіце свой бягучы пароль для яго разблакіроўкі, а потым націсніце «Заўсёды дазваляць» (гэта дазволіць заставацца ў сістэме). ${ learnMore }"
@@ -2752,6 +2920,9 @@
       "Are you sure you want to stop recording?": [
         "Вы сапраўды хочаце спыніць запіс?"
       ],
+      "Ask the host to unlock it so you can join.": [
+        "Папрасіце арганізатара разблакіраваць яго, каб вы маглі далучыцца."
+      ],
       "Attention required": [
         "Патрабуецца ўвага"
       ],
@@ -2762,7 +2933,7 @@
         "Даступна з платным тарыфным планам"
       ],
       "Background blur initializing": [
-        "Ініцыялізацыя размыцця фону"
+        "Ініцыялізацыя размытасці фону"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Перад запытам новага кода спраўджання праверце папку са спамам, а таксама ці правільна ўказаны адрас ${ strong }."
@@ -2799,6 +2970,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Націсніце \"Запытаць новы код\", каб атрымаць новы код спраўджання на ${ strong }. Калі нумар тэлефона з'яўляецца няправільным, то неабходна націснуць \"Рэдагаваць\" для яго выпраўлення."
+      ],
+      "Connection lost": [
+        "Падключэнне страчана"
       ],
       "Connection lost. Reconnecting…": [
         "Падключэнне страчана. Адбываецца перападключэнне..."
@@ -2844,6 +3018,9 @@
       ],
       "Delete room": [
         "Выдаліць пакой"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Скідкі разлічваюцца на падставе стандартнай платы за месяц. Ваша падпіска будзе аўтаматычна падаўжацца па стандартнай гадавой стаўцы пасля заканчэння перыяду аплаты."
       ],
       "Do you want people to hear you in the meeting?": [
         "Вы хочаце, каб людзі чулі вас на сустрэчы?"
@@ -2910,6 +3087,9 @@
       ],
       "Error at epoch ${ epoch }": [
         "Памылка ў эпосе ${ epoch }"
+      ],
+      "Event deleted": [
+        "Падзея выдалена"
       ],
       "Everyone has been disconnected from the call.": [
         "Усе ўдзельнікі былі адключаны ад званка."
@@ -3015,6 +3195,9 @@
       ],
       "Loading…": [
         "Загрузка..."
+      ],
+      "Loop an uploaded video or your live camera through background blur.": [
+        "Зацыкліце запампаванае відэа або сваю вэб-камеру праз размытасць фону."
       ],
       "Lower participant's hand": [
         "Апусціць руку ўдзельніка"
@@ -3148,6 +3331,9 @@
       "Open external link": [
         "Адкрыць знешнюю спасылку"
       ],
+      "Open the window you want to share, then try again.": [
+        "Адкрыйце акно, якое хочаце абагуліць, а потым зноў паўтарыце спробу."
+      ],
       "Other accounts": [
         "Іншыя ўліковыя запісы"
       ],
@@ -3206,7 +3392,7 @@
         "Запісвайце свае сустрэчы"
       ],
       "Record your raw camera feed and the production background blur side by side. Stopping downloads both clips.": [
-        "Запісвайце неапрацаванае відэа з камеры і выніковае размыццё фону побач. Спыненне запісу спампоўвае абодва кліпы."
+        "Запісвайце неапрацаванае відэа з камеры і выніковую размытасць фону побач. Спыненне запісу спампоўвае абодва кліпы."
       ],
       "Recording": [
         "Запіс"
@@ -3237,6 +3423,9 @@
       ],
       "Rejecting": [
         "Адхіленыя"
+      ],
+      "Room deleted": [
+        "Пакой выдалены"
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "Заплануйце сваю наступную сустрэчу. Стварыце ўліковы запіс, каб планаваць сустрэчы з дапамогай свайго календара."
@@ -3313,11 +3502,17 @@
       "support team": [
         "каманда падтрымкі"
       ],
+      "System Settings → Privacy & Security → Screen Recording": [
+        "Сістэмныя налады → Прыватнасць і бяспека → Запіс экрана"
+      ],
       "Thank you for hosting a premium meeting.": [
         "Дзякуем за правядзенне прэміяльнай сустрэчы."
       ],
       "Thank you for joining.": [
         "Дзякуй, што далучыліся."
+      ],
+      "The host has another meeting in progress.": [
+        "У арганізатара выконваецца іншая сустрэча."
       ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "Арганізатар выдаліў вас з гэтай сустрэчы. Папрасіце арганізатара запрасіць вас паўторна, калі лічыце гэта памылкай."
@@ -3445,6 +3640,9 @@
       "You can now return to the application to continue": [
         "Цяпер вы можаце вярнуцца да праграмы, каб працягнуць"
       ],
+      "You can save up to ${ max } of your own backgrounds.": [
+        "Вы можаце захаваць да ${ max } сваіх уласных фонаў."
+      ],
       "You can still turn off your microphone and camera anytime in the meeting": [
         "Вы ўсё яшчэ можаце адключыць мікрафон і камеру ў любы час падчас сустрэчы"
       ],
@@ -3501,6 +3699,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Пароль уліковага запісу ${ BRAND_NAME }"
+      ],
       "${ BRAND_NAME } username": [
         "Імя карыстальніка ${ BRAND_NAME }"
       ],
@@ -3819,6 +4020,9 @@
       "Video": [
         "Відэа"
       ],
+      "Video: ${ cameraLabel }": [
+        "Відэа: ${ cameraLabel }"
+      ],
       "What happened?": [
         "Што здарылася?"
       ],
@@ -4005,6 +4209,12 @@
         "Паўтараецца кожныя ${ interval } месяцаў у ${ ordinalDay }",
         "Паўтараецца кожныя ${ interval } месяцаў у ${ ordinalDay }"
       ],
+      "Repeats every ${ interval } week on ${ weekdayName }": [
+        "Паўтараецца кожны ${ interval } тыдзень у ${ weekdayName }",
+        "Паўтараецца кожныя ${ interval } тыдні ў ${ weekdayName }",
+        "Паўтараецца кожных ${ interval } тыдняў у ${ weekdayName }",
+        "Паўтараецца кожных ${ interval } тыдняў у ${ weekdayName }"
+      ],
       "Repeats every ${ interval } year on ${ monthDay }": [
         "Паўтараецца кожны ${ interval } год у ${ monthDay }",
         "Паўтараецца кожны ${ interval } гады ў ${ monthDay }",
@@ -4040,6 +4250,12 @@
       ]
     },
     "Meeting schedule, several weekdays": {
+      "Repeats every ${ interval } week on ${ weekdayList }": [
+        "Паўтараецца кожны ${ interval } тыдзень у ${ weekdayList }",
+        "Паўтараецца кожныя ${ interval } тыдні ў ${ weekdayList }",
+        "Паўтараецца кожных ${ interval } тыдняў у ${ weekdayList }",
+        "Паўтараецца кожных ${ interval } тыдняў у ${ weekdayList }"
+      ],
       "Repeats every ${ weekdayList }": [
         "Паўтараецца кожны ${ weekdayList }"
       ]
@@ -4373,13 +4589,16 @@
         "Фон"
       ],
       "Background blur preview": [
-        "Папярэдні прагляд размыцця фону"
+        "Папярэдні прагляд размытасці фону"
       ],
       "Backgrounds": [
         "Фоны"
       ],
       "Blur and personal": [
-        "Размыццё і асабістыя налады"
+        "Размытасць і асабістыя налады"
+      ],
+      "Browser not supported": [
+        "Браўзер не падтрымліваецца"
       ],
       "Camera and microphone are blocked": [
         "Камера і мікрафон заблакіраваны"
@@ -4435,6 +4654,9 @@
       "Error at epoch ${ log.epoch }": [
         "Памылка ў эпосе ${ log.epoch }"
       ],
+      "Firefox can’t record your screen": [
+        "Браўзер Firefox не змог зрабіць запіс вашага экрана"
+      ],
       "Help and feedback": [
         "Даведка і зваротная сувязь"
       ],
@@ -4446,6 +4668,9 @@
       ],
       "Human verification": [
         "Антыспамавая праверка"
+      ],
+      "Incorrect date and time": [
+        "Няправільныя дата і час"
       ],
       "Incorrect meeting password": [
         "Няправільны пароль сустрэчы"
@@ -4497,6 +4722,9 @@
       ],
       "Meeting edited": [
         "Сустрэча адрэдагавана"
+      ],
+      "Meeting locked": [
+        "Сустрэча заблакіравана"
       ],
       "Meeting out of date": [
         "Сустрэча састарэла"
@@ -4550,7 +4778,7 @@
         "Тэсціраванне перападключэння"
       ],
       "Record raw vs blurred camera": [
-        "Запіс відэа з камеры без размыцця і з размыццём"
+        "Запіс відэа з камеры без размытасці і з размытасцю"
       ],
       "Record this meeting": [
         "Запісаць гэту сустрэчу"
@@ -4587,6 +4815,9 @@
       ],
       "Sign out": [
         "Выйсці"
+      ],
+      "Special offer": [
+        "Спецыяльная прапанова"
       ],
       "Starting meeting as the first participant…": [
         "Пачатак сустрэчы ў якасці першага ўдзельніка…"

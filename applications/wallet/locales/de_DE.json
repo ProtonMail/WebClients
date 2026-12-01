@@ -130,6 +130,12 @@
       "Dismiss": [
         "Verwerfen"
       ],
+      "Dismiss notification": [
+        "Benachrichtigung schließen"
+      ],
+      "Don't show this again": [
+        "Nicht mehr anzeigen"
+      ],
       "Done": [
         "Fertig"
       ],
@@ -180,6 +186,9 @@
       ],
       "Go to settings": [
         "Einstellungen öffnen"
+      ],
+      "Go to today": [
+        "Zu heute"
       ],
       "Got it": [
         "Verstanden"
@@ -364,6 +373,9 @@
       "Skip to main content": [
         "Zum Hauptinhalt springen"
       ],
+      "Special Offer": [
+        "Sonderangebot"
+      ],
       "Submit": [
         "Senden"
       ],
@@ -464,14 +476,14 @@
         "${ LUMO_APP_NAME } KI-Lizenz"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } Lizenzen"
+        "${ LUMO_APP_NAME } Benutzerlizenzen"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME } Schreibassistent (für ${ quantity } Benutzer)",
         "${ LUMO_SHORT_APP_NAME } Schreibassistent (für ${ quantity } Benutzer)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "Plätze für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten"
+        "Benutzerlizenzen für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten"
       ],
       "${ price } per dedicated server": [
         "${ price } pro dediziertem Server"
@@ -480,7 +492,7 @@
         "${ price } pro Domain"
       ],
       "${ price } per seat": [
-        "${ price } pro Benutzer"
+        "${ price } pro Benutzerlizenz"
       ],
       "${ price } per user": [
         "${ price } pro Benutzer"
@@ -497,13 +509,17 @@
         "${ seats } ${ LUMO_APP_NAME } Benutzerlizenz",
         "${ seats } ${ LUMO_APP_NAME } Benutzerlizenzen"
       ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } Benutzerlizenz für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten",
+        "${ seats } Benutzerlizenzen für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten"
+      ],
       "${ seats } ${ MEET_APP_NAME } license": [
-        "${ seats } ${ MEET_APP_NAME } Lizenz",
-        "${ seats } ${ MEET_APP_NAME } Lizenzen"
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenz",
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenzen"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } Lizenz für den Schreibassistenten",
-        "${ seats } Lizenzen für den Schreibassistenten"
+        "${ seats } Benutzerlizenz für den Schreibassistenten",
+        "${ seats } Benutzerlizenzen für den Schreibassistenten"
       ],
       "${ users } user": [
         "${ users } Benutzer",
@@ -531,7 +547,7 @@
         "Schreibassistent"
       ],
       "Writing assistant seats": [
-        "Lizenzen für Schreibassistenten"
+        "Benutzerlizenzen für Schreibassistenten"
       ]
     },
     "Address list": {
@@ -596,10 +612,10 @@
         "Du kannst während des Testzeitraums bis zu ${ TRIAL_MAX_DEDICATED_IPS } dedizierte Server haben."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kannst während des Testzeitraums bis zu ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME }-Lizenzen haben."
+        "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } Lizenzplätze zur Verfügung."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Du kannst während der Testphase bis zu ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } Schreibassistenten-Lizenzen haben."
+        "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Du kannst während des Testzeitraums bis zu ${ TRIAL_MAX_SCRIBE_SEATS } Scribe-Lizenzen haben."
@@ -2784,7 +2800,7 @@
         "${ MEET_APP_NAME } ist eine Ende-zu-Ende-verschlüsselte Videokonferenzlösung. Deinem Abonnement hinzufügen, um sichere Meetings abzuhalten."
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } Lizenzen"
+        "${ MEET_APP_NAME } Benutzerlizenzen"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Beim lebenslangen ${ PASS_SHORT_APP_NAME }-Angebot gibt es keinen Verlängerungspreis. Es ist eine einmalige Zahlung für lebenslangen Zugang zu ${ PASS_SHORT_APP_NAME }"
@@ -2898,6 +2914,9 @@
       ],
       "default email address": [
         "Standard-E-Mail-Adresse"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Die Rabatte beziehen sich auf die regulären monatlichen Preise. Dein Abonnement verlängert sich nach Ablauf des Abrechnungszeitraums zum regulären Jahrespreis."
       ],
       "Discover new features unlocked and start using them right away!": [
         "Entdecke die neuen Funktionen, die freigeschaltet wurden, und probiere sie gleich aus!"
@@ -3196,6 +3215,9 @@
       ],
       "Writing assistant": [
         "Schreibassistent"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Benutzerlizenzen für den Schreibassistenten werden nicht mehr verkauft."
       ],
       "You already have a free account": [
         "Du verfügst bereits über ein kostenloses Konto."
@@ -3699,14 +3721,14 @@
         "${ MEET_APP_NAME } Lizenz"
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } Lizenzen"
+        "${ MEET_APP_NAME } Benutzerlizenzen"
       ],
       "${ price } per seat": [
-        "${ price } pro Lizenz"
+        "${ price } pro Benutzerlizenz"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
-        "${ seats } ${ MEET_APP_NAME } Lizenz",
-        "${ seats } ${ MEET_APP_NAME } Lizenzen"
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenz",
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenzen"
       ]
     },
     "meet_2025: Feature": {
@@ -3769,11 +3791,11 @@
     },
     "meet_2025: Info": {
       "${ seats } seat included": [
-        "${ seats } Lizenz enthalten",
-        "${ seats } Lizenzen enthalten"
+        "${ seats } Benutzerlizenz enthalten",
+        "${ seats } Benutzerlizenzen enthalten"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kannst während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-Lizenzen haben."
+        "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
       ]
     },
     "New Label form": {
@@ -3833,6 +3855,10 @@
       "${ n } custom email domain": [
         "${ n } eigene E-Mail-Domain",
         "${ n } eigene E-Mail-Domains"
+      ],
+      "${ n } device": [
+        "${ n } Gerät",
+        "${ n } Geräte"
       ],
       "${ n } email address": [
         "${ n } E-Mail-Adresse",
@@ -5793,6 +5819,9 @@
       ],
       "Simplify password management": [
         "Vereinfache die Passwortverwaltung"
+      ],
+      "Special offer": [
+        "Sonderangebot"
       ],
       "Summary": [
         "Zusammenfassung"

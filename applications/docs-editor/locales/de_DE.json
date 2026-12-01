@@ -107,6 +107,9 @@
       "Delete thread": [
         "Unterhaltung löschen"
       ],
+      "Dismiss notification": [
+        "Benachrichtigung schließen"
+      ],
       "Divider": [
         "Trenner"
       ],
@@ -2204,6 +2207,11 @@
         "weitere Zeilen unten"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Einige Bilder konnten nicht eingefügt werden. Kopiere das Bild selbst oder lade es herunter und füge die Datei ein."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Anwenden"
@@ -2443,11 +2451,23 @@
       "Horizontal axis title": [
         "Titel der horizontalen Achse"
       ],
+      "Labels": [
+        "Kategorien"
+      ],
+      "Level ${ level }": [
+        "Ebene ${ level }"
+      ],
       "Name": [
         "Name"
       ],
+      "Parent labels": [
+        "Übergeordnete Kategorien"
+      ],
       "Range": [
         "Bereich"
+      ],
+      "Remove level ${ level }": [
+        "Ebene ${ level } entfernen"
       ],
       "Save": [
         "Speichern"
@@ -2472,6 +2492,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Daten in ausgeblendeten Zeilen und Spalten anzeigen"
+      ],
+      "Size": [
+        "Größe"
+      ],
+      "Use first row as headers": [
+        "Erste Zeile als Kopfzeilen verwenden"
       ],
       "Value": [
         "Wert"

@@ -238,6 +238,9 @@
       "Mnemonic": [
         "Cuvinte mnemonice"
       ],
+      "Onboarding checklist": [
+        "Listă de verificare pentru integrare"
+      ],
       "One-time code": [
         "Cod de unică folosință"
       ],
@@ -246,6 +249,9 @@
       ],
       "Outlook, Apple Mail, and Thunderbird": [
         "Outlook, Apple Mail și Thunderbird"
+      ],
+      "Pass Professional trial": [
+        "Perioadă de probare Pass Professional"
       ],
       "Password reminder": [
         "Reamintire parolă"
@@ -761,6 +767,9 @@
       "Continue with this password": [
         "Continuare cu această parolă"
       ],
+      "Continue with trial - no payment required": [
+        "Continuare cu versiunea de probare – nu este necesară plata"
+      ],
       "Copy address": [
         "Copiere adresă"
       ],
@@ -932,6 +941,9 @@
       "Deleting label": [
         "Se șterge eticheta"
       ],
+      "Deny": [
+        "Refuzare"
+      ],
       "Deny access": [
         "Refuzare acces"
       ],
@@ -991,6 +1003,9 @@
       ],
       "Done": [
         "Gata"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "retrogradați la ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "Descărcare"
@@ -1421,6 +1436,9 @@
       "Invite members": [
         "Invitați membri"
       ],
+      "Invite teammates": [
+        "Invitați-vă colegii"
+      ],
       "Invite user": [
         "Invitare utilizator"
       ],
@@ -1487,6 +1505,9 @@
       "Manage": [
         "Gestionare"
       ],
+      "Manage account": [
+        "Gestionare cont"
+      ],
       "Manage addresses": [
         "Gestionare adrese"
       ],
@@ -1516,6 +1537,9 @@
       ],
       "Manage users/addresses": [
         "Gestionare utilizatori/adrese"
+      ],
+      "Manage vaults": [
+        "Gestionare seifuri"
       ],
       "Mark as default": [
         "Setare ca implicită"
@@ -1591,6 +1615,9 @@
       ],
       "No thanks": [
         "Nu, mulțumesc"
+      ],
+      "No thanks, opt out of the trial": [
+        "Nu mulțumesc, renunț la perioada de probare"
       ],
       "No, thanks": [
         "Nu, mulțumesc"
@@ -1856,6 +1883,9 @@
       "Review changes": [
         "Revizuire modificări"
       ],
+      "Review policies": [
+        "Revizuire politici"
+      ],
       "Review recovery options": [
         "Revizuire opțiuni de recuperare"
       ],
@@ -2024,6 +2054,9 @@
       "Set up email forwarding": [
         "Setare transferare mesaje"
       ],
+      "Set up SSO": [
+        "Configurare SSO"
+      ],
       "Settings": [
         "Setări"
       ],
@@ -2105,6 +2138,9 @@
       "Skip": [
         "Omitere"
       ],
+      "Skip for now": [
+        "Ignorare momentan"
+      ],
       "Skip to main content": [
         "Salt la conținutul principal"
       ],
@@ -2158,6 +2194,9 @@
       ],
       "Support": [
         "Asistenţă"
+      ],
+      "Switch": [
+        "Comutare"
       ],
       "Switch account": [
         "Comutare cont"
@@ -5379,6 +5418,9 @@
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "Se pare că fișierului îi lipsește antetul „${ options.fieldName }”."
       ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Utilizatorii din planul actual pot fi invitați doar prin e-mail. Eliminați coloana „Parola” și reîncercați."
+      ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "S-au detectat erori pe rânduri multiple la importare. Reverificați fișierul CSV."
       ]
@@ -6302,8 +6344,8 @@
       "Advanced protection that goes beyond industry standards": [
         "Protecție avansată care depășește standardele din industrie"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "Alăturați-vă celor peste 50.000 de organizații care beneficiază deja de securitatea oferită de către ${ BRAND_NAME }"
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "Alăturați-vă celor peste 100.000 de organizații care beneficiază deja de securitatea oferită de către ${ BRAND_NAME }"
       ],
       "Protect sensitive business information and collaborate securely": [
         "Protejați informațiile comerciale confidențiale și colaborați în siguranță"
@@ -10615,6 +10657,11 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, dar se pot recupera apelând la un ${ RecoveryContactsLink }:"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } zi",
+        "${ daysRemaining } zile",
+        "${ daysRemaining } de zile"
+      ],
       "${ discountPercent }% discount": [
         "Reducere ${ discountPercent }%"
       ],
@@ -10929,6 +10976,9 @@
       "**${ appName }** is not supported.": [
         "Aplicația **${ appName }** nu este compatibilă."
       ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** nu își va putea reseta parola prin intermediul acestei solicitări. Sigur continuați?"
+      ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }** este utilizată și pentru a vă conecta la un cont ${ BRAND_NAME } separat, din afara ${ MAIL_APP_NAME }."
       ],
@@ -10990,6 +11040,9 @@
       ],
       "A ${ protonSubdomain } is hosted by ${ BRAND_NAME }, which allows you to quickly set up a subdomain. ${ learnMoreLink }": [
         "Un ${ protonSubdomain } este găzduit de ${ BRAND_NAME }, ceea ce vă permite să configurați rapid un subdomeniu. ${ learnMoreLink }"
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Câțiva pași rapizi pentru a vă proteja organizația."
       ],
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Un nume care vă ajută să identificați unde o folosiți pentru a o anula sau extinde mai târziu."
@@ -11508,6 +11561,9 @@
       "Center": [
         "Centrare"
       ],
+      "Changed your mind?": [
+        "V-ați răzgândit?"
+      ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "Modificările limbii și orei implicite se reflectă pe web. Pentru a schimba setările implicite pentru aplicațiile mobile, accesați setările dispozitivului."
       ],
@@ -11655,6 +11711,9 @@
         "Creați un cont în cloud securizat pentru ${ memberCount } membru",
         "Creați un cont cloud securizat pentru ${ memberCount } membri",
         "Creați un cont cloud securizat pentru ${ memberCount } de membri"
+      ],
+      "Create account": [
+        "Creare cont"
       ],
       "Create an account": [
         "Creați un cont"
@@ -12129,6 +12188,9 @@
       "Expires on ${ ExpMonth }/${ ExpYear }": [
         "Expiră la ${ ExpMonth }/${ ExpYear }"
       ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "Explorați aliasuri nelimitate, seifuri pentru echipă, SSO și politici de administrare – fără niciun angajament."
+      ],
       "Facebook": [
         "Facebook"
       ],
@@ -12549,6 +12611,9 @@
       "Invite your partner, a friend, or whoever you're sharing your ${ protonDuoPlanName } plan with.": [
         "Invitați-vă partenerul, un prieten sau cu cine partajați planul ${ protonDuoPlanName }."
       ],
+      "Invite your team to join": [
+        "Invitați-vă echipa să se alăture"
+      ],
       "Invited": [
         "Invitat"
       ],
@@ -12633,6 +12698,9 @@
       "Let your contacts know you care about their privacy.": [
         "Anunțați persoanele de contact că vă pasă de confidențialitatea lor."
       ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "Permiteți echipei să se autentifice folosind furnizorul de identitate existent, în loc de o parolă separată pentru ${ PASS_APP_NAME }."
+      ],
       "Let's get started by pressing the New group button above": [
         "Să începem apăsând butonul de grup nou de mai sus"
       ],
@@ -12704,6 +12772,9 @@
       ],
       "Manage how users can access your ${ BRAND_NAME } organization with single sign-on.": [
         "Gestionați modul în care utilizatorii vă pot accesa organizația ${ BRAND_NAME } cu autentificarea unică."
+      ],
+      "Manage passwords & vaults": [
+        "Gestionați parolele și seifurile"
       ],
       "Manage the companies you're responsible for.": [
         "Gestionați companiile de care răspundeți."
@@ -12885,6 +12956,9 @@
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "Nimic nu se schimbă în celălalt cont al ${ BRAND_NAME }."
       ],
+      "Nothing happens automatically.": [
+        "Nu se întâmplă automat."
+      ],
       "Number of dedicated servers in the organization": [
         "Număr servere dedicate din organizație"
       ],
@@ -12951,6 +13025,9 @@
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Deschideți setările Safari pentru extensie și verificați dacă permisiunile de site sunt activate pentru domeniile ${ BRAND_NAME }."
       ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "Puteți renunța oricând – veți reveni la nivelul gratuit al ${ freePlanName }. Articolele care depășesc limitele nivelului gratuit vor rămâne vizibile, dar vor putea fi doar vizualizate (nu și modificate)."
+      ],
       "or ${ selectFileButton }": [
         "sau ${ selectFileButton }"
       ],
@@ -12981,6 +13058,9 @@
       ],
       "Organization size": [
         "Mărime organizație"
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "Organizați-vă datele de autentificare în seifuri partajate și controlați cine din echipă vă poate accesa fiecare dintre acestea."
       ],
       "Organize your dedicated servers into Gateways and decide which members can access them.": [
         "Organizați-vă serverele dedicate în porți de acces și decideți care membri le pot accesa."
@@ -13268,6 +13348,9 @@
       "Review and export the data for reporting or client invoicing.": [
         "Revizuiți și exportați datele pentru raportare sau facturare către clienți."
       ],
+      "Review your policies": [
+        "Revizuiți-vă politicile"
+      ],
       "Right to Left": [
         "De la dreapta la stânga"
       ],
@@ -13369,6 +13452,9 @@
       ],
       "Set password": [
         "Setare parolă"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "Stabiliți cerințe pentru parole, impuneți utilizarea autentificării cu doi factori (A2F) și definiți reguli de partajare pentru a menține securitatea seifurilor echipei proprii."
       ],
       "Set the name and allocated licenses": [
         "Setați numele și licențele alocate"
@@ -13493,6 +13579,9 @@
       ],
       "Step ${ step }/${ totalSteps }": [
         "Pasul ${ step }/${ totalSteps }"
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "Nu mai partajați parole prin e-mail sau conversații. Invitați-vă colegii într-un seif criptat pentru echipă și gestionați accesul dintr-un singur loc."
       ],
       "Storage allocated to other users in this organisation": [
         "Spațiu alocat altor utilizatori din această organizație"
@@ -14018,8 +14107,14 @@
       "Try ${ productName } totally risk free - if for any reason you change your mind, you'll receive a full refund. No questions asked.": [
         "Încercați ${ productName } fără riscuri - dacă din orice motiv vă răzgândiți, veți primi o rambursare completă. Fără întrebări."
       ],
+      "Try everything free until ${ formattedDate }.": [
+        "Încercați totul gratuit până la ${ formattedDate }."
+      ],
       "Try recovering your account from a **device or browser where you have signed in before**, as it may be possible from there:": [
         "Încercați să vă recuperați contul de pe un **dispozitiv sau navigator web pe care v-ați conectat anterior**, deoarece este posibil să reușiți de acolo:"
+      ],
+      "Turn on SSO": [
+        "Activare SSO"
       ],
       "Two-factor authentication": [
         "Autentificare cu doi factori"
@@ -14347,6 +14442,9 @@
       ],
       "Welcome": [
         "Bun venit"
+      ],
+      "Welcome offer": [
+        "Ofertă de bun venit"
       ],
       "We’ll send a reset code to ${ boldValue }.": [
         "Veți primi un cod de resetare la ${ boldValue }."
@@ -14767,6 +14865,9 @@
       "You're now signed in on your TV.": [
         "V-ați autentificat pe televizor."
       ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "Ți-ai creat contul ${ PASS_APP_NAME } for Business. Aici începe totul – seifuri, colegi de echipă și toate datele de autentificare, într-un singur loc."
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "Ați activat transferarea mesajelor pentru ${ MAX_SYNC_PAID_USER } adresă de Gmail. Pentru a adăuga alta, mai întâi dezactivați una.",
         "Ați activat transferarea mesajelor pentru ${ MAX_SYNC_PAID_USER } adrese de Gmail. Pentru a adăuga alta, mai întâi dezactivați una.",
@@ -14795,6 +14896,9 @@
       ],
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "Conturile de ${ VPN_APP_NAME } și ${ MAIL_APP_NAME } sunt conectate. Pentru a le șterge pe ambele, conectați-vă la ${ loginLink } și ștergeți contul de acolo."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Accesul vă va fi restricționat în curând. ${ subscribeLink } pentru a păstra beneficiile ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } sau ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Acest cont are cel puțin o factură restantă. În curând accesul va fi restricționat. ${ payInvoiceLink }"
@@ -14864,6 +14968,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Probarea gratuită a fost convertită cu un abonament lunar. Data lui de reînnoire este ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Perioada de probare gratuită se va încheia peste ${ daysRemainingText }. ${ subscribeLink } înainte de ${ trialEndsOnFormatted } pentru a păstra beneficiile din ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Contul Gmail vi se conectează la această adresă ${ MAIL_APP_NAME }."
@@ -14947,6 +15054,9 @@
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "Perioada de evaluare se termină ${ timeRemaining }."
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "Perioada de probare nu se va transforma automat într-un abonament plătit fără a vă da acordul. Vă vom reaminti înainte ca aceasta să expire."
       ],
       "YouTube": [
         "YouTube"
@@ -18406,6 +18516,61 @@
         "Autentificare"
       ]
     },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } a solicitat o resetare a parolei pentru contul său ${ BRAND_NAME }."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } membru are nevoie de aprobare.",
+        "${ n } membri au nevoie de aprobare.",
+        "${ n } de membri au nevoie de aprobare."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } membru a solicitat resetarea parolei.",
+        "${ n } membri au solicitat resetarea parolei.",
+        "${ n } de membri au solicitat resetarea parolei."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } utilizator așteaptă aprobarea.",
+        "${ n } utilizatori așteaptă aprobarea.",
+        "${ n } de utilizatori așteaptă aprobarea."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } utilizatorul a solicitat o resetare a parolei pentru contul său ${ BRAND_NAME }.",
+        "${ n } utilizatori au solicitat o resetare a parolei pentru contul lor ${ BRAND_NAME }.",
+        "${ n } de utilizatori au solicitat o resetare a parolei pentru contul lor ${ BRAND_NAME }."
+      ],
+      "Approve": [
+        "Aprobare"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Aprobați doar dacă ați confirmat această solicitare cu utilizatorul. Acesta își va seta apoi o parolă nouă."
+      ],
+      "Approve password reset?": [
+        "Aprobați resetarea parolei?"
+      ],
+      "Approve password resets?": [
+        "Aprobați resetarea parolei?"
+      ],
+      "Approve requests?": [
+        "Aprobați solicitările?"
+      ],
+      "Deny": [
+        "Refuzare"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Introduceți codul de confirmare afișat pe ecranul utilizatorului."
+      ],
+      "Password reset request approved": [
+        "Solicitarea de resetare a parolei a fost aprobată"
+      ],
+      "Password reset request denied": [
+        "Solicitarea de resetare a parolei a fost refuzată"
+      ],
+      "Requested at": [
+        "Solicitat la"
+      ]
+    },
     "Members table usage": {
       "Gateway Monitor is off": [
         "Monitorizare porți de acces este oprită"
@@ -18914,6 +19079,11 @@
         "Un domeniu personal de e-mail",
         "${ n } domenii personale de e-mail",
         "${ n } de domenii personale de e-mail"
+      ],
+      "${ n } device": [
+        "Dispozitive: ${ n }",
+        "Dispozitive: ${ n }",
+        "Dispozitive: ${ n }"
       ],
       "${ n } email address": [
         "O adresă de e-mail",
@@ -19491,6 +19661,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Pentru gestionarea parolelor și protejării identității la un nivel superior."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuit pe termen nelimitat pentru echipele mici, pentru a partaja conturi în mod securizat și a gestiona utilizatori."
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Dacă vă ștergeți contul, veți pierde toate beneficiile planului ${ visionary } și nu vor mai fi disponibile dacă vă creați un cont nou."
@@ -21142,6 +21315,9 @@
       "Encrypted password manager that also protects your identity": [
         "Manager de parole criptate care vă protejează și identitatea"
       ],
+      "End-to-end encrypted": [
+        "Criptat bilateral"
+      ],
       "Enter a display name for **${ username }**. This is what your users will see when you change their permissions or share data with them.": [
         "Introduceți un nume de afișat pentru **${ username }**. Aceasta este ceea ce vor vedea utilizatorii când le schimbați permisiunile sau le partajați date."
       ],
@@ -21193,11 +21369,17 @@
       "Open source and audited": [
         "Cod sursă public și auditat"
       ],
+      "Open source and independently audited": [
+        "Cu sursa publică și auditat independent"
+      ],
       "Open-source and audited": [
         "Sursă publică și auditată"
       ],
       "Passkeys supported on all devices": [
         "Chei de acces suportate pe toate dispozitivele"
+      ],
+      "Password security your whole team will actually use": [
+        "Securitatea parolelor pe care întreaga echipă chiar o va folosi"
       ],
       "per month": [
         "pe lună"
@@ -21214,11 +21396,17 @@
       "Preparing your recovery phrase": [
         "Se pregătește fraza de recuperare"
       ],
+      "Protected by Swiss privacy law": [
+        "Protejat de legea elvețiană privind confidențialitatea"
+      ],
       "Protected by Swiss privacy laws": [
         "Protejat de legile elvețiene privind confidențialitatea"
       ],
       "Save your recovery phrase to continue": [
         "Salvați-vă fraza de recuperare pentru a continua"
+      ],
+      "Secure account sharing for teams": [
+        "Partajare securizată a conturilor pentru echipe"
       ],
       "Secure vault sharing": [
         "Partajare sigură a seifurilor"
@@ -21240,6 +21428,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Începeți să utilizați ${ PASS_APP_NAME }"
+      ],
+      "Strong unique passwords in one click": [
+        "Parole puternice și unice, cu un singur clic"
       ],
       "The offer you selected is not available for ${ currentPlanTitle } subscribers.": [
         "Oferta selectată nu este disponibilă pentru cei abonați la ${ currentPlanTitle }."
@@ -21303,11 +21494,47 @@
         "Pentru persoane"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Confirmare modificare la plan inferior"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Păstrez ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "Conturi de utilizatori: ${ n }",
         "Conturi de utilizatori: ${ n }",
         "Conturi de utilizatori: ${ n }"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } dispozitiv",
+        "${ PASS_BASIC_DEVICES } dispozitive",
+        "${ PASS_BASIC_DEVICES } de dispozitive"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispozitiv per utilizator",
+        "${ PASS_BASIC_DEVICES } dispozitive per utilizator",
+        "${ PASS_BASIC_DEVICES } de dispozitive per utilizator"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limită de ${ PASS_BASIC_MAX_USERS } licență",
+        "Limită de ${ PASS_BASIC_MAX_USERS } licențe",
+        "Limită de ${ PASS_BASIC_MAX_USERS } de licențe"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } seif",
+        "${ PASS_BASIC_VAULTS } seifuri",
+        "${ PASS_BASIC_VAULTS } de seifuri"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } seif per utilizator",
+        "${ PASS_BASIC_VAULTS } seifuri per utilizator",
+        "${ PASS_BASIC_VAULTS } de seifuri per utilizator"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } este gratuit. Contul vă rămâne activ. Parolele, cheile de acces și notițele vă sunt în siguranță în seiful personal, gata pentru completarea automată."
       ],
       "Activity log": [
         "Jurnal activitate"
@@ -21321,14 +21548,55 @@
       "Advanced alias features (powered by SimpleLogin)": [
         "Funcții avansate alias (furnizate de SimpleLogin)"
       ],
+      "Detailed activity logs": [
+        "Jurnale detaliate activitate"
+      ],
+      "Enterprise policies": [
+        "Politici întreprindere"
+      ],
       "File attachments (up to 10GB)": [
         "Fișiere atașate (până la 10 GiB)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Fără ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Fără gestionare politici"
+      ],
+      "No reporting": [
+        "Fără raportare"
       ],
       "One-time payment, lifetime deal": [
         "O singură plată, ofertă pe viață"
       ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Sau rămâneți la ${ PLAN_NAMES[PLANS.PASS_BASIC] }, gratuit pe termen nelimitat: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO și SCIM"
+      ],
       "Team policies": [
         "Politicile echipei"
+      ],
+      "Unlimited devices": [
+        "Dispozitive nelimitate"
+      ],
+      "Unlimited seats": [
+        "Licențe nelimitate"
+      ],
+      "Unlimited vaults": [
+        "Seifuri nelimitate"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Treceți la ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Veți pierde accesul la:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Retrogradare la ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -22258,6 +22526,11 @@
       ],
       "Secondary time zone": [
         "Fus orar secundar"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } din ${ total }"
       ]
     },
     "Property": {
@@ -25520,6 +25793,11 @@
         "Aflați cum să obțineți o legătură web la un calendar privat."
       ]
     },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Pentru a vă abona la un calendar extern sau public și la actualizările acestuia, introduceți adresa URL. O versiune doar pentru citire a calendarului va fi adăugată la „Alte calendare”."
+      ]
+    },
     "Subscribed calendar section description": {
       "Add public, external, or shared calendars.": [
         "Adăugați calendare publice, externe sau partajate."
@@ -27287,6 +27565,9 @@
       "Create a new password": [
         "Creați o parolă nouă"
       ],
+      "Create account": [
+        "Creare cont"
+      ],
       "Create Gateway": [
         "Creare poartă de acces"
       ],
@@ -27462,6 +27743,9 @@
       ],
       "Deny access to user?": [
         "Refuzați accesul utilizatorului?"
+      ],
+      "Deny password reset?": [
+        "Refuzați resetarea parolei?"
       ],
       "Deploy device profile to your devices": [
         "Implementați profilul dispozitivului pe dispozitivele personale"
@@ -27738,6 +28022,9 @@
       "Find email or username": [
         "Căutare e-mail sau utilizator"
       ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "Finalizați configurarea ${ PASS_APP_NAME }"
+      ],
       "Folders": [
         "Foldere"
       ],
@@ -27785,6 +28072,9 @@
       ],
       "Get ${ planMaxSpace } storage for your files, photos and documents with ${ planName }. ${ upgradeButton }": [
         "Obțineți ${ planMaxSpace } spațiu de stocare pentru fișierele, fotografiile și documentele personale cu ${ planName }. ${ upgradeButton }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Obțineți ${ trialPlanName } gratuit până la ${ formattedDate }."
       ],
       "Get ${ VPN_APP_NAME } on your TV": [
         "Luați ${ VPN_APP_NAME } pentru TV"
@@ -27962,6 +28252,9 @@
       "Invite friends. Get credits.": [
         "Invitați alte persoane. Obțineți credite."
       ],
+      "Invite your team": [
+        "Invitați-vă echipa"
+      ],
       "Invoices": [
         "Facturi"
       ],
@@ -28021,6 +28314,9 @@
       ],
       "Manage managers": [
         "Gestionare manageri"
+      ],
+      "Manage passwords & vaults": [
+        "Gestionați parolele și seifurile"
       ],
       "Messages": [
         "Mesaje"
@@ -28382,6 +28678,9 @@
       "Reverse charge not supported": [
         "Taxa inversă nu este suportată"
       ],
+      "Review your organization's policies": [
+        "Revizuiți politicile organizației"
+      ],
       "Revoke certificate?": [
         "Anulați certificatul?"
       ],
@@ -28456,6 +28755,9 @@
       ],
       "Service accounts": [
         "Conturi de serviciu"
+      ],
+      "Session limit reached": [
+        "Limită sesiune atinsă"
       ],
       "Session management": [
         "Gestionare sesiuni"
@@ -28725,6 +29027,9 @@
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Activare ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Turn on single sign-on": [
+        "Activați autentificarea unică"
       ],
       "Two-factor authentication": [
         "Autentificare cu doi factori"

@@ -3134,12 +3134,6 @@
         "Ezután a számlázás ${ renewCycle } havonta történik, ${ renewAmountStr } összeggel. Bármikor lemondhatja.",
         "Ezután a számlázás ${ renewCycle } havonta történik, ${ renewAmountStr } összeggel. Bármikor lemondhatja."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Ön készül visszautasítani a ${ invitationName } albumhoz való csatlakozásra szóló meghívást. Ha folytatja, nem fog tudni hozzáférni, hacsak a tulajdonos nem hívja meg újra. Biztos, hogy folytatni szeretné?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "A ${ invitationName } mappához való csatlakozásra vonatkozó meghívást készül elutasítani. Ha folytatja, nem fog tudni hozzáférni, hacsak a tulajdonos nem hívja meg újra. Biztos, hogy folytatni szeretné?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "A(z) ${ invitationName } elemhez való csatlakozásra szóló meghívást készül elutasítani. Ha folytatja, nem fog tudni hozzáférni, hacsak a tulajdonos nem hívja meg újra. Biztos benne, hogy folytatni szeretné?"
       ],
@@ -4446,17 +4440,8 @@
       "Document moved to trash": [
         "Dokumentum a lomtárba helyezve"
       ],
-      "Failed to accept share invitation": [
-        "Nem sikerült elfogadni a megosztási meghívást"
-      ],
       "Failed to delete document": [
         "Nem sikerült törölni a dokumentumot"
-      ],
-      "Failed to load invitation details": [
-        "Nem sikerült betölteni a meghívás részleteit"
-      ],
-      "Failed to reject share invitation": [
-        "Nem sikerült elutasítani a megosztási meghívót"
       ],
       "Failed to restore document": [
         "Nem sikerült visszaállítani a dokumentumot"
@@ -4481,12 +4466,6 @@
       ],
       "Recent documents updated": [
         "Legutóbbi dokumentumok frissítve"
-      ],
-      "Share invitation accepted successfully": [
-        "A megosztási meghívó elfogadása megtörtént"
-      ],
-      "Share invitation declined": [
-        "Megosztási meghívás elutasítva"
       ],
       "The link to your item was deleted": [
         "A fájlra vonatkozó hivatkozás törölve"

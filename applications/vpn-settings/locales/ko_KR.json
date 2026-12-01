@@ -385,6 +385,12 @@
       "Cancel": [
         "취소"
       ],
+      "Cancel ${ planTitle }": [
+        "${ planTitle } 취소"
+      ],
+      "Cancel ${ planTitle } trial": [
+        "${ planTitle } 무료 체험 취소"
+      ],
       "Cancel request": [
         "요청 취소"
       ],
@@ -601,11 +607,17 @@
       "Delete policy": [
         "정책 삭제"
       ],
+      "Delete security key ${ keyName }": [
+        "보안 키 ${ keyName } 삭제"
+      ],
       "Delete user": [
         "사용자 삭제"
       ],
       "Delete your account": [
         "계정 삭제"
+      ],
+      "Deny": [
+        "거절"
       ],
       "Deny access": [
         "접근 거부"
@@ -1171,6 +1183,9 @@
       "Restore": [
         "복원"
       ],
+      "Restrict sign-in": [
+        "로그인 제한"
+      ],
       "Resume membership": [
         "구독 재개"
       ],
@@ -1371,6 +1386,9 @@
       ],
       "Spam": [
         "스팸"
+      ],
+      "Special Offer": [
+        "특별 제안"
       ],
       "Start import": [
         "가져오기 시작"
@@ -2501,6 +2519,17 @@
         "${ cycle }개월의 합계"
       ]
     },
+    "claimed address": {
+      "You're all set": [
+        "모두 끝났어요"
+      ],
+      "Your address": [
+        "주소"
+      ],
+      "Your administrator can give you a new address.": [
+        "조직의 관리자만 내가 사용할 새로운 주소를 생성할 수 있습니다."
+      ]
+    },
     "Collapsible tooltip": {
       "Collapse": [
         "접기"
@@ -3566,6 +3595,11 @@
         "(${ entryCountryName }을(를) 경유)"
       ]
     },
+    "Coupon": {
+      "Coupon applied": [
+        "쿠폰 적용됨"
+      ]
+    },
     "Create user accounts empty state": {
       "No search results found": [
         "검색 결과 없음"
@@ -3736,6 +3770,9 @@
       ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "다른 서비스 제공자로부터 회원님의 이매일, 캘린더 이벤트 및 연락처를 가져올 수 있습니다."
+      ],
+      "Bring over your files and folders from another provider.": [
+        "다른 서비스 제공자로부터 회원님의 파일과 폴더를 가져올 수 있습니다."
       ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "자신의 도메인에서 전문 이메일 주소로 신뢰와 브랜드 인지도를 구축하세요."
@@ -5046,6 +5083,9 @@
       "Name already exists": [
         "이름이 이미 존재합니다."
       ],
+      "Name already used within your organization": [
+        "이름이 조직에서 이미 사용되고 있습니다"
+      ],
       "Name does not match": [
         "이름이 일치하기 않습니다"
       ],
@@ -5232,6 +5272,9 @@
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "${ MAIL_APP_NAME }의 최대 글자 수 제한을 초과하는 라벨 이름이 있습니다. 해당하는 이름을 수정해 주세요."
       ],
+      "Some service account keys could not be decrypted.": [
+        "일부 서비스 계정 키를 복호화할 수 없습니다."
+      ],
       "Something went wrong while converting the address": [
         "주소를 변환하는 중 오류가 발생했습니다."
       ],
@@ -5288,6 +5331,9 @@
       ],
       "The policy name must be between 3 and 40 characters.": [
         "정책 이름은 3자에서 40자 사이여야 합니다."
+      ],
+      "The service account address is unavailable. Please try again.": [
+        "서비스 계정 주소를 사용할 수 없습니다. 나중에 다시 시도하세요."
       ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "외부 계정에 너무 많은 폴더가 있습니다. 일부 폴더를 삭제하려면 사용자 지정 가져오기를 설정하세요."
@@ -5379,6 +5425,12 @@
       "Wrong verification code. Please make sure you copied the verification code correctly and try again. It can take up to 24 hours for changes to take effect.": [
         "잘못된 인증 코드입니다. 제대로 인증 코드를 복사했는지 확인하고 다시 시도해보세요. 변경할 때까지 24시간이 걸릴 수도 있습니다."
       ],
+      "You do not have permission to delete service accounts.": [
+        "이 서비스 계정을 삭제할 권한이 없습니다."
+      ],
+      "You do not have permission to update service accounts.": [
+        "이 서비스 계정을 업데이트할 권한이 없습니다."
+      ],
       "You have reached the maximum number of calendars.": [
         "캘린더 갯수의 한도에 도달했습니다."
       ],
@@ -5393,6 +5445,9 @@
       ],
       "You must set a name": [
         "이름을 반드시 설정해야 합니다"
+      ],
+      "You reached the maximum number of connected addresses": [
+        "연결 가능한 주소 개수를 초과했습니다"
       ],
       "Your account or organization has an overdue invoice. Please pay all unpaid invoices.": [
         "사용자의 계정 및 조직에 연체된 요금이 존재합니다. 연체된 요금을 지불해 주세요."
@@ -7102,6 +7157,9 @@
       "add a recovery method": [
         "복구 수단 추가"
       ],
+      "Add additional users from your organization to manage this service account.": [
+        "이 서비스 계정을 관리하려면 조직에 추가적인 사용자를 추가하세요."
+      ],
       "Add an email address in case we need to contact you": [
         "만일 연락이 필요할 경우를 위해 이메일 주소를 추가하세요"
       ],
@@ -7188,6 +7246,9 @@
       ],
       "Allow users to connect to secure shared servers from the **Countries** section of the ${ VPN_APP_NAME } app.": [
         "구성원이 ${ VPN_APP_NAME } 앱의 **국가** 섹션에서 보안 공유 서버에 연결할 수 있도록 허용합니다."
+      ],
+      "Allow your organization to use the ${ LUMO_APP_NAME } API": [
+        "${ LUMO_APP_NAME } API를 사용하려면 조직을 허용하세요"
       ],
       "Allowing QR code sign-in will let you sign in by scanning a QR code if you forget your password. All you need is to be signed in to a ${ BRAND_NAME } service on another device.": [
         "QR코드로 로그인을 허용하면 비밀번호를 잊어버렸을때 QR코드를 스캔하여 로그인할 수 있습니다.\n${ BRAND_NAME } 서비스가 로그인된 다른 기기만 있으면 됩니다."
@@ -7830,6 +7891,9 @@
       ],
       "Forgot password?": [
         "비밀번호를 잊으셨나요?"
+      ],
+      "Free forever": [
+        "영구적으로 무료"
       ],
       "Free trial": [
         "무료 체험"
@@ -9411,6 +9475,9 @@
       ],
       "You have no transactions.": [
         "거래내역이 없습니다."
+      ],
+      "You have several subscriptions. Choose the one to cancel: your other subscriptions aren't affected. A cancelled subscription won't be renewed, and you keep its benefits until the end of the subscription period.": [
+        "현재 여러 구독 항목이 존재합니다. 취소할 항목을 선택하십시오: 다른 구독 항목에는 영향을 주지 않습니다. 취소된 구독 항목은 갱신되지 않으며, 구독의 만료일 전까지 계속 혜택을 누리실 수 있습니다."
       ],
       "You have unpublished changes": [
         "저장하지 않은 변경사항이 존재합니다"
@@ -12678,6 +12745,12 @@
       "During your first month of using a ${ BRAND_NAME } product": [
         "${ BRAND_NAME } 제품의 첫 달 사용 중"
       ],
+      "Email subscriptions": [
+        "이메일 구독"
+      ],
+      "Get the latest privacy news and what is going on in the ${ BRAND_NAME } universe.": [
+        "${ BRAND_NAME } 생태계의 새 기능 및 제품과 따끈따끈한 프라이버시 뉴스를 받아보세요."
+      ],
       "In-app notifications": [
         "앱 내 알림"
       ],
@@ -13591,6 +13664,9 @@
       ],
       "More plans are available in other currencies": [
         "더 많은 플랜을 다른 통화로 사용할 수 있습니다."
+      ],
+      "Paid from your account credit.": [
+        "계정 크레딧으로 결제되었습니다."
       ],
       "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
         "${ IDEAL_WERO_BRAND_NAME }(으)로 결제하기"
@@ -15031,6 +15107,9 @@
       ],
       "Final approval needed to grant access across all ${ BRAND_NAME } services.": [
         "모든 ${ BRAND_NAME } 서비스 접근 권한을 부여하려면 최종 승인을 받아야 합니다."
+      ],
+      "Final approval needed to remove organization key access.": [
+        "조직 키 접근 권한을 제거하려면 최종 승인이 필요합니다."
       ],
       "From your identity provider": [
         "신원 제공자 제공"
@@ -16906,6 +16985,9 @@
       "Problem reported": [
         "문제 제보됨"
       ],
+      "Service account enabled": [
+        "서비스 계정 활성화됨"
+      ],
       "Session revoked": [
         "세션 취소됨"
       ],
@@ -18343,6 +18425,9 @@
       "Subscription": [
         "구독"
       ],
+      "Subscription breakdown": [
+        "구독 세부 내역"
+      ],
       "Subscription canceled": [
         "구독이 취소되었습니다"
       ],
@@ -18797,6 +18882,9 @@
       "Shared server policies can be applied to individual users or groups": [
         "공유 서버 정책은 개별 사용자 또는 그룹에 적용될 수 있습니다."
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "일부 데이터가 잠겨 있습니다. 복구 방법을 사용하여 잠금 해제해야 합니다."
+      ],
       "Specify the domain which is allowed to authenticate with SAML SSO": [
         "SAML SSO로 인증할 수 있는 도메인을 지정하십시오"
       ],
@@ -18853,6 +18941,12 @@
       ],
       "Your DKIM signing is working.": [
         "DKIM 로그인이 작동합니다."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "복구 파일이 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 파일을 다운로드하십시오."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "복구 키가 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 키를 생성하십시오."
       ]
     },
     "tooltip": {
@@ -19328,6 +19422,11 @@
       ],
       "Replay video": [
         "영상 다시 보기"
+      ]
+    },
+    "Visionary upsell": {
+      "${ visionaryStorage } storage": [
+        "${ visionaryStorage } 저장공간"
       ]
     },
     "VPN B2B cancellation reason": {

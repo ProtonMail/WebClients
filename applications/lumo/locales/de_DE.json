@@ -87,6 +87,9 @@
       "Close": [
         "Schließen"
       ],
+      "Close this banner": [
+        "Dieses Banner schließen"
+      ],
       "Collaborate on documents": [
         "Gemeinsam an Dokumenten arbeiten"
       ],
@@ -148,8 +151,14 @@
       "Dismiss": [
         "Verwerfen"
       ],
+      "Dismiss notification": [
+        "Benachrichtigung schließen"
+      ],
       "Don't ask again for this tool": [
         "Für dieses Werkzeug nicht erneut nachfragen"
+      ],
+      "Don't show this again": [
+        "Nicht mehr anzeigen"
       ],
       "Done": [
         "Fertig"
@@ -198,6 +207,9 @@
       ],
       "Go to panel ${ index }": [
         "Seitenleiste ${ index } öffnen"
+      ],
+      "Go to today": [
+        "Zu heute"
       ],
       "Got it": [
         "Verstanden"
@@ -403,6 +415,9 @@
       "Sign out of all accounts": [
         "Von allen Konten abmelden"
       ],
+      "Special Offer": [
+        "Sonderangebot"
+      ],
       "Submit": [
         "Senden"
       ],
@@ -500,14 +515,14 @@
         "${ LUMO_APP_NAME } KI-Lizenz"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } Lizenzen"
+        "${ LUMO_APP_NAME } Benutzerlizenzen"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME } Schreibassistent (für ${ quantity } Benutzer)",
         "${ LUMO_SHORT_APP_NAME } Schreibassistent (für ${ quantity } Benutzer)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "Plätze für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten"
+        "Benutzerlizenzen für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten"
       ],
       "${ price } per dedicated server": [
         "${ price } pro dediziertem Server"
@@ -516,7 +531,7 @@
         "${ price } pro Domain"
       ],
       "${ price } per seat": [
-        "${ price } pro Benutzer"
+        "${ price } pro Benutzerlizenz"
       ],
       "${ price } per user": [
         "${ price } pro Benutzer"
@@ -533,13 +548,17 @@
         "${ seats } ${ LUMO_APP_NAME } Benutzerlizenz",
         "${ seats } ${ LUMO_APP_NAME } Benutzerlizenzen"
       ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } Benutzerlizenz für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten",
+        "${ seats } Benutzerlizenzen für den ${ LUMO_SHORT_APP_NAME }-Schreibassistenten"
+      ],
       "${ seats } ${ MEET_APP_NAME } license": [
-        "${ seats } ${ MEET_APP_NAME } Lizenz",
-        "${ seats } ${ MEET_APP_NAME } Lizenzen"
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenz",
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenzen"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } Lizenz für den Schreibassistenten",
-        "${ seats } Lizenzen für den Schreibassistenten"
+        "${ seats } Benutzerlizenz für den Schreibassistenten",
+        "${ seats } Benutzerlizenzen für den Schreibassistenten"
       ],
       "${ users } user": [
         "${ users } Benutzer",
@@ -567,7 +586,7 @@
         "Schreibassistent"
       ],
       "Writing assistant seats": [
-        "Lizenzen für Schreibassistenten"
+        "Benutzerlizenzen für Schreibassistenten"
       ]
     },
     "Apps dropdown": {
@@ -594,10 +613,10 @@
         "Du kannst während des Testzeitraums bis zu ${ TRIAL_MAX_DEDICATED_IPS } dedizierte Server haben."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kannst während des Testzeitraums bis zu ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME }-Lizenzen haben."
+        "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } Lizenzplätze zur Verfügung."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Du kannst während der Testphase bis zu ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } Schreibassistenten-Lizenzen haben."
+        "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Du kannst während des Testzeitraums bis zu ${ TRIAL_MAX_SCRIBE_SEATS } Scribe-Lizenzen haben."
@@ -1018,9 +1037,15 @@
       "Add": [
         "Hinzufügen"
       ],
+      "Add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }": [
+        "${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } hinzufügen"
+      ],
       "Add ${ selectedCount } sheet": [
         "${ selectedCount } Tabellenblatt hinzufügen",
         "${ selectedCount } Tabellenblätter hinzufügen"
+      ],
+      "Add API credits": [
+        "API-Guthaben hinzufügen"
       ],
       "Add file to ${ DRIVE_APP_NAME }": [
         "Datei zu ${ DRIVE_APP_NAME } hinzufügen"
@@ -1163,6 +1188,12 @@
       "Manage Subscription": [
         "Abonnement verwalten"
       ],
+      "Manage subscription": [
+        "Abonnement verwalten"
+      ],
+      "Mixed tools example": [
+        "Beispiel für gemischte Werkzeuge"
+      ],
       "New chat": [
         "Neuer Chat"
       ],
@@ -1201,6 +1232,9 @@
       ],
       "Send message": [
         "Nachricht senden"
+      ],
+      "Server-side tools example": [
+        "Beispiel für serverseitige Werkzeuge"
       ],
       "Set up a connector": [
         "Einen Konnektor einrichten"
@@ -1297,6 +1331,9 @@
       ]
     },
     "collider_2025: Badge": {
+      "${ BRAND_NAME } Business": [
+        "${ BRAND_NAME } für Unternehmen"
+      ],
       "Beta": [
         "Beta"
       ],
@@ -1577,6 +1614,9 @@
       ],
       "Create a key to integrate ${ LUMO_SHORT_APP_NAME } with your scripts and tools.": [
         "Erstelle einen Schlüssel, um ${ LUMO_SHORT_APP_NAME } mit deinen Skripten und Tools zu integrieren."
+      ],
+      "Download your full chat history as a ZIP archive.": [
+        "Lade deinen gesamten Chat-Verlauf als ZIP-Archiv herunter."
       ],
       "Enable web search by default in new chats.": [
         "Websuche standardmäßig in neuen Chats aktivieren."
@@ -2216,9 +2256,18 @@
         "${ LUMO_SHORT_APP_NAME } kann ${ searchableFiles } der insgesamt ${ totalFiles } Datei in diesem Ordner durchsuchen. Verknüpfe einen kleineren Ordner, um den Rest einzubeziehen.",
         "${ LUMO_SHORT_APP_NAME } kann ${ searchableFiles } der insgesamt ${ totalFiles } Datei in diesem Ordner durchsuchen. Verknüpfe einen kleineren Ordner, um den Rest einzubeziehen."
       ],
+      "${ LUMO_SHORT_APP_NAME } never runs your functions. When the model wants one, the response ends with ${ toolCallsReason } and lists the calls with their JSON-encoded arguments. Run them, then repeat the request with the assistant message you received and one ${ toolRole } message per call, matched by ${ toolCallId }. Send the same tools again, and loop until the model stops asking.": [
+        "${ LUMO_SHORT_APP_NAME } führt deine Funktionen niemals aus. Wenn das Modell eine davon benötigt, endet die Antwort mit ${ toolCallsReason } und listet die Aufrufe mit ihren JSON-kodierten Argumenten auf. Führe diese aus und wiederhole anschliessend die Anfrage mit der erhaltenen Assistentenmeldung sowie einer ${ toolRole }-Meldung pro Aufruf, die mit ${ toolCallId } abgeglichen wird. Sende dieselben Tools erneut und wiederhole diesen Vorgang so lange, bis das Modell keine weiteren Anfragen mehr stellt."
+      ],
       "${ onDemandCount } large file is read on demand: ${ LUMO_SHORT_APP_NAME } looks up the parts it needs instead of loading it all.": [
         "${ onDemandCount } große Datei wird bedarfsgerecht gelesen: ${ LUMO_SHORT_APP_NAME } ruft nur die benötigten Teile ab, anstatt die gesamte Datei zu laden.",
         "${ onDemandCount } große Dateien werden bedarfsgerecht gelesen: ${ LUMO_SHORT_APP_NAME } ruft nur die benötigten Teile ab, anstatt die alle Dateien zu laden."
+      ],
+      "${ planName } doesn't include ${ LUMO_SHORT_APP_NAME }": [
+        "${ LUMO_SHORT_APP_NAME } ist nicht in ${ planName } enthalten."
+      ],
+      "${ planName } doesn't include a ${ LUMO_SHORT_APP_NAME } plan": [
+        "${ LUMO_SHORT_APP_NAME } ist nicht in ${ planName } enthalten"
       ],
       "${ unchangedCount } chat-based memory stays the same.": [
         "${ unchangedCount } chatbasierte Erinnerung bleibt unverändert.",
@@ -2246,6 +2295,9 @@
       ],
       "Add ${ LUMO_APP_NAME }": [
         "${ LUMO_APP_NAME } hinzufügen"
+      ],
+      "Add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } for your organization.": [
+        "Füge ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } deiner Organisation hinzu."
       ],
       "Add from ${ DRIVE_SHORT_APP_NAME }": [
         "Aus ${ DRIVE_SHORT_APP_NAME } hinzufügen"
@@ -2284,7 +2336,13 @@
         "Frage ${ LUMO_SHORT_APP_NAME } alles"
       ],
       "Ask your organization administrator to assign a ${ LUMO_SHORT_APP_NAME } seat to your account to use the API.": [
-        "Bitten deinen Organisations-Administrator, deinem Konto eine ${ LUMO_SHORT_APP_NAME }-Lizenz zuzuweisen, damit du die API nutzen kannst."
+        "Bitte den Administrator deiner Organisation, deinem Konto eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz zuzuweisen, damit du die API nutzen kannst."
+      ],
+      "Ask your organization's admin to assign you a seat.": [
+        "Bitte den Administrator deiner Organisation, dir eine Benutzerlizenz zuzuweisen."
+      ],
+      "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
+        "Eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz zuweisen, um einen persönlichen API-Schlüssel erstellen zu können."
       ],
       "Attached files": [
         "Angehängte Dateien"
@@ -2303,6 +2361,12 @@
       ],
       "Be cautious of unfamiliar domains or excessive subdomains": [
         "Sei vorsichtig bei unbekannten Domains oder übermäßigen Subdomains"
+      ],
+      "Besides standard chunks, a streamed response can contain ${ toolCallEvent } events when a server-side tool call starts and ${ toolResultEvent } events when it finishes, paired by id. ${ LUMO_SHORT_APP_NAME } has already run those tools: use the events to show progress or sources. Calls to your own functions only arrive in ${ toolCallsDelta }. Skip any event you do not recognise.": [
+        "Neben Standard-Chunks kann eine gestreamte Antwort ${ toolCallEvent }-Ereignisse enthalten, wenn ein serverseitiger Tool-Aufruf beginnt, sowie ${ toolResultEvent }-Ereignisse, wenn dieser beendet ist. Die Ereignisse sind über ihre ID einander zugeordnet. ${ LUMO_SHORT_APP_NAME } hat diese Tools bereits ausgeführt: Verwende die Ereignisse, um den Fortschritt oder die Quellen anzuzeigen. Aufrufe deiner eigenen Funktionen kommen nur in ${ toolCallsDelta } an. Überspringe alle Ereignisse, die du nicht erkennst."
+      ],
+      "Bought on ${ storeName }. Manage or cancel it there.": [
+        "Gekauft im ${ storeName }. Dort kann sie verwaltet oder gekündigt werden."
       ],
       "Build privacy-first assistants with streaming and persistent context.": [
         "Datenschutzorientierte Assistenten erstellen mit Streaming und persistentem Kontext."
@@ -2451,6 +2515,9 @@
       "Generate them from your recent chats, or add one with + above.": [
         "Erstelle diese anhand deiner letzten Chats oder füge mit + oben eine neuen hinzu."
       ],
+      "Generated and edited images arrive as ${ imageDataEvent } stream events holding a base64-encoded PNG, so enable streaming when you use the image tools: a request without streaming that produces an image fails.": [
+        "Generierte und bearbeitete Bilder werden als ${ imageDataEvent }-Streaming-Ereignisse mit einem Base64-kodierten PNG übermittelt. Aktiviere daher Streaming, wenn du die Bildbearbeitungstools verwendest: Eine Anfrage ohne Streaming, die ein Bild erzeugt, schlägt fehl."
+      ],
       "Generating…": [
         "Wird erstellt…"
       ],
@@ -2496,6 +2563,9 @@
       "Loading balance…": [
         "Guthaben wird geladen"
       ],
+      "Loading subscription details": [
+        "Abonnementdetails werden geladen"
+      ],
       "Loading usage…": [
         "Nutzung wird geladen…"
       ],
@@ -2510,6 +2580,9 @@
       ],
       "Manage keys after you sign in": [
         "Schlüssel verwalten, nachdem du dich angemeldet hast"
+      ],
+      "Managed by your organization": [
+        "Verwaltet durch deine Organisation"
       ],
       "Matching files": [
         "Passende Dateien"
@@ -2534,6 +2607,9 @@
       ],
       "More than a year left at current usage": [
         "Bei derzeitiger Nutzung noch mehr als ein Jahr verbleibend"
+      ],
+      "Need more usage? Add API credits.": [
+        "Größeres Kontigent benötigt? API-Guthaben aufladen."
       ],
       "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
         "Bette API-Schlüssel niemals in clientseitige Pakete ein. Verwende Umgebungsvariablen und einen serverseitigen Proxy in der Produktion."
@@ -2582,6 +2658,9 @@
       ],
       "Over capacity": [
         "Überkapazität"
+      ],
+      "Part of your family's plan": [
+        "Teil des Familienabonnements"
       ],
       "Partial content": [
         "Teilinhalt"
@@ -2678,6 +2757,9 @@
       ],
       "Secure connection (encrypted)": [
         "Sichere Verbindung (verschlüsselt)"
+      ],
+      "Send images as ${ imageUrlPart } content parts holding a base64 data URL (PNG, JPEG, GIF or WebP); remote URLs are not supported. Every image gets an ID, which the image tools take. To choose it, put one ${ imageMarker } marker per image in the text of the same message: markers are matched to images by position. Images without a marker get a generated ID. To keep working on an image ${ LUMO_SHORT_APP_NAME } generated, send it back in the assistant message that produced it, with the id from its ${ imageDataEvent } event. Keep to 10 images or fewer per request.": [
+        "Sende Bilder als ${ imageUrlPart }-Inhaltsteile, die eine Base64-codierte Daten-URL enthalten (PNG, JPEG, GIF oder WebP); externe URLs werden nicht unterstützt. Jedes Bild erhält eine ID, die von den Bildbearbeitungstools verwendet wird. Um ein Bild auszuwählen, füge pro Bild einen ${ imageMarker }-Marker in den Text derselben Nachricht ein: Die Marker werden anhand ihrer Position den Bildern zugeordnet. Bilder ohne Marker erhalten eine generierte ID. Um die Bearbeitung eines von ${ LUMO_SHORT_APP_NAME } generierten Bildes fortzusetzen, sende es in der Assistant-Nachricht zurück, in der es erzeugt wurde, zusammen mit der ID aus dem zugehörigen ${ imageDataEvent }-Ereignis. Beschränke dich auf maximal 10 Bilder pro Anfrage.."
       ],
       "Shared by ${ file.sharedBy }": [
         "Geteilt von ${ file.sharedBy }"
@@ -2778,6 +2860,21 @@
       "This shares your general sentiment and response metadata with ${ BRAND_NAME }. Your prompt and the response are not included.": [
         "Dadurch werden deine allgemeine Empfindung und die Metadaten der Antwort mit ${ BRAND_NAME } geteilt. Deine Eingabe und die Antwort werden dabei nicht übermittelt."
       ],
+      "To change your plan, contact your organization's admin.": [
+        "Um dein Abonnement zu ändern, wende dich bitte an den Administrator deiner Organisation."
+      ],
+      "To change your plan, please ask your family admin.": [
+        "Um dein Abonnement zu ändern, wende dich bitte an deinen Familienadministrator."
+      ],
+      "To continue a streamed conversation, add the server-side tool calls to the messages you send next: an assistant message with the text streamed before the calls and their ${ toolCallsField } (arguments as a JSON string), one ${ toolRole } message per result (content as a JSON string), then the text streamed after the results as another assistant message.": [
+        "Um eine gestreamte Unterhaltung fortzusetzen, füge die serverseitigen Werkzeug-Aufrufe zu den Nachrichten hinzu, die du als Nächstes sendest: eine Assistant-Nachricht mit dem vor den Aufrufen gestreamten Text und deren ${ toolCallsField } (Argumente als JSON-String), eine ${ toolRole }-Nachricht pro Ergebnis (Inhalt als JSON-String) und anschließend den nach den Ergebnissen gestreamten Text als weitere Assistant-Nachricht."
+      ],
+      "To get ${ LUMO_SHORT_APP_NAME }, ask your organization's admin to add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }.": [
+        "Um ${ LUMO_SHORT_APP_NAME } nutzen zu können, bitte den Administrator deiner Organisation bitten, ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } hinzuzufügen."
+      ],
+      "To get a ${ LUMO_SHORT_APP_NAME } plan, please ask your family admin.": [
+        "Um ein ${ LUMO_SHORT_APP_NAME }-Abonnement zu erhalten, wende dich bitte an deinen Familienadministrator."
+      ],
       "To get started, please open ${ DRIVE_APP_NAME } to set up your secure storage.": [
         "Um loszulegen, öffne bitte ${ DRIVE_APP_NAME }, um deinen sicheren Speicher einzurichten."
       ],
@@ -2790,14 +2887,17 @@
       "Tools": [
         "Tools"
       ],
+      "Tools let the model look things up, fetch live data, or act in your application. List them in the tools field of a chat completion. Server-side tools are run by ${ LUMO_SHORT_APP_NAME } and enabled by name, e.g. ${ nameOnlyTool }. Custom tools are functions in your own code, described with the OpenAI function format ${ functionTool }. Both kinds can be mixed in one request.": [
+        "Werkzeuge ermöglichen es dem Modell, Informationen nachzuschlagen, aktuelle Daten abzurufen oder Aktionen in deiner Anwendung auszuführen. Liste sie im Feld „Werkzeuge“ einer Chat-Vervollständigung auf. Serverseitige Werkzeuge werden von ${ LUMO_SHORT_APP_NAME } ausgeführt und anhand ihres Namens aktiviert, z. B. ${ nameOnlyTool }. Benutzerdefinierte Werkzeuge sind Funktionen in deinem eigenen Code, die im OpenAI-Funktionsformat ${ functionTool } beschrieben werden. Beide Arten können in einer Anfrage kombiniert werden."
+      ],
       "Top up your API balance so requests can run without interruption.": [
         "Lade dein API Guthaben auf, damit Anfragen ohne Unterbrechung laufen können."
       ],
+      "Treat tool arguments as untrusted input. Validate them before acting, and ask the user to confirm anything destructive or costly.": [
+        "Behandle Werkzeug-Argumente als nicht vertrauenswürdige Eingaben. Überprüfe sie vor der Ausführung und bitte den Benutzer um Bestätigung, bevor du destruktive oder kostenpflichtige Aktionen ausführst."
+      ],
       "Trying...": [
         "Wird versucht..."
-      ],
-      "Turn on the ${ LUMO_APP_NAME } API for your organization first.": [
-        "Aktiviere zunächst die ${ LUMO_APP_NAME }-API für deine Organisation."
       ],
       "Unable to parse this file as a table.": [
         "Diese Datei kann nicht als Tabelle analysiert werden."
@@ -2844,6 +2944,9 @@
       "We can help you get started with using the ${ LUMO_SHORT_APP_NAME } API. Describe what you want to automate. ${ LUMO_SHORT_APP_NAME } returns a workflow graph and sample code that calls the ${ LUMO_SHORT_APP_NAME } API.": [
         "Wir können dir helfen, mit der ${ LUMO_SHORT_APP_NAME }-API loszulegen. Beschreibe, was du automatisieren möchtest. ${ LUMO_SHORT_APP_NAME } gibt eine Workflow-Grafik und Beispielcode zurück, der die ${ LUMO_SHORT_APP_NAME }-API aufruft."
       ],
+      "When the model calls a server-side tool, ${ LUMO_SHORT_APP_NAME } runs it and the model carries on with its answer within the same request. You implement nothing. Each entry in tools must be an object: a bare string is rejected.": [
+        "Wenn das Modell ein serverseitiges Werkzeuge aufruft, führt ${ LUMO_SHORT_APP_NAME } dieses aus, und das Modell setzt seine Antwort innerhalb derselben Anfrage fort. Du musst nichts implementieren. Jeder Eintrag in „Tools“ muss ein Objekt sein: Eine einfache Zeichenfolge wird abgelehnt."
+      ],
       "When you submit feedback, your prompt and this response are sent to ${ BRAND_NAME } for analysis and improvement.": [
         "Wenn du Feedback übermittelst, werden deine Anfrage und diese Antwort zur Analyse und Verbesserung an ${ BRAND_NAME } gesendet."
       ],
@@ -2855,6 +2958,12 @@
       ],
       "You have many saved memories. Optimize merges duplicate chat-based entries and keeps the list focused.": [
         "Du hast viele gespeicherte Erinnerungen. Die Optimierungsfunktion führt doppelte Chat-Einträge zusammen und sorgt so für eine übersichtliche Liste."
+      ],
+      "You manage this add-on for your organization": [
+        "Du verwaltest dieses Add-on für deine Organisation"
+      ],
+      "You manage this plan for your organization": [
+        "Du verwaltest dieses Abonnement für deine Organisation"
       ],
       "You've reached your image limit for this period.": [
         "Du hast dein Bild-Limit für diesen Zeitraum erreicht."
@@ -2870,6 +2979,12 @@
       ],
       "Your memories are already well organized.": [
         "Deine Erinnerungen sind bereits gut geordnet."
+      ],
+      "Your organization already has ${ LUMO_SHORT_APP_NAME }": [
+        "Deine Organisation nutzt bereits ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Your organization's plan doesn't include ${ LUMO_SHORT_APP_NAME }": [
+        "${ LUMO_SHORT_APP_NAME } ist nicht im Abonnement deiner Organisation enthalten"
       ],
       "Your plan doesn't include API access.": [
         "Dein Abonnement beinhaltet keinen API-Zugang."
@@ -2915,6 +3030,9 @@
       ]
     },
     "collider_2025: Label": {
+      "${ billingCycle } · ${ storeName }": [
+        "${ billingCycle } · ${ storeName }"
+      ],
       "${ formattedAmount } per 1M tokens": [
         "${ formattedAmount } pro 1 Mio. Tokens"
       ],
@@ -2965,6 +3083,9 @@
       ],
       "Context": [
         "Kontext"
+      ],
+      "Custom tools": [
+        "Benutzerdefinierte Werkzeuge"
       ],
       "Default: ": [
         "Standard: "
@@ -3025,6 +3146,9 @@
       ],
       "Model and response mode": [
         "Modell und Antwortmodus"
+      ],
+      "Monthly": [
+        "Monatlich"
       ],
       "Monthly spending limit": [
         "Monatliche Ausgabenlimite"
@@ -3095,6 +3219,9 @@
       "Search members": [
         "Mitglieder suchen"
       ],
+      "Server-side tools": [
+        "Serverseitige Werkzeuge"
+      ],
       "Status": [
         "Status"
       ],
@@ -3109,9 +3236,6 @@
       ],
       "Token type": [
         "Token-Typ"
-      ],
-      "Tool calls": [
-        "Tool-Aufrufe"
       ],
       "Top up by": [
         "Aufladen bis"
@@ -3133,6 +3257,9 @@
       ],
       "When balance reaches": [
         "Wenn Ausgleich erreicht ist"
+      ],
+      "Yearly": [
+        "Jährlich"
       ],
       "You": [
         "Du"
@@ -3209,6 +3336,9 @@
       ],
       "Overview": [
         "Übersicht"
+      ],
+      "Tools": [
+        "Werkzeuge"
       ]
     },
     "collider_2025: Notification": {
@@ -3427,6 +3557,14 @@
         "Dein API-Guthaben ist niedrig. Kontaktiere den Administrator deiner Organisation, um Unterbrechungen zu vermeiden."
       ]
     },
+    "collider_2025: Store name": {
+      "Apple App Store": [
+        "Apple App Store"
+      ],
+      "Google Play": [
+        "Google Play"
+      ]
+    },
     "collider_2025: Success": {
       "Added ${ added } memory from your chats": [
         "${ added } Erinnerung aus deinen Chats hinzugefügt",
@@ -3495,8 +3633,17 @@
       "${ LUMO_SHORT_APP_NAME } Desktop settings": [
         "${ LUMO_SHORT_APP_NAME } Desktop-Einstellungen"
       ],
+      "${ LUMO_SHORT_APP_NAME } Free": [
+        "${ LUMO_SHORT_APP_NAME } Kostenlos"
+      ],
       "${ LUMO_SHORT_APP_NAME } Plus": [
         "${ LUMO_SHORT_APP_NAME } Plus"
+      ],
+      "${ LUMO_SHORT_APP_NAME }, included in ${ planName }": [
+        "${ LUMO_SHORT_APP_NAME }, enthalten im ${ planName }"
+      ],
+      "${ LUMO_SHORT_APP_NAME }, included in your business plan": [
+        "${ LUMO_SHORT_APP_NAME }, im Rahmen deines Businessplans enthalten"
       ],
       "About ${ LUMO_SHORT_APP_NAME }": [
         "Über ${ LUMO_SHORT_APP_NAME }"
@@ -3582,6 +3729,12 @@
       "Creations": [
         "Kreationen"
       ],
+      "Custom tools": [
+        "Benutzerdefinierte Werkzeuge"
+      ],
+      "Data tools": [
+        "Datenverarbeitswerkzeuge"
+      ],
       "Data visualizations": [
         "Datenvisualisierung"
       ],
@@ -3596,6 +3749,9 @@
       ],
       "Don't lose the thread": [
         "Verliere nicht den Faden"
+      ],
+      "Export all chats": [
+        "Alle Chats exportieren"
       ],
       "Generate an API key": [
         "API-Schlüssel erzeugen"
@@ -3620,6 +3776,12 @@
       ],
       "Help improve open-source AI": [
         "Hilf mit, Open-Source-KI zu verbessern"
+      ],
+      "Image tools": [
+        "Bildbearbeitungstools"
+      ],
+      "Included in your plan": [
+        "In deinem Abonnement enthalten"
       ],
       "Invalid Link": [
         "Ungültiger Link"
@@ -3720,11 +3882,20 @@
       "Security note:": [
         "Sicherheitshinweis:"
       ],
+      "Server-side tools": [
+        "Serverseitige Werkzeuge"
+      ],
       "Set tasks to repeat": [
         "Aufgaben als „Wiederkehrend“ festlegen"
       ],
       "Skills": [
         "Skills"
+      ],
+      "Streaming events": [
+        "Streaming-Ereignisse"
+      ],
+      "Subscription": [
+        "Abonnement"
       ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "Bringe ${ LUMO_SHORT_APP_NAME } bei, wie du arbeitest"
@@ -4857,6 +5028,9 @@
       ],
       "Start each morning with your schedule, priorities, and updates in one place.": [
         "Starte jeden Morgen mit deinem Zeitplan, deinen Prioritäten und Updates an einem Ort."
+      ],
+      "Try ${ LUMO_SHORT_APP_NAME }": [
+        "${ LUMO_SHORT_APP_NAME } ausprobieren"
       ]
     },
     "collider_2025:Disclaimer": {
@@ -4965,8 +5139,14 @@
       "Could not upload the skill": [
         "Fähigkeit konnte nicht hochgeladen werden"
       ],
+      "Couldn't export chat history. Try again.": [
+        "Der Chatverlauf konnte nicht exportiert werden. Bitte versuche es erneut."
+      ],
       "Couldn't export this chat. Try again.": [
         "Dieser Chat konnte nicht exportiert werden. Bitte versuche es erneut."
+      ],
+      "Couldn't load your chat history. Check your connection and try again.": [
+        "Dein Chatverlauf konnte nicht geladen werden. Überprüfe deine Internetverbindung und versuche es erneut."
       ],
       "Couldn't move the chat. Please try again.": [
         "Der Chat konnte nicht verschoben werden. Bitte versuche es erneut."
@@ -5091,6 +5271,9 @@
       "The uploaded file is not valid JSON.": [
         "Die hochgeladene Datei ist kein gültiges JSON."
       ],
+      "There are no chats to export.": [
+        "Keine Chats zum Exportieren vorhanden."
+      ],
       "This archive could not be opened.": [
         "Dieses Archiv konnte nicht geöffnet werden."
       ],
@@ -5105,6 +5288,9 @@
       ],
       "This file could not be read.": [
         "Diese Datei konnte nicht geladen werden."
+      ],
+      "This project has no chats to export.": [
+        "In diesem Projekt gibt es keine Chats, die exportiert werden können."
       ],
       "This scheduled task no longer exists. Reload the page and try again.": [
         "Diese geplante Aufgabe ist nicht mehr vorhanden. Laden Sie die Seite neu und versuchen Sie es erneut."
@@ -5188,6 +5374,13 @@
       "\"${ file.name }\" is still being indexed. Content will be loaded when you send.": [
         "„${ file.name }“ wird noch indiziert. Der Inhalt wird beim Absenden geladen."
       ],
+      "\"${ title }\": this chat could not be exported.": [
+        "„${ title }”: Dieser Chat konnte nicht exportiert werden."
+      ],
+      "${ completed } of ${ total } chat prepared": [
+        "${ completed } von ${ total } Chat vorbereitet",
+        "${ completed } von ${ total } Chats vorbereitet"
+      ],
       "${ connectedCount } of ${ total } connected": [
         "${ connectedCount } von ${ total } verbunden"
       ],
@@ -5198,6 +5391,9 @@
       "${ fileCount } file": [
         "${ fileCount } Datei",
         "${ fileCount } Dateien"
+      ],
+      "${ filename }: only the messages available on this device were exported.": [
+        "${ filename }: Es wurden nur die auf diesem Gerät verfügbaren Nachrichten exportiert."
       ],
       "${ lineCount } line": [
         "${ lineCount } Zeile",
@@ -5330,8 +5526,14 @@
       "Ask a question to get started. Your conversation is private.": [
         "Stelle eine Frage, um loszulegen. Dein Gespräch ist vertraulich."
       ],
+      "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to add skill sets.": [
+        "Bitte den Administrator deiner Organisation um eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz, um Skills hinzufügen zu können."
+      ],
       "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to create more scheduled tasks.": [
-        "Bitte den Administrator deiner Organisation um eine ${ LUMO_SHORT_APP_NAME }-Lizenz, um weitere planbare Aufgaben erstellen zu können."
+        "Bitte den Administrator deiner Organisation um eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz, um weitere geplante Aufgaben erstellen zu können."
+      ],
+      "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to turn on more.": [
+        "Bitte den Administrator deiner Organisation um eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz, um weitere Funktionen aktivieren zu können."
       ],
       "Auto-retrieved": [
         "Automatisch abgerufen"
@@ -5363,6 +5565,9 @@
       "Changed a selection": [
         "Eine Auswahl geändert"
       ],
+      "Chats exported. Some chats are incomplete; see ${ logFilename }.": [
+        "Chats wurden exportiert. Einige Chats sind unvollständig; siehe ${ logFilename }."
+      ],
       "Chats from your projects will appear here.": [
         "Hier werden die Chats aus deinen Projekten angezeigt."
       ],
@@ -5374,6 +5579,12 @@
       ],
       "Checking your plan, try again in a moment.": [
         "Dein Abonnement wird derzeit überprüft. Bitte versuche es in einem Moment erneut."
+      ],
+      "Choose a format for the chat files from \"${ projectTitle }\". They'll be downloaded in a ZIP archive.": [
+        "Wähle ein Format für die Chat-Dateien aus „${ projectTitle }“. Diese werden als ZIP-Archiv heruntergeladen."
+      ],
+      "Choose a format for your chat files. They'll be downloaded in a ZIP archive.": [
+        "Wähle ein Format für deine Chat-Dateien. Diese werden als ZIP-Archiv heruntergeladen."
       ],
       "Choose a format to export \"${ conversation.title }\":": [
         "Wähle ein Format für den Export von „${ conversation.title }“ aus:"
@@ -5824,6 +6035,9 @@
       "Skipped": [
         "Übersprunen"
       ],
+      "Some chats could not be fully exported:": [
+        "Einige Chats konnten nicht vollständig exportiert werden:"
+      ],
       "Some content, such as images and attachments, may not be included in the exported file.": [
         "Bestimmte Inhalte, wie beispielsweise Bilder und Anhänge, werden möglicherweise nicht in die exportierte Datei übernommen."
       ],
@@ -5932,6 +6146,9 @@
       "Turn off chat history and model training where possible.": [
         "Deaktiviere nach Möglichkeit den Chat-Verlauf und das Modelltraining."
       ],
+      "Turn some skills off before turning on others, or ask your administrator for a ${ LUMO_SHORT_APP_NAME } seat.": [
+        "Deaktiviere einige Funktionen, bevor du andere aktivierst, oder bitte deinen Administrator um eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz."
+      ],
       "Type @filename to ask questions about a specific file": [
         "Gib @Dateiname ein, um Fragen zu einer bestimmten Datei zu stellen"
       ],
@@ -6016,6 +6233,13 @@
       ],
       "You're viewing version ${ versionNumber } of ${ versionCount }, from ${ time }.": [
         "Du siehst gerade Version ${ versionNumber } von ${ versionCount }, vom ${ time }."
+      ],
+      "Your chat history is still loading. Try again in a moment.": [
+        "Dein Chatverlauf wird noch geladen. Versuche es in einem Moment erneut."
+      ],
+      "Your current plan includes ${ maxActiveSkills } skill and doesn't support skill sets. Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to add them. Browse previews to see what they can do.": [
+        "Dein aktuelles Abonnement umfasst ${ maxActiveSkills } Skill und unterstützt keine Skill-Sets. Bitte den Administrator deiner Organisation, eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz hinzuzufügen. Sieh dir die Vorschauen an, um zu erfahren, was sie leisten können.",
+        "Dein aktuelles Abonnement umfasst ${ maxActiveSkills } Skills und unterstützt keine Skill-Sets. Bitte den Administrator deiner Organisation, eine ${ LUMO_SHORT_APP_NAME }-Benutzerlizenz hinzuzufügen. Sieh dir die Vorschauen an, um zu erfahren, was sie leisten können."
       ],
       "Your current plan includes up to ${ scheduleLimit } scheduled task.": [
         "Dein aktuelles Abo umfasst bis zu ${ scheduleLimit } planbaren Aufgabe.",
@@ -6698,6 +6922,9 @@
       "S": [
         "S"
       ],
+      "Save ${ percentage }": [
+        "Spare ${ percentage }"
+      ],
       "Save report on this device to view it later": [
         "Bericht auf diesem Gerät speichern, um ihn später anzusehen"
       ],
@@ -6934,6 +7161,9 @@
       ],
       "Day ${ day }": [
         "Tag ${ day }"
+      ],
+      "Export": [
+        "Exportieren"
       ],
       "Favorites": [
         "Favoriten"
@@ -7832,6 +8062,9 @@
       "Chat moved to ${ projectName }": [
         "Chat wurde zu ${ projectName } verschoben"
       ],
+      "Chats exported": [
+        "Chats wurden exportiert"
+      ],
       "Conversation exported": [
         "Unterhaltung exportiert"
       ],
@@ -8036,6 +8269,9 @@
       "Export conversation": [
         "Unterhaltung exportieren"
       ],
+      "Export project chats": [
+        "Projektchats exportieren"
+      ],
       "Favorites": [
         "Favoriten"
       ],
@@ -8044,6 +8280,9 @@
       ],
       "Follow a topic": [
         "Folge einem Thema"
+      ],
+      "Free": [
+        "Kostenlos"
       ],
       "Get started by creating a new project": [
         "Beginne damit, ein neues Projekt zu erstellen"
@@ -8205,7 +8444,7 @@
         "Aufgabe planen"
       ],
       "Schedule task, currently loading…": [
-        "Aufgabe planen, wird gerade geladen…"
+        "Aufgabe planen, wird gerade geladen …"
       ],
       "Scheduled": [
         "Geplant"
@@ -10117,7 +10356,7 @@
         "${ MEET_APP_NAME } ist eine Ende-zu-Ende-verschlüsselte Videokonferenzlösung. Deinem Abonnement hinzufügen, um sichere Meetings abzuhalten."
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } Lizenzen"
+        "${ MEET_APP_NAME } Benutzerlizenzen"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Beim lebenslangen ${ PASS_SHORT_APP_NAME }-Angebot gibt es keinen Verlängerungspreis. Es ist eine einmalige Zahlung für lebenslangen Zugang zu ${ PASS_SHORT_APP_NAME }"
@@ -10261,6 +10500,9 @@
       ],
       "default email address": [
         "Standard-E-Mail-Adresse"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Die Rabatte beziehen sich auf die regulären monatlichen Preise. Dein Abonnement verlängert sich nach Ablauf des Abrechnungszeitraums zum regulären Jahrespreis."
       ],
       "Discover new features unlocked and start using them right away!": [
         "Entdecke die neuen Funktionen, die freigeschaltet wurden, und probiere sie gleich aus!"
@@ -10658,6 +10900,9 @@
       ],
       "Writing assistant": [
         "Schreibassistent"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Benutzerlizenzen für den Schreibassistenten werden nicht mehr verkauft."
       ],
       "You already have a free account": [
         "Du verfügst bereits über ein kostenloses Konto."
@@ -11560,14 +11805,14 @@
         "${ MEET_APP_NAME } Lizenz"
       ],
       "${ MEET_APP_NAME } seats": [
-        "${ MEET_APP_NAME } Lizenzen"
+        "${ MEET_APP_NAME } Benutzerlizenzen"
       ],
       "${ price } per seat": [
-        "${ price } pro Lizenz"
+        "${ price } pro Benutzerlizenz"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
-        "${ seats } ${ MEET_APP_NAME } Lizenz",
-        "${ seats } ${ MEET_APP_NAME } Lizenzen"
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenz",
+        "${ seats } ${ MEET_APP_NAME } Benutzerlizenzen"
       ]
     },
     "meet_2025: Feature": {
@@ -11630,11 +11875,11 @@
     },
     "meet_2025: Info": {
       "${ seats } seat included": [
-        "${ seats } Lizenz enthalten",
-        "${ seats } Lizenzen enthalten"
+        "${ seats } Benutzerlizenz enthalten",
+        "${ seats } Benutzerlizenzen enthalten"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
-        "Du kannst während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME }-Lizenzen haben."
+        "Dir stehen während der Testphase bis zu ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } Benutzerlizenzen zur Verfügung."
       ]
     },
     "New Label form": {
@@ -11694,6 +11939,10 @@
       "${ n } custom email domain": [
         "${ n } eigene E-Mail-Domain",
         "${ n } eigene E-Mail-Domains"
+      ],
+      "${ n } device": [
+        "${ n } Gerät",
+        "${ n } Geräte"
       ],
       "${ n } email address": [
         "${ n } E-Mail-Adresse",
@@ -13038,6 +13287,10 @@
       "${ cycle } month": [
         "${ cycle } Monat",
         "${ cycle } Monate"
+      ],
+      "${ months } month plan": [
+        "Abo über ${ months } Monat",
+        "Abo über ${ months } Monate"
       ]
     },
     "plus_block": {
@@ -13824,6 +14077,9 @@
       ],
       "Simplify password management": [
         "Vereinfache die Passwortverwaltung"
+      ],
+      "Special offer": [
+        "Sonderangebot"
       ],
       "Summary": [
         "Zusammenfassung"

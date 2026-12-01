@@ -367,9 +367,6 @@
       "Edit vault": [
         "Redigér boks"
       ],
-      "Enable": [
-        "Aktiver"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktivér ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -415,9 +412,6 @@
       "Get mobile apps": [
         "Hent mobilapps"
       ],
-      "Get Pass Business": [
-        "Få Pass Business"
-      ],
       "Get Pass Plus": [
         "Få Pass Plus"
       ],
@@ -426,6 +420,9 @@
       ],
       "Go to today": [
         "Gå til i dag"
+      ],
+      "Got it": [
+        "Forstået"
       ],
       "Hide": [
         "Skjul"
@@ -2004,9 +2001,6 @@
         "${ row.breachCount } databrud registreret",
         "${ row.breachCount } databrud registreret"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } valgt"
-      ],
       "${ trialDaysLeft } day left": [
         "${ trialDaysLeft } dag tilbage",
         "${ trialDaysLeft } dage tilbage"
@@ -2976,9 +2970,6 @@
       "Select destination vault": [
         "Vælg destinationsboks"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Vælg de bokse, som \"${ token.Name }\" kan læse."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "Vælg, hvor du vil gemme dine importerede bokse."
       ],
@@ -3145,9 +3136,6 @@
       "This setting is enforced by your organization": [
         "Denne indstilling håndhæves af din organisation"
       ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Denne token får skrivebeskyttet adgang til de bokse du vælger. Den kan læse elementer, men kan ikke redigere i dem, dele bokse eller invitere andre. Du kan ændre dette senere."
-      ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Denne boks deles i øjeblikket ikke med nogen. Inviter folk for at dele den med andre."
       ],
@@ -3241,6 +3229,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Opgrader til et betalt abonnement for at oprette flere bokse."
       ],
+      "Use biometrics to unlock": [
+        "Brug biometri til oplåsning"
+      ],
       "User's access removed": [
         "Brugers adgang fjernet"
       ],
@@ -3274,9 +3265,6 @@
       ],
       "Verification code sent.": [
         "Bekræftelseskode sendt."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Se dine ${ PASS_SHORT_APP_NAME }-elementer offline. Kræver din adgangskode for at aktivere det."
       ],
       "Viewer": [
         "Seer"
@@ -4073,9 +4061,6 @@
       "Last updated": [
         "Sidst opdateret"
       ],
-      "Last week": [
-        "Sidste uge"
-      ],
       "Latest import": [
         "Seneste import"
       ],
@@ -4731,11 +4716,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Kræv 2FA for organisation"
-      ],
-      "SSO integration": [
-        "SSO-integration"
+      "Advanced account protection": [
+        "Avanceret kontobeskyttelse"
       ]
     },
     "Notification": {

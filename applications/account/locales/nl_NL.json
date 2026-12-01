@@ -56,7 +56,7 @@
     },
     "account_search_index": {
       "Business referral link": [
-        "Zakelijke verwijzingslink"
+        "Zakelijke aanbevelingslink"
       ]
     },
     "Accounts": {
@@ -583,6 +583,9 @@
       ],
       "Deleting label": [
         "Label verwijderen"
+      ],
+      "Deny": [
+        "Weigeren"
       ],
       "Deny access": [
         "Toegang weigeren"
@@ -5572,9 +5575,6 @@
       ],
       "Advanced protection that goes beyond industry standards": [
         "Geavanceerde bescherming die verder gaat dan de industriestandaard"
-      ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "Word lid van de 50 000 organisaties die al profiteren van de ${ BRAND_NAME }-beveiliging"
       ],
       "Protect sensitive business information and collaborate securely": [
         "Bescherm gevoelige bedrijfsinformatie en werk veilig samen"
@@ -10834,7 +10834,7 @@
         "Bestaande end-to-end versleutelde e-mail doorschakelingen zullen handmatig opnieuw moeten worden ingeschakeld onder **${ autoReplySettingsTitle }** in de instellingen."
       ],
       "Expected ${ date }": [
-        "Verwachte ${ date }"
+        "Verwacht op ${ date }"
       ],
       "Expired": [
         "Verlopen"
@@ -10999,7 +10999,7 @@
         "Groepen"
       ],
       "Help an organization protect sensitive data from breaches and surveillance": [
-        "Help een organisatie gevoelige gegevens te beschermen tegen inbreuken en toezicht"
+        "Help een organisatie gevoelige gegevens te beschermen tegen inbreuken en pottenkijkers"
       ],
       "here": [
         "hier"
@@ -12233,7 +12233,7 @@
         "Deze inloggegevens kunnen niet gebruikt worden om in te loggen op onze officiële ${ VPN_APP_NAME } apps. ${ learnMore }"
       ],
       "They get end-to-end encrypted email, storage, and collaboration tools": [
-        "Ze krijgen end-to-end gecodeerde e-mail-, opslag- en samenwerkingstools"
+        "Ze krijgen end-to-end versleutelde e-mail-, opslag- en samenwerkingstools"
       ],
       "This account has been suspended due to a potential policy violation.": [
         "Dit account is opgeschort vanwege een potentiële schending van het beleid."
@@ -13005,7 +13005,7 @@
         "U hoeft het bestand niet te openen of te lezen; download het gewoon en bewaar het op een veilige plek."
       ],
       "You earn credits when they sign up": [
-        "U verdient tegoed als ze zich inschrijven"
+        "U verdient credits als ze zich inschrijven"
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "U krijgt een melding als uw wachtwoord of andere gegevens zijn gelekt door een dienst van derden."
@@ -19720,7 +19720,7 @@
         "Voer bedrijfsnaam in"
       ],
       "Enter email address, name, or contact group": [
-        "Voer het e-mailadres, de naam of de contactgroep in"
+        "Vul het e-mailadres, de naam of de contactgroep in"
       ],
       "Enter name or email address": [
         "Voer een naam of e-mailadres in"
@@ -24449,7 +24449,7 @@
         "Bridge voor ${ platform }"
       ],
       "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Neem ${ BRAND_NAME } mee naar het werk. Verdien tegoed."
+        "Neem ${ BRAND_NAME } mee naar het werk. Verdien credits."
       ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Voeg uw Gmail toe aan ${ MAIL_APP_NAME }"

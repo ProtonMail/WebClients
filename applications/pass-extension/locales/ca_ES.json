@@ -367,11 +367,11 @@
       "Edit vault": [
         "Edita la caixa forta"
       ],
-      "Enable": [
-        "Activa"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Activa ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Activa el mode fora de línia"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Activeu-lo per a rebre correus electrònics enviats a aquest àlies"
@@ -415,9 +415,6 @@
       "Get mobile apps": [
         "Baixeu l'aplicació mòbil"
       ],
-      "Get Pass Business": [
-        "Aconsegueixi Pass Business"
-      ],
       "Get Pass Plus": [
         "Obtingui Pass Plus"
       ],
@@ -426,6 +423,9 @@
       ],
       "Go to today": [
         "Va a avui"
+      ],
+      "Got it": [
+        "D'acord"
       ],
       "Hide": [
         "Amaga"
@@ -933,6 +933,9 @@
       "${ count } more": [
         "${ count } més",
         "${ count } més"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } està disponible amb ${ unlimited }. Milloreu el pla per obtenir-hi accés immediat."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } està disponible amb un pla de pagament. Milloreu el pla per a accedir-hi immediatament."
@@ -1933,6 +1936,9 @@
         "${ forwardedEmailsCount } reenviat",
         "${ forwardedEmailsCount } reenviats"
       ],
+      "${ grantsByShareId.size } selected": [
+        "S'ha seleccionat ${ grantsByShareId.size }"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold }. Això no impedeix que els espectadors recuperin les contrasenyes per altres mitjans."
       ],
@@ -2016,9 +2022,6 @@
         "S'ha detectat ${ row.breachCount } infracció.",
         "S'han detectat ${ row.breachCount } infraccions."
       ],
-      "${ selectedShareIds.size } selected": [
-        "S'han seleccionat ${ selectedShareIds.size }"
-      ],
       "${ trialDaysLeft } day left": [
         "Queda ${ trialDaysLeft } dia",
         "Queden ${ trialDaysLeft } dies"
@@ -2074,6 +2077,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Els testimonis d'accés, utilitzats juntament amb ${ passCliLink }, permeten automatitzar el CI/CD o donar al vostre agent d'IA un accés amb abast a allò que necessita per a dur a terme la seva tasca."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Accediu a les vostres dades de ${ PASS_SHORT_APP_NAME } si perdeu la connexió a Internet o si els servidors de ${ BRAND_NAME } no són accessibles."
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Accediu a les vostres contrasenyes sobre la marxa amb les nostres aplicacions mòbils."
@@ -2234,6 +2240,9 @@
       "Choose a saved passkey to sign-in to ${ domain }": [
         "Trieu una clau d'accés desada per a iniciar la sessió a ${ domain }"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Trieu les caixes fortes per a \"${ token.Name }\" i configureu Lector o Editor per a cadascun. L'accés de gestor (si n'hi ha) es mostra en mode de només lectura."
+      ],
       "Close this window in order to use a security key or another passkey.": [
         "Tanqueu aquesta finestra per utilitzar una clau de seguretat o una altra clau d'accés."
       ],
@@ -2245,6 +2254,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "S'ha confirmat el vostre accés"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Poseu-vos en contacte amb el vostre administrador per crear testimonis d'accés i fer servir ${ PASS_APP_NAME } de manera programàtica."
       ],
       "Copied to clipboard": [
         "S'ha copiat al porta-retalls."
@@ -2482,6 +2494,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Aconseguiu àlies il·limitats, gaudiu de característiques exclusives i doneu-nos suport subscrivint-vos al Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Obtingueu àlies il·limitats, gaudiu de funcions exclusives i desbloquegeu tots els serveis prèmium de ${ BRAND_NAME } tot millorant el pla a ${ unlimited }."
+      ],
       "Here you will find all the necessary information to get you started.": [
         "Aquí trobareu tota la informació necessària per a començar."
       ],
@@ -2676,6 +2691,9 @@
       "No network connection": [
         "No hi ha connexió de xarxa."
       ],
+      "No vault access": [
+        "No hi ha accés a la caixa forta"
+      ],
       "No vaults available.": [
         "No hi ha cap caixa forta disponible."
       ],
@@ -2728,6 +2746,9 @@
       ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Obriu la configuració de Safari, busqueu $${ PASS_APP_NAME }, aneu a «Permisos» i activeu-hi els permisos de llocs web."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opcional. Trieu les caixes fortes i configureu un rol per a cadascuna: el rol de Lector és de només lectura; l'Editor pot crear, editar i eliminar elements però no pot compartir caixes fortes ni gestionar membres. Podreu canviar-ho més endavant."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Les nostres alertes prioritzen la seguretat. Si no reconeixeu la informació compromesa, podeu ignorar aquest informe amb seguretat."
@@ -2991,9 +3012,6 @@
       "Select destination vault": [
         "Selecciona la caixa forta de destinació"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Seleccioneu les caixes fortes que «${ token.Name }» pot llegir."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "Seleccioneu on voleu que es desin les caixes fortes importades."
       ],
@@ -3133,6 +3151,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Aquesta característica és experimental a Linux per ara. Assegureu-vos que el vostre sistema estigui actualitzat."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Aquesta característica no és compatible amb el vostre pla. Contacteu amb l'administrador per a obtenir-hi accés."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Aquesta funció no es permet en el vostre pla. Milloreu-lo per desbloquejar-la per a la vostra organització."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Aquesta funció requereix que l'aplicació d'escriptori ${ PASS_APP_NAME } estigui instal·lada i en execució durant la configuració."
       ],
@@ -3159,9 +3183,6 @@
       ],
       "This setting is enforced by your organization": [
         "L'organització aplica aquesta configuració."
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Aquest testimoni obté accés de només lectura a les caixes fortes que seleccioneu. Pot llegir elements, però no pot editar-los, compartir caixes fortes ni convidar altres persones. Podreu canviar-ho més endavant."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Aquesta caixa forta no està compartida actualment amb ningú. Convideu persones per a compartir-la amb altres."
@@ -3201,6 +3222,9 @@
       ],
       "Unconfigured": [
         "Sense configurar"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Àlies il·limitats, 2FA, monitoratge del web fosc"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Número il·limitat d'àlies hide-my-email i gestió avançada d'àlies"
@@ -3259,6 +3283,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Milloreu el pla a un de pagament per a crear diverses caixes fortes."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Milloreu el pla per crear testimonis d'accés i fer servir ${ PASS_APP_NAME } de manera programàtica."
+      ],
       "Use biometrics to unlock": [
         "Utilitza les dades biomètriques per a desbloquejar"
       ],
@@ -3295,9 +3322,6 @@
       ],
       "Verification code sent.": [
         "Codi de verificació enviat."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Visualitzeu els vostres elements de ${ PASS_SHORT_APP_NAME } sense connexió. Es requereix la vostra contrasenya per activar-ho."
       ],
       "Viewer": [
         "Lector"
@@ -3350,6 +3374,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Ara podeu utilitzar la vostra segona contrasenya per accedir a ${ PASS_SHORT_APP_NAME } fora de línia"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Podeu activar el mode sense connexió en qualsevol moment a les preferències de ${ BRAND_NAME } Pass"
       ],
       "You cannot change the mailboxes for this alias.": [
         "No podeu canviar les bústies de correu per a aquest àlies."
@@ -4028,6 +4055,9 @@
       "Imported on : ": [
         "Importat en: "
       ],
+      "In the past week": [
+        "La setmana passada"
+      ],
       "Include numbers": [
         "Incloeu números"
       ],
@@ -4093,9 +4123,6 @@
       ],
       "Last updated": [
         "Última actualització"
-      ],
-      "Last week": [
-        "La setmana passada"
       ],
       "Latest import": [
         "Última importació"
@@ -4752,11 +4779,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Requereix A2F per a l'organització"
+      "Advanced account protection": [
+        "Protecció avançada del compte"
       ],
-      "SSO integration": [
-        "Integració SSO"
+      "Command line interface (CLI)": [
+        "Interfície de línia d'ordres (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Registres d'activitat detallats"
+      ],
+      "Enterprise policies": [
+        "Polítiques empresarials"
+      ],
+      "File attachment": [
+        "Fitxer adjunt"
+      ],
+      "Folders and subfolders": [
+        "Carpetes i subcarpetes"
+      ],
+      "Group sharing": [
+        "Compartició en grup"
+      ],
+      "SIEM integration": [
+        "Integració SIEM"
+      ],
+      "SSH agent": [
+        "Agent SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO i SCIM"
       ]
     },
     "Notification": {
@@ -4919,6 +4970,11 @@
       ],
       "You may close this window after saving the file.": [
         "Podreu tancar aquesta finestra després de desar el fitxer."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Obtingueu ${ planName }"
       ]
     },
     "Permission": {
@@ -5250,6 +5306,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Els testimonis d'accés no s'inclouen al vostre pla"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Els identificadors d'accés requereixen ${ PASS_APP_NAME } Plus"
@@ -5668,6 +5727,9 @@
       "None of your items could be imported. See the details below.": [
         "No s'ha pogut importar cap element vostre. Consulteu els detalls a continuació."
       ],
+      "Not included in your plan": [
+        "No s'inclou al vostre pla"
+      ],
       "Open pagination": [
         "Obrir paginació"
       ],
@@ -5841,6 +5903,9 @@
       "Unlock ${ brandNameJSX }": [
         "Desbloqueja ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Desbloqueja Pass Plus"
+      ],
       "Unverified": [
         "Sense verificar"
       ],
@@ -5850,8 +5915,14 @@
       "Upgrade to check for compromised passwords": [
         "Milloreu el pla per comprovar les contrasenyes compromeses"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Milloreu el pla per comprovar si hi ha 2FA inactius"
+      ],
       "Upgrade to check for reused passwords": [
         "Actualitza per comprovar si hi ha contrasenyes reutilitzades"
+      ],
+      "Upgrade your plan": [
+        "Milloreu el vostre pla"
       ],
       "Upload": [
         "Carrega"
@@ -6028,6 +6099,9 @@
       ],
       "A description of the problem is required": [
         "Es requereix una descripció del problema"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "S'ha creat el testimoni d'accés, però no s'han pogut aplicar alguns permisos de la caixa forta. Feu servir Gestionar l'accés a la caixa forta per tornar-ho a intentar."
       ],
       "Addresses already invited.": [
         "Les adreces ja han estat convidades."

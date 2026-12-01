@@ -367,11 +367,11 @@
       "Edit vault": [
         "Upraviť trezor"
       ],
-      "Enable": [
-        "Zapnúť"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Povoliť ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Povoliť režim offline"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Zapnite tento alias, ak chcete prijímať emaily zasielané na tento alias"
@@ -415,9 +415,6 @@
       "Get mobile apps": [
         "Získať mobilné aplikácie"
       ],
-      "Get Pass Business": [
-        "Získajte Pass Business"
-      ],
       "Get Pass Plus": [
         "Získajte Pass Plus"
       ],
@@ -426,6 +423,9 @@
       ],
       "Go to today": [
         "Prejsť na dnešok"
+      ],
+      "Got it": [
+        "Rozumiem"
       ],
       "Hide": [
         "Skryť"
@@ -941,6 +941,9 @@
         "${ count } ďalšie",
         "${ count } ďalších",
         "${ count } ďalších"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } je k dispozícii v pláne ${ unlimited }. Ak chcete okamžitý prístup, zvýšte úroveň."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } je k dispozícii s plateným plánom. Pre okamžitý prístup upgradujte."
@@ -1973,6 +1976,9 @@
         "${ forwardedEmailsCount } preposlaných",
         "${ forwardedEmailsCount } preposlaných"
       ],
+      "${ grantsByShareId.size } selected": [
+        "Vybrané: ${ grantsByShareId.size }"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } To však nezabráni používateľom v získaní hesiel inými spôsobmi."
       ],
@@ -2066,9 +2072,6 @@
         "${ row.breachCount } zistené úniky",
         "${ row.breachCount } zistených únikov"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } vybrané"
-      ],
       "${ trialDaysLeft } day left": [
         "Zostáva ${ trialDaysLeft } deň",
         "Zostávajú ${ trialDaysLeft } dni",
@@ -2128,6 +2131,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Prístupové tokeny používané spolu s ${ passCliLink } vám umožňujú automatizovať CI/CD alebo poskytnúť vášmu AI agentovi obmedzený prístup k tomu, čo potrebuje na vykonanie svojej úlohy."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Majte prístup k údajom v ${ PASS_SHORT_APP_NAME } aj vtedy, keď stratíte pripojenie k internetu alebo keď sú servery ${ BRAND_NAME } nedostupné."
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Prístup k heslám na cestách pomocou našich mobilných aplikácií."
@@ -2288,6 +2294,9 @@
       "Choose a saved passkey to sign-in to ${ domain }": [
         "Vyberte uložený prístupový kľúč na prihlásenie do ${ domain }"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Vyberte trezory pre „${ token.Name }“ a pre každý nastavte rolu Čitateľ alebo Editor. Prístup Správcu (ak existuje) sa zobrazuje iba na čítanie."
+      ],
       "Close this window in order to use a security key or another passkey.": [
         "Zatvorte toto okno pre použitie bezpečnostného kľúča alebo iného prístupového kľúča."
       ],
@@ -2299,6 +2308,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "Blahoželáme, váš prístup bol potvrdený"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Ak chcete vytvárať prístupové tokeny a používať ${ PASS_APP_NAME } programovo, kontaktujte svojho správcu."
       ],
       "Copied to clipboard": [
         "Skopírované do schránky"
@@ -2540,6 +2552,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Získajte neobmedzený počet aliasov, využívajte exkluzívne funkcie a podporte nás predplatením služby Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Zvýšte úroveň na ${ unlimited } a získajte neobmedzené aliasy, exkluzívne funkcie a všetky prémiové služby ${ BRAND_NAME }."
+      ],
       "Here you will find all the necessary information to get you started.": [
         "Tu nájdete všetky potrebné informácie, aby ste mohli začať."
       ],
@@ -2693,6 +2708,9 @@
       "Moving all items from \"${ payload.content.name }\"": [
         "Presúvanie všetkých položiek z \"${ payload.content.name }\""
       ],
+      "Moving an item to another vault will erase its secure links.": [
+        "Presunutím položky do iného trezora sa vymažú jej bezpečné odkazy."
+      ],
       "Moving items": [
         "Presúvanie položiek"
       ],
@@ -2734,6 +2752,9 @@
       ],
       "No network connection": [
         "Žiadne sieťové pripojenie"
+      ],
+      "No vault access": [
+        "Bez prístupu k trezorom"
       ],
       "No vaults available.": [
         "Nie sú k dispozícii žiadne trezory."
@@ -2791,6 +2812,9 @@
       ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Otvorte nastavenia Safari, nájdite ${ PASS_APP_NAME }, prejdite do časti „Oprávnenia“ a povolte oprávnenia pre webové stránky."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Voliteľné. Vyberte trezory a pre každý nastavte rolu: Čitateľ má prístup iba na čítanie, Editor môže vytvárať, upravovať a vymazávať položky, ale nemôže zdieľať trezory ani spravovať členov. Neskôr to môžete zmeniť."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Prioritou našich upozornení je bezpečnosť. Ak nepoznáte žiadnu z ohrozených informácií, môžete túto správu pokojne ignorovať."
@@ -3056,9 +3080,6 @@
       "Select destination vault": [
         "Vyberte cieľový trezor"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Vyberte trezory, do ktorých má „${ token.Name }“ prístup na čítanie."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "Vyberte, kam sa majú importované trezory uložiť."
       ],
@@ -3200,6 +3221,12 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Táto funkcia je momentálne experimentálna na platforme Linux. Uistite sa, prosím, že váš systém je aktuálny."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Táto funkcia nie je vo vašom pláne podporovaná. Ak k nej chcete získať prístup, kontaktujte svojho správcu."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Táto funkcia nie je vo vašom pláne podporovaná. Ak ju chcete odomknúť pre svoju organizáciu, zvýšte úroveň."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Táto funkcia vyžaduje, aby bola počas inštalácie nainštalovaná a spustená desktopová aplikácia ${ PASS_APP_NAME }."
       ],
@@ -3226,9 +3253,6 @@
       ],
       "This setting is enforced by your organization": [
         "Toto nastavenie je vynútené vašou organizáciou"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Tento token získa prístup len na čítanie k trezorom, ktoré vyberiete. Môže čítať položky, ale nemôže ich upravovať, zdieľať trezory ani pozývať ďalších používateľov. Toto nastavenie môžete neskôr zmeniť."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Tento trezor zatiaľ nie je s nikým zdieľaný. Pozvite ľudí, s ktorými ho chcete zdieľať."
@@ -3268,6 +3292,9 @@
       ],
       "Unconfigured": [
         "Nenastavený"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Neobmedzené aliasy, 2FA, monitorovanie dark webu"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Neobmedzený počet hide-my-email aliasov a pokročilá správa aliasov"
@@ -3326,6 +3353,9 @@
       "Upgrade to a paid plan to create multiple vaults.": [
         "Pre vytvorenie viacerých trezorov prejdite na platený plán."
       ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Ak chcete vytvárať prístupové tokeny a používať ${ PASS_APP_NAME } programovo, zvýšte úroveň plánu."
+      ],
       "Use biometrics to unlock": [
         "Použiť biometrické údaje na odomknutie"
       ],
@@ -3364,9 +3394,6 @@
       ],
       "Verification code sent.": [
         "Overovací kód bol odoslaný."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Prezerajte si svoje položky v ${ PASS_SHORT_APP_NAME } v režime offline. Na aktiváciu je potrebné zadať heslo."
       ],
       "Viewer": [
         "Čitateľ"
@@ -3421,6 +3448,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Teraz môžete použiť svoje druhé heslo na prístup k ${ PASS_SHORT_APP_NAME } offline"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Režim offline môžete kedykoľvek zapnúť v nastaveniach ${ BRAND_NAME } Pass"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Nemôžete zmeniť schránku pre tento alias."
@@ -4131,6 +4161,9 @@
       "Imported on : ": [
         "Importované: "
       ],
+      "In the past week": [
+        "Za posledných 7 dní"
+      ],
       "Include numbers": [
         "Vrátane čísiel"
       ],
@@ -4196,9 +4229,6 @@
       ],
       "Last updated": [
         "Posledná aktualizácia"
-      ],
-      "Last week": [
-        "Posledný týždeň"
       ],
       "Latest import": [
         "Posledný import"
@@ -4859,11 +4889,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Vyžadovať 2FA pre organizáciu"
+      "Advanced account protection": [
+        "Pokročilá ochrana účtu"
       ],
-      "SSO integration": [
-        "SSO integrácia"
+      "Command line interface (CLI)": [
+        "Rozhranie príkazového riadka (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Podrobné záznamy aktivít"
+      ],
+      "Enterprise policies": [
+        "Podnikové zásady"
+      ],
+      "File attachment": [
+        "Prikladanie súborov"
+      ],
+      "Folders and subfolders": [
+        "Priečinky a podpriečinky"
+      ],
+      "Group sharing": [
+        "Zdieľanie so skupinami"
+      ],
+      "SIEM integration": [
+        "Integrácia SIEM"
+      ],
+      "SSH agent": [
+        "Agent SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO a SCIM"
       ]
     },
     "Notification": {
@@ -5028,6 +5082,11 @@
       ],
       "You may close this window after saving the file.": [
         "Po uložení súboru môžete toto okno zavrieť."
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Získať ${ planName }"
       ]
     },
     "Permission": {
@@ -5363,6 +5422,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Prístupové tokeny nie sú súčasťou vášho plánu"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Prístupové tokeny vyžadujú ${ PASS_APP_NAME } Plus"
@@ -5787,6 +5849,9 @@
       "None of your items could be imported. See the details below.": [
         "Žiadnu z vašich položiek sa nepodarilo naimportovať. Podrobnosti nájdete nižšie."
       ],
+      "Not included in your plan": [
+        "Nie je súčasťou vášho plánu"
+      ],
       "Open pagination": [
         "Otvoriť stránkovanie"
       ],
@@ -5964,6 +6029,9 @@
       "Unlock ${ brandNameJSX }": [
         "Odomknúť ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Odomknite Pass Plus"
+      ],
       "Unverified": [
         "Neoverená"
       ],
@@ -5973,8 +6041,14 @@
       "Upgrade to check for compromised passwords": [
         "Aktualizujte, aby ste skontrolovali, či nie sú vaše heslá ohrozené"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Ak chcete kontrolovať neaktívne 2FA, zvýšte úroveň"
+      ],
       "Upgrade to check for reused passwords": [
         "Aktualizujte, aby ste skontrolovali, či sa heslá nepoužívajú opakovane"
+      ],
+      "Upgrade your plan": [
+        "Zvýšiť úroveň plánu"
       ],
       "Upload": [
         "Nahrať"
@@ -6167,6 +6241,9 @@
       ],
       "A description of the problem is required": [
         "Vyžaduje sa opis problému"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Prístupový token bol vytvorený, ale niektoré oprávnenia k trezorom sa nepodarilo použiť. Skúste to znova pomocou možnosti Spravovať prístup k trezorom."
       ],
       "Addresses already invited.": [
         "Adresy už boli pozvané."

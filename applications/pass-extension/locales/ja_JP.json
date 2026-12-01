@@ -349,11 +349,11 @@
       "Edit vault": [
         "保管庫を編集"
       ],
-      "Enable": [
-        "有効化する"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } を有効にする"
+      ],
+      "Enable offline mode": [
+        "オフラインモードを有効にする"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "エイリアスを有効にして、このエイリアスに送信されたメールを受信する"
@@ -394,14 +394,14 @@
       "Get mobile apps": [
         "モバイルアプリを入手する"
       ],
-      "Get Pass Business": [
-        "Business Passを入手する"
-      ],
       "Get Pass Plus": [
         "Pass Plusを入手"
       ],
       "Get Started": [
         "始めましょう"
+      ],
+      "Got it": [
+        "はい"
       ],
       "Hide": [
         "非表示"
@@ -1644,6 +1644,9 @@
       "${ forwardedEmailsCount } forwarded": [
         "${ forwardedEmailsCount }件の転送済み"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size }個が選択済み"
+      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail }様がお客様の管理するグループとアイテムを共有することを希望しています。"
       ],
@@ -1716,9 +1719,6 @@
       "${ row.breachCount } breach detected": [
         "${ row.breachCount } 件の違反が検出されました"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size }個を選択済み"
-      ],
       "${ trialDaysLeft } day left": [
         "残り ${ trialDaysLeft } 日"
       ],
@@ -1772,6 +1772,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "アクセストークンは${ passCliLink }と併用することで、CI/CDを自動化したり、AIエージェントに業務の実行に必要なスコープ付きアクセス権を付与したりできます。"
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "インターネットに接続できない場合や、${ BRAND_NAME } のサーバーに接続できない場合でも、${ PASS_SHORT_APP_NAME } のデータにアクセスできます。"
       ],
       "Access your passwords on the go with our mobile apps.": [
         "モバイルアプリで外出先からパスワードにアクセス。"
@@ -1926,6 +1929,9 @@
       "Choose a saved passkey to sign-in to ${ domain }": [
         "${ domain } にサインインするための保存されたパスキーを選択してください"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "「${ token.Name }」の保管庫を選択し、それぞれに閲覧者または編集者を設定してください。管理者のアクセス権(ある場合)は読み取り専用で表示されます。"
+      ],
       "Close this window in order to use a security key or another passkey.": [
         "セキュリティ キーまたは別のパスキーを使用するには、このウィンドウを閉じます。"
       ],
@@ -1937,6 +1943,9 @@
       ],
       "Congratulations, your access has been confirmed": [
         "おめでとうございます。アクセスが確認されました"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "アクセストークンを作成し、${ PASS_APP_NAME } をプログラムから利用するには管理者にお問い合わせください。"
       ],
       "Copied to clipboard": [
         "クリップボードにコピーされました"
@@ -2322,6 +2331,9 @@
       "No network connection": [
         "ネットワーク接続がありません"
       ],
+      "No vault access": [
+        "保管庫にアクセスできません"
+      ],
       "No vaults available.": [
         "利用可能な保管庫がありません。"
       ],
@@ -2357,6 +2369,9 @@
       ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Safari の設定を開き、${ PASS_APP_NAME } を見つけ、「権限」に進み、サイトの権限を有効にしてください。"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "任意です。保管庫を選択し、それぞれに役割を設定してください。「閲覧者」は読み取り専用、「編集者」はアイテムの作成・編集・削除ができますが、保管庫の共有やメンバーの管理はできません。後から変更できます。"
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "当社のアラートは安全性を優先しています。侵害された情報を認識できない場合は、このレポートを無視してください。"
@@ -2613,9 +2628,6 @@
       "Select destination vault": [
         "移動先の保管庫を選択"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "「${ token.Name }」が読み取り可能な保管庫を選択してください。"
-      ],
       "Select where you want your imported vaults to be saved.": [
         "インポートした保管庫を保存する場所を選択してください。"
       ],
@@ -2736,6 +2748,9 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "この機能は現在Linux上で実験中です。システムが最新の状態であることを確認してください。"
       ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "現在のプランではこの機能はサポートされていません。プランをアップグレードすると、組織でこの機能を利用できるようになります。"
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "この機能を使用するには、セットアップ中に${ PASS_APP_NAME }デスクトップアプリがインストールされ、起動している必要があります。"
       ],
@@ -2762,9 +2777,6 @@
       ],
       "This setting is enforced by your organization": [
         "この設定は組織によって強制されています"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "このトークンは、選択した保管庫に対する読み取り専用のアクセス権を取得します。アイテムの読み取りはできますが、編集、保管庫の共有、他のユーザーの招待はできません。これは後で変更できます。"
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "この保管庫は現在誰とも共有されていません。他の人と共有するために人々を招待してください。"
@@ -2801,6 +2813,9 @@
       ],
       "Unconfigured": [
         "未構成"
+      ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "無制限のエイリアス、2段階認証、ダークウェブモニター"
       ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "無制限の非表示ide-my-emailエイリアスと高度なエイリアス管理"
@@ -2858,6 +2873,9 @@
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
         "複数保管庫を作成するには有料プランへアップグレードしてください。"
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "プランをアップグレードすると、アクセストークンを作成し、${ PASS_APP_NAME } をプログラムから利用できるようになります。"
       ],
       "Use biometrics to unlock": [
         "生体認証でロック解除"
@@ -2936,6 +2954,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "セカンドパスワードを使用して、${ PASS_SHORT_APP_NAME }にオフラインでアクセスできるようになりました"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "${ BRAND_NAME } Passの設定で、いつでもオフラインモードを有効にできます"
       ],
       "You cannot change the mailboxes for this alias.": [
         "このエイリアスのメールボックスを変更することはできません。"
@@ -3580,6 +3601,9 @@
       "Imported on : ": [
         "インポート場所: "
       ],
+      "In the past week": [
+        "最近1週間以内"
+      ],
       "Include numbers": [
         "数字を含める"
       ],
@@ -3645,9 +3669,6 @@
       ],
       "Last updated": [
         "最終更新"
-      ],
-      "Last week": [
-        "先週"
       ],
       "Latest import": [
         "最新のインポート"
@@ -4299,11 +4320,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "組織には 2FA が必要です"
-      ],
-      "SSO integration": [
-        "SSO 統合"
+      "Advanced account protection": [
+        "高度なアカウント保護"
       ]
     },
     "Notification": {
@@ -4768,6 +4786,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access tokens are not included in your plan": [
+        "現在のプランにはアクセストークンが含まれていません"
+      ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "アクセストークンには${ PASS_APP_NAME } Plusが必要です"
       ],
@@ -5098,6 +5119,9 @@
       "No shared secure links": [
         "共有セキュアリンクはありません"
       ],
+      "Not included in your plan": [
+        "現在のプランには含まれていません"
+      ],
       "Open pagination": [
         "ページネーションを開く"
       ],
@@ -5248,6 +5272,9 @@
       "Unlock ${ brandNameJSX }": [
         "${ brandNameJSX } のロックを解除します"
       ],
+      "Unlock Pass Plus": [
+        "Pass Plusを利用する"
+      ],
       "Unverified": [
         "未認証"
       ],
@@ -5256,6 +5283,12 @@
       ],
       "Upgrade to check for compromised passwords": [
         "アップグレードして漏洩したパスワードを確認"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "プランをアップグレードして2要素認証が無効になっている項目を確認する"
+      ],
+      "Upgrade your plan": [
+        "プランをアップグレード"
       ],
       "URL matching": [
         "URL一致"
@@ -5391,6 +5424,9 @@
       ],
       "A description of the problem is required": [
         "問題の説明が必要"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "アクセストークンを作成しましたが、一部の保管庫の権限を適用できませんでした。「保管庫へのアクセスを管理」からもう一度お試しください。"
       ],
       "Addresses already invited.": [
         "アドレスは既に招待されています。"

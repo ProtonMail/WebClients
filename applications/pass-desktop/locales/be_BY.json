@@ -331,6 +331,9 @@
       "Dismiss": [
         "Адхіліць"
       ],
+      "Dismiss notification": [
+        "Адхіліць апавяшчэнне"
+      ],
       "Do not show again": [
         "Больш не паказваць"
       ],
@@ -367,11 +370,11 @@
       "Edit vault": [
         "Рэдагаваць сховішча"
       ],
-      "Enable": [
-        "Уключыць"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Уключыць ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Enable offline mode": [
+        "Уключыць рэжым па-за сеткай"
       ],
       "Enable this alias to receive emails sent to this alias": [
         "Уключыць гэты псеўданім і зноў пачаць атрымліваць лісты, якія адпраўляюцца на яго"
@@ -415,9 +418,6 @@
       "Get mobile apps": [
         "Атрымаць мабільныя праграмы"
       ],
-      "Get Pass Business": [
-        "Атрымаць Pass Business"
-      ],
       "Get Pass Plus": [
         "Атрымаць Pass Plus"
       ],
@@ -429,6 +429,9 @@
       ],
       "Go to today": [
         "Перайсці да сённяшняга дня"
+      ],
+      "Got it": [
+        "Зразумела"
       ],
       "Hide": [
         "Схаваць"
@@ -655,6 +658,9 @@
       "Remove member": [
         "Выдаліць удзельніка"
       ],
+      "Remove passkey": [
+        "Выдаліць ключ доступу"
+      ],
       "Rename": [
         "Перайменаваць"
       ],
@@ -798,6 +804,9 @@
       ],
       "To mailbox": [
         "У паштовую скрыню"
+      ],
+      "Toggle section": [
+        "Пераключыць раздзел"
       ],
       "Transfer aliases": [
         "Перадаць псеўданімы"
@@ -1027,6 +1036,9 @@
       "This account is vulnerable, visit the service and change your password.": [
         "Гэты ўліковы запіс з'яўляецца ўразлівым. Наведайце сэрвіс і змяніце пароль."
       ],
+      "This login uses the same password as another item.": [
+        "Гэты запіс уваходу выкарыстоўвае той жа пароль, што і іншы элемент."
+      ],
       "This service offers 2FA. Enable it for added account security.": [
         "Гэты сэрвіс прапануе 2ФА. Уключыце гэту функцыю, каб дадаць бяспеку ўліковаму запісу."
       ],
@@ -1052,6 +1064,12 @@
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "${ PASS_APP_NAME } своечасова не адказвае."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } не адказвае."
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "Не ўдалося прааналізаваць файл ${ provider }. ${ errorDetail }"
       ],
@@ -1761,6 +1779,9 @@
         "${ forwardedEmailsCount } пераслана",
         "${ forwardedEmailsCount } пераслана"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } выбрана"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Гэта не перашкаджае праглядальнікам атрымліваць паролі іншымі спосабамі."
       ],
@@ -1784,6 +1805,9 @@
         "${ n } элементы",
         "${ n } элементаў",
         "${ n } элементаў"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } хоча разблакіраваць пашырэнне для браўзера"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } заўсёды будзе даступны"
@@ -1829,9 +1853,6 @@
         "Выяўлена ${ row.breachCount } парушэнні",
         "Выяўлена ${ row.breachCount } парушэнняў",
         "Выяўлена ${ row.breachCount } парушэнняў"
-      ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } выбрана"
       ],
       "(${ memberCount } member)": [
         "(${ memberCount } удзельнік)",
@@ -2445,6 +2466,9 @@
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Ключы SSH не знойдзены ў ${ PASS_SHORT_APP_NAME }. Стварыце элементы ключа SSH, каб выкарыстоўваць з агентам."
       ],
+      "No vault access": [
+        "Няма доступу да сховішча"
+      ],
       "No vaults available.": [
         "Няма даступных сховішчаў."
       ],
@@ -2745,9 +2769,6 @@
       "Select destination vault": [
         "Выберыце мэтавае сховішча"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Выберыце сховішчы, якія можа прачытаць \"${ token.Name }\"."
-      ],
       "Select vault to share": [
         "Выберыце сховішча для абагульвання"
       ],
@@ -2916,9 +2937,6 @@
       "This setting is enforced by your organization": [
         "Гэта налада ўжываецца прымусова вашай арганізацыяй"
       ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Гэты токен дае доступ толькі на чытанне для сховішчаў, якія вы выбралі. Ён можа чытаць элементы, але не можа рэдагаваць іх, абагульваць сховішчы або запрашаць іншых. Гэта можна змяніць пазней."
-      ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Сховішча пакуль не з'яўляецца агульнадаступным. Запрасіце карыстальнікаў, каб абагуліць яго з іншымі."
       ],
@@ -2964,6 +2982,9 @@
       "Unconfigured": [
         "Несканфігурыравана"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Неабмежаваная колькасць псеўданімаў, 2ФА і назіранне за Dark Web"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Неабмежаваная колькасць псеўданімаў hide-my-email і пашыранае кіраванне псеўданімам"
       ],
@@ -2981,6 +3002,9 @@
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
         "Разблакіраваць ${ PASS_SHORT_APP_NAME } з дапамогай другога пароля"
+      ],
+      "unlock the browser extension": [
+        "разблакіраваць пашырэнне браўзера"
       ],
       "Unpinning item...": [
         "Адмацаванне элемента..."
@@ -3035,9 +3059,6 @@
       ],
       "Verification code sent.": [
         "Код спраўджання адпраўлены."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Праглядайце свае элементы ${ PASS_SHORT_APP_NAME } па-за сеткай. Патрабуе ўключанай аўтарызацыі па паролі."
       ],
       "Viewer": [
         "Праглядальнік"
@@ -3814,6 +3835,9 @@
       "Imported on : ": [
         "Імпартавана:"
       ],
+      "In the past week": [
+        "На мінулым тыдні"
+      ],
       "Include numbers": [
         "Уключаць лічбы"
       ],
@@ -3888,9 +3912,6 @@
       ],
       "Last updated": [
         "Апошняе абнаўленне"
-      ],
-      "Last week": [
-        "Мінулы тыдзень"
       ],
       "Latest import": [
         "Апошняе імпартаванне"
@@ -4607,11 +4628,35 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Патрабаванне 2ФА для арганізацыі"
+      "Advanced account protection": [
+        "Пашыраная абарона ўліковага запісу"
       ],
-      "SSO integration": [
-        "Інтэграцыя SSO"
+      "Command line interface (CLI)": [
+        "Інтэрфейс каманднага радка (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Падрабязныя журналы актыўнасці"
+      ],
+      "Enterprise policies": [
+        "Палітыкі прадпрыемства"
+      ],
+      "File attachment": [
+        "Далучаныя файлы"
+      ],
+      "Folders and subfolders": [
+        "Папкі і падпапкі"
+      ],
+      "Group sharing": [
+        "Сумеснае выкарыстанне"
+      ],
+      "SIEM integration": [
+        "Інтэграцыя SIEM"
+      ],
+      "SSH agent": [
+        "Агент SSH"
+      ],
+      "SSO and SCIM": [
+        "SSO і SCIM"
       ]
     },
     "Notification": {
@@ -4765,6 +4810,11 @@
       ],
       "You can attach files to items for a better organization": [
         "Вы можаце далучаць файлы да элементаў для лепшай арганізацыі"
+      ]
+    },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Атрымаць ${ planName }"
       ]
     },
     "PassOnboardingOffer": {
@@ -5105,6 +5155,9 @@
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access tokens are not included in your plan": [
+        "Токены доступу не ўключаны ў ваш тарыфны план"
       ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Токены доступу патрабуюць ${ PASS_APP_NAME } Plus"
@@ -5466,6 +5519,9 @@
       "No shared secure links": [
         "Няма абагуленых бяспечных спасылак"
       ],
+      "Not included in your plan": [
+        "Не ўваходзіць у ваш тарыфны план"
+      ],
       "Open pagination": [
         "Паказваць нумарацыю старонак"
       ],
@@ -5646,6 +5702,9 @@
       "Unlock ${ brandNameJSX }": [
         "Разблакіроўка ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Разблакіроўка Pass Plus"
+      ],
       "Unverified": [
         "Неправерана"
       ],
@@ -5655,8 +5714,14 @@
       "Upgrade to check for compromised passwords": [
         "Палепшыце, каб праверыць скампраметаваныя паролі"
       ],
+      "Upgrade to check for inactive 2FAs": [
+        "Палепшыце, каб праверыць неактыўныя 2ФА"
+      ],
       "Upgrade to check for reused passwords": [
         "Палепшыце, каб праверыць наяўнасць паўторна выкарыстаных пароляў"
+      ],
+      "Upgrade your plan": [
+        "Паляпшэнне вашага тарыфнага плана"
       ],
       "URL matching": [
         "Супадзенне URL-адраса"

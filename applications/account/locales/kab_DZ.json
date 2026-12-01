@@ -1082,6 +1082,9 @@
         "${ users } n useqdac",
         "${ users } yiseqdacen"
       ],
+      "Users": [
+        "Iseqdacen"
+      ],
       "Writing assistant": [
         "Amallal n tira"
       ],
@@ -1596,6 +1599,14 @@
       ],
       "Expand": [
         "Snefli"
+      ]
+    },
+    "collider_2025: feature": {
+      "Basic chat history": [
+        "Azray n udiwenni agejdan"
+      ],
+      "Unlimited daily chats": [
+        "Idiwenniten n yal ass war tilisa"
       ]
     },
     "color": {
@@ -2773,6 +2784,9 @@
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Tzemreḍ ad d-tketreḍ tidyanin s umasal (afaylu ICS).\nAfaylu ilaq ad yesɛu teɣzi tafellayt n ${ MAX_IMPORT_FILE_SIZE_STRING } rnu ad yili deg-s alamma ${ MAX_IMPORT_EVENTS_STRING } n tedyanin.\nMa yella afaylu-inek·inem meqqar aṭas, ttxil-k·m bḍu-t d ifuyla meẓẓiyen."
+      ],
+      "You've connected one external account address to ${ MAIL_APP_NAME }.": [
+        "Teqqneḍ yiwet n tansa n umiḍan azɣaray ɣer ${ MAIL_APP_NAME }."
       ]
     },
     "description": {
@@ -2906,9 +2920,6 @@
       ],
       "**Simple and user-friendly:** import your files and setup in minutes": [
         "**D aḥerfi, d afessas i useqdec:** kter ifuyla-k⋅m, tsestbeḍ kullec ɣef tikkelt"
-      ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "Rnu ɣer ugar n 50,000 n tuddsiwin yesfaydin yakan seg tɣellist n ${ BRAND_NAME }"
       ]
     },
     "driveplus2024: Deal details": {
@@ -3675,6 +3686,9 @@
       ],
       "customer support": [
         "tallalt tudmawant"
+      ],
+      "Family plans do not currently support external accounts. Create a ${ BRAND_NAME } address before joining. ${ link }": [
+        "Iɣawasen n twacult ur ssedduyen ara tura imiḍanen izɣarayen. Snulfu-d tansa ${ BRAND_NAME } uqbel ad terneḍ ɣer-s. ${ link }"
       ],
       "Invitation from ${ invitation.OrganizationName }": [
         "Tinubga seg ${ invitation.OrganizationName }"
@@ -4510,6 +4524,9 @@
       "${ fileName }: low-resolution preview": [
         "${ fileName }: taskant s ucegger adday"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ n } address": [
         "${ n } tansa",
         "${ n } tansiwin"
@@ -4591,6 +4608,9 @@
       ],
       "active": [
         "urmid"
+      ],
+      "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
+        "Rnu ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
       ],
       "add a recovery method": [
         "rnu tarrayt n tririt"
@@ -4726,6 +4746,10 @@
       ],
       "Create a label for the imported messages, a time range for this import, and the labels you would like to import.": [
         "Rnu tabzimt i yiznan i d-yettwaketren, azilal n wakud i uktar-a akked tebzimin i tebɣiḍ ad tketreḍ."
+      ],
+      "Create a secure cloud for ${ memberCount } member": [
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n uɛeggal",
+        "Snulfu-d asigna aɣelsan i ${ memberCount } n yiɛeggalen"
       ],
       "Create and manage sub-accounts and assign them email addresses on your custom domain.": [
         "Rnu udiɣ sefrek imiḍanen isnawanen sakin mudd-asen tansiwin-nsen n yimayl ɣef taɣulit-ik tudmawant."
@@ -5556,6 +5580,9 @@
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Yessefk ad tesɛuḍ takarḍa n usmad neɣ amiḍan n tbanka yeqqnen akked umiḍan-inek/m PayPal akken ad ternuḍ tarrayt n uxelleṣ."
       ],
+      "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
+        "Ad termseḍ arraz n usmad 1 n wayyur sdeffir ma yelteɣ umdakkel-ik ɣer uɣawas aseggasan, akked 2 n wayyuren sdeffir ma yelteɣ ɣer uɣawas ayyuran."
+      ],
       "Your ${ BRAND_NAME } Account is associated with ${ externalEmailAddress }.": [
         "Amiḍan-ik·im ${ BRAND_NAME } icudd ɣer ${ externalEmailAddress }."
       ],
@@ -5887,6 +5914,9 @@
       ],
       "Composer shortcuts": [
         "Inegzumen uddisen"
+      ],
+      "Desktop app navigation": [
+        "Tunigin deg usnas n tnarit"
       ],
       "Folder shortcuts": [
         "Inegzumen n ukaram"
@@ -6667,6 +6697,9 @@
       "To: ${ toEmail }": [
         "I: ${ toEmail }"
       ],
+      "Transactions": [
+        "Tinigawin"
+      ],
       "Two-password mode": [
         "Askar n sin-wawalen-uffiren"
       ],
@@ -6922,6 +6955,9 @@
       "Request an invite": [
         "Suter tinubga"
       ],
+      "Resume now": [
+        "Kemmel tura"
+      ],
       "settings": [
         "iɣewwaren"
       ],
@@ -7063,6 +7099,9 @@
       ]
     },
     "mail_signup_2024: Info": {
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
+      ],
       "for ${ price }": [
         "i ${ price }"
       ],
@@ -7078,6 +7117,11 @@
     "mailtrial2024: Info": {
       "Get ${ planTitle } for ${ discountedPriceElement }": [
         "Awi ${ planTitle } i ${ discountedPriceElement }"
+      ]
+    },
+    "meet_2025: Addon": {
+      "${ price } per seat": [
+        "${ price } i teɣsert"
       ]
     },
     "meet_2025: Feature": {
@@ -7681,6 +7725,10 @@
       ]
     },
     "new_plans: Upsell attribute": {
+      "${ n } country": [
+        "${ n } tmurt",
+        "${ n } tmura"
+      ],
       "AES 256-bit VPN encryption": [
         "Awgelhen n AES 256-bit VPN"
       ],
@@ -8164,8 +8212,14 @@
       "Got it": [
         "Gziɣ-t"
       ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "Yedda ${ rate }\\% n tewsiwin:${ taxAmountElement }"
+      ],
       "MM/YY": [
         "MM/YY"
+      ],
+      "Taxes ${ rate }%": [
+        "Tiwsiwin ${ rate }%"
       ],
       "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
         "Atig yettwasenqsen s wudem uzzig yeṣleḥ i ${ subscriptionLength } n wayyur amezwaru.",
@@ -8372,6 +8426,11 @@
       ],
       "Work": [
         "Amahil"
+      ]
+    },
+    "Provider option": {
+      "Yahoo": [
+        "Yahoo"
       ]
     },
     "Recovery Email": {
@@ -10347,6 +10406,9 @@
       "Upgrade to ${ planName }": [
         "Leqqem ɣer ${ planName }"
       ],
+      "Upgrade to keep your premium benefits.": [
+        "Sali aswir akken ad teḥrzeḍ taseglut-ik tunnigt."
+      ],
       "Upgrade your privacy": [
         "Sali tabaḍnit-ik⋅im"
       ],
@@ -10524,6 +10586,9 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "Amiḍan-ik·im azɣaray yezmer ad yessaweḍ talast n tehri-ines n 24 yisragen. ${ BRAND_NAME } ad yeεreḍ ad ikemmel aktar s zzerb."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Tafyirt-ik n tririt d taqdimt. Awi-d yiwet tamaynut akken mazal ad tizmireḍ ad d-terreḍ isefka-ik."
       ]
     },
     "Tooltip; share calendar modal ": {
@@ -10848,6 +10913,9 @@
       ],
       "Your free trial ends on ${ textDate }. ${ action }": [
         "Aneɛruḍ-ik n baṭel ad ifakk deg ${ textDate }. ${ action }"
+      ],
+      "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
+        "Taremt-ik ad tfakk deg ${ textDate }. Ur tettxelliṣeḍ ara ma yella tsemmteḍ uqbel ${ textDate }.${ action }"
       ]
     },
     "Warning for domain modal": {

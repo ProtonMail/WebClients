@@ -337,9 +337,6 @@
       "Edit vault": [
         "Chỉnh sửa kho"
       ],
-      "Enable": [
-        "Kích hoạt"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Kích hoạt ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -382,9 +379,6 @@
       "Get mobile apps": [
         "Tải ứng dụng di động"
       ],
-      "Get Pass Business": [
-        "Nâng cấp Pass Business"
-      ],
       "Get Pass Plus": [
         "Nâng cấp Pass Plus"
       ],
@@ -396,6 +390,9 @@
       ],
       "Go to today": [
         "Đến ngày hôm nay"
+      ],
+      "Got it": [
+        "Đã hiểu"
       ],
       "Hide": [
         "Ẩn"
@@ -1641,9 +1638,6 @@
       "${ row.breachCount } breach detected": [
         "${ row.breachCount } rò rỉ đã dược phát hiện"
       ],
-      "${ selectedShareIds.size } selected": [
-        "Đã chọn ${ selectedShareIds.size }"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } thành viên)"
       ],
@@ -2442,9 +2436,6 @@
       "Select destination vault": [
         "Chọn kho đến"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Chọn các kho mà \"${ token.Name }\" có thể đọc."
-      ],
       "Select vault to share": [
         "Chọn kho để chia sẻ"
       ],
@@ -2603,9 +2594,6 @@
       ],
       "This setting is enforced by your organization": [
         "Cài đặt này do tổ chức quy định"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Mã thông báo này có quyền chỉ đọc đối với các kho được chọn. Nó có thể đọc các mục nhưng không thể chỉnh sửa chúng, chia sẻ kho hoặc mời người khác. Có thể thay đổi điều này sau."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Kho này hiện chưa được chia sẻ với ai. Để chia sẻ, hãy mời thêm người."
@@ -3463,9 +3451,6 @@
       "Last updated": [
         "Cập nhật lần cuối"
       ],
-      "Last week": [
-        "Tuần trước"
-      ],
       "Latest import": [
         "Lần nhập gần nhất"
       ],
@@ -4145,11 +4130,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Bắt buộc 2FA đối với tổ chức"
-      ],
-      "SSO integration": [
-        "Tích hợp SSO"
+      "Advanced account protection": [
+        "Bảo vệ tài khoản nâng cao"
       ]
     },
     "Notification": {

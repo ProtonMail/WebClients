@@ -543,6 +543,9 @@
       "Deleting label": [
         "Usuwanie etykiety"
       ],
+      "Deny": [
+        "Odmów"
+      ],
       "Deny access": [
         "Odmów dostęp"
       ],
@@ -1013,6 +1016,9 @@
       ],
       "Learn about recovery options": [
         "Dowiedz się więcej o opcjach odzyskiwania"
+      ],
+      "Learn how this works": [
+        "Dowiedz się, jak to działa"
       ],
       "Learn more": [
         "Dowiedz się więcej"
@@ -1599,6 +1605,9 @@
       "Spam": [
         "Spam"
       ],
+      "Special Offer": [
+        "Oferta specjalna"
+      ],
       "Start free trial": [
         "Rozpocznij darmową wersję próbną"
       ],
@@ -1640,6 +1649,9 @@
       ],
       "Switch or add account": [
         "Przełącz lub dodaj konto"
+      ],
+      "Switch to ${ planName }": [
+        "Zmień na ${ planName }"
       ],
       "Switch to free plan": [
         "Przełącz na darmowy plan"
@@ -2327,6 +2339,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
         "W okresie próbnym możesz mieć do ${ TRIAL_MAX_LUMO_SEATS } licencji ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "W trakcie okresu próbnego możesz korzystać z maksymalnie ${ TRIAL_MAX_SCRIBE_SEATS } licencji w asystencie pisania ${ LUMO_SHORT_APP_NAME }."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Możesz mieć do ${ TRIAL_MAX_SCRIBE_SEATS } miejsc Scribe w okresie próbnym."
@@ -3280,6 +3295,12 @@
         "${ users } użytkowników",
         "${ users } użytkowników",
         "${ users } użytkowników"
+      ],
+      "Amount due after trial": [
+        "Kwota należna po zakończeniu okresu próbnego"
+      ],
+      "Amount due now": [
+        "Do zapłaty teraz"
       ],
       "Started ${ formattedStartDate }": [
         "Rozpoczęto ${ formattedStartDate }"
@@ -5468,9 +5489,6 @@
       "Advanced protection that goes beyond industry standards": [
         "Zaawansowana ochrona, która wykracza poza standardy"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "Dołącz do ponad 50 000 organizacji, które korzystają z bezpieczeństwa ${ BRAND_NAME }"
-      ],
       "Protect sensitive business information and collaborate securely": [
         "Ochrona poufnych informacji biznesowych i bezpieczna współpraca"
       ],
@@ -6642,6 +6660,9 @@
       ],
       "Contact signature not verified": [
         "Podpis kontaktu nie został zweryfikowany"
+      ],
+      "Contact your administrator to start a migration.": [
+        "Aby rozpocząć migrację, skontaktuj się z administratorem."
       ],
       "Could not open created vault": [
         "Nie można otworzyć utworzonego sejfu"
@@ -8105,6 +8126,9 @@
       "Insert your security key into your device.": [
         "Włóż klucz bezpieczeństwa do swojego urządzenia."
       ],
+      "Require PIN for security key": [
+        "Wymagaj podania kodu PIN dla klucza bezpieczeństwa"
+      ],
       "Security key": [
         "Klucz bezpieczeństwa"
       ],
@@ -9267,6 +9291,9 @@
         "${ hasTwoFAMembersLength } / ${ canHaveTwoFAMembersLength } użytkowników niekorzystających z logowania SSO używa uwierzytelniania dwustopniowego, aby zalogować się do organizacji.",
         "${ hasTwoFAMembersLength } / ${ canHaveTwoFAMembersLength } użytkowników niekorzystających z logowania SSO używa uwierzytelniania dwustopniowego, aby zalogować się do organizacji."
       ],
+      "${ IDEAL_WERO_BRAND_NAME } mark": [
+        "Oznacz ${ IDEAL_WERO_BRAND_NAME }"
+      ],
       "${ invitedMemberCount } user needs to accept their invite to start receiving group emails.": [
         "${ invitedMemberCount } użytkownik musi zaakceptować zaproszenie, aby zacząć otrzymywać wiadomości grupowe.",
         "${ invitedMemberCount } użytkowników musi zaakceptować zaproszenie, aby zacząć otrzymywać wiadomości grupowe.",
@@ -9278,6 +9305,9 @@
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } zawiera asystenta pisania ${ BRAND_NAME } Scribe"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
       ],
       "${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME }": [
         "${ MAIL_APP_NAME } i ${ CALENDAR_APP_NAME }"
@@ -11124,6 +11154,9 @@
       "No payment is required at this time.": [
         "Płatność nie jest wymagana."
       ],
+      "No payment is required.": [
+        "Płatność nie jest wymagana."
+      ],
       "No results found": [
         "Nie znaleziono żadnych wyników"
       ],
@@ -12309,6 +12342,9 @@
       "We use 3-D Secure to protect your payments": [
         "Korzystamy z 3-D Secure, aby zabezpieczyć Twoje płatności"
       ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Nastąpi przekierowanie do strony ${ IDEAL_WERO_BRAND_NAME } w nowej karcie przeglądarki, gdzie można sfinalizować transakcję. Jeśli korzystasz z programów blokujących wyskakujące okienka, należy je wyłączyć przed przejściem dalej."
+      ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Zostaniesz przekierowany na stronę PayPal w celu dokończenia transakcji. Jeśli używasz opcji blokowania wyskakujących okien, wyłącz ją, aby kontynuować."
       ],
@@ -12359,6 +12395,15 @@
       ],
       "When notifications are enabled, we'll send an alert to your recovery email address if you have new messages in your ${ MAIL_APP_NAME } account.": [
         "Gdy powiadomienia są włączone, wyślemy ostrzeżenie na Twój pomocniczy adres e-mail, jeśli otrzymasz nowe wiadomości na swoim koncie ${ MAIL_APP_NAME }."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**. Your other email addresses won’t work for sign-in.": [
+        "Gdy logowanie jest ograniczone, można się zalogować wyłącznie przy użyciu nazwy użytkownika, **${ username }**, lub adresu **${ firstEmail }** albo **${ secondEmail }**. Pozostałe adresy e-mail nie będą działać przy logowaniu."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**. Your other email addresses won’t work for sign-in.": [
+        "Jeśli logowanie jest ograniczone, można zalogować się wyłącznie przy użyciu nazwy użytkownika, **${ username }**, lub adresów e-mail **${ firstEmail }**, **${ secondEmail }** lub **${ thirdEmail }**. Pozostałe adresy e-mail nie będą działać przy logowaniu."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**. Your other email addresses won’t work for sign-in.": [
+        "Gdy logowanie jest ograniczone, można się zalogować wyłącznie przy użyciu nazwy użytkownika, **${ username }**, lub adresu **${ firstEmail }**. Pozostałe adresy e-mail nie będą działać przy logowaniu."
       ],
       "When you cancel, your subscription won't be renewed, but you can still enjoy plan benefits until the end of the subscription period. After that, you will be downgraded to the ${ BRAND_NAME } Free plan.": [
         "Jeśli anulujesz subskrypcję, nie zostanie ona odnowiona, ale do końca jej okresu możesz z niej korzystać. Po tym czasie Twój plan zostanie obniżony do wersji ${ BRAND_NAME } Free."
@@ -12591,6 +12636,9 @@
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "Masz wersję próbną subskrypcji ${ planTitle }. Płatność nie jest wymagana. Subskrypcja zostanie automatycznie odnowiona na koniec wersji próbnej."
       ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "Masz otwartą fakturę ${ payInvoiceLink }"
+      ],
       "You have no calendars to export.": [
         "Nie masz żadnych kalendarzy do wyeksportowania."
       ],
@@ -12686,6 +12734,9 @@
         "Następnie zapłacisz co ${ renewCycle } miesiące ${ renewAmountStr }. Możesz anulować w dowolnym momencie.",
         "Następnie zapłacisz co ${ renewCycle } miesięcy ${ renewAmountStr }. Możesz anulować w dowolnym momencie.",
         "Następnie zapłacisz co ${ renewCycle } miesięcy ${ renewAmountStr }. Możesz anulować w dowolnym momencie."
+      ],
+      "You'll use it to sign in from then on. That's the only change.": [
+        "Od tej pory będziesz używać go do logowania. To jedyna zmiana."
       ],
       "You're now signed in on your TV.": [
         "Zalogowano się pomyślnie na telewizorze."
@@ -13135,6 +13186,9 @@
       "Cancel / close": [
         "Anuluj / zamknij"
       ],
+      "Close ${ LUMO_SHORT_APP_NAME }": [
+        "Zamknij ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Close draft": [
         "Zamknij szkic"
       ],
@@ -13245,6 +13299,9 @@
       ],
       "Next period": [
         "Następny okres"
+      ],
+      "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
+        "Otwórz ${ LUMO_SHORT_APP_NAME } / skupienie na polu wprowadzania danych"
       ],
       "Open command panel": [
         "Otwórz panel poleceń"
@@ -15697,6 +15754,9 @@
       "${ BRAND_NAME } Scribe writing assistant": [
         "Asystent pisania ${ BRAND_NAME } Scribe"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
       "Add ${ BRAND_NAME } Scribe writing assistant": [
         "Dodaj asystenta pisania ${ BRAND_NAME } Scribe"
       ],
@@ -15793,6 +15853,9 @@
       ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } liczby licencji"
+      ],
+      "${ price } per seat": [
+        "${ price } za licencję"
       ],
       "${ seats } ${ MEET_APP_NAME } seat": [
         "${ seats } licencja ${ MEET_APP_NAME }",
@@ -16461,6 +16524,12 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } i ${ PROTON_SENTINEL_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ],
       "${ n } calendar": [
         "${ n } kalendarz",
@@ -17896,6 +17965,9 @@
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
       ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
+      ],
       "Add a payment method": [
         "Dodaj metodę płatności"
       ],
@@ -17913,6 +17985,9 @@
       ],
       "help center": [
         "centrum pomocy"
+      ],
+      "If you continue after your trial,": [
+        "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
       ],
       "If you need help,": [
         "Jeśli potrzebujesz pomocy,"
@@ -18953,6 +19028,9 @@
       "Offer unavailable": [
         "Oferta niedostępna"
       ],
+      "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
+        "Zapłać za pomocą ${ IDEAL_WERO_BRAND_NAME }"
+      ],
       "Payment method required for the subscription to be activated after the trial ends.": [
         "Metoda płatności jest wymagana, aby aktywować subskrypcję po zakończeniu wersji próbnej."
       ],
@@ -19034,6 +19112,9 @@
       "This payment method will become your new default for all future renewals.": [
         "Metoda płatności stanie się domyślna dla przyszłych odnowień."
       ],
+      "This subscription can’t be completed right now. Please try again.": [
+        "W tej chwili nie można sfinalizować tej subskrypcji. Spróbuj ponownie."
+      ],
       "Timeout exceeded": [
         "Limit czasu został przekroczony"
       ],
@@ -19066,6 +19147,9 @@
       ]
     },
     "Payments.Error": {
+      "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
+        "Nie udało się zainicjować ${ IDEAL_WERO_BRAND_NAME }. Spróbuj ponownie później."
+      ],
       "Invalid card number": [
         "Numer karty jest nieprawidłowy"
       ],
@@ -24736,6 +24820,9 @@
       "Groups": [
         "Grupy"
       ],
+      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
+        "Uwaga: to konto Gmail jest powiązane z innym kontem ${ BRAND_NAME }"
+      ],
       "Help and feedback": [
         "Pomoc i opinia"
       ],
@@ -25351,6 +25438,9 @@
       "Spam, block, and allow lists": [
         "Lista spamu, zablokowanych i dozwolonych"
       ],
+      "Special offer": [
+        "Oferta specjalna"
+      ],
       "Special Offer": [
         "Oferta specjalna"
       ],
@@ -25374,6 +25464,9 @@
       ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Zwiększ bezpieczeństwo na wszystkich swoich urządzeniach dzięki ${ passPlusPlanName }. ${ upgradeButton }"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Subskrybuj ${ planTitle }"
       ],
       "Subscription": [
         "Subskrypcja"
@@ -25888,6 +25981,9 @@
       "For example, **password, qwerty**, etc.": [
         "Na przykład: **hasło, qwerty** itp."
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Wygeneruj hasło odzyskiwania, aby zabezpieczyć swoje konto przed utratą danych."
+      ],
       "Get productivity and security tips to help you make the most of ${ MAIL_APP_NAME } and beyond.": [
         "Otrzymuj wskazówki dotyczące produktywności i bezpieczeństwa, które pomogą Ci maksymalnie wykorzystać usługę ${ MAIL_APP_NAME } i nie tylko."
       ],
@@ -26079,6 +26175,9 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "Limit dobowy przepustowości konta zewnętrznego mógł zostać osiągnięty. ${ BRAND_NAME } spróbuje wznowić proces importowania najszybciej, jak będzie to możliwe."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
       ]
     },
     "tooltip": {
@@ -26576,6 +26675,9 @@
       ],
       "Writing assistant": [
         "Asystent pisania"
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nie możesz samodzielnie zmieniać swoich ról. Poproś innego administratora o ich zmianę."
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."

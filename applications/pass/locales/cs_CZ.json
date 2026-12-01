@@ -331,9 +331,6 @@
       "Edit vault": [
         "Upravit trezor"
       ],
-      "Enable": [
-        "Povolit"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Povolit ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -376,9 +373,6 @@
       "Get mobile apps": [
         "Získat mobilní aplikace"
       ],
-      "Get Pass Business": [
-        "Získat Pass Business"
-      ],
       "Get Pass Plus": [
         "Získejte Pass Plus"
       ],
@@ -387,6 +381,9 @@
       ],
       "Go back": [
         "Zpět"
+      ],
+      "Got it": [
+        "Rozumím"
       ],
       "Hide": [
         "Skrýt"
@@ -1694,9 +1691,6 @@
         "Zjištěno ${ row.breachCount } úniků informací",
         "Zjištěno ${ row.breachCount } úniků informací"
       ],
-      "${ selectedShareIds.size } selected": [
-        "${ selectedShareIds.size } vybráno"
-      ],
       "(${ memberCount } member)": [
         "(${ memberCount } člen)",
         "(${ memberCount } členové)",
@@ -2510,9 +2504,6 @@
       "Select destination vault": [
         "Vyberte cílový trezor"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Vyberte trezory, které může „${ token.Name }“ číst."
-      ],
       "Select vault to share": [
         "Vyberte trezor, který chcete sdílet"
       ],
@@ -2669,9 +2660,6 @@
       "This setting is enforced by your organization": [
         "Toto nastavení je vynuceno vaší organizací"
       ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Tento token získá přístup pouze pro čtení k trezorům, které vyberete. Může položky číst, ale nemůže je upravovat, sdílet trezory ani zvát ostatní. Toto nastavení můžete později změnit."
-      ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Tento trezor není v současné době s nikým sdílen. Pozvěte ostatní, se kterými chcete trezor sdílet."
       ],
@@ -2782,9 +2770,6 @@
       ],
       "Verification code sent.": [
         "Ověřovací kód byl odeslán."
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "Prohlédnout offline položky z ${ PASS_SHORT_APP_NAME }. Povolení vyžaduje heslo."
       ],
       "Viewer": [
         "Prohlížející"
@@ -3588,9 +3573,6 @@
       "Last updated": [
         "Naposledy aktualizováno"
       ],
-      "Last week": [
-        "Minulý týden"
-      ],
       "Latest import": [
         "Poslední import"
       ],
@@ -4267,11 +4249,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Vyžaduje 2FA pro organizaci"
-      ],
-      "SSO integration": [
-        "Integrace SSO"
+      "Advanced account protection": [
+        "Pokročilá ochrana účtu"
       ]
     },
     "Notification": {

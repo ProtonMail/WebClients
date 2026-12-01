@@ -560,6 +560,9 @@
       "Deleting label": [
         "جارٍ حذف التسمية"
       ],
+      "Deny": [
+        "رفض"
+      ],
       "Deny access": [
         "رفض الوصول"
       ],
@@ -1631,6 +1634,9 @@
       "Spam": [
         "البريد العشوائي"
       ],
+      "Special Offer": [
+        "عرض خاص"
+      ],
       "Start free trial": [
         "ابدأ الفترة التجريبية المجانية"
       ],
@@ -1672,6 +1678,9 @@
       ],
       "Switch or add account": [
         "التبديل أو إضافة حساب"
+      ],
+      "Switch to ${ planName }": [
+        "التبديل إلى ${ planName }"
       ],
       "Switch to free plan": [
         "الانتقال إلى الخطة المجانية"
@@ -1840,6 +1849,9 @@
       ],
       "View all reports": [
         "عرض كل التقارير"
+      ],
+      "View guide": [
+        "عرض الدليل"
       ],
       "View invoice": [
         "عرض الفاتورة"
@@ -2416,6 +2428,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
         "يمكنك الحصول على ما يصل إلى ${ TRIAL_MAX_LUMO_SEATS } مقعدًا في ${ LUMO_SHORT_APP_NAME } خلال الفترة التجريبية."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "يمكنك الحصول على ما يصل إلى ${ TRIAL_MAX_SCRIBE_SEATS } مقاعد لمساعد الكتابة من ${ LUMO_SHORT_APP_NAME } خلال الفترة التجريبية."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "يمكنك الحصول على ما يصل إلى ${ TRIAL_MAX_SCRIBE_SEATS } مقعد Scribe خلال الفترة التجريبية"
@@ -3410,6 +3425,15 @@
         "${ users } مستخدمين",
         "${ users } مستخدمين",
         "${ users } مستخدمين"
+      ],
+      "Amount due": [
+        "المبلغ المستحق"
+      ],
+      "Amount due after trial": [
+        "المبلغ المستحق بعد انتهاء الفترة التجريبية"
+      ],
+      "Amount due now": [
+        "المبلغ المستحق الآن"
       ],
       "Started ${ formattedStartDate }": [
         "بدأ في ${ formattedStartDate }"
@@ -5590,9 +5614,6 @@
       "Advanced protection that goes beyond industry standards": [
         "حماية متقدمة تتجاوز معايير الصناعة"
       ],
-      "Join the 50,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
-        "انضم إلى أكثر من 50,000 مؤسسة تستفيد بالفعل من أمان ${ BRAND_NAME }."
-      ],
       "Protect sensitive business information and collaborate securely": [
         "حماية المعلومات التجارية الحساسة والتعاون بشكل آمن"
       ],
@@ -6761,6 +6782,9 @@
       "Calendar limit reached": [
         "تم الوصول الى حد التقويم"
       ],
+      "Cannot verify the author of this file": [
+        "تعذّر التحقق من مؤلف هذا الملف."
+      ],
       "Checkout expired, please try again": [
         "انتهت صلاحية تسجيل الخروج، حاول مره اخرى"
       ],
@@ -6781,6 +6805,9 @@
       ],
       "Contact your administrator to start a migration.": [
         "تواصل مع مسؤول النظام لبدء عملية النقل."
+      ],
+      "Could not grant access to the organization key": [
+        "تعذّر منح صلاحية الوصول إلى مفتاح المؤسسة"
       ],
       "Could not open created vault": [
         "تعذّر فتح الخزنة التي تم إنشاؤها"
@@ -6978,6 +7005,9 @@
       "Label name cannot be empty.": [
         "لا يمكن أن يكون اسم التسمية فارغًا."
       ],
+      "Legacy public link cannot be updated. Please re-create a new public link.": [
+        "تعذّر تحديث الرابط العام القديم. يُرجى إنشاء رابط عام جديد."
+      ],
       "Maximum ${ displayMaxValue } allowed": [
         "الحد الأقصى المسموح به هو ${ displayMaxValue }"
       ],
@@ -7048,6 +7078,9 @@
       ],
       "Organization key must be activated to create non-private users": [
         "يجب تفعيل مفتاح المؤسسة لإنشاء مستخدمين غير خاصين"
+      ],
+      "Part of the file appears to be corrupted": [
+        "يبدو أن جزءًا من الملف تالف."
       ],
       "Password is required": [
         "كلمة المرور مطلوبة"
@@ -7319,6 +7352,9 @@
       "This folder name is not available. Please choose a different name.": [
         "اسم المجلد هذا غير متاح. يرجى اختيار اسم مختلف."
       ],
+      "This item is no longer shared": [
+        "لم يعد هذا العنصر مشتركًا"
+      ],
       "This label name is not available. Please choose a different name.": [
         "اسم التسمية هذا غير متاح. يرجى اختيار اسم مختلف."
       ],
@@ -7379,6 +7415,9 @@
       "Verification did not succeed, please try again in an hour.": [
         "لم تنجح عملية التحقق، يرجى المحاولة مرة أخرى بعد ساعة."
       ],
+      "Verification keys are not available": [
+        "مفاتيح التحقق غير متاحة."
+      ],
       "We couldn't sign you in": [
         "تعذر تسجيل دخولك"
       ],
@@ -7400,6 +7439,9 @@
       "You already added this holidays calendar": [
         "لقد أضفت تقويم العطلات هذا بالفعل"
       ],
+      "You do not have access to this item": [
+        "ليست لديك صلاحية الوصول إلى هذا العنصر."
+      ],
       "You have reached the maximum number of calendars.": [
         "بلغت الحد الأقصى من عدد الجداول الزمنية التي يمكنك إنشاؤها."
       ],
@@ -7417,6 +7459,9 @@
       ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "يجب توفر عنوان نطاق مخصَّص نشط لإنشاء رمز إرسال SMTP."
+      ],
+      "You reached the maximum number of connected addresses": [
+        "لقد بلغت الحد الأقصى لعدد العناوين المرتبطة"
       ],
       "You've reached the maximum character number. Please shorten your message.": [
         "لقد وصلت إلى الحد الأقصى لعدد الأحرف. يرجى تقصير رسالتك."
@@ -8249,6 +8294,9 @@
       ],
       "The security key request was cancelled or timed out. Please try again.": [
         "تم إلغاء طلب مفتاح الأمان أو انتهت مهلته. يرجى المحاولة مجددًا."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "لا يدعم هذا المتصفح مفاتيح الأمان. جرّب متصفحًا آخر."
       ],
       "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
         "تعذّر على جهازك إكمال طلب مفتاح الأمان. حاول مجددًا، أو قم بتسجيل المفتاح من جهاز آخر."
@@ -9515,6 +9563,9 @@
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "يتضمن ${ LUMO_APP_NAME } مساعد الكتابة ${ BRAND_NAME } Scribe"
       ],
+      "${ LUMO_APP_NAME } includes the writing assistant": [
+        "يتضمن ${ LUMO_APP_NAME } مساعد الكتابة"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "مساعد الكتابة من ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -10557,6 +10608,9 @@
       ],
       "Discount": [
         "خصم"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "إذا واصلت استخدام الخدمة بعد انتهاء الفترة التجريبية،"
       ],
       "Discover new features unlocked and start using them right away!": [
         "اكتشف الميزات الجديدة التي تم فتحها وابدأ في استخدامها على الفور!"
@@ -12719,6 +12773,9 @@
       "We'll email you once import is complete.": [
         "سنرسل لك بريدًا إلكترونيًا بمجرد اكتمال الاستيراد."
       ],
+      "We'll email you when your import is complete.": [
+        "سنرسل إليك رسالة عند اكتمال الاستيراد."
+      ],
       "We'll get back to you shortly.": [
         "سنعود إليك قريبًا."
       ],
@@ -13016,6 +13073,12 @@
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "لديك اشتراك تجريبي في ${ planTitle }. لا يلزم الدفع في هذا الوقت. سيتم تجديد اشتراكك تلقائيًا في نهاية الفترة التجريبية."
       ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "لديك فاتورة غير مدفوعة ${ payInvoiceLink }"
+      ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "لديك فاتورة غير مدفوعة بتاريخ ${ dueDate } ${ payInvoiceLink }"
+      ],
       "You have no calendars to export.": [
         "ليس هناك تقويمات لتصديرها."
       ],
@@ -13193,6 +13256,12 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "يتصل حساب Gmail الخاص بك بهذا العنوان في ${ MAIL_APP_NAME }"
+      ],
+      "Your Google Drive may be empty or contain only files that are not supported.": [
+        "قد يكون Google Drive فارغًا أو لا يحتوي إلا على ملفات غير مدعومة."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "بدأ الاستيراد، وسيتوقف مؤقتًا عند امتلاء مساحة التخزين. يمكنك الترقية الآن لاستيراد كل ملفاتك."
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "معلوماتك بأمان معنا. سنتواصل معك فقط عندما يكون ذلك مطلوباً لتقديم خدماتنا"
@@ -13692,6 +13761,9 @@
       ],
       "Next period": [
         "الفترة التالية"
+      ],
+      "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
+        "فتح ${ LUMO_SHORT_APP_NAME } / التركيز على حقل الإدخال"
       ],
       "Open command panel": [
         "فتح لوحة الأوامر"
@@ -14409,6 +14481,9 @@
       ],
       "Days of the week": [
         "أيام الأسبوع"
+      ],
+      "Deals, offers, and marketing emails": [
+        "رسائل الصفقات والعروض والتسويق"
       ],
       "Default email address": [
         "عنوان البريد الإلكتروني الافتراضي"
@@ -16197,6 +16272,9 @@
       "Add ${ BRAND_NAME } Scribe writing assistant": [
         "أضف مساعد الكتابة ${ BRAND_NAME } Scribe"
       ],
+      "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "إضافة مساعد الكتابة ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Add-on with free trial": [
         "إضافة مع فترة تجريبية مجانية"
       ],
@@ -16990,6 +17068,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "مساعد الكتابة من ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "مساعد الكتابة ${ LUMO_SHORT_APP_NAME } مع صلاحيات وصول موسّعة"
       ],
       "${ n } calendars": [
         "${ n } تقويم",
@@ -18143,6 +18224,11 @@
         "قائمة التحقق من الاسترداد"
       ]
     },
+    "ngc_access_banner: action": {
+      "Try it now": [
+        "جرّبه الآن"
+      ]
+    },
     "ngc_access_banner: info": {
       "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
         "أصبح بإمكانك الآن الوصول إلى تطبيق ${ CALENDAR_APP_NAME } الجديد. ${ link }"
@@ -18505,6 +18591,9 @@
       "**Add a payment method** to keep using all of the features after your trial ends.": [
         "**أضف وسيلة دفع** لمواصلة استخدام جميع الميزات بعد انتهاء فترتك التجريبية."
       ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**يمكنك الإلغاء في أي وقت قبل ذلك.** وستتمكن من استخدام ${ planTitle } حتى انتهاء الفترة التجريبية مجانًا."
+      ],
       "Add a payment method": [
         "إضافة وسيلة دفع"
       ],
@@ -18528,6 +18617,9 @@
       ],
       "Once your full subscription starts...": [
         "بمجرد أن يبدأ اشتراكك الكامل..."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "يمكنك الإلغاء خلال 30 يومًا واسترداد جزء من المبلغ يتناسب مع المدة المتبقية."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "لا يزال بإمكانك الإلغاء في غضون 30 يومًا واسترداد المبلغ بشكل تناسبي."
@@ -19527,6 +19619,9 @@
       "Billing Country": [
         "بلد الفوترة"
       ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "عند التبديل، فإنك توافق على ${ termsLink }."
+      ],
       "Card number": [
         "رقم البطاقة"
       ],
@@ -19572,8 +19667,14 @@
       "Offer unavailable": [
         "العرض غير متوفر"
       ],
+      "Pay with ${ IDEAL_WERO_BRAND_NAME }": [
+        "ادفع باستخدام ${ IDEAL_WERO_BRAND_NAME }"
+      ],
       "Payment method required for the subscription to be activated after the trial ends.": [
         "طريقة الدفع مطلوبة لتفعيل الاشتراك بعد انتهاء الفترة التجريبية."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "يتعذّر التبديل إلى هذه الخطة للأسباب التالية:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "يُرجى إعادة تفعيل اشتراكك أولاً لتقليل عدد الإضافات."
@@ -19712,6 +19813,9 @@
       "Invalid security code": [
         "رمز أمان غير صالح"
       ],
+      "Please enter the account holder name": [
+        "يُرجى إدخال اسم صاحب الحساب"
+      ],
       "Something went wrong. Please try again later.": [
         "حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا."
       ],
@@ -19738,6 +19842,11 @@
       ],
       "Credits will be added to your balance": [
         "ستتم إضافة الأرصدة إلى رصيدك"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "قد يؤثر تغيير عنوان الفوترة في الضرائب على الفواتير المستقبلية."
       ]
     },
     "Payments.Lifetime Subscription": {
@@ -20230,6 +20339,11 @@
       ],
       "Secondary time zone": [
         "منطقة زمنية ثانوية"
+      ]
+    },
+    "Property": {
+      "attributes": [
+        "السمات"
       ]
     },
     "Property type": {
@@ -25614,6 +25728,9 @@
       "Groups": [
         "المجموعات"
       ],
+      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
+        "تنبيه: حساب Gmail هذا مرتبط بحساب آخر لدى ${ BRAND_NAME }."
+      ],
       "Help and feedback": [
         "المساعدة والملاحظات"
       ],
@@ -25837,6 +25954,9 @@
       ],
       "No need to empty the trash": [
         "لا حاجة لتفريغ المهملات"
+      ],
+      "Nothing to import": [
+        "لا توجد عناصر لاستيرادها"
       ],
       "Notifications": [
         "الإشعارات"
@@ -26281,6 +26401,9 @@
       ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "عزز الحماية على جميع أجهزتك باستخدام ${ passPlusPlanName }. ${ upgradeButton }"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "اشترك في ${ planTitle }"
       ],
       "Subscription": [
         "الاشتراك"
@@ -27529,6 +27652,9 @@
       ],
       "This will create a new ${ MAIL_APP_NAME } address.": [
         "سيؤدي هذا إلى إنشاء عنوان ${ MAIL_APP_NAME } جديد."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "قم بالترقية إلى خطة تدعم أدوار المشرفين لاستخدامها."
       ],
       "User created": [
         "تم إنشاء المستخدم"

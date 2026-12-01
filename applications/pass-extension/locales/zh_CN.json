@@ -355,9 +355,6 @@
       "Edit vault": [
         "编辑保险库"
       ],
-      "Enable": [
-        "启用"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "启用 ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -400,14 +397,14 @@
       "Get mobile apps": [
         "获取移动应用"
       ],
-      "Get Pass Business": [
-        "获取 Pass Business"
-      ],
       "Get Pass Plus": [
         "获取 Pass Plus"
       ],
       "Get Started": [
         "立即体验"
+      ],
+      "Got it": [
+        "知道了"
       ],
       "Hide": [
         "隐藏"
@@ -1751,9 +1748,6 @@
       "${ row.breachCount } breach detected": [
         "检测到 ${ row.breachCount } 泄露"
       ],
-      "${ selectedShareIds.size } selected": [
-        "已选择 ${ selectedShareIds.size } 项"
-      ],
       "${ trialDaysLeft } day left": [
         "剩余 ${ trialDaysLeft } 天"
       ],
@@ -2672,9 +2666,6 @@
       "Select destination vault": [
         "选择目标保险库"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "选择“${ token.Name }”可以读取的保险库"
-      ],
       "Select where you want your imported vaults to be saved.": [
         "选择您想要保存导入的保险库。"
       ],
@@ -2825,9 +2816,6 @@
       "This setting is enforced by your organization": [
         "此设置由您的组织执行"
       ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "此令牌对您选择的保险库拥有只读权限。它可以读取项目，但无法编辑项目、共享保险库或邀请其他人。您之后可以更改此设置。"
-      ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "该保险库目前未与任何人共享。请与他人共享。"
       ],
@@ -2953,9 +2941,6 @@
       ],
       "Verification code sent.": [
         "验证码已发送。"
-      ],
-      "View your ${ PASS_SHORT_APP_NAME } items offline. Requires your password to enable.": [
-        "离线查看您的 ${ PASS_SHORT_APP_NAME } 项目，这需要您的密码才能启用。"
       ],
       "Viewer": [
         "查看者"
@@ -3714,9 +3699,6 @@
       "Last updated": [
         "上次更新于"
       ],
-      "Last week": [
-        "上周"
-      ],
       "Latest import": [
         "最近一次导入"
       ],
@@ -4358,11 +4340,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "可要求机构全员开启 2FA"
-      ],
-      "SSO integration": [
-        "SSO 集成"
+      "Advanced account protection": [
+        "高级账户保护"
       ]
     },
     "Notification": {

@@ -523,6 +523,9 @@
       "Submit": [
         "Отправить"
       ],
+      "Subscribe": [
+        "Подписаться"
+      ],
       "Subscribe now": [
         "Подписаться сейчас"
       ],
@@ -3474,12 +3477,6 @@
         "Затем каждые ${ renewCycle } месяцев вам будет выставляться счет на ${ renewAmountStr }. Вы можете отменить подписку в любое время.",
         "Затем каждые ${ renewCycle } месяца вам будет выставляться счет на ${ renewAmountStr }. Вы можете отменить подписку в любое время."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Вы собираетесь отклонить приглашение присоединиться к альбому ${ invitationName }. Если вы продолжите, вы не сможете получить доступ к нему, пока владелец не пригласит вас снова. Вы уверены, что хотите продолжить?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Вы собираетесь отклонить приглашение присоединиться к папке ${ invitationName }. Если вы продолжите, вы не сможете получить доступ к нему, пока владелец не пригласит вас снова. Вы уверены, что хотите продолжить?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Вы собираетесь отклонить приглашение присоединиться к элементу ${ invitationName }. Если вы продолжите, вы не сможете получить доступ к нему, пока владелец не пригласит вас снова. Вы уверены, что хотите продолжить?"
       ],
@@ -5000,17 +4997,8 @@
       "Document restored from trash": [
         "Документ восстановлен из корзины"
       ],
-      "Failed to accept share invitation": [
-        "Не удалось принять приглашение на использование общего ресурса"
-      ],
-      "Failed to load invitation details": [
-        "Не удалось загрузить информацию о приглашении"
-      ],
       "Failed to load sharing details": [
         "Не удалось загрузить информацию о доступе"
-      ],
-      "Failed to reject share invitation": [
-        "Не удалось отклонить приглашение на использование общего ресурса"
       ],
       "Failed to rename document": [
         "Не удалось переименовать документ"
@@ -5047,12 +5035,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Настройка обновлена. Редакторы не могут изменять разрешения или делиться ссылкой."
-      ],
-      "Share invitation accepted successfully": [
-        "Приглашение на использование общего ресурса успешно принято"
-      ],
-      "Share invitation declined": [
-        "Приглашение поделиться отклонено"
       ],
       "The link to your item was deleted": [
         "Ссылка на ваш элемент удалена"

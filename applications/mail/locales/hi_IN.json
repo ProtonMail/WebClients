@@ -6943,6 +6943,10 @@
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } को ${ formattedTime } बजे"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } दिन",
+        "${ daysRemaining } दिन"
+      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } बातचीत को इस रूप में लेबल किया जाएगा:",
         "${ elementsCount } बातचीत को इस रूप में लेबल किया जाएगा:"
@@ -7209,9 +7213,6 @@
       "1 vault per user": [
         "प्रति यूज़र 1 तिजोरी"
       ],
-      "A new or separate address": [
-        "एक नया या अलग पता"
-      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "एक ${ BRAND_NAME } खाता सत्यापित करने के लिए सिर्फ एक फोन नंबर इस्तेमाल हो सकता है"
       ],
@@ -7223,9 +7224,6 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "रिमोट काम करते समय एक सुरक्षित कनेक्शन आवश्यक है। एक VPN कंपनी के डेटा को साइबर खतरों से बचाता है और आपके काम को प्राइवेट रखता है।"
-      ],
-      "A specific feature (tell us)": [
-        "एक विशिष्ट सुविधा (हमें बताएं)"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "सिर्फ एक यूज़रनेम, मेलबॉक्स और इंसान से जुड़े खाते को यूज़र कहते हैं।"
@@ -8037,12 +8035,6 @@
       "How hide-my-email aliases works": [
         "hide-my-email उर्फ़ कैसे काम करते हैं"
       ],
-      "I didn't have one": [
-        "मेरे पास एक नहीं था"
-      ],
-      "I use other Proton products": [
-        "मैं अन्य Proton उत्पादों का उपयोग करता हूँ"
-      ],
       "I'll go through last week's mail and pull out what actually needs a reply, so you can deal with it in one go.": [
         "पिछले हफ्ते का मेल देखकर जिनका जवाब देना ज़रूरी है, वे अलग कर दिए जाएंगे, ताकि आप सब एक साथ निपटा सकें।"
       ],
@@ -8199,9 +8191,6 @@
       ],
       "Learn what to do ${ dataLeakedLink }": [
         "जानें कि क्या करना है ${ dataLeakedLink }"
-      ],
-      "Leave Big Tech": [
-        "बिग टेक छोड़ें"
       ],
       "Left to Right": [
         "बाएं से दाएं"
@@ -8371,9 +8360,6 @@
       "No action selected": [
         "कोई एक्‍शन नहीं चुना गया है"
       ],
-      "No ads": [
-        "कोई विज्ञापन नहीं"
-      ],
       "No booking pages yet": [
         "अभी कोई बुकिंग पेज नहीं है"
       ],
@@ -8514,9 +8500,6 @@
       ],
       "Organization size": [
         "संगठन का साइज़"
-      ],
-      "Other (tell us)": [
-        "अन्य (हमें बताएं)"
       ],
       "Other accounts": [
         "अन्य खाते"
@@ -8668,9 +8651,6 @@
       ],
       "Protect your email from being leaked to mailing lists or spammers with ${ hideMyEmailAliasesLink }.": [
         "${ hideMyEmailAliasesLink } के साथ अपने ईमेल को मेलिंग सूचियों या स्पैमर्स को लीक होने से बचाएं।"
-      ],
-      "Protection from hackers and leaks": [
-        "हैकर्स और लाइक से सुरक्षा"
       ],
       "Public sharing of documents is not yet supported.": [
         "दस्तावेज़ों को सार्वजनिक रूप से शेयर करना अभी समर्थित नहीं है।"
@@ -8977,9 +8957,6 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "कुछ वेबसाइटें और स्ट्रीमिंग सेवाएं क्षेत्र के आधार पर सामग्री को ब्लॉक करती हैं। एक VPN आपको इन प्रतिबंधों को दरकिनार करने और इंटरनेट को स्वतंत्र रूप से एक्सेस करने की अनुमति देता है।"
       ],
-      "Someone recommended it": [
-        "किसी ने इसकी सिफारिश की"
-      ],
       "Sorry, this message does not exist or has already expired.": [
         "क्षमा करें, यह संदेश मौजूद नहीं है या पहले ही समाप्त हो चुका है |"
       ],
@@ -9003,9 +8980,6 @@
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "निम्नलिखित VPN सेटिंग्स को सक्षम करके आसानी से कनेक्टेड रहें:"
-      ],
-      "Stop companies reading my emails": [
-        "कंपनियों को मेरे ईमेल पढ़ने से रोकें"
       ],
       "Storage capabilities are not supported in this browser, we need this support to enable message content search.": [
         "इस ब्राउज़र में स्टोरेज क्षमताएं समर्थित नहीं हैं, हमें संदेश कंटेंट खोज सक्षम करने के लिए इस सहायता की आवश्यकता है।"
@@ -9055,9 +9029,6 @@
       ],
       "Tell me when you're away and what you'd like it to say, and you'll see the whole thing before it saves.": [
         "बताएं कि कब बाहर रहना है और उसमें क्या लिखा जाना चाहिए, और सेव होने से पहले पूरा मैसेज दिख जाएगा।"
-      ],
-      "Tell us more (optional)": [
-        "हमें और बताएं (वैकल्पिक)"
       ],
       "Temporarily unavailable due to high demand. Please try again later.": [
         "अत्यधिक मांग के कारण अस्थायी रूप से अनुपलब्ध है। कृपया बाद में पुनः प्रयास करें।"
@@ -9599,17 +9570,8 @@
       "When you're traveling or using public WiFi, connect to ${ VPN_APP_NAME } to prevent anyone from tracking your online activity or stealing your data. It's free.": [
         "जब आप यात्रा कर रहे हों या सार्वजनिक वाई-फाई का उपयोग कर रहे हों, तो किसी को भी आपकी ऑनलाइन गतिविधि को ट्रैक करने या आपके डेटा को चुराने से रोकने के लिए ${ VPN_APP_NAME } से कनेक्ट करें। यह मुफ़्त है।"
       ],
-      "Which feature? (optional)": [
-        "कौन सी सुविधा? (वैकल्पिक)"
-      ],
-      "Which provider?": [
-        "कौन सा प्रदाता?"
-      ],
       "With new email categories, only important messages land in your primary inbox. Everything else is organized into categories.": [
         "नई ईमेल श्रेणियों के साथ, केवल महत्वपूर्ण संदेश आपके मुख्य इन्बॉक्स में आते हैं। बाकी सब कुछ श्रेणियों में व्यवस्थित किया जाता है।"
-      ],
-      "Work or business": [
-        "काम या व्यवसाय"
       ],
       "Would you like to receive a new verification code or use an alternative verification method?": [
         "क्या नया वेरिफिकेशन कोड प्राप्त करना है या वैकल्पिक सत्यापन विधि का उपयोग करना है?"

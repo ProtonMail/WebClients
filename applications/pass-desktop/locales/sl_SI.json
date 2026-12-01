@@ -268,9 +268,6 @@
       "Edit vault": [
         "Uredi trezor"
       ],
-      "Enable": [
-        "Omogoči"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Omogoči ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -304,9 +301,6 @@
       "Get mobile apps": [
         "Priskrbite si mobilno aplikacijo"
       ],
-      "Get Pass Business": [
-        "Pridobite Pass Business"
-      ],
       "Get Pass Plus": [
         "Pridobite Pass Plus"
       ],
@@ -315,6 +309,9 @@
       ],
       "Go back": [
         "Pojdi nazaj"
+      ],
+      "Got it": [
+        "Razumem"
       ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
         "Kako izvozim svoje podatke iz ${ PROVIDER_INFO_MAP[form.values.provider].title }?"
@@ -2411,9 +2408,6 @@
       "Last updated": [
         "Nazadnje posodobljeno"
       ],
-      "Last week": [
-        "Prejšnji teden"
-      ],
       "Latest import": [
         "Zadnji uvoz"
       ],
@@ -2895,11 +2889,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Za organizacijo zahtevajte 2FA"
-      ],
-      "SSO integration": [
-        "SSO integracija"
+      "Advanced account protection": [
+        "Napredni program za zaščito računa"
       ]
     },
     "Notification": {

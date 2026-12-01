@@ -35,7 +35,7 @@
         "Принять приглашение"
       ],
       "Account": [
-        "Счёт"
+        "Аккаунт"
       ],
       "Account settings": [
         "Настройки учётной записи"
@@ -355,9 +355,6 @@
       "Edit vault": [
         "Редактировать хранилище"
       ],
-      "Enable": [
-        "Включить"
-      ],
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Включить ${ DARK_WEB_MONITORING_NAME }"
       ],
@@ -400,14 +397,14 @@
       "Get mobile apps": [
         "Получить мобильные приложения"
       ],
-      "Get Pass Business": [
-        "Получить Pass Business"
-      ],
       "Get Pass Plus": [
         "Получить Pass Plus"
       ],
       "Get Started": [
         "Начать"
+      ],
+      "Got it": [
+        "Понятно"
       ],
       "Hide": [
         "Скрыть"
@@ -1967,9 +1964,6 @@
         "Обнаружены ${ row.breachCount } утечек",
         "Обнаружены ${ row.breachCount } утечек"
       ],
-      "${ selectedShareIds.size } selected": [
-        "Выбрано: ${ selectedShareIds.size }"
-      ],
       "${ trialDaysLeft } day left": [
         "Остался ${ trialDaysLeft } день",
         "Осталось ${ trialDaysLeft } дня",
@@ -2918,9 +2912,6 @@
       "Select destination vault": [
         "Выберите целевое хранилище:"
       ],
-      "Select the vaults \"${ token.Name }\" can read.": [
-        "Выберите хранилища, которые «${ token.Name }» может читать."
-      ],
       "Select where you want your imported vaults to be saved.": [
         "Выберите куда вы хотите сохранить импортированные хранилища."
       ],
@@ -3076,9 +3067,6 @@
       ],
       "This setting is enforced by your organization": [
         "Этот параметр устанавливается вашей организацией"
-      ],
-      "This token gets read-only access to the vaults you select. It can read items, but cannot edit them, share vaults, or invite others. You can change this later.": [
-        "Этот токен получает доступ только для чтения к выбранным вами хранилищам. Он может читать элементы, но не может редактировать их, делиться хранилищами или приглашать других. Вы можете изменить это позже."
       ],
       "This vault is not currently shared with anyone. Invite people to share it with others.": [
         "Это хранилище в данный момент не является общим с кем-либо. Пригласите людей, чтобы поделиться им с другими."
@@ -4023,9 +4011,6 @@
       "Last updated": [
         "Последнее обновление"
       ],
-      "Last week": [
-        "Последняя неделя"
-      ],
       "Latest import": [
         "Последний импорт"
       ],
@@ -4682,11 +4667,8 @@
       ]
     },
     "new_plans: feature": {
-      "Require 2FA for organization": [
-        "Требуется двухфакторная идентификация для организации"
-      ],
-      "SSO integration": [
-        "Интеграция с SSO"
+      "Advanced account protection": [
+        "Расширенная защита аккаунта"
       ]
     },
     "Notification": {

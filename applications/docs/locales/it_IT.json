@@ -178,6 +178,9 @@
       "Dismiss notification": [
         "Ignora notifica"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "effettua il downgrade a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Scarica"
       ],
@@ -558,6 +561,9 @@
       ],
       "Submit": [
         "Invia"
+      ],
+      "Subscribe": [
+        "Abbonati"
       ],
       "Subscribe now": [
         "Abbonati ora"
@@ -2692,6 +2698,24 @@
       "The address might be misspelled": [
         "L'indirizzo potrebbe esser errato"
       ],
+      "The comment thread wasn't deleted.": [
+        "Eliminazione della conversazione non riuscita."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Riapertura della conversazione non riuscita."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Riapertura della conversazione non riuscita: è stata eliminata."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Risoluzione della conversazione non riuscita."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Risoluzione della conversazione non riuscita: è stata eliminata."
+      ],
+      "The comment wasn't deleted.": [
+        "Eliminazione del commento non riuscita."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Il documento che stai provando a convertire è troppo grande. Questo può verificarsi quando il documento contiene un numero elevato di immagini o di altri elementi multimediali. Riprova con un documento più piccolo."
       ],
@@ -2703,6 +2727,24 @@
       ],
       "The link to your item failed to be deleted": [
         "Eliminazione del link al tuo elemento non riuscita"
+      ],
+      "The suggestion wasn't accepted.": [
+        "Accettazione del suggerimento non riuscita."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "Accettazione del suggerimento non riuscita: la relativa conversazione è stata eliminata."
+      ],
+      "The suggestion wasn't rejected.": [
+        "Rifiuto del suggerimento non riuscito."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "Rifiuto del suggerimento non riuscito: la relativa conversazione è stata eliminata."
+      ],
+      "The suggestion wasn't restored.": [
+        "Ripristino del suggerimento non riuscito."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "Ripristino del suggerimento non riuscito: la relativa conversazione è stata eliminata."
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Il file caricato non corrisponde all'originale. Riprova."
@@ -2824,8 +2866,26 @@
       "You do not have access to this shared item": [
         "Accesso non consentito a questo elemento condiviso"
       ],
+      "Your comment wasn't saved.": [
+        "Salvataggio del commento non riuscito."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Salvataggio della modifica a un commento non riuscita."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Salvataggio della modifica non riuscito: il commento o la relativa conversazione sono stati eliminati."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "L'ultima modifica apportata è troppo grande per essere salvata, quindi la modifica è disabilitata. Copia il lavoro che ti serve, quindi ricarica la pagina."
+      ],
+      "Your reply wasn't saved.": [
+        "Salvataggio della risposta non riuscito."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Salvataggio della risposta non riuscito: la conversazione è stata eliminata."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Salvataggio del suggerimento non riuscito, quindi nessuno può accettarlo o rifiutarlo."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Dispositivo indecifrabile"
@@ -3051,6 +3111,10 @@
       ],
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "La tecnologia di crittografia di ${ BRAND_NAME } implica che nessuno può accedere alla tua password - nemmeno noi."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } giorno",
+        "${ daysRemaining } giorni"
       ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } ti consente di collaborare in tempo reale con la crittografia end-to-end per una privacy completa. Crea una copia per iniziare a modificare o chiedi al proprietario l'accesso in modifica."
@@ -3841,6 +3905,9 @@
       "What do you want to do?": [
         "Cosa vuoi fare?"
       ],
+      "What you wrote:": [
+        "Cosa hai scritto:"
+      ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Quando si apre la finestra di dialogo, modifica la \"Destinazione\" in \"Salva come PDF\", quindi premi Salva."
       ],
@@ -3929,12 +3996,6 @@
         "Ti verrà addebitato ${ renewAmountStr } ogni ${ renewCycle } mese. Puoi annullare in qualsiasi momento.",
         "Ti verrà addebitato ${ renewAmountStr } ogni ${ renewCycle } mese. Puoi annullare in qualsiasi momento."
       ],
-      "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Stai per rifiutare l'invito a unirti all'album ${ invitationName }. Se procedi, non potrai accedervi a meno che il proprietario non ti inviti di nuovo. Vuoi continuare?"
-      ],
-      "You're about to decline the invitation to join the ${ invitationName } folder. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
-        "Stai per rifiutare l'invito a unirti alla cartella ${ invitationName }. Se procedi, non potrai accedervi a meno che il proprietario non ti inviti di nuovo. Vuoi continuare?"
-      ],
       "You're about to decline the invitation to join the ${ invitationName } item. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
         "Stai per rifiutare l'invito a unirti all'elemento ${ invitationName }. Se procedi, non potrai accedervi a meno che il proprietario non ti inviti di nuovo. Vuoi continuare?"
       ],
@@ -3943,6 +4004,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Il tuo abbonamento a ${ plan } verrà sostituito con ${ PASS_SHORT_APP_NAME } a vita. Il saldo rimanente del tuo abbonamento verrà aggiunto al tuo account. L'offerta a vita di ${ PASS_SHORT_APP_NAME } non ha prezzo di rinnovo, è un pagamento una tantum per l'accesso illimitato a ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Il tuo accesso verrà presto limitato. Clicca ${ subscribeLink } per mantenere i vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } oppure effettua il downgrade su ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Il tuo account ha una fattura scaduta. Il tuo accesso sarà presto limitato. ${ payInvoiceLink }"
@@ -3970,6 +4034,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "Questo indirizzo email verrà utilizzato esclusivamente per questa unica verifica."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "La tua prova gratuita terminerà tra ${ daysRemainingText }. Iscriviti a ${ subscribeLink } prima di ${ trialEndsOnFormatted } per mantenere i tuoi vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Le tue informazioni sono state trovate il ${ displayedDate }"
@@ -4673,6 +4740,10 @@
         "${ n } dominio email personalizzato",
         "${ n } domini email personalizzati"
       ],
+      "${ n } device": [
+        "${ n } dispositivo",
+        "${ n } dispositivi"
+      ],
       "${ n } email address": [
         "${ n } indirizzo email",
         "${ n } indirizzi email/alias"
@@ -5176,6 +5247,9 @@
       "For next-level password management and identity protection.": [
         "Per una gestione delle password e protezione dell'identità di livello superiore."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis per sempre per i piccoli team che desiderano condividere account e gestire gli utenti in modo sicuro."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Paga solo una volta, e metti in sicuro le tue password e identità per sempre."
       ],
@@ -5500,12 +5574,9 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" è stato rinominato correttamente"
       ],
-      "\"Document deleted permanently": [
-        "\"Documento eliminato definitivamente"
-      ],
       "${ count } item could not be moved to trash": [
-        "Impossibile spostare ${ count } elemento nel cestino.",
-        "Impossibile spostare ${ count } elementi nel cestino."
+        "Impossibile spostare ${ count } l'elemento nel cestino",
+        "Impossibile spostare ${ count } gli elementi nel cestino"
       ],
       "${ count } item failed to be decrypted": [
         "Decrittografia di ${ count } elemento non riuscita",
@@ -5541,23 +5612,20 @@
       "Cannot load next page": [
         "Impossibile caricare la pagina successiva"
       ],
+      "Document deleted permanently": [
+        "Documento eliminato definitivamente"
+      ],
       "Document moved to trash": [
         "Documento spostato nel cestino"
       ],
       "Document restored from trash": [
         "Documento ripristinato dal cestino"
       ],
-      "Failed to accept share invitation": [
-        "Impossibile accettare l'invito alla condivisione"
-      ],
       "Failed to apply file. Check the file and try again.": [
         "Impossibile applicare il file. Controllare il file e riprovare."
       ],
       "Failed to delete document": [
         "Impossibile eliminare il documento"
-      ],
-      "Failed to load invitation details": [
-        "Impossibile caricare i dettagli dell'invito"
       ],
       "Failed to load saved items": [
         "Impossibile caricare gli elementi salvati"
@@ -5567,9 +5635,6 @@
       ],
       "Failed to reject invitation": [
         "Impossibile rifiutare l'invito"
-      ],
-      "Failed to reject share invitation": [
-        "Impossibile rifiutare l'invito alla condivisione"
       ],
       "Failed to rename document": [
         "Impossibile rinominare il documento"
@@ -5615,12 +5680,6 @@
       ],
       "Setting updated. Editors can't change permissions or share.": [
         "Impostazione aggiornata. Gli editor non possono modificare i permessi o condividere."
-      ],
-      "Share invitation accepted successfully": [
-        "Invito alla condivisione accettato con successo"
-      ],
-      "Share invitation declined": [
-        "Invito alla condivisione rifiutato"
       ],
       "The link to your item was deleted": [
         "Il link al tuo elemento è stato eliminato"
@@ -5847,10 +5906,33 @@
         "Cassaforte sicura, oggetti e condivisione dei link"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Conferma il downgrade"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Mantieni ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } account utente",
         "${ n } account utente"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } dispositivo per utente",
+        "${ PASS_BASIC_DEVICES } dispositivi per utente"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze",
+        "Limite di ${ PASS_BASIC_MAX_USERS } licenze"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } cassaforte per utente",
+        "${ PASS_BASIC_VAULTS } casseforti per utente"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } è gratuito. Il tuo account rimane attivo. Le tue password, le tue passkey e le tue note sono al sicuro nella tua cassaforte e pronte per il riempimento automatico."
       ],
       "Activity log": [
         "Registro delle attività"
@@ -5864,8 +5946,34 @@
       "File attachments (up to 10GB)": [
         "Allegati di file (fino a 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nessun ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Nessuna gestione delle politiche"
+      ],
+      "No reporting": [
+        "Nessuna segnalazione"
+      ],
       "Team policies": [
         "Politiche del Team"
+      ],
+      "Unlimited devices": [
+        "Dispositivi illimitati"
+      ],
+      "Unlimited seats": [
+        "Licenze illimitate"
+      ],
+      "Unlimited vaults": [
+        "Casseforti illimitate"
+      ],
+      "You'll lose access to:": [
+        "Perderai l'accesso a:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Effettua l'upgrade a ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
