@@ -21,7 +21,7 @@ type Reporters = {
     onPaymentFailure: () => void;
     onVerificationCancelled: () => void;
     onVerificationSuccess: () => void;
-    onQrPendingModalClosed?: () => void;
+    onPendingModalClosed?: () => void;
 };
 
 const { processors, reporters } = vi.hoisted(() => {
@@ -297,20 +297,20 @@ it('does not re-initialize PayPal when switching from a saved PayPal to a new on
     expect(initializeCalls()).toEqual({ 'chargebee-paypal': 1 });
 });
 
-it('re-initializes Apple Pay when its QR pending modal closes', async () => {
+it('re-initializes Apple Pay when its pending modal closes', async () => {
     const { select } = await renderFacade();
     select(PAYMENT_METHOD_TYPES.APPLE_PAY);
 
-    act(() => reporters[PAYMENT_METHOD_TYPES.APPLE_PAY].onQrPendingModalClosed!());
+    act(() => reporters[PAYMENT_METHOD_TYPES.APPLE_PAY].onPendingModalClosed!());
 
     expect(initializeCalls()).toEqual({ 'apple-pay': 2 });
 });
 
-it('does not re-initialize PayPal when the Apple Pay QR pending modal closes', async () => {
+it('does not re-initialize PayPal when the Apple Pay pending modal closes', async () => {
     const { select } = await renderFacade();
     select(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL);
 
-    act(() => reporters[PAYMENT_METHOD_TYPES.APPLE_PAY].onQrPendingModalClosed!());
+    act(() => reporters[PAYMENT_METHOD_TYPES.APPLE_PAY].onPendingModalClosed!());
 
     expect(initializeCalls()).toEqual({ 'chargebee-paypal': 1 });
 });

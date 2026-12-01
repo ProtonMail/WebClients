@@ -162,8 +162,9 @@ export const useChargebeeCardVerifyPayment = (
 
 const PendingValidationModal = ({
     type,
+    hasRedirect = true,
     ...props
-}: Omit<ModalOwnProps, 'children'> & { type: PAYMENT_METHOD_TYPES }) => {
+}: Omit<ModalOwnProps, 'children'> & { type: PAYMENT_METHOD_TYPES; hasRedirect?: boolean }) => {
     const [hasClose, setHasClose] = useState(false);
     useEffect(() => {
         const timeout = setTimeout(() => {
@@ -181,9 +182,9 @@ const PendingValidationModal = ({
         <ModalTwo {...props}>
             <ModalTwoHeader title={c('Title').t`Verifying your payment...`} hasClose={hasClose} />
             <ModalTwoContent>
-                <p>{redirectionWarningText}</p>
+                {hasRedirect && <p>{redirectionWarningText}</p>}
                 <Loader />
-                <p>{c('Info').t`Don’t see anything? Remember to turn off pop-up blockers.`}</p>
+                {hasRedirect && <p>{c('Info').t`Don’t see anything? Remember to turn off pop-up blockers.`}</p>}
             </ModalTwoContent>
             <ModalTwoFooter>
                 <Button onClick={props.onClose}>{c('Action').t`Cancel`}</Button>
@@ -334,13 +335,16 @@ export const useApplePayDependencies = (
         onPaymentFailure,
         onVerificationCancelled,
         onVerificationSuccess,
-        onQrPendingModalClosed,
+        onPendingModalClosed,
     }: {
         onPaymentFailure: () => void;
         onVerificationCancelled: () => void;
         onVerificationSuccess: () => void;
-        /** Closing the QR window emits no cancel event and leaves the Chargebee button blocked until re-initialized */
-        onQrPendingModalClosed: () => void;
+        /**
+         * Closing the pending modal gives up the attempt, and no cancel event reports that. Re-initializing unblocks the
+         * QR button and swaps the token, so a late approval of the abandoned attempt can't complete the payment.
+         */
+        onPendingModalClosed: () => void;
     }
 ) => {
     const [isApplePayAvailable, setIsApplePayAvailable] = useState(false);
@@ -412,16 +416,17 @@ export const useApplePayDependencies = (
         modalIdRef.current = null;
     };
 
-    const showQrPendingModal = () => {
+    const showPendingModal = () => {
         hideModal();
 
         modalIdRef.current = createModal(
             <PendingValidationModal
                 type={PAYMENT_METHOD_TYPES.APPLE_PAY}
+                hasRedirect={getOfferedApplePayFlow() === 'qr'}
                 onClose={() => {
                     hideModal();
                     onVerificationCancelled();
-                    onQrPendingModalClosed();
+                    onPendingModalClosed();
                 }}
             />
         );
@@ -432,12 +437,8 @@ export const useApplePayDependencies = (
             hideModal();
             onVerificationSuccess();
         },
-        onClick: () => {
-            // the native Safari sheet is already modal
-            if (getOfferedApplePayFlow() === 'qr') {
-                showQrPendingModal();
-            }
-        },
+        // covers the page until Chargebee reports back, which can be long after the native sheet has closed
+        onClick: showPendingModal,
         onFailure: (error?: any) => {
             hideModal();
             onPaymentFailure();
