@@ -70,7 +70,6 @@ interface ConnectWithMlsParams {
     isWaitingRoom?: boolean;
     accessDetails?: MeetingAccessDetails;
     signal?: AbortSignal;
-    recoverStalledMeetCore?: boolean;
     notifyMlsErrors?: MlsErrorNotifications;
     silencedAccessTokenErrors?: boolean | number[];
 }
@@ -178,7 +177,6 @@ export const useMeetingConnection = ({
             isWaitingRoom = false,
             accessDetails,
             signal,
-            recoverStalledMeetCore = false,
             notifyMlsErrors = 'all',
             silencedAccessTokenErrors,
         }: ConnectWithMlsParams): Promise<ConnectWithMlsResult> => {
@@ -223,7 +221,7 @@ export const useMeetingConnection = ({
             const setupMls = () =>
                 handleMlsSetup(meetingLinkName, accessToken, password, isWaitingRoom, notifyMlsErrors);
             const { key: groupKey, epoch } =
-                (await (recoverStalledMeetCore
+                (await (isHandleStalledLiveKitReconnectEnabled
                     ? callMeetCoreWithinDeadline(meetCoreClient, setupMls, {
                           name: 'joinMeeting',
                           reportMeetError,
@@ -290,7 +288,7 @@ export const useMeetingConnection = ({
                 }
                 // If LiveKit connection fails after MLS join, clean up MLS group to prevent inconsistent state
                 try {
-                    await (recoverStalledMeetCore
+                    await (isHandleStalledLiveKitReconnectEnabled
                         ? leaveMeetingOrRestart(meetCoreClient, reportMeetError)
                         : meetCoreClient.leaveMeeting());
                 } catch (leaveError) {
@@ -457,7 +455,6 @@ export const useMeetingConnection = ({
                 resetParticipantsBeforeFetch: true,
                 isWaitingRoom: waitingRoom && canManage,
                 signal,
-                recoverStalledMeetCore: isHandleStalledLiveKitReconnectEnabled,
                 notifyMlsErrors: isHandleStalledLiveKitReconnectEnabled ? 'actionable' : 'all',
             });
         };

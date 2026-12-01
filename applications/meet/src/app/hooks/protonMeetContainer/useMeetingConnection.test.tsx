@@ -879,6 +879,21 @@ describe('useMeetingConnection', () => {
                 expect(result.current.isReconnectingRef.current).toBe(false);
             });
 
+            it('gives up a join from the join page at the deadline, restarting meet-core, instead of waiting on it', async () => {
+                const params = createParams({ handleMlsSetup: vi.fn(neverSettles) });
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                const connect = result.current.connectWithMls(baseConnectParams);
+                const settled = expect(connect).rejects.toMatchObject({
+                    name: 'MeetCoreStalledError',
+                    restarted: true,
+                });
+                await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_JOIN_TIMEOUT_MS));
+
+                await settled;
+                expect(mockMeetCoreClient.restart).toHaveBeenCalledTimes(1);
+            });
+
             it('fails the rejoin when meet-core cannot restart, even though leaving the group then hangs too', async () => {
                 mockMeetCoreClient.restart.mockResolvedValue(false);
                 mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(neverSettles());

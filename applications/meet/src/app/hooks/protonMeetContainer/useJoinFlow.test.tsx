@@ -17,7 +17,7 @@ import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { createTimeoutError } from '@proton/shared/lib/fetch/ApiError';
 
 import { markAccessTokenError } from '../../utils/accessTokenError';
-import { MEET_CORE_STALL_TIMEOUT_MS } from '../../wasm/meetCoreStallRecovery';
+import { MEET_CORE_STALL_TIMEOUT_MS, MeetCoreStalledError } from '../../wasm/meetCoreStallRecovery';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
 import { useJoinFlow } from './useJoinFlow';
 
@@ -429,6 +429,17 @@ describe('useJoinFlow join failures', () => {
         });
 
         expect(mockConnectWithMls).toHaveBeenCalledWith(expect.objectContaining({ notifyMlsErrors: 'none' }));
+    });
+
+    it('shows that joining failed once meet-core stalled past the join deadline', async () => {
+        mockConnectWithMls.mockRejectedValue(new MeetCoreStalledError('joinMeeting', true));
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setJoinError('joinFailed'));
     });
 
     it.each([

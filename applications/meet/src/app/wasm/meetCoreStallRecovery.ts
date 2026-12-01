@@ -1,8 +1,11 @@
+import { ConnectionStateInfo, MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
+
 import type { ReportMeetError } from '@proton/meet/hooks/useMeetErrorReporting';
 import { SECOND } from '@proton/shared/lib/constants';
 import noop from '@proton/utils/noop';
 
 import type { MeetCoreClient } from './MeetCoreClient';
+import { toMeetCoreErrorEnum } from './meetCoreError';
 
 // Leaving and starting a join only wait on meet-core's state lock, so they normally return in
 // milliseconds. Taking longer means a request holding that lock has hung (its HTTP client has no
@@ -115,3 +118,47 @@ export const leaveMeetingOrRestart = (meetCoreClient: MeetCoreClient, reportMeet
         name: 'leaveMeeting',
         reportMeetError,
     });
+
+/**
+ * Leaves, then restarts meet-core when the session ended badly: the next join on an instance whose
+ * socket closed can wait for good, so it gets a fresh one.
+ */
+export const leaveMeetingAndRestartIfBroken = async (
+    meetCoreClient: MeetCoreClient,
+    reportMeetError: ReportMeetError
+) => {
+    let wsState: ConnectionStateInfo | undefined;
+    try {
+        const outcome = await callMeetCoreOrRestart(
+            meetCoreClient,
+            async () => {
+                wsState = await meetCoreClient.getWsState();
+            },
+            { name: 'getWsState', reportMeetError }
+        );
+        if (outcome === 'restarted') {
+            return;
+        }
+    } catch {
+        // Unreadable, the instance is no better than one with a closed socket
+    }
+
+    const isBroken = wsState !== ConnectionStateInfo.Connected;
+    // A start failure makes restart reject; the leave's own outcome matters more
+    const restart = () => meetCoreClient.restart().catch(noop);
+
+    try {
+        if ((await leaveMeetingOrRestart(meetCoreClient, reportMeetError)) === 'restarted') {
+            return;
+        }
+    } catch (error) {
+        if (isBroken || toMeetCoreErrorEnum(error) !== MeetCoreErrorEnum.ParticipantNotFound) {
+            await restart();
+        }
+        throw error;
+    }
+
+    if (isBroken) {
+        await restart();
+    }
+};
