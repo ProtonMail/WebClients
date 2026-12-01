@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react';
-import { Line } from 'react-chartjs-2';
 
-import type { ChartOptions } from 'chart.js';
 import first from 'lodash/first';
 import last from 'lodash/last';
 import { c } from 'ttag';
 
 import type { WasmApiWalletAccount, WasmPriceGraph } from '@proton/andromeda';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import { Sparkline } from '@proton/charts/Sparkline';
 import btcDarkSvg from '@proton/styles/assets/img/illustrations/btc-dark.svg';
 import btcSvg from '@proton/styles/assets/img/illustrations/btc.svg';
 import clsx from '@proton/utils/clsx';
@@ -25,19 +24,6 @@ import { useBalance } from '../Balance/useBalance';
 import { useWalletTheme } from '../Layout/Theme/WalletThemeProvider';
 
 import './MetricsAndCtas.scss';
-
-const lineChartOptions: ChartOptions<'line'> = {
-    maintainAspectRatio: false,
-    scales: {
-        x: { display: false, beginAtZero: false },
-        y: { display: false, beginAtZero: false },
-    },
-    plugins: {
-        legend: { display: false },
-        title: { display: false },
-        tooltip: { enabled: false },
-    },
-};
 
 interface Props {
     apiWalletData: IWasmApiWalletData;
@@ -142,28 +128,9 @@ export const MetricsAndCtas = ({
                     </div>
 
                     <div className="metrics-and-ctas-chart" style={{ height: '3rem', width: '8rem' }}>
-                        <Line
-                            id="line-chart"
-                            options={lineChartOptions}
-                            data={{
-                                datasets: [
-                                    {
-                                        borderColor: window
-                                            .getComputedStyle(document.body)
-                                            .getPropertyValue(
-                                                percentChange < 0 ? '--signal-danger' : '--signal-success'
-                                            ),
-                                        borderWidth: 2,
-                                        tension: 0,
-                                        pointRadius: 0,
-                                        data: priceGraphData.GraphData.map((d) => ({
-                                            x: d.Timestamp,
-                                            y: d.ExchangeRate / d.Cents,
-                                        })),
-                                    },
-                                ],
-                                labels: priceGraphData.GraphData.map((d) => d.Timestamp),
-                            }}
+                        <Sparkline
+                            data={priceGraphData.GraphData.map((d) => d.ExchangeRate / d.Cents)}
+                            fill={percentChange < 0 ? 'danger' : 'success'}
                         />
                     </div>
                 </div>

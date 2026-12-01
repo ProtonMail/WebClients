@@ -2,18 +2,6 @@ import type { FunctionComponent } from 'react';
 import { useState } from 'react';
 import { Router } from 'react-router-dom';
 
-import {
-    ArcElement,
-    CategoryScale,
-    Chart as ChartJS,
-    Filler,
-    Legend,
-    LineElement,
-    LinearScale,
-    PointElement,
-    Title,
-    Tooltip,
-} from 'chart.js';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -40,8 +28,6 @@ import { isWasmSupported } from '@proton/wallet/utils/wasm';
 import type { bootstrapApp } from './bootstrap';
 import { WalletThemeProvider } from './components/Layout/Theme/WalletThemeProvider';
 import config from './config';
-
-ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, PointElement, LineElement, Title, Filler);
 
 const lazyBootstrapApp = (...args: Parameters<typeof bootstrapApp>) =>
     import(/* webpackChunkName: "bootstrap" */ './bootstrap').then((result) => result.bootstrapApp(...args));
