@@ -56,12 +56,14 @@ export const PermissionsNeededModal = () => {
 
     const secondaryText = () => {
         if (cameraNeeded && micNeeded) {
-            return c('Action').t`Continue without camera and microphone`;
+            return c('Action').t`Continue without them`;
         }
         if (cameraNeeded) {
-            return c('Action').t`Continue without camera`;
+            // translator: "it" is the camera
+            return c('Action for camera').t`Continue without it`;
         }
-        return c('Action').t`Continue without microphone`;
+        // translator: "it" is the microphone
+        return c('Action for microphone').t`Continue without it`;
     };
 
     const handleRequestPermissions = async () => {

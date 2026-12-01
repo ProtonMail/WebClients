@@ -36,7 +36,7 @@ export const PermissionsBlockedModal = () => {
             }
             title={c('Title').t`Camera and microphone are blocked`}
             message={c('Error').t`To use them, allow them in your browser settings, then rejoin the call.`}
-            primaryText={c('Action').t`Continue without camera and microphone`}
+            primaryText={c('Action').t`Continue without them`}
             onPrimaryAction={handleContinueWithout}
             onClose={handleContinueWithout}
         />

@@ -36,7 +36,10 @@ export const PermissionsBlockedMicrophoneModal = () => {
             }
             title={c('Title').t`Microphone is blocked`}
             message={c('Error').t`To use your microphone, allow it in your browser settings, then rejoin the call.`}
-            primaryText={c('Action').t`Continue without microphone`}
+            primaryText={
+                // translator: "it" is the microphone
+                c('Action for microphone').t`Continue without it`
+            }
             onPrimaryAction={handleContinueWithout}
             onClose={handleContinueWithout}
         />
