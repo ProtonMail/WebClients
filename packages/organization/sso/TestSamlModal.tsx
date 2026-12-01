@@ -24,12 +24,13 @@ import type {
     SSOInfoResponse,
 } from '@proton/shared/lib/authentication/interface';
 import { ExternalSSOError, handleExternalSSOLogin } from '@proton/shared/lib/authentication/ssoExternalLogin';
-import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { getVpnAccountUrl } from '@proton/shared/lib/helpers/url';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
+import { DOMAIN_STATE } from '@proton/shared/lib/interfaces/Domain';
 import noop from '@proton/utils/noop';
 
 import successSvg from './cloud-lock-check.svg';
@@ -125,6 +126,8 @@ const TestSamlModal = ({ domain, onClose, ...rest }: Props) => {
     const formId = 'auth-form-test';
     const domainName = domain.DomainName;
     const email = `${username}@${domainName}`;
+    // The API only resolves SSO for domains whose ownership is verified, so testing an unverified domain always fails
+    const isDomainVerified = domain.State !== DOMAIN_STATE.DOMAIN_STATE_DEFAULT;
 
     useEffect(() => {
         return () => {
@@ -180,11 +183,13 @@ const TestSamlModal = ({ domain, onClose, ...rest }: Props) => {
                                         );
                                     }
                                     if (state.code === API_CUSTOM_ERROR_CODES.AUTH_SWITCH_TO_SRP) {
+                                        // Returned when no enabled SSO configuration can be resolved for the email: the domain
+                                        // ownership is no longer verified, or SSO was disabled because the plan lost it
                                         return (
                                             <WrapError>
                                                 {getBoldFormattedText(
                                                     c('saml: Error')
-                                                        .t`The email address **${email}** already exists as a ${BRAND_NAME} user. Please enter the email address of a user from your identity provider.`
+                                                        .t`Sign in with SSO is not available for **${email}**. Make sure the ownership of **${domainName}** is still verified and your plan includes SSO, then try again.`
                                                 )}
                                             </WrapError>
                                         );
@@ -208,6 +213,17 @@ const TestSamlModal = ({ domain, onClose, ...rest }: Props) => {
                                 <div>{c('saml: Info')
                                     .t`We’re testing your configuration to ensure SSO is working.`}</div>
                             </>
+                        );
+                    }
+
+                    if (!isDomainVerified) {
+                        return (
+                            <div>
+                                {getBoldFormattedText(
+                                    c('saml: Info')
+                                        .t`To test your SAML configuration, you must verify ownership of the domain **${domainName}**. This verification can take up to one hour.`
+                                )}
+                            </div>
                         );
                     }
 
@@ -285,6 +301,14 @@ const TestSamlModal = ({ domain, onClose, ...rest }: Props) => {
                                 <Button color="norm" onClick={onClose}>
                                     {c('Action').t`Done`}
                                 </Button>
+                            </>
+                        );
+                    }
+                    if (state.type === 'init' && !isDomainVerified) {
+                        return (
+                            <>
+                                <div></div>
+                                <Button onClick={onClose}>{c('Action').t`Close`}</Button>
                             </>
                         );
                     }
