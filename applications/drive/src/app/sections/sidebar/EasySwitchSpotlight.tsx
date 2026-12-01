@@ -18,7 +18,10 @@ interface EasySwitchSpotlightProps {
 export const EasySwitchSpotlight = ({ target, onClose, onImport }: EasySwitchSpotlightProps) => (
     <TargetSpotlight target={target} onClose={onClose} placement="right-start">
         <ModalHeaderCloseButton buttonProps={{ className: 'absolute top-0 right-0 mt-2 mr-2' }} />
-        <TransferLockIllustration />
+        {/* Same panel as the Easy Switch modal: the illustration's lock ring is drawn in this background colour */}
+        <div className="shrink-0 m-2 rounded-lg bg-weak overflow-hidden">
+            <TransferLockIllustration />
+        </div>
         <ModalContent className="px-2 pt-4">
             <h3 className="text-bold">{c('Title').t`Bring your Google Drive files to ${DRIVE_APP_NAME}`}</h3>
             <p className="color-weak mt-2 mb-0">{c('Info')

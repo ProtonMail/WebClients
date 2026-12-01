@@ -127,9 +127,13 @@ export enum IMPORT_ERROR {
     TEMP_PROVIDER_ERROR = 2902,
     RATE_LIMIT_EXCEEDED = 429,
     ACCOUNT_DOES_NOT_EXIST = 2011,
+    /** Same code as ACCOUNT_DOES_NOT_EXIST: the Drive importer uses it for Google Workspace accounts. */
+    NOT_ALLOWED = 2011,
     TOO_SHORT = 2023,
     TOO_LARGE = 2024,
     NOT_EXISTS = 2501,
+    /** Drive importer weekly quota reached. */
+    USER_QUOTA_EXCEEDED = 12403,
 }
 
 export enum BYOE_ADDRESS_ERROR {
