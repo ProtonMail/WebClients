@@ -9,7 +9,6 @@ import { Scroll } from '@proton/atoms/Scroll/Scroll';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcExclamationFilled } from '@proton/icons/icons/IcExclamationFilled';
 import { DARK_WEB_MONITORING_NAME, PASS_SHORT_APP_NAME } from '@proton/shared/lib/constants';
-import clsx from '@proton/utils/clsx';
 
 import { UpsellRef } from '../../constants';
 import { useFeatureFlag } from '../../hooks/useFeatureFlag';
@@ -27,11 +26,11 @@ import { PassFeature } from '../../types/api/features';
 import { TelemetryEventName } from '../../types/data/telemetry';
 import { PillBadge } from '../Layout/Badge/PillBadge';
 import { ButtonCard } from '../Layout/Card/ButtonCard';
-import { CardContent } from '../Layout/Card/CardContent';
 import { CardIcon } from '../Layout/Card/CardIcon';
 import { useNavigate } from '../Navigation/NavigationActions';
 import { getLocalPath } from '../Navigation/routing';
 import { PassPlusPromotionButton } from '../Upsell/PassPlusPromotionButton';
+import { PLAN_FEATURES_GRID_THRESHOLD, UpsellPlanFeatures } from '../Upsell/UpsellPlanFeatures';
 import { UpsellingModal } from '../Upsell/UpsellingModal';
 import { BreachPreviewCard } from './Breach/Card/BreachPreviewCard';
 import { BreachSummaryCard } from './Breach/Card/BreachSummaryCard';
@@ -221,26 +220,9 @@ export const MonitorSummary: FC = () => {
                                 upsellRef={UpsellRef.PASS_MONITOR}
                                 upsellType={upsellType}
                                 upgradePath={upgradePath}
-                                size={features.length > 5 ? 'xlarge' : undefined}
+                                size={features.length > PLAN_FEATURES_GRID_THRESHOLD ? 'xlarge' : undefined}
                                 onClose={() => setUpsellModalOpen(false)}
-                                features={
-                                    <div
-                                        className={clsx(
-                                            'border border-weak p-4 w-full rounded-xl',
-                                            features.length > 5 && 'grid grid-cols-1 md:grid-cols-2'
-                                        )}
-                                    >
-                                        {features.map(({ label, icon: Icon }) => (
-                                            <CardContent
-                                                key={label}
-                                                className="p-2 text-lg color-primary"
-                                                icon={Icon && <Icon size={5} />}
-                                                title={label}
-                                                ellipsis
-                                            />
-                                        ))}
-                                    </div>
-                                }
+                                features={<UpsellPlanFeatures features={features} />}
                             />
                         )}
                     </div>

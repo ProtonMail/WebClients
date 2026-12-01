@@ -13,10 +13,12 @@ import { shouldUpsellUnlimited } from '../../lib/user/user.plan';
 import { selectB2BUpsell, selectUserPlan } from '../../store/selectors/user';
 import type { Maybe } from '../../types/utils';
 import { type AdapativeModalProps, AdaptiveModal } from '../Layout/Modal/AdaptiveModal';
+import { getPlanFeatures } from '../Monitor/utils';
 import { B2BContactAdminModal } from './B2BContactAdminModal';
 import { FreeTrialActions } from './FreeTrialActions';
 import { UpgradeButton } from './UpgradeButton';
 import { UpsellFeatures } from './UpsellFeatures';
+import { UpsellPlanFeatures } from './UpsellPlanFeatures';
 
 type UpsellModalContent = {
     description?: string;
@@ -111,7 +113,7 @@ const getB2BContent = (): UpsellModalContent => ({
 export const UpsellingModal: FC<Props> = ({
     extraActions,
     features,
-    size = 'medium',
+    size,
     type,
     upgradePath,
     upsellRef,
@@ -128,11 +130,14 @@ export const UpsellingModal: FC<Props> = ({
         ? getB2BContent()
         : (unlimitedContent ?? getContent(upsellType));
 
+    /** B2B plans upgrade to Pass Professional, so admins see what it unlocks */
+    const b2bFeatures = b2bUpsell && !features ? getPlanFeatures().business : undefined;
+
     return (
         <AdaptiveModal
             {...props}
             type={type}
-            size={size}
+            size={size ?? (b2bFeatures ? 'xlarge' : 'medium')}
             actions={[
                 <UpgradeButton
                     key="upgrade-button"
@@ -154,7 +159,12 @@ export const UpsellingModal: FC<Props> = ({
                 />
                 <h4 className="text-bold">{title}</h4>
                 {description && <p className="m-2 text-md">{description}</p>}
-                {!b2bUpsell && (features ?? <UpsellFeatures upsellType={upsellType} />)}
+                {features ??
+                    (b2bFeatures ? (
+                        <UpsellPlanFeatures features={b2bFeatures} />
+                    ) : (
+                        <UpsellFeatures upsellType={upsellType} />
+                    ))}
                 {upsellType === 'free-trial' && <FreeTrialActions />}
             </div>
         </AdaptiveModal>
