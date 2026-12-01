@@ -14,7 +14,7 @@ import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
-export const DebugModalLogs = () => {
+export const LoggerLogsPanel = () => {
     const [logs, setLogs] = useState<string>();
 
     const { createNotification } = useNotifications();

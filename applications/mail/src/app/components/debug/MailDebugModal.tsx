@@ -10,6 +10,7 @@ import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import type { Tab } from '@proton/components/components/tabs/Tabs';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
+import { LoggerLogsPanel } from '@proton/components/containers/logger/LoggerLogsPanel';
 // eslint-disable-next-line proton/restricted-imports
 import { useConversationCounts } from '@proton/mail/store/counts/conversationCountsSlice';
 // eslint-disable-next-line proton/restricted-imports
@@ -31,7 +32,6 @@ import {
 } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import { DebugContentSearchView } from './DebugContentSearchView';
-import { DebugModalLogs } from './DebugModalLogs';
 import { DebugModalLogPerformance } from './logPerformances/DebugModalLogPerformance';
 
 interface Props extends ModalProps {}
@@ -104,7 +104,7 @@ export const MailDebugModal = ({ ...rest }: Props) => {
                 </div>
             ),
         },
-        { title: c('Label').t`Mail logs`, content: <DebugModalLogs /> },
+        { title: c('Label').t`Mail logs`, content: <LoggerLogsPanel /> },
         { title: c('Label').t`Log performance`, content: <DebugModalLogPerformance /> },
         {
             title: c('Label').t`Store state`,
