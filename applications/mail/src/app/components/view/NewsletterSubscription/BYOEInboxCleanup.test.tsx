@@ -94,7 +94,7 @@ const pressUnsubscribe = async () => {
 };
 
 const closeSuccessWindow = () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Go to my inbox' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Go to my mailing lists' }));
     finishClosing();
 };
 

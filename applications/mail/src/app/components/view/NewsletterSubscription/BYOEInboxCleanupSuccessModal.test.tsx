@@ -37,7 +37,7 @@ const renderSuccessModal = async (unsubscribed: NewsletterSubscription[]) => {
 };
 
 describe('BYOEInboxCleanupSuccessModal', () => {
-    it('shows the illustration, the title, the Unsubscribed line and Go to my inbox, labelled by its title', async () => {
+    it('shows the illustration, the title, the Unsubscribed line and Go to my mailing lists, labelled by its title', async () => {
         await renderSuccessModal(getSenders([30]));
 
         const title = screen.getByRole('heading', { name: 'Your inbox just got lighter' });
@@ -47,7 +47,7 @@ describe('BYOEInboxCleanupSuccessModal', () => {
             'Changed your mind? Find it under Unsubscribed.'
         );
         expect(screen.getByRole('button', { name: 'Unsubscribed' })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Go to my inbox' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Go to my mailing lists' })).toBeInTheDocument();
         expect(screen.getByTestId('modal:close')).toBeInTheDocument();
     });
 
@@ -92,13 +92,14 @@ describe('BYOEInboxCleanupSuccessModal', () => {
 
     it.each([
         {
-            name: 'Go to my inbox',
-            close: () => fireEvent.click(screen.getByRole('button', { name: 'Go to my inbox' })),
+            name: 'Go to my mailing lists',
+            close: () => fireEvent.click(screen.getByRole('button', { name: 'Go to my mailing lists' })),
         },
         { name: 'the close button', close: () => fireEvent.click(screen.getByTestId('modal:close')) },
         {
             name: 'Escape',
-            close: () => fireEvent.keyDown(screen.getByRole('button', { name: 'Go to my inbox' }), { key: 'Escape' }),
+            close: () =>
+                fireEvent.keyDown(screen.getByRole('button', { name: 'Go to my mailing lists' }), { key: 'Escape' }),
         },
     ])('$name closes it without changing the Mailing lists tab or the page address', async ({ close }) => {
         const { onClose, history, getSelectedTab } = await renderSuccessModal(getSenders([30]));
