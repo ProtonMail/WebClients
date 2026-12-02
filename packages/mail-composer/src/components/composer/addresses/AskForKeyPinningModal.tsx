@@ -131,7 +131,7 @@ const AskForKeyPinningModal = ({ contacts, onNotTrust, onError, onResolve, onRej
             <ModalTwoFooter>
                 <Button onClick={handleClose}>{c('Action').t`Close`}</Button>
                 <Button color="norm" type="submit" loading={loading || loadingUserKeys}>
-                    {c('Action').ngettext(msgid`Trust key`, `Trust keys`, totalContacts)}
+                    {c('Action Modal').ngettext(msgid`Trust key`, `Trust keys`, totalContacts)}
                 </Button>
             </ModalTwoFooter>
         </ModalTwo>
