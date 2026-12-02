@@ -8,6 +8,7 @@ import type { WebpackEnvArguments } from '@proton/pack/lib/config';
 import { getWebpackOptions } from '@proton/pack/lib/config';
 import { addDevEntry, getConfig } from '@proton/pack/webpack.config';
 import { getIndexChunks } from '@proton/pack/webpack/entries';
+import { getReactResolve } from '@proton/pack/webpack/react';
 
 import appConfig from './appConfig';
 
@@ -89,6 +90,8 @@ const result = (opts: WebpackEnvArguments): Configuration => {
         ...config,
         resolve: {
             ...config.resolve,
+            // Meet is on the `react19` catalog
+            ...getReactResolve(__dirname),
             extensions: ['.js', '.tsx', '.ts', '.wasm'],
             fallback: {
                 ...config.resolve?.fallback,
