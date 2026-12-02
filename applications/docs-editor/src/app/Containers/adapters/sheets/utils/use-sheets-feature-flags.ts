@@ -5,13 +5,24 @@ import { useEffect, useMemo, useState } from 'react'
 import type { SheetsFeatureFlags } from '@proton-docs/sheets-editor'
 
 type FeatureFlagName = Parameters<EditorRequiresClientMethods['checkIfFeatureFlagIsEnabled']>[0]
-const areFeatureFlagsEnabledByEnvironment = isDevOrBlack()
+const isDevOrBlackEnvironment = isDevOrBlack()
+
+/**
+ * Dev and black turn every Sheets flag on whatever Unleash says, except these: they follow Unleash there too,
+ * so e2e tests and whoever tries them see the flag's real state.
+ */
+const flagsFollowingUnleashOnDevAndBlack: ReadonlySet<FeatureFlagName> = new Set(['SheetsODSExportEnabled'])
+
+function isForcedOnByEnvironment(featureFlag: FeatureFlagName) {
+  return isDevOrBlackEnvironment && !flagsFollowingUnleashOnDevAndBlack.has(featureFlag)
+}
 
 function useFeatureFlag(clientInvoker: EditorRequiresClientMethods, featureFlag: FeatureFlagName) {
-  const [enabled, setEnabled] = useState(areFeatureFlagsEnabledByEnvironment)
+  const forcedOn = isForcedOnByEnvironment(featureFlag)
+  const [enabled, setEnabled] = useState(forcedOn)
 
   useEffect(() => {
-    if (areFeatureFlagsEnabledByEnvironment) {
+    if (forcedOn) {
       return
     }
 
@@ -29,7 +40,7 @@ function useFeatureFlag(clientInvoker: EditorRequiresClientMethods, featureFlag:
     return () => {
       cancelled = true
     }
-  }, [clientInvoker, featureFlag])
+  }, [clientInvoker, featureFlag, forcedOn])
 
   return enabled
 }
