@@ -1,9 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 
+import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import type { CodeLang } from './lumoApiDocs.config';
 
 import './ApiDocsCodeBlock.scss';
@@ -19,51 +21,66 @@ const LANG_LABEL: Record<CodeLang, string> = {
 
 interface ApiDocsCodeBlockProps {
     codeByLang: Record<CodeLang, string>;
-    /** Syntax highlighter key passed to CSS (curl | python | typescript | rust) */
-    initialLang?: CodeLang;
+    /** Shared by every sample on the page so the reader's choice carries over. */
+    lang: CodeLang;
+    onLangChange: (lang: CodeLang) => void;
 }
 
-export const ApiDocsCodeBlock = ({ codeByLang, initialLang = 'curl' }: ApiDocsCodeBlockProps) => {
-    const [lang, setLang] = useState<CodeLang>(initialLang);
+export const ApiDocsCodeBlock = ({ codeByLang, lang, onLangChange }: ApiDocsCodeBlockProps) => {
     const [copied, setCopied] = useState(false);
+    const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+    useEffect(() => () => clearTimeout(timeoutRef.current), []);
 
     const code = codeByLang[lang] ?? '';
 
     const handleCopy = useCallback(() => {
         void navigator.clipboard.writeText(code).then(() => {
             setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
+            clearTimeout(timeoutRef.current);
+            timeoutRef.current = setTimeout(() => setCopied(false), 1500);
         });
     }, [code]);
 
     return (
-        <div className="api-docs-code-block">
-            <div className="flex flex-wrap items-start justify-space-between gap-2 mb-2">
-                <div className="flex flex-wrap gap-1">
+        <div className="api-docs-code-block flex flex-column flex-nowrap gap-2">
+            <div className="flex flex-wrap items-center gap-1">
+                <fieldset className="api-docs-button-group flex flex-wrap flex-1 gap-1">
+                    <legend className="sr-only">{c('collider_2025: Label').t`Language`}</legend>
                     {LANG_ORDER.map((l) => (
-                        <Button
+                        <button
                             key={l}
-                            shape="ghost"
-                            size="small"
-                            className={lang === l ? 'api-docs-code-block-lang-active' : ''}
-                            onClick={() => setLang(l)}
                             type="button"
+                            className={clsx(
+                                'api-docs-code-block__lang px-2.5 radius-8',
+                                lang === l
+                                    ? 'is-active lumo-label-medium lumo-color-glyph'
+                                    : 'lumo-body-small lumo-color-glyph-mid'
+                            )}
+                            aria-pressed={lang === l}
+                            onClick={() => onLangChange(l)}
                         >
                             {LANG_LABEL[l]}
-                        </Button>
+                        </button>
                     ))}
-                </div>
-                <Button shape="outline" size="small" onClick={handleCopy} type="button">
+                </fieldset>
+                <Button
+                    shape="ghost"
+                    color="weak"
+                    size="small"
+                    className="inline-flex items-center gap-2"
+                    onClick={handleCopy}
+                    type="button"
+                >
+                    <LumoIcon name={copied ? 'Check' : 'Copy'} size={16} strokeWidth={1.4} aria-hidden />
                     {copied ? c('Action').t`Copied` : c('Action').t`Copy`}
                 </Button>
             </div>
-            <div className="overflow-hidden radius-8">
-                <pre
-                    className={`api-docs-code-block-pre lumo-body-small lumo-bg-panel-inverse m-0 py-4 px-5 lumo-color-glyph-inverse lumo-font-mono api-docs-code-block-pre-${lang}`}
-                >
-                    <code>{code}</code>
-                </pre>
-            </div>
+            <pre
+                className={`api-docs-code-block-pre api-docs-code-block-pre-${lang} m-0 px-4 radius-12 lumo-body-small lumo-font-mono lumo-color-glyph-inverse lumo-bg-panel-inverse`}
+            >
+                <code>{code}</code>
+            </pre>
         </div>
     );
 };

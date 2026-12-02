@@ -1,5 +1,6 @@
 @use '~@proton/styles/scss/lib/config' as *;
 @use '~@proton/styles/scss/lib/include-media' as im;
+@use '~@proton/styles/scss/lib/rem' as *;
 
 im.$breakpoints: $breakpoints-product;
 im.$media-expressions: $media-expressions;
@@ -28,27 +29,18 @@ im.$media-expressions: $media-expressions;
 
 .api-docs-page-layout {
 	display: grid;
-	grid-template-columns: 180px minmax(0, 1fr);
-	min-block-size: 0;
+	grid-template-columns: #{rem(200)} minmax(0, #{rem(700)});
 	justify-content: center;
+	gap: var(--lumo-space-40);
+	min-block-size: 0;
+	padding-block-start: var(--lumo-space-8);
 }
 
-.api-docs-page-nav {
-	position: sticky;
-	inset-block-start: 0;
-	align-self: start;
-	max-block-size: 100%;
-	overflow-y: auto;
-}
-
-.api-docs-page-main-wrap {
+.api-docs-button-group {
 	min-inline-size: 0;
-}
-
-.api-docs-page-main {
-	max-inline-size: 56rem;
-	padding-inline: var(--lumo-space-8) 0;
-	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0;
 }
 
 .api-docs-page-section-anchor {
@@ -57,200 +49,165 @@ im.$media-expressions: $media-expressions;
 
 @media (width <= 860px) {
 	.api-docs-page-layout {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+// Web/API/Docs nav
+.api-docs-nav {
+	display: flex;
+	flex-direction: column;
+	position: sticky;
+	inset-block-start: 0;
+	align-self: start;
+	max-block-size: 100%;
+	overflow-y: auto;
+
+	&__item {
+		padding-block: #{rem(7)};
+		border: none;
+		background: transparent;
+		cursor: pointer;
+
+		&:hover,
+		&.is-active {
+			background: var(--lumo-control-fill);
+		}
+
+		&:focus-visible {
+			outline: var(--border-width-2) solid var(--lumo-control-border-focus);
+			outline-offset: -2px;
+		}
 	}
 
-	.api-docs-page-nav {
+	&__label--section {
+		padding-block-start: #{rem(14)};
+	}
+
+	@media (width <= 860px) {
 		display: none;
 	}
-
-	.api-docs-page-main {
-		padding-inline: 0;
-	}
-
-	.api-docs-page-main-wrap {
-		display: block;
-	}
 }
 
-.api-docs-page-nav-group-label {
-	text-transform: uppercase;
-}
+// Web/API/Method badge: GET green, POST blue. Never purple, which is reserved for the main action.
+.api-docs-method {
+	--api-docs-method-color: var(--lumo-signal-info);
 
-.api-docs-page-nav-link {
-	padding-block: 0.35rem;
-	border: none;
-	background: transparent;
-	cursor: pointer;
+	border-radius: var(--lumo-radius-4);
+	font: var(--lumo-type-label-small);
+	font-family: var(--lumo-font-mono);
+	font-weight: bold;
+	color: var(--api-docs-method-color);
+	background: color-mix(in srgb, var(--api-docs-method-color) 14%, transparent);
 
-	& + & {
-		margin-block-start: var(--lumo-space-4);
+	&--get {
+		--api-docs-method-color: var(--lumo-signal-success);
 	}
 
-	&:hover {
-		background: var(--lumo-control-fill);
-	}
-
-	&.is-active {
-		background: var(--lumo-control-fill);
-		font: var(--lumo-type-title-small);
-		color: var(--lumo-glyph-brand-text);
+	&--delete {
+		--api-docs-method-color: var(--lumo-signal-danger);
 	}
 }
 
-.api-docs-page-nav-endpoint {
-	padding-block: 0.35rem;
-	border: none;
-	background: transparent;
-	cursor: pointer;
+// Web/API/Tag
+.api-docs-tag {
+	border-radius: var(--lumo-radius-4);
+	color: var(--lumo-glyph);
 
-	&:hover {
-		color: var(--lumo-glyph-brand-text);
-		background: var(--lumo-control-fill);
+	&--neutral {
+		color: var(--lumo-glyph-mid);
+		background: var(--lumo-control-fill-mid);
 	}
 
-	&.is-active {
-		color: var(--lumo-glyph-brand-text);
-		font: var(--lumo-type-label-medium);
-		background: var(--lumo-control-fill);
+	&--success {
+		background: color-mix(in srgb, var(--lumo-signal-success) 16%, transparent);
 	}
-}
 
-.api-docs-page-hero {
-	position: relative;
-	overflow: hidden;
-	padding-block: 2.25rem var(--lumo-space-32);
-	padding-inline: 2.25rem;
-	background:
-		radial-gradient(
-			circle at 100% 0%,
-			color-mix(in srgb, var(--lumo-control-brand-fill) 16%, transparent) 0%,
-			transparent 55%
-		),
-		radial-gradient(
-			circle at 0% 100%,
-			color-mix(in srgb, var(--lumo-control-brand-fill) 7%, transparent) 0%,
-			transparent 50%
-		),
-		var(--lumo-panel);
-}
+	&--warning {
+		background: color-mix(in srgb, var(--lumo-signal-warning) 16%, transparent);
+	}
 
-.api-docs-page-hero-eyebrow {
-	display: inline-block;
-	padding-inline: 0.6rem;
-	text-transform: uppercase;
-}
-
-.api-docs-page-hero-text {
-	max-inline-size: 38rem;
-}
-
-@media (width <= 640px) {
-	.api-docs-page-hero {
-		padding-block: var(--lumo-space-24);
-		padding-inline: var(--lumo-space-20);
+	&--info {
+		background: color-mix(in srgb, var(--lumo-signal-info) 16%, transparent);
 	}
 }
 
-.api-docs-page-getting-started-grid {
+.api-docs-inline-code {
+	padding-block: #{rem(1)};
+	font-size: 0.92em;
+}
+
+.api-docs-hero {
+	padding: #{rem(28)};
+
+	&__text {
+		gap: #{rem(14)};
+	}
+
+	@media (width <= 640px) {
+		padding: var(--lumo-space-20);
+
+		&__cat {
+			display: none;
+		}
+	}
+}
+
+.api-docs-card-row {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	overflow: hidden;
-}
 
-.api-docs-page-getting-started-step {
-	min-inline-size: 0;
+	&--steps {
+		gap: var(--lumo-space-16);
+	}
 
-	& + & {
-		border-inline-start: var(--border-width-1) solid var(--lumo-border);
+	@media (width <= 640px) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--lumo-space-12);
 	}
 }
 
-.api-docs-page-step-number {
-	inline-size: 1.75rem;
-	block-size: 1.75rem;
+.api-docs-step-number {
+	inline-size: #{rem(24)};
+	block-size: #{rem(24)};
 }
 
-.api-docs-page-feature-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
-
-.api-docs-page-feature-card {
-	border-radius: 0.625rem;
-	padding: 1.125rem;
-}
-
-.api-docs-page-feature-icon {
-	inline-size: 2rem;
-	block-size: 2rem;
-}
-
-@media (width <= 640px) {
-	.api-docs-page-getting-started-grid {
-		grid-template-columns: 1fr;
-	}
-
-	.api-docs-page-getting-started-step + .api-docs-page-getting-started-step {
-		border-inline-start: 0;
-		border-block-start: var(--border-width-1) solid var(--lumo-border);
-	}
-}
-
-.api-docs-page-endpoint-table,
-.api-docs-page-param-table {
-	overflow: hidden;
-	background: var(--lumo-panel-elevated);
-}
-
-.api-docs-page-endpoint-table {
-	border-radius: var(--lumo-radius-12);
+// Web/API/Endpoint table
+.api-docs-endpoint-table {
 	container-type: inline-size;
-}
 
-.api-docs-page-endpoint-head,
-.api-docs-page-endpoint-row {
-	display: grid;
-	grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 2fr) 4rem;
-	align-items: center;
-	gap: var(--lumo-space-12);
-	padding-block: var(--lumo-space-12);
-	padding-inline: var(--lumo-space-16);
-	overflow-wrap: anywhere;
-}
-
-.api-docs-page-endpoint-head {
-	text-transform: uppercase;
-}
-
-.api-docs-page-endpoint-row {
-	inline-size: 100%;
-	cursor: pointer;
-
-	> :last-child {
-		justify-self: start;
+	&__head,
+	&__row {
+		display: grid;
+		grid-template-columns: #{rem(54)} #{rem(154)} minmax(0, 1fr) auto;
+		align-items: start;
+		column-gap: var(--lumo-space-16);
 	}
 
-	&:not(:first-of-type) {
-		border-block-start: var(--border-width-1) solid var(--lumo-border);
-	}
+	&__row {
+		padding-block: #{rem(14)};
+		border-inline: none;
+		border-block-end: none;
+		background: transparent;
+		cursor: pointer;
 
-	&:hover {
-		background: var(--lumo-control-fill);
-	}
+		&:hover {
+			background: var(--lumo-control-fill-low);
+		}
 
-	&:focus-visible {
-		outline: var(--border-width-2) solid var(--lumo-control-border-focus);
-		outline-offset: -2px;
+		&:focus-visible {
+			outline: var(--border-width-2) solid var(--lumo-control-border-focus);
+			outline-offset: -2px;
+		}
 	}
 }
 
 @container (width <= 32rem) {
-	.api-docs-page-endpoint-head {
+	.api-docs-endpoint-table__head {
 		display: none;
 	}
 
-	.api-docs-page-endpoint-row {
+	.api-docs-endpoint-table__row {
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		row-gap: var(--lumo-space-6);
 
@@ -261,21 +218,35 @@ im.$media-expressions: $media-expressions;
 	}
 }
 
-.api-docs-page-param-head {
-	text-transform: uppercase;
-}
+// Web/API/Param table
+.api-docs-param {
+	&__name {
+		inline-size: #{rem(200)};
+		overflow-wrap: anywhere;
+	}
 
-.api-docs-page-param-row {
-	display: grid;
-	grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
-	align-items: start;
+	@media (width <= 640px) {
+		flex-direction: column;
+		gap: var(--lumo-space-8);
 
-	&:not(:first-of-type) {
-		border-block-start: var(--border-width-1) solid var(--lumo-border);
+		&__name {
+			inline-size: auto;
+		}
 	}
 }
 
-.api-docs-page-group-divider-line {
-	block-size: 1px;
-	background: var(--lumo-border);
+// Web/Filter chip: a bordered pill at rest, a soft fill without border when selected.
+.api-docs-example-chip {
+	--button-default-background-color: var(--lumo-panel-elevated);
+	--button-default-border-color: var(--lumo-border-mid);
+	--button-hover-border-color: var(--lumo-control-border-mid);
+
+	&.is-active {
+		--button-default-background-color: var(--lumo-control-fill-mid);
+		--button-hover-background-color: var(--lumo-control-fill-mid);
+		--button-active-background-color: var(--lumo-control-fill-mid);
+		--button-default-border-color: transparent;
+		--button-hover-border-color: transparent;
+		--button-active-border-color: transparent;
+	}
 }

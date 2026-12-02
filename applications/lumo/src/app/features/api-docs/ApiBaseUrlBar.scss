@@ -1,17 +1,10 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
 .api-docs-base-url-bar {
-	display: inline-flex;
-	align-items: center;
-	flex-wrap: wrap;
-	max-inline-size: 100%;
-	padding-block: 0.4rem;
-	padding-inline: 0.9rem var(--lumo-space-8);
-}
+	padding-inline-start: #{rem(14)};
+	border-radius: #{rem(10)};
 
-.api-docs-base-url-label {
-	text-transform: uppercase;
-}
-
-.api-docs-base-url-value {
-	min-inline-size: 0;
-	overflow-wrap: anywhere;
+	&__value {
+		overflow-wrap: anywhere;
+	}
 }

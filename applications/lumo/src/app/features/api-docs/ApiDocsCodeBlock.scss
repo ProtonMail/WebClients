@@ -1,9 +1,28 @@
-.api-docs-code-block-lang-active {
-	background: var(--lumo-control-fill);
-	font: var(--lumo-type-label-medium);
+@use '~@proton/styles/scss/lib/rem' as *;
+
+.api-docs-code-block__lang {
+	padding-block: #{rem(5)};
+	border: none;
+	background: transparent;
+	cursor: pointer;
+
+	&:hover:not(.is-active) {
+		color: var(--lumo-glyph);
+		background: var(--lumo-control-fill-low);
+	}
+
+	&.is-active {
+		background: var(--lumo-control-fill);
+	}
+
+	&:focus-visible {
+		outline: var(--border-width-2) solid var(--lumo-control-border-focus);
+		outline-offset: 0;
+	}
 }
 
 .api-docs-code-block-pre {
+	padding-block: #{rem(14)};
 	overflow-x: auto;
 	max-block-size: min(480px, 70vh);
 }

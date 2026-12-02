@@ -1,19 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
-import { Button } from '@proton/atoms/Button/Button';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import GenericError from '@proton/components/containers/error/GenericError';
-import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { useNativeComposerVisibilityApi } from '../../components/Composer/hooks/useNativeComposerVisibilityApi';
 import { SignInButton } from '../../components/Guest/SignInLink';
-import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import config from '../../config';
 import { useIsLumoSmallScreen } from '../../hooks/useIsLumoSmallScreen';
 import { useLumoFlags } from '../../hooks/useLumoFlags';
@@ -27,46 +25,116 @@ import {
 } from '../../services/apiUsageDebugStore';
 import ApiKeysPanel from '../api-keys/ApiKeysPanel';
 import { ApiUsagePanel } from '../api-keys/ApiUsagePanel';
-import { ApiBaseUrlBar } from './ApiBaseUrlBar';
 import { ApiDocsCodeBlock } from './ApiDocsCodeBlock';
+import { ApiDocsNotice, ApiDocsParamTable, ApiDocsSectionHeader, MethodBadge } from './ApiDocsElements';
+import { ApiDocsEndpointsSection, getEndpointGroupTitle } from './ApiDocsEndpointsSection';
+import { ApiDocsLumoCodeSection } from './ApiDocsLumoCodeSection';
+import { ApiDocsOverview } from './ApiDocsOverview';
 import { ApiModelsCatalogSection } from './ApiModelsCatalogSection';
-import { ApiPricingSummary } from './ApiPricingSummary';
-import { ApiToolsSection } from './ApiToolsSection';
 import { markApiDocsVisited } from './apiDocsVisit';
 import { type ApiModel, fetchApiModels } from './apiModels';
-import { type ChatExampleVariant, type CodeLang, type HttpMethod, LUMO_API_DOCS_SPEC } from './lumoApiDocs.config';
+import {
+    type ApiDocEndpointGroup,
+    type ChatExampleVariant,
+    type CodeLang,
+    LUMO_API_DOCS_SPEC,
+} from './lumoApiDocs.config';
 import { WorkflowCodegenPanel } from './workflow-builder';
 
 import './ApiDocsPage.scss';
 
-const METHOD_STYLE: Record<HttpMethod, { color: string; bg: string }> = {
-    GET: { color: '#1d8a4e', bg: '#1d8a4e18' },
-    POST: { color: '#7c3aed', bg: '#7c3aed18' },
-    PUT: { color: '#7c3aed', bg: '#7c3aed18' },
-    PATCH: { color: '#7c3aed', bg: '#7c3aed18' },
-    DELETE: { color: '#dc2626', bg: '#dc262618' },
-};
+/** Docs anchors in page order, which the nav follows while scrolling. */
+const getDocsSectionIds = (endpointGroups: ApiDocEndpointGroup[]) => [
+    'overview',
+    'models',
+    'authentication',
+    ...endpointGroups.flatMap((group) => group.endpoints.map(({ id }) => id)),
+    'code',
+];
 
-const CHAT_EXAMPLE_LABELS: Record<ChatExampleVariant, () => string> = {
-    basic: () => c('collider_2025: Label').t`Basic`,
-    tool_call: () => c('collider_2025: Label').t`Server-side tools`,
-    custom_tools: () => c('collider_2025: Label').t`Custom tools`,
-};
+const SHOW_WORKFLOW_BUILDER = false;
+
+/** A section counts as in view once its top passes this far below the top of the scroll area. */
+const SECTION_IN_VIEW_OFFSET = 32;
 
 const scrollToAnchor = (id: string) => {
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-const MethodBadge = ({ method }: { method: HttpMethod }) => {
-    const s = METHOD_STYLE[method];
-    return (
-        <span
-            className="px-1 py-0.5 radius-4 lumo-font-mono lumo-body-medium"
-            style={{ color: s.color, background: s.bg }}
+interface ApiDocsNavProps {
+    activeId: string;
+    endpointGroups: ApiDocEndpointGroup[];
+    onNav: (id: string) => void;
+}
+
+const ApiDocsNav = ({ activeId, endpointGroups, onNav }: ApiDocsNavProps) => {
+    const sectionLabels: Record<string, string> = {
+        overview: c('collider_2025: Nav').t`Overview`,
+        authentication: c('collider_2025: Nav').t`Authentication`,
+        models: c('collider_2025: Nav').t`Models & pricing`,
+        code: c('collider_2025: Nav').t`${LUMO_SHORT_APP_NAME} Code`,
+    };
+
+    const renderSectionLink = (id: string) => (
+        <button
+            key={id}
+            type="button"
+            className={clsx(
+                'api-docs-nav__item flex items-center w-full px-2.5 radius-8 text-left',
+                activeId === id
+                    ? 'is-active lumo-label-large lumo-color-glyph'
+                    : 'lumo-body-medium lumo-color-glyph-mid'
+            )}
+            aria-current={activeId === id ? 'location' : undefined}
+            onClick={() => onNav(id)}
         >
-            {method}
-        </span>
+            {sectionLabels[id]}
+        </button>
+    );
+
+    return (
+        <nav className="api-docs-nav gap-0.5" aria-label={c('collider_2025: Title').t`API documentation`}>
+            {renderSectionLink('overview')}
+            {renderSectionLink('models')}
+            {renderSectionLink('authentication')}
+            <div className="api-docs-nav__label api-docs-nav__label--section pb-1 pl-2.5 lumo-label-small lumo-color-glyph-low">
+                {c('collider_2025: Nav').t`Endpoints`}
+            </div>
+            {endpointGroups.map((group) => (
+                <div key={group.id} className="flex flex-column flex-nowrap gap-0.5">
+                    <div className="api-docs-nav__label pt-2 pb-1 pl-2.5 lumo-label-small lumo-color-glyph-low">
+                        {getEndpointGroupTitle(group.id)}
+                    </div>
+                    {group.endpoints.map((endpoint) => (
+                        <button
+                            key={endpoint.id}
+                            type="button"
+                            className={clsx(
+                                'api-docs-nav__item flex flex-nowrap items-center gap-1.5 w-full px-2.5 radius-8 text-left',
+                                activeId === endpoint.id && 'is-active'
+                            )}
+                            aria-current={activeId === endpoint.id ? 'location' : undefined}
+                            onClick={() => onNav(endpoint.id)}
+                        >
+                            <MethodBadge method={endpoint.method} />
+                            <span
+                                className={clsx(
+                                    'min-w-0 lumo-body-small lumo-font-mono text-ellipsis',
+                                    activeId === endpoint.id ? 'lumo-color-glyph' : 'lumo-color-glyph-mid'
+                                )}
+                            >
+                                {endpoint.path}
+                            </span>
+                        </button>
+                    ))}
+                </div>
+            ))}
+            <div className="api-docs-nav__label api-docs-nav__label--section pb-1 pl-2.5 lumo-label-small lumo-color-glyph-low">
+                {c('collider_2025: Nav').t`Built on the API`}
+            </div>
+            {renderSectionLink('code')}
+        </nav>
     );
 };
 
@@ -79,19 +147,8 @@ type ApiModelsState =
 // Same origin until CSP allows the public API host.
 const API_DOCS_MODELS_BASE_URL = `${config.API_URL}/ai/v1`;
 
-const StatusBadge = ({ status }: { status: 'ga' | 'beta' }) =>
-    status === 'ga' ? (
-        <span className="uppercase px-1.5 py-0.5 radius-4 lumo-label-small lumo-color-glyph bg-success">
-            {c('collider_2025: Badge').t`GA`}
-        </span>
-    ) : (
-        <span className="uppercase px-1.5 py-0.5 radius-4 lumo-label-small lumo-color-glyph bg-warning">
-            {c('collider_2025: Badge').t`Beta`}
-        </span>
-    );
-
 const ApiAccessDeniedNotice = () => (
-    <div className="flex flex-column items-start gap-2 p-6 border radius-12 lumo-bg-control-fill">
+    <div className="flex flex-column flex-nowrap items-start gap-2 p-6 border radius-12 lumo-bg-control-fill">
         <strong>{c('collider_2025: Title').t`API access is not enabled`}</strong>
         <p className="m-0 lumo-color-glyph-mid">
             {c('collider_2025: Info')
@@ -147,9 +204,17 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
 
     const hash = location.hash.replace(/^#/, '');
     const docsTab: DocsTab =
-        hash === 'api-usage' ? 'usage' : hash === 'api-keys' ? 'keys' : hash === 'workflow' ? 'workflow' : 'api';
+        hash === 'api-usage'
+            ? 'usage'
+            : hash === 'api-keys'
+              ? 'keys'
+              : hash === 'workflow' && SHOW_WORKFLOW_BUILDER
+                ? 'workflow'
+                : 'api';
     const [activeNav, setActiveNav] = useState('overview');
     const [chatExample, setChatExample] = useState<ChatExampleVariant>('basic');
+    const [codeLang, setCodeLang] = useState<CodeLang>('curl');
+    const bodyRef = useRef<HTMLDivElement>(null);
     const [apiModelsState, setApiModelsState] = useState<ApiModelsState>({ status: 'loading', models: [] });
     const [apiModelsReload, setApiModelsReload] = useState(0);
 
@@ -169,10 +234,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
         return () => abortController.abort();
     }, [apiModelsReload]);
 
-    const flatEndpoints = useMemo(
-        () => spec.endpointGroups.flatMap((g) => g.endpoints.map((ep) => ({ groupId: g.id, ...ep }))),
-        [spec.endpointGroups]
-    );
+    const flatEndpoints = useMemo(() => spec.endpointGroups.flatMap((g) => g.endpoints), [spec.endpointGroups]);
 
     const handleNav = useCallback((id: string) => {
         setActiveNav(id);
@@ -206,25 +268,59 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
         }
     }, [docsTab, hash]);
 
-    const groupTitle = (groupId: string) => {
-        switch (groupId) {
-            case 'chat':
-                return c('collider_2025: Title').t`Chat`;
-            case 'models':
-                return c('collider_2025: Title').t`Models`;
-            default:
-                return groupId;
+    useEffect(() => {
+        const body = bodyRef.current;
+        if (docsTab !== 'api' || !body) {
+            return;
         }
-    };
+        const ids = getDocsSectionIds(spec.endpointGroups);
+        let frame = 0;
+
+        const updateActiveNav = () => {
+            frame = 0;
+            if (body.scrollTop + body.clientHeight >= body.scrollHeight - 1) {
+                setActiveNav(ids[ids.length - 1]);
+                return;
+            }
+            const threshold = body.getBoundingClientRect().top + SECTION_IN_VIEW_OFFSET;
+            const inView = ids.filter((id) => {
+                const top = document.getElementById(id)?.getBoundingClientRect().top;
+                return top !== undefined && top <= threshold;
+            });
+            setActiveNav(inView[inView.length - 1] ?? ids[0]);
+        };
+        const handleScroll = () => {
+            frame ||= requestAnimationFrame(updateActiveNav);
+        };
+
+        body.addEventListener('scroll', handleScroll, { passive: true });
+        return () => {
+            body.removeEventListener('scroll', handleScroll);
+            cancelAnimationFrame(frame);
+        };
+    }, [docsTab, spec.endpointGroups]);
 
     useNativeComposerVisibilityApi({ hideComposer: true });
 
-    const docsTabs = [
+    const apiKeysLink = (
+        <button
+            key="api-keys-link"
+            type="button"
+            className="link align-baseline p-0"
+            onClick={() => selectDocsTab('keys')}
+        >
+            {c('collider_2025: Link').t`API keys`}
+        </button>
+    );
+
+    const docsTabs: { value: DocsTab; title: string }[] = [
         { value: 'usage', title: c('collider_2025: Tab').t`Overview` },
         { value: 'api', title: c('collider_2025: Tab').t`Docs` },
         { value: 'keys', title: c('collider_2025: Tab').t`API keys` },
-        { value: 'workflow', title: c('collider_2025: Tab').t`Workflow Builder` },
-    ] satisfies { value: DocsTab; title: string }[];
+        ...(SHOW_WORKFLOW_BUILDER
+            ? [{ value: 'workflow' as const, title: c('collider_2025: Tab').t`Workflow Builder` }]
+            : []),
+    ];
 
     const docsTabsHeader = (
         <div className="flex flex-row justify-center w-full">
@@ -241,502 +337,96 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
 
     return (
         <LumoLayoutWithDrawer drawer={{ disabled: true }} header={{ component: isSmallScreen ? null : docsTabsHeader }}>
-            <div className="api-docs-page flex flex-column flex-1 w-full min-h-0 px-8 pt-2">
+            <div className="api-docs-page flex flex-column flex-nowrap flex-1 w-full min-h-0 px-8 pt-2">
                 <div
+                    ref={bodyRef}
                     className="api-docs-page-body flex flex-column flex-nowrap flex-1 items-center w-full max-w-custom min-h-0 mx-auto overflow-y-auto"
                     style={{ '--max-w-custom': docsTab === 'api' ? '75rem' : '60rem' }}
                 >
                     {isSmallScreen && <div className="shrink-0 w-full mb-4 overflow-x-auto">{docsTabsHeader}</div>}
                     {docsTab === 'api' && (
                         <div className="api-docs-page-body-panel w-full min-w-0">
-                            <div className="api-docs-page-layout gap-6">
-                                <nav
-                                    className="api-docs-page-nav"
-                                    aria-label={c('collider_2025: Title').t`API documentation`}
-                                >
-                                    <button
-                                        type="button"
-                                        className={clsx(
-                                            'api-docs-page-nav-link px-3 block w-full radius-8 text-left lumo-label-large lumo-color-glyph',
-                                            activeNav === 'overview' && 'is-active'
-                                        )}
-                                        onClick={() => handleNav('overview')}
-                                    >
-                                        {c('collider_2025: Nav').t`Overview`}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className={clsx(
-                                            'api-docs-page-nav-link px-3 block w-full radius-8 text-left lumo-label-large lumo-color-glyph',
-                                            activeNav === 'authentication' && 'is-active'
-                                        )}
-                                        onClick={() => handleNav('authentication')}
-                                    >
-                                        {c('collider_2025: Nav').t`Authentication`}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className={clsx(
-                                            'api-docs-page-nav-link px-3 block w-full radius-8 text-left lumo-label-large lumo-color-glyph',
-                                            activeNav === 'models' && 'is-active'
-                                        )}
-                                        onClick={() => handleNav('models')}
-                                    >
-                                        {c('collider_2025: Nav').t`Models & pricing`}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className={clsx(
-                                            'api-docs-page-nav-link px-3 block w-full radius-8 text-left lumo-label-large lumo-color-glyph',
-                                            activeNav === 'tools' && 'is-active'
-                                        )}
-                                        onClick={() => handleNav('tools')}
-                                    >
-                                        {c('collider_2025: Nav').t`Tools`}
-                                    </button>
-                                    <div className="api-docs-page-nav-group-label pt-2 pb-1 px-3 mt-2 lumo-label-small lumo-color-glyph-mid">{c(
-                                        'collider_2025: Nav'
-                                    ).t`Endpoints`}</div>
-                                    {spec.endpointGroups.map((group) => (
-                                        <div key={group.id}>
-                                            <div className="api-docs-page-nav-group-label pt-2 pb-1 px-3 mt-2 lumo-label-small lumo-color-glyph-mid">
-                                                {groupTitle(group.id)}
-                                            </div>
-                                            {group.endpoints.map((ep) => (
-                                                <button
-                                                    key={ep.id}
-                                                    type="button"
-                                                    className={clsx(
-                                                        'api-docs-page-nav-endpoint pl-4 pr-3 flex items-center gap-1.5 w-full radius-8 text-left lumo-label-medium lumo-color-glyph-mid',
-                                                        activeNav === ep.id && 'is-active'
-                                                    )}
-                                                    onClick={() => handleNav(ep.id)}
-                                                >
-                                                    <MethodBadge method={ep.method} />
-                                                    <span className="lumo-font-mono">{ep.path}</span>
-                                                </button>
-                                            ))}
-                                        </div>
-                                    ))}
-                                </nav>
+                            <div className="api-docs-page-layout">
+                                <ApiDocsNav
+                                    activeId={activeNav}
+                                    endpointGroups={spec.endpointGroups}
+                                    onNav={handleNav}
+                                />
 
-                                <div className="api-docs-page-main-wrap flex justify-center">
-                                    <main className="api-docs-page-main pt-0 pb-8 w-full min-w-0">
-                                        <section id="overview" className="api-docs-page-section-anchor mb-14">
-                                            <div className="api-docs-page-hero mb-10 border radius-16">
-                                                <div className="api-docs-page-hero-eyebrow py-1 mb-4 radius-full lumo-label-small lumo-color-glyph-brand-text lumo-bg-control-fill">
-                                                    {c('collider_2025: Title')
-                                                        .t`${LUMO_SHORT_APP_NAME} API · ${spec.versionLabel}`}
-                                                </div>
-                                                <h1 className="mx-0 mt-0 mb-1 lumo-headline-small lumo-color-glyph">
-                                                    {c('collider_2025: Title').t`Build intelligent apps.`}
-                                                    <br />
-                                                    <span className="api-docs-page-hero-title-accent lumo-color-glyph-brand-text">
-                                                        {c('collider_2025: Title').t`Privacy included by default.`}
-                                                    </span>
-                                                </h1>
-                                                <p className="api-docs-page-hero-text m-0 mb-6 lumo-body-medium lumo-color-glyph-mid">
-                                                    {c('collider_2025: Info')
-                                                        .t`The ${LUMO_SHORT_APP_NAME} API gives you programmatic access to language models with ${BRAND_NAME}'s privacy architecture built in. No data training on your requests. No tracking.`}
-                                                </p>
-                                                <ApiBaseUrlBar url={spec.apiBaseUrl} />
-                                            </div>
-
-                                            <section aria-labelledby="api-getting-started-title" className="mb-10">
-                                                <h2
-                                                    id="api-getting-started-title"
-                                                    className="mt-0 mb-1 lumo-headline-small"
-                                                >
-                                                    {c('collider_2025: Title').t`Getting started`}
-                                                </h2>
-                                                <p
-                                                    className="mt-0 mb-4 lumo-color-glyph-mid"
-                                                    style={{ lineHeight: 1.7 }}
-                                                >
-                                                    {isOrgMember
-                                                        ? c('collider_2025: Info')
-                                                              .t`Check your organization access and create credentials before making your first API request.`
-                                                        : c('collider_2025: Info')
-                                                              .t`Set up billing and authentication before making your first API request.`}
-                                                </p>
-                                                <div className="api-docs-page-getting-started-grid border radius-12 lumo-bg-panel">
-                                                    <article className="api-docs-page-getting-started-step p-5 flex flex-column">
-                                                        <span className="api-docs-page-step-number flex items-center justify-center mb-3 radius-full lumo-label-small lumo-color-glyph-brand-text lumo-bg-control-fill">
-                                                            1
-                                                        </span>
-                                                        <h3 className="m-0 mb-1 lumo-headline-small">
-                                                            {isOrgMember
-                                                                ? c('collider_2025: Title').t`Check organization access`
-                                                                : c('collider_2025: Title').t`Top up balance`}
-                                                        </h3>
-                                                        <p className="api-docs-page-getting-started-copy flex-none m-0 mb-4 lumo-body-small lumo-color-glyph-mid">
-                                                            {isOrgMember
-                                                                ? c('collider_2025: Info')
-                                                                      .t`Your administrator manages the shared API balance for your organization.`
-                                                                : c('collider_2025: Info')
-                                                                      .t`Top up your API balance so requests can run without interruption.`}
-                                                        </p>
-                                                        <Button
-                                                            size="small"
-                                                            color="weak"
-                                                            shape="ghost"
-                                                            className="self-start mt-auto"
-                                                            onClick={() => selectDocsTab('usage')}
-                                                        >
-                                                            {isOrgMember
-                                                                ? c('collider_2025: Action').t`View my usage`
-                                                                : c('collider_2025: Action').t`Manage balance`}
-                                                        </Button>
-                                                    </article>
-
-                                                    <article className="api-docs-page-getting-started-step p-5 flex flex-column">
-                                                        <span className="api-docs-page-step-number flex items-center justify-center mb-3 radius-full lumo-label-small lumo-color-glyph-brand-text lumo-bg-control-fill">
-                                                            2
-                                                        </span>
-                                                        <h3 className="m-0 mb-1 lumo-headline-small">
-                                                            {c('collider_2025: Title').t`Generate an API key`}
-                                                        </h3>
-                                                        <p className="api-docs-page-getting-started-copy flex-none m-0 mb-4 lumo-body-small lumo-color-glyph-mid">
-                                                            {c('collider_2025: Info')
-                                                                .t`Create a key and store it securely. It is only shown once.`}
-                                                        </p>
-                                                        <Button
-                                                            size="small"
-                                                            color="weak"
-                                                            shape="ghost"
-                                                            className="self-start mt-auto"
-                                                            onClick={() => selectDocsTab('keys')}
-                                                        >
-                                                            {c('collider_2025: Action').t`Manage API keys`}
-                                                        </Button>
-                                                    </article>
-
-                                                    <article className="api-docs-page-getting-started-step p-5 flex flex-column">
-                                                        <span className="api-docs-page-step-number flex items-center justify-center mb-3 radius-full lumo-label-small lumo-color-glyph-brand-text lumo-bg-control-fill">
-                                                            3
-                                                        </span>
-                                                        <h3 className="m-0 mb-1 lumo-headline-small">
-                                                            {c('collider_2025: Title').t`Make your first request`}
-                                                        </h3>
-                                                        <p className="api-docs-page-getting-started-copy flex-none m-0 mb-4 lumo-body-small lumo-color-glyph-mid">
-                                                            {c('collider_2025: Info')
-                                                                .t`Add your key to the authorization header and call a model.`}
-                                                        </p>
-                                                        <Button
-                                                            size="small"
-                                                            color="weak"
-                                                            shape="ghost"
-                                                            className="self-start mt-auto"
-                                                            onClick={() => handleNav('authentication')}
-                                                        >
-                                                            {c('collider_2025: Action').t`View authentication`}
-                                                        </Button>
-                                                    </article>
-                                                </div>
-                                            </section>
-
-                                            <ApiPricingSummary
+                                <main className="api-docs-page-main flex flex-column flex-nowrap gap-12 w-full min-w-0 pb-8">
+                                    <ApiDocsOverview
+                                        apiBaseUrl={spec.apiBaseUrl}
+                                        endpoints={flatEndpoints}
+                                        isOrgMember={isOrgMember}
+                                        onManageBalance={() => selectDocsTab('usage')}
+                                        onManageKeys={() => selectDocsTab('keys')}
+                                        onNav={handleNav}
+                                        modelsCatalog={
+                                            <ApiModelsCatalogSection
+                                                status={apiModelsState.status}
                                                 models={apiModelsState.models}
-                                                onViewModels={() => handleNav('models')}
+                                                onRetry={() => setApiModelsReload((value) => value + 1)}
                                             />
+                                        }
+                                    />
 
-                                            <h2 className="mt-0 mb-1 lumo-headline-small">{c('collider_2025: Title')
-                                                .t`What you can build`}</h2>
-                                            <p
-                                                className="mb-4 lumo-color-glyph-mid"
-                                                style={{ lineHeight: 1.7, maxWidth: '40rem' }}
-                                            >
-                                                {c('collider_2025: Info')
-                                                    .t`The ${LUMO_SHORT_APP_NAME} API is a RESTful interface that follows the OpenAI API schema — drop in your existing client with a one-line change.`}
-                                            </p>
-
-                                            <div className="api-docs-page-feature-grid gap-3 mb-8">
-                                                <div className="api-docs-page-feature-card border lumo-bg-panel">
-                                                    <div
-                                                        className="api-docs-page-feature-icon flex items-center justify-center mb-3 radius-12 lumo-color-glyph-brand-text lumo-bg-control-fill"
-                                                        aria-hidden
-                                                    >
-                                                        <LumoIcon name="Zap" size={18} />
-                                                    </div>
-                                                    <div className="lumo-title-small mb-1">{c('collider_2025: Title')
-                                                        .t`Workflow automation`}</div>
-                                                    <p className="m-0 lumo-body-small lumo-color-glyph-mid">
-                                                        {c('collider_2025: Info')
-                                                            .t`Chain tool calls to orchestrate multi-step pipelines end-to-end.`}
-                                                    </p>
-                                                </div>
-                                                <div className="api-docs-page-feature-card border lumo-bg-panel">
-                                                    <div
-                                                        className="api-docs-page-feature-icon flex items-center justify-center mb-3 radius-12 lumo-color-glyph-brand-text lumo-bg-control-fill"
-                                                        aria-hidden
-                                                    >
-                                                        <LumoIcon name="PencilSparkles" size={18} />
-                                                    </div>
-                                                    <div className="lumo-title-small mb-1">{c('collider_2025: Title')
-                                                        .t`Document intelligence`}</div>
-                                                    <p className="m-0 lumo-body-small lumo-color-glyph-mid">
-                                                        {c('collider_2025: Info')
-                                                            .t`Extract, analyze, and summarise documents, PDFs, and images.`}
-                                                    </p>
-                                                </div>
-                                                <div className="api-docs-page-feature-card border lumo-bg-panel">
-                                                    <div
-                                                        className="api-docs-page-feature-icon flex items-center justify-center mb-3 radius-12 lumo-color-glyph-brand-text lumo-bg-control-fill"
-                                                        aria-hidden
-                                                    >
-                                                        <LumoIcon name="MessagesSquare" size={18} />
-                                                    </div>
-                                                    <div className="lumo-title-small mb-1">{c('collider_2025: Title')
-                                                        .t`Conversational AI`}</div>
-                                                    <p className="m-0 lumo-body-small lumo-color-glyph-mid">
-                                                        {c('collider_2025: Info')
-                                                            .t`Build privacy-first assistants with streaming and persistent context.`}
-                                                    </p>
-                                                </div>
-                                            </div>
-
-                                            <h3 className="mb-1 lumo-headline-small">{c('collider_2025: Title')
-                                                .t`API endpoints overview`}</h3>
-                                            <div className="api-docs-page-endpoint-table border">
-                                                <div className="api-docs-page-endpoint-head border-bottom lumo-border lumo-label-small lumo-color-glyph-mid lumo-bg-control-fill">
-                                                    <span>{c('collider_2025: Label').t`Method`}</span>
-                                                    <span>{c('collider_2025: Label').t`Path`}</span>
-                                                    <span>{c('collider_2025: Label').t`Description`}</span>
-                                                    <span>{c('collider_2025: Label').t`Status`}</span>
-                                                </div>
-                                                {flatEndpoints.map((ep) => (
-                                                    <button
-                                                        key={ep.id}
-                                                        type="button"
-                                                        className="api-docs-page-endpoint-row lumo-body-small text-left"
-                                                        onClick={() => handleNav(ep.id)}
-                                                    >
-                                                        <span>
-                                                            <MethodBadge method={ep.method} />
-                                                        </span>
-                                                        <code className="lumo-body-small lumo-font-mono">
-                                                            {ep.path}
-                                                        </code>
-                                                        <span className="lumo-body-small lumo-color-glyph-mid">
-                                                            {ep.description}
-                                                        </span>
-                                                        <StatusBadge status={ep.status} />
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </section>
-
-                                        <div className="mb-10 border-top lumo-border" />
-
-                                        <section id="authentication" className="api-docs-page-section-anchor mb-14">
-                                            <h2 className="mt-0 mb-1 lumo-headline-small">{c('collider_2025: Title')
-                                                .t`Authentication`}</h2>
-                                            <p className="mb-4 lumo-color-glyph-mid" style={{ lineHeight: 1.7 }}>
-                                                {c('collider_2025: Info')
-                                                    .t`All API requests must include your API key in the `}
-                                                <code className="px-1 py-0.5 radius-4 lumo-font-mono lumo-bg-control-fill">
-                                                    Authorization
-                                                </code>
-                                                {c('collider_2025: Info')
-                                                    .t` header. Keys are scoped to your account and can be revoked from `}
-                                                {!isGuest ? (
-                                                    <button
-                                                        type="button"
-                                                        className="link align-baseline p-0"
-                                                        onClick={() => selectDocsTab('keys')}
-                                                    >
-                                                        {c('collider_2025: Link').t`Manage keys`}
-                                                    </button>
-                                                ) : (
-                                                    c('collider_2025: Info').t`Manage keys after you sign in`
-                                                )}
-                                                {'. '}
-                                            </p>
-
-                                            <h3 className="mb-1 lumo-headline-small">{c('collider_2025: Title')
-                                                .t`Required headers`}</h3>
-                                            <div className="api-docs-page-param-table mt-4 mb-4 border radius-8">
-                                                <div className="api-docs-page-param-row gap-3 py-3 px-4">
-                                                    <div>
-                                                        <code className="lumo-font-mono lumo-body-medium">
-                                                            Authorization
-                                                        </code>
-                                                        <div className="lumo-font-mono lumo-body-small lumo-color-glyph-mid">
-                                                            string
-                                                        </div>
-                                                        <span className="lumo-label-small lumo-color-signal-danger">{c(
-                                                            'collider_2025: Label'
-                                                        ).t`required`}</span>
-                                                    </div>
-                                                    <p className="m-0 lumo-color-glyph-mid">
-                                                        {c('collider_2025: Info')
-                                                            .t`Authenticates the request. Never expose this in client-side code.`}
-                                                    </p>
-                                                </div>
-                                                <div className="api-docs-page-param-row gap-3 py-3 px-4">
-                                                    <div>
-                                                        <code className="lumo-font-mono lumo-body-medium">
-                                                            Content-Type
-                                                        </code>
-                                                        <div className="lumo-font-mono lumo-body-small lumo-color-glyph-mid">
-                                                            application/json
-                                                        </div>
-                                                        <span className="lumo-label-small lumo-color-signal-danger">{c(
-                                                            'collider_2025: Label'
-                                                        ).t`required`}</span>
-                                                    </div>
-                                                    <p className="m-0 lumo-color-glyph-mid">
-                                                        {c('collider_2025: Info')
-                                                            .t`Required on all POST requests with a JSON body.`}
-                                                    </p>
-                                                </div>
-                                            </div>
-
-                                            <ApiDocsCodeBlock codeByLang={spec.authExamples} />
-
-                                            <div className="mt-4 p-4 border radius-12 lumo-bg-panel-elevated">
-                                                <strong>{c('collider_2025: Title').t`Security note:`}</strong>{' '}
-                                                {c('collider_2025: Info')
-                                                    .t`Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.`}
-                                            </div>
-                                        </section>
-
-                                        <div className="mb-10 border-top lumo-border" />
-
-                                        <ApiModelsCatalogSection
-                                            status={apiModelsState.status}
-                                            models={apiModelsState.models}
-                                            onRetry={() => setApiModelsReload((value) => value + 1)}
+                                    <section
+                                        id="authentication"
+                                        className="api-docs-page-section-anchor flex flex-column flex-nowrap gap-6"
+                                    >
+                                        <ApiDocsSectionHeader
+                                            title={c('collider_2025: Title').t`Authentication`}
+                                            description={
+                                                isGuest
+                                                    ? c('collider_2025: Info')
+                                                          .t`Every request needs your API key in the Authorization header. Keys belong to your account. Manage keys after you sign in.`
+                                                    : c('collider_2025: Info')
+                                                          .jt`Every request needs your API key in the Authorization header. Keys belong to your account. Delete them in ${apiKeysLink}.`
+                                            }
                                         />
-
-                                        <div className="mb-10 border-top lumo-border" />
-
-                                        <ApiToolsSection
-                                            serverTools={spec.serverTools}
-                                            imageMessageExample={spec.imageMessageExample}
-                                            onViewExample={(variant) => {
-                                                setChatExample(variant);
-                                                handleNav('ep-chat-completions');
-                                            }}
+                                        <ApiDocsParamTable
+                                            title={c('collider_2025: Title').t`Required headers`}
+                                            rows={[
+                                                {
+                                                    name: 'Authorization',
+                                                    type: 'string',
+                                                    required: true,
+                                                    description: c('collider_2025: Info')
+                                                        .t`Authenticates the request. Never put it in client-side code.`,
+                                                },
+                                                {
+                                                    name: 'Content-Type',
+                                                    type: 'application/json',
+                                                    required: true,
+                                                    description: c('collider_2025: Info')
+                                                        .t`Required on all POST requests with a JSON body.`,
+                                                },
+                                            ]}
                                         />
+                                        <ApiDocsCodeBlock
+                                            codeByLang={spec.authExamples}
+                                            lang={codeLang}
+                                            onLangChange={setCodeLang}
+                                        />
+                                        <ApiDocsNotice>
+                                            {c('collider_2025: Info')
+                                                .t`Security note: never put API keys in client-side code. Use environment variables and a server-side proxy in production.`}
+                                        </ApiDocsNotice>
+                                    </section>
 
-                                        <div className="mb-10 border-top lumo-border" />
+                                    <ApiDocsEndpointsSection
+                                        groups={spec.endpointGroups}
+                                        chatExamples={spec.chatExamples}
+                                        chatExample={chatExample}
+                                        onChatExampleChange={setChatExample}
+                                        codeLang={codeLang}
+                                        onCodeLangChange={setCodeLang}
+                                        serverTools={spec.serverTools}
+                                        imageMessageExample={spec.imageMessageExample}
+                                    />
 
-                                        {spec.endpointGroups.map((group) => (
-                                            <div key={group.id}>
-                                                <div className="flex items-center gap-3 mt-8 mb-5">
-                                                    <h2 className="m-0 mb-1 lumo-headline-small">
-                                                        {groupTitle(group.id)}
-                                                    </h2>
-                                                    <div className="api-docs-page-group-divider-line flex-1" />
-                                                </div>
-                                                {group.endpoints.map((ep) => (
-                                                    <section
-                                                        key={ep.id}
-                                                        id={ep.id}
-                                                        className="api-docs-page-section-anchor mb-12"
-                                                    >
-                                                        <div className="flex flex-row flex-wrap items-center gap-2 mb-2">
-                                                            <MethodBadge method={ep.method} />
-                                                            <code className="lumo-body-medium lumo-font-mono">
-                                                                {ep.path}
-                                                            </code>
-                                                            <StatusBadge status={ep.status} />
-                                                            {ep.openaiCompatible && (
-                                                                <span className="px-1.5 py-0.5 radius-4 lumo-label-small lumo-color-glyph-brand-text lumo-bg-control-fill">
-                                                                    {c('collider_2025: Badge').t`OpenAI-compatible`}
-                                                                </span>
-                                                            )}
-                                                        </div>
-                                                        <p
-                                                            className="mb-4 lumo-color-glyph-mid"
-                                                            style={{ lineHeight: 1.7 }}
-                                                        >
-                                                            {ep.description}
-                                                        </p>
-                                                        {ep.parameters && ep.parameters.length > 0 && (
-                                                            <div className="api-docs-page-param-table mt-4 border radius-8">
-                                                                <div className="api-docs-page-param-head border-bottom lumo-border py-2 px-4 lumo-label-small lumo-color-glyph-mid lumo-bg-control-fill">{c(
-                                                                    'collider_2025: Title'
-                                                                ).t`Parameters`}</div>
-                                                                {ep.parameters.map((p) => (
-                                                                    <div
-                                                                        key={p.name}
-                                                                        className="api-docs-page-param-row gap-3 py-3 px-4"
-                                                                    >
-                                                                        <div>
-                                                                            <code className="lumo-font-mono lumo-body-medium">
-                                                                                {p.name}
-                                                                            </code>
-                                                                            <div className="lumo-font-mono lumo-body-small lumo-color-glyph-mid">
-                                                                                {p.type}
-                                                                            </div>
-                                                                            {p.required ? (
-                                                                                <span className="lumo-label-small lumo-color-signal-danger">
-                                                                                    {c('collider_2025: Label')
-                                                                                        .t`required`}
-                                                                                </span>
-                                                                            ) : (
-                                                                                <span className="lumo-body-medium lumo-color-glyph-mid">
-                                                                                    {c('collider_2025: Label')
-                                                                                        .t`optional`}
-                                                                                </span>
-                                                                            )}
-                                                                            {p.default !== undefined && (
-                                                                                <div className="mt-1 lumo-body-small lumo-color-glyph-mid">
-                                                                                    {c('collider_2025: Label')
-                                                                                        .jt`Default: `}
-                                                                                    <code className="lumo-font-mono">
-                                                                                        {p.default}
-                                                                                    </code>
-                                                                                </div>
-                                                                            )}
-                                                                        </div>
-                                                                        <p className="m-0 lumo-color-glyph-mid">
-                                                                            {p.description}
-                                                                        </p>
-                                                                    </div>
-                                                                ))}
-                                                            </div>
-                                                        )}
-
-                                                        {ep.id === 'ep-chat-completions' && (
-                                                            <div className="mt-6">
-                                                                <div className="flex flex-wrap gap-2 mb-2">
-                                                                    {(
-                                                                        Object.keys(
-                                                                            CHAT_EXAMPLE_LABELS
-                                                                        ) as ChatExampleVariant[]
-                                                                    ).map((key) => (
-                                                                        <Button
-                                                                            key={key}
-                                                                            shape={
-                                                                                chatExample === key ? 'solid' : 'ghost'
-                                                                            }
-                                                                            size="small"
-                                                                            onClick={() => setChatExample(key)}
-                                                                            type="button"
-                                                                        >
-                                                                            {CHAT_EXAMPLE_LABELS[key]()}
-                                                                        </Button>
-                                                                    ))}
-                                                                </div>
-                                                                <ApiDocsCodeBlock
-                                                                    codeByLang={
-                                                                        spec.chatExamples[chatExample] as Record<
-                                                                            CodeLang,
-                                                                            string
-                                                                        >
-                                                                    }
-                                                                />
-                                                            </div>
-                                                        )}
-                                                    </section>
-                                                ))}
-                                            </div>
-                                        ))}
-                                    </main>
-                                </div>
+                                    <ApiDocsLumoCodeSection />
+                                </main>
                             </div>
                         </div>
                     )}
@@ -758,7 +448,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                                 </>
                             )}
                             {isGuest ? (
-                                <div className="flex flex-column items-start gap-4 p-6 border radius-12 lumo-bg-control-fill">
+                                <div className="flex flex-column flex-nowrap items-start gap-4 p-6 border radius-12 lumo-bg-control-fill">
                                     <p className="m-0 lumo-color-glyph-mid">
                                         {c('collider_2025: Info')
                                             .t`Sign in to view API usage and balance for ${LUMO_SHORT_APP_NAME}.`}
@@ -789,7 +479,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                     {docsTab === 'keys' && (
                         <div className="api-docs-page-body-panel w-full min-w-0">
                             {isGuest ? (
-                                <div className="flex flex-column items-start gap-4 p-6 border radius-12 lumo-bg-control-fill">
+                                <div className="flex flex-column flex-nowrap items-start gap-4 p-6 border radius-12 lumo-bg-control-fill">
                                     <p className="m-0 lumo-color-glyph-mid">
                                         {c('collider_2025: Info')
                                             .t`Sign in to create and manage API keys for ${LUMO_SHORT_APP_NAME}.`}
