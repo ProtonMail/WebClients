@@ -153,7 +153,14 @@ export const getVerificationPreferencesThunk = ({
                 })
             );
 
-        return getPromiseValue(cache, canonicalEmail, miss, lifetime);
+        return getPromiseValue(
+            cache,
+            canonicalEmail,
+            miss,
+            lifetime,
+            // do not cache own keys since their references are cleared by the event loop on key changes
+            (cachedRecord: Record<VerificationPreferences>) => !!cachedRecord.value?.isOwnAddress
+        );
     };
 };
 
