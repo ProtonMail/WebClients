@@ -241,8 +241,11 @@ catalogs:
     docs:
         '@lexical/clipboard': 0.44.0
         '@lexical/code': 0.44.0
+        '@lexical/dragon': 0.44.0
+        '@lexical/extension': 0.44.0
         '@lexical/hashtag': 0.44.0
         '@lexical/headless': 0.44.0
+        '@lexical/history': 0.44.0
         '@lexical/html': 0.44.0
         '@lexical/link': 0.44.0
         '@lexical/list': 0.44.0
@@ -350,7 +353,11 @@ patchedDependencies:
     # another covers both tables whole, as before 0.42.0. Without it, a copy of it leaves out the
     # cells before its start and after its end. A pasted header cell without a scope is a row header,
     # as before 0.43.0. Without it, the first cell of a pasted header row is also a column header, so
-    # it stays a header when the header row is turned off.
+    # it stays a header when the header row is turned off. And facebook/lexical#9749 (not in a
+    # release as of 0.53.0), for a table whose rows have different numbers of cells, as two people
+    # changing the table at once can leave it. Without it, selecting cells across a shorter row
+    # throws, and deleting a selection from its first cell to its last removes the whole table. It
+    # also guards Shift+Arrow, which that pull request leaves: unpatched, it throws on such a selection.
     '@lexical/table@0.44.0': patches/@lexical__table@0.44.0.patch
     # TabNodes written by Lexical before 0.32.1 can hold more than a tab character, and from 0.32.1
     # TabNode.setTextContent throws on them, so the paragraph loaded empty. This restores 0.32.0's
