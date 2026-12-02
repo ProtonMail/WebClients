@@ -7,6 +7,7 @@ import PrivateHeader from '@proton/components/containers/heading/PrivateHeader';
 import UserDropdown from '@proton/components/containers/heading/UserDropdown';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { useOfferNavbarEntry } from '@proton/offers-delivery/components/useOfferNavbarEntry';
+import TopNavbarUpsell from '@proton/offers/topnavbar/TopNavbarUpsell';
 import { APPS } from '@proton/shared/lib/constants';
 
 import { SearchField } from '../../../../sections/search/searchField';
@@ -51,7 +52,6 @@ export const DriveHeaderPrivate = ({
     return (
         <>
             <PrivateHeader
-                app={APPS.PROTONDRIVE}
                 userDropdown={<UserDropdown app={APPS.PROTONDRIVE} />}
                 title={title}
                 expanded={isHeaderExpanded}
@@ -59,7 +59,7 @@ export const DriveHeaderPrivate = ({
                 isSmallViewport={viewportWidth['<=small']}
                 actionArea={<OptionalSearchField />}
                 settingsButton={settingsButton}
-                upsellButton={offerNavbarItem ?? suggestBusinessButton}
+                upsellButton={offerNavbarItem ?? suggestBusinessButton ?? <TopNavbarUpsell app={APPS.PROTONDRIVE} />}
                 downloadAppButton={<DownloadAppButton />}
             />
             {offerEntry.modal}

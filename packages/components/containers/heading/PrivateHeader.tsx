@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 
 import { useConfig } from '@proton/app-context/useConfig';
-import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { useTheme } from '@proton/theme/ThemeProvider';
@@ -14,7 +13,6 @@ import TopNavbar from '../../components/topnavbar/TopNavbar';
 import TopNavbarB2BOnboardingButton from '../../components/topnavbar/TopNavbarB2BOnboardingButton';
 import TopNavbarList from '../../components/topnavbar/TopNavbarList';
 import TopNavbarListItem from '../../components/topnavbar/TopNavbarListItem';
-import TopNavbarUpsell from '../../components/topnavbar/TopNavbarUpsell';
 import useSubscriptionStateCookie from '../../hooks/subscriptionStateCookie/useSubscriptionStateCookie';
 import useIsPaidUserCookie from '../../hooks/useIsPaidUserCookie';
 
@@ -26,15 +24,14 @@ interface Props extends HeaderProps {
     userDropdown?: ReactNode;
     feedbackButton?: ReactNode;
     floatingButton?: ReactNode;
-    upsellButton?: ReactNode;
+    /** Required: the header has no default upsell. Pass `TopNavbarUpsell` from `@proton/offers`, or `undefined` for none. */
+    upsellButton: ReactNode;
     hideMenuButton?: boolean;
     overrideMenuButton?: ReactNode;
-    hideUpsellButton?: boolean;
     actionArea?: ReactNode;
     expanded: boolean;
     onToggleExpand?: () => void;
     isSmallViewport?: boolean;
-    app: APP_NAMES;
 }
 
 const PrivateHeader = ({
@@ -52,8 +49,6 @@ const PrivateHeader = ({
     onToggleExpand,
     hideMenuButton = false,
     overrideMenuButton,
-    hideUpsellButton = false,
-    app,
     className,
 }: Props) => {
     useSubscriptionStateCookie();
@@ -75,7 +70,7 @@ const PrivateHeader = ({
                 <TopNavbarList>
                     {!isSmallViewport && <TopNavbarB2BOnboardingButton />}
                     {!isSmallViewport && onBoardingButton}
-                    {upsellButton !== undefined ? upsellButton : !hideUpsellButton && <TopNavbarUpsell app={app} />}
+                    {upsellButton}
                     {feedbackButton ? <TopNavbarListItem noShrink>{feedbackButton}</TopNavbarListItem> : null}
                     {downloadAppButton ? <TopNavbarListItem noShrink>{downloadAppButton}</TopNavbarListItem> : null}
                     {settingsButton && !hideSettingsButton ? (

@@ -10,6 +10,7 @@ import PrivateHeader from '@proton/components/containers/heading/PrivateHeader'
 import UserDropdown from '@proton/components/containers/heading/UserDropdown'
 import TopBanners from '@proton/components/containers/topBanners/TopBanners'
 import useAppTitle from '@proton/components/hooks/useAppTitle'
+import TopNavbarUpsell from '@proton/offers/topnavbar/TopNavbarUpsell'
 import { APPS } from '@proton/shared/lib/constants'
 import clsx from '@proton/utils/clsx'
 
@@ -68,7 +69,7 @@ function HomepageHeaderActions({ isNarrow }: HomepageHeaderActionsComponentProps
       <PrivateHeader
         className="!contents [&>div:empty]:!hidden"
         hideMenuButton
-        app={APPS.PROTONDRIVE}
+        upsellButton={<TopNavbarUpsell app={APPS.PROTONDRIVE} />}
         userDropdown={<UserDropdown app={APPS.PROTONDOCS} reportDescriptionContext={reportDescriptionContext} />}
         isSmallViewport={isNarrow}
         expanded={false}

@@ -1,9 +1,6 @@
 import type { ReactNode } from 'react';
 
-import {
-    type GetOfferRenewNotice,
-    OfferRenewNoticeContext,
-} from '@proton/components/containers/offers/offerRenewNoticeContext';
+import { type GetOfferRenewNotice, OfferRenewNoticeContext } from '@proton/offers/offerRenewNoticeContext';
 
 import { getCheckoutRenewNoticeTextFromCheckResult } from './RenewalNotice';
 

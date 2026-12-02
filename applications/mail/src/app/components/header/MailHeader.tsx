@@ -14,6 +14,7 @@ import { selectHasFocusedComposer } from '@proton/mail-composer/store/composers/
 import { MESSAGE_ACTIONS } from '@proton/mail-message/constants';
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';
 import { useOfferNavbarEntry } from '@proton/offers-delivery/components/useOfferNavbarEntry';
+import TopNavbarUpsell from '@proton/offers/topnavbar/TopNavbarUpsell';
 import { APPS } from '@proton/shared/lib/constants';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 
@@ -83,7 +84,6 @@ const MailHeader = ({ labelID, elementsData, actions, settingsButton }: Props) =
     return (
         <>
             <PrivateHeader
-                app={APPS.PROTONMAIL}
                 className={shouldDragInElectronMailClassName}
                 userDropdown={
                     <BookmarkNudge>
@@ -92,8 +92,7 @@ const MailHeader = ({ labelID, elementsData, actions, settingsButton }: Props) =
                 }
                 hideMenuButton={hideMenuButton}
                 overrideMenuButton={customMenuButton}
-                hideUpsellButton={hideUpsellButton}
-                upsellButton={offerButton}
+                upsellButton={offerButton ?? (!hideUpsellButton && <TopNavbarUpsell app={APPS.PROTONMAIL} />)}
                 title={labelName}
                 actionArea={<MailToolbar placement="header" actions={actions} elementsData={elementsData} />}
                 expanded={expanded}

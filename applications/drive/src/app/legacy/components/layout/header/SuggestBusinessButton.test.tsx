@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { useUser } from '@proton/account/user/hooks';
-import { useBlackFriday2026 } from '@proton/components/containers/offers/operations/blackFriday2026configs';
+import { useBlackFriday2026 } from '@proton/offers/operations/blackFriday2026configs';
 import { getAppSpace, getSpace } from '@proton/shared/lib/user/storage';
 
 import { useSuggestBusinessModal } from '../../../../modals/SuggestBusinessModal/useSuggestBusinessModal';
@@ -17,7 +17,7 @@ const mockedGetAppSpace = vi.mocked(getAppSpace);
 vi.mock('../../../../modals/SuggestBusinessModal/useSuggestBusinessModal');
 const mockedUseSuggestBusinessModal = vi.mocked(useSuggestBusinessModal);
 
-vi.mock('@proton/components/containers/offers/operations/blackFriday2026configs');
+vi.mock('@proton/offers/operations/blackFriday2026configs');
 const mockedUseBlackFriday2026 = vi.mocked(useBlackFriday2026);
 
 describe('SuggestBusinessButton', () => {

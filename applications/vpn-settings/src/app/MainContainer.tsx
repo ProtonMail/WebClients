@@ -26,7 +26,6 @@ import { useIsOrganizationOwner, useUserPermissions } from '@proton/account/user
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { ThirdPartySection } from '@proton/calendar-video-conferencing/thirdParty/ThirdPartySection';
 import TopNavbarListItem from '@proton/components/components/topnavbar/TopNavbarListItem';
-import TopNavbarUpsell from '@proton/components/components/topnavbar/TopNavbarUpsell';
 import DeleteSection from '@proton/components/containers/account/DeleteSection';
 import EmailSubscriptionSection from '@proton/components/containers/account/EmailSubscriptionSection';
 import PasswordsSection from '@proton/components/containers/account/PasswordsSection';
@@ -72,6 +71,7 @@ import useToggle from '@proton/hooks/useToggle';
 import { OfferStartupModal } from '@proton/offers-delivery/components/OfferStartupModal';
 import { OfferTopBanner } from '@proton/offers-delivery/components/OfferTopBanner';
 import { useOfferNavbarEntry } from '@proton/offers-delivery/components/useOfferNavbarEntry';
+import TopNavbarUpsell from '@proton/offers/topnavbar/TopNavbarUpsell';
 import LogsSection from '@proton/organization/logs/LogsSection';
 import { SentinelSection } from '@proton/organization/sentinel/SentinelSection';
 import SSODomainUnverifiedBanner from '@proton/organization/sso/SSODomainUnverifiedBanner';
@@ -256,7 +256,6 @@ const MainContainerContent: FunctionComponent = () => {
 
     const header = (
         <PrivateHeader
-            app={app}
             userDropdown={<UserDropdown app={app} onOpenChat={handleOpenZendeskChat} />}
             upsellButton={offerNavbarItem ?? <TopNavbarUpsell offerProps={{ ignoreOnboarding }} app={app} />}
             title={c('Title').t`Settings`}

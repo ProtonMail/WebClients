@@ -380,6 +380,10 @@
             "entry": [],
             "project": ["**/*.{ts,tsx}"]
         },
+        "packages/offers": {
+            "entry": [],
+            "project": ["**/*.{ts,tsx}"]
+        },
         "packages/offers-delivery": {
             "entry": [],
             "project": ["**/*.{ts,tsx}"],

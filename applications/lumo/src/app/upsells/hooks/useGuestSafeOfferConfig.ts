@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import useOfferConfig from '@proton/components/containers/offers/hooks/useOfferConfig';
+import useOfferConfig from '@proton/offers/hooks/useOfferConfig';
 
 import { useIsGuest } from '../../providers/IsGuestProvider';
 
