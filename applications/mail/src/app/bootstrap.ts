@@ -1,7 +1,3 @@
-import { logger } from '@protontech/logger';
-import { ALL_CONSOLE_LEVELS } from '@protontech/logger/constants';
-import type { LogLevel } from '@protontech/logger/types';
-
 import { addressesThunk } from '@proton/account/addresses';
 import * as bootstrap from '@proton/account/bootstrap';
 import { bootstrapEvent } from '@proton/account/bootstrap/action';
@@ -30,7 +26,6 @@ import { loadAllowedTimeZones } from '@proton/shared/lib/date/timezone';
 import { isChromiumBased } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { initSafariFontFixClassnames } from '@proton/shared/lib/helpers/initSafariFontFixClassnames';
-import { isProduction } from '@proton/shared/lib/helpers/sentry';
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
 import { appMode } from '@proton/shared/lib/webpack.constants';
 import { initTracker } from '@proton/telemetry-tracker/lib/tracker';
@@ -169,34 +164,13 @@ export const bootstrapApp = async ({ config }: { config: ProtonConfig }) => {
             unleashPromise,
         ]);
 
-        // Initialize logger if the feature flag is enabled
-        if (unleashClient.isEnabled('CollectLogs')) {
-            const { key: loggerKey, ID: loggerID } = await generateLoggerKey(authentication);
-
-            const consoleLevels: LogLevel[] | undefined = isProduction(window.location.host)
-                ? undefined
-                : ALL_CONSOLE_LEVELS;
-            void logger.initialize({
-                encryptionKey: loggerKey,
-                appName,
-                loggerID,
-                loggerName: 'mail',
-                consoleLevels,
-            });
-
-            api.addEventListener((event) => {
-                if (event.type === 'api-error') {
-                    // Ping event can be noisy as they are triggered every 5000ms while offline
-                    const isPing = event.payload.apiInfo.url === 'tests/ping';
-                    if (!isPing) {
-                        logger.error(event.payload.apiInfo.url || 'unknown URL', event.payload);
-                    }
-                }
-
-                // Passive observer for all events, return false so we never claim to handle any of them.
-                return false;
-            });
-        }
+        await bootstrap.initLogger({
+            api,
+            unleashClient,
+            appName,
+            loggerName: 'mail',
+            getLoggerKey: () => generateLoggerKey(authentication),
+        });
         // postLoad needs everything to be loaded.
         await bootstrap.postLoad({ appName, authentication, ...userData, history });
         // Preloaded models are not needed until the app starts, and also important do it postLoad as these requests might fail due to missing scopes.

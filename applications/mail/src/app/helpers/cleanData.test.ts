@@ -89,10 +89,11 @@ describe('data cleaning helpers', () => {
         });
 
         describe('cleanDataLogout', () => {
-            it('clears logs and the content search index, but not the ES database nor assistant files', async () => {
+            it('clears the content search index, but not logs, the ES database nor assistant files', async () => {
                 await cleanDataLogout({ UserID: userID } as Parameters<typeof cleanDataLogout>[0]);
 
-                expect(logger.clearLogs).toHaveBeenCalledTimes(1);
+                // Logs are cleared on logout by bootstrap.initLogger
+                expect(logger.clearLogs).not.toHaveBeenCalled();
                 expect(getExistingIndexService).toHaveBeenCalledWith(userID);
                 // The v1 ES DB is deliberately kept to avoid re-indexing the whole mailbox
                 expect(deleteAssistantCachedFiles).not.toHaveBeenCalled();

@@ -83,6 +83,8 @@ import { getCryptoWorkerOptions } from './cryptoWorkerOptions';
 import { wrapUnloadError } from './errorRefresh';
 import { getFallbackLocalID, getLastUsedLocalID, setLastUsedLocalID } from './lastUsedLocalID';
 
+export { initLogger } from './logger';
+
 export class InvalidSessionError extends Error {
     public extra: ExtraSessionForkData = {};
 
