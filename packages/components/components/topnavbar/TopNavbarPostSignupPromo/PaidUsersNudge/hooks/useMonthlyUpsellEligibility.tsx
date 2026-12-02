@@ -1,5 +1,3 @@
-import { differenceInDays, fromUnixTime } from 'date-fns';
-
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import type { FeatureCode } from '@proton/features/interface';
@@ -14,7 +12,7 @@ import type { FeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { HIDE_OFFER } from '../helpers/interface';
-import { isInWindow } from '../helpers/paidUserNudgeHelper';
+import { getSubscriptionAge, isInWindow } from '../helpers/paidUserNudgeHelper';
 
 interface Props {
     eligiblePlan: PLANS;
@@ -53,9 +51,7 @@ export const useMonthlyUpsellEligibility = ({
     const isMigratedUser = hasMigrationDiscount(subscription);
 
     const canModifySubscription = canModify(multiSubscriptionContext);
-    const isInEligbilityWindow =
-        isPaidSubscription(subscription) &&
-        isInWindow(differenceInDays(Date.now(), fromUnixTime(subscription.PeriodStart)));
+    const isInEligbilityWindow = isPaidSubscription(subscription) && isInWindow(getSubscriptionAge(subscription));
 
     return (
         isValidApp &&

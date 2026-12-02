@@ -110,7 +110,7 @@ const SubscriptionModal = ({
                 event: TelemetryMailDrivePostSignupOneDollarEvents.userSubscribed,
                 dimensions: {},
             });
-        } else if (rest?.coupon === COUPON_CODES.ANNUALOFFER25) {
+        } else if (rest?.coupon === COUPON_CODES.ANNUALOFFER25 || rest?.coupon === COUPON_CODES.ANNUALOFFER33) {
             sendDrivePurchaseReport();
         }
     };
