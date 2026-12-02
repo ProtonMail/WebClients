@@ -3,7 +3,8 @@ import { hasOrganizationSetup, hasOrganizationSetupWithKeys } from '@proton/shar
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
 import type { OrgPermissions } from '@proton/shared/lib/interfaces/UserPermission';
 
-// The full condition under which Account and Console show the Activity monitor page.
+// The full condition under which Account shows the Activity monitor page. Console requires it for every Monitoring
+// page, on top of getMonitoringAvailability.
 export const getActivityMonitorPageAvailability = ({
     organization,
     entitlements,
