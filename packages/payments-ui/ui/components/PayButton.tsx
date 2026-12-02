@@ -38,6 +38,16 @@ export type PayButtonOnClickPayload = {
     source: 'fake-button' | 'real-button';
 };
 
+export type PaymentMethodButtonProps = {
+    paymentFacade: PaymentFacade;
+    disabled?: boolean;
+    formInvalid?: boolean;
+    loading?: boolean;
+    onClick?: (payload: PayButtonOnClickPayload) => void;
+    width?: number | string;
+    className?: string;
+};
+
 type Props = {
     taxCountry: TaxCountryHook;
     vatNumber?: VatNumberHook;
@@ -174,8 +184,7 @@ export const PayButton = ({
             case PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL:
                 return (
                     <ChargebeePaypalButton
-                        chargebeePaypal={paymentFacade.chargebeePaypal}
-                        iframeHandles={paymentFacade.iframeHandles}
+                        paymentFacade={paymentFacade}
                         disabled={submitButtonDisabled}
                         className={paypalClassName === undefined ? className : paypalClassName}
                         formInvalid={formInvalid}
@@ -187,8 +196,7 @@ export const PayButton = ({
             case PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL:
                 return (
                     <ChargebeeIdealButton
-                        chargebeeIdeal={paymentFacade.chargebeeIdeal}
-                        iframeHandles={paymentFacade.iframeHandles}
+                        paymentFacade={paymentFacade}
                         disabled={submitButtonDisabled}
                         formInvalid={formInvalid}
                         loading={rest.loading}
@@ -202,8 +210,7 @@ export const PayButton = ({
             case PAYMENT_METHOD_TYPES.APPLE_PAY:
                 return (
                     <ApplePayButton
-                        applePay={paymentFacade.applePay}
-                        iframeHandles={paymentFacade.iframeHandles}
+                        paymentFacade={paymentFacade}
                         disabled={submitButtonDisabled}
                         formInvalid={formInvalid}
                         loading={rest.loading}
@@ -213,8 +220,7 @@ export const PayButton = ({
             case PAYMENT_METHOD_TYPES.GOOGLE_PAY:
                 return (
                     <GooglePayButton
-                        googlePay={paymentFacade.googlePay}
-                        iframeHandles={paymentFacade.iframeHandles}
+                        paymentFacade={paymentFacade}
                         disabled={submitButtonDisabled}
                         formInvalid={formInvalid}
                         loading={rest.loading}

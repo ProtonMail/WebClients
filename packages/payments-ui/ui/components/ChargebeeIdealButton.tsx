@@ -7,12 +7,10 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { IDEAL_WERO_BRAND_NAME } from '@proton/chargebee/lib/constants';
 import { InfoBanner } from '@proton/components/containers/payments/subscription/confirm-button/InfoBanner';
 import useStableLoading from '@proton/hooks/useStableLoading';
-import type { ChargebeeIdealProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeIdeal';
 import clsx from '@proton/utils/clsx';
 
 import { ChargebeeIframe } from './ChargebeeIframe';
-import type { ChargebeeWrapperProps } from './ChargebeeWrapper';
-import type { PayButtonOnClickPayload } from './PayButton';
+import type { PaymentMethodButtonProps } from './PayButton';
 
 import './ChargebeeIdealButton.scss';
 
@@ -46,39 +44,30 @@ const FakeChargebeeButton = ({
     );
 };
 
-export interface ChargebeeIdealButtonProps extends ChargebeeWrapperProps {
-    chargebeeIdeal: ChargebeeIdealProcessorHook;
-    disabled?: boolean;
-    className?: string;
-    formInvalid?: boolean;
-    loading?: boolean;
-    onClick?: (payload: PayButtonOnClickPayload) => void;
-    children?: ReactNode;
-}
-
 // The iframe can only be handed a string, so anything richer falls back rather than disagreeing with it.
 const getButtonLabel = (children: ReactNode) =>
     typeof children === 'string' ? children : c('Payments').t`Pay with ${IDEAL_WERO_BRAND_NAME}`;
 
 export const ChargebeeIdealButton = ({
+    paymentFacade,
     formInvalid,
     loading,
     onClick,
     children,
     ...props
-}: ChargebeeIdealButtonProps) => {
+}: PaymentMethodButtonProps & { children?: ReactNode }) => {
     const buttonLabel = getButtonLabel(children);
-    const { setButtonLabel } = props.chargebeeIdeal;
+    const { chargebeeIdeal, iframeHandles } = paymentFacade;
+    const { setButtonLabel } = chargebeeIdeal;
 
     useLayoutEffect(() => {
         setButtonLabel(buttonLabel);
     }, [buttonLabel, setButtonLabel]);
 
-    const initializing = props.chargebeeIdeal.initializing;
-    const initializationError = props.chargebeeIdeal.initializationError;
-    const disabled = props.disabled || props.chargebeeIdeal.accountHolderNameMissing;
+    const { initializing, initializationError } = chargebeeIdeal;
+    const disabled = props.disabled || chargebeeIdeal.accountHolderNameMissing;
 
-    const syncingName = !disabled && !props.chargebeeIdeal.readyToPay;
+    const syncingName = !disabled && !chargebeeIdeal.readyToPay;
     const busy = initializing || !!loading;
 
     const showSpinner = useStableLoading(busy, { initialState: false });
@@ -113,6 +102,8 @@ export const ChargebeeIdealButton = ({
             {renderFakeButton && <div className="flex flex-column w-full">{fakeIdealButton}</div>}
             <div className={clsx('flex flex-column w-full', renderFakeButton && 'visibility-hidden absolute')}>
                 <ChargebeeIframe
+                    chargebeeIdeal={chargebeeIdeal}
+                    iframeHandles={iframeHandles}
                     {...props}
                     type="ideal"
                     onClick={() => onClick?.({ source: 'real-button', type: 'ideal' })}

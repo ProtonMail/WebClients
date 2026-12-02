@@ -269,10 +269,7 @@ export const TopUpModal = ({
 
                 return (
                     <div>
-                        <ChargebeePaypalButton
-                            chargebeePaypal={paymentFacade.chargebeePaypal}
-                            iframeHandles={paymentFacade.iframeHandles}
-                        />
+                        <ChargebeePaypalButton paymentFacade={paymentFacade} />
                     </div>
                 );
             case PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL:
@@ -286,10 +283,7 @@ export const TopUpModal = ({
 
                 return (
                     <div>
-                        <ChargebeeIdealButton
-                            chargebeeIdeal={paymentFacade.chargebeeIdeal}
-                            iframeHandles={paymentFacade.iframeHandles}
-                        />
+                        <ChargebeeIdealButton paymentFacade={paymentFacade} />
                     </div>
                 );
             case PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN: {

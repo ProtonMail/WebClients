@@ -6,10 +6,12 @@ import { IDEAL_WERO_BRAND_NAME } from '@proton/chargebee/lib/constants';
 import { DEFAULT_DELAY } from '@proton/hooks/useStableLoading';
 import type { ChargebeeIdealProcessorHook } from '@proton/payments-hooks/react-extensions/useChargebeeIdeal';
 
+import type { PaymentFacade } from '../../client-extensions/usePaymentFacade';
 import { ChargebeeIdealButton } from './ChargebeeIdealButton';
+import { type CbIframeHandles, ChargebeeIframe } from './ChargebeeIframe';
 
 vi.mock('./ChargebeeIframe', () => ({
-    ChargebeeIframe: () => <div data-testid="chargebee-iframe" />,
+    ChargebeeIframe: vi.fn(() => <div data-testid="chargebee-iframe" />),
 }));
 
 function createChargebeeIdeal(overrides: Partial<ChargebeeIdealProcessorHook> = {}) {
@@ -28,21 +30,24 @@ function renderIdealButton(
     props: Partial<ComponentProps<typeof ChargebeeIdealButton>> = {}
 ) {
     const onSubmit = vi.fn((event) => event.preventDefault());
+    const iframeHandles = {} as CbIframeHandles;
 
-    const { rerender } = render(
+    const buildElement = (processor: ChargebeeIdealProcessorHook) => (
         <form onSubmit={onSubmit}>
-            <ChargebeeIdealButton chargebeeIdeal={chargebeeIdeal} iframeHandles={{} as any} width="100%" {...props} />
+            <ChargebeeIdealButton
+                paymentFacade={{ chargebeeIdeal: processor, iframeHandles } as PaymentFacade}
+                width="100%"
+                {...props}
+            />
         </form>
     );
 
+    const { rerender } = render(buildElement(chargebeeIdeal));
+
     return {
         onSubmit,
-        update: (next: ChargebeeIdealProcessorHook) =>
-            rerender(
-                <form onSubmit={onSubmit}>
-                    <ChargebeeIdealButton chargebeeIdeal={next} iframeHandles={{} as any} width="100%" {...props} />
-                </form>
-            ),
+        iframeHandles,
+        update: (next: ChargebeeIdealProcessorHook) => rerender(buildElement(next)),
     };
 }
 
@@ -125,5 +130,34 @@ describe('ChargebeeIdealButton', () => {
 
         expect(fakeButton()).toHaveTextContent(`Pay with ${IDEAL_WERO_BRAND_NAME}`);
         expect(chargebeeIdeal.setButtonLabel).toHaveBeenCalledWith(`Pay with ${IDEAL_WERO_BRAND_NAME}`);
+    });
+
+    it('should hand its props to the iframe and report a real-button click', () => {
+        const onClick = vi.fn();
+        const chargebeeIdeal = createChargebeeIdeal();
+        const payButtonRest = { type: 'submit', 'data-testid': 'pay-cta' };
+        const { iframeHandles } = renderIdealButton(chargebeeIdeal, {
+            ...payButtonRest,
+            disabled: false,
+            className: 'custom-class',
+            width: 320,
+            onClick,
+        });
+
+        const iframeProps = vi.mocked(ChargebeeIframe).mock.lastCall![0];
+        expect(iframeProps).toStrictEqual({
+            chargebeeIdeal,
+            iframeHandles,
+            disabled: false,
+            className: 'custom-class',
+            width: 320,
+            'data-testid': 'pay-cta',
+            type: 'ideal',
+            onClick: expect.any(Function),
+        });
+
+        iframeProps.onClick!();
+
+        expect(onClick).toHaveBeenCalledWith({ source: 'real-button', type: 'ideal' });
     });
 });

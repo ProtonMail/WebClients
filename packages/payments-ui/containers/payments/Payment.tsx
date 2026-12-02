@@ -48,9 +48,8 @@ import { SepaNewMethodForm } from '../../payment-methods/sepa/SepaNewMethodForm'
 import { TaxFields } from '../../ui/billing-address/components/TaxFields';
 import type { TaxCountryHook } from '../../ui/billing-address/hooks/useTaxCountry';
 import type { VatNumberHook } from '../../ui/billing-address/hooks/useVatNumber';
-import type { CbIframeHandles } from '../../ui/components/ChargebeeIframe';
-import type { ChargebeePaypalButtonProps } from '../../ui/components/ChargebeePaypalButton';
-import { type ChargebeeCardWrapperProps, ChargebeeSavedCardWrapper } from '../../ui/components/ChargebeeWrapper';
+import type { CbIframeHandles, ProcessorsResetOnIframeUnmount } from '../../ui/components/ChargebeeIframe';
+import { ChargebeeSavedCardWrapper } from '../../ui/components/ChargebeeWrapper';
 import type { DirectDebitProps } from '../../ui/components/SepaDirectDebit';
 import PaymentMethodDetails from './methods/PaymentMethodDetails';
 import PaymentMethodSelector from './methods/PaymentMethodSelector';
@@ -187,10 +186,7 @@ export const PaymentsNoApi = ({
         flow === 'signup-v2-upgrade'
     );
 
-    const sharedCbProps: Pick<
-        ChargebeeCardWrapperProps & ChargebeePaypalButtonProps & DirectDebitProps,
-        'iframeHandles' | 'chargebeePaypal' | 'chargebeeCard' | 'directDebit' | 'onInitialized'
-    > = {
+    const sharedCbProps: Pick<DirectDebitProps, 'iframeHandles' | 'onInitialized'> & ProcessorsResetOnIframeUnmount = {
         iframeHandles,
         chargebeeCard,
         chargebeePaypal,

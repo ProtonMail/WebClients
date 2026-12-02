@@ -23,9 +23,8 @@ import { PayPalView } from '@proton/payments-ui/payment-methods/paypal/PayPalVie
 import { TaxFields } from '@proton/payments-ui/ui/billing-address/components/TaxFields';
 import type { useTaxCountry } from '@proton/payments-ui/ui/billing-address/hooks/useTaxCountry';
 import type { useVatNumber } from '@proton/payments-ui/ui/billing-address/hooks/useVatNumber';
-import type { ChargebeePaypalButtonProps } from '@proton/payments-ui/ui/components/ChargebeePaypalButton';
+import type { ProcessorsResetOnIframeUnmount } from '@proton/payments-ui/ui/components/ChargebeeIframe';
 import {
-    type ChargebeeCardWrapperProps,
     ChargebeeCreditCardWrapper,
     ChargebeeSavedCardWrapper,
 } from '@proton/payments-ui/ui/components/ChargebeeWrapper';
@@ -117,10 +116,7 @@ const PaymentMethodForm = ({
         methods,
         flow,
     } = paymentFacade;
-    const sharedCbProps: Pick<
-        ChargebeeCardWrapperProps & ChargebeePaypalButtonProps & DirectDebitProps,
-        'iframeHandles' | 'chargebeePaypal' | 'chargebeeCard' | 'directDebit' | 'onInitialized'
-    > = {
+    const sharedCbProps: Pick<DirectDebitProps, 'iframeHandles' | 'onInitialized'> & ProcessorsResetOnIframeUnmount = {
         iframeHandles,
         chargebeeCard,
         chargebeePaypal,

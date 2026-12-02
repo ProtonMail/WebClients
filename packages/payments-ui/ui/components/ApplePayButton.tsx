@@ -1,13 +1,11 @@
 import { type ReactNode, useMemo } from 'react';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import type { ApplePayProcessorHook } from '@proton/payments-hooks/payment-processors/useApplePay';
 import applePayIcon from '@proton/styles/assets/img/bank-icons/dark-apay.svg';
 import clsx from '@proton/utils/clsx';
 
 import { ChargebeeIframe } from './ChargebeeIframe';
-import type { ChargebeeWrapperProps } from './ChargebeeWrapper';
-import type { PayButtonOnClickPayload } from './PayButton';
+import type { PaymentMethodButtonProps } from './PayButton';
 
 import './ApplePayButton.scss';
 
@@ -39,17 +37,15 @@ const FakeApplePayButton = ({
     );
 };
 
-interface ApplePayButtonProps extends ChargebeeWrapperProps {
-    applePay: ApplePayProcessorHook;
-    disabled?: boolean;
-    className?: string;
-    formInvalid?: boolean;
-    loading?: boolean;
-    onClick?: (payload: PayButtonOnClickPayload) => void;
-}
-
-export const ApplePayButton = ({ formInvalid, loading, onClick, width, ...props }: ApplePayButtonProps) => {
-    const initializing = props.applePay.initializing;
+export const ApplePayButton = ({
+    paymentFacade,
+    formInvalid,
+    loading,
+    onClick,
+    width,
+    ...props
+}: PaymentMethodButtonProps) => {
+    const initializing = paymentFacade.applePay.initializing;
     const disabled = props.disabled;
 
     const renderFakeButton = initializing || disabled || formInvalid || loading;
@@ -79,6 +75,8 @@ export const ApplePayButton = ({ formInvalid, loading, onClick, width, ...props 
             <div className={clsx('flex flex-column', renderFakeButton && 'visibility-hidden absolute')}>
                 <ChargebeeIframe
                     type="apple-pay"
+                    applePay={paymentFacade.applePay}
+                    iframeHandles={paymentFacade.iframeHandles}
                     {...props}
                     onClick={() => onClick?.({ source: 'real-button', type: 'apple-pay' })}
                 />

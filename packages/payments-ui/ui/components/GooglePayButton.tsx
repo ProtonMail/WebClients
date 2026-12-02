@@ -1,13 +1,11 @@
 import { type ReactNode, useMemo } from 'react';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import type { GooglePayProcessorHook } from '@proton/payments-hooks/payment-processors/useGooglePay';
 import googlePayGreySvg from '@proton/styles/assets/img/bank-icons/dark-gpay.svg';
 import clsx from '@proton/utils/clsx';
 
 import { ChargebeeIframe } from './ChargebeeIframe';
-import type { ChargebeeWrapperProps } from './ChargebeeWrapper';
-import type { PayButtonOnClickPayload } from './PayButton';
+import type { PaymentMethodButtonProps } from './PayButton';
 
 import './GooglePayButton.scss';
 
@@ -39,17 +37,15 @@ const FakeGooglePayButton = ({
     );
 };
 
-interface GooglePayButtonProps extends ChargebeeWrapperProps {
-    googlePay: GooglePayProcessorHook;
-    disabled?: boolean;
-    className?: string;
-    formInvalid?: boolean;
-    loading?: boolean;
-    onClick?: (payload: PayButtonOnClickPayload) => void;
-}
-
-export const GooglePayButton = ({ formInvalid, loading, onClick, width, ...props }: GooglePayButtonProps) => {
-    const initializing = props.googlePay.initializing;
+export const GooglePayButton = ({
+    paymentFacade,
+    formInvalid,
+    loading,
+    onClick,
+    width,
+    ...props
+}: PaymentMethodButtonProps) => {
+    const initializing = paymentFacade.googlePay.initializing;
     const disabled = props.disabled;
 
     const renderFakeButton = initializing || disabled || formInvalid || loading;
@@ -79,6 +75,8 @@ export const GooglePayButton = ({ formInvalid, loading, onClick, width, ...props
             <div className={clsx('flex flex-column', renderFakeButton && 'visibility-hidden absolute')}>
                 <ChargebeeIframe
                     type="google-pay"
+                    googlePay={paymentFacade.googlePay}
+                    iframeHandles={paymentFacade.iframeHandles}
                     {...props}
                     onClick={() => onClick?.({ source: 'real-button', type: 'google-pay' })}
                 />
