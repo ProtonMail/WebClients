@@ -22,6 +22,7 @@ import clsx from '@proton/utils/clsx';
 
 import { useDownload, useDownloadAll } from '../../../../hooks/attachments/useDownload';
 import AttachmentItem from './AttachmentItem';
+import AttachmentListDriveSaveStatus from './AttachmentListDriveSaveStatus';
 import type { AttachmentPreviewControls } from './AttachmentPreview';
 import AttachmentPreview from './AttachmentPreview';
 
@@ -53,6 +54,8 @@ const AttachmentList = ({
 
     const isNumAttachmentsWithoutEmbedded = useFeature(FeatureCode.NumAttachmentsWithoutEmbedded).feature?.Value;
     const isSaveToDriveEnabled = useFlag(MailFeatureFlag.MailSaveToDrive);
+    // Only the reader passes onSaveToDrive, which keeps the save UI out of the composer
+    const showDriveSave = isSaveToDriveEnabled && !!onSaveToDrive;
 
     const { size, sizeLabel, pureAttachments, pureAttachmentsCount, embeddedAttachmentsCount, attachmentsCount } =
         getAttachmentCounts(attachments, message.messageImages);
@@ -274,6 +277,7 @@ const AttachmentList = ({
                     ))}
                 </div>
             )}
+            {showDriveSave && <AttachmentListDriveSaveStatus attachments={attachmentsToShow} />}
             {confirmDownloadModal}
             {confirmDownloadAllModal}
         </div>

@@ -26,6 +26,8 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import { MAIL_VERIFICATION_STATUS } from '@proton/shared/lib/mail/constants';
 import clsx from '@proton/utils/clsx';
 
+import AttachmentDriveSaveRow from './AttachmentDriveSaveRow';
+
 const getActionTitle = (action: AttachmentAction, attachmentName: string) => {
     switch (action) {
         case AttachmentAction.Download:
@@ -69,7 +71,7 @@ interface Props {
 
     onPrimary: AttachmentHandler;
     onSecondary: AttachmentHandler;
-    /** Shows a Save to Drive button next to the secondary action on a received attachment. */
+    /** Shows a Save to Drive button on a received attachment, and its save row while it saves. */
     onSaveToDrive?: (attachment: Attachment) => Promise<void>;
 }
 
@@ -298,6 +300,7 @@ const AttachmentItem = ({
                     </button>
                 )}
             </div>
+            {canSaveToDrive && <AttachmentDriveSaveRow attachment={attachment} />}
         </div>
     );
 };
