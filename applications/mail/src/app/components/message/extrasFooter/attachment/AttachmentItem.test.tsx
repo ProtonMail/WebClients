@@ -7,11 +7,18 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
 import { clearAll } from '../../../../helpers/tests/helper';
 import { mailTestRender } from '../../../../helpers/tests/render';
+import { useAttachmentDriveSaveStates } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
 import AttachmentItem from './AttachmentItem';
+
+vi.mock('../../../../hooks/attachments/useAttachmentDriveSaveStates');
 
 const archive = { ID: 'ID1', Name: 'archive.zip', MIMEType: 'application/zip', Size: 10 } as Attachment;
 
 describe('AttachmentItem', () => {
+    beforeEach(() => {
+        vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({ states: {}, retry: vi.fn() });
+    });
+
     afterEach(() => clearAll());
 
     it('should download only once when every control of the chip is clicked during a download', async () => {
@@ -267,6 +274,63 @@ describe('AttachmentItem', () => {
 
             fireEvent.click(saveToDrive);
             expect(onSaveToDrive).toHaveBeenCalledTimes(1);
+        });
+
+        it('shows the save row after the attachment while it saves', async () => {
+            vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({
+                states: { ID1: { status: 'saving' } },
+                retry: vi.fn(),
+            });
+
+            const { getByTestId } = await mailTestRender(
+                <AttachmentItem
+                    attachment={archive}
+                    primaryAction={AttachmentAction.Preview}
+                    secondaryAction={AttachmentAction.Download}
+                    onPrimary={noop}
+                    onSecondary={noop}
+                    onSaveToDrive={() => Promise.resolve()}
+                />
+            );
+
+            const container = getByTestId('attachment-item');
+            expect(container.lastElementChild).toBe(getByTestId('attachment-drive-save-row'));
+        });
+
+        it('shows no save row without a Save to Drive handler, as in the composer', async () => {
+            vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({
+                states: { ID1: { status: 'saving' } },
+                retry: vi.fn(),
+            });
+
+            const { queryByTestId } = await mailTestRender(
+                <AttachmentItem
+                    attachment={archive}
+                    primaryAction={AttachmentAction.Preview}
+                    secondaryAction={AttachmentAction.Download}
+                    onPrimary={noop}
+                    onSecondary={noop}
+                />
+            );
+
+            expect(queryByTestId('attachment-drive-save-row')).toBe(null);
+        });
+
+        it('shows no save row for a file being uploaded in the composer', async () => {
+            const pendingUpload = { file: new File(['x'], 'archive.zip'), isDummy: true } as PendingUpload;
+
+            const { queryByTestId } = await mailTestRender(
+                <AttachmentItem
+                    pendingUpload={pendingUpload}
+                    primaryAction={AttachmentAction.Preview}
+                    secondaryAction={AttachmentAction.Remove}
+                    onPrimary={noop}
+                    onSecondary={noop}
+                    onSaveToDrive={() => Promise.resolve()}
+                />
+            );
+
+            expect(queryByTestId('attachment-drive-save-row')).toBe(null);
         });
 
         it('keeps the saving loader visible for fast saves', async () => {

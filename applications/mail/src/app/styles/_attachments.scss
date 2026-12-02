@@ -2,6 +2,23 @@
 @use '~@proton/styles/scss/lib/rem' as *;
 @use '~@proton/styles/scss/lib/easing' as *;
 
+@mixin attachment-drive-save-sweep {
+	background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.45) 50%, transparent 100%);
+	background-size: 40% 100%;
+	background-repeat: no-repeat;
+	animation: attachment-drive-save-sweep 1.4s ease-in-out infinite;
+}
+
+@mixin attachment-drive-save-still {
+	animation: none;
+	background-image: none;
+
+	&::-webkit-progress-value {
+		animation: none;
+		background-image: none;
+	}
+}
+
 .message-attachments {
 	font-size: rem(14);
 }
@@ -122,6 +139,66 @@
 		grid-column-end: 2 span;
 		inline-size: fit-content;
 		max-inline-size: 100%;
+
+		&:has(> .message-attachmentDriveSaveRow) {
+			min-inline-size: min(#{rem(260)}, 100%);
+		}
+	}
+}
+
+.message-attachmentDriveSaveRow {
+	padding-inline: calc(1px + var(--space-2));
+	min-block-size: rem(24);
+	inline-size: 0;
+	min-inline-size: 100%;
+
+	&-icon {
+		inline-size: rem(20);
+	}
+
+	&-percentage {
+		min-inline-size: 2.75em;
+	}
+
+	.message-attachmentDriveSaveRow-bar {
+		min-inline-size: 0;
+		background-color: var(--background-strong);
+
+		&::-webkit-progress-bar {
+			background-color: var(--background-strong);
+		}
+	}
+
+	.message-attachmentDriveSaveRow-bar--busy {
+		@include attachment-drive-save-sweep;
+
+		&::-webkit-progress-value {
+			background-color: var(--background-strong);
+
+			@include attachment-drive-save-sweep;
+		}
+
+		&::-moz-progress-bar {
+			background: transparent;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			@include attachment-drive-save-still;
+		}
+
+		.feature-animations-off & {
+			@include attachment-drive-save-still;
+		}
+	}
+}
+
+@keyframes attachment-drive-save-sweep {
+	from {
+		background-position: -50% center;
+	}
+
+	to {
+		background-position: 150% center;
 	}
 }
 
