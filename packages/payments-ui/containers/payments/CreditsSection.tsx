@@ -3,8 +3,8 @@ import { useLocation } from 'react-router';
 
 import { c } from 'ttag';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
@@ -27,7 +27,7 @@ const redirectFromDesktop = '?open=credit-modal';
 
 const CreditsSection = ({ app }: { app: APP_NAMES }) => {
     const location = useLocation();
-    const [subscription] = useSubscription();
+    const [subscriptions] = useAllSubscriptions();
     const multiSubscriptionContext = useMultiSubscriptionContext();
     const [creditModalProps, setCreditModalOpen, renderCreditModal] = useModalState();
     const [externalSubscriptionModal, showExternalSubscriptionModal] = useModalTwoStatic(InAppPurchaseModal);
@@ -46,7 +46,7 @@ const CreditsSection = ({ app }: { app: APP_NAMES }) => {
         }
     }, [location.search]);
 
-    if (!subscription || paymentStatusLoading) {
+    if (!subscriptions || paymentStatusLoading) {
         return <Loader />;
     }
 
@@ -63,7 +63,7 @@ const CreditsSection = ({ app }: { app: APP_NAMES }) => {
                         const subscriptionActions = getAvailableSubscriptionActions(multiSubscriptionContext);
                         if (!subscriptionActions.canModify) {
                             showExternalSubscriptionModal({
-                                subscription,
+                                subscriptions,
                             });
                             return;
                         }
