@@ -424,6 +424,7 @@ export enum COUPON_CODES {
 
     // Monthy user nudge
     ANNUALOFFER25 = 'ANNUALOFFER25',
+    ANNUALOFFER33 = 'ANNUALOFFER33',
 
     // Renew and save cancellation offer
     RENEWANDSAVE1M26 = 'RENEWANDSAVE1M26',

@@ -33,9 +33,10 @@ const mockUseConfig = useConfig as jest.Mock;
 jest.mock('@proton/unleash/useFlag');
 const mockUseFlag = useFlag as jest.Mock;
 
-const today = new Date();
+// Fixed date so the tests don't depend on when they run
+const today = new Date('2027-01-20T12:00:00Z');
 const defaultSubscription = {
-    PeriodStart: subDays(today.getTime(), 15).getTime() / 1000,
+    CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
     Cycle: CYCLE.MONTHLY,
     Plans: [{ Name: PLANS.MAIL }],
 };
@@ -53,6 +54,15 @@ const featureHidden = {
 };
 
 describe('Mail Paid user nudge', () => {
+    beforeAll(() => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(today);
+    });
+
+    afterAll(() => {
+        vi.useRealTimers();
+    });
+
     afterEach(() => {
         mockUseSubscription.mockClear();
         mockUseFeature.mockClear();
@@ -173,7 +183,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFlag.mockReturnValue(false);
             mockUseSubscription.mockReturnValue([
                 {
-                    PeriodStart: subDays(today.getTime(), 15).getTime() / 1000,
+                    CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.YEARLY,
                     Plans: [{ Name: PLANS.MAIL }],
                 } as unknown as Subscription,
@@ -195,7 +205,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFlag.mockReturnValue(false);
             mockUseSubscription.mockReturnValue([
                 {
-                    PeriodStart: subDays(today.getTime(), 15).getTime() / 1000,
+                    CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
                     Plans: [{ Name: PLANS.MAIL }],
                     UpcomingSubscription: { Cycle: CYCLE.YEARLY },
@@ -218,7 +228,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFlag.mockReturnValue(false);
             mockUseSubscription.mockReturnValue([
                 {
-                    PeriodStart: subDays(today.getTime(), 9).getTime() / 1000,
+                    CreateTime: subDays(today.getTime(), 2).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
                     Plans: [{ Name: PLANS.MAIL }],
                     UpcomingSubscription: { Cycle: CYCLE.MONTHLY },
@@ -241,7 +251,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFlag.mockReturnValue(false);
             mockUseSubscription.mockReturnValue([
                 {
-                    PeriodStart: subDays(today.getTime(), 15).getTime() / 1000,
+                    CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
                     Plans: [{ Name: PLANS.MAIL }],
                     UpcomingSubscription: { Cycle: CYCLE.MONTHLY },
@@ -265,7 +275,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFlag.mockReturnValue(false);
             mockUseSubscription.mockReturnValue([
                 {
-                    PeriodStart: subDays(today.getTime(), 15).getTime() / 1000,
+                    CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
                     Plans: [{ Name: PLANS.DRIVE }],
                     UpcomingSubscription: { Cycle: CYCLE.MONTHLY },
@@ -288,7 +298,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFlag.mockReturnValue(false);
             mockUseSubscription.mockReturnValue([
                 {
-                    PeriodStart: subDays(today.getTime(), 15).getTime() / 1000,
+                    CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
                     Plans: [{ Name: PLANS.MAIL }],
                     UpcomingSubscription: { Cycle: CYCLE.MONTHLY },
@@ -311,7 +321,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFlag.mockReturnValue(false);
             mockUseSubscription.mockReturnValue([
                 {
-                    PeriodStart: subDays(today.getTime(), 15).getTime() / 1000,
+                    CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
                     Plans: [{ Name: PLANS.MAIL }],
                     UpcomingSubscription: { Cycle: CYCLE.MONTHLY },
@@ -328,13 +338,56 @@ describe('Mail Paid user nudge', () => {
             ).toBe(true);
         });
 
+        describe('Create time', () => {
+            const mailProps = {
+                allowedApps: paidConfig[PLANS.MAIL].allowedApps,
+                offerTimestampFlag: paidConfig[PLANS.MAIL].offerTimestampFlag,
+                offerDisabledFlag: paidConfig[PLANS.MAIL].offerDisabledFlag,
+                eligiblePlan: paidConfig[PLANS.MAIL].currentPlan,
+            };
+
+            const mockSubscriptionCreatedAt = (createTime: number, periodStart: number) => {
+                mockUseFeature.mockReturnValue(featureEnabled);
+                mockUseConfig.mockReturnValue(defaultConfigMail);
+                mockUseFlag.mockReturnValue(false);
+                mockUseSubscription.mockReturnValue([
+                    {
+                        CreateTime: createTime,
+                        PeriodStart: periodStart,
+                        Cycle: CYCLE.MONTHLY,
+                        Plans: [{ Name: PLANS.MAIL }],
+                    } as unknown as Subscription,
+                ]);
+            };
+
+            it('Should use the create time and not the period start to find the window', () => {
+                // Created 36 days ago (second window), but renewed 3 days ago: the monthly renewal resets PeriodStart
+                mockSubscriptionCreatedAt(
+                    subDays(today.getTime(), 36).getTime() / 1000,
+                    subDays(today.getTime(), 3).getTime() / 1000
+                );
+
+                expect(useMonthlyUpsellEligibility(mailProps)).toBe(true);
+            });
+
+            it('Should return false when the create time is in the window but the period start is not', () => {
+                // Created 20 days ago (no window), renewed 6 days ago (would be in the first window)
+                mockSubscriptionCreatedAt(
+                    subDays(today.getTime(), 20).getTime() / 1000,
+                    subDays(today.getTime(), 6).getTime() / 1000
+                );
+
+                expect(useMonthlyUpsellEligibility(mailProps)).toBe(false);
+            });
+        });
+
         it('Should return true because user has migration coupon', () => {
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
             mockUseSubscription.mockReturnValue([
                 {
-                    PeriodStart: subDays(today.getTime(), 15).getTime() / 1000,
+                    CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
                     Plans: [{ Name: PLANS.MAIL }],
                     Coupon: { Name: 'MIGRATION' },
