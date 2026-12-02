@@ -80,7 +80,7 @@ describe('Lumo 2026 plan cards', () => {
                     '5x Plus usage',
                     'Maximum image generation',
                     'Lumo Code',
-                    'API access, with US$50 a month credit',
+                    'API access, with 50 credits a month',
                 ],
             });
         });
@@ -88,27 +88,27 @@ describe('Lumo 2026 plan cards', () => {
         it('adds API access to the current Lumo Professional card', () => {
             expect(getCard(PLANS.LUMO_BUSINESS).texts).toEqual([
                 ...currentLumoProfessionalTexts,
-                'API access, with US$5 a month credit per user',
+                'API access, with 15 credits a month per user',
             ]);
         });
 
         it('puts API access first on Workspace Premium in the Lumo app', () => {
             expect(getCard(PLANS.BUNDLE_BIZ_2025, { prioritizeLumoFeatures: true }).texts).toEqual([
-                'API access, with US$5 a month credit per user',
+                'API access, with 15 credits a month per user',
                 ...getCard(PLANS.BUNDLE_BIZ_2025).texts,
             ]);
         });
 
         it('puts API access first on Visionary in the Lumo app', () => {
             expect(getCard(PLANS.VISIONARY, { prioritizeLumoFeatures: true }).texts).toEqual([
-                'API access, with US$25 a month credit',
+                'API access, with 5 credits a month',
                 ...getCard(PLANS.VISIONARY).texts,
             ]);
         });
 
         it('keeps Workspace Premium and Visionary without Lumo lines outside the Lumo app', () => {
-            expect(getCard(PLANS.BUNDLE_BIZ_2025).texts).not.toContain('API access, with US$5 a month credit per user');
-            expect(getCard(PLANS.VISIONARY).texts).not.toContain('API access, with US$25 a month credit');
+            expect(getCard(PLANS.BUNDLE_BIZ_2025).texts).not.toContain('API access, with 15 credits a month per user');
+            expect(getCard(PLANS.VISIONARY).texts).not.toContain('API access, with 5 credits a month');
         });
 
         it('lists what the free plan has', () => {

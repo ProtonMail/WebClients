@@ -59,7 +59,7 @@ describe('getWhatsIncluded with LumoPlans2026', () => {
             'Maximum image generation',
             'Maximum Skills and Projects',
             'Lumo Code',
-            'API access, with US$50 a month credit',
+            'API access, with 50 credits a month',
         ]);
     });
 
@@ -81,7 +81,7 @@ describe('getWhatsIncluded with LumoPlans2026', () => {
             'Unlimited daily chats',
             'Full chat history with search',
             'Large file upload support',
-            'API access, with US$5 a month credit per user',
+            'API access, with 15 credits a month per user',
         ]);
     });
 

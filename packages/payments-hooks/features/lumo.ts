@@ -1,4 +1,4 @@
-import { c } from 'ttag';
+import { c, msgid } from 'ttag';
 
 import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcArrowUpLine } from '@proton/icons/icons/IcArrowUpLine';
@@ -16,12 +16,10 @@ import { IcStar } from '@proton/icons/icons/IcStar';
 import { IcWindowTerminal } from '@proton/icons/icons/IcWindowTerminal';
 import { PLANS } from '@proton/payments/core/constants';
 import {
-    LUMO_API_CREDIT_CURRENCY,
     LUMO_MONTHLY_API_CREDIT,
     type LumoApiPlan,
     type LumoMonthlyApiCredit,
 } from '@proton/payments/core/plan/lumo-limits';
-import { getSimplePriceString } from '@proton/payments/core/price-format';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import { LUMO_APP_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -166,16 +164,22 @@ const getLumoCode = (): StandardPlanCardFeatureDefinition => {
     return getLumo2026Feature('lumo-code', c('lumo_2026: feature').t`${LUMO_SHORT_APP_NAME} Code`, IcCode);
 };
 
-const getApiAccessText = ({ amountInCents, perUser }: LumoMonthlyApiCredit) => {
-    const credit = getSimplePriceString(LUMO_API_CREDIT_CURRENCY, amountInCents);
-
+const getApiAccessText = ({ credits, perUser }: LumoMonthlyApiCredit) => {
     if (perUser) {
-        // translator: the plan includes Lumo API access and money each user of the organization can spend on it every month. Full sentence: "API access, with US$5 a month credit per user"
-        return c('lumo_2026: feature').t`API access, with ${credit} a month credit per user`;
+        // translator: the plan includes Lumo API access and credits each user of the organization can spend on it every month. Full sentence: "API access, with 15 credits a month per user"
+        return c('lumo_2026: feature').ngettext(
+            msgid`API access, with ${credits} credit a month per user`,
+            `API access, with ${credits} credits a month per user`,
+            credits
+        );
     }
 
-    // translator: the plan includes Lumo API access and money the user can spend on it every month. Full sentence: "API access, with US$50 a month credit"
-    return c('lumo_2026: feature').t`API access, with ${credit} a month credit`;
+    // translator: the plan includes Lumo API access and credits the user can spend on it every month. Full sentence: "API access, with 50 credits a month"
+    return c('lumo_2026: feature').ngettext(
+        msgid`API access, with ${credits} credit a month`,
+        `API access, with ${credits} credits a month`,
+        credits
+    );
 };
 
 export const getLumoApiAccess = (plan: LumoApiPlan): StandardPlanCardFeatureDefinition => {
