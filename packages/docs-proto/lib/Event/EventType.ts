@@ -1,4 +1,4 @@
-import { ValueObject } from '@standardnotes/domain-core'
+import { ValueObject } from '../ValueObject'
 import { EventTypeEnum } from './EventTypeEnum'
 import type { EventTypeProps } from './EventTypeProps'
 

@@ -1,4 +1,4 @@
-import { ValueObject } from '@standardnotes/domain-core'
+import { ValueObject } from '../ValueObject'
 
 import type { ConnectionCloseReasonProps } from './ConnectionCloseReasonProps'
 

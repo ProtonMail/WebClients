@@ -1,4 +1,4 @@
-import { ValueObject } from '@standardnotes/domain-core'
+import { ValueObject } from '../ValueObject'
 import type { ServerMessageTypeProps } from './ServerMessageTypeProps'
 import { ServerMessageTypeEnum } from './ServerMessageTypeEnum'
 
