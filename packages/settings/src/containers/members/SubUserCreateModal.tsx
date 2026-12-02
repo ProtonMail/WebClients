@@ -7,11 +7,11 @@ import { createMember } from '@proton/account/members/createMember';
 import InvalidAddressesError from '@proton/account/members/errors/InvalidAddressesError';
 import MemberCreationValidationError from '@proton/account/members/errors/MemberCreationValidationError';
 import UnavailableAddressesError from '@proton/account/members/errors/UnavailableAddressesError';
+import { useMemberCapabilities } from '@proton/account/members/hooks';
 import { getInitialStorage, getStorageRange, getTotalStorage } from '@proton/account/organization/storage';
 import { getPrivateAdminError, getPrivateText, getRolesTabBanner } from '@proton/account/organizationKey/actions';
 import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
 import { usePasswordPolicies } from '@proton/account/passwordPolicies/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
@@ -44,7 +44,6 @@ import { disableStorageSelection, getPrivateLabel } from '@proton/organization/m
 import AdminRolesSpotlight from '@proton/organization/members/rolesAndPermissions/AdminRolesSpotlight';
 import ModalHeaderWithTabs from '@proton/organization/members/rolesAndPermissions/ModalHeaderWithTabs';
 import RolesAndPermissionsTab from '@proton/organization/members/rolesAndPermissions/RolesAndPermissionsTab';
-import { getHasVpnB2BPlan, hasDuo, hasFamily, hasVisionary } from '@proton/payments/core/subscription/helpers';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import {
     type APP_NAMES,
@@ -132,11 +131,7 @@ const SubUserCreateModal = ({
     const errorHandler = useErrorHandler();
     const passwordlessMode = getIsPasswordless(organizationKey?.Key);
 
-    const [subscription] = useSubscription();
-    const hasVpnB2bPlan = getHasVpnB2BPlan(subscription);
-    const isVisionary = hasVisionary(subscription);
-    const isDuo = hasDuo(subscription);
-    const isFamily = hasFamily(subscription);
+    const [{ vpnForEveryNewMember }] = useMemberCapabilities();
 
     const [step, setStep] = useState<Step>(Step.SINGLE);
     const [selectedRoles, setSelectedRoles] = useState<Set<string>>(new Set());
@@ -165,13 +160,14 @@ const SubUserCreateModal = ({
         confirm: '',
         address: '',
         invitationEmail: '',
-        numAI: aiSeatsRemaining || isVisionary || isDuo || isFamily, // Visionary, Duo and Family users should have the toggle set to true by default
-        lumo: lumoSeatsRemaining || isVisionary, // Visionary users should have the toggle set to true by default
+        // The API rejects AI and Lumo without a free seat, and gives members of multi-user organizations without a business plan AI by itself
+        numAI: aiSeatsRemaining,
+        lumo: lumoSeatsRemaining,
         domain: useEmail ? null : (verifiedDomains[0]?.DomainName ?? null),
         vpn:
             organization &&
             hasVPN &&
-            (hasVpnB2bPlan ? true : organization.MaxVPN - organization.UsedVPN >= VPN_CONNECTIONS),
+            (vpnForEveryNewMember ? true : organization.MaxVPN - organization.UsedVPN >= VPN_CONNECTIONS),
         storage: clamp(getInitialStorage(organization, storageRange), storageRange.min, storageRange.max),
     });
     const [activeTabIndex, setActiveTabIndex] = useState(0);

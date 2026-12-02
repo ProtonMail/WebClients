@@ -5,7 +5,6 @@ import { c, msgid } from 'ttag';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useCustomDomains } from '@proton/account/domains/hooks';
-import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import {
     attachMemberSSO,
     deleteMember,
@@ -13,8 +12,8 @@ import {
     disableMember,
     enableMember,
 } from '@proton/account/members/actions';
+import { useMemberAddressRules, useMemberCapabilities } from '@proton/account/members/hooks';
 import { MemberUnprivatizationMode, getMemberUnprivatizationMode } from '@proton/account/members/memberUnprivatization';
-import { selectMemberAddressRules } from '@proton/account/members/selectors';
 import { useMemberAddresses } from '@proton/account/members/useMemberAddresses';
 import { useMemberRoles } from '@proton/account/members/useMemberRoles';
 import { getDomainError } from '@proton/account/members/validateAddUser';
@@ -24,7 +23,6 @@ import { accessMemberThunk } from '@proton/account/organizationKey/memberAccessA
 import { useProtonDomains } from '@proton/account/protonDomains/hooks';
 import { getSSODomainsSet } from '@proton/account/samlSSO/helper';
 import { useSamlSSO } from '@proton/account/samlSSO/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -35,9 +33,7 @@ import { isB2bPlanSupportingScribe } from '@proton/components/helpers/assistant'
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
 import { useErrorWrapper } from '@proton/components/hooks/useErrorHandler';
 import CreateMissingKeysAddressModal from '@proton/mail-settings/addresses/missingKeys/CreateMissingKeysAddressModal';
-import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
-import { hasDuo, hasVPNPassProfessional, hasVisionary } from '@proton/payments/core/subscription/helpers';
-import { useDispatch, useSelector } from '@proton/redux-shared-store/sharedProvider';
+import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { revokeSessions } from '@proton/shared/lib/api/memberSessions';
 import { resendUnprivatizationLink } from '@proton/shared/lib/api/members';
 import {
@@ -51,11 +47,7 @@ import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import { hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organization';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { type EnhancedMember, MEMBER_STATE, type Member } from '@proton/shared/lib/interfaces/Member';
-import {
-    getOrganizationDenomination,
-    getOrganizationKeyInfo,
-    validateOrganizationKey,
-} from '@proton/shared/lib/organization/helper';
+import { getOrganizationKeyInfo, validateOrganizationKey } from '@proton/shared/lib/organization/helper';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useAddAddressModal } from '../../addresses/useAddAddressModal';
@@ -96,10 +88,8 @@ export const useMemberActions = ({
     } = useAccountSpotlights();
 
     const getOrganizationKey = useGetOrganizationKey();
-    const [subscription, loadingSubscription] = useSubscription();
-    const [allSubscriptions] = useAllSubscriptions();
+    const [allSubscriptions, loadingSubscriptions] = useAllSubscriptions();
     const [organization, loadingOrganization] = useOrganization();
-    const [entitlements, loadingEntitlements] = useEntitlementChecksForOrgAndUser();
     const [customDomains, loadingCustomDomains] = useCustomDomains();
     const [addresses, loadingAddresses] = useAddresses();
     const [user, loadingUser] = useUser();
@@ -120,45 +110,36 @@ export const useMemberActions = ({
     };
     const isSubsidiaryOrg = !!organization?.IsSubsidiary;
     const isMSPStorageOptionEnabled = useFlag('MSPStorageOptionEnabled');
-    const hasVPNPassProfessionalPlan = hasVPNPassProfessional(subscription);
-    const {
-        hasExternalMemberCapableB2BPlan,
-        verifiedMailDomains,
-        hasMaxAddresses,
-        useEmail,
-        showAddressesSection,
-        showAddAddress,
-    } = useSelector(selectMemberAddressRules);
-    // Storage can be distributed to members whenever the plan comes with storage (max-space entitlement).
-    // Escape hatch: if more space is assigned to members than the organization has (e.g. after a downgrade
-    // from a plan with storage to one without), admins must still be able to see and reduce it.
-    const planHasStorage = entitlements.hasEntitlement(EntitlementName.MaxSpace);
-    const hasOverAssignedSpace = (organization?.AssignedSpace ?? 0) > (organization?.MaxSpace ?? 0);
-    const planSupportsMemberStorage = planHasStorage || hasOverAssignedSpace;
+    const [
+        {
+            hasExternalMemberCapableB2BPlan,
+            planSupportsMemberStorage,
+            allowVpnAccessConfiguration,
+            allowPrivateMemberConfiguration,
+            lumoIncludedForEveryMember,
+            isFamilyGroup: isOrgAFamilyPlan,
+            maxInvitations,
+            canInviteProtonUsers,
+        },
+        loadingCapabilities,
+    ] = useMemberCapabilities();
+    const [{ verifiedMailDomains, hasMaxAddresses, useEmail, showAddressesSection, showAddAddress }] =
+        useMemberAddressRules();
     const allowStorageConfiguration = planSupportsMemberStorage && (!isSubsidiaryOrg || isMSPStorageOptionEnabled);
     // The features column shows per-member storage (and VPN connections), so it follows the same rule.
     const showFeaturesColumn = planSupportsMemberStorage;
-    // VPN + Pass B2B bundle needs to disable VPN to be able to downgrade to Pass Professional
-    const allowVpnAccessConfiguration = !hasExternalMemberCapableB2BPlan || hasVPNPassProfessionalPlan;
-    const allowPrivateMemberConfiguration = !hasExternalMemberCapableB2BPlan;
     // Allow to display a toggle in the UI
     const allowAIAssistantConfiguration = accessToAssistant.enabled && isB2bPlanSupportingScribe(organization, user);
     // Allow to update seats (this should be done automatically for visionary, family and duo plans)
     const allowAIAssistantUpdate = accessToAssistant.enabled;
 
-    const lumoAddonAvailable = true;
-    const visionary = hasVisionary(subscription);
-
     // Allow to display a toggle in the UI
     const allowLumoConfiguration =
         !isSubsidiaryOrg &&
-        lumoAddonAvailable &&
         canConfigureLumoSeats({ maxLumo: organization?.MaxLumo ?? 0, subscriptions: allSubscriptions }) &&
-        !visionary &&
+        !lumoIncludedForEveryMember &&
         app !== APPS.PROTONVPN_SETTINGS &&
         app !== APPS.PROTONPASS;
-    // Allow to update seats (this should be done automatically for visionary)
-    const allowLumoUpdate = lumoAddonAvailable;
 
     // Pass-only organizations (Pass Basic) can only invite users, so they confirm they own their email
     const invitationsOnly = hasBit(organization?.Flags, ORGANIZATION_FLAGS.PASS_ONLY);
@@ -169,14 +150,8 @@ export const useMemberActions = ({
     const aiSeatsRemaining = MaxAI > UsedAI;
     const lumoSeatsRemaining = MaxLumo > UsedLumo;
 
-    const isOrgAFamilyPlan = getOrganizationDenomination(organization) === 'familyGroup';
-
-    const canInviteProtonUsers = visionary || isOrgAFamilyPlan;
-
-    const hasDuoPlan = hasDuo(subscription);
-
     const disableAddUserButton =
-        loadingSubscription ||
+        loadingSubscriptions ||
         loadingOrganization ||
         loadingCustomDomains ||
         permissions === null ||
@@ -184,7 +159,7 @@ export const useMemberActions = ({
 
     const hasReachedInvitationLimit = organization?.InvitationsRemaining === 0;
     const disableInviteUserButton =
-        loadingSubscription || loadingOrganization || loadingCustomDomains || hasReachedInvitationLimit;
+        loadingSubscriptions || loadingOrganization || loadingCustomDomains || hasReachedInvitationLimit;
 
     const loadingAddAddresses = loadingOrganization || loadingCustomDomains || loadingMembers;
     const disableAddAddressButton =
@@ -194,9 +169,9 @@ export const useMemberActions = ({
         organization?.State === ORGANIZATION_STATE.ACTIVE && hasOrganizationSetupWithKeys(organization);
 
     const loading =
-        loadingSubscription ||
+        loadingSubscriptions ||
         loadingOrganization ||
-        loadingEntitlements ||
+        loadingCapabilities ||
         loadingCustomDomains ||
         loadingMembers ||
         loadingProtonDomains ||
@@ -431,7 +406,6 @@ export const useMemberActions = ({
                     allowStorageConfiguration={allowStorageConfiguration}
                     allowVpnAccessConfiguration={allowVpnAccessConfiguration}
                     allowLumoConfiguration={allowLumoConfiguration && !Boolean(tmpMember?.SSO)}
-                    allowLumoUpdate={allowLumoUpdate}
                     {...userInviteOrEditModalProps}
                 />
             )}
@@ -498,7 +472,7 @@ export const useMemberActions = ({
         hasSetupActiveOrganizationWithKeys,
         hasMaxAddresses,
         hasReachedInvitationLimit,
-        hasDuoPlan,
+        maxInvitations,
         pausedMembers,
         resumingMemberID,
         isSubUserEditModalRendered: renderSubUserEditModal,

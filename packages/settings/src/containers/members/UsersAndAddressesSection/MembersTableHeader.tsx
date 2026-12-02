@@ -51,17 +51,12 @@ export const MembersTableHeader = ({
                             createUserButtonWithTooltip
                         )}
 
-                        {/* Only family and visionary can invite existing Proton users */}
+                        {/* Only organizations with invitations (Duo, Family, Pass Family, Visionary) can invite existing Proton users */}
                         {meta.canInviteProtonUsers &&
                             (meta.hasReachedInvitationLimit ? (
-                                <Info
-                                    className="color-danger"
-                                    title={meta.hasDuoPlan ? getInvitationLimit(3) : getInvitationLimit(10)}
-                                />
+                                <Info className="color-danger" title={getInvitationLimit(meta.maxInvitations)} />
                             ) : (
-                                <Info
-                                    title={meta.hasDuoPlan ? getInvitationAcceptLimit(3) : getInvitationAcceptLimit(10)}
-                                />
+                                <Info title={getInvitationAcceptLimit(meta.maxInvitations)} />
                             ))}
 
                         {meta.hasMaxAddresses && (

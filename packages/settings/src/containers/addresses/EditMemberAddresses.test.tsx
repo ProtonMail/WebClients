@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { MockedFunction } from 'vitest';
 
-import { useMembers } from '@proton/account/members/hooks';
+import { useMemberAddressRules, useMembers } from '@proton/account/members/hooks';
 import { useMemberAddresses } from '@proton/account/members/useMemberAddresses';
 import { useUser } from '@proton/account/user/hooks';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
@@ -11,16 +11,13 @@ import EditMemberAddresses from './EditMemberAddresses';
 
 vi.mock('@proton/account/members/hooks');
 const mockedUseMembers = useMembers as MockedFunction<typeof useMembers>;
+const mockedUseMemberAddressRules = useMemberAddressRules as MockedFunction<any>;
 
 vi.mock('@proton/account/members/useMemberAddresses');
 const mockedUseMemberAddresses = useMemberAddresses as MockedFunction<typeof useMemberAddresses>;
 
 vi.mock('@proton/account/user/hooks');
 const mockedUseUser = useUser as MockedFunction<typeof useUser>;
-
-vi.mock('@proton/redux-shared-store/sharedProvider', () => ({
-    useSelector: () => ({ showAddAddress: false, useEmail: false }),
-}));
 
 vi.mock('./AddAddressButton', () => ({ default: () => null }));
 vi.mock('./AddressesTable', () => ({
@@ -34,6 +31,7 @@ describe('EditMemberAddresses', () => {
 
     const setup = (member: Partial<EnhancedMember>, addresses?: (Address | PartialMemberAddress)[]) => {
         mockedUseUser.mockReturnValue([{ isSelf: true }] as any);
+        mockedUseMemberAddressRules.mockReturnValue([{ showAddAddress: false }, false]);
         mockedUseMembers.mockReturnValue([[{ ID: 'm', ...member }], false] as any);
         mockedUseMemberAddresses.mockReturnValue({ value: { m: addresses }, retry });
         render(<EditMemberAddresses memberID="m" />);

@@ -1,13 +1,11 @@
 import { c, msgid } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
-import { selectMemberAddressRules } from '@proton/account/members/selectors';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import Alert from '@proton/components/components/alert/Alert';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { BRAND_NAME, MEMBER_PRIVATE } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import clsx from '@proton/utils/clsx';
@@ -23,8 +21,7 @@ const AddAddressButton = ({ member, isCard }: Props) => {
     const [organization] = useOrganization();
     const [addresses] = useAddresses();
     const [organizationKey] = useOrganizationKey();
-    const { useEmail } = useSelector(selectMemberAddressRules);
-    const { addAddress, modals } = useAddAddressModal([member]);
+    const { addAddress, modals, useEmail } = useAddAddressModal([member]);
 
     if (member.Private === MEMBER_PRIVATE.READABLE && !organizationKey?.privateKey) {
         const activateLink = (

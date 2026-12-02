@@ -2,14 +2,12 @@ import { useMemo } from 'react';
 
 import { c } from 'ttag';
 
-import { useMembers } from '@proton/account/members/hooks';
-import { selectMemberAddressRules } from '@proton/account/members/selectors';
+import { useMemberAddressRules, useMembers } from '@proton/account/members/hooks';
 import { useMemberAddresses } from '@proton/account/members/useMemberAddresses';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import GenericError from '@proton/components/containers/error/GenericError';
-import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { PartialMemberAddress } from '@proton/shared/lib/interfaces/Member';
 import { isSuperAdmin } from '@proton/shared/lib/organization/helper';
@@ -27,7 +25,7 @@ const isFullAddress = (address: Address | PartialMemberAddress): address is Addr
 const EditMemberAddresses = ({ memberID }: Props) => {
     const [user] = useUser();
     const [members] = useMembers();
-    const { showAddAddress } = useSelector(selectMemberAddressRules);
+    const [{ showAddAddress }] = useMemberAddressRules();
     const member = members?.find(({ ID }) => ID === memberID);
     const selectedMembers = useMemo(() => (member ? [member] : []), [member]);
     const { value: memberAddressesMap, retry } = useMemberAddresses({ members: selectedMembers, partial: false });

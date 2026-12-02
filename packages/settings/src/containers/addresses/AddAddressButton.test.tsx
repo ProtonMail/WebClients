@@ -3,12 +3,12 @@ import type { MockedFunction } from 'vitest';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useCustomDomains } from '@proton/account/domains/hooks';
+import { useMemberAddressRules } from '@proton/account/members/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
 import { useProtonDomains } from '@proton/account/protonDomains/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { MEMBER_PRIVATE, MEMBER_TYPE } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 
@@ -16,12 +16,12 @@ import AddAddressButton from './AddAddressButton';
 
 vi.mock('@proton/account/addresses/hooks');
 vi.mock('@proton/account/domains/hooks');
+vi.mock('@proton/account/members/hooks');
 vi.mock('@proton/account/organization/hooks');
 vi.mock('@proton/account/organizationKey/hooks');
 vi.mock('@proton/account/protonDomains/hooks');
 vi.mock('@proton/account/user/hooks');
 vi.mock('@proton/app-context/useNotifications');
-vi.mock('@proton/redux-shared-store/sharedProvider');
 vi.mock('@proton/components/components/link/SettingsLink', () => ({ default: 'a' }));
 vi.mock('@proton/byoe/src/components/BYOEClaimProtonAddressModal/BYOEClaimProtonAddressModal', () => ({
     default: () => null,
@@ -46,7 +46,8 @@ describe('AddAddressButton', () => {
         (useNotifications as MockedFunction<any>).mockReturnValue({ createNotification });
     });
 
-    const mockUseEmail = (useEmail: boolean) => (useSelector as MockedFunction<any>).mockReturnValue({ useEmail });
+    const mockUseEmail = (useEmail: boolean) =>
+        (useMemberAddressRules as MockedFunction<any>).mockReturnValue([{ useEmail }, false]);
 
     it('opens the email flow without a domain', () => {
         mockUseEmail(true);

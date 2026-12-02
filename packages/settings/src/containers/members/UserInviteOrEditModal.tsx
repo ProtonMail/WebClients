@@ -3,9 +3,9 @@ import { useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { useMemberCapabilities } from '@proton/account/members/hooks';
 import { createInvite, editInvite } from '@proton/account/members/memberInvites';
 import { getInitialStorage, getStorageRange, getTotalStorage } from '@proton/account/organization/storage';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import Modal from '@proton/components/components/modalTwo/Modal';
@@ -21,13 +21,6 @@ import LumoUpdateSubscriptionButton from '@proton/components/containers/payments
 import useLoading from '@proton/hooks/useLoading';
 import MemberStorageSelector from '@proton/organization/members/MemberStorageSelector';
 import { disableStorageSelection } from '@proton/organization/members/helper';
-import {
-    type MaybeFreeSubscription,
-    hasDuo,
-    hasFamily,
-    hasPassFamily,
-    hasVisionary,
-} from '@proton/payments/core/subscription/helpers';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { BRAND_NAME, LUMO_APP_NAME, MAIL_APP_NAME, VPN_CONNECTIONS } from '@proton/shared/lib/constants';
 import { emailValidator, requiredValidator } from '@proton/shared/lib/helpers/formValidators';
@@ -45,7 +38,6 @@ interface Props extends ModalStateProps {
     allowAIAssistantUpdate: boolean;
     aiSeatsRemaining: boolean;
     allowLumoConfiguration: boolean;
-    allowLumoUpdate: boolean;
     lumoSeatsRemaining: boolean;
     allowStorageConfiguration?: boolean;
     allowVpnAccessConfiguration?: boolean;
@@ -62,29 +54,26 @@ interface MemberState {
 const getMemberState = ({
     member,
     organization,
-    subscription,
+    lumoIncludedForEveryMember,
     storageRange,
     aiSeatsRemaining,
     lumoSeatsRemaining,
 }: {
     member: Member | null | undefined;
     organization: Organization | undefined;
-    subscription: MaybeFreeSubscription;
+    lumoIncludedForEveryMember: boolean;
     storageRange: { min: number; max: number };
     aiSeatsRemaining: boolean;
     lumoSeatsRemaining: boolean;
 }): MemberState => {
-    const isVisionary = hasVisionary(subscription);
-    const isDuo = hasDuo(subscription);
-    const isFamily = hasFamily(subscription);
-
     return {
         email: '',
         storage: member
             ? member.MaxSpace
             : clamp(getInitialStorage(organization, storageRange), storageRange.min, storageRange.max),
-        numAI: aiSeatsRemaining && (isVisionary || isDuo || isFamily), // Visionary, Duo and Family users should have the toggle set to true by default
-        lumo: member ? !!member.NumLumo : lumoSeatsRemaining && isVisionary, // Visionary users should have the toggle set to true by default
+        // The API gives members of multi-user organizations without a business plan AI by itself, and rejects AI without a free seat
+        numAI: aiSeatsRemaining,
+        lumo: member ? !!member.NumLumo : lumoSeatsRemaining && lumoIncludedForEveryMember,
         vpn: member
             ? !!member.MaxVPN
             : // Only default to on when the organization has enough connections left for a full allocation
@@ -115,7 +104,6 @@ const UserInviteOrEditModal = ({
     allowAIAssistantUpdate,
     aiSeatsRemaining,
     allowLumoConfiguration,
-    allowLumoUpdate,
     lumoSeatsRemaining,
     ...modalState
 }: Props) => {
@@ -129,13 +117,13 @@ const UserInviteOrEditModal = ({
     const isEditing = !!member?.ID;
     const hasVPN = Boolean(organization?.MaxVPN);
 
-    const [subscription] = useSubscription();
+    const [{ lumoIncludedForEveryMember, canInviteExternalAccounts }] = useMemberCapabilities();
 
     const initialModel = useMemo(
         () =>
             getMemberState({
                 member,
-                subscription,
+                lumoIncludedForEveryMember,
                 organization,
                 storageRange,
                 aiSeatsRemaining,
@@ -160,7 +148,6 @@ const UserInviteOrEditModal = ({
         return {
             ...model,
             numAI: !allowAIAssistantUpdate ? undefined : model.numAI,
-            lumo: !allowLumoUpdate ? undefined : model.lumo,
             vpn: !allowVpnAccessConfiguration || !hasVPN ? undefined : model.vpn,
         };
     };
@@ -195,10 +182,9 @@ const UserInviteOrEditModal = ({
     const editingCreateAccountCopyFamilyWithAccount = c('familyOffer_2023:Info')
         .t`If the user already has an account with ${BRAND_NAME}, enter it here. Otherwise they need to create an account first.`;
 
-    const editingCreateAccountCopy =
-        hasPassFamily(subscription) || hasVisionary(subscription)
-            ? editingCreateAccountCopyFamilyWithAccount
-            : editingCreateAccountCopyFamily;
+    const editingCreateAccountCopy = canInviteExternalAccounts
+        ? editingCreateAccountCopyFamilyWithAccount
+        : editingCreateAccountCopyFamily;
 
     const mailFieldValidator = !isEditing ? [requiredValidator(model.email), emailValidator(model.email)] : [];
     const modalTitle = isEditing

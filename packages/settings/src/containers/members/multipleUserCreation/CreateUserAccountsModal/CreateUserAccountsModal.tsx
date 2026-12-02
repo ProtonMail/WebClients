@@ -3,9 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import { useMemberCapabilities } from '@proton/account/members/hooks';
 import { importUsers } from '@proton/account/members/importUsers';
 import type { OrganizationCapacityError } from '@proton/account/members/validateOrganizationCapacity';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Input } from '@proton/atoms/Input/Input';
@@ -24,7 +24,6 @@ import Marks from '@proton/components/components/text/Marks';
 import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
 import useLoading from '@proton/hooks/useLoading';
 import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
-import { getHasVpnB2BPlan } from '@proton/payments/core/subscription/helpers';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
@@ -116,8 +115,7 @@ const CreateUserAccountsModal = ({
     const dispatch = useDispatch();
     const [organizationCapacityError, setOrganizationCapacityError] = useState<OrganizationCapacityError>();
 
-    const [subscription] = useSubscription();
-    const hasVpnB2bPlan = getHasVpnB2BPlan(subscription);
+    const [{ vpnForEveryNewMember }] = useMemberCapabilities();
 
     const abortControllerRef = useRef<AbortController>(undefined);
     const { createNotification } = useNotifications();
@@ -216,7 +214,7 @@ const CreateUserAccountsModal = ({
         const selectedUsers = usersToImport
             .filter((user) => selectedUserIds.includes(user.id))
             .map((user) => {
-                if (hasVpnB2bPlan) {
+                if (vpnForEveryNewMember) {
                     return {
                         ...user,
                         vpnAccess: true,

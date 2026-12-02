@@ -1,6 +1,6 @@
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useCustomDomains } from '@proton/account/domains/hooks';
-import { selectMemberAddressRules } from '@proton/account/members/selectors';
+import { useMemberAddressRules } from '@proton/account/members/hooks';
 import { getDomainAddressError } from '@proton/account/members/validateAddUser';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useGetOrganizationKey } from '@proton/account/organizationKey/hooks';
@@ -11,7 +11,6 @@ import BYOEClaimProtonAddressModal from '@proton/byoe/src/components/BYOEClaimPr
 import { BYOE_CLAIM_PROTON_ADDRESS_SOURCE } from '@proton/byoe/src/constants';
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import AddressModal from '@proton/mail-settings/addresses/AddressModal';
-import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { APPS, MEMBER_PRIVATE } from '@proton/shared/lib/constants';
 import { getAvailableAddressDomains, getIsBYOEOnlyAccount } from '@proton/shared/lib/helpers/address';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
@@ -25,7 +24,7 @@ export const useAddAddressModal = (members: Member[] | undefined) => {
     const [customDomains] = useCustomDomains();
     const [{ premiumDomains, protonDomains }] = useProtonDomains();
     const getOrganizationKey = useGetOrganizationKey();
-    const { useEmail } = useSelector(selectMemberAddressRules);
+    const [{ useEmail }] = useMemberAddressRules();
     const { createNotification } = useNotifications();
     const [addressModal, showAddressModal] = useModalTwoStatic(AddressModal);
     const [claimModal, showClaimModal] = useModalTwoStatic(BYOEClaimProtonAddressModal);
@@ -70,6 +69,7 @@ export const useAddAddressModal = (members: Member[] | undefined) => {
 
     return {
         addAddress,
+        useEmail,
         modals: (
             <>
                 {addressModal}
