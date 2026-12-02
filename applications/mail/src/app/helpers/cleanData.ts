@@ -45,7 +45,8 @@ export const cleanData = async (userID: string, options: CleanDataOptions) => {
 /**
  * Clears persisted application data, used when the user logs out.
  * The encrypted search database is kept to avoid re-indexing the whole mailbox.
+ * Logs are cleared by `bootstrap.initLogger`.
  */
 export const cleanDataLogout = async (persistedSession: PersistedSession) => {
-    await cleanData(persistedSession.UserID, { logs: true, contentSearch: true });
+    await cleanData(persistedSession.UserID, { contentSearch: true });
 };

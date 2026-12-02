@@ -1,6 +1,4 @@
 import init, { App } from '@proton-meet/proton-meet-core';
-import { logger } from '@protontech/logger';
-import { ALL_CONSOLE_LEVELS } from '@protontech/logger/constants';
 import { createBrowserHistory } from 'history';
 
 import { addressesThunk } from '@proton/account/addresses';
@@ -44,7 +42,7 @@ import {
     registerSessionRemovalListener,
 } from '@proton/shared/lib/authentication/persistedSessionStorage';
 import { getAppVersionStr } from '@proton/shared/lib/fetch/headers';
-import { captureMessage, isProduction, traceError } from '@proton/shared/lib/helpers/sentry';
+import { captureMessage, traceError } from '@proton/shared/lib/helpers/sentry';
 import { getBrowserLocale } from '@proton/shared/lib/i18n/helper';
 import { loadLocales } from '@proton/shared/lib/i18n/loadLocale';
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
@@ -258,40 +256,30 @@ const initializeLogger = ({
     appName: ProtonConfig['APP_NAME'];
     getLoggerKey: () => Promise<GeneratedLoggerKey>;
 }) => {
-    if (!unleashClient.isEnabled('CollectLogs') || unleashClient.isEnabled('MeetCollectLogsKillSwitch')) {
+    if (unleashClient.isEnabled('MeetCollectLogsKillSwitch')) {
         return;
     }
 
-    getLoggerKey()
-        .then(async ({ key, ID }) => {
-            logger.initialize({
-                encryptionKey: key,
-                appName,
-                loggerID: ID,
-                loggerName: MEET_LOGGER_NAME,
-                consoleLevels: isProduction(window.location.host) ? undefined : ALL_CONSOLE_LEVELS,
-            });
+    bootstrap
+        .initLogger({
+            api,
+            unleashClient,
+            appName,
+            loggerName: MEET_LOGGER_NAME,
+            getLoggerKey,
+            apiErrorLogger: meetingLogger,
+        })
+        .then(async (initialized) => {
+            if (!initialized) {
+                return;
+            }
             // Dynamic so that livekit-client stays out of the bootstrap chunk.
             const { forwardLiveKitLogsToLogger } = await import(
                 /* webpackChunkName: "forwardLiveKitLogs" */ './utils/forwardLiveKitLogs'
             );
             forwardLiveKitLogsToLogger();
         })
-        .catch((error) => {
-            // eslint-disable-next-line no-console
-            console.error('Failed to initialize the proton logger', error);
-            traceError(error);
-        });
-
-    api.addEventListener((event) => {
-        if (event.type === 'api-error') {
-            const isPing = event.payload.apiInfo.url === 'tests/ping';
-            if (!isPing) {
-                meetingLogger.error(event.payload.apiInfo.url || 'unknown URL', event.payload);
-            }
-        }
-        return false;
-    });
+        .catch(traceError);
 };
 
 const eventManagerSetup = ({
@@ -439,7 +427,6 @@ const completeAppBootstrap = async ({
     dispatch(bootstrapEvent({ type: 'complete' }));
 
     registerSessionRemovalListener(async (persistedSession) => {
-        await logger.clearLogs();
         clearStoredDevices();
         clearDisabledRotatePersonalMeeting();
         await purgeUserRecordings(persistedSession.UserID);

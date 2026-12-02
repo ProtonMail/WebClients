@@ -1,7 +1,3 @@
-import { logger } from '@protontech/logger';
-import { ALL_CONSOLE_LEVELS } from '@protontech/logger/constants';
-import type { LogLevel } from '@protontech/logger/types';
-
 import * as bootstrap from '@proton/account/bootstrap';
 import { bootstrapEvent } from '@proton/account/bootstrap/action';
 import { coreEventLoopV6 } from '@proton/account/coreEventLoop';
@@ -29,13 +25,9 @@ import createApi from '@proton/shared/lib/api/createApi';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import { generateLoggerKey } from '@proton/shared/lib/authentication/loggerKey';
-import {
-    getPersistedSession,
-    registerSessionRemovalListener,
-} from '@proton/shared/lib/authentication/persistedSessionStorage';
+import { getPersistedSession } from '@proton/shared/lib/authentication/persistedSessionStorage';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { initSafariFontFixClassnames } from '@proton/shared/lib/helpers/initSafariFontFixClassnames';
-import { isProduction } from '@proton/shared/lib/helpers/sentry';
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
 import { telemetry } from '@proton/shared/lib/telemetry';
 import { initTracker } from '@proton/telemetry-tracker/lib/tracker';
@@ -136,41 +128,13 @@ export const bootstrapApp = async ({ config }: { config: ProtonConfig }) => {
             unleashPromise,
         ]);
 
-        // Initialize logger if the feature flag is enabled
-        if (unleashClient.isEnabled('CollectLogs')) {
-            void generateLoggerKey(authentication).then(({ key: loggerKey, ID: loggerID }) => {
-                const consoleLevels: LogLevel[] | undefined = isProduction(window.location.host)
-                    ? undefined
-                    : ALL_CONSOLE_LEVELS;
-                void logger.initialize({
-                    encryptionKey: loggerKey,
-                    appName,
-                    loggerID,
-                    loggerName: 'account',
-                    consoleLevels,
-                });
-            });
-
-            api.addEventListener((event) => {
-                if (event.type === 'api-error') {
-                    // Ping event can be noisy as they are triggered every 5000ms while offline
-                    const isPing = event.payload.apiInfo.url === 'tests/ping';
-                    if (!isPing) {
-                        logger.error(event.payload.apiInfo.url || 'unknown URL', event.payload);
-                    }
-                }
-
-                // Passive observer for all events, return false so we never claim to handle any of them.
-                return false;
-            });
-
-            // The encryption key is session bound, so the logs are unreadable after a logout anyway.
-            registerSessionRemovalListener(async () => {
-                if (logger.isInitialized()) {
-                    await logger.clearLogs();
-                }
-            });
-        }
+        void bootstrap.initLogger({
+            api,
+            unleashClient,
+            appName,
+            loggerName: 'account',
+            getLoggerKey: () => generateLoggerKey(authentication),
+        });
 
         if (!!userData.userSettings.Telemetry) {
             telemetry.init({
