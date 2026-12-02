@@ -1829,6 +1829,12 @@
       ],
       "Open Mailing lists": [
         "Abrir listas de correos"
+      ],
+      "No, it wasn't me": [
+        "No, no he sido yo"
+      ],
+      "Yes, it was me": [
+        "Sí, fui yo."
       ]
     },
     "action": {
@@ -6634,6 +6640,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "¿Cuál es la razón principal por la que te has unido a ${ MAIL_APP_NAME }?"
+      ],
+      "App": [
+        "Aplicación"
       ]
     },
     "Hint": {
@@ -10187,6 +10196,19 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Sus boletines de Gmail están agrupados ahora por remitente, lejos de su correo personal. Léalos, guárdelos o déjelos en un solo lugar."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuevo acceso en tu ${ BRAND_NAME } cuenta necesita tu aprovación.",
+        "${ requestCount } nuevos accesos en tu ${ BRAND_NAME } cuenta necesita tu aprobación."
+      ],
+      "Sign-in approved": [
+        "Inicio de sesión aprobado"
+      ],
+      "Unknown app": [
+        "Aplicación desconocida"
+      ],
+      "View request": [
+        "Ver solicitud"
       ]
     },
     "info": {
@@ -11578,6 +11600,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "${ BRAND_NAME } contraseña de la cuenta"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticador de 2FA integrado"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17854,6 +17879,9 @@
       ],
       "Your inbox just got lighter": [
         "Su bandeja de entrada se volvió más ligera"
+      ],
+      "Are you trying to sign in?": [
+        "¿Estás intentando iniciar sesión?"
       ]
     },
     "Title header for keys table": {

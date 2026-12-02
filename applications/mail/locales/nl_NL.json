@@ -1541,8 +1541,8 @@
         "Vertrouwen"
       ],
       "Trust key": [
-        "Sleutel vertrouwen",
-        "Sleutels vertrouwen"
+        "Vertrouwde sleutel",
+        "Vertrouwde sleutels"
       ],
       "Trust public key": [
         "Publieke sleutel vertrouwen"
@@ -1772,6 +1772,22 @@
       ],
       "Use “${ label }” setting": [
         "Gebruik \"${ label }\"-instelling"
+      ],
+      "Move ${ LUMO_SHORT_APP_NAME } to the left": [
+        "Verplaats ${ LUMO_SHORT_APP_NAME } naar links"
+      ],
+      "Open Mailing lists": [
+        "Open Mailinglijsten"
+      ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "Sla ${ name } op in ${ DRIVE_APP_NAME }"
+      ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Afmelden van ${ selectedCount }",
+        "Afmelden van ${ selectedCount }"
+      ],
+      "Yes, it was me": [
+        "Ja, ik was het"
       ]
     },
     "action": {
@@ -1917,6 +1933,9 @@
       ],
       "Writing assistant seats": [
         "Licenties voor schrijfassistent"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
       ]
     },
     "Alert": {
@@ -4419,6 +4438,12 @@
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
         "Om ${ LUMO_SHORT_APP_NAME } te gebruiken in ${ MAIL_APP_NAME }, voeg het toe aan je abonnementen."
+      ],
+      "Let people book time with you directly from your emails, without the back and forth.": [
+        "Zorg ervoor dat mensen rechtstreeks vanuit uw e-mails een afspraak met u kunnen maken, zonder het heen-en-weer sturen."
+      ],
+      "Move emails to the right category to improve categorization.": [
+        "Verplaats e-mails naar de juiste categorie om de indeling te verbeteren."
       ]
     },
     "description": {
@@ -5645,6 +5670,9 @@
       ],
       "An error occurred": [
         "Er is een fout opgetreden"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Er is onvoldoende opslagruimte in ${ DRIVE_SHORT_APP_NAME } om deze bijlage op te slaan. Maak ruimte vrij in ${ DRIVE_SHORT_APP_NAME } of neem contact op met uw beheerder om meer opslagruimte te krijgen."
       ]
     },
     "error": {
@@ -6482,6 +6510,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Wat is de belangrijkste reden dat je ${ MAIL_APP_NAME } gebruikt?"
+      ],
+      "App": [
+        "App"
+      ],
+      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
+        "Welke e-maildienst gebruikte u het meest vóór ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -9710,6 +9744,79 @@
       ],
       "Author is not provided on public link": [
         "De auteur wordt niet vermeld op de openbare link"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nieuwe aanmelding bij uw ${ BRAND_NAME }-account moet door u worden goedgekeurd.",
+        "${ requestCount } nieuwe aanmeldingen bij uw ${ BRAND_NAME }-account moeten door u worden goedgekeurd."
+      ],
+      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
+        "**${ emailAddress }** wordt ook gebruikt om in te loggen op een apart ${ BRAND_NAME }-account, buiten ${ MAIL_APP_NAME } om."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Activeer ${ MAIL_APP_NAME } om e-mails te ontvangen op ${ count } van uw domeinen.",
+        "Activeer ${ MAIL_APP_NAME } om e-mails te ontvangen op ${ count } van uw domeinen."
+      ],
+      "Based only on which emails you've opened.": [
+        "Alleen op basis van de e-mails die u heeft geopend."
+      ],
+      "Dismiss": [
+        "Negeren"
+      ],
+      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hé Lumo, kijk eens wat ik het meest in mijn inbox krijg, en naar de mappen en filters die ik al heb, en doe dan een voorstel om het overzichtelijk te houden: wat er veranderd moet worden aan de huidige mappen en filters, en of er iets nieuws is dat de moeite waard is om toe te voegen. Leg me eerst het plan uit, en verander niets voordat ik ja zeg."
+      ],
+      "I'll look at what you get most of and the folders and filters you already have, then suggest what to improve and what's missing. Nothing moves until you say so.": [
+        "Ik bekijk wat u het meest ontvangt en welke mappen en filters u al heeft, en doe vervolgens suggesties voor verbeteringen en wat er nog ontbreekt. Er gebeurt niets totdat u daar toestemming voor geeft."
+      ],
+      "Move their past emails to Archive. You can still search them.": [
+        "Verplaats hun eerdere e-mails naar het archief. U kunt ze nog steeds doorzoeken."
+      ],
+      "No booking pages yet": [
+        "Nog geen boekingspagina's"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Onze AI-assistent kan gegevens van u verzamelen en, waar mogelijk, snelle oplossingen aanbieden voordat uw verzoek wordt doorgegeven aan een menselijke adviseur. ${ learnMoreLink }"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Druk op ${ shortcut } om ${ MAIL_APP_NAME } binnen één klik beschikbaar te hebben."
+      ],
+      "Sign-in approved": [
+        "Inloggen goedgekeurd"
+      ],
+      "Survey answers are not end-to-end encrypted, please do not share any sensitive information.": [
+        "De antwoorden op de enquête zijn niet end-to-end versleuteld, deel daarom geen gevoelige informatie."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Dat zijn ongeveer ${ emailCount } e-mail minder per maand, en eerdere e-mails blijven hier staan.",
+        "Dat zijn ongeveer ${ emailCount } e-mails minder per maand, en eerdere e-mails blijven hier staan."
+      ],
+      "View request": [
+        "Bekijk aanmelding"
+      ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "We hebben ${ count } nieuwsbrief geïmporteerd en deze per afzender gegroepeerd. Bekijk hoe vaak elke afzender u e-mails stuurt en beslis vervolgens met één klik of u de nieuwsbrief wilt behouden, verplaatsen of u wilt afmelden.",
+        "We hebben ${ count } nieuwsbrieven geïmporteerd en deze per afzender gegroepeerd. Bekijk hoe vaak elke afzender u e-mails stuurt en beslis vervolgens met één klik of u de nieuwsbrief wilt behouden, verplaatsen of u wilt afmelden."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "We hebben de nieuwsbrieven uit uw Gmail-import toegevoegd aan ‘Mailinglijsten’, gegroepeerd per afzender. Hier kunt u ze op één plek bekijken, bewaren of uitschrijven."
+      ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "U ontvangt geen e-mails op ${ count } van uw domeinen totdat u ${ MAIL_APP_NAME } activeert. U kunt dit op elk moment doen via Instellingen > Domeinnamen.",
+        "U ontvangt geen e-mails op ${ count } van uw domeinen totdat u ${ MAIL_APP_NAME } activeert. U kunt dit op elk moment doen via Instellingen > Domeinnamen."
+      ],
+      "You'll use it to sign in from then on. That's the only change.": [
+        "Vanaf dat moment gebruikt u deze om in te loggen. Dat is de enige verandering."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "U heeft zich afgemeld van ${ unsubscribedCount } mailinglijst, eerdere e-mails blijven hier staan.",
+        "U heeft zich afgemeld van ${ unsubscribedCount } mailinglijsten, eerdere e-mails blijven hier staan."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "U heeft zich afgemeld van ${ unsubscribedCount } mailinglijst.",
+        "U heeft zich afgemeld van ${ unsubscribedCount } mailinglijsten."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Uw Gmail-nieuwsbrieven worden nu per afzender gegroepeerd, apart van uw persoonlijke e-mail. U kunt ze op één plek lezen, bewaren of uitschrijven."
       ]
     },
     "info": {
@@ -11044,6 +11151,12 @@
       "Select all ${ count } unused sender": [
         "Selecteer alle ${ count } ongebruikte afzenders",
         "Selecteer alle ${ count } ongebruikte afzenders"
+      ],
+      "Built-in 2FA authenticator": [
+        "Ingebouwde 2FA-authenticator"
+      ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11394,6 +11507,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "U moet uw sleutels opnieuw activeren om de bijgewerkte uitnodiging te zien"
+      ],
+      "Pay it": [
+        "Betalen"
       ]
     },
     "Link to calendar event": {
@@ -13047,6 +13163,18 @@
       ],
       "Choose your inbox layout": [
         "Kies jouw inbox indeling"
+      ],
+      "None, this is my first email": [
+        "Geen, dit is mijn eerste e-mail"
+      ],
+      "Others (tell us)": [
+        "Overige (laat het ons weten)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook of Hotmail"
+      ],
+      "You can change this anytime in settings.": [
+        "U kunt dit op elk moment in de instellingen wijzigen."
       ]
     },
     "Onboarding Proton": {
@@ -13117,6 +13245,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Uw volledige ${ planTitle } abonnement begint op ${ boldEndDate }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
       ]
     },
     "Option": {
@@ -14599,6 +14730,9 @@
       ],
       "Snooze ${ emails }": [
         "${ emails } snoozen"
+      ],
+      "Snooze ${ emails } until ${ wakeTime }": [
+        "Snooze ${ emails } tot ${ wakeTime }"
       ]
     },
     "Snooze message": {
@@ -14835,6 +14969,9 @@
       ],
       "Your pm.me email is active": [
         "Uw pm.me e-mail is actief"
+      ],
+      "Keep your inbox this tidy": [
+        "Houd uw inbox zo overzichtelijk"
       ]
     },
     "sso": {
@@ -17022,6 +17159,15 @@
       ],
       "Verify it’s you": [
         "Uw identiteit verifiëren"
+      ],
+      "Are you trying to sign in?": [
+        "Probeert u zich in te loggen?"
+      ],
+      "Share your availability": [
+        "Deel uw beschikbaarheid"
+      ],
+      "Sign-in blocked": [
+        "Inloggen geblokkeerd"
       ]
     },
     "Title header for keys table": {
@@ -17447,6 +17593,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Uw proefversie eindigt op ${ textDate }. U wordt niet in rekening gebracht als u annuleert vóór ${ textDate }. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "De handtekening van de bijlage is niet geverifieerd. U kunt het bestand nog steeds opslaan in ${ DRIVE_APP_NAME }, maar het is mogelijk dat ermee is geknoeid."
       ]
     },
     "WeekDay": {
@@ -17801,6 +17950,20 @@
       ],
       "Up to ${ limit }": [
         "Tot ${ limit }"
+      ]
+    },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } e-mail in de afgelopen 30 dagen. Niet geopend.",
+        "${ count } e-mails in de afgelopen 30 dagen. Niet geopend."
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "${ count } e-mail in de afgelopen 30 dagen. Vaak geopend.",
+        "${ count } e-mails in de afgelopen 30 dagen. Vaak geopend."
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "${ count } e-mail in de afgelopen 30 dagen. Soms geopend.",
+        "${ count } e-mails in de afgelopen 30 dagen. Soms geopend."
       ]
     }
   }

@@ -6190,6 +6190,9 @@
       ],
       "Still waiting?": [
         "Väntar du fortfarande?"
+      ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -8196,8 +8199,7 @@
         "Initierar …"
       ],
       "Insert image": [
-        "Infoga bild",
-        "Infoga bilder"
+        "Infoga bild"
       ],
       "Insert link": [
         "Infoga länk"
@@ -10121,8 +10123,8 @@
         "UnionPay-logga"
       ],
       "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
-        "Vi förde över ${ count }nyhetsbrev och grupperade dem efter avsändare. Se hur ofta var och en mejlar dig, behåll, flytta eller avprenumerera med ett klick.",
-        "Vi förde över ${ count }nyhetsbrev och grupperade dem efter avsändare. Se hur ofta var och en mejlar dig, behåll, flytta eller avprenumerera med ett klick."
+        "Vi förde över ${ count }nyhetsbrev och grupperade dem efter avsändare. Se hur ofta var och en mejlar dig, behåll, flytta eller avsluta prenumeration med ett klick.",
+        "Vi förde över ${ count }nyhetsbrev och grupperade dem efter avsändare. Se hur ofta var och en mejlar dig, behåll, flytta eller avsluta prenumeration med ett klick."
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Vi kommer att omdirigera dig till ${ IDEAL_WERO_BRAND_NAME } i en ny webbläsarflik för att slutföra denna transaktion. Om du använder några popup-blockerare, inaktivera dem för att fortsätta."
@@ -10200,6 +10202,13 @@
       ],
       "View request": [
         "Visa förfrågan"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande.",
+        "${ requestCount } nya inloggningar till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerar din data från ${ fromEmail }."
       ]
     },
     "info": {
@@ -11591,6 +11600,9 @@
       ],
       "Let our AI help with this request": [
         "Låt vår AI hjälpa till med denna förfrågan"
+      ],
+      "Built-in 2FA authenticator": [
+        "Inbyggd 2FA-autentiserare"
       ]
     },
     "Label (begin date/advanced search)": {

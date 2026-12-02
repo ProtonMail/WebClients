@@ -1583,7 +1583,8 @@
         "De confiança"
       ],
       "Trust key": [
-        "Clau de confiança"
+        "Clau de confiança",
+        "Claus de confiança"
       ],
       "Trust public key": [
         "Confia en la clau pública"
@@ -1709,7 +1710,7 @@
         "Verifiqueu el compte"
       ],
       "Verify now": [
-        "Verifiqueu-ho ara"
+        "Verifica-ho ara"
       ],
       "View": [
         "Mostra"
@@ -1806,7 +1807,7 @@
         "No ho tornis a mostrar"
       ],
       "Save ${ name } to ${ DRIVE_APP_NAME }": [
-        "Deseu ${ name } a ${ DRIVE_APP_NAME }"
+        "Desa ${ name } a ${ DRIVE_APP_NAME }"
       ],
       "Save to ${ DRIVE_APP_NAME }": [
         "Desa a ${ DRIVE_APP_NAME }"
@@ -1874,7 +1875,7 @@
         "Configura les categories"
       ],
       "Skip": [
-        "Ometre"
+        "Omet"
       ]
     },
     "Actions message": {
@@ -4385,7 +4386,7 @@
         "Això podria passar si s'han suprimit els permisos o s'ha canviat la contrasenya."
       ],
       "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Per connectar una adreça de Gmail diferent, elimineu les adreces de Gmail addicionals que es reenvien a ${ BRAND_NAME }."
+        "Per a connectar una adreça de Gmail diferent, elimineu les adreces de Gmail addicionals que es reenvien a ${ BRAND_NAME }."
       ],
       "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
         "Per connectar fins a ${ MAX_SYNC_PAID_USER } adreça de Gmail, milloreu a ${ planName }.",
@@ -4401,7 +4402,7 @@
         "Per a continuar utilitzant ${ LUMO_SHORT_APP_NAME } a ${ MAIL_APP_NAME }, afegiu-lo a la subscripció."
       ],
       "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Per continuar utilitzant ${ LUMO_SHORT_APP_NAME } a ${ MAIL_APP_NAME }, sol·liciteu l'accés al vostre administrador."
+        "Per a continuar utilitzant ${ LUMO_SHORT_APP_NAME } a ${ MAIL_APP_NAME }, sol·liciteu l'accés al vostre administrador."
       ],
       "To continue to use the writing assistant, add it to your subscription.": [
         "Per a continuar utilitzant l'assistent d'escriptura, afegiu-lo a la subscripció."
@@ -5200,7 +5201,7 @@
         "Comproveu si el vostre ABN està registrat per a l'IVA transfronterer"
       ],
       "Please complete the billing details": [
-        "Empleneu les dades de facturació"
+        "Completeu les dades de facturació"
       ],
       "Please enter a valid postal code": [
         "Introduïu un codi postal vàlid"
@@ -5791,7 +5792,7 @@
         "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per desar aquest fitxer adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } i torneu-ho a provar."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
-        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per desar aquest fitxer adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } o contacteu amb el vostre administrador per obtenir més emmagatzematge."
+        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per a desar aquest adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } o contacteu amb el vostre administrador per a obtenir més emmagatzematge."
       ],
       "An error occurred": [
         "S'ha produït un error"
@@ -6114,7 +6115,7 @@
       ],
       "View the invitation": [
         "Mostra la invitació",
-        "Veure les invitacions"
+        "Mostra les invitacions"
       ],
       "You are invited to join ${ invite.OrganizationName }": [
         "Esteu convidat a unir-vos a ${ invite.OrganizationName }"
@@ -6634,7 +6635,7 @@
         "Centre de seguretat"
       ],
       "Set up ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Configureu l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
+        "Configuració de l'assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
       ],
       "Set up the writing assistant": [
         "Configura l'assistent d'escriptura"
@@ -7759,7 +7760,7 @@
         "Crea ${ calendarsToBeCreatedCount } calendaris"
       ],
       "Create a filter": [
-        "Creeu un filtre"
+        "Crea un filtre"
       ],
       "Create a folder": [
         "Crea una carpeta"
@@ -7784,7 +7785,7 @@
         "Crea un núvol segur per a ${ memberCount } membres"
       ],
       "Create filter": [
-        "Crear filtre"
+        "Crea un filtre"
       ],
       "Create folder": [
         "Crea una carpeta"
@@ -8293,8 +8294,7 @@
         "S'està inicialitzant…"
       ],
       "Insert image": [
-        "Insereix una imatge",
-        "Insereix imatges"
+        "Insereix una imatge"
       ],
       "Insert link": [
         "Insereix un enllaç"
@@ -8411,7 +8411,7 @@
         "Gestioneu les vostres etiquetes"
       ],
       "Mark ${ emails } as read": [
-        "Marcar ${ emails } com a llegits"
+        "Marca ${ emails } com a llegits"
       ],
       "Mark ${ emails } as unread": [
         "Marcar ${ emails } com a no llegits"
@@ -9025,7 +9025,7 @@
         "S'ha cercat «${ keyword }»"
       ],
       "Searched the web": [
-        "S'ha cercat a la web"
+        "S'ha cercat al web"
       ],
       "Searched your mail": [
         "S'ha buscat al vostre correu"
@@ -9588,7 +9588,7 @@
         "S'està actualitzant la cerca del contingut del missatge..."
       ],
       "Upgrade anytime to bring over the rest": [
-        "Milloreu el pla en qualsevol moment per portar la resta"
+        "Milloreu el pla en qualsevol moment per a portar la resta"
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Milloreu ara per obtenir característiques prèmium, productes i emmagatzematge a un preu especial"
@@ -10133,7 +10133,7 @@
         "Hi ha ${ n } missatges per llegir"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Les llicències d'assistent d'escriptura ja no es venen."
+        "Les llicències de l'assistent d'escriptura ja no es venen."
       ],
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
         "Activeu ${ MAIL_APP_NAME } per a començar a rebre correus electrònics a ${ count } dels vostres dominis.",
@@ -10149,7 +10149,7 @@
         "Basat només en els correus electrònics que heu obert."
       ],
       "Messages in Spam/Trash will automatically be deleted after 30 days.": [
-        "Els missatges del correu brossa/paperera s'eliminaran automàticament al cap de 30 dies."
+        "Els missatges del correu brossa / paperera s'eliminaran automàticament al cap de 30 dies."
       ],
       "Move their past emails to Archive. You can still search them.": [
         "Mou els seus correus electrònics anteriors a l'arxiu. Encara els podreu cercar."
@@ -10241,6 +10241,9 @@
       ],
       "View request": [
         "Visualitzeu la sol·licitud"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "S'estan important les vostres dades des de ${ fromEmail }."
       ]
     },
     "info": {
@@ -11427,7 +11430,7 @@
         "Actualitzacions i activitat de les xarxes socials"
       ],
       "Sort": [
-        "Ordenar"
+        "Ordena"
       ],
       "Spam": [
         "Correu brossa"
@@ -11635,6 +11638,9 @@
       ],
       "Let our AI help with this request": [
         "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrat"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12934,6 +12940,9 @@
       "${ n } device": [
         "${ n } dispositiu",
         "${ n } dispositius"
+      ],
+      "Unlimited items": [
+        "Elements il·limitats"
       ]
     },
     "new_plans: feature highlight": {
@@ -13038,7 +13047,7 @@
     },
     "new_plans: label": {
       "We're always striving to make ${ config.appName } better. How satisfied are you with your experience?": [
-        "Treballem constantment per millorar ${ config.appName }. Quin grau de satisfacció teniu amb la vostra experiència?"
+        "Treballem constantment per a millorar ${ config.appName }. Quin grau de satisfacció teniu amb la vostra experiència?"
       ]
     },
     "new_plans: Subtext": {
@@ -13601,7 +13610,7 @@
         "Esborra els correus eliminats i el correu brossa després de 30 dies."
       ],
       "Continue": [
-        "Continueu"
+        "Continua"
       ],
       "Desktop": [
         "Escriptori"
@@ -14007,7 +14016,7 @@
         "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per a emplenar-se automàticament."
       ],
       "No ${ DARK_WEB_MONITORING_NAME }": [
         "Sense ${ DARK_WEB_MONITORING_NAME }"
@@ -14217,7 +14226,7 @@
         "Les llicències de Scribe no poden superar el nombre de membres."
       ],
       "Tax ${ rate }%": [
-        "Impost ${ rate }%"
+        "Impost: ${ rate }%"
       ],
       "Taxes ${ rate }%": [
         "Impostos ${ rate }%"
@@ -14667,7 +14676,7 @@
         "Assumpte"
       ],
       "Tell ${ subject } what to write. Example: “Announce upcoming events in a newsletter”": [
-        "Digueu-li a ${ subject } què ha d'escriure. Exemple: “Anuncieu els pròxims esdeveniments en un butlletí”"
+        "Digueu-li a ${ subject } què ha d'escriure. Exemple: “Anuncia els pròxims esdeveniments en un butlletí”"
       ],
       "Tell ${ subject } what to write. Example: “Cancel my gym membership”": [
         "Digueu-li a ${ subject } què ha d'escriure. Exemple: «Cancel·la la meva subscripció al gimnàs»"
@@ -15354,7 +15363,7 @@
     },
     "sheets_2025:Action": {
       "Open in ${ appName }": [
-        "Obriu-ho a ${ appName }"
+        "Obre a ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
         "Obriu-ho a ${ appName } (Beta)"
@@ -17268,7 +17277,7 @@
         "El codi de verificació no és vàlid."
       ],
       "Keep this banner hidden?": [
-        "Voleu mantenir aquest missatge amagat?"
+        "Voleu mantenir aquest bàner amagat?"
       ],
       "Label as": [
         "Etiqueta com a"
@@ -17817,7 +17826,7 @@
         "Us hem protegit contra ${ trackersCount } rastrejadors"
       ],
       "We'd love to hear from you!": [
-        "Ens agradaria rebre la vostra opinió!"
+        "Ens encantaria escoltar-vos!"
       ],
       "Welcome": [
         "Us donem la benvinguda"
@@ -18048,7 +18057,7 @@
         "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
-        "Genereu una frase de recuperació per protegir el compte davant la pèrdua de dades."
+        "Genereu una frase de recuperació per a protegir el compte davant la pèrdua de dades."
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
         "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per a desbloquejar-les."
@@ -18621,7 +18630,7 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "Includes:": [
-        "Inclou"
+        "Inclou:"
       ],
       "Limited image generation": [
         "Generació d'imatges limitada"
@@ -18630,10 +18639,10 @@
         "Més ús"
       ],
       "2x Basic usage": [
-        "2x ús bàsic"
+        "2x l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x d'ús Plus"
+        "5x l'ús del pla Plus"
       ],
       "API access, with ${ credit } a month credit": [
         "Accés a l'API, amb ${ credit } de crèdit al mes"
@@ -18642,13 +18651,13 @@
         "Accés a l'API, amb ${ credit } de crèdit al mes per usuari"
       ],
       "Everything in Basic, and:": [
-        "Tot el de pla Basic, i a més:"
+        "Tot el del pla Basic, i a més:"
       ],
       "Everything in Free, and:": [
-        "Tot el del Free, i:"
+        "Tot el del pla Free, i:"
       ],
       "Everything in Plus, and:": [
-        "Tot el de Plus, i a més:"
+        "Tot el del pla Plus, i:"
       ],
       "Extended image generation": [
         "Generació d'imatges ampliada"
@@ -18660,16 +18669,16 @@
         "Habilitats, projectes i tasques programades limitats"
       ],
       "Maximum image generation": [
-        "Generació màxima d'imatges"
+        "Màxim de generació d'imatges"
       ],
       "Maximum Skills and Projects": [
-        "Màxim d'Habilitats i Projectes"
+        "Màxim d'habilitats i projectes"
       ],
       "More image generation": [
         "Més generació d'imatges"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "Més Habilitats, Projectes i tasques programades"
+        "Més habilitats, projectes i tasques programades"
       ]
     },
     "lumo_2026: Info": {
