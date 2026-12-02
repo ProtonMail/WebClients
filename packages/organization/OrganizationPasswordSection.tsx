@@ -2,8 +2,7 @@ import type { MutableRefObject } from 'react';
 
 import { c } from 'ttag';
 
-import { useAddresses } from '@proton/account/addresses/hooks';
-import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
+import { useOrganizationKey, useOrganizationKeyInfo } from '@proton/account/organizationKey/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import Alert from '@proton/components/components/alert/Alert';
@@ -15,11 +14,7 @@ import SettingsParagraph from '@proton/components/containers/account/SettingsPar
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
-import {
-    OrganizationKeyMode,
-    OrganizationKeyState,
-    getOrganizationKeyInfo,
-} from '@proton/shared/lib/organization/helper';
+import { OrganizationKeyMode, OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 
 import useDisplayOrganizationKey from './useDisplayOrganizationKey';
 import useOrganizationModals from './useOrganizationModals';
@@ -31,8 +26,7 @@ interface Props {
 
 const OrganizationPasswordSection = ({ organization, onceRef }: Props) => {
     const [organizationKey, loadingOrganizationKey] = useOrganizationKey();
-    const [addresses] = useAddresses();
-    const organizationKeyInfo = getOrganizationKeyInfo(organization, organizationKey, addresses);
+    const { organizationKeyInfo } = useOrganizationKeyInfo();
     const displayOrganizationKey = useDisplayOrganizationKey(organizationKey);
     const { modals, info, handleChangeOrganizationPassword, handleChangeOrganizationKeys } =
         useOrganizationModals(onceRef);

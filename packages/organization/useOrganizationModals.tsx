@@ -3,11 +3,10 @@ import { useEffect, useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
-import { useAddresses } from '@proton/account/addresses/hooks';
 import { useMembers } from '@proton/account/members/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { getPrivatizeError } from '@proton/account/organizationKey/actions';
-import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
+import { useOrganizationKey, useOrganizationKeyInfo } from '@proton/account/organizationKey/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
@@ -21,7 +20,6 @@ import {
     OrganizationKeyState,
     getMemberHasMissingOrgKey,
     getNonPrivateMembers,
-    getOrganizationKeyInfo,
 } from '@proton/shared/lib/organization/helper';
 
 import ActivatePasswordlessOrganizationKey from './ActivatePasswordlessOrganizationKey';
@@ -136,7 +134,6 @@ const useOrganizationModals = (onceRef: MutableRefObject<boolean>) => {
     const [user] = useUser();
     const [organization] = useOrganization();
     const [organizationKey, loadingOrganizationKey] = useOrganizationKey();
-    const [addresses] = useAddresses();
     const [members, loadingMembers] = useMembers();
     const { createNotification } = useNotifications();
     const [reactivateModalProps, setReactivateModal, reactivateModalRender] = useModalState();
@@ -159,7 +156,7 @@ const useOrganizationModals = (onceRef: MutableRefObject<boolean>) => {
         useModalState();
     const [changeMode, setChangeMode] = useState<'reset' | undefined>();
 
-    const organizationKeyInfo = getOrganizationKeyInfo(organization, organizationKey, addresses);
+    const { organizationKeyInfo } = useOrganizationKeyInfo();
     const otherAdmins = (members || []).filter(
         (member) => member.Role === MEMBER_ROLE.ORGANIZATION_ADMIN && !member.Self
     );

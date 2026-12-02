@@ -11,11 +11,11 @@ import { hasOrganizationSetup, hasOrganizationSetupWithKeys } from '@proton/shar
 import type { EnhancedMember, Member, PartialMemberAddress } from '@proton/shared/lib/interfaces/Member';
 import { MEMBER_STATE, MemberUnprivatizationState } from '@proton/shared/lib/interfaces/Member';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
-import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { OrgPermissions } from '@proton/shared/lib/interfaces/UserPermission';
 import { getIsMemberDisabled, getIsMemberEnabled, getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
-import { getCanGenerateMemberKeysPermissions, getShouldSetupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
+import { getShouldSetupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
+import { type OrganizationKeyInfo, OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 
@@ -70,7 +70,7 @@ export const getMemberPermissions = ({
     addresses,
     member,
     organization,
-    organizationKey,
+    organizationKeyInfo,
     disableMemberSignIn,
     impersonationDisabled,
     backupPasswordDisabled,
@@ -83,7 +83,7 @@ export const getMemberPermissions = ({
     member: Member;
     addresses: PartialMemberAddress[] | undefined;
     organization?: Organization;
-    organizationKey?: CachedOrganizationKey;
+    organizationKeyInfo: OrganizationKeyInfo;
     disableMemberSignIn: boolean;
     impersonationDisabled: boolean;
     /** The organization disabled the SSO backup password, see `getSSOIntent` */
@@ -101,10 +101,14 @@ export const getMemberPermissions = ({
     const canUpdateMemberState = !member.Self && member.Type === MEMBER_TYPE.MANAGED && hasUpdatePermission;
 
     const hasUnprivatization = Boolean(member.Unprivatization);
+    // The only state in which the thunks accept the organization key
+    const canUseOrganizationKey = organizationKeyInfo.state === OrganizationKeyState.Active;
 
     const canSetupMember =
         !hasUnprivatization &&
-        getCanGenerateMemberKeysPermissions(user, organizationKey) &&
+        canUseOrganizationKey &&
+        user.isAdmin &&
+        user.isSelf &&
         getShouldSetupMemberKeys(member) &&
         addresses?.length &&
         hasUpdatePermission;
@@ -128,7 +132,7 @@ export const getMemberPermissions = ({
         !isSelf &&
         isNonPrivate &&
         isMemberSetup &&
-        !!organizationKey?.privateKey &&
+        canUseOrganizationKey &&
         addresses &&
         addresses?.length > 0;
 
@@ -139,7 +143,7 @@ export const getMemberPermissions = ({
         !isSelf &&
         isNonPrivate &&
         isMemberSetup &&
-        !!organizationKey?.privateKey &&
+        canUseOrganizationKey &&
         addresses &&
         addresses.length > 0 &&
         // Replace with permission check: https://protonag.atlassian.net/browse/B2B-456
@@ -148,7 +152,13 @@ export const getMemberPermissions = ({
         // it there is no step in the login flow to enter it, so the password would be unusable.
         !(isMemberSSO && backupPasswordDisabled);
 
-    const canAddAddress = !isMemberSSO && addresses && addresses.length === 0 && !!permissions?.['account.user.update'];
+    const canAddAddress =
+        !isMemberSSO &&
+        // Only a non-private member's address keys are created with the organization key
+        (!isNonPrivate || canUseOrganizationKey) &&
+        addresses &&
+        addresses.length === 0 &&
+        !!permissions?.['account.user.update'];
 
     const hasSSOAddress = Boolean(
         ssoDomainsSet.size &&

@@ -18,7 +18,7 @@ import { useMemberAddresses } from '@proton/account/members/useMemberAddresses';
 import { useMemberRoles } from '@proton/account/members/useMemberRoles';
 import { getDomainError } from '@proton/account/members/validateAddUser';
 import { useOrganization } from '@proton/account/organization/hooks';
-import { useGetOrganizationKey, useOrganizationKey } from '@proton/account/organizationKey/hooks';
+import { useOrganizationKeyInfo } from '@proton/account/organizationKey/hooks';
 import { accessMemberThunk } from '@proton/account/organizationKey/memberAccessAction';
 import { useProtonDomains } from '@proton/account/protonDomains/hooks';
 import { getSSODomainsSet } from '@proton/account/samlSSO/helper';
@@ -47,7 +47,6 @@ import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import { hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organization';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { type EnhancedMember, MEMBER_STATE, type Member } from '@proton/shared/lib/interfaces/Member';
-import { getOrganizationKeyInfo, validateOrganizationKey } from '@proton/shared/lib/organization/helper';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useAddAddressModal } from '../../addresses/useAddAddressModal';
@@ -87,13 +86,12 @@ export const useMemberActions = ({
         passOnboardingSpotlights: { setupOrgSpotlight },
     } = useAccountSpotlights();
 
-    const getOrganizationKey = useGetOrganizationKey();
     const [allSubscriptions, loadingSubscriptions] = useAllSubscriptions();
     const [organization, loadingOrganization] = useOrganization();
     const [customDomains, loadingCustomDomains] = useCustomDomains();
-    const [addresses, loadingAddresses] = useAddresses();
+    const [, loadingAddresses] = useAddresses();
     const [user, loadingUser] = useUser();
-    const [organizationKey] = useOrganizationKey();
+    const { organizationKeyInfo } = useOrganizationKeyInfo();
     const [samlSSO] = useSamlSSO();
     const accessToAssistant = useAssistantFeatureEnabled();
     const [, loadingProtonDomains] = useProtonDomains();
@@ -281,12 +279,6 @@ export const useMemberActions = ({
     };
 
     const handleLoginUser = wrapError(async (member: EnhancedMember) => {
-        const organizationKey = await getOrganizationKey();
-        const orgKeyError = validateOrganizationKey(getOrganizationKeyInfo(organization, organizationKey, addresses));
-        if (orgKeyError) {
-            createNotification({ type: 'error', text: orgKeyError });
-            return;
-        }
         setTmpMemberID(member.ID);
         await dispatch(accessMemberThunk({ member }));
         setLoginMemberModalOpen(true);
@@ -303,12 +295,7 @@ export const useMemberActions = ({
         createNotification({ text });
     });
 
-    const handleChangeMemberPassword = async (member: EnhancedMember) => {
-        const organizationKey = await getOrganizationKey();
-        const orgKeyError = validateOrganizationKey(getOrganizationKeyInfo(organization, organizationKey, addresses));
-        if (orgKeyError) {
-            return createNotification({ type: 'error', text: orgKeyError });
-        }
+    const handleChangeMemberPassword = (member: EnhancedMember) => {
         setTmpMemberID(member.ID);
         setChangeMemberPasswordModalOpen(true);
     };
@@ -499,7 +486,7 @@ export const useMemberActions = ({
         requiresOrgKeyPromotionMap,
         user,
         organization,
-        organizationKey,
+        organizationKeyInfo,
         ssoDomainsSet,
     };
 

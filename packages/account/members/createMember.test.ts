@@ -45,7 +45,10 @@ vi.mock('../organizationKey', async () => ({
 
 vi.mock('../user', () => ({ userThunk: vi.fn(() => 'userThunk') }));
 vi.mock('../userKeys', () => ({ userKeysThunk: vi.fn(() => 'userKeysThunk') }));
-vi.mock('../addresses', () => ({ addressesThunk: vi.fn(() => 'addressesThunk') }));
+vi.mock('../addresses', async () => ({
+    ...(await vi.importActual('../addresses')),
+    addressesThunk: vi.fn(() => 'addressesThunk'),
+}));
 vi.mock('./validateAddUser', () => ({ default: vi.fn(() => undefined) }));
 vi.mock('@proton/shared/lib/srp', () => ({ srpVerify: vi.fn(async () => ({ Member: { ID: 'member-id' } })) }));
 

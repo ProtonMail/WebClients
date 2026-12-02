@@ -2,12 +2,13 @@ import { c, msgid } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
-import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
+import { useOrganizationKeyInfo } from '@proton/account/organizationKey/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import Alert from '@proton/components/components/alert/Alert';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { BRAND_NAME, MEMBER_PRIVATE } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
+import { OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 import clsx from '@proton/utils/clsx';
 
 import { useAddAddressModal } from './useAddAddressModal';
@@ -20,17 +21,24 @@ interface Props {
 const AddAddressButton = ({ member, isCard }: Props) => {
     const [organization] = useOrganization();
     const [addresses] = useAddresses();
-    const [organizationKey] = useOrganizationKey();
+    const { organizationKeyInfo, organizationKeyError, loading: loadingOrganizationKey } = useOrganizationKeyInfo();
     const { addAddress, modals, useEmail } = useAddAddressModal([member]);
 
-    if (member.Private === MEMBER_PRIVATE.READABLE && !organizationKey?.privateKey) {
+    // Only a non-private member's address keys are created with the organization key
+    if (member.Private === MEMBER_PRIVATE.READABLE && loadingOrganizationKey) {
+        // Until it is known whether the key can be used, so that the button doesn't turn into the warning
+        return null;
+    }
+    if (member.Private === MEMBER_PRIVATE.READABLE && organizationKeyError) {
         const activateLink = (
             <SettingsLink path="/organization-keys" key="activate">{c('Action').t`activate`}</SettingsLink>
         );
         return (
             <Alert className="mb-4" type="warning">
-                {c('Warning')
-                    .jt`You must ${activateLink} the organization key before adding an email address to a non-private member.`}
+                {organizationKeyInfo.state === OrganizationKeyState.Activate
+                    ? c('Warning')
+                          .jt`You must ${activateLink} the organization key before adding an email address to a non-private member.`
+                    : organizationKeyError}
             </Alert>
         );
     }

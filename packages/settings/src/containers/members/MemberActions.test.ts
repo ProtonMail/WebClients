@@ -2,28 +2,42 @@ import { APPS, MEMBER_PRIVATE } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import { MEMBER_STATE } from '@proton/shared/lib/interfaces/Member';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
-import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
+import type { OrgPermissions } from '@proton/shared/lib/interfaces/UserPermission';
+import { type OrganizationKeyInfo, OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 
 import { getMemberPermissions } from './MemberActions';
 
-const getPermissions = ({ impersonationDisabled }: { impersonationDisabled: boolean }) =>
+// A non-private member whose keys the admin still has to set up
+const memberWithoutKeys = { PublicKey: '', Keys: [] } as Partial<Member>;
+
+const getPermissions = ({
+    impersonationDisabled = false,
+    organizationKeyState = OrganizationKeyState.Active,
+    member,
+    addresses = [{ ID: 'address-id', Email: 'member@example.com' }],
+}: {
+    impersonationDisabled?: boolean;
+    organizationKeyState?: OrganizationKeyState;
+    member?: Partial<Member>;
+    addresses?: { ID: string; Email: string }[];
+}) =>
     getMemberPermissions({
-        permissions: null,
+        permissions: { 'account.user.update': true } as unknown as OrgPermissions,
         appName: APPS.PROTONACCOUNT,
-        user: { isSelf: true } as UserModel,
+        user: { isSelf: true, isAdmin: true } as UserModel,
         member: {
             Self: 0,
             State: MEMBER_STATE.STATUS_ENABLED,
             Private: MEMBER_PRIVATE.READABLE,
             PublicKey: 'public-key',
+            Keys: [{ ID: 'key-id' }],
             SSO: 0,
+            ...member,
         } as Member,
-        addresses: [{ ID: 'address-id', Email: 'member@example.com' }] as Parameters<
-            typeof getMemberPermissions
-        >[0]['addresses'],
+        addresses: addresses as Parameters<typeof getMemberPermissions>[0]['addresses'],
         organization: { RequiresKey: 1, HasKeys: 1 } as Organization,
-        organizationKey: { privateKey: {} } as CachedOrganizationKey,
+        organizationKeyInfo: { state: organizationKeyState } as OrganizationKeyInfo,
         disableMemberSignIn: false,
         impersonationDisabled,
         backupPasswordDisabled: false,
@@ -44,5 +58,36 @@ describe('getMemberPermissions', () => {
 
         expect(canLogin).toBe(false);
         expect(canChangePassword).toBe(false);
+    });
+
+    it('allows activating a member without keys', () => {
+        expect(getPermissions({ member: memberWithoutKeys }).canSetupMember).toBeTruthy();
+    });
+
+    it('adds an address to a member without one, to a non-private member only with a usable organization key', () => {
+        expect(getPermissions({ addresses: [] }).canAddAddress).toBeTruthy();
+        expect(
+            getPermissions({
+                addresses: [],
+                organizationKeyState: OrganizationKeyState.Activate,
+                member: { Private: MEMBER_PRIVATE.UNREADABLE },
+            }).canAddAddress
+        ).toBeTruthy();
+    });
+
+    it.each([
+        OrganizationKeyState.NoKey,
+        OrganizationKeyState.Setup,
+        OrganizationKeyState.Activate,
+        OrganizationKeyState.Inactive,
+    ])('hides the actions that need the organization key while it cannot be used (%s)', (state) => {
+        const { canLogin, canChangePassword } = getPermissions({ organizationKeyState: state });
+        const { canSetupMember } = getPermissions({ organizationKeyState: state, member: memberWithoutKeys });
+        const { canAddAddress } = getPermissions({ organizationKeyState: state, addresses: [] });
+
+        expect(canLogin).toBe(false);
+        expect(canChangePassword).toBe(false);
+        expect(canSetupMember).toBeFalsy();
+        expect(canAddAddress).toBeFalsy();
     });
 });

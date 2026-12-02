@@ -5,12 +5,13 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { useCustomDomains } from '@proton/account/domains/hooks';
 import { useMemberAddressRules } from '@proton/account/members/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
-import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
+import { useOrganizationKeyInfo } from '@proton/account/organizationKey/hooks';
 import { useProtonDomains } from '@proton/account/protonDomains/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { MEMBER_PRIVATE, MEMBER_TYPE } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
+import { OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 
 import AddAddressButton from './AddAddressButton';
 
@@ -35,6 +36,23 @@ describe('AddAddressButton', () => {
     const member = { ID: 'm', Type: MEMBER_TYPE.MANAGED, Private: MEMBER_PRIVATE.UNREADABLE } as Member;
     const createNotification = vi.fn();
 
+    const mockOrganizationKey = ({
+        organizationKeyState = OrganizationKeyState.Active,
+        organizationKeyError,
+        loading = false,
+    }: {
+        organizationKeyState?: OrganizationKeyState;
+        organizationKeyError?: string;
+        loading?: boolean;
+    }) =>
+        (useOrganizationKeyInfo as MockedFunction<any>).mockReturnValue({
+            organizationKeyInfo: { state: organizationKeyState },
+            organizationKeyError,
+            loading,
+        });
+    const mockUseEmail = (useEmail: boolean) =>
+        (useMemberAddressRules as MockedFunction<any>).mockReturnValue([{ useEmail }, false]);
+
     beforeEach(() => {
         createNotification.mockReset();
         (useUser as MockedFunction<any>).mockReturnValue([{}]);
@@ -42,12 +60,10 @@ describe('AddAddressButton', () => {
         (useAddresses as MockedFunction<any>).mockReturnValue([[]]);
         (useCustomDomains as MockedFunction<any>).mockReturnValue([[]]);
         (useProtonDomains as MockedFunction<any>).mockReturnValue([{ premiumDomains: [], protonDomains: [] }]);
-        (useOrganizationKey as MockedFunction<any>).mockReturnValue([undefined]);
         (useNotifications as MockedFunction<any>).mockReturnValue({ createNotification });
+        mockOrganizationKey({});
+        mockUseEmail(false);
     });
-
-    const mockUseEmail = (useEmail: boolean) =>
-        (useMemberAddressRules as MockedFunction<any>).mockReturnValue([{ useEmail }, false]);
 
     it('opens the email flow without a domain', () => {
         mockUseEmail(true);
@@ -67,5 +83,44 @@ describe('AddAddressButton', () => {
         expect(createNotification).toHaveBeenCalledWith(expect.objectContaining({ type: 'error' }));
         expect(screen.queryByText(/address modal/)).toBeNull();
         expect(screen.getByText('3 of 3 email addresses available')).toBeTruthy();
+    });
+
+    describe('a non-private member while the organization key cannot be used', () => {
+        const nonPrivateMember = { ...member, Private: MEMBER_PRIVATE.READABLE };
+
+        it('asks to activate the organization key', () => {
+            mockOrganizationKey({
+                organizationKeyState: OrganizationKeyState.Activate,
+                organizationKeyError: 'The organization key must be activated first.',
+            });
+            render(<AddAddressButton member={nonPrivateMember} />);
+
+            expect(screen.getByText(/the organization key before adding an email address/)).toBeTruthy();
+            expect(screen.queryByRole('button')).toBeNull();
+        });
+
+        it('explains why the key cannot be used otherwise', () => {
+            mockOrganizationKey({
+                organizationKeyState: OrganizationKeyState.Inactive,
+                organizationKeyError: 'Permission denied, administrator privileges have been restricted.',
+            });
+            render(<AddAddressButton member={nonPrivateMember} />);
+
+            expect(screen.getByText('Permission denied, administrator privileges have been restricted.')).toBeTruthy();
+            expect(screen.queryByRole('button')).toBeNull();
+        });
+
+        it('shows nothing until it is known whether the key can be used', () => {
+            mockOrganizationKey({ loading: true });
+            const { container } = render(<AddAddressButton member={nonPrivateMember} />);
+
+            expect(container.textContent).toBe('');
+        });
+
+        it('adds addresses once the key can be used', () => {
+            render(<AddAddressButton member={nonPrivateMember} />);
+
+            expect(screen.getByRole('button', { name: 'Add Proton address' })).toBeTruthy();
+        });
     });
 });
