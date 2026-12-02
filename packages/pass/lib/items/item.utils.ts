@@ -138,6 +138,9 @@ export const filterItemsByUserIdentifier = (email: string) => (items: LoginItem[
 export const intoDisplayedSortFilter = (sort: ItemSortFilter, hasSearch: boolean): ItemSortFilter =>
     sort === 'relevant' && !hasSearch ? 'recent' : sort;
 
+export const isDefaultSortFilter = (sort: ItemSortFilter, hasSearch: boolean): boolean =>
+    intoDisplayedSortFilter(sort, hasSearch) === (hasSearch ? 'relevant' : 'recent');
+
 export const sortItems =
     (sort?: MaybeNull<ItemSortFilter>) =>
     <T extends ItemRevision>(items: T[]) => {
