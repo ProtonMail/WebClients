@@ -1073,6 +1073,12 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "pasar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "No, no he sido yo"
+      ],
+      "Yes, it was me": [
+        "Sí, fui yo."
       ]
     },
     "action": {
@@ -4741,6 +4747,9 @@
       ],
       "Username": [
         "Nombre de usuario"
+      ],
+      "App": [
+        "Aplicación"
       ]
     },
     "Hint": {
@@ -6651,6 +6660,19 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Tu periodo de prueba gratuito termina en ${ daysRemainingText }. ${ subscribeLink } antes del ${ trialEndsOnFormatted } para mantener tus ventajas de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuevo acceso en tu ${ BRAND_NAME } cuenta necesita tu aprovación.",
+        "${ requestCount } nuevos accesos en tu ${ BRAND_NAME } cuenta necesita tu aprobación."
+      ],
+      "Sign-in approved": [
+        "Inicio de sesión aprobado"
+      ],
+      "Unknown app": [
+        "Aplicación desconocida"
+      ],
+      "View request": [
+        "Ver solicitud"
       ]
     },
     "info": {
@@ -7412,6 +7434,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "${ BRAND_NAME } contraseña de la cuenta"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticador de 2FA integrado"
       ]
     },
     "label": {
@@ -12503,6 +12528,9 @@
       ],
       "Captcha": [
         "Captcha"
+      ],
+      "Are you trying to sign in?": [
+        "¿Estás intentando iniciar sesión?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

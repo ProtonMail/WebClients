@@ -1057,7 +1057,7 @@
         "Descarta la notificació"
       ],
       "Go to today": [
-        "Va a avui"
+        "Ves a avui"
       ],
       "Next contact": [
         "Següent contacte"
@@ -1073,6 +1073,15 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "baixeu de categoria a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "No, no he estat jo"
+      ],
+      "review your active sessions": [
+        "reviseu les vostres sessions actives"
+      ],
+      "Yes, it was me": [
+        "Sí, era jo"
       ]
     },
     "action": {
@@ -4745,6 +4754,12 @@
       ],
       "Username": [
         "Nom d'usuari"
+      ],
+      "App": [
+        "Applicació"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Hint": {
@@ -4771,6 +4786,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applicacions de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -6641,7 +6659,7 @@
         "Heu arribat al límit de franges de reserva (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Les llicències d'assistent d'escriptura ja no es venen."
+        "Les llicències de l'assistent d'escriptura ja no es venen."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Per ajudar a mantenir el vostre compte segur, confirmeu que sou realment vós abans de continuar."
@@ -6655,6 +6673,40 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "La vostra prova gratuïta acabarà d'aquí a ${ daysRemainingText }. ${ subscribeLink } abans del ${ trialEndsOnFormatted } per mantenir els vostres avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació.",
+        "${ requestCount } inicis de sessió nous al vostre compte de ${ BRAND_NAME } necessiten la vostra aprovació."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "S'ha intentat un inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que heu estat vosaltres per continuar."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "S'estan important les vostres dades des de ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hi ha cap detall disponible sobre el dispositiu ni la ubicació d'aquest inici de sessió. Confirmeu-lo només si esteu iniciant la sessió ara mateix."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "El nostre assistent d'IA us pot demanar informació i oferir solucions ràpides sempre que sigui possible abans de passar la vostra sol·licitud a un assessor humà. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "S'ha aprovat l'inici de sessió"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per assegurar-vos que ningú més hi tingui accés."
+      ],
+      "This sign-in request is no longer pending": [
+        "Aquesta sol·licitud d'inici de sessió ja no està pendent"
+      ],
+      "Unknown app": [
+        "Aplicació desconeguda"
+      ],
+      "View request": [
+        "Visualitzeu la sol·licitud"
       ]
     },
     "info": {
@@ -7416,6 +7468,12 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Contrasenya del compte de ${ BRAND_NAME }"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrat"
+      ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
       ]
     },
     "label": {
@@ -8525,6 +8583,9 @@
       "${ n } device": [
         "${ n } dispositiu",
         "${ n } dispositius"
+      ],
+      "Unlimited items": [
+        "Elements il·limitats"
       ]
     },
     "new_plans: feature highlight": {
@@ -9481,7 +9542,7 @@
         "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per a emplenar-se automàticament."
       ],
       "No ${ DARK_WEB_MONITORING_NAME }": [
         "Sense ${ DARK_WEB_MONITORING_NAME }"
@@ -12507,6 +12568,12 @@
       ],
       "Verify it’s you": [
         "Verifiqueu que sou vós"
+      ],
+      "Are you trying to sign in?": [
+        "Esteu intentant iniciar la sessió?"
+      ],
+      "Sign-in blocked": [
+        "S'ha bloquejat l'inici de sessió"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12644,7 +12711,7 @@
         "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
-        "Genereu una frase de recuperació per protegir el compte davant la pèrdua de dades."
+        "Genereu una frase de recuperació per a protegir el compte davant la pèrdua de dades."
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
         "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per a desbloquejar-les."
@@ -13201,10 +13268,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x ús bàsic"
+        "2x l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x d'ús Plus"
+        "5x l'ús del pla Plus"
       ],
       "API access, with ${ credit } a month credit": [
         "Accés a l'API, amb ${ credit } de crèdit al mes"
@@ -13213,19 +13280,19 @@
         "Accés a l'API, amb ${ credit } de crèdit al mes per usuari"
       ],
       "Everything in Basic, and:": [
-        "Tot el de pla Basic, i a més:"
+        "Tot el del pla Basic, i a més:"
       ],
       "Everything in Free, and:": [
-        "Tot el del Free, i:"
+        "Tot el del pla Free, i:"
       ],
       "Everything in Plus, and:": [
-        "Tot el de Plus, i a més:"
+        "Tot el del pla Plus, i:"
       ],
       "Extended image generation": [
         "Generació d'imatges ampliada"
       ],
       "Includes:": [
-        "Inclou"
+        "Inclou:"
       ],
       "Limited image generation": [
         "Generació d'imatges limitada"
@@ -13237,16 +13304,16 @@
         "Habilitats, projectes i tasques programades limitats"
       ],
       "Maximum image generation": [
-        "Generació màxima d'imatges"
+        "Màxim de generació d'imatges"
       ],
       "Maximum Skills and Projects": [
-        "Màxim d'Habilitats i Projectes"
+        "Màxim d'habilitats i projectes"
       ],
       "More image generation": [
         "Més generació d'imatges"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "Més Habilitats, Projectes i tasques programades"
+        "Més habilitats, projectes i tasques programades"
       ],
       "More usage": [
         "Més ús"
