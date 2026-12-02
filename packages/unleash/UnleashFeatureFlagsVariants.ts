@@ -22,7 +22,6 @@ export const FLAGS_WITH_VARIANT = [
     'PingOMaticEventLoopInterval',
     'OnboardingStepsExperiment',
     'PostSignupSurveyExperiment',
-    'VpnSignupMobileCheckout',
     'BookmarkNudgeExperiment',
 ] satisfies FeatureFlag[];
 
@@ -52,7 +51,6 @@ export type CheckoutCondensedAddonsVariant = 'control' | 'condensed';
 export type InboxBringYourOwnEmailImportPeriodExperimentVariant = 'Control' | 'Treatment';
 export type OnboardingStepsExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
 export type PostSignupSurveyExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
-export type VpnSignupMobileCheckoutVariant = 'Control' | 'Treatment';
 export type BookmarkNudgeExperimentVariant = 'Control' | 'Treatment';
 
 /**
@@ -88,7 +86,6 @@ type FeatureFlagVariantMap = {
     PingOMaticEventLoopInterval: VariantReturnType<PingOMaticEventLoopIntervalVariant>;
     OnboardingStepsExperiment: VariantReturnType<OnboardingStepsExperimentVariant>;
     PostSignupSurveyExperiment: VariantReturnType<PostSignupSurveyExperimentVariant>;
-    VpnSignupMobileCheckout: VariantReturnType<VpnSignupMobileCheckoutVariant>;
     BookmarkNudgeExperiment: VariantReturnType<BookmarkNudgeExperimentVariant>;
 };
 
