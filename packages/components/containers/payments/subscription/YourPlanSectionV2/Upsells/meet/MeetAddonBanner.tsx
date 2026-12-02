@@ -1,16 +1,17 @@
 import { c } from 'ttag';
 
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { ADDON_PREFIXES, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getPreferredCurrency } from '@proton/payments/core/currencies';
-import { hasAddonFromPlanIDs } from '@proton/payments/core/plan/addons';
+import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
+import { getSubscriptionSupportingAddon } from '@proton/payments/core/plan/addons';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
-import { getHasMeetIncludedInPlan, getPlanIDs, getPlanName } from '@proton/payments/core/subscription/helpers';
+import { getPlanName } from '@proton/payments/core/subscription/helpers';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
@@ -23,29 +24,33 @@ import UpsellMultiBox from '../UpsellMultiBox';
 
 const MeetAddonBanner = () => {
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
-    const [subscription] = useSubscription();
     const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [entitlements, loadingEntitlements] = useEntitlementChecksForOrgAndUser();
+    const subscriptionSupportingMeetAddon = getSubscriptionSupportingAddon(
+        multiSubscriptionContext.subscriptions,
+        ADDON_PREFIXES.MEET
+    );
     const [plansResult] = usePlans();
 
     const plans = plansResult?.plans ?? [];
-    const preferredCurrency = subscription ? getPreferredCurrency({ multiSubscriptionContext, plans }) : undefined;
+    const preferredCurrency = subscriptionSupportingMeetAddon
+        ? getPreferredCurrency({ multiSubscriptionContext, plans })
+        : undefined;
     const plansMap = preferredCurrency ? getPlansMap(plans, preferredCurrency, true) : undefined;
 
-    const currentPlanName = subscription ? getPlanName(subscription) : undefined;
+    const currentPlanName = subscriptionSupportingMeetAddon ? getPlanName(subscriptionSupportingMeetAddon) : undefined;
     const meetAddonName = currentPlanName ? getAddonNameByPlan(ADDON_PREFIXES.MEET, currentPlanName) : undefined;
     const meetAddon = meetAddonName && plansMap ? plansMap[meetAddonName] : undefined;
-    const cycle = subscription?.Cycle;
+    const cycle = subscriptionSupportingMeetAddon?.Cycle;
     const monthlyPrice = meetAddon && cycle ? (meetAddon.Pricing[cycle] ?? 0) / cycle : 0;
     const priceString = preferredCurrency ? getSimplePriceString(preferredCurrency, monthlyPrice) : '';
 
-    const hasMeetAddon = hasAddonFromPlanIDs(ADDON_PREFIXES.MEET, getPlanIDs(subscription));
-
     const handleGetPlan = () => {
-        if (!subscription || !plansMap) {
+        if (!subscriptionSupportingMeetAddon || !plansMap) {
             return;
         }
 
-        const selectedPlan = SelectedPlan.createFromSubscription(subscription, plansMap);
+        const selectedPlan = SelectedPlan.createFromSubscription(subscriptionSupportingMeetAddon, plansMap);
 
         void openSubscriptionModal({
             step: SUBSCRIPTION_STEPS.CHECKOUT,
@@ -55,7 +60,7 @@ const MeetAddonBanner = () => {
         });
     };
 
-    if (!meetAddon || hasMeetAddon || getHasMeetIncludedInPlan(subscription)) {
+    if (!meetAddon || loadingEntitlements || entitlements.hasEntitlement(EntitlementName.FlagsMeet)) {
         return null;
     }
 

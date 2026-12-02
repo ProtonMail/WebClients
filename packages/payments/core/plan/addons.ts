@@ -3,6 +3,7 @@ import type { Addon } from '@proton/shared/lib/payments/plan/interface';
 
 import { ADDON_NAMES, ADDON_PREFIXES, PLANS } from '../constants';
 import type { PlanIDs } from '../interface';
+import { getWebSubscriptions } from '../subscription/helpers/external-management';
 import { getPlanIDs } from '../subscription/helpers/plan-ids';
 import type { Subscription } from '../subscription/interface';
 
@@ -64,4 +65,4 @@ export const getSubscriptionSupportingAddon = (
     subscriptions: Subscription[],
     addonPrefix: ADDON_PREFIXES
 ): Subscription | undefined =>
-    subscriptions.find((subscription) => supportsAddonType(getPlanIDs(subscription), addonPrefix));
+    getWebSubscriptions(subscriptions).find((subscription) => supportsAddonType(getPlanIDs(subscription), addonPrefix));

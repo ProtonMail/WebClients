@@ -1,51 +1,60 @@
 import { c } from 'ttag';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
+import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardGridSection } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { IcArrowRight } from '@proton/icons/icons/IcArrowRight';
+import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { getPricePerCycle } from '@proton/payments/core/price-helpers';
-import { hasFreeOrPlus, isManagedExternally } from '@proton/payments/core/subscription/helpers';
+import { hasFreeOrPlus } from '@proton/payments/core/subscription/helpers';
 import { getPlanByName } from '@proton/payments/core/subscription/plans-map-wrapper';
+import { canPurchasePlan } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { getExploreText } from '@proton/shared/lib/apps/i18n';
 
 import getBoldFormattedText from '../../../../../helpers/getBoldFormattedText';
 import useLoad from '../../../../../hooks/useLoad';
 import { PromotionBanner } from '../../../../banner/PromotionBanner';
+import { upsellBannerCycles } from '../../helpers/dashboard-upsells';
 import bundleLogo from '../images/bundle.svg';
 
 const BundleUpsellBanner = () => {
     const [user] = useUser();
-    const [subscription, loadingSubscription] = useSubscription();
+    const [, loadingSubscriptions] = useAllSubscriptions();
+    const [, loadingEntitlementCatalog] = useEntitlementCatalog();
+    const multiSubscriptionContext = useMultiSubscriptionContext();
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
     const plan = PLANS.BUNDLE;
-    const planIsManagedExternally = isManagedExternally(subscription);
 
     useLoad();
 
     const [plansResult, loadingPlans] = usePlans();
     const plans = plansResult?.plans;
 
-    const loading = loadingSubscription || loadingPlans;
+    const loading = loadingSubscriptions || loadingEntitlementCatalog || loadingPlans;
 
-    if (!subscription || !plans || loading) {
+    if (!plans || loading) {
         return null;
     }
 
-    const currency = subscription.Currency || user?.Currency || 'USD';
+    const { subscriptions } = multiSubscriptionContext;
+    const currency = subscriptions[0]?.Currency || user?.Currency || 'USD';
 
     const bundle = getPlanByName(plansResult?.plans ?? [], plan, currency);
     const planPricePerCycle = getPricePerCycle(bundle, CYCLE.YEARLY) ?? 0;
 
     const priceString = bundle ? getSimplePriceString(currency, planPricePerCycle / CYCLE.YEARLY) : undefined;
 
-    const showUnlimitedUpsellBanner = user.canPay && hasFreeOrPlus(subscription) && !planIsManagedExternally;
+    const showUnlimitedUpsellBanner =
+        user.canPay &&
+        subscriptions.every(hasFreeOrPlus) &&
+        canPurchasePlan(multiSubscriptionContext, plan, upsellBannerCycles);
 
     if (!showUnlimitedUpsellBanner) {
         return null;

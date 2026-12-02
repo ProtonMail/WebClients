@@ -13,6 +13,7 @@ import type { Subscription } from './interface';
 import { toSubscriptionList } from './multi-subscription-context';
 import {
     canModify,
+    canPurchasePlan,
     getAvailableSubscriptionActions,
     getChangedSubscription,
     getPurchaseOutcome,
@@ -1454,6 +1455,47 @@ describe('isPlanOffered', () => {
     it('offers a plan of the same product next to two subscriptions', () => {
         expect(
             isPlanOffered(buildMultiSubscriptionContext([webMailPlus, webLumoPlus]), { [PLANS.BUNDLE]: 1 }, allCycles)
+        ).toBe(true);
+    });
+});
+
+describe('canPurchasePlan', () => {
+    const cycles = [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS];
+    const iosMailPlus = buildSubscription(PLANS.MAIL, { External: SubscriptionPlatform.iOS });
+    const webPassPlus = buildSubscription(PLANS.PASS);
+
+    it.each([
+        { holder: 'no subscription', subscriptions: [], planName: PLANS.BUNDLE, expected: true },
+        { holder: 'web Mail Plus', subscriptions: [webMailPlus], planName: PLANS.BUNDLE, expected: true },
+        { holder: 'Mail Plus on iOS', subscriptions: [iosMailPlus], planName: PLANS.BUNDLE, expected: false },
+        {
+            holder: 'Mail Plus on iOS and Pass Plus on the web',
+            subscriptions: [iosMailPlus, webPassPlus],
+            planName: PLANS.BUNDLE,
+            expected: false,
+        },
+        {
+            holder: 'Mail Plus and Lumo Plus on the web',
+            subscriptions: [webMailPlus, webLumoPlus],
+            planName: PLANS.BUNDLE,
+            expected: true,
+        },
+        {
+            holder: 'Mail Plus and Lumo Plus on the web',
+            subscriptions: [webMailPlus, webLumoPlus],
+            planName: PLANS.BUNDLE_PRO_2024,
+            expected: false,
+        },
+        { holder: 'Lumo Plus on iOS', subscriptions: [iosLumoPlus], planName: PLANS.BUNDLE, expected: true },
+        { holder: 'Lumo Plus on iOS', subscriptions: [iosLumoPlus], planName: PLANS.BUNDLE_PRO_2024, expected: false },
+    ] as const)('with $holder, $planName gives $expected', ({ subscriptions, planName, expected }) => {
+        expect(canPurchasePlan(buildMultiSubscriptionContext([...subscriptions]), planName, cycles)).toBe(expected);
+    });
+
+    it('with the multi-subscription flag off, refuses only when every subscription is managed by a store', () => {
+        expect(canPurchasePlan(buildMultiSubscriptionContext([iosMailPlus], false), PLANS.BUNDLE, cycles)).toBe(false);
+        expect(
+            canPurchasePlan(buildMultiSubscriptionContext([iosMailPlus, webPassPlus], false), PLANS.BUNDLE, cycles)
         ).toBe(true);
     });
 });

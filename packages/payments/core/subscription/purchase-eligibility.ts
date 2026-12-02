@@ -343,3 +343,6 @@ export function isSubscriptionCheckForbidden(
 export const isPlanOffered = (context: MultiSubscriptionContext, planIDs: PlanIDs, cycles: CYCLE[]): boolean =>
     context.subscriptions.length === 0 ||
     cycles.some((cycle) => !isSubscriptionCheckForbidden(context, { planIDs, cycle }));
+
+export const canPurchasePlan = (context: MultiSubscriptionContext, planName: PLANS, cycles: CYCLE[]): boolean =>
+    !isCheckoutBlockedByStoreSubscriptions(context, planName) && isPlanOffered(context, { [planName]: 1 }, cycles);

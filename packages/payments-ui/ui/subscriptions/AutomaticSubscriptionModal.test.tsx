@@ -429,6 +429,23 @@ describe('getParameters', () => {
             expect(plan?.Name).toBe(PLANS.MAIL);
             expect(cycle).toBe(CYCLE.YEARLY);
         });
+
+        it('expands the web Lumo Plus with Meet, not the App Store Mail Plus', () => {
+            const iosMailPlus = buildSubscription(
+                { planName: PLANS.MAIL, currency: 'CHF', cycle: CYCLE.YEARLY },
+                { External: SubscriptionPlatform.iOS }
+            );
+
+            const { plan, cycle, subscriptionToExpand } = callWithSubscriptions(
+                '?totalMeet=1',
+                iosMailPlus,
+                webLumoPlus
+            );
+
+            expect(subscriptionToExpand).toBe(webLumoPlus);
+            expect(plan?.Name).toBe(PLANS.LUMO);
+            expect(cycle).toBe(CYCLE.MONTHLY);
+        });
     });
 });
 
