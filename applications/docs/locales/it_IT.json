@@ -670,6 +670,18 @@
       ],
       "words out of": [
         "parole senza"
+      ],
+      "No, it wasn't me": [
+        "No, non ero io"
+      ],
+      "Not now": [
+        "Non ora"
+      ],
+      "review your active sessions": [
+        "esamina le tue sessioni attive"
+      ],
+      "Yes, it was me": [
+        "Sì, ero io"
       ]
     },
     "Addon": {
@@ -2892,6 +2904,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrabile"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Impossibile importare il documento a causa di un formato di file non supportato."
       ]
     },
     "Error message": {
@@ -3068,6 +3083,12 @@
       ],
       "Username": [
         "Utente"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Ora"
       ]
     },
     "Hint": {
@@ -3094,6 +3115,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "App ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -4089,6 +4113,58 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Potrai ancora visualizzare i dati del tuo account, ma tutti gli account utente verranno rimossi dalla tua organizzazione."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione.",
+        "${ requestCount } nuovi accessi al tuo account ${ BRAND_NAME } necessitano della tua approvazione."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "È disponibile una nuova versione di ${ DOCS_APP_NAME }."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "È disponibile una nuova versione di ${ DOCS_APP_NAME }. Aggiorna la pagina per aprire il documento."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "È stato effettuato un tentativo di accesso al tuo account ${ BRAND_NAME } utilizzando la tua password. Conferma di essere tu per continuare."
+      ],
+      "Accepting invitation…": [
+        "Accettazione dell'invito in corso..."
+      ],
+      "Checking invitations…": [
+        "Verifica degli inviti in corso..."
+      ],
+      "Converting document…": [
+        "Conversione del documento in corso..."
+      ],
+      "Initializing…": [
+        "Inizializzazione…"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Per questo accesso non sono disponibili informazioni sul dispositivo o sulla posizione. Conferma solo se stai effettuando l'accesso ora."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Il nostro assistente IA potrebbe raccogliere informazioni su di te e offrire soluzioni rapide, ove possibile, prima d'inoltrare la tua richiesta a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Accesso approvato"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Poiché qualcun altro potrebbe conoscere la tua password, cambiala ora e ${ reviewSessions } per assicurarti che nessun altro abbia accesso."
+      ],
+      "The file could not be loaded.": [
+        "Impossibile caricare il file."
+      ],
+      "This sign-in request is no longer pending": [
+        "Questa richiesta di accesso non è più in sospeso"
+      ],
+      "Unknown app": [
+        "App sconosciuta"
+      ],
+      "View request": [
+        "Visualizza richiesta"
       ]
     },
     "Label": {
@@ -4385,6 +4461,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome non decifrabile"
+      ],
+      "Let our AI help with this request": [
+        "Lascia che la nostra IA ti aiuti con questa richiesta"
       ]
     },
     "Link": {
@@ -7429,6 +7508,12 @@
       ],
       "Your exposed information": [
         "Le tue informazioni rese pubbliche"
+      ],
+      "Are you trying to sign in?": [
+        "Stai cercando di accedere?"
+      ],
+      "Sign-in blocked": [
+        "Accesso bloccato"
       ]
     },
     "Today icon tooltip in mini calendar": {

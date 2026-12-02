@@ -630,6 +630,9 @@
       ],
       "words out of": [
         "słowa z"
+      ],
+      "Not now": [
+        "Nie teraz"
       ]
     },
     "Addon": {
@@ -2539,6 +2542,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Zaszyfrowana nazwa"
+      ],
+      "Could not grant access to the organization key": [
+        "Nie udało się przyznać dostępu do klucza organizacji"
       ]
     },
     "Error message": {
@@ -3585,6 +3591,12 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Nadal będziesz mógł przeglądać dane konta, ale wszystkie konta użytkowników zostaną usunięte z organizacji."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
+      ],
+      "Initializing…": [
+        "Inicjowanie…"
       ]
     },
     "Label": {
@@ -4611,6 +4623,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skanujemy dark web, aby sprawdzić, czy adresy lub aliasy ${ BRAND_NAME } zostały ujawnione. W przypadku wycieku danych zostaniesz powiadomiony."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
       ]
     },
     "new_plans: feature highlight": {
@@ -5261,6 +5276,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Subskrypcja ${ planTitle } rozpocznie się ${ boldEndDate }."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ]
     },
     "Page title": {
@@ -6834,6 +6852,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Dodaj metodę odzyskiwania danych, aby odblokować dostęp do danych w przypadku zapomnienia hasła."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Utwórz hasło odzyskiwania, aby móc odzyskać dane jeśli zapomnisz hasła."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Niektóre dane są zablokowane. Aby je odblokować, skorzystaj z metody odzyskiwania."
       ]
     },
     "tooltip": {

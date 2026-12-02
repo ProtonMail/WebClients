@@ -670,6 +670,9 @@
       ],
       "words out of": [
         "Wörter von"
+      ],
+      "Not now": [
+        "Nicht jetzt"
       ]
     },
     "Addon": {
@@ -2838,6 +2841,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nicht entschlüsselbarer Name"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Das Dokument konnte aufgrund eines nicht unterstützten Dateiformats nicht importiert werden."
       ]
     },
     "Error message": {
@@ -3999,6 +4005,9 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du kannst weiterhin deine eigenen Kontodaten ansehen, aber alle Benutzerkonten werden aus deiner Organisation entfernt."
+      ],
+      "Initializing…": [
+        "Wird initialisiert…"
       ]
     },
     "Label": {
@@ -5116,6 +5125,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Unbegrenzte Privatsphäre und mehr Speicher für bis zu 2 Personen."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Für immer kostenlos für kleine Teams, um Konten sicher zu teilen und Benutzer zu verwalten."
       ]
     },
     "new_plans: Subtext": {
@@ -7263,6 +7275,9 @@
       ],
       "Your exposed information": [
         "Deine exponierten Informationen"
+      ],
+      "Captcha": [
+        "Captcha"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7537,6 +7552,55 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deine Testversion endet am ${ textDate }. Dir werden keine Kosten berechnet, wenn du vor dem ${ textDate } kündigst. ${ action }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2-fache Nutzung von Basic"
+      ],
+      "5x Plus usage": [
+        "5-fache Nutzung von Plus"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "API-Zugriff mit ${ credit } Guthaben pro Monat"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "API-Zugriff mit ${ credit } Guthaben pro Monat und Benutzer"
+      ],
+      "Extended image generation": [
+        "Erweiterte Bildgenerierung"
+      ],
+      "Includes:": [
+        "Enthält:"
+      ],
+      "Limited image generation": [
+        "Begrenzte Bildgenerierung"
+      ],
+      "Limited messages and chat history": [
+        "Begrenzte Nachrichten und Chatverlauf"
+      ],
+      "Maximum image generation": [
+        "Maximale Bildgenerierung"
+      ],
+      "More image generation": [
+        "Mehr Bildgenerierung"
+      ],
+      "More usage": [
+        "Mehr Nutzung"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Zum Programmieren und Entwickeln"
+      ],
+      "For everyday chats": [
+        "Für alltägliche Chats"
+      ],
+      "For getting more done": [
+        "Um mehr zu erledigen"
       ]
     }
   }

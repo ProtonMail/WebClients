@@ -671,6 +671,18 @@
       ],
       "words out of": [
         "cuvinte din"
+      ],
+      "No, it wasn't me": [
+        "Nu, nu am fost eu"
+      ],
+      "Not now": [
+        "Nu acum"
+      ],
+      "review your active sessions": [
+        "revizuiți-vă sesiunile active"
+      ],
+      "Yes, it was me": [
+        "Da, eu am fost"
       ]
     },
     "Addon": {
@@ -2911,6 +2923,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nume nedecriptabil."
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Importarea documentului a eșuat din cauza unui format de fișier neacceptat."
       ]
     },
     "Error message": {
@@ -3093,6 +3108,12 @@
       ],
       "Username": [
         "Nume de utilizator"
+      ],
+      "App": [
+        "Aplicație"
+      ],
+      "Time": [
+        "Ora"
       ]
     },
     "Hint": {
@@ -3120,6 +3141,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -4124,6 +4148,59 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Veți putea totuși să vă vizualizați datele propriului cont, dar toate conturile de utilizator vor fi eliminate din organizație."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "O nouă autentificare în contul ${ BRAND_NAME } vă necesită aprobarea."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Este disponibilă o versiune nouă a ${ DOCS_APP_NAME }."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Este disponibilă o versiune nouă a ${ DOCS_APP_NAME }. Împrospătați pagina pentru a deschide documentul."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Cineva a încercat să vă acceseze contul ${ BRAND_NAME } folosind parola. Confirmați-vă pentru a continua."
+      ],
+      "Accepting invitation…": [
+        "Se acceptă invitația…"
+      ],
+      "Checking invitations…": [
+        "Se verifică invitațiile…"
+      ],
+      "Converting document…": [
+        "Se convertește documentul…"
+      ],
+      "Initializing…": [
+        "Se inițializează…"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Nu sunt disponibile detalii despre dispozitiv sau loc pentru această autentificare. Confirmați doar dacă vă autentificați chiar acum."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Asistentul nostru bazat pe inteligență artificială poate colecta informații de la dumneavoastră și vă poate oferi soluții rapide, acolo unde este posibil, înainte de a transmite solicitarea către un consultant uman. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Autentificare aprobată"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Întrucât este posibil ca și altcineva să vă cunoască parola, schimbați-o acum și ${ reviewSessions } pentru a vă asigura că nimeni altcineva nu are acces."
+      ],
+      "The file could not be loaded.": [
+        "Fișierul nu a putut fi încărcat."
+      ],
+      "This sign-in request is no longer pending": [
+        "Această solicitare de autentificare nu mai este în așteptare."
+      ],
+      "Unknown app": [
+        "Aplicație necunoscută"
+      ],
+      "View request": [
+        "Vizualizare solicitare"
       ]
     },
     "Label": {
@@ -4420,6 +4497,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nume nedecriptabil"
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
       ]
     },
     "Link": {
@@ -7548,6 +7628,12 @@
       ],
       "Your exposed information": [
         "Informații expuse"
+      ],
+      "Are you trying to sign in?": [
+        "Încercați să vă autentificați?"
+      ],
+      "Sign-in blocked": [
+        "Autentificare blocată"
       ]
     },
     "Today icon tooltip in mini calendar": {
