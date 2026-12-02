@@ -24,6 +24,18 @@ import { SEARCH_BLOB_VERSION_KEY, SEARCH_LIBRARY_BLOB_VERSION } from './config';
  */
 const CONVERSATION_MANIFEST_BLOB = 'conversation_manifest';
 
+/** Shape of `BlobId.toString()`. Blobs Lumo writes itself never match, so an orphan sweep leaves them alone. */
+const ENGINE_BLOB_NAME = /^[0-9A-F]{32}$/;
+
+/**
+ * Random token replaced on every write and cleanup. Each tab runs its own engine, which caches the
+ * manifest and blobs; a token other than the one it loaded means another tab changed the index.
+ */
+const INDEX_GENERATION_BLOB = 'search_index_generation';
+
+/** Runs `task` once no search started before it can still be reading the index, in any tab. */
+export type ExclusiveOfSearches = (task: () => Promise<void>) => Promise<void>;
+
 export type IndexableConversation = {
     id: string;
     title: string;
@@ -53,6 +65,7 @@ export class SearchEngine {
     private readonly engine: Engine;
     private readonly cache: Map<string, Cached>;
     private conversationManifest: Record<string, string> | null = null;
+    private generation: string | null = null;
 
     constructor(
         public readonly userId: string,
@@ -83,6 +96,7 @@ export class SearchEngine {
      * and the blobs Lumo owns (project file search) are preserved.
      */
     async ensureCompatibleBlobFormat(): Promise<void> {
+        this.generation = (await this.databaseAdapter.loadSearchBlob(INDEX_GENERATION_BLOB)) as string | null;
         const storedVersion = await this.databaseAdapter.loadSearchBlob(SEARCH_BLOB_VERSION_KEY);
 
         if (storedVersion === SEARCH_LIBRARY_BLOB_VERSION) {
@@ -97,6 +111,18 @@ export class SearchEngine {
 
         await this.databaseAdapter.clearEngineBlobs();
         await this.databaseAdapter.saveSearchBlob(SEARCH_BLOB_VERSION_KEY, SEARCH_LIBRARY_BLOB_VERSION);
+        await this.renewGeneration();
+    }
+
+    /** Whether another engine changed the index since this one first read it. */
+    async isStale(): Promise<boolean> {
+        return (await this.databaseAdapter.loadSearchBlob(INDEX_GENERATION_BLOB)) !== this.generation;
+    }
+
+    private async renewGeneration(): Promise<void> {
+        const generation = crypto.randomUUID();
+        await this.databaseAdapter.saveSearchBlob(INDEX_GENERATION_BLOB, generation);
+        this.generation = generation;
     }
 
     /**
@@ -163,17 +189,6 @@ export class SearchEngine {
         }
     }
 
-    private async removeBlob(name: string): Promise<void> {
-        try {
-            // Use consistent search key instead of space-specific key
-            await this.databaseAdapter.removeSearchBlob(name);
-            console.log(`removeBlob: Successfully saved encrypted blob "${name}"`);
-        } catch (error) {
-            console.error(`removeBlob: Failed to encrypt/save blob "${name}"`, error);
-            throw error;
-        }
-    }
-
     private async loadEvent(event: QueryEvent | WriteEvent | CleanupEvent) {
         const name = event.id().toString();
         const cached = this.loadCache(name);
@@ -202,13 +217,6 @@ export class SearchEngine {
         console.log(`Save event: storing blob "${name}" (${data.length} bytes)`);
         await this.saveBlob(name, data as Uint8Array<ArrayBuffer>);
         this.saveCache(name, blob);
-    }
-
-    private async releaseEvent(event: CleanupEvent) {
-        const name = event.id().toString();
-        console.log(`Release event: removing blob "${name}"`);
-        this.removeCache(name);
-        await this.removeBlob(name);
     }
 
     async performSearch(query: string): Promise<[number, string][]> {
@@ -317,6 +325,7 @@ export class SearchEngine {
             CONVERSATION_MANIFEST_BLOB,
             new TextEncoder().encode(JSON.stringify(manifest)) as Uint8Array<ArrayBuffer>
         );
+        await this.renewGeneration();
         console.log(`Indexed ${conversations.length} chats, removed ${removedIds.length}`);
     }
 
@@ -324,12 +333,25 @@ export class SearchEngine {
         return this.databaseAdapter.checkSearchStatus();
     }
 
-    async cleanup() {
+    /**
+     * Delete the blob versions that writes superseded, and blobs left behind by interrupted writes.
+     *
+     * Every commit writes new versions of the blobs it touches and keeps the old ones until a
+     * cleanup releases them, so without it the store grows with every indexed change. Searches that
+     * started earlier, in this tab or another, may still load those blobs, so nothing is deleted
+     * before `exclusiveOfSearches` has marked the index changed with no such search left.
+     */
+    async cleanup(
+        exclusiveOfSearches: ExclusiveOfSearches = (task) => task()
+    ): Promise<{ released: number; orphans: number }> {
         const cleanup = this.engine.cleanup();
         if (!cleanup) {
             throw new Error('Failed to get cleanup write handle - another write operation may be in progress');
         }
 
+        const released = new Set<string>();
+        const tracked = new Set<string>();
+        let saved = false;
         try {
             let event;
             while ((event = cleanup.next())) {
@@ -340,10 +362,17 @@ export class SearchEngine {
                     }
                     case CleanupEventKind.Save: {
                         await this.saveEvent(event);
+                        saved = true;
                         break;
                     }
                     case CleanupEventKind.Release: {
-                        await this.releaseEvent(event);
+                        const name = event.id().toString();
+                        this.removeCache(name);
+                        released.add(name);
+                        break;
+                    }
+                    case CleanupEventKind.Tracked: {
+                        tracked.add(event.id().toString());
                         break;
                     }
                     default: {
@@ -355,5 +384,23 @@ export class SearchEngine {
         } finally {
             cleanup.free();
         }
+
+        // The manifest is always tracked: an engine that reports nothing gives no way to tell orphans apart.
+        const orphans = tracked.size
+            ? (await this.databaseAdapter.listSearchBlobNames()).filter(
+                  (name) => ENGINE_BLOB_NAME.test(name) && !tracked.has(name) && !released.has(name)
+              )
+            : [];
+        orphans.forEach((name) => this.removeCache(name));
+
+        if (!saved && !released.size && !orphans.length) {
+            return { released: 0, orphans: 0 };
+        }
+        // Searches starting after this reload the manifest the loop saved, which no longer references them.
+        await exclusiveOfSearches(() => this.renewGeneration());
+        await this.databaseAdapter.removeSearchBlobs([...released, ...orphans]);
+
+        console.log(`[Search] Cleanup removed ${released.size} superseded and ${orphans.length} orphaned blobs`);
+        return { released: released.size, orphans: orphans.length };
     }
 }

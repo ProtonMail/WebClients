@@ -26,6 +26,16 @@ export interface DatabaseAdapter {
     removeSearchBlob(name: string): Promise<void>;
 
     /**
+     * Remove many search blobs at once
+     */
+    removeSearchBlobs(names: string[]): Promise<void>;
+
+    /**
+     * Names of every stored search blob, engine-written or not
+     */
+    listSearchBlobNames(): Promise<string[]>;
+
+    /**
      * Drop every blob written by the WASM engine, keeping the ones Lumo owns.
      */
     clearEngineBlobs(): Promise<void>;
@@ -51,6 +61,14 @@ export class LumoDatabaseAdapter implements DatabaseAdapter {
 
     async removeSearchBlob(name: string): Promise<void> {
         return this.dbApi.removeSearchBlob(name);
+    }
+
+    async removeSearchBlobs(names: string[]): Promise<void> {
+        return this.dbApi.removeSearchBlobs(names);
+    }
+
+    async listSearchBlobNames(): Promise<string[]> {
+        return this.dbApi.listSearchBlobNames();
     }
 
     async clearEngineBlobs(): Promise<void> {

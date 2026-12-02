@@ -38,6 +38,7 @@ export const ATTACHMENT_STORE = 'attachments_v4';
 const ASSET_STORE = 'assets_v1';
 export const REMOTE_ID_STORE = 'remote_ids_v4';
 const FOUNDATION_SEARCH_STORE = 'foundation_search_v1';
+const SEARCH_BLOB_DELETE_BATCH = 1_000;
 const SKILL_STORE = 'skills_v1';
 const SKILL_ASSET_STORE = 'skill_assets_v1';
 const SKILL_ASSET_SKILL_ID_INDEX = 'idx_skillId';
@@ -1585,6 +1586,25 @@ export class DbApi {
         tx ??= (await this.db).transaction([FOUNDATION_SEARCH_STORE], 'readwrite');
         const store = tx.objectStore(FOUNDATION_SEARCH_STORE);
         await requestToPromise(store.delete(blobName));
+    };
+
+    /** Deletes in one transaction per batch: a cleanup can release hundreds of thousands of blobs. */
+    public removeSearchBlobs = async (blobNames: string[]): Promise<void> => {
+        const db = await this.db;
+        for (let start = 0; start < blobNames.length; start += SEARCH_BLOB_DELETE_BATCH) {
+            const store = db.transaction([FOUNDATION_SEARCH_STORE], 'readwrite').objectStore(FOUNDATION_SEARCH_STORE);
+            await Promise.all(
+                blobNames
+                    .slice(start, start + SEARCH_BLOB_DELETE_BATCH)
+                    .map((name) => requestToPromise(store.delete(name)))
+            );
+        }
+    };
+
+    public listSearchBlobNames = async (): Promise<string[]> => {
+        const tx = (await this.db).transaction([FOUNDATION_SEARCH_STORE], 'readonly');
+        const keys = await requestToPromise(tx.objectStore(FOUNDATION_SEARCH_STORE).getAllKeys());
+        return keys.map(String);
     };
 
     public clearAllSearchBlobs = async (keysToPreserve?: string[], tx?: IDBTransaction): Promise<void> => {

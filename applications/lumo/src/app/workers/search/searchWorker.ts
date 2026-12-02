@@ -113,7 +113,7 @@ let searchEngine: SearchEngine | null = null;
 let currentSearchIndexKey: string | null = null;
 
 async function getSearchEngine(userId: string, searchIndexKey: string): Promise<SearchEngine | null> {
-    if (!searchEngine || searchEngine.userId != userId) {
+    if (!searchEngine || searchEngine.userId != userId || (await searchEngine.isStale())) {
         const userDbApi = new DbApi(userId);
         await userDbApi.initialize();
         const cryptoAdapter = new LumoCryptoAdapter(
@@ -190,7 +190,10 @@ self.addEventListener('message', async (event: MessageEvent) => {
         await serialized(event.data.userId, () => cleanup(event.data));
     } else if (isSearchRequest(event.data)) {
         // Handle search requests immediately
-        await immediately(() => search(event.data));
+        const { userId } = event.data;
+        await navigator.locks.request(searchReadLock(userId), { mode: 'shared' }, () =>
+            immediately(() => search(event.data))
+        );
         return;
     }
 });
@@ -230,6 +233,22 @@ async function immediately(task: () => Promise<void>) {
         await initialization;
     }
     await task();
+}
+
+/**
+ * Held shared by every search, in every tab, so a cleanup can wait for those already reading the
+ * blobs it is about to delete. Each tab runs its own worker, so a counter here would only see this tab.
+ */
+const searchReadLock = (userId: string) => `search-reading ${userId}`;
+
+/** Reclaim the blob versions writes superseded. Must run inside `serialized`. */
+async function cleanupIndex(userId: string, searchIndexKey: string) {
+    try {
+        const searchEngine = await getSearchEngine(userId, searchIndexKey);
+        await searchEngine?.cleanup((task) => navigator.locks.request(searchReadLock(userId), task));
+    } catch (error) {
+        console.warn('Search worker cleanup failed:', error instanceof Error ? error.message : String(error));
+    }
 }
 
 async function search(request: SearchRequest) {
@@ -321,6 +340,10 @@ async function indexedConversations(request: IndexedConversationsRequest) {
         response = { id, type: MessageType.IndexedConversations, fingerprints: {}, error: errorMessage };
     }
     self.postMessage(response);
+    // Read once per session, before its first sync: reclaims what earlier sessions left behind.
+    if (!response.error) {
+        await cleanupIndex(userId, searchIndexKey);
+    }
 }
 
 async function index(request: IndexConversationRequest) {
@@ -354,9 +377,9 @@ async function index(request: IndexConversationRequest) {
         };
 
         self.postMessage(response);
-    } finally {
-        await postStatus(userId, searchIndexKey, id);
+        return;
     }
+    await cleanupIndex(userId, searchIndexKey);
 }
 
 async function cleanup(request: StatusRequest) {
