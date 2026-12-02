@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 
 import { useAccountSessions } from '@proton/account/accountSessions/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
@@ -12,7 +13,6 @@ import { type APP_NAMES, SHARED_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/s
 import { getUpsellRefFromApp } from '@proton/shared/lib/helpers/ref';
 import { getInitials } from '@proton/shared/lib/helpers/string';
 import { addRefToUrl } from '@proton/utils/addRefToUrl';
-import isTruthy from '@proton/utils/isTruthy';
 
 import { useTrialOnlyPaymentMethods } from '../../hooks/useTrialOnlyPaymentMethods';
 import type { UserDropdownValue } from './UserDropdownContext';
@@ -22,6 +22,7 @@ export const useUserDropdownInfo = ({ app }: { app: APP_NAMES }) => {
     const { APP_NAME } = useConfig();
     const [user] = useUser();
     const [subscription] = useSubscription();
+    const [subscriptions = []] = useAllSubscriptions();
     const [organization] = useOrganization();
     const { hasAtLeastOneTrial, hasAtLeastOneB2BTrial } = useTrialInfo();
     const location = useLocation();
@@ -47,11 +48,7 @@ export const useUserDropdownInfo = ({ app }: { app: APP_NAMES }) => {
     // nameToDisplay can be falsy for external account
     const nameToDisplay = user.DisplayName || user.Name || '';
     const info: UserDropdownValue['info'] = {
-        planNames: user.isMember
-            ? []
-            : getSubscriptionPlanTitles(user, subscription)
-                  .map((it) => it.planTitle)
-                  .filter(isTruthy),
+        planNames: getSubscriptionPlanTitles(user, subscriptions),
         name: nameToDisplay,
         email: user.Email,
         // DisplayName is null for VPN users without any addresses, cast to undefined in case Name would be null too.

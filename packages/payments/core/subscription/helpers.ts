@@ -93,6 +93,20 @@ export {
     willTrialExpireInLessThan1Week,
 } from './helpers/trial';
 
+const getPlanWithoutSubscription = (
+    user: Pick<UserModel, 'hasPassLifetime' | 'isFree'>
+): { Title: string; Name: PLANS } | undefined => {
+    if (user.hasPassLifetime) {
+        return {
+            Title: PLAN_NAMES[PLANS.PASS_LIFETIME],
+            Name: PLANS.PASS_LIFETIME,
+        };
+    }
+    if (user.isFree) {
+        return FREE_PLAN;
+    }
+};
+
 export function getSubscriptionPlanTitle(
     user: UserModel,
     subscription: MaybeFreeSubscription
@@ -100,18 +114,10 @@ export function getSubscriptionPlanTitle(
     planTitle?: string;
     planName?: PLANS;
 } {
-    const primaryPlan = (() => {
-        if (user.isPaid && !isFreeSubscription(subscription)) {
-            return getPlan(subscription) ?? FREE_PLAN;
-        } else if (user.hasPassLifetime) {
-            return {
-                Title: PLAN_NAMES[PLANS.PASS_LIFETIME],
-                Name: PLANS.PASS_LIFETIME,
-            };
-        } else if (user.isFree) {
-            return FREE_PLAN;
-        }
-    })();
+    const primaryPlan =
+        user.isPaid && !isFreeSubscription(subscription)
+            ? (getPlan(subscription) ?? FREE_PLAN)
+            : getPlanWithoutSubscription(user);
 
     const planTitle = hasLifetimeCoupon(subscription) ? LIFETIME_PLAN_TITLE : primaryPlan?.Title;
 
@@ -121,18 +127,23 @@ export function getSubscriptionPlanTitle(
     };
 }
 
-export function getSubscriptionPlanTitles(
-    user: UserModel,
-    subscription: MaybeFreeSubscription
-): ReturnType<typeof getSubscriptionPlanTitle>[] {
-    if (isFreeSubscription(subscription)) {
-        return [getSubscriptionPlanTitle(user, subscription)];
+const byCreationTime = (a: Subscription, b: Subscription) => a.CreateTime - b.CreateTime || a.ID.localeCompare(b.ID);
+
+export function getSubscriptionPlanTitles(user: UserModel, subscriptions: Subscription[]): string[] {
+    if (user.isMember) {
+        return [];
     }
 
-    return [
-        getSubscriptionPlanTitle(user, subscription),
-        ...(subscription?.SecondarySubscriptions?.map((sub) => getSubscriptionPlanTitle(user, sub)) ?? []),
-    ];
+    if (subscriptions.length === 0) {
+        return [getPlanWithoutSubscription(user)?.Title].filter(isTruthy);
+    }
+
+    const planTitles = subscriptions
+        .toSorted(byCreationTime)
+        .map((subscription) => getSubscriptionPlanTitle(user, subscription).planTitle)
+        .filter(isTruthy);
+
+    return [...new Set(planTitles)];
 }
 
 const blackFriday2025Discounts: Set<string> = new Set([

@@ -1,7 +1,9 @@
+import { USER_ROLES } from '@proton/shared/lib/constants';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
 import { buildSubscription } from '../../testing/buildSubscription';
+import { usersWhoCannotReadSubscriptions } from '../../testing/usersWhoCannotReadSubscriptions';
 import { ADDON_NAMES, COUPON_CODES, CYCLE, FREE_SUBSCRIPTION, PLANS, PLAN_NAMES } from '../constants';
 import type { PlanIDs } from '../interface';
 import { FREE_PLAN } from './freePlans';
@@ -11,6 +13,7 @@ import {
     getOfferOrCodes,
     getSoonestEndingSubscription,
     getSubscriptionPlanTitle,
+    getSubscriptionPlanTitles,
     hasBlackFriday2026Coupon,
     hasPassLaunchOffer,
     isAddonDowngrade,
@@ -115,6 +118,77 @@ describe('getSubscriptionPlanTitle', () => {
             planTitle: FREE_PLAN.Title,
             planName: FREE_PLAN.Name,
         });
+    });
+});
+
+describe('getSubscriptionPlanTitles', () => {
+    const paidUser = buildUser({ isPaid: true, isFree: false, hasPassLifetime: false });
+
+    it('returns the plan title of a single subscription', () => {
+        const mailPlus = buildSubscription(PLANS.MAIL);
+
+        expect(getSubscriptionPlanTitles(paidUser, [mailPlus])).toEqual([PLAN_NAMES[PLANS.MAIL]]);
+    });
+
+    it('returns the plan title of every subscription, oldest subscription first', () => {
+        const mailPlus = buildSubscription(PLANS.MAIL, { ID: 'mail', CreateTime: 1000 });
+        const lumoPlus = buildSubscription(PLANS.LUMO, { ID: 'lumo', CreateTime: 2000 });
+
+        expect(getSubscriptionPlanTitles(paidUser, [lumoPlus, mailPlus])).toEqual([
+            PLAN_NAMES[PLANS.MAIL],
+            PLAN_NAMES[PLANS.LUMO],
+        ]);
+    });
+
+    it('orders subscriptions created at the same time by ID', () => {
+        const mailPlus = buildSubscription(PLANS.MAIL, { ID: 'a', CreateTime: 1000 });
+        const lumoPlus = buildSubscription(PLANS.LUMO, { ID: 'b', CreateTime: 1000 });
+
+        expect(getSubscriptionPlanTitles(paidUser, [lumoPlus, mailPlus])).toEqual([
+            PLAN_NAMES[PLANS.MAIL],
+            PLAN_NAMES[PLANS.LUMO],
+        ]);
+    });
+
+    it('lists a title once when several subscriptions share it', () => {
+        const mailPlus = buildSubscription(PLANS.MAIL, { ID: 'a' });
+        const lifetimeMail = buildSubscription(PLANS.MAIL, { ID: 'b', CouponCode: COUPON_CODES.LIFETIME });
+        const lifetimePass = buildSubscription(PLANS.PASS, { ID: 'c', CouponCode: COUPON_CODES.LIFETIME });
+
+        expect(getSubscriptionPlanTitles(paidUser, [mailPlus, lifetimeMail, lifetimePass])).toEqual([
+            PLAN_NAMES[PLANS.MAIL],
+            'Lifetime',
+        ]);
+    });
+
+    it('returns the free plan title for a free user without subscriptions', () => {
+        const freeUser = buildUser({ isPaid: false, isFree: true });
+
+        expect(getSubscriptionPlanTitles(freeUser, [])).toEqual([FREE_PLAN.Title]);
+    });
+
+    it('returns Pass Lifetime for a Pass Lifetime user without subscriptions', () => {
+        const passLifetimeUser = buildUser({ isPaid: false, isFree: true, hasPassLifetime: true });
+
+        expect(getSubscriptionPlanTitles(passLifetimeUser, [])).toEqual([PLAN_NAMES[PLANS.PASS_LIFETIME]]);
+    });
+
+    it.each(usersWhoCannotReadSubscriptions)('returns no title for $case on a paid organization', ({ user }) => {
+        const userWhoCannotReadSubscriptions = buildUser({
+            Role: user.Role,
+            isMember: user.Role === USER_ROLES.MEMBER_ROLE,
+            isAdmin: user.Role === USER_ROLES.ADMIN_ROLE,
+            isPaid: true,
+            isFree: false,
+        });
+
+        expect(getSubscriptionPlanTitles(userWhoCannotReadSubscriptions, [])).toEqual([]);
+    });
+
+    it('returns no title for a member who also holds Pass Lifetime', () => {
+        const member = buildUser({ isMember: true, isPaid: false, isFree: true, hasPassLifetime: true });
+
+        expect(getSubscriptionPlanTitles(member, [])).toEqual([]);
     });
 });
 
