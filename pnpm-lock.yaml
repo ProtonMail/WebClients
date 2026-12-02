@@ -7724,10 +7724,6 @@ importers:
         version: 5.1.1(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1)(@vitest/coverage-v8@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.6)(@typescript/typescript6@6.0.2))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/docs-proto:
-    dependencies:
-      '@standardnotes/domain-core':
-        specifier: 1.41.3
-        version: 1.41.3
     devDependencies:
       '@proton/oxlint-config':
         specifier: workspace:^
@@ -19513,10 +19509,6 @@ packages:
 
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
-
-  '@standardnotes/domain-core@1.41.3':
-    resolution: {integrity: sha512-RM07Qv726gflw2mm3DyX85X5mE+0hGi1GYrfUFRc0OoJCfhPZgzHi4/kc1LI7iXMZGVmwbMMLqIbpzSEg7FEOg==}
-    engines: {node: '>=18.0.0 <21.0.0'}
 
   '@storybook/addon-a11y@10.6.8':
     resolution: {integrity: sha512-+tzs6nyvy4A4/tCFcXZoYrt7d5K8nQN8p7H1nP1GFicTHY4mlQpebP2PZUBcitupXUpyvHfYvw8fJUhrQKJC4Q==}
@@ -37639,10 +37631,6 @@ snapshots:
   '@standard-schema/spec@1.1.0': {}
 
   '@standard-schema/utils@0.3.0': {}
-
-  '@standardnotes/domain-core@1.41.3':
-    dependencies:
-      uuid: 9.0.1
 
   '@storybook/addon-a11y@10.6.8(storybook@10.6.8(@types/react@18.3.31)(prettier@2.8.8)(react@18.3.1))':
     dependencies:
