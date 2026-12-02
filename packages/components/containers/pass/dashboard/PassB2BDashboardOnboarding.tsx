@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
+import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { FeatureCode } from '@proton/features/interface';
@@ -10,13 +11,13 @@ import { PLANS } from '@proton/payments/core/constants';
 import { isTrial } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 import noop from '@proton/utils/noop';
 
 import useModalState from '../../../components/modalTwo/useModalState';
 import SettingsSectionWide from '../../account/SettingsSectionWide';
 import PassBasicTrialWelcomeModal from './PassBasicTrialWelcomeModal';
 import PassOrgSetupChecklistSection from './PassOrgSetupChecklistSection';
+import { isAutoAssignedPassProfessionalTrial } from './helpers';
 import { getPassOrgSetupStepIds, getShowPassOrgSetupChecklist } from './interface';
 
 const PassTrialWelcomeModalOnce = ({ trialEndDate }: { trialEndDate: number }) => {
@@ -49,11 +50,22 @@ const PassTrialWelcomeModalOnce = ({ trialEndDate }: { trialEndDate: number }) =
 
 const PassTrialWelcome = ({ trial }: { trial: Subscription }) => {
     const [paymentMethods, loadingPaymentMethods] = usePaymentMethods();
+    const [organization, loadingOrganization] = useOrganization();
+    const [user] = useUser();
 
-    const isAutoAssignedPassProfessionalTrial =
-        !loadingPaymentMethods && trial.Renew === Renew.Disabled && !paymentMethods?.length;
+    if (
+        loadingPaymentMethods ||
+        loadingOrganization ||
+        !isAutoAssignedPassProfessionalTrial(trial, {
+            hasPaymentMethod: !!paymentMethods?.length,
+            organization,
+            user,
+        })
+    ) {
+        return null;
+    }
 
-    return isAutoAssignedPassProfessionalTrial ? <PassTrialWelcomeModalOnce trialEndDate={trial.PeriodEnd} /> : null;
+    return <PassTrialWelcomeModalOnce trialEndDate={trial.PeriodEnd} />;
 };
 
 interface Props {
