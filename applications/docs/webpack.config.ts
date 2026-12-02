@@ -1,4 +1,4 @@
-import type { Configuration } from 'webpack'
+import type { Configuration, RuleSetRule } from 'webpack'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -85,6 +85,36 @@ const result = (opts: WebpackEnvArguments): Configuration => {
   const jsLoader = config.module.rules.find((rule) => rule.test.toString().includes('tsx?'))
   // @ts-expect-error
   jsLoader.use.options.plugins.push(require('@babel/plugin-transform-private-methods').default)
+
+  // In dev, React Refresh's Babel plugin makes every component that calls hooks call `$RefreshSig$`, which only the
+  // app's compilation defines: ReactRefreshWebpackPlugin leaves out child compilations. app.ejs requires
+  // bootScreens.tsx, which html-webpack-plugin builds and runs in its own child compilation, `HtmlWebpackCompiler`, so
+  // that compilation builds it and its imports without the plugin, and the app keeps hot reload.
+  const reactRefreshBabel = require.resolve('react-refresh/babel', {
+    paths: [path.dirname(require.resolve('@proton/pack/package.json'))],
+  })
+  const { use: jsUse, ...jsCondition } = jsLoader as Omit<RuleSetRule, 'use'> & {
+    use: { loader: string; options: { plugins: unknown[] } }
+  }
+  if (jsUse.options.plugins.includes(reactRefreshBabel)) {
+    const rules = config.module!.rules!
+    rules.splice(rules.indexOf(jsLoader), 1, {
+      ...jsCondition,
+      oneOf: [
+        {
+          compiler: 'HtmlWebpackCompiler',
+          use: {
+            ...jsUse,
+            options: {
+              ...jsUse.options,
+              plugins: jsUse.options.plugins.filter((plugin) => plugin !== reactRefreshBabel),
+            },
+          },
+        },
+        { use: jsUse },
+      ],
+    })
+  }
 
   return config
 }
