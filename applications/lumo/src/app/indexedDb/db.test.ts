@@ -1,3 +1,4 @@
+import type { SerializedSkill } from '../features/skills/types';
 import { Role, type SerializedAttachment, type SerializedMessage } from '../types';
 import { DbApi } from './db';
 
@@ -59,5 +60,46 @@ describe('DbApi.getAllAttachmentIds', () => {
         await db.softDeleteAttachment('attachment-b', { dirty: true });
 
         expect(await db.getAllAttachmentIds()).toEqual(['attachment-a', 'attachment-b']);
+    });
+});
+
+describe('DbApi skill tombstones', () => {
+    // As pulled from the server, which keeps `legacyAgentId` only in the encrypted part
+    const pulledSkill = (id: string): SerializedSkill => ({
+        id,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        wrappedSkillKey: 'key',
+        encrypted: `payload-${id}`,
+    });
+
+    const getSkill = async (db: DbApi, id: string) => (await db.getAllSkills()).find((skill) => skill.id === id);
+
+    it('keeps the agent id passed in when deleting a pulled skill', async () => {
+        const db = newDb();
+        await db.putRemoteSkill(pulledSkill('skill-1'), []);
+        await db.softDeleteSkill('skill-1', 'agent-1');
+        await db.markSkillDeletedFromRemote('skill-1');
+
+        expect(await getSkill(db, 'skill-1')).toMatchObject({ legacyAgentId: 'agent-1', deleted: true, dirty: false });
+    });
+
+    it('keeps the backfilled agent id when a pulled skill is deleted on another device', async () => {
+        const db = newDb();
+        await db.putRemoteSkill(pulledSkill('skill-1'), []);
+        await db.setSkillLegacyAgentId('skill-1', 'agent-1');
+        expect(await getSkill(db, 'skill-1')).toMatchObject({ legacyAgentId: 'agent-1', dirty: false });
+
+        await db.markSkillDeletedFromRemote('skill-1');
+        expect(await getSkill(db, 'skill-1')).toMatchObject({ legacyAgentId: 'agent-1', deleted: true, dirty: false });
+    });
+
+    it('keeps the backfilled agent id when the skill is pulled again', async () => {
+        const db = newDb();
+        await db.putRemoteSkill(pulledSkill('skill-1'), []);
+        await db.setSkillLegacyAgentId('skill-1', 'agent-1');
+        await db.putRemoteSkill(pulledSkill('skill-1'), []);
+
+        expect((await getSkill(db, 'skill-1'))?.legacyAgentId).toBe('agent-1');
     });
 });

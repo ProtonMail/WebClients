@@ -4,9 +4,11 @@ import {
     customAgentToSkillDraft,
     getAgentsToMigrate,
     getDuplicateMigratedSkills,
+    getDeletedAgentIds,
     getSkillsToResync,
+    removeDeletedAgents,
 } from './customAgentMigration';
-import type { Skill, SkillFileDraft } from './types';
+import type { SerializedSkill, Skill, SkillFileDraft } from './types';
 
 const agent = (overrides: Partial<CustomAgent>): CustomAgent => ({
     id: 'agent-1',
@@ -39,6 +41,38 @@ describe('getAgentsToMigrate', () => {
     it('keeps personal agents that have not been migrated', () => {
         const agents = [agent({ id: 'a' }), agent({ id: 'b' }), agent({ id: 'shared', source: 'shared' })];
         expect(getAgentsToMigrate(agents, new Set(['b'])).map(({ id }) => id)).toEqual(['a']);
+    });
+});
+
+describe('getDeletedAgentIds', () => {
+    const live = (overrides: Partial<SerializedSkill>): SerializedSkill => ({
+        id: 'skill-1',
+        createdAt: '2026-11-01T10:00:00.000Z',
+        updatedAt: '2026-11-01T10:00:00.000Z',
+        wrappedSkillKey: 'key',
+        encrypted: 'data',
+        ...overrides,
+    });
+
+    it('keeps only agents whose skill deletion has nothing left to push', () => {
+        const serialized: SerializedSkill[] = [
+            live({ id: 'pushed', legacyAgentId: 'a' }),
+            live({ id: 'pending', legacyAgentId: 'b', dirty: true }),
+            { id: 'deleted', createdAt: '', updatedAt: '', legacyAgentId: 'c', deleted: true },
+            { id: 'deleting', createdAt: '', updatedAt: '', legacyAgentId: 'd', deleted: true, dirty: true },
+        ];
+        expect([...getDeletedAgentIds(serialized)]).toEqual(['c']);
+    });
+});
+
+describe('removeDeletedAgents', () => {
+    it('drops personal agents whose skill deletion reached the server', () => {
+        const agents = [agent({ id: 'a' }), agent({ id: 'b' }), agent({ id: 'shared', source: 'shared' })];
+        expect(removeDeletedAgents(agents, new Set(['a', 'shared']))?.map(({ id }) => id)).toEqual(['b', 'shared']);
+    });
+
+    it('returns undefined when nothing is dropped', () => {
+        expect(removeDeletedAgents([agent({ id: 'a' })], new Set(['b']))).toBeUndefined();
     });
 });
 

@@ -7,7 +7,7 @@ import type { RemoteSkillFile } from '../../remote/skills';
 import type { RemoteId } from '../../remote/types';
 import { safeLogger } from '../../util/safeLogger';
 import { type LiveSerializedSkillAsset, type SkillSyncStep, planSkillSync } from './skillSyncPlan';
-import { refreshSkills } from './skillsThunks';
+import { refreshSkills, removeDeletedCustomAgents } from './skillsThunks';
 import type { SerializedSkill, SkillId } from './types';
 
 const PRIORITY = 'background';
@@ -170,6 +170,9 @@ export const syncSkills =
             }
             if (succeeded && !getState().skills.synced) {
                 dispatch(skillsSynced());
+            }
+            if (succeeded) {
+                await dispatch(removeDeletedCustomAgents());
             }
         })().finally(() => {
             running = undefined;

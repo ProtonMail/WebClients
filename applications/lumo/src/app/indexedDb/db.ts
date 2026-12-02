@@ -1430,8 +1430,24 @@ export class DbApi {
         await requestToPromise(skillStore.put({ ...skill, dirty: true }));
     };
 
-    /** Leaves tombstones so deletions can be synced, and so migrations do not recreate the skill. */
-    public softDeleteSkill = async (skillId: SkillId): Promise<void> => {
+    /**
+     * Copies the agent id of a skill pulled from the server, which keeps it only in the encrypted part,
+     * onto the stored record so its tombstone still names the agent. Leaves the dirty flag as it is.
+     */
+    public setSkillLegacyAgentId = async (skillId: SkillId, legacyAgentId: string): Promise<void> => {
+        const tx = (await this.db).transaction([SKILL_STORE], 'readwrite');
+        const skillStore = tx.objectStore(SKILL_STORE);
+        const skill = await requestToPromise(skillStore.get(skillId) as IDBRequest<SerializedSkill | undefined>);
+        if (skill && !skill.legacyAgentId) {
+            await requestToPromise(skillStore.put({ ...skill, legacyAgentId }));
+        }
+    };
+
+    /**
+     * Leaves tombstones so deletions can be synced, and so migrations do not recreate the skill.
+     * `legacyAgentId` names the agent when the stored record does not.
+     */
+    public softDeleteSkill = async (skillId: SkillId, legacyAgentId?: string): Promise<void> => {
         const tx = (await this.db).transaction([SKILL_STORE, SKILL_ASSET_STORE], 'readwrite');
         const skillStore = tx.objectStore(SKILL_STORE);
         const assetStore = tx.objectStore(SKILL_ASSET_STORE);
@@ -1448,13 +1464,14 @@ export class DbApi {
                 assetStore.put({ id, skillId, createdAt, updatedAt: now, deleted: true, dirty: true })
             );
         }
-        const { id, createdAt, legacyAgentId } = skill;
+        const { id, createdAt } = skill;
+        const agentId = skill.legacyAgentId ?? legacyAgentId;
         await requestToPromise(
             skillStore.put({
                 id,
                 createdAt,
                 updatedAt: now,
-                ...(legacyAgentId && { legacyAgentId }),
+                ...(agentId && { legacyAgentId: agentId }),
                 deleted: true,
                 dirty: true,
             })

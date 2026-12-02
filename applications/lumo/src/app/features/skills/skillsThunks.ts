@@ -2,6 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { generateSkillKeyBase64 } from '../../crypto';
 import { selectMasterKeysBundle } from '../../redux/selectors';
+import { updateLumoUserSettingsWithAutoSave } from '../../redux/slices/lumoUserSettingsActions';
 import type { LumoState } from '../../redux/store';
 import type { LumoThunkArguments } from '../../redux/thunk';
 import type { MasterKeyContext } from '../../serialization';
@@ -12,7 +13,9 @@ import {
     customAgentToSkillDraft,
     getAgentsToMigrate,
     getDuplicateMigratedSkills,
+    getDeletedAgentIds,
     getSkillsToResync,
+    removeDeletedAgents,
 } from './customAgentMigration';
 import { BUNDLE_INDEX_VERSION, deriveBundleInfo, resolvePluginInfo } from './skillBundle';
 import { countActiveSkills } from './skillEntitlements';
@@ -101,6 +104,12 @@ const readSkills = async (extra: LumoThunkArguments, state: LumoState): Promise<
             skill.bundleIndexVersion === BUNDLE_INDEX_VERSION ? skill : reindexSkill(extra, masterKeys, skill)
         )
     );
+    const storedAgentIds = new Map(serialized.map(({ id, legacyAgentId }) => [id, legacyAgentId]));
+    for (const { id, legacyAgentId } of skills) {
+        if (legacyAgentId && !storedAgentIds.get(id)) {
+            await extra.dbApi.setSkillLegacyAgentId(id, legacyAgentId);
+        }
+    }
     const migratedAgentIds = new Set(
         [...serialized, ...skills].flatMap(({ legacyAgentId }) => (legacyAgentId ? [legacyAgentId] : []))
     );
@@ -239,10 +248,13 @@ export const setSubSkillEnabled = createAsyncThunk<Skill, { id: SkillId; path: s
     }
 );
 
-export const deleteSkill = createAsyncThunk<SkillId, SkillId, ThunkConfig>('skills/delete', async (id, { extra }) => {
-    await extra.dbApi.softDeleteSkill(id);
-    return id;
-});
+export const deleteSkill = createAsyncThunk<SkillId, SkillId, ThunkConfig>(
+    'skills/delete',
+    async (id, { extra, getState }) => {
+        await extra.dbApi.softDeleteSkill(id, getState().skills.skills[id]?.legacyAgentId);
+        return id;
+    }
+);
 
 /**
  * Decrypts the files attached to a skill. A plain thunk rather than `createAsyncThunk` so the file
@@ -425,9 +437,30 @@ export const readSkillFile = createAsyncThunk<
 });
 
 /**
+ * Drops Custom Lumos from the settings once the deletion of their skill reached the server. The server
+ * does not list deleted skills, so a Custom Lumo left behind would be migrated again by any fresh session.
+ * Needs settings already loaded: removals merged onto a copy never loaded on this device are ignored.
+ */
+export const removeDeletedCustomAgents = createAsyncThunk<void, void, ThunkConfig>(
+    'skills/removeDeletedCustomAgents',
+    async (_, { dispatch, extra, getState }) => {
+        const { initialization, lumoUserSettings } = getState();
+        if (!initialization.lumoUserSettingsBootstrapped || !lumoUserSettings.customAgents?.length) {
+            return;
+        }
+        const deletedAgentIds = getDeletedAgentIds(await extra.dbApi.getAllSkills());
+        const remaining = removeDeletedAgents(getState().lumoUserSettings.customAgents ?? [], deletedAgentIds);
+        if (remaining) {
+            dispatch(updateLumoUserSettingsWithAutoSave({ customAgents: remaining }));
+        }
+    }
+);
+
+/**
  * Turns each Custom Lumo without a skill into one, and carries over Custom Lumo edits made after
  * their skill was saved. Waits for a first sync so skills migrated on other devices are known, and
- * removes copies left by devices that migrated before syncing. Safe to call repeatedly.
+ * removes copies left by devices that migrated before syncing. Custom Lumos whose skill deletion
+ * already reached the server are dropped from the settings. Safe to call repeatedly.
  * New skills beyond `maxActiveSkills` active skills are imported turned off.
  */
 export const migrateCustomAgentsToSkills = createAsyncThunk<number, { maxActiveSkills: number }, ThunkConfig>(
@@ -456,6 +489,7 @@ export const migrateCustomAgentsToSkills = createAsyncThunk<number, { maxActiveS
                 saveSkill({ id: skill.id, draft: customAgentEditsToSkillDraft(skill, agent, files) })
             ).unwrap();
         }
+        await dispatch(removeDeletedCustomAgents());
         return duplicates.length + agents.length + resyncs.length;
     },
     {

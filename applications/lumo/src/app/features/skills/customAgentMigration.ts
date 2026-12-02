@@ -1,5 +1,5 @@
 import type { CustomAgent } from '../../redux/slices/lumoUserSettings';
-import type { Skill, SkillDraft, SkillFileDraft } from './types';
+import type { SerializedSkill, Skill, SkillDraft, SkillFileDraft } from './types';
 
 /**
  * Custom Lumos become skills one-to-one: the persona instructions are the SKILL.md body.
@@ -20,6 +20,24 @@ export const customAgentToSkillDraft = (agent: CustomAgent): SkillDraft => ({
 /** Agents with no skill (live or deleted) carrying their id yet. */
 export const getAgentsToMigrate = (agents: CustomAgent[], migratedAgentIds: Set<string>): CustomAgent[] =>
     agents.filter((agent) => agent.source === 'personal' && !migratedAgentIds.has(agent.id));
+
+/**
+ * Ids of the Custom Lumos whose skill was deleted and the deletion reached the server: clean tombstones.
+ * Live migrated skills keep their Custom Lumo, which conversations, older mobile apps and the Custom Lumos
+ * picker still read.
+ */
+export const getDeletedAgentIds = (serialized: SerializedSkill[]): Set<string> =>
+    new Set(
+        serialized.flatMap(({ deleted, dirty, legacyAgentId }) =>
+            deleted && !dirty && legacyAgentId ? [legacyAgentId] : []
+        )
+    );
+
+/** The agents left once those whose skill deletion reached the server are dropped; undefined when none are. */
+export const removeDeletedAgents = (agents: CustomAgent[], deletedAgentIds: Set<string>): CustomAgent[] | undefined => {
+    const remaining = agents.filter((agent) => agent.source !== 'personal' || !deletedAgentIds.has(agent.id));
+    return remaining.length < agents.length ? remaining : undefined;
+};
 
 /**
  * Extra skills migrated from the same Custom Lumo, made when several devices migrated before syncing.
