@@ -110,6 +110,44 @@ export const getRecoveryScoreTitle = (score: number) => {
     return c('Recovery score').t`Your account and data can be recovered`;
 };
 
+/** Short status of the recovery setup, shown next to the score in the compact row */
+export const getRecoveryScoreSetupStatus = (score: number) => {
+    if (score <= 0) {
+        return c('Recovery score').t`No recovery options`;
+    }
+
+    if (score <= 2) {
+        return c('Recovery score').t`Incomplete recovery setup`;
+    }
+
+    if (score <= 6) {
+        return c('Recovery score').t`Unsafe recovery setup`;
+    }
+
+    if (score <= 7) {
+        return c('Recovery score').t`Solid recovery setup`;
+    }
+
+    if (score <= 9) {
+        return c('Recovery score').t`Excellent recovery setup`;
+    }
+
+    return c('Recovery score').t`Complete recovery setup`;
+};
+
+/** Shorter call to action for the compact row */
+export const getRecoveryScoreRowCta = (score: number) => {
+    if (score <= 2) {
+        return c('Action').t`Set up recovery`;
+    }
+
+    if (score <= 5) {
+        return c('Action').t`Add options`;
+    }
+
+    return c('Action').t`Review options`;
+};
+
 export const getRecoveryScoreCta = (score: number) => {
     switch (score) {
         case 0:

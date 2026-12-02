@@ -18,7 +18,8 @@ interface Props extends Omit<ButtonLikeProps<typeof AppLink>, 'as' | 'to'> {
     label?: ReactNode;
 }
 
-const SecureAccountButton = ({ scoreTone, label, className, ...restButtonProps }: Props) => {
+/** Link to the account safety review from the recovery settings, with its click telemetry */
+export const useSafetyReviewLink = () => {
     const { APP_NAME } = useConfig();
     // Account hosts every product behind a slug (/u/0/vpn/recovery), so the product comes from the path there.
     // Standalone settings apps and generic account settings have no slug, so the app itself is the product.
@@ -31,11 +32,20 @@ const SecureAccountButton = ({ scoreTone, label, className, ...restButtonProps }
         v: 'new',
     });
 
+    return {
+        to: `${SECURITY_CHECKUP_PATHS.ROOT}?${securityCheckupParams.toString()}`,
+        onClick: () => sendAccountSafetyReviewClick(),
+    };
+};
+
+const SecureAccountButton = ({ scoreTone, label, className, ...restButtonProps }: Props) => {
+    const safetyReviewLink = useSafetyReviewLink();
+
     return (
         <ButtonLike
             {...restButtonProps}
             as={AppLink}
-            to={`${SECURITY_CHECKUP_PATHS.ROOT}?${securityCheckupParams.toString()}`}
+            to={safetyReviewLink.to}
             color="norm"
             shape="solid"
             className={clsx(
@@ -43,7 +53,7 @@ const SecureAccountButton = ({ scoreTone, label, className, ...restButtonProps }
                 scoreTone && `recovery-score-accent-${SCORE_TONE_CLASS[scoreTone]}`,
                 className
             )}
-            onClick={() => sendAccountSafetyReviewClick()}
+            onClick={safetyReviewLink.onClick}
         >
             {label ?? c('Action').t`Secure account`}
         </ButtonLike>

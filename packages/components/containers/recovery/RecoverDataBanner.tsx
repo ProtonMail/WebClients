@@ -21,14 +21,14 @@ const RecoverDataBanner = ({ onDismiss, onReactivate }: Props) => {
     );
 
     return (
-        <section className="rounded-xl bg-elevated p-4 shadow-norm flex flex-column gap-2 lg:flex-row lg:items-center lg:gap-8 text-center lg:text-left justify-center lg:justify-start">
+        <section className="rounded-xl bg-elevated p-4 shadow-norm flex flex-column gap-2 lg:flex-row lg:items-center lg:gap-4 text-center lg:text-left justify-center lg:justify-start">
             <div className="shrink-0 mx-auto lg:mx-0">
                 <img src={recoverDataBannerLockSvg} width={64} height={64} alt="" className="block shrink-0" />
             </div>
 
             <div className="flex lg:flex-1 flex-column flex-wrap gap-1">
                 <p className="m-0 text-rg text-semibold">{c('Title').t`Some of your encrypted data is locked`}</p>
-                <p className="m-0 text-sm color-weak">
+                <p className="m-0 text-sm">
                     {c('Info')
                         .jt`If you recently reset your password, you can ${recoveryMethodLink} to unlock your data. If this is due to an old password reset, you can stop the message from showing again.`}
                 </p>

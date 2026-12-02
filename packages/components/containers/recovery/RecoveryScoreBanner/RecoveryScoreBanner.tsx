@@ -1,44 +1,40 @@
 import { c } from 'ttag';
 
-import { useRecoveryState } from '@proton/account/safetyReview/recoveryState/useRecoveryState';
-import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
-import { APPS } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
-import useModalState from '../../../components/modalTwo/useModalState';
 import { SettingsLayoutVariant } from '../../layout/interface';
 import { RecoveryScoreBar } from './RecoveryScoreBar';
-import RecoveryScoreModal from './RecoveryScoreModal';
 import { RecoveryScoreShield } from './RecoveryScoreShield';
 import SecureAccountButton from './SecureAccountButton';
-import {
-    SCORE_TONE_CLASS,
-    getRecoveryScoreCta,
-    getRecoveryScoreHint,
-    getRecoveryScoreState,
-    getRecoveryScoreTitle,
-} from './recoveryScoreState';
+import { SCORE_TONE_CLASS, getRecoveryScoreHint, getRecoveryScoreTitle } from './recoveryScoreState';
+import { useRecoveryScore } from './useRecoveryScore';
 
 import './RecoveryScoreBanner.scss';
 
 interface Props {
     variant: SettingsLayoutVariant;
+    /** Keeps the skeleton shown even once the score is known, so the banner can hold its place on the page */
+    loading?: boolean;
 }
-const RecoveryScoreBanner = ({ variant }: Props) => {
-    const { APP_NAME } = useConfig();
+const RecoveryScoreBanner = ({ variant, loading: forceLoading = false }: Props) => {
     const {
-        loading,
-        recoveryScore: { score, maxScore },
-    } = useRecoveryState();
-    const { label: scoreLabel, tone: scoreTone } = getRecoveryScoreState(score);
+        loading: loadingScore,
+        score,
+        maxScore,
+        scoreLabel,
+        scoreTone,
+        isMaximumScore,
+        showCta,
+        cta,
+        openDetails,
+        detailsModal,
+    } = useRecoveryScore();
+    const loading = forceLoading || loadingScore;
     const scoreHint = getRecoveryScoreHint(score);
     const scoreTitle = getRecoveryScoreTitle(score);
-    const [modalProps, setModalOpen, renderModal] = useModalState();
-
-    const isMaximumScore = score >= maxScore;
 
     return (
         <section
@@ -47,11 +43,11 @@ const RecoveryScoreBanner = ({ variant }: Props) => {
                 variant !== SettingsLayoutVariant.Mobile && 'shadow-norm'
             )}
         >
-            {renderModal && <RecoveryScoreModal {...modalProps} />}
+            {detailsModal}
             <div className="flex flex-row justify-start items-center gap-4 flex-nowrap p-4">
                 <div className="shrink-0">
                     <button
-                        onClick={() => setModalOpen(true)}
+                        onClick={openDetails}
                         type="button"
                         aria-label={c('Action').t`View recovery setup details`}
                         className={clsx(
@@ -82,7 +78,7 @@ const RecoveryScoreBanner = ({ variant }: Props) => {
                                     'text-semibold interactive inline-flex items-center gap-2 fade-in',
                                     SCORE_TONE_CLASS[scoreTone]
                                 )}
-                                onClick={() => setModalOpen(true)}
+                                onClick={openDetails}
                                 aria-label={c('Action').t`View recovery setup details`}
                             >
                                 {scoreLabel} <IcInfoCircle className="shrink-0" />
@@ -106,16 +102,12 @@ const RecoveryScoreBanner = ({ variant }: Props) => {
                     ) : (
                         <p className="m-0 text-sm fade-in">{scoreHint}</p>
                     )}
-                    {APP_NAME !== APPS.PROTONACCOUNTLITE && (
+                    {showCta && (
                         <div className="shrink-0 mt-1 fade-in">
                             {loading ? (
                                 <SkeletonLoader width="11.085rem" height="2.25rem" />
                             ) : (
-                                <SecureAccountButton
-                                    scoreTone={scoreTone}
-                                    label={getRecoveryScoreCta(score)}
-                                    className="w-full lg:w-auto"
-                                />
+                                <SecureAccountButton scoreTone={scoreTone} label={cta} className="w-full lg:w-auto" />
                             )}
                         </div>
                     )}
