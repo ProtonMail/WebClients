@@ -22,6 +22,11 @@
 		display: none;
 	}
 
+	&--toggle-width .dropdown-content {
+		inline-size: auto;
+		min-inline-size: var(--width);
+	}
+
 	.create-meeting-dropdown-menu {
 		min-block-size: 2.813rem;
 		border-radius: var(--border-radius-xl);
