@@ -765,10 +765,19 @@ catalogs:
     '@lexical/code':
       specifier: 0.44.0
       version: 0.44.0
+    '@lexical/dragon':
+      specifier: 0.44.0
+      version: 0.44.0
+    '@lexical/extension':
+      specifier: 0.44.0
+      version: 0.44.0
     '@lexical/hashtag':
       specifier: 0.44.0
       version: 0.44.0
     '@lexical/headless':
+      specifier: 0.44.0
+      version: 0.44.0
+    '@lexical/history':
       specifier: 0.44.0
       version: 0.44.0
     '@lexical/html':
@@ -959,7 +968,7 @@ patchedDependencies:
   '@lexical/list@0.44.0': d8a4b10b665e6f181a03ac7b2c2eb09beb89cd3178af5cee9fd127d1e846f193
   '@lexical/markdown@0.44.0': e479319aff4b5f67adc82b3ac98b29aab9d1e3c201d8009f636fa12373221781
   '@lexical/selection@0.44.0': 637100517d67a670f34d6886cadd4998996a332e6e11b5a32c13a87f6e98130f
-  '@lexical/table@0.44.0': 85bdff4353e5d78af980ff84daba63561c934007d4ac9d94d4801f89607ae178
+  '@lexical/table@0.44.0': 44003154d4fdd8d7c0e4ccdc3f53672d8856c5852629f41af8e9c0e1dc2100a4
   '@lexical/yjs@0.44.0': 71273466b2fe7b072475fc18a383796528a8c56ba3df635fbfa51d399d8a153c
   '@mlc-ai/web-llm@0.2.32': f2db861fd9b2307065c0dd450cb8471d7a1aff76a29cd7e383fb2555e831b1eb
   '@pdf-lib/standard-fonts@1.0.0': d6f2355d44f27790cc3b1497d17218c245fcceb9d07c5c7f48b7419c6d4b41f6
@@ -2391,10 +2400,19 @@ importers:
       '@lexical/code':
         specifier: catalog:docs
         version: 0.44.0
+      '@lexical/dragon':
+        specifier: catalog:docs
+        version: 0.44.0
+      '@lexical/extension':
+        specifier: catalog:docs
+        version: 0.44.0
       '@lexical/hashtag':
         specifier: catalog:docs
         version: 0.44.0
       '@lexical/headless':
+        specifier: catalog:docs
+        version: 0.44.0
+      '@lexical/history':
         specifier: catalog:docs
         version: 0.44.0
       '@lexical/html':
@@ -2423,7 +2441,7 @@ importers:
         version: 0.44.0(patch_hash=637100517d67a670f34d6886cadd4998996a332e6e11b5a32c13a87f6e98130f)
       '@lexical/table':
         specifier: catalog:docs
-        version: 0.44.0(patch_hash=85bdff4353e5d78af980ff84daba63561c934007d4ac9d94d4801f89607ae178)
+        version: 0.44.0(patch_hash=44003154d4fdd8d7c0e4ccdc3f53672d8856c5852629f41af8e9c0e1dc2100a4)
       '@lexical/text':
         specifier: catalog:docs
         version: 0.44.0
@@ -2434,8 +2452,8 @@ importers:
         specifier: catalog:docs
         version: 0.44.0(patch_hash=71273466b2fe7b072475fc18a383796528a8c56ba3df635fbfa51d399d8a153c)(yjs@13.6.27)
       '@proton-docs/docs-editor':
-        specifier: 0.24.0
-        version: 0.24.0(d633c51104d0ec32f3f2d4cf110f6672)
+        specifier: 0.25.6
+        version: 0.25.6(646d38ad9173f3581d3337bca0170a2e)
       '@proton-docs/sheets-editor':
         specifier: 0.7.4
         version: 0.7.4(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
@@ -18126,13 +18144,16 @@ packages:
   '@protobufjs/utf8@1.1.1':
     resolution: {integrity: sha512-oOAWABowe8EAbMyWKM0tYDKi8Yaox52D+HWZhAIJqQXbqe0xI/GV7FhLWqlEKreMkfDjshR5FKgi3mnle0h6Eg==}
 
-  '@proton-docs/docs-editor@0.24.0':
-    resolution: {integrity: sha256-IgawuVfkJSZr4BI/LahPeXbwqv1ajOCeoVFrrVRZOLw=}
+  '@proton-docs/docs-editor@0.25.6':
+    resolution: {integrity: sha256-JvC0g6cseDNIU3o/upCeaVuEaIKPADYkxJ62FTvBebM=}
     peerDependencies:
       '@lexical/clipboard': 0.44.0
       '@lexical/code': 0.44.0
+      '@lexical/dragon': 0.44.0
+      '@lexical/extension': 0.44.0
       '@lexical/hashtag': 0.44.0
       '@lexical/headless': 0.44.0
+      '@lexical/history': 0.44.0
       '@lexical/html': 0.44.0
       '@lexical/link': 0.44.0
       '@lexical/list': 0.44.0
@@ -33534,7 +33555,7 @@ snapshots:
       '@lexical/html': 0.44.0
       '@lexical/link': 0.44.0(patch_hash=accce4adf9462822a16d1740c29725f2a97cab068a23a12c53b0e533837620ad)
       '@lexical/mark': 0.44.0
-      '@lexical/table': 0.44.0(patch_hash=85bdff4353e5d78af980ff84daba63561c934007d4ac9d94d4801f89607ae178)
+      '@lexical/table': 0.44.0(patch_hash=44003154d4fdd8d7c0e4ccdc3f53672d8856c5852629f41af8e9c0e1dc2100a4)
       '@lexical/utils': 0.44.0
       lexical: 0.44.0(patch_hash=42a8b19690a69cea7615aff12177169cfcaaaa02b805f6273276d7913e8c946e)
       react: 18.3.1
@@ -33717,7 +33738,7 @@ snapshots:
       '@lexical/overflow': 0.44.0
       '@lexical/plain-text': 0.44.0
       '@lexical/rich-text': 0.44.0
-      '@lexical/table': 0.44.0(patch_hash=85bdff4353e5d78af980ff84daba63561c934007d4ac9d94d4801f89607ae178)
+      '@lexical/table': 0.44.0(patch_hash=44003154d4fdd8d7c0e4ccdc3f53672d8856c5852629f41af8e9c0e1dc2100a4)
       '@lexical/text': 0.44.0
       '@lexical/utils': 0.44.0
       '@lexical/yjs': 0.44.0(patch_hash=71273466b2fe7b072475fc18a383796528a8c56ba3df635fbfa51d399d8a153c)(yjs@13.6.27)
@@ -33759,7 +33780,7 @@ snapshots:
       '@lexical/utils': 0.31.2
       lexical: 0.31.2
 
-  '@lexical/table@0.44.0(patch_hash=85bdff4353e5d78af980ff84daba63561c934007d4ac9d94d4801f89607ae178)':
+  '@lexical/table@0.44.0(patch_hash=44003154d4fdd8d7c0e4ccdc3f53672d8856c5852629f41af8e9c0e1dc2100a4)':
     dependencies:
       '@lexical/clipboard': 0.44.0
       '@lexical/extension': 0.44.0
@@ -35761,14 +35782,17 @@ snapshots:
 
   '@protobufjs/utf8@1.1.1': {}
 
-  '@proton-docs/docs-editor@0.24.0(d633c51104d0ec32f3f2d4cf110f6672)':
+  '@proton-docs/docs-editor@0.25.6(646d38ad9173f3581d3337bca0170a2e)':
     dependencies:
       '@ariakit/react': 0.4.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@emoji-mart/data': 1.2.1
       '@lexical/clipboard': 0.44.0
       '@lexical/code': 0.44.0
+      '@lexical/dragon': 0.44.0
+      '@lexical/extension': 0.44.0
       '@lexical/hashtag': 0.44.0
       '@lexical/headless': 0.44.0
+      '@lexical/history': 0.44.0
       '@lexical/html': 0.44.0
       '@lexical/link': 0.44.0(patch_hash=accce4adf9462822a16d1740c29725f2a97cab068a23a12c53b0e533837620ad)
       '@lexical/list': 0.44.0(patch_hash=d8a4b10b665e6f181a03ac7b2c2eb09beb89cd3178af5cee9fd127d1e846f193)
@@ -35777,7 +35801,7 @@ snapshots:
       '@lexical/react': 0.44.0(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(yjs@13.6.27)
       '@lexical/rich-text': 0.44.0
       '@lexical/selection': 0.44.0(patch_hash=637100517d67a670f34d6886cadd4998996a332e6e11b5a32c13a87f6e98130f)
-      '@lexical/table': 0.44.0(patch_hash=85bdff4353e5d78af980ff84daba63561c934007d4ac9d94d4801f89607ae178)
+      '@lexical/table': 0.44.0(patch_hash=44003154d4fdd8d7c0e4ccdc3f53672d8856c5852629f41af8e9c0e1dc2100a4)
       '@lexical/text': 0.44.0
       '@lexical/utils': 0.44.0
       '@lexical/yjs': 0.44.0(patch_hash=71273466b2fe7b072475fc18a383796528a8c56ba3df635fbfa51d399d8a153c)(yjs@13.6.27)
