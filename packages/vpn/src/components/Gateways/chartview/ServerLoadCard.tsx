@@ -1,44 +1,86 @@
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 
 import { c } from 'ttag';
 
 import { TrendChart } from '@proton/charts/TrendChart';
-import type { DataPoint } from '@proton/charts/TrendChart.types';
 import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
+import Meter from '@proton/components/components/progress/Meter';
 import { getLocalizedCountryByAbbr } from '@proton/payments/core/countries';
-import { SECOND } from '@proton/shared/lib/constants';
-import { dateLocale } from '@proton/shared/lib/i18n';
+import { formatIntlPercent } from '@proton/shared/lib/i18n/formatIntlPercent';
 
 import type { GatewayLogical, GatewayServer } from '../../../types/Gateway';
-import { toTimelineSeries } from '../toTimelineSeries';
 import { useGatewaysChartViewContext } from './GatewaysChartViewContext';
+import { type ReadyServerLoad, type ServerLoad, getServerLoad } from './serverLoad';
 import type { GatewayTimelinesState } from './useGatewayTimelines';
 
-const LOAD_RANGE = { min: 0, max: 100 };
+const METER_WIDTH = { '--w-custom': '5rem' };
 
-type ServerLoad = { status: 'loading' } | { status: 'missing' } | { status: 'ready'; points: DataPoint[] };
+/** The chart already blanks repeated labels; the first one, for a part-day, would crowd the next. */
+const hideFirstLabel = (label: string, index: number) => (index === 0 ? '' : label);
 
-const getServerLoad = (timelinesState: GatewayTimelinesState, serverId: string): ServerLoad => {
-    if (timelinesState.status === 'loading') {
-        return { status: 'loading' };
+const LOAD_CHART_PROPS = {
+    valueRange: { min: 0, max: 100 },
+    borderWidth: 1.5,
+    showLatestPoint: true,
+    transformXAxisValue: hideFirstLabel,
+    transformTooltipValue: formatIntlPercent,
+};
+
+const UnknownCurrentLoad = () => (
+    <div className="flex flex-nowrap items-center gap-3">
+        <span className="color-hint text-sm">{c('Label').t`Current load`}</span>
+        <Meter thin aria-hidden="true" className="w-custom" style={METER_WIDTH} />
+        <span className="text-semibold">–</span>
+    </div>
+);
+
+const CurrentLoad = ({ value }: { value: number | null }) => {
+    const labelId = useId();
+
+    if (value === null) {
+        return <UnknownCurrentLoad />;
     }
 
-    const { timelines } = timelinesState;
+    return (
+        <div className="flex flex-nowrap items-center gap-3">
+            <span id={labelId} className="color-hint text-sm">{c('Label').t`Current load`}</span>
+            <Meter thin value={value} aria-labelledby={labelId} className="w-custom" style={METER_WIDTH} />
+            <span className="text-semibold">{formatIntlPercent(value)}</span>
+        </div>
+    );
+};
 
-    const server = timelines.Load.Servers.find(({ ID }) => ID === serverId);
-    if (!server) {
-        return { status: 'missing' };
+const ReadyLoadChart = ({ load, ariaLabel }: { load: ReadyServerLoad; ariaLabel: string }) => (
+    <TrendChart
+        {...LOAD_CHART_PROPS}
+        data={load.points}
+        threshold={load.capacityThreshold}
+        fill={{ below: 'primary', above: 'danger' }}
+        showThresholdLabel={false}
+        ariaLabel={ariaLabel}
+    />
+);
+
+const ServerLoadDetails = ({ serverLoad, chartLabel }: { serverLoad: ServerLoad; chartLabel: string }) => {
+    if (serverLoad.status === 'loading') {
+        return (
+            <>
+                <TrendChart {...LOAD_CHART_PROPS} mode="load" ariaLabel={chartLabel} />
+                <UnknownCurrentLoad />
+            </>
+        );
     }
 
-    const weekday = new Intl.DateTimeFormat(dateLocale.code, { weekday: 'short' });
+    if (serverLoad.status === 'collecting') {
+        return <div className="color-weak text-sm">{c('Info').t`Load history is still being collected.`}</div>;
+    }
 
-    return {
-        status: 'ready',
-        points: toTimelineSeries(server, timelines.Load.Window).points.map(({ timestamp, value }) => ({
-            label: weekday.format(new Date(timestamp * SECOND)),
-            value,
-        })),
-    };
+    return (
+        <>
+            <ReadyLoadChart load={serverLoad} ariaLabel={chartLabel} />
+            <CurrentLoad value={serverLoad.currentLoad} />
+        </>
+    );
 };
 
 interface Props {
@@ -56,20 +98,13 @@ export const ServerLoadCard = ({ logical, server, timelinesState }: Props) => {
 
     const ip = server.ExitIPv4;
     /** translator: names a chart of one server's load over time, e.g. "Load of 185.159.157.1" */
-    const label = c('Label').t`Load of ${ip}`;
+    const chartLabel = c('Label').t`Load of ${ip}`;
 
     return (
-        <>
+        <div className="flex flex-column gap-2">
             <CountryFlagAndName countryCode={logical.ExitCountry} countryName={place} />
             <span className="user-select">{ip}</span>
-            {serverLoad.status !== 'missing' && (
-                <TrendChart
-                    mode={serverLoad.status === 'ready' ? 'view' : 'load'}
-                    data={serverLoad.status === 'ready' ? serverLoad.points : undefined}
-                    valueRange={LOAD_RANGE}
-                    ariaLabel={label}
-                />
-            )}
-        </>
+            <ServerLoadDetails serverLoad={serverLoad} chartLabel={chartLabel} />
+        </div>
     );
 };
