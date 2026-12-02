@@ -247,6 +247,21 @@
       ],
       "Undo": [
         "Desfazer"
+      ],
+      "characters": [
+        "caracteres"
+      ],
+      "characters out of": [
+        "caracteres de"
+      ],
+      "Got it": [
+        "Entendi"
+      ],
+      "words": [
+        "palavras"
+      ],
+      "words out of": [
+        "palavras de"
       ]
     },
     "color": {
@@ -485,6 +500,12 @@
       ],
       "You cannot undo this action.": [
         "Você não pode desfazer está ação."
+      ],
+      "New in Docs": [
+        "Novidades no Docs"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Escreva x² e H₂O ou inicie uma nova página em qualquer lugar. Encontre essas opções em ⋮ na barra de ferramentas."
       ]
     },
     "Label": {
@@ -1746,6 +1767,9 @@
       ],
       "Wrapping": [
         "Quebra"
+      ],
+      "Convert to table": [
+        "Converter para tabela"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
@@ -2300,6 +2324,15 @@
       ],
       "Unpin from selection": [
         "Desafixar da seleção"
+      ],
+      "Count numbers": [
+        "Contar números"
+      ],
+      "Detach from selection": [
+        "Desvincular da seleção"
+      ],
+      "Pin by the selection": [
+        "Fixado por seleção"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2487,6 +2520,9 @@
       ],
       "Vertical axis title": [
         "Título do eixo vertical"
+      ],
+      "Parent labels": [
+        "Etiquetas principais"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2660,6 +2696,12 @@
       ],
       "Validation rules": [
         "Regras de validação"
+      ],
+      "Add another rule": [
+        "Adicionar outra regra"
+      ],
+      "Add rule": [
+        "Adicionar regras"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2775,6 +2817,9 @@
       ],
       "Outline": [
         "Esquema"
+      ],
+      "Superscript, subscript and page breaks": [
+        "Sobrescrito, subscrito e quebras de página"
       ]
     },
     "Warning": {
@@ -2783,6 +2828,33 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "Não é possível colar imagens remotas. Baixe a imagem e use \"Inserir imagem\"."
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Algumas imagens não puderam ser coladas. Copie a própria imagem ou baixe-a e cole o arquivo."
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Estilo da tabela"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Azul"
+      ],
+      "Green": [
+        "Verde"
+      ],
+      "Grey": [
+        "Cinza"
+      ],
+      "Orange": [
+        "Laranja"
+      ],
+      "Plain": [
+        "Plano"
       ]
     }
   }
