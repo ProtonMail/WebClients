@@ -15,8 +15,8 @@ import type { AddressKeysState } from '../addressKeys';
 import type { AddressesState } from '../addresses';
 import { serverEvent } from '../eventLoop';
 import type { InactiveKeysState } from '../inactiveKeys';
-import type { UserState } from '../user';
-import { userThunk } from '../user';
+import { initEvent } from '../init';
+import { type UserState, userFulfilled, userThunk } from '../user';
 import type { UserKeysState } from '../userKeys';
 
 const name = 'member';
@@ -59,6 +59,28 @@ const slice = createSlice({
     },
     extraReducers: (builder) => {
         handleAsyncModel(builder, modelThunk);
+
+        const handleUserUpdate = (state: SliceState, user: User | undefined) => {
+            if (!state.value || !user) {
+                return;
+            }
+            const hasMember = 'ID' in state.value;
+            // The user created or joined an organization: fetch their member again
+            if (!hasMember && canFetch(user)) {
+                state.meta.fetchedEphemeral = undefined;
+                state.meta.fetchedAt = 0;
+            }
+            // The user left the organization
+            if (hasMember && !canFetch(user)) {
+                state.value = {} as Member;
+            }
+        };
+        builder.addCase(initEvent, (state, action) => {
+            handleUserUpdate(state, action.payload.User);
+        });
+        builder.addCase(userFulfilled, (state, action) => {
+            handleUserUpdate(state, action.payload);
+        });
         builder.addCase(serverEvent, (state, action) => {
             const membersActions = action.payload.Members;
             // Need to check if value contains ID key because value can
