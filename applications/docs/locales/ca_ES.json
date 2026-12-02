@@ -263,7 +263,7 @@
         "Ves a ${ planOrAppName }"
       ],
       "Go to today": [
-        "Va a avui"
+        "Ves a avui"
       ],
       "Got it": [
         "D'acord"
@@ -673,6 +673,18 @@
       ],
       "words out of": [
         "paraules de"
+      ],
+      "No, it wasn't me": [
+        "No, no he estat jo"
+      ],
+      "Not now": [
+        "Ara no"
+      ],
+      "review your active sessions": [
+        "reviseu les vostres sessions actives"
+      ],
+      "Yes, it was me": [
+        "Sí, era jo"
       ]
     },
     "Addon": {
@@ -2895,6 +2907,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ No es pot desxifrar aquest nom"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "No s'ha pogut importar el document perquè el format del fitxer no és compatible."
       ]
     },
     "Error message": {
@@ -3071,6 +3086,12 @@
       ],
       "Username": [
         "Nom d'usuari"
+      ],
+      "App": [
+        "Applicació"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Hint": {
@@ -3097,6 +3118,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applicacions de ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -4092,6 +4116,58 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Encara podreu veure les dades del vostre compte, però tots els comptes d'usuari s'eliminaran de la vostra organització."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació.",
+        "${ requestCount } inicis de sessió nous al vostre compte de ${ BRAND_NAME } necessiten la vostra aprovació."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Hi ha disponible una nova versió de ${ DOCS_APP_NAME }."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Hi ha una versió nova de ${ DOCS_APP_NAME } disponible. Actualitzeu la pàgina per obrir el document."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "S'ha intentat un inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que heu estat vosaltres per continuar."
+      ],
+      "Accepting invitation…": [
+        "S'està acceptant la invitació…"
+      ],
+      "Checking invitations…": [
+        "S'estan comprovant les invitacions…"
+      ],
+      "Converting document…": [
+        "S'està convertint el document…"
+      ],
+      "Initializing…": [
+        "S'està inicialitzant…"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hi ha cap detall disponible sobre el dispositiu ni la ubicació d'aquest inici de sessió. Confirmeu-lo només si esteu iniciant la sessió ara mateix."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "El nostre assistent d'IA us pot demanar informació i oferir solucions ràpides sempre que sigui possible abans de passar la vostra sol·licitud a un assessor humà. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "S'ha aprovat l'inici de sessió"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per assegurar-vos que ningú més hi tingui accés."
+      ],
+      "The file could not be loaded.": [
+        "No s'ha pogut carregar el fitxer."
+      ],
+      "This sign-in request is no longer pending": [
+        "Aquesta sol·licitud d'inici de sessió ja no està pendent"
+      ],
+      "Unknown app": [
+        "Aplicació desconeguda"
+      ],
+      "View request": [
+        "Visualitzeu la sol·licitud"
       ]
     },
     "Label": {
@@ -4388,6 +4464,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ No es pot desxifrar aquest nom"
+      ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
       ]
     },
     "Link": {
@@ -7432,6 +7511,12 @@
       ],
       "Your exposed information": [
         "La vostra informació exposada"
+      ],
+      "Are you trying to sign in?": [
+        "Esteu intentant iniciar la sessió?"
+      ],
+      "Sign-in blocked": [
+        "S'ha bloquejat l'inici de sessió"
       ]
     },
     "Today icon tooltip in mini calendar": {

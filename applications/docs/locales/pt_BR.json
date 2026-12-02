@@ -673,6 +673,18 @@
       ],
       "words out of": [
         "palavras de"
+      ],
+      "No, it wasn't me": [
+        "Não, não fui eu"
+      ],
+      "Not now": [
+        "Agora não"
+      ],
+      "review your active sessions": [
+        "revise suas sessões ativas"
+      ],
+      "Yes, it was me": [
+        "Sim, era eu"
       ]
     },
     "Addon": {
@@ -2883,6 +2895,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrável"
+      ],
+      "Failed to get invitee keys": [
+        "Falha ao obter as chaves do convidado"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Não foi possível importar o documento porque o formato do arquivo não é compatível."
+      ],
+      "Failed to load the membership": [
+        "Falha ao carregar a associação"
+      ],
+      "Failed to load the membership data": [
+        "Falha ao carregar os dados da associação"
+      ],
+      "Failed to verify membership": [
+        "Falha ao verificar a associação"
       ]
     },
     "Error message": {
@@ -2938,6 +2965,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Este navegador não suporta chaves de segurança. Tente um navegador diferente."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "A solicitação da chave de segurança foi cancelada ou expirou. Tente novamente."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Seu dispositivo não conseguiu concluir a solicitação da chave de segurança. Tente novamente ou use outro método de login."
       ]
     },
     "fido2: Info": {
@@ -3053,6 +3086,12 @@
       ],
       "Username": [
         "Nome de usuário"
+      ],
+      "App": [
+        "Aplicativo"
+      ],
+      "Time": [
+        "Horário"
       ]
     },
     "Hint": {
@@ -3079,6 +3118,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Apps do ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -4068,6 +4110,64 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Você ainda poderá visualizar os dados da sua própria conta, mas todas as contas de usuário serão removidas da sua organização."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
+        "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Um novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Uma nova versão do ${ DOCS_APP_NAME } está disponível."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Uma nova versão do ${ DOCS_APP_NAME } está disponível. Atualize a página para abrir o documento."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Uma tentativa de login na sua conta ${ BRAND_NAME } foi feita usando sua senha. Confirme que foi você para continuar."
+      ],
+      "Accepting invitation…": [
+        "Aceitando convite…"
+      ],
+      "Checking invitations…": [
+        "Verificando convites…"
+      ],
+      "Converting document…": [
+        "Convertendo documento…"
+      ],
+      "Initializing…": [
+        "Inicializando…"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Não há detalhes de dispositivo ou localização disponíveis para este login. Só confirme se você estiver fazendo login agora."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Nosso assistente de IA pode coletar informações suas e oferecer soluções rápidas, quando possível, antes de encaminhar sua solicitação a um atendente humano. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Login aprovado"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Como outra pessoa pode saber sua senha, altere-a agora e ${ reviewSessions } para garantir que ninguém mais tenha acesso."
+      ],
+      "The file could not be loaded.": [
+        "Não foi possível carregar o arquivo."
+      ],
+      "This sign-in request is no longer pending": [
+        "Esta solicitação de login não está mais pendente"
+      ],
+      "Unknown app": [
+        "Aplicativo desconhecido"
+      ],
+      "View request": [
+        "Ver solicitação"
+      ],
+      "What you wrote:": [
+        "O que você escreveu:"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Seu acesso será restringido em breve. ${ subscribeLink } para manter ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefícios ou ${ downgradeLink }."
       ]
     },
     "Label": {
@@ -4364,6 +4464,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrável"
+      ],
+      "Let our AI help with this request": [
+        "Deixe nossa IA ajudar com esta solicitação"
       ]
     },
     "Link": {
@@ -5255,6 +5358,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privacidade ilimitada e mais armazenamento para até 2 pessoas."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuito para sempre para pequenas equipes compartilharem contas com segurança e gerenciarem usuários."
       ]
     },
     "new_plans: Subtext": {
@@ -5936,6 +6042,15 @@
       ],
       "You'll lose access to:": [
         "Você perderá acesso a:"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "O ${ passBasicPlanTitle } é gratuito. Sua conta continua ativa. Suas senhas, chaves de acesso e notas ficam seguras no seu cofre, prontas para o preenchimento automático."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nenhum ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No reporting": [
+        "Nenhum relatório"
       ]
     },
     "pass_signup_2024: Title": {
@@ -7396,6 +7511,12 @@
       ],
       "Your exposed information": [
         "Sua informação exposta"
+      ],
+      "Are you trying to sign in?": [
+        "Você está tentando fazer login?"
+      ],
+      "Sign-in blocked": [
+        "Login bloqueado"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7448,6 +7569,12 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crie uma frase de recuperação para poder recuperar seus dados caso esqueça sua senha."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Alguns dos seus dados estão bloqueados. Use um método de recuperação para desbloqueá-los."
       ]
     },
     "tooltip": {

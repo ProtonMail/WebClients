@@ -673,6 +673,15 @@
       ],
       "words out of": [
         "palabras de"
+      ],
+      "No, it wasn't me": [
+        "No, no he sido yo"
+      ],
+      "Not now": [
+        "Ahora no"
+      ],
+      "Yes, it was me": [
+        "Sí, fui yo."
       ]
     },
     "Addon": {
@@ -2891,6 +2900,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nombre indescifrable"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "No se ha podido importar el documento porque el formato de archivo no es compatible."
       ]
     },
     "Error message": {
@@ -3067,6 +3079,9 @@
       ],
       "Username": [
         "Nombre de usuario"
+      ],
+      "App": [
+        "Aplicación"
       ]
     },
     "Hint": {
@@ -4088,6 +4103,22 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Podrás seguir viendo los datos de tu propia cuenta, pero todas las cuentas de usuario serán eliminadas de tu organización."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuevo acceso en tu ${ BRAND_NAME } cuenta necesita tu aprovación.",
+        "${ requestCount } nuevos accesos en tu ${ BRAND_NAME } cuenta necesita tu aprobación."
+      ],
+      "Initializing…": [
+        "Inicializando…"
+      ],
+      "Sign-in approved": [
+        "Inicio de sesión aprobado"
+      ],
+      "Unknown app": [
+        "Aplicación desconocida"
+      ],
+      "View request": [
+        "Ver solicitud"
       ]
     },
     "Label": {
@@ -7428,6 +7459,9 @@
       ],
       "Your exposed information": [
         "Tus datos expuestos"
+      ],
+      "Are you trying to sign in?": [
+        "¿Estás intentando iniciar sesión?"
       ]
     },
     "Today icon tooltip in mini calendar": {

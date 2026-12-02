@@ -670,6 +670,18 @@
       ],
       "words out of": [
         "ord av"
+      ],
+      "No, it wasn't me": [
+        "Nej, det var inte jag"
+      ],
+      "Not now": [
+        "Inte nu"
+      ],
+      "review your active sessions": [
+        "granska dina aktiva sessioner"
+      ],
+      "Yes, it was me": [
+        "Ja, det var jag"
       ]
     },
     "Addon": {
@@ -2892,6 +2904,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Odekrypterbart namn"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Misslyckades med att importera dokumentet på grund av ett filformat som inte stöds."
       ]
     },
     "Error message": {
@@ -2964,6 +2979,9 @@
       ],
       "Still waiting?": [
         "Väntar du fortfarande?"
+      ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -3065,6 +3083,12 @@
       ],
       "Username": [
         "Användarnamn"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tid"
       ]
     },
     "Hint": {
@@ -3091,6 +3115,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
       ]
     },
     "Info": {
@@ -3136,7 +3163,7 @@
         "${ planName } löper ut idag."
       ],
       "${ selection.selectedIds.length } selected": [
-        "${ selection.selectedIds.length } vald ",
+        "${ selection.selectedIds.length } vald",
         "${ selection.selectedIds.length } valda"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
@@ -4086,6 +4113,49 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du kommer fortfarande att kunna se dina egna kontodata, men alla användarkonton kommer att tas bort från din organisation."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande.",
+        "${ requestCount } nya inloggningar till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "En ny version av ${ DOCS_APP_NAME } är tillgänglig."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "En ny version av ${ DOCS_APP_NAME } finns tillgänglig. Uppdatera sidan för att öppna dokumentet."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Ett inloggningsförsök till ditt ${ BRAND_NAME }-konto gjordes med ditt lösenord. Bekräfta att det var du för att fortsätta."
+      ],
+      "Accepting invitation…": [
+        "Accepterar inbjudan …"
+      ],
+      "Checking invitations…": [
+        "Kontrollerar inbjudningar …"
+      ],
+      "Converting document…": [
+        "Konverterar dokument …"
+      ],
+      "Initializing…": [
+        "Initierar …"
+      ],
+      "Sign-in approved": [
+        "Inloggning godkänd"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Eftersom någon annan kan känna till ditt lösenord bör du byta det nu och ${ reviewSessions } för att säkerställa att ingen annan har åtkomst."
+      ],
+      "The file could not be loaded.": [
+        "Filen kunde inte laddas."
+      ],
+      "Unknown app": [
+        "Okänd app"
+      ],
+      "View request": [
+        "Visa förfrågan"
       ]
     },
     "Label": {
@@ -4382,6 +4452,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Namn som inte går att dekryptera"
+      ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
       ]
     },
     "Link": {
@@ -7426,6 +7499,12 @@
       ],
       "Your exposed information": [
         "Din exponerade information"
+      ],
+      "Are you trying to sign in?": [
+        "Försöker du logga in?"
+      ],
+      "Sign-in blocked": [
+        "Inloggning blockerad"
       ]
     },
     "Today icon tooltip in mini calendar": {

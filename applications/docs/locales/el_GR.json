@@ -670,6 +670,18 @@
       ],
       "words out of": [
         "λέξεις από"
+      ],
+      "No, it wasn't me": [
+        "Όχι, δεν ήμουν εγώ"
+      ],
+      "Not now": [
+        "Όχι τώρα"
+      ],
+      "review your active sessions": [
+        "ελέγξτε τις ενεργές συνεδρίες σας"
+      ],
+      "Yes, it was me": [
+        "Ναι, ήμουν εγώ"
       ]
     },
     "Addon": {
@@ -2892,6 +2904,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Η εισαγωγή του εγγράφου απέτυχε λόγω μη υποστηριζόμενης μορφής αρχείου."
       ]
     },
     "Error message": {
@@ -3068,6 +3083,12 @@
       ],
       "Username": [
         "Όνομα Χρήστη"
+      ],
+      "App": [
+        "Εφαρμογή"
+      ],
+      "Time": [
+        "Ώρα"
       ]
     },
     "Hint": {
@@ -3094,6 +3115,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
       ]
     },
     "Info": {
@@ -4089,6 +4113,58 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Θα εξακολουθείτε να μπορείτε να βλέπετε τα δικά σας δεδομένα λογαριασμού, αλλά όλοι οι λογαριασμοί χρηστών θα καταργηθούν από τον οργανισμό σας."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας.",
+        "${ requestCount } νέες συνδέσεις στον ${ BRAND_NAME } λογαριασμό σας χρειάζονται την έγκρισή σας."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Μία νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Μια νέα έκδοση του ${ DOCS_APP_NAME } είναι διαθέσιμη."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Μια νέα έκδοση του ${ DOCS_APP_NAME } είναι διαθέσιμη. Ανανεώστε τη σελίδα για να ανοίξετε το έγγραφο."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Έγινε μια προσπάθεια σύνδεσης στον λογαριασμό σας ${ BRAND_NAME } χρησιμοποιώντας τον κωδικό πρόσβασής σας. Επιβεβαιώστε ότι ήσασταν εσείς για να συνεχίσετε."
+      ],
+      "Accepting invitation…": [
+        "Αποδοχή πρόσκλησης…"
+      ],
+      "Checking invitations…": [
+        "Έλεγχος προσκλήσεων…"
+      ],
+      "Converting document…": [
+        "Μετατροπή εγγράφου…"
+      ],
+      "Initializing…": [
+        "Προετοιμασία…"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Ο βοηθός μας τεχνητής νοημοσύνης μπορεί να συλλέξει τις πληροφορίες σας και να προσφέρει γρήγορες λύσεις όπου είναι δυνατόν πριν παραδώσει το αίτημά σας σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Η σύνδεση εγκρίθηκε"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Επειδή κάποιος άλλος μπορεί να γνωρίζει τον κωδικό πρόσβασής σας, αλλάξτε τον τώρα και ${ reviewSessions } για να βεβαιωθείτε ότι κανένας άλλος δεν έχει πρόσβαση."
+      ],
+      "The file could not be loaded.": [
+        "Δεν ήταν δυνατή η φόρτωση του αρχείου."
+      ],
+      "This sign-in request is no longer pending": [
+        "Αυτό το αίτημα σύνδεσης δε βρίσκεται πλέον σε εκκρεμότητα"
+      ],
+      "Unknown app": [
+        "Άγνωστη εφαρμογή"
+      ],
+      "View request": [
+        "Προβολή αίτησης"
       ]
     },
     "Label": {
@@ -4385,6 +4461,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
+      ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
       ]
     },
     "Link": {
@@ -7429,6 +7508,12 @@
       ],
       "Your exposed information": [
         "Οι εκτεθειμένες πληροφορίες σας"
+      ],
+      "Are you trying to sign in?": [
+        "Προσπαθείτε να συνδεθείτε;"
+      ],
+      "Sign-in blocked": [
+        "Η σύνδεση αποκλείστηκε"
       ]
     },
     "Today icon tooltip in mini calendar": {

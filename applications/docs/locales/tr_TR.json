@@ -670,6 +670,18 @@
       ],
       "words out of": [
         "sözcük toplam"
+      ],
+      "No, it wasn't me": [
+        "Hayır, ben değildim"
+      ],
+      "Not now": [
+        "Şimdi değil"
+      ],
+      "review your active sessions": [
+        "aktif oturumlarınızı gözden geçirin"
+      ],
+      "Yes, it was me": [
+        "Evet, bendim"
       ]
     },
     "Addon": {
@@ -2892,6 +2904,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Şifresi çözülemeyen ad"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Dosya biçimi desteklenmediğinden belge içe aktarılamadı."
       ]
     },
     "Error message": {
@@ -3068,6 +3083,12 @@
       ],
       "Username": [
         "Kullanıcı adı"
+      ],
+      "App": [
+        "Uygulama"
+      ],
+      "Time": [
+        "Zaman"
       ]
     },
     "Hint": {
@@ -3094,6 +3115,9 @@
       ],
       "SMS": [
         "Kısa mesaj"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
       ]
     },
     "Info": {
@@ -4089,6 +4113,58 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Kendi hesap bilgilerinizi görmeyi sürdürebileceksiniz. Ancak kuruluşunuzun tüm kullanıcı hesapları silinecek."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılacak yeni bir oturum açma işlemi için onayınız gerekiyor."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "${ DOCS_APP_NAME } için yeni sürümü yayınlandı."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "${ DOCS_APP_NAME } için yeni bir sürüm yayınlandı. Belgeyi açmak için sayfayı yenileyin."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. Devam etmek için bu işlemin sizin tarafınızdan yapıldığını onaylayın."
+      ],
+      "Accepting invitation…": [
+        "Daveti kabul ediliyor…"
+      ],
+      "Checking invitations…": [
+        "Davetiyeler kontrol ediliyor…"
+      ],
+      "Converting document…": [
+        "Belge dönüştürülüyor…"
+      ],
+      "Initializing…": [
+        "Hazırlanıyor…"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Bu oturum açma işlemi için herhangi bir aygıt veya konum bilgisi mevcut değil. Yalnızca şu anda oturum açıyorsanız bunu onaylayın."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Yapay zeka asistanımız talebinizi bir danışmana iletmeden önce sizden bilgi toplayabilir ve mümkün olduğunda hızlı çözümler sunabilir. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Oturum açma onaylandı"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve ${ reviewSessions } bölümünü kontrol ederek başka kimsenin erişimi olmadığından emin olun."
+      ],
+      "The file could not be loaded.": [
+        "Dosya yüklenemedi."
+      ],
+      "This sign-in request is no longer pending": [
+        "Bu oturum açma isteği artık beklemede değil"
+      ],
+      "Unknown app": [
+        "Bilinmeyen uygulama"
+      ],
+      "View request": [
+        "İsteği görüntüle"
       ]
     },
     "Label": {
@@ -4385,6 +4461,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Şifresi çözülemeyen ad"
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
       ]
     },
     "Link": {
@@ -7429,6 +7508,12 @@
       ],
       "Your exposed information": [
         "Sızdırılmış bilgileriniz"
+      ],
+      "Are you trying to sign in?": [
+        "Oturum açmaya mı çalışıyorsunuz?"
+      ],
+      "Sign-in blocked": [
+        "Oturum açma engellendi"
       ]
     },
     "Today icon tooltip in mini calendar": {

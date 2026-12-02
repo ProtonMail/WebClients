@@ -655,6 +655,30 @@
       ],
       "words out of": [
         "mots sur"
+      ],
+      "Go to today": [
+        "Aller à aujourd'hui"
+      ],
+      "No, it wasn't me": [
+        "Non, ce n'était pas moi."
+      ],
+      "Not now": [
+        "Plus tard"
+      ],
+      "Preview logs": [
+        "Aperçu des journaux"
+      ],
+      "review your active sessions": [
+        "passez en revue vos sessions actives"
+      ],
+      "Save preferences": [
+        "Enregistrer les préférences"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Afficher/masquer les sous-dossiers de ${ itemName }"
+      ],
+      "Yes, it was me": [
+        "Oui, c'était moi."
       ]
     },
     "Addon": {
@@ -2794,6 +2818,36 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "L'importation du document n'a pas abouti car le format de fichier n'est pas pris en charge."
+      ],
+      "The comment thread wasn't deleted.": [
+        "Le fil de commentaires n'a pas été supprimé."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Le fil de commentaires n'a pas été rouvert : il a été supprimé."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Le fil de commentaires n’a pas été résolu : il a été supprimé."
+      ],
+      "The suggestion wasn't accepted.": [
+        "La suggestion n'a pas été retenue."
+      ],
+      "The suggestion wasn't rejected.": [
+        "La suggestion n'a pas été rejetée."
+      ],
+      "This document is too large to copy. Download it to keep a copy of your work.": [
+        "Ce document est trop volumineux pour être copié. Téléchargez-le afin de conserver une copie de votre travail."
+      ],
+      "Your comment wasn't saved.": [
+        "Votre commentaire n'a pas été enregistré."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Votre réponse n'a pas été enregistrée : le fil de discussion a été supprimé."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Votre suggestion n'a pas été enregistrée ; personne ne peut donc l'accepter ni la rejeter."
       ]
     },
     "Error message": {
@@ -2863,6 +2917,9 @@
       ],
       "Security key": [
         "Clé de sécurité"
+      ],
+      "Still waiting?": [
+        "Vous attendez toujours ?"
       ]
     },
     "fido2: Label": {
@@ -2964,6 +3021,12 @@
       ],
       "Username": [
         "Nom d'utilisateur"
+      ],
+      "App": [
+        "Application"
+      ],
+      "Time": [
+        "Heure"
       ]
     },
     "Hint": {
@@ -2990,6 +3053,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applications ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -3916,6 +3982,73 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Vous pourrez toujours consulter les données de votre propre compte, mais tous les comptes utilisateur seront retirés de votre organisation."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord.",
+        "${ requestCount } nouvelles connexions à votre compte ${ BRAND_NAME } nécessitent votre accord."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Une nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Une tentative de connexion à votre compte ${ BRAND_NAME } a été réalisée avec votre mot de passe. Confirmez qu'il s'agissait bien de vous pour continuer."
+      ],
+      "Accepting invitation…": [
+        "Acceptation de l'invitation…"
+      ],
+      "Can't connect": [
+        "Impossible de se connecter"
+      ],
+      "Converting document...": [
+        "Conversion du document en cours..."
+      ],
+      "Creating new document...": [
+        "Création d'un nouveau document..."
+      ],
+      "Get email updates for comments and suggestions added to your documents.": [
+        "Recevez des notifications par e-mail pour être informé des commentaires et suggestions ajoutés à vos documents."
+      ],
+      "Initializing…": [
+        "Initialisation…"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Aucun appareil ou informations de localisation n'est disponible pour cette connexion. Confirmez uniquement si vous tentez actuellement de vous connecter."
+      ],
+      "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
+        "Aucun document n'a été fourni dans l'URL. Revenez à ${ DRIVE_APP_NAME } et sélectionnez un document."
+      ],
+      "Opening document…": [
+        "Ouverture du document en cours"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Notre assistant IA peut collecter des informations et offrir des solutions rapides avant de transmettre votre demande à un interlocuteur humaine. ${ learnMoreLink }"
+      ],
+      "Preparing editor…": [
+        "Préparation de l'éditeur en cours"
+      ],
+      "Sign-in approved": [
+        "Connexion approuvée"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Une autre personne pourrait connaître votre mot de passe. Changez-le maintenant et ${ reviewSessions } pour vous assurer que personne d'autre n'a accès."
+      ],
+      "Syncing latest changes…": [
+        "Synchronisation des dernières modifications…"
+      ],
+      "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
+        "L'URL que vous avez saisie semble avoir été copiée de manière incorrecte depuis Slack. Lorsque vous copiez des liens longs depuis Slack, cliquez avec le bouton droit de la souris sur le lien, puis sélectionnez « Copier le lien » au lieu de copier directement le texte de l'URL tronquée."
+      ],
+      "This sign-in request is no longer pending": [
+        "Cette demande de connexion n'est plus en attente"
+      ],
+      "Unknown app": [
+        "Application inconnue"
+      ],
+      "View request": [
+        "Afficher la demande"
+      ],
+      "What you wrote:": [
+        "Ce que vous avez écrit :"
       ]
     },
     "Label": {
@@ -4203,6 +4336,15 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
+      ],
+      "Enable email notifications": [
+        "Activer les notifications par e-mail"
+      ],
+      "Include document name in notification": [
+        "Inclure le nom du document dans la notification"
+      ],
+      "Let our AI help with this request": [
+        "Permettez à notre IA vous aider sur cette demande"
       ]
     },
     "Link": {
@@ -4286,6 +4428,9 @@
       ],
       "What’s this?": [
         "Qu'est-ce que c'est ?"
+      ],
+      "Customer Support": [
+        "Service client"
       ]
     },
     "List title": {
@@ -4298,7 +4443,7 @@
         "En savoir plus"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
-        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer d'abonnement."
+        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer votre abonnement."
       ],
       "upgrade for more storage": [
         "changer d'abonnement pour augmenter votre espace de stockage"
@@ -7136,6 +7281,15 @@
       ],
       "Your exposed information": [
         "Vos informations exposées"
+      ],
+      "Are you trying to sign in?": [
+        "Tentez-vous de vous connecter ?"
+      ],
+      "Report issue": [
+        "Signaler un problème"
+      ],
+      "Sign-in blocked": [
+        "Connexion bloquée"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7404,6 +7558,17 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Votre version d'essai se terminera le ${ textDate }. Vous ne serez pas facturé si vous annulez avant le ${ textDate }. ${ action }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "2x Basic usage": [
+        "2x Utilisation basique"
+      ],
+      "Includes:": [
+        "Inclut :"
+      ],
+      "More usage": [
+        "Davantage d'utilisation"
       ]
     }
   }

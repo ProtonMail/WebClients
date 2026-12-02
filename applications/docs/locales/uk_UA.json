@@ -639,6 +639,9 @@
       ],
       "words out of": [
         "слів з"
+      ],
+      "Not now": [
+        "Не зараз"
       ]
     },
     "Addon": {
@@ -740,6 +743,12 @@
       ],
       "Writing assistant seats": [
         "Місця для помічника з написання"
+      ],
+      "Managed Service Provider": [
+        "Постачальник керованих сервісів"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Організації з додатком Managed Service Provider можуть створювати дочірні організації та керувати ними."
       ]
     },
     "Apps dropdown": {
@@ -2754,6 +2763,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Нерозшифровна назва"
+      ],
+      "Could not grant access to the organization key": [
+        "Не вдалося надати доступ до ключа організації"
       ]
     },
     "Error message": {
@@ -3821,6 +3833,15 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Ви все одно зможете переглядати дані власного облікового запису, але всі облікові записи користувачів будуть вилучені з вашої організації."
+      ],
+      "Do you remember your password?": [
+        "Ви пам’ятаєте свій пароль?"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Якщо ви втратили доступ до свого застосунку-автентифікатора, можете скористатися одним із 16 резервних кодів відновлення, наданих під час налаштування двофакторної автентифікації. ${ learnMoreLink }"
+      ],
+      "Initializing…": [
+        "Ініціалізація…"
       ]
     },
     "Label": {
@@ -4155,6 +4176,9 @@
       ],
       "What’s this?": [
         "Що це?"
+      ],
+      "Pay it": [
+        "Оплатити це"
       ]
     },
     "List title": {
@@ -4908,6 +4932,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Ми скануємо \"Темну мережу\", щоб перевірити, чи не було витоку ваших адрес або псевдонімів ${ BRAND_NAME }, і негайно сповіщаємо вас, якщо щось знайдемо."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } письмовий асистент з розширеним доступом"
       ]
     },
     "new_plans: feature highlight": {
@@ -5465,6 +5492,9 @@
       ],
       "Your subscription renews soon": [
         "Ваша передплата незабаром поновлюється"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Остання можливість отримати перший місяць ${ plan } за цією ціною."
       ]
     },
     "Offer fearue": {
@@ -5549,6 +5579,15 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Ваша повна передплата на ${ planTitle } розпочнеться ${ boldEndDate }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Додати спосіб оплати**, щоб і далі користуватися всіма функціями після завершення пробного періоду."
+      ],
+      "Add a payment method": [
+        "Додати спосіб оплати"
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "Ви можете скасувати протягом 30 днів і отримати пропорційне відшкодування."
       ]
     },
     "Page title": {
@@ -5699,6 +5738,9 @@
         "Після цього її буде автоматично продовжено за ${ renewPriceStr } на ${ renewalLength } місяці. Ви можете скасувати передплату в будь-який момент.",
         "Після цього її буде автоматично продовжено за ${ renewPriceStr } на ${ renewalLength } місяців. Ви можете скасувати передплату в будь-який момент.",
         "Після цього її буде автоматично продовжено за ${ renewPriceStr } на ${ renewalLength } місяця. Ви можете скасувати передплату в будь-який момент."
+      ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Переходячи, ви погоджуєтеся з нашими ${ termsLink }."
       ]
     },
     "Placeholder": {
@@ -7136,6 +7178,9 @@
       ],
       "We have sent them an invite to access the item.": [
         "Ми надіслали їм запрошення, щоб отримати доступ до цього елементу."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Додайте резервну електронну адресу або телефон, щоб ви могли скинути пароль, якщо забудете його."
       ]
     },
     "tooltip": {
@@ -7371,6 +7416,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Ваш пробний період закінчиться ${ textDate }. З вас не буде стягнено плату, якщо ви скасуєте передплату до ${ textDate }. ${ action }"
+      ]
+    },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Тепер ви маєте доступ до нового ${ CALENDAR_APP_NAME }. ${ link }"
       ]
     }
   }
