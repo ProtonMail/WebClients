@@ -1440,6 +1440,21 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "υποβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "Όχι, δεν ήμουν εγώ"
+      ],
+      "Resume import": [
+        "Συνέχιση εισαγωγής"
+      ],
+      "Resume in settings": [
+        "Συνέχιση στις ρυθμίσεις"
+      ],
+      "review your active sessions": [
+        "ελέγξτε τις ενεργές συνεδρίες σας"
+      ],
+      "Yes, it was me": [
+        "Ναι, ήμουν εγώ"
       ]
     },
     "Action: Docs": {
@@ -5209,6 +5224,12 @@
       ],
       "Username": [
         "Όνομα Χρήστη"
+      ],
+      "App": [
+        "Εφαρμογή"
+      ],
+      "Time": [
+        "Ώρα"
       ]
     },
     "Heading": {
@@ -5254,6 +5275,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
       ]
     },
     "ICS event error": {
@@ -8311,6 +8335,52 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας.",
+        "${ requestCount } νέες συνδέσεις στον ${ BRAND_NAME } λογαριασμό σας χρειάζονται την έγκρισή σας."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Μία νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Έγινε μια προσπάθεια σύνδεσης στον λογαριασμό σας ${ BRAND_NAME } χρησιμοποιώντας τον κωδικό πρόσβασής σας. Επιβεβαιώστε ότι ήσασταν εσείς για να συνεχίσετε."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Γίνεται εισαγωγή δεδομένων από ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Ο βοηθός μας τεχνητής νοημοσύνης μπορεί να συλλέξει τις πληροφορίες σας και να προσφέρει γρήγορες λύσεις όπου είναι δυνατόν πριν παραδώσει το αίτημά σας σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "Συνεχίστε ή ακυρώστε την εισαγωγή σας"
+      ],
+      "Sign-in approved": [
+        "Η σύνδεση εγκρίθηκε"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Επειδή κάποιος άλλος μπορεί να γνωρίζει τον κωδικό πρόσβασής σας, αλλάξτε τον τώρα και ${ reviewSessions } για να βεβαιωθείτε ότι κανένας άλλος δεν έχει πρόσβαση."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Κάτι πήγε στραβά και η εισαγωγή σας σταμάτησε. Μπορείτε να δοκιμάσετε να τη συνεχίσετε."
+      ],
+      "Storage almost full": [
+        "Χώρος αποθήκευσης σχεδόν πλήρης"
+      ],
+      "This sign-in request is no longer pending": [
+        "Αυτό το αίτημα σύνδεσης δε βρίσκεται πλέον σε εκκρεμότητα"
+      ],
+      "Unknown app": [
+        "Άγνωστη εφαρμογή"
+      ],
+      "View request": [
+        "Προβολή αίτησης"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Ο αποθηκευτικός σας χώρος είναι σχεδόν γεμάτος, γι' αυτό διακόψαμε την εισαγωγή δεδομένων ώστε να υπάρχει χώρος για νέα μηνύματα ηλεκτρονικού ταχυδρομείου. Μπορείτε, ωστόσο, να τη συνεχίσετε μέσω των ρυθμίσεων ή να αναβαθμίσετε το πλάνο σας για να αποκτήσετε περισσότερο αποθηκευτικό χώρο."
       ]
     },
     "info": {
@@ -9242,6 +9312,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Κωδικός πρόσβασης Λογαριασμού ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
       ]
     },
     "Label for contact group color": {
@@ -15202,6 +15275,18 @@
       ],
       "Your import was interrupted": [
         "Η εισαγωγή σας διακόπηκε"
+      ],
+      "Are you trying to sign in?": [
+        "Προσπαθείτε να συνδεθείτε;"
+      ],
+      "Sign-in blocked": [
+        "Η σύνδεση αποκλείστηκε"
+      ],
+      "Your import is paused": [
+        "Η εισαγωγή σας έχει τεθεί σε παύση"
+      ],
+      "Your import is paused to save space": [
+        "Η εισαγωγή σας έχει τεθεί σε παύση για εξοικονόμηση χώρου"
       ]
     },
     "Today icon tooltip in mini calendar": {

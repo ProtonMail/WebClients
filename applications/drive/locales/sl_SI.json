@@ -7300,10 +7300,10 @@
         "Nadgradite ali kadar koli počistite prostor, da prenesete preostalo"
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
-        "Vsi vaši stiki bodo uvoženi, do meje ${ maxContact }.",
-        "Vsi vaši stiki bodo uvoženi, do meje ${ maxContact }.",
-        "Vsi vaši stiki bodo uvoženi, do meje ${ maxContact }.",
-        "Vsi vaši stiki bodo uvoženi, do meje ${ maxContact }."
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }"
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Nato boste vsak ${ renewCycle } mesec prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
@@ -9646,6 +9646,12 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } pomočnik pri pisanju z omejenim dostopom"
+      ],
+      "Vault sharing with up to ${ n } person": [
+        "Delitev trezorja z do ${ n } osebo",
+        "Delitev trezorja z do ${ n } osebama",
+        "Delitev trezorja z do ${ n } osebami",
+        "Delitev trezorja z do ${ n } osebami"
       ]
     },
     "new_plans: feature highlight": {
@@ -11054,16 +11060,16 @@
         "Uredi naslov za izstavitev računa"
       ],
       "The discount is valid for ${ renewalsWithCoupon } renewal.": [
-        "Kupon velja za ${ renewalsWithCoupon } podaljšanje.",
-        "Kupon velja za ${ renewalsWithCoupon } podaljšanji.",
-        "Kupon velja za ${ renewalsWithCoupon } podaljšanja.",
-        "Kupon velja za ${ renewalsWithCoupon } podaljšanj."
+        "Popust velja za ${ renewalsWithCoupon } podaljšanje.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanji.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanja.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanj."
       ],
       "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "Posebno znižana cena velja ${ couponRedemptions } mesec. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
         "Posebno znižana cena velja ${ couponRedemptions } meseca. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
-        "Posebno znižana cena velja ${ couponRedemptions } mesece. Nato se bo samodejno podaljšala za ${ renewPriceStr } vsak mesec. Prekličete lahko kadarkoli.",
-        "Posebno znižana cena velja ${ couponRedemptions } mesecev. Nato se bo samodejno podaljšala za ${ renewPriceStr } vsak mesec. Prekličete lahko kadarkoli."
+        "Posebno znižana cena velja ${ couponRedemptions } mesece. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } mesecev. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli."
       ],
       "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
         "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesec. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
@@ -11076,6 +11082,12 @@
       ],
       "You already have a subscription to this plan. You can change your subscription on ${ subscriptionPlatform }.": [
         "Na ta paket ste že naročeni. Naročnino lahko spremenite na ${ subscriptionPlatform }."
+      ],
+      "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
+        "Posebna znižana cena je veljavna prvi ${ subscriptionLength } mesec.",
+        "Posebna znižana cena je veljavna prva ${ subscriptionLength } meseca.",
+        "Posebna znižana cena je veljavna prve ${ subscriptionLength } mesece.",
+        "Posebna znižana cena je veljavna prvih ${ subscriptionLength } mesecev."
       ]
     },
     "Payments.Error": {
@@ -14459,10 +14471,10 @@
     },
     "meet_2025: Addon": {
       "${ seats } ${ MEET_APP_NAME } seat": [
-        "${ seats } sedež ${ MEET_APP_NAME }",
-        "${ seats } sedeža ${ MEET_APP_NAME }",
-        "${ seats } sedeži ${ MEET_APP_NAME }",
-        "${ seats } sedežev ${ MEET_APP_NAME }"
+        "${ seats } ${ MEET_APP_NAME } uporabniško mesto",
+        "${ seats } ${ MEET_APP_NAME } uporabniški mesti",
+        "${ seats } ${ MEET_APP_NAME } uporabniška mesta",
+        "${ seats } ${ MEET_APP_NAME } uporabniških mest"
       ],
       "${ MEET_APP_NAME } license": [
         "${ MEET_APP_NAME } licenca"
@@ -14479,10 +14491,10 @@
     },
     "meet_2025: Info": {
       "${ seats } seat included": [
-        "${ seats } sedež vključen",
-        "${ seats } sedeža vključena",
-        "${ seats } sedeži vključeni",
-        "${ seats } sedežev vključenih"
+        "${ seats } uporabniško mesto vključeno",
+        "${ seats } uporabniški mesti vključeni",
+        "${ seats } uporabniška mesta vključena",
+        "${ seats } uporabniških mest vključenih"
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Med preskusnim obdobjem imate lahko do ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } mest."
@@ -14512,6 +14524,9 @@
     "Payments.Saved payment method details": {
       "Google Pay - card ending in ${ paymentMethod.Details.Last4 }": [
         "Google Pay - kartica, ki se konča z ${ paymentMethod.Details.Last4 }"
+      ],
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay - kartica, ki se konča s številkami ${ Last4 }"
       ]
     },
     "Filter": {

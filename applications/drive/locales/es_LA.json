@@ -1440,6 +1440,21 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "bajar a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "No, no fui yo."
+      ],
+      "Resume import": [
+        "Reanudar importación"
+      ],
+      "Resume in settings": [
+        "Reanudar en ajustes"
+      ],
+      "review your active sessions": [
+        "revise sus sesiones activas"
+      ],
+      "Yes, it was me": [
+        "Sí, fui yo."
       ]
     },
     "Action: Docs": {
@@ -5209,6 +5224,12 @@
       ],
       "Username": [
         "Nombre de usuario"
+      ],
+      "App": [
+        "Aplicación"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Heading": {
@@ -5254,6 +5275,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicaciones de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -8299,6 +8323,49 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Su prueba gratuita finalizará en ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para mantener los beneficios de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inicio de sesión nuevo en su cuenta de ${ BRAND_NAME } necesita su aprobación.",
+        "${ requestCount } inicios de sesión nuevos en su cuenta de ${ BRAND_NAME } necesitan su aprobación."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inicio de sesión nuevo en su cuenta de ${ BRAND_NAME } necesita su aprobación."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Hubo un intento de inicio de sesión en su cuenta de ${ BRAND_NAME } usando su contraseña. Confirme que es usted para continuar."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hay información sobre el dispositivo o ubicación disponible para este inicio de sesión. Confirme solo si está iniciando sesión ahora mismo."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Nuestro asistente de IA puede recopilar información sobre usted y ofrecer soluciones rápidas cuando sea posible antes de transferir su solicitud a un asesor humano. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "Reanude o cancele la importación"
+      ],
+      "Sign-in approved": [
+        "Inicio de sesión aprobado"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Debido a que alguien puede conocer su contraseña, cámbiela ahora y ${ reviewSessions } para asegurarse de que nadie más tiene acceso."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Algo salió mal y la importación se detuvo. Puede intentar reanudarla."
+      ],
+      "Storage almost full": [
+        "Almacenamiento casi lleno"
+      ],
+      "This sign-in request is no longer pending": [
+        "Ya no está pendiente esta solicitud de inicio de sesión"
+      ],
+      "Unknown app": [
+        "Aplicación desconocida"
+      ],
+      "View request": [
+        "Ver la solicitud"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Su almacenamiento está casi lleno así que hemos pausado la importación para dejar espacio para correos electrónicos nuevos. Puede reanudarla en los ajustes o actualizar su cuenta para obtener más almacenamiento."
       ]
     },
     "info": {
@@ -9233,6 +9300,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Contraseña de la cuenta de ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Permita a nuestra IA ayudar con esta solicitud"
       ]
     },
     "Label for contact group color": {
@@ -15346,6 +15416,18 @@
       ],
       "Your import was interrupted": [
         "La importación fue interrumpida"
+      ],
+      "Are you trying to sign in?": [
+        "¿Está intentando iniciar sesión?"
+      ],
+      "Sign-in blocked": [
+        "Inicio de sesión bloqueado"
+      ],
+      "Your import is paused": [
+        "La importación está pausada"
+      ],
+      "Your import is paused to save space": [
+        "La importación está pausada para ahorrar espacio"
       ]
     },
     "Today icon tooltip in mini calendar": {

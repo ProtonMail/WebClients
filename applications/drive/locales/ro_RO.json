@@ -1447,6 +1447,21 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "retrogradați la ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "Nu, nu am fost eu"
+      ],
+      "Resume import": [
+        "Reluare importare"
+      ],
+      "Resume in settings": [
+        "Reluare în setări"
+      ],
+      "review your active sessions": [
+        "revizuiți-vă sesiunile active"
+      ],
+      "Yes, it was me": [
+        "Da, eu am fost"
       ]
     },
     "Action: Docs": {
@@ -5258,6 +5273,12 @@
       ],
       "Username": [
         "Nume de utilizator"
+      ],
+      "App": [
+        "Aplicație"
+      ],
+      "Time": [
+        "Ora"
       ]
     },
     "Heading": {
@@ -5306,6 +5327,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -8437,6 +8461,53 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Perioada de probare gratuită se va încheia peste ${ daysRemainingText }. ${ subscribeLink } înainte de ${ trialEndsOnFormatted } pentru a păstra beneficiile din ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "O nouă autentificare în contul ${ BRAND_NAME } vă necesită aprobarea."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Cineva a încercat să vă acceseze contul ${ BRAND_NAME } folosind parola. Confirmați-vă pentru a continua."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Se importă datele de la ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Nu sunt disponibile detalii despre dispozitiv sau loc pentru această autentificare. Confirmați doar dacă vă autentificați chiar acum."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Asistentul nostru bazat pe inteligență artificială poate colecta informații de la dumneavoastră și vă poate oferi soluții rapide, acolo unde este posibil, înainte de a transmite solicitarea către un consultant uman. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "Reluați sau anulați importarea."
+      ],
+      "Sign-in approved": [
+        "Autentificare aprobată"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Întrucât este posibil ca și altcineva să vă cunoască parola, schimbați-o acum și ${ reviewSessions } pentru a vă asigura că nimeni altcineva nu are acces."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Ceva nu a mers bine, iar importarea s-a oprit. Puteți reîncerca."
+      ],
+      "Storage almost full": [
+        "Spațiu de stocare aproape plin."
+      ],
+      "This sign-in request is no longer pending": [
+        "Această solicitare de autentificare nu mai este în așteptare."
+      ],
+      "Unknown app": [
+        "Aplicație necunoscută"
+      ],
+      "View request": [
+        "Vizualizare solicitare"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Spațiul de stocare este aproape plin, astfel că importarea s-a întrerupt pentru a face loc unor mesaje noi. O puteți relua oricând din setări sau puteți modifica planul pentru a obține mai mult spațiu de stocare."
       ]
     },
     "info": {
@@ -9374,6 +9445,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Parolă cont ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
       ]
     },
     "Label for contact group color": {
@@ -15571,6 +15645,18 @@
       ],
       "Your import was interrupted": [
         "Importarea a fost întreruptă"
+      ],
+      "Are you trying to sign in?": [
+        "Încercați să vă autentificați?"
+      ],
+      "Sign-in blocked": [
+        "Autentificare blocată"
+      ],
+      "Your import is paused": [
+        "Importarea este suspendată"
+      ],
+      "Your import is paused to save space": [
+        "Importarea s-a suspendat pentru a salva spațiul"
       ]
     },
     "Today icon tooltip in mini calendar": {

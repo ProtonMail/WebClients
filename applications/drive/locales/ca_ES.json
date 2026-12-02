@@ -1421,7 +1421,7 @@
         "Descarta la notificació"
       ],
       "Go to today": [
-        "Va a avui"
+        "Ves a avui"
       ],
       "Next contact": [
         "Següent contacte"
@@ -1440,6 +1440,21 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "baixeu de categoria a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "No, no he estat jo"
+      ],
+      "Resume import": [
+        "Repreneu la importació"
+      ],
+      "Resume in settings": [
+        "Repreneu-ho a les preferències"
+      ],
+      "review your active sessions": [
+        "reviseu les vostres sessions actives"
+      ],
+      "Yes, it was me": [
+        "Sí, era jo"
       ]
     },
     "Action: Docs": {
@@ -5209,6 +5224,12 @@
       ],
       "Username": [
         "Nom d'usuari"
+      ],
+      "App": [
+        "Applicació"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Heading": {
@@ -5254,6 +5275,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applicacions de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -8311,6 +8335,52 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "La vostra prova gratuïta acabarà d'aquí a ${ daysRemainingText }. ${ subscribeLink } abans del ${ trialEndsOnFormatted } per mantenir els vostres avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació.",
+        "${ requestCount } inicis de sessió nous al vostre compte de ${ BRAND_NAME } necessiten la vostra aprovació."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "S'ha intentat un inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que heu estat vosaltres per continuar."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "S'estan important les vostres dades des de ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hi ha cap detall disponible sobre el dispositiu ni la ubicació d'aquest inici de sessió. Confirmeu-lo només si esteu iniciant la sessió ara mateix."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "El nostre assistent d'IA us pot demanar informació i oferir solucions ràpides sempre que sigui possible abans de passar la vostra sol·licitud a un assessor humà. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "Repreneu o cancel·leu la importació"
+      ],
+      "Sign-in approved": [
+        "S'ha aprovat l'inici de sessió"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per assegurar-vos que ningú més hi tingui accés."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "S'ha produït un error i la importació s'ha aturat. Podeu intentar reprendre-la."
+      ],
+      "Storage almost full": [
+        "L'emmagatzematge és gairebé ple"
+      ],
+      "This sign-in request is no longer pending": [
+        "Aquesta sol·licitud d'inici de sessió ja no està pendent"
+      ],
+      "Unknown app": [
+        "Aplicació desconeguda"
+      ],
+      "View request": [
+        "Visualitzeu la sol·licitud"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "L'emmagatzematge és gairebé ple i hem pausat la importació per deixar espai per als correus electrònics nous. Podeu reprendre-la igualment a la configuració o millorar el pla per obtenir més espai d'emmagatzematge."
       ]
     },
     "info": {
@@ -9245,6 +9315,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Contrasenya del compte de ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
       ]
     },
     "Label for contact group color": {
@@ -15262,6 +15335,18 @@
       ],
       "Your import was interrupted": [
         "S'ha interromput la importació"
+      ],
+      "Are you trying to sign in?": [
+        "Esteu intentant iniciar la sessió?"
+      ],
+      "Sign-in blocked": [
+        "S'ha bloquejat l'inici de sessió"
+      ],
+      "Your import is paused": [
+        "La importació s'ha pausat"
+      ],
+      "Your import is paused to save space": [
+        "La importació s'ha posat en pausa per estalviar espai"
       ]
     },
     "Today icon tooltip in mini calendar": {

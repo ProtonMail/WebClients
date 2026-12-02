@@ -1428,6 +1428,21 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "effettua il downgrade a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "No, non ero io"
+      ],
+      "Resume import": [
+        "Riprendi l'importazione"
+      ],
+      "Resume in settings": [
+        "Riprendi nelle impostazioni"
+      ],
+      "review your active sessions": [
+        "esamina le tue sessioni attive"
+      ],
+      "Yes, it was me": [
+        "Sì, ero io"
       ]
     },
     "Action: Docs": {
@@ -5166,6 +5181,12 @@
       ],
       "Username": [
         "Utente"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Ora"
       ]
     },
     "Heading": {
@@ -5211,6 +5232,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "App ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -8186,6 +8210,52 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "La tua prova gratuita terminerà tra ${ daysRemainingText }. Iscriviti a ${ subscribeLink } prima di ${ trialEndsOnFormatted } per mantenere i tuoi vantaggi di ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione.",
+        "${ requestCount } nuovi accessi al tuo account ${ BRAND_NAME } necessitano della tua approvazione."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "È stato effettuato un tentativo di accesso al tuo account ${ BRAND_NAME } utilizzando la tua password. Conferma di essere tu per continuare."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importazione dei tuoi dati da ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Per questo accesso non sono disponibili informazioni sul dispositivo o sulla posizione. Conferma solo se stai effettuando l'accesso ora."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Il nostro assistente IA potrebbe raccogliere informazioni su di te e offrire soluzioni rapide, ove possibile, prima d'inoltrare la tua richiesta a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "Riprendi o annulla l'importazione"
+      ],
+      "Sign-in approved": [
+        "Accesso approvato"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Poiché qualcun altro potrebbe conoscere la tua password, cambiala ora e ${ reviewSessions } per assicurarti che nessun altro abbia accesso."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Si è verificato un errore e l'importazione si è interrotta. Puoi provare a riprenderla."
+      ],
+      "Storage almost full": [
+        "Spazio di archiviazione quasi pieno"
+      ],
+      "This sign-in request is no longer pending": [
+        "Questa richiesta di accesso non è più in sospeso"
+      ],
+      "Unknown app": [
+        "App sconosciuta"
+      ],
+      "View request": [
+        "Visualizza richiesta"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Lo spazio di archiviazione è quasi pieno, quindi l'importazione è stata messa in pausa per fare spazio alle nuove email. Puoi comunque riprenderla nelle impostazioni oppure effettuare l'upgrade per ottenere più spazio di archiviazione."
       ]
     },
     "info": {
@@ -9117,6 +9187,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Password dell'account ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Lascia che la nostra IA ti aiuti con questa richiesta"
       ]
     },
     "Label for contact group color": {
@@ -9293,7 +9366,7 @@
         "Annulla l'importazione nelle impostazioni"
       ],
       "Resume or cancel your import in settings": [
-        "Riprendi o annulla l'importazione nelle impostazioni."
+        "Riprendi o annulla l'importazione nelle impostazioni"
       ]
     },
     "List title": {
@@ -15182,6 +15255,18 @@
       ],
       "Your import was interrupted": [
         "L'importazione è stata interrotta"
+      ],
+      "Are you trying to sign in?": [
+        "Stai cercando di accedere?"
+      ],
+      "Sign-in blocked": [
+        "Accesso bloccato"
+      ],
+      "Your import is paused": [
+        "L'importazione è in pausa"
+      ],
+      "Your import is paused to save space": [
+        "L'importazione è in pausa per risparmiare spazio"
       ]
     },
     "Today icon tooltip in mini calendar": {

@@ -1440,6 +1440,21 @@
       ],
       "Previous contact": [
         "Forrige kontakt"
+      ],
+      "No, it wasn't me": [
+        "Nei, det var ikke meg"
+      ],
+      "Resume import": [
+        "Gjenoppta import"
+      ],
+      "Resume in settings": [
+        "Gjenoppta i innstillinger"
+      ],
+      "review your active sessions": [
+        "gjennomgå dine aktive økter"
+      ],
+      "Yes, it was me": [
+        "Ja, det var meg"
       ]
     },
     "Action: Docs": {
@@ -5203,6 +5218,12 @@
       ],
       "Username": [
         "Brukernavn"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tidspunkt"
       ]
     },
     "Heading": {
@@ -5248,6 +5269,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apper"
       ]
     },
     "ICS event error": {
@@ -8278,6 +8302,52 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Din gratis prøveperiode avsluttes om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for å beholde dine ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } fordeler."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg.",
+        "${ requestCount } nye pålogginger på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Et påloggingsforsøk på ${ BRAND_NAME }-kontoen ble gjort med passordet ditt. Bekreft at det var deg for å fortsette."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerer dine data fra ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Ingen informasjon om enhet eller sted er tilgjengelig for denne påloggingen. Bekreft bare hvis du logger på akkurat nå."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Vår KI-assistent kan samle inn informasjon fra deg og tilby raske løsninger der det er mulig før du overleverer forespørselen din til en menneskelig rådgiver. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "Gjenoppta eller avbryt importen"
+      ],
+      "Sign-in approved": [
+        "Pålogging godkjent"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Siden noen andre kanskje kjenner passordet ditt, endre det nå og ${ reviewSessions } for å sikre at ingen andre har tilgang."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Noe gikk galt og importen din stoppet. Du kan prøve å gjenoppta den."
+      ],
+      "Storage almost full": [
+        "Lagringsplassen er nesten full"
+      ],
+      "This sign-in request is no longer pending": [
+        "Denne påloggingsforespørselen venter ikke lenger"
+      ],
+      "Unknown app": [
+        "Ukjent app"
+      ],
+      "View request": [
+        "Vis forespørsel"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Lagringsplassen din er nesten full, så vi har satt importen din på pause for å ha plass til nye e-poster. Du kan likevel gjenoppta den i innstillingene, eller oppgradere for å få mer lagringsplass."
       ]
     },
     "info": {
@@ -9209,6 +9279,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Passord for ${ BRAND_NAME }-kontoen"
+      ],
+      "Let our AI help with this request": [
+        "La vår KI hjelpe med denne forespørselen"
       ]
     },
     "Label for contact group color": {
@@ -15286,6 +15359,18 @@
       ],
       "Captcha": [
         "CAPTCHA"
+      ],
+      "Are you trying to sign in?": [
+        "Prøver du å logge på?"
+      ],
+      "Sign-in blocked": [
+        "Pålogging blokkert"
+      ],
+      "Your import is paused": [
+        "Importen er satt på vent"
+      ],
+      "Your import is paused to save space": [
+        "Importen din er satt på vent for å spare plass"
       ]
     },
     "Today icon tooltip in mini calendar": {

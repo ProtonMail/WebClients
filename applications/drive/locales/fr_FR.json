@@ -1307,7 +1307,7 @@
         "Disposition en liste"
       ],
       "Select rating ${ n } out of ${ to }": [
-        "Choisir une note entre ${ n } et ${ to }"
+        "Sélectionnez une note entre ${ n } et ${ to }"
       ],
       "Send Feedback": [
         "Envoyer un commentaire"
@@ -1422,6 +1422,36 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to today": [
+        "Aller à aujourd'hui"
+      ],
+      "Next contact": [
+        "Contact suivant"
+      ],
+      "No, it wasn't me": [
+        "Non, ce n'était pas moi."
+      ],
+      "Preview logs": [
+        "Aperçu des journaux"
+      ],
+      "Previous contact": [
+        "Contact précédent"
+      ],
+      "Resume import": [
+        "Reprendre l'importation"
+      ],
+      "Resume in settings": [
+        "Reprendre dans les paramètres"
+      ],
+      "review your active sessions": [
+        "passez en revue vos sessions actives"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Afficher/masquer les sous-dossiers de ${ itemName }"
+      ],
+      "Yes, it was me": [
+        "Oui, c'était moi."
       ]
     },
     "Action: Docs": {
@@ -5023,6 +5053,9 @@
       ],
       "Touch your security key.": [
         "Touchez votre clé de sécurité."
+      ],
+      "Still waiting?": [
+        "Vous attendez toujours ?"
       ]
     },
     "fido2: Label": {
@@ -5144,6 +5177,12 @@
       ],
       "Username": [
         "Nom d'utilisateur"
+      ],
+      "App": [
+        "Application"
+      ],
+      "Time": [
+        "Heure"
       ]
     },
     "Heading": {
@@ -5189,6 +5228,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applications ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -8210,6 +8252,49 @@
       ],
       "Your import is paused. Upgrade now to bring the rest of your files over.": [
         "Votre importation a été interrompue. Changez d'abonnement maintenant pour pouvoir transférer le reste de vos fichiers"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord.",
+        "${ requestCount } nouvelles connexions à votre compte ${ BRAND_NAME } nécessitent votre accord."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Une nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Une tentative de connexion à votre compte ${ BRAND_NAME } a été réalisée avec votre mot de passe. Confirmez qu'il s'agissait bien de vous pour continuer."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Aucun appareil ou informations de localisation n'est disponible pour cette connexion. Confirmez uniquement si vous tentez actuellement de vous connecter."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Notre assistant IA peut collecter des informations et offrir des solutions rapides avant de transmettre votre demande à un interlocuteur humaine. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "Reprendre ou annuler votre importation"
+      ],
+      "Sign-in approved": [
+        "Connexion approuvée"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Une autre personne pourrait connaître votre mot de passe. Changez-le maintenant et ${ reviewSessions } pour vous assurer que personne d'autre n'a accès."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Une erreur s'est produite et votre importation a été arrêtée. Vous pouvez essayer de la relancer."
+      ],
+      "Storage almost full": [
+        "Espace de stockage presque plein"
+      ],
+      "This sign-in request is no longer pending": [
+        "Cette demande de connexion n'est plus en attente"
+      ],
+      "Unknown app": [
+        "Application inconnue"
+      ],
+      "View request": [
+        "Afficher la demande"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Votre espace de stockage est presque plein, nous avons donc mis votre importation en pause afin de laisser de la place pour des nouveaux e-mails. Vous pouvez quand même la reprendre dans les paramètres, ou changer d'abonnement pour obtenir davantage d'espace."
       ]
     },
     "info": {
@@ -9144,6 +9229,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Mot de passe du compte ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Permettez à notre IA vous aider sur cette demande"
       ]
     },
     "Label for contact group color": {
@@ -9318,6 +9406,9 @@
       ],
       "Cancel your import in settings": [
         "Annulez votre importation dans les paramètres"
+      ],
+      "Customer Support": [
+        "Service client"
       ]
     },
     "List title": {
@@ -9354,7 +9445,7 @@
         "En savoir plus"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
-        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer d'abonnement."
+        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer votre abonnement."
       ],
       "upgrade for more storage": [
         "changer d'abonnement pour augmenter votre espace de stockage"
@@ -15229,6 +15320,18 @@
       ],
       "Your import was interrupted": [
         "Votre importation a été interrompue"
+      ],
+      "Are you trying to sign in?": [
+        "Tentez-vous de vous connecter ?"
+      ],
+      "Sign-in blocked": [
+        "Connexion bloquée"
+      ],
+      "Your import is paused": [
+        "Votre importation est en pause"
+      ],
+      "Your import is paused to save space": [
+        "Votre importation est en pause pour économiser de l'espace."
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16265,6 +16368,9 @@
       ],
       "Users": [
         "Utilisateurs"
+      ],
+      "Subscribers only": [
+        "Abonnés uniquement"
       ]
     },
     "bf2023: Action": {
@@ -16285,6 +16391,17 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Passer à un abonnement inférieur à ${ passBasicPlanTitle }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "2x Basic usage": [
+        "2x Utilisation basique"
+      ],
+      "Includes:": [
+        "Inclut :"
+      ],
+      "More usage": [
+        "Davantage d'utilisation"
       ]
     }
   }

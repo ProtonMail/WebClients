@@ -1440,6 +1440,21 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "${ PLAN_NAMES[PLANS.PASS_BASIC] } tarifesine düşür"
+      ],
+      "No, it wasn't me": [
+        "Hayır, ben değildim"
+      ],
+      "Resume import": [
+        "İçe aktarmayı sürdür"
+      ],
+      "Resume in settings": [
+        "Ayarlarda sürdür"
+      ],
+      "review your active sessions": [
+        "aktif oturumlarınızı gözden geçirin"
+      ],
+      "Yes, it was me": [
+        "Evet, bendim"
       ]
     },
     "Action: Docs": {
@@ -5209,6 +5224,12 @@
       ],
       "Username": [
         "Kullanıcı adı"
+      ],
+      "App": [
+        "Uygulama"
+      ],
+      "Time": [
+        "Zaman"
       ]
     },
     "Heading": {
@@ -5254,6 +5275,9 @@
       ],
       "SMS": [
         "Kısa mesaj"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
       ]
     },
     "ICS event error": {
@@ -8311,6 +8335,52 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Ücretsiz deneme süreniz ${ daysRemainingText } sonra bitecek. ${ trialEndsOnFormatted } önce ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerinizi korumak için ${ subscribeLink }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılacak yeni bir oturum açma işlemi için onayınız gerekiyor."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. Devam etmek için bu işlemin sizin tarafınızdan yapıldığını onaylayın."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail } üzerindeki verileriniz içe aktarılıyor."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Bu oturum açma işlemi için herhangi bir aygıt veya konum bilgisi mevcut değil. Yalnızca şu anda oturum açıyorsanız bunu onaylayın."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Yapay zeka asistanımız talebinizi bir danışmana iletmeden önce sizden bilgi toplayabilir ve mümkün olduğunda hızlı çözümler sunabilir. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "İçe aktarmayı sürdür veya iptal et"
+      ],
+      "Sign-in approved": [
+        "Oturum açma onaylandı"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve ${ reviewSessions } bölümünü kontrol ederek başka kimsenin erişimi olmadığından emin olun."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Bir sorun oluştu ve içe aktarma işlemi durdu. İşlemi sürdürmeyi deneyebilirsiniz."
+      ],
+      "Storage almost full": [
+        "Depolama alanı neredeyse doldu"
+      ],
+      "This sign-in request is no longer pending": [
+        "Bu oturum açma isteği artık beklemede değil"
+      ],
+      "Unknown app": [
+        "Bilinmeyen uygulama"
+      ],
+      "View request": [
+        "İsteği görüntüle"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Depolama alanınız neredeyse doldu. Bu nedenle yeni e-postalar için yer açmak amacıyla içe aktarma işleminizi duraklattık. İsterseniz ayarlardan bu işlemi sürdürebilir veya daha fazla depolama alanı elde etmek için tarifenizi yükseltebilirsiniz."
       ]
     },
     "info": {
@@ -9242,6 +9312,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "${ BRAND_NAME } hesabı parolası"
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
       ]
     },
     "Label for contact group color": {
@@ -15298,6 +15371,18 @@
       ],
       "Your import was interrupted": [
         "İçe aktarma işleminiz kesintiye uğradı"
+      ],
+      "Are you trying to sign in?": [
+        "Oturum açmaya mı çalışıyorsunuz?"
+      ],
+      "Sign-in blocked": [
+        "Oturum açma engellendi"
+      ],
+      "Your import is paused": [
+        "İçe aktarma işleminiz duraklatıldı"
+      ],
+      "Your import is paused to save space": [
+        "Yer kazanmak için içe aktarma işlemi duraklatıldı"
       ]
     },
     "Today icon tooltip in mini calendar": {

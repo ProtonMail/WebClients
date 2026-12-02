@@ -1386,6 +1386,18 @@
       ],
       "Previous contact": [
         "Contacto anterior"
+      ],
+      "No, it wasn't me": [
+        "Não, não fui eu"
+      ],
+      "Resume import": [
+        "Continuar importação"
+      ],
+      "Resume in settings": [
+        "Retomar nas definições"
+      ],
+      "Yes, it was me": [
+        "Sim, fui eu"
       ]
     },
     "Actions": {
@@ -4775,6 +4787,12 @@
       ],
       "Username": [
         "Nome de utilizador"
+      ],
+      "App": [
+        "Aplicação"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Heading": {
@@ -4820,6 +4838,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicações de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -7562,6 +7583,21 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "O seu período de testes gratuito termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter os seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "O nosso assistente AI pode recolher informações suas e, se possível, sugerir soluções rápidas; caso contrário, o seu pedido é passado para um funciona´rio humano. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Autenticação aprovada"
+      ],
+      "Storage almost full": [
+        "Armazenamento que cheio"
+      ],
+      "Unknown app": [
+        "Aplicação desconhecida"
+      ],
+      "View request": [
+        "Ver pedido"
       ]
     },
     "info": {
@@ -8475,6 +8511,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Palavra-passe da conta ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Deixe que a nossa AI ajude com este pedido"
       ]
     },
     "Label for contact group color": {
@@ -14138,6 +14177,15 @@
       ],
       "Nothing to import": [
         "Nada para importar"
+      ],
+      "Are you trying to sign in?": [
+        "Está a tentar registar-se"
+      ],
+      "Sign-in blocked": [
+        "Autenticação bloqueada"
+      ],
+      "Your import is paused": [
+        "A sua importação está pausada"
       ]
     },
     "Today icon tooltip in mini calendar": {

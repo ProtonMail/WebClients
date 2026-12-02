@@ -1437,6 +1437,21 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "fazer o downgrade para o ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "Não, não fui eu"
+      ],
+      "Resume import": [
+        "Retomar importação"
+      ],
+      "Resume in settings": [
+        "Retomar nas configurações"
+      ],
+      "review your active sessions": [
+        "revise suas sessões ativas"
+      ],
+      "Yes, it was me": [
+        "Sim, era eu"
       ]
     },
     "Action: Docs": {
@@ -4619,6 +4634,18 @@
       ],
       "Some invitations could not be loaded": [
         "Não foi possível carregar alguns convites"
+      ],
+      "Failed to get invitee keys": [
+        "Falha ao obter as chaves do convidado"
+      ],
+      "Failed to load the membership": [
+        "Falha ao carregar a associação"
+      ],
+      "Failed to load the membership data": [
+        "Falha ao carregar os dados da associação"
+      ],
+      "Failed to verify membership": [
+        "Falha ao verificar a associação"
       ]
     },
     "error": {
@@ -5041,6 +5068,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Este navegador não suporta chaves de segurança. Tente um navegador diferente."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "A solicitação da chave de segurança foi cancelada ou expirou. Tente novamente."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Seu dispositivo não conseguiu concluir a solicitação da chave de segurança. Tente novamente ou use outro método de login."
       ]
     },
     "fido2: Info": {
@@ -5179,6 +5212,12 @@
       ],
       "Username": [
         "Nome de usuário"
+      ],
+      "App": [
+        "Aplicativo"
+      ],
+      "Time": [
+        "Horário"
       ]
     },
     "Heading": {
@@ -5224,6 +5263,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Apps do ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -8203,6 +8245,61 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Sua avaliação gratuita termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
+        "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Um novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Uma tentativa de login na sua conta ${ BRAND_NAME } foi feita usando sua senha. Confirme que foi você para continuar."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importando seus dados de ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Não há detalhes de dispositivo ou localização disponíveis para este login. Só confirme se você estiver fazendo login agora."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Nosso assistente de IA pode coletar informações suas e oferecer soluções rápidas, quando possível, antes de encaminhar sua solicitação a um atendente humano. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "Retome ou cancele sua importação"
+      ],
+      "Sign-in approved": [
+        "Login aprovado"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Como outra pessoa pode saber sua senha, altere-a agora e ${ reviewSessions } para garantir que ninguém mais tenha acesso."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Algo deu errado e sua importação parou. Você pode tentar retomá-la."
+      ],
+      "Storage almost full": [
+        "Armazenamento quase cheio"
+      ],
+      "This sign-in request is no longer pending": [
+        "Esta solicitação de login não está mais pendente"
+      ],
+      "Unknown app": [
+        "Aplicativo desconhecido"
+      ],
+      "View request": [
+        "Ver solicitação"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Seu acesso será restringido em breve. ${ subscribeLink } para manter ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefícios ou ${ downgradeLink }."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Sua importação começou, mas será pausada quando seu armazenamento estiver cheio. Faça upgrade agora para trazer todos os seus arquivos."
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "Sua importação está pausada. Faça upgrade agora para trazer o restante dos seus arquivos."
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Seu armazenamento está quase cheio, então pausamos sua importação para deixar espaço para novos e-mails. Você pode retomá-la mesmo assim nas configurações ou fazer upgrade para obter mais armazenamento."
       ]
     },
     "info": {
@@ -9137,6 +9234,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Senha da conta da ${ BRAND_NAME }"
+      ],
+      "Let our AI help with this request": [
+        "Deixe nossa IA ajudar com esta solicitação"
       ]
     },
     "Label for contact group color": {
@@ -10439,6 +10539,9 @@
       ],
       "${ Brand } ending in ${ Last4 }": [
         "${ Brand } com final ${ Last4 }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuito para sempre para pequenas equipes compartilharem contas com segurança e gerenciarem usuários."
       ]
     },
     "new_plans: Subtext": {
@@ -11671,6 +11774,9 @@
       ],
       "No reporting": [
         "Nenhum relatório"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "O ${ passBasicPlanTitle } é gratuito. Sua conta continua ativa. Suas senhas, chaves de acesso e notas ficam seguras no seu cofre, prontas para o preenchimento automático."
       ]
     },
     "PassFamilyPlan2024": {
@@ -15229,6 +15335,18 @@
       ],
       "Your import was interrupted": [
         "Sua importação foi interrompida"
+      ],
+      "Are you trying to sign in?": [
+        "Você está tentando fazer login?"
+      ],
+      "Sign-in blocked": [
+        "Login bloqueado"
+      ],
+      "Your import is paused": [
+        "Sua importação está pausada"
+      ],
+      "Your import is paused to save space": [
+        "Sua importação foi pausada para economizar espaço"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15359,6 +15477,12 @@
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
         "Seu arquivo de recuperação está desatualizada. Baixe uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crie uma frase de recuperação para poder recuperar seus dados caso esqueça sua senha."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Alguns dos seus dados estão bloqueados. Use um método de recuperação para desbloqueá-los."
       ]
     },
     "tooltip": {

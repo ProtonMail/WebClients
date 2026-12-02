@@ -1437,6 +1437,21 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "nedgradera till ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "Nej, det var inte jag"
+      ],
+      "Resume import": [
+        "Återuppta import"
+      ],
+      "Resume in settings": [
+        "Återuppta i inställningar"
+      ],
+      "review your active sessions": [
+        "granska dina aktiva sessioner"
+      ],
+      "Yes, it was me": [
+        "Ja, det var jag"
       ]
     },
     "Action: Docs": {
@@ -5072,6 +5087,9 @@
       ],
       "Still waiting?": [
         "Väntar du fortfarande?"
+      ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -5193,6 +5211,12 @@
       ],
       "Username": [
         "Användarnamn"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tid"
       ]
     },
     "Heading": {
@@ -5238,6 +5262,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
       ]
     },
     "ICS event error": {
@@ -8208,6 +8235,37 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande.",
+        "${ requestCount } nya inloggningar till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Ett inloggningsförsök till ditt ${ BRAND_NAME }-konto gjordes med ditt lösenord. Bekräfta att det var du för att fortsätta."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerar din data från ${ fromEmail }."
+      ],
+      "Resume or cancel your import": [
+        "Återuppta eller avbryt din import"
+      ],
+      "Sign-in approved": [
+        "Inloggning godkänd"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Eftersom någon annan kan känna till ditt lösenord bör du byta det nu och ${ reviewSessions } för att säkerställa att ingen annan har åtkomst."
+      ],
+      "Storage almost full": [
+        "Lagringsutrymme nästan fullt"
+      ],
+      "Unknown app": [
+        "Okänd app"
+      ],
+      "View request": [
+        "Visa förfrågan"
       ]
     },
     "info": {
@@ -9139,6 +9197,9 @@
       ],
       "${ BRAND_NAME } Account password": [
         "${ BRAND_NAME } kontolösenord"
+      ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
       ]
     },
     "Label for contact group color": {
@@ -15183,6 +15244,18 @@
       ],
       "Your import was interrupted": [
         "Din import avbröts"
+      ],
+      "Are you trying to sign in?": [
+        "Försöker du logga in?"
+      ],
+      "Sign-in blocked": [
+        "Inloggning blockerad"
+      ],
+      "Your import is paused": [
+        "Din import är pausad"
+      ],
+      "Your import is paused to save space": [
+        "Din import har pausats för att spara utrymme"
       ]
     },
     "Today icon tooltip in mini calendar": {

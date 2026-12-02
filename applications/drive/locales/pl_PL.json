@@ -1949,6 +1949,9 @@
       ],
       "Amount due now": [
         "Do zapłaty teraz"
+      ],
+      "Amount due": [
+        "Kwota do zapłaty"
       ]
     },
     "Collapsible tooltip": {
@@ -4210,6 +4213,12 @@
       ],
       "Something went wrong, please try again later": [
         "Coś poszło nie tak. Spróbuj ponownie później"
+      ],
+      "A contact with this email address already exists": [
+        "Istnieje już kontakt o tym adresie e-mail"
+      ],
+      "Could not grant access to the organization key": [
+        "Nie udało się przyznać dostępu do klucza organizacji"
       ]
     },
     "Error importing calendar": {
@@ -7671,6 +7680,12 @@
       ],
       "You have an open invoice ${ payInvoiceLink }": [
         "Masz otwartą fakturę ${ payInvoiceLink }"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Zniżki są ustalane na podstawie standardowych cen za miesiąc. Po zakończeniu cyklu rozliczeniowego subskrypcja zostanie odnowiona z uwzględnieniem standardowej ceny za rok."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
       ]
     },
     "info": {
@@ -9824,6 +9839,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
       ]
     },
     "new_plans: feature highlight": {
@@ -11085,6 +11103,9 @@
       ],
       "If you continue after your trial,": [
         "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ]
     },
     "Option": {
@@ -11410,6 +11431,9 @@
       ],
       "This subscription can’t be completed right now. Please try again.": [
         "W tej chwili nie można sfinalizować tej subskrypcji. Spróbuj ponownie."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Zmiana planu jest niemożliwa z następujących powodów:"
       ]
     },
     "Payments.Error": {
@@ -11433,6 +11457,9 @@
       ],
       "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
         "Nie udało się zainicjować ${ IDEAL_WERO_BRAND_NAME }. Spróbuj ponownie później."
+      ],
+      "Please enter the account holder name": [
+        "Podaj nazwę właściciela konta"
       ]
     },
     "Payments.ModificationWarning": {
@@ -14677,6 +14704,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Dodaj metodę odzyskiwania danych, aby odblokować dostęp do danych w przypadku zapomnienia hasła."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Utwórz hasło odzyskiwania, aby móc odzyskać dane jeśli zapomnisz hasła."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Niektóre dane są zablokowane. Aby je odblokować, skorzystaj z metody odzyskiwania."
       ]
     },
     "tooltip": {
@@ -15639,6 +15675,11 @@
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
         "Potwierdzając, upoważniasz ${ BRAND_NAME } oraz Stripe, naszego dostawcę usług płatniczych, do pobierania przyszłych opłat za subskrypcję z tego konta bankowego metodą SEPA Direct Debit, a także upoważniasz swój bank do obciążenia tego konta tymi opłatami. Pierwsza opłata zostanie pobrana teraz przez ${ IDEAL_WERO_BRAND_NAME }. Twój plan będzie automatycznie odnawiany do momentu anulowania; przed każdym pobraniem opłaty poinformujemy Cię o tym. W przypadku realizacji polecenia zapłaty możesz wystąpić do swojego banku o zwrot środków w ciągu 8 tygodni od daty obciążenia, zgodnie z warunkami umowy zawartej z bankiem. Nie dotyczy to płatności na rzecz ${ IDEAL_WERO_BRAND_NAME }, której dokonujesz teraz."
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Zmiana adresu rozliczeniowego może wpłynąć na wysokość podatków naliczanych na przyszłych fakturach."
       ]
     }
   }
