@@ -6,21 +6,14 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import Toggle from '../../components/toggle/Toggle';
 
 interface Props {
-    showDisclaimer: boolean;
     showOptOut: boolean;
     aiAgentConsent: boolean;
     onAIAgentConsentChange: (value: boolean) => void;
     disabled?: boolean;
 }
 
-const BugModalAIAgentConsent = ({
-    showDisclaimer,
-    showOptOut,
-    aiAgentConsent,
-    onAIAgentConsentChange,
-    disabled,
-}: Props) => {
-    if (!showDisclaimer) {
+const BugModalAIAgentConsent = ({ showOptOut, aiAgentConsent, onAIAgentConsentChange, disabled }: Props) => {
+    if (!showOptOut) {
         return null;
     }
 
@@ -34,18 +27,16 @@ const BugModalAIAgentConsent = ({
         <div className="mt-4">
             <p className="color-weak text-sm mt-0 mb-2">
                 {c('Info')
-                    .jt`Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${learnMoreLink}`}
+                    .jt`Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${learnMoreLink}`}
             </p>
-            {showOptOut && (
-                <Toggle
-                    id="aiAgentConsent"
-                    checked={aiAgentConsent}
-                    onChange={({ target: { checked } }) => onAIAgentConsentChange(checked)}
-                    disabled={disabled}
-                >
-                    {c('Label').t`Let our AI help with this request`}
-                </Toggle>
-            )}
+            <Toggle
+                id="aiAgentConsent"
+                checked={aiAgentConsent}
+                onChange={({ target: { checked } }) => onAIAgentConsentChange(checked)}
+                disabled={disabled}
+            >
+                {c('Label').t`Let our AI help with this request`}
+            </Toggle>
         </div>
     );
 };
