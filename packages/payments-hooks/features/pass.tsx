@@ -116,6 +116,15 @@ export const getLoginsAndNotes = (): PlanCardFeatureDefinition => {
     };
 };
 
+export const getUnlimitedItems = (): PlanCardFeatureDefinition => {
+    return {
+        id: 'unlimited-items',
+        text: c('new_plans: feature').t`Unlimited items`,
+        icon: IcNote,
+        included: true,
+    };
+};
+
 export const getItems = (): PlanCardFeatureDefinition => {
     return {
         id: 'items',
@@ -197,6 +206,15 @@ export const get2FAAuthenticator = (included: boolean = false): PlanCardFeatureD
         id: '2fa-authenticator',
         text: get2FAAuthenticatorText(),
         included,
+        icon: IcKey,
+    };
+};
+
+export const getBuiltIn2FAAuthenticator = (): PlanCardFeatureDefinition => {
+    return {
+        id: 'built-in-2fa-authenticator',
+        text: c('Label').t`Built-in 2FA authenticator`,
+        included: true,
         icon: IcKey,
     };
 };

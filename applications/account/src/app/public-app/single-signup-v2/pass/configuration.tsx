@@ -446,6 +446,22 @@ const getPassBenefits = ({
     ];
 };
 
+/** Lists only what a plan adds to the previous card, so the same benefits are not repeated */
+const EverythingFromFeatureList = ({
+    planTitle,
+    features,
+}: {
+    planTitle: string;
+    features: PlanCardFeatureDefinition[];
+}) => (
+    <div>
+        <div className={clsx(planCardFeatureProps.className, planCardFeatureProps.itemClassName, 'text-left')}>
+            {c('pass_signup_2023: Info').t`Everything from ${planTitle}, plus...`}
+        </div>
+        <PlanCardFeatureList {...planCardFeatureProps} tooltip={true} features={features} />
+    </div>
+);
+
 const getFreePassFeatures = () => {
     return [getPassUsers(1), getLoginsAndNotes(), getDevices(), getPassKeys(true)];
 };
@@ -622,10 +638,12 @@ export const getPassConfiguration = ({
 
     const features = getGenericFeatures(isLargeViewport);
     const planTitle = plansMap?.[PLANS.PASS_PRO]?.Title || PLAN_NAMES[PLANS.PASS_PRO];
+    const passBasicTitle = plansMap?.[PLANS.PASS_BASIC]?.Title || PLAN_NAMES[PLANS.PASS_BASIC];
+    const showPassBasic = !!signupParameters?.showPassBasic;
 
     const planCards: SignupConfiguration['planCards'] = {
         [Audience.B2B]: [
-            signupParameters?.showPassBasic && {
+            showPassBasic && {
                 plan: PLANS.PASS_BASIC,
                 subsection: (
                     <FeatureListPlanCardSubSection
@@ -633,6 +651,7 @@ export const getPassConfiguration = ({
                         features={
                             <PlanCardFeatureList
                                 {...planCardFeatureProps}
+                                tooltip={true}
                                 features={getPassB2BBasicSignupPlan(plansMap?.[PLANS.PASS_BASIC]).features}
                             />
                         }
@@ -649,10 +668,22 @@ export const getPassConfiguration = ({
                         description={c('pass_signup_2023: Info')
                             .t`Essential protection and secure collaboration for unlimited users`}
                         features={
-                            <PlanCardFeatureList
-                                {...planCardFeatureProps}
-                                features={getPassEssentialsSignupPlan(plansMap?.[PLANS.PASS_PRO]).features}
-                            />
+                            showPassBasic ? (
+                                <EverythingFromFeatureList
+                                    planTitle={passBasicTitle}
+                                    features={
+                                        getPassEssentialsSignupPlan(plansMap?.[PLANS.PASS_PRO], {
+                                            afterPassBasic: true,
+                                        }).features
+                                    }
+                                />
+                            ) : (
+                                <PlanCardFeatureList
+                                    {...planCardFeatureProps}
+                                    tooltip={true}
+                                    features={getPassEssentialsSignupPlan(plansMap?.[PLANS.PASS_PRO]).features}
+                                />
+                            )
                         }
                     />
                 ),
@@ -666,22 +697,10 @@ export const getPassConfiguration = ({
                         description={c('pass_signup_2023: Info')
                             .t`Advanced protection that goes beyond industry standards`}
                         features={
-                            <div>
-                                <div
-                                    className={clsx(
-                                        planCardFeatureProps.className,
-                                        planCardFeatureProps.itemClassName,
-                                        'text-left'
-                                    )}
-                                >
-                                    {c('pass_signup_2023: Info').t`Everything from ${planTitle}, plus...`}
-                                </div>
-                                <PlanCardFeatureList
-                                    {...planCardFeatureProps}
-                                    tooltip={true}
-                                    features={getPassBusinessSignupPlan(plansMap?.[PLANS.PASS_PRO]).features}
-                                />
-                            </div>
+                            <EverythingFromFeatureList
+                                planTitle={planTitle}
+                                features={getPassBusinessSignupPlan(plansMap?.[PLANS.PASS_PRO]).features}
+                            />
                         }
                     />
                 ),
