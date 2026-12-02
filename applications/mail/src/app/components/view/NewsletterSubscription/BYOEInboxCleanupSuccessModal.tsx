@@ -109,7 +109,7 @@ export const BYOEInboxCleanupSuccessModal = ({ unsubscribed, ...modalProps }: BY
             <ModalTwoFooter className="pt-4 pb-5">
                 {/* A single child, so the footer's space-between can't push the button to one side */}
                 <div className="flex justify-center w-full">
-                    <Button color="norm" onClick={modalProps.onClose}>{c('Action').t`Go to my inbox`}</Button>
+                    <Button color="norm" onClick={modalProps.onClose}>{c('Action').t`Go to my mailing lists`}</Button>
                 </div>
             </ModalTwoFooter>
         </ModalTwo>
