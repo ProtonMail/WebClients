@@ -77,6 +77,9 @@ import {
     FREE_PASS_ALIASES,
     FREE_VAULTS,
     FREE_VAULT_SHARING,
+    PASS_BASIC_ALIASES,
+    PASS_BASIC_DEVICES,
+    PASS_BASIC_VAULTS,
     PASS_BIZ_VAULTS,
     PASS_BIZ_VAULT_SHARING,
     PASS_PLUS_VAULTS,
@@ -85,11 +88,11 @@ import {
     PASS_PRO_VAULT_SHARING,
     get2FAAuthenticator,
     getAdvancedAliasFeatures,
+    getBuiltIn2FAAuthenticator,
     getCustomFields,
     getDarkWebMonitoring,
     getDataBreachMonitoring,
     getDevices,
-    getDevicesAndAliases,
     getGroupManagement,
     getHideMyEmailAliases,
     getLinkSharing,
@@ -98,8 +101,11 @@ import {
     getPassAppFeature,
     getPassCli,
     getPassUsers,
+    getPasswordHealth,
     getPasswordManager,
     getProtonPassFeature,
+    getSecureVaultSharing,
+    getUnlimitedItems,
     getVaultSharing,
     getVaultSharingB2B,
     getVaults,
@@ -362,19 +368,34 @@ export const getPassB2BBasicSignupPlan = (plan?: Plan): ShortPlan => {
         label: '',
         description: c('new_plans: info').t`Free forever for small teams to securely share accounts and manage users.`,
         cta: getCTA(title),
-        features: [getLoginsAndNotes(), getHideMyEmailAliases(10), get2FAAuthenticator(true)],
+        features: [
+            getUnlimitedItems(),
+            getSecureVaultSharing(true),
+            getBuiltIn2FAAuthenticator(),
+            getDevices(PASS_BASIC_DEVICES),
+            getVaults(PASS_BASIC_VAULTS),
+            getHideMyEmailAliases(PASS_BASIC_ALIASES),
+        ],
     };
 };
 
-export const getPassEssentialsSignupPlan = (plan?: Plan): ShortPlan => {
+/** `afterPassBasic`: the card follows the Pass Basic one, so it lists only what Pass Essentials adds */
+export const getPassEssentialsSignupPlan = (plan?: Plan, { afterPassBasic = false } = {}): ShortPlan => {
     const title = plan?.Title || '';
+    const features = [
+        getDevices(),
+        getVaults(PASS_PRO_VAULTS),
+        getHideMyEmailAliases('unlimited'),
+        getDarkWebMonitoring(),
+        getPasswordHealth(),
+    ];
     return {
         plan: PLANS.PASS_PRO,
         title,
         label: '',
         description: '',
         cta: getCTA(title),
-        features: [getLoginsAndNotes(), getDevicesAndAliases(), get2FAAuthenticator(true)],
+        features: afterPassBasic ? features : [getUnlimitedItems(), getBuiltIn2FAAuthenticator(), ...features],
     };
 };
 

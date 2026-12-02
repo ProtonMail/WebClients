@@ -219,4 +219,49 @@ describe('getPassConfiguration', () => {
             );
         });
     });
+
+    describe('Pass B2B plan card features', () => {
+        const renderCard = (plan: PLANS, showPassBasic: boolean) => {
+            const card = getConfiguration({ isPassB2BAutoTrialFlagEnabled: false, showPassBasic }).planCards[
+                Audience.B2B
+            ].find((entry) => entry.plan === plan);
+            render(<>{card?.subsection}</>);
+        };
+
+        it('lists the Pass Basic limits', () => {
+            renderCard(PLANS.PASS_BASIC, true);
+
+            expect(screen.getByText('Unlimited items')).toBeInTheDocument();
+            expect(screen.getByText('Secure vault, item and link sharing')).toBeInTheDocument();
+            expect(screen.getByText('Built-in 2FA authenticator')).toBeInTheDocument();
+            expect(screen.getByText('1 device')).toBeInTheDocument();
+            expect(screen.getByText('1 vault')).toBeInTheDocument();
+            expect(screen.getByText('10 hide-my-email aliases')).toBeInTheDocument();
+            expect(screen.getAllByRole('listitem')).toHaveLength(6);
+        });
+
+        it('lists only what Pass Essentials adds when the Pass Basic card is shown', () => {
+            renderCard(PLANS.PASS_PRO, true);
+
+            expect(screen.getByText('Everything from Pass Basic, plus...')).toBeInTheDocument();
+            expect(screen.getByText('Unlimited devices')).toBeInTheDocument();
+            expect(screen.getByText('Unlimited vaults')).toBeInTheDocument();
+            expect(screen.getByText('Unlimited hide-my-email aliases')).toBeInTheDocument();
+            expect(screen.getByText('Dark Web Monitoring')).toBeInTheDocument();
+            expect(screen.getByText('Password health')).toBeInTheDocument();
+            expect(screen.queryByText('Unlimited items')).not.toBeInTheDocument();
+        });
+
+        it('lists every Pass Essentials feature when the Pass Basic card is hidden', () => {
+            renderCard(PLANS.PASS_PRO, false);
+
+            expect(screen.queryByText(/Everything from/)).not.toBeInTheDocument();
+            expect(screen.getByText('Unlimited items')).toBeInTheDocument();
+            expect(screen.getByText('Built-in 2FA authenticator')).toBeInTheDocument();
+            expect(screen.getByText('Unlimited devices')).toBeInTheDocument();
+            expect(screen.getByText('Unlimited hide-my-email aliases')).toBeInTheDocument();
+            expect(screen.getByText('Dark Web Monitoring')).toBeInTheDocument();
+            expect(screen.getByText('Password health')).toBeInTheDocument();
+        });
+    });
 });
