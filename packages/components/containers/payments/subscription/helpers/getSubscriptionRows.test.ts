@@ -2,7 +2,9 @@ import { ADDON_NAMES, COUPON_CODES, CYCLE, PLANS, PLAN_NAMES } from '@proton/pay
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
-import type { UserModel } from '@proton/shared/lib/interfaces/User';
+import { ORGANIZATION_FLAGS } from '@proton/shared/lib/constants';
+import type { Organization } from '@proton/shared/lib/interfaces/Organization';
+import { type UserModel, UserType } from '@proton/shared/lib/interfaces/User';
 import { Renew, SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
@@ -324,16 +326,37 @@ describe('getSubscriptionRows', () => {
             IsTrial: true,
             Renew: Renew.Disabled,
         };
+        const passOnly = { Flags: ORGANIZATION_FLAGS.PASS_ONLY } as Organization;
+        const externalUser = buildUser({
+            isPaid: true,
+            isFree: false,
+            hasPassLifetime: false,
+            Type: UserType.EXTERNAL,
+        });
 
-        const [withoutPaymentMethod] = getSubscriptionRows(paidUser, [autoAssignedTrial], entitlementCatalog, {
+        const [withoutPaymentMethod] = getSubscriptionRows(externalUser, [autoAssignedTrial], entitlementCatalog, {
             hasPaymentMethod: false,
+            organization: passOnly,
         });
         expect(withoutPaymentMethod.showReactivate).toBe(false);
 
-        const [withPaymentMethod] = getSubscriptionRows(paidUser, [autoAssignedTrial], entitlementCatalog, {
+        const [withPaymentMethod] = getSubscriptionRows(externalUser, [autoAssignedTrial], entitlementCatalog, {
             hasPaymentMethod: true,
+            organization: passOnly,
         });
         expect(withPaymentMethod.showReactivate).toBe(true);
+
+        const [notPassOnly] = getSubscriptionRows(externalUser, [autoAssignedTrial], entitlementCatalog, {
+            hasPaymentMethod: false,
+            organization: { Flags: 0 } as Organization,
+        });
+        expect(notPassOnly.showReactivate).toBe(true);
+
+        const [protonAccount] = getSubscriptionRows(paidUser, [autoAssignedTrial], entitlementCatalog, {
+            hasPaymentMethod: false,
+            organization: passOnly,
+        });
+        expect(protonAccount.showReactivate).toBe(true);
     });
 
     it('an upcoming row never shows the reactivate action', () => {

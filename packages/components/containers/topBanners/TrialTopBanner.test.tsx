@@ -3,6 +3,7 @@ import { addDays, getUnixTime } from 'date-fns';
 import type { Mock } from 'vitest';
 
 import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { getModelState } from '@proton/account/testing/getModelState';
 import { getOrgPermissions } from '@proton/account/userPermissions';
@@ -12,9 +13,11 @@ import type { Subscription } from '@proton/payments/core/subscription/interface'
 import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { getSubscriptionState } from '@proton/payments/testing/redux-state';
-import { APPS, USER_ROLES } from '@proton/shared/lib/constants';
+import { APPS, ORGANIZATION_FLAGS, USER_ROLES } from '@proton/shared/lib/constants';
+import { type UserModel, UserType } from '@proton/shared/lib/interfaces/User';
 import type { Permission } from '@proton/shared/lib/interfaces/UserPermission';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
+import { buildUser } from '@proton/shared/testing/buildUser';
 
 import { renderWithProviders } from '../../testing/renderWithProviders';
 import TrialTopBanner from './TrialTopBanner';
@@ -28,6 +31,11 @@ vi.mock('@proton/account/entitlementCatalog/hooks', async () => ({
 vi.mock('@proton/account/paymentMethods/hooks', async () => ({
     ...(await vi.importActual('@proton/account/paymentMethods/hooks')),
     usePaymentMethods: vi.fn(),
+}));
+
+vi.mock('@proton/account/organization/hooks', async () => ({
+    ...(await vi.importActual('@proton/account/organization/hooks')),
+    useOrganization: vi.fn(),
 }));
 
 vi.mock('./TrialCanceledModal', () => ({
@@ -60,9 +68,14 @@ describe('TrialTopBanner', () => {
             isLegacyPermissionModel: false,
         });
 
-    const renderBanner = (subscription: Subscription, granted: Permission[] = ['payment.billing.update']) =>
+    const renderBanner = (
+        subscription: Subscription,
+        granted: Permission[] = ['payment.billing.update'],
+        userType = UserType.EXTERNAL
+    ) =>
         renderWithProviders(<TrialTopBanner app={APPS.PROTONMAIL} />, {
             preloadedState: {
+                user: getModelState(buildUser({ Type: userType }) as UserModel),
                 subscription: getSubscriptionState(subscription),
                 userPermissions: getUserPermissionsState(granted),
             },
@@ -77,6 +90,7 @@ describe('TrialTopBanner', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         (usePaymentMethods as Mock).mockReturnValue([[], false]);
+        (useOrganization as Mock).mockReturnValue([{ Flags: ORGANIZATION_FLAGS.PASS_ONLY }, false]);
         (useEntitlementCatalog as Mock).mockReturnValue([
             buildEntitlementCatalog({
                 [PLANS.BUNDLE_PRO_2024]: [EntitlementName.Business],
@@ -172,6 +186,26 @@ describe('TrialTopBanner', () => {
 
             expect(screen.getByText(/Your access will soon get restricted/)).toBeInTheDocument();
             expect(screen.getByRole('button', { name: 'downgrade to Pass Basic' })).toBeInTheDocument();
+        });
+
+        it('renders no Pass banner on a cancelled Pass Professional trial of an organization that is not Pass-only', () => {
+            (useOrganization as Mock).mockReturnValue([{ Flags: 0 }, false]);
+
+            renderBanner(withRenewDisabled(buildB2BTrial(PLANS.PASS_BUSINESS, 'pass-trial')));
+
+            expect(screen.queryByText(/Your access will soon get restricted/)).not.toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: 'downgrade to Pass Basic' })).not.toBeInTheDocument();
+        });
+
+        it('renders no Pass banner on a cancelled Pass Professional trial of an account with a Proton address', () => {
+            renderBanner(
+                withRenewDisabled(buildB2BTrial(PLANS.PASS_BUSINESS, 'pass-trial')),
+                ['payment.billing.update'],
+                UserType.PROTON
+            );
+
+            expect(screen.queryByText(/Your access will soon get restricted/)).not.toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: 'downgrade to Pass Basic' })).not.toBeInTheDocument();
         });
 
         it('renders no banner on a cancelled Pass Professional trial with a payment method', () => {

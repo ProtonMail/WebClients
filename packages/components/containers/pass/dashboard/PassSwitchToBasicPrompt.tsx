@@ -1,6 +1,8 @@
 import { c, msgid } from 'ttag';
 
+import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
+import { useUser } from '@proton/account/user/hooks';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { PASS_BASIC_DEVICES, PASS_BASIC_VAULTS } from '@proton/payments-hooks/features/pass';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
@@ -13,9 +15,19 @@ import { isAutoAssignedPassProfessionalTrial } from './helpers';
 /** Offers the auto-assigned Pass Professional trial a way back to Pass Basic */
 const PassSwitchToBasicPrompt = ({ subscription }: { subscription: MaybeFreeSubscription }) => {
     const [paymentMethods, loadingPaymentMethods] = usePaymentMethods();
+    const [organization, loadingOrganization] = useOrganization();
+    const [user] = useUser();
     const [modalProps, setModalOpen, renderModal] = useModalState();
 
-    if (loadingPaymentMethods || !isAutoAssignedPassProfessionalTrial(subscription, !!paymentMethods?.length)) {
+    if (
+        loadingPaymentMethods ||
+        loadingOrganization ||
+        !isAutoAssignedPassProfessionalTrial(subscription, {
+            hasPaymentMethod: !!paymentMethods?.length,
+            organization,
+            user,
+        })
+    ) {
         return null;
     }
 

@@ -2,6 +2,7 @@ import { c } from 'ttag';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
@@ -152,11 +153,13 @@ const SubscriptionsSection = () => {
     const [user] = useUser();
     const [entitlementCatalog, entitlementCatalogLoading] = useEntitlementCatalog();
     const [paymentMethods, paymentMethodsLoading] = usePaymentMethods();
+    const [organization, organizationLoading] = useOrganization();
 
     if (
         allSubscriptionsLoading ||
         entitlementCatalogLoading ||
         paymentMethodsLoading ||
+        organizationLoading ||
         !entitlementCatalog ||
         !allSubscriptions
     ) {
@@ -165,6 +168,7 @@ const SubscriptionsSection = () => {
 
     const rows = getSubscriptionRows(user, allSubscriptions, entitlementCatalog, {
         hasPaymentMethod: !!paymentMethods?.length,
+        organization,
     });
     if (!rows.length) {
         return null;
