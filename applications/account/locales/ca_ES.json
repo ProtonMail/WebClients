@@ -1794,7 +1794,7 @@
         "Esborra el codi de regal"
       ],
       "Remove logo": [
-        "Elimina el logotip"
+        "Esborra el logotip"
       ],
       "Remove manager": [
         "Esborra el gestor"
@@ -2196,7 +2196,7 @@
         "Assistència"
       ],
       "Switch": [
-        "Alternar"
+        "Commuta"
       ],
       "Switch account": [
         "Canvia de compte"
@@ -2391,7 +2391,7 @@
         "Verifica la instal·lació"
       ],
       "Verify now": [
-        "Verifiqueu-ho ara"
+        "Verifica-ho ara"
       ],
       "Verify password": [
         "Verifica la contrasenya"
@@ -2740,7 +2740,7 @@
         "S'ha revocat el permís"
       ],
       "Sign-in": [
-        "Iniciar sessió"
+        "Inicia la sessió"
       ]
     },
     "Admin": {
@@ -8045,7 +8045,7 @@
         "Comproveu si el vostre ABN està registrat per a l'IVA transfronterer"
       ],
       "Please complete the billing details": [
-        "Empleneu les dades de facturació"
+        "Completeu les dades de facturació"
       ],
       "Please configure a custom domain before adding addresses.": [
         "Configureu un domini personalitzat abans d'afegir adreces."
@@ -9025,7 +9025,7 @@
       ],
       "View the invitation": [
         "Mostra la invitació",
-        "Veure les invitacions"
+        "Mostra les invitacions"
       ],
       "You are invited to join ${ invite.OrganizationName }": [
         "Esteu convidat a unir-vos a ${ invite.OrganizationName }"
@@ -14062,7 +14062,7 @@
         "No s'ha verificat l'adreça de correu electrònic."
       ],
       "Upgrade anytime to bring over the rest": [
-        "Milloreu el pla en qualsevol moment per portar la resta"
+        "Milloreu el pla en qualsevol moment per a portar la resta"
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Milloreu ara per obtenir característiques prèmium, productes i emmagatzematge a un preu especial"
@@ -14452,7 +14452,7 @@
         "Assistent d'escriptura"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Les llicències d'assistent d'escriptura ja no es venen."
+        "Les llicències de l'assistent d'escriptura ja no es venen."
       ],
       "X": [
         "X"
@@ -18063,10 +18063,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x ús bàsic"
+        "2x l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x d'ús Plus"
+        "5x l'ús del pla Plus"
       ],
       "API access, with ${ credit } a month credit": [
         "Accés a l'API, amb ${ credit } de crèdit al mes"
@@ -18075,19 +18075,19 @@
         "Accés a l'API, amb ${ credit } de crèdit al mes per usuari"
       ],
       "Everything in Basic, and:": [
-        "Tot el de pla Basic, i a més:"
+        "Tot el del pla Basic, i a més:"
       ],
       "Everything in Free, and:": [
-        "Tot el del Free, i:"
+        "Tot el del pla Free, i:"
       ],
       "Everything in Plus, and:": [
-        "Tot el de Plus, i a més:"
+        "Tot el del pla Plus, i:"
       ],
       "Extended image generation": [
         "Generació d'imatges ampliada"
       ],
       "Includes:": [
-        "Inclou"
+        "Inclou:"
       ],
       "Limited image generation": [
         "Generació d'imatges limitada"
@@ -18099,16 +18099,16 @@
         "Habilitats, projectes i tasques programades limitats"
       ],
       "Maximum image generation": [
-        "Generació màxima d'imatges"
+        "Màxim de generació d'imatges"
       ],
       "Maximum Skills and Projects": [
-        "Màxim d'Habilitats i Projectes"
+        "Màxim d'habilitats i projectes"
       ],
       "More image generation": [
         "Més generació d'imatges"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "Més Habilitats, Projectes i tasques programades"
+        "Més habilitats, projectes i tasques programades"
       ],
       "More usage": [
         "Més ús"
@@ -19502,6 +19502,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Escanegem el web fosc per a comprovar si les vostres adreces o àlies de ${ BRAND_NAME } s'han filtrat i us avisem immediatament si trobem alguna cosa."
+      ],
+      "Unlimited items": [
+        "Elements il·limitats"
       ]
     },
     "new_plans: feature highlight": {
@@ -20133,7 +20136,7 @@
         "S'ha copiat l'enllaç al porta-retalls."
       ],
       "Members can now reset their password with their recovery phrase": [
-        "Els membres ja poden restablir la seva contrasenya amb la frase de recuperació"
+        "Els membres ara poden restablir la contrasenya amb la frase de recuperació"
       ],
       "Monitoring disabled": [
         "S'ha desactivat la supervisió."
@@ -21424,7 +21427,7 @@
         "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per a emplenar-se automàticament."
       ],
       "Activity log": [
         "Registre d'activitats"
@@ -21756,7 +21759,7 @@
         "Aquesta oferta no està disponible amb el pla actual."
       ],
       "Tax ${ rate }%": [
-        "Impost ${ rate }%"
+        "Impost: ${ rate }%"
       ],
       "Taxes ${ rate }%": [
         "Impostos ${ rate }%"
@@ -24192,7 +24195,7 @@
     },
     "sheets_2025:Action": {
       "Open in ${ appName }": [
-        "Obriu-ho a ${ appName }"
+        "Obre a ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
         "Obriu-ho a ${ appName } (Beta)"
@@ -29351,7 +29354,7 @@
         "Per exemple, **contrasenya, qwerty**, etc."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
-        "Genereu una frase de recuperació per protegir el compte davant la pèrdua de dades."
+        "Genereu una frase de recuperació per a protegir el compte davant la pèrdua de dades."
       ],
       "Get productivity and security tips to help you make the most of ${ MAIL_APP_NAME } and beyond.": [
         "Obteniu consells de productivitat i seguretat per ajudar-vos a treure el màxim profit de ${ MAIL_APP_NAME } i més enllà."

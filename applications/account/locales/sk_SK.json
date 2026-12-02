@@ -2461,6 +2461,30 @@
       ],
       "Zoom out": [
         "Oddialiť"
+      ],
+      "Continue signing in": [
+        "Pokračovať v prihlasovaní"
+      ],
+      "Keep importing": [
+        "Pokračovať v importe"
+      ],
+      "No, it wasn't me": [
+        "Nie, nie som to ja"
+      ],
+      "Resume anyway": [
+        "Napriek tomu pokračovať"
+      ],
+      "review your active sessions": [
+        "skontrolujte svoje aktívne relácie"
+      ],
+      "Sign out of all other devices": [
+        "Odhlásiť sa zo všetkých ostatných zariadení"
+      ],
+      "View request": [
+        "Zobraziť žiadosť"
+      ],
+      "Yes, it was me": [
+        "Áno, som to ja"
       ]
     },
     "action": {
@@ -6017,6 +6041,9 @@
         "Váš plán podporuje celkom ${ MAX_SYNC_PAID_USER } Gmailové adresy",
         "Váš plán podporuje celkom ${ MAX_SYNC_PAID_USER } Gmailových adries",
         "Váš plán podporuje celkom ${ MAX_SYNC_PAID_USER } Gmailových adries"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Vaše ostatné relácie boli ukončené. Teraz môžete pokračovať v prihlasovaní do ${ appName }."
       ]
     },
     "description": {
@@ -10109,6 +10136,12 @@
       ],
       "Username": [
         "Používateľské meno"
+      ],
+      "App": [
+        "Aplikácia"
+      ],
+      "Time": [
+        "Čas"
       ]
     },
     "Header for addresses table": {
@@ -10245,6 +10278,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -11953,7 +11989,7 @@
         "V závislosti od vašich nastavení môžu získať prístup okamžite alebo po uplynutí určenej **čakacej lehoty**."
       ],
       "Deploy ${ regoArtifact } directly via your MDM file deployment": [
-        "Nasaďte ${ regoArtifact } priamo prostredníctvom nasadenia súboru MDM"
+        "Nasaďte ${ regoArtifact } priamo pomocou nasadzovania súborov vo vašom MDM"
       ],
       "Deploy across all your managed devices": [
         "Nasadiť na všetkých vašich spravovaných zariadeniach"
@@ -15242,6 +15278,87 @@
       ],
       "Zoom meeting": [
         "Zoom míting"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nové prihlásenia do vášho účtu ${ BRAND_NAME } vyžadujú vaše schválenie.",
+        "${ requestCount } nového prihlásenia do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nových prihlásení do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Niekto sa pokúsil prihlásiť do vášho účtu ${ BRAND_NAME } pomocou vášho hesla. Ak chcete pokračovať, potvrďte, že ste to boli vy."
+      ],
+      "Already approved this sign-in?": [
+        "Už ste toto prihlásenie schválili?"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Kliknite na ${ viewRequest } a potom postupujte podľa pokynov."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Vráťte sa do **${ applicationName }**, získajte nový kód a prihláste sa znova."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Máte problémy? ${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Ak sa výzva nezobrazí, prejdite do nastavení účtu v ktorejkoľvek z aplikácií alebo webových prehliadačov uvedených vyššie."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importujú sa vaše údaje z ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Pre toto prihlásenie nie sú k dispozícii žiadne podrobnosti o zariadení ani lokalite. Potvrďte ho, iba ak sa práve teraz prihlasujete."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Zatiaľ neschválené. Schváľte prihlásenie na svojom druhom zariadení a potom to skúste znova."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Otvorte jednu zo svojich aktívnych relácií na inom zariadení:"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Náš AI asistent od vás môže zistiť potrebné informácie a ponúknuť rýchle riešenia, ak je to možné, ešte predtým, ako vašu žiadosť odovzdá ľudskému poradcovi. ${ learnMoreLink }"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Pokračovaním sa využije miesto vyhradené pre ${ MAIL_APP_NAME }. Keď bude úložisko plné, nové emaily nebudú môcť prichádzať."
+      ],
+      "Sign-in approved": [
+        "Prihlásenie bolo schválené"
+      ],
+      "Signing in": [
+        "Prihlasovanie"
+      ],
+      "Signing out of other devices": [
+        "Odhlasovanie z ostatných zariadení"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Keďže vaše heslo môže poznať niekto iný, ihneď ho zmeňte a ${ reviewSessions }, aby ste mali istotu, že k účtu nemá prístup nikto iný."
+      ],
+      "This page will continue to the next step.": [
+        "Táto stránka bude pokračovať ďalším krokom."
+      ],
+      "This sign-in request is no longer pending": [
+        "Táto žiadosť o prihlásenie už nečaká na vybavenie"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Toto prihlásenie nebolo schválené. Bolo zamietnuté z inej relácie alebo platnosť žiadosti vypršala."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Týmto sa import zastaví a vymaže sa všetko, čo sa doteraz importovalo. Nový import môžete spustiť kedykoľvek."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "V záujme ochrany vášho účtu potrebujeme overiť vašu totožnosť."
+      ],
+      "Unknown app": [
+        "Neznáma aplikácia"
+      ],
+      "View request": [
+        "Zobraziť žiadosť"
+      ],
+      "Waiting for your approval…": [
+        "Čaká sa na vaše schválenie…"
       ]
     },
     "info": {
@@ -15589,7 +15706,7 @@
         "Prejsť do zložky Spam"
       ],
       "Go to Starred": [
-        "Prejsť do zložky Obľúbené"
+        "Prejsť do priečinka S hviezdičkou"
       ],
       "Go to Trash": [
         "Prejsť do zložky Kôš"
@@ -17684,6 +17801,12 @@
       ],
       "ZIP code": [
         "PSČ"
+      ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
+      ],
+      "Load of ${ ip }": [
+        "Zaťaženie ${ ip }"
       ]
     },
     "label": {
@@ -19807,6 +19930,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skenujeme dark web a kontrolujeme, či nedošlo k úniku vašich adries alebo aliasov ${ BRAND_NAME }, a ak niečo nájdeme, okamžite vás upozorníme."
+      ],
+      "Unlimited items": [
+        "Neobmedzený počet položiek"
       ]
     },
     "new_plans: feature highlight": {
@@ -19935,6 +20061,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Využívate propagačnú cenu vášho aktuálneho plánu. Ak prejdete na nižšiu verziu účtu, prídete o propagačnú cenu a ak sa znova pokúsite o predplatné, nebude už k dispozícii."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Aspoň pri jednom z vašich predplatných využívate akciovú cenu. Ak svoj účet vymažete, prídete o všetky akciové ceny a pri vytvorení nového účtu už nebudú k dispozícii."
       ]
     },
     "new_plans: Info": {
@@ -23808,6 +23937,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "Emailová adresa **${ email }** už existuje ako používateľ ${ BRAND_NAME }. Zadajte emailovú adresu používateľa od vášho poskytovateľa identity, prosím."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Prihlásenie cez SSO nie je pre **${ email }** k dispozícii. Uistite sa, že vlastníctvo domény **${ domainName }** je stále overené a váš plán obsahuje SSO, a potom to skúste znova."
       ]
     },
     "saml: Info": {
@@ -23828,6 +23960,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Testujeme vaše nastavenie, aby sme sa uistili, že SSO funguje."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Ak chcete otestovať konfiguráciu SAML, musíte overiť vlastníctvo domény **${ domainName }**. Overenie môže trvať až hodinu."
       ]
     },
     "saml: Label": {
@@ -29646,6 +29781,24 @@
       ],
       "Your subscriptions": [
         "Vaše predplatné"
+      ],
+      "Are you trying to sign in?": [
+        "Pokúšate sa prihlásiť?"
+      ],
+      "Cancel this import?": [
+        "Zrušiť tento import?"
+      ],
+      "How to approve this session": [
+        "Ako schváliť túto reláciu"
+      ],
+      "Sign-in blocked": [
+        "Prihlásenie bolo zablokované"
+      ],
+      "This sign-in code is no longer valid": [
+        "Tento prihlasovací kód už nie je platný"
+      ],
+      "Your mailbox may stop receiving email": [
+        "Vaša poštová schránka môže prestať prijímať emaily"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30135,6 +30288,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Vaša obnovovacia fráza je zastaraná. Vytvorte si novú, aby ste mohli naďalej obnoviť svoje údaje."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Pozastavené, aby zostalo miesto pre nové emaily. Vaše úložisko je takmer plné. Napriek tomu môžete pokračovať."
+      ],
+      "Resume or cancel your import": [
+        "Pokračujte v importe alebo ho zrušte"
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "Vaše úložisko ${ DRIVE_APP_NAME } je plné. Ak chcete import dokončiť, zvýšte úroveň plánu."
       ]
     },
     "tooltip": {
