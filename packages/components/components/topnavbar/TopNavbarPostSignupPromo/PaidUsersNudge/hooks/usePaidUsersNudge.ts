@@ -34,7 +34,7 @@ export const usePaidUsersNudge = ({ plan }: Props): OfferHookReturnValue => {
     }
 
     const shouldShowReminder =
-        isPaidSubscription(subscription) && shouldOpenReminder(subscription.PeriodStart, feature?.Value ?? 0);
+        isPaidSubscription(subscription) && shouldOpenReminder(subscription.CreateTime, feature?.Value ?? 0);
     const isDomBusy = domIsBusy();
 
     return {
