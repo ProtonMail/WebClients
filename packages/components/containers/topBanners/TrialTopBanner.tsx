@@ -6,7 +6,9 @@ import { c } from 'ttag';
 
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
+import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
+import { useUser } from '@proton/account/user/hooks';
 import { useCanUpdateBilling } from '@proton/account/userPermissions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
@@ -176,12 +178,20 @@ const TrialTopBannerPerSubscription = ({ app, subscription }: { app: APP_NAMES; 
     );
 
     const [paymentMethods, loadingPaymentMethods] = usePaymentMethods();
+    const [organization, loadingOrganization] = useOrganization();
+    const [user] = useUser();
 
-    if (loadingEntitlementCatalog || loadingPaymentMethods) {
+    if (loadingEntitlementCatalog || loadingPaymentMethods || loadingOrganization) {
         return null;
     }
     if (trialInfo.isB2BTrial) {
-        if (isAutoAssignedPassProfessionalTrial(subscription, !!paymentMethods?.length)) {
+        if (
+            isAutoAssignedPassProfessionalTrial(subscription, {
+                hasPaymentMethod: !!paymentMethods?.length,
+                organization,
+                user,
+            })
+        ) {
             return <PassTrialTopBanner subscription={subscription} />;
         }
         return <B2BTrialTopBanner subscription={subscription} />;

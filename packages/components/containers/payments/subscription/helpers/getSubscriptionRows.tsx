@@ -20,6 +20,7 @@ import type { Subscription } from '@proton/payments/core/subscription/interface'
 import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
 import { dateLocale } from '@proton/shared/lib/i18n';
+import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { hasLifetimeCoupon } from '@proton/shared/lib/payments/coupons';
 
@@ -385,6 +386,7 @@ const forgeSubscriptionRow = (row: {
     scheduledChange?: ScheduledChange;
     entitlementCatalog: EntitlementCatalog;
     hasPaymentMethod: boolean;
+    organization: Organization | undefined;
 }): SubscriptionRow => {
     const {
         user,
@@ -395,6 +397,7 @@ const forgeSubscriptionRow = (row: {
         scheduledChange,
         entitlementCatalog,
         hasPaymentMethod,
+        organization,
     } = row;
 
     const { planTitle } = getSubscriptionPlanTitle(user, subscription);
@@ -413,7 +416,11 @@ const forgeSubscriptionRow = (row: {
     const hideRenewalText = shouldHaveUpcomingSubscription(subscription) && !subscription.UpcomingSubscription;
     // Reactivating the auto-assigned Pass Professional trial would turn on auto-renewal and skip the choice
     // between subscribing and going back to Pass Basic
-    const isAutoAssignedPassTrial = isAutoAssignedPassProfessionalTrial(subscription, hasPaymentMethod);
+    const isAutoAssignedPassTrial = isAutoAssignedPassProfessionalTrial(subscription, {
+        hasPaymentMethod,
+        organization,
+        user,
+    });
 
     return {
         id: `${subscription.ID}-${kind}`,
@@ -456,7 +463,8 @@ const extractInnerUpcomingSubscription = (
     user: UserModel,
     subscription: Subscription,
     entitlementCatalog: EntitlementCatalog,
-    hasPaymentMethod: boolean
+    hasPaymentMethod: boolean,
+    organization: Organization | undefined
 ): SubscriptionRow[] => {
     const upcoming = getEffectiveUpcomingSubscription(subscription);
 
@@ -470,6 +478,7 @@ const extractInnerUpcomingSubscription = (
                 scheduledChange: getScheduledChange(subscription, upcoming),
                 entitlementCatalog,
                 hasPaymentMethod,
+                organization,
             }),
         ];
     }
@@ -482,6 +491,7 @@ const extractInnerUpcomingSubscription = (
             hasSeparateUpcomingRow: !!upcoming,
             entitlementCatalog,
             hasPaymentMethod,
+            organization,
         }),
     ];
     if (upcoming) {
@@ -494,6 +504,7 @@ const extractInnerUpcomingSubscription = (
                 parent: subscription,
                 entitlementCatalog,
                 hasPaymentMethod,
+                organization,
             })
         );
     }
@@ -505,10 +516,10 @@ export const getSubscriptionRows = (
     user: UserModel,
     subscriptions: Subscription[],
     entitlementCatalog: EntitlementCatalog,
-    { hasPaymentMethod = false }: { hasPaymentMethod?: boolean } = {}
+    { hasPaymentMethod = false, organization }: { hasPaymentMethod?: boolean; organization?: Organization } = {}
 ): SubscriptionRow[] =>
     subscriptions
         .filter(isPaidSubscription)
         .flatMap((subscription) =>
-            extractInnerUpcomingSubscription(user, subscription, entitlementCatalog, hasPaymentMethod)
+            extractInnerUpcomingSubscription(user, subscription, entitlementCatalog, hasPaymentMethod, organization)
         );
