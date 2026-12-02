@@ -19,6 +19,7 @@ import TextAreaTwo from '@proton/components/components/v2/input/TextArea';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { APERTUS_15_MODEL } from '@proton/lumo-api-client/core/chat-completions';
+import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
 import type { ChatCompletionsRequest } from '@proton/lumo-api-client/core/types';
 import type { AssistantFeedback } from '@proton/shared/lib/api/feedback';
 import { sendAssistantFeedback } from '@proton/shared/lib/api/feedback';
@@ -42,6 +43,7 @@ import {
     markPositiveFeedbackIntroSeen,
 } from '../../util/feedbackIntroStorage';
 import { getFeedbackTools } from '../../util/feedbackTools';
+import { getLumoFeatureFlagsForChatCompletions } from '../../util/unleashFeatureFlags';
 import { getNativeAppInfo } from '../../util/userAgent';
 import { useNativeComposerVisibilityApi } from '../Composer/hooks/useNativeComposerVisibilityApi';
 import { LumoIcon } from '../LumoIcon/LumoIcon';
@@ -81,6 +83,7 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
         | 'RequestedModel'
         | 'HasGeneratedImages'
         | 'ToolsUsed'
+        | 'FeatureFlags'
         | 'Platform'
         | 'NativeAppVersion'
         | 'AppVersion'
@@ -94,7 +97,10 @@ const AssistantFeedbackModal = ({ disabled, message, feedbackSubmitted, setFeedb
             RequestedModel: message.requestedModel,
             HasGeneratedImages: hasGeneratedImages,
             ToolsUsed: getFeedbackTools(message),
-            Platform: nativeAppInfo?.platform ?? 'web',
+            FeatureFlags:
+                getLastRequestForMessage(message.conversationId, message.id)?.lumo?.feature_flags ??
+                getLumoFeatureFlagsForChatCompletions(),
+            Platform: isDesktopEnvironment() ? 'desktop' : (nativeAppInfo?.platform ?? 'web'),
             NativeAppVersion: nativeAppInfo?.version,
             AppVersion: APP_VERSION,
             PromptTokens: message.usage?.promptTokens,

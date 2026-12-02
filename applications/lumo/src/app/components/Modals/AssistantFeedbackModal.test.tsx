@@ -1,13 +1,28 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
+import { isDesktopEnvironment } from '@proton/lumo-api-client/core/desktop-tools';
+import { LumoClientType } from '@proton/lumo-api-client/types-api';
+
 import { setNativeComposerVisibility } from '../../remote/nativeComposerBridgeHelpers';
+import { getLastRequestForMessage } from '../../services/feedback/lastRequestStore';
 import type { Message } from '../../types';
 import { Role } from '../../types-api';
 import { hasSeenNegativeFeedbackIntro } from '../../util/feedbackIntroStorage';
-import { canUseNativeRightPanelLayout } from '../../util/userAgent';
+import { getLumoFeatureFlagsForChatCompletions } from '../../util/unleashFeatureFlags';
+import { canUseNativeRightPanelLayout, getNativeAppInfo } from '../../util/userAgent';
 import AssistantFeedbackModal from './AssistantFeedbackModal';
 
-vi.mock('@proton/app-context/useApi', () => ({ useApi: () => vi.fn() }));
+const { api } = vi.hoisted(() => ({ api: vi.fn() }));
+vi.mock('@proton/app-context/useApi', () => ({ useApi: () => api }));
+vi.mock('@proton/lumo-api-client/core/desktop-tools', () => ({ isDesktopEnvironment: vi.fn() }));
+vi.mock('../../services/feedback/lastRequestStore');
+vi.mock('../../util/unleashFeatureFlags');
+vi.mock('../../messageTree', () => ({ buildLinearChain: () => [] }));
+vi.mock('../../redux/selectors', () => ({
+    selectMessageById: () => () => undefined,
+    selectMessageHasGeneratedImages: () => () => false,
+    selectMessagesByConversationId: () => () => ({}),
+}));
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: () => ({ APP_VERSION: 'test' }) }));
 vi.mock('@proton/app-context/useNotifications', () => ({
     useNotifications: () => ({ createNotification: vi.fn() }),
@@ -24,11 +39,18 @@ vi.mock('../../util/userAgent', () => ({
     canShowWebComposer: () => false,
     canUseNativeSidebarLayout: () => true,
     canUseNativeRightPanelLayout: vi.fn(),
-    getNativeAppInfo: () => ({ platform: 'ios', version: '2.2.0' }),
+    getNativeAppInfo: vi.fn(),
 }));
-vi.mock('../../util/feedbackIntroStorage', () => ({ hasSeenNegativeFeedbackIntro: vi.fn() }));
+vi.mock('../../util/feedbackIntroStorage', () => ({
+    hasSeenNegativeFeedbackIntro: vi.fn(),
+    hasSeenPositiveFeedbackIntro: () => true,
+}));
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(isDesktopEnvironment).mockReturnValue(false);
+    vi.mocked(getNativeAppInfo).mockReturnValue({ platform: 'ios', version: '2.2.0' });
+});
 
 it.each([
     { introSeen: false, canFitRightPanel: false, dismiss: () => screen.findByTestId('modal:close') },
@@ -64,3 +86,110 @@ it.each([
         await waitFor(() => expect(setNativeComposerVisibility).toHaveBeenLastCalledWith(canFitRightPanel));
     }
 );
+
+it.each([
+    { sentiment: 'Positive', includeHistory: false, recordedFlags: true },
+    { sentiment: 'Negative', includeHistory: false, recordedFlags: true },
+    { sentiment: 'Negative', includeHistory: true, recordedFlags: true },
+    { sentiment: 'Positive', includeHistory: false, recordedFlags: false },
+])(
+    'sends feature flags independently of history ($sentiment, history: $includeHistory, recorded: $recordedFlags)',
+    async ({ sentiment, includeHistory, recordedFlags }) => {
+        const generationFlags = { LumoAnswerNow: 'false', LumoExperiment: 'B' };
+        const currentFlags = { LumoAnswerNow: 'true', LumoExperiment: 'A' };
+        vi.mocked(getLastRequestForMessage).mockReturnValue(
+            recordedFlags
+                ? {
+                      model: 'lumo-max',
+                      stream: true,
+                      messages: [],
+                      lumo: { client_type: LumoClientType.Frontend, feature_flags: generationFlags },
+                  }
+                : undefined
+        );
+        vi.mocked(getLumoFeatureFlagsForChatCompletions).mockReturnValue(currentFlags);
+        vi.mocked(hasSeenNegativeFeedbackIntro).mockReturnValue(true);
+        render(
+            <AssistantFeedbackModal
+                message={{
+                    id: 'response',
+                    conversationId: 'conversation',
+                    createdAt: '2026-11-04T12:00:00Z',
+                    role: Role.Assistant,
+                    status: 'succeeded',
+                    content: 'Test response',
+                }}
+                disabled={false}
+                feedbackSubmitted={false}
+                setFeedbackSubmitted={vi.fn()}
+            />
+        );
+
+        if (sentiment === 'Positive') {
+            fireEvent.click(screen.getByRole('button', { name: 'I like this response' }));
+        } else {
+            fireEvent.click(screen.getByRole('button', { name: 'Report an issue' }));
+            fireEvent.click(await screen.findByRole('button', { name: "Don't like the style" }));
+            if (!includeHistory) {
+                fireEvent.click(screen.getByRole('checkbox'));
+            }
+            fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+        }
+
+        await waitFor(() =>
+            expect(api).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    url: 'ai/v1/feedback',
+                    data: expect.objectContaining({
+                        Sentiment: sentiment,
+                        FeatureFlags: recordedFlags ? generationFlags : currentFlags,
+                        Platform: 'ios',
+                    }),
+                })
+            )
+        );
+        const payload = api.mock.calls[0][0].data;
+        if (includeHistory) {
+            expect(JSON.parse(payload.Conversation).messages).toEqual([]);
+        } else {
+            expect(payload.Conversation).toBeUndefined();
+        }
+    }
+);
+
+it.each([
+    { desktop: true, nativePlatform: undefined, platform: 'desktop' },
+    { desktop: false, nativePlatform: undefined, platform: 'web' },
+    { desktop: false, nativePlatform: 'ios' as const, platform: 'ios' },
+    { desktop: false, nativePlatform: 'android' as const, platform: 'android' },
+    { desktop: false, nativePlatform: 'unknown' as const, platform: 'unknown' },
+])('identifies $platform in feedback without conversation history', async ({ desktop, nativePlatform, platform }) => {
+    vi.mocked(isDesktopEnvironment).mockReturnValue(desktop);
+    vi.mocked(getNativeAppInfo).mockReturnValue(
+        nativePlatform === undefined ? null : { platform: nativePlatform, version: '2.2.0' }
+    );
+    render(
+        <AssistantFeedbackModal
+            message={{
+                id: 'response',
+                conversationId: 'conversation',
+                createdAt: '2026-11-04T12:00:00Z',
+                role: Role.Assistant,
+                status: 'succeeded',
+                content: 'Test response',
+            }}
+            disabled={false}
+            feedbackSubmitted={false}
+            setFeedbackSubmitted={vi.fn()}
+        />
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'I like this response' }));
+    await waitFor(() =>
+        expect(api).toHaveBeenCalledWith(
+            expect.objectContaining({
+                data: expect.objectContaining({ Platform: platform, Sentiment: 'Positive' }),
+            })
+        )
+    );
+    expect(api.mock.calls[0][0].data.Conversation).toBeUndefined();
+});

@@ -6,7 +6,8 @@ export interface AssistantFeedback {
     RequestedModel?: string;
     HasGeneratedImages?: boolean;
     ToolsUsed?: string[];
-    Platform?: 'web' | 'ios' | 'android' | 'unknown';
+    FeatureFlags?: Record<string, string>;
+    Platform?: 'web' | 'ios' | 'android' | 'desktop' | 'unknown';
     NativeAppVersion?: string;
     AppVersion?: string;
     PromptTokens?: number;
@@ -27,6 +28,7 @@ export const sendAssistantFeedback = ({
     RequestedModel,
     HasGeneratedImages,
     ToolsUsed,
+    FeatureFlags,
     Platform,
     NativeAppVersion,
     AppVersion,
@@ -49,6 +51,7 @@ export const sendAssistantFeedback = ({
         RequestedModel,
         HasGeneratedImages,
         ToolsUsed,
+        FeatureFlags,
         Platform,
         NativeAppVersion,
         AppVersion,
