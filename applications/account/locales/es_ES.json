@@ -2461,6 +2461,12 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "No, it wasn't me": [
+        "No, no he sido yo"
+      ],
+      "Yes, it was me": [
+        "Sí, fui yo."
       ]
     },
     "action": {
@@ -9960,6 +9966,9 @@
       ],
       "Username": [
         "Nombre de usuario"
+      ],
+      "App": [
+        "Aplicación"
       ]
     },
     "Header for addresses table": {
@@ -14925,6 +14934,19 @@
       ],
       "Zoom meeting": [
         "reunión de Zoom"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuevo acceso en tu ${ BRAND_NAME } cuenta necesita tu aprovación.",
+        "${ requestCount } nuevos accesos en tu ${ BRAND_NAME } cuenta necesita tu aprobación."
+      ],
+      "Sign-in approved": [
+        "Inicio de sesión aprobado"
+      ],
+      "Unknown app": [
+        "Aplicación desconocida"
+      ],
+      "View request": [
+        "Ver solicitud"
       ]
     },
     "info": {
@@ -17347,6 +17369,9 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Load of ${ ip }": [
+        "Carga de ${ ip }"
       ]
     },
     "label": {
@@ -23295,6 +23320,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "La dirección de correo electrónico **${ email }** ya existe como usuario de ${ BRAND_NAME }. Ingresa la dirección de correo electrónico de un usuario de tu proveedor de identidad."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "El inicio de sesión con SSO no está disponible para **${ email }**. Asegúrese de que la propiedad de **${ domainName }** aún está verificada y de que su plan incluya SSO, después inténtelo de nuevo."
       ]
     },
     "saml: Info": {
@@ -23315,6 +23343,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Estamos probando la configuración para asegurarnos que el SSO funciona."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Para probar su configuración SAML, debe verificar la propiedad del dominio **${ domainName }**. Esta verificación puede tomar hasta una hora."
       ]
     },
     "saml: Label": {
@@ -28944,6 +28975,9 @@
       ],
       "Your subscriptions": [
         "Tus suscripciones"
+      ],
+      "Are you trying to sign in?": [
+        "¿Estás intentando iniciar sesión?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

@@ -1329,7 +1329,7 @@
         "Ves a les preferències"
       ],
       "Go to today": [
-        "Va a avui"
+        "Ves a avui"
       ],
       "Google": [
         "Google"
@@ -2055,7 +2055,7 @@
         "Configura el reenviament de correu"
       ],
       "Set up SSO": [
-        "Configurar l'inici de sessió únic"
+        "Configura l'inici de sessió únic"
       ],
       "Settings": [
         "Preferències"
@@ -2461,6 +2461,30 @@
       ],
       "Zoom out": [
         "Allunyar"
+      ],
+      "Continue signing in": [
+        "Continueu iniciant la sessió"
+      ],
+      "Keep importing": [
+        "Continua important"
+      ],
+      "No, it wasn't me": [
+        "No, no he estat jo"
+      ],
+      "Resume anyway": [
+        "Reprèn de tota manera"
+      ],
+      "review your active sessions": [
+        "reviseu les vostres sessions actives"
+      ],
+      "Sign out of all other devices": [
+        "Tanca la sessió a la resta de dispositius"
+      ],
+      "View request": [
+        "Visualitzeu la sol·licitud"
+      ],
+      "Yes, it was me": [
+        "Sí, era jo"
       ]
     },
     "action": {
@@ -5939,6 +5963,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "El vostre pla admet un total de ${ MAX_SYNC_PAID_USER } adreça de Gmail",
         "El vostre pla admet un total de ${ MAX_SYNC_PAID_USER } adreces de Gmail"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "S'han finalitzat les altres sessions. Ara podeu continuar iniciant la sessió a ${ appName }."
       ]
     },
     "description": {
@@ -9961,6 +9988,12 @@
       ],
       "Username": [
         "Nom d'usuari"
+      ],
+      "App": [
+        "Applicació"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Header for addresses table": {
@@ -10095,6 +10128,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applicacions de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -10926,7 +10962,7 @@
         "${ BRAND_NAME } allotja un ${ protonSubdomain } que us permet configurar ràpidament un subdomini. ${ learnMoreLink }"
       ],
       "A few quick steps to get your organization protected.": [
-        "Alguns passos ràpids per protegir la vostra organització."
+        "Alguns passos ràpids per a protegir la vostra organització."
       ],
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Un nom que us ajudarà a identificar on l'utilitzeu perquè pugueu revocar-lo o ampliar-lo fàcilment més tard."
@@ -12059,7 +12095,7 @@
         "Caduca el ${ ExpMonth }/${ ExpYear }"
       ],
       "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
-        "Exploreu àlies il·limitats, cambres d'equip, inici de sessió únic i polítiques d'administració, sense compromís."
+        "Exploreu sense compromís àlies il·limitats, caixes fortes d'equip, inici de sessió únic i polítiques d'administració."
       ],
       "Facebook": [
         "Facebook"
@@ -13442,7 +13478,7 @@
         "Pas ${ step }/${ totalSteps }"
       ],
       "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
-        "Deixeu de compartir contrasenyes per correu electrònic o per xat. Convideu companys a una cambra d'equip xifrada i gestioneu-ne l'accés des d'un sol lloc."
+        "Deixeu de compartir contrasenyes per correu electrònic o per xat. Convideu companys a una caixa forta d'equip xifrada i gestioneu-ne l'accés des d'un sol lloc."
       ],
       "Storage allocated to other users in this organisation": [
         "Emmagatzematge assignat a altres usuaris d'aquesta organització"
@@ -14717,7 +14753,7 @@
         "Ja heu iniciat la sessió al televisor."
       ],
       "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
-        "Heu creat el vostre compte de ${ PASS_APP_NAME } per a empreses. Aquí és on comença tot: caixes fortes, companys d'equip i cada inici de sessió en un sol lloc."
+        "Heu creat el vostre compte de ${ PASS_APP_NAME } for Business. Aquí és on comença tot: caixes fortes, companys d'equip i cada inici de sessió en un sol lloc."
       ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "Heu habilitat el reenviament en ${ MAX_SYNC_PAID_USER } adreça de Gmail. Per a afegir-ne una altra, primer desactiveu-la.",
@@ -14930,6 +14966,85 @@
       ],
       "Zoom meeting": [
         "reunió de Zoom"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació.",
+        "${ requestCount } inicis de sessió nous al vostre compte de ${ BRAND_NAME } necessiten la vostra aprovació."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "S'ha intentat un inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que heu estat vosaltres per continuar."
+      ],
+      "Already approved this sign-in?": [
+        "Ja heu aprovat aquest inici de sessió?"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Cliqueu ${ viewRequest } i seguiu les indicacions."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Torneu a **${ applicationName }** per obtenir un codi nou i torneu a iniciar la sessió."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Teniu problemes? ${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Si no es mostra la instrucció, aneu a la configuració del compte a qualsevol de les aplicacions o dels navegadors web que s'indiquen a continuació."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "S'estan important les vostres dades des de ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hi ha cap detall disponible sobre el dispositiu ni la ubicació d'aquest inici de sessió. Confirmeu-lo només si esteu iniciant la sessió ara mateix."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Encara no s'ha aprovat. Aproveu l'inici de sessió a l'altre dispositiu i torneu-ho a provar."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Obriu una de les sessions actives a l'altre dispositiu:"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "El nostre assistent d'IA us pot demanar informació i oferir solucions ràpides sempre que sigui possible abans de passar la vostra sol·licitud a un assessor humà. ${ learnMoreLink }"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "En reprendre-ho, s'utilitzarà l'espai reservat per a ${ MAIL_APP_NAME }. Quan l'emmagatzematge estigui ple, no podran arribar correus electrònics nous."
+      ],
+      "Sign-in approved": [
+        "S'ha aprovat l'inici de sessió"
+      ],
+      "Signing in": [
+        "S'està iniciant la sessió"
+      ],
+      "Signing out of other devices": [
+        "S'està tancant la sessió en altres dispositius"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per assegurar-vos que ningú més hi tingui accés."
+      ],
+      "This page will continue to the next step.": [
+        "Aquesta pàgina continuarà al pas següent."
+      ],
+      "This sign-in request is no longer pending": [
+        "Aquesta sol·licitud d'inici de sessió ja no està pendent"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "No s'ha aprovat aquest inici de sessió. S'ha denegat des d'una altra sessió o la sol·licitud ha caducat."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Això atura la importació i elimina tot el que s'ha importat fins ara. Podeu iniciar una importació nova en qualsevol moment."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "Per protegir el compte, hem de confirmar que sou vós."
+      ],
+      "Unknown app": [
+        "Aplicació desconeguda"
+      ],
+      "View request": [
+        "Visualitzeu la sol·licitud"
+      ],
+      "Waiting for your approval…": [
+        "S'està esperant la vostra aprovació…"
       ]
     },
     "info": {
@@ -17352,6 +17467,12 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
+      ],
+      "Load of ${ ip }": [
+        "Càrrega de ${ ip }"
       ]
     },
     "label": {
@@ -19505,6 +19626,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Esteu gaudint d'un preu promocional al pla actual. Si canvieu el compte a un pla inferior, perdreu el preu promocional i no estarà disponible si intenteu subscriure-us novament."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Actualment gaudiu d'un preu promocional en almenys una de les vostres subscripcions. Si suprimiu el compte, perdreu tots els preus promocionals i no estaran disponibles si en creeu un de nou."
       ]
     },
     "new_plans: Info": {
@@ -23300,6 +23424,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "L'adreça de correu electrònic **${ email }** ja existeix com a usuari de ${ BRAND_NAME }. Introduïu l'adreça de correu electrònic d'un usuari del vostre proveïdor d'identitat."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "L'accés amb inici de sessió única no està disponible per a **${ email }**. Comproveu que la propietat de **${ domainName }** continuï verificada i que el vostre pla ho inclogui i torneu-ho a provar."
       ]
     },
     "saml: Info": {
@@ -23320,6 +23447,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Estem provant la configuració per assegurar-nos que l'autenticació única (SSO) funciona."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Per provar la configuració de SAML, heu de verificar la propietat del domini **${ domainName }**. Aquesta verificació pot trigar fins a una hora."
       ]
     },
     "saml: Label": {
@@ -25496,7 +25626,7 @@
     },
     "Subscribe to calendar page": {
       "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
-        "Per subscriure-us a un calendari extern o públic i a les seves actualitzacions, introduïu-ne l'URL. S'afegirà una versió de només lectura del calendari als vostres altres calendaris."
+        "Per a subscriure-us a un calendari extern o públic i a les seves actualitzacions, introduïu-ne l'URL. Una versió de només lectura del calendari s'afegirà als vostres Altres calendaris."
       ]
     },
     "Subscribed calendar section description": {
@@ -28949,6 +29079,24 @@
       ],
       "Your subscriptions": [
         "Les vostres subscripcions"
+      ],
+      "Are you trying to sign in?": [
+        "Esteu intentant iniciar la sessió?"
+      ],
+      "Cancel this import?": [
+        "Voleu cancel·lar aquesta importació?"
+      ],
+      "How to approve this session": [
+        "Com aprovar aquesta sessió"
+      ],
+      "Sign-in blocked": [
+        "S'ha bloquejat l'inici de sessió"
+      ],
+      "This sign-in code is no longer valid": [
+        "Aquest codi d'inici de sessió ja no és vàlid"
+      ],
+      "Your mailbox may stop receiving email": [
+        "És possible que la bústia de correu deixi de rebre correus electrònics"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29436,6 +29584,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "La frase de recuperació ha caducat. Aconseguiu-ne una de nova per a poder recuperar les dades."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "S'ha pausat per deixar espai als correus electrònics nous. L'emmagatzematge és gairebé ple. El podeu reprendre igualment."
+      ],
+      "Resume or cancel your import": [
+        "Repreneu o cancel·leu la importació"
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "L'emmagatzematge del vostre ${ DRIVE_APP_NAME } és ple. Milloreu el pla per finalitzar la importació."
       ]
     },
     "tooltip": {

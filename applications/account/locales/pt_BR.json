@@ -369,6 +369,9 @@
       ],
       "Zoom meeting links": [
         "Links da reunião do Zoom"
+      ],
+      "Onboarding checklist": [
+        "Lista de verificação de integração"
       ]
     },
     "Accounts": {
@@ -2452,6 +2455,36 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Continue signing in": [
+        "Continuar login"
+      ],
+      "Continue with trial - no payment required": [
+        "Continuar com o teste - nenhum pagamento necessário"
+      ],
+      "Keep importing": [
+        "Continuar importação"
+      ],
+      "No thanks, opt out of the trial": [
+        "Não, obrigado, não quero a avaliação"
+      ],
+      "No, it wasn't me": [
+        "Não, não fui eu"
+      ],
+      "Resume anyway": [
+        "Retomar de qualquer jeito"
+      ],
+      "review your active sessions": [
+        "revise suas sessões ativas"
+      ],
+      "Sign out of all other devices": [
+        "Sair de todos os outros dispositivos"
+      ],
+      "View request": [
+        "Ver solicitação"
+      ],
+      "Yes, it was me": [
+        "Sim, era eu"
       ]
     },
     "action": {
@@ -3715,6 +3748,15 @@
     "BYOE reminder": {
       "Private email reminders in Gmail": [
         "Lembrete de e-mail privado do Gmail"
+      ],
+      "Applies to all your connected Gmail addresses.": [
+        "Aplica-se a todos os seus endereços do Gmail conectados."
+      ],
+      "Don’t miss private emails while you still check Gmail. Emails from other ${ MAIL_APP_NAME } users stay in ${ MAIL_APP_NAME }, so we’ll remind you in Gmail with the subject and a link.": [
+        "Não perca e-mails privados enquanto ainda usa o Gmail. Os e-mails de outros usuários do ${ MAIL_APP_NAME } ficam no ${ MAIL_APP_NAME }, então vamos avisar você no Gmail com o assunto e um link."
+      ],
+      "Get a reminder in Gmail when another ${ MAIL_APP_NAME } user emails you. Applies to all connected addresses.": [
+        "Receba um lembrete no Gmail quando outro usuário do ${ MAIL_APP_NAME } enviar um e-mail para você. Aplica-se a todos os endereços conectados."
       ]
     },
     "Calendar access select label": {
@@ -5372,6 +5414,9 @@
       ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Detectamos erros em várias linhas durante a importação. Revise o seu arquivo CSV."
+      ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Os usuários do seu plano só podem ser convidados por e-mail. Remova a coluna 'Password' e tente novamente."
       ]
     },
     "cta": {
@@ -5918,6 +5963,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço do Gmail",
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços do Gmail"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Suas outras sessões foram encerradas. Agora você pode continuar fazendo login no ${ appName }."
       ]
     },
     "description": {
@@ -7387,6 +7435,9 @@
       ],
       "Your recovery contacts should be people you know and can contact easily.": [
         "Seus contatos de recuperação devem ser pessoas que você conhece e com quem pode entrar em contato facilmente."
+      ],
+      "To access their account, sign in to ${ ACCOUNT_APP_NAME } in a browser.": [
+        "Para acessar a conta, inicie a sessão no ${ ACCOUNT_APP_NAME } em um navegador."
       ]
     },
     "Empty group name": {
@@ -8480,6 +8531,36 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "Failed to get invitee keys": [
+        "Falha ao obter as chaves do convidado"
+      ],
+      "Failed to load the membership": [
+        "Falha ao carregar a associação"
+      ],
+      "Failed to load the membership data": [
+        "Falha ao carregar os dados da associação"
+      ],
+      "Failed to verify membership": [
+        "Falha ao verificar a associação"
+      ],
+      "No free address was found for this name. Try another name.": [
+        "Não foi encontrado um endereço disponível para este usuário. Tente outro nome."
+      ],
+      "Organization users could not be loaded. Please try again.": [
+        "Não foi possível carregar os usuários da organização. Tente novamente."
+      ],
+      "Service accounts could not be loaded.": [
+        "Não foi possível carregar as contas de serviço."
+      ],
+      "Some service account keys could not be decrypted.": [
+        "Algumas chaves de conta de serviço não puderam ser descriptografadas."
+      ],
+      "This manager has no encryption keys. Ask them to finish setting up their account.": [
+        "Este gerente não tem chaves de criptografia. Peça que ele termine de configurar a conta."
+      ],
+      "Unlock your organization key to set up this service account.": [
+        "Desbloqueie a chave da sua organização para configurar esta conta de serviço."
       ]
     },
     "error": {
@@ -9272,6 +9353,15 @@
       ],
       "This security key is already registered to your account.": [
         "Esta chave de segurança já está registrada na sua conta."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "A solicitação da chave de segurança foi cancelada ou expirou. Tente novamente."
+      ],
+      "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
+        "Seu dispositivo não conseguiu concluir a solicitação da chave de segurança. Tente novamente ou registre a chave em outro dispositivo."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Seu dispositivo não conseguiu concluir a solicitação da chave de segurança. Tente novamente ou use outro método de login."
       ]
     },
     "fido2: Info": {
@@ -9901,6 +9991,12 @@
       ],
       "Username": [
         "Nome de usuário"
+      ],
+      "App": [
+        "Aplicativo"
+      ],
+      "Time": [
+        "Horário"
       ]
     },
     "Header for addresses table": {
@@ -10035,6 +10131,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Apps do ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -14803,6 +14902,152 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ membersWithoutRecovery } member has not set up a recovery method.": [
+        "${ membersWithoutRecovery } membro não definiu método de recuperação.",
+        "${ membersWithoutRecovery } membros não definiram método de recuperação."
+      ],
+      "${ nameElement } will be removed from your allow list.": [
+        "${ nameElement } será removido da sua lista de permitidos."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
+        "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Um novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação."
+      ],
+      "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
+        "Uma conta de serviço é uma identidade de máquina que pertence à sua organização, e não a um único usuário. Use-a para automatizar os serviços do ${ BRAND_NAME } pela CLI ou pela API. Ninguém pode fazer login em uma conta de serviço — ela funciona apenas por meio de tokens de acesso."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Uma tentativa de login na sua conta ${ BRAND_NAME } foi feita usando sua senha. Confirme que foi você para continuar."
+      ],
+      "Already approved this sign-in?": [
+        "Já aprovou este login?"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Clique em ${ viewRequest } e siga as instruções."
+      ],
+      "Deleting ${ name } will revoke all its access tokens and remove its managers.": [
+        "Excluir ${ name }, revogará todos os seus tokens de acesso e removerá seus gerentes."
+      ],
+      "Disabling ${ name } will stop it from accessing ${ BRAND_NAME } services.": [
+        "Desativar ${ name } impedirá que ela acesse os serviços do ${ BRAND_NAME }."
+      ],
+      "Enable ${ name } to allow it to access ${ BRAND_NAME } services again.": [
+        "Ative ${ name } para permitir que ela acesse os serviços do ${ BRAND_NAME } novamente."
+      ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "Explore aliases ilimitados, cofres de equipe, SSO e políticas de administração - sem compromisso."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Volte para **${ applicationName }** para obter um novo código e fazer login novamente."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Está com problemas? ${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Se a solicitação não aparecer, acesse as configurações da sua conta em qualquer um dos apps ou navegadores listados acima."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importando seus dados de ${ fromEmail }."
+      ],
+      "Invite your team to join": [
+        "Convide sua equipe para se juntar"
+      ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "Permita que sua equipe faça login com seu provedor de identidade atual em vez de uma senha separada do ${ PASS_APP_NAME }."
+      ],
+      "Manage account recovery settings for your organization members.": [
+        "Gerencie as configurações de recuperação de conta dos membros da sua organização."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Não há detalhes de dispositivo ou localização disponíveis para este login. Só confirme se você estiver fazendo login agora."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Ainda não aprovado. Aprove o login no seu outro dispositivo e tente novamente."
+      ],
+      "Nothing happens automatically.": [
+        "Nada acontece automaticamente."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Abra uma das suas sessões ativas no seu outro dispositivo:"
+      ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "Cancele quando quiser - você voltará para o plano gratuito ${ freePlanName }. Os itens que excederem os limites do plano gratuito continuarão visíveis, mas somente para leitura."
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "Organize logins em cofres compartilhados e controle quem da sua equipe pode acessar cada um."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Nosso assistente de IA pode coletar informações suas e oferecer soluções rápidas, quando possível, antes de encaminhar sua solicitação a um atendente humano. ${ learnMoreLink }"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Retomar usa o espaço reservado para o ${ MAIL_APP_NAME }. Quando seu armazenamento estiver cheio, novos e-mails não poderão chegar."
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "Defina requisitos de senha, obrigatoriedade de 2FA e regras de compartilhamento para manter os cofres da sua equipe seguros."
+      ],
+      "Set up a custom domain to use service accounts": [
+        "Configure um domínio personalizado para usar contas de serviço"
+      ],
+      "Sign-in approved": [
+        "Login aprovado"
+      ],
+      "Signing in": [
+        "Fazendo login"
+      ],
+      "Signing out of other devices": [
+        "Saindo dos outros dispositivos"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Como outra pessoa pode saber sua senha, altere-a agora e ${ reviewSessions } para garantir que ninguém mais tenha acesso."
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "Pare de compartilhar senhas por e-mail ou chat. Convide colegas para um cofre de equipe criptografado e gerencie o acesso em um só lugar."
+      ],
+      "This page will continue to the next step.": [
+        "Esta página avançará para a próxima etapa."
+      ],
+      "This sign-in request is no longer pending": [
+        "Esta solicitação de login não está mais pendente"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Este login não foi aprovado. Ele foi negado em outra sessão ou a solicitação expirou."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Isso interrompe a importação e exclui tudo o que foi importado até agora. Você pode iniciar uma nova importação a qualquer momento."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "Para proteger sua conta, precisamos confirmar que é você."
+      ],
+      "Unknown app": [
+        "Aplicativo desconhecido"
+      ],
+      "Unlock your organization key to create service accounts and assign managers.": [
+        "Desbloqueie a chave da sua organização para criar contas de serviço e atribuir gerentes."
+      ],
+      "View request": [
+        "Ver solicitação"
+      ],
+      "Waiting for your approval…": [
+        "Aguardando sua aprovação…"
+      ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "Você criou sua conta do ${ PASS_APP_NAME } for Business. É aqui que tudo começa - cofres, colegas de equipe e todos os logins em um só lugar."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Seu acesso será restringido em breve. ${ subscribeLink } para manter ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefícios ou ${ downgradeLink }."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Sua importação começou, mas será pausada quando seu armazenamento estiver cheio. Faça upgrade agora para trazer todos os seus arquivos."
+      ],
+      "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
+        "Sua organização desativou a criação de token de acesso pessoal. Ative antes de adicionar contas de serviço."
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "Seu teste não será convertido em um plano pago sem o seu consentimento explícito. Vamos lembrar você antes que ele termine."
       ]
     },
     "info": {
@@ -17222,6 +17467,12 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "Let our AI help with this request": [
+        "Deixe nossa IA ajudar com esta solicitação"
+      ],
+      "Load of ${ ip }": [
+        "Carga de ${ ip }"
       ]
     },
     "label": {
@@ -18245,6 +18496,19 @@
       ],
       "Requested at": [
         "Solicitado em"
+      ],
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } solicitou a redefinição de senha da conta ${ BRAND_NAME }."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } usuário solicitou a redefinição de senha da conta ${ BRAND_NAME }.",
+        "${ n } usuários solicitaram a redefinição de senha da conta ${ BRAND_NAME }."
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Aprove somente se você tiver confirmado esta solicitação com o usuário. Em seguida, ele definirá uma nova senha."
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Insira o código de confirmação exibido na tela do usuário."
       ]
     },
     "Members table usage": {
@@ -19362,6 +19626,12 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Seu plano atual está com um preço promocional. Se fizer o downgrade da sua conta, você perderá seu preço promocional, o qual não estará mais disponível se você tentar assinar novamente."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuito para sempre para pequenas equipes compartilharem contas com segurança e gerenciarem usuários."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Você está aproveitando um preço promocional em pelo menos uma das suas assinaturas. Se você excluir sua conta, perderá todos os preços promocionais, e eles não estarão disponíveis se você criar uma nova conta."
       ]
     },
     "new_plans: Info": {
@@ -19912,6 +20182,9 @@
       ],
       "Zoom video conferencing settings have been updated": [
         "As configurações de videoconferência do Zoom foram atualizadas"
+      ],
+      "Members can now reset their password with their recovery phrase": [
+        "Membros agora podem redefinir sua senha com a frase de recuperação."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -21081,6 +21354,15 @@
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Sua organização tem acesso a ${ free }. Se você deseja acesso a recursos premium do ${ appName }, solicite a atualização ao administrador da sua organização."
+      ],
+      "Open source and independently audited": [
+        "Código aberto e auditado de forma independente"
+      ],
+      "Password security your whole team will actually use": [
+        "Segurança de senhas que toda a sua equipe vai realmente usar"
+      ],
+      "Secure account sharing for teams": [
+        "Contas compartilhadas de forma segura para equipes"
       ]
     },
     "pass_signup_2023: Title": {
@@ -21188,6 +21470,21 @@
       ],
       "You'll lose access to:": [
         "Você perderá acesso a:"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "O ${ passBasicPlanTitle } é gratuito. Sua conta continua ativa. Suas senhas, chaves de acesso e notas ficam seguras no seu cofre, prontas para o preenchimento automático."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nenhum ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No reporting": [
+        "Nenhum relatório"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Ou continue no ${ PLAN_NAMES[PLANS.PASS_BASIC] }, grátis para sempre: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Faça upgrade para ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
       ]
     },
     "pass_signup_2024: Title": {
@@ -23136,6 +23433,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "O endereço de e-mail **${ email }** já existe como usuário da ${ BRAND_NAME }. Digite o endereço de e-mail de um usuário do seu provedor de identidade."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "O login com SSO não está disponível para **${ email }**. Verifique se a propriedade de **${ domainName }** ainda está verificada e se o seu plano inclui SSO e tente novamente."
       ]
     },
     "saml: Info": {
@@ -23156,6 +23456,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Estamos testando sua configuração para assegurar que o SSO esteja funcionando."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Para testar sua configuração SAML, você precisa verificar a propriedade do domínio **${ domainName }**. Essa verificação pode levar até uma hora."
       ]
     },
     "saml: Label": {
@@ -28788,6 +29091,27 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "Are you trying to sign in?": [
+        "Você está tentando fazer login?"
+      ],
+      "Cancel this import?": [
+        "Cancelar esta importação?"
+      ],
+      "How to approve this session": [
+        "Como aprovar esta sessão"
+      ],
+      "Sign-in blocked": [
+        "Login bloqueado"
+      ],
+      "This sign-in code is no longer valid": [
+        "Este código de login não é mais válido"
+      ],
+      "Turn on single sign-on": [
+        "Ativar autenticação única"
+      ],
+      "Your mailbox may stop receiving email": [
+        "Sua caixa de correio pode parar de receber e-mails"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29269,6 +29593,21 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crie uma frase de recuperação para poder recuperar seus dados caso esqueça sua senha."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Pausada para deixar espaço para novos e-mails. Seu armazenamento está quase cheio. Você pode retomá-la mesmo assim."
+      ],
+      "Resume or cancel your import": [
+        "Retome ou cancele sua importação"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Alguns dos seus dados estão bloqueados. Use um método de recuperação para desbloqueá-los."
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "Seu armazenamento do ${ DRIVE_APP_NAME } está cheio. Faça upgrade para concluir sua importação."
       ]
     },
     "tooltip": {

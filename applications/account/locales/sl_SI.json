@@ -1908,6 +1908,12 @@
       ],
       "Writing assistant seats": [
         "Licence za pomočnika pri pisanju"
+      ],
+      "${ seats } ${ MEET_APP_NAME } license": [
+        "${ seats } ${ MEET_APP_NAME } licenca",
+        "${ seats } ${ MEET_APP_NAME } licenci",
+        "${ seats } ${ MEET_APP_NAME } licence",
+        "${ seats } ${ MEET_APP_NAME } licenc"
       ]
     },
     "Address action": {
@@ -4347,6 +4353,12 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Vaš brezplačni račun ${ MAIL_APP_NAME } ima omejeno shrambo, zato bomo uvozili le vaša najnovejša e-poštna sporočila iz Gmaila."
+      ],
+      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
+        "Da povežete do ${ MAX_SYNC_PAID_USER } Gmail naslov, nadgradite na ${ planName }.",
+        "Da povežete do ${ MAX_SYNC_PAID_USER } Gmail naslova, nadgradite na ${ planName }.",
+        "Da povežete do ${ MAX_SYNC_PAID_USER } Gmail naslove, nadgradite na ${ planName }.",
+        "Da povežete do ${ MAX_SYNC_PAID_USER } Gmail naslovov, nadgradite na ${ planName }."
       ]
     },
     "description": {
@@ -10448,6 +10460,12 @@
       ],
       "Zoom meeting": [
         "sestanek prek Zooma"
+      ],
+      "All your contacts will be imported, up to a limit of ${ maxContact }": [
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }"
       ]
     },
     "info": {
@@ -12701,6 +12719,12 @@
       ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } uporabniška mesta"
+      ],
+      "${ seats } ${ MEET_APP_NAME } seat": [
+        "${ seats } ${ MEET_APP_NAME } uporabniško mesto",
+        "${ seats } ${ MEET_APP_NAME } uporabniški mesti",
+        "${ seats } ${ MEET_APP_NAME } uporabniška mesta",
+        "${ seats } ${ MEET_APP_NAME } uporabniških mest"
       ]
     },
     "meet_2025: Feature": {
@@ -12757,6 +12781,12 @@
         "Do ${ n } udeleženca",
         "Do ${ n } udeleženci",
         "Do ${ n } udeležencev"
+      ],
+      "Video meetings, ${ n } participant": [
+        "Video sestanki, ${ n } udeleženec",
+        "Video sestanki, ${ n } udeleženca",
+        "Video sestanki, ${ n } udeleženci",
+        "Video sestanki, ${ n } udeležencev"
       ]
     },
     "meet_2025: Info": {
@@ -12765,6 +12795,12 @@
       ],
       "You can have up to ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } seats during the trial period.": [
         "Med preskusnim obdobjem imate lahko do ${ TRIAL_MAX_MEET_SEATS } ${ MEET_SHORT_APP_NAME } mest."
+      ],
+      "${ seats } seat included": [
+        "${ seats } uporabniško mesto vključeno",
+        "${ seats } uporabniški mesti vključeni",
+        "${ seats } uporabniška mesta vključena",
+        "${ seats } uporabniških mest vključenih"
       ]
     },
     "Member action": {
@@ -13681,6 +13717,12 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Pregledujemo temni splet in preverjamo, ali so bili razkriti naslovi ali vzdevki ${ BRAND_NAME }. V primeru uhajanja podatkov vas bomo o tem obvestili."
+      ],
+      "Vault sharing with up to ${ n } person": [
+        "Delitev trezorja z do ${ n } osebo",
+        "Delitev trezorja z do ${ n } osebama",
+        "Delitev trezorja z do ${ n } osebami",
+        "Delitev trezorja z do ${ n } osebami"
       ]
     },
     "new_plans: feature highlight": {
@@ -15466,6 +15508,24 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Vaša naročnina trenutno vsebuje obstoječi popust. Premik na to novo promocijo pomeni, da obstoječi popust ne bo več veljal."
+      ],
+      "The discount is valid for ${ renewalsWithCoupon } renewal.": [
+        "Popust velja za ${ renewalsWithCoupon } podaljšanje.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanji.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanja.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanj."
+      ],
+      "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+        "Posebno znižana cena velja ${ couponRedemptions } mesec. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } meseca. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } mesece. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } mesecev. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli."
+      ],
+      "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
+        "Posebna znižana cena je veljavna prvi ${ subscriptionLength } mesec.",
+        "Posebna znižana cena je veljavna prva ${ subscriptionLength } meseca.",
+        "Posebna znižana cena je veljavna prve ${ subscriptionLength } mesece.",
+        "Posebna znižana cena je veljavna prvih ${ subscriptionLength } mesecev."
       ]
     },
     "Payments.Error": {
@@ -21135,6 +21195,11 @@
       ],
       "Yearly, ${ untilString }": [
         "Letno, ${ untilString }"
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay - kartica, ki se konča s številkami ${ Last4 }"
       ]
     }
   }

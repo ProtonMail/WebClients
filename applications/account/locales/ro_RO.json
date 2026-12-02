@@ -2461,6 +2461,30 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ],
+      "Continue signing in": [
+        "Continuare autentificare"
+      ],
+      "Keep importing": [
+        "Păstrare importare"
+      ],
+      "No, it wasn't me": [
+        "Nu, nu am fost eu"
+      ],
+      "Resume anyway": [
+        "Reluare așa"
+      ],
+      "review your active sessions": [
+        "revizuiți-vă sesiunile active"
+      ],
+      "Sign out of all other devices": [
+        "Deconectare de pe toate celelalte dispozitive"
+      ],
+      "View request": [
+        "Vizualizare solicitare"
+      ],
+      "Yes, it was me": [
+        "Da, eu am fost"
       ]
     },
     "action": {
@@ -5978,6 +6002,9 @@
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adresă Gmail",
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adrese Gmail",
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } de adrese Gmail"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Celelalte sesiuni vi s-au încheiat. Acum puteți continua să vă conectați la ${ appName }."
       ]
     },
     "description": {
@@ -10035,6 +10062,12 @@
       ],
       "Username": [
         "Nume de utilizator"
+      ],
+      "App": [
+        "Aplicație"
+      ],
+      "Time": [
+        "Ora"
       ]
     },
     "Header for addresses table": {
@@ -10170,6 +10203,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -15081,6 +15117,86 @@
       ],
       "Zoom meeting": [
         "o conferință pe Zoom"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "O nouă autentificare în contul ${ BRAND_NAME } vă necesită aprobarea."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Cineva a încercat să vă acceseze contul ${ BRAND_NAME } folosind parola. Confirmați-vă pentru a continua."
+      ],
+      "Already approved this sign-in?": [
+        "Deja ați aprobat această autentificare?"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Faceți clic pe ${ viewRequest }, apoi urmați instrucțiunile."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Reveniți la **${ applicationName }** pentru a obține un cod nou și reautentificați-vă."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Aveți probleme? ${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Dacă solicitarea nu apare, accesați-vă setările contului în oricare dintre aplicațiile sau navigatoare web menționate mai sus."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Se importă datele de la ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Nu sunt disponibile detalii despre dispozitiv sau loc pentru această autentificare. Confirmați doar dacă vă autentificați chiar acum."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Încă neaprobată. Aprobați autentificarea pe celălalt dispozitiv și apoi reîncercați."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Deschideți una dintre sesiunile active pe celălalt dispozitiv:"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Asistentul nostru bazat pe inteligență artificială poate colecta informații de la dumneavoastră și vă poate oferi soluții rapide, acolo unde este posibil, înainte de a transmite solicitarea către un consultant uman. ${ learnMoreLink }"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Reluarea utilizează spațiul păstrat liber pentru ${ MAIL_APP_NAME }. Când spațiul de stocare este plin, nu pot sosi mesaje noi."
+      ],
+      "Sign-in approved": [
+        "Autentificare aprobată"
+      ],
+      "Signing in": [
+        "Se conectează"
+      ],
+      "Signing out of other devices": [
+        "Se deconectează de pe alte dispozitive"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Întrucât este posibil ca și altcineva să vă cunoască parola, schimbați-o acum și ${ reviewSessions } pentru a vă asigura că nimeni altcineva nu are acces."
+      ],
+      "This page will continue to the next step.": [
+        "Această pagină va continua cu pasul următor."
+      ],
+      "This sign-in request is no longer pending": [
+        "Această solicitare de autentificare nu mai este în așteptare."
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Această autentificare nu a fost aprobată. A fost respinsă dintr-o altă sesiune sau solicitarea a expirat."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Aceasta oprește importarea și șterge tot ce a fost importat până acum. Puteți reîncepe o nouă importare oricând."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "Pentru a vă proteja contul, trebuie să ne asigurăm că sunteți dumneavoastră."
+      ],
+      "Unknown app": [
+        "Aplicație necunoscută"
+      ],
+      "View request": [
+        "Vizualizare solicitare"
+      ],
+      "Waiting for your approval…": [
+        "Vi se așteaptă aprobarea…"
       ]
     },
     "info": {
@@ -17513,6 +17629,12 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
+      ],
+      "Load of ${ ip }": [
+        "Încărcarea pentru ${ ip }"
       ]
     },
     "label": {
@@ -19715,6 +19837,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Vă bucurați de un preț promoțional la planul dvs. actual. Dacă vă retrogradați contul, veți pierde prețul promoțional și nu va fi disponibil dacă încercați să vă abonați din nou."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Beneficiați de un preț promoțional pentru cel puțin unul dintre abonamente. Dacă vă ștergeți contul, veți pierde toate prețurile promoționale, iar acestea nu vor mai fi disponibile dacă vă creați un cont nou."
       ]
     },
     "new_plans: Info": {
@@ -23549,6 +23674,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "Adresa de e-mail **${ email }** există deja ca utilizator ${ BRAND_NAME }. Introduceți adresa de e-mail a unui utilizator de la furnizorul de identitate."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Autentificarea prin SSO nu este disponibilă pentru **${ email }**. Asigurați-vă că deținerea domeniului **${ domainName }** este în continuare verificată și că abonamentul include SSO, apoi reîncercați."
       ]
     },
     "saml: Info": {
@@ -23569,6 +23697,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Vă testăm configurația pentru a ne asigura că SSO funcționează."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Pentru a testa configurația SAML, trebuie să verificați deținerea domeniului **${ domainName }**. Această verificare poate dura până la o oră."
       ]
     },
     "saml: Label": {
@@ -29291,6 +29422,24 @@
       ],
       "Your subscriptions": [
         "Abonamente personale"
+      ],
+      "Are you trying to sign in?": [
+        "Încercați să vă autentificați?"
+      ],
+      "Cancel this import?": [
+        "Anulați această importare?"
+      ],
+      "How to approve this session": [
+        "Cum să aprobați această sesiune"
+      ],
+      "Sign-in blocked": [
+        "Autentificare blocată"
+      ],
+      "This sign-in code is no longer valid": [
+        "Codul de autentificare nu mai este valid"
+      ],
+      "Your mailbox may stop receiving email": [
+        "Contul s-ar putea să nu mai poată primi mesaje"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29779,6 +29928,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Fraza de recuperare este învechită. Obțineți una nouă pentru a vă putea recupera în continuare datele."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Importare suspendată pentru a oferi spațiul noilor mesaje. Spațiul de stocare e aproape plin. Puteți relua oricând."
+      ],
+      "Resume or cancel your import": [
+        "Reluați sau anulați importarea."
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "Spațiul din ${ DRIVE_APP_NAME } vă este complet ocupat. Modificați planul pentru a finaliza importarea."
       ]
     },
     "tooltip": {

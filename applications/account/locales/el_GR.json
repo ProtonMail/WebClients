@@ -2461,6 +2461,30 @@
       ],
       "Zoom out": [
         "Σμίκρυνση"
+      ],
+      "Continue signing in": [
+        "Συνεχίστε τη σύνδεση"
+      ],
+      "Keep importing": [
+        "Συνέχεια εισαγωγής"
+      ],
+      "No, it wasn't me": [
+        "Όχι, δεν ήμουν εγώ"
+      ],
+      "Resume anyway": [
+        "Συνέχεια ούτως ή άλλως"
+      ],
+      "review your active sessions": [
+        "ελέγξτε τις ενεργές συνεδρίες σας"
+      ],
+      "Sign out of all other devices": [
+        "Αποσυνδεθείτε από όλες τις άλλες συσκευές"
+      ],
+      "View request": [
+        "Προβολή αίτησης"
+      ],
+      "Yes, it was me": [
+        "Ναι, ήμουν εγώ"
       ]
     },
     "action": {
@@ -5939,6 +5963,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Το πλάνο σας υποστηρίζει συνολικά ${ MAX_SYNC_PAID_USER } διεύθυνση Gmail",
         "Το πλάνο σας υποστηρίζει συνολικά ${ MAX_SYNC_PAID_USER } διευθύνσεις Gmail"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Οι άλλες συνεδρίες σας έχουν τερματιστεί. Τώρα μπορείτε να συνεχίσετε τη σύνδεσή σας στο ${ appName }."
       ]
     },
     "description": {
@@ -9961,6 +9988,12 @@
       ],
       "Username": [
         "Όνομα Χρήστη"
+      ],
+      "App": [
+        "Εφαρμογή"
+      ],
+      "Time": [
+        "Ώρα"
       ]
     },
     "Header for addresses table": {
@@ -10095,6 +10128,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
       ]
     },
     "ICS event error": {
@@ -14930,6 +14966,85 @@
       ],
       "Zoom meeting": [
         "Σύσκεψη Zoom"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας.",
+        "${ requestCount } νέες συνδέσεις στον ${ BRAND_NAME } λογαριασμό σας χρειάζονται την έγκρισή σας."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Μία νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Έγινε μια προσπάθεια σύνδεσης στον λογαριασμό σας ${ BRAND_NAME } χρησιμοποιώντας τον κωδικό πρόσβασής σας. Επιβεβαιώστε ότι ήσασταν εσείς για να συνεχίσετε."
+      ],
+      "Already approved this sign-in?": [
+        "Έχετε ήδη εγκρίνει αυτή τη σύνδεση;"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Κάντε κλικ στο ${ viewRequest } και, στη συνέχεια, ακολουθήστε τις προτροπές."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Επιστρέψτε στο **${ applicationName }** για να λάβετε έναν νέο κωδικό και να συνδεθείτε ξανά."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Αντιμετωπίζετε προβλήματα; ${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Αν δεν εμφανιστεί η προτροπή, μεταβείτε στις ρυθμίσεις του λογαριασμού σας σε οποιαδήποτε από τις εφαρμογές ή τα προγράμματα περιήγησης που αναφέρονται παραπάνω."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Γίνεται εισαγωγή δεδομένων από ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Δεν έχει εγκριθεί ακόμα. Εγκρίνετε τη σύνδεση στην άλλη συσκευή σας και, στη συνέχεια, δοκιμάστε ξανά."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Ανοίξτε μία από τις ενεργές συνεδρίες σας στην άλλη συσκευή σας:"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Ο βοηθός μας τεχνητής νοημοσύνης μπορεί να συλλέξει τις πληροφορίες σας και να προσφέρει γρήγορες λύσεις όπου είναι δυνατόν πριν παραδώσει το αίτημά σας σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Η συνέχιση της λειτουργίας αξιοποιεί τον χώρο που διατηρείται ελεύθερος για την εφαρμογή ${ MAIL_APP_NAME }. Όταν ο αποθηκευτικός χώρος γεμίσει, δεν είναι δυνατή η λήψη νέων μηνυμάτων ηλεκτρονικού ταχυδρομείου."
+      ],
+      "Sign-in approved": [
+        "Η σύνδεση εγκρίθηκε"
+      ],
+      "Signing in": [
+        "Γίνεται σύνδεση"
+      ],
+      "Signing out of other devices": [
+        "Αποσύνδεση από άλλες συσκευές"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Επειδή κάποιος άλλος μπορεί να γνωρίζει τον κωδικό πρόσβασής σας, αλλάξτε τον τώρα και ${ reviewSessions } για να βεβαιωθείτε ότι κανένας άλλος δεν έχει πρόσβαση."
+      ],
+      "This page will continue to the next step.": [
+        "Αυτή η σελίδα θα προχωρήσει στο επόμενο βήμα."
+      ],
+      "This sign-in request is no longer pending": [
+        "Αυτό το αίτημα σύνδεσης δε βρίσκεται πλέον σε εκκρεμότητα"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Αυτή η σύνδεση δεν εγκρίθηκε. Απορρίφθηκε από άλλη συνεδρία ή το αίτημα έληξε."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Αυτό σταματά την εισαγωγή και διαγράφει ό,τι έχει εισαχθεί μέχρι στιγμής. Μπορείτε να ξεκινήσετε μια νέα εισαγωγή ανά πάσα στιγμή."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "Για την προστασία του λογαριασμού σας, πρέπει να βεβαιωθούμε ότι είστε εσείς."
+      ],
+      "Unknown app": [
+        "Άγνωστη εφαρμογή"
+      ],
+      "View request": [
+        "Προβολή αίτησης"
+      ],
+      "Waiting for your approval…": [
+        "Αναμονή για την έγκρισή σας…"
       ]
     },
     "info": {
@@ -17352,6 +17467,12 @@
       ],
       "ZIP code": [
         "Τ.Κ."
+      ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
+      ],
+      "Load of ${ ip }": [
+        "Φορτίο του ${ ip }"
       ]
     },
     "label": {
@@ -19505,6 +19626,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Απολαμβάνετε μια τιμή προσφοράς στο τρέχον πλάνο σας. Εάν υποβαθμίσετε τον λογαριασμό σας, θα χάσετε την τιμή προσφοράς και δε θα είναι διαθέσιμη εάν προσπαθήσετε να εγγραφείτε ξανά."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Απολαμβάνετε μια προνομιακή τιμή σε τουλάχιστον μία από τις συνδρομές σας. Εάν διαγράψετε τον λογαριασμό σας, θα χάσετε όλες τις προνομιακές τιμές, οι οποίες δε θα είναι διαθέσιμες εάν δημιουργήσετε νέο λογαριασμό."
       ]
     },
     "new_plans: Info": {
@@ -23300,6 +23424,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "Η διεύθυνση **${ email }** υπάρχει ήδη ως χρήστης ${ BRAND_NAME }. Παρακαλούμε εισάγετε μια διεύθυνση ηλεκτρονικού ταχυδρομείου χρήστη από την υπηρεσία ταυτοποίησής σας."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Η σύνδεση μέσω SSO δεν είναι διαθέσιμη για το **${ email }**. Βεβαιωθείτε ότι η κυριότητα του **${ domainName }** παραμένει επαληθευμένη και ότι το πλάνο σας περιλαμβάνει SSO, και στη συνέχεια δοκιμάστε ξανά."
       ]
     },
     "saml: Info": {
@@ -23320,6 +23447,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Δοκιμάζουμε τη διαμόρφωσή σας για να διασφαλίσουμε ότι η SSO λειτουργεί."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Για να ελέγξετε τη διαμόρφωση SAML, πρέπει να επαληθεύσετε την κυριότητα του τομέα **${ domainName }**. Αυτή η επαλήθευση ενδέχεται να διαρκέσει έως και μία ώρα."
       ]
     },
     "saml: Label": {
@@ -28946,6 +29076,24 @@
       ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
+      ],
+      "Are you trying to sign in?": [
+        "Προσπαθείτε να συνδεθείτε;"
+      ],
+      "Cancel this import?": [
+        "Ακύρωση αυτής την εισαγωγής;"
+      ],
+      "How to approve this session": [
+        "Πώς να εγκρίνετε αυτή τη συνεδρία"
+      ],
+      "Sign-in blocked": [
+        "Η σύνδεση αποκλείστηκε"
+      ],
+      "This sign-in code is no longer valid": [
+        "Αυτός ο κωδικός σύνδεσης δεν ισχύει πλέον"
+      ],
+      "Your mailbox may stop receiving email": [
+        "Το γραμματοκιβώτιό σας ενδέχεται να σταματήσει να λαμβάνει μηνύματα ηλεκτρονικού ταχυδρομείου"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29433,6 +29581,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Η φράση ανάκτησής σας δεν είναι πλέον έγκυρη. Αποκτήστε μια νέα, ώστε να μπορείτε να ανακτήσετε τα δεδομένα σας."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Η διαδικασία σταμάτησε για να υπάρχει χώρος για νέα μηνύματα ηλεκτρονικού ταχυδρομείου. Ο αποθηκευτικός σας χώρος είναι σχεδόν γεμάτος. Μπορείτε, ωστόσο, να συνεχίσετε."
+      ],
+      "Resume or cancel your import": [
+        "Συνεχίστε ή ακυρώστε την εισαγωγή σας"
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "Ο αποθηκευτικός χώρος σας στο ${ DRIVE_APP_NAME } είναι γεμάτος. Κάντε αναβάθμιση για να ολοκληρώσετε την εισαγωγή."
       ]
     },
     "tooltip": {

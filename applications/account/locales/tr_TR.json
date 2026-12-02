@@ -2461,6 +2461,30 @@
       ],
       "Zoom out": [
         "Uzaklaştır"
+      ],
+      "Continue signing in": [
+        "Oturum açmaya devam et"
+      ],
+      "Keep importing": [
+        "İçe aktarmaya devam et"
+      ],
+      "No, it wasn't me": [
+        "Hayır, ben değildim"
+      ],
+      "Resume anyway": [
+        "Yine de sürdür"
+      ],
+      "review your active sessions": [
+        "aktif oturumlarınızı gözden geçirin"
+      ],
+      "Sign out of all other devices": [
+        "Diğer tüm aygıtlardaki oturumu kapat"
+      ],
+      "View request": [
+        "Talebi görüntüle"
+      ],
+      "Yes, it was me": [
+        "Evet, bendim"
       ]
     },
     "action": {
@@ -5939,6 +5963,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor",
         "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Diğer oturumlarınız sonlandırıldı. Artık ${ appName } uygulamasında oturum açmaya devam edebilirsiniz."
       ]
     },
     "description": {
@@ -9961,6 +9988,12 @@
       ],
       "Username": [
         "Kullanıcı adı"
+      ],
+      "App": [
+        "Uygulama"
+      ],
+      "Time": [
+        "Zaman"
       ]
     },
     "Header for addresses table": {
@@ -10095,6 +10128,9 @@
       ],
       "SMS": [
         "Kısa mesaj"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
       ]
     },
     "ICS event error": {
@@ -14930,6 +14966,85 @@
       ],
       "Zoom meeting": [
         "Zoom görüşmesi"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılacak yeni bir oturum açma işlemi için onayınız gerekiyor."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. Devam etmek için bu işlemin sizin tarafınızdan yapıldığını onaylayın."
+      ],
+      "Already approved this sign-in?": [
+        "Bu oturum açma işlemini zaten onayladınız mı?"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "${ viewRequest } öğesine tıklayın ardından ekrandaki talimatları izleyin."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Yeni bir kod almak ve tekrar oturum açmak için **${ applicationName }** uygulamasına geri dönün."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Sorun mu yaşıyorsunuz? ${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Eğer uyarı penceresi görünmüyorsa yukarıda listelenen uygulamalardan veya web tarayıcılarından herhangi birinde hesap ayarlarınıza gidin."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail } üzerindeki verileriniz içe aktarılıyor."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Bu oturum açma işlemi için herhangi bir aygıt veya konum bilgisi mevcut değil. Yalnızca şu anda oturum açıyorsanız bunu onaylayın."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Henüz onaylanmadı. Diğer aygıtınızdan oturum açma işlemini onaylayın ardından tekrar deneyin."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Diğer aygtınızda aktif oturumlarınızdan birini açın:"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Yapay zeka asistanımız talebinizi bir danışmana iletmeden önce sizden bilgi toplayabilir ve mümkün olduğunda hızlı çözümler sunabilir. ${ learnMoreLink }"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Sürdürmek, ${ MAIL_APP_NAME } için ayrılmış boş alanı kullanır. Depolama alanınız dolduğunda yeni e-postalar alınmaz."
+      ],
+      "Sign-in approved": [
+        "Oturum açma onaylandı"
+      ],
+      "Signing in": [
+        "Oturum açılıyor"
+      ],
+      "Signing out of other devices": [
+        "Diğer aygıtlardaki oturumları kapat"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve ${ reviewSessions } bölümünü kontrol ederek başka kimsenin erişimi olmadığından emin olun."
+      ],
+      "This page will continue to the next step.": [
+        "Bu sayfa bir sonraki adıma geçecek."
+      ],
+      "This sign-in request is no longer pending": [
+        "Bu oturum açma isteği artık beklemede değil"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Bu oturum açma işlemi onaylanmadı. Başka bir oturumdan reddedildi ya da isteğin süresi doldu."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Bu işlem içe aktarmayı durdurur ve o ana kadar içe aktarılan tüm verileri siler. İstediğiniz zaman yeni bir içe aktarma başlatabilirsiniz."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "Hesabınızı korumak için sahibinin siz olduğunuzdan emin olmamız gerekiyor."
+      ],
+      "Unknown app": [
+        "Bilinmeyen uygulama"
+      ],
+      "View request": [
+        "İsteği görüntüle"
+      ],
+      "Waiting for your approval…": [
+        "Onayınız bekleniyor…"
       ]
     },
     "info": {
@@ -17352,6 +17467,12 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
+      ],
+      "Load of ${ ip }": [
+        "${ ip } adresini yükle"
       ]
     },
     "label": {
@@ -19505,6 +19626,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Geçerli tarifenizde bir fırsat ücretinden yararlanıyorsunuz. Hesap tarifenizi düşürürseniz, fırsat ücretinizi kaybedersiniz ve bu tarifeye yeniden abone olamazsınız."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Aboneliklerinizin en az birinde promosyon fiyatından yararlanıyorsunuz. Hesabınızı silerseniz tüm promosyon fiyatlarını kaybedersiniz ve yeni hesap açsanız bile bu fiyatlardan yararlanamazsınız."
       ]
     },
     "new_plans: Info": {
@@ -23300,6 +23424,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "**${ email }** e-posta adresi zaten bir ${ BRAND_NAME } kullanıcısı olarak var. Lütfen kimlik hizmeti sağlayıcınızda bulunan bir kullanıcının e-posta adresini yazın."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "**${ email }** için SSO ile oturum açma özelliği kullanılamıyor. **${ domainName }** sahipliğinin hâlâ doğrulanmış olduğundan ve tarifenizin SSO'yu içerdiğinden emin olun ardından tekrar deneyin."
       ]
     },
     "saml: Info": {
@@ -23320,6 +23447,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Tek oturum açmanın çalıştığından emin olmak için yapılandırmanızı sınıyoruz."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "SAML yapılandırmanızı test etmek için **${ domainName }** etki alanının sahipliğini doğrulamanız gerekiyor. Bu doğrulama işlemi bir saat kadar sürebilir."
       ]
     },
     "saml: Label": {
@@ -28946,6 +29076,24 @@
       ],
       "Your subscriptions": [
         "Abonelikleriniz"
+      ],
+      "Are you trying to sign in?": [
+        "Oturum açmaya mı çalışıyorsunuz?"
+      ],
+      "Cancel this import?": [
+        "Bu içe aktarma iptal edilsin mi?"
+      ],
+      "How to approve this session": [
+        "Bu oturum nasıl onaylanabilir"
+      ],
+      "Sign-in blocked": [
+        "Oturum açma engellendi"
+      ],
+      "This sign-in code is no longer valid": [
+        "Bu oturum açma kodu artık geçerli değil"
+      ],
+      "Your mailbox may stop receiving email": [
+        "E-posta kutunuz e-posta almayı durdurabilir"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29433,6 +29581,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Kurtarma ifadenizin geçerlilik süresi doldu. Verilerinizi kurtarabilmek için yeni bir tane alın."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Yeni e-postalara yer bırakmak için duraklatıldı. Depolama alanınız neredeyse dolmak üzere. Yine de sürdürebilirsiniz."
+      ],
+      "Resume or cancel your import": [
+        "İçe aktarmayı sürdürün veya iptal edin"
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "${ DRIVE_APP_NAME } depolama alanınız doldu. İçe aktarma işlemini tamamlamak için bir üst tarifeye geçin."
       ]
     },
     "tooltip": {

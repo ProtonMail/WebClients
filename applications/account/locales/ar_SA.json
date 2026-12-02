@@ -1897,6 +1897,30 @@
       ],
       "Zoom out": [
         "تصغير"
+      ],
+      "Continue signing in": [
+        "تابع تسجيل الدخول"
+      ],
+      "Keep importing": [
+        "مواصلة الاستيراد"
+      ],
+      "No, it wasn't me": [
+        "لا، لم أكن أنا"
+      ],
+      "Resume anyway": [
+        "استأنف على أي حال"
+      ],
+      "review your active sessions": [
+        "راجع جلساتك النشطة"
+      ],
+      "Sign out of all other devices": [
+        "تسجيل الخروج من جميع الأجهزة الأخرى"
+      ],
+      "View request": [
+        "عرض الطلب"
+      ],
+      "Yes, it was me": [
+        "نعم، كنت أنا"
       ]
     },
     "action": {
@@ -5262,6 +5286,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "نظرًا لأن حسابك المجاني في ${ MAIL_APP_NAME } يتضمن مساحة تخزين محدودة، فسنستورد فقط أحدث رسائل Gmail لديك."
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "تم إنهاء جلساتك الأخرى. يمكنك الآن متابعة تسجيل الدخول إلى ${ appName }."
       ]
     },
     "description": {
@@ -8877,6 +8904,12 @@
       ],
       "Username": [
         "اسم المستخدم"
+      ],
+      "App": [
+        "تطبيق"
+      ],
+      "Time": [
+        "الوقت"
       ]
     },
     "Header for addresses table": {
@@ -9009,6 +9042,9 @@
       ],
       "SMS": [
         "رسالة نصية"
+      ],
+      "${ BRAND_NAME } apps": [
+        "تطبيقات ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -13354,6 +13390,81 @@
       ],
       "Zoom meeting": [
         "اجتماع Zoom"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "يحتاج تسجيل دخول جديد إلى حسابك في ${ BRAND_NAME } إلى موافقتك."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "تمت محاولة تسجيل الدخول إلى حسابك على ${ BRAND_NAME } باستخدام كلمة المرور الخاصة بك. يرجى تأكيد أنك الشخص الذي الفعل من (ذلك) للمتابعة."
+      ],
+      "Already approved this sign-in?": [
+        "هل سبق أن وافقت على عملية تسجيل الدخول هذه؟"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "انقر على ${ viewRequest }، ثم اتبع التعليمات."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "عُد إلى **${ applicationName }** للحصول على رمز جديد وتسجيل الدخول مجددًا."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "هل تواجه مشكلات؟ ${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "إذا لم تظهر المطالبة، فانتقل إلى إعدادات حسابك في أي من التطبيقات أو متصفحات الويب المذكورة أعلاه."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "استيراد بياناتك من ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "لا تتوفر تفاصيل حول الجهاز أو الموقع لعملية تسجيل الدخول هذه. لا تؤكد العملية إلا إذا كنت أنت من الفعل من (تسجيل) الدخول الآن."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "لم تتم الموافقة بعد. وافِق على عملية تسجيل الدخول من جهازك الآخر، ثم حاول مجددًا."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "افتح إحدى جلساتك النشطة على جهازك الآخر:"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "قد يجمع مساعدنا بالذكاء الاصطناعي بعض المعلومات منك ويقدّم حلولًا سريعة متى أمكن، قبل إحالة طلبك إلى مستشار بشري. ${ learnMoreLink }"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "تؤدي عملية الاستئناف إلى استخدام المساحة المتروكة فارغة لـ ${ MAIL_APP_NAME }. وعندما تمتلئ مساحة التخزين لديك، لن تصل رسائل بريد إلكتروني جديدة."
+      ],
+      "Sign-in approved": [
+        "تمت الموافقة على تسجيل الدخول"
+      ],
+      "Signing in": [
+        "تسجيل الدخول"
+      ],
+      "Signing out of other devices": [
+        "تسجيل الخروج من الأجهزة الأخرى"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "لما كان شخصاً آخر قد يكون على علم بكلمة مرورك، الفعل من (تغييرها) الآن و${ reviewSessions } للتأكد من عدم وجود أي شخص آخر لديه حق الوصول."
+      ],
+      "This page will continue to the next step.": [
+        "ستنتقل هذه الصفحة إلى الخطوة التالية."
+      ],
+      "This sign-in request is no longer pending": [
+        "لم يعد طلب تسجيل الدخول هذا قيد الانتظار"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "لم تتم الموافقة على عملية تسجيل الدخول هذه؛ فقد رُفضت من جلسة أخرى أو انتهت صلاحية الطلب."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "يؤدي هذا إلى إيقاف عملية الاستيراد وحذف كلّما تم استيراده حتى الآن. ويمكنك بدء عملية استيراد جديدة في أي وقت."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "لحماية حسابك، نحتاج إلى التأكد من هويتك."
+      ],
+      "Unknown app": [
+        "تطبيق غير معروف"
+      ],
+      "View request": [
+        "عرض الطلب"
+      ],
+      "Waiting for your approval…": [
+        "بانتظار موافقتك…"
       ]
     },
     "info": {
@@ -15632,6 +15743,12 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "Let our AI help with this request": [
+        "دع ذكاءنا الاصطناعي يساعدك في هذا الطلب"
+      ],
+      "Load of ${ ip }": [
+        "تحميل ${ ip }"
       ]
     },
     "label": {
@@ -17789,6 +17906,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "أنت تستمتع بسعر ترويجي على خطتك الحالية. إذا قمت بتخفيض حسابك، فستفقد السعر الترويجي الخاص بك ولن يكون متاحًا إذا حاولت الاشتراك مرة أخرى."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "أنت تستفيد حالياً من سعر ترويجي على اشتراك واحد على الأقل. إذا قمت بحذف حسابك، فستفقد جميع الأسعار الترويجية، ولن تكون متاحة لك في حال الفعل من (إنشاء) حساب جديد."
       ]
     },
     "new_plans: Info": {
@@ -21337,6 +21457,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "عنوان البريد الإلكتروني **${ email }** موجود بالفعل كمستخدم في ${ BRAND_NAME }. يرجى إدخال عنوان بريد إلكتروني لمستخدم من موفر الهوية."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "تسجيل الدخول باستخدام SSO غير متاح لـ **${ email }**. تأكد من أن ملكية **${ domainName }** لا تزال مُثبَّتة وأن خطتك تتضمن ميزة SSO، ثم حاول مجددًا."
       ]
     },
     "saml: Info": {
@@ -21357,6 +21480,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "نحن نختبر تكوينك للتأكد من أن SSO يعمل."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "لاختبار إعدادات SAML الخاصة بك، يجب عليك إثبات ملكية النطاق **${ domainName }**. قد تستغرق عملية التحقق هذه ما يصل إلى ساعة واحدة."
       ]
     },
     "saml: Label": {
@@ -26709,6 +26835,24 @@
       ],
       "Your subscriptions": [
         "اشتراكاتك"
+      ],
+      "Are you trying to sign in?": [
+        "هل تحاول تسجيل الدخول؟"
+      ],
+      "Cancel this import?": [
+        "إلغاء عملية الاستيراد هذه؟"
+      ],
+      "How to approve this session": [
+        "كيفية الموافقة على هذه الجلسة"
+      ],
+      "Sign-in blocked": [
+        "تم حظر تسجيل الدخول"
+      ],
+      "This sign-in code is no longer valid": [
+        "رمز تسجيل الدخول هذا لم يعد صالحاً"
+      ],
+      "Your mailbox may stop receiving email": [
+        "قد يتوقف صندوق بريدك عن تلقي رسائل البريد الإلكتروني"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27147,6 +27291,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "عبارة الاسترداد الخاصة بك قديمة. احصل على عبارة جديدة لتتمكن من استعادة بياناتك."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "تم الإيقاف المؤقت لتوفير مساحة لرسائل البريد الإلكتروني الجديدة. مساحة التخزين لديك شبه ممتلئة. يمكنك استئناف العمل على أي حال."
+      ],
+      "Resume or cancel your import": [
+        "استئناف عملية الاستيراد أو إلغاؤها"
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "مساحة التخزين في ${ DRIVE_APP_NAME } ممتلئة. يرجى الترقية لإتمام عملية الاستيراد."
       ]
     },
     "tooltip": {

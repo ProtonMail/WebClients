@@ -582,7 +582,7 @@
         "Si opp ${ planTitle }"
       ],
       "Cancel ${ planTitle } trial": [
-        "Avbestill prøveversjonen av ${ planTitle }"
+        "Avslutt prøveperioden for ${ planTitle }"
       ],
       "Cancel import": [
         "Avbryt import"
@@ -2461,6 +2461,30 @@
       ],
       "Zoom out": [
         "Zoom ut"
+      ],
+      "Continue signing in": [
+        "Fortsett pålogging"
+      ],
+      "Keep importing": [
+        "Fortsett å importere"
+      ],
+      "No, it wasn't me": [
+        "Nei, det var ikke meg"
+      ],
+      "Resume anyway": [
+        "Gjenoppta uansett"
+      ],
+      "review your active sessions": [
+        "gjennomgå dine aktive økter"
+      ],
+      "Sign out of all other devices": [
+        "Logg ut av alle andre enheter"
+      ],
+      "View request": [
+        "Vis forespørsel"
+      ],
+      "Yes, it was me": [
+        "Ja, det var meg"
       ]
     },
     "action": {
@@ -5939,6 +5963,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Planen din støtter totalt ${ MAX_SYNC_PAID_USER } Gmail-adresse",
         "Planen din støtter totalt ${ MAX_SYNC_PAID_USER } Gmail-adresser"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "De andre øktene dine er avsluttet. Du kan nå logge inn på ${ appName }."
       ]
     },
     "description": {
@@ -9961,6 +9988,12 @@
       ],
       "Username": [
         "Brukernavn"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tidspunkt"
       ]
     },
     "Header for addresses table": {
@@ -10095,6 +10128,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apper"
       ]
     },
     "ICS event error": {
@@ -10850,7 +10886,7 @@
         "**${ applicationName }** har bedt om å logge på fra:"
       ],
       "**${ applicationName }** requested to sign in.": [
-        "**${ applicationName }** ba om å logge inn."
+        "**${ applicationName }** ba om å få logge på."
       ],
       "**${ appName }** is not available for your account.": [
         "**${ appName }** er ikke tilgjengelig for kontoen din."
@@ -11046,7 +11082,7 @@
         "Adresse kopiert til utklippstavlen"
       ],
       "Adds a Meet link to events with at least one participant.": [
-        "Legger til en «Meet»-lenke til hendelser med minst én deltaker."
+        "Legger til en Meet-kobling til hendelser med minst én deltaker."
       ],
       "Admin account allocation": [
         "Adminkonto tildeling"
@@ -12460,7 +12496,7 @@
         "Ugyldig invitasjonskobling"
       ],
       "Invalid joining link": [
-        "Ugyldig lenke for innmelding"
+        "Ugyldig kobling for innmelding"
       ],
       "Invitation link expired": [
         "Invitasjonskoblingen er utløpt"
@@ -12485,7 +12521,7 @@
         "Invitert"
       ],
       "IP address: ${ IP }": [
-        "IP-addresse: ${ IP }"
+        "IP-adresse: ${ IP }"
       ],
       "It can take up to 24 hours for these changes to propagate.": [
         "Det kan ta opptil 24 timer før disse endringene trer i kraft."
@@ -13714,7 +13750,7 @@
         "Dette er passordet du brukte før tilbakestillingen av passordet."
       ],
       "This joining link isn't valid. Please contact your administrator for a new one.": [
-        "Denne innmeldingslenken er ugyldig. Ta kontakt med administratoren din for å få en ny."
+        "Denne innmeldingskoblingen er ugyldig. Ta kontakt med administratoren din for å få en ny."
       ],
       "This link leads to a website that might be trying to steal your information, such as passwords and credit card details.": [
         "Denne koblingen fører til et nettsted som kanskje prøver å stjele informasjonen din, for eksempel passord og kredittkortdetaljer."
@@ -14930,6 +14966,85 @@
       ],
       "Zoom meeting": [
         "Zoom-møte"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg.",
+        "${ requestCount } nye pålogginger på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Et påloggingsforsøk på ${ BRAND_NAME }-kontoen ble gjort med passordet ditt. Bekreft at det var deg for å fortsette."
+      ],
+      "Already approved this sign-in?": [
+        "Allerede godkjent denne påloggingen?"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Klikk ${ viewRequest }, følg deretter ledetekstene."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Gå tilbake til **${ applicationName }** for å få en ny kode og logg på igjen."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Møter du på utfordringer? ${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Hvis ledeteksten ikke vises, går du til kontoinnstillingene dine i en av appene eller nettleserne som er oppført ovenfor."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerer dine data fra ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Ingen informasjon om enhet eller sted er tilgjengelig for denne påloggingen. Bekreft bare hvis du logger på akkurat nå."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Ikke godkjent ennå. Godkjenn påloggingen på din andre enhet, og prøv deretter igjen."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Åpne en av dine aktive økter på din andre enhet:"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Vår KI-assistent kan samle inn informasjon fra deg og tilby raske løsninger der det er mulig før du overleverer forespørselen din til en menneskelig rådgiver. ${ learnMoreLink }"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Gjenopptakelse bruker plassen som holdes ledig for ${ MAIL_APP_NAME }. Når lagringsplassen din er full, kan ikke ny e-post komme frem."
+      ],
+      "Sign-in approved": [
+        "Pålogging godkjent"
+      ],
+      "Signing in": [
+        "Logger på"
+      ],
+      "Signing out of other devices": [
+        "Logger ut fra andre enheter"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Siden noen andre kanskje kjenner passordet ditt, endre det nå og ${ reviewSessions } for å sikre at ingen andre har tilgang."
+      ],
+      "This page will continue to the next step.": [
+        "Denne siden fortsetter til det neste trinnet."
+      ],
+      "This sign-in request is no longer pending": [
+        "Denne påloggingsforespørselen venter ikke lenger"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Denne påloggingen ble ikke godkjent. Den ble avvist fra en annen økt eller forespørselen utløp."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Dette stopper importen og sletter alt importert så langt. Du kan starte en ny import når som helst."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "For å beskytte kontoen din, må vi sørge for at det er deg."
+      ],
+      "Unknown app": [
+        "Ukjent app"
+      ],
+      "View request": [
+        "Vis forespørsel"
+      ],
+      "Waiting for your approval…": [
+        "Venter på din godkjenning…"
       ]
     },
     "info": {
@@ -17352,6 +17467,12 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Let our AI help with this request": [
+        "La vår KI hjelpe med denne forespørselen"
+      ],
+      "Load of ${ ip }": [
+        "Belastning på ${ ip }"
       ]
     },
     "label": {
@@ -18369,7 +18490,7 @@
         "Godkjenne tilbakestilling av passord?"
       ],
       "Approve password resets?": [
-        "Godkjenne tilbakestilling av passord?"
+        "Godkjenne tilbakestillinger av passord?"
       ],
       "Approve requests?": [
         "Godkjenne forespørsler?"
@@ -19505,6 +19626,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Du får en kampanjepris på det nåværende abonnementet ditt. Hvis du nedgraderer kontoen vil du miste kampanjeprisen og den vil ikke være tilgjengelig hvis du forsøker å abonnere igjen."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Du har en kampanjepris på minst ett av abonnementene dine. Hvis du sletter kontoen din, mister du alle kampanjeprisene, og de vil ikke være tilgjengelige hvis du oppretter en ny konto."
       ]
     },
     "new_plans: Info": {
@@ -22162,7 +22286,7 @@
         "Personvernpakke med premiumtjenester og ${ unlimitedPlanMaxSpace } med kryptert skylagring, alt i én pakke."
       ],
       "Privacy-first AI writing assistant for your business.": [
-        "AI-skriveassistent med personvern i fokus for din bedrift."
+        "KI-skriveassistent med personvern i fokus for din bedrift."
       ],
       "Secure cloud storage and collaboration for teams.": [
         "Sikker skylagring og samarbeid for team."
@@ -23300,6 +23424,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "E-postadressen **${ email }** finnes allerede som en ${ BRAND_NAME }-bruker. Skriv inn e-postadressen til en bruker fra identitetsleverandøren din."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Pålogging med SSO er ikke tilgjengelig for **${ email }**. Kontroller at eierskapet til **${ domainName }** fortsatt er verifisert, og at abonnementet ditt inkluderer SSO. Prøv deretter på nytt."
       ]
     },
     "saml: Info": {
@@ -23320,6 +23447,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Vi tester konfigurasjonen din for å sikre at SSO fungerer."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "For å teste SAML-konfigurasjonen din må du verifisere eierskapet til domenet **${ domainName }**. Denne verifiseringen kan ta opptil én time."
       ]
     },
     "saml: Label": {
@@ -27173,7 +27303,7 @@
         "Koble til videokonferanser"
       ],
       "Connect your ${ ACCOUNT_APP_NAME }": [
-        "Koble din ${ ACCOUNT_APP_NAME }"
+        "Koble til din ${ ACCOUNT_APP_NAME }"
       ],
       "Connect your custom domain": [
         "Koble til ditt egendefinerte domene"
@@ -28221,7 +28351,7 @@
         "QR-kode pålogging"
       ],
       "QR sign-in isn't available for business accounts": [
-        "QR-innlogging er ikke tilgjengelig for bedriftskontoer"
+        "QR-pålogging er ikke tilgjengelig for bedriftskontoer"
       ],
       "Ready, set, forward": [
         "Klar, ferdig, gå"
@@ -28843,7 +28973,7 @@
         "Hva migrerer du?"
       ],
       "What changes if you cancel ${ planDisplayName }": [
-        "Dette endres dersom du avbestiller ${ planDisplayName }"
+        "Dette endres dersom du sier opp ${ planDisplayName }"
       ],
       "What is an alias?": [
         "Hva er et alias?"
@@ -28852,7 +28982,7 @@
         "Hva er det mørke nettet?"
       ],
       "Why recommend ${ BRAND_NAME } for Business?": [
-        "Hvorfor anbefale ${ BRAND_NAME } for Business"
+        "Hvorfor anbefale ${ BRAND_NAME } for Business?"
       ],
       "Windows": [
         "Windows"
@@ -28946,6 +29076,24 @@
       ],
       "Your subscriptions": [
         "Dine abonnementer"
+      ],
+      "Are you trying to sign in?": [
+        "Prøver du å logge på?"
+      ],
+      "Cancel this import?": [
+        "Avbryte denne importen?"
+      ],
+      "How to approve this session": [
+        "Hvordan godkjenne denne økten"
+      ],
+      "Sign-in blocked": [
+        "Pålogging blokkert"
+      ],
+      "This sign-in code is no longer valid": [
+        "Denne påloggingskoden er ikke lenger gyldig"
+      ],
+      "Your mailbox may stop receiving email": [
+        "Det kan hende at postboksen din slutter å motta e-post"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29433,6 +29581,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Gjenopprettingsfrasen din er utdatert. Skaff deg en ny slik at du fortsatt kan gjenopprette dataene dine."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Satt på pause for å ha plass til nye e-poster. Lagringsplassen din er nesten full. Du kan likevel gjenoppta den."
+      ],
+      "Resume or cancel your import": [
+        "Gjenoppta eller avbryt importen"
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "${ DRIVE_APP_NAME }-lagringsplassen din er full. Oppgrader for å fullføre importen."
       ]
     },
     "tooltip": {

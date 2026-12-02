@@ -342,6 +342,36 @@
       ],
       "Zoom meeting links": [
         "Liens de réunion Zoom"
+      ],
+      "Data breach alerts": [
+        "Alertes de fuites de données"
+      ],
+      "Download apps": [
+        "Télécharger les applications"
+      ],
+      "Email aliases": [
+        "Alias d'e-mail"
+      ],
+      "Export messages": [
+        "Exporter les messages"
+      ],
+      "External mailbox": [
+        "Messagerie externe"
+      ],
+      "Group invitations": [
+        "Invitations de groupe"
+      ],
+      "Group plan invitation": [
+        "Invitation à rejoindre un groupe"
+      ],
+      "Onboarding checklist": [
+        "Liste de contrôle pour l'intégration"
+      ],
+      "One-time code": [
+        "Code à usage unique"
+      ],
+      "Privacy guides": [
+        "Guides de confidentialité"
       ]
     },
     "Accounts": {
@@ -2395,6 +2425,63 @@
       ],
       "Zoom out": [
         "Zoom arrière"
+      ],
+      "Continue signing in": [
+        "Continuer la connexion"
+      ],
+      "Download recovery kit": [
+        "Télécharger le kit de récupération"
+      ],
+      "Go to today": [
+        "Aller à aujourd'hui"
+      ],
+      "Install app": [
+        "Installer l'application"
+      ],
+      "Invite teammates": [
+        "Inviter des coéquipiers"
+      ],
+      "Keep importing": [
+        "Continuer à importer"
+      ],
+      "Manage vaults": [
+        "Gérer les coffres-forts."
+      ],
+      "More details": [
+        "Plus d'informations"
+      ],
+      "Next contact": [
+        "Contact suivant"
+      ],
+      "No, it wasn't me": [
+        "Non, ce n'était pas moi."
+      ],
+      "Preview logs": [
+        "Aperçu des journaux"
+      ],
+      "Previous contact": [
+        "Contact précédent"
+      ],
+      "Remove ${ name }": [
+        "Retirer ${ name }"
+      ],
+      "Remove logo": [
+        "Retirer le logo"
+      ],
+      "Resume anyway": [
+        "Reprendre quand même"
+      ],
+      "review your active sessions": [
+        "passez en revue vos sessions actives"
+      ],
+      "Sign out of all other devices": [
+        "Se déconnecter de tous les autres appareils"
+      ],
+      "View request": [
+        "Afficher la demande"
+      ],
+      "Yes, it was me": [
+        "Oui, c'était moi."
       ]
     },
     "action": {
@@ -2423,6 +2510,9 @@
       ],
       "Reactivate": [
         "Réactiver"
+      ],
+      "View breakdown": [
+        "Afficher le détail"
       ]
     },
     "Action: Sheets": {
@@ -2926,6 +3016,9 @@
       ],
       "Your trial ends on ${ trialEndDate }. Add a payment method whenever you’re ready to keep using all ${ planTitle } features. You’ll only be charged once it’s added.": [
         "Votre période d'essai prend fin le ${ trialEndDate }. Ajoutez un moyen de paiement lorsque vous serez prêt à continuer d'utiliser toutes les fonctionnalités de ${ planTitle }. Vous ne serez débité qu'une fois celui-ci ajouté."
+      ],
+      "When you cancel, your free trial won’t be converted to a paid subscription.": [
+        "Lorsque vous annulez, votre essai gratuit ne sera pas converti en forfait payant."
       ]
     },
     "b2b_trials_Action": {
@@ -3215,6 +3308,9 @@
     "Billing type": {
       "Prepaid": [
         "Prépayé"
+      ],
+      "Billed at renewal": [
+        "Facturé au renouvellement"
       ]
     },
     "Blog": {
@@ -4352,6 +4448,12 @@
       ],
       "Upload any new files": [
         "Importer tout nouveau fichier"
+      ],
+      "When your ${ planDisplayName } subscription ends on ${ endDate }, you'll lose its features. If your usage then exceeds your plan limits, some features may be temporarily unavailable.": [
+        "Lorsque votre abonnement ${ planDisplayName } prendra fin le ${ endDate }, vous ne pourrez plus bénéficier de ses fonctionnalités. Si votre utilisation dépasse alors les limites de votre forfait, certaines fonctionnalités risquent d'être temporairement indisponibles."
+      ],
+      "When your subscription ends on ${ endDate }, you'll lose its features. If your usage then exceeds your plan limits, some features may be temporarily unavailable.": [
+        "Lorsque votre abonnement se termine le ${ endDate }, vous perdrez ses avantages. Si votre utilisation dépasse les limites du plan gratuit, certaines fonctionnalités pourraient être temporairement indisponibles."
       ]
     },
     "Confirm modal title": {
@@ -5844,6 +5946,15 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Votre abonnement prend en charge un total de ${ MAX_SYNC_PAID_USER } adresse Gmail",
         "Votre abonnement prend en charge un total de ${ MAX_SYNC_PAID_USER } adresses Gmail"
+      ],
+      "Create strong password with one click": [
+        "Créer un mot de passe fort en un clic"
+      ],
+      "Upgrade anytime to stay signed in on multiple devices.": [
+        "Changez d'abonnement à tout moment pour rester connecté sur plusieurs appareils."
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Vos autres sessions ouvertes ont été closes. Vous pouvez désormais vous connecter sur ${ appName }."
       ]
     },
     "description": {
@@ -8409,6 +8520,21 @@
       ],
       "Zero keys reactivated": [
         "Aucune clé n'est réactivée."
+      ],
+      "Organization does not have enough seats available": [
+        "L'organisation n'a pas assez d'accès disponibles."
+      ],
+      "Organization users could not be loaded. Please try again.": [
+        "Impossible de charger les utilisateurs de l'organisation. Veuillez réessayer."
+      ],
+      "The service account could not be updated. Please try again.": [
+        "Le compte de service n'a pas pu être modifié. Nous vous invitons à réessayer."
+      ],
+      "This service account no longer exists.": [
+        "Ce compte de service n'existe plus."
+      ],
+      "We couldn't reconnect this address.": [
+        "Nous n'avons pas pu reconnecter cette adresse."
       ]
     },
     "error": {
@@ -9267,6 +9393,9 @@
       ],
       "Your two-factor authentication key is ready to use.": [
         "Votre clé d'authentification à deux facteurs est prête à être utilisée."
+      ],
+      "Still waiting?": [
+        "Vous attendez toujours ?"
       ]
     },
     "fido2: Label": {
@@ -9355,6 +9484,9 @@
       ],
       "Pending": [
         "En attente"
+      ],
+      "Migrated": [
+        "Migré"
       ]
     },
     "Filter Actions": {
@@ -9830,6 +9962,12 @@
       ],
       "Username": [
         "Nom d'utilisateur"
+      ],
+      "App": [
+        "Application"
+      ],
+      "Time": [
+        "Heure"
       ]
     },
     "Header for addresses table": {
@@ -9964,6 +10102,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applications ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -10164,6 +10305,9 @@
       ],
       "Your password is correct.": [
         "Votre mot de passe est correct."
+      ],
+      "No error details available. Please contact customer support for more information": [
+        "Aucun détail sur l'erreur n'est disponible. Veuillez contacter le service client pour plus d'informations."
       ]
     },
     "Import error link": {
@@ -10324,6 +10468,9 @@
       "Skipped ${ count } event due to incompatibilities": [
         "${ count } évènement a été ignoré du fait d'incompatibilités de planning.",
         "${ count } évènements ont été ignorés du fait d'incompatibilités."
+      ],
+      "Has errors": [
+        "Contient des erreurs"
       ]
     },
     "Import type": {
@@ -14709,6 +14856,142 @@
       ],
       "Zoom meeting": [
         "réunion Zoom"
+      ],
+      "${ nameElement } will be removed from your spam list.": [
+        "${ nameElement } sera retiré de votre liste d'indésirables/spam."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord.",
+        "${ requestCount } nouvelles connexions à votre compte ${ BRAND_NAME } nécessitent votre accord."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Une nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Une tentative de connexion à votre compte ${ BRAND_NAME } a été réalisée avec votre mot de passe. Confirmez qu'il s'agissait bien de vous pour continuer."
+      ],
+      "Adding service account": [
+        "Ajout du compte de service en cours"
+      ],
+      "Already approved this sign-in?": [
+        "Vous avez déjà approuvé cette demande ?"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Cliquez ${ viewRequest }, puis suivez les instructions."
+      ],
+      "Connects you to your destination country through servers physically located elsewhere.": [
+        "Vous connecte à votre pays de destination par l'intermédiaire de serveurs qui se trouvent physiquement à un autre endroit."
+      ],
+      "Connects you to your destination country through servers physically located elsewhere: ${ joinedSmartRoutingCountries }.": [
+        "Vous connecte à votre pays de destination par l'intermédiaire de serveurs qui se trouvent physiquement à un autre endroit : ${ joinedSmartRoutingCountries }."
+      ],
+      "Enable ${ name } to allow it to access ${ BRAND_NAME } services again.": [
+        "Activez ${ name } pour lui permettre d'accéder à nouveau aux services ${ BRAND_NAME }."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Retournez sur **${ applicationName }** pour obtenir un nouveau code et connectez-vous à nouveau."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Vous rencontrez des problèmes ? ${ contactSupport }"
+      ],
+      "Help an organization protect sensitive data from breaches and surveillance": [
+        "Aidez une organisation à protéger ses données sensibles des fuites et de la surveillance."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Si la demande ne s'affiche pas, ouvrez les paramètres de votre compte dans n'importe quel navigateur ou application listé ci-dessus."
+      ],
+      "Members are periodically prompted to verify their ${ BRAND_NAME } password to ensure they don't forget it. Enforcing check-ins prevents members from turning them off.": [
+        "Les membres sont régulièrement invités à vérifier leur mot de passe ${ BRAND_NAME } afin de s'assurer qu'ils ne l'oublient pas. Le fait d'imposer ces vérifications empêche les membres de les désactiver."
+      ],
+      "Messages from other ${ BRAND_NAME } users also lose end-to-end encryption.": [
+        "Les messages provenant d'autres utilisateurs de ${ BRAND_NAME } ne bénéficient plus non plus du chiffrement de bout en bout."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Aucun appareil ou informations de localisation n'est disponible pour cette connexion. Confirmez uniquement si vous tentez actuellement de vous connecter."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Pas encore approuvée. Approuvez la connexion sur votre autre appareil, puis réessayez."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Ouvrez l'une de vos sessions actives sur votre autre appareil :"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Notre assistant IA peut collecter des informations et offrir des solutions rapides avant de transmettre votre demande à un interlocuteur humaine. ${ learnMoreLink }"
+      ],
+      "Please sign in with ${ emailAddress } to continue.": [
+        "Veuillez vous connecter avec ${ emailAddress } pour continuer."
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Reprendre utilisera l'espace encore libre pour ${ MAIL_APP_NAME }. Lorsque votre espace de stockage sera plein, les nouveaux e-mails n'arriveront plus."
+      ],
+      "Sign-in approved": [
+        "Connexion approuvée"
+      ],
+      "Sign-in with a ${ providerName } administrator account for ${ BRAND_NAME } to setup the migration.": [
+        "Connectez-vous avec un compte administrateur ${ providerName } de ${ BRAND_NAME } pour configurer la migration."
+      ],
+      "Signing in": [
+        "Connexion en cours"
+      ],
+      "Signing out of other devices": [
+        "Se déconnecter des autres appareils"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Une autre personne pourrait connaître votre mot de passe. Changez-le maintenant et ${ reviewSessions } pour vous assurer que personne d'autre n'a accès."
+      ],
+      "They get end-to-end encrypted email, storage, and collaboration tools": [
+        "Ils obtiennent des e-mails, du stockage et des outils de collaboration chiffrés de bout en bout"
+      ],
+      "This Gmail is used to sign in to another ${ BRAND_NAME } account. We are making the connection seamless, but for now you will need to take a few steps.": [
+        "Ce compte Gmail est utilisé pour vous connecter à un autre compte ${ BRAND_NAME }. Nous travaillons à rendre cette connexion transparente, mais pour le moment, vous devrez suivre quelques étapes."
+      ],
+      "This page will continue to the next step.": [
+        "Cette page continuera vers l'étape suivante."
+      ],
+      "This sign-in request is no longer pending": [
+        "Cette demande de connexion n'est plus en attente"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Cette connexion n'a pas été approuvée. Elle a été refusée depuis une autre session, ou la requête a expiré."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Cela arrête l'importation et supprime tout ce qui a été importé jusque-là. Vous pouvez démarrer une nouvelle importation à tout moment."
+      ],
+      "To bring your organization's data to ${ BRAND_NAME }, install ${ BRAND_NAME } Easy Switch from the ${ storeName }. After installing it, come back here to continue.": [
+        "Pour transférer les données de votre entreprise vers ${ BRAND_NAME }, installez Easy Switch ${ BRAND_NAME } depuis la boutique ${ storeName }. Une fois l'installation terminée, revenez ici pour continuer."
+      ],
+      "To migrate this user, enable their account in your ${ provider.adminConsoleName }.": [
+        "Pour migrer cet utilisateur, activez son compte dans votre ${ provider.adminConsoleName }."
+      ],
+      "To migrate this user, enable their address under ${ usersAddressesLink }.": [
+        "Pour migrer cet utilisateur, activez son adresse sous ${ usersAddressesLink }."
+      ],
+      "To migrate this user, they need to accept their invitation to join ${ BRAND_NAME }.": [
+        "Pour migrer cet utilisateur, celui-ci doit accepter l'invitation à rejoindre ${ BRAND_NAME }."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "Afin de protéger votre compte, nous devons nous assurez que c'est bien vous."
+      ],
+      "Try everything free until ${ formattedDate }.": [
+        "Essayez tout gratuitement jusqu'au ${ formattedDate }."
+      ],
+      "Unknown app": [
+        "Application inconnue"
+      ],
+      "Verified": [
+        "Vérifié"
+      ],
+      "View request": [
+        "Afficher la demande"
+      ],
+      "Waiting for your approval…": [
+        "En attente de votre approbation"
+      ],
+      "We couldn't verify this invitation. Please ask your administrator, ${ admin }, to remove you from the organization and add you again.": [
+        "Nous n'avons pas pu vérifier cette invitation. Veuillez demander à votre administrateur, ${ admin }, de vous retirer de l'organisation puis de vous y rajouter."
+      ],
+      "You won't be able to send or receive as ${ email } in ${ BRAND_NAME } anymore.": [
+        "Vous ne pourrez plus envoyer ou recevoir en tant que ${ email } dans ${ BRAND_NAME }."
       ]
     },
     "info": {
@@ -17125,6 +17408,15 @@
       ],
       "ZIP code": [
         "Code postal"
+      ],
+      "Let our AI help with this request": [
+        "Permettez à notre IA vous aider sur cette demande"
+      ],
+      "Restrict sign-in to username": [
+        "Restreindre la connexion au nom d'utilisateur"
+      ],
+      "Users migrated": [
+        "Utilisateurs migrés"
       ]
     },
     "label": {
@@ -17551,6 +17843,12 @@
       ],
       "What’s this?": [
         "Qu'est-ce que c'est ?"
+      ],
+      "Customer Support": [
+        "Service client"
+      ],
+      "invite link": [
+        "lien d'invitation"
       ]
     },
     "Link (Scribe)": {
@@ -17595,7 +17893,7 @@
         "En savoir plus"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
-        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer d'abonnement."
+        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer votre abonnement."
       ],
       "upgrade for more storage": [
         "changer d'abonnement pour augmenter votre espace de stockage"
@@ -18105,6 +18403,12 @@
       ],
       "Yesterday, ${ time }": [
         "Hier, ${ time }"
+      ],
+      "Monitor gateways connections": [
+        "Surveiller les connexions des passerelles"
+      ],
+      "Turn it on to track when and where users connect.": [
+        "Activez-le pour savoir quand et où se connectent les utilisateurs."
       ]
     },
     "Message": {
@@ -19193,6 +19497,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Vous bénéficiez d'un tarif promotionnel sur votre abonnement actuel. En choisissant un compte avec moins de fonctionnalités, vous perdrez ce tarif et il ne sera plus disponible si vous voulez vous réabonner."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Vous bénéficiez d'un tarif promotionnel sur au moins un de vos abonnements. Si vous supprimez votre compte, vous perdrez tous ces tarifs promotionnels et vous ne pourrez plus en bénéficier si vous créez un nouveau compte."
       ]
     },
     "new_plans: Info": {
@@ -19629,6 +19936,9 @@
       ],
       "Recovery checklist": [
         "Liste de récupération"
+      ],
+      "Reminders to keep your recovery methods up to date.": [
+        "Rappels pour vous aider à garder vos méthodes de récupération à jour"
       ]
     },
     "ngc_access_banner: action": {
@@ -20499,6 +20809,21 @@
       ],
       "Your users will receive an email to accept the unprivatization request.": [
         "Vos utilisateurs vont recevoir un e-mail pour accepter une demande de mise en public."
+      ],
+      "Afterward, every converted user must accept the request to become non-private again, from their account settings.": [
+        "Par la suite, chaque utilisateur dont le compte a été converti doit accepter la demande visant à rétablir le statut « non privé » depuis les paramètres de son compte."
+      ],
+      "Because your organization key has changed, you lost some of your admin rights: You can no longer create non-private users and access their accounts.": [
+        "Suite au changement de la clé de votre organisation, vous avez perdu certains de vos droits d'administrateur : vous ne pouvez plus créer d'utilisateurs non privés ni accéder à leurs comptes."
+      ],
+      "Once your privileges have been restored, you'll be able to create non-private users and access their accounts.": [
+        "Une fois vos droits rétablis, vous pourrez créer des utilisateurs non privés et accéder à leurs comptes."
+      ],
+      "Ready to reset your organization key?": [
+        "Êtes-vous prêt à réinitialiser la clé de votre organisation ?"
+      ],
+      "To become non-private again, they must accept the request to enable admin access, from their account settings. You don't need to wait for this step.": [
+        "Pour que leur profil redevienne public, ils doivent accepter la demande d'activation des droits d'administrateur dans les paramètres de leur compte. Vous n'avez pas besoin d'attendre qu'ils effectuent cette étape."
       ]
     },
     "Organization logo upload": {
@@ -21727,6 +22052,9 @@
       ],
       "ZIP code": [
         "Code postal"
+      ],
+      "e.g. ci-bot": [
+        "ex. ci-bot"
       ]
     },
     "placeholder": {
@@ -21814,6 +22142,12 @@
       ],
       "The ideal plan for privacy-conscious power users.": [
         "L'abonnement idéal pour les utilisateurs experts soucieux de la confidentialité."
+      ],
+      "Essential privacy and security suite for your business.": [
+        "Une suite indispensable de solutions de confidentialité et de sécurité pour votre entreprise."
+      ],
+      "Next-level password management for your business.": [
+        "Gestionnaire de mots de passe de nouvelle génération pour votre entreprise."
       ]
     },
     "Plans": {
@@ -24151,6 +24485,27 @@
       ],
       "You’re invited to join 100M+ people who chose to stay in control of their data with ${ BRAND_NAME }'s encrypted ecosystem.": [
         "Vous êtes invité à rejoindre plus de 100 millions de personnes qui ont choisi de garder le contrôle de leurs données grâce à l'écosystème chiffré de ${ BRAND_NAME }."
+      ],
+      "Claim your additional ${ referralDiscountPercent }% discount": [
+        "Bénéficiez d'une remise supplémentaire de ${ referralDiscountPercent } %"
+      ],
+      "Encrypted solutions to protect": [
+        "Solutions cryptées pour assurer la protection"
+      ],
+      "For ${ countryElement }": [
+        "Pour ${ countryElement }"
+      ],
+      "Summary": [
+        "Résumé"
+      ],
+      "WS Standard": [
+        "WS Standard"
+      ],
+      "You're invited to join 100,000+ organizations that protect their data with ${ BRAND_NAME }'s encrypted ecosystem.": [
+        "Vous avez reçu une invitation à rejoindre plus de 100 000 organisations qui protègent leurs données grâce à l'écosystème chiffré ${ BRAND_NAME }."
+      ],
+      "Your account has been created, but we couldn't sign you in.": [
+        "Votre compte a été créé, mais nous n'avons pas pu vous connecter."
       ]
     },
     "Signup label": {
@@ -24957,6 +25312,18 @@
       ],
       "Verify your domain": [
         "Vérifiez votre domaine"
+      ],
+      "Configure migration": [
+        "Configurer la migration"
+      ],
+      "Final step": [
+        "Dernière étape"
+      ],
+      "Migrate accounts": [
+        "Migrer les comptes"
+      ],
+      "Set up secure sending (DKIM)": [
+        "Configurer l'envoi sécurisé (DKIM)"
       ]
     },
     "Step in filter modal": {
@@ -26128,6 +26495,15 @@
       ],
       "Status": [
         "État"
+      ],
+      "Activated": [
+        "Activé"
+      ],
+      "Migration status": [
+        "État de la migration"
+      ],
+      "User": [
+        "Utilisateur"
       ]
     },
     "Table header; invitations to share calendar": {
@@ -28510,6 +28886,60 @@
       ],
       "Your subscriptions": [
         "Vos abonnements"
+      ],
+      "Are you trying to sign in?": [
+        "Tentez-vous de vous connecter ?"
+      ],
+      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
+        "Exploitez ${ BRAND_NAME }. Gagnez des crédits."
+      ],
+      "Cancel this import?": [
+        "Annuler cette importation ?"
+      ],
+      "Delete service account?": [
+        "Supprimer le compte de service ?"
+      ],
+      "How to approve this session": [
+        "Comment approuver cette session"
+      ],
+      "Install migration app": [
+        "Installer l'application de migration"
+      ],
+      "Manage passwords & vaults": [
+        "Gérez les mots de passe et les coffres-forts"
+      ],
+      "Migration status": [
+        "État de la migration"
+      ],
+      "Review your organization's policies": [
+        "Passez en revue les politiques de votre organisation"
+      ],
+      "Set up secure sending (SPF)": [
+        "Configurer l'envoi sécurisé (SPF)"
+      ],
+      "Sign-in blocked": [
+        "Connexion bloquée"
+      ],
+      "Sign-in protection": [
+        "Protection de la connexion"
+      ],
+      "This sign-in code is no longer valid": [
+        "Ce code de connexion n'est plus valide"
+      ],
+      "Update records for receiving": [
+        "Mettre à jour les enregistrements pour recevoir"
+      ],
+      "Verify your domain": [
+        "Faites vérifier votre nom de domaine"
+      ],
+      "What are you migrating?": [
+        "Que migrez-vous ?"
+      ],
+      "Why recommend ${ BRAND_NAME } for Business?": [
+        "Pourquoi recommander ${ BRAND_NAME } for Business ?"
+      ],
+      "Your mailbox may stop receiving email": [
+        "Votre messagerie pourrait arrêter de recevoir des e-mails."
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28994,6 +29424,18 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Votre phrase de récupération n'est plus valide. Générez-en une nouvelle afin de pouvoir continuer à récupérer vos données."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Mise en pause afin de laisser de la place aux nouveaux e-mails. Votre espace de stockage est presque plein. Vous pouvez quand même la reprendre."
+      ],
+      "Resume or cancel your import": [
+        "Reprendre ou annuler votre importation"
+      ],
+      "Select at least one user to start a migration": [
+        "Sélectionnez au moins un utilisateur pour lancer une migration"
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "Votre espace de stockage ${ DRIVE_APP_NAME } est plein. Changez d'abonnement pour terminer votre importation."
       ]
     },
     "tooltip": {
@@ -29062,6 +29504,9 @@
     "Tooltip for members table": {
       "Last time this user connected to one of your organization's Gateways.": [
         "Dernier moment où cet utilisateur s'est connecté à l'une des passerelles de votre organisation."
+      ],
+      "Last time this user signed in or used the ${ VPN_APP_NAME } app on their device.": [
+        "Date de la dernière connexion de cet utilisateur ou de la dernière utilisation de l'application ${ VPN_APP_NAME } sur son appareil."
       ]
     },
     "Tooltip prompt to trust keys": {
@@ -29326,6 +29771,9 @@
       "You can safely remove this user from your organization.": [
         "Vous pouvez supprimer cet utilisateur de votre organisation en toute sécurité.",
         "Vous pouvez supprimer ces utilisateurs de votre organisation en toute sécurité."
+      ],
+      "Your account was temporarily made private while your organization key was reset. Accept the request to restore it.": [
+        "Votre compte a été temporairement rendu privé lors de la réinitialisation de la clé de votre organisation. Acceptez la demande pour le rétablir."
       ]
     },
     "Update font modal": {
@@ -29642,6 +30090,15 @@
       ],
       "Your plan": [
         "Votre abonnement"
+      ],
+      "Early access to new features": [
+        "Accès anticipé aux nouvelles fonctionnalités"
+      ],
+      "Exclusive to subscribers": [
+        "Exclusivité pour les abonnés"
+      ],
+      "Subscribers only": [
+        "Abonnés uniquement"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -30286,6 +30743,17 @@
       ],
       "Yearly, ${ untilString }": [
         "Chaque année, ${ untilString }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "2x Basic usage": [
+        "2x Utilisation basique"
+      ],
+      "Includes:": [
+        "Inclut :"
+      ],
+      "More usage": [
+        "Davantage d'utilisation"
       ]
     }
   }

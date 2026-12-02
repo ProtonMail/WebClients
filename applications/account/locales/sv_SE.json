@@ -2461,6 +2461,30 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Continue signing in": [
+        "Fortsätt logga in"
+      ],
+      "Keep importing": [
+        "Fortsätt importera"
+      ],
+      "No, it wasn't me": [
+        "Nej, det var inte jag"
+      ],
+      "Resume anyway": [
+        "Återuppta ändå"
+      ],
+      "review your active sessions": [
+        "granska dina aktiva sessioner"
+      ],
+      "Sign out of all other devices": [
+        "Logga ut från alla andra enheter"
+      ],
+      "View request": [
+        "Visa förfrågan"
+      ],
+      "Yes, it was me": [
+        "Ja, det var jag"
       ]
     },
     "action": {
@@ -5939,6 +5963,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Ditt paket stöder totalt ${ MAX_SYNC_PAID_USER } Gmail-adress",
         "Ditt paket stöder ett totalt antal av ${ MAX_SYNC_PAID_USER } Gmail-adresser"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Dina andra sessioner har avslutats. Du kan nu fortsätta inloggningen till ${ appName }."
       ]
     },
     "description": {
@@ -7293,7 +7320,7 @@
         "De kommer automatiskt att få åtkomst **idag**, den **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst."
       ],
       "They will receive access automatically in **${ days } day**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
-        "De kommer automatiskt att få åtkomst om  **${ days } dag**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst.",
+        "De kommer automatiskt att få åtkomst om **${ days } dag**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst.",
         "De kommer automatiskt att få åtkomst om **${ days } dagar**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst."
       ],
       "This will take effect immediately.": [
@@ -9395,6 +9422,9 @@
       ],
       "Your two-factor authentication key is ready to use.": [
         "Din tvåfaktorsautentiseringsnyckel är redo att användas."
+      ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -9690,7 +9720,7 @@
         "Framtvinga identitetsbaserade åtkomstkontroller"
       ],
       "Get real-time connection insights, monitor suspicious activity and export data to SIEM tools for your private gateways": [
-        "\nFå insikter om anslutningar i realtid, övervaka misstänkt aktivitet och exportera data till SIEM-verktyg för dina privata gateways"
+        "Få insikter om anslutningar i realtid, övervaka misstänkt aktivitet och exportera data till SIEM-verktyg för dina privata gateways"
       ],
       "In addition to connection monitoring, private gateways let you grant access by user or group - all running on dedicated servers with static IPs.": [
         "Förutom anslutningsövervakning låter privata gateways dig bevilja åtkomst per användare eller grupp – alla körs på dedikerade servrar med statiska IP-adresser."
@@ -9961,6 +9991,12 @@
       ],
       "Username": [
         "Användarnamn"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tid"
       ]
     },
     "Header for addresses table": {
@@ -10095,6 +10131,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
       ]
     },
     "ICS event error": {
@@ -13131,7 +13170,7 @@
         "Offentlig delning av dokument stöds ännu inte."
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
-        "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system.\n"
+        "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system."
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "Kontakta oss för att få hjälp med allt om ${ BRAND_NAME }."
@@ -13855,7 +13894,7 @@
         "För att dekryptera och visa dina låsta data efter en lösenordsåterställning, välj en återställningsmetod."
       ],
       "To enable Always-on VPN, the configuration profile needs to be installed on every Mac — the ${ VPN_APP_NAME } client enforces the device profile automatically once it is in place.": [
-        "\nFör att aktivera Alltid-På VPN måste konfigurationsprofilen installeras på varje Mac – klienten ${ VPN_APP_NAME } tillämpar enhetsprofilen automatiskt så snart den finns på plats."
+        "För att aktivera Alltid-På VPN måste konfigurationsprofilen installeras på varje Mac – klienten ${ VPN_APP_NAME } tillämpar enhetsprofilen automatiskt så snart den finns på plats."
       ],
       "To enable Always-on VPN, the device profile needs to reach ${ policiesPath } on every device — the ${ VPN_APP_NAME } client detects it there and enforces the profile automatically. ${ learnMore }.": [
         "För att aktivera Alltid-på VPN måste enhetsprofilen nå ${ policiesPath } på varje enhet – klienten ${ VPN_APP_NAME } identifierar den där och tillämpar profilen automatiskt. ${ learnMore }."
@@ -14930,6 +14969,64 @@
       ],
       "Zoom meeting": [
         "Zoom-möte"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande.",
+        "${ requestCount } nya inloggningar till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Ett inloggningsförsök till ditt ${ BRAND_NAME }-konto gjordes med ditt lösenord. Bekräfta att det var du för att fortsätta."
+      ],
+      "Already approved this sign-in?": [
+        "Har du redan godkänt denna inloggning?"
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Gå tillbaka till **${ applicationName }** för att hämta en ny kod och logga in igen."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Har du problem? ${ contactSupport }"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerar din data från ${ fromEmail }."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Inte godkänd än. Godkänn inloggningen på din andra enhet och försök sedan igen."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Öppna en av dina aktiva sessioner på din andra enhet:"
+      ],
+      "Sign-in approved": [
+        "Inloggning godkänd"
+      ],
+      "Signing in": [
+        "Loggar in"
+      ],
+      "Signing out of other devices": [
+        "Loggar ut från andra enheter"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Eftersom någon annan kan känna till ditt lösenord bör du byta det nu och ${ reviewSessions } för att säkerställa att ingen annan har åtkomst."
+      ],
+      "This page will continue to the next step.": [
+        "Denna sida kommer att fortsätta till nästa steg."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Detta avbryter importen och tar bort allt som har importerats hittills. Du kan starta en ny import när som helst."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "För att skydda ditt konto behöver vi säkerställa att det är du."
+      ],
+      "Unknown app": [
+        "Okänd app"
+      ],
+      "View request": [
+        "Visa förfrågan"
+      ],
+      "Waiting for your approval…": [
+        "Väntar på ditt godkännande …"
       ]
     },
     "info": {
@@ -15040,7 +15137,7 @@
     },
     "Invitation message": {
       "We're moving to ${ BRAND_NAME }, the secure email service.\nAnd your ${ BRAND_NAME } account is ready to claim.\nClick the ${ inviteLink }.\nEnter your email address, we'll send a code to your ${ mailAppName }.\nUse it to set your password — and your ${ BRAND_NAME } account is yours.\nFor a little while, both will work side by side. ${ BRAND_NAME } and ${ mailAppName }.\nThen, when everyone has made the move, we will retire ${ mailAppName }. We'll remind you before it does.": [
-        "Vi flyttar till ${ BRAND_NAME } – e-posttjänsten som är säker.\nDitt konto hos ${ BRAND_NAME } väntar på att aktiveras.\nKlicka på ${ inviteLink }.\nAnge din e-postadress, så skickar vi en kod till din ${ mailAppName }.\nAnvänd koden för att skapa ett lösenord – sedan är ditt ${ BRAND_NAME }-konto redo att användas.\nUnder en övergångsperiod kommer båda tjänsterna att fungera parallellt: ${ BRAND_NAME } och ${ mailAppName }.\nNär alla har hunnit flytta över kommer vi att lägga ner ${ mailAppName }. Vi påminner dig innan det sker.\n"
+        "Vi flyttar till ${ BRAND_NAME } – e-posttjänsten som är säker.\nDitt konto hos ${ BRAND_NAME } väntar på att aktiveras.\nKlicka på ${ inviteLink }.\nAnge din e-postadress, så skickar vi en kod till din ${ mailAppName }.\nAnvänd koden för att skapa ett lösenord – sedan är ditt ${ BRAND_NAME }-konto redo att användas.\nUnder en övergångsperiod kommer båda tjänsterna att fungera parallellt: ${ BRAND_NAME } och ${ mailAppName }.\nNär alla har hunnit flytta över kommer vi att lägga ner ${ mailAppName }. Vi påminner dig innan det sker."
       ]
     },
     "invitation status": {
@@ -17352,6 +17449,12 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
+      ],
+      "Load of ${ ip }": [
+        "Laddning av ${ ip }"
       ]
     },
     "label": {
@@ -23309,6 +23412,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "E-postadressen **${ email }** finns redan som en ${ BRAND_NAME }-användare. Ange e-postadressen av en användare från din identitetsleverantör."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Inloggning med SSO är inte tillgängligt för **${ email }**. Kontrollera att ägarskapet för **${ domainName }** fortfarande är verifierat och att ditt paket inkluderar SSO, och försök sedan igen."
       ]
     },
     "saml: Info": {
@@ -23329,6 +23435,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Vi testar din konfiguration för att säkerställa att SSO fungerar."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "För att testa din SAML-konfiguration måste du verifiera ägarskapet för domänen **${ domainName }**. Denna verifiering kan ta upp till en timme."
       ]
     },
     "saml: Label": {
@@ -28964,6 +29073,21 @@
       ],
       "Your subscriptions": [
         "Din prenumeration"
+      ],
+      "Are you trying to sign in?": [
+        "Försöker du logga in?"
+      ],
+      "Cancel this import?": [
+        "Avbryt denna import?"
+      ],
+      "How to approve this session": [
+        "Hur man godkänner denna session"
+      ],
+      "Sign-in blocked": [
+        "Inloggning blockerad"
+      ],
+      "This sign-in code is no longer valid": [
+        "Denna inloggningskod är inte längre giltig"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29451,6 +29575,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
+      ],
+      "Resume or cancel your import": [
+        "Återuppta eller avbryt din import"
       ]
     },
     "tooltip": {

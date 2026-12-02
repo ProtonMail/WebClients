@@ -3322,6 +3322,9 @@
       ],
       "Total": [
         "Razem"
+      ],
+      "Amount due": [
+        "Kwota do zapłaty"
       ]
     },
     "Collapsible tooltip": {
@@ -5137,6 +5140,9 @@
         "Twój plan obsługuje łącznie ${ MAX_SYNC_PAID_USER } adresy Gmail",
         "Twój plan obsługuje łącznie ${ MAX_SYNC_PAID_USER } adresów Gmail",
         "Twój plan obsługuje łącznie ${ MAX_SYNC_PAID_USER } adresów Gmail"
+      ],
+      "No ads. No trackers": [
+        "Bez reklam. Bez elementów śledzących"
       ]
     },
     "description": {
@@ -7311,6 +7317,9 @@
       ],
       "Zero keys reactivated": [
         "Brak reaktywowanych kluczy"
+      ],
+      "Could not grant access to the organization key": [
+        "Nie udało się przyznać dostępu do klucza organizacji"
       ]
     },
     "error": {
@@ -12896,6 +12905,18 @@
       ],
       "Zoom meeting": [
         "spotkanie na Zoom"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Zniżki są ustalane na podstawie standardowych cen za miesiąc. Po zakończeniu cyklu rozliczeniowego subskrypcja zostanie odnowiona z uwzględnieniem standardowej ceny za rok."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
+      ],
+      "Nothing changes in your other ${ BRAND_NAME } account.": [
+        "Na Twoim innym koncie w ${ BRAND_NAME } nic się nie zmienia."
+      ],
+      "You'll choose a new username": [
+        "Wybierzesz nową nazwę użytkownika"
       ]
     },
     "info": {
@@ -17073,6 +17094,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skanujemy dark web, aby sprawdzić, czy adresy lub aliasy ${ BRAND_NAME } zostały ujawnione. W przypadku wycieku danych zostaniesz powiadomiony."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
       ]
     },
     "new_plans: feature highlight": {
@@ -18006,6 +18030,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Subskrypcja ${ planTitle } rozpocznie się ${ boldEndDate }."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ]
     },
     "Option": {
@@ -19144,6 +19171,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Twoja subskrypcja ma obecnie aktywną zniżkę. Przejście na nową promocję oznacza, że dotychczasowa zniżka nie będzie już miała zastosowania."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Zmiana planu jest niemożliwa z następujących powodów:"
       ]
     },
     "Payments.Error": {
@@ -19167,6 +19197,9 @@
       ],
       "Your card was declined. Please try a different card or contact your bank to authorize the charge.": [
         "Karta została odrzucona. Spróbuj użyć innej karty lub skontaktuj się z bankiem, aby autoryzować opłaty."
+      ],
+      "Please enter the account holder name": [
+        "Podaj nazwę właściciela konta"
       ]
     },
     "Payments.error": {
@@ -26178,6 +26211,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Dodaj metodę odzyskiwania danych, aby odblokować dostęp do danych w przypadku zapomnienia hasła."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Utwórz hasło odzyskiwania, aby móc odzyskać dane jeśli zapomnisz hasła."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Niektóre dane są zablokowane. Aby je odblokować, skorzystaj z metody odzyskiwania."
       ]
     },
     "tooltip": {
@@ -27418,6 +27460,11 @@
       ],
       "Yearly, ${ untilString }": [
         "Co rok, ${ untilString }"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Zmiana adresu rozliczeniowego może wpłynąć na wysokość podatków naliczanych na przyszłych fakturach."
       ]
     }
   }

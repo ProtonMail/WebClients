@@ -2461,6 +2461,30 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ],
+      "Continue signing in": [
+        "Continua l'accesso"
+      ],
+      "Keep importing": [
+        "Continua a importare"
+      ],
+      "No, it wasn't me": [
+        "No, non ero io"
+      ],
+      "Resume anyway": [
+        "Riprendi comunque"
+      ],
+      "review your active sessions": [
+        "esamina le tue sessioni attive"
+      ],
+      "Sign out of all other devices": [
+        "Disconnettiti da tutti gli altri dispositivi"
+      ],
+      "View request": [
+        "Visualizza richiesta"
+      ],
+      "Yes, it was me": [
+        "Sì, ero io"
       ]
     },
     "action": {
@@ -5939,6 +5963,9 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Il tuo piano supporta un totale di ${ MAX_SYNC_PAID_USER } indirizzi Gmail",
         "Il tuo piano supporta un totale di ${ MAX_SYNC_PAID_USER } indirizzi Gmail"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Le tue sessioni precedenti sono state terminate. Ora puoi continuare ad accedere a ${ appName }."
       ]
     },
     "description": {
@@ -9961,6 +9988,12 @@
       ],
       "Username": [
         "Utente"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Ora"
       ]
     },
     "Header for addresses table": {
@@ -10095,6 +10128,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "App ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -14930,6 +14966,85 @@
       ],
       "Zoom meeting": [
         "Meeting Zoom"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione.",
+        "${ requestCount } nuovi accessi al tuo account ${ BRAND_NAME } necessitano della tua approvazione."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "È stato effettuato un tentativo di accesso al tuo account ${ BRAND_NAME } utilizzando la tua password. Conferma di essere tu per continuare."
+      ],
+      "Already approved this sign-in?": [
+        "Hai già autorizzato questo accesso?"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Clicca su ${ viewRequest }, quindi segui le istruzioni."
+      ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Torna su **${ applicationName }** per ottenere un nuovo codice ed effettuare nuovamente l'accesso."
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Hai qualche problema? ${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Se il messaggio non viene visualizzato, accedi alle impostazioni del tuo account in una qualsiasi delle app o dei browser web elencati sopra."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importazione dei tuoi dati da ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Per questo accesso non sono disponibili informazioni sul dispositivo o sulla posizione. Conferma solo se stai effettuando l'accesso ora."
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Non ancora approvato. Approva l'accesso sul tuo altro dispositivo, poi riprova."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Apri una delle tue sessioni attive sull'altro dispositivo:"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Il nostro assistente IA potrebbe raccogliere informazioni su di te e offrire soluzioni rapide, ove possibile, prima d'inoltrare la tua richiesta a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Riprendere comporta l'utilizzo dello spazio riservato a ${ MAIL_APP_NAME }. Quando lo spazio di archiviazione è pieno, non sarà possibile ricevere nuove email."
+      ],
+      "Sign-in approved": [
+        "Accesso approvato"
+      ],
+      "Signing in": [
+        "Accesso in corso"
+      ],
+      "Signing out of other devices": [
+        "Disconnessione da altri dispositivi in corso"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Poiché qualcun altro potrebbe conoscere la tua password, cambiala ora e ${ reviewSessions } per assicurarti che nessun altro abbia accesso."
+      ],
+      "This page will continue to the next step.": [
+        "Questa pagina passerà alla fase successiva."
+      ],
+      "This sign-in request is no longer pending": [
+        "Questa richiesta di accesso non è più in sospeso"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Approvazione dell'accesso non riuscita. È stato negato da un'altra sessione oppure la richiesta è scaduta."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Questa operazione interromperà l'importazione ed eliminerà tutto ciò che è stato importato finora. È possibile avviare una nuova importazione in qualsiasi momento."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "Per proteggere il tuo account, dobbiamo accertarci che sei davvero tu."
+      ],
+      "Unknown app": [
+        "App sconosciuta"
+      ],
+      "View request": [
+        "Visualizza richiesta"
+      ],
+      "Waiting for your approval…": [
+        "In attesa di approvazione..."
       ]
     },
     "info": {
@@ -17352,6 +17467,12 @@
       ],
       "ZIP code": [
         "Codice postale"
+      ],
+      "Let our AI help with this request": [
+        "Lascia che la nostra IA ti aiuti con questa richiesta"
+      ],
+      "Load of ${ ip }": [
+        "Caricamento di ${ ip }"
       ]
     },
     "label": {
@@ -19505,6 +19626,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Stai godendo di un prezzo promozionale sul tuo piano attuale. Se esegui il downgrade del tuo account, perderai la possibilità di usufruire di questa promozione e non sarà più disponibile se provi ad abbonarti di nuovo."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Attualmente stai usufruendo di un prezzo promozionale su almeno uno dei tuoi abbonamenti. Se elimini il tuo account, perderai tutti i prezzi promozionali e questi non saranno più disponibili se crei un nuovo account."
       ]
     },
     "new_plans: Info": {
@@ -23300,6 +23424,9 @@
       ],
       "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
         "L'indirizzo email **${ email }** esiste già come utente ${ BRAND_NAME }. Inserisci l'indirizzo email di un utente dal tuo provider di identità."
+      ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "L'accesso tramite SSO non è disponibile per **${ email }**. Assicurati che la proprietà di **${ domainName }** sia ancora verificata e che il tuo piano includa l'SSO, quindi riprova."
       ]
     },
     "saml: Info": {
@@ -23320,6 +23447,9 @@
       ],
       "We’re testing your configuration to ensure SSO is working.": [
         "Stiamo testando la tua configurazione per garantire che il servizio SSO funzioni."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Per testare la configurazione SAML, è necessario verificare la proprietà del dominio **${ domainName }**. Questa verifica può richiedere fino a un'ora."
       ]
     },
     "saml: Label": {
@@ -28946,6 +29076,24 @@
       ],
       "Your subscriptions": [
         "I tuoi abbonamenti"
+      ],
+      "Are you trying to sign in?": [
+        "Stai cercando di accedere?"
+      ],
+      "Cancel this import?": [
+        "Annullare questa importazione?"
+      ],
+      "How to approve this session": [
+        "Come approvare questa sessione"
+      ],
+      "Sign-in blocked": [
+        "Accesso bloccato"
+      ],
+      "This sign-in code is no longer valid": [
+        "Questo codice di accesso non è più valido"
+      ],
+      "Your mailbox may stop receiving email": [
+        "La tua casella di posta in arrivo potrebbe smettere di ricevere email"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29433,6 +29581,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "La tua frase di recupero è scaduta. Richiedine una nuova per poter recuperare i tuoi dati."
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Messa in pausa per lasciare spazio a nuove email. Lo spazio di archiviazione è quasi pieno. Puoi comunque riprendere l'esecuzione."
+      ],
+      "Resume or cancel your import": [
+        "Riprendi o annulla l'importazione"
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "Lo spazio di archiviazione ${ DRIVE_APP_NAME } è pieno. Effettua l'upgrade per completare l'importazione."
       ]
     },
     "tooltip": {
