@@ -21,7 +21,7 @@ export const useNativeComposerFeatureFlagsApi = () => {
     const lumoNativeComposerModelSelectionEnabled = lumoFlags.nativeComposerModelSelection;
     const lumoApertusModelEnabled = lumoFlags.apertusModelAvailable;
     const { isEnabled: isNativeAuthEnabled } = useLumoAuthAction();
-    const { isLumoFree, isGuest } = useLumoPlan();
+    const { isLumoFree, isGuest, isLumoPlanLoading } = useLumoPlan();
     const { isMaxAvailableByFlag } = useMaxModelAvailability();
     const remainingLimits = useRemainingLimits();
 
@@ -46,8 +46,12 @@ export const useNativeComposerFeatureFlagsApi = () => {
     ]);
 
     useEffect(() => {
+        // While loading, the plan reads as free; sending that would show paying users the free UI for a moment.
+        if (isLumoPlanLoading) {
+            return;
+        }
         setNativeIsFreeUser(isLumoFree);
-    }, [isLumoFree]);
+    }, [isLumoFree, isLumoPlanLoading]);
 
     useEffect(() => {
         setNativeIsGuestUser(isGuest);

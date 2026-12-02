@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { createContext, useContext, useMemo } from 'react';
 
-import { useMember } from '@proton/account/member/hook';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
@@ -111,10 +110,9 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
     const [user, isUserLoading] = useUser();
     const [subscription, isSubscriptionLoading] = useSubscription();
     const [organization, isOrganizationLoading] = useOrganization();
-    const [, isMemberLoading] = useMember();
     const isLumoPlans2026 = useFlag('LumoPlans2026');
 
-    const isLoading = isUserLoading || isSubscriptionLoading || isOrganizationLoading || isMemberLoading;
+    const isLoading = isUserLoading || isSubscriptionLoading || isOrganizationLoading;
 
     // ✅ ALWAYS call both useMemo hooks unconditionally (Rules of Hooks)
     // Memoize loading defaults to prevent new object creation on Suspense re-renders

@@ -20,6 +20,9 @@ vi.mock('../../../hooks/useIsLumoSmallScreen', () => ({ useIsLumoSmallScreen: ()
 vi.mock('../../../providers/RightPanelProvider', () => ({ useOptionalRightPanel: vi.fn() }));
 vi.mock('../../../providers/SidebarProvider', () => ({ useOptionalSidebar: vi.fn() }));
 vi.mock('../../../remote/nativeComposerBridgeHelpers');
+vi.mock('../../plan/useLimitUpgrade', () => ({
+    useLimitUpgrade: () => ({ isLumoPlans2026: false, path: 'checkout', isLoading: false }),
+}));
 vi.mock('../../../util/userAgent', () => ({
     canShowWebComposer: () => false,
     canUseNativeSidebarLayout: () => true,

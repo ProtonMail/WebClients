@@ -4,18 +4,14 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { useLumoSelector } from '../../redux/hooks';
+import { useLimitUpgrade } from '../plan/useLimitUpgrade';
+import { useLumoLimits } from '../plan/useLumoLimits';
 import { isSkillPlugin } from './skillBundle';
-import {
-    SKILL_TIER_LIMITS,
-    type SkillLimitBlock,
-    countActiveSkills,
-    getSkillLimitBlock,
-    getSkillTier,
-    getSkillWeight,
-} from './skillEntitlements';
+import { type SkillLimitBlock, countActiveSkills, getSkillLimitBlock, getSkillWeight } from './skillEntitlements';
 import type { Skill } from './types';
 
 /** How the user can get more: buy Lumo Plus, ask their organization's admin, or nothing to buy. */
@@ -25,6 +21,8 @@ export type SkillLimitModalState = {
     block: SkillLimitBlock;
     maxActiveSkills: number;
     upgradePath: SkillUpgradePath;
+    /** With `LumoPlans2026` on: the plan the popup sells when `upgradePath` is `checkout`. */
+    upgradePlan?: LumoTierPlan;
 };
 
 export function useSkillLimit() {
@@ -34,20 +32,24 @@ export function useSkillLimit() {
     const skillLimitModal = useModalStateObject();
     const [block, setBlock] = useState<SkillLimitBlock>('limit');
 
-    const limits = SKILL_TIER_LIMITS[getSkillTier(plan)];
+    let legacyPath: SkillUpgradePath = 'none';
+    if (plan.canShowLumoUpsellFree || plan.canShowLumoUpsellB2C || plan.canShowLumoUpsellB2B) {
+        legacyPath = 'checkout';
+    } else if (plan.canShowTalkToAdminLumoUpsell && !plan.hasLumoPlus) {
+        legacyPath = 'admin';
+    }
+    const upgrade = useLimitUpgrade(legacyPath);
+    const upgradePath = upgrade.path;
+
+    const { limits, isLoading: isPlanLimitsLoading } = useLumoLimits();
+    // With LumoPlans2026 on, the popup also needs the offer, so it never shows "Got it" before the offer is known.
+    const isLimitsLoading = isPlanLimitsLoading || upgrade.isLoading;
     const skillList = Object.values(skills);
     const activeSkillCount = countActiveSkills(skillList);
-    const isReady = !plan.isLumoPlanLoading && status === 'ready';
-
-    let upgradePath: SkillUpgradePath = 'none';
-    if (plan.canShowLumoUpsellFree || plan.canShowLumoUpsellB2C || plan.canShowLumoUpsellB2B) {
-        upgradePath = 'checkout';
-    } else if (plan.canShowTalkToAdminLumoUpsell && !plan.hasLumoPlus) {
-        upgradePath = 'admin';
-    }
+    const isReady = !isLimitsLoading && status === 'ready';
 
     const check = (added: number, isSkillSet: boolean) => {
-        if (plan.isLumoPlanLoading) {
+        if (isLimitsLoading) {
             // translator: Notification when an action is blocked while subscription details are loading.
             createNotification({ text: c('collider_2025:Info').t`Checking your plan, try again in a moment.` });
             return false;
@@ -71,12 +73,17 @@ export function useSkillLimit() {
         /** Turning on a skill inside a skill set that is itself off adds nothing yet. */
         checkCanEnableSubSkill: (skill: Skill) => !skill.enabled || check(1, true),
         skillLimitModal,
-        skillLimitModalState: { block, maxActiveSkills: limits.maxActiveSkills, upgradePath } as SkillLimitModalState,
+        skillLimitModalState: {
+            block,
+            maxActiveSkills: limits.maxActiveSkills,
+            upgradePath,
+            upgradePlan: upgrade.plan,
+        } as SkillLimitModalState,
         openUpgradeModal: (reason: SkillLimitBlock = 'skill-sets') => {
             setBlock(reason);
             skillLimitModal.openModal(true);
         },
-        canAddSkillSets: !plan.isLumoPlanLoading && limits.skillSets,
+        canAddSkillSets: !isLimitsLoading && limits.skillSets,
         activeSkillCount,
         maxActiveSkills: limits.maxActiveSkills,
         isOverLimit: isReady && activeSkillCount > limits.maxActiveSkills,

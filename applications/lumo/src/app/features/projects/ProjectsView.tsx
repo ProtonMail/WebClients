@@ -14,9 +14,9 @@ import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { useIsLumoSmallScreen } from '../../hooks/useIsLumoSmallScreen';
 import { LumoLayoutWithDrawer } from '../../layouts/LumoLayout';
 import { useIsGuest } from '../../providers/IsGuestProvider';
-import { useLumoPlan } from '../../providers/LumoPlanProvider';
 import { ProjectCard } from './ProjectCard';
 import { getExampleProjects } from './exampleProjects';
+import { useProjectLimit } from './hooks/useProjectLimit';
 import { useProjects } from './hooks/useProjects';
 import { NewProjectModal } from './modals/NewProjectModal';
 import { ProjectLimitModal } from './modals/ProjectLimitModal';
@@ -37,7 +37,7 @@ const getRandomProjects = (count: number) => {
 export const ProjectsView = () => {
     const history = useHistory();
     const isGuest = useIsGuest();
-    const { hasLumoPlus } = useLumoPlan();
+    const { checkCanCreateProject } = useProjectLimit();
     const newProjectModal = useModalStateObject();
     const projectLimitModal = useModalStateObject();
     const myProjects = useProjects();
@@ -50,8 +50,11 @@ export const ProjectsView = () => {
             return;
         }
 
-        if (!hasLumoPlus && myProjects.length >= 1) {
-            projectLimitModal.openModal(true);
+        const projectLimit = checkCanCreateProject();
+        if (projectLimit !== 'allowed') {
+            if (projectLimit === 'limit') {
+                projectLimitModal.openModal(true);
+            }
             return;
         }
 

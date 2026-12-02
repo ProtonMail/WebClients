@@ -9,10 +9,9 @@ import { useModalStateObject } from '@proton/components/components/modalTwo/useM
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { ProjectIcon } from '../../components/ProjectIcon/ProjectIcon';
 import { useIsGuest } from '../../providers/IsGuestProvider';
-import { useLumoPlan } from '../../providers/LumoPlanProvider';
 import { formatShortDate } from '../../util/date';
 import { ProjectActionsDropdown } from './ProjectActionsDropdown';
-import { useProjects } from './hooks/useProjects';
+import { useProjectLimit } from './hooks/useProjectLimit';
 import { ProjectLimitModal } from './modals/ProjectLimitModal';
 import type { Project } from './types';
 
@@ -33,8 +32,7 @@ export const ProjectCard = ({
 }: ProjectCardProps) => {
     const history = useHistory();
     const isGuest = useIsGuest();
-    const { hasLumoPlus } = useLumoPlan();
-    const myProjects = useProjects();
+    const { checkCanCreateProject } = useProjectLimit();
     const projectLimitModal = useModalStateObject();
     const [isHovered, setIsHovered] = useState(false);
 
@@ -45,8 +43,11 @@ export const ProjectCard = ({
                 return;
             }
 
-            if (!hasLumoPlus && myProjects.length >= 1) {
-                projectLimitModal.openModal(true);
+            const projectLimit = checkCanCreateProject();
+            if (projectLimit !== 'allowed') {
+                if (projectLimit === 'limit') {
+                    projectLimitModal.openModal(true);
+                }
                 return;
             }
 

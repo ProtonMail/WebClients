@@ -2,11 +2,10 @@ import { useEffect } from 'react';
 
 import { createSelector } from '@reduxjs/toolkit';
 
-import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { useLumoDispatch, useLumoSelector } from '../../redux/hooks';
 import { selectMasterKeyState } from '../../redux/selectors';
 import type { LumoState } from '../../redux/store';
-import { SKILL_TIER_LIMITS, getSkillTier } from './skillEntitlements';
+import { useLumoLimits } from '../plan/useLumoLimits';
 import { loadSkills, migrateCustomAgentsToSkills } from './skillsThunks';
 import type { Skill, SkillId } from './types';
 
@@ -30,8 +29,10 @@ export const useSkills = ({ enabled = true }: { enabled?: boolean } = {}) => {
     const synced = useLumoSelector((state) => state.skills.synced);
     const customAgents = useLumoSelector((state) => state.lumoUserSettings.customAgents);
     const skills = useLumoSelector(selectSkillList);
-    const plan = useLumoPlan();
-    const { maxActiveSkills } = SKILL_TIER_LIMITS[getSkillTier(plan)];
+    const {
+        limits: { maxActiveSkills },
+        isLoading: isLimitsLoading,
+    } = useLumoLimits();
 
     useEffect(() => {
         if (enabled && masterKeyStatus === 'ready' && status === 'idle') {
@@ -40,10 +41,11 @@ export const useSkills = ({ enabled = true }: { enabled?: boolean } = {}) => {
     }, [dispatch, enabled, masterKeyStatus, status]);
 
     useEffect(() => {
-        if (enabled && !plan.isLumoPlanLoading && status === 'ready' && synced && customAgents?.length) {
+        // Waits for the limits, so the migration doesn't turn on more skills than the plan allows.
+        if (enabled && !isLimitsLoading && status === 'ready' && synced && customAgents?.length) {
             void dispatch(migrateCustomAgentsToSkills({ maxActiveSkills }));
         }
-    }, [dispatch, enabled, plan.isLumoPlanLoading, maxActiveSkills, status, synced, customAgents]);
+    }, [dispatch, enabled, isLimitsLoading, maxActiveSkills, status, synced, customAgents]);
 
     return { status, skills };
 };

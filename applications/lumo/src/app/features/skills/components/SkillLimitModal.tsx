@@ -9,6 +9,7 @@ import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
+import { LumoLimitUpsellModal } from '../../../components/Modals/LumoLimitUpsellModal';
 import { LumoPlusLimitModal } from '../../../components/Modals/LumoPlusLimitModal';
 import { SKILL_TIER_LIMITS } from '../skillEntitlements';
 import type { SkillLimitModalState } from '../useSkillLimit';
@@ -29,10 +30,17 @@ export const SkillLimitModal = ({
     block,
     maxActiveSkills,
     upgradePath,
+    upgradePlan,
     isConvertingToPlugin = false,
     isUploadingPlugin = false,
     ...modalProps
 }: SkillLimitModalProps) => {
+    // LumoPlans2026 on: the plan to sell comes from the offer. Skill sets keep their own popup (only users without a
+    // seat lack them, and they are sold Lumo Plus).
+    if (block === 'limit' && upgradePath === 'checkout' && upgradePlan) {
+        return <LumoLimitUpsellModal {...modalProps} feature="skills" plan={upgradePlan} />;
+    }
+
     const plan = PLAN_NAMES[PLANS.LUMO];
     const plusLimit = SKILL_TIER_LIMITS.plus.maxActiveSkills;
 
