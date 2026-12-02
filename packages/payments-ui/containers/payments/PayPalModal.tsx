@@ -58,12 +58,7 @@ export const PayPalModal = ({ onClose, app, ...rest }: PayPalModalProps) => {
             title={c('Title').t`Add PayPal payment method`}
             onClose={onClose}
             buttons={[
-                <ChargebeePaypalButton
-                    width="100%"
-                    chargebeePaypal={paymentFacade.chargebeePaypal}
-                    iframeHandles={paymentFacade.iframeHandles}
-                    loading={savingPaypal}
-                />,
+                <ChargebeePaypalButton width="100%" paymentFacade={paymentFacade} loading={savingPaypal} />,
                 <Button onClick={onClose}>{c('Action').t`Cancel`}</Button>,
             ]}
             {...rest}

@@ -1,13 +1,11 @@
 import { type ReactNode, useMemo } from 'react';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import type { ChargebeePaypalProcessorHook } from '@proton/payments-hooks/payment-processors/useChargebeePaypal';
 import paypalSvg from '@proton/styles/assets/img/bank-icons/paypal-color.svg';
 import clsx from '@proton/utils/clsx';
 
 import { ChargebeeIframe, getPaypalButtonWidth } from './ChargebeeIframe';
-import type { ChargebeeWrapperProps } from './ChargebeeWrapper';
-import type { PayButtonOnClickPayload } from './PayButton';
+import type { PaymentMethodButtonProps } from './PayButton';
 
 import './ChargebeePaypalButton.scss';
 
@@ -40,23 +38,15 @@ const FakeChargebeeButton = ({
     );
 };
 
-export interface ChargebeePaypalButtonProps extends ChargebeeWrapperProps {
-    chargebeePaypal: ChargebeePaypalProcessorHook;
-    disabled?: boolean;
-    className?: string;
-    formInvalid?: boolean;
-    loading?: boolean;
-    onClick?: (payload: PayButtonOnClickPayload) => void;
-}
-
 export const ChargebeePaypalButton = ({
+    paymentFacade,
     formInvalid,
     width: widthProp,
     loading,
     onClick,
     ...props
-}: ChargebeePaypalButtonProps) => {
-    const initializing = props.chargebeePaypal.initializing;
+}: PaymentMethodButtonProps) => {
+    const initializing = paymentFacade.chargebeePaypal.initializing;
     const disabled = props.disabled;
 
     const width = getPaypalButtonWidth(widthProp);
@@ -90,6 +80,8 @@ export const ChargebeePaypalButton = ({
                     type="paypal"
                     width={width}
                     onClick={() => onClick?.({ source: 'real-button', type: 'paypal' })}
+                    chargebeePaypal={paymentFacade.chargebeePaypal}
+                    iframeHandles={paymentFacade.iframeHandles}
                     {...props}
                 />
             </div>

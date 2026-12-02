@@ -1,20 +1,31 @@
+import type { ComponentProps } from 'react';
+
 import { render } from '@testing-library/react';
 
 import type { ApplePayProcessorHook } from '@proton/payments-hooks/payment-processors/useApplePay';
 
+import type { PaymentFacade } from '../../client-extensions/usePaymentFacade';
 import { ApplePayButton } from './ApplePayButton';
+import { type CbIframeHandles, ChargebeeIframe } from './ChargebeeIframe';
 
 vi.mock('./ChargebeeIframe', () => ({
-    ChargebeeIframe: ({ width }: { width?: number | string }) => (
+    ChargebeeIframe: vi.fn(({ width }: { width?: number | string }) => (
         <div data-testid="chargebee-iframe" data-width={width} />
-    ),
+    )),
 }));
 
-function renderApplePayButton({ initializing, width }: { initializing: boolean; width?: number }) {
+function renderApplePayButton({
+    initializing,
+    ...props
+}: { initializing: boolean } & Partial<ComponentProps<typeof ApplePayButton>>) {
     const applePay = { initializing } as ApplePayProcessorHook;
-    const { container } = render(<ApplePayButton applePay={applePay} iframeHandles={{} as any} width={width} />);
+    const iframeHandles = {} as CbIframeHandles;
+    const paymentFacade = { applePay, iframeHandles } as PaymentFacade;
+    const { container } = render(<ApplePayButton paymentFacade={paymentFacade} {...props} />);
 
     return {
+        applePay,
+        iframeHandles,
         buttonContainer: container.firstChild as HTMLElement,
         iframe: container.querySelector('[data-testid="chargebee-iframe"]') as HTMLElement,
     };
@@ -32,5 +43,30 @@ describe('ApplePayButton', () => {
         const { buttonContainer } = renderApplePayButton({ initializing: false });
 
         expect(buttonContainer.style.width).toBe('');
+    });
+
+    it('should hand its props to the iframe and report a real-button click', () => {
+        const onClick = vi.fn();
+        const { applePay, iframeHandles } = renderApplePayButton({
+            initializing: false,
+            disabled: false,
+            className: 'custom-class',
+            width: 150,
+            onClick,
+        });
+
+        const iframeProps = vi.mocked(ChargebeeIframe).mock.lastCall![0];
+        expect(iframeProps).toStrictEqual({
+            type: 'apple-pay',
+            applePay,
+            iframeHandles,
+            disabled: false,
+            className: 'custom-class',
+            onClick: expect.any(Function),
+        });
+
+        iframeProps.onClick!();
+
+        expect(onClick).toHaveBeenCalledWith({ source: 'real-button', type: 'apple-pay' });
     });
 });

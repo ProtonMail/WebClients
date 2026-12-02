@@ -150,37 +150,13 @@ const PayInvoiceModal = ({ invoice, fetchInvoices, app, ...rest }: Props) => {
 
         switch (selectedMethodValue) {
             case PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL:
-                return (
-                    <ChargebeePaypalButton
-                        chargebeePaypal={paymentFacade.chargebeePaypal}
-                        iframeHandles={paymentFacade.iframeHandles}
-                    />
-                );
+                return <ChargebeePaypalButton paymentFacade={paymentFacade} />;
             case PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL:
-                return (
-                    <ChargebeeIdealButton
-                        chargebeeIdeal={paymentFacade.chargebeeIdeal}
-                        iframeHandles={paymentFacade.iframeHandles}
-                    />
-                );
+                return <ChargebeeIdealButton paymentFacade={paymentFacade} />;
             case PAYMENT_METHOD_TYPES.APPLE_PAY:
-                return (
-                    <ApplePayButton
-                        applePay={paymentFacade.applePay}
-                        iframeHandles={paymentFacade.iframeHandles}
-                        width={WALLET_BUTTON_WIDTH}
-                        loading={loading}
-                    />
-                );
+                return <ApplePayButton paymentFacade={paymentFacade} width={WALLET_BUTTON_WIDTH} loading={loading} />;
             case PAYMENT_METHOD_TYPES.GOOGLE_PAY:
-                return (
-                    <GooglePayButton
-                        googlePay={paymentFacade.googlePay}
-                        iframeHandles={paymentFacade.iframeHandles}
-                        width={WALLET_BUTTON_WIDTH}
-                        loading={loading}
-                    />
-                );
+                return <GooglePayButton paymentFacade={paymentFacade} width={WALLET_BUTTON_WIDTH} loading={loading} />;
             case PAYMENT_METHOD_TYPES.CHARGEBEE_CARD:
             case PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT:
             case PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN:

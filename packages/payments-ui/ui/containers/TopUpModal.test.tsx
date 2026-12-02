@@ -136,17 +136,15 @@ describe('TopUpModal submit button', () => {
     });
 
     it.each([
-        [PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL, ChargebeePaypalButton, 'chargebee-paypal-button', 'chargebeePaypal'],
-        [PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL, ChargebeeIdealButton, 'chargebee-ideal-button', 'chargebeeIdeal'],
-    ])('renders the dedicated button for %s', (method, component, testId, processorProp) => {
+        [PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL, ChargebeePaypalButton, 'chargebee-paypal-button'],
+        [PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL, ChargebeeIdealButton, 'chargebee-ideal-button'],
+    ])('renders the dedicated button for %s', (method, component, testId) => {
         mockSelectedMethodValue = method;
 
         renderTopUpModal();
 
         expectOnlyButton(testId);
-        expect(Object.keys((component as Mock).mock.lastCall![0]).sort()).toEqual(
-            [processorProp, 'iframeHandles'].sort()
-        );
+        expect(Object.keys((component as Mock).mock.lastCall![0])).toEqual(['paymentFacade']);
     });
 
     it.each([PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL, PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL])(
