@@ -41,7 +41,10 @@ describe('useGetPlanPriceWithCoupon', () => {
             },
         });
 
-        const { result } = renderHook(() => useGetPlanPriceWithCoupon({ plan: PLANS.MAIL }), { wrapper: Wrapper });
+        const { result } = renderHook(
+            () => useGetPlanPriceWithCoupon({ plan: PLANS.MAIL, coupon: COUPON_CODES.ANNUALOFFER25 }),
+            { wrapper: Wrapper }
+        );
 
         await waitFor(() => expect(result.current.loading).toBe(false));
         expect(getCheckCalls()).toHaveLength(1);
@@ -59,5 +62,34 @@ describe('useGetPlanPriceWithCoupon', () => {
             savedAmount: 2300,
             currency: 'EUR',
         });
+    });
+
+    it('checks the plan with the coupon it is given', async () => {
+        const mailYearly = getTestPlans('EUR').find((plan) => plan.Name === PLANS.MAIL)!.Pricing[CYCLE.YEARLY]!;
+        addApiMock(checkUrl, () => ({
+            Amount: mailYearly,
+            AmountDue: mailYearly * 0.67,
+            CouponDiscount: -mailYearly * 0.33,
+            Coupon: { Code: COUPON_CODES.ANNUALOFFER33, Description: '' },
+            Cycle: CYCLE.YEARLY,
+            Currency: 'EUR',
+        }));
+        const { Wrapper } = getStoreWrapper({
+            preloadedState: {
+                user: getModelState(buildUser({ Currency: 'EUR' })),
+                plans: getModelState({ plans: getTestPlans('EUR'), freePlan: FREE_PLAN }),
+            },
+        });
+
+        const { result } = renderHook(
+            () => useGetPlanPriceWithCoupon({ plan: PLANS.MAIL, coupon: COUPON_CODES.ANNUALOFFER33 }),
+            { wrapper: Wrapper }
+        );
+
+        await waitFor(() => expect(result.current.loading).toBe(false));
+        expect(getCheckCalls()).toHaveLength(1);
+        expect(getCheckCalls()[0].data).toEqual(
+            expect.objectContaining({ Cycle: CYCLE.YEARLY, CouponCode: COUPON_CODES.ANNUALOFFER33 })
+        );
     });
 });
