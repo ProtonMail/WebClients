@@ -71,6 +71,7 @@ const renderConnectionWithRoomEventHandlers = (getParticipants: Mock) => {
 
     const rendered = renderHook(() => {
         const connection = useMeetingConnection({
+            meetingLinkRef: { current: 'https://meet/link' },
             meetingLinkNameRef,
             meetingPassword: 'pw',
             displayName: 'Alice',

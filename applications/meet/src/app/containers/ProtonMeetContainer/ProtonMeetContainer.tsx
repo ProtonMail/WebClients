@@ -19,11 +19,7 @@ import {
     setReconnectionFailed,
 } from '@proton/meet/store/slices/connectionSlice';
 import { selectMeetingLinkName, selectMeetingPassword } from '@proton/meet/store/slices/currentMeeting';
-import {
-    savePreviousMeeting,
-    setMeetingEndedReason,
-    setUpsellModalType,
-} from '@proton/meet/store/slices/meetAppStateSlice';
+import { setMeetingEndedReason } from '@proton/meet/store/slices/meetAppStateSlice';
 import {
     selectHasAnotherAdmin,
     selectIsGuestAdmin,
@@ -39,7 +35,7 @@ import {
 import { selectIsGuest, selectSubscriptionStatus, selectUserId } from '@proton/meet/store/slices/userSlice';
 import { toToggleState } from '@proton/meet/telemetry/dimensions';
 import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
-import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
+import { MeetingEndedReasons } from '@proton/meet/types/types';
 import { isFirefox } from '@proton/shared/lib/helpers/browser';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { useFlag } from '@proton/unleash/useFlag';
@@ -63,6 +59,7 @@ import {
     getMeetingExpiredHostModalType,
     useRoomEventHandlers,
 } from '../../hooks/protonMeetContainer/useRoomEventHandlers';
+import { getLeaveModalType, useShowMeetingEnded } from '../../hooks/protonMeetContainer/useShowMeetingEnded';
 import { useMeetingSetup } from '../../hooks/srp/useMeetingSetup';
 import { useAssignHost } from '../../hooks/useAssignHost';
 import { useConnectionHealthCheck } from '../../hooks/useConnectionHealthCheck';
@@ -183,6 +180,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
 
     const meetingLinkRef = useRef<string | null>(null);
     const isExpiringRef = useRef(false);
+    const { setMeetingEndedModal, showMeetingEnded } = useShowMeetingEnded(meetingLinkRef);
 
     useIsRecordingInProgressReceiver();
     useRaiseHandReceiver();
@@ -230,6 +228,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
 
     const { isReconnectingRef, websocketUrlRef, performFullReconnection, cancelReconnection, connectWithMls } =
         useMeetingConnection({
+            meetingLinkRef,
             meetingLinkNameRef,
             meetingPassword,
             displayName,
@@ -326,29 +325,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
             return;
         }
 
-        dispatch(savePreviousMeeting(meetingLinkRef.current));
-
-        if (isGuest) {
-            dispatch(setUpsellModalType(UpsellModalTypes.GuestAccount));
-        }
-
-        if (isLocalParticipantAdminOrHost && !isPaidUser) {
-            dispatch(setUpsellModalType(UpsellModalTypes.HostFreeAccount));
-        }
-
-        if (isLocalParticipantAdminOrHost && (isPaidUser || isSubUser)) {
-            dispatch(setUpsellModalType(UpsellModalTypes.HostPaidAccount));
-        }
-
-        if (!isLocalParticipantAdminOrHost && !isGuest && !isPaidUser) {
-            dispatch(setUpsellModalType(UpsellModalTypes.FreeAccount));
-        }
-
-        if (!isLocalParticipantAdminOrHost && !isGuest && (isPaidUser || isSubUser)) {
-            dispatch(setUpsellModalType(UpsellModalTypes.PaidAccount));
-        }
-
-        history.push('/dashboard');
+        showMeetingEnded(getLeaveModalType({ isGuest, isLocalParticipantAdminOrHost, isPaidUser, isSubUser }));
     };
 
     const handleLeave = () => {
@@ -373,10 +350,9 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     };
 
     const handleMeetingExpired = async () => {
-        dispatch(savePreviousMeeting(meetingLinkRef.current));
         if (isLocalParticipantAdminOrHost || isGuestAdmin) {
             isExpiringRef.current = true;
-            dispatch(setUpsellModalType(getMeetingExpiredHostModalType({ isPaidUser, isSubUser })));
+            setMeetingEndedModal(getMeetingExpiredHostModalType({ isPaidUser, isSubUser }));
             const meetingEnded = await endMeetingForAll().then(
                 () => true,
                 () => false
@@ -391,7 +367,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
                 setMeetingEndedReason({ reason: MeetingEndedReasons.TimeLimitExceeded, isLocalParticipantHost: false })
             );
             handleLeave();
-            dispatch(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+            setMeetingEndedModal();
         }
     };
 

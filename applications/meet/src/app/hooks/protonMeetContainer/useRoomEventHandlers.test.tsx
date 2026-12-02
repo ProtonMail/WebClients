@@ -6,6 +6,8 @@ import { act, renderHook } from '@testing-library/react';
 import { ConnectionState, DisconnectReason, RoomEvent } from 'livekit-client';
 import type { Mock } from 'vitest';
 
+import { useApi } from '@proton/app-context/useApi';
+import { requestMeetingInfo } from '@proton/meet/api/meetSrpRequests';
 import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
 import { setIsReconnecting, setJoinedRoom } from '@proton/meet/store/slices/connectionSlice';
 import {
@@ -15,6 +17,7 @@ import {
 } from '@proton/meet/store/slices/meetAppStateSlice';
 import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
 import { SECOND } from '@proton/shared/lib/constants';
+import { ApiError } from '@proton/shared/lib/fetch/ApiError';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
@@ -25,6 +28,8 @@ vi.mock('react-router-dom', () => ({ useHistory: vi.fn() }));
 vi.mock('@proton/meet/store/hooks', () => ({ useMeetDispatch: vi.fn(), useMeetStore: vi.fn() }));
 vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: vi.fn() }));
+vi.mock('@proton/app-context/useApi', () => ({ useApi: vi.fn() }));
+vi.mock('@proton/meet/api/meetSrpRequests', () => ({ requestMeetingInfo: vi.fn() }));
 
 const useRoomContextMock = useRoomContext as unknown as Mock;
 const useHistoryMock = useHistory as unknown as Mock;
@@ -32,8 +37,11 @@ const useMeetDispatchMock = useMeetDispatch as unknown as Mock;
 const useMeetStoreMock = useMeetStore as unknown as Mock;
 const useMeetCoreClientMock = useMeetCoreClient as unknown as Mock;
 const useFlagMock = useFlag as unknown as Mock;
+const useApiMock = useApi as unknown as Mock;
+const requestMeetingInfoMock = requestMeetingInfo as unknown as Mock;
 
-const mockRoom = { on: vi.fn(), off: vi.fn() };
+const mockApi = vi.fn();
+const mockRoom = { on: vi.fn(), off: vi.fn(), disconnect: vi.fn() };
 const mockHistory = { push: vi.fn() };
 const defaultMockState = {
     participants: { localParticipantIdentity: 'host', participantsMap: { host: { IsHost: true } } },
@@ -80,6 +88,8 @@ describe('useRoomEventHandlers', () => {
         useMeetStoreMock.mockReturnValue(mockStore);
         useMeetCoreClientMock.mockReturnValue(mockMeetCoreClient);
         useFlagMock.mockReturnValue(false);
+        useApiMock.mockReturnValue(mockApi);
+        mockRoom.disconnect.mockResolvedValue(undefined);
     });
 
     it('does not register listeners while not joined', () => {
@@ -376,6 +386,126 @@ describe('useRoomEventHandlers', () => {
                 expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
                 expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
             });
+        });
+    });
+
+    describe('Reconnected handler', () => {
+        const meetingGoneError = {
+            name: 'StatusCodeError',
+            status: 422,
+            data: { Code: 2501, Error: 'Meeting does not exist' },
+        };
+        const isDisconnectedListenerRemoved = () =>
+            mockRoom.off.mock.calls.some(([event]) => event === RoomEvent.Disconnected);
+
+        beforeEach(() => {
+            mockRoom.disconnect.mockImplementation(async () => {
+                if (!isDisconnectedListenerRemoved()) {
+                    getHandler(RoomEvent.Disconnected)(DisconnectReason.CLIENT_INITIATED);
+                }
+            });
+        });
+
+        it('ends the meeting once, as when the server deletes the room, when the meeting no longer exists', async () => {
+            requestMeetingInfoMock.mockRejectedValue(meetingGoneError);
+            const params = createParams();
+            renderHook(() => useRoomEventHandlers(params));
+
+            await act(() => getHandler(RoomEvent.Reconnected)());
+
+            expect(requestMeetingInfoMock).toHaveBeenCalledWith(mockApi, 'meeting-abc', [2501]);
+            expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
+            expect(params.cancelReconnection).toHaveBeenCalledTimes(1);
+            expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(params.cleanupMlsState).toHaveBeenCalledTimes(1);
+            expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
+            expect(mockDispatch).toHaveBeenCalledWith(
+                setPreviousMeeting({ link: 'https://meet/link', name: 'Design Weekly' })
+            );
+            expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+            expect(mockHistory.push).toHaveBeenCalledTimes(1);
+            expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+            expect(params.meetingLinkNameRef.current).toBe('');
+            expect(params.reportMeetError).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['the meeting still exists', () => requestMeetingInfoMock.mockResolvedValue({ MeetingInfo: {} })],
+            [
+                'the request fails for another reason',
+                () =>
+                    requestMeetingInfoMock.mockRejectedValue(
+                        Object.assign(new Error('Network error'), { name: 'NetworkError' })
+                    ),
+            ],
+        ])('keeps the meeting when %s', async (_name, mockResponse) => {
+            mockResponse();
+            const params = createParams();
+            renderHook(() => useRoomEventHandlers(params));
+
+            await act(() => getHandler(RoomEvent.Reconnected)());
+
+            expect(mockRoom.disconnect).not.toHaveBeenCalled();
+            expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
+            expect(mockDispatch).not.toHaveBeenCalledWith(setJoinedRoom(false));
+            expect(mockHistory.push).not.toHaveBeenCalled();
+            expect(params.meetingLinkNameRef.current).toBe('meeting-abc');
+        });
+
+        it('reports an unexpected failure of the check as a warning, without the request and its meeting link', async () => {
+            const error = Object.assign(new ApiError('Internal Server Error', 500, 'StatusCodeError'), {
+                data: { Code: 2500, Error: 'Internal error' },
+                config: { url: 'meet/v1/meetings/links/meeting-abc' },
+            });
+            requestMeetingInfoMock.mockRejectedValue(error);
+            const params = createParams();
+            renderHook(() => useRoomEventHandlers(params));
+
+            await act(() => getHandler(RoomEvent.Reconnected)());
+
+            expect(params.reportMeetError).toHaveBeenCalledTimes(1);
+            expect(params.reportMeetError).toHaveBeenCalledWith('Meeting check after reconnect failed', {
+                level: 'warning',
+                context: {
+                    error: {
+                        name: 'StatusCodeError',
+                        status: 500,
+                        statusText: 'Internal Server Error',
+                        data: { Code: 2500, Error: 'Internal error' },
+                    },
+                },
+            });
+        });
+
+        it('does not report the check failing while offline', async () => {
+            requestMeetingInfoMock.mockRejectedValue(Object.assign(new Error('Offline'), { name: 'OfflineError' }));
+            const params = createParams();
+            renderHook(() => useRoomEventHandlers(params));
+
+            await act(() => getHandler(RoomEvent.Reconnected)());
+
+            expect(params.reportMeetError).not.toHaveBeenCalled();
+        });
+
+        it('does nothing when the meeting was left while its info was requested', async () => {
+            let rejectMeetingInfo!: (error: unknown) => void;
+            requestMeetingInfoMock.mockReturnValue(
+                new Promise((_resolve, reject) => {
+                    rejectMeetingInfo = reject;
+                })
+            );
+            const params = createParams();
+            renderHook(() => useRoomEventHandlers(params));
+
+            const reconnected = getHandler(RoomEvent.Reconnected)();
+            params.meetingLinkNameRef.current = '';
+            rejectMeetingInfo(meetingGoneError);
+            await act(() => reconnected);
+
+            expect(mockRoom.disconnect).not.toHaveBeenCalled();
+            expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
+            expect(mockDispatch).not.toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+            expect(mockHistory.push).not.toHaveBeenCalled();
         });
     });
 

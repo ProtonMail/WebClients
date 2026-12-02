@@ -35,6 +35,7 @@ import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import type { InitializeDevices } from '../../types';
 import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
 import type { KeyRotationScheduler } from '../../utils/SeamlessKeyRotationScheduler';
+import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
 import {
     MEET_CORE_JOIN_TIMEOUT_MS,
     callMeetCoreWithinDeadline,
@@ -52,6 +53,7 @@ import {
     recordAutomaticRejoinRunStart,
 } from './rejoinRunLimit';
 import type { MlsErrorNotifications, UseMlsSessionResult } from './useMlsSession';
+import { useShowMeetingEnded } from './useShowMeetingEnded';
 
 export interface MeetingAccessDetails {
     accessToken: string;
@@ -89,6 +91,7 @@ export interface ConnectWithMlsResult {
 }
 
 interface UseMeetingConnectionParams {
+    meetingLinkRef: MutableRefObject<string | null>;
     meetingLinkNameRef: MutableRefObject<string>;
     meetingPassword: string;
     displayName: string;
@@ -123,6 +126,7 @@ export interface UseMeetingConnectionResult {
 }
 
 export const useMeetingConnection = ({
+    meetingLinkRef,
     meetingLinkNameRef,
     meetingPassword,
     displayName,
@@ -153,6 +157,7 @@ export const useMeetingConnection = ({
     const { getAccessDetails } = useMeetingAuthentication();
     const meetCoreClient = useMeetCoreClient();
     const room = useRoomContext();
+    const { showMeetingEnded } = useShowMeetingEnded(meetingLinkRef);
 
     const isReconnectingRef = useRef(false);
     const rejoinControllerRef = useRef<AbortController | null>(null);
@@ -456,6 +461,7 @@ export const useMeetingConnection = ({
                 isWaitingRoom: waitingRoom && canManage,
                 signal,
                 notifyMlsErrors: isHandleStalledLiveKitReconnectEnabled ? 'actionable' : 'all',
+                silencedAccessTokenErrors: [API_CUSTOM_ERROR_CODES.NOT_FOUND],
             });
         };
 
@@ -487,12 +493,13 @@ export const useMeetingConnection = ({
             dispatch(setIsReconnecting(false));
             endRun();
         } else {
+            const isMeetingGone = classifyMeetingError(outcome.error) === MeetingErrorKind.MeetingGone;
             if (isOverAutomaticRunLimit) {
                 reportMeetError('Automatic rejoin limit reached', {
                     level: 'warning',
                     context: { runs: AUTOMATIC_REJOIN_RUN_LIMIT, windowMs: AUTOMATIC_REJOIN_RUN_WINDOW_MS },
                 });
-            } else {
+            } else if (!isMeetingGone) {
                 reportMeetError('Full reconnection failed', {
                     context: { error: outcome.error, attempts: outcome.attempts },
                 });
@@ -514,7 +521,12 @@ export const useMeetingConnection = ({
 
             dispatch(setIsReconnecting(false));
             endRun();
-            dispatch(setReconnectionFailed(true));
+            if (isMeetingGone) {
+                meetingLinkNameRef.current = '';
+                showMeetingEnded();
+            } else {
+                dispatch(setReconnectionFailed(true));
+            }
             // Clear stored credentials so the next attempt (manual rejoin) fetches fresh ones
             accessTokenRef.current = null;
             websocketUrlRef.current = null;
