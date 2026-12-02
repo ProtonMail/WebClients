@@ -1055,6 +1055,12 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "mudar para ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "Não, não fui eu"
+      ],
+      "Yes, it was me": [
+        "Sim, fui eu"
       ]
     },
     "action": {
@@ -4694,6 +4700,12 @@
       ],
       "Username": [
         "Nome de utilizador"
+      ],
+      "App": [
+        "Aplicação"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Hint": {
@@ -4720,6 +4732,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicações de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -6592,6 +6607,18 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "O seu período de testes gratuito termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter os seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "O nosso assistente AI pode recolher informações suas e, se possível, sugerir soluções rápidas; caso contrário, o seu pedido é passado para um funciona´rio humano. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Autenticação aprovada"
+      ],
+      "Unknown app": [
+        "Aplicação desconhecida"
+      ],
+      "View request": [
+        "Ver pedido"
       ]
     },
     "info": {
@@ -7344,6 +7371,12 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Palavra-passe da conta ${ BRAND_NAME }"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrado"
+      ],
+      "Let our AI help with this request": [
+        "Deixe que a nossa AI ajude com este pedido"
       ]
     },
     "label": {
@@ -12299,6 +12332,12 @@
       ],
       "Your shorter address is now ready": [
         "O seu endereço mais curto já está pronto"
+      ],
+      "Are you trying to sign in?": [
+        "Está a tentar registar-se"
+      ],
+      "Sign-in blocked": [
+        "Autenticação bloqueada"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

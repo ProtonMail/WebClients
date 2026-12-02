@@ -4582,6 +4582,12 @@
       ],
       "Username": [
         "使用者名稱"
+      ],
+      "App": [
+        "應用程式"
+      ],
+      "Time": [
+        "時間"
       ]
     },
     "Hint": {
@@ -6391,6 +6397,12 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "您已達到預約時段限制 (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "自 ${ fromEmail } 匯入您的資料。"
+      ],
+      "Unknown app": [
+        "不明的應用程式"
       ]
     },
     "info": {
@@ -7131,6 +7143,9 @@
       ],
       "Zoom meeting": [
         "Zoom 會議"
+      ],
+      "Built-in 2FA authenticator": [
+        "內建雙重驗證驗證器"
       ]
     },
     "label": {

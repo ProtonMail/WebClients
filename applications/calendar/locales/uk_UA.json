@@ -1048,6 +1048,9 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Безплатний пробний період програми для комп'ютера завершується ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Google Drive": [
+        "Google Диск"
       ]
     },
     "action": {
@@ -1187,6 +1190,12 @@
       ],
       "Writing assistant seats": [
         "Місця для помічника з написання текстів"
+      ],
+      "Managed Service Provider": [
+        "Постачальник керованих сервісів"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Організації з додатком Managed Service Provider можуть створювати дочірні організації та керувати ними."
       ]
     },
     "Alarm notification": {
@@ -1903,6 +1912,9 @@
       ],
       "Total": [
         "Усього"
+      ],
+      "Amount due": [
+        "Сума до сплати"
       ]
     },
     "Collapsible tooltip": {
@@ -4158,6 +4170,12 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Термін дії вашого з'єднання із Zoom закінчився. Будь ласка, під'єднайтеся знову, щоб продовжити."
+      ],
+      "A contact with this email address already exists": [
+        "Контакт із цією адресою електронної пошти вже існує"
+      ],
+      "Could not grant access to the organization key": [
+        "Не вдалося надати доступ до ключа організації"
       ]
     },
     "error": {
@@ -6677,6 +6695,24 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Ви досягли ліміту слотів для бронювання (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "1 vault per user": [
+        "1 сховище на користувача"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Знижки базуються на стандартній місячній ціні. Вашу підписку буде продовжено за стандартною річною ціною після завершення платіжного циклу."
+      ],
+      "Do you remember your password?": [
+        "Ви пам’ятаєте свій пароль?"
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Якщо ви втратили доступ до свого застосунку-автентифікатора, можете скористатися одним із 16 резервних кодів відновлення, наданих під час налаштування двофакторної автентифікації. ${ learnMoreLink }"
+      ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Ми перенаправимо вас до ${ IDEAL_WERO_BRAND_NAME } у новій вкладці браузера, щоб завершити цю транзакцію. Якщо ви використовуєте блокувальники спливних вікон, будь ласка, вимкніть їх, щоб продовжити."
+      ],
+      "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
+        "Ваш безоплатний пробний період закінчився. Оформіть підписку зараз, щоб доступ вашої команди не переривався, а облікові записи залишалися захищеними."
       ]
     },
     "info": {
@@ -7435,6 +7471,9 @@
       ],
       "Zoom meeting": [
         "Зустріч Zoom"
+      ],
+      "Built-in 2FA authenticator": [
+        "Вбудований автентифікатор 2FA"
       ]
     },
     "label": {
@@ -7617,6 +7656,9 @@
       ],
       "What’s this?": [
         "Що це?"
+      ],
+      "Pay it": [
+        "Оплатити це"
       ]
     },
     "Link label (optional)": {
@@ -8665,6 +8707,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Ми скануємо \"Темну мережу\", щоб перевірити, чи не було витоку ваших адрес або псевдонімів ${ BRAND_NAME }, і негайно сповіщаємо вас, якщо щось знайдемо."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } письмовий асистент з розширеним доступом"
       ]
     },
     "new_plans: feature highlight": {
@@ -9361,6 +9406,9 @@
       ],
       "Your subscription renews soon": [
         "Ваша передплата незабаром поновлюється"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Остання можливість отримати перший місяць ${ plan } за цією ціною."
       ]
     },
     "Offer fearue": {
@@ -9481,6 +9529,15 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Ваша повна передплата на ${ planTitle } розпочнеться ${ boldEndDate }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Додати спосіб оплати**, щоб і далі користуватися всіма функціями після завершення пробного періоду."
+      ],
+      "Add a payment method": [
+        "Додати спосіб оплати"
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "Ви можете скасувати протягом 30 днів і отримати пропорційне відшкодування."
       ]
     },
     "Option": {
@@ -9846,6 +9903,12 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Ваша передплата наразі має наявну знижку. Перехід на цю нову акцію означає, що наявну знижку більше не буде застосовано."
+      ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Переходячи, ви погоджуєтеся з нашими ${ termsLink }."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Перехід на інший план неможливий з таких причин:"
       ]
     },
     "Payments.Error": {
@@ -9866,6 +9929,9 @@
       ],
       "Your card was declined. Please try a different card or contact your bank to authorize the charge.": [
         "Вашу картку відхилено. Спробуйте скористатися іншою картою або зверніться до свого банку, щоб авторизувати платіж."
+      ],
+      "Please enter the account holder name": [
+        "Будь ласка, введіть ім’я власника облікового запису"
       ]
     },
     "Payments.error": {
@@ -12591,6 +12657,9 @@
       ],
       "Your shorter address is now ready": [
         "Ваша коротша адреса готова"
+      ],
+      "Special offer": [
+        "Спеціальна пропозиція"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12717,6 +12786,9 @@
       ],
       "Version 6 OpenPGP key": [
         "Ключ OpenPGP версії 6"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Додайте резервну електронну адресу або телефон, щоб ви могли скинути пароль, якщо забудете його."
       ]
     },
     "tooltip": {
@@ -13350,6 +13422,26 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "Ця версія Tor Browser не підтримується. Будь ласка, оновіть до останньої версії ${ stableRelease }"
+      ]
+    },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Тепер ви маєте доступ до нового ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
+    "Payments.iDEAL": {
+      "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
+        "Підтверджуючи, ви уповноважуєте ${ BRAND_NAME } та Stripe, нашого постачальника платіжних послуг, стягувати майбутні платежі за вашу підписку з цього банківського рахунку за допомогою прямого дебетування SEPA, а ваш банк - списувати ці платежі. Ваш перший платіж здійснюється зараз через ${ IDEAL_WERO_BRAND_NAME }. Ваш план автоматично поновлюється, доки ви його не скасуєте; ми повідомлятимемо вас перед кожним стягненням. Щодо стягнень за прямим дебетуванням, ви можете вимагати повернення коштів від свого банку протягом 8 тижнів з дати списання, відповідно до умов вашої угоди з банком. Це не стосується платежу через ${ IDEAL_WERO_BRAND_NAME }, який ви здійснюєте зараз."
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Зміна платіжної адреси може вплинути на податки в майбутніх рахунках-фактурах."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay – картка, що закінчується на ${ Last4 }"
       ]
     }
   }

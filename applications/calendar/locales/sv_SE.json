@@ -1064,6 +1064,15 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "nedgradera till ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "Nej, det var inte jag"
+      ],
+      "review your active sessions": [
+        "granska dina aktiva sessioner"
+      ],
+      "Yes, it was me": [
+        "Ja, det var jag"
       ]
     },
     "action": {
@@ -4585,6 +4594,9 @@
       ],
       "Still waiting?": [
         "Väntar du fortfarande?"
+      ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -4731,6 +4743,12 @@
       ],
       "Username": [
         "Användarnamn"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tid"
       ]
     },
     "Hint": {
@@ -4757,6 +4775,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
       ]
     },
     "ICS event error": {
@@ -6635,6 +6656,31 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande.",
+        "${ requestCount } nya inloggningar till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Ett inloggningsförsök till ditt ${ BRAND_NAME }-konto gjordes med ditt lösenord. Bekräfta att det var du för att fortsätta."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerar din data från ${ fromEmail }."
+      ],
+      "Sign-in approved": [
+        "Inloggning godkänd"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Eftersom någon annan kan känna till ditt lösenord bör du byta det nu och ${ reviewSessions } för att säkerställa att ingen annan har åtkomst."
+      ],
+      "Unknown app": [
+        "Okänd app"
+      ],
+      "View request": [
+        "Visa förfrågan"
       ]
     },
     "info": {
@@ -7396,6 +7442,12 @@
       ],
       "Zoom meeting": [
         "Zoom-möte"
+      ],
+      "Built-in 2FA authenticator": [
+        "Inbyggd 2FA-autentiserare"
+      ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
       ]
     },
     "label": {
@@ -12466,6 +12518,12 @@
       ],
       "Your shorter address is now ready": [
         "Din kortare adress är redo nu"
+      ],
+      "Are you trying to sign in?": [
+        "Försöker du logga in?"
+      ],
+      "Sign-in blocked": [
+        "Inloggning blockerad"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
