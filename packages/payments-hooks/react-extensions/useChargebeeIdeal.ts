@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { c } from 'ttag';
+
+import { IDEAL_WERO_BRAND_NAME } from '@proton/chargebee/lib/constants';
 import {
     type PaymentIntent,
     type SetIdealPaymentIntentPayload,
@@ -196,14 +199,23 @@ export const useChargebeeIdeal = (
             events.onIdealCancelled(() => modalHandlesRef.current?.onCancel()),
             events.onIdealFailure((error) => modalHandlesRef.current?.onFailure(error)),
             events.onIdealAuthorized(async () => {
-                modalHandlesRef.current?.onAuthorize();
+                try {
+                    const { Status } = await api({
+                        ...getTokenStatusV5(token.PaymentToken),
+                        signal: abortSignal,
+                    });
 
-                const { Status } = await api({
-                    ...getTokenStatusV5(token.PaymentToken),
-                    signal: abortSignal,
-                });
+                    if (Status !== PAYMENT_TOKEN_STATUS.CHARGEABLE) {
+                        modalHandlesRef.current?.onFailure(
+                            new Error(
+                                c('Payments.error')
+                                    .t`Something went wrong. ${IDEAL_WERO_BRAND_NAME} verification failed.`
+                            )
+                        );
+                        return;
+                    }
 
-                if (Status === PAYMENT_TOKEN_STATUS.CHARGEABLE) {
+                    modalHandlesRef.current?.onAuthorize();
                     const chargeableToken: ChargeableV5PaymentParameters = {
                         v: 5,
                         PaymentToken: token.PaymentToken,
@@ -212,6 +224,10 @@ export const useChargebeeIdeal = (
                         type: PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL,
                     };
                     void onChargeableRef.current?.(chargeableToken);
+                } catch (error) {
+                    if (!abortSignal.aborted) {
+                        modalHandlesRef.current?.onFailure(error);
+                    }
                 }
             })
         );

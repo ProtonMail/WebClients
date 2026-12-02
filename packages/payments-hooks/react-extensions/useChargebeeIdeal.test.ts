@@ -1,7 +1,8 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 
+import { PAYMENT_TOKEN_STATUS } from '@proton/payments/core/constants';
 import type { AmountAndCurrency, ChargebeeIframeEvents, ChargebeeIframeHandles } from '@proton/payments/core/interface';
-import { apiMock } from '@proton/test-api/vitest/api';
+import { addApiMock, apiMock } from '@proton/test-api/vitest/api';
 
 import { getMockedIframeHandles, mockPostV5Token } from './__mocks__/mock-helpers';
 import { useChargebeeIdeal } from './useChargebeeIdeal';
@@ -233,5 +234,81 @@ describe('useChargebeeIdeal', () => {
         await initialize(result.current.initialize, abortController.signal);
 
         expect(result.current.initializationError).toBe(false);
+    });
+
+    describe('after the bank authorizes', () => {
+        const eur: AmountAndCurrency = { Amount: 999, Currency: 'EUR' };
+
+        const authorize = async (
+            mockTokenStatus: () => { Status: PAYMENT_TOKEN_STATUS },
+            abortSignal?: AbortSignal
+        ) => {
+            addApiMock('payments/v5/tokens/token', mockTokenStatus);
+            const modalHandles = { onAuthorize: vi.fn(), onCancel: vi.fn(), onClick: vi.fn(), onFailure: vi.fn() };
+            const onChargeable = vi.fn();
+            const { result } = renderHook(() =>
+                useChargebeeIdeal(
+                    { amountAndCurrency: eur, onChargeable },
+                    {
+                        api: apiMock,
+                        handles: getMockedIframeHandles(),
+                        events,
+                        chargebeeIdealModalHandles: modalHandles,
+                    }
+                )
+            );
+            result.current.iframeLoadedRef.current = true;
+            await initialize(result.current.initialize, abortSignal);
+
+            const onAuthorized = vi.mocked(events.onIdealAuthorized).mock.lastCall![0] as () => Promise<void>;
+            await act(async () => {
+                await onAuthorized();
+            });
+
+            return { modalHandles, onChargeable };
+        };
+
+        it('should close the modal and charge when the token is chargeable', async () => {
+            const { modalHandles, onChargeable } = await authorize(() => ({ Status: PAYMENT_TOKEN_STATUS.CHARGEABLE }));
+
+            expect(modalHandles.onAuthorize).toHaveBeenCalledTimes(1);
+            expect(modalHandles.onFailure).not.toHaveBeenCalled();
+            expect(onChargeable).toHaveBeenCalledWith(
+                expect.objectContaining({ PaymentToken: 'token', chargeable: true, Amount: 999, Currency: 'EUR' })
+            );
+        });
+
+        it('should report a failure instead of closing the modal when the token is not chargeable', async () => {
+            const { modalHandles, onChargeable } = await authorize(() => ({ Status: PAYMENT_TOKEN_STATUS.FAILED }));
+
+            expect(modalHandles.onFailure).toHaveBeenCalledWith(
+                expect.objectContaining({ message: expect.stringContaining('verification failed') })
+            );
+            expect(modalHandles.onAuthorize).not.toHaveBeenCalled();
+            expect(onChargeable).not.toHaveBeenCalled();
+        });
+
+        it('should report the request error when the token status request fails', async () => {
+            const requestError = new Error('network');
+            const { modalHandles, onChargeable } = await authorize(() => {
+                throw requestError;
+            });
+
+            expect(modalHandles.onFailure).toHaveBeenCalledWith(requestError);
+            expect(modalHandles.onAuthorize).not.toHaveBeenCalled();
+            expect(onChargeable).not.toHaveBeenCalled();
+        });
+
+        it('should not report a failure when the token status request is aborted', async () => {
+            const abortController = new AbortController();
+            abortController.abort();
+            const { modalHandles, onChargeable } = await authorize(() => {
+                throw new Error('aborted');
+            }, abortController.signal);
+
+            expect(modalHandles.onFailure).not.toHaveBeenCalled();
+            expect(modalHandles.onAuthorize).not.toHaveBeenCalled();
+            expect(onChargeable).not.toHaveBeenCalled();
+        });
     });
 });
