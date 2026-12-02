@@ -69,7 +69,6 @@ export const AccessToggleScribe = () => {
     const [organization] = useOrganization();
     const { createNotification } = useNotifications();
 
-    const isScribeAdminSettingFeatureEnabled = useFlag('ScribeAdminSetting');
     const scribeToLumo = useFlag('ScribeToLumo');
     const { paymentsEnabled } = useAssistantFeatureEnabled();
 
@@ -86,7 +85,7 @@ export const AccessToggleScribe = () => {
         createNotification({ text: c('Success notification').t`Preferences updated` });
     };
 
-    if (!(paymentsEnabled && isScribeAdminSettingFeatureEnabled)) {
+    if (!paymentsEnabled) {
         return null;
     }
 

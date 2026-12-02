@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import type { OpenCallbackProps } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
 import type { COUPON_CODES, CYCLE } from '@proton/payments/core/constants';
-import type { Currency, FreeSubscription, PaymentsApi, PlanIDs } from '@proton/payments/core/interface';
+import type { Currency, PaymentsApi, PlanIDs } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
@@ -32,7 +32,7 @@ export interface UpsellModalConfigParams {
     paymentsApi: PaymentsApi;
     getFlag: ReturnType<typeof useGetFlag>;
     plans: Plan[];
-    subscription: Subscription | FreeSubscription;
+    subscriptions: Subscription[];
     user: UserModel;
     upsellRef?: string;
     currency: Currency;

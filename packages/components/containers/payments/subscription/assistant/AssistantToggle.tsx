@@ -1,15 +1,15 @@
 import { format } from 'date-fns';
 import { c } from 'ttag';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useMember } from '@proton/account/member/hook';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
-import { hasAIAssistant, hasPlanWithAIAssistantIncluded } from '@proton/payments/core/subscription/helpers';
+import { hasPlanWithAIAssistantIncluded } from '@proton/payments/core/subscription/helpers';
 import { APP_UPSELL_REF_PATH, MAIL_UPSELL_PATHS, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 import { dateLocale } from '@proton/shared/lib/i18n';
@@ -24,7 +24,7 @@ import useAssistantUpsellConfig from '../../../../hooks/assistant/useAssistantUp
 import { getScribeUpsellLearnMore, getScribeUpsellText, getScribeWritingAssistantText } from './helpers';
 
 const AssistantToggle = () => {
-    const [subscription, subscriptionLoading] = useSubscription();
+    const [subscriptions = [], subscriptionsLoading] = useAllSubscriptions();
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
     const [plans] = usePlans();
     const [organization] = useOrganization();
@@ -32,9 +32,10 @@ const AssistantToggle = () => {
     const scribeToLumo = useFlag(MailFeatureFlag.ScribeToLumo);
 
     const composerAssistantEnabled = useAssistantFeatureEnabled();
-    const planWithAIAssistantIncluded = hasPlanWithAIAssistantIncluded(subscription);
+    const planWithAIAssistantIncluded = subscriptions.some((subscription) =>
+        hasPlanWithAIAssistantIncluded(subscription)
+    );
 
-    const hasBoughtPlan = hasAIAssistant(subscription);
     const { trialStatus, trialEndDate } = useAssistantSubscriptionStatus();
     const formattedDate = format(trialEndDate || new Date(), 'PPP', {
         locale: dateLocale,
@@ -53,7 +54,7 @@ const AssistantToggle = () => {
         return null;
     }
 
-    const isB2CUser = getIsB2CUserAbleToRunScribe(subscription, organization, member);
+    const isB2CUser = getIsB2CUserAbleToRunScribe(subscriptions, organization, member);
 
     // Do not show scribe banner to b2c users. The feature is available in Duo plan only for b2c, it's not an addon
     if (isB2CUser) {
@@ -65,13 +66,8 @@ const AssistantToggle = () => {
         return null;
     }
 
-    // We don't want to propose the upsell if the users cannot use the assistant and didn't purchase it beforehand
-    if (!composerAssistantEnabled.enabled && !hasBoughtPlan) {
-        return null;
-    }
-
     // Visionary users have the add-on for free, we hide this section if that's the case
-    if (subscriptionLoading || !assistantUpsellConfig || planWithAIAssistantIncluded) {
+    if (subscriptionsLoading || !assistantUpsellConfig || planWithAIAssistantIncluded) {
         return null;
     }
 

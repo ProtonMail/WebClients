@@ -112,7 +112,6 @@ const MainContainerContent = () => {
 
     const showThemeSelection = useShowThemeSelection();
     const { paymentsEnabled: isScribePaymentEnabled } = useAssistantFeatureEnabled();
-    const isScribeAdminSettingFeatureEnabled = useFlag('ScribeAdminSetting');
     const isZoomIntegrationDisabled = useFlag('ZoomIntegrationDisabled');
     const isProtonMeetIntegrationEnabled = useFlag('NewScheduleOption');
     const isAlwaysOnVpnEnabled = useFlag('B2BAlwaysOnEnabled');
@@ -204,7 +203,7 @@ const MainContainerContent = () => {
 
     const flags: Flags = {
         canDisplayNonPrivateEmailPhone,
-        isScribeEnabled: isScribePaymentEnabled && isScribeAdminSettingFeatureEnabled,
+        isScribeEnabled: isScribePaymentEnabled,
         isZoomIntegrationEnabled: !isZoomIntegrationDisabled,
         isProtonMeetIntegrationEnabled,
         isAlwaysOnVpnEnabled,

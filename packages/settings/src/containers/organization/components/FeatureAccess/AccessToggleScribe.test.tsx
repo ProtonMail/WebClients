@@ -4,7 +4,7 @@ import { useOrganization } from '@proton/account/organization/hooks';
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
-import { CommonFeatureFlag, MailFeatureFlag } from '@proton/unleash/Flags';
+import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { AccessToggleScribe } from './AccessToggleScribe';
@@ -23,10 +23,7 @@ const mockUseFlag = vi.mocked(useFlag);
 
 describe('AccessToggleScribe', () => {
     const renderWithScribeToLumo = (scribeToLumo: boolean) => {
-        mockUseFlag.mockImplementation(
-            (flag) =>
-                flag === CommonFeatureFlag.ScribeAdminSetting || (flag === MailFeatureFlag.ScribeToLumo && scribeToLumo)
-        );
+        mockUseFlag.mockImplementation((flag) => flag === MailFeatureFlag.ScribeToLumo && scribeToLumo);
         renderWithProviders(<AccessToggleScribe />);
     };
 
@@ -44,5 +41,13 @@ describe('AccessToggleScribe', () => {
 
         expect(screen.getByText('Users and addresses')).toBeInTheDocument();
         expect(screen.getByText('add more seats')).toBeInTheDocument();
+    });
+
+    it('renders nothing when the organization cannot purchase Scribe', () => {
+        vi.mocked(useAssistantFeatureEnabled).mockReturnValueOnce({ paymentsEnabled: false } as any);
+        renderWithScribeToLumo(false);
+
+        expect(screen.queryByText('Users and addresses')).not.toBeInTheDocument();
+        expect(document.getElementById('scribe-toggle')).toBeNull();
     });
 });

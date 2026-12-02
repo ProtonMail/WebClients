@@ -156,7 +156,6 @@ export enum CommonFeatureFlag {
     ReferralExpansionDiscover = 'ReferralExpansionDiscover',
     ReferralFreeUsersDiscover = 'ReferralFreeUsersDiscover',
     ReferralProgramB2C2B = 'ReferralProgramB2C2B',
-    ScribeAdminSetting = 'ScribeAdminSetting',
     SelfTroubleshoot = 'SelfTroubleshoot',
     SupportTicketAIAgent = 'SupportTicketAIAgent',
     SupportTicketAIAgentOptOut = 'SupportTicketAIAgentOptOut',

@@ -119,7 +119,7 @@ const useUpsellModalConfig = ({ upsellRef, preventInAppPayment, onSubscribed, st
                         hasHadSubscription,
                         paymentsApi,
                         plans,
-                        subscription,
+                        subscriptions: allSubscriptions,
                         upsellRef,
                         user,
                     });

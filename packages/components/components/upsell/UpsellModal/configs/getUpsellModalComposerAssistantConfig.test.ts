@@ -3,6 +3,8 @@ import * as organizationModule from '@proton/account/organization';
 import * as checkoutModule from '@proton/payments/core/checkout';
 import { CYCLE, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
 import type { Currency, PaymentsApi } from '@proton/payments/core/interface';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
+import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import * as organizationHelperModule from '@proton/shared/lib/organization/helper';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
@@ -23,6 +25,9 @@ vi.mock('@proton/shared/lib/organization/helper');
 vi.mock('../../../../hooks/assistant/assistantUpsellConfig');
 const fakeDispatch = (result: unknown) => Promise.resolve(result);
 
+const subscriptionWith = (plan: PLANS, override: Partial<Subscription>) =>
+    ({ Plans: [{ Name: plan, Type: PLAN_TYPES.PLAN, Quantity: 1 }], ...override }) as Subscription;
+
 const organisationThunkMock = vi.fn();
 const memberThunkMock = vi.fn();
 const getIsB2CUserAbleToRunScribeMock = vi.fn();
@@ -42,7 +47,13 @@ const NON_MAIN_CURRENCY_MOCK_AMOUNT_WITHOUT_DISCOUNT = 30 * 12;
 const PROTON_DUO_YEARLY_PRICE = 100;
 const PROTON_LUMO_YEARLY_PRICE = 60;
 
-async function setupTest(currency: Currency, userType: 'B2C' | 'B2B', isOrgAdmin?: boolean, scribeToLumo = false) {
+async function setupTest(
+    currency: Currency,
+    userType: 'B2C' | 'B2B',
+    isOrgAdmin?: boolean,
+    scribeToLumo = false,
+    subscriptions: Subscription[] = [subscriptionWith(PLANS.MAIL_PRO, { ID: 'mail-pro' })]
+) {
     vi.spyOn(organizationModule, 'organizationThunk').mockImplementation(organisationThunkMock);
     vi.spyOn(memberModule, 'memberThunk').mockImplementation(memberThunkMock);
 
@@ -88,6 +99,7 @@ async function setupTest(currency: Currency, userType: 'B2C' | 'B2B', isOrgAdmin
         user: { isAdmin: !!isOrgAdmin },
         currency,
         getFlag: (flag) => flag === 'ScribeToLumo' && scribeToLumo,
+        subscriptions,
         paymentsApi: paymentsApiMock,
         plans: [
             {
@@ -282,6 +294,46 @@ describe('getUpsellModalComposerAssistantConfig', () => {
 
             // Should be react component
             expect(config.footerText).toBeNull();
+        });
+    });
+
+    describe('Subscription the add-on is added to', () => {
+        it('starts from the upcoming subscription of the only subscription', async () => {
+            const upcoming = subscriptionWith(PLANS.MAIL_PRO, { ID: 'upcoming' });
+            const mailPro = subscriptionWith(PLANS.MAIL_PRO, { ID: 'mail-pro', UpcomingSubscription: upcoming });
+
+            await setupTest('USD', 'B2B', true, false, [mailPro]);
+
+            expect(SelectedPlan.createFromSubscription).toHaveBeenCalledTimes(1);
+            expect(vi.mocked(SelectedPlan.createFromSubscription).mock.calls[0][0]).toBe(upcoming);
+        });
+
+        it('starts from the subscription whose plan supports the Lumo add-on', async () => {
+            const lumoPlus = subscriptionWith(PLANS.LUMO, { ID: 'lumo-plus' });
+            const drivePlus1TB = subscriptionWith(PLANS.DRIVE_1TB, { ID: 'drive-plus-1tb' });
+
+            await setupTest('USD', 'B2B', true, true, [lumoPlus, drivePlus1TB]);
+
+            expect(vi.mocked(SelectedPlan.createFromSubscription).mock.calls[0][0]).toBe(drivePlus1TB);
+        });
+
+        it('finds no upsell config when no plan supports the Scribe add-on', async () => {
+            const lumoPlus = subscriptionWith(PLANS.LUMO, { ID: 'lumo-plus' });
+            const drivePlus1TB = subscriptionWith(PLANS.DRIVE_1TB, { ID: 'drive-plus-1tb' });
+
+            await expect(setupTest('USD', 'B2B', true, false, [lumoPlus, drivePlus1TB])).rejects.toThrow(
+                'No upsell config found'
+            );
+            expect(SelectedPlan.createFromSubscription).not.toHaveBeenCalled();
+        });
+
+        it('passes every subscription to the B2C check', async () => {
+            const lumoPlus = subscriptionWith(PLANS.LUMO, { ID: 'lumo-plus' });
+            const mailPlus = subscriptionWith(PLANS.MAIL, { ID: 'mail-plus' });
+
+            await setupTest('USD', 'B2C', false, false, [lumoPlus, mailPlus]);
+
+            expect(getIsB2CUserAbleToRunScribeMock.mock.calls[0][0]).toEqual([lumoPlus, mailPlus]);
         });
     });
 

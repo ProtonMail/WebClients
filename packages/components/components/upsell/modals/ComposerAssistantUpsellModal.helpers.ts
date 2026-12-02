@@ -1,8 +1,7 @@
 import { type ADDON_NAMES, CYCLE } from '@proton/payments/core/constants';
 import type { AmountAndCurrency } from '@proton/payments/core/interface';
-import { type MaybeFreeSubscription, getPlanName } from '@proton/payments/core/subscription/helpers';
-import type { FullPlansMap } from '@proton/payments/core/subscription/interface';
-import { isFreeSubscription } from '@proton/payments/core/type-guards';
+import { getPlanName } from '@proton/payments/core/subscription/helpers';
+import type { FullPlansMap, Subscription } from '@proton/payments/core/subscription/interface';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import { isOrganization, isSuperAdmin } from '@proton/shared/lib/organization/helper';
@@ -30,14 +29,21 @@ export const getAIAddonMonthlyPrice = (
 };
 
 export const getIsB2CUserAbleToRunScribe = (
-    subscription: MaybeFreeSubscription,
+    subscriptions: Subscription[],
     organization: Organization | undefined,
     member: Member | undefined
 ) => {
     const isOrgUser = isOrganization(organization) && !isSuperAdmin(member ? [member] : []);
+    if (isOrgUser) {
+        return false;
+    }
 
-    const planName = isOrgUser ? organization?.PlanName : getPlanName(subscription);
-    const isFree = isFreeSubscription(subscription) && !isOrgUser;
+    if (subscriptions.length === 0) {
+        return true;
+    }
 
-    return (planName && B2C_PLANS_SUPPORTING_SCRIBE.includes(planName)) || isFree;
+    return subscriptions.some((subscription) => {
+        const planName = getPlanName(subscription);
+        return planName !== undefined && B2C_PLANS_SUPPORTING_SCRIBE.includes(planName);
+    });
 };
