@@ -2,7 +2,8 @@ import { c } from 'ttag';
 
 import { memberThunk } from '@proton/account/member';
 import { organizationThunk } from '@proton/account/organization';
-import { CYCLE, PLANS } from '@proton/payments/core/constants';
+import { ADDON_PREFIXES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { getSubscriptionSupportingAddon } from '@proton/payments/core/plan/addons';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
@@ -21,11 +22,11 @@ export const getUpsellModalComposerAssistantConfig: UpsellModalConfigCase = asyn
     getFlag,
     paymentsApi,
     plans,
-    subscription,
+    subscriptions,
     user,
 }) => {
     const [organization, member] = await Promise.all([dispatch(organizationThunk()), dispatch(memberThunk())]);
-    const isB2CUser = getIsB2CUserAbleToRunScribe(subscription, organization, member);
+    const isB2CUser = getIsB2CUserAbleToRunScribe(subscriptions, organization, member);
     const isOrgUser = isOrganization(organization) && !isSuperAdmin(member ? [member] : []);
     const scribeToLumo = getFlag('ScribeToLumo');
     const submitText = scribeToLumo
@@ -53,10 +54,21 @@ export const getUpsellModalComposerAssistantConfig: UpsellModalConfigCase = asyn
     }
 
     // For b2b we don't display the price in the footer
-    const latestSubscription = subscription?.UpcomingSubscription ?? subscription;
-    const isOrgAdmin = user.isAdmin;
-    const selectedPlan = SelectedPlan.createFromSubscription(latestSubscription, plans);
-    const assistantUpsellConfig = getAssistantUpsellConfigPlanAndCycle(user, isOrgAdmin, selectedPlan, scribeToLumo);
+    const subscriptionToExtend = getSubscriptionSupportingAddon(
+        subscriptions,
+        scribeToLumo ? ADDON_PREFIXES.LUMO : ADDON_PREFIXES.SCRIBE
+    );
+    const assistantUpsellConfig =
+        subscriptionToExtend &&
+        getAssistantUpsellConfigPlanAndCycle(
+            user,
+            user.isAdmin,
+            SelectedPlan.createFromSubscription(
+                subscriptionToExtend.UpcomingSubscription ?? subscriptionToExtend,
+                plans
+            ),
+            scribeToLumo
+        );
 
     if (assistantUpsellConfig?.planIDs && assistantUpsellConfig.cycle) {
         const { planIDs, cycle, minimumCycle, maximumCycle } = assistantUpsellConfig;

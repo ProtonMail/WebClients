@@ -1,6 +1,6 @@
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useMember } from '@proton/account/member/hook';
 import { useOrganization } from '@proton/account/organization/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { isOrganization, isSuperAdmin } from '@proton/shared/lib/organization/helper';
 
@@ -14,16 +14,16 @@ interface Props {
 }
 
 const ComposerAssistantUpsellModal = ({ modalProps }: Props) => {
-    const [subscription, loadingSubscription] = useSubscription();
+    const [subscriptions = [], loadingSubscriptions] = useAllSubscriptions();
     const [organization, loadingOrg] = useOrganization();
     const [member, loadingMember] = useMember();
     const isOrgUser = isOrganization(organization) && !isSuperAdmin(member ? [member] : []);
 
     // Depending on the user plan, show a different upsell modal
     // B2B users will be asked to buy Scribe addon and B2C users will be asked to upgrade to proton Duo
-    const isB2CUser = getIsB2CUserAbleToRunScribe(subscription, organization, member);
+    const isB2CUser = getIsB2CUserAbleToRunScribe(subscriptions, organization, member);
 
-    if (loadingOrg || loadingMember || loadingSubscription) {
+    if (loadingOrg || loadingMember || loadingSubscriptions) {
         return <Loader />;
     }
 
