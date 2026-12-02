@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "està parlant"
+      ],
+      "Participants": [
+        "Participants"
       ]
     },
     "Accessibility announcement": {
@@ -889,6 +892,34 @@
       ],
       "Special Offer": [
         "Oferta especial"
+      ],
+      "Close whiteboard": [
+        "Tanca la pissarra"
+      ],
+      "Continue without it": [
+        "Continua sense aquesta funció"
+      ],
+      "Continue without them": [
+        "Continua sense aquests dispositius"
+      ],
+      "Open whiteboard": [
+        "Obre la pissarra"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Mostra ${ hiddenReplyCount } resposta anterior",
+        "Mostra ${ hiddenReplyCount } respostes anteriors"
+      ],
+      "Show whiteboard": [
+        "Mostra la pissarra"
+      ],
+      "Start whiteboard": [
+        "Inicia la pissarra"
+      ],
+      "View": [
+        "Mostra"
+      ],
+      "Whiteboard": [
+        "Pissarra"
       ]
     },
     "Alt": {
@@ -2089,10 +2120,10 @@
         "No s'ha canviat l'idioma dels subtítols. Torneu-ho a provar."
       ],
       "Character limit reached. Remove some text to add a mention.": [
-        "S'ha arribat al límit de caràcters. Elimineu text per a afegir una menció."
+        "S'ha arribat al límit de caràcters. Esborreu text per a afegir una menció."
       ],
       "Character limit reached. Remove some text to add an emoji.": [
-        "S'ha arribat al límit de caràcters. Elimineu text per a afegir un emoji."
+        "S'ha arribat al límit de caràcters. Esborreu text per a afegir un emoji."
       ],
       "Chat unavailable. Refresh the page to use it again.": [
         "El xat no està disponible. Actualitzeu la pàgina per a tornar-lo a utilitzar."
@@ -2164,7 +2195,7 @@
         "El domini no està disponible, torneu-ho a provar més tard"
       ],
       "Download failed. Try again.": [
-        "No s'ha pogut descarregar. Torneu-ho a provar."
+        "La descàrrega ha fallat. Torneu-ho a provar."
       ],
       "Email is not valid": [
         "El correu electrònic no és vàlid"
@@ -2287,7 +2318,7 @@
         "L'enllaç públic antic no es pot actualitzar. Torneu-ne a crear un de nou."
       ],
       "Link removed": [
-        "S'ha eliminat l'enllaç"
+        "S'ha esborrat l'enllaç"
       ],
       "Live captions didn’t start. Turn them on to try again.": [
         "No s'han pogut iniciar els subtítols en directe. Activeu-los per a tornar-ho a provar."
@@ -2329,13 +2360,13 @@
         "No s'ha pogut enviar el missatge. Comproveu la connexió i torneu-ho a provar."
       ],
       "Message too long. Remove some text and try again.": [
-        "El missatge és massa llarg. Elimineu text i torneu-ho a provar."
+        "El missatge és massa llarg. Esborreu text i torneu-ho a provar."
       ],
       "Microphone blocked": [
         "El micròfon està bloquejat"
       ],
       "Microphone blocked. Allow it in your browser settings.": [
-        "El micròfon està bloquejat. Permeteu-ho a les preferències del navegador."
+        "El micròfon està bloquejat. Permeteu-lo a les preferències del navegador."
       ],
       "Microphone didn’t start. Try turning it on again.": [
         "El micròfon no s'ha iniciat. Torneu a activar-lo."
@@ -2435,13 +2466,13 @@
         "No s'ha pogut iniciar la gravació. Torneu-ho a provar."
       ],
       "Recording not deleted. Try again.": [
-        "No s'ha pogut eliminar la gravació. Torneu-ho a provar."
+        "No s'ha pogut eliminar l'enregistrament. Torneu-ho a provar."
       ],
       "Recording stopped because it could not be saved. We kept it up to this point.": [
         "La gravació s'ha aturat perquè no es podia desar. L'hem mantinguda fins a aquest punt."
       ],
       "Recording stopped unexpectedly. Start a new recording to continue.": [
-        "La gravació s'ha aturat de manera inesperada. Inicieu-ne una nova per a continuar."
+        "L'enregistrament s'ha aturat de manera inesperada. Inicieu-ne un de nou per a continuar."
       ],
       "Renaming root item is not allowed": [
         "No es permet canviar el nom de l'element arrel"
@@ -2498,7 +2529,7 @@
         "S'ha produït un error."
       ],
       "Something went wrong while saving it.": [
-        "S'ha produït un error en desar-ho. Torneu-ho a provar."
+        "Alguna cosa ha anat malament en desar-lo."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
         "S'ha produït un error, ${ refresh } per continuar. Si continueu veient aquest missatge d'error, poseu-vos en contacte amb el nostre ${ supportTeam }."
@@ -2646,6 +2677,21 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "El vostre micròfon està ocupat. Tanqueu altres aplicacions o pestanyes que l'estiguin utilitzant i torneu-ho a provar."
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "No s'ha pogut carregar la cancel·lació de soroll per a la prova del micròfon, per la qual cosa la gravació es reprodueix sense aquesta funció."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "La cancel·lació del soroll ha deixat de funcionar i s'ha desactivat. Torneu-la a activar a les preferències d'àudio."
+      ],
+      "Personal meeting not created.": [
+        "No s'ha creat la reunió personal."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "No s'ha pogut finalitzar la reunió. Reviseu la connexió i torneu-ho a provar."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "No s'ha pogut obrir la pissarra. Torneu-ho a provar."
       ]
     },
     "Error message": {
@@ -2830,6 +2876,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applicacions de ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -3464,7 +3513,7 @@
         "Reconnectat"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
-        "Si tornar-vos a connectar no ha funcionat, comproveu la connexió a internet i uniu-vos-hi de nou."
+        "La reconnexió no ha funcionat. Comproveu la connexió a internet i uniu-vos-hi de nou."
       ],
       "Reconnecting…": [
         "S'està tornant a connectar…"
@@ -3593,7 +3642,7 @@
         "equip de suport"
       ],
       "System Settings → Privacy & Security → Screen Recording": [
-        "Preferències del sistema → Privacitat i seguretat → Gravació de pantalla"
+        "Preferències del sistema → Privacitat i seguretat → Enregistrament de pantalla"
       ],
       "Thank you for hosting a premium meeting.": [
         "Gràcies per organitzar una reunió prèmium."
@@ -3819,6 +3868,57 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Els descomptes es basen en el preu mensual estàndard. La vostra subscripció es renovarà a la tarifa anual estàndard quan finalitzi el cicle de facturació."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Sovint ho causa una VPN, una extensió del navegador o una xarxa de la feina o de l'escola."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Una VPN, un tallafoc o la vostra xarxa poden estar bloquejant-ho, o bé el nostre servei pot estar ocupat."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Reviseu la connexió Wi-Fi o les dades mòbils i torneu-ho a provar."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Connecteu una càmera o reviseu les preferències del sistema."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Connecteu un micròfon o reviseu les preferències del sistema."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "En una xarxa de la feina o de l'escola, demaneu a l'equip informàtic que permeti les trucades de ${ MEET_APP_NAME }"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "La resta us sentiran. Ho podeu desactivar en qualsevol moment."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "La resta us veuran. Ho podeu desactivar en qualsevol moment."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "El nostre assistent d'IA us pot demanar informació i oferir solucions ràpides sempre que sigui possible abans de passar la vostra sol·licitud a un assessor humà. ${ learnMoreLink }"
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "La pissarra està plena. Elimineu algunes formes per a afegir-ne de noves."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Aquest enllaç s'obre en una pestanya nova. Continueu només si confieu en el lloc web."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Proveu una altra xarxa, com ara el punt d'accés del telèfon"
+      ],
+      "Try these:": [
+        "Proveu aquestes opcions:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Desactiveu qualsevol VPN o servidor intermediari"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Desactiveu les extensions del navegador, com ara els bloquejadors d'anuncis"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Espereu uns minuts per si el problema és nostre"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Podreu finalitzar la reunió per a tothom un cop us hàgiu tornat a connectar"
       ]
     },
     "Label": {
@@ -4152,6 +4252,12 @@
       ],
       "Your password (trusted contact)": [
         "La vostra contrasenya (contacte de confiança)"
+      ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
+      ],
+      "Whiteboard": [
+        "Pissarra"
       ]
     },
     "Link": {
@@ -4395,6 +4501,12 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Gràcies. S'han enviat els vostres comentaris."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "No s'ha pogut copiar l'enllaç. Copieu-lo des de Les meves sales."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "S'ha creat la sala, però no s'ha pogut copiar l'enllaç. Copieu-lo des de Les meves sales."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4912,7 +5024,7 @@
         "Programa una reunió"
       ],
       "Screen share failed": [
-        "Ha fallat la compartició de pantalla"
+        "La compartició de pantalla ha fallat"
       ],
       "Screen share is blocked": [
         "La compartició de pantalla està bloquejada"
@@ -4973,6 +5085,30 @@
       ],
       "Special offer": [
         "Oferta especial"
+      ],
+      "Audio and video are blocked": [
+        "L'àudio i el vídeo estan bloquejats"
+      ],
+      "Can’t connect to the call": [
+        "No es pot connectar a la trucada"
+      ],
+      "No camera detected": [
+        "No s'ha detectat cap càmera"
+      ],
+      "No microphone detected": [
+        "No s'ha detectat cap micròfon"
+      ],
+      "Open external link": [
+        "Obre un enllaç extern"
+      ],
+      "Use your camera?": [
+        "Voleu utilitzar la càmera?"
+      ],
+      "Use your microphone?": [
+        "Voleu utilitzar el micròfon?"
+      ],
+      "You’re offline": [
+        "Esteu fora de línia"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5030,6 +5166,16 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Lamentablement no estem en línia en aquest moment. Completeu el formulari de sota per descriure el vostre problema, i ho mirarem i ens posarem en contacte quan tornem a estar en línia."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continua sense càmera"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continua sense micròfon"
       ]
     }
   }

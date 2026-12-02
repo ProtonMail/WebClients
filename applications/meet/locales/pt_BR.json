@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "falando"
+      ],
+      "Participants": [
+        "Participantes"
       ]
     },
     "Accessibility announcement": {
@@ -886,6 +889,37 @@
       ],
       "Special Offer": [
         "Oferta especial"
+      ],
+      "Close whiteboard": [
+        "Fechar quadro branco"
+      ],
+      "Continue without it": [
+        "Continuar sem"
+      ],
+      "Continue without them": [
+        "Continue sem eles"
+      ],
+      "Mirror self view": [
+        "Espelhar minha visualização"
+      ],
+      "Open whiteboard": [
+        "Abrir quadro branco"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Mostrar ${ hiddenReplyCount } resposta anterior",
+        "Mostrar ${ hiddenReplyCount } respostas anteriores"
+      ],
+      "Show whiteboard": [
+        "Mostrar quadro branco"
+      ],
+      "Start whiteboard": [
+        "Iniciar quadro branco"
+      ],
+      "View": [
+        "Visualizar"
+      ],
+      "Whiteboard": [
+        "Quadro de avisos"
       ]
     },
     "Alt": {
@@ -984,6 +1018,9 @@
       ],
       "Waiting room": [
         "Sala de espera"
+      ],
+      "Mirror self view": [
+        "Espelhar minha visualização"
       ]
     },
     "Apps dropdown": {
@@ -2628,6 +2665,33 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Seu microfone está ocupado. Feche outros aplicativos ou abas que estejam usando o microfone e tente novamente."
+      ],
+      "Failed to get invitee keys": [
+        "Falha ao obter as chaves do convidado"
+      ],
+      "Failed to load the membership": [
+        "Falha ao carregar a associação"
+      ],
+      "Failed to load the membership data": [
+        "Falha ao carregar os dados da associação"
+      ],
+      "Failed to verify membership": [
+        "Falha ao verificar a associação"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Não foi possível carregar o cancelamento de ruído para o teste do microfone, então a gravação será reproduzida sem ele."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "O cancelamento de ruído parou de funcionar e foi desativado. Ative-o novamente nas configurações de áudio."
+      ],
+      "Personal meeting not created.": [
+        "Reunião pessoal não criada."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Não foi possível encerrar a reunião. Verifique sua conexão e tente novamente."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Não foi possível abrir o quadro branco. Tente novamente."
       ]
     },
     "Error message": {
@@ -2667,6 +2731,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Este navegador não suporta chaves de segurança. Tente um navegador diferente."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "A solicitação da chave de segurança foi cancelada ou expirou. Tente novamente."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Seu dispositivo não conseguiu concluir a solicitação da chave de segurança. Tente novamente ou use outro método de login."
       ]
     },
     "fido2: Info": {
@@ -2806,6 +2876,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Apps do ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -3746,6 +3819,103 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Os descontos são baseados no preço mensal padrão. Sua assinatura será renovada pela taxa anual padrão quando o ciclo de faturamento terminar."
+      ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } pessoa tem acesso, mas não está na chamada",
+        "${ count } pessoas têm acesso, mas não estão na chamada"
+      ],
+      "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
+        "O ${ MEET_APP_NAME } precisa do WebAssembly, que está desativado ou indisponível neste navegador. Ative-o ou use outro navegador."
+      ],
+      "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
+        "O ${ MEET_APP_NAME } precisa do WebRTC, que está desativado ou bloqueado neste navegador. Ative-o, desative as extensões que o bloqueiam ou use outro navegador."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Uma VPN, uma extensão do navegador ou uma rede corporativa ou escolar costuma causar isso."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Uma VPN, um firewall ou sua rede pode estar bloqueando a conexão, ou nosso serviço pode estar sobrecarregado."
+      ],
+      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
+        "Peça ao anfitrião para encerrar a reunião, atualizar o ${ MEET_APP_NAME } e iniciá-la novamente."
+      ],
+      "Ask the host to unlock it so you can join.": [
+        "Peça ao anfitrião para desbloqueá-la para que você possa entrar."
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "O áudio parou de funcionar. Você não consegue ouvir os outros e eles não conseguem ouvir você."
+      ],
+      "Check that you copied the full meeting link and try again.": [
+        "Verifique se você copiou o link completo da reunião e tente novamente."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Verifique o Wi-Fi ou os dados móveis e tente novamente."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Conecte uma câmera ou verifique as configurações do sistema."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Conecte um microfone ou verifique as configurações do sistema."
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "No Firefox, abra ${ configPage } e defina ${ preference } como ${ value }."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Em uma rede corporativa ou escolar, peça ao TI para permitir chamadas do ${ MEET_APP_NAME }"
+      ],
+      "Open the window you want to share, then try again.": [
+        "Abra a janela que você deseja compartilhar e tente novamente."
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Os outros ouvirão você. Você pode desativar isso a qualquer momento."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Os outros verão você. Você pode desativar isso a qualquer momento."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Nosso assistente de IA pode coletar informações suas e oferecer soluções rápidas, quando possível, antes de encaminhar sua solicitação a um atendente humano. ${ learnMoreLink }"
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "Não foi possível reconectar. Verifique sua conexão com a internet e entre novamente."
+      ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Configure a data e a hora do seu dispositivo para atualizarem automaticamente e tente novamente."
+      ],
+      "The host has another meeting in progress.": [
+        "O anfitrião tem outra reunião em andamento."
+      ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "O anfitrião não está na reunião no momento. As contagens de participantes voltarão a coincidir quando o anfitrião entrar."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "O quadro branco está cheio. Exclua algumas formas para adicionar novas."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Este link será aberto em uma nova aba. Só continue se você confiar no site."
+      ],
+      "This usually means a lost connection. It should clear on its own.": [
+        "Isso geralmente indica uma conexão perdida. Deve se resolver sozinho."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Tente outra rede, como o roteador do seu celular"
+      ],
+      "Try these:": [
+        "Tente o seguinte:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Desative qualquer VPN ou proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Desative extensões do navegador, como bloqueadores de anúncios"
+      ],
+      "Turn on Firefox in ${ settingsPath }. Then restart Firefox and rejoin the call.": [
+        "Ative o Firefox em ${ settingsPath }. Depois, reinicie o Firefox e entre na chamada novamente."
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Aguarde alguns minutos, caso o problema seja do nosso lado"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Você poderá encerrar a reunião para todos quando se reconectar."
       ]
     },
     "Label": {
@@ -4079,6 +4249,12 @@
       ],
       "Your password (trusted contact)": [
         "Sua senha (contato de confiança)"
+      ],
+      "Let our AI help with this request": [
+        "Deixe nossa IA ajudar com esta solicitação"
+      ],
+      "Whiteboard": [
+        "Quadro branco"
       ]
     },
     "Link": {
@@ -4322,6 +4498,12 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Obrigado! Seu feedback foi enviado."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Não foi possível copiar o link. Copie-o em Minhas salas."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Sala criada, mas não foi possível copiar o link. Copie-o em Minhas salas."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4900,6 +5082,30 @@
       ],
       "Special offer": [
         "Oferta especial"
+      ],
+      "Audio and video are blocked": [
+        "Áudio e vídeo estão bloqueados"
+      ],
+      "Can’t connect to the call": [
+        "Não foi possível conectar à chamada"
+      ],
+      "No camera detected": [
+        "Nenhuma câmara detetada"
+      ],
+      "No microphone detected": [
+        "Nenhum microfone detectado"
+      ],
+      "Open external link": [
+        "Abrir link externo"
+      ],
+      "Use your camera?": [
+        "Usar sua câmera?"
+      ],
+      "Use your microphone?": [
+        "Usar seu microfone?"
+      ],
+      "You’re offline": [
+        "Você está off-line"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4957,6 +5163,16 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Infelizmente, não estamos on-line no momento. Preencha o formulário abaixo para descrever seu problema. Nós investigaremos e entraremos em contato quando estivermos de volta."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continuar sem ela"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continuar sem ele"
       ]
     }
   }

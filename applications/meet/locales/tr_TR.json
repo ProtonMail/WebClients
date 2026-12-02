@@ -889,6 +889,34 @@
       ],
       "Special Offer": [
         "Özel teklif"
+      ],
+      "Close whiteboard": [
+        "Beyaz tahtayı kapat"
+      ],
+      "Continue without it": [
+        "Onsuz devam et"
+      ],
+      "Continue without them": [
+        "Onlar olmadan devam et"
+      ],
+      "Open whiteboard": [
+        "Beyaz tahtayı aç"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Önceki ${ hiddenReplyCount } yanıtı göster",
+        "Önceki ${ hiddenReplyCount } yanıtı göster"
+      ],
+      "Show whiteboard": [
+        "Beyaz tahtayı görüntüle"
+      ],
+      "Start whiteboard": [
+        "Beyaz tahtayı başlat"
+      ],
+      "View": [
+        "Görüntüle"
+      ],
+      "Whiteboard": [
+        "Beyaz tahta"
       ]
     },
     "Alt": {
@@ -2646,6 +2674,21 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Mikrofonunuz meşgul. Bunu kullanarak diğer uygulamaları veya sekmeleri kapatın ve yeniden deneyin."
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Mikrofon testi sırasında gürültü engelleme yüklenemedi. Kayıt bu özellik olmadan dinletiliyor."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Gürültü engelleme çalışmayı durdurdu ve devre dışı bırakıldı. Ses ayarlarından tekrar açın."
+      ],
+      "Personal meeting not created.": [
+        "Kişisel toplantı oluşturulmadı."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Toplantı sonlandırılamadı. İnternet bağlantınızı kontrol edin ve tekrar deneyin."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Beyaz tahta açılamadı. Lütfen tekrar deneyin."
       ]
     },
     "Error message": {
@@ -2830,6 +2873,9 @@
       ],
       "SMS": [
         "Kısa mesaj"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
       ]
     },
     "Info": {
@@ -3819,6 +3865,57 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "İndirimler standart aylık fiyatlandırma üzerinden hesaplanır. Aboneliğiniz, fatura dönemi bittiğinde standart yıllık ücret ile yenilenir."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Bunun nedeni genellikle VPN, tarayıcı eklentisi ya da iş veya okul ağıdır."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "VPN, güvenlik duvarı veya ağınız bu erişimi engelliyor olabilir ya da hizmetimiz yoğun olabilir."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Wi-Fi veya mobil veri bağlantınızı kontrol edin ardından tekrar deneyin."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Kamera bağlayın veya sistem ayarlarınızı kontrol edin."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Mikrofon bağlayın veya sistem ayarlarınızı kontrol edin."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "İş veya okul ağındaysanız BT departmanından ${ MEET_APP_NAME } aramalarına izin vermelerini isteyin"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Başkaları sizi duyabilir. İstediğiniz zaman kapatabilirsiniz."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Başkaları sizi görebilir. İstediğiniz zaman kapatabilirsiniz."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Yapay zeka asistanımız talebinizi bir danışmana iletmeden önce sizden bilgi toplayabilir ve mümkün olduğunda hızlı çözümler sunabilir. ${ learnMoreLink }"
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Beyaz tahta doldu. Yeni şekiller eklemek için bazılarını silin."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Bu bağlantı yeni sekmede açılır. Yalnızca siteye güveniyorsanız devam edin."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Telefonunuzun kablosuz bağlantı noktası gibi başka bir ağ deneyin"
+      ],
+      "Try these:": [
+        "Şunları dene:"
+      ],
+      "Turn off any VPN or proxy": [
+        "VPN veya proxy bağlantılarınızı kapatın"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Reklam engelleyiciler gibi tarayıcı eklentilerini devre dışı bırakın"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Sorun bizden kaynaklanıyor olabilir, bu ihtimale karşı birkaç dakika bekleyin"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Bağlantınız yeniden kurulduğunda toplantıyı herkes için sonlandırabilirsiniz."
       ]
     },
     "Label": {
@@ -4152,6 +4249,12 @@
       ],
       "Your password (trusted contact)": [
         "Parolanız (güvenilen kişi)"
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
+      ],
+      "Whiteboard": [
+        "Beyaz tahta"
       ]
     },
     "Link": {
@@ -4395,6 +4498,12 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Teşekkürler! Geri bildiriminiz gönderildi."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Bağlantı kopyalanamadı. Lütfen Odalarım bölümünden kopyalayın."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Oda oluşturuldu ancak bağlantı kopyalanamadı. Odalarım bölümünden kopyalayabilirsiniz."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4973,6 +5082,30 @@
       ],
       "Special offer": [
         "Özel teklif"
+      ],
+      "Audio and video are blocked": [
+        "Ses ve video engellendi"
+      ],
+      "Can’t connect to the call": [
+        "Aramaya bağlanılamadı"
+      ],
+      "No camera detected": [
+        "Kamera algılanmadı"
+      ],
+      "No microphone detected": [
+        "Mikrofon algılanmadı"
+      ],
+      "Open external link": [
+        "Harici bağlantıyı aç"
+      ],
+      "Use your camera?": [
+        "Kameranızı kullanmak ister misiniz?"
+      ],
+      "Use your microphone?": [
+        "Mikrofonunuzu kullanmak ister misiniz?"
+      ],
+      "You’re offline": [
+        "Çevrimdışınız"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5030,6 +5163,16 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Ne yazık ki, şu anca çevrim içi değiliz. Lütfen sorununuzu aktarmak için aşağıdaki formu doldurun. Yeniden çevrim içi olduğumuzda inceleyip size geri döneceğiz."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Onsuz devam et"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Onsuz devam et"
       ]
     }
   }

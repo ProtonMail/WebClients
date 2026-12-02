@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "hablando"
+      ],
+      "Participants": [
+        "Participantes"
       ]
     },
     "Accessibility announcement": {
@@ -889,6 +892,34 @@
       ],
       "Special Offer": [
         "Oferta especial"
+      ],
+      "Close whiteboard": [
+        "Cerrar pizarra digital"
+      ],
+      "Continue without it": [
+        "Continuar sin la función"
+      ],
+      "Continue without them": [
+        "Continuar de todos modos"
+      ],
+      "Open whiteboard": [
+        "Abrir pizarra digital"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Mostrar ${ hiddenReplyCount } respuesta anterior",
+        "Mostrar ${ hiddenReplyCount } respuestas anteriores"
+      ],
+      "Show whiteboard": [
+        "Mostrar pizarra digital"
+      ],
+      "Start whiteboard": [
+        "Iniciar pizarra digital"
+      ],
+      "View": [
+        "Ver"
+      ],
+      "Whiteboard": [
+        "Pizarra digital"
       ]
     },
     "Alt": {
@@ -2646,6 +2677,21 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "El micrófono está ocupado. Cierre otras aplicaciones o pestañas que lo estén usando e intente de nuevo."
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "La cancelación de ruido no se pudo cargar para la prueba del micrófono así que la grabación se reproduce sin ella."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "La cancelación de ruido dejó de funcionar y se desactivó. Para activarla, vaya a configuración de audio."
+      ],
+      "Personal meeting not created.": [
+        "La reunión privada no se creó."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "La reunión no pudo finalizar. Compruebe su conexión e intente de nuevo."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "No se pudo abrir la pizarra digital. Intente de nuevo."
       ]
     },
     "Error message": {
@@ -2830,6 +2876,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicaciones de ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -3819,6 +3868,57 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Los descuentos se basan en los precios mensuales estándar. Su suscripción se renovará a la tarifa anual estándar cuando finalice el ciclo de facturación."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Una VPN, extensión de navegador, red laboral o escolar a menudo causa esto."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Una VPN, un cortafuegos o la red pueden hacer que se bloquee o nuestro sevicio se encuentra ocupado."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Revise la conexión wifi o los datos móviles e intente de nuevo."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Conecte una cámara o revise las configuraciones del sistema."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Conecte un micrófono o revise las configuraciones del sistema."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "En una red laboral o escolar, pida a TI permitir llamadas de ${ MEET_APP_NAME }"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Otras personas le escucharán. Podrá desactivar esto cuando guste."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Otros le verán. Puede desactivarla en cualquier momento."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Nuestro asistente de IA puede recopilar información sobre usted y ofrecer soluciones rápidas cuando sea posible antes de transferir su solicitud a un asesor humano. ${ learnMoreLink }"
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Pizarra digital llena, elimine algunas formas para añadir nuevas."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Este enlace se abrirá en una pestaña nueva. Continúe solo si confía en este sitio."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Intente otra red, como un punto de acceso móvil."
+      ],
+      "Try these:": [
+        "Intente esto:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Desactive cualquier VPN o proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Desactive las extensiones de navegador (como bloqueadores de anuncios)"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Espere unos minutos en caso de que sea un inconveniente por nuestra parte"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Podrá finalizar la reunión para todos una vez se haya reconectado."
       ]
     },
     "Label": {
@@ -4152,6 +4252,12 @@
       ],
       "Your password (trusted contact)": [
         "Su contraseña (contacto de confianza)"
+      ],
+      "Let our AI help with this request": [
+        "Permita a nuestra IA ayudar con esta solicitud"
+      ],
+      "Whiteboard": [
+        "Pizarra digital"
       ]
     },
     "Link": {
@@ -4395,6 +4501,12 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Gracias. Sus comentarios han sido enviados."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "No se pudo copiar el enlace. Cópielo de Mis salas."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Sala creada, pero no se pudo copiar el enlace. Cópielo desde Mis salas."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4973,6 +5085,30 @@
       ],
       "Special offer": [
         "Oferta especial"
+      ],
+      "Audio and video are blocked": [
+        "El audio y video están bloqueados"
+      ],
+      "Can’t connect to the call": [
+        "No se puede conectar a la llamada"
+      ],
+      "No camera detected": [
+        "No se detectó ninguna cámara"
+      ],
+      "No microphone detected": [
+        "Ningún micrófono detectado"
+      ],
+      "Open external link": [
+        "Abrir enlace externo"
+      ],
+      "Use your camera?": [
+        "¿Utilizar la cámara?"
+      ],
+      "Use your microphone?": [
+        "¿Utilizar el micrófono?"
+      ],
+      "You’re offline": [
+        "No tiene conexión"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5030,6 +5166,16 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Lamentablemente no estamos en línea en este momento. Complete el formulario a continuación para describir el problema, lo investigaremos y nos pondremos en contacto cuando volvamos a estar en línea."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continuar de todos modos"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continuar de todos modos"
       ]
     }
   }

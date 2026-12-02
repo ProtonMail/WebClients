@@ -889,6 +889,34 @@
       ],
       "Special Offer": [
         "Ειδική Προσφορά"
+      ],
+      "Close whiteboard": [
+        "Κλείσιμο λευκοπίνακα"
+      ],
+      "Continue without it": [
+        "Συνέχεια χωρίς αυτό"
+      ],
+      "Continue without them": [
+        "Συνέχιση χωρίς αυτά"
+      ],
+      "Open whiteboard": [
+        "Άνοιγμα λευκοπίνακα"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Εμφάνιση ${ hiddenReplyCount } προηγούμενης απάντησης",
+        "Εμφάνιση ${ hiddenReplyCount } προηγούμενων απαντήσεων"
+      ],
+      "Show whiteboard": [
+        "Εμφάνιση λευκοπίνακα"
+      ],
+      "Start whiteboard": [
+        "Εκκίνηση λευκοπίνακα"
+      ],
+      "View": [
+        "Προβολή"
+      ],
+      "Whiteboard": [
+        "Λευκοπίνακας"
       ]
     },
     "Alt": {
@@ -2646,6 +2674,21 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Το μικρόφωνό σας είναι απασχολημένο. Κλείστε άλλες εφαρμογές ή καρτέλες που το χρησιμοποιούν και δοκιμάστε ξανά."
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Η ακύρωση θορύβου δεν μπόρεσε να φορτωθεί για τη δοκιμή του μικροφώνου, επομένως η αναπαραγωγή της ηχογράφησης γίνεται χωρίς αυτήν."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Η ακύρωση θορύβου σταμάτησε να λειτουργεί και απενεργοποιήθηκε. Ενεργοποιήστε την ξανά στις ρυθμίσεις ήχου."
+      ],
+      "Personal meeting not created.": [
+        "Η προσωπική συνάντηση δε δημιουργήθηκε."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Δεν ήταν δυνατός ο τερματισμός της σύσκεψης. Ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Δεν ήταν δυνατό το άνοιγμα του λευκοπίνακα. Δοκιμάστε ξανά."
       ]
     },
     "Error message": {
@@ -2830,6 +2873,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
       ]
     },
     "Info": {
@@ -3819,6 +3865,57 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Οι εκπτώσεις βασίζονται στην τυπική μηνιαία τιμολόγηση. Η συνδρομή σας θα ανανεωθεί με την τυπική ετήσια χρέωση όταν λήξει ο κύκλος χρέωσης."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Ένα VPN, μια επέκταση προγράμματος περιήγησης ή ένα δίκτυο εργασίας ή σχολείου προκαλεί συχνά αυτό το ζήτημα."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Ένα VPN, ένα τείχος προστασίας ή το δίκτυό σας ενδέχεται να το μπλοκάρουν, ή η υπηρεσία μας μπορεί να είναι απασχολημένη."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Ελέγξτε το Wi-Fi ή τα δεδομένα κινητής τηλεφωνίας σας και, στη συνέχεια, δοκιμάστε ξανά."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Συνδέστε μία κάμερα ή ελέγξτε τις ρυθμίσεις του συστήματός σας."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Συνδέστε ένα μικρόφωνο ή ελέγξτε τις ρυθμίσεις του συστήματός σας."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Σε δίκτυο εργασίας ή σχολείου, ζητήστε από το τμήμα IT να επιτρέψει τις κλήσεις μέσω του ${ MEET_APP_NAME }"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Οι άλλοι θα μπορούν να σας ακούσουν. Μπορείτε να το απενεργοποιήσετε ανά πάσα στιγμή."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Οι άλλοι θα μπορούν να σας δουν. Μπορείτε να το απενεργοποιήσετε ανά πάσα στιγμή."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Ο βοηθός μας τεχνητής νοημοσύνης μπορεί να συλλέξει τις πληροφορίες σας και να προσφέρει γρήγορες λύσεις όπου είναι δυνατόν πριν παραδώσει το αίτημά σας σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Ο λευκοπίνακας είναι γεμάτος. Διαγράψτε ορισμένα σχήματα για να προσθέσετε νέα."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Αυτός ο σύνδεσμος ανοίγει σε νέα καρτέλα. Συνεχίστε μόνο αν εμπιστεύεστε τον ιστότοπο."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Δοκίμασε ένα άλλο δίκτυο, όπως το hotspot του τηλεφώνου σου"
+      ],
+      "Try these:": [
+        "Try these:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Απενεργοποιήστε τυχόν VPN ή διακομιστή μεσολάβησης"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Απενεργοποιήστε τις επεκτάσεις του προγράμματος περιήγησης, όπως τα προγράμματα αποκλεισμού διαφημίσεων"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Περιμένετε λίγα λεπτά, σε περίπτωση που το ζήτημα αφορά εμάς."
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Μπορείτε να τερματίσετε τη σύσκεψη για όλους μόλις επανασυνδεθείτε."
       ]
     },
     "Label": {
@@ -4152,6 +4249,12 @@
       ],
       "Your password (trusted contact)": [
         "Ο κωδικός πρόσβασής σας (έμπιστη επαφή)"
+      ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
+      ],
+      "Whiteboard": [
+        "Λευκοπίνακας"
       ]
     },
     "Link": {
@@ -4395,6 +4498,12 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Σας ευχαριστούμε! Τα σχόλιά σας έχουν υποβληθεί."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Αντιγράψτε τον από την ενότητα Οι αίθουσές μου."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Η αίθουσα δημιουργήθηκε, αλλά δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Αντιγράψτε τον από την ενότητα Οι αίθουσές μου."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4973,6 +5082,30 @@
       ],
       "Special offer": [
         "Ειδική προσφορά"
+      ],
+      "Audio and video are blocked": [
+        "Ο ήχος και το βίντεο είναι αποκλεισμένα"
+      ],
+      "Can’t connect to the call": [
+        "Δεν είναι δυνατή η σύνδεση στην κλήση"
+      ],
+      "No camera detected": [
+        "Δεν εντοπίστηκε κάμερα"
+      ],
+      "No microphone detected": [
+        "Δεν εντοπίστηκε μικρόφωνο"
+      ],
+      "Open external link": [
+        "Άνοιγμα εξωτερικού συνδέσμου"
+      ],
+      "Use your camera?": [
+        "Να χρησιμοποιηθεί η κάμερά σας;"
+      ],
+      "Use your microphone?": [
+        "Χρήση του μικροφώνου σας;"
+      ],
+      "You’re offline": [
+        "Είστε εκτός σύνδεσης"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5030,6 +5163,16 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Δυστυχώς, δεν είμαστε συνδεδεμένοι αυτή τη στιγμή. Παρακαλούμε συμπληρώστε την παρακάτω φόρμα για να περιγράψετε το πρόβλημά σας και θα το εξετάσουμε και θα επικοινωνήσουμε μαζί σας όταν επιστρέψουμε στο διαδίκτυο."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Συνέχιση χωρίς αυτό"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Συνέχιση χωρίς αυτό"
       ]
     }
   }

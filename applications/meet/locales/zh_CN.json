@@ -770,6 +770,9 @@
       ],
       "Special Offer": [
         "超值特惠"
+      ],
+      "View": [
+        "查看"
       ]
     },
     "Alt": {
@@ -2425,6 +2428,9 @@
       ],
       "SMS": [
         "短信验证"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 应用"
       ]
     },
     "Info": {
@@ -3165,6 +3171,12 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "折扣基于标准月度价格。结算周期结束时，您的订阅将按标准年度费率续订。"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "我们的 AI 助手可能会向您收集信息，并在可能的情况下提供快速解决方案，然后再将您的请求转交给人工顾问。${ learnMoreLink }"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "为帮助保障账户安全，请先确认确实是您本人再继续。"
       ]
     },
     "Label": {
@@ -3473,6 +3485,12 @@
       ],
       "Your password (trusted contact)": [
         "您的密码（可信联系人）"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 账户密码"
+      ],
+      "Let our AI help with this request": [
+        "让我们的 AI 协助处理此请求"
       ]
     },
     "Link": {
@@ -4056,6 +4074,12 @@
       ],
       "Your recording is ready": [
         "您的录制已准备就绪"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
+      "Special offer": [
+        "特别优惠"
       ]
     },
     "Today icon tooltip in mini calendar": {

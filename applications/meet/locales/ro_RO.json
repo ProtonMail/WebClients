@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "vorbește"
+      ],
+      "Participants": [
+        "Participanți"
       ]
     },
     "Accessibility announcement": {
@@ -894,6 +897,35 @@
       ],
       "Special Offer": [
         "Ofertă specială"
+      ],
+      "Close whiteboard": [
+        "Închidere panou de desenare"
+      ],
+      "Continue without it": [
+        "Continuă fără"
+      ],
+      "Continue without them": [
+        "Continuare fără ele"
+      ],
+      "Open whiteboard": [
+        "Deschidere panou de desenare"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Afișare răspunsuri anterioare: ${ hiddenReplyCount }",
+        "Afișare răspunsuri anterioare: ${ hiddenReplyCount }",
+        "Afișare răspunsuri anterioare: ${ hiddenReplyCount }"
+      ],
+      "Show whiteboard": [
+        "Afișare panou de desenare"
+      ],
+      "Start whiteboard": [
+        "Pornire panou de desenare"
+      ],
+      "View": [
+        "Afișare"
+      ],
+      "Whiteboard": [
+        "Panou de desenare"
       ]
     },
     "Alt": {
@@ -2652,6 +2684,21 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Microfonul este ocupat. Închideți celelalte aplicații sau file web care îl folosesc, apoi reîncercați."
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Anularea zgomotului nu a putut fi încărcată pentru testul microfonului, așa că înregistrarea este redată fără aceasta."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Anularea zgomotului a încetat să funcționeze și a fost dezactivată. Reactivați-o din setările audio."
+      ],
+      "Personal meeting not created.": [
+        "Conferința personală nu s-a creat."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Conferința nu a putut fi încheiată. Verificați conexiunea și reîncercați."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Panoul de desenare nu s-a putut deschide. Reîncercați."
       ]
     },
     "Error message": {
@@ -2842,6 +2889,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -3837,6 +3887,57 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Reducerile se bazează pe prețurile lunare standard. Abonamentul se va reînnoi la tariful anual standard la sfârșitul ciclului de facturare."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Un VPN, o extensie pentru navigator web sau o rețea de la serviciu sau de la școală cauzează adesea acest lucru."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Un VPN, un paravan de foc sau rețeaua ar putea bloca acest lucru sau serviciul nostru ar putea fi ocupat."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Verificați datele mobile sau Wi-Fi, apoi reîncercați."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Conectați o cameră sau verificați setările sistemului."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Conectați un microfon sau verificați setările sistemului."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Într-o rețea de serviciu sau școlară, solicitați echipei IT să permită apelurile de la ${ MEET_APP_NAME }."
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Alții vă vor auzi. Puteți să opriți asta oricând."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Alții vă vor vedea. Puteți dezactiva asta oricând."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Asistentul nostru bazat pe inteligență artificială poate colecta informații de la dumneavoastră și vă poate oferi soluții rapide, acolo unde este posibil, înainte de a transmite solicitarea către un consultant uman. ${ learnMoreLink }"
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Panoul de desenare este plin. Ștergeți unele forme pentru a adăuga altele."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Această legătură web se deschide într-o filă nouă. Continuați doar dacă aveți încredere în site."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Încercați o altă rețea, cum ar fi hotspot-ul telefonului"
+      ],
+      "Try these:": [
+        "Încercați asta:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Dezactivați orice VPN sau proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Dezactivare extensii pentru navigatoare web, cum ar fi blocarea reclamelor."
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Așteptați câteva minute în caz că problema e de la noi."
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Puteți încheia conferința pentru toată lumea după ce v-ați reconectat."
       ]
     },
     "Label": {
@@ -4171,6 +4272,12 @@
       ],
       "Your password (trusted contact)": [
         "Parola dvs. (contact aprobat)"
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
+      ],
+      "Whiteboard": [
+        "Panou de desenare"
       ]
     },
     "Link": {
@@ -4419,6 +4526,12 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Vă mulțumim! Feedback-ul a fost trimis."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Legătura web nu a putut fi copiată. Copiați-o din „Sălile mele”."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Sala s-a creat, dar legătura web nu a putut fi copiată. Copiați-o din „Sălile mele”."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4999,6 +5112,30 @@
       ],
       "Special offer": [
         "Ofertă specială"
+      ],
+      "Audio and video are blocked": [
+        "Audio și video sunt blocate"
+      ],
+      "Can’t connect to the call": [
+        "Apelul nu s-a putut conecta"
+      ],
+      "No camera detected": [
+        "Nu a fost detectată nicio cameră."
+      ],
+      "No microphone detected": [
+        "Nu a fost detectat niciun microfon"
+      ],
+      "Open external link": [
+        "Deschidere legătură web externă"
+      ],
+      "Use your camera?": [
+        "Folosiți camera?"
+      ],
+      "Use your microphone?": [
+        "Folosiți microfonul?"
+      ],
+      "You’re offline": [
+        "Conexiune lipsă"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5058,6 +5195,16 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Din păcate, nu suntem online în acest moment. Completați formularul de mai jos pentru a descrie problema, iar noi o vom analiza și vă vom contacta când vom reveni online."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continuare fără ea"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continuare fără el"
       ]
     }
   }

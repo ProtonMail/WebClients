@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "hablando"
+      ],
+      "Participants": [
+        "Participantes"
       ]
     },
     "Accessibility announcement": {
@@ -889,6 +892,16 @@
       ],
       "Special Offer": [
         "Oferta especial"
+      ],
+      "Continue without it": [
+        "Continúa sin eso"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Mostrar ${ hiddenReplyCount } respuesta anterior",
+        "Mostrar ${ hiddenReplyCount } respuestas anteriores"
+      ],
+      "View": [
+        "Ver"
       ]
     },
     "Alt": {
@@ -2646,6 +2659,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Tu micrófono está ocupado. Cierra las demás aplicaciones o pestañas que lo estén usando e inténtalo de nuevo."
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "La cancelación de ruido no se pudo cargar para la prueba del micrófono, por lo que la grabación se reproduce sin ella."
       ]
     },
     "Error message": {
@@ -3819,6 +3835,12 @@
       ],
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "El anfitrión no está en la reunión en este momento. Los recuentos de participantes volverán a coincidir cuando el anfitrión se una."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Otros te verán. Puedes apagarlo en cualquier momento."
+      ],
+      "Turn off any VPN or proxy": [
+        "Apaga cada VPN o proxy"
       ]
     },
     "Label": {
@@ -4973,6 +4995,9 @@
       ],
       "Special offer": [
         "Oferta especial"
+      ],
+      "No microphone detected": [
+        "Ningún micrófono detectado"
       ]
     },
     "Today icon tooltip in mini calendar": {

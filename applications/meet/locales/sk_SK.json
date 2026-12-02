@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "hovorí"
+      ],
+      "Participants": [
+        "Účastníci"
       ]
     },
     "Accessibility announcement": {
@@ -899,6 +902,36 @@
       ],
       "Special Offer": [
         "Špeciálna ponuka"
+      ],
+      "Close whiteboard": [
+        "Zatvoriť tabuľu"
+      ],
+      "Continue without it": [
+        "Pokračovať aj tak"
+      ],
+      "Continue without them": [
+        "Pokračovať bez nich"
+      ],
+      "Open whiteboard": [
+        "Otvoriť tabuľu"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Zobraziť ${ hiddenReplyCount } staršiu odpoveď",
+        "Zobraziť ${ hiddenReplyCount } staršie odpovede",
+        "Zobraziť ${ hiddenReplyCount } staršej odpovede",
+        "Zobraziť ${ hiddenReplyCount } starších odpovedí"
+      ],
+      "Show whiteboard": [
+        "Zobraziť tabuľu"
+      ],
+      "Start whiteboard": [
+        "Spustiť tabuľu"
+      ],
+      "View": [
+        "Zobraziť"
+      ],
+      "Whiteboard": [
+        "Tabuľa"
       ]
     },
     "Alt": {
@@ -2658,6 +2691,21 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Váš mikrofón je obsadený. Zatvorte ostatné aplikácie alebo karty, ktoré ho používajú, a potom to skúste znova."
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Potlačenie šumu sa pri teste mikrofónu nepodarilo načítať, takže nahrávka sa prehrá bez neho."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Potlačenie šumu prestalo fungovať a bolo vypnuté. Znova ho zapnete v nastaveniach zvuku."
+      ],
+      "Personal meeting not created.": [
+        "Osobná schôdza nebola vytvorená."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Schôdzu sa nepodarilo ukončiť. Skontrolujte pripojenie a skúste to znova."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Tabuľu sa nepodarilo otvoriť. Skúste to znova."
       ]
     },
     "Error message": {
@@ -2854,6 +2902,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -3855,6 +3906,57 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Zľavy sa vzťahujú na štandardné mesačné ceny. Vaše predplatné sa po skončení fakturačného cyklu obnoví za štandardnú ročnú sadzbu."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Často to spôsobuje VPN, rozšírenie prehliadača alebo pracovná či školská sieť."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Môže ho blokovať VPN, firewall alebo vaša sieť, prípadne môže byť naša služba preťažená."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Skontrolujte Wi-Fi alebo mobilné dáta a skúste to znova."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Pripojte kameru alebo skontrolujte nastavenia systému."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Pripojte mikrofón alebo skontrolujte nastavenia systému."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "V pracovnej alebo školskej sieti požiadajte IT oddelenie, aby povolilo hovory ${ MEET_APP_NAME }"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Ostatní vás budú počuť. Kedykoľvek ho môžete vypnúť."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Ostatní vás budú vidieť. Kedykoľvek ju môžete vypnúť."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Náš AI asistent od vás môže zistiť potrebné informácie a ponúknuť rýchle riešenia, ak je to možné, ešte predtým, ako vašu žiadosť odovzdá ľudskému poradcovi. ${ learnMoreLink }"
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Tabuľa je plná. Ak chcete pridať nové tvary, niektoré vymažte."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Tento odkaz sa otvorí na novej karte. Pokračujte, iba ak tejto stránke dôverujete."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Skúste inú sieť, napríklad hotspot z telefónu"
+      ],
+      "Try these:": [
+        "Vyskúšajte toto:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Vypnite VPN alebo proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Vypnite rozšírenia prehliadača, napríklad blokovače reklám"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Ak je problém na našej strane, počkajte niekoľko minút"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Schôdzu pre všetkých môžete ukončiť, keď sa znova pripojíte."
       ]
     },
     "Label": {
@@ -4190,6 +4292,12 @@
       ],
       "Your password (trusted contact)": [
         "Vaše heslo (dôveryhodný kontakt)"
+      ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
+      ],
+      "Whiteboard": [
+        "Tabuľa"
       ]
     },
     "Link": {
@@ -4443,6 +4551,12 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Ďakujeme! Vaša spätná väzba bola odoslaná."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Odkaz sa nepodarilo skopírovať. Skopírujte ho z Mojich miestností."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Miestnosť bola vytvorená, ale odkaz sa nepodarilo skopírovať. Skopírujte ho z Mojich miestností."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5025,6 +5139,30 @@
       ],
       "Special offer": [
         "Špeciálna ponuka"
+      ],
+      "Audio and video are blocked": [
+        "Zvuk a video sú blokované"
+      ],
+      "Can’t connect to the call": [
+        "Nedá sa pripojiť k hovoru"
+      ],
+      "No camera detected": [
+        "Nebola zistená žiadna kamera"
+      ],
+      "No microphone detected": [
+        "Nebol zistený žiadny mikrofón"
+      ],
+      "Open external link": [
+        "Otvoriť externý odkaz"
+      ],
+      "Use your camera?": [
+        "Použiť kameru?"
+      ],
+      "Use your microphone?": [
+        "Použiť mikrofón?"
+      ],
+      "You’re offline": [
+        "Ste offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5086,6 +5224,16 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Bohužiaľ nie sme momentálne dostupní. Ak chcete popísať svoj problém, vyplňte nižšie uvedený formulár. Budeme sa ním zaoberať a kontaktovať vás, až budeme opäť online."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Pokračovať bez nej"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Pokračovať bez neho"
       ]
     }
   }

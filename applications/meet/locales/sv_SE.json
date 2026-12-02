@@ -40,6 +40,9 @@
       ],
       "Microphone muted": [
         "Mikrofon tystad"
+      ],
+      "Participants": [
+        "Deltagare"
       ]
     },
     "Accessibility announcement": {
@@ -177,6 +180,9 @@
       ],
       "Live captions turned off": [
         "Textning i realtid avstängd"
+      ],
+      "Live captions allowed for this meeting": [
+        "Undertexter i realtid tillåtna för det här mötet"
       ]
     },
     "Action": {
@@ -836,6 +842,47 @@
       ],
       "Join and leave sounds": [
         "Gå med och lämna ljud"
+      ],
+      "${ newMentionCount } new mention": [
+        "${ newMentionCount } nytt omnämnande",
+        "${ newMentionCount } nya omnämnanden"
+      ],
+      "Allow live captions": [
+        "Tillåt undertexter i realtid"
+      ],
+      "Close whiteboard": [
+        "Stäng whiteboard"
+      ],
+      "Continue without it": [
+        "Fortsätt utan det"
+      ],
+      "Continue without them": [
+        "Fortsätt utan dem"
+      ],
+      "Open mention from ${ senderName } in chat": [
+        "Öppet omnämnande från ${ senderName } i chatt"
+      ],
+      "Open whiteboard": [
+        "Öppna whiteboard"
+      ],
+      "Self view": [
+        "Egenvy"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Visa ${ hiddenReplyCount } tidigare svar",
+        "Visa ${ hiddenReplyCount } tidigare svar"
+      ],
+      "Show whiteboard": [
+        "Visa whiteboard"
+      ],
+      "Start whiteboard": [
+        "Starta whiteboard"
+      ],
+      "View": [
+        "Visa"
+      ],
+      "Whiteboard": [
+        "Whiteboard"
       ]
     },
     "Alt": {
@@ -931,6 +978,12 @@
       ],
       "Join and leave sounds": [
         "Gå med och lämna ljud"
+      ],
+      "Live captions": [
+        "Undertexter i realtid"
+      ],
+      "Self view": [
+        "Egenvy"
       ]
     },
     "Apps dropdown": {
@@ -2575,6 +2628,15 @@
       ],
       "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
         "Den här bilden är för stor. Välj en som är högst ${ maxEdge } pixlar bred och hög."
+      ],
+      "Personal meeting not created.": [
+        "Personligt möte har inte skapats."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Mötet kunde inte avslutas. Kontrollera din anslutning och försök igen."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Whiteboard kunde inte öppnas. Försök igen."
       ]
     },
     "Error message": {
@@ -2631,6 +2693,9 @@
       ],
       "Still waiting?": [
         "Väntar du fortfarande?"
+      ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -2756,6 +2821,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
       ]
     },
     "Info": {
@@ -3696,6 +3764,48 @@
       ],
       "Participants can’t use live captions": [
         "Deltagare kan inte använda undertexter i realtid"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "En VPN, ett webbläsartillägg eller ett arbets- eller skolnätverk orsakar ofta detta."
+      ],
+      "Check that you copied the full meeting link and try again.": [
+        "Kontrollera att du har kopierat hela möteslänken och försök igen."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Kontrollera ditt Wi-Fi eller din mobildata och försök sedan igen."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Anslut en kamera eller kontrollera dina systeminställningar."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Anslut en mikrofon eller kontrollera dina systeminställningar."
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Andra kommer att höra dig. Du kan stänga av det när som helst."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Andra kommer att se dig. Du kan stänga av det när som helst."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Whiteboarden är full. Ta bort några former för att lägga till nya."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Denna länk öppnas i en ny flik. Fortsätt endast om du litar på webbplatsen."
+      ],
+      "This meeting has a time limit. This call will disconnect soon.": [
+        "Detta möte har en tidsgräns. Detta samtal kommer snart att kopplas från."
+      ],
+      "Try these:": [
+        "Prova dessa:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Stäng av eventuell VPN eller proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Stäng av webbläsartillägg, som annonsblockerare"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Du kan avsluta mötet för alla när du har anslutit igen."
       ]
     },
     "Label": {
@@ -4020,6 +4130,15 @@
       ],
       "Live captions": [
         "Textning i realtid"
+      ],
+      "Blurred office background": [
+        "Oskarp kontorsbakgrund"
+      ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
+      ],
+      "Whiteboard": [
+        "Whiteboard"
       ]
     },
     "Link": {
@@ -4219,6 +4338,10 @@
       ],
       "Repeats every year on ${ monthDay }": [
         "Upprepas varje år på (${ monthDay }"
+      ],
+      "Repeats every ${ interval } year on ${ monthDay }": [
+        "Upprepas vart ${ interval }:e år den ${ monthDay }",
+        "Upprepas vart ${ interval } år den ${ monthDay }"
       ]
     },
     "Notification": {
@@ -4239,6 +4362,9 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Tack! Din feedback har skickats."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Rum skapades, men länken kunde inte kopieras. Kopiera den från Mina rum."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4812,6 +4938,30 @@
       ],
       "Blur and personal": [
         "Oskärpa och personligt"
+      ],
+      "Audio and video are blocked": [
+        "Ljud och video är blockerade"
+      ],
+      "Can’t connect to the call": [
+        "Kan inte ansluta till samtalet"
+      ],
+      "No camera detected": [
+        "Ingen kamera upptäckt"
+      ],
+      "No microphone detected": [
+        "Ingen mikrofon upptäckt"
+      ],
+      "Open external link": [
+        "Öppna extern länk"
+      ],
+      "Use your camera?": [
+        "Använd din kamera?"
+      ],
+      "Use your microphone?": [
+        "Använd din mikrofon?"
+      ],
+      "You’re offline": [
+        "Du är offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4874,6 +5024,21 @@
     "Meeting schedule, several weekdays": {
       "Repeats every ${ weekdayList }": [
         "Upprepas varje ${ weekdayList }"
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Fortsätt utan det"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Fortsätt utan det"
+      ]
+    },
+    "Subtitle": {
+      "This system agent creates live captions. It is not a participant and cannot send messages.": [
+        "Det här systemet skapar undertexter i realtid. Det är inte en deltagare och kan inte skicka meddelanden."
       ]
     }
   }
