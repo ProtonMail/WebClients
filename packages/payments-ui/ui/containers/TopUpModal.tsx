@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
@@ -34,7 +34,7 @@ import type {
     PlainPaymentMethodType,
 } from '@proton/payments/core/interface';
 import type { PaymentProcessorHook } from '@proton/payments/core/payment-processors/interface';
-import { isFreeSubscription, methodMatches } from '@proton/payments/core/type-guards';
+import { methodMatches } from '@proton/payments/core/type-guards';
 import type { PaymentsComponent } from '@proton/payments/sentry/capture';
 import { tracePaymentError } from '@proton/payments/sentry/capture';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
@@ -144,7 +144,7 @@ export const TopUpModal = ({
     );
     const debouncedAmount = useDebounceInput(amount);
     const [latestCheck, setLatestCheck] = useState<CheckedTopUp>();
-    const [subscription, loadingSubscription] = useSubscription();
+    const [subscriptions = [], loadingSubscriptions] = useAllSubscriptions();
     const [user, loadingUser] = useUser();
 
     const { CountryCode, State } = paymentStatus;
@@ -211,7 +211,7 @@ export const TopUpModal = ({
         telemetryContext: 'other',
     });
 
-    if (loadingSubscription || loadingUser) {
+    if (loadingSubscriptions || loadingUser) {
         return <Loader />;
     }
 
@@ -337,7 +337,7 @@ export const TopUpModal = ({
             } catch (e) {
                 tracePaymentError(e, {
                     component: sentryComponent,
-                    subscription,
+                    subscription: subscriptions[0],
                     extra: {
                         app: APP_NAME,
                         currency,
@@ -351,7 +351,7 @@ export const TopUpModal = ({
             }
         });
 
-    const disableCurrencySelector = !isFreeSubscription(subscription);
+    const disableCurrencySelector = subscriptions.length > 0;
 
     const amountToCharge =
         amountToChargeUnknown || nonChargeableMethods.has(paymentFacade.selectedMethodType) || lowAmount ? null : (

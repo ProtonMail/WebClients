@@ -170,7 +170,7 @@ describe('PayButton', () => {
 
             expect(openBillingAddressModal).toHaveBeenCalledWith(
                 expect.objectContaining({
-                    subscription: paymentFacade.subscription,
+                    subscriptions: [expect.objectContaining({ ID: paymentFacade.subscription.ID })],
                     paymentsApi: taxCountry.paymentsApi,
                     taxCountry,
                     loadingKey: 'editBillingAddress',

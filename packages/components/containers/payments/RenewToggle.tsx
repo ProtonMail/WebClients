@@ -3,21 +3,18 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Autopay } from '@proton/payments/core/constants';
-import { getHasConsumerVpnPlan } from '@proton/payments/core/subscription/helpers';
 
 import type { ModalProps } from '../../components/modalTwo/Modal';
 import { useModalTwo } from '../../components/modalTwo/useModalTwo';
 import Prompt from '../../components/prompt/Prompt';
 import Toggle from '../../components/toggle/Toggle';
 
-type DisableRenewModalOwnProps = { isVPNPlan: boolean };
 type DisableRenewModalPromiseProps = { onResolve: (result: boolean) => void; onReject: () => void };
-type DisableRenewModalProps = ModalProps & DisableRenewModalPromiseProps & DisableRenewModalOwnProps;
+type DisableRenewModalProps = ModalProps & DisableRenewModalPromiseProps;
 
-const DisableRenewModal = ({ isVPNPlan, onResolve, onReject, ...rest }: DisableRenewModalProps) => {
+const DisableRenewModal = ({ onResolve, onReject, ...rest }: DisableRenewModalProps) => {
     return (
         <Prompt
             data-testid="disable-renew-modal"
@@ -33,11 +30,8 @@ const DisableRenewModal = ({ isVPNPlan, onResolve, onReject, ...rest }: DisableR
             {...rest}
         >
             <p>
-                {isVPNPlan
-                    ? c('Subscription renewal state')
-                          .t`Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.`
-                    : c('Subscription renewal state')
-                          .t`Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.`}
+                {c('Subscription renewal state')
+                    .t`Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.`}
             </p>
         </Prompt>
     );
@@ -55,16 +49,13 @@ export interface UseRenewToggleResult {
 }
 
 export const useRenewToggle = ({ initialRenewState = Autopay.ENABLE }: UseRenewToggleOptions): UseRenewToggleResult => {
-    const [subscription] = useSubscription();
-    const isVPNPlan = getHasConsumerVpnPlan(subscription);
-
     const [disableRenewModal, showDisableRenewModal] = useModalTwo(DisableRenewModal);
 
     const [renewState, setRenewState] = useState(initialRenewState);
     const onChange = async (): Promise<Autopay | null> => {
         let newState: Autopay;
         if (renewState === Autopay.ENABLE) {
-            const userDecidedDisable = await showDisableRenewModal({ isVPNPlan });
+            const userDecidedDisable = await showDisableRenewModal({});
             if (!userDecidedDisable) {
                 return null;
             }

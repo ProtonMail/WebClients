@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import noop from '@proton/utils/noop';
 
@@ -25,7 +25,7 @@ const editBillingAddressLoadingKey = 'editBillingAddress';
  * `InvoicesSection` and by `InvoiceOptionsSection`. Render `modals` next to whatever shows the options.
  */
 export const useInvoiceOptions = ({ showInvoiceNote }: { showInvoiceNote: boolean }) => {
-    const [subscription] = useSubscription();
+    const [subscriptions = []] = useAllSubscriptions();
     const [invoiceTextModalProps, setInvoiceTextModalOpen, renderInvoiceTextModal] = useModalState();
     const { openBillingAddressModal, editBillingAddressModal, loadingByKey } = useEditBillingAddressModal();
     const invoiceEmail = useSetInvoiceEmailModal();
@@ -38,7 +38,7 @@ export const useInvoiceOptions = ({ showInvoiceNote }: { showInvoiceNote: boolea
                 openBillingAddressModal({
                     source: 'invoices',
                     loadingKey: editBillingAddressLoadingKey,
-                    subscription,
+                    subscriptions,
                 }).catch(noop),
             loading: !!loadingByKey[editBillingAddressLoadingKey],
         },

@@ -1,10 +1,9 @@
 import isDeepEqual from 'lodash/isEqual';
 
+import { useGetAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useGetPaymentMethods } from '@proton/account/paymentMethods/hooks';
-import { useGetSubscription } from '@proton/account/subscription/hooks';
 import { useGetUser } from '@proton/account/user/hooks';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { isFreeSubscription } from '@proton/payments/core/type-guards';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 
@@ -18,15 +17,15 @@ import { usePollCondition } from './usePollCondition';
  */
 export const usePaymentPollers = () => {
     const poll = usePollCondition();
-    const getSubscription = useGetSubscription();
+    const getAllSubscriptions = useGetAllSubscriptions();
     const getPaymentMethods = useGetPaymentMethods();
     const getUser = useGetUser();
 
     const createSubscriptionPoller = () => {
-        const initialSubscriptionPromise = getSubscription();
+        const initialSubscriptionsPromise = getAllSubscriptions();
 
         const pollSubscription = async () => {
-            const initialSubscription = await initialSubscriptionPromise;
+            const initialSubscriptions = await initialSubscriptionsPromise;
             return poll(async () => {
                 // handles the case for free-to-paid upgrades.
                 // 1) cached user free, force-fetched user is free. In this case we can't fetch the subscription yet, so
@@ -44,8 +43,8 @@ export const usePaymentPollers = () => {
 
                 // Force-fetching the subscription and compare it to what was cached. If the new subscription is
                 // different, then we need to return true to stop polling.
-                const currentSubscription = await getSubscription({ cache: CacheType.None });
-                return !isDeepEqual(initialSubscription, currentSubscription);
+                const currentSubscriptions = await getAllSubscriptions({ cache: CacheType.None });
+                return !isDeepEqual(initialSubscriptions, currentSubscriptions);
             });
         };
 
@@ -78,20 +77,12 @@ export const usePaymentPollers = () => {
         return pollCredits;
     };
 
-    const createSubscriptionRenewEnabledPoller = () => {
-        const initialSubscriptionPromise = getSubscription();
-
-        const pollSubscriptionRenewEnabled = async () => {
-            const initialSubscription = await initialSubscriptionPromise;
-
-            if (isFreeSubscription(initialSubscription)) {
-                return false;
-            }
-
-            return poll(async () => {
-                return ((await getSubscription({ cache: CacheType.None })) as Subscription).Renew === Renew.Enabled;
+    const createSubscriptionRenewEnabledPoller = (subscriptionId: Subscription['ID']) => {
+        const pollSubscriptionRenewEnabled = () =>
+            poll(async () => {
+                const subscriptions = await getAllSubscriptions({ cache: CacheType.None });
+                return subscriptions.some(({ ID, Renew: renew }) => ID === subscriptionId && renew === Renew.Enabled);
             });
-        };
 
         return pollSubscriptionRenewEnabled;
     };

@@ -10,6 +10,7 @@ import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { InfoBanner } from '@proton/components/containers/payments/subscription/confirm-button/InfoBanner';
 import { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type { PlainPaymentMethodType } from '@proton/payments/core/interface';
+import { toSubscriptionList } from '@proton/payments/core/subscription/multi-subscription-context';
 import { methodMatches } from '@proton/payments/core/type-guards';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
@@ -127,7 +128,7 @@ export const PayButton = ({
 
                         openBillingAddressModal({
                             source: 'pay-button',
-                            subscription: paymentFacade.subscription,
+                            subscriptions: toSubscriptionList(paymentFacade.subscription),
                             paymentsApi: taxCountry.paymentsApi,
                             loadingKey: 'editBillingAddress',
                             taxCountry,

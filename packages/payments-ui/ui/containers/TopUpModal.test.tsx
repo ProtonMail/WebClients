@@ -2,10 +2,12 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { renderWithProviders } from '@proton/payments-hooks/testing/renderWithProviders';
-import { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
+import { PAYMENT_METHOD_TYPES, PLANS } from '@proton/payments/core/constants';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { MOCK_PAYMENT_STATUS } from '@proton/payments/testing/api-endpoints';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { APPS } from '@proton/shared/lib/constants';
+import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
 import { ChargebeeIdealButton } from '../components/ChargebeeIdealButton';
 import { ChargebeePaypalButton } from '../components/ChargebeePaypalButton';
@@ -30,8 +32,9 @@ vi.mock('../../client-extensions/usePaymentFacade', () => ({
     }),
 }));
 
-vi.mock('@proton/account/subscription/hooks', () => ({
-    useSubscription: () => [buildSubscription(), false],
+let mockSubscriptions: Subscription[];
+vi.mock('@proton/account/allSubscriptions/hooks', () => ({
+    useAllSubscriptions: () => [mockSubscriptions, false],
 }));
 
 vi.mock('@proton/account/user/hooks', () => ({
@@ -54,10 +57,19 @@ vi.mock('@proton/components/containers/payments/PaymentInfo', () => ({
 
 vi.mock('@proton/components/containers/payments/AmountRow', () => ({
     __esModule: true,
-    default: ({ onChangeAmount }: { onChangeAmount: (amount: number) => void }) => (
-        <button type="button" data-testid="set-low-amount" onClick={() => onChangeAmount(100)}>
-            Set low amount
-        </button>
+    default: ({
+        onChangeAmount,
+        disableCurrencySelector,
+    }: {
+        onChangeAmount: (amount: number) => void;
+        disableCurrencySelector: boolean;
+    }) => (
+        <>
+            <button type="button" data-testid="set-low-amount" onClick={() => onChangeAmount(100)}>
+                Set low amount
+            </button>
+            <span data-testid="currency-selector">{disableCurrencySelector ? 'locked' : 'open'}</span>
+        </>
     ),
 }));
 
@@ -97,9 +109,28 @@ const expectOnlyButton = (testId: string) => {
     }
 };
 
+describe('TopUpModal currency selector', () => {
+    const mailPlus = buildSubscription(PLANS.MAIL, { ID: 'mail' });
+    const iosLumo = buildSubscription(PLANS.LUMO, { ID: 'ios-lumo', External: SubscriptionPlatform.iOS });
+
+    it.each([
+        { name: 'no subscription', subscriptions: [], expected: 'open' },
+        { name: 'one web subscription', subscriptions: [mailPlus], expected: 'locked' },
+        { name: 'one store subscription', subscriptions: [iosLumo], expected: 'locked' },
+        { name: 'a web and a store subscription', subscriptions: [iosLumo, mailPlus], expected: 'locked' },
+    ])('is $expected with $name', ({ subscriptions, expected }) => {
+        mockSubscriptions = subscriptions;
+
+        renderTopUpModal();
+
+        expect(screen.getByTestId('currency-selector')).toHaveTextContent(expected);
+    });
+});
+
 describe('TopUpModal submit button', () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        mockSubscriptions = [buildSubscription()];
         mockSelectedMethodValue = undefined;
         mockProcessPaymentToken.mockReturnValue(new Promise(() => {}));
     });

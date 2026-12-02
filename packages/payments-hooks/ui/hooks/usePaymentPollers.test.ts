@@ -1,5 +1,6 @@
 import { renderHook } from '@testing-library/react';
 
+import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
@@ -7,10 +8,10 @@ import { buildUser } from '@proton/shared/testing/buildUser';
 
 import { usePaymentPollers } from './usePaymentPollers';
 
-const mockGetSubscription = vi.fn();
-vi.mock('@proton/account/subscription/hooks', () => ({
+const mockGetAllSubscriptions = vi.fn();
+vi.mock('@proton/account/allSubscriptions/hooks', () => ({
     __esModule: true,
-    useGetSubscription: () => mockGetSubscription,
+    useGetAllSubscriptions: () => mockGetAllSubscriptions,
 }));
 
 const mockGetPaymentMethods = vi.fn();
@@ -50,9 +51,9 @@ describe('createSubscriptionPoller', () => {
     });
 
     it('should resolve true when subscription changes', async () => {
-        const initial = buildSubscription(undefined, { Amount: 100 });
-        const updated = buildSubscription(undefined, { Amount: 200 });
-        mockGetSubscription.mockResolvedValueOnce(initial).mockResolvedValue(updated);
+        const initial = [buildSubscription(undefined, { Amount: 100 })];
+        const updated = [buildSubscription(undefined, { Amount: 200 })];
+        mockGetAllSubscriptions.mockResolvedValueOnce(initial).mockResolvedValue(updated);
 
         const { result } = renderHook(() => usePaymentPollers());
         const pollSubscription = result.current.createSubscriptionPoller();
@@ -63,8 +64,8 @@ describe('createSubscriptionPoller', () => {
     });
 
     it('should resolve false when subscription stays the same', async () => {
-        const initial = buildSubscription(undefined, { Amount: 100 });
-        mockGetSubscription.mockResolvedValue(initial);
+        const initial = [buildSubscription(undefined, { Amount: 100 })];
+        mockGetAllSubscriptions.mockResolvedValue(initial);
 
         const { result } = renderHook(() => usePaymentPollers());
         const pollSubscription = result.current.createSubscriptionPoller();
@@ -75,9 +76,9 @@ describe('createSubscriptionPoller', () => {
     });
 
     it('should detect nested changes via deep equality', async () => {
-        const initial = buildSubscription(undefined, { Plans: [] });
-        const updated = buildSubscription(undefined, { Plans: [{ Name: 'mail2022' }] as any });
-        mockGetSubscription.mockResolvedValueOnce(initial).mockResolvedValue(updated);
+        const initial = [buildSubscription(undefined, { Plans: [] })];
+        const updated = [buildSubscription(undefined, { Plans: [{ Name: 'mail2022' }] as any })];
+        mockGetAllSubscriptions.mockResolvedValueOnce(initial).mockResolvedValue(updated);
 
         const { result } = renderHook(() => usePaymentPollers());
         const pollSubscription = result.current.createSubscriptionPoller();
@@ -87,23 +88,52 @@ describe('createSubscriptionPoller', () => {
         await expect(promise).resolves.toBe(true);
     });
 
-    it('should pass CacheType.None to getSubscription for polling calls', async () => {
-        const initial = buildSubscription();
-        mockGetSubscription.mockResolvedValue(initial);
+    it('should resolve true when a second subscription is added', async () => {
+        const mailPlus = buildSubscription(PLANS.MAIL, { ID: 'mail' });
+        const lumoPlus = buildSubscription(PLANS.LUMO, { ID: 'lumo' });
+        mockGetAllSubscriptions.mockResolvedValueOnce([mailPlus]).mockResolvedValue([mailPlus, lumoPlus]);
+
+        const { result } = renderHook(() => usePaymentPollers());
+        const pollSubscription = result.current.createSubscriptionPoller();
+        const promise = pollSubscription();
+        await vi.runAllTimersAsync();
+
+        await expect(promise).resolves.toBe(true);
+    });
+
+    it('should resolve true when only the second subscription changes', async () => {
+        const mailPlus = buildSubscription(PLANS.MAIL, { ID: 'mail' });
+        const lumoMonthly = buildSubscription(PLANS.LUMO, { ID: 'lumo', Cycle: CYCLE.MONTHLY });
+        const lumoYearly = buildSubscription(PLANS.LUMO, { ID: 'lumo', Cycle: CYCLE.YEARLY });
+        mockGetAllSubscriptions
+            .mockResolvedValueOnce([mailPlus, lumoMonthly])
+            .mockResolvedValue([mailPlus, lumoYearly]);
+
+        const { result } = renderHook(() => usePaymentPollers());
+        const pollSubscription = result.current.createSubscriptionPoller();
+        const promise = pollSubscription();
+        await vi.runAllTimersAsync();
+
+        await expect(promise).resolves.toBe(true);
+    });
+
+    it('should pass CacheType.None to getAllSubscriptions for polling calls', async () => {
+        const initial = [buildSubscription()];
+        mockGetAllSubscriptions.mockResolvedValue(initial);
 
         const { result } = renderHook(() => usePaymentPollers());
         const pollSubscription = result.current.createSubscriptionPoller();
         void pollSubscription();
         await vi.runAllTimersAsync();
 
-        expect(mockGetSubscription).toHaveBeenCalledWith({ cache: CacheType.None });
+        expect(mockGetAllSubscriptions).toHaveBeenCalledWith({ cache: CacheType.None });
     });
 
     it('should keep polling without fetching the subscription while the user stays free', async () => {
         mockGetUser.mockResolvedValue(buildUser({ isFree: true }));
-        mockGetSubscription
-            .mockResolvedValueOnce(buildSubscription(undefined, { Amount: 100 }))
-            .mockResolvedValue(buildSubscription(undefined, { Amount: 200 }));
+        mockGetAllSubscriptions
+            .mockResolvedValueOnce([buildSubscription(undefined, { Amount: 100 })])
+            .mockResolvedValue([buildSubscription(undefined, { Amount: 200 })]);
 
         const { result } = renderHook(() => usePaymentPollers());
         const pollSubscription = result.current.createSubscriptionPoller();
@@ -112,14 +142,14 @@ describe('createSubscriptionPoller', () => {
 
         await expect(promise).resolves.toBe(false);
         expect(mockGetUser).toHaveBeenCalledWith({ cache: CacheType.None });
-        expect(mockGetSubscription).not.toHaveBeenCalledWith({ cache: CacheType.None });
+        expect(mockGetAllSubscriptions).not.toHaveBeenCalledWith({ cache: CacheType.None });
     });
 
     it('should force-fetch the subscription once the user upgrades from free to paid', async () => {
         mockGetUser.mockResolvedValueOnce(buildUser({ isFree: true })).mockResolvedValue(buildUser({ isFree: false }));
-        mockGetSubscription
-            .mockResolvedValueOnce(buildSubscription(undefined, { Amount: 100 }))
-            .mockResolvedValue(buildSubscription(undefined, { Amount: 200 }));
+        mockGetAllSubscriptions
+            .mockResolvedValueOnce([buildSubscription(undefined, { Amount: 100 })])
+            .mockResolvedValue([buildSubscription(undefined, { Amount: 200 })]);
 
         const { result } = renderHook(() => usePaymentPollers());
         const pollSubscription = result.current.createSubscriptionPoller();
@@ -128,7 +158,7 @@ describe('createSubscriptionPoller', () => {
 
         await expect(promise).resolves.toBe(true);
         expect(mockGetUser).toHaveBeenCalledWith({ cache: CacheType.None });
-        expect(mockGetSubscription).toHaveBeenCalledWith({ cache: CacheType.None });
+        expect(mockGetAllSubscriptions).toHaveBeenCalledWith({ cache: CacheType.None });
     });
 });
 
@@ -207,25 +237,46 @@ describe('createCreditsPoller', () => {
 });
 
 describe('createSubscriptionRenewEnabledPoller', () => {
-    it('should resolve true when Renew becomes Enabled', async () => {
-        mockGetSubscription.mockResolvedValue(buildSubscription(undefined, { Renew: Renew.Enabled }));
-
+    const pollRenewEnabled = async (subscriptionId: string) => {
         const { result } = renderHook(() => usePaymentPollers());
-        const pollSubscriptionRenewEnabled = result.current.createSubscriptionRenewEnabledPoller();
+        const pollSubscriptionRenewEnabled = result.current.createSubscriptionRenewEnabledPoller(subscriptionId);
         const promise = pollSubscriptionRenewEnabled();
         await vi.runAllTimersAsync();
+        return promise;
+    };
 
-        await expect(promise).resolves.toBe(true);
+    it('should resolve true when Renew becomes Enabled', async () => {
+        mockGetAllSubscriptions
+            .mockResolvedValueOnce([buildSubscription(PLANS.MAIL, { ID: 'mail', Renew: Renew.Disabled })])
+            .mockResolvedValue([buildSubscription(PLANS.MAIL, { ID: 'mail', Renew: Renew.Enabled })]);
+
+        await expect(pollRenewEnabled('mail')).resolves.toBe(true);
+        expect(mockGetAllSubscriptions).toHaveBeenCalledWith({ cache: CacheType.None });
     });
 
     it('should resolve false when Renew stays Disabled', async () => {
-        mockGetSubscription.mockResolvedValue(buildSubscription(undefined, { Renew: Renew.Disabled }));
+        mockGetAllSubscriptions.mockResolvedValue([
+            buildSubscription(PLANS.MAIL, { ID: 'mail', Renew: Renew.Disabled }),
+        ]);
 
-        const { result } = renderHook(() => usePaymentPollers());
-        const pollSubscriptionRenewEnabled = result.current.createSubscriptionRenewEnabledPoller();
-        const promise = pollSubscriptionRenewEnabled();
-        await vi.runAllTimersAsync();
+        await expect(pollRenewEnabled('mail')).resolves.toBe(false);
+    });
 
-        await expect(promise).resolves.toBe(false);
+    it('should wait for the given subscription when another one already renews', async () => {
+        mockGetAllSubscriptions.mockResolvedValue([
+            buildSubscription(PLANS.LUMO, { ID: 'lumo', Renew: Renew.Enabled }),
+            buildSubscription(PLANS.MAIL, { ID: 'mail', Renew: Renew.Disabled }),
+        ]);
+
+        await expect(pollRenewEnabled('mail')).resolves.toBe(false);
+    });
+
+    it('should resolve true when the given second subscription renews', async () => {
+        mockGetAllSubscriptions.mockResolvedValue([
+            buildSubscription(PLANS.LUMO, { ID: 'lumo', Renew: Renew.Disabled }),
+            buildSubscription(PLANS.MAIL, { ID: 'mail', Renew: Renew.Enabled }),
+        ]);
+
+        await expect(pollRenewEnabled('mail')).resolves.toBe(true);
     });
 });

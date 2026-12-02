@@ -1,6 +1,9 @@
 import { act, fireEvent, render, renderHook, waitFor } from '@testing-library/react';
 
-import { Autopay } from '@proton/payments/core/constants';
+import { Autopay, PLANS } from '@proton/payments/core/constants';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
+import { buildSubscription } from '@proton/payments/testing/buildSubscription';
+import { getSubscriptionState } from '@proton/payments/testing/redux-state';
 
 import { getStoreWrapper } from '../contacts/tests/vitest/render';
 import RenewToggle, { useRenewToggle } from './RenewToggle';
@@ -149,5 +152,33 @@ describe('useRenewToggle', () => {
         fireEvent.click(getByTestId('action-keep-autopay'));
 
         expect(await onChangePromise).toEqual(null);
+    });
+});
+
+describe('disable auto-pay warning', () => {
+    const warning =
+        'Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.';
+
+    const openDisableModal = (subscription?: Subscription) => {
+        const { Wrapper: SubscriptionWrapper } = getStoreWrapper(
+            subscription ? { subscription: getSubscriptionState(subscription) } : {}
+        );
+        const { result } = renderHook(() => useRenewToggle({}), { wrapper: SubscriptionWrapper });
+        const { container, rerender, getByTestId } = render(<RenewToggle {...result.current} />, {
+            wrapper: SubscriptionWrapper,
+        });
+
+        fireEvent.click(getByTestId('toggle-subscription-renew'));
+        rerender(<RenewToggle {...result.current} />);
+
+        return container;
+    };
+
+    it.each([
+        { name: 'VPN Plus', subscription: buildSubscription(PLANS.VPN2024, { ID: 'vpn' }) },
+        { name: 'Mail Plus', subscription: buildSubscription(PLANS.MAIL, { ID: 'mail' }) },
+        { name: 'no subscription', subscription: undefined },
+    ])('warns about the auto-downgrade with $name', ({ subscription }) => {
+        expect(openDisableModal(subscription)).toHaveTextContent(warning);
     });
 });

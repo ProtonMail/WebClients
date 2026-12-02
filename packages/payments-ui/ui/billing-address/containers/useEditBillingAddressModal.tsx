@@ -18,7 +18,7 @@ export const useEditBillingAddressModal = () => {
         // Technically type casting isn't safe here, but practically speaking openBillingAddressModal ensures that these
         // properties are set correctly before the modal is shown.
         initialFullBillingAddress: {} as FullBillingAddress,
-        subscription: undefined,
+        subscriptions: [],
         source: 'invoices',
     }));
 
@@ -40,7 +40,7 @@ export const useEditBillingAddressModal = () => {
     };
 
     const openBillingAddressModal = async (
-        props: Pick<EditBillingAdressModalInputs, 'subscription' | 'paymentsApi' | 'source'> & {
+        props: Pick<EditBillingAdressModalInputs, 'subscriptions' | 'paymentsApi' | 'source'> & {
             loadingKey: string;
             taxCountry?: TaxCountryHook;
             vatNumber?: VatNumberHook;

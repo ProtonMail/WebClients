@@ -1,5 +1,6 @@
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
+import { toSubscriptionList } from '@proton/payments/core/subscription/multi-subscription-context';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import noop from '@proton/utils/noop';
 
@@ -24,7 +25,7 @@ export const TaxFields = ({ user, taxCountry, vatNumber, subscription }: Props) 
             source: 'tax-fields',
             paymentsApi: taxCountry?.paymentsApi,
             loadingKey,
-            subscription,
+            subscriptions: toSubscriptionList(subscription),
             taxCountry,
             vatNumber,
         }).catch(noop);

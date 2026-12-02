@@ -23,9 +23,8 @@ import { type FullBillingAddress, zipCodeValidator } from '@proton/payments/core
 import { getVatFormErrors } from '@proton/payments/core/billing-address/vat-helpers';
 import type { BillingAddressValidationResult } from '@proton/payments/core/errors';
 import { WrongBillingAddressError, backendBillingAddressFieldError } from '@proton/payments/core/errors';
-import type { FreeSubscription, PaymentsApi } from '@proton/payments/core/interface';
+import type { PaymentsApi } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { isFreeSubscription } from '@proton/payments/core/type-guards';
 import type { BillingAddressEditSource } from '@proton/payments/telemetry/billing-address';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -36,7 +35,7 @@ import { type CountriesWithCustomVatName, getVatNumberName } from '../components
 export interface EditBillingAdressModalInputs {
     initialFullBillingAddress: FullBillingAddress;
     paymentsApi?: PaymentsApi;
-    subscription: Subscription | FreeSubscription | undefined;
+    subscriptions: Subscription[];
     /** Which surface opened the modal, reported with the save event */
     source: BillingAddressEditSource;
 }
@@ -68,7 +67,7 @@ export const EditBillingAddressModal = (props: Props) => {
         onReject,
         onResolve,
         paymentsApi: paymentsApiParam,
-        subscription,
+        subscriptions,
         source,
         ...rest
     } = props;
@@ -156,7 +155,7 @@ export const EditBillingAddressModal = (props: Props) => {
                     {c('Edit billing address form note')
                         .t`Text fields are optional. The information you provide in this form will only appear on invoices issued in the future and will not affect existing invoices.`}
                 </p>
-                {subscription && !isFreeSubscription(subscription) && (
+                {subscriptions.length > 0 && (
                     <p className="mb-4">
                         {renewalPriceDependentOnVatNumber(fullBillingAddress.BillingAddress.CountryCode)}
                     </p>
