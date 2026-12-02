@@ -154,7 +154,7 @@ describe('unavailable recovery storage', () => {
                 message: state.messages.answer,
                 checkpoint,
             }),
-            checkpoint.createdAt + 3_600_000,
+            checkpoint.createdAt + 48 * 60 * 60 * 1000,
             checkpoint.jobId,
             []
         );

@@ -65,6 +65,7 @@ export function logGenerationRecoveryError(
     });
 }
 
+const GENERATION_RECOVERY_TTL_MS = 48 * 60 * 60 * 1000;
 const guestRecoveryStore = new InMemoryGenerationRecoveryStore();
 
 export function generationRecoveryStore(): GenerationRecoveryStorage {
@@ -91,7 +92,7 @@ async function saveGenerationRecoveryRecord(record: RecoveryRecord): Promise<voi
         await generationRecoveryStore().save(
             record.conversation.id,
             record,
-            record.checkpoint.createdAt + 3_600_000,
+            record.checkpoint.createdAt + GENERATION_RECOVERY_TTL_MS,
             record.checkpoint.jobId,
             record.attachments.map(({ attachment }) => attachment.id)
         );
