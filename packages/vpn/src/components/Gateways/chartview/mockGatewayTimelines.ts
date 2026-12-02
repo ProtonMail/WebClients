@@ -2,7 +2,7 @@
  * TEMPORARY: stands in for the gateway timelines endpoint until the page reads the real one. Only
  * `useGatewayTimelines` imports it; delete it once the hook sends the request instead.
  */
-import { HOUR, SECOND } from '@proton/shared/lib/constants';
+import { DAY, HOUR, SECOND } from '@proton/shared/lib/constants';
 
 import type { GatewayServerTimeline, GatewayTimelineRange, GatewayTimelineSpan, GatewayTimelines } from '../timelines';
 
@@ -58,6 +58,25 @@ export const mockGatewayTimelines = (
 ): Promise<GatewayTimelines> => {
     const span: GatewayTimelineSpan = { Start, End, PointSeconds: POINT_SECONDS };
     const Servers = serverIds.map((serverId) => mockServer(serverId, span));
+
+    // The 2nd server started recording 3 days ago.
+    const newServer = Servers[1];
+    if (newServer) {
+        const DataSince = End - (3 * DAY) / SECOND;
+        Servers[1] = {
+            ...newServer,
+            DataSince,
+            Points: newServer.Points.map((point, slot) =>
+                Start + (slot + 1) * POINT_SECONDS <= DataSince ? { Average: null, Peak: null } : point
+            ),
+        };
+    }
+
+    // The 3rd server has no data yet.
+    const emptyServer = Servers[2];
+    if (emptyServer) {
+        Servers[2] = { ...emptyServer, DataSince: null, Peak: null, Points: [] };
+    }
 
     const timelines: GatewayTimelines = {
         Load: { GatewayID: '', Window: span, CapacityThreshold: null, ServersTotal: Servers.length, Servers },
