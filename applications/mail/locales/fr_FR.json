@@ -1331,7 +1331,7 @@
         "Sélectionner la date et l'heure"
       ],
       "Select rating ${ n } out of ${ to }": [
-        "Choisir une note entre ${ n } et ${ to }"
+        "Sélectionnez une note entre ${ n } et ${ to }"
       ],
       "Self-destruct in 7 days": [
         "Autodétruire dans 7 jours"
@@ -1808,6 +1808,27 @@
       "Unsubscribe from ${ selectedCount }": [
         "Se désabonner de ${ selectedCount }",
         "Se désabonner de ${ selectedCount }"
+      ],
+      "Go to today": [
+        "Aller à aujourd'hui"
+      ],
+      "Next contact": [
+        "Contact suivant"
+      ],
+      "No, it wasn't me": [
+        "Non, ce n'était pas moi."
+      ],
+      "Preview logs": [
+        "Aperçu des journaux"
+      ],
+      "Previous contact": [
+        "Contact précédent"
+      ],
+      "review your active sessions": [
+        "passez en revue vos sessions actives"
+      ],
+      "Yes, it was me": [
+        "Oui, c'était moi."
       ]
     },
     "action": {
@@ -6156,6 +6177,9 @@
       ],
       "Security key": [
         "Clé de sécurité"
+      ],
+      "Still waiting?": [
+        "Vous attendez toujours ?"
       ]
     },
     "fido2: Label": {
@@ -6591,6 +6615,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Quelle est la raison principale pour avoir rejoint ${ MAIL_APP_NAME } ?"
+      ],
+      "App": [
+        "Application"
+      ],
+      "Time": [
+        "Heure"
       ]
     },
     "Hint": {
@@ -6617,6 +6647,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applications ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -7041,8 +7074,8 @@
         "${ dateString } à ${ formattedTime }"
       ],
       "${ elementsCount } conversation will be labelled as:": [
-        "${ elementsCount } conversation sera labellisée",
-        "${ elementsCount } conversations seront labellisées"
+        "${ elementsCount } conversation sera labellisée :",
+        "${ elementsCount } conversations seront labellisées :"
       ],
       "${ elementsCount } conversation will be marked as read.": [
         "${ elementsCount } conversation sera marquée comme lue.",
@@ -9213,8 +9246,8 @@
         "L'expéditeur a demandé une confirmation de lecture."
       ],
       "The verification of ${ contactNames } has failed: the contact is not signed correctly.\nThis may be the result of a password reset.\nYou must re-sign the contact in order to send a message to ${ contactAddresses } or edit the contact.": [
-        "La vérification de ${ contactNames } a échoué : le contact n'est pas correctement signé.\nCeci pourrait résulter d'une réinitialisation du mot de passe.\nVous devez modifier ce contact ou le signer à nouveau afin de pouvoir envoyer un message à ${ contactAddresses }.",
-        "La vérification de ${ contactNames } a échoué : les contacts ne sont pas correctement signés.\nCeci pourrait résulter d'une réinitialisation du mot de passe.\nVous devez modifier ces contacts ou les signer à nouveau afin de pouvoir envoyer un message à ${ contactAddresses }."
+        "${ contactNames } n'a pas pu être vérifié : le contact n'est pas correctement signé.\nCela peut être dû à une réinitialisation du mot de passe.\nVous devez à nouveau signer le contact pour pouvoir envoyer un message à ${ contactAddresses } ou le modifier.",
+        "${ contactNames } n'a pas pu être vérifié : les contacts ne sont pas correctement signés.\nCela peut être dû à une réinitialisation du mot de passe.\nVous devez à nouveau signer les contacts pour pouvoir envoyer un message à ${ contactAddresses } ou les modifier."
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
         "Le processus de vérification ouvrira un nouvel onglet du navigateur. Désactivez tout bloqueur de fenêtres pop-up actif."
@@ -9259,8 +9292,8 @@
         "Cette conversation comporte des messages qui sont dans le dossier Corbeille."
       ],
       "This conversation will be marked as spam. Would you also like to unsubscribe from future emails?": [
-        "Cette conversation sera considérée indésirable. Voulez-vous également vous désabonner des futurs messages ?",
-        "Ces conversations seront considérées indésirables. Voulez-vous également vous désabonner des futurs messages ?"
+        "Cette conversation sera considérée comme un indésirables/spam. Voulez-vous également vous désabonner des futurs messages ?",
+        "Ces conversations seront signalées comme des indésirables/spam. Voulez-vous également vous désabonner des prochains messages ?"
       ],
       "This email has failed its domain's authentication requirements. It may be spoofed or improperly forwarded.": [
         "Cette adresse e-mail ne répond pas aux exigences d'authentification de son domaine. Elle a peut-être été falsifiée ou transférée de manière incorrecte."
@@ -9320,8 +9353,8 @@
         "Ce message sera automatiquement supprimé le ${ value }."
       ],
       "This message will be marked as spam. Would you also like to unsubscribe from future emails?": [
-        "Ce message sera marqué comme indésirable/spam. Souhaitez-vous également vous désabonner afin de ne plus recevoir de messages ?",
-        "Ces messages seront marqués comme indésirables/spams. Souhaitez-vous également vous désabonner afin de ne plus recevoir de messages ?"
+        "Ce message sera marqué comme indésirable/spam. Voulez-vous aussi vous désabonner pour les prochains messages ?",
+        "Ces messages seront marqués comme indésirables/spam. Voulez-vous aussi vous désabonner pour les prochains messages ?"
       ],
       "This message will be moved to Drafts so you can edit it. You'll need to reschedule when it will be sent.": [
         "Ce message sera déplacé dans le dossier Brouillons pour que vous puissiez le modifier. Vous devrez reprogrammer la date et l'heure d'envoi."
@@ -10084,17 +10117,17 @@
         "Voulez-vous quand même enregistrer cette pièce jointe ?"
       ],
       "Move their past emails to Archive. You can still search them.": [
-        "Les anciens messages ont été déplacés dans l'Archive. Vous pouvez toujours y faire des recherches."
+        "Les anciens messages ont été déplacés dans Archive. Vous pouvez toujours y faire des recherches."
       ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
-        "Appuyez sur ${ shortcut } pour ouvrir ${ MAIL_APP_NAME } en un clic"
+        "Appuyez sur ${ shortcut } pour ouvrir ${ MAIL_APP_NAME } en un clic."
       ],
       "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
         "Nous avons importé ${ count } newsletter et l'avons groupée par émetteur. Observez à quelle fréquence elle vous contacte, puis décidez de la garder, de la déplacer ou de vous désabonner en un clic.",
         "Nous avons importé ${ count } newsletters et les avons groupées par émetteur. Observez à quelle fréquence elles vous contactent, puis décidez pour chacune d'elles de la garder, de la déplacer ou de vous désabonner en un clic."
       ],
       "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
-        "Nous avons ajouté les newsletters de votre importation Gmail dans les listes de diffusion, regroupées par émetteur. Lisez-les, gardez-les ou stoppez-les depuis un seul endroit"
+        "Nous avons ajouté les newsletters de votre import Gmail dans les listes de diffusion, regroupées par expéditeur. Lisez-les, gardez-les ou arrêtez-les depuis un seul endroit."
       ],
       "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "Vous ne recevrez plus d'e-mails sur ${ count } de vos domaines jusqu'à ce que vous activiez ${ MAIL_APP_NAME }.\nVous pouvez le faire à tout moment dans Paramètres > Noms de domaine",
@@ -10126,6 +10159,37 @@
       "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
         "${ unsubscribedCount } abonnement à une liste de diffusion a été annulé.",
         "${ unsubscribedCount } abonnements à des listes de diffusion ont été annulés."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord.",
+        "${ requestCount } nouvelles connexions à votre compte ${ BRAND_NAME } nécessitent votre accord."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Une nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Une tentative de connexion à votre compte ${ BRAND_NAME } a été réalisée avec votre mot de passe. Confirmez qu'il s'agissait bien de vous pour continuer."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Aucun appareil ou informations de localisation n'est disponible pour cette connexion. Confirmez uniquement si vous tentez actuellement de vous connecter."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Notre assistant IA peut collecter des informations et offrir des solutions rapides avant de transmettre votre demande à un interlocuteur humaine. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Connexion approuvée"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Une autre personne pourrait connaître votre mot de passe. Changez-le maintenant et ${ reviewSessions } pour vous assurer que personne d'autre n'a accès."
+      ],
+      "This sign-in request is no longer pending": [
+        "Cette demande de connexion n'est plus en attente"
+      ],
+      "Unknown app": [
+        "Application inconnue"
+      ],
+      "View request": [
+        "Afficher la demande"
       ]
     },
     "info": {
@@ -11514,6 +11578,12 @@
       ],
       "IndexedDB store": [
         "Store IndexedDB"
+      ],
+      "Built-in 2FA authenticator": [
+        "Authentificateur A2F intégré"
+      ],
+      "Let our AI help with this request": [
+        "Permettez à notre IA vous aider sur cette demande"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11876,6 +11946,9 @@
       ],
       "Unsubscribed": [
         "Désabonné"
+      ],
+      "Customer Support": [
+        "Service client"
       ]
     },
     "Link to calendar event": {
@@ -11917,7 +11990,7 @@
         "En savoir plus"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
-        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer d'abonnement."
+        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer votre abonnement."
       ],
       "upgrade for more storage": [
         "changer d'abonnement pour augmenter votre espace de stockage"
@@ -16040,8 +16113,8 @@
         "${ elementsCount } conversations ont été déplacées vers ${ labelName }."
       ],
       "${ elementsCount } conversation moved to spam and sender added to your spam list.": [
-        "${ elementsCount } conversation a été déplacée dans le dossier indésirables et l'expéditeur a été ajouté à votre liste d'e-mails indésirables.",
-        "${ elementsCount } conversations ont été déplacées dans le dossier indésirables et les expéditeurs ont été ajoutés à votre liste d'e-mails indésirables."
+        "${ elementsCount } conversation a été déplacée dans le dossier Indésirables/spam et l'expéditeur a été ajouté à votre liste d'indésirables/spam.",
+        "${ elementsCount } conversations ont été déplacées dans le dossier Indésirables/spam et les expéditeurs ont été ajoutés à votre liste d'indésirables/spam."
       ],
       "${ elementsCount } conversation removed from ${ labelName }.": [
         "${ elementsCount } conversation a été retirée de ${ labelName }.",
@@ -17687,6 +17760,12 @@
       ],
       "Your inbox just got lighter": [
         "Votre boîte de réception a été libérée d'un poids"
+      ],
+      "Are you trying to sign in?": [
+        "Tentez-vous de vous connecter ?"
+      ],
+      "Sign-in blocked": [
+        "Connexion bloquée"
       ]
     },
     "Title header for keys table": {
@@ -18427,6 +18506,9 @@
       ],
       "Users": [
         "Utilisateurs"
+      ],
+      "Subscribers only": [
+        "Abonnés uniquement"
       ]
     },
     "bf2023: Action": {
@@ -18484,6 +18566,17 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Passer à un abonnement inférieur à ${ passBasicPlanTitle }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "2x Basic usage": [
+        "2x Utilisation basique"
+      ],
+      "Includes:": [
+        "Inclut :"
+      ],
+      "More usage": [
+        "Davantage d'utilisation"
       ]
     }
   }

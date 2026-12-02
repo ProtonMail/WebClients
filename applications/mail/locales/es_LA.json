@@ -1823,6 +1823,15 @@
       ],
       "Open Mailing lists": [
         "Abrir listas de correos"
+      ],
+      "No, it wasn't me": [
+        "No, no fui yo."
+      ],
+      "review your active sessions": [
+        "revise sus sesiones activas"
+      ],
+      "Yes, it was me": [
+        "Sí, fui yo."
       ]
     },
     "action": {
@@ -6632,6 +6641,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "¿Cuál es la razón principal por la que se unió a ${ MAIL_APP_NAME }?"
+      ],
+      "App": [
+        "Aplicación"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Hint": {
@@ -6658,6 +6673,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicaciones de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -10185,6 +10203,37 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Sus boletines de Gmail ahora están agrupados por remitente, lejos de su correo personal. Léalos, guárdelos o deténgalos en un solo lugar."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inicio de sesión nuevo en su cuenta de ${ BRAND_NAME } necesita su aprobación.",
+        "${ requestCount } inicios de sesión nuevos en su cuenta de ${ BRAND_NAME } necesitan su aprobación."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inicio de sesión nuevo en su cuenta de ${ BRAND_NAME } necesita su aprobación."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Hubo un intento de inicio de sesión en su cuenta de ${ BRAND_NAME } usando su contraseña. Confirme que es usted para continuar."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hay información sobre el dispositivo o ubicación disponible para este inicio de sesión. Confirme solo si está iniciando sesión ahora mismo."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Nuestro asistente de IA puede recopilar información sobre usted y ofrecer soluciones rápidas cuando sea posible antes de transferir su solicitud a un asesor humano. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Inicio de sesión aprobado"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Debido a que alguien puede conocer su contraseña, cámbiela ahora y ${ reviewSessions } para asegurarse de que nadie más tiene acceso."
+      ],
+      "This sign-in request is no longer pending": [
+        "Ya no está pendiente esta solicitud de inicio de sesión"
+      ],
+      "Unknown app": [
+        "Aplicación desconocida"
+      ],
+      "View request": [
+        "Ver la solicitud"
       ]
     },
     "info": {
@@ -11573,6 +11622,12 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Contraseña de la cuenta de ${ BRAND_NAME }"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticador de 2FA integrado"
+      ],
+      "Let our AI help with this request": [
+        "Permita a nuestra IA ayudar con esta solicitud"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17832,6 +17887,12 @@
       ],
       "Your inbox just got lighter": [
         "Su bandeja de entrada ahora es más ligera"
+      ],
+      "Are you trying to sign in?": [
+        "¿Está intentando iniciar sesión?"
+      ],
+      "Sign-in blocked": [
+        "Inicio de sesión bloqueado"
       ]
     },
     "Title header for keys table": {

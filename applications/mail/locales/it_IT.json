@@ -1589,7 +1589,8 @@
         "Considera attendibile"
       ],
       "Trust key": [
-        "chiave attendibile"
+        "Considera la chiave attendibile",
+        "Considera le chiavi affidabili"
       ],
       "Trust public key": [
         "Chiave pubblica attendibile"
@@ -1823,6 +1824,15 @@
       ],
       "Open Mailing lists": [
         "Apri le mailing list"
+      ],
+      "No, it wasn't me": [
+        "No, non ero io"
+      ],
+      "review your active sessions": [
+        "esamina le tue sessioni attive"
+      ],
+      "Yes, it was me": [
+        "Sì, ero io"
       ]
     },
     "action": {
@@ -6632,6 +6642,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Qual è il motivo principale per cui ti sei iscritto a ${ MAIL_APP_NAME }?"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Ora"
       ]
     },
     "Hint": {
@@ -6658,6 +6674,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "App ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -10185,6 +10204,40 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Le tue newsletter di Gmail sono ora raggruppate per mittente e separate dalla tua posta personale. Puoi leggerle, conservarle o bloccarle in un unico posto."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione.",
+        "${ requestCount } nuovi accessi al tuo account ${ BRAND_NAME } necessitano della tua approvazione."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "È stato effettuato un tentativo di accesso al tuo account ${ BRAND_NAME } utilizzando la tua password. Conferma di essere tu per continuare."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importazione dei tuoi dati da ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Per questo accesso non sono disponibili informazioni sul dispositivo o sulla posizione. Conferma solo se stai effettuando l'accesso ora."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Il nostro assistente IA potrebbe raccogliere informazioni su di te e offrire soluzioni rapide, ove possibile, prima d'inoltrare la tua richiesta a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Accesso approvato"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Poiché qualcun altro potrebbe conoscere la tua password, cambiala ora e ${ reviewSessions } per assicurarti che nessun altro abbia accesso."
+      ],
+      "This sign-in request is no longer pending": [
+        "Questa richiesta di accesso non è più in sospeso"
+      ],
+      "Unknown app": [
+        "App sconosciuta"
+      ],
+      "View request": [
+        "Visualizza richiesta"
       ]
     },
     "info": {
@@ -11573,6 +11626,12 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Password dell'account ${ BRAND_NAME }"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticazione 2FA integrata"
+      ],
+      "Let our AI help with this request": [
+        "Lascia che la nostra IA ti aiuti con questa richiesta"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12939,6 +12998,9 @@
       "${ n } device": [
         "${ n } dispositivo",
         "${ n } dispositivi"
+      ],
+      "Unlimited items": [
+        "Elementi illimitati"
       ]
     },
     "new_plans: feature highlight": {
@@ -17832,6 +17894,12 @@
       ],
       "Meet Mailing lists": [
         "Scopri le mailing list"
+      ],
+      "Are you trying to sign in?": [
+        "Stai cercando di accedere?"
+      ],
+      "Sign-in blocked": [
+        "Accesso bloccato"
       ]
     },
     "Title header for keys table": {
