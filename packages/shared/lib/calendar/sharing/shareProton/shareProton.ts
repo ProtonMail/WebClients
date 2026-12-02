@@ -11,9 +11,10 @@ import type { CalendarMemberInvitation } from '../../../interfaces/calendar/Cale
 import { MEMBER_INVITATION_STATUS } from '../../../interfaces/calendar/CalendarMember';
 import type { ContactEmail } from '../../../interfaces/contacts/Contact';
 import type { GetAddressKeys } from '../../../interfaces/hooks/GetAddressKeys';
-import type { GetEncryptionPreferences } from '../../../interfaces/hooks/GetEncryptionPreferences';
+import type { GetVerificationPreferences } from '../../../interfaces/hooks/GetVerificationPreferences';
 import type { SimpleMap } from '../../../interfaces/utils';
 import { getPrimaryKey } from '../../../keys/getPrimaryKey';
+import { shouldCheckSignatureVerificationStatus } from '../../../keys/verificationPreferencesHelpers';
 import { getIsSharedCalendar } from '../../calendar';
 import type { CALENDAR_PERMISSIONS } from '../../constants';
 import { CALENDAR_TYPE } from '../../constants';
@@ -52,7 +53,7 @@ export const acceptCalendarShareInvitation = async ({
     armoredSignature,
     senderEmail,
     getAddressKeys,
-    getEncryptionPreferences,
+    getVerificationPreferences,
     api,
     skipSignatureVerification,
 }: {
@@ -62,7 +63,7 @@ export const acceptCalendarShareInvitation = async ({
     armoredSignature: string;
     senderEmail: string;
     getAddressKeys: GetAddressKeys;
-    getEncryptionPreferences: GetEncryptionPreferences;
+    getVerificationPreferences: GetVerificationPreferences;
     api: Api;
     skipSignatureVerification?: boolean;
 }): Promise<boolean> => {
@@ -76,12 +77,12 @@ export const acceptCalendarShareInvitation = async ({
 
     // verify passphrase signature
     if (!skipSignatureVerification) {
-        const { verifyingPinnedKeys } = await getEncryptionPreferences({ email: senderEmail });
-        if (verifyingPinnedKeys.length) {
+        const verificationPreferences = await getVerificationPreferences({ email: senderEmail });
+        if (shouldCheckSignatureVerificationStatus(verificationPreferences)) {
             const { verificationStatus: sessionKeyVerificationStatus, errors } = await CryptoProxy.verifyMessage({
                 armoredSignature,
                 binaryData: passphraseSessionKey.data,
-                verificationKeys: verifyingPinnedKeys,
+                verificationKeys: verificationPreferences.verifyingKeys,
                 signatureContext: { required: true, value: getSignatureContext('calendar.sharing.invite') },
             });
             if (sessionKeyVerificationStatus !== VERIFICATION_STATUS.SIGNED_AND_VALID) {
@@ -95,7 +96,7 @@ export const acceptCalendarShareInvitation = async ({
                 const { verificationStatus: passphraseVerificationStatus } = await CryptoProxy.decryptMessage({
                     armoredMessage: armoredPassphrase,
                     armoredSignature,
-                    verificationKeys: verifyingPinnedKeys,
+                    verificationKeys: verificationPreferences.verifyingKeys,
                     sessionKeys: passphraseSessionKey,
                 });
                 if (passphraseVerificationStatus !== VERIFICATION_STATUS.SIGNED_AND_VALID) {
