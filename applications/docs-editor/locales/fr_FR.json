@@ -238,6 +238,24 @@
       ],
       "Undo": [
         "Annuler"
+      ],
+      "characters": [
+        "caractères"
+      ],
+      "characters out of": [
+        "caractères sur"
+      ],
+      "Got it": [
+        "J'ai compris"
+      ],
+      "Header row": [
+        "Ligne d'en-tête"
+      ],
+      "words": [
+        "mots"
+      ],
+      "words out of": [
+        "mots sur"
       ]
     },
     "color": {
@@ -476,6 +494,9 @@
       ],
       "You cannot undo this action.": [
         "Vous ne pouvez pas annuler cette action."
+      ],
+      "New in Docs": [
+        "Nouveautés dans Docs"
       ]
     },
     "Label": {
@@ -2266,6 +2287,21 @@
       ],
       "Summary": [
         "Résumé"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Afficher dans la barre d'état"
+      ],
+      "Copy formula": [
+        "Copier la formule"
+      ],
+      "Copy value": [
+        "Copier la valeur"
+      ],
+      "Count numbers": [
+        "Nombre de valeurs numériques"
+      ],
+      "Selection summary": [
+        "Résumé de la sélection"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2629,6 +2665,9 @@
       ],
       "Validation rules": [
         "Règles de validation"
+      ],
+      "Add rule": [
+        "Ajouter une règle"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2744,6 +2783,9 @@
       ],
       "Outline": [
         "Structure"
+      ],
+      "Superscript, subscript and page breaks": [
+        "Exposants, indices et sauts de page"
       ]
     },
     "Warning": {
@@ -2752,6 +2794,28 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "Le collage d'images provenant d'un site externe n'est pas pris en charge. Téléchargez l'image et utilisez plutôt la fonction « Insérer une image »."
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Style de tableau"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Bleu"
+      ],
+      "Green": [
+        "Vert"
+      ],
+      "Grey": [
+        "Gris"
+      ],
+      "Orange": [
+        "Orange"
+      ],
+      "Plain": [
+        "Simple"
       ]
     }
   }
