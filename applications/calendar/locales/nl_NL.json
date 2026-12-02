@@ -1046,6 +1046,9 @@
       ],
       "Don't show this again": [
         "Laat dit niet meer zien"
+      ],
+      "Yes, it was me": [
+        "Ja, ik was het"
       ]
     },
     "action": {
@@ -1169,6 +1172,9 @@
       ],
       "Writing assistant seats": [
         "Licenties voor schrijfassistent"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
       ]
     },
     "Alarm notification": {
@@ -4679,6 +4685,9 @@
       ],
       "Username": [
         "Gebruikersnaam"
+      ],
+      "App": [
+        "App"
       ]
     },
     "Hint": {
@@ -6549,6 +6558,19 @@
       ],
       "1 vault per user": [
         "1 kluis per gebruiker"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nieuwe aanmelding bij uw ${ BRAND_NAME }-account moet door u worden goedgekeurd.",
+        "${ requestCount } nieuwe aanmeldingen bij uw ${ BRAND_NAME }-account moeten door u worden goedgekeurd."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Onze AI-assistent kan gegevens van u verzamelen en, waar mogelijk, snelle oplossingen aanbieden voordat uw verzoek wordt doorgegeven aan een menselijke adviseur. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Inloggen goedgekeurd"
+      ],
+      "View request": [
+        "Bekijk aanmelding"
       ]
     },
     "info": {
@@ -7307,6 +7329,12 @@
       ],
       "${ length }/${ maxLength } characters": [
         "${ length }/${ maxLength } tekens"
+      ],
+      "Built-in 2FA authenticator": [
+        "Ingebouwde 2FA-authenticator"
+      ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
       ]
     },
     "label": {
@@ -7489,6 +7517,9 @@
       ],
       "What’s this?": [
         "Wat is dit?"
+      ],
+      "Pay it": [
+        "Betalen"
       ]
     },
     "Link label (optional)": {
@@ -9184,6 +9215,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Uw volledige ${ planTitle } abonnement begint op ${ boldEndDate }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
       ]
     },
     "Option": {
@@ -12208,6 +12242,12 @@
       ],
       "Verify it’s you": [
         "Uw identiteit verifiëren"
+      ],
+      "Are you trying to sign in?": [
+        "Probeert u zich in te loggen?"
+      ],
+      "Sign-in blocked": [
+        "Inloggen geblokkeerd"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

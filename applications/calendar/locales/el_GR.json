@@ -1067,6 +1067,15 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "υποβάθμιση σε ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "Όχι, δεν ήμουν εγώ"
+      ],
+      "review your active sessions": [
+        "ελέγξτε τις ενεργές συνεδρίες σας"
+      ],
+      "Yes, it was me": [
+        "Ναι, ήμουν εγώ"
       ]
     },
     "action": {
@@ -4736,6 +4745,12 @@
       ],
       "Username": [
         "Όνομα Χρήστη"
+      ],
+      "App": [
+        "Εφαρμογή"
+      ],
+      "Time": [
+        "Ώρα"
       ]
     },
     "Hint": {
@@ -4762,6 +4777,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
       ]
     },
     "ICS event error": {
@@ -6646,6 +6664,40 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας.",
+        "${ requestCount } νέες συνδέσεις στον ${ BRAND_NAME } λογαριασμό σας χρειάζονται την έγκρισή σας."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Μία νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Έγινε μια προσπάθεια σύνδεσης στον λογαριασμό σας ${ BRAND_NAME } χρησιμοποιώντας τον κωδικό πρόσβασής σας. Επιβεβαιώστε ότι ήσασταν εσείς για να συνεχίσετε."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Γίνεται εισαγωγή δεδομένων από ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Ο βοηθός μας τεχνητής νοημοσύνης μπορεί να συλλέξει τις πληροφορίες σας και να προσφέρει γρήγορες λύσεις όπου είναι δυνατόν πριν παραδώσει το αίτημά σας σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Η σύνδεση εγκρίθηκε"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Επειδή κάποιος άλλος μπορεί να γνωρίζει τον κωδικό πρόσβασής σας, αλλάξτε τον τώρα και ${ reviewSessions } για να βεβαιωθείτε ότι κανένας άλλος δεν έχει πρόσβαση."
+      ],
+      "This sign-in request is no longer pending": [
+        "Αυτό το αίτημα σύνδεσης δε βρίσκεται πλέον σε εκκρεμότητα"
+      ],
+      "Unknown app": [
+        "Άγνωστη εφαρμογή"
+      ],
+      "View request": [
+        "Προβολή αίτησης"
       ]
     },
     "info": {
@@ -7407,6 +7459,12 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Κωδικός πρόσβασης Λογαριασμού ${ BRAND_NAME }"
+      ],
+      "Built-in 2FA authenticator": [
+        "Ενσωματωμένη εφαρμογή ταυτοποίησης 2FA"
+      ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
       ]
     },
     "label": {
@@ -12487,6 +12545,12 @@
       ],
       "Verify it’s you": [
         "Επαλήθευση ταυτότητας"
+      ],
+      "Are you trying to sign in?": [
+        "Προσπαθείτε να συνδεθείτε;"
+      ],
+      "Sign-in blocked": [
+        "Η σύνδεση αποκλείστηκε"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

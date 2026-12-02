@@ -7214,6 +7214,9 @@
       ],
       "Zoom meeting": [
         "Zoom-kokous"
+      ],
+      "Built-in 2FA authenticator": [
+        "Sisäänrakennettu kaksivaiheinen todentaja"
       ]
     },
     "label": {
@@ -12077,6 +12080,9 @@
       ],
       "Verify it’s you": [
         "Vahvista henkilöllisyytesi"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12760,6 +12766,14 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "Tätä Tor-selaimen versiota ei tueta. Päivitä viimeisimpään ${ stableRelease }"
+      ]
+    },
+    "Visionary upsell": {
+      "Calendars": [
+        "Kalenterit"
+      ],
+      "Storage": [
+        "Tallennustila"
       ]
     }
   }

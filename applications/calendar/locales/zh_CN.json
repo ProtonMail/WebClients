@@ -1054,6 +1054,18 @@
       ],
       "Don't show this again": [
         "不再显示"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "降级至 ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "不是我本人"
+      ],
+      "review your active sessions": [
+        "查看您的活跃会话"
+      ],
+      "Yes, it was me": [
+        "是我本人"
       ]
     },
     "action": {
@@ -1172,6 +1184,12 @@
       ],
       "Writing assistant seats": [
         "写作助手席位"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME } 写作助手席位"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } 个 ${ LUMO_SHORT_APP_NAME } 写作助手席位"
       ]
     },
     "Alarm notification": {
@@ -4659,6 +4677,12 @@
       ],
       "Username": [
         "用户名"
+      ],
+      "App": [
+        "应用"
+      ],
+      "Time": [
+        "时间"
       ]
     },
     "Hint": {
@@ -4684,6 +4708,9 @@
       ],
       "SMS": [
         "短信验证"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 应用"
       ]
     },
     "ICS event error": {
@@ -6513,6 +6540,54 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "您已达到预约时段数量上限 (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 天"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有 ${ requestCount } 次新的登录需要您批准。"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有新的登录需要您批准。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "有人使用您的密码尝试登录您的 ${ BRAND_NAME } 账户。请确认是您本人以继续。"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "正在从 ${ fromEmail } 导入您的数据。"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "此登录没有可用的设备或位置详情。仅当您此刻正在登录时才确认。"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "我们的 AI 助手可能会向您收集信息，并在可能的情况下提供快速解决方案，然后再将您的请求转交给人工顾问。${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "登录已批准"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "由于其他人可能知道您的密码，请立即更改密码，并 ${ reviewSessions }，以确保他人无法访问。"
+      ],
+      "This sign-in request is no longer pending": [
+        "此登录请求已不再等待处理"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "为帮助保障账户安全，请先确认确实是您本人再继续。"
+      ],
+      "Unknown app": [
+        "未知应用"
+      ],
+      "View request": [
+        "查看请求"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "写作助手席位已停止售卖。"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "您的访问权限即将受到限制。${ subscribeLink } 以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益，或 ${ downgradeLink }。"
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "您的免费试用将在 ${ daysRemainingText } 后结束。请在 ${ trialEndsOnFormatted } 前 ${ subscribeLink }，以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益。"
       ]
     },
     "info": {
@@ -7265,6 +7340,15 @@
       ],
       "Zoom meeting": [
         "Zoom 会议"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 账户密码"
+      ],
+      "Built-in 2FA authenticator": [
+        "内置 2FA 验证器"
+      ],
+      "Let our AI help with this request": [
+        "让我们的 AI 协助处理此请求"
       ]
     },
     "label": {
@@ -8332,6 +8416,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "我们会扫描暗网，检查您的 ${ BRAND_NAME } 地址或别名是否被泄露，一旦发现任何情况，我们会立即提醒您。"
+      ],
+      "${ n } device": [
+        "${ n } 台设备"
       ]
     },
     "new_plans: feature highlight": {
@@ -8427,6 +8514,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "无限的私密性和更多的存储空间，最多可容纳 2 人。"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小团队永久免费，可安全共享账户并管理用户。"
       ]
     },
     "new_plans: label": {
@@ -8666,6 +8756,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "您可以指派多位管理员，所有管理员均可创建及管理用户，但只有主管理员能够执行计费相关操作。"
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }：创建、编辑端到端加密文档并实时协作。"
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }：创建、编辑端到端加密表格并实时协作。"
       ]
     },
     "new_plans: Upsell attribute": {
@@ -9234,6 +9330,39 @@
       ],
       "Team policies": [
         "团队政策"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "每位用户 ${ PASS_BASIC_DEVICES } 台设备"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最多 ${ PASS_BASIC_MAX_USERS } 个席位"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "每位用户 ${ PASS_BASIC_VAULTS } 个保险库"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } 免费。您的账户保持活跃。您的密码、通行密钥和笔记都安全保存在保险库中，随时可自动填充。"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "无 ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "无策略管理"
+      ],
+      "No reporting": [
+        "没有报告"
+      ],
+      "Unlimited devices": [
+        "无限设备"
+      ],
+      "Unlimited seats": [
+        "无限席位"
+      ],
+      "Unlimited vaults": [
+        "无限保险库"
+      ],
+      "You'll lose access to:": [
+        "您将失去以下内容的访问权限："
       ]
     },
     "PassFamilyPlan2024": {
@@ -12093,6 +12222,18 @@
       ],
       "Verify it’s you": [
         "验证您的身份"
+      ],
+      "Are you trying to sign in?": [
+        "您正在尝试登录吗？"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
+      "Sign-in blocked": [
+        "登录已被阻止"
+      ],
+      "Special offer": [
+        "特别优惠"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12219,6 +12360,27 @@
       ],
       "Version 6 OpenPGP key": [
         "第 6 版 OpenPGP 密钥"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "添加数据恢复方式，以便在忘记密码时解锁您的数据。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "添加密保邮箱或手机号，以便在忘记密码时重置密码。"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "创建恢复短语，以便在忘记密码时恢复您的数据。"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "生成恢复短语，保护您的账户免遭数据丢失。"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "您的部分数据已锁定，请使用恢复方式解锁。"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "您的恢复文件已过期。请下载新的恢复文件，以便仍能恢复您的数据。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的恢复短语已过期。请获取新的恢复短语，以便仍能恢复您的数据。"
       ]
     },
     "tooltip": {
@@ -12733,6 +12895,151 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "不支持此版本的 Tor 浏览器，请更新至最新版本 ${ stableRelease }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2 倍基础版用量"
+      ],
+      "5x Plus usage": [
+        "5 倍 Plus 用量"
+      ],
+      "API access, with ${ credit } a month credit": [
+        "API 访问权限，每月 ${ credit } 额度"
+      ],
+      "API access, with ${ credit } a month credit per user": [
+        "API 访问权限，每位用户每月 ${ credit } 额度"
+      ],
+      "Everything in Basic, and:": [
+        "包含基础版的所有功能，以及："
+      ],
+      "Everything in Free, and:": [
+        "包含免费版的所有功能，以及："
+      ],
+      "Everything in Plus, and:": [
+        "包含 Plus 的所有功能，以及："
+      ],
+      "Extended image generation": [
+        "扩展图像生成"
+      ],
+      "Includes:": [
+        "包含："
+      ],
+      "Limited image generation": [
+        "有限的图像生成"
+      ],
+      "Limited messages and chat history": [
+        "有限的消息和聊天记录"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "有限的技能、项目和计划任务"
+      ],
+      "Maximum image generation": [
+        "图像生成数量上限最高"
+      ],
+      "Maximum Skills and Projects": [
+        "技能与项目数量上限最高"
+      ],
+      "More image generation": [
+        "更多图像生成"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "更多的技能、项目和计划任务"
+      ],
+      "More usage": [
+        "更多用量"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "适合编程与开发"
+      ],
+      "For everyday chats": [
+        "适合日常聊天"
+      ],
+      "For getting more done": [
+        "助您高效完成更多工作"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "确认降级"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "继续使用 ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "降级至 ${ passBasicPlanTitle }"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "每位用户 ${ devicesPerUser } 台设备"
+      ],
+      "${ storage } shared": [
+        "共享 ${ storage }"
+      ],
+      "10 years": [
+        "10 年"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "更高容量层级的 ${ VPN_APP_NAME } 服务器：每台服务器的共享人数大幅减少，且使用 ${ BRAND_NAME } 自有的 IP 地址。在可用的情况下，快速连接会自动选择它们。"
+      ],
+      "Calendars": [
+        "日历"
+      ],
+      "Custom email domains": [
+        "自定义邮箱域名"
+      ],
+      "Email addresses": [
+        "邮箱地址"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email 别名"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "新增 ${ BRAND_NAME } 服务，无需额外付费"
+      ],
+      "Password vaults": [
+        "密码保险库"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "高级版 Mail、Calendar、Drive 和 Pass"
+      ],
+      "Previous versions": [
+        "先前版本"
+      ],
+      "Storage": [
+        "存储空间"
+      ],
+      "Subscribers only": [
+        "仅限订阅者"
+      ],
+      "Ultra servers": [
+        "Ultra 服务器"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra 服务器，专为您保留"
+      ],
+      "Unlimited": [
+        "无限制"
+      ],
+      "Up to ${ limit }": [
+        "最多 ${ limit }"
+      ],
+      "Users": [
+        "用户"
+      ],
+      "VPN devices at once": [
+        "同时连接的 VPN 设备数"
       ]
     }
   }

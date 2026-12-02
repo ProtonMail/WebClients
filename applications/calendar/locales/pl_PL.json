@@ -1885,6 +1885,9 @@
       ],
       "Amount due now": [
         "Do zapłaty teraz"
+      ],
+      "Amount due": [
+        "Kwota do zapłaty"
       ]
     },
     "Collapsible tooltip": {
@@ -4149,6 +4152,12 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Połączenie z Zoom wygasło. Połącz się ponownie, aby kontynuować."
+      ],
+      "A contact with this email address already exists": [
+        "Istnieje już kontakt o tym adresie e-mail"
+      ],
+      "Could not grant access to the organization key": [
+        "Nie udało się przyznać dostępu do klucza organizacji"
       ]
     },
     "error": {
@@ -6660,6 +6669,12 @@
       ],
       "You have an open invoice ${ payInvoiceLink }": [
         "Masz otwartą fakturę ${ payInvoiceLink }"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Zniżki są ustalane na podstawie standardowych cen za miesiąc. Po zakończeniu cyklu rozliczeniowego subskrypcja zostanie odnowiona z uwzględnieniem standardowej ceny za rok."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
       ]
     },
     "info": {
@@ -7415,6 +7430,9 @@
       ],
       "Zoom meeting": [
         "Spotkanie Zoom"
+      ],
+      "Built-in 2FA authenticator": [
+        "Wbudowany moduł uwierzytelniania dwustopniowego (2FA)"
       ]
     },
     "label": {
@@ -8587,6 +8605,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
       ]
     },
     "new_plans: feature highlight": {
@@ -9412,6 +9433,9 @@
       ],
       "If you continue after your trial,": [
         "Jeśli po zakończeniu okresu próbnego zdecydujesz się kontynuować,"
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ]
     },
     "Option": {
@@ -9783,6 +9807,9 @@
       ],
       "This subscription can’t be completed right now. Please try again.": [
         "W tej chwili nie można sfinalizować tej subskrypcji. Spróbuj ponownie."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Zmiana planu jest niemożliwa z następujących powodów:"
       ]
     },
     "Payments.Error": {
@@ -9806,6 +9833,9 @@
       ],
       "Failed to initialize ${ IDEAL_WERO_BRAND_NAME }. Please try again later.": [
         "Nie udało się zainicjować ${ IDEAL_WERO_BRAND_NAME }. Spróbuj ponownie później."
+      ],
+      "Please enter the account holder name": [
+        "Podaj nazwę właściciela konta"
       ]
     },
     "Payments.error": {
@@ -12690,6 +12720,15 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Hasło odzyskiwania jest nieaktualne. Ustal nowe, aby można było odzyskać dane."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Dodaj metodę odzyskiwania danych, aby odblokować dostęp do danych w przypadku zapomnienia hasła."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Utwórz hasło odzyskiwania, aby móc odzyskać dane jeśli zapomnisz hasła."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Niektóre dane są zablokowane. Aby je odblokować, skorzystaj z metody odzyskiwania."
       ]
     },
     "tooltip": {
@@ -13340,6 +13379,11 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "Ta wersja przeglądarki Tor nie jest obsługiwana. Zaktualizuj ją do najnowszej ${ stableRelease }"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Zmiana adresu rozliczeniowego może wpłynąć na wysokość podatków naliczanych na przyszłych fakturach."
       ]
     }
   }

@@ -1045,6 +1045,15 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "${ PLAN_NAMES[PLANS.PASS_BASIC] } へダウングレード"
+      ],
+      "No, it wasn't me": [
+        "いいえ、自分ではありません"
+      ],
+      "review your active sessions": [
+        "アクティブなセッションを確認"
+      ],
+      "Yes, it was me": [
+        "はい、自分です"
       ]
     },
     "action": {
@@ -4653,6 +4662,12 @@
       ],
       "Username": [
         "ユーザー名"
+      ],
+      "App": [
+        "アプリ"
+      ],
+      "Time": [
+        "時刻"
       ]
     },
     "Hint": {
@@ -4678,6 +4693,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }アプリ"
       ]
     },
     "ICS event error": {
@@ -6519,6 +6537,39 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "無料トライアルはあと ${ daysRemainingText } で終了します。${ trialEndsOnFormatted } までに ${ subscribeLink } すると、${ PLAN_NAMES[PLANS.PASS_BUSINESS] } の特典を維持できます。"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } 件の新しいサインインについて、${ BRAND_NAME }アカウントへのアクセスの承認が必要です。"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } アカウントへの新しいサインインについて承認が必要です。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } アカウントへのサインインが、パスワードを使用して試行されました。続行するには、ご本人による操作であることを確認してください。"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail }からデータをインポートしています。"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "このサインインのデバイスや場所の詳細が確認できません。現在サインインしている場合にのみ承認してください。"
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "AIアシスタントは、お客様から情報を収集し、可能な場合は迅速な解決策を提案したうえでリクエストを担当者に引き継ぐことがあります。${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "サインインを承認しました"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "他の人があなたのパスワードを知っている可能性があるため、今すぐパスワードを変更し、${ reviewSessions }して、他の誰にもアクセスできないようにしてください。"
+      ],
+      "This sign-in request is no longer pending": [
+        "このサインインのリクエストは保留中ではなくなりました"
+      ],
+      "Unknown app": [
+        "不明なアプリ"
+      ],
+      "View request": [
+        "リクエストを表示"
       ]
     },
     "info": {
@@ -7274,6 +7325,12 @@
       ],
       "${ BRAND_NAME } Account password": [
         "${ BRAND_NAME }アカウントパスワード"
+      ],
+      "Built-in 2FA authenticator": [
+        "2要素認証システム内蔵"
+      ],
+      "Let our AI help with this request": [
+        "AIにこのリクエストを手伝ってもらう"
       ]
     },
     "label": {
@@ -12142,6 +12199,12 @@
       ],
       "Verify it’s you": [
         "ご本人確認"
+      ],
+      "Are you trying to sign in?": [
+        "サインインしようとしていますか？"
+      ],
+      "Sign-in blocked": [
+        "サインインをブロックしました"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

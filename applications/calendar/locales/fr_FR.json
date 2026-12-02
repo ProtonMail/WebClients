@@ -1052,6 +1052,27 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to today": [
+        "Aller à aujourd'hui"
+      ],
+      "Next contact": [
+        "Contact suivant"
+      ],
+      "No, it wasn't me": [
+        "Non, ce n'était pas moi."
+      ],
+      "Preview logs": [
+        "Aperçu des journaux"
+      ],
+      "Previous contact": [
+        "Contact précédent"
+      ],
+      "review your active sessions": [
+        "passez en revue vos sessions actives"
+      ],
+      "Yes, it was me": [
+        "Oui, c'était moi."
       ]
     },
     "action": {
@@ -4561,6 +4582,9 @@
       ],
       "Security key": [
         "Clé de sécurité"
+      ],
+      "Still waiting?": [
+        "Vous attendez toujours ?"
       ]
     },
     "fido2: Label": {
@@ -4707,6 +4731,12 @@
       ],
       "Username": [
         "Nom d'utilisateur"
+      ],
+      "App": [
+        "Application"
+      ],
+      "Time": [
+        "Heure"
       ]
     },
     "Hint": {
@@ -4733,6 +4763,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Applications ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -6599,6 +6632,37 @@
       "${ daysRemaining } day": [
         "${ daysRemaining } jour",
         "${ daysRemaining } jours"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord.",
+        "${ requestCount } nouvelles connexions à votre compte ${ BRAND_NAME } nécessitent votre accord."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Une nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Une tentative de connexion à votre compte ${ BRAND_NAME } a été réalisée avec votre mot de passe. Confirmez qu'il s'agissait bien de vous pour continuer."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Aucun appareil ou informations de localisation n'est disponible pour cette connexion. Confirmez uniquement si vous tentez actuellement de vous connecter."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Notre assistant IA peut collecter des informations et offrir des solutions rapides avant de transmettre votre demande à un interlocuteur humaine. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Connexion approuvée"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Une autre personne pourrait connaître votre mot de passe. Changez-le maintenant et ${ reviewSessions } pour vous assurer que personne d'autre n'a accès."
+      ],
+      "This sign-in request is no longer pending": [
+        "Cette demande de connexion n'est plus en attente"
+      ],
+      "Unknown app": [
+        "Application inconnue"
+      ],
+      "View request": [
+        "Afficher la demande"
       ]
     },
     "info": {
@@ -7360,6 +7424,12 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Mot de passe du compte ${ BRAND_NAME }"
+      ],
+      "Built-in 2FA authenticator": [
+        "Authentificateur A2F intégré"
+      ],
+      "Let our AI help with this request": [
+        "Permettez à notre IA vous aider sur cette demande"
       ]
     },
     "label": {
@@ -7542,6 +7612,9 @@
       ],
       "What’s this?": [
         "Qu'est-ce que c'est ?"
+      ],
+      "Customer Support": [
+        "Service client"
       ]
     },
     "Link label (optional)": {
@@ -7588,7 +7661,7 @@
         "En savoir plus"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
-        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer d'abonnement."
+        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer votre abonnement."
       ],
       "upgrade for more storage": [
         "changer d'abonnement pour augmenter votre espace de stockage"
@@ -12354,6 +12427,12 @@
       ],
       "Verify it’s you": [
         "Vérifiez que c'est bien vous"
+      ],
+      "Are you trying to sign in?": [
+        "Tentez-vous de vous connecter ?"
+      ],
+      "Sign-in blocked": [
+        "Connexion bloquée"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13076,6 +13155,9 @@
       ],
       "Users": [
         "Utilisateurs"
+      ],
+      "Subscribers only": [
+        "Abonnés uniquement"
       ]
     },
     "bf2023: Action": {
@@ -13104,6 +13186,17 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "Cette version du navigateur Tor n'est pas prise en charge. Nous vous invitons à mettre à jour avec la dernière ${ stableRelease }."
+      ]
+    },
+    "lumo_2026: feature": {
+      "2x Basic usage": [
+        "2x Utilisation basique"
+      ],
+      "Includes:": [
+        "Inclut :"
+      ],
+      "More usage": [
+        "Davantage d'utilisation"
       ]
     }
   }
