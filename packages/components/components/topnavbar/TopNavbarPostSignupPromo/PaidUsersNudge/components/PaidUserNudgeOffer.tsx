@@ -16,9 +16,9 @@ import { useSubscriptionModal } from '../../../../../containers/payments/subscri
 import useSettingsLink from '../../../../link/useSettingsLink';
 import useUpsellConfig from '../../../../upsell/config/useUpsellConfig';
 import { SpotlightWithPromo } from '../../common/SpotlightWithPromo';
-import { HIDE_OFFER } from '../helpers/interface';
-import { defaultOfferUpsellConfig, getPlanCopy } from '../helpers/offerConfigHelpers';
-import { getSubscriptionAge, isLastDayOfWindow } from '../helpers/paidUserNudgeHelper';
+import { HIDE_OFFER, ReminderCoupons } from '../helpers/interface';
+import { getOfferUpsellConfig, getPlanCopy } from '../helpers/offerConfigHelpers';
+import { getSubscriptionAge, getWindowCoupon, isLastDayOfWindow } from '../helpers/paidUserNudgeHelper';
 import { useGetPlanPriceWithCoupon } from '../hooks/useGetPlanPriceWithCoupon';
 import { usePaidUsersNudgeTelemetry } from '../hooks/usePaidUsersNudgeTelemetry';
 import type { PaidUserConfig } from '../monthlyPaidUserNudgeConfig';
@@ -35,10 +35,15 @@ interface Props {
 export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Props) => {
     const { APP_NAME } = useConfig();
     const { sendPaidUserNudgeReport } = usePaidUsersNudgeTelemetry({ plan: offerConfig.currentPlan });
-    const { prices, loading } = useGetPlanPriceWithCoupon({ plan: offerConfig.currentPlan });
+    const [subscription, loadingSubscription] = useSubscription();
+
+    // Outside of a window (e.g. the spotlight stays open past its last day) fall back to the first window coupon
+    const coupon = getWindowCoupon(getSubscriptionAge(subscription)) ?? ReminderCoupons.day4;
+    const offerUpsellConfig = getOfferUpsellConfig(coupon);
+
+    const { prices, loading } = useGetPlanPriceWithCoupon({ plan: offerConfig.currentPlan, coupon });
 
     const { createNotification } = useNotifications();
-    const [subscription, loadingSubscription] = useSubscription();
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
 
     const [user] = useUser();
@@ -72,7 +77,7 @@ export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Pr
     };
 
     const { onUpgrade } = useUpsellConfig({
-        ...defaultOfferUpsellConfig,
+        ...offerUpsellConfig,
         plan: offerConfig.currentPlan,
         upsellRef: offerConfig.upsellRef,
         onSubscribed: handleSubscribed,
@@ -83,7 +88,7 @@ export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Pr
             void onUpgrade();
         } else {
             void openSubscriptionModal({
-                ...defaultOfferUpsellConfig,
+                ...offerUpsellConfig,
                 plan: offerConfig.currentPlan,
                 upsellRef: offerConfig.upsellRef,
                 onSubscribed: handleSubscribed,
@@ -98,7 +103,7 @@ export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Pr
                     user,
                     app: APP_NAME,
                     target: 'checkout',
-                    ...defaultOfferUpsellConfig,
+                    ...offerUpsellConfig,
                     plan: offerConfig.currentPlan,
                 },
                 offerConfig.upsellRef
