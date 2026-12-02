@@ -4,7 +4,8 @@ import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
-import { IcArrowDownCircle } from '@proton/icons/icons/IcArrowDownCircle';
+import { IcMeetRecordAlt } from '@proton/icons/icons/IcMeetRecordAlt';
+import { IcMeetStopAlt } from '@proton/icons/icons/IcMeetStopAlt';
 import { useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import {
     selectIsGuestAdmin,
@@ -20,7 +21,6 @@ import { PLANS } from '@proton/payments/core/constants';
 import { getSubscriptionSearchParamsString } from '@proton/payments/core/subscription/search-params';
 import { SECOND } from '@proton/shared/lib/constants';
 import { isFirefox, isMobile, isSafari } from '@proton/shared/lib/helpers/browser';
-import IcCircleRadioFilled from '@proton/styles/assets/img/meet/ic-circle-radio-filled.svg';
 
 import { useMeetingRecorderContext } from '../../contexts/MeetingRecorderContext';
 import { useIsRecordingSupported } from '../../hooks/useMeetingRecorder/hooks/useIsRecordingSupported';
@@ -28,6 +28,7 @@ import { formatDuration } from '../../utils/formatDuration';
 import { ScreenRecordingUpsell } from '../AnonymousModal/feature-upsell/ScreenRecordingUpsell';
 import { SubUserScreenRecordingUpsell } from '../AnonymousModal/feature-upsell/SubUserScreenRecordingUpsell';
 import { ConfirmationModal } from '../ConfirmationModal/ConfirmationModal';
+import { IconBadge } from '../ConfirmationModal/IconBadge';
 import { RecordingDownloadModal } from './RecordingDownloadModal/RecordingDownloadModal';
 
 const getUnsupportedRecordingTooltip = () => {
@@ -119,14 +120,7 @@ export const useRecordingToggle = () => {
         <>
             {showStartRecordingConfirmation && (
                 <ConfirmationModal
-                    icon={
-                        <img
-                            src={IcCircleRadioFilled}
-                            alt=""
-                            className="w-custom h-custom"
-                            style={{ '--w-custom': '4.5em', '--h-custom': '4.5em' }}
-                        />
-                    }
+                    icon={<IconBadge color="red" Icon={IcMeetRecordAlt} />}
                     title={c('Title').t`Record this meeting`}
                     message={c('Info').t`Recording will begin and attendees will be notified.`}
                     primaryText={c('Action').t`Start recording`}
@@ -138,7 +132,7 @@ export const useRecordingToggle = () => {
             )}
             {showStopRecordingConfirmation && (
                 <ConfirmationModal
-                    icon={<IcArrowDownCircle size={15} />}
+                    icon={<IconBadge color="red" Icon={IcMeetStopAlt} />}
                     title={c('Title').t`Stop recording`}
                     message={c('Info').t`Are you sure you want to stop recording?`}
                     primaryText={c('Action').t`Stop recording and download video`}
