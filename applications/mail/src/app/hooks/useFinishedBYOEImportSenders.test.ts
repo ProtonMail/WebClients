@@ -323,7 +323,8 @@ describe('useFinishedBYOEImportSenders', () => {
             expect(fetchSendersIfStillDue).toHaveBeenCalledWith(
                 mockMailDispatch,
                 mockApi,
-                FeatureCode.BYOEInboxCleanupSpotlight
+                FeatureCode.BYOEInboxCleanupSpotlight,
+                byoeAddress.ID
             );
             expect(result.current).toBe(senders);
         });
@@ -360,7 +361,8 @@ describe('useFinishedBYOEImportSenders', () => {
             expect(fetchSendersIfStillDue).toHaveBeenCalledWith(
                 mockMailDispatch,
                 mockApi,
-                FeatureCode.BYOEInboxCleanupModal
+                FeatureCode.BYOEInboxCleanupModal,
+                byoeAddress.ID
             );
             expect(result.current).toBe(senders);
             expect(updateFeature).not.toHaveBeenCalled();

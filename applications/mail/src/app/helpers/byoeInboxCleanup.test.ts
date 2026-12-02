@@ -19,7 +19,7 @@ import {
     fetchIsBYOEFeatureDue,
     fetchSendersIfStillDue,
     getBYOEInboxCleanupSenders,
-    getFinishedBYOEImportOutcome,
+    getFinishedBYOEImport,
     groupBYOEInboxCleanupSenders,
 } from './byoeInboxCleanup';
 
@@ -44,12 +44,14 @@ const mockSubscriptionsResponse = (
     });
 };
 
+const BYOE_ADDRESS_ID = 'byoe-address-id';
+
 describe('getBYOEInboxCleanupSenders', () => {
-    it('asks quietly for active, non-spam senders, never read first, then read longest ago, then most unread', async () => {
+    it("asks quietly for the address's active, non-spam senders, never read first, then read longest ago, then most unread", async () => {
         const mockedApi = vi.fn();
         mockSubscriptionsResponse(mockedApi, []);
 
-        await getBYOEInboxCleanupSenders(mockedApi);
+        await getBYOEInboxCleanupSenders(mockedApi, BYOE_ADDRESS_ID);
 
         expect(BYOE_INBOX_CLEANUP_SENDERS_QUERY).toBe(
             'PageSize=100&Active=1&Spam=0&Sort[LastReadTime]=ASC&Sort[UnreadMessageCount]=DESC&Sort[ID]=DESC'
@@ -59,6 +61,7 @@ describe('getBYOEInboxCleanupSenders', () => {
             url: 'mail/v4/newsletter-subscriptions?PageSize=100&Active=1&Spam=0&Sort[LastReadTime]=ASC&Sort[UnreadMessageCount]=DESC&Sort[ID]=DESC',
             method: 'GET',
             silence: true,
+            params: { AddressIDs: [BYOE_ADDRESS_ID] },
         });
     });
 
@@ -67,7 +70,7 @@ describe('getBYOEInboxCleanupSenders', () => {
         const [first, second, third, fourth, fifth] = generateSubscriptionList(5);
         mockSubscriptionsResponse(mockedApi, [first, withoutOneClick(second), third, withoutOneClick(fourth), fifth]);
 
-        const senders = await getBYOEInboxCleanupSenders(mockedApi);
+        const senders = await getBYOEInboxCleanupSenders(mockedApi, BYOE_ADDRESS_ID);
 
         expect(senders.map(({ ID }) => ID)).toEqual([first.ID, third.ID, fifth.ID]);
     });
@@ -84,7 +87,7 @@ describe('getBYOEInboxCleanupSenders', () => {
         };
         mockSubscriptionsResponse(mockedApi, [sender]);
 
-        const senders = await getBYOEInboxCleanupSenders(mockedApi);
+        const senders = await getBYOEInboxCleanupSenders(mockedApi, BYOE_ADDRESS_ID);
 
         expect(senders).toEqual([sender]);
     });
@@ -94,7 +97,7 @@ describe('getBYOEInboxCleanupSenders', () => {
         const subscriptions = generateSubscriptionList(25);
         mockSubscriptionsResponse(mockedApi, subscriptions);
 
-        const senders = await getBYOEInboxCleanupSenders(mockedApi);
+        const senders = await getBYOEInboxCleanupSenders(mockedApi, BYOE_ADDRESS_ID);
 
         expect(senders).toHaveLength(10);
         expect(senders.map(({ ID }) => ID)).toEqual(subscriptions.slice(0, 10).map(({ ID }) => ID));
@@ -107,7 +110,7 @@ describe('getBYOEInboxCleanupSenders', () => {
         );
         mockSubscriptionsResponse(mockedApi, subscriptions, 'PageSize=100&Anchor=next');
 
-        const senders = await getBYOEInboxCleanupSenders(mockedApi);
+        const senders = await getBYOEInboxCleanupSenders(mockedApi, BYOE_ADDRESS_ID);
 
         expect(senders.map(({ ID }) => ID)).toEqual(['active-1', 'active-2', 'active-3']);
         expect(mockedApi).toHaveBeenCalledTimes(1);
@@ -117,7 +120,7 @@ describe('getBYOEInboxCleanupSenders', () => {
         const mockedApi = vi.fn();
         mockSubscriptionsResponse(mockedApi, generateSubscriptionList(100).map(withoutOneClick), 'PageSize=100');
 
-        const senders = await getBYOEInboxCleanupSenders(mockedApi);
+        const senders = await getBYOEInboxCleanupSenders(mockedApi, BYOE_ADDRESS_ID);
 
         expect(senders).toEqual([]);
         expect(mockedApi).toHaveBeenCalledTimes(1);
@@ -127,7 +130,7 @@ describe('getBYOEInboxCleanupSenders', () => {
         const mockedApi = vi.fn();
         mockSubscriptionsResponse(mockedApi, []);
 
-        const senders = await getBYOEInboxCleanupSenders(mockedApi);
+        const senders = await getBYOEInboxCleanupSenders(mockedApi, BYOE_ADDRESS_ID);
 
         expect(mockedApi).toHaveBeenCalledTimes(1);
         expect(senders).toEqual([]);
@@ -137,7 +140,7 @@ describe('getBYOEInboxCleanupSenders', () => {
         const mockedApi = vi.fn();
         mockedApi.mockRejectedValueOnce(new Error('Network error'));
 
-        await expect(getBYOEInboxCleanupSenders(mockedApi)).rejects.toThrow('Network error');
+        await expect(getBYOEInboxCleanupSenders(mockedApi, BYOE_ADDRESS_ID)).rejects.toThrow('Network error');
     });
 });
 
@@ -445,7 +448,7 @@ describe('cleanUpBYOEInboxSenders', () => {
     });
 });
 
-describe('getFinishedBYOEImportOutcome', () => {
+describe('getFinishedBYOEImport', () => {
     const CONNECTION_TIME_BYOE = 1_700_000_000;
 
     const connectionFeature = { Value: true, UpdateTime: CONNECTION_TIME_BYOE } as Feature<boolean>;
@@ -488,6 +491,10 @@ describe('getFinishedBYOEImportOutcome', () => {
         rollbackState: undefined,
     });
 
+    const getOutcome = (options: Parameters<typeof getFinishedBYOEImport>[0]) => {
+        return getFinishedBYOEImport(options)?.outcome;
+    };
+
     const buildEntry = (options: EntryOptions = {}) => {
         const report = buildReport(options);
         const summary = buildSummary(
@@ -507,31 +514,29 @@ describe('getFinishedBYOEImportOutcome', () => {
         ({ state, outcome }) => {
             const entry = buildEntry({ state });
 
-            expect(getFinishedBYOEImportOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBe(
-                outcome
-            );
+            expect(getOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBe(outcome);
         }
     );
 
     it('matches an import that started before the connection but finished after it', () => {
         const entry = buildEntry({ startDate: CONNECTION_TIME_BYOE - 3600, endDate: CONNECTION_TIME_BYOE + 3600 });
 
-        expect(getFinishedBYOEImportOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBe('done');
+        expect(getOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBe('done');
     });
 
     it('matches an import ending in the same second as the connection', () => {
         const entry = buildEntry({ endDate: CONNECTION_TIME_BYOE });
 
-        expect(getFinishedBYOEImportOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBe('done');
+        expect(getOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBe('done');
     });
 
     it('matches the address whatever the letter case', () => {
         const entry = buildEntry({ account: 'Test@Gmail.COM' });
         const upperCaseAddress = { ...byoeAddress, Email: 'TEST@gmail.com' };
 
-        expect(getFinishedBYOEImportOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBe('done');
+        expect(getOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBe('done');
         expect(
-            getFinishedBYOEImportOutcome({
+            getOutcome({
                 entries: [buildEntry()],
                 addresses: [upperCaseAddress],
                 feature: connectionFeature,
@@ -543,12 +548,31 @@ describe('getFinishedBYOEImportOutcome', () => {
         const older = buildEntry({ id: 'older', endDate: CONNECTION_TIME_BYOE + 100, state: ApiImporterState.DONE });
         const newer = buildEntry({ id: 'newer', endDate: CONNECTION_TIME_BYOE + 500, state: ApiImporterState.FAILED });
 
-        expect(getFinishedBYOEImportOutcome({ entries: [older, newer], addresses, feature: connectionFeature })).toBe(
-            'failed'
-        );
-        expect(getFinishedBYOEImportOutcome({ entries: [newer, older], addresses, feature: connectionFeature })).toBe(
-            'failed'
-        );
+        expect(getOutcome({ entries: [older, newer], addresses, feature: connectionFeature })).toBe('failed');
+        expect(getOutcome({ entries: [newer, older], addresses, feature: connectionFeature })).toBe('failed');
+    });
+
+    it('gives the BYOE address the mail was imported into', () => {
+        const entry = buildEntry({ account: 'Test@Gmail.COM' });
+
+        expect(getFinishedBYOEImport({ entries: [entry], addresses, feature: connectionFeature })).toEqual({
+            outcome: 'done',
+            byoeAddressID: byoeAddress.ID,
+        });
+    });
+
+    it('gives the address of the most recently finished import when several BYOE addresses match', () => {
+        const otherBYOEAddress = { ID: 'other-byoe', Email: 'other@gmail.com', Flags: ADDRESS_FLAGS.BYOE } as Address;
+        const older = buildEntry({ id: 'older', endDate: CONNECTION_TIME_BYOE + 100 });
+        const newer = buildEntry({ id: 'newer', account: otherBYOEAddress.Email, endDate: CONNECTION_TIME_BYOE + 500 });
+
+        expect(
+            getFinishedBYOEImport({
+                entries: [newer, older],
+                addresses: [...addresses, otherBYOEAddress],
+                feature: connectionFeature,
+            })?.byoeAddressID
+        ).toBe(otherBYOEAddress.ID);
     });
 
     it("ignores an import for an address that isn't BYOE", () => {
@@ -557,15 +581,13 @@ describe('getFinishedBYOEImportOutcome', () => {
         const protonAccount = buildEntry({ id: 'proton', account: protonAddress.Email });
 
         expect(
-            getFinishedBYOEImportOutcome({
+            getOutcome({
                 entries: [otherGmailAccount, nonBYOEAddress, protonAccount],
                 addresses,
                 feature: connectionFeature,
             })
         ).toBeUndefined();
-        expect(
-            getFinishedBYOEImportOutcome({ entries: [buildEntry()], addresses, feature: connectionFeature })
-        ).toBeDefined();
+        expect(getOutcome({ entries: [buildEntry()], addresses, feature: connectionFeature })).toBeDefined();
     });
 
     it('ignores an import that ended before the connection', () => {
@@ -575,11 +597,9 @@ describe('getFinishedBYOEImportOutcome', () => {
         });
         const justBefore = buildEntry({ id: 'just-before', endDate: CONNECTION_TIME_BYOE - 1 });
 
+        expect(getOutcome({ entries: [lastYear, justBefore], addresses, feature: connectionFeature })).toBeUndefined();
         expect(
-            getFinishedBYOEImportOutcome({ entries: [lastYear, justBefore], addresses, feature: connectionFeature })
-        ).toBeUndefined();
-        expect(
-            getFinishedBYOEImportOutcome({
+            getOutcome({
                 entries: [buildEntry({ endDate: CONNECTION_TIME_BYOE })],
                 addresses,
                 feature: connectionFeature,
@@ -595,8 +615,8 @@ describe('getFinishedBYOEImportOutcome', () => {
     ])('ignores everything when $name', ({ feature }) => {
         const entry = buildEntry();
 
-        expect(getFinishedBYOEImportOutcome({ entries: [entry], addresses, feature })).toBeUndefined();
-        expect(getFinishedBYOEImportOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBeDefined();
+        expect(getOutcome({ entries: [entry], addresses, feature })).toBeUndefined();
+        expect(getOutcome({ entries: [entry], addresses, feature: connectionFeature })).toBeDefined();
     });
 
     it("counts the person's own import of the connected account like the BYOE one", () => {
@@ -607,7 +627,7 @@ describe('getFinishedBYOEImportOutcome', () => {
             { summary: buildSummary(report.ID, ImportType.CALENDAR, ApiImporterState.FAILED), report },
         ];
 
-        expect(getFinishedBYOEImportOutcome({ entries, addresses, feature: connectionFeature })).toBe('done');
+        expect(getOutcome({ entries, addresses, feature: connectionFeature })).toBe('done');
     });
 
     it.each([
@@ -616,11 +636,9 @@ describe('getFinishedBYOEImportOutcome', () => {
         { name: 'paused', state: ApiImporterState.PAUSED },
         { name: 'delayed', state: ApiImporterState.DELAYED },
     ])('has no outcome while the mail part is $name', ({ state }) => {
+        expect(getOutcome({ entries: [buildEntry({ state })], addresses, feature: connectionFeature })).toBeUndefined();
         expect(
-            getFinishedBYOEImportOutcome({ entries: [buildEntry({ state })], addresses, feature: connectionFeature })
-        ).toBeUndefined();
-        expect(
-            getFinishedBYOEImportOutcome({
+            getOutcome({
                 entries: [buildEntry({ state: ApiImporterState.DONE })],
                 addresses,
                 feature: connectionFeature,
@@ -629,10 +647,8 @@ describe('getFinishedBYOEImportOutcome', () => {
     });
 
     it('has no outcome when the report has no mail part yet', () => {
-        expect(getFinishedBYOEImportOutcome({ entries: [], addresses, feature: connectionFeature })).toBeUndefined();
-        expect(
-            getFinishedBYOEImportOutcome({ entries: [buildEntry()], addresses, feature: connectionFeature })
-        ).toBeDefined();
+        expect(getOutcome({ entries: [], addresses, feature: connectionFeature })).toBeUndefined();
+        expect(getOutcome({ entries: [buildEntry()], addresses, feature: connectionFeature })).toBeDefined();
     });
 
     it('ignores non-mail summaries', () => {
@@ -643,9 +659,9 @@ describe('getFinishedBYOEImportOutcome', () => {
             { summary: buildSummary(report.ID, ImportType.DRIVE, ApiImporterState.DONE), report },
         ];
 
-        expect(getFinishedBYOEImportOutcome({ entries, addresses, feature: connectionFeature })).toBeUndefined();
+        expect(getOutcome({ entries, addresses, feature: connectionFeature })).toBeUndefined();
         expect(
-            getFinishedBYOEImportOutcome({
+            getOutcome({
                 entries: [
                     ...entries,
                     { summary: buildSummary(report.ID, ImportType.MAIL, ApiImporterState.DONE), report },
@@ -668,12 +684,8 @@ describe('getFinishedBYOEImportOutcome', () => {
             state: ApiImporterState.DONE,
         });
 
-        expect(
-            getFinishedBYOEImportOutcome({ entries: [running], addresses, feature: connectionFeature })
-        ).toBeUndefined();
-        expect(
-            getFinishedBYOEImportOutcome({ entries: [running, finished], addresses, feature: connectionFeature })
-        ).toBe('done');
+        expect(getOutcome({ entries: [running], addresses, feature: connectionFeature })).toBeUndefined();
+        expect(getOutcome({ entries: [running, finished], addresses, feature: connectionFeature })).toBe('done');
     });
 });
 
@@ -716,7 +728,7 @@ describe('fetchSendersIfStillDue', () => {
     const mockApi = vi.fn();
 
     const fetchSenders = () => {
-        return fetchSendersIfStillDue(mockDispatch, mockApi, FeatureCode.BYOEInboxCleanupSpotlight);
+        return fetchSendersIfStillDue(mockDispatch, mockApi, FeatureCode.BYOEInboxCleanupSpotlight, BYOE_ADDRESS_ID);
     };
 
     beforeEach(() => {
@@ -726,10 +738,11 @@ describe('fetchSendersIfStillDue', () => {
         mockDispatch.mockResolvedValue({ [FeatureCode.BYOEInboxCleanupSpotlight]: { Value: true } });
     });
 
-    it('reads the code it is given fresh, then loads and returns the senders', async () => {
+    it("reads the code it is given fresh, then loads and returns the address's senders", async () => {
         mockSubscriptionsResponse(mockApi, senders);
 
         await expect(fetchSenders()).resolves.toEqual(senders);
+        expect(mockApi.mock.calls[0][0]).toMatchObject({ params: { AddressIDs: [BYOE_ADDRESS_ID] } });
         expect(fetchFeatures).toHaveBeenCalledWith([FeatureCode.BYOEInboxCleanupSpotlight], {
             cache: CacheType.None,
         });

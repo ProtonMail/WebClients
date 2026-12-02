@@ -35,13 +35,18 @@ export const BYOE_INBOX_CLEANUP_SENDERS_QUERY =
     'PageSize=100&Active=1&Spam=0&Sort[LastReadTime]=ASC&Sort[UnreadMessageCount]=DESC&Sort[ID]=DESC';
 
 /**
- * Reads one page only: the next page is rejected by the server when the last sender of this one was never read.
+ * Reads the senders of the given address only, one page only: the next page is rejected by the server when the last
+ * sender of this one was never read.
  * Rejects when the request fails, so the caller can tell a failure apart from there being no senders.
  */
-export const getBYOEInboxCleanupSenders = async (api: Api): Promise<NewsletterSubscription[]> => {
-    const { NewsletterSubscriptions } = await getSilentApi(api)<GetNewsletterSubscriptionsApiResponse>(
-        getNewsletterSubscription({ paginationString: BYOE_INBOX_CLEANUP_SENDERS_QUERY })
-    );
+export const getBYOEInboxCleanupSenders = async (
+    api: Api,
+    byoeAddressID: string
+): Promise<NewsletterSubscription[]> => {
+    const { NewsletterSubscriptions } = await getSilentApi(api)<GetNewsletterSubscriptionsApiResponse>({
+        ...getNewsletterSubscription({ paginationString: BYOE_INBOX_CLEANUP_SENDERS_QUERY }),
+        params: { AddressIDs: [byoeAddressID] },
+    });
 
     const oneClickSenders = NewsletterSubscriptions.filter((subscription) => {
         return !!subscription.UnsubscribeMethods.OneClick;
@@ -200,7 +205,13 @@ interface ReportEntry {
 
 type BYOEInboxCleanupImportOutcome = 'done' | 'failed';
 
-interface GetFinishedBYOEImportOutcomeOptions {
+interface FinishedBYOEImport {
+    outcome: BYOEInboxCleanupImportOutcome;
+    /** The BYOE address the mail was imported into */
+    byoeAddressID: string;
+}
+
+interface GetFinishedBYOEImportOptions {
     entries: ReportEntry[];
     addresses: Address[];
     feature: Feature<boolean> | undefined;
@@ -220,42 +231,41 @@ const getMailOutcome = (summary: ReportSummary): BYOEInboxCleanupImportOutcome |
 };
 
 /**
- * How the finished mail import into a BYOE address that ended at or after the feature value was last set ended.
+ * The latest finished mail import into a BYOE address that ended at or after the feature value was last set: how it
+ * ended and which address it was for, so the cleanup only offers the senders of the address just connected.
  * A report's end time is set when it's created, so only the mail summary's state says it has finished.
  * The server doesn't record how an import was started, so the person's own import of the same account counts too.
  */
-export const getFinishedBYOEImportOutcome = ({
+export const getFinishedBYOEImport = ({
     entries,
     addresses,
     feature,
-}: GetFinishedBYOEImportOutcomeOptions): BYOEInboxCleanupImportOutcome | undefined => {
+}: GetFinishedBYOEImportOptions): FinishedBYOEImport | undefined => {
     const connectionTimeBYOE = feature?.UpdateTime;
     if (feature?.Value !== true || typeof connectionTimeBYOE !== 'number') {
         return undefined;
     }
 
-    const byoeEmails = new Set(
-        addresses.filter(getIsBYOEAddress).map(({ Email }) => {
-            return canonicalizeEmail(Email);
+    const byoeAddressIDsByEmail = new Map(
+        addresses.filter(getIsBYOEAddress).map(({ Email, ID }) => {
+            return [canonicalizeEmail(Email), ID];
         })
     );
 
-    let latestOutcome: BYOEInboxCleanupImportOutcome | undefined;
+    let latestImport: FinishedBYOEImport | undefined;
     let latestEndDate = Number.NEGATIVE_INFINITY;
     for (const { summary, report } of entries) {
         const outcome = getMailOutcome(summary);
+        const byoeAddressID = byoeAddressIDsByEmail.get(canonicalizeEmail(report.account));
         const isLatestMatch =
-            outcome &&
-            report.endDate >= connectionTimeBYOE &&
-            byoeEmails.has(canonicalizeEmail(report.account)) &&
-            report.endDate > latestEndDate;
+            outcome && byoeAddressID && report.endDate >= connectionTimeBYOE && report.endDate > latestEndDate;
         if (isLatestMatch) {
-            latestOutcome = outcome;
+            latestImport = { outcome, byoeAddressID };
             latestEndDate = report.endDate;
         }
     }
 
-    return latestOutcome;
+    return latestImport;
 };
 
 /** The per-user codes that say the BYOE cleanup window or its Mailing lists spotlight is due after a BYOE import */
@@ -280,19 +290,20 @@ export const fetchIsBYOEFeatureDue = async (dispatch: MailDispatch, featureCode:
 };
 
 /**
- * Reads the code fresh and, if it's still due, loads the cleanup's senders. Resolves to `undefined` when it's no longer
- * due, and to an empty list when there are no senders. Either request failing rejects, so a failure is never taken for
- * "no senders". The senders load last, so the list is current when it's shown.
+ * Reads the code fresh and, if it's still due, loads the cleanup's senders for the given address. Resolves to
+ * `undefined` when it's no longer due, and to an empty list when there are no senders. Either request failing rejects,
+ * so a failure is never taken for "no senders". The senders load last, so the list is current when it's shown.
  */
 export const fetchSendersIfStillDue = async (
     dispatch: MailDispatch,
     api: Api,
-    featureCode: BYOEImportFeatureCode
+    featureCode: BYOEImportFeatureCode,
+    byoeAddressID: string
 ): Promise<NewsletterSubscription[] | undefined> => {
     const isStillDue = await fetchIsBYOEFeatureDue(dispatch, featureCode);
     if (!isStillDue) {
         return undefined;
     }
 
-    return getBYOEInboxCleanupSenders(api);
+    return getBYOEInboxCleanupSenders(api, byoeAddressID);
 };

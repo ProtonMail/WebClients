@@ -15,13 +15,13 @@ import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
 import type { BYOEImportFeatureCode } from '../helpers/byoeInboxCleanup';
-import { clearBYOEFeature, fetchSendersIfStillDue, getFinishedBYOEImportOutcome } from '../helpers/byoeInboxCleanup';
+import { clearBYOEFeature, fetchSendersIfStillDue, getFinishedBYOEImport } from '../helpers/byoeInboxCleanup';
 import { useMailDispatch } from '../store/hooks';
 
 /**
  * Returns the inbox cleanup's senders once the import into a newly connected BYOE address has finished, onboarding is
- * done and `canShow` is true, and `undefined` until then. Shared by the cleanup window and the Mailing lists spotlight,
- * each with its own feature code.
+ * done and `canShow` is true, and `undefined` until then. Only that address's senders are offered. Shared by the cleanup
+ * window and the Mailing lists spotlight, each with its own feature code.
  *
  * Something is due while its feature value is true. Connecting BYOE sets it, and its update time matches the import.
  * This hook clears it when the import failed or there are no senders; otherwise the caller clears it once it has shown.
@@ -47,9 +47,9 @@ const useFinishedBYOEImportSenders = (
     const hasHandledRef = useRef(false);
 
     const isDue = isCleanupEnabled && feature?.Value === true;
-    const importOutcome = isDue
-        ? getFinishedBYOEImportOutcome({ entries: reportEntries, addresses, feature })
-        : undefined;
+    const finishedImport = isDue ? getFinishedBYOEImport({ entries: reportEntries, addresses, feature }) : undefined;
+    const importOutcome = finishedImport?.outcome;
+    const byoeAddressID = finishedImport?.byoeAddressID;
     const isOnboardingDone = welcomeFlags.isDone;
 
     useEffect(() => {
@@ -59,7 +59,7 @@ const useFinishedBYOEImportSenders = (
     }, [isDue, reportsLoading, easySwitchDispatch]);
 
     useEffect(() => {
-        if (!importOutcome || hasHandledRef.current) {
+        if (!importOutcome || !byoeAddressID || hasHandledRef.current) {
             return;
         }
 
@@ -77,7 +77,7 @@ const useFinishedBYOEImportSenders = (
         let isCancelled = false;
 
         const loadSenders = async () => {
-            const subscriptions = await fetchSendersIfStillDue(dispatch, api, featureCode);
+            const subscriptions = await fetchSendersIfStillDue(dispatch, api, featureCode, byoeAddressID);
             if (isCancelled || !subscriptions) {
                 return;
             }
@@ -97,7 +97,7 @@ const useFinishedBYOEImportSenders = (
         return () => {
             isCancelled = true;
         };
-    }, [importOutcome, isOnboardingDone, canShow, featureCode, dispatch, api]);
+    }, [importOutcome, byoeAddressID, isOnboardingDone, canShow, featureCode, dispatch, api]);
 
     return senders;
 };
