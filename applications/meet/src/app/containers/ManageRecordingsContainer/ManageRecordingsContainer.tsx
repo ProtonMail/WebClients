@@ -12,6 +12,7 @@ import TableHeader from '@proton/components/components/table/TableHeader';
 import TableRow from '@proton/components/components/table/TableRow';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 import { IcArrowLeft } from '@proton/icons/icons/IcArrowLeft';
+import { IcMeetTrash } from '@proton/icons/icons/IcMeetTrash';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
@@ -30,6 +31,7 @@ import { shortHumanSize } from '@proton/shared/lib/helpers/humanSize';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { ConfirmationModal } from '../../components/ConfirmationModal/ConfirmationModal';
+import { IconBadge } from '../../components/ConfirmationModal/IconBadge';
 import { PageHeader } from '../../components/PageHeader/PageHeader';
 import { useRecordingDownload } from '../../hooks/useMeetingRecorder/hooks/useRecordingDownload';
 import {
@@ -228,6 +230,7 @@ export const ManageRecordingsContainer = () => {
 
                 {recordingToDelete && (
                     <ConfirmationModal
+                        icon={<IconBadge color="red" Icon={IcMeetTrash} />}
                         title={c('Title').t`Delete recording?`}
                         message={c('Info')
                             .t`This recording will be permanently deleted from this device. This action cannot be undone.`}

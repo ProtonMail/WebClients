@@ -4,16 +4,16 @@ import { c } from 'ttag';
 
 import { AnnouncementPriority } from '@proton/components/components/liveAnnouncer/types';
 import { useAnnounce } from '@proton/components/components/liveAnnouncer/useAnnounce';
-import { IcArrowDownCircle } from '@proton/icons/icons/IcArrowDownCircle';
+import { IcMeetCheck } from '@proton/icons/icons/IcMeetCheck';
+import { IcMeetExclamationCircle } from '@proton/icons/icons/IcMeetExclamationCircle';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { clearRecording, selectRecording, selectRecordingStatus } from '@proton/meet/store/slices/recordingsSlice';
 import { getRecordingDurationBucket } from '@proton/meet/telemetry/buckets';
 import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
-import { isMobile } from '@proton/shared/lib/helpers/browser';
-import warningImg from '@proton/styles/assets/img/meet/warning-icon.svg';
 
 import { useLastRecordingDownload } from '../../../hooks/useMeetingRecorder/hooks/useLastRecordingDownload';
 import { ConfirmationModal } from '../../ConfirmationModal/ConfirmationModal';
+import { IconBadge } from '../../ConfirmationModal/IconBadge';
 import { announcementMessages } from '../../MeetingAnnouncer/messages';
 import { RecordingProcessingModal } from './RecordingProcessingModal';
 
@@ -38,18 +38,7 @@ export const RecordingDownloadModal = () => {
     if (status === 'error') {
         return (
             <ConfirmationModal
-                icon={
-                    <img
-                        className="w-custom h-custom"
-                        src={warningImg}
-                        alt=""
-                        style={
-                            isMobile()
-                                ? { '--w-custom': '3rem', '--h-custom': '3rem' }
-                                : { '--w-custom': '5rem', '--h-custom': '5rem' }
-                        }
-                    />
-                }
+                icon={<IconBadge color="red" Icon={IcMeetExclamationCircle} />}
                 title={c('Error').t`Couldn’t prepare the recording`}
                 message={c('Error').t`Something went wrong while saving it.`}
                 primaryText={c('Action').t`Close`}
@@ -93,7 +82,7 @@ export const RecordingDownloadModal = () => {
 
     return (
         <ConfirmationModal
-            icon={<IcArrowDownCircle size={15} />}
+            icon={<IconBadge color="green" Icon={IcMeetCheck} />}
             title={c('Title').t`Your recording is ready`}
             primaryText={c('Action').t`Download`}
             onPrimaryAction={handleDownload}
