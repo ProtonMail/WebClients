@@ -14,7 +14,6 @@ import Prompt from '@proton/components/components/prompt/Prompt';
 import { useHasInboxDesktopInAppPayments } from '@proton/components/containers/desktop/useHasInboxDesktopInAppPayments';
 import InAppPurchaseModal from '@proton/components/containers/payments/subscription/InAppPurchaseModal';
 import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
-import { usePaidUsersNudgeTelemetry } from '@proton/offers/topnavbar/TopNavbarPostSignupPromo/PaidUsersNudge/hooks/usePaidUsersNudgeTelemetry';
 import { useDrivePostSignupOneDollarTelemetry } from '@proton/offers/topnavbar/TopNavbarPostSignupPromo/PostSignupOneDollar/DrivePostSignupOneDollar/useDrivePostSignupOneDollarTelemetry';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import type {
@@ -22,7 +21,7 @@ import type {
     SubscriptionOverridableStep,
 } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
 import type { BillingAddressExtended } from '@proton/payments/core/billing-address/billing-address';
-import { COUPON_CODES, PLANS } from '@proton/payments/core/constants';
+import { COUPON_CODES, type PLANS } from '@proton/payments/core/constants';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { FreeSubscription, PaymentStatus } from '@proton/payments/core/interface';
 import { getHas2025OfferCoupon } from '@proton/payments/core/subscription/helpers';
@@ -86,7 +85,6 @@ const SubscriptionModal = ({
     const [initialCheckRefusal, setInitialCheckRefusal] = useState<string>();
 
     const { sendReportDrivePostSignup } = useDrivePostSignupOneDollarTelemetry();
-    const { sendDrivePurchaseReport } = usePaidUsersNudgeTelemetry({ plan: PLANS.DRIVE });
 
     if (isCheckoutBlockedByStoreSubscriptions(multiSubscriptionContext, getRequestedPlanName(subscriptionProps))) {
         return <InAppPurchaseModal subscription={subscription} {...modalState} />;
@@ -118,8 +116,6 @@ const SubscriptionModal = ({
                 event: TelemetryMailDrivePostSignupOneDollarEvents.userSubscribed,
                 dimensions: {},
             });
-        } else if (rest?.coupon === COUPON_CODES.ANNUALOFFER25 || rest?.coupon === COUPON_CODES.ANNUALOFFER33) {
-            sendDrivePurchaseReport();
         }
     };
 
