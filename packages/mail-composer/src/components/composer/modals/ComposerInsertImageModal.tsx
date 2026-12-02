@@ -62,7 +62,7 @@ const ComposerInsertImageModal = ({ files, onSelect, onClose, mailSettings, canS
 
     return (
         <ComposerInnerModal
-            title={c('Info').ngettext(msgid`Insert image`, `Insert images`, files.length)}
+            title={c('Title').ngettext(msgid`Insert image`, `Insert images`, files.length)}
             onCancel={onClose}
             submitActions={actions}
         >

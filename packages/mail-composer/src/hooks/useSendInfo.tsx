@@ -388,7 +388,11 @@ export const useUpdateGroupSendInfo = (
                 .map(({ contact }) => contact);
             const totalContactsResign = contactsResign.length;
             if (totalContactsResign) {
-                const title = c('Title').ngettext(msgid`Re-sign contact`, `Re-sign contacts`, totalContactsResign);
+                const title = c('Modal title').ngettext(
+                    msgid`Re-sign contact`,
+                    `Re-sign contacts`,
+                    totalContactsResign
+                );
                 const contactNames = contactsResign.map(({ contactName }) => contactName).join(', ');
                 const contactAddresses = contactsResign.map(({ emailAddress }) => emailAddress).join(', ');
 

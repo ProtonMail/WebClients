@@ -101,7 +101,7 @@ export const ConfirmMoveManyItems: FC<
                                     )}
 
                                     {hasSecureLinks &&
-                                        c('Info').ngettext(
+                                        c('Bulk action info').ngettext(
                                             msgid`Moving an item to another vault will erase its secure links.`,
                                             `Moving items to another vault will erase their secure links.`,
                                             count
