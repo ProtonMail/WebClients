@@ -6,7 +6,6 @@ import { Tabs } from '@proton/components/components/tabs/Tabs';
 import SettingsSectionExtraWide from '@proton/components/containers/account/SettingsSectionExtraWide';
 import type { EntitlementChecksForOrgAndUser } from '@proton/payments/core/entitlements/interface';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
-import { hasOrganizationSetup, hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organization';
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
 import isTruthy from '@proton/utils/isTruthy';
 
@@ -14,52 +13,41 @@ import { OrganizationEvents } from '../Organization/OrganizationEvents';
 import { PassEvents } from '../Pass/PassEvents';
 import { VPNEvents } from '../VPN/VPNEvents';
 import ActivityMonitorEvents from './ActivityMonitorEvents';
+import { getMonitoringAvailability } from './getMonitoringAvailability';
 
 interface Props {
     organization?: OrganizationExtended;
     entitlements: EntitlementChecksForOrgAndUser;
 }
 
-const getTabPermissions = (
-    organization: OrganizationExtended | undefined,
-    entitlements: EntitlementChecksForOrgAndUser
-) => {
-    const hasOrganizationSetupOrKey = hasOrganizationSetupWithKeys(organization) || hasOrganizationSetup(organization);
-    const isB2B = entitlements.isB2B;
-
-    return {
-        canDisplayAccountEvents: hasOrganizationSetupOrKey || isB2B,
-        canDisplayB2BOrganizationEvents: hasOrganizationSetupOrKey,
-        canDisplayB2BLogsVPN: entitlements.hasVpnActivityMonitor && !!organization,
-        canDisplayB2BLogsPass: entitlements.hasPassActivityMonitor && !!organization,
-    };
-};
-
 const ActivityMonitorDashboard = ({ organization, entitlements }: Props) => {
     const [activeTab, setActiveTab] = useState(0);
-    const tabPermissions = useMemo(() => getTabPermissions(organization, entitlements), [organization, entitlements]);
+    const monitoring = useMemo(
+        () => getMonitoringAvailability({ organization, entitlements }),
+        [organization, entitlements]
+    );
 
     const tabs = useMemo(
         () =>
             [
-                tabPermissions.canDisplayAccountEvents && {
+                monitoring.accounts && {
                     title: c('Accounts').t`Accounts`,
                     content: <ActivityMonitorEvents />,
                 },
-                tabPermissions.canDisplayB2BOrganizationEvents && {
+                monitoring.organization && {
                     title: c('Organization').t`Organization`,
                     content: <OrganizationEvents />,
                 },
-                tabPermissions.canDisplayB2BLogsVPN && {
+                monitoring.vpnGateways && {
                     title: c('VPN Gateways').t`VPN Gateways`,
                     content: <VPNEvents />,
                 },
-                tabPermissions.canDisplayB2BLogsPass && {
+                monitoring.pass && {
                     title: PASS_APP_NAME,
                     content: <PassEvents upgradeRequired={false} />,
                 },
             ].filter(isTruthy),
-        [tabPermissions]
+        [monitoring]
     );
 
     return (

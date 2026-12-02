@@ -6,6 +6,9 @@
     "exports": {
         "./accessControl/AccessControlSettingsSection": "./accessControl/AccessControlSettingsSection.tsx",
         "./b2bDashboard/ActivityMonitor/ActivityMonitorDashboard": "./b2bDashboard/ActivityMonitor/ActivityMonitorDashboard.tsx",
+        "./b2bDashboard/ActivityMonitor/ActivityMonitorEvents": "./b2bDashboard/ActivityMonitor/ActivityMonitorEvents.tsx",
+        "./b2bDashboard/ActivityMonitor/getMonitoringAvailability": "./b2bDashboard/ActivityMonitor/getMonitoringAvailability.ts",
+        "./b2bDashboard/Organization/OrganizationEvents": "./b2bDashboard/Organization/OrganizationEvents.tsx",
         "./b2bDashboard/Pass/PassEvents": "./b2bDashboard/Pass/PassEvents.tsx",
         "./b2bDashboard/VPN/api": "./b2bDashboard/VPN/api.ts",
         "./b2bDashboard/VPN/helpers": "./b2bDashboard/VPN/helpers.ts",
