@@ -46,6 +46,11 @@ export default createOxlintConfig({
                 message: '@proton/components must not import @proton/mail-settings.',
             },
             {
+                // Depends on this package; apps pass `TopNavbarUpsell` to `PrivateHeader` themselves.
+                group: ['@proton/offers', '@proton/offers/*'],
+                message: '@proton/components must not import @proton/offers.',
+            },
+            {
                 // Depends on this package; apps pass the organization startup modal in themselves.
                 group: ['@proton/organization', '@proton/organization/*'],
                 message: '@proton/components must not import @proton/organization.',

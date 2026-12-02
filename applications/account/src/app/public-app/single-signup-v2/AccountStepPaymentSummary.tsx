@@ -7,11 +7,11 @@ import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import Info from '@proton/components/components/link/Info';
 import Price from '@proton/components/components/price/Price';
 import Time from '@proton/components/components/time/Time';
-import { getDealDurationText } from '@proton/components/containers/offers/helpers/offerCopies';
 import {
     PlanCardFeatureList,
     PlanCardFeaturesIntro,
 } from '@proton/components/containers/payments/subscription/PlanCardFeatures';
+import { getDealDurationText } from '@proton/offers/helpers/offerCopies';
 import { createCheckoutView } from '@proton/payments-ui/ui/headless-checkout/checkout-view';
 import { ADDON_PREFIXES, TRIAL_DURATION_DAYS } from '@proton/payments/core/constants';
 import type { CouponConfigMetadata } from '@proton/payments/core/coupon-config/interface';

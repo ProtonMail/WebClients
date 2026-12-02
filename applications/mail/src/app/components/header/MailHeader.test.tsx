@@ -46,7 +46,7 @@ const user = {
 } as UserModel;
 
 // Mock offer config file because it is supposed to change a lot
-vi.mock('@proton/components/containers/offers/hooks/useOfferConfig', () => ({
+vi.mock('@proton/offers/hooks/useOfferConfig', () => ({
     __esModule: true,
     default: vi.fn(() => [undefined, false]),
 }));

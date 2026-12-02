@@ -1,4 +1,4 @@
-import type { OfferConfig } from '@proton/components/containers/offers/interface';
+import type { OfferConfig } from '@proton/offers/interface';
 import { type ADDON_NAMES, COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import { getHas2025OfferCoupon, getIsB2BAudienceFromSubscription } from '@proton/payments/core/subscription/helpers';

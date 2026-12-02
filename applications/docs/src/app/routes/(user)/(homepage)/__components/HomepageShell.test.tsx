@@ -70,6 +70,7 @@ vi.mock('@proton/components/containers/heading/PrivateHeader', () => ({
   default: vi.fn(({ userDropdown }: { userDropdown: ReactNode }) => <header>Private header {userDropdown}</header>),
 }))
 vi.mock('@proton/components/containers/heading/UserDropdown', () => ({ default: () => 'User dropdown' }))
+vi.mock('@proton/offers/topnavbar/TopNavbarUpsell', () => ({ default: () => 'Upsell' }))
 vi.mock('@proton/components/hooks/useAppTitle', () => ({ __esModule: true, default: vi.fn() }))
 vi.mock('@proton/app-context/useConfig', () => ({
   useConfig: () => ({ APP_VERSION: '1.0.0', CLIENT_TYPE: 1 }),
@@ -101,7 +102,7 @@ describe('HomepageShell', () => {
     expect(screen.getByRole('banner')).toHaveTextContent('Private header User dropdown')
     expect(vi.mocked(PrivateHeader).mock.lastCall?.[0]).toEqual(
       expect.objectContaining({
-        app: 'proton-drive',
+        upsellButton: expect.objectContaining({ props: { app: 'proton-drive' } }),
         hideMenuButton: true,
         isSmallViewport: false,
         className: expect.stringContaining('!contents'),

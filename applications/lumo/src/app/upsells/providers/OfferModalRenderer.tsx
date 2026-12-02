@@ -1,8 +1,8 @@
 import React from 'react';
 
-import OfferModal from '@proton/components/containers/offers/components/OfferModal';
-import useOfferModal from '@proton/components/containers/offers/hooks/useOfferModal';
-import type { OfferConfig } from '@proton/components/containers/offers/interface';
+import OfferModal from '@proton/offers/components/OfferModal';
+import useOfferModal from '@proton/offers/hooks/useOfferModal';
+import type { OfferConfig } from '@proton/offers/interface';
 
 import LumoPlusBackdropOverlay from '../LumoPlusBackdropOverlay';
 

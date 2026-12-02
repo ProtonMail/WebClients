@@ -2,7 +2,7 @@
 
 Server-driven in-app offer delivery for Proton web applications. The backend picks one campaign via `inapp/evaluate`; the client renders it and reports events.
 
-> **Status: POC.** An independent channel that **permanently coexists** with the legacy client-configured offers system ([`../components/containers/offers`](../components/containers/offers/README.md)) — it does not replace it. Pass keeps its own saga-based implementation untouched.
+> **Status: POC.** An independent channel that **permanently coexists** with the legacy client-configured offers system ([`@proton/offers`](../offers/README.md)) — it does not replace it. Pass keeps its own saga-based implementation untouched.
 >
 > - **Legacy offers** — _what plan/price to sell_. Client-decided from local configuration and eligibility checks.
 > - **This package** — _what message to surface_. Backend-decided; the client only renders and reports.

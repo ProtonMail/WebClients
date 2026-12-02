@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
-import { useBlackFriday2026 } from '@proton/components/containers/offers/operations/blackFriday2026configs';
 import { IcBriefcase } from '@proton/icons/icons/IcBriefcase';
+import { useBlackFriday2026 } from '@proton/offers/operations/blackFriday2026configs';
 import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import { getAppSpace, getSpace } from '@proton/shared/lib/user/storage';
 

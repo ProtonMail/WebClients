@@ -51,6 +51,7 @@ import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { useContactGroups } from '@proton/mail/store/labels/hooks';
 import { OfferTopBanner } from '@proton/offers-delivery/components/OfferTopBanner';
 import { useOfferNavbarEntry } from '@proton/offers-delivery/components/useOfferNavbarEntry';
+import TopNavbarUpsell from '@proton/offers/topnavbar/TopNavbarUpsell';
 import PendingInvitationTopBanner from '@proton/settings/containers/pendingInvitations/PendingInvitationTopBanner';
 import { emailToAttendee } from '@proton/shared/lib/calendar/attendees';
 import { MAXIMUM_DATE, MINIMUM_DATE, VIEWS } from '@proton/shared/lib/calendar/constants';
@@ -560,7 +561,6 @@ const CalendarContainerView = ({
     ) : (
         <>
             <PrivateHeader
-                app={APPS.PROTONCALENDAR}
                 userDropdown={<UserDropdown app={APPS.PROTONCALENDAR} />}
                 floatingButton={
                     !isSearchView && (
@@ -574,8 +574,7 @@ const CalendarContainerView = ({
                 onToggleExpand={onToggleExpand}
                 isSmallViewport={viewportWidth['<=small']}
                 actionArea={isDrawerApp ? null : toolbar}
-                hideUpsellButton={isBookingActive}
-                upsellButton={offerNavbarItem}
+                upsellButton={offerNavbarItem ?? (!isBookingActive && <TopNavbarUpsell app={APPS.PROTONCALENDAR} />)}
                 settingsButton={
                     <QuickSettingsAppButton aria-expanded={isAppInView(DRAWER_NATIVE_APPS.QUICK_SETTINGS, appInView)} />
                 }
