@@ -13,7 +13,6 @@ import { addSentryBreadcrumb, getSentryError, traceError } from '@proton/shared/
 import type { TelemetryDocsHomepageEvents } from '@proton/shared/lib/api/telemetry'
 import { type ReactNode, useCallback, useMemo } from 'react'
 
-import { HomepageDependenciesProvider } from '~/homepage'
 import { useApplication } from '~/utils/application-context'
 import { useBulkMoveEnabled, useBulkTrashEnabled } from '~/utils/flags'
 import { getCoreEventSubscriber } from '~/drive-sdk/core-event-subscriber'
@@ -22,6 +21,7 @@ import { useHomepageLocalization } from '../__utils/useHomepageLocalization'
 import { useHomepageStorage } from '../__utils/useHomepageStorage'
 import { useHomepageAppVersion } from '../__utils/useHomepageAppVersion'
 import { useHomepageNavigation } from '../__utils/useHomepageNavigation'
+import { useHomepageModule } from '../__utils/useHomepageModule'
 import { toHomepageDateFormat } from '../__utils/toHomepageDateFormat'
 import { useHomepageInvitations } from './HomepageInvitations'
 import { withNotificationAction } from './withNotificationAction'
@@ -40,6 +40,7 @@ export type HomepageAdapterProps = { children: ReactNode }
  * when what they return changes.
  */
 export function HomepageAdapter({ children }: HomepageAdapterProps) {
+  const { HomepageDependenciesProvider } = useHomepageModule()
   const application = useApplication()
   const api = useApi()
   const { createNotification } = useNotifications()

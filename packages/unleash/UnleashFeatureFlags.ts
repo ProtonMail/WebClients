@@ -187,6 +187,7 @@ enum DocsFeatureFlag {
     DocsGatePrivateInviteAccess = 'DocsGatePrivateInviteAccess',
     DocsHomepageBulkMove = 'DocsHomepageBulkMove',
     DocsHomepageBulkTrash = 'DocsHomepageBulkTrash',
+    DocsHomepageModule = 'DocsHomepageModule',
     DocsODTEnabled = 'DocsODTEnabled',
     DocsOpenTracer = 'DocsOpenTracer',
     DocsPageBreaksEnabled = 'DocsPageBreaksEnabled',

@@ -3,14 +3,23 @@ import { createBrowserHistory } from 'history'
 import type { ReactNode } from 'react'
 import { Router } from 'react-router-dom'
 
+import { HomepageModuleProvider } from './useHomepageModule'
 import { useHomepageNavigation } from './useHomepageNavigation'
+
+// DocsHomepageModule is off in tests, so the local module's helpers run. The package's build imports
+// @protontech/drive-sdk, which Node can't load.
+vi.mock('@proton-docs/homepage', () => ({}))
 
 // As the app's history: under the user's `/u/N`.
 function renderNavigation(path: string) {
   window.history.replaceState(null, '', `/u/2${path}`)
   const history = createBrowserHistory({ basename: '/u/2' })
   const { result } = renderHook(useHomepageNavigation, {
-    wrapper: ({ children }: { children: ReactNode }) => <Router history={history}>{children}</Router>,
+    wrapper: ({ children }: { children: ReactNode }) => (
+      <Router history={history}>
+        <HomepageModuleProvider>{children}</HomepageModuleProvider>
+      </Router>
+    ),
   })
   return { result, history }
 }

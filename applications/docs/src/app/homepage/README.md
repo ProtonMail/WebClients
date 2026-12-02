@@ -2,6 +2,8 @@
 
 The purpose of this module is to provide a dependency-free implementation of Docs homepage. To achieve this goal, code duplicates are allowed. No code from outside of this path should be imported: no `@proton/*` package and no `~/` alias of the Docs app, only third-party packages (React, Ariakit, Zustand, `@protontech/drive-sdk`).
 
+The realtime repo publishes a copy of this module as `@proton-docs/homepage` (its `packages/homepage`), with the same exports. With the `DocsHomepageModule` flag, the homepage renders from that package instead: `HomepageModuleProvider` (`routes/(user)/(homepage)/__utils/useHomepageModule.tsx`) picks one when the page mounts, and the host takes every component and hook from it with `useHomepageModule()`. Both stylesheets load; the package's apply only inside its own root.
+
 Files inside this path import each other with relative paths, never through the `~/homepage` alias. Files outside this path import only from its public entry, `index.ts` (`~/homepage`), never from deeper paths.
 
 Drive SDK: the `ProtonDriveClient` instance (from `getDrive`) is injected by the host. Everything else (functions, enums, error classes, types) is imported from `@protontech/drive-sdk`, never from `@proton/drive`.

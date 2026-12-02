@@ -15,17 +15,9 @@ import { APPS } from '@proton/shared/lib/constants'
 import clsx from '@proton/utils/clsx'
 
 import { DocsQuickSettings } from '~/components/DocsQuickSettings'
-import {
-  HomepageHeader,
-  type HomepageHeaderActionsComponentProps,
-  type HomepageUserDropdownComponentProps,
-  HomepageLayout,
-  HomepageSidebar,
-  HomepageStyleScope,
-  SidebarStateProvider,
-  useHomepageTitle,
-} from '~/homepage'
+import type { HomepageHeaderActionsComponentProps, HomepageUserDropdownComponentProps } from '~/homepage'
 import { getDocsReportContextLines } from '~/utils/report-context'
+import { useHomepageModule } from '../__utils/useHomepageModule'
 
 export type HomepageShellProps = {
   children: ReactNode
@@ -80,6 +72,14 @@ function HomepageHeaderActions({ isNarrow }: HomepageHeaderActionsComponentProps
 
 /** The Proton parts of the homepage around the dependency-light homepage module, which lays out the page. */
 export function HomepageShell({ children }: HomepageShellProps) {
+  const {
+    HomepageHeader,
+    HomepageLayout,
+    HomepageSidebar,
+    HomepageStyleScope,
+    SidebarStateProvider,
+    useHomepageTitle,
+  } = useHomepageModule()
   useAppTitle(useHomepageTitle())
   const reportDescriptionContext = useReportDescriptionContext()
 
