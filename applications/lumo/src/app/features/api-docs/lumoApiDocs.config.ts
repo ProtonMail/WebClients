@@ -33,7 +33,7 @@ interface ApiDocParameter {
     default?: string;
 }
 
-interface ApiDocEndpoint {
+export interface ApiDocEndpoint {
     id: string;
     method: HttpMethod;
     /** Path segment after base URL, e.g. "/chat/completions" */
@@ -42,15 +42,16 @@ interface ApiDocEndpoint {
     openaiCompatible?: boolean;
     description: string;
     parameters?: ApiDocParameter[];
+    /** Single request sample; chat completions use `chatExamples` instead */
+    examples?: Record<CodeLang, string>;
 }
 
-interface ApiDocEndpointGroup {
+export interface ApiDocEndpointGroup {
     id: string;
     endpoints: ApiDocEndpoint[];
 }
 
 export interface LumoApiDocsSpec {
-    versionLabel: string;
     /** Shown in overview and used to build example request URLs */
     apiBaseUrl: string;
     endpointGroups: ApiDocEndpointGroup[];
@@ -62,8 +63,12 @@ export interface LumoApiDocsSpec {
     authExamples: Record<CodeLang, string>;
 }
 
+/** Placeholder: replace with the public Lumo Code site before launch. */
+export const LUMO_CODE_WEBSITE_URL = 'https://proton.me/lumo/code/';
+
+export const LUMO_CODE_INSTALL_COMMAND = `curl -fsSL ${LUMO_CODE_WEBSITE_URL}install.sh | sh`;
+
 export const LUMO_API_DOCS_SPEC: LumoApiDocsSpec = {
-    versionLabel: 'v1',
     apiBaseUrl: 'https://lumo-api.proton.me/v1',
     endpointGroups: [
         {
@@ -76,20 +81,20 @@ export const LUMO_API_DOCS_SPEC: LumoApiDocsSpec = {
                     status: 'ga',
                     openaiCompatible: true,
                     description:
-                        'Send a list of messages and receive a completion. Supports streaming, tool calls, vision, and multi-turn conversations. Fully compatible with the OpenAI chat completions schema — swap the base URL and header and you are done.',
+                        'Send a list of messages and get a completion. Supports streaming, tool calls, vision and multi-turn conversations. Works with the OpenAI chat completions schema: change the base URL and header.',
                     parameters: [
                         {
                             name: 'model',
                             type: 'string',
                             required: true,
-                            description: 'Model ID. `lumo-lite` or `lumo-max`',
+                            description: 'Model ID: `lumo-lite` or `lumo-max`.',
                         },
                         {
                             name: 'reasoning_effort',
                             type: 'string',
                             required: false,
                             description:
-                                'Valid values: `none`, `medium`, `high`, `max`. Not all models support different reasoning levels, but `none` always turns it off.',
+                                '`none`, `medium`, `high` or `max`. Not every model supports every level; `none` always turns reasoning off.',
                             default: 'none',
                         },
                         {
@@ -147,7 +152,37 @@ export const LUMO_API_DOCS_SPEC: LumoApiDocsSpec = {
                     path: '/models',
                     status: 'ga',
                     description:
-                        'Returns the list of models currently available via the API, including task affinities and context window sizes. No parameters required.',
+                        'Lists the models available in the API, with task affinities and context window sizes. No parameters.',
+                    examples: {
+                        curl: `curl https://lumo-api.proton.me/v1/models \\
+  -H "Authorization: Bearer $LUMO_API_KEY"`,
+                        python: `import os
+import requests
+
+r = requests.get(
+    "https://lumo-api.proton.me/v1/models",
+    headers={"Authorization": "Bearer " + os.environ["LUMO_API_KEY"]},
+    timeout=30,
+)
+r.raise_for_status()
+print(r.json())`,
+                        typescript: `const res = await fetch("https://lumo-api.proton.me/v1/models", {
+  headers: { "Authorization": "Bearer " + process.env.LUMO_API_KEY! },
+});
+console.log(await res.json());`,
+                        rust: `use reqwest::Client;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let res = Client::new()
+        .get("https://lumo-api.proton.me/v1/models")
+        .header("Authorization", format!("Bearer {}", std::env::var("LUMO_API_KEY")?))
+        .send()
+        .await?;
+    println!("{}", res.text().await?);
+    Ok(())
+}`,
+                    },
                 },
             ],
         },

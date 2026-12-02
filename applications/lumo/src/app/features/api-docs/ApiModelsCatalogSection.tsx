@@ -2,8 +2,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 
+import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
+import { ApiDocsSectionHeader, ApiTag } from './ApiDocsElements';
 import type { ApiModel } from './apiModels';
-import { getApiModelPricing, formatCredits } from './apiTokenPricing';
+import { formatCredits, getApiModelPricing } from './apiTokenPricing';
 
 import './ApiModelsCatalogSection.scss';
 
@@ -26,85 +28,86 @@ const modelCapabilities = (model: ApiModel) =>
         },
     ].filter((capability): capability is { id: string; label: string } => Boolean(capability));
 
-const HeadlinePrice = ({ label, amount }: { label: string; amount: number }) => (
-    <div className="api-docs-model-catalog-headline">
-        <div className="api-docs-model-catalog-headline-label lumo-label-small lumo-color-glyph-mid">{label}</div>
-        <div className="api-docs-model-catalog-headline-amount lumo-headline-small lumo-color-glyph">
-            {formatCredits(amount)}
-        </div>
-        <div className="api-docs-model-catalog-headline-unit lumo-label-small lumo-color-glyph-mid">{c(
-            'collider_2025: Label'
-        ).t`per 1M tokens`}</div>
+/** Models listed by the API but not offered in the docs yet. */
+const HIDDEN_MODEL_ID_PREFIXES = ['apertus'];
+
+const isListedModel = (model: ApiModel) => !HIDDEN_MODEL_ID_PREFIXES.some((prefix) => model.id.startsWith(prefix));
+
+const PriceRow = ({ label, amount }: { label: string; amount: number | null }) => (
+    <div className="flex flex-nowrap items-baseline justify-space-between gap-4">
+        <dt className="lumo-body-small lumo-color-glyph-mid">{label}</dt>
+        <dd className="m-0">
+            {amount === null ? (
+                <span className="lumo-body-small lumo-color-glyph-mid">{c('collider_2025: Label').t`Not billed`}</span>
+            ) : (
+                <span className="api-docs-model__price lumo-title-small lumo-color-glyph">{formatCredits(amount)}</span>
+            )}
+        </dd>
     </div>
 );
 
-const ModelCatalogCard = ({ model }: { model: ApiModel }) => {
-    const pricing = getApiModelPricing(model.id);
-    const capabilities = modelCapabilities(model);
-
+const ModelPricing = ({ modelId }: { modelId: string }) => {
+    const pricing = getApiModelPricing(modelId);
     return (
-        <article className="api-docs-model-catalog-card gap-y-0 mb-4 border radius-12 lumo-bg-panel">
-            <header className="api-docs-model-catalog-header">
-                <div className="flex flex-row flex-wrap items-baseline justify-space-between gap-2">
-                    <h3 className="api-docs-model-catalog-name m-0 lumo-title-medium lumo-color-glyph">{model.name}</h3>
-                    <code className="api-docs-model-catalog-id radius-4 lumo-font-mono lumo-color-glyph-mid lumo-bg-control-fill">
-                        {model.id}
-                    </code>
-                </div>
-                <p className="api-docs-model-catalog-description m-0 lumo-body-medium lumo-color-glyph-mid">
-                    {model.description}
-                </p>
-            </header>
-
-            <div className="api-docs-model-catalog-pricing">
-                {pricing ? (
-                    <>
-                        <div className="api-docs-model-catalog-headlines gap-4">
-                            <HeadlinePrice label={c('collider_2025: Label').t`Input`} amount={pricing.input} />
-                            <HeadlinePrice label={c('collider_2025: Label').t`Output`} amount={pricing.output} />
-                        </div>
-                        {pricing.cacheInput !== null ? (
-                            <div className="api-docs-model-catalog-cached lumo-body-small gap-2 pt-3 lumo-color-glyph-mid">
-                                <span>{c('collider_2025: Label').t`Cached input`}</span>
-                                <span className="api-docs-model-catalog-cached-amount lumo-color-glyph">
-                                    {formatCredits(pricing.cacheInput)}
-                                    <span className="api-docs-model-catalog-cached-unit lumo-label-medium lumo-color-glyph-mid">
-                                        {' / MTok'}
-                                    </span>
-                                </span>
-                            </div>
-                        ) : null}
-                    </>
-                ) : (
-                    <div className="api-docs-model-catalog-no-pricing lumo-body-medium lumo-color-glyph-mid">
-                        {c('collider_2025: Info').t`Pricing not yet listed`}
-                    </div>
-                )}
-            </div>
-
-            <footer className="api-docs-model-catalog-footer gap-y-2 gap-x-4">
-                <div className="api-docs-model-catalog-capabilities">
-                    {capabilities.map((capability) => (
-                        <span
-                            key={capability.id}
-                            className="api-docs-model-catalog-capability radius-4 lumo-label-small lumo-color-glyph-brand-text lumo-bg-control-fill"
-                        >
-                            {capability.label}
-                        </span>
-                    ))}
-                </div>
-                <div className="api-docs-model-catalog-context lumo-body-small">
-                    <span className="api-docs-model-catalog-context-label lumo-color-glyph-mid">{c(
-                        'collider_2025: Label'
-                    ).t`Context`}</span>
-                    <span className="api-docs-model-catalog-context-value lumo-font-mono lumo-color-glyph">
-                        {formatContextLength(model.maxContextLength)}
-                    </span>
-                </div>
-            </footer>
-        </article>
+        <div className="flex flex-column flex-nowrap gap-2 mt-auto p-3 radius-12 lumo-bg-control-fill-low">
+            <span className="lumo-label-small lumo-color-glyph-low">{c('collider_2025: Label')
+                .t`Price per 1M tokens`}</span>
+            {pricing ? (
+                <dl className="flex flex-column flex-nowrap gap-1 m-0">
+                    <PriceRow label={c('collider_2025: Label').t`Input`} amount={pricing.input} />
+                    <PriceRow label={c('collider_2025: Label').t`Output`} amount={pricing.output} />
+                    <PriceRow label={c('collider_2025: Label').t`Cached input`} amount={pricing.cacheInput} />
+                </dl>
+            ) : (
+                <p className="m-0 lumo-body-small lumo-color-glyph-mid">{c('collider_2025: Info').t`Not listed yet`}</p>
+            )}
+        </div>
     );
 };
+
+const ModelsList = ({ models }: { models: ApiModel[] }) => (
+    <ul className="api-docs-models unstyled w-full m-0">
+        {models.map((model) => {
+            const contextLength = formatContextLength(model.maxContextLength);
+            return (
+                <li
+                    key={model.id}
+                    className="flex flex-column flex-nowrap gap-4 p-4 border lumo-border radius-16 lumo-bg-panel-elevated"
+                >
+                    <div className="flex flex-nowrap items-start justify-space-between gap-3">
+                        <div className="flex flex-column flex-nowrap gap-0.5 min-w-0">
+                            <h3 className="m-0 lumo-title-medium lumo-color-glyph">{model.name}</h3>
+                            <code className="lumo-body-small lumo-font-mono lumo-color-glyph-mid">{model.id}</code>
+                        </div>
+                        <ApiTag tone="info">{c('collider_2025: Label').t`${contextLength} context`}</ApiTag>
+                    </div>
+                    <p className="m-0 lumo-body-medium lumo-color-glyph-mid">{model.description}</p>
+                    <span className="flex flex-wrap gap-1">
+                        {modelCapabilities(model).map((capability) => (
+                            <ApiTag key={capability.id}>{capability.label}</ApiTag>
+                        ))}
+                    </span>
+                    <ModelPricing modelId={model.id} />
+                </li>
+            );
+        })}
+    </ul>
+);
+
+const ModelsErrorState = ({ onRetry }: { onRetry: () => void }) => (
+    <div className="api-docs-models-error flex flex-column flex-nowrap items-center gap-3 text-center">
+        <span className="api-docs-models-error__icon flex items-center justify-center radius-16 lumo-color-glyph lumo-bg-control-fill-mid">
+            <LumoIcon name="CircleExclamationPoint" size={24} strokeWidth={1.4} aria-hidden />
+        </span>
+        <h3 className="m-0 lumo-title-medium lumo-color-glyph">{c('collider_2025: Title').t`Models could not load`}</h3>
+        <p className="m-0 lumo-body-medium lumo-color-glyph-mid">
+            {c('collider_2025: Info').t`Check your connection and try again. The rest of the docs still works.`}
+        </p>
+        <Button shape="solid" color="weak" onClick={onRetry}>
+            {c('collider_2025: Action').t`Retry`}
+        </Button>
+    </div>
+);
 
 export type ApiModelsCatalogStatus = 'loading' | 'success' | 'error';
 
@@ -116,42 +119,33 @@ export const ApiModelsCatalogSection = ({
     status: ApiModelsCatalogStatus;
     models: ApiModel[];
     onRetry: () => void;
-}) => (
-    <section id="models" className="api-docs-page-section-anchor mb-14">
-        <h2 className="mt-0 mb-2 lumo-title-large">{c('collider_2025: Title').t`Models & pricing`}</h2>
-        <p className="mt-0 mb-6 lumo-color-glyph-mid" style={{ lineHeight: 1.7, maxWidth: '44rem' }}>
-            {c('collider_2025: Info')
-                .t`Pass a model ID in your request. Prices are in credits per million tokens (MTok).`}
-        </p>
+}) => {
+    const listedModels = models.filter(isListedModel);
+    return (
+        <section id="models" className="api-docs-page-section-anchor flex flex-column flex-nowrap gap-6">
+            <ApiDocsSectionHeader
+                title={c('collider_2025: Title').t`Models & pricing`}
+                description={
+                    status === 'error'
+                        ? c('collider_2025: Info').t`Pass a model ID in your request. Prices in credits per 1M tokens.`
+                        : c('collider_2025: Info')
+                              .t`Pass a model ID in your request. You pay only for the tokens you use.`
+                }
+            />
 
-        {status === 'loading' && models.length === 0 ? (
-            <div className="p-4 border radius-12 lumo-color-glyph-mid">
-                {c('collider_2025: Info').t`Loading available models…`}
-            </div>
-        ) : null}
+            {status === 'error' ? <ModelsErrorState onRetry={onRetry} /> : null}
 
-        {status === 'error' ? (
-            <div className="flex items-center justify-space-between gap-3 p-4 border radius-12">
-                <span className="lumo-color-glyph-mid">{c('collider_2025: Error')
-                    .t`Available models could not be loaded.`}</span>
-                <Button size="small" color="weak" onClick={onRetry}>
-                    {c('collider_2025: Action').t`Retry`}
-                </Button>
-            </div>
-        ) : null}
+            {status === 'loading' && listedModels.length === 0 ? (
+                <p className="m-0 lumo-body-medium lumo-color-glyph-mid">{c('collider_2025: Info')
+                    .t`Loading available models…`}</p>
+            ) : null}
 
-        {status === 'success' && models.length === 0 ? (
-            <div className="p-4 border radius-12 lumo-color-glyph-mid">
-                {c('collider_2025: Info').t`No API models are currently available.`}
-            </div>
-        ) : null}
+            {status === 'success' && listedModels.length === 0 ? (
+                <p className="m-0 lumo-body-medium lumo-color-glyph-mid">{c('collider_2025: Info')
+                    .t`No API models are currently available.`}</p>
+            ) : null}
 
-        {models.length > 0 ? (
-            <div className="api-docs-model-catalog-grid gap-y-0 gap-x-4">
-                {models.map((model) => (
-                    <ModelCatalogCard key={model.id} model={model} />
-                ))}
-            </div>
-        ) : null}
-    </section>
-);
+            {status !== 'error' && listedModels.length > 0 ? <ModelsList models={listedModels} /> : null}
+        </section>
+    );
+};

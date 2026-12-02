@@ -1,12 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 
+import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
+
 import './ApiBaseUrlBar.scss';
 
-export const ApiBaseUrlBar = ({ url }: { url: string }) => {
+interface Props {
+    url: string;
+    label?: string;
+    fullWidth?: boolean;
+}
+
+export const ApiBaseUrlBar = ({ url, label, fullWidth }: Props) => {
     const [copied, setCopied] = useState(false);
     const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -21,11 +30,32 @@ export const ApiBaseUrlBar = ({ url }: { url: string }) => {
     }, [url]);
 
     return (
-        <div className="api-docs-base-url-bar gap-y-2 gap-x-3 border radius-full lumo-bg-panel">
-            <span className="api-docs-base-url-label lumo-label-small lumo-color-glyph-mid">{c('collider_2025: Label')
-                .t`Base URL`}</span>
-            <code className="api-docs-base-url-value lumo-font-mono lumo-title-small lumo-color-glyph">{url}</code>
-            <Button size="small" shape="ghost" color="weak" type="button" onClick={handleCopy}>
+        <div
+            className={clsx(
+                'api-docs-base-url-bar flex-wrap items-center gap-2.5 max-w-full py-1.5 pr-1.5 border lumo-border lumo-bg-panel-elevated',
+                fullWidth ? 'flex w-full' : 'inline-flex'
+            )}
+        >
+            <span className="lumo-label-small lumo-color-glyph-mid">
+                {label ?? c('collider_2025: Label').t`Base URL`}
+            </span>
+            <code
+                className={clsx(
+                    'api-docs-base-url-bar__value min-w-0 lumo-body-small lumo-font-mono lumo-color-glyph',
+                    fullWidth && 'flex-1'
+                )}
+            >
+                {url}
+            </code>
+            <Button
+                size="small"
+                shape="ghost"
+                color="weak"
+                type="button"
+                className="inline-flex items-center gap-2"
+                onClick={handleCopy}
+            >
+                <LumoIcon name={copied ? 'Check' : 'Copy'} size={16} strokeWidth={1.4} aria-hidden />
                 {copied ? c('Action').t`Copied` : c('Action').t`Copy`}
             </Button>
         </div>

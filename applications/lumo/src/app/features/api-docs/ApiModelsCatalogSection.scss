@@ -1,113 +1,26 @@
-.api-docs-model-catalog-grid {
+@use '~@proton/styles/scss/lib/rem' as *;
+
+.api-docs-models {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-	align-items: stretch;
-}
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--lumo-space-16);
 
-/*
- * Each card spans three shared rows (header / pricing / footer) via subgrid, so
- * descriptions, price bands and footers line up across cards in the same row.
- */
-.api-docs-model-catalog-card {
-	display: grid;
-	grid-row: span 3;
-	grid-template-rows: subgrid;
-	overflow: hidden;
-
-	@supports not (grid-template-rows: subgrid) {
-		grid-template-rows: auto 1fr auto;
-		grid-row: auto;
-
-		.api-docs-model-catalog-description {
-			min-block-size: 3em;
-		}
+	@media (width <= 640px) {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
-.api-docs-model-catalog-header {
-	padding-block: 1.15rem 0.9rem;
-	padding-inline: 1.35rem;
+.api-docs-model {
+	&__price {
+		font-variant-numeric: tabular-nums;
+	}
 }
 
-.api-docs-model-catalog-id {
-	font: var(--lumo-type-label-small);
-	font-family: var(--lumo-font-mono);
-	padding-block: 0.12rem;
-	padding-inline: 0.4rem;
-}
+.api-docs-models-error {
+	max-inline-size: #{rem(420)};
 
-.api-docs-model-catalog-description {
-	margin-block-start: 0.4rem !important;
-}
-
-/* Pricing band — the most prominent part of the card */
-.api-docs-model-catalog-pricing {
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-	gap: 0.85rem;
-	padding-block: 1.1rem;
-	padding-inline: 1.35rem;
-	border-block: var(--border-width-1) solid var(--lumo-border);
-	background: color-mix(in srgb, var(--lumo-panel) 60%, var(--lumo-control-fill));
-}
-
-.api-docs-model-catalog-headlines {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-}
-
-.api-docs-model-catalog-headline-label {
-	text-transform: uppercase;
-	margin-block-end: 0.2rem;
-}
-
-.api-docs-model-catalog-headline-amount {
-	font-variant-numeric: tabular-nums;
-}
-
-.api-docs-model-catalog-headline-unit {
-	margin-block-start: 0.15rem;
-}
-
-.api-docs-model-catalog-cached {
-	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-	border-block-start: var(--border-width-1) dashed var(--lumo-border);
-}
-
-.api-docs-model-catalog-cached-amount {
-	font: var(--lumo-type-label-medium);
-	font-variant-numeric: tabular-nums;
-}
-
-.api-docs-model-catalog-footer {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	padding-block: 0.85rem;
-	padding-inline: 1.35rem;
-}
-
-.api-docs-model-catalog-capabilities {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.35rem;
-}
-
-.api-docs-model-catalog-capability {
-	padding-block: 0.2rem;
-	padding-inline: 0.45rem;
-}
-
-.api-docs-model-catalog-context {
-	display: flex;
-	align-items: baseline;
-	gap: 0.4rem;
-}
-
-.api-docs-model-catalog-context-value {
-	font-weight: bold;
+	&__icon {
+		inline-size: #{rem(56)};
+		block-size: #{rem(56)};
+	}
 }

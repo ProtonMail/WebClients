@@ -1,0 +1,54 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
+.api-docs-tool-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--lumo-space-12);
+
+	&__icon {
+		inline-size: #{rem(28)};
+		block-size: #{rem(28)};
+	}
+
+	@media (width <= 760px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@media (width <= 480px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.api-docs-disclosure {
+	&__summary {
+		list-style: none;
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&:hover {
+			background: var(--lumo-control-fill-low);
+		}
+
+		&:focus-visible {
+			outline: var(--border-width-2) solid var(--lumo-control-border-focus);
+			outline-offset: -2px;
+		}
+	}
+
+	&__chevron {
+		transition: transform 150ms ease-out;
+	}
+
+	&[open] &__chevron {
+		transform: rotate(90deg);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&__chevron {
+			transition: none;
+		}
+	}
+}

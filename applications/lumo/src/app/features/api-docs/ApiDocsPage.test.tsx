@@ -1,6 +1,6 @@
 import { MemoryRouter } from 'react-router-dom';
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
@@ -36,7 +36,7 @@ const ASK_FOR_SEAT = 'Ask your organization administrator to assign a Lumo seat 
 const BOTH_TABS = ['#api-keys', '#api-usage'] as const;
 
 const renderTab = (
-    hash: (typeof BOTH_TABS)[number],
+    hash: (typeof BOTH_TABS)[number] | '',
     {
         isGuest = false,
         hasLumoApi = false,
@@ -74,6 +74,84 @@ describe('ApiDocsPage models catalog', () => {
     it('loads the models from the API of the current environment', () => {
         renderTab('#api-keys', {});
         expect(fetchApiModels).toHaveBeenCalledWith('/api/ai/v1', expect.any(AbortSignal));
+    });
+
+    it('lists each model with its pricing and hides Apertus', async () => {
+        const model = (id: string, name: string) => ({
+            id,
+            name,
+            description: `${name} description`,
+            maxContextLength: 131072,
+            capabilities: { completionChat: true, functionCalling: true, vision: false },
+        });
+        (fetchApiModels as Mock).mockResolvedValueOnce([
+            model('lumo-garden', 'Lumo Garden'),
+            model('apertus-15', 'Apertus 1.5'),
+        ]);
+        renderTab('', {});
+
+        expect(await screen.findByRole('heading', { name: 'Lumo Garden' })).toBeVisible();
+        expect(screen.getByText('128k context')).toBeVisible();
+        expect(screen.queryByText('Apertus 1.5')).not.toBeInTheDocument();
+    });
+
+    it('offers a retry when the models cannot load', async () => {
+        (fetchApiModels as Mock).mockRejectedValueOnce(new Error('offline'));
+        renderTab('', {});
+
+        expect(await screen.findByText('Models could not load')).toBeVisible();
+        expect(screen.getByRole('button', { name: 'Retry' })).toBeVisible();
+    });
+});
+
+describe('ApiDocsPage code samples', () => {
+    it('keeps the chosen language across every sample', () => {
+        renderTab('', {});
+
+        const [firstPython] = screen.getAllByRole('button', { name: 'Python' });
+        fireEvent.click(firstPython);
+
+        for (const button of screen.getAllByRole('button', { name: 'Python' })) {
+            expect(button).toHaveAttribute('aria-pressed', 'true');
+        }
+    });
+});
+
+describe('ApiDocsPage tools', () => {
+    it('explains the tools of the selected chat example next to its code', () => {
+        renderTab('', {});
+
+        expect(screen.queryByText('web_search')).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Server-side tools' }));
+        expect(screen.getByText('web_search')).toBeVisible();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Custom tools' }));
+        expect(screen.queryByText('web_search')).not.toBeInTheDocument();
+        expect(screen.getByText(/never runs your functions/)).toBeVisible();
+    });
+});
+
+describe('ApiDocsPage Lumo Code', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('shows the finished session, the install command and the website link', () => {
+        vi.spyOn(window, 'matchMedia').mockImplementation(
+            (media) => ({ matches: media === '(prefers-reduced-motion: reduce)', media }) as MediaQueryList
+        );
+        renderTab('', {});
+
+        expect(screen.getByText(/subtracted its arguments/)).toBeVisible();
+        expect(screen.getByText(/^curl -fsSL https:\/\/.+\/install\.sh \| sh$/)).toBeVisible();
+        expect(screen.getByRole('link', { name: 'Visit the Lumo Code website' })).toHaveAttribute('target', '_blank');
+    });
+
+    it('does not offer the Workflow Builder', () => {
+        renderTab('', {});
+
+        expect(screen.queryByText('Workflow Builder')).not.toBeInTheDocument();
     });
 });
 

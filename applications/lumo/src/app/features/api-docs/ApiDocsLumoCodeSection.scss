@@ -1,0 +1,176 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
+// Web/API/Code card. The terminal keeps the Lumo Code app palette in light and dark themes.
+.api-docs-lumo-code {
+	&__icon {
+		inline-size: #{rem(36)};
+		block-size: #{rem(36)};
+	}
+
+	&__step-number {
+		inline-size: #{rem(20)};
+		block-size: #{rem(20)};
+	}
+
+	&__window {
+		--lumo-code-bg: #131219;
+		--lumo-code-fg: #e7e5f0;
+		--lumo-code-muted: #8b8b99;
+		--lumo-code-edge: #34305a;
+		--lumo-code-accent: #8a6cff;
+		--lumo-code-ok: #4cc38a;
+		--lumo-code-icode: #9cdcfe;
+
+		border: 1px solid var(--lumo-code-edge);
+		font: var(--lumo-type-body-small);
+		font-family: var(--lumo-font-mono);
+		color: var(--lumo-code-fg);
+		background: var(--lumo-code-bg);
+	}
+
+	&__titlebar {
+		block-size: #{rem(32)};
+		border-block-end: 1px solid var(--lumo-code-edge);
+		font-size: #{rem(11)};
+		color: var(--lumo-code-muted);
+	}
+
+	&__dots > span {
+		inline-size: #{rem(10)};
+		block-size: #{rem(10)};
+		border-radius: 50%;
+		background: var(--lumo-code-edge);
+	}
+
+	&__replay {
+		block-size: #{rem(22)};
+		border: 1px solid var(--lumo-code-edge);
+		font: inherit;
+		color: var(--lumo-code-muted);
+		background: transparent;
+		cursor: pointer;
+
+		&:hover:not(:disabled) {
+			color: var(--lumo-code-fg);
+			border-color: var(--lumo-code-accent);
+		}
+
+		&:focus-visible {
+			outline: var(--border-width-2) solid var(--lumo-code-accent);
+			outline-offset: 1px;
+		}
+
+		&:disabled {
+			opacity: 0.4;
+			cursor: default;
+		}
+	}
+
+	&__cat {
+		image-rendering: pixelated;
+	}
+
+	&__info {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--lumo-space-16);
+
+		dt {
+			color: var(--lumo-code-muted);
+		}
+
+		dd {
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__session {
+		min-block-size: #{rem(150)};
+	}
+
+	&__accent {
+		color: var(--lumo-code-accent);
+	}
+
+	&__ok {
+		color: var(--lumo-code-ok);
+	}
+
+	&__muted {
+		color: var(--lumo-code-muted);
+	}
+
+	&__icode {
+		color: var(--lumo-code-icode);
+	}
+
+	&__step,
+	&__reply {
+		animation: api-docs-lumo-code-in 200ms ease-out;
+	}
+
+	&__target {
+		display: inline-block;
+		min-inline-size: 13ch;
+	}
+
+	&__spinner {
+		display: inline-block;
+		color: var(--lumo-code-accent);
+		animation: api-docs-lumo-code-spin 800ms linear infinite;
+	}
+
+	&__cursor {
+		display: inline-block;
+		inline-size: 0.6em;
+		block-size: 1.1em;
+		vertical-align: text-bottom;
+		background: var(--lumo-code-fg);
+		animation: api-docs-lumo-code-blink 1s steps(1) infinite;
+	}
+
+	&__input {
+		border-block: 1px solid var(--lumo-code-edge);
+	}
+
+	&__status {
+		padding-block-start: var(--lumo-space-8);
+		font-size: #{rem(11)};
+		color: var(--lumo-code-muted);
+
+		@media (width <= 640px) {
+			&-help {
+				display: none;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&__step,
+		&__reply,
+		&__spinner,
+		&__cursor {
+			animation: none;
+		}
+	}
+}
+
+@keyframes api-docs-lumo-code-in {
+	from {
+		opacity: 0;
+		transform: translateY(2px);
+	}
+}
+
+@keyframes api-docs-lumo-code-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes api-docs-lumo-code-blink {
+	50% {
+		opacity: 0;
+	}
+}
