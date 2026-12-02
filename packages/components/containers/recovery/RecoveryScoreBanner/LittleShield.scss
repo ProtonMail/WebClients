@@ -26,4 +26,13 @@
 	&--color-danger {
 		--recovery-score-little-shield-accent: var(--signal-danger);
 	}
+
+	// Neutral grey, dark enough in each theme for the white score to stay readable
+	&--color-none {
+		--recovery-score-little-shield-accent: var(--text-weak);
+
+		[data-theme-mode='dark'] & {
+			--recovery-score-little-shield-accent: var(--text-hint);
+		}
+	}
 }

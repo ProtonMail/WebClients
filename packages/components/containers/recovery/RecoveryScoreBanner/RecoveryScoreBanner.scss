@@ -1,3 +1,5 @@
+@use '~@proton/styles/scss/lib/config' as *;
+
 .recovery-score-accent {
 	--recovery-score-accent-bg-default: var(--signal-danger-minor-1);
 	--recovery-score-accent-bg-hover: color-mix(
@@ -108,4 +110,15 @@
 .recovery-score-modal-pill {
 	background-color: var(--recovery-score-accent-bg-default);
 	color: var(--recovery-score-accent-text-default);
+}
+
+.recovery-score-row {
+	grid-template-columns: auto 1fr auto;
+}
+
+.recovery-score-row-score-button {
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 #{$focus-ring-size} var(--focus-ring);
+	}
 }
