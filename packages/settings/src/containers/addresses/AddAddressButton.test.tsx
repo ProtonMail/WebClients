@@ -14,6 +14,7 @@ import type { Member } from '@proton/shared/lib/interfaces/Member';
 import { OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 
 import AddAddressButton from './AddAddressButton';
+import { useAddAddressModal } from './useAddAddressModal';
 
 vi.mock('@proton/account/addresses/hooks');
 vi.mock('@proton/account/domains/hooks');
@@ -28,7 +29,12 @@ vi.mock('@proton/byoe/src/components/BYOEClaimProtonAddressModal/BYOEClaimProton
     default: () => null,
 }));
 vi.mock('@proton/mail-settings/addresses/AddressModal', () => ({
-    default: ({ useEmail }: { useEmail?: boolean }) => <div>{`address modal, use email: ${useEmail}`}</div>,
+    default: ({ useEmail, members }: { useEmail?: boolean; members: Member[] }) => (
+        <>
+            <div>{`address modal, use email: ${useEmail}`}</div>
+            <div>{`members: ${members.map(({ ID }) => ID).join(',')}`}</div>
+        </>
+    ),
 }));
 
 describe('AddAddressButton', () => {
@@ -83,6 +89,33 @@ describe('AddAddressButton', () => {
         expect(createNotification).toHaveBeenCalledWith(expect.objectContaining({ type: 'error' }));
         expect(screen.queryByText(/address modal/)).toBeNull();
         expect(screen.getByText('3 of 3 email addresses available')).toBeTruthy();
+    });
+
+    describe('an SSO member', () => {
+        const ssoMember = { ...member, ID: 'sso', SSO: 1 } as Member;
+
+        it('gets no add address button', () => {
+            const { container } = render(<AddAddressButton member={ssoMember} />);
+
+            expect(container.textContent).toBe('');
+        });
+
+        it('is not offered in the users table header', () => {
+            mockUseEmail(true);
+            const Header = () => {
+                const { addAddress, modals } = useAddAddressModal([ssoMember, member]);
+                return (
+                    <>
+                        <button onClick={() => addAddress()}>header</button>
+                        {modals}
+                    </>
+                );
+            };
+            render(<Header />);
+            fireEvent.click(screen.getByText('header'));
+
+            expect(screen.getByText('members: m')).toBeTruthy();
+        });
     });
 
     describe('a non-private member while the organization key cannot be used', () => {

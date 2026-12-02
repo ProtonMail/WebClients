@@ -65,13 +65,14 @@ describe('getMemberPermissions', () => {
     });
 
     it('adds an address to a member without one, to a non-private member only with a usable organization key', () => {
-        expect(getPermissions({ addresses: [] }).canAddAddress).toBeTruthy();
+        expect(getPermissions({ addresses: [] }).canAddFirstAddress).toBeTruthy();
+        expect(getPermissions({ addresses: [], member: { SSO: 1 } }).canAddFirstAddress).toBeFalsy();
         expect(
             getPermissions({
                 addresses: [],
                 organizationKeyState: OrganizationKeyState.Activate,
                 member: { Private: MEMBER_PRIVATE.UNREADABLE },
-            }).canAddAddress
+            }).canAddFirstAddress
         ).toBeTruthy();
     });
 
@@ -83,11 +84,11 @@ describe('getMemberPermissions', () => {
     ])('hides the actions that need the organization key while it cannot be used (%s)', (state) => {
         const { canLogin, canChangePassword } = getPermissions({ organizationKeyState: state });
         const { canSetupMember } = getPermissions({ organizationKeyState: state, member: memberWithoutKeys });
-        const { canAddAddress } = getPermissions({ organizationKeyState: state, addresses: [] });
+        const { canAddFirstAddress } = getPermissions({ organizationKeyState: state, addresses: [] });
 
         expect(canLogin).toBe(false);
         expect(canChangePassword).toBe(false);
         expect(canSetupMember).toBeFalsy();
-        expect(canAddAddress).toBeFalsy();
+        expect(canAddFirstAddress).toBeFalsy();
     });
 });

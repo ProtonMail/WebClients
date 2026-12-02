@@ -5,6 +5,7 @@ import { c } from 'ttag';
 import { useMemberAddressRules, useMembers } from '@proton/account/members/hooks';
 import { useMemberAddresses } from '@proton/account/members/useMemberAddresses';
 import { useUser } from '@proton/account/user/hooks';
+import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import GenericError from '@proton/components/containers/error/GenericError';
@@ -26,6 +27,7 @@ const EditMemberAddresses = ({ memberID }: Props) => {
     const [user] = useUser();
     const [members] = useMembers();
     const [{ showAddAddress }] = useMemberAddressRules();
+    const [{ permissions }] = useUserPermissions();
     const member = members?.find(({ ID }) => ID === memberID);
     const selectedMembers = useMemo(() => (member ? [member] : []), [member]);
     const { value: memberAddressesMap, retry } = useMemberAddresses({ members: selectedMembers, partial: false });
@@ -47,7 +49,7 @@ const EditMemberAddresses = ({ memberID }: Props) => {
 
     return (
         <>
-            {showAddAddress && user.isSelf && (
+            {showAddAddress && user.isSelf && permissions?.['account.user.update'] && (
                 <div className="mb-2">
                     <AddAddressButton member={member} />
                 </div>

@@ -6,8 +6,10 @@ import { useOrganizationKeyInfo } from '@proton/account/organizationKey/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import Alert from '@proton/components/components/alert/Alert';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import { BRAND_NAME, MEMBER_PRIVATE } from '@proton/shared/lib/constants';
+import { BRAND_NAME } from '@proton/shared/lib/constants';
+import { getCanAddAddressToMember } from '@proton/shared/lib/helpers/address';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
+import { getCanGenerateMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 import { OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 import clsx from '@proton/utils/clsx';
 
@@ -24,12 +26,16 @@ const AddAddressButton = ({ member, isCard }: Props) => {
     const { organizationKeyInfo, organizationKeyError, loading: loadingOrganizationKey } = useOrganizationKeyInfo();
     const { addAddress, modals, useEmail } = useAddAddressModal([member]);
 
-    // Only a non-private member's address keys are created with the organization key
-    if (member.Private === MEMBER_PRIVATE.READABLE && loadingOrganizationKey) {
+    if (!getCanAddAddressToMember(member)) {
+        return null;
+    }
+    // Adding an address generates the member's keys with the organization key
+    const needsOrganizationKey = getCanGenerateMemberKeys(member);
+    if (needsOrganizationKey && loadingOrganizationKey) {
         // Until it is known whether the key can be used, so that the button doesn't turn into the warning
         return null;
     }
-    if (member.Private === MEMBER_PRIVATE.READABLE && organizationKeyError) {
+    if (needsOrganizationKey && organizationKeyError) {
         const activateLink = (
             <SettingsLink path="/organization-keys" key="activate">{c('Action').t`activate`}</SettingsLink>
         );

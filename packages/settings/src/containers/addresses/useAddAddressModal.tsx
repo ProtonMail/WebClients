@@ -10,7 +10,11 @@ import { BYOE_CLAIM_PROTON_ADDRESS_SOURCE } from '@proton/byoe/src/constants';
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import AddressModal from '@proton/mail-settings/addresses/AddressModal';
 import { APPS } from '@proton/shared/lib/constants';
-import { getAvailableAddressDomains, getIsBYOEOnlyAccount } from '@proton/shared/lib/helpers/address';
+import {
+    getAvailableAddressDomains,
+    getCanAddAddressToMember,
+    getIsBYOEOnlyAccount,
+} from '@proton/shared/lib/helpers/address';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 
 /** Adds an address to a member, or to one of `members` that the admin picks in the modal. */
@@ -26,8 +30,9 @@ export const useAddAddressModal = (members: Member[] | undefined) => {
 
     // In email mode members get an external email, otherwise they need a domain to add the address on
     const canGetAddress = (member: Member) =>
-        useEmail ||
-        getAvailableAddressDomains({ member, user, premiumDomains, customDomains, protonDomains }).length > 0;
+        getCanAddAddressToMember(member) &&
+        (useEmail ||
+            getAvailableAddressDomains({ member, user, premiumDomains, customDomains, protonDomains }).length > 0);
     // The modal's member picker only offers these
     const membersThatCanGetAddress = (members ?? []).filter(canGetAddress);
 
