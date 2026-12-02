@@ -6,15 +6,13 @@ import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
 import { ConnectionState, DisconnectReason, RoomEvent } from 'livekit-client';
 import type { RemoteParticipant } from 'livekit-client';
 
+import { useApi } from '@proton/app-context/useApi';
+import { requestMeetingInfo } from '@proton/meet/api/meetSrpRequests';
 import type { ReportMeetError } from '@proton/meet/hooks/useMeetErrorReporting';
 import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
 import { resetChatAndReactions } from '@proton/meet/store/slices/chatAndReactionsSlice';
 import { setIsReconnecting, setJoinedRoom } from '@proton/meet/store/slices/connectionSlice';
-import {
-    savePreviousMeeting,
-    setMeetingEndedReason,
-    setUpsellModalType,
-} from '@proton/meet/store/slices/meetAppStateSlice';
+import { setMeetingEndedReason } from '@proton/meet/store/slices/meetAppStateSlice';
 import {
     selectIsGuestAdmin,
     selectIsLocalParticipantAdminOrHost,
@@ -24,12 +22,17 @@ import { resetUiState } from '@proton/meet/store/slices/uiStateSlice';
 import { selectSubscriptionStatus } from '@proton/meet/store/slices/userSlice';
 import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
 import { SECOND } from '@proton/shared/lib/constants';
+import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+import { ApiError, serializeApiErrorData } from '@proton/shared/lib/fetch/ApiError';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
 import { MEETING_ENDING_DISCONNECT_REASONS } from '../../utils/connectionErrors';
+import { isExpectedApiFailure } from '../../utils/isExpectedApiFailure';
 import { isValidMessageString } from '../../utils/isValidMessageString';
 import { useStableCallback } from '../useStableCallback';
+import { useShowMeetingEnded } from './useShowMeetingEnded';
 
 // Topic livekit-ops publishes the deletion reason on, right before deleting the room
 export const ROOM_DELETED_TOPIC = 'room_deleted';
@@ -107,6 +110,8 @@ export const useRoomEventHandlers = ({
     const store = useMeetStore();
     const history = useHistory();
     const meetCoreClient = useMeetCoreClient();
+    const api = useApi();
+    const { showMeetingEnded } = useShowMeetingEnded(meetingLinkRef);
     const isHandleStalledLiveKitReconnectEnabled = useFlag('MeetHandleStalledLiveKitReconnect');
     const meetUpsellEnabled = useFlag('MeetUpsell');
 
@@ -221,36 +226,50 @@ export const useRoomEventHandlers = ({
         dispatch(resetChatAndReactions());
         dispatch(resetUiState());
 
+        if (reason !== DisconnectReason.CLIENT_INITIATED) {
+            meetingLinkNameRef.current = '';
+        }
+
         if (reason === DisconnectReason.ROOM_DELETED) {
-            if (!isExpiringRef.current) {
+            if (isExpiringRef.current) {
+                history.push('/dashboard');
+            } else {
                 const state = store.getState();
                 const isHostAtTimeLimit =
                     meetUpsellEnabled &&
                     meetingEndedReasonRef.current === MeetingEndedReasons.TimeLimitExceeded &&
                     (selectIsLocalParticipantAdminOrHost(state) || selectIsGuestAdmin(state));
 
-                dispatch(savePreviousMeeting(meetingLinkRef.current));
-                dispatch(
-                    setUpsellModalType(
-                        isHostAtTimeLimit
-                            ? getMeetingExpiredHostModalType(selectSubscriptionStatus(state))
-                            : UpsellModalTypes.MeetingEnded
-                    )
+                showMeetingEnded(
+                    isHostAtTimeLimit
+                        ? getMeetingExpiredHostModalType(selectSubscriptionStatus(state))
+                        : UpsellModalTypes.MeetingEnded
                 );
             }
             isExpiringRef.current = false;
         } else if (reason === DisconnectReason.PARTICIPANT_REMOVED) {
-            dispatch(savePreviousMeeting(meetingLinkRef.current));
-            dispatch(setUpsellModalType(UpsellModalTypes.RemovedFromMeeting));
+            showMeetingEnded(UpsellModalTypes.RemovedFromMeeting);
         } else if (reason !== undefined && reason !== DisconnectReason.CLIENT_INITIATED) {
             reportMeetError('Room disconnected unexpectedly', { context: { error: DisconnectReason[reason] } });
         }
-        if (reason !== DisconnectReason.CLIENT_INITIATED) {
-            meetingLinkNameRef.current = '';
-        }
+    });
 
-        if (reason === DisconnectReason.ROOM_DELETED || reason === DisconnectReason.PARTICIPANT_REMOVED) {
-            history.push('/dashboard');
+    const endMeetingIfGoneAfterReconnect = useStableCallback(async () => {
+        const meetingLinkName = meetingLinkNameRef.current;
+        try {
+            await requestMeetingInfo(api, meetingLinkName, [API_CUSTOM_ERROR_CODES.NOT_FOUND]);
+        } catch (error) {
+            const isStillInMeeting = meetingLinkNameRef.current === meetingLinkName;
+            if (classifyMeetingError(error) === MeetingErrorKind.MeetingGone && isStillInMeeting) {
+                room.off(RoomEvent.Disconnected, handleDisconnected);
+                void room.disconnect();
+                handleDisconnected(DisconnectReason.ROOM_DELETED);
+            } else if (!isExpectedApiFailure(error)) {
+                reportMeetError('Meeting check after reconnect failed', {
+                    level: 'warning',
+                    context: { error: error instanceof ApiError ? serializeApiErrorData(error) : error },
+                });
+            }
         }
     });
 
@@ -265,14 +284,24 @@ export const useRoomEventHandlers = ({
         room.on(RoomEvent.ConnectionStateChanged, handleConnectionStateChanged);
         room.on(RoomEvent.DataReceived, handleDataReceived);
         room.on(RoomEvent.Disconnected, handleDisconnected);
+        room.on(RoomEvent.Reconnected, endMeetingIfGoneAfterReconnect);
 
         return () => {
             clearReconnectStallTimeout();
             room.off(RoomEvent.ConnectionStateChanged, handleConnectionStateChanged);
             room.off(RoomEvent.DataReceived, handleDataReceived);
             room.off(RoomEvent.Disconnected, handleDisconnected);
+            room.off(RoomEvent.Reconnected, endMeetingIfGoneAfterReconnect);
         };
-    }, [joinedRoom, room, dispatch, handleConnectionStateChanged, handleDataReceived, handleDisconnected]);
+    }, [
+        joinedRoom,
+        room,
+        dispatch,
+        handleConnectionStateChanged,
+        handleDataReceived,
+        handleDisconnected,
+        endMeetingIfGoneAfterReconnect,
+    ]);
 
     return { liveKitConnectionState };
 };

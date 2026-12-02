@@ -1,3 +1,5 @@
+import { useHistory } from 'react-router-dom';
+
 import { useRoomContext } from '@livekit/components-react';
 import { MeetCoreErrorEnum, RejoinReasonInfo } from '@proton-meet/proton-meet-core';
 import type { UnknownAction } from '@reduxjs/toolkit';
@@ -21,9 +23,12 @@ import {
     setUserMicrophoneIntent,
 } from '@proton/meet/store/slices/deviceManagementSlice';
 import type { DeviceManagementState } from '@proton/meet/store/slices/deviceManagementSlice/types';
+import { setPreviousMeeting, setUpsellModalType } from '@proton/meet/store/slices/meetAppStateSlice';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
 import { hydrateMeetingPolicies } from '@proton/meet/store/slices/settings';
+import { UpsellModalTypes } from '@proton/meet/types/types';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
+import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
@@ -37,6 +42,7 @@ import {
 } from './useMeetingConnection';
 
 vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn() }));
+vi.mock('react-router-dom', () => ({ useHistory: vi.fn() }));
 vi.mock('@proton/meet/store/hooks', () => ({
     useMeetDispatch: vi.fn(),
     useMeetSelector: vi.fn(),
@@ -53,6 +59,7 @@ const useMeetStoreMock = useMeetStore as unknown as Mock;
 const useFlagMock = useFlag as unknown as Mock;
 const useMeetCoreClientMock = useMeetCoreClient as unknown as Mock;
 const useMeetingAuthenticationMock = useMeetingAuthentication as unknown as Mock;
+const useHistoryMock = useHistory as unknown as Mock;
 
 const mockGetAccessDetails = vi.fn();
 
@@ -79,7 +86,11 @@ const setStoreState = ({
     storeState = { ...storeState, ...waitingRoomState(waitingRoom, canManageWaitingRoom) };
 };
 
-const mockDispatch = vi.fn((action: UnknownAction) => applyToStore(action));
+const getMockState = () => ({ ...storeState, meetingInfoModel: { value: { meetingName: 'Design Weekly' } } });
+const mockDispatch: Mock = vi.fn((action) =>
+    typeof action === 'function' ? action(mockDispatch, getMockState, undefined) : applyToStore(action)
+);
+const mockHistory = { push: vi.fn() };
 
 const mockRoom = {
     state: ConnectionState.Disconnected,
@@ -106,6 +117,7 @@ const mockMeetCoreClient = {
 };
 
 const createParams = (overrides: Record<string, any> = {}): any => ({
+    meetingLinkRef: { current: 'https://meet/link' },
     meetingLinkNameRef: { current: 'meeting-abc' },
     meetingPassword: 'pw',
     displayName: 'Alice',
@@ -139,6 +151,7 @@ describe('useMeetingConnection', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         useRoomContextMock.mockReturnValue(mockRoom);
+        useHistoryMock.mockReturnValue(mockHistory);
         useMeetDispatchMock.mockReturnValue(mockDispatch);
         useMeetCoreClientMock.mockReturnValue(mockMeetCoreClient);
         mockGetAccessDetails.mockResolvedValue({ websocketUrl: 'wss://x', accessToken: 'tok' });
@@ -663,7 +676,7 @@ describe('useMeetingConnection', () => {
             expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'all');
         });
 
-        it('leaves every token request error to the API layer notification, as a rejoin has no Meeting locked modal', async () => {
+        it('silences only the meeting-not-found token error, which shows the Meeting ended modal instead', async () => {
             const params = createParams();
             const { result } = renderHook(() => useMeetingConnection(params));
 
@@ -672,7 +685,7 @@ describe('useMeetingConnection', () => {
             });
 
             expect(mockGetAccessDetails).toHaveBeenCalledTimes(1);
-            expect(mockGetAccessDetails.mock.calls[0][0].silence).toBeUndefined();
+            expect(mockGetAccessDetails.mock.calls[0][0].silence).toEqual([API_CUSTOM_ERROR_CODES.NOT_FOUND]);
         });
 
         it('restores the joined state only once the participant list has landed', async () => {
@@ -1087,6 +1100,31 @@ describe('useMeetingConnection', () => {
                     RejoinReasonInfo.Other,
                     false
                 );
+            });
+
+            it('shows the Meeting ended screen, without retrying or the Connection lost modal, when the meeting no longer exists', async () => {
+                mockGetAccessDetails.mockRejectedValue({
+                    name: 'StatusCodeError',
+                    status: 422,
+                    data: { Code: 2501, Error: 'Meeting does not exist' },
+                });
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+                await act(() => vi.advanceTimersByTimeAsync(allRetryDelaysMs));
+
+                await expect(run).resolves.toBe('failed');
+                expect(mockGetAccessDetails).toHaveBeenCalledTimes(1);
+                expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
+                expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
+                expect(mockDispatch).toHaveBeenCalledWith(
+                    setPreviousMeeting({ link: 'https://meet/link', name: 'Design Weekly' })
+                );
+                expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+                expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+                expect(params.meetingLinkNameRef.current).toBe('');
+                expect(params.reportMeetError).not.toHaveBeenCalled();
             });
 
             describe('restoring the camera and microphone', () => {
