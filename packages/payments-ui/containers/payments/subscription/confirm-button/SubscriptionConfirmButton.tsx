@@ -3,6 +3,7 @@ import type { WithLoading } from '@proton/hooks/useLoading';
 import { usePaymentPollers } from '@proton/payments-hooks/ui/hooks/usePaymentPollers';
 import { changeRenewState } from '@proton/payments/core/api/api';
 import { isTrial } from '@proton/payments/core/subscription/helpers';
+import { isPaidSubscription } from '@proton/payments/core/type-guards';
 import { Renew, SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
 import noop from '@proton/utils/noop';
 
@@ -34,19 +35,20 @@ export const SubscriptionConfirmButton = (props: Props) => {
     // I think it can be handled in the facade and in the operations, perhaps in the SubscriptionContainer. This logic
     // must also be generic enough to cover the other modification flows like the V2 Signup page.
     const willCreateScheduledSubscription = checkResult?.SubscriptionMode === SubscriptionMode.ScheduledChargedLater;
+    const trialSubscription = isPaidSubscription(subscription) && isTrial(subscription) ? subscription : undefined;
     const shouldRenderAddCreditCardButton =
-        isTrial(subscription) && !hasPaymentMethod && (userKeepsBillingCycle || willCreateScheduledSubscription);
+        !hasPaymentMethod && (userKeepsBillingCycle || willCreateScheduledSubscription);
 
-    return shouldRenderAddCreditCardButton ? (
+    return trialSubscription && shouldRenderAddCreditCardButton ? (
         <AddCreditCardButton
             {...props}
             userKeepsBillingCycle={userKeepsBillingCycle}
             willCreateScheduledSubscription={willCreateScheduledSubscription}
             onDone={async () => {
                 void props.withLoading(async () => {
-                    const pollSubscriptionRenewEnabled = createSubscriptionRenewEnabledPoller();
+                    const pollSubscriptionRenewEnabled = createSubscriptionRenewEnabledPoller(trialSubscription.ID);
                     // Assumes that a new payment method has been added, so this call will succeed.
-                    await api(changeRenewState({ RenewalState: Renew.Enabled }));
+                    await api(changeRenewState({ RenewalState: Renew.Enabled }, trialSubscription.ID));
                     // Poll until subscription becomes renew enabled.
                     await pollSubscriptionRenewEnabled().catch(noop);
                     onDone?.();

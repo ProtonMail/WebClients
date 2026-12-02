@@ -6,7 +6,11 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import { renderWithProviders } from '@proton/payments-hooks/testing/renderWithProviders';
 import type { FullBillingAddress } from '@proton/payments/core/billing-address/billing-address';
+import { PLANS } from '@proton/payments/core/constants';
 import type { PaymentsApi } from '@proton/payments/core/interface';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
+import { buildSubscription } from '@proton/payments/testing/buildSubscription';
+import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
 import { EditBillingAddressModal } from './EditBillingAddress';
 
@@ -47,9 +51,11 @@ function createInitialBillingAddress(
 function renderEditBillingAddressModal({
     initialFullBillingAddress = createInitialBillingAddress(),
     paymentsApi,
+    subscriptions = [],
 }: {
     initialFullBillingAddress?: FullBillingAddress;
     paymentsApi?: PaymentsApi;
+    subscriptions?: Subscription[];
 } = {}) {
     const updateFullBillingAddress = vi.fn().mockResolvedValue(undefined);
     const defaultPaymentsApi = {
@@ -68,7 +74,7 @@ function renderEditBillingAddressModal({
             open
             initialFullBillingAddress={initialFullBillingAddress}
             paymentsApi={paymentsApi ?? defaultPaymentsApi}
-            subscription={undefined}
+            subscriptions={subscriptions}
             source="invoices"
             onResolve={onResolve}
             onReject={onReject}
@@ -94,6 +100,27 @@ describe('EditBillingAddressModal', () => {
         mockUseNotifications.mockReturnValue({
             createNotification,
         } as any);
+    });
+
+    describe('renewal price note', () => {
+        const renewalNote = 'Renewal price is dependent on the billing region and VAT number.';
+        const mailPlus = buildSubscription(PLANS.MAIL, { ID: 'mail' });
+        const iosLumo = buildSubscription(PLANS.LUMO, { ID: 'ios-lumo', External: SubscriptionPlatform.iOS });
+
+        it('is hidden without subscriptions', () => {
+            renderEditBillingAddressModal({ subscriptions: [] });
+
+            expect(screen.queryByText(renewalNote)).not.toBeInTheDocument();
+        });
+
+        it.each([
+            { name: 'one subscription', subscriptions: [mailPlus] },
+            { name: 'a store and a web subscription', subscriptions: [iosLumo, mailPlus] },
+        ])('is shown with $name', ({ subscriptions }) => {
+            renderEditBillingAddressModal({ subscriptions });
+
+            expect(screen.getByText(renewalNote)).toBeInTheDocument();
+        });
     });
 
     describe('extended billing address validation', () => {

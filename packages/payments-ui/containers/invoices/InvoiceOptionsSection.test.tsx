@@ -19,11 +19,6 @@ vi.mock('@proton/account/user/hooks', () => ({
     useGetUser: vi.fn(() => [{ isPaid: false, Flags: {} }, false]),
 }));
 
-vi.mock('@proton/account/subscription/hooks', () => ({
-    __esModule: true,
-    useSubscription: vi.fn().mockReturnValue([]),
-}));
-
 const useFlagMock = vi.fn();
 
 vi.mock('@proton/unleash/useFlag', () => ({
