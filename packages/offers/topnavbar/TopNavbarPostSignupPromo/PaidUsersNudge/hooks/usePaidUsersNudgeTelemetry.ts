@@ -2,7 +2,7 @@ import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
-import { TelemetryMeasurementGroups, TelemetryPaidUsersNudge } from '@proton/shared/lib/api/telemetry';
+import { TelemetryMeasurementGroups, type TelemetryPaidUsersNudge } from '@proton/shared/lib/api/telemetry';
 import { sendTelemetryReportWithBaseDimensions } from '@proton/shared/lib/helpers/metrics';
 
 import { OfferDuration, ReminderDates, type SupportedPlans } from '../helpers/interface';
@@ -49,24 +49,8 @@ export const usePaidUsersNudgeTelemetry = ({ plan }: Props) => {
         });
     };
 
-    const sendDrivePurchaseReport = () => {
-        void sendTelemetryReportWithBaseDimensions({
-            api,
-            user,
-            subscription,
-            userSettings,
-            measurementGroup: TelemetryMeasurementGroups.paidUsersNudge,
-            event: TelemetryPaidUsersNudge.userSubscribed,
-            dimensions: {
-                plan,
-            },
-            delay: false,
-        });
-    };
-
     return {
         sendPaidUserNudgeReport,
-        sendDrivePurchaseReport,
     };
 };
 

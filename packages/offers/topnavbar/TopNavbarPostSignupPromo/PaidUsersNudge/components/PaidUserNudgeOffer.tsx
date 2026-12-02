@@ -13,7 +13,7 @@ import { IcLightLightbulb } from '@proton/icons/icons/IcLightLightbulb';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { getUpgradePath } from '@proton/payments/core/subscription/upsell';
 import { TelemetryPaidUsersNudge } from '@proton/shared/lib/api/telemetry';
-import { APPS, APPS_WITH_IN_APP_PAYMENTS } from '@proton/shared/lib/constants';
+import { APPS_WITH_IN_APP_PAYMENTS } from '@proton/shared/lib/constants';
 
 import { SpotlightWithPromo } from '../../common/SpotlightWithPromo';
 import { HIDE_OFFER, ReminderCoupons } from '../helpers/interface';
@@ -113,7 +113,7 @@ export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Pr
 
     const handleClick = () => {
         sendTelemetryEvent(TelemetryPaidUsersNudge.clickUpsellButton);
-        if (APPS_WITH_IN_APP_PAYMENTS.has(APP_NAME) && APP_NAME !== APPS.PROTONACCOUNT) {
+        if (APPS_WITH_IN_APP_PAYMENTS.has(APP_NAME)) {
             upsellInApp();
         } else {
             upsellInSettings();

@@ -1,9 +1,14 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { subDays } from 'date-fns';
 import type { Mock } from 'vitest';
 
+import { useSubscription } from '@proton/account/subscription/hooks';
+import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
+import useSettingsLink from '@proton/components/components/link/useSettingsLink';
 import useUpsellConfig from '@proton/components/components/upsell/config/useUpsellConfig';
-import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
+import { COUPON_CODES, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
+import { TelemetryPaidUsersNudge } from '@proton/shared/lib/api/telemetry';
 import {
     APPS,
     APP_UPSELL_REF_PATH,
@@ -15,6 +20,7 @@ import { getUpsellRef } from '@proton/shared/lib/helpers/ref';
 
 import { MonthylPaidUsersNudge } from './MonthylPaidUsersNudge';
 import { usePaidUsersNudge } from './hooks/usePaidUsersNudge';
+import { usePaidUsersNudgeTelemetry } from './hooks/usePaidUsersNudgeTelemetry';
 
 vi.mock('./hooks/usePaidUsersNudgeTelemetry', () => ({
     usePaidUsersNudgeTelemetry: vi.fn(() => ({
@@ -51,7 +57,7 @@ vi.mock('@proton/components/components/upsell/config/useUpsellConfig', () => ({
 
 vi.mock('@proton/components/components/link/useSettingsLink', () => ({
     __esModule: true,
-    default: vi.fn().mockReturnValue(vi.fn()),
+    default: vi.fn(() => vi.fn()),
 }));
 
 vi.mock('@proton/account/user/hooks', () => ({
@@ -81,6 +87,10 @@ vi.mock('@proton/app-context/useConfig');
 const mockUseConfig = useConfig as Mock;
 
 const mockUseUpsellConfig = useUpsellConfig as Mock;
+const mockUseSubscription = useSubscription as Mock;
+const mockUsePaidUsersNudgeTelemetry = usePaidUsersNudgeTelemetry as Mock;
+const mockUseSettingsLink = useSettingsLink as Mock;
+const mockUseUser = useUser as Mock;
 
 describe('MonthylPaidUsersNudge', () => {
     it('Should create appropriate config for Mail', () => {
@@ -171,5 +181,81 @@ describe('MonthylPaidUsersNudge', () => {
 
         const planCopy = screen.queryByTestId('monthly-offer:plan-copy');
         expect(planCopy).not.toBeInTheDocument();
+    });
+
+    describe('checkout and purchase report', () => {
+        const subscriptionAge = 5;
+
+        beforeEach(() => {
+            mockUseSubscription.mockReturnValue([
+                { CreateTime: Math.floor(subDays(new Date(), subscriptionAge).getTime() / 1000) },
+                false,
+            ]);
+            mockedPaidUserNudge.mockReturnValue({
+                isEligible: true,
+                isLoading: false,
+                openSpotlight: true,
+            });
+        });
+
+        afterEach(() => {
+            mockUseSubscription.mockReturnValue([]);
+            mockUseUser.mockReturnValue([]);
+        });
+
+        const clickOfferButton = () => {
+            const offer = screen.getByTestId('monthly-offer:plan-copy').closest('section') as HTMLElement;
+            fireEvent.click(within(offer).getAllByRole('button')[0]);
+        };
+
+        it.each([APPS.PROTONACCOUNT, APPS.PROTONMAIL, APPS.PROTONDRIVE])('opens the checkout in place in %s', (app) => {
+            mockUseConfig.mockReturnValue({ APP_NAME: app });
+            const onUpgrade = vi.fn();
+            mockUseUpsellConfig.mockReturnValue({ onUpgrade, upgradePath: '/mock-upgrade-path' });
+
+            render(<MonthylPaidUsersNudge plan={PLANS.MAIL} />);
+            clickOfferButton();
+
+            expect(onUpgrade).toHaveBeenCalledTimes(1);
+        });
+
+        it('sends the user to the account checkout in an app without in-app payments', () => {
+            mockUseConfig.mockReturnValue({ APP_NAME: APPS.PROTONPASS });
+            mockUseUser.mockReturnValue([{ isFree: false }]);
+            const onUpgrade = vi.fn();
+            mockUseUpsellConfig.mockReturnValue({ onUpgrade, upgradePath: '/mock-upgrade-path' });
+            const goToSettings = vi.fn();
+            mockUseSettingsLink.mockReturnValue(goToSettings);
+
+            render(<MonthylPaidUsersNudge plan={PLANS.MAIL} />);
+            clickOfferButton();
+
+            expect(onUpgrade).not.toHaveBeenCalled();
+            expect(goToSettings).toHaveBeenCalledTimes(1);
+            const [path] = goToSettings.mock.lastCall!;
+            const [pathname, search] = path.split('?');
+            const params = new URLSearchParams(search);
+            expect(pathname).toBe('/dashboard');
+            expect(params.get('plan')).toBe(PLANS.MAIL);
+            expect(params.get('target')).toBe('checkout');
+            expect(params.get('coupon')).toBe(COUPON_CODES.ANNUALOFFER25);
+        });
+
+        it('reports the purchase once, with the plan and the subscription age', () => {
+            mockUseConfig.mockReturnValue({ APP_NAME: APPS.PROTONACCOUNT });
+            const sendPaidUserNudgeReport = vi.fn();
+            mockUsePaidUsersNudgeTelemetry.mockReturnValue({ sendPaidUserNudgeReport });
+
+            render(<MonthylPaidUsersNudge plan={PLANS.BUNDLE} />);
+            const { onSubscribed } = mockUseUpsellConfig.mock.lastCall![0];
+            onSubscribed();
+
+            expect(mockUsePaidUsersNudgeTelemetry).toHaveBeenLastCalledWith({ plan: PLANS.BUNDLE });
+            expect(sendPaidUserNudgeReport).toHaveBeenCalledTimes(1);
+            expect(sendPaidUserNudgeReport).toHaveBeenCalledWith({
+                event: TelemetryPaidUsersNudge.userSubscribed,
+                dimensions: { subscriptionAge },
+            });
+        });
     });
 });
