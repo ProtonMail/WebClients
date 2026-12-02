@@ -46,6 +46,29 @@ const isJXLSupported = () => {
     );
 };
 
+/** Type used when a stored media type is invalid: browsers never render it inline. */
+export const FALLBACK_MIME_TYPE = 'application/octet-stream';
+
+// RFC 6838 section 4.2 restricted-name, lowercased, used for both the type and the subtype.
+const MIME_TYPE_NAME = '[a-z0-9][a-z0-9!#$&^_.+-]{0,126}';
+const MIME_TYPE_REGEX = new RegExp(`^${MIME_TYPE_NAME}/${MIME_TYPE_NAME}$`);
+
+/**
+ * Reduces an untrusted media type (stored on a Drive node, a mail attachment...) to one lowercased
+ * `type/subtype`, or `application/octet-stream` when it is not exactly one valid media type.
+ *
+ * Parameters after `;` are dropped and surrounding whitespace is trimmed. Anything else, such as a
+ * comma-separated list, several slashes, inner whitespace or a non-token character, makes the whole
+ * value invalid: it is never split to keep one of its parts.
+ */
+export const sanitizeMimeType = (rawMimeType: string | undefined | null): string => {
+    if (typeof rawMimeType !== 'string') {
+        return FALLBACK_MIME_TYPE;
+    }
+    const mimeType = rawMimeType.split(';')[0].trim().toLowerCase();
+    return MIME_TYPE_REGEX.test(mimeType) ? mimeType : FALLBACK_MIME_TYPE;
+};
+
 export const isImage = (mimeType: string) => mimeType.startsWith('image/');
 
 export const isExcel = (mimeType: string) => mimeType.startsWith('application/vnd.ms-excel');

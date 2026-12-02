@@ -133,4 +133,32 @@ describe('useVideoStreaming', () => {
 
         unmount();
     });
+
+    it.each([
+        ['video/mp4', 'video/mp4'],
+        ['video/x-unknown; codecs=avc1', 'video/x-unknown'],
+        ['video/mp4,text/html', 'application/octet-stream'],
+    ])('gives the Service Worker a sanitised type for %j', async (mimeType, expected) => {
+        const { result, unmount } = renderHook(() =>
+            useVideoStreaming({ drive: createFakeDrive(), nodeUid: 'node-1', mimeType })
+        );
+        await waitForUrl(() => result.current?.url, '/sw/stream/stream-id-for-node-1');
+
+        const addEventListener = vi.mocked(navigator.serviceWorker.addEventListener);
+        const messageHandler = addEventListener.mock.calls.find(([type]) => type === 'message')?.[1] as (
+            event: Partial<MessageEvent>
+        ) => void;
+        const port = { postMessage: vi.fn() };
+        messageHandler({
+            data: { type: 'get_stream_chunk', streamId: 'stream-id-for-node-1', range: [0, 9] },
+            ports: [port as unknown as MessagePort],
+        });
+
+        for (let attempt = 0; attempt < 20 && !port.postMessage.mock.calls.length; attempt++) {
+            await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+        }
+        expect(port.postMessage).toHaveBeenCalledWith(expect.objectContaining({ mimeType: expected }));
+
+        unmount();
+    });
 });

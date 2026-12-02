@@ -28,6 +28,7 @@ import {
     isVideo,
     isWordDocument,
     isXlsx,
+    sanitizeMimeType,
 } from '@proton/shared/lib/helpers/mimetype';
 import { isPreviewTooLarge } from '@proton/shared/lib/helpers/preview';
 import clsx from '@proton/utils/clsx';
@@ -130,7 +131,7 @@ interface FilePreviewProps {
 export const FilePreviewContent = ({
     isMetaLoading,
     isLoading,
-    mimeType,
+    mimeType: unsafeMimeType,
     error,
     imgThumbnailUrl,
     fileSize,
@@ -189,6 +190,8 @@ export const FilePreviewContent = ({
     const [forcePreview, setForcePreview] = useState(false);
 
     const shouldShowLoader = isLoading && !contents && !imgThumbnailUrl;
+    // The stored media type is untrusted: only its sanitised form picks the previewer and is given to it.
+    const mimeType = unsafeMimeType === undefined ? undefined : sanitizeMimeType(unsafeMimeType);
     const isTooLarge = isPreviewTooLarge(mimeType, fileSize);
 
     const renderPreview = () => {
@@ -279,6 +282,7 @@ export const FilePreviewContent = ({
             return <ExcelPreview onDownload={onDownload} onOpenInDocs={onOpenInDocs} />;
         }
 
+        // Any image type goes here, so formats the browser cannot decode (RAW...) still show their thumbnail.
         if (mimeType && isImage(mimeType) && (contents || imgThumbnailUrl)) {
             return (
                 <ImagePreview

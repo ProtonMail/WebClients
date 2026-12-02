@@ -136,6 +136,25 @@ describe('getContentPreviewMethod', () => {
         expect(result).toBe(ContentPreviewMethod.Thumbnail);
     });
 
+    it.each(['audio/mpeg,text/html', 'audio/mpeg, text/html', 'text/html,audio/mpeg', 'video/mp4,text/html'])(
+        'should return Thumbnail for the invalid media type %j',
+        (mediaType) => {
+            const result = getContentPreviewMethod({ ...baseNodeProps, mediaType });
+
+            expect(result).toBe(ContentPreviewMethod.Thumbnail);
+        }
+    );
+
+    it.each([
+        ['AUDIO/MPEG', ContentPreviewMethod.Buffer],
+        [' audio/mpeg; codecs=mp3 ', ContentPreviewMethod.Buffer],
+        ['Video/MP4', ContentPreviewMethod.Streaming],
+    ])('should normalise the media type %j', (mediaType, expected) => {
+        const result = getContentPreviewMethod({ ...baseNodeProps, mediaType });
+
+        expect(result).toBe(expected);
+    });
+
     it('should return Buffer for image/heic on Safari 17+', () => {
         mockedIsHEICSupported.mockReturnValue(true);
 

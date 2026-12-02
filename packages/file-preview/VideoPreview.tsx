@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 
 import UnsupportedPreview from './UnsupportedPreview';
 import { useVideoAutoPlay } from './hooks/useVideoAutoPlay';
@@ -20,7 +21,8 @@ const VideoPreview = ({ contents, mimeType, onDownload, downloadFeedback, isShar
     const videoAutoPlay = useVideoAutoPlay();
 
     useEffect(() => {
-        const newUrl = URL.createObjectURL(new Blob(contents, { type: mimeType }));
+        // Never the raw media type: a script-capable type would let the Blob URL open as a document
+        const newUrl = URL.createObjectURL(new Blob(contents, { type: sanitizeMimeType(mimeType) }));
         setUrl(newUrl);
         return () => {
             if (newUrl) {
