@@ -5,6 +5,8 @@ import Dropdown from '@proton/components/components/dropdown/Dropdown';
 import DropdownButton from '@proton/components/components/dropdown/DropdownButton';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
+import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
+import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import clsx from '@proton/utils/clsx';
 
@@ -24,6 +26,7 @@ export const CreateMeetingDropdown = ({
     className,
 }: CreateMeetingDropdownProps) => {
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
+    const isNarrow = useActiveBreakpoint().viewportWidth['<=small'];
 
     return (
         <>
@@ -49,7 +52,12 @@ export const CreateMeetingDropdown = ({
                 isOpen={isOpen}
                 anchorRef={anchorRef}
                 onClose={close}
-                className="create-meeting-dropdown meet-radius"
+                adaptiveForTouchScreens={false}
+                size={isNarrow ? { width: DropdownSizeUnit.Anchor, maxWidth: DropdownSizeUnit.Viewport } : undefined}
+                className={clsx(
+                    'create-meeting-dropdown meet-radius',
+                    isNarrow && 'create-meeting-dropdown--toggle-width'
+                )}
                 role="menu"
                 aria-label={c('Label').t`Create meeting options`}
             >
