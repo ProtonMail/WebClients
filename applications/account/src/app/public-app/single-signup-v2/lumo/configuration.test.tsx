@@ -90,14 +90,14 @@ describe('getLumoConfiguration', () => {
                 '5x Plus usage',
                 'Maximum image generation',
                 'Lumo Code',
-                'API access, with US$50 a month credit',
+                'API access, with 50 credits a month',
             ]);
         });
 
         it('adds API access to the current Lumo Professional card', () => {
             expect(getCardLines(Audience.B2B, PLANS.LUMO_BUSINESS)).toEqual([
                 ...currentLumoProfessionalLines,
-                'API access, with US$5 a month credit per user',
+                'API access, with 15 credits a month per user',
             ]);
         });
 
