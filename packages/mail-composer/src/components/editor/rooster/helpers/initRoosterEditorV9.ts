@@ -21,11 +21,13 @@ export const initRoosterEditorV9 = async (
         { AutoFormatPlugin, EditPlugin, HyperlinkPlugin, ImageEditPlugin, PastePlugin, ShortcutPlugin },
         { formatContainerProcessor },
         { createLink, setDirection },
+        { default: ListTabPlugin },
     ] = await Promise.all([
         import(/* webpackChunkName: "roosterjs-v9" */ 'roosterjs-editor-adapter'),
         import(/* webpackChunkName: "roosterjs-v9" */ 'roosterjs-content-model-plugins'),
         import(/* webpackChunkName: "roosterjs-v9" */ 'roosterjs-content-model-dom'),
         loadRoosterV9FormatApi(),
+        import(/* webpackChunkName: "roosterjs-v9" */ '../plugins/ListTabPlugin'),
     ]);
 
     const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');
@@ -56,6 +58,7 @@ export const initRoosterEditorV9 = async (
 
     const editor = new EditorAdapter(element, {
         plugins: [
+            new ListTabPlugin(),
             new EditPlugin(),
             new AutoFormatPlugin({ autoBullet: true, autoNumbering: true, autoLink: true }),
             new ShortcutPlugin(),
