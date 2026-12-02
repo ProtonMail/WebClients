@@ -41,20 +41,24 @@ const PERIOD_DATE_SLICES: Record<UsagePeriod, [number, number?]> = {
 
 export const getPeriodDates = (dates: string[], period: UsagePeriod) => dates.slice(...PERIOD_DATE_SLICES[period]);
 
+export const getBilledClientTypes = (clientTypes: BilledClientType[]) =>
+    clientTypes.filter(({ Billed }) => Billed).map(({ ClientType }) => ClientType);
+
+const withBilledCost = (entry: UsageEntry, billedClientTypes: string[]): UsageEntry => ({
+    ...entry,
+    CostMicros: billedClientTypes.includes(entry.ClientType) ? entry.CostMicros : 0,
+});
+
 export const getUsageRows = (days: UsageDay[], clientTypes: BilledClientType[]): UsageRow[] => {
-    const billedClientTypes = clientTypes.filter(({ Billed }) => Billed).map(({ ClientType }) => ClientType);
+    const billedClientTypes = getBilledClientTypes(clientTypes);
     return days.flatMap((day) =>
-        day.Usage.map((entry) => ({
-            ...entry,
-            Date: day.Date,
-            CostMicros: billedClientTypes.includes(entry.ClientType) ? entry.CostMicros : 0,
-        }))
+        day.Usage.map((entry) => ({ ...withBilledCost(entry, billedClientTypes), Date: day.Date }))
     );
 };
 
 const CREDIT_MICROS = 1_000_000;
 
-const sumCostMicros = (rows: UsageRow[]) =>
+const sumCostMicros = (rows: UsageEntry[]) =>
     rows.reduce<number | null>(
         (sum, row) => (sum === null || row.CostMicros === null ? null : sum + row.CostMicros),
         0
@@ -150,9 +154,25 @@ const getIdleMemberRows = (rows: UsageMemberRow[], members: Member[]): UsageMemb
         .filter(({ ID }) => !rows.some(({ MemberID }) => MemberID === ID))
         .map(({ ID }) => ({ MemberID: ID, Totals: NO_USAGE, Usage: [] }));
 
-export const getApiMemberUsage = (rows: UsageMemberRow[], members: Member[]): ApiMemberUsage[] =>
+const getMemberModelUsage = (usage: UsageEntry[]) =>
+    [...new Set(usage.map(({ Model }) => Model))].map((model) => {
+        const entries = usage.filter((entry) => entry.Model === model);
+        return {
+            model,
+            inputTokens: entries.reduce((sum, entry) => sum + entry.InputTokens, 0),
+            outputTokens: entries.reduce((sum, entry) => sum + entry.OutputTokens, 0),
+            cost: toCredits(sumCostMicros(entries)),
+        };
+    });
+
+export const getApiMemberUsage = (
+    rows: UsageMemberRow[],
+    members: Member[],
+    billedClientTypes: string[]
+): ApiMemberUsage[] =>
     [...rows, ...getIdleMemberRows(rows, members)].map(({ MemberID, Totals, Usage }) => {
         const member = members.find(({ ID }) => ID === MemberID);
+        const billedUsage = Usage.map((entry) => withBilledCost(entry, billedClientTypes));
         return {
             id: MemberID ?? 'former-members',
             name: getMemberName(MemberID, member),
@@ -160,13 +180,8 @@ export const getApiMemberUsage = (rows: UsageMemberRow[], members: Member[]): Ap
             isCurrentMember: member !== undefined,
             accessUnavailableReason: getAccessUnavailableReason(member),
             totalTokens: Totals.TokensIn + Totals.TokensInCached + Totals.TokensGenerated,
-            cost: toCredits(Totals.CostMicros),
-            models: Usage.map((entry) => ({
-                model: entry.Model,
-                inputTokens: entry.InputTokens,
-                outputTokens: entry.OutputTokens,
-                cost: toCredits(entry.CostMicros),
-            })),
+            cost: toCredits(sumCostMicros(billedUsage)),
+            models: getMemberModelUsage(billedUsage),
         };
     });
 

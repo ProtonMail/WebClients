@@ -574,7 +574,13 @@ export const ApiUsageDashboard = ({
 
             {isOrgAdmin && (
                 <section className="api-usage-members-section w-full min-w-0 border radius-16 lumo-bg-panel">
-                    <ApiUsageMembers from={periodDates[0]} to={periodDates.at(-1)} periodLabel={periodLabel} />
+                    <ApiUsageMembers
+                        from={periodDates[0]}
+                        to={periodDates.at(-1)}
+                        periodLabel={periodLabel}
+                        billedClientTypes={usageSummary.billedClientTypes}
+                        isUsageSummaryError={usageSummary.error}
+                    />
                 </section>
             )}
 

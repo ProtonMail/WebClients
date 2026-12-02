@@ -213,22 +213,29 @@ describe('getApiMemberUsage', () => {
         CostMicros: 0,
         ...overrides,
     });
+    const entry = (overrides: Partial<UsageRow>) => {
+        const { Date: _, ...usageEntry } = row(overrides);
+        return usageEntry;
+    };
     const members = [
         { ID: 'member-alice', Name: 'Alice', Role: MEMBER_ROLE.ORGANIZATION_ADMIN },
         { ID: 'member-bob', Name: 'Bob', Role: MEMBER_ROLE.ORGANIZATION_MEMBER },
         { ID: 'member-nameless', Name: '', Role: MEMBER_ROLE.ORGANIZATION_MEMBER },
     ] as Member[];
+    const API_BILLED = ['api'];
+    const ALL_BILLED = ['api', 'frontend'];
 
     it('joins each usage row to its member, with cached and output tokens in the total', () => {
         const [alice] = getApiMemberUsage(
             [
                 {
                     MemberID: 'member-alice',
-                    Totals: totals({ TokensIn: 10, TokensInCached: 5, TokensGenerated: 2, CostMicros: 1_500_000 }),
-                    Usage: [],
+                    Totals: totals({ TokensIn: 10, TokensInCached: 5, TokensGenerated: 2 }),
+                    Usage: [entry({ InputTokens: 10, OutputTokens: 2, CostMicros: 1_500_000 })],
                 },
             ],
-            members
+            members,
+            API_BILLED
         );
 
         expect(alice).toEqual({
@@ -238,18 +245,63 @@ describe('getApiMemberUsage', () => {
             isCurrentMember: true,
             totalTokens: 17,
             cost: 1.5,
-            models: [],
+            models: [{ model: 'lumo-lite', inputTokens: 10, outputTokens: 2, cost: 1.5 }],
         });
     });
 
     it('lists the members without usage after the others, at zero', () => {
         const usage = getApiMemberUsage(
             [{ MemberID: 'member-bob', Totals: totals({ TokensIn: 3 }), Usage: [] }],
-            members
+            members,
+            API_BILLED
         );
 
         expect(usage.map(({ name }) => name)).toEqual(['Bob', 'Alice', 'Unknown member']);
         expect(usage[1]).toMatchObject({ id: 'member-alice', isCurrentMember: true, totalTokens: 0, cost: 0 });
+    });
+
+    it('counts the balance a member used through chat when chat is billed', () => {
+        const [alice] = getApiMemberUsage(
+            [
+                {
+                    MemberID: 'member-alice',
+                    Totals: totals({}),
+                    Usage: [
+                        entry({ Model: 'lumo-max', InputTokens: 10, CostMicros: 1_000_000 }),
+                        entry({ ClientType: 'frontend', Model: 'lumo-lite', InputTokens: 3, CostMicros: 500_000 }),
+                        entry({ ClientType: 'frontend', Model: 'lumo-max', InputTokens: 5, CostMicros: 2_000_000 }),
+                    ],
+                },
+            ],
+            members,
+            ALL_BILLED
+        );
+
+        expect(alice.cost).toBe(3.5);
+        expect(alice.models).toEqual([
+            { model: 'lumo-max', inputTokens: 15, outputTokens: 0, cost: 3 },
+            { model: 'lumo-lite', inputTokens: 3, outputTokens: 0, cost: 0.5 },
+        ]);
+    });
+
+    it('counts chat tokens but not chat cost when only the API is billed', () => {
+        const [alice] = getApiMemberUsage(
+            [
+                {
+                    MemberID: 'member-alice',
+                    Totals: totals({}),
+                    Usage: [
+                        entry({ Model: 'lumo-max', InputTokens: 10, CostMicros: 1_000_000 }),
+                        entry({ ClientType: 'frontend', Model: 'lumo-max', InputTokens: 5, CostMicros: 2_000_000 }),
+                    ],
+                },
+            ],
+            members,
+            API_BILLED
+        );
+
+        expect(alice.cost).toBe(1);
+        expect(alice.models).toEqual([{ model: 'lumo-max', inputTokens: 15, outputTokens: 0, cost: 1 }]);
     });
 
     it('lists each model the member used, an unpriced one without a cost', () => {
@@ -259,12 +311,13 @@ describe('getApiMemberUsage', () => {
                     MemberID: 'member-alice',
                     Totals: totals({}),
                     Usage: [
-                        row({ Model: 'lumo-lite', InputTokens: 15, OutputTokens: 2, CostMicros: 1_500_000 }),
-                        row({ Model: 'lumo-next', InputTokens: 4, OutputTokens: 1, CostMicros: null }),
-                    ].map(({ Date: _, ...entry }) => entry),
+                        entry({ Model: 'lumo-lite', InputTokens: 15, OutputTokens: 2, CostMicros: 1_500_000 }),
+                        entry({ Model: 'lumo-next', InputTokens: 4, OutputTokens: 1, CostMicros: null }),
+                    ],
                 },
             ],
-            members
+            members,
+            API_BILLED
         );
 
         expect(alice.models).toEqual([
@@ -281,7 +334,8 @@ describe('getApiMemberUsage', () => {
                 { MemberID: 'member-gone', Totals: totals({}), Usage: [] },
                 { MemberID: 'member-nameless', Totals: totals({}), Usage: [] },
             ],
-            members
+            members,
+            API_BILLED
         );
 
         expect([bob.name, bob.role]).toEqual(['Bob', 'Member']);
@@ -292,24 +346,39 @@ describe('getApiMemberUsage', () => {
     });
 
     it('explains why an invited or disabled member cannot use the API', () => {
-        const [invited, disabled, enabled] = getApiMemberUsage([], [
-            { ID: 'member-invited', Name: 'Ivy', State: MEMBER_STATE.STATUS_INVITED },
-            { ID: 'member-disabled', Name: 'Dan', State: MEMBER_STATE.STATUS_DISABLED },
-            { ID: 'member-enabled', Name: 'Eve', State: MEMBER_STATE.STATUS_ENABLED },
-        ] as Member[]);
+        const [invited, disabled, enabled] = getApiMemberUsage(
+            [],
+            [
+                { ID: 'member-invited', Name: 'Ivy', State: MEMBER_STATE.STATUS_INVITED },
+                { ID: 'member-disabled', Name: 'Dan', State: MEMBER_STATE.STATUS_DISABLED },
+                { ID: 'member-enabled', Name: 'Eve', State: MEMBER_STATE.STATUS_ENABLED },
+            ] as Member[],
+            API_BILLED
+        );
 
         expect(invited.accessUnavailableReason).toBe("Pending invitation. Can't use the Lumo API until they accept.");
         expect(disabled.accessUnavailableReason).toBe("Inactive. Can't use the Lumo API.");
         expect(enabled.accessUnavailableReason).toBeUndefined();
     });
 
-    it('keeps an unpriced total as unpriced, not zero', () => {
+    it('keeps a billed unpriced cost as unpriced, not zero, and ignores an unbilled one', () => {
         const [member] = getApiMemberUsage(
-            [{ MemberID: 'member-bob', Totals: totals({ CostMicros: null }), Usage: [] }],
-            members
+            [
+                {
+                    MemberID: 'member-bob',
+                    Totals: totals({}),
+                    Usage: [
+                        entry({ Model: 'lumo-next', CostMicros: null }),
+                        entry({ ClientType: 'frontend', Model: 'lumo-lite', CostMicros: null }),
+                    ],
+                },
+            ],
+            members,
+            API_BILLED
         );
 
         expect(member.cost).toBeNull();
+        expect(member.models.map(({ cost }) => cost)).toEqual([null, 0]);
         expect(getCostLabel(member.cost)).toBe('Not priced yet');
         expect(getCostLabel(2.5)).toBe('2.5 credits');
     });
@@ -320,7 +389,8 @@ describe('getApiMemberUsage', () => {
                 { MemberID: 'member-alice', Totals: totals({}), Usage: [] },
                 { MemberID: 'member-bob', Totals: totals({}), Usage: [] },
             ],
-            members
+            members,
+            API_BILLED
         );
 
         expect(filterMembersByName(usage, 'BO').map(({ name }) => name)).toEqual(['Bob']);

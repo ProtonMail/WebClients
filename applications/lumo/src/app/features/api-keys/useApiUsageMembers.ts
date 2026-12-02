@@ -23,7 +23,7 @@ export const useApiUsageMembers = (from: string | undefined, to: string | undefi
         setState({ rows: [], isLoading: true, error: false });
 
         api<UsageMembersResponse>({
-            ...getUsageMembersRequest({ From: from, To: to, ClientType: 'api' }),
+            ...getUsageMembersRequest({ From: from, To: to }),
             silence: true,
         })
             .then((response) => {
