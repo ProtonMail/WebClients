@@ -139,7 +139,7 @@ export const MembersTable = ({
             member,
             addresses: memberAddresses,
             organization: models.organization,
-            organizationKey: models.organizationKey,
+            organizationKeyInfo: models.organizationKeyInfo,
             disableMemberSignIn: meta.hasExternalMemberCapableB2BPlan,
             impersonationDisabled: !!models.organization?.Settings.ImpersonationDisabledForPasswordChange,
             backupPasswordDisabled: !!models.organization?.Settings.SSOBackupPasswordDisabled,

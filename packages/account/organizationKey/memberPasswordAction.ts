@@ -10,15 +10,14 @@ import { getUpdateKeysPayload } from '@proton/shared/lib/keys/changePassword';
 import { generateKeySaltAndPassphrase } from '@proton/shared/lib/keys/keys';
 import { getMemberKeys } from '@proton/shared/lib/keys/memberKeys';
 import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
-import { getOrganizationKeyInfo, validateOrganizationKey } from '@proton/shared/lib/organization/helper';
 import { srpVerify } from '@proton/shared/lib/srp';
 
-import { addressesThunk } from '../addresses';
 import { type MembersState, getMemberAddresses, upsertMember } from '../members';
 import { getMember } from '../members/getMember';
 import { getIsMemberInManualApproveState } from '../members/memberUnprivatization';
 import { unprivatizeMembersManual } from '../members/unprivatizeMembers';
-import { type OrganizationState, organizationThunk } from '../organization';
+import type { OrganizationState } from '../organization';
+import { assertCanUseOrganizationKey } from './actions';
 import { type OrganizationKeyState, organizationKeyThunk } from './index';
 
 export const changeMemberPassword = ({
@@ -38,12 +37,13 @@ export const changeMemberPassword = ({
     UnknownAction
 > => {
     return async (dispatch) => {
+        // Before unprivatizing the member
+        await dispatch(assertCanUseOrganizationKey());
+
         let member = initialMember;
 
-        const [organizationKey, organization, addresses, memberAddresses] = await Promise.all([
+        const [organizationKey, memberAddresses] = await Promise.all([
             dispatch(organizationKeyThunk()),
-            dispatch(organizationThunk()),
-            dispatch(addressesThunk()),
             dispatch(getMemberAddresses({ member, retry: true })),
         ]);
 
@@ -55,12 +55,6 @@ export const changeMemberPassword = ({
             }
         }
 
-        const organizationKeyInfo = getOrganizationKeyInfo(organization, organizationKey, addresses);
-        const error = validateOrganizationKey(organizationKeyInfo);
-
-        if (error) {
-            throw new Error(error);
-        }
         if (!organizationKey?.privateKey) {
             throw new Error('Missing private key');
         }

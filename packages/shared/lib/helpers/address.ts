@@ -46,6 +46,9 @@ export const getPrimaryAddress = (addresses: Address[]) => {
     return address;
 };
 
+/** The API doesn't add addresses to SSO users. */
+export const getCanAddAddressToMember = (member: Pick<Member, 'SSO'>) => !member.SSO;
+
 export const getAvailableAddressDomains = ({
     member,
     user,

@@ -2,42 +2,35 @@ import { c, msgid } from 'ttag';
 
 import { useCustomDomains } from '@proton/account/domains/hooks';
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
-import { useMembers } from '@proton/account/members/hooks';
+import { useMember } from '@proton/account/member/hook';
+import { useMemberCapabilities } from '@proton/account/members/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
-import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
-import { getHasInboxB2BPlan, hasBundleBiz2025 } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { MAIL_APP_NAME, MEMBER_SUBSCRIBER } from '@proton/shared/lib/constants';
-import { getOrganizationDenomination } from '@proton/shared/lib/organization/helper';
 
 interface Props {
     onOpenNewDomainModal: (open: boolean) => void;
 }
 const UserAndAddressesSectionIntro = ({ onOpenNewDomainModal }: Props) => {
     const [user] = useUser();
-    const [members] = useMembers();
-    const [subscription] = useSubscription();
+    const [member] = useMember();
     const [organization] = useOrganization();
     const [customDomains] = useCustomDomains();
     const [entitlements] = useEntitlementChecksForOrgAndUser();
 
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
 
-    const selfMember = members?.find((member) => member.Self);
-    const hasExternalMemberCapableB2BPlan = entitlements.hasEntitlement(EntitlementName.ExternalManagedMembers);
-    const hasInboxB2BPlan = getHasInboxB2BPlan(subscription);
-    const hasFamilyOrg = getOrganizationDenomination(organization) === 'familyGroup';
+    const [{ isFamilyGroup, hasExternalMemberCapableB2BPlan, aiIncludedForEveryMember }] = useMemberCapabilities();
 
-    if (hasFamilyOrg) {
+    if (isFamilyGroup) {
         return c('familyOffer_2023:Info for members section')
             .t`Add, remove, and make changes to user accounts in your family group.`;
     }
 
-    if (hasExternalMemberCapableB2BPlan || hasInboxB2BPlan) {
+    if (hasExternalMemberCapableB2BPlan || entitlements.isB2B) {
         const handleGetMoreLicense = () =>
             openSubscriptionModal({
                 step: SUBSCRIPTION_STEPS.CHECKOUT,
@@ -50,7 +43,7 @@ const UserAndAddressesSectionIntro = ({ onOpenNewDomainModal }: Props) => {
         const usedAI = organization?.UsedAI || 0;
 
         const MoreLicenseButton = () => {
-            if (user.canPay && selfMember?.Subscriber === MEMBER_SUBSCRIBER.PAYER) {
+            if (user.canPay && member?.Subscriber === MEMBER_SUBSCRIBER.PAYER) {
                 return (
                     <Button
                         shape="outline"
@@ -81,8 +74,8 @@ const UserAndAddressesSectionIntro = ({ onOpenNewDomainModal }: Props) => {
             );
         }
 
-        // bundlebiz2025 has AI features included for all members, so we don't need to show the writing assistant usage info
-        if (maxAI > 0 && !hasBundleBiz2025(subscription)) {
+        // When every user license comes with the writing assistant, its usage adds nothing
+        if (maxAI > 0 && !aiIncludedForEveryMember) {
             if (usedAI === 0) {
                 return (
                     <>

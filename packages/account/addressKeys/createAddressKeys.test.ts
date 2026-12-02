@@ -93,6 +93,7 @@ const mockedMissingKeysSelfProcess = missingKeysSelfProcess as MockedFunction<an
 const mockedMissingKeysMemberProcess = missingKeysMemberProcess as MockedFunction<any>;
 const mockedSetupMemberKeys = setupMemberKeys as MockedFunction<any>;
 const mockedValidateOrganizationKey = validateOrganizationKey as MockedFunction<any>;
+const organizationKeyError = 'The organization key must be activated first.';
 
 const reducer = combineReducers({
     ...userReducer,
@@ -275,9 +276,9 @@ describe('createAddressKeysThunk', () => {
                 organizationKey: undefined,
             });
 
-            await expect(store.dispatch(getCreateAddressKeysPayload())).rejects.toThrow(
-                'Organization key is not decrypted'
-            );
+            mockedValidateOrganizationKey.mockReturnValue(organizationKeyError);
+
+            await expect(store.dispatch(getCreateAddressKeysPayload())).rejects.toThrow(organizationKeyError);
 
             expect(mockedMissingKeysMemberProcess).not.toHaveBeenCalled();
             expect(mockedSetupMemberKeys).not.toHaveBeenCalled();
@@ -289,9 +290,9 @@ describe('createAddressKeysThunk', () => {
                 organizationKey: organizationKeyWithoutAccess,
             });
 
-            await expect(store.dispatch(getCreateAddressKeysPayload())).rejects.toThrow(
-                'Organization key is not decrypted'
-            );
+            mockedValidateOrganizationKey.mockReturnValue(organizationKeyError);
+
+            await expect(store.dispatch(getCreateAddressKeysPayload())).rejects.toThrow(organizationKeyError);
 
             expect(mockedMissingKeysMemberProcess).not.toHaveBeenCalled();
             expect(mockedSetupMemberKeys).not.toHaveBeenCalled();
@@ -397,9 +398,11 @@ describe('createAddressKeysThunk', () => {
                 organizationKey: organizationKeyWithoutAccess,
             });
 
+            mockedValidateOrganizationKey.mockReturnValue(organizationKeyError);
+
             await expect(
                 store.dispatch(getCreateAddressKeysPayload({ member: targetMember, password: 'member-password' }))
-            ).rejects.toThrow('Organization key is not decrypted');
+            ).rejects.toMatchObject({ message: organizationKeyError, trace: false });
 
             expect(mockedSetupMemberKeys).not.toHaveBeenCalled();
             expect(mockedMissingKeysMemberProcess).not.toHaveBeenCalled();
@@ -427,6 +430,7 @@ describe('createAddressKeysThunk', () => {
                 user: getUser({ Private: MEMBER_PRIVATE.UNREADABLE, isAdmin: true }),
                 organizationKey: organizationKeyWithoutAccess,
             });
+            mockedValidateOrganizationKey.mockReturnValue(organizationKeyError);
 
             // getCanGenerateMemberKeys is false for a keyless SSO member, so the organization key guard
             // is skipped. The payload builder does not itself refuse the member - callers such as
@@ -481,8 +485,10 @@ describe('createAddressKeysThunk', () => {
                 organizationKey: organizationKeyWithoutAccess,
             });
 
+            mockedValidateOrganizationKey.mockReturnValue(organizationKeyError);
+
             await expect(store.dispatch(getCreateAddressKeysPayload({ member: selfMember }))).rejects.toThrow(
-                'Organization key is not decrypted'
+                organizationKeyError
             );
 
             expect(mockedMissingKeysMemberProcess).not.toHaveBeenCalled();

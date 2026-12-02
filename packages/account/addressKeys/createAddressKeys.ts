@@ -1,5 +1,4 @@
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
-import { c } from 'ttag';
 
 import { createKTVerifier } from '@proton/key-transparency/helpers/createKTVerifier';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
@@ -16,7 +15,6 @@ import {
 } from '@proton/shared/lib/keys/memberKeys';
 import { missingKeysMemberProcess } from '@proton/shared/lib/keys/missingKeysMemberProcess';
 import { missingKeysSelfProcess } from '@proton/shared/lib/keys/missingKeysSelfProcess';
-import { getOrganizationKeyInfo, validateOrganizationKey } from '@proton/shared/lib/organization/helper';
 
 import { type AddressesState, addressesThunk } from '../addresses';
 import type { KtState } from '../kt';
@@ -24,8 +22,9 @@ import { getKTActivation } from '../kt/actions';
 import { type MemberState, memberThunk } from '../member';
 import { type MembersState, getMemberAddresses, upsertMember } from '../members';
 import { getMember } from '../members/getMember';
-import { type OrganizationState, organizationThunk } from '../organization';
+import type { OrganizationState } from '../organization';
 import { type OrganizationKeyState, organizationKeyThunk } from '../organizationKey';
+import { assertCanUseOrganizationKey } from '../organizationKey/actions';
 import { type UserState, userThunk } from '../user';
 import { type UserKeysState, userKeysThunk } from '../userKeys';
 import { type UserSettingsState, userSettingsThunk } from '../userSettings';
@@ -77,7 +76,6 @@ export const getCreateAddressKeysPayload = ({
 > => {
     return async (dispatch, _) => {
         const user = await dispatch(userThunk());
-        const organizationKey = await dispatch(organizationKeyThunk());
 
         // If it's intended for SELF, AND it's a private user, we can go ahead and generate.
         if ((!maybeMember || maybeMember.Self) && user.Private === MEMBER_PRIVATE.UNREADABLE) {
@@ -121,8 +119,9 @@ export const getCreateAddressKeysPayload = ({
         const shouldGenerateKeys = getCanGenerateMemberKeys(member);
         const shouldSetupMemberKeys = shouldGenerateKeys && getShouldSetupMemberKeys(member);
 
-        if (shouldGenerateKeys && !organizationKey?.privateKey) {
-            throw new Error(c('Error').t`Organization key is not decrypted`);
+        // Before the caller creates the address, so that no address is left without keys
+        if (shouldGenerateKeys) {
+            await dispatch(assertCanUseOrganizationKey());
         }
 
         if (shouldSetupMemberKeys && !memberPassword) {
@@ -165,19 +164,15 @@ export const createAddressKeysThunk = ({
         ) => {
             const member = addressKeyCreationPayload.payload.member;
 
-            const [user, organization, organizationKey, memberAddresses, addresses, userKeys] = await Promise.all([
+            const [user, organizationKey, memberAddresses, addresses, userKeys] = await Promise.all([
                 dispatch(userThunk()),
-                dispatch(organizationThunk()),
                 dispatch(organizationKeyThunk()),
                 dispatch(getMemberAddresses({ member, retry: true })),
                 dispatch(addressesThunk()),
                 dispatch(userKeysThunk()),
             ]);
 
-            const error = validateOrganizationKey(getOrganizationKeyInfo(organization, organizationKey, addresses));
-            if (error) {
-                throw new Error(error);
-            }
+            // getCreateAddressKeysPayload has validated the organization key
             if (!organizationKey?.privateKey) {
                 throw new Error('Missing key');
             }

@@ -6,16 +6,17 @@ import useLoading from '@proton/hooks/useLoading';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS, MEMBER_PRIVATE, MEMBER_ROLE, MEMBER_TYPE, ORGANIZATION_STATE } from '@proton/shared/lib/constants';
+import { getCanAddAddressToMember } from '@proton/shared/lib/helpers/address';
 import { getEmailParts } from '@proton/shared/lib/helpers/email';
 import { hasOrganizationSetup, hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organization';
 import type { EnhancedMember, Member, PartialMemberAddress } from '@proton/shared/lib/interfaces/Member';
 import { MEMBER_STATE, MemberUnprivatizationState } from '@proton/shared/lib/interfaces/Member';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
-import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { OrgPermissions } from '@proton/shared/lib/interfaces/UserPermission';
 import { getIsMemberDisabled, getIsMemberEnabled, getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
-import { getCanGenerateMemberKeysPermissions, getShouldSetupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
+import { getCanGenerateMemberKeys, getShouldSetupMemberKeys } from '@proton/shared/lib/keys/memberKeys';
+import { type OrganizationKeyInfo, OrganizationKeyState } from '@proton/shared/lib/organization/helper';
 import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 
@@ -70,7 +71,7 @@ export const getMemberPermissions = ({
     addresses,
     member,
     organization,
-    organizationKey,
+    organizationKeyInfo,
     disableMemberSignIn,
     impersonationDisabled,
     backupPasswordDisabled,
@@ -83,7 +84,7 @@ export const getMemberPermissions = ({
     member: Member;
     addresses: PartialMemberAddress[] | undefined;
     organization?: Organization;
-    organizationKey?: CachedOrganizationKey;
+    organizationKeyInfo: OrganizationKeyInfo;
     disableMemberSignIn: boolean;
     impersonationDisabled: boolean;
     /** The organization disabled the SSO backup password, see `getSSOIntent` */
@@ -101,10 +102,14 @@ export const getMemberPermissions = ({
     const canUpdateMemberState = !member.Self && member.Type === MEMBER_TYPE.MANAGED && hasUpdatePermission;
 
     const hasUnprivatization = Boolean(member.Unprivatization);
+    // The only state in which the thunks accept the organization key
+    const canUseOrganizationKey = organizationKeyInfo.state === OrganizationKeyState.Active;
 
     const canSetupMember =
         !hasUnprivatization &&
-        getCanGenerateMemberKeysPermissions(user, organizationKey) &&
+        canUseOrganizationKey &&
+        user.isAdmin &&
+        user.isSelf &&
         getShouldSetupMemberKeys(member) &&
         addresses?.length &&
         hasUpdatePermission;
@@ -128,7 +133,7 @@ export const getMemberPermissions = ({
         !isSelf &&
         isNonPrivate &&
         isMemberSetup &&
-        !!organizationKey?.privateKey &&
+        canUseOrganizationKey &&
         addresses &&
         addresses?.length > 0;
 
@@ -139,7 +144,7 @@ export const getMemberPermissions = ({
         !isSelf &&
         isNonPrivate &&
         isMemberSetup &&
-        !!organizationKey?.privateKey &&
+        canUseOrganizationKey &&
         addresses &&
         addresses.length > 0 &&
         // Replace with permission check: https://protonag.atlassian.net/browse/B2B-456
@@ -148,7 +153,12 @@ export const getMemberPermissions = ({
         // it there is no step in the login flow to enter it, so the password would be unusable.
         !(isMemberSSO && backupPasswordDisabled);
 
-    const canAddAddress = !isMemberSSO && addresses && addresses.length === 0 && !!permissions?.['account.user.update'];
+    const canAddFirstAddress =
+        getCanAddAddressToMember(member) &&
+        // Only needs the organization key when it generates the member's keys
+        (!getCanGenerateMemberKeys(member) || canUseOrganizationKey) &&
+        addresses?.length === 0 &&
+        !!permissions?.['account.user.update'];
 
     const hasSSOAddress = Boolean(
         ssoDomainsSet.size &&
@@ -174,7 +184,7 @@ export const getMemberPermissions = ({
     );
 
     return {
-        canAddAddress,
+        canAddFirstAddress,
         canDelete,
         canEdit,
         canRevokeSessions,
@@ -227,7 +237,7 @@ const MemberActions = ({
     permissions: {
         canEdit,
         canUpdateMemberState,
-        canAddAddress,
+        canAddFirstAddress,
         canLogin,
         canRevokeSessions,
         canSetupMember,
@@ -269,7 +279,7 @@ const MemberActions = ({
                 void withLoading(onLogin(member));
             },
         },
-        canAddAddress && {
+        canAddFirstAddress && {
             key: 'addAddress',
             text: c('Member action').t`Add address`,
             disabled: isOrganizationDelinquent,

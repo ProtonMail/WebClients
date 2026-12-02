@@ -50,11 +50,12 @@ import {
     getReEncryptedPublicMemberTokensPayloadLegacy,
     getReEncryptedPublicMemberTokensPayloadV2,
 } from '@proton/shared/lib/keys/organizationKeys';
+import { validateOrganizationKey } from '@proton/shared/lib/organization/helper';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
 
 import { addressKeysThunk } from '../addressKeys';
-import { addressesThunk } from '../addresses';
+import { type AddressesState, addressesThunk } from '../addresses';
 import type { EntitlementCatalogState } from '../entitlementCatalog';
 import type { EntitlementsState } from '../entitlements';
 import type { GroupsState } from '../groups';
@@ -65,14 +66,47 @@ import { getKTUserContext } from '../kt/actions';
 import type { MemberState } from '../member';
 import { getMemberAddresses, membersThunk } from '../members';
 import { unprivatizeSelfForMsp } from '../members/unprivatizeActions';
-import { organizationActions } from '../organization';
+import { type OrganizationState, organizationActions, organizationThunk } from '../organization';
 import type { OrganizationRolesState } from '../organizationRoles';
 import type { SubscriptionState } from '../subscription';
 import { userKeysThunk } from '../userKeys';
 import type { RoleChangeClassification } from './classifyRoleChange';
 import { type OrganizationKeyState, organizationKeyThunk } from './index';
+import { selectOrganizationKeyInfo } from './selectors';
 
 const keyGenConfig = KEYGEN_CONFIGS[KEYGEN_TYPES.CURVE25519];
+
+/** The signed-in admin can't use the organization key, an expected state that the message explains to them. */
+class OrganizationKeyError extends Error {
+    name = 'OrganizationKeyError';
+
+    trace = false;
+
+    constructor(message: string) {
+        super(message);
+        Object.setPrototypeOf(this, OrganizationKeyError.prototype);
+    }
+}
+
+/** Throws an {@link OrganizationKeyError} unless the signed-in admin can use the organization key, once it has loaded. */
+export const assertCanUseOrganizationKey = (): ThunkAction<
+    Promise<void>,
+    OrganizationKeyState & OrganizationState & AddressesState,
+    ProtonThunkArguments,
+    UnknownAction
+> => {
+    return async (dispatch, getState) => {
+        await Promise.all([
+            dispatch(organizationThunk()),
+            dispatch(organizationKeyThunk()),
+            dispatch(addressesThunk()),
+        ]);
+        const error = validateOrganizationKey(selectOrganizationKeyInfo(getState()));
+        if (error) {
+            throw new OrganizationKeyError(error);
+        }
+    };
+};
 
 export const getPrivateAdminError = () => {
     return c('passwordless').t`Private users can be promoted to admin when they've signed in for the first time`;

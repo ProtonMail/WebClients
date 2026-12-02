@@ -5,7 +5,6 @@ import type { MockedFunction } from 'vitest';
 
 import { useAddressesKeys } from '@proton/account/addressKeys/hooks';
 import { orderAddresses } from '@proton/account/addresses/actions';
-import { useAddresses } from '@proton/account/addresses/hooks';
 import { useOrganizationKey } from '@proton/account/organizationKey/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
@@ -17,6 +16,7 @@ import { mockUseFeature } from '@proton/features/testing/mockUseFeature';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { ADDRESS_FLAGS, ADDRESS_STATUS, ADDRESS_TYPE } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
+import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import {
     LOGIN_IDENTIFIER_POLICY,
@@ -25,7 +25,7 @@ import {
 } from '@proton/shared/lib/interfaces/UserSettings';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import AddressesWithUser from './AddressesWithUser';
+import AddressesTable from './AddressesTable';
 
 vi.mock('@proton/components/hooks/useEventManager', () => ({ default: () => ({}) }));
 
@@ -57,8 +57,7 @@ vi.mock('@proton/components/components/dnd/SortableList', async () => {
 });
 const mockedSortableList = SortableList as MockedFunction<typeof SortableList>;
 
-vi.mock('@proton/account/addresses/hooks');
-const mockedUseAddresses = useAddresses as MockedFunction<typeof useAddresses>;
+vi.mock('@proton/account/allowAddressDeletion/hooks', () => ({ useAllowAddressDeletion: () => [false] }));
 
 vi.mock('@proton/components/hooks/useAddressFlags');
 const mockedUseAddressFlags = useAddressFlags as MockedFunction<typeof useAddressFlags>;
@@ -119,7 +118,7 @@ vi.mock('@proton/activation/src/hooks/useBYOEAddressesCounts', () => ({
     },
 }));
 
-describe('addresses with user', () => {
+describe('addresses table', () => {
     const user = { ID: 'abc', Flags: { 'has-a-byoe-address': false } } as UserModel;
 
     const addresses = [
@@ -138,7 +137,6 @@ describe('addresses with user', () => {
         { ID: '4', Email: 'a2@pm.me', Type: ADDRESS_TYPE.TYPE_PREMIUM, Status: 0, Receive: 0, Send: 0, HasKeys: 1 },
     ] as Address[];
 
-    mockedUseAddresses.mockReturnValue([addresses, false]);
     mockedSortableList.mockImplementation(ActualSortableList.current);
     mockedUseNotifications.mockReturnValue({} as any);
     mockedUseUser.mockReturnValue([user] as any);
@@ -163,9 +161,7 @@ describe('addresses with user', () => {
         const mockDispatch = vi.fn();
         mockedUseDispatch.mockReturnValue(mockDispatch);
 
-        const { getByTestId, getByText, container } = render(
-            <AddressesWithUser user={user} allowAddressDeletion={false} />
-        );
+        const { getByTestId, getByText, container } = render(<AddressesTable addresses={addresses} loading={false} />);
 
         // Assumes that "Make default" is displayed on the address we're interested in
         fireEvent.click(getByTestId('dropdownActions:dropdown'));
@@ -176,6 +172,14 @@ describe('addresses with user', () => {
             member: undefined,
         });
         expect(getFirstAddress(container)?.textContent).toBe('a1@proton.me');
+    });
+
+    it("should not offer reordering or self-only labels on another member's addresses", () => {
+        const member = { ID: 'm', Self: 0 } as Member;
+        const { queryByText } = render(<AddressesTable member={member} addresses={addresses} loading={false} />);
+
+        expect(queryByText('Drag to reorder')).toBeNull();
+        expect(queryByText('Sign in only')).toBeNull();
     });
 
     describe('set as default', () => {
@@ -195,7 +199,7 @@ describe('addresses with user', () => {
 
         it('should not be able to set an external address as default', () => {
             const { onSortEnd, createNotification } = setup();
-            const { container } = render(<AddressesWithUser user={user} allowAddressDeletion={false} />);
+            const { container } = render(<AddressesTable addresses={addresses} loading={false} />);
 
             onSortEnd({ newIndex: 0, oldIndex: 2 });
             expect(createNotification).toHaveBeenCalledWith({
@@ -207,7 +211,7 @@ describe('addresses with user', () => {
 
         it('should not be able to set a disabled address as default', () => {
             const { onSortEnd, createNotification } = setup();
-            const { container } = render(<AddressesWithUser user={user} allowAddressDeletion={false} />);
+            const { container } = render(<AddressesTable addresses={addresses} loading={false} />);
 
             onSortEnd({ newIndex: 0, oldIndex: 3 });
             expect(createNotification).toHaveBeenCalledWith({
@@ -219,9 +223,7 @@ describe('addresses with user', () => {
     });
 
     describe('sign in only label', () => {
-        afterEach(() => {
-            mockedUseAddresses.mockReturnValue([addresses, false]);
-        });
+        afterEach(() => {});
 
         it('should only label enabled external addresses', () => {
             const disabledExternal = {
@@ -230,9 +232,9 @@ describe('addresses with user', () => {
                 Email: 'b@foo.bar',
                 Status: ADDRESS_STATUS.STATUS_DISABLED,
             };
-            mockedUseAddresses.mockReturnValue([[...addresses, disabledExternal], false]);
-
-            const { getByText } = render(<AddressesWithUser user={user} allowAddressDeletion={false} />);
+            const { getByText } = render(
+                <AddressesTable addresses={[...addresses, disabledExternal]} loading={false} />
+            );
 
             const getLabel = (email: string) => within(getByText(email).closest('button')!).queryByText('Sign in only');
             expect(getLabel('a@foo.bar')).not.toBeNull();
@@ -249,8 +251,9 @@ describe('addresses with user', () => {
         };
 
         const renderAddresses = () => {
-            mockedUseAddresses.mockReturnValue([[...addresses, disabledOriginal], false]);
-            const { getByText } = render(<AddressesWithUser user={user} allowAddressDeletion={false} />);
+            const { getByText } = render(
+                <AddressesTable addresses={[...addresses, disabledOriginal]} loading={false} />
+            );
             const getRow = (email: string) => within(getByText(email).closest('tr')!);
             return {
                 getSignInPill: (email: string) => getRow(email).queryByText('Sign-in'),
@@ -259,7 +262,6 @@ describe('addresses with user', () => {
         };
 
         afterEach(() => {
-            mockedUseAddresses.mockReturnValue([addresses, false]);
             mockLoginIdentifierPolicy(LOGIN_IDENTIFIER_POLICY.ALL);
         });
 
