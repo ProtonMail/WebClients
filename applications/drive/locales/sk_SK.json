@@ -1454,6 +1454,21 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "znížte úroveň na ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "Nie, nie som to ja"
+      ],
+      "Resume import": [
+        "Pokračovať v importe"
+      ],
+      "Resume in settings": [
+        "Pokračovať v nastaveniach"
+      ],
+      "review your active sessions": [
+        "skontrolujte svoje aktívne relácie"
+      ],
+      "Yes, it was me": [
+        "Áno, som to ja"
       ]
     },
     "Action: Docs": {
@@ -5307,6 +5322,12 @@
       ],
       "Username": [
         "Používateľské meno"
+      ],
+      "App": [
+        "Aplikácia"
+      ],
+      "Time": [
+        "Čas"
       ]
     },
     "Heading": {
@@ -5358,6 +5379,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -8545,6 +8569,54 @@
       ],
       "Your import is paused. Upgrade now to bring the rest of your files over.": [
         "Váš import je pozastavený. Zvýšte úroveň teraz a preneste zvyšok svojich súborov."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nové prihlásenia do vášho účtu ${ BRAND_NAME } vyžadujú vaše schválenie.",
+        "${ requestCount } nového prihlásenia do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nových prihlásení do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Niekto sa pokúsil prihlásiť do vášho účtu ${ BRAND_NAME } pomocou vášho hesla. Ak chcete pokračovať, potvrďte, že ste to boli vy."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importujú sa vaše údaje z ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Pre toto prihlásenie nie sú k dispozícii žiadne podrobnosti o zariadení ani lokalite. Potvrďte ho, iba ak sa práve teraz prihlasujete."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Náš AI asistent od vás môže zistiť potrebné informácie a ponúknuť rýchle riešenia, ak je to možné, ešte predtým, ako vašu žiadosť odovzdá ľudskému poradcovi. ${ learnMoreLink }"
+      ],
+      "Resume or cancel your import": [
+        "Pokračujte v importe alebo ho zrušte"
+      ],
+      "Sign-in approved": [
+        "Prihlásenie bolo schválené"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Keďže vaše heslo môže poznať niekto iný, ihneď ho zmeňte a ${ reviewSessions }, aby ste mali istotu, že k účtu nemá prístup nikto iný."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Niečo sa pokazilo a import sa zastavil. Môžete skúsiť v ňom pokračovať."
+      ],
+      "Storage almost full": [
+        "Úložisko je takmer plné"
+      ],
+      "This sign-in request is no longer pending": [
+        "Táto žiadosť o prihlásenie už nečaká na vybavenie"
+      ],
+      "Unknown app": [
+        "Neznáma aplikácia"
+      ],
+      "View request": [
+        "Zobraziť žiadosť"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Vaše úložisko je takmer plné, preto sme import pozastavili, aby zostalo miesto pre nové emaily. Napriek tomu v ňom môžete pokračovať v nastaveniach alebo zvýšiť úroveň plánu a získať viac úložiska."
       ]
     },
     "info": {
@@ -9488,6 +9560,12 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Heslo k účtu ${ BRAND_NAME }"
+      ],
+      "Built-in 2FA authenticator": [
+        "Zabudovaný 2FA autentifikátor"
+      ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
       ]
     },
     "Label for contact group color": {
@@ -10689,6 +10767,9 @@
         "${ n } zariadenia",
         "${ n } zariadení",
         "${ n } zariadení"
+      ],
+      "Unlimited items": [
+        "Neobmedzený počet položiek"
       ]
     },
     "new_plans: feature highlight": {
@@ -15730,6 +15811,18 @@
       ],
       "Your import was interrupted": [
         "Váš import bol prerušený"
+      ],
+      "Are you trying to sign in?": [
+        "Pokúšate sa prihlásiť?"
+      ],
+      "Sign-in blocked": [
+        "Prihlásenie bolo zablokované"
+      ],
+      "Your import is paused": [
+        "Import je pozastavený"
+      ],
+      "Your import is paused to save space": [
+        "Import je pozastavený, aby sa ušetrilo miesto"
       ]
     },
     "Today icon tooltip in mini calendar": {

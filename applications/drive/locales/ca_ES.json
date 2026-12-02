@@ -1298,7 +1298,7 @@
         "Prova ${ BRAND_NAME } Workspace"
       ],
       "Verify now": [
-        "Verifiqueu-ho ara"
+        "Verifica-ho ara"
       ],
       "Add storage": [
         "Afegeix emmagatzematge"
@@ -3992,7 +3992,7 @@
         "Activeu de nou la vostra cerca."
       ],
       "Please complete the billing details": [
-        "Empleneu les dades de facturació"
+        "Completeu les dades de facturació"
       ],
       "Please enter a valid postal code": [
         "Introduïu un codi postal vàlid"
@@ -4978,7 +4978,7 @@
       ],
       "View the invitation": [
         "Mostra la invitació",
-        "Veure les invitacions"
+        "Mostra les invitacions"
       ],
       "You are invited to join ${ invite.OrganizationName }": [
         "Esteu convidat a unir-vos a ${ invite.OrganizationName }"
@@ -7870,7 +7870,7 @@
         "Inclòs"
       ],
       "Upgrade anytime to bring over the rest": [
-        "Milloreu el pla en qualsevol moment per portar la resta"
+        "Milloreu el pla en qualsevol moment per a portar la resta"
       ],
       "Upgrade or clear space anytime to bring over the rest": [
         "Milloreu el pla o allibereu espai en qualsevol moment per a portar la resta"
@@ -8288,7 +8288,7 @@
         "Podreu obrir aquesta carpeta quan s'acabi la importació. Fins ara, s'han importat ${ importedSize }. Us enviarem un correu electrònic quan s'hagi completat."
       ],
       "Writing assistant seats are no longer sold.": [
-        "Les llicències d'assistent d'escriptura ja no es venen."
+        "Les llicències de l'assistent d'escriptura ja no es venen."
       ],
       "You can open this folder when the import is finished. We'll email you when it's done.": [
         "Podreu obrir aquesta carpeta quan acabi la importació. Us enviarem un correu electrònic quan estigui llesta."
@@ -9318,6 +9318,9 @@
       ],
       "Let our AI help with this request": [
         "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrat"
       ]
     },
     "Label for contact group color": {
@@ -10508,6 +10511,9 @@
       "${ n } device": [
         "${ n } dispositiu",
         "${ n } dispositius"
+      ],
+      "Unlimited items": [
+        "Elements il·limitats"
       ]
     },
     "new_plans: feature highlight": {
@@ -11842,7 +11848,7 @@
         "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per a emplenar-se automàticament."
       ],
       "No ${ DARK_WEB_MONITORING_NAME }": [
         "Sense ${ DARK_WEB_MONITORING_NAME }"
@@ -12005,7 +12011,7 @@
         "Es renovarà per ${ renewPriceStr } i ho podreu cancel·lar en qualsevol moment."
       ],
       "Tax ${ rate }%": [
-        "Impost ${ rate }%"
+        "Impost: ${ rate }%"
       ],
       "Taxes ${ rate }%": [
         "Impostos ${ rate }%"
@@ -15220,7 +15226,7 @@
         "No hem pogut verificar que ${ author } hagi carregat aquesta carpeta."
       ],
       "We'd love to hear from you!": [
-        "Ens agradaria rebre la vostra opinió!"
+        "Ens encantaria escoltar-vos!"
       ],
       "Upload empty file?": [
         "Voleu carregar un fitxer buit?"
@@ -15479,7 +15485,7 @@
         "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
-        "Genereu una frase de recuperació per protegir el compte davant la pèrdua de dades."
+        "Genereu una frase de recuperació per a protegir el compte davant la pèrdua de dades."
       ],
       "Some of your data is locked. Use a recovery method to unlock it.": [
         "Part de les vostres dades estan bloquejades. Feu servir un mètode de recuperació per a desbloquejar-les."
@@ -15962,7 +15968,7 @@
     },
     "new_plans: label": {
       "We're always striving to make ${ config.appName } better. How satisfied are you with your experience?": [
-        "Treballem constantment per millorar ${ config.appName }. Quin grau de satisfacció teniu amb la vostra experiència?"
+        "Treballem constantment per a millorar ${ config.appName }. Quin grau de satisfacció teniu amb la vostra experiència?"
       ]
     },
     "Title header for keys table": {
@@ -16356,10 +16362,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x ús bàsic"
+        "2x l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x d'ús Plus"
+        "5x l'ús del pla Plus"
       ],
       "API access, with ${ credit } a month credit": [
         "Accés a l'API, amb ${ credit } de crèdit al mes"
@@ -16368,19 +16374,19 @@
         "Accés a l'API, amb ${ credit } de crèdit al mes per usuari"
       ],
       "Everything in Basic, and:": [
-        "Tot el de pla Basic, i a més:"
+        "Tot el del pla Basic, i a més:"
       ],
       "Everything in Free, and:": [
-        "Tot el del Free, i:"
+        "Tot el del pla Free, i:"
       ],
       "Everything in Plus, and:": [
-        "Tot el de Plus, i a més:"
+        "Tot el del pla Plus, i:"
       ],
       "Extended image generation": [
         "Generació d'imatges ampliada"
       ],
       "Includes:": [
-        "Inclou"
+        "Inclou:"
       ],
       "Limited image generation": [
         "Generació d'imatges limitada"
@@ -16392,16 +16398,16 @@
         "Habilitats, projectes i tasques programades limitats"
       ],
       "Maximum image generation": [
-        "Generació màxima d'imatges"
+        "Màxim de generació d'imatges"
       ],
       "Maximum Skills and Projects": [
-        "Màxim d'Habilitats i Projectes"
+        "Màxim d'habilitats i projectes"
       ],
       "More image generation": [
         "Més generació d'imatges"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "Més Habilitats, Projectes i tasques programades"
+        "Més habilitats, projectes i tasques programades"
       ],
       "More usage": [
         "Més ús"

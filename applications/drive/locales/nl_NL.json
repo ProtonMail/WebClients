@@ -1404,6 +1404,9 @@
       ],
       "Don't show this again": [
         "Laat dit niet meer zien"
+      ],
+      "Yes, it was me": [
+        "Ja, ik was het"
       ]
     },
     "Action: Docs": {
@@ -1521,6 +1524,9 @@
       "${ quantity } custom domain": [
         "${ quantity } aangepast domein",
         "${ quantity } aangepaste domeinen"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
       ]
     },
     "Alert": {
@@ -5116,6 +5122,9 @@
       ],
       "Username": [
         "Gebruikersnaam"
+      ],
+      "App": [
+        "App"
       ]
     },
     "Heading": {
@@ -7977,6 +7986,19 @@
       ],
       "You can open this folder when the import is finished. We'll email you when it's done.": [
         "Je kunt deze folder openen als de import afgerond is. Je krijgt een email als het klaar is."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nieuwe aanmelding bij uw ${ BRAND_NAME }-account moet door u worden goedgekeurd.",
+        "${ requestCount } nieuwe aanmeldingen bij uw ${ BRAND_NAME }-account moeten door u worden goedgekeurd."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Onze AI-assistent kan gegevens van u verzamelen en, waar mogelijk, snelle oplossingen aanbieden voordat uw verzoek wordt doorgegeven aan een menselijke adviseur. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Inloggen goedgekeurd"
+      ],
+      "View request": [
+        "Bekijk aanmelding"
       ]
     },
     "info": {
@@ -8905,6 +8927,12 @@
       ],
       "${ length }/${ maxLength } characters": [
         "${ length }/${ maxLength } tekens"
+      ],
+      "Built-in 2FA authenticator": [
+        "Ingebouwde 2FA-authenticator"
+      ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
       ]
     },
     "Label for contact group color": {
@@ -9073,6 +9101,9 @@
       ],
       "Customer Support": [
         "Klantendienst"
+      ],
+      "Pay it": [
+        "Betalen"
       ]
     },
     "List title": {
@@ -11221,6 +11252,9 @@
       ],
       "Add a payment method": [
         "Voeg een betaalmethode toe"
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
       ]
     },
     "Option": {
@@ -14717,6 +14751,12 @@
       ],
       "Verify it’s you": [
         "Uw identiteit verifiëren"
+      ],
+      "Are you trying to sign in?": [
+        "Probeert u zich in te loggen?"
+      ],
+      "Sign-in blocked": [
+        "Inloggen geblokkeerd"
       ]
     },
     "Today icon tooltip in mini calendar": {
