@@ -1822,7 +1822,10 @@
         "Otvoriť Distribučné zoznamy"
       ],
       "Trust key": [
-        "Dôverovať kľúču"
+        "Dôverovať kľúču",
+        "Dôverovať kľúčom",
+        "Dôverovať kľúčom",
+        "Dôverovať kľúčom"
       ],
       "Create an alias": [
         "Vytvoriť alias"
@@ -1832,6 +1835,15 @@
       ],
       "Go to my inbox": [
         "Prejsť do doručenej pošty"
+      ],
+      "No, it wasn't me": [
+        "Nie, nie som to ja"
+      ],
+      "review your active sessions": [
+        "skontrolujte svoje aktívne relácie"
+      ],
+      "Yes, it was me": [
+        "Áno, som to ja"
       ]
     },
     "action": {
@@ -2649,7 +2661,7 @@
         "${ participantName } už v minulosti odmietol/odmietla vašu pozvánku."
       ],
       "${ participantName } had previously tentatively accepted your invitation to one occurrence of the event.": [
-        "${ participantName } predtým predbežne prijal vaše pozvanie jedného výskytu tejto udalosti."
+        "Od ${ participantName } ste už predtým dostali predbežné prijatie pozvánky na jeden výskyt tejto udalosti."
       ],
       "${ participantName } had previously tentatively accepted your invitation.": [
         "${ participantName } už predtým predbežne prijal vaše pozvanie."
@@ -2679,7 +2691,7 @@
         "${ participantName } predbežne prijal(a) pozvanie a navrhol/navrhla nový čas pre túto udalosť. Odpoveď a návrh sú neaktuálne."
       ],
       "${ participantName } had tentatively accepted an invitation to one occurrence of the event.": [
-        "${ participantName } predbežne prijal pozvanie jedného výskytu tejto udalosti."
+        "Od ${ participantName } prišlo predbežné prijatie pozvánky na jeden výskyt tejto udalosti."
       ],
       "${ participantName } had tentatively accepted an invitation to this event.": [
         "${ participantName } predbežne prijal pozvanie na túto udalosť."
@@ -2706,7 +2718,7 @@
         "${ participantName } predbežne prijal pozvanie a navrhol nový čas pre túto udalosť."
       ],
       "${ participantName } tentatively accepted an invitation to one occurrence of the event.": [
-        "${ participantName } predbežne prijal pozvanie jedného výskytu tejto udalosti."
+        "${ participantName } predbežne prijíma pozvánku na jeden výskyt tejto udalosti."
       ],
       "${ participantName } tentatively accepted an invitation to this event.": [
         "${ participantName } predbežne prijal pozvanie na túto udalosť."
@@ -2718,7 +2730,7 @@
         "${ participantName } predbežne prijal vaše pozvanie a navrhol nový čas pre túto udalosť."
       ],
       "${ participantName } tentatively accepted your invitation to one occurrence of the event.": [
-        "${ participantName } predbežne prijal vaše pozvanie jedného výskytu tejto udalosti."
+        "${ participantName } predbežne prijíma vašu pozvánku na jeden výskyt tejto udalosti."
       ],
       "${ participantName } tentatively accepted your invitation.": [
         "${ participantName } predbežne prijal vaše pozvanie."
@@ -3166,7 +3178,7 @@
         "Prejsť do zložky Spam"
       ],
       "Go to Starred": [
-        "Prejsť do zložky Obľúbené"
+        "Prejsť do priečinka S hviezdičkou"
       ],
       "Go to Trash": [
         "Prejsť do zložky Kôš"
@@ -6752,6 +6764,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Aký je hlavný dôvod, prečo ste sa prihlásili do ${ MAIL_APP_NAME }?"
+      ],
+      "App": [
+        "Aplikácia"
+      ],
+      "Time": [
+        "Čas"
       ]
     },
     "Hint": {
@@ -6780,6 +6798,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -10544,6 +10565,42 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Vaše bezplatné skúšobné obdobie sa skončí o ${ daysRemainingText }. ${ subscribeLink } najneskôr do ${ trialEndsOnFormatted }, aby ste si zachovali výhody plánu ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nové prihlásenia do vášho účtu ${ BRAND_NAME } vyžadujú vaše schválenie.",
+        "${ requestCount } nového prihlásenia do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nových prihlásení do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Niekto sa pokúsil prihlásiť do vášho účtu ${ BRAND_NAME } pomocou vášho hesla. Ak chcete pokračovať, potvrďte, že ste to boli vy."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importujú sa vaše údaje z ${ fromEmail }."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Pre toto prihlásenie nie sú k dispozícii žiadne podrobnosti o zariadení ani lokalite. Potvrďte ho, iba ak sa práve teraz prihlasujete."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Náš AI asistent od vás môže zistiť potrebné informácie a ponúknuť rýchle riešenia, ak je to možné, ešte predtým, ako vašu žiadosť odovzdá ľudskému poradcovi. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Prihlásenie bolo schválené"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Keďže vaše heslo môže poznať niekto iný, ihneď ho zmeňte a ${ reviewSessions }, aby ste mali istotu, že k účtu nemá prístup nikto iný."
+      ],
+      "This sign-in request is no longer pending": [
+        "Táto žiadosť o prihlásenie už nečaká na vybavenie"
+      ],
+      "Unknown app": [
+        "Neznáma aplikácia"
+      ],
+      "View request": [
+        "Zobraziť žiadosť"
       ]
     },
     "info": {
@@ -10705,7 +10762,7 @@
         "Prejsť do zložky Spam"
       ],
       "Go to Starred": [
-        "Prejsť do zložky Obľúbené"
+        "Prejsť do priečinka S hviezdičkou"
       ],
       "Go to Trash": [
         "Prejsť do zložky Kôš"
@@ -11935,6 +11992,12 @@
       ],
       "ZIP code": [
         "PSČ"
+      ],
+      "Built-in 2FA authenticator": [
+        "Zabudovaný 2FA autentifikátor"
+      ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13387,6 +13450,9 @@
         "${ n } zariadenia",
         "${ n } zariadení",
         "${ n } zariadení"
+      ],
+      "Unlimited items": [
+        "Neobmedzený počet položiek"
       ]
     },
     "new_plans: feature highlight": {
@@ -18524,6 +18590,12 @@
       ],
       "Your inbox just got lighter": [
         "Vaša doručená pošta je teraz prehľadnejšia"
+      ],
+      "Are you trying to sign in?": [
+        "Pokúšate sa prihlásiť?"
+      ],
+      "Sign-in blocked": [
+        "Prihlásenie bolo zablokované"
       ]
     },
     "Title header for keys table": {

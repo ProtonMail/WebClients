@@ -10148,6 +10148,9 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Deine kostenlose Testphase endet in ${ daysRemainingText }. Klicke auf ${ subscribeLink } vor dem ${ trialEndsOnFormatted }, um deine ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }-Vorteile weiterhin nutzen zu können."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Daten von ${ fromEmail } werden importiert."
       ]
     },
     "info": {
@@ -11523,6 +11526,9 @@
       ],
       "ZIP code": [
         "Postleitzahl"
+      ],
+      "Built-in 2FA authenticator": [
+        "Integrierter 2FA-Authenticator"
       ]
     },
     "Label (begin date/advanced search)": {

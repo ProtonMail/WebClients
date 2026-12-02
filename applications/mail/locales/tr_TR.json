@@ -1820,6 +1820,15 @@
       ],
       "Go to my inbox": [
         "Gelen kutuma git"
+      ],
+      "No, it wasn't me": [
+        "Hayır, ben değildim"
+      ],
+      "review your active sessions": [
+        "aktif oturumlarınızı gözden geçirin"
+      ],
+      "Yes, it was me": [
+        "Evet, bendim"
       ]
     },
     "action": {
@@ -6630,6 +6639,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "${ MAIL_APP_NAME } kullanmaya başlamanızın temel nedeni nedir?"
+      ],
+      "App": [
+        "Uygulama"
+      ],
+      "Time": [
+        "Zaman"
       ]
     },
     "Hint": {
@@ -6656,6 +6671,9 @@
       ],
       "SMS": [
         "Kısa mesaj"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
       ]
     },
     "ICS event error": {
@@ -10180,6 +10198,40 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Ücretsiz deneme süreniz ${ daysRemainingText } sonra bitecek. ${ trialEndsOnFormatted } önce ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerinizi korumak için ${ subscribeLink }."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılacak yeni bir oturum açma işlemi için onayınız gerekiyor."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. Devam etmek için bu işlemin sizin tarafınızdan yapıldığını onaylayın."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail } üzerindeki verileriniz içe aktarılıyor."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Bu oturum açma işlemi için herhangi bir aygıt veya konum bilgisi mevcut değil. Yalnızca şu anda oturum açıyorsanız bunu onaylayın."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "Yapay zeka asistanımız talebinizi bir danışmana iletmeden önce sizden bilgi toplayabilir ve mümkün olduğunda hızlı çözümler sunabilir. ${ learnMoreLink }"
+      ],
+      "Sign-in approved": [
+        "Oturum açma onaylandı"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve ${ reviewSessions } bölümünü kontrol ederek başka kimsenin erişimi olmadığından emin olun."
+      ],
+      "This sign-in request is no longer pending": [
+        "Bu oturum açma isteği artık beklemede değil"
+      ],
+      "Unknown app": [
+        "Bilinmeyen uygulama"
+      ],
+      "View request": [
+        "İsteği görüntüle"
       ]
     },
     "info": {
@@ -11555,6 +11607,12 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "Built-in 2FA authenticator": [
+        "Hazır iki adımlı kimlik doğrulayıcı"
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17840,6 +17898,12 @@
       ],
       "Your inbox just got lighter": [
         "Gelen kutunuz daha da hafifledi"
+      ],
+      "Are you trying to sign in?": [
+        "Oturum açmaya mı çalışıyorsunuz?"
+      ],
+      "Sign-in blocked": [
+        "Oturum açma engellendi"
       ]
     },
     "Title header for keys table": {

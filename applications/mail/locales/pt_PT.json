@@ -1808,6 +1808,12 @@
       ],
       "Yes, organize it": [
         "Sim, organizar"
+      ],
+      "No, it wasn't me": [
+        "Não, não fui eu"
+      ],
+      "Yes, it was me": [
+        "Sim, fui eu"
       ]
     },
     "action": {
@@ -6468,6 +6474,12 @@
       ],
       "Good to know before you connect": [
         "É bom saber antes de você ligar"
+      ],
+      "App": [
+        "Aplicação"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Hint": {
@@ -6494,6 +6506,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicações de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -9917,6 +9932,24 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "O seu período de testes gratuito termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter os seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
+        "O nosso assistente AI pode recolher informações suas e, se possível, sugerir soluções rápidas; caso contrário, o seu pedido é passado para um funciona´rio humano. ${ learnMoreLink }"
+      ],
+      "Results came from the local search.": [
+        "Os resultados vieram da pesquisa local."
+      ],
+      "Sign-in approved": [
+        "Autenticação aprovada"
+      ],
+      "Unknown app": [
+        "Aplicação desconhecida"
+      ],
+      "View request": [
+        "Ver pedido"
+      ],
+      "You'll use it to sign in from then on. That's the only change.": [
+        "Vai utilizar para iniciar sessão a partir desse momento. Essa é a única alteração."
       ]
     },
     "info": {
@@ -11250,6 +11283,12 @@
       ],
       "One-time codes": [
         "Códigos de utilização única"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrado"
+      ],
+      "Let our AI help with this request": [
+        "Deixe que a nossa AI ajude com este pedido"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17411,6 +17450,12 @@
       ],
       "Your inbox just got lighter": [
         "A sua caixa de entrada ficou mais leve"
+      ],
+      "Are you trying to sign in?": [
+        "Está a tentar registar-se"
+      ],
+      "Sign-in blocked": [
+        "Autenticação bloqueada"
       ]
     },
     "Title header for keys table": {
