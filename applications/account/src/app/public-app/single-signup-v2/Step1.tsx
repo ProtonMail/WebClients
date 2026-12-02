@@ -1207,6 +1207,7 @@ const Step1 = ({
                                                             onClick={async () => {
                                                                 await handleCompletion(getNoPaymentSubscriptionData());
                                                             }}
+                                                            data-testid="signup-submit"
                                                         >
                                                             {cta}
                                                         </Button>
@@ -1449,6 +1450,7 @@ const Step1 = ({
                                                                                 className="block mx-auto"
                                                                                 fullWidth={isPaymentlessTrial}
                                                                                 pill
+                                                                                data-testid="signup-submit"
                                                                             >
                                                                                 {cta}
                                                                             </Button>
