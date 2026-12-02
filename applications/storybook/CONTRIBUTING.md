@@ -115,3 +115,17 @@ import { Canvas, Story } from '@storybook/addon-docs/blocks';
 ```
 
 <img src="./src/assets/storybook-canvas-block.png" alt="" />
+
+## Accessibility checks
+
+Each story has an **Accessibility** tab, next to Controls, which runs [axe-core](https://github.com/dequelabs/axe-core) on the rendered story and lists what it finds, with the WCAG rule and the elements involved.
+
+To check every component at once, scan all the docs pages with axe's WCAG 2.0 to 2.2 A and AA rules:
+
+```bash
+pnpm run build
+pnpm run build:serve # in a second terminal
+pnpm run test:a11y
+```
+
+It keeps the serious and critical violations and writes them to `a11y-summary.json`, with an HTML report in `a11y-report/` (`pnpm exec playwright show-report a11y-report` opens it). A page with violations shows as failed in the report, with the violations in its error. A page that can't be loaded fails too, and is listed under `notScanned` in the summary. The CSS utility demo pages (`css-utilities-*`) are skipped.

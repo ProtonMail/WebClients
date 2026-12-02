@@ -16,7 +16,8 @@
         "format:check": "oxfmt --check",
         "format:write": "oxfmt --write",
         "lint": "oxlint --quiet",
-        "test:visual": "pnpm run build:wait && playwright test --config=playwright.config.ts",
+        "test:a11y": "pnpm run build:wait && PLAYWRIGHT_HTML_OUTPUT_DIR=a11y-report PLAYWRIGHT_HTML_OPEN=never playwright test --config=playwright.config.ts --project=a11y --reporter=list,html,./tests/a11y-summary-reporter.ts",
+        "test:visual": "pnpm run build:wait && playwright test --config=playwright.config.ts --project=chromium",
         "test:visual:clean": "rimraf ./tests/stories-visual.test.ts-snapshots",
         "test:visual:update": "pnpm run test:visual:clean && pnpm run test:visual -u"
     },
@@ -46,6 +47,7 @@
         "webpack": "catalog:"
     },
     "devDependencies": {
+        "@axe-core/playwright": "catalog:",
         "@playwright/test": "catalog:",
         "@proton/oxlint-config": "workspace:^",
         "@storybook/addon-a11y": "^10.6.8",

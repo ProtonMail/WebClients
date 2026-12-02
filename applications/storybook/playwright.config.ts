@@ -24,6 +24,15 @@ export default defineConfig({
             name: 'chromium',
             use: { ...devices['Desktop Chrome'] },
             fullyParallel: true,
+            testIgnore: 'stories-a11y.test.ts',
+        },
+        {
+            name: 'a11y',
+            use: { ...devices['Desktop Chrome'] },
+            fullyParallel: true,
+            // A retry would only repeat the same violations. A page that fails to load is listed as not scanned
+            retries: 0,
+            testMatch: 'stories-a11y.test.ts',
         },
     ],
     reporter: 'list',
