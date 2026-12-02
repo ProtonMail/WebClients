@@ -10,6 +10,8 @@ Other flags:
 - DocsHomepageBulkTrash - no dependencies
 - DocsHomepageBulkMove - requires DocsHomepageBulkTrash.
   It also shows row actions on hover only, and gives a selection's row menu just Move and Move to trash.
+- DocsHomepageModule - no dependencies. The homepage from the published @proton-docs/homepage package instead of
+  app/homepage.
 */
 
 export function useRealtimeSdkEnabled() {
@@ -20,6 +22,10 @@ export function useRealtimeSdkEnabled() {
 
 export function useBulkTrashEnabled() {
   return useFlag('DocsHomepageBulkTrash')
+}
+
+export function useIsHomepagePackageEnabled() {
+  return useFlag('DocsHomepageModule')
 }
 
 export function useBulkMoveEnabled() {

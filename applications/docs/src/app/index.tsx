@@ -10,6 +10,9 @@ import { isDoc2Path } from './routes/(user)/(document)/doc2/__utils/isDoc2Path'
 import './tailwind.scss'
 // Before Proton's styles too: Proton's responsive utilities (`hidden md:flex`) need theirs to come last.
 import '~/homepage/tailwind.scss'
+// The same styles from @proton-docs/homepage, for DocsHomepageModule. Loaded either way, in the same place: they
+// match only inside the package's HomepageStyleScope, so they leave the local homepage alone.
+import '@proton-docs/homepage/style.css'
 import './app.scss'
 
 const { searchParams, pathname } = new URL(window.location.href)

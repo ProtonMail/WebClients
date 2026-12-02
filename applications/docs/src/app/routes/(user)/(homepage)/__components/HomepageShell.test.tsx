@@ -4,7 +4,12 @@ import type { ComponentType, ReactNode } from 'react'
 import PrivateHeader from '@proton/components/containers/heading/PrivateHeader'
 import useAppTitle from '@proton/components/hooks/useAppTitle'
 
+import { HomepageModuleProvider } from '../__utils/useHomepageModule'
 import { HomepageShell } from './HomepageShell'
+
+// DocsHomepageModule is off in tests, so the shell renders the local module, mocked below. The package's build
+// imports @protontech/drive-sdk, which Node can't load.
+vi.mock('@proton-docs/homepage', () => ({}))
 
 vi.mock('~/homepage', () => ({
   HomepageLayout: ({
@@ -76,9 +81,17 @@ vi.mock('@proton/app-context/useConfig', () => ({
   useConfig: () => ({ APP_VERSION: '1.0.0', CLIENT_TYPE: 1 }),
 }))
 
+function renderShell() {
+  return render(
+    <HomepageModuleProvider>
+      <HomepageShell>Content</HomepageShell>
+    </HomepageModuleProvider>,
+  )
+}
+
 describe('HomepageShell', () => {
   test('passes the Proton parts to the homepage layout', () => {
-    render(<HomepageShell>Content</HomepageShell>)
+    renderShell()
 
     const layout = screen.getByTestId('layout')
     expect(layout).toHaveTextContent(/^Top banners Password reminder/)
@@ -89,14 +102,14 @@ describe('HomepageShell', () => {
   })
 
   test("keeps the Docs app's homepage styles and Proton's colours outside the module's style scope", () => {
-    render(<HomepageShell>Content</HomepageShell>)
+    renderShell()
 
     // Outside, so the colour tokens the module sets on its root apply over Proton's.
     expect(screen.getByTestId('style-scope').parentElement).toHaveClass('is-homepage', 'ui-standard')
   })
 
   test("the header's actions are Proton's, without its menu button or frame", () => {
-    render(<HomepageShell>Content</HomepageShell>)
+    renderShell()
 
     // Proton's own `<header>` isn't a second banner.
     expect(screen.getByRole('banner')).toHaveTextContent('Private header User dropdown')

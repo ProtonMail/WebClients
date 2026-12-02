@@ -1,17 +1,24 @@
 import { OfferRenewNoticeProvider } from '@proton/payments-ui/ui/components/OfferRenewNoticeProvider'
 
-import { HomepageContent } from '~/homepage'
 import { HomepageAdapter } from '../__components/HomepageAdapter'
 import { HomepageShell } from '../__components/HomepageShell'
+import { HomepageModuleProvider, useHomepageModule } from '../__utils/useHomepageModule'
 
 export default function HomepagePage() {
   return (
-    <HomepageAdapter>
-      <OfferRenewNoticeProvider>
-        <HomepageShell>
-          <HomepageContent />
-        </HomepageShell>
-      </OfferRenewNoticeProvider>
-    </HomepageAdapter>
+    <HomepageModuleProvider>
+      <HomepageAdapter>
+        <OfferRenewNoticeProvider>
+          <HomepageShell>
+            <ModuleHomepageContent />
+          </HomepageShell>
+        </OfferRenewNoticeProvider>
+      </HomepageAdapter>
+    </HomepageModuleProvider>
   )
+}
+
+function ModuleHomepageContent() {
+  const { HomepageContent } = useHomepageModule()
+  return <HomepageContent />
 }
