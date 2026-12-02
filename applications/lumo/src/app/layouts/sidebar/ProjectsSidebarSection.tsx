@@ -9,10 +9,10 @@ import { useModalStateObject } from '@proton/components/components/modalTwo/useM
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { NewProjectModal, useProjects } from '../../features/projects';
 import { ProjectActionsDropdown } from '../../features/projects/ProjectActionsDropdown';
+import { useProjectLimit } from '../../features/projects/hooks/useProjectLimit';
 import { ProjectLimitModal } from '../../features/projects/modals/ProjectLimitModal';
 import { getGroupAttentionKey, useAttentionKeys } from '../../providers/ConversationAttentionProvider';
 import { useIsGuest } from '../../providers/IsGuestProvider';
-import { useLumoPlan } from '../../providers/LumoPlanProvider';
 import { CollapsibleSidebarSection } from './components/CollapsibleSidebarSection';
 import { SidebarItem } from './components/SidebarItem';
 import { SidebarNavList } from './components/SidebarNavList';
@@ -32,7 +32,7 @@ export const ProjectsSidebarSection = ({ onItemClick, isSmallScreen }: ProjectsS
     const location = useLocation();
 
     const isGuest = useIsGuest();
-    const { hasLumoPlus } = useLumoPlan();
+    const { checkCanCreateProject } = useProjectLimit();
     const { bySpace: attentionBySpace } = useAttentionKeys();
     const newProjectModal = useModalStateObject();
     const projectLimitModal = useModalStateObject();
@@ -59,8 +59,11 @@ export const ProjectsSidebarSection = ({ onItemClick, isSmallScreen }: ProjectsS
     const handleCreateProject = (e: React.MouseEvent) => {
         e.stopPropagation();
 
-        if (!hasLumoPlus && projects.length >= 1) {
-            projectLimitModal.openModal(true);
+        const projectLimit = checkCanCreateProject();
+        if (projectLimit !== 'allowed') {
+            if (projectLimit === 'limit') {
+                projectLimitModal.openModal(true);
+            }
             return;
         }
 

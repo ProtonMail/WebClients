@@ -5,6 +5,7 @@ import { c, msgid } from 'ttag';
 import { Button } from '@proton/atoms/Button/Button';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import { useElementSizeMatch } from '../../../hooks/useElementSizeMatch';
 import { shouldShowColumnLayout } from '../../schedules/components/utils/layout';
@@ -76,7 +77,9 @@ export const SkillsDiscover = ({
     const containerRef = useRef<HTMLElement>(null);
     const enableColumnLayout = useElementSizeMatch(containerRef, shouldShowColumnLayout);
     const columnCount = enableColumnLayout ? 1 : 2;
-    const showUpsell = !isPlanLoading && !canAddSkillSets;
+    const isLumoPlans2026 = useFlag('LumoPlans2026');
+    // With LumoPlans2026 on, users with nothing to buy (e.g. delinquent) don't see the skill sets upsell.
+    const showUpsell = !isPlanLoading && !canAddSkillSets && !(isLumoPlans2026 && upgradePath === 'none');
     const previewModal = useModalStateObject();
     const [previewed, setPreviewed] = useState<ProtonPlugin>();
     const [filter, setFilter] = useState<ProtonPluginGroup | 'all'>('all');

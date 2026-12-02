@@ -9,6 +9,7 @@ import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
+import { LumoLimitUpsellModal } from '../../../../components/Modals/LumoLimitUpsellModal';
 import { LumoPlusLimitModal } from '../../../../components/Modals/LumoPlusLimitModal';
 import { SCHEDULE_TIER_LIMITS } from '../../scheduleEntitlements';
 import type { ScheduleLimitModalState } from '../../useScheduleLimit';
@@ -16,8 +17,14 @@ import type { ScheduleLimitModalState } from '../../useScheduleLimit';
 export const ScheduleLimitModal = ({
     scheduleLimit,
     upgradePath,
+    upgradePlan,
     ...modalProps
 }: ModalProps & ScheduleLimitModalState) => {
+    // LumoPlans2026 on: the plan to sell comes from the offer.
+    if (upgradePath === 'checkout' && upgradePlan) {
+        return <LumoLimitUpsellModal {...modalProps} feature="schedules" plan={upgradePlan} />;
+    }
+
     // translator: Current plan allowance in the scheduled task limit dialog. ${scheduleLimit} includes paused tasks.
     const limitText = c('collider_2025:Info').ngettext(
         msgid`Your current plan includes up to ${scheduleLimit} scheduled task.`,
