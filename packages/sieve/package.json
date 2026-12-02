@@ -12,8 +12,8 @@
     },
     "scripts": {
         "check:types": "tsc --checkers 1",
-        "format:check": "oxfmt --check \"src/**/*.ts\" \"fixtures/**/*.ts\"",
-        "format:write": "oxfmt --write \"src/**/*.ts\" \"fixtures/**/*.ts\"",
+        "format:check": "oxfmt --check",
+        "format:write": "oxfmt --write",
         "lint": "oxlint --quiet",
         "test": "vitest",
         "test:ci": "pnpm run test --run"

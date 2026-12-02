@@ -8,7 +8,7 @@
     --signal-info: #4ac0ff;
 
     --text-norm: #ffffff;
-    --text-weak: #DFDFDF;
+    --text-weak: #dfdfdf;
     --text-hint: #50505b;
     --text-disabled: #50505b;
     --text-invert: #191927;
@@ -29,7 +29,7 @@
     --background-strong: #161514;
     --background-invert: white;
 
-    --interaction-norm: #7350FF;
+    --interaction-norm: #7350ff;
     --interaction-weak: #302d45;
 
     --interaction-default: transparent;
@@ -48,7 +48,7 @@
     --focus-outline: var(--interaction-norm-major-2);
     --focus-ring: var(--interaction-norm-minor-1);
 
-    --modal-background-color: #2D2B29;
+    --modal-background-color: #2d2b29;
     --item-background: rgb(255 255 255 / 0.04);
 
     --field-hover: #6d697d;

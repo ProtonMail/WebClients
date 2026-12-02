@@ -21,8 +21,8 @@
 			$dummy-map-flex,
 			(
 				flex-#{$direction}: (
-						flex-direction: $direction,
-					)
+					flex-direction: $direction,
+				),
 			)
 		);
 	}
@@ -39,8 +39,8 @@
 			$dummy-map-flex,
 			(
 				justify-#{$justify}: (
-						justify-content: #{dash-join($prefix, $justify)},
-					)
+					justify-content: #{dash-join($prefix, $justify)},
+				),
 			)
 		);
 	}
@@ -51,8 +51,8 @@
 			$dummy-map-flex,
 			(
 				flex-#{$wrap}: (
-						flex-wrap: #{$wrap},
-					)
+					flex-wrap: #{$wrap},
+				),
 			)
 		);
 	}
@@ -64,8 +64,8 @@
 			$dummy-map-flex,
 			(
 				order-#{$i}: (
-						order: #{$i},
-					)
+					order: #{$i},
+				),
 			)
 		);
 	}
@@ -75,8 +75,8 @@
 			$dummy-map-flex,
 			(
 				order-#{$order}: (
-						order: #{$order},
-					)
+					order: #{$order},
+				),
 			)
 		);
 	}
@@ -93,14 +93,14 @@
 			$dummy-map-flex,
 			(
 				items-#{$align}: (
-						align-items: #{dash-join($prefix, $align)},
-					),
+					align-items: #{dash-join($prefix, $align)},
+				),
 				self-#{$align}: (
-						align-self: #{dash-join($prefix, $align)},
-					),
+					align-self: #{dash-join($prefix, $align)},
+				),
 				content-#{$align}: (
-						align-content: #{dash-join($prefix, $align)},
-					)
+					align-content: #{dash-join($prefix, $align)},
+				),
 			)
 		);
 	}

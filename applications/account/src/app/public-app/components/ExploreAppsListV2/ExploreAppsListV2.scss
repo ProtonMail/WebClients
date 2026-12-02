@@ -28,11 +28,7 @@ im.$media-expressions: $media-expressions;
 
 .explore-app {
 	--border-radius: 27%;
-	--gradient-hover: linear-gradient(
-		35.43deg,
-		rgb(188 163 255 / 0.5) 0%,
-		rgb(115 65 255 / 0.5) 88.01%
-	); // fallback gradient
+	--gradient-hover: linear-gradient(35.43deg, rgb(188 163 255 / 0.5) 0%, rgb(115 65 255 / 0.5) 88.01%); // fallback gradient
 
 	// Shadow px values
 	--shadow-1: 2px 6px;

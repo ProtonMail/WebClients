@@ -11,18 +11,18 @@
 @include responsive-classes(
 	(
 		shadow-norm: (
-			box-shadow: var(--shadow-norm-offset)
-				rgb(var(--shadow-color, var(--shadow-default-color)) / var(--shadow-norm-opacity)),
+			box-shadow:
+				var(--shadow-norm-offset) rgb(var(--shadow-color, var(--shadow-default-color)) / var(--shadow-norm-opacity)),
 		),
 
 		shadow-raised: (
-			box-shadow: var(--shadow-raised-offset)
-				rgb(var(--shadow-color, var(--shadow-default-color)) / var(--shadow-raised-opacity)),
+			box-shadow:
+				var(--shadow-raised-offset) rgb(var(--shadow-color, var(--shadow-default-color)) / var(--shadow-raised-opacity)),
 		),
 
 		shadow-lifted: (
-			box-shadow: var(--shadow-lifted-offset)
-				rgb(var(--shadow-color, var(--shadow-default-color)) / var(--shadow-lifted-opacity)),
+			box-shadow:
+				var(--shadow-lifted-offset) rgb(var(--shadow-color, var(--shadow-default-color)) / var(--shadow-lifted-opacity)),
 		),
 
 		shadow-none: (

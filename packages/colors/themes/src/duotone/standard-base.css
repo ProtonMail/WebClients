@@ -57,9 +57,9 @@
     --optional-email-item-read-text-color: #3d3c3c;
     --optional-email-item-selected-background-color: var(--interaction-norm-major-1);
     --optional-email-item-selected-icon-background-color: var(--interaction-norm-major-3);
-    
+
     --optional-shadow-primary-color: 109 74 255;
-    
+
     /* Reset because prominent part overrides those colors */
     --optional-link-norm: initial;
     --optional-link-hover: initial;
@@ -68,9 +68,9 @@
     --optional-logo-text-proton-color: initial;
     --optional-logo-text-product-color: initial;
 
-    --optional-promotion-text-color: #15006F;
-	--optional-promotion-text-weak: #50409b;
-	--optional-promotion-interaction-hover: rgb(109 74 255 / 0.08);
+    --optional-promotion-text-color: #15006f;
+    --optional-promotion-text-weak: #50409b;
+    --optional-promotion-interaction-hover: rgb(109 74 255 / 0.08);
     --optional-promotion-background-start: rgb(109 74 255 / 0.15);
     --optional-promotion-background-end: rgb(70 26 255 / 0.04);
     --optional-promotion-secondary-color: #d783ff;

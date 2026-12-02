@@ -38,6 +38,7 @@
             "dependsOn": ["transit"],
             "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/oxlint.local.mts"]
         },
+        "//#format:check": {},
         "format:check": {
             "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/oxfmt.config.mts", "$TURBO_ROOT$/packages/oxfmt-config/**"]
         },

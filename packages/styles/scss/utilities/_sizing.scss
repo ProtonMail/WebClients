@@ -42,17 +42,28 @@ $dummy-map-sizing: ();
 					'none': 'none'
 				)
 		{
-			@if not(
+			@if not (
 				($sizingname == 'auto' and $boundary != '') or
-					// no min/max-w-auto, min/max-h-auto
-				($sizingname == 'none' and $boundary == '') or
-					// no w-none, h-none
-				($sizingname == 'none' and $boundary == 'min') // no min-w-none, min-h-none
+					(
+						// no min/max-w-auto, min/max-h-auto
+						$sizingname == 'none' and $boundary == ''
+					) or
+					(
+						// no w-none, h-none
+						$sizingname == 'none' and $boundary == 'min'
+					) // no min-w-none, min-h-none
 			)
 			{
 				$classname: dash-join($boundary, $direction, $sizingname);
 				$value: pixel-to-rem($size);
-				$dummy-map-sizing: map.merge($dummy-map-sizing, (#{$classname}: (#{$propname}: #{$value})));
+				$dummy-map-sizing: map.merge(
+					$dummy-map-sizing,
+					(
+						#{$classname}: (
+							#{$propname}: #{$value},
+						),
+					)
+				);
 			}
 		}
 
@@ -63,7 +74,14 @@ $dummy-map-sizing: ();
 				@for $j from 1 through $i - 1 {
 					$classname: dash-join($boundary, $direction, $j + '\\\/' + $i);
 					$value: math.div($j, $i) * 100%;
-					$dummy-map-sizing: map.merge($dummy-map-sizing, (#{$classname}: (#{$propname}: #{$value})));
+					$dummy-map-sizing: map.merge(
+						$dummy-map-sizing,
+						(
+							#{$classname}: (
+								#{$propname}: #{$value},
+							),
+						)
+					);
 				}
 			}
 		}
@@ -71,7 +89,14 @@ $dummy-map-sizing: ();
 		// Customs
 		$classname: dash-join($boundary, $direction, 'custom');
 		$value: var(--#{'[BPN]' + $classname});
-		$dummy-map-sizing: map.merge($dummy-map-sizing, (#{$classname}: (#{$propname}: #{$value})));
+		$dummy-map-sizing: map.merge(
+			$dummy-map-sizing,
+			(
+				#{$classname}: (
+					#{$propname}: #{$value},
+				),
+			)
+		);
 	}
 }
 

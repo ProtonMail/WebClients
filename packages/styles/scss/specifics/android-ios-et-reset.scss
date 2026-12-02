@@ -2,11 +2,11 @@
  * Reset for Android/iOS
  */
 
-/* stylelint-disable-next-line value-keyword-case */
-$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue',
-	sans-serif;
-/* stylelint-disable-next-line value-keyword-case */
+/* stylelint-disable value-keyword-case */
+$font-family:
+	-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
 $font-family-mono: SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+/* stylelint-enable value-keyword-case */
 
 article,
 aside,

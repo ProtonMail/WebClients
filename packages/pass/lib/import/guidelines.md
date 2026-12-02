@@ -28,11 +28,11 @@ importer/
 
 ## Conventions
 
--   Place all importers in `packages/pass/lib/import/providers`, with each provider in its own folder.
--   Include mock files for each provider in their respective folders.
--   When exporting utility functions, include the provider name (e.g., `extractLastPassCustomFields` instead of `extractCustomFields`).
--   Define import file structures in `provider.types.ts` for each provider. Types should closely match actual data as no data-validation is implemented yet.
--   Reader functions should map raw file content to an `ImportPayload` type.
+- Place all importers in `packages/pass/lib/import/providers`, with each provider in its own folder.
+- Include mock files for each provider in their respective folders.
+- When exporting utility functions, include the provider name (e.g., `extractLastPassCustomFields` instead of `extractCustomFields`).
+- Define import file structures in `provider.types.ts` for each provider. Types should closely match actual data as no data-validation is implemented yet.
+- Reader functions should map raw file content to an `ImportPayload` type.
 
 ## Adding a New Import Provider
 

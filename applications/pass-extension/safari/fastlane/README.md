@@ -53,7 +53,7 @@ Get latest TestFlight build number and bump build number by one
 
 Build and upload to App Store Connect then post a message to Slack
 
-----
+---
 
 This README.md is auto-generated and will be re-generated every time [_fastlane_](https://fastlane.tools) is run.
 

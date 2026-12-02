@@ -33,7 +33,9 @@ export type AutofillActionDTO<T extends AutofillActionType = AutofillActionType>
 >;
 
 export type AutofillSequence<T = {}> =
-    { status: 'start' } | ({ status: 'fill' } & T) | { status: 'completed'; refocus: FrameField };
+    | { status: 'start' }
+    | ({ status: 'fill' } & T)
+    | { status: 'completed'; refocus: FrameField };
 
 type AutofillStatus = AutofillSequence['status'];
 
