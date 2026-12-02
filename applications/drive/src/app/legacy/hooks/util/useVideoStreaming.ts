@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 import { EnrichedError, sendErrorReport } from '@proton/drive/legacy/errorHandling';
 import metrics from '@proton/metrics/metricsInstance';
-import { isVideo } from '@proton/shared/lib/helpers/mimetype';
+import { isVideo, sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 
 import { initDownloadSW } from '../../../modules/fileSaver/download';
 
@@ -93,7 +93,8 @@ export const useVideoStreaming = ({ mimeType, videoData, downloadSlice }: UseVid
                         type: 'set_video_stream',
                         blockSizes: videoData.blockSizes,
                         id: streamId,
-                        mimeType,
+                        // The Service Worker serves it as Content-Type in the app origin: never the raw media type
+                        mimeType: sanitizeMimeType(mimeType),
                     });
                 };
 

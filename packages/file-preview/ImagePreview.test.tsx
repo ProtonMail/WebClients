@@ -40,6 +40,20 @@ describe('ImagePreview', () => {
         }
     );
 
+    it.each([
+        ['image/png', 'image/png'],
+        [' IMAGE/JPEG; foo=bar ', 'image/jpeg'],
+        ['image/svg+xml', 'image/svg+xml'],
+        ['image/png,text/html', 'application/octet-stream'],
+        ['image/png; x=text/html', 'image/png'],
+        ['image/x-unknown', 'image/x-unknown'],
+    ])('gives the blob a sanitised type for mime type %j', (mimeType, expected) => {
+        render(<ImagePreview isLoading={false} mimeType={mimeType} contents={[new Uint8Array([1, 2, 3])]} />);
+        const blob = createObjectURLSpy.mock.calls[0][0] as Blob;
+
+        expect(blob.type).toBe(expected);
+    });
+
     it('keeps non-svg contents untouched', async () => {
         const content = await renderAndReadBlob('image/png', '<script>alert(1)</script>');
 

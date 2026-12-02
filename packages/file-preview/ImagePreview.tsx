@@ -7,7 +7,7 @@ import { c } from 'ttag';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import useElementRect from '@proton/hooks/useElementRect';
 import { isFirefox } from '@proton/shared/lib/helpers/browser';
-import { couldPotentiallyBeRenderedAsSVG } from '@proton/shared/lib/helpers/mimetype';
+import { couldPotentiallyBeRenderedAsSVG, sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 import clsx from '@proton/utils/clsx';
 import mergeUint8Arrays from '@proton/utils/mergeUint8Arrays';
 
@@ -208,14 +208,19 @@ const ImagePreview = ({
             return;
         }
 
+        // Never the raw media type: a script-capable type would let the Blob URL open as a document
+        const blobType = sanitizeMimeType(mimeType);
         let data;
         try {
-            data = couldPotentiallyBeRenderedAsSVG(mimeType) ? sanitizeSVG(contents) : contents;
+            data =
+                couldPotentiallyBeRenderedAsSVG(mimeType) || couldPotentiallyBeRenderedAsSVG(blobType)
+                    ? sanitizeSVG(contents)
+                    : contents;
         } catch {
             setError(true);
             return;
         }
-        const blob = new Blob(data, { type: mimeType });
+        const blob = new Blob(data, { type: blobType });
         const srcUrl = URL.createObjectURL(blob);
 
         setImageSrc(srcUrl);

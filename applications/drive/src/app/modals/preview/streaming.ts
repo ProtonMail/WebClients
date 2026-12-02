@@ -5,7 +5,7 @@ import { logging } from '@proton/drive/modules/logging';
 import { canHtmlVideoPlay } from '@proton/drive/modules/thumbnails';
 import type { ProtonDriveClient, SeekableReadableStream } from '@proton/drive/sdk';
 import metrics from '@proton/metrics/metricsInstance';
-import { isVideo } from '@proton/shared/lib/helpers/mimetype';
+import { isVideo, sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 
 import { initDownloadSW } from '../../modules/fileSaver/download';
 import type { MseStreamHandle } from './mseStreaming';
@@ -230,7 +230,8 @@ export function useVideoStreaming({ drive, nodeUid, mimeType, mediaDuration }: U
             port.postMessage({
                 data: result.value,
                 claimedTotalSize,
-                mimeType,
+                // The Service Worker serves it as Content-Type in the app origin: never the raw media type
+                mimeType: sanitizeMimeType(mimeType),
             });
         } catch (error: unknown) {
             if (error instanceof Error && error.name === 'AbortError') {

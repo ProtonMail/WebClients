@@ -1,16 +1,21 @@
 import { parseAdditionalMetadata } from '@proton/drive/modules/extendedAttributes/metadataParser/parseAdditionalMetadata';
 import type { NodeEntity } from '@proton/drive/sdk';
+import { sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 
 export { getNodeName } from '@proton/drive/modules/nodes';
 
 // TODO: create node module with high-level helpers and unify usage across the app
 
+/**
+ * The node media type comes from the API and is untrusted: it is reduced to one valid,
+ * lowercased `type/subtype`, or `application/octet-stream`, before it picks a preview.
+ */
 export function getNodeMimeType(node?: NodeEntity): string | undefined {
-    if (!node) {
+    if (!node?.mediaType) {
         return undefined;
     }
 
-    return node.mediaType;
+    return sanitizeMimeType(node.mediaType);
 }
 
 export function getSharedStatus(node?: NodeEntity): '' | 'shared' | 'inactive' | undefined {
