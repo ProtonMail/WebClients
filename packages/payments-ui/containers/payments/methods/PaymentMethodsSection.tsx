@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { Button } from '@proton/atoms/Button/Button';
@@ -38,11 +38,11 @@ const PaymentMethodsSection = ({ app }: { app: APP_NAMES }) => {
     const [creditCardModalProps, setCreditCardModalOpen, renderCreditCardModal] = useModalState();
     const [paypalV5ModalProps, setPaypalV5ModalOpen, renderPaypalV5Modal] = useModalState();
     const [inAppPurchaseModalProps, setInAppPurchaseModalOpen, renderInAppPurchaseModal] = useModalState();
-    const [subscription, loadingSubscription] = useSubscription();
+    const [subscriptions, loadingSubscriptions] = useAllSubscriptions();
     const redirectToAccountApp = useRedirectToAccountApp();
     const multiSubscriptionContext = useMultiSubscriptionContext();
 
-    if (loadingPaymentMethods || loadingSubscription || !subscription) {
+    if (loadingPaymentMethods || loadingSubscriptions || !subscriptions) {
         return <Loader />;
     }
 
@@ -101,8 +101,8 @@ const PaymentMethodsSection = ({ app }: { app: APP_NAMES }) => {
             <PaymentMethodsTable methods={paymentMethods} app={app} />
             {renderCreditCardModal && <EditCardModal editExistingCard={false} app={app} {...creditCardModalProps} />}
             {renderPaypalV5Modal && <PayPalModal app={app} {...paypalV5ModalProps} />}
-            {renderInAppPurchaseModal && subscription && (
-                <InAppPurchaseModal {...inAppPurchaseModalProps} subscription={subscription} />
+            {renderInAppPurchaseModal && (
+                <InAppPurchaseModal {...inAppPurchaseModalProps} subscriptions={subscriptions} />
             )}
         </SettingsSection>
     );

@@ -5,7 +5,7 @@ import InAppPurchaseModal from '../InAppPurchaseModal';
 import type { SubscriptionCancellationStep, SubscriptionCancellationStepConfig } from './types';
 
 export const useInAppPurchaseStep = ({ canShow }: SubscriptionCancellationStepConfig): SubscriptionCancellationStep => {
-    const [inAppPurchaseModal, showInAppPurchaseModal] = useModalTwoPromise<{ subscription: Subscription }>();
+    const [inAppPurchaseModal, showInAppPurchaseModal] = useModalTwoPromise<{ subscriptions: Subscription[] }>();
 
     const modal = inAppPurchaseModal(({ onReject, ...props }) => {
         return <InAppPurchaseModal {...props} onClose={onReject} />;
@@ -16,7 +16,7 @@ export const useInAppPurchaseStep = ({ canShow }: SubscriptionCancellationStepCo
             return;
         }
 
-        await showInAppPurchaseModal({ subscription });
+        await showInAppPurchaseModal({ subscriptions: [subscription] });
     };
 
     return { modal, show };

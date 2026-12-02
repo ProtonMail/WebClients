@@ -87,7 +87,7 @@ const SubscriptionModal = ({
     const { sendReportDrivePostSignup } = useDrivePostSignupOneDollarTelemetry();
 
     if (isCheckoutBlockedByStoreSubscriptions(multiSubscriptionContext, getRequestedPlanName(subscriptionProps))) {
-        return <InAppPurchaseModal subscription={subscription} {...modalState} />;
+        return <InAppPurchaseModal subscriptions={multiSubscriptionContext.subscriptions} {...modalState} />;
     } else if (isBilledUser(user)) {
         return <BilledUserModal user={user} {...modalState} />;
     }

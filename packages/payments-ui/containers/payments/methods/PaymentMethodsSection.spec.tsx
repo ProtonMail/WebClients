@@ -1,5 +1,6 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { mockUseUser } from '@proton/account/testing/mockUseUser';
@@ -9,14 +10,18 @@ import { applyHOCs } from '@proton/components/testing/hocs/helpers';
 import { defaultProtonConfig, withConfig } from '@proton/components/testing/with-config';
 import { withEventManager } from '@proton/components/testing/with-event-manager';
 import { withReduxStore } from '@proton/components/testing/with-redux-store';
-import { FREE_SUBSCRIPTION, PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
+import { FREE_SUBSCRIPTION, PAYMENT_METHOD_TYPES, PLANS } from '@proton/payments/core/constants';
+import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { APPS } from '@proton/shared/lib/constants';
+import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
 import PaymentMethodsSection from './PaymentMethodsSection';
 import PaymentMethodsTable from './PaymentMethodsTable';
 
 vi.mock('@proton/account/paymentMethods/hooks');
 vi.mock('@proton/account/subscription/hooks');
+vi.mock('@proton/account/allSubscriptions/hooks');
+vi.mock('@proton/atoms/Portal/Portal');
 vi.mock('@proton/components/hooks/useModals', () => ({
     default: vi.fn().mockReturnValue({ createModal: vi.fn() }),
 }));
@@ -39,6 +44,7 @@ describe('PaymentMethodsSection', () => {
         mockUseUser();
         vi.mocked(usePaymentMethods).mockReturnValue([[], false]);
         vi.mocked(useSubscription).mockReturnValue([FREE_SUBSCRIPTION as any, false]);
+        vi.mocked(useAllSubscriptions).mockReturnValue([[], false]);
         vi.mocked(useModals).mockReturnValue({
             createModal: vi.fn(),
         } as any);
@@ -57,11 +63,29 @@ describe('PaymentMethodsSection', () => {
     });
 
     it('should render <Loading> if subscriptions are loading', () => {
-        vi.mocked(useSubscription).mockReturnValue([undefined as any, true]);
+        vi.mocked(useAllSubscriptions).mockReturnValue([undefined, true]);
 
         const { container } = render(<PaymentMethodsSectionContext app={APPS.PROTONMAIL} />);
 
         expect(container).toHaveTextContent('Loader');
+    });
+
+    it('should name both stores when the subscriptions come from Google Play and the Apple App Store', () => {
+        const androidMail = buildSubscription(PLANS.MAIL, {
+            ID: 'android-mail',
+            External: SubscriptionPlatform.Android,
+        });
+        const iosLumo = buildSubscription(PLANS.LUMO, { ID: 'ios-lumo', External: SubscriptionPlatform.iOS });
+        vi.mocked(useSubscription).mockReturnValue([{ ...androidMail, SecondarySubscriptions: [iosLumo] }, false]);
+        vi.mocked(useAllSubscriptions).mockReturnValue([[androidMail, iosLumo], false]);
+
+        render(<PaymentMethodsSectionContext app={APPS.PROTONMAIL} />);
+        fireEvent.click(screen.getByRole('button', { name: 'Add credit / debit card' }));
+
+        expect(screen.getByText('Manage your subscriptions on Google Play and Apple App Store')).toBeInTheDocument();
+        expect(screen.getAllByTestId('InAppPurchaseModal/text').map((element) => element.textContent)).toEqual([
+            expect.stringContaining('go to the store you used for each plan'),
+        ]);
     });
 
     it('should render the main contanet otherwise', () => {

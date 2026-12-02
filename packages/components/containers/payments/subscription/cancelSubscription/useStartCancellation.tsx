@@ -60,7 +60,7 @@ export const useStartCancellation = ({ app }: { app: APP_NAMES }) => {
                 {cancelSubscriptionModals}
                 {feedbackFirstModals}
                 {renderInAppPurchaseModal && storeSubscription && (
-                    <InAppPurchaseModal {...inAppPurchaseModalProps} subscription={storeSubscription} />
+                    <InAppPurchaseModal {...inAppPurchaseModalProps} subscriptions={[storeSubscription]} />
                 )}
             </>
         ),

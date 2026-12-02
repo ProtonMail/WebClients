@@ -26,7 +26,7 @@ describe('useInAppPurchaseStep', () => {
         await result.current.show(lumoSubscription);
 
         expect(mockShowModal).toHaveBeenCalledTimes(1);
-        expect(mockShowModal).toHaveBeenCalledWith({ subscription: lumoSubscription });
+        expect(mockShowModal).toHaveBeenCalledWith({ subscriptions: [lumoSubscription] });
     });
 
     it('should ask canShow about the given subscription', async () => {

@@ -3,11 +3,11 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
-import type { FreeSubscription } from '@proton/payments/core/interface';
 import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { isFreeSubscription, isPaidSubscription } from '@proton/payments/core/type-guards';
+import { isPaidSubscription } from '@proton/payments/core/type-guards';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
+import isTruthy from '@proton/utils/isTruthy';
 
 import type { ModalProps } from '../../../components/modalTwo/Modal';
 import ModalTwo from '../../../components/modalTwo/Modal';
@@ -16,7 +16,7 @@ import ModalTwoFooter from '../../../components/modalTwo/ModalFooter';
 import ModalTwoHeader from '../../../components/modalTwo/ModalHeader';
 
 interface InAppPurchaseModalProps extends ModalProps {
-    subscription: Subscription | FreeSubscription;
+    subscriptions: Subscription[];
     onClose: NonNullable<ModalProps['onClose']>;
 }
 
@@ -30,10 +30,12 @@ export function getSubscriptionManagerName(externalCode: SubscriptionPlatform): 
     return '';
 }
 
+const getBoldSubscriptions = () => (
+    <span className="text-bold" key="subscriptions">{c('Subscription change warning').t`Subscriptions`}</span>
+);
+
 export const InAppText = ({ subscription }: { subscription: MaybeFreeSubscription }) => {
-    const subscriptions = (
-        <span className="text-bold" key="subscriptions">{c('Subscription change warning').t`Subscriptions`}</span>
-    );
+    const subscriptions = getBoldSubscriptions();
 
     let firstLine: string;
     let secondLine: string | string[];
@@ -58,10 +60,48 @@ export const InAppText = ({ subscription }: { subscription: MaybeFreeSubscriptio
     );
 };
 
-const InAppPurchaseModal = ({ subscription, ...rest }: InAppPurchaseModalProps) => {
-    const shouldClose =
-        isFreeSubscription(subscription) ||
-        (subscription.External !== SubscriptionPlatform.iOS && subscription.External !== SubscriptionPlatform.Android);
+const BothStoresText = () => {
+    const subscriptions = getBoldSubscriptions();
+
+    return (
+        <>
+            <p data-testid="InAppPurchaseModal/text">
+                {c('Subscription change warning')
+                    .t`Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.`}
+            </p>
+            <p className="mt-4">
+                {c('Subscription change warning')
+                    .jt`For Google Play: sign in to your Play Store account, then press ${subscriptions}.`}
+            </p>
+            <p className="mt-4">
+                {c('Subscription change warning')
+                    .jt`For Apple App Store: sign in to your Apple App Store account, then select ${subscriptions}.`}
+            </p>
+        </>
+    );
+};
+
+const storePlatforms = [SubscriptionPlatform.Android, SubscriptionPlatform.iOS];
+
+const getOneSubscriptionPerStore = (subscriptions: Subscription[]): Subscription[] =>
+    storePlatforms
+        .map((platform) => subscriptions.find((subscription) => subscription.External === platform))
+        .filter(isTruthy);
+
+const getTitle = ([firstStoreSubscription, ...otherStoreSubscriptions]: Subscription[]): string => {
+    if (otherStoreSubscriptions.length > 0) {
+        return c('Subscription change warning').t`Manage your subscriptions on Google Play and Apple App Store`;
+    }
+
+    const subscriptionManager = getSubscriptionManagerName(firstStoreSubscription.External);
+
+    // translator: subscriptionManager currently can be "Google Play" or "Apple App Store"
+    return c('Subscription change warning').t`Manage your subscription on ${subscriptionManager}`;
+};
+
+const InAppPurchaseModal = ({ subscriptions, ...rest }: InAppPurchaseModalProps) => {
+    const storeSubscriptions = getOneSubscriptionPerStore(subscriptions);
+    const shouldClose = storeSubscriptions.length === 0;
 
     useEffect(() => {
         if (shouldClose) {
@@ -73,16 +113,15 @@ const InAppPurchaseModal = ({ subscription, ...rest }: InAppPurchaseModalProps) 
         return null;
     }
 
-    const subscriptionManager = getSubscriptionManagerName(subscription.External);
-
-    // translator: subscriptionManager currently can be "Google Play" or "Apple App Store"
-    const title = c('Subscription change warning').t`Manage your subscription on ${subscriptionManager}`;
-
     return (
         <ModalTwo size="large" {...rest}>
-            <ModalTwoHeader title={title}></ModalTwoHeader>
+            <ModalTwoHeader title={getTitle(storeSubscriptions)}></ModalTwoHeader>
             <ModalTwoContent>
-                <InAppText subscription={subscription} />
+                {storeSubscriptions.length > 1 ? (
+                    <BothStoresText />
+                ) : (
+                    <InAppText subscription={storeSubscriptions[0]} />
+                )}
             </ModalTwoContent>
             <ModalTwoFooter>
                 <Button
