@@ -117,6 +117,7 @@ import { getAllowedCycles } from './getAllowedCycles';
 
 export const defaultUpsellCycleB2C = CYCLE.YEARLY;
 const defaultUpsellCycleB2B = CYCLE.YEARLY;
+export const upsellBannerCycles = [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS];
 
 type MaybeUpsellFeature = UpsellFeature | undefined;
 

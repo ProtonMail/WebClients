@@ -1,3 +1,5 @@
+import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
+
 import { buildSubscription } from '../../testing/buildSubscription';
 import { ADDON_NAMES, ADDON_PREFIXES, PLANS } from '../constants';
 import type { PlanIDs } from '../interface';
@@ -417,6 +419,14 @@ describe('getSubscriptionSupportingAddon', () => {
         const bundlePro = buildSubscription(PLANS.BUNDLE_PRO_2024);
 
         expect(getSubscriptionSupportingAddon([passPro, mailPro, bundlePro], ADDON_PREFIXES.SCRIBE)).toBe(mailPro);
+    });
+
+    it('skips subscriptions managed by a store, which cannot take addons on the web', () => {
+        const iosMailPlus = buildSubscription(PLANS.MAIL, { External: SubscriptionPlatform.iOS });
+        const passPlus = buildSubscription(PLANS.PASS);
+
+        expect(getSubscriptionSupportingAddon([iosMailPlus, passPlus], ADDON_PREFIXES.LUMO)).toBe(passPlus);
+        expect(getSubscriptionSupportingAddon([iosMailPlus], ADDON_PREFIXES.LUMO)).toBeUndefined();
     });
 
     it('returns undefined when no subscription supports the addon', () => {

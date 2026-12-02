@@ -3,7 +3,9 @@ import { render, screen } from '@testing-library/react';
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { PLANS } from '@proton/payments/core/constants';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
+import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
 import LumoUpdateSubscriptionButton from './LumoUpdateSubscriptionButton';
@@ -26,9 +28,12 @@ vi.mock('../../../../components/link/SettingsLink', () => ({
     default: ({ path, children }: { path: string; children: string }) => <a href={path}>{children}</a>,
 }));
 
-const renderCheckoutParams = (plans: PLANS[]) => {
+const renderCheckoutParams = (plans: (PLANS | Subscription)[]) => {
     vi.mocked(useUser).mockReturnValue([buildUser(), false]);
-    vi.mocked(useAllSubscriptions).mockReturnValue([plans.map((plan) => buildSubscription(plan)), false]);
+    vi.mocked(useAllSubscriptions).mockReturnValue([
+        plans.map((plan) => (typeof plan === 'string' ? buildSubscription(plan) : plan)),
+        false,
+    ]);
     render(<LumoUpdateSubscriptionButton />);
 
     const href = screen.getByRole('link', { name: 'Add to your subscription' }).getAttribute('href') ?? '';
@@ -50,6 +55,16 @@ describe('LumoUpdateSubscriptionButton', () => {
         expect(renderCheckoutParams([PLANS.VISIONARY, PLANS.VPN_PRO])).toEqual({
             pathname: '/dashboard',
             plan: 'vpnpro2023',
+            target: 'checkout',
+        });
+    });
+
+    it('opens checkout on the web subscription, not on a store one that supports the addon', () => {
+        const iosMailPlus = buildSubscription(PLANS.MAIL, { External: SubscriptionPlatform.iOS });
+
+        expect(renderCheckoutParams([iosMailPlus, PLANS.PASS])).toEqual({
+            pathname: '/dashboard',
+            plan: 'pass2023',
             target: 'checkout',
         });
     });

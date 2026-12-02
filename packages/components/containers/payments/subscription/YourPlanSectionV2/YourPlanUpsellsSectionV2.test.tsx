@@ -115,10 +115,11 @@ describe('YourPlanUpsellsSectionV2 group plan banners', () => {
         expect(await screen.findByRole('button', { name: 'Explore group plans' })).toBeInTheDocument();
     });
 
-    it('hides "Explore group plans" from an Unlimited subscriber who pays through the App Store', async () => {
+    it('hides "Explore group plans" and the Meet addon from an Unlimited subscriber who pays through the App Store', async () => {
         renderSection(appStoreUnlimited, APPS.PROTONMAIL);
 
-        expect(await screen.findByRole('button', { name: 'Add Meet Professional' })).toBeInTheDocument();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(screen.queryByRole('button', { name: 'Add Meet Professional' })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Explore group plans' })).not.toBeInTheDocument();
     });
 
