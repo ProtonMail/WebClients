@@ -705,8 +705,8 @@ catalogs:
       specifier: npm:@typescript/typescript6@^6.0.2
       version: 6.0.2
     unleash-proxy-client:
-      specifier: ^3.8.2
-      version: 3.8.2
+      specifier: ^3.8.3
+      version: 3.8.3
     update-electron-app:
       specifier: ^3.3.0
       version: 3.3.0
@@ -1219,7 +1219,7 @@ importers:
         version: 5.3.3(@types/react@19.3.0)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.3)
       '@xstate/react':
         specifier: ^6.1.0
         version: 6.1.0(@types/react@19.3.0)(react@19.3.1)(xstate@5.33.4)
@@ -1467,7 +1467,7 @@ importers:
         version: 5.3.3(@types/react@19.3.0)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.3)
       cross-env:
         specifier: 'catalog:'
         version: 10.1.0
@@ -1901,7 +1901,7 @@ importers:
         version: 5.3.3(@types/react@18.3.31)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       date-fns:
         specifier: 'catalog:'
         version: 4.4.0
@@ -2109,7 +2109,7 @@ importers:
         version: 5.3.3(@types/react@19.3.0)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.3)
       cross-env:
         specifier: 'catalog:'
         version: 10.1.0
@@ -2284,7 +2284,7 @@ importers:
         version: 2.15.0(@types/react@18.3.31)(react-redux@9.3.1(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       history:
         specifier: 'catalog:'
         version: 4.10.1
@@ -3261,7 +3261,7 @@ importers:
         version: 2.0.7
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       '@xyflow/react':
         specifier: ^12.12.1
         version: 12.12.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(immer@11.2.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -3679,7 +3679,7 @@ importers:
         version: 5.3.3(@types/react@18.3.31)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -3953,7 +3953,7 @@ importers:
         version: 2023.10.7
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.3)
       '@workadventure/noise-suppression':
         specifier: 0.2.0
         version: 0.2.0(patch_hash=4e30a175fcdabc00fed270597b2f8e92444619880cb8b899b929e28df439ff68)
@@ -5057,7 +5057,7 @@ importers:
         version: typescript@7.0.2
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.3)
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.1(@vitest/browser-playwright@5.1.1)(@vitest/browser@5.1.1)(@vitest/ui@5.1.1)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.6)(@typescript/typescript6@6.0.2))(vitest@5.1.1)
@@ -5238,7 +5238,7 @@ importers:
         version: typescript@7.0.2
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.3)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
         version: 6.3.0(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
@@ -5566,7 +5566,7 @@ importers:
         version: 1.8.12
       unleash-proxy-client:
         specifier: 'catalog:'
-        version: 3.8.2
+        version: 3.8.3
     devDependencies:
       '@proton/oxlint-config':
         specifier: workspace:^
@@ -7108,7 +7108,7 @@ importers:
         version: 9.22.4
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       card-validator:
         specifier: ^10.0.4
         version: 10.0.4
@@ -7917,7 +7917,7 @@ importers:
         version: 26.6.6
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       '@xmldom/xmldom':
         specifier: 'catalog:'
         version: 0.9.12
@@ -7947,7 +7947,7 @@ importers:
         version: 1.8.12
       unleash-proxy-client:
         specifier: 'catalog:'
-        version: 3.8.2
+        version: 3.8.3
       zustand:
         specifier: catalog:legacy
         version: 4.5.7(@types/react@18.3.31)(immer@11.2.10)(react@18.3.1)
@@ -8934,7 +8934,7 @@ importers:
         version: 2.15.0(@types/react@18.3.31)(react-redux@9.3.1(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       history:
         specifier: 'catalog:'
         version: 4.10.1
@@ -10931,7 +10931,7 @@ importers:
         version: 2.15.0(@types/react@18.3.31)(react-redux@9.3.1(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       date-fns:
         specifier: 'catalog:'
         version: 4.4.0
@@ -12199,16 +12199,16 @@ importers:
         version: link:../shared
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       '@unleash/toolbar':
         specifier: ^1.2.1
-        version: 1.2.1(@unleash/proxy-client-react@6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2))(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 1.2.1(@unleash/proxy-client-react@6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3))(react@18.3.1)(unleash-proxy-client@3.8.3)
       date-fns:
         specifier: 'catalog:'
         version: 4.4.0
       unleash-proxy-client:
         specifier: 'catalog:'
-        version: 3.8.2
+        version: 3.8.3
     devDependencies:
       '@proton/oxlint-config':
         specifier: workspace:^
@@ -12792,7 +12792,7 @@ importers:
         version: 2.15.0(@types/react@18.3.31)(react-redux@9.3.1(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
       diff-dom:
         specifier: 'catalog:'
         version: 5.2.1
@@ -29570,8 +29570,8 @@ packages:
     resolution: {integrity: sha512-6bc58dPYhCMHHuwxldQxO3RRNZ4eCogZ/st++0+fcC1nr0jiGUtAdBJ2qzmLQWSxbtz42pWt4QQMiZ9HvZf5cg==}
     engines: {node: '>=0.10.0'}
 
-  unleash-proxy-client@3.8.2:
-    resolution: {integrity: sha512-xwFk4Zq7mdZxWU69g9On1TT3VSARBm2c+U1oY6PbaBA+FZrODpUHw7xMhIg74Ai56w0RlPMZ4znzHZ3R9PBGpA==}
+  unleash-proxy-client@3.8.3:
+    resolution: {integrity: sha512-KA9T8N21y7EzDkHJ1JcJWzGIFE2pj16PcLycyhWagATJjFiZx54aYOqPzGsyer/CxlTtF5hfRMUa2loRdgJiJg==}
 
   unorm@1.6.0:
     resolution: {integrity: sha512-b2/KCUlYZUeA7JFUuRJZPUtr4gZvBh7tavtv4fvk4+KV9pfGiR6CQAQAWl49ZpR3ts2dk4FYkP7EIgDJoiOLDA==}
@@ -39084,25 +39084,25 @@ snapshots:
 
   '@ungap/structured-clone@1.3.0': {}
 
-  '@unleash/proxy-client-react@6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)':
+  '@unleash/proxy-client-react@6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)':
     dependencies:
       react: 18.3.1
-      unleash-proxy-client: 3.8.2
+      unleash-proxy-client: 3.8.3
       use-sync-external-store: 1.6.0(react@18.3.1)
 
-  '@unleash/proxy-client-react@6.0.1(react@19.3.1)(unleash-proxy-client@3.8.2)':
+  '@unleash/proxy-client-react@6.0.1(react@19.3.1)(unleash-proxy-client@3.8.3)':
     dependencies:
       react: 19.3.1
-      unleash-proxy-client: 3.8.2
+      unleash-proxy-client: 3.8.3
       use-sync-external-store: 1.6.0(react@19.3.1)
 
-  '@unleash/toolbar@1.2.1(@unleash/proxy-client-react@6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2))(react@18.3.1)(unleash-proxy-client@3.8.2)':
+  '@unleash/toolbar@1.2.1(@unleash/proxy-client-react@6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3))(react@18.3.1)(unleash-proxy-client@3.8.3)':
     dependencies:
       lit: 3.3.3
       react: 18.3.1
-      unleash-proxy-client: 3.8.2
+      unleash-proxy-client: 3.8.3
     optionalDependencies:
-      '@unleash/proxy-client-react': 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.2)
+      '@unleash/proxy-client-react': 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
 
   '@upsetjs/venn.js@2.0.0':
     optionalDependencies:
@@ -50079,7 +50079,7 @@ snapshots:
     dependencies:
       normalize-path: 2.1.1
 
-  unleash-proxy-client@3.8.2:
+  unleash-proxy-client@3.8.3:
     dependencies:
       tiny-emitter: 2.1.0
 
