@@ -151,7 +151,7 @@ const MailSettingsRouter = ({
                         <PmMeSection isPMAddressActive={getHasPmMeAddress(addresses)} />
                         <IdentitySection />
                         <AliasPromotionSection />
-                        <AddressesSection isOnlySelf />
+                        <AddressesSection />
                     </PrivateMainSettingsArea>
                 </Route>
                 <Route path={getSectionPath(path, folder)}>

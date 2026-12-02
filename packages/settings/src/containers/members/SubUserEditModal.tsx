@@ -23,7 +23,6 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import useBYOEFeatureStatus from '@proton/byoe/src/hooks/useBYOEFeatureStatus';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Modal from '@proton/components/components/modalTwo/Modal';
 import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
@@ -58,7 +57,8 @@ import { getIsMemberSetup } from '@proton/shared/lib/keys/memberHelper';
 import { getIsPasswordless } from '@proton/shared/lib/keys/organizationKeys';
 import noop from '@proton/utils/noop';
 
-import Addresses from '../addresses/Addresses';
+import AddressesProvider from '../addresses/AddressesProvider';
+import EditMemberAddresses from '../addresses/EditMemberAddresses';
 import MemberRoleChangePrompt from './MemberRoleChangePrompt';
 import MemberToggleContainer from './MemberToggleContainer';
 import SubUserCreateHint from './SubUserCreateHint';
@@ -224,8 +224,6 @@ const SubUserEditModal = ({
         unprivatization.mode !== MemberUnprivatizationMode.MagicLinkInvite;
 
     const canRevokeAdmin = !isSelf && member.Role === MEMBER_ROLE.ORGANIZATION_ADMIN;
-
-    const [hasAccessToBYOE] = useBYOEFeatureStatus();
 
     const errorHandler = useErrorHandler();
 
@@ -496,12 +494,9 @@ const SubUserEditModal = ({
                 <div>
                     <h3 className="text-strong mb-2">{c('Label').t`Addresses`}</h3>
                     <div>
-                        <Addresses
-                            organization={organization}
-                            memberID={member.ID}
-                            hasDescription={false}
-                            hasAccessToBYOE={hasAccessToBYOE}
-                        />
+                        <AddressesProvider>
+                            <EditMemberAddresses memberID={member.ID} />
+                        </AddressesProvider>
                     </div>
                 </div>
             )}

@@ -14,9 +14,10 @@ import {
     enableMember,
 } from '@proton/account/members/actions';
 import { MemberUnprivatizationMode, getMemberUnprivatizationMode } from '@proton/account/members/memberUnprivatization';
+import { selectMemberAddressRules } from '@proton/account/members/selectors';
 import { useMemberAddresses } from '@proton/account/members/useMemberAddresses';
 import { useMemberRoles } from '@proton/account/members/useMemberRoles';
-import { getDomainAddressError, getDomainError } from '@proton/account/members/validateAddUser';
+import { getDomainError } from '@proton/account/members/validateAddUser';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useGetOrganizationKey, useOrganizationKey } from '@proton/account/organizationKey/hooks';
 import { accessMemberThunk } from '@proton/account/organizationKey/memberAccessAction';
@@ -33,39 +34,31 @@ import { useAccountSpotlights } from '@proton/components/containers/account/spot
 import { isB2bPlanSupportingScribe } from '@proton/components/helpers/assistant';
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
 import { useErrorWrapper } from '@proton/components/hooks/useErrorHandler';
-import AddressModal from '@proton/mail-settings/addresses/AddressModal';
 import CreateMissingKeysAddressModal from '@proton/mail-settings/addresses/missingKeys/CreateMissingKeysAddressModal';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
-import {
-    getHasPassB2BPlan,
-    hasDuo,
-    hasVPNPassProfessional,
-    hasVisionary,
-} from '@proton/payments/core/subscription/helpers';
-import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
+import { hasDuo, hasVPNPassProfessional, hasVisionary } from '@proton/payments/core/subscription/helpers';
+import { useDispatch, useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { revokeSessions } from '@proton/shared/lib/api/memberSessions';
 import { resendUnprivatizationLink } from '@proton/shared/lib/api/members';
 import {
     APPS,
     type APP_NAMES,
-    MEMBER_PRIVATE,
     MEMBER_TYPE,
     ORGANIZATION_FLAGS,
     ORGANIZATION_STATE,
 } from '@proton/shared/lib/constants';
-import { getAvailableAddressDomains } from '@proton/shared/lib/helpers/address';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import { hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organization';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { type EnhancedMember, MEMBER_STATE, type Member } from '@proton/shared/lib/interfaces/Member';
 import {
-    getIsDomainActive,
     getOrganizationDenomination,
     getOrganizationKeyInfo,
     validateOrganizationKey,
 } from '@proton/shared/lib/organization/helper';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { useAddAddressModal } from '../../addresses/useAddAddressModal';
 import AttachSSOMemberPrompt from '../AttachSSOMemberPrompt';
 import ChangeMemberPasswordModal from '../ChangeMemberPasswordModal';
 import InviteUserCreateSubUserModal from '../InviteUserCreateSubUserModal';
@@ -113,7 +106,7 @@ export const useMemberActions = ({
     const [organizationKey] = useOrganizationKey();
     const [samlSSO] = useSamlSSO();
     const accessToAssistant = useAssistantFeatureEnabled();
-    const [{ protonDomains, premiumDomains }, loadingProtonDomains] = useProtonDomains();
+    const [, loadingProtonDomains] = useProtonDomains();
     const ssoDomainsSet = useMemo(() => {
         return getSSODomainsSet({ domains: customDomains, ssoConfigs: samlSSO?.configs });
     }, [customDomains, samlSSO?.configs]);
@@ -128,14 +121,14 @@ export const useMemberActions = ({
     const isSubsidiaryOrg = !!organization?.IsSubsidiary;
     const isMSPStorageOptionEnabled = useFlag('MSPStorageOptionEnabled');
     const hasVPNPassProfessionalPlan = hasVPNPassProfessional(subscription);
-    const hasExternalMemberCapableB2BPlan = entitlements.hasEntitlement(EntitlementName.ExternalManagedMembers);
-
-    const verifiedMailDomains = useMemo(() => (customDomains || []).filter(getIsDomainActive), [customDomains]);
-
-    const hasMaxAddresses = Boolean(organization?.MaxAddresses ?? 0);
-    const hasCustomDomains = verifiedMailDomains.length > 0;
-    const canUseVerifiedCustomDomain = entitlements.hasCustomDomainAddresses && hasCustomDomains;
-    const useEmail = hasExternalMemberCapableB2BPlan && !canUseVerifiedCustomDomain;
+    const {
+        hasExternalMemberCapableB2BPlan,
+        verifiedMailDomains,
+        hasMaxAddresses,
+        useEmail,
+        showAddressesSection,
+        showAddAddress,
+    } = useSelector(selectMemberAddressRules);
     // Storage can be distributed to members whenever the plan comes with storage (max-space entitlement).
     // Escape hatch: if more space is assigned to members than the organization has (e.g. after a downgrade
     // from a plan with storage to one without), admins must still be able to see and reduce it.
@@ -171,7 +164,6 @@ export const useMemberActions = ({
     const invitationsOnly = hasBit(organization?.Flags, ORGANIZATION_FLAGS.PASS_ONLY);
 
     const showMultipleUserUploadButton = hasExternalMemberCapableB2BPlan;
-    const showAddressesSection = !hasExternalMemberCapableB2BPlan && hasMaxAddresses;
 
     const { MaxAI = 0, UsedAI = 0, MaxLumo = 0, UsedLumo = 0 } = organization || {};
     const aiSeatsRemaining = MaxAI > UsedAI;
@@ -181,7 +173,6 @@ export const useMemberActions = ({
 
     const canInviteProtonUsers = visionary || isOrgAFamilyPlan;
 
-    const hasPassB2BPlan = getHasPassB2BPlan(subscription);
     const hasDuoPlan = hasDuo(subscription);
 
     const disableAddUserButton =
@@ -190,10 +181,6 @@ export const useMemberActions = ({
         loadingCustomDomains ||
         permissions === null ||
         (organization?.UsedMembers || 0) >= (organization?.MaxMembers || 0);
-
-    // "Add address" is currently broken for MSP subsidiary orgs, so hide it for them.
-    const showAddAddress =
-        !isSubsidiaryOrg && (!hasExternalMemberCapableB2BPlan || hasPassB2BPlan || canUseVerifiedCustomDomain);
 
     const hasReachedInvitationLimit = organization?.InvitationsRemaining === 0;
     const disableInviteUserButton =
@@ -216,7 +203,11 @@ export const useMemberActions = ({
         loadingUser ||
         loadingAddresses ||
         permissions === null;
-    const [addAddressModalProps, setAddAddressModalOpen, renderAddAddressModal] = useModalState();
+    const {
+        addAddress: handleAddAddress,
+        modals: addAddressModals,
+        isOpen: isAddAddressModalOpen,
+    } = useAddAddressModal(members);
     const [subUserCreateModalProps, setSubUserCreateModalOpen, renderSubUserCreateModal] = useModalState();
     const [attachSSOPromptProps, setAttachSSOPrompt, renderAttachSSOPrompt] = useModalState(cleanOption);
     const [resendInviteProps, setResendInviteModalOpen, renderResendInviteModal] = useModalState(cleanOption);
@@ -287,64 +278,6 @@ export const useMemberActions = ({
 
     const handleInviteUser = () => {
         setUserInviteOrEditModalOpen(true);
-    };
-
-    // Members for which addresses can be created
-    const filteredMembers = (() => {
-        if (useEmail) {
-            return members;
-        }
-
-        return members?.filter((member) => {
-            const availableAddressDomains = getAvailableAddressDomains({
-                user,
-                member,
-                protonDomains,
-                customDomains,
-                premiumDomains,
-            });
-
-            return availableAddressDomains.length;
-        });
-    })();
-
-    const handleAddAddress = async (member?: EnhancedMember) => {
-        if (member) {
-            if (member.Private === MEMBER_PRIVATE.READABLE) {
-                const organizationKey = await getOrganizationKey();
-                const orgKeyError = validateOrganizationKey(
-                    getOrganizationKeyInfo(organization, organizationKey, addresses)
-                );
-                if (orgKeyError) {
-                    createNotification({ type: 'error', text: orgKeyError });
-                    return;
-                }
-            }
-
-            if (!useEmail) {
-                const domains = getAvailableAddressDomains({
-                    member,
-                    user,
-                    premiumDomains,
-                    customDomains,
-                    protonDomains,
-                });
-                if (!domains.length) {
-                    createNotification({ type: 'error', text: getDomainAddressError() });
-                    return;
-                }
-            }
-        }
-
-        // There needs to be available members for the add address modal to be able to open properly. We assume it's failing because of an incorrect domain
-        // and not members not being fetched etc.
-        if (!filteredMembers?.length) {
-            createNotification({ type: 'error', text: getDomainAddressError() });
-            return;
-        }
-
-        setTmpMemberID(member?.ID || null);
-        setAddAddressModalOpen(true);
     };
 
     const handleEditUser = (member: EnhancedMember) => {
@@ -426,14 +359,7 @@ export const useMemberActions = ({
                     {...userSetupModal}
                 />
             )}
-            {renderAddAddressModal && filteredMembers && filteredMembers.length > 0 && (
-                <AddressModal
-                    useEmail={useEmail}
-                    member={filteredMembers.find((member) => tmpMemberID === member.ID)}
-                    members={filteredMembers}
-                    {...addAddressModalProps}
-                />
-            )}
+            {addAddressModals}
             {renderSubUserDeleteModal && (
                 <SubUserDeleteModal
                     member={tmpMember}
@@ -580,7 +506,7 @@ export const useMemberActions = ({
         // Keep in sync with `modals`.
         hasOpenModal:
             renderUserSetupModal ||
-            renderAddAddressModal ||
+            isAddAddressModalOpen ||
             renderSubUserDeleteModal ||
             renderUserRemoveModal ||
             renderSubUserCreateModal ||

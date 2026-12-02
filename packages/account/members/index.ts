@@ -460,12 +460,13 @@ export const getMemberAddresses = ({
     const map = getTemporaryPromiseMap();
 
     return async (dispatch, getState, extra) => {
+        // Before the lookup: the self member can come from GET /members/me without the members list loaded
+        if (Boolean(targetMember.Self)) {
+            return dispatch(addressesThunk({ cache }));
+        }
         const member = getMemberFromState(selectMembers(getState()), targetMember);
         if (!member) {
             return [];
-        }
-        if (Boolean(member.Self)) {
-            return dispatch(addressesThunk({ cache }));
         }
         if (cache !== CacheType.None) {
             if (member.addressState === 'full' && member.Addresses) {

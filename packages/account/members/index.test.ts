@@ -1,6 +1,8 @@
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
+import { CacheType } from '@proton/redux-utilities/interface';
 import { getTestStore } from '@proton/redux-utilities/testing/getTestStore';
 import { USER_ROLES } from '@proton/shared/lib/constants';
+import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { Permission } from '@proton/shared/lib/interfaces/UserPermission';
 import { formatUser } from '@proton/shared/lib/user/helpers';
@@ -9,7 +11,7 @@ import { addressesReducer } from '../addresses';
 import { getModelState } from '../testing/getModelState';
 import { userReducer } from '../user';
 import { userPermissionsReducer } from '../userPermissions';
-import { membersReducer, membersThunk, selectMembers } from './index';
+import { getMemberAddresses, membersReducer, membersThunk, selectMembers } from './index';
 
 const defaultUser = { Flags: {}, Subscribed: 1 } as UserModel;
 
@@ -132,5 +134,24 @@ describe('members fetch gate', () => {
         await store.dispatch(membersThunk());
 
         expect(memberRequests()).toHaveLength(0);
+    });
+});
+
+describe('getMemberAddresses', () => {
+    // My addresses passes the self member from GET /members/me, without loading the members list
+    it('reloads the own addresses for the self member when the members list is not loaded', async () => {
+        const api = vi.fn(async () => ({ Addresses: [{ ID: 'a1', Email: 'a@proton.me' }], Total: 1 }));
+        const { store } = getTestStore({
+            reducer: { ...userReducer, ...userPermissionsReducer, ...addressesReducer, ...membersReducer },
+            preloadedState: { user: getModelState(formatUser(defaultUser)), addresses: getModelState([]) },
+            extraThunkArguments: { api } as unknown as ProtonThunkArguments,
+        });
+
+        const result = await store.dispatch(
+            getMemberAddresses({ member: { ID: 'self', Self: 1 } as Member, cache: CacheType.None, retry: true })
+        );
+
+        expect(result).toEqual([{ ID: 'a1', Email: 'a@proton.me' }]);
+        expect(store.getState().addresses.value).toEqual([{ ID: 'a1', Email: 'a@proton.me' }]);
     });
 });
