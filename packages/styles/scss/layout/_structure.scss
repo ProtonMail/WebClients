@@ -84,9 +84,7 @@ html,
 
 	&--adaptWidth {
 		inline-size: rem(340);
-		max-inline-size: calc(
-			100vw - #{rem(450)} - #{$width-sidebar}px - #{rem(20)} - var(--drawer-width)
-		); // Same max width as list
+		max-inline-size: calc(100vw - #{rem(450)} - #{$width-sidebar}px - #{rem(20)} - var(--drawer-width)); // Same max width as list
 
 		// we need to set up locally drawer-width to 0 when drawer is "above" content and not aside
 		// so the calculation above will be correct

@@ -3,5 +3,5 @@
 @use '../lib/rem' as *;
 
 @function pixel-to-rem($value) {
-	@return if(sass(meta.type-of($value) == 'number' and math.is-unitless($value)): rem($value) ; else: $value);
+	@return if(sass(meta.type-of($value) == 'number' and math.is-unitless($value)): rem($value); else: $value);
 }

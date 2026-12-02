@@ -9,8 +9,8 @@
         "proton-i18n": "index.js"
     },
     "scripts": {
-        "format:check": "oxfmt --check \"lib/**/*.js\" index.js",
-        "format:write": "oxfmt --write \"lib/**/*.js\" index.js",
+        "format:check": "oxfmt --check",
+        "format:write": "oxfmt --write",
         "lint": "oxlint --quiet",
         "test": "./test/test-linter.sh* && ./test/test-validator.sh",
         "test:ci": "pnpm run test"

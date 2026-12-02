@@ -14,9 +14,9 @@ Being a successor to [react-polymorphic-box](https://github.com/kripod/react-pol
 
 ## Features
 
--   Automatic code completion, based on the value of the `as` prop
--   Static type checking against the associated component’s inferred props
--   HTML element name validation
+- Automatic code completion, based on the value of the `as` prop
+- Static type checking against the associated component’s inferred props
+- HTML element name validation
 
 ## Usage
 

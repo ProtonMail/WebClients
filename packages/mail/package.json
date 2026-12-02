@@ -66,8 +66,8 @@
     },
     "scripts": {
         "check:types": "tsc --checkers 1",
-        "format:check": "oxfmt --check \"**/*.{ts,tsx,js,scss,css,json,md}\"",
-        "format:write": "oxfmt --write \"**/*.{ts,tsx,js,scss,css,json,md}\"",
+        "format:check": "oxfmt --check",
+        "format:write": "oxfmt --write",
         "lint": "oxlint --quiet",
         "test": "vitest",
         "test:ci": "vitest run",

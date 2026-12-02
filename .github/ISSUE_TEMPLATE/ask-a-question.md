@@ -10,8 +10,8 @@ assignees: ''
 
 Please complete the following checklist (by adding [x]):
 
--   [ ] I have searched open and closed issues for duplicates
--   [ ] This isn't a feature request
--   [ ] This is not a report about my app not working as expected
+- [ ] I have searched open and closed issues for duplicates
+- [ ] This isn't a feature request
+- [ ] This is not a report about my app not working as expected
 
 ---

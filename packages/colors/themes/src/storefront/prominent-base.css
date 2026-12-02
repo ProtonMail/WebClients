@@ -1,5 +1,5 @@
 .ui-prominent {
-    --primary: #8A6EFF;
+    --primary: #8a6eff;
 
     --signal-danger: #f5385a;
 
@@ -9,29 +9,29 @@
 
     --signal-info: #239ece;
 
-    --interaction-norm: #6D4AFF;
+    --interaction-norm: #6d4aff;
 
-    --interaction-weak: #4A426C;
+    --interaction-weak: #4a426c;
 
     --text-norm: white;
-    --text-weak: #A8A2C0;
-    --text-hint: #756C98;
-    --text-disabled: #635B86;
-    --text-invert: #342D54;
+    --text-weak: #a8a2c0;
+    --text-hint: #756c98;
+    --text-disabled: #635b86;
+    --text-invert: #342d54;
 
-    --field-norm: #756C98;
-    --field-hover: #A8A2C0;
-    --field-disabled: #5C537F;
+    --field-norm: #756c98;
+    --field-hover: #a8a2c0;
+    --field-disabled: #5c537f;
 
     --focus-outline: #6d4aff;
     --focus-ring: rgb(109 74 255 / 0.3);
 
-    --border-norm: #4A426C;
-    --border-weak: #3F3760;
+    --border-norm: #4a426c;
+    --border-weak: #3f3760;
 
-    --background-norm: #1D1738;
-    --background-weak: #2A2348;
-    --background-strong: #3F3760;
+    --background-norm: #1d1738;
+    --background-weak: #2a2348;
+    --background-strong: #3f3760;
 
     --interaction-default: transparent;
     --interaction-default-hover: rgb(74 54 143 / 0.3);
@@ -47,15 +47,15 @@
 
     --optional-scrollbar-thumb-color: #413085;
 
-    --optional-link-norm: #9880FF;
-    --optional-link-hover: #A898ED;
-    --optional-link-active: #BBABFF;
+    --optional-link-norm: #9880ff;
+    --optional-link-hover: #a898ed;
+    --optional-link-active: #bbabff;
 
     --optional-logo-text-proton-color: white;
     --optional-logo-text-product-color: white;
 
     --optional-promotion-text-color: white;
-    --optional-promotion-text-weak: #C1B2FF;
+    --optional-promotion-text-weak: #c1b2ff;
 
     --optional-shadow-primary-color: 109 74 255;
 }

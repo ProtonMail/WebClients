@@ -2,18 +2,18 @@
 
 ## Quick Start
 
-
 ### Enable Performance Monitor
 
-**Keyboard Shortcut (Easiest):**
-Press **`Cmd + Shift + P`** (Mac) or **`Ctrl + Shift + P`** (Windows/Linux)
+**Keyboard Shortcut (Easiest):** Press **`Cmd + Shift + P`** (Mac) or **`Ctrl + Shift + P`** (Windows/Linux)
 
 **Or via console:**
+
 ```javascript
-localStorage.setItem('lumo_debug_perf', 'true')
+localStorage.setItem('lumo_debug_perf', 'true');
 ```
 
 You'll see a performance monitor in the bottom-right corner showing:
+
 - **Tokens/sec**: Streaming speed (~chars÷4 approximation)
 - **Redux/sec**: State updates per second
 - **Redux updates**: Total updates this session
@@ -27,25 +27,23 @@ You'll see a performance monitor in the bottom-right corner showing:
 ### Disable Performance Monitor
 
 Press **`Cmd/Ctrl + Shift + P`** again, or:
-```javascript
-localStorage.setItem('lumo_debug_perf', 'false')
-```
 
+```javascript
+localStorage.setItem('lumo_debug_perf', 'false');
+```
 
 ### Progressive Rendering
 
-**Rational**: We want smooth, continuous rendering of streaming markdown with minimal overhead! 
+**Rational**: We want smooth, continuous rendering of streaming markdown with minimal overhead!
 
-Without this, due to how we're streaming content through, we need to re-render sections all the time. This 
-is inefficient.
+Without this, due to how we're streaming content through, we need to re-render sections all the time. This is inefficient.
 
-We can have a large block of markdown, but once a section is complete, e.g. a paragraph or a code block, 
-we don't need to render it again. We can split the sections so that they are memoized and don't need to be re-rendered each time, improving performance in terms of memory and reducing computational overhead per update.
+We can have a large block of markdown, but once a section is complete, e.g. a paragraph or a code block, we don't need to render it again. We can split the sections so that they are memoized and don't need to be re-rendered each time, improving performance in terms of memory and reducing computational overhead per update.
 
 ```typescript
 // 3 blocks being rendered
 <MarkdownBlock key="para-abc123" content="Paragraph 1" isStreaming={false} />  // Complete
-<MarkdownBlock key="para-def456" content="Paragraph 2" isStreaming={false} />  // Complete  
+<MarkdownBlock key="para-def456" content="Paragraph 2" isStreaming={false} />  // Complete
 <MarkdownBlock key="streaming"   content="Paragraph 3|" isStreaming={true} />  // Incomplete
 ```
 
@@ -56,36 +54,35 @@ we don't need to render it again. We can split the sections so that they are mem
 **React reconciliation**:
 
 1. **Block 1** (`key="para-abc123"`):
-   ```typescript
-   prev.content = "Paragraph 1"
-   next.content = "Paragraph 1"
-   → contentEqual = true → shouldSkipRender = true → ✅ SKIP
-   ```
+
+    ```typescript
+    prev.content = "Paragraph 1"
+    next.content = "Paragraph 1"
+    → contentEqual = true → shouldSkipRender = true → ✅ SKIP
+    ```
 
 2. **Block 2** (`key="para-def456"`):
-   ```typescript
-   prev.content = "Paragraph 2"
-   next.content = "Paragraph 2"
-   → contentEqual = true → shouldSkipRender = true → ✅ SKIP
-   ```
+
+    ```typescript
+    prev.content = "Paragraph 2"
+    next.content = "Paragraph 2"
+    → contentEqual = true → shouldSkipRender = true → ✅ SKIP
+    ```
 
 3. **Block 3** (`key="streaming"`):
-   ```typescript
-   prev.content = "Paragraph 3|"
-   next.content = "Paragraph 3 continues|"
-   → contentEqual = FALSE → shouldSkipRender = false → ✅ RE-RENDER!
-   ```
+    ```typescript
+    prev.content = "Paragraph 3|"
+    next.content = "Paragraph 3 continues|"
+    → contentEqual = FALSE → shouldSkipRender = false → ✅ RE-RENDER!
+    ```
 
 **Result**: Only the incomplete block re-renders and re-parses through Markdown!
 
 #### The Markdown Component
 
 ```tsx
-<Markdown
-    remarkPlugins={plugins}
-    components={{ code: CodeBlock }}
->
-    {content}  {/* Content changes → Markdown re-parses → Updates display */}
+<Markdown remarkPlugins={plugins} components={{ code: CodeBlock }}>
+    {content} {/* Content changes → Markdown re-parses → Updates display */}
 </Markdown>
 ```
 
@@ -99,17 +96,16 @@ we don't need to render it again. We can split the sections so that they are mem
 #### Example Flow
 
 **Frame 1**: `"```python\ndef hello"`
+
 - Markdown sees incomplete code block
 - Renders as: ` ```python\ndef hello ` (raw, no closing backticks)
 
 **Frame 2**: `"```python\ndef hello()\n```"`
+
 - Markdown sees complete code block
 - Renders with syntax highlighting: `def hello()` (colorful!)
 
 **Frame 3**: `"```python\ndef hello():\n    return 'world'\n```"`
+
 - Markdown re-parses
 - Updates syntax highlighting: full function highlighted
-
-
-
-

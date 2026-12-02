@@ -40,8 +40,8 @@ $dummy-map-grid: ();
 		$dummy-map-grid,
 		(
 			grid-cols-#{$columns}: (
-					grid-template-columns: repeat($columns, minmax(0, 1fr)),
-				)
+				grid-template-columns: repeat($columns, minmax(0, 1fr)),
+			),
 		)
 	);
 }
@@ -52,8 +52,8 @@ $dummy-map-grid: ();
 		$dummy-map-grid,
 		(
 			grid-col-span-#{$columns}: (
-					grid-column: span $columns,
-				)
+				grid-column: span $columns,
+			),
 		)
 	);
 }

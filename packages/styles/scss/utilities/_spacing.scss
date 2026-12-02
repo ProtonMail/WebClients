@@ -59,17 +59,12 @@ $placements: (
 
 @each $propertyname, $property in $properties {
 	@each $placementname, $placement in $placements {
-		$cssproperty: if(
-			sass($placementname == 'default'): $property; else: dash-join($property, $placement),
-		);
+		$cssproperty: if(sass($placementname == 'default'): $property; else: dash-join($property, $placement));
 
 		@each $spacingname, $size in $spacings {
-			@if not($property == 'padding' and $spacingname == 'auto') {
+			@if not ($property == 'padding' and $spacingname == 'auto') {
 				$classname: dash-join(
-					$propertyname +
-						if(
-							sass($placementname == 'default'): '' ; else: $placementname,
-						),
+					$propertyname + if(sass($placementname == 'default'): ''; else: $placementname),
 					$spacingname
 				);
 				$value: pixel-to-rem($size);
@@ -77,27 +72,21 @@ $placements: (
 					$dummy-map,
 					(
 						$classname: (
-								#{$cssproperty}: #{$value},
-							),
+							#{$cssproperty}: #{$value},
+						),
 					)
 				);
 			}
 		}
 
-		$classname: dash-join(
-			$propertyname +
-				if(
-					sass($placementname == 'default'): '' ; else: $placementname,
-				),
-			'custom'
-		);
+		$classname: dash-join($propertyname + if(sass($placementname == 'default'): ''; else: $placementname), 'custom');
 		$value: var(--#{'[BPN]' + $classname});
 		$dummy-map: map.merge(
 			$dummy-map,
 			(
 				$classname: (
-						#{$cssproperty}: #{$value},
-					),
+					#{$cssproperty}: #{$value},
+				),
 			)
 		);
 	}
@@ -111,45 +100,31 @@ $placements: (
 );
 
 @each $placementname, $placement in $placements {
-	$cssproperty: if(
-		sass($placementname == 'default'): 'gap' ; else: dash-join($placement, 'gap'),
-	);
+	$cssproperty: if(sass($placementname == 'default'): 'gap'; else: dash-join($placement, 'gap'));
 
 	@each $spacingname, $size in $spacings {
-		@if not($spacingname == 'auto') {
-			$classname: dash-join(
-				'gap',
-				if(
-					sass($placementname == 'default'): '' ; else: $placementname,
-				),
-				$spacingname
-			);
+		@if not ($spacingname == 'auto') {
+			$classname: dash-join('gap', if(sass($placementname == 'default'): ''; else: $placementname), $spacingname);
 			$value: pixel-to-rem($size);
 			$dummy-map: map.merge(
 				$dummy-map,
 				(
 					$classname: (
-							#{$cssproperty}: #{$value},
-						),
+						#{$cssproperty}: #{$value},
+					),
 				)
 			);
 		}
 	}
 
-	$classname: dash-join(
-		'gap',
-		if(
-			sass($placementname == 'default'): '' ; else: $placementname,
-		),
-		'custom'
-	);
+	$classname: dash-join('gap', if(sass($placementname == 'default'): ''; else: $placementname), 'custom');
 	$value: var(--#{'[BPN]' + $classname});
 	$dummy-map: map.merge(
 		$dummy-map,
 		(
 			$classname: (
-					#{$cssproperty}: #{$value},
-				),
+				#{$cssproperty}: #{$value},
+			),
 		)
 	);
 }

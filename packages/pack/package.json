@@ -8,8 +8,8 @@
     },
     "scripts": {
         "check:types": "tsc --checkers 1",
-        "format:check": "oxfmt --check cli bin",
-        "format:write": "oxfmt --write cli bin",
+        "format:check": "oxfmt --check",
+        "format:write": "oxfmt --write",
         "lint": "oxlint --quiet"
     },
     "dependencies": {

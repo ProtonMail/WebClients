@@ -1,255 +1,234 @@
-fail-on-severity: "high"
+fail-on-severity: 'high'
 ignore:
-  # Statuses
-  - fix-state: not-fixed
-  - fix-state: unknown
-  - fix-state: wont-fix
+    # Statuses
+    - fix-state: not-fixed
+    - fix-state: unknown
+    - fix-state: wont-fix
 
-  # Vulnerabilities
-  # How to fix them:
-  #  - remove the entry you aim to fix from the following list
-  #  - check in the CI that is failing
-  #  - patch/update the target dependency accordingly
-  #  - the CI should be green and that's it
-  #
-  # Keep npm accepted-risk GHSAs in sync with .proton/reviewbot/config.yaml (ignoreRules).
+    # Vulnerabilities
+    # How to fix them:
+    #  - remove the entry you aim to fix from the following list
+    #  - check in the CI that is failing
+    #  - patch/update the target dependency accordingly
+    #  - the CI should be green and that's it
+    #
+    # Keep npm accepted-risk GHSAs in sync with .proton/reviewbot/config.yaml (ignoreRules).
 
-  ## Go
-  # Safe to ignore: Go is not used in production. The only Go code in this repo is a
-  # change set generation script and is never shipped or executed in a production environment.
-  - package:
-      type: go-module
+    ## Go
+    # Safe to ignore: Go is not used in production. The only Go code in this repo is a
+    # change set generation script and is never shipped or executed in a production environment.
+    - package:
+          type: go-module
 
-  ## Npm
-  - vulnerability: GHSA-phwq-j96m-2c2q
-    package:
-      name: ejs
-      type: npm
-      version: 2.7.4
-  - vulnerability: GHSA-593f-38f6-jp5m
-    package:
-      name: koa
-      type: npm
-      version: 2.15.3
-  - vulnerability: GHSA-76p3-8jx3-jpfq
-    package:
-      name: loader-utils
-      type: npm
-      version: 0.2.17
+    ## Npm
+    - vulnerability: GHSA-phwq-j96m-2c2q
+      package:
+          name: ejs
+          type: npm
+          version: 2.7.4
+    - vulnerability: GHSA-593f-38f6-jp5m
+      package:
+          name: koa
+          type: npm
+          version: 2.15.3
+    - vulnerability: GHSA-76p3-8jx3-jpfq
+      package:
+          name: loader-utils
+          type: npm
+          version: 0.2.17
 
-  ## react-router@6.30.6 (via react-router-dom-v5-compat in drive/docs)
-  # Accepted risk: fix requires React Router >=7.18.0; apps remain on RR5 + v5-compat layer.
-  # Client-side SPA only — no SSR hydration path; v6 is EOL with no backported patch.
-  - vulnerability: GHSA-337j-9hxr-rhxg
-    reason: >-
-      Accepted: RR5 + v5-compat SPA only; no SSR hydration. Patched only in RR >=7.18.0;
-      full RR7 migration tracked separately.
-    package:
-      name: react-router
-      type: npm
-      version: 6.30.6
-  - vulnerability: GHSA-wrjc-x8rr-h8h6
-    reason: >-
-      Accepted: RR5 + v5-compat SPA only; no SSR hydration. Patched only in RR >=7.18.0;
-      full RR7 migration tracked separately.
-    package:
-      name: react-router
-      type: npm
-      version: 6.30.6
+    ## react-router@6.30.6 (via react-router-dom-v5-compat in drive/docs)
+    # Accepted risk: fix requires React Router >=7.18.0; apps remain on RR5 + v5-compat layer.
+    # Client-side SPA only — no SSR hydration path; v6 is EOL with no backported patch.
+    - vulnerability: GHSA-337j-9hxr-rhxg
+      reason: >-
+          Accepted: RR5 + v5-compat SPA only; no SSR hydration. Patched only in RR >=7.18.0; full RR7 migration tracked separately.
+      package:
+          name: react-router
+          type: npm
+          version: 6.30.6
+    - vulnerability: GHSA-wrjc-x8rr-h8h6
+      reason: >-
+          Accepted: RR5 + v5-compat SPA only; no SSR hydration. Patched only in RR >=7.18.0; full RR7 migration tracked separately.
+      package:
+          name: react-router
+          type: npm
+          version: 6.30.6
 
-  ## @protontech/fathom legacy chain (pass-extension build tooling via jsdom@11)
-  # Accepted risk: internal pinned package (0.0.38040317) with no newer registry release.
-  # jsdom@11 → request/tough-cookie are test/build-time deps, not production runtime.
-  - vulnerability: GHSA-p8p7-x288-28g6
-    reason: >-
-      Accepted: transitive via @protontech/fathom → jsdom@11; pass-extension build/test
-      tooling only; request is deprecated and not used in production bundles.
-    package:
-      name: request
-      type: npm
-      version: 2.88.2
-  - vulnerability: GHSA-72xf-g2v4-qvf3
-    reason: >-
-      Accepted: transitive via @protontech/fathom → jsdom@11; pass-extension build/test
-      tooling only; not used in production bundles.
-    package:
-      name: tough-cookie
-      type: npm
-      version: 2.5.0
+    ## @protontech/fathom legacy chain (pass-extension build tooling via jsdom@11)
+    # Accepted risk: internal pinned package (0.0.38040317) with no newer registry release.
+    # jsdom@11 → request/tough-cookie are test/build-time deps, not production runtime.
+    - vulnerability: GHSA-p8p7-x288-28g6
+      reason: >-
+          Accepted: transitive via @protontech/fathom → jsdom@11; pass-extension build/test tooling only; request is deprecated and not used in production bundles.
+      package:
+          name: request
+          type: npm
+          version: 2.88.2
+    - vulnerability: GHSA-72xf-g2v4-qvf3
+      reason: >-
+          Accepted: transitive via @protontech/fathom → jsdom@11; pass-extension build/test tooling only; not used in production bundles.
+      package:
+          name: tough-cookie
+          type: npm
+          version: 2.5.0
 
-  ## braces@3.0.3 (via micromatch and chokidar in webpack-dev-server, tailwindcss, stylelint, fast-glob)
-  # Accepted risk: 3.0.3 is the latest release and no patched version is published.
-  # Build tooling only — expands glob patterns from repository config, never user input.
-  - vulnerability: GHSA-vfj7-8cjw-p6xm
-    reason: >-
-      Accepted: build/dev tooling expanding repository glob patterns only; no patched release
-      exists (3.0.3 is latest); revisit when braces publishes a fix.
-    package:
-      name: braces
-      type: npm
-      version: 3.0.3
+    ## braces@3.0.3 (via micromatch and chokidar in webpack-dev-server, tailwindcss, stylelint, fast-glob)
+    # Accepted risk: 3.0.3 is the latest release and no patched version is published.
+    # Build tooling only — expands glob patterns from repository config, never user input.
+    - vulnerability: GHSA-vfj7-8cjw-p6xm
+      reason: >-
+          Accepted: build/dev tooling expanding repository glob patterns only; no patched release exists (3.0.3 is latest); revisit when braces publishes a fix.
+      package:
+          name: braces
+          type: npm
+          version: 3.0.3
 
-  ## node-forge@1.4.0 (via google-p12-pem in tests and listhen via netlify-cli in storybook)
-  # Accepted risk: 1.4.0 is the latest release and no patched version is published.
-  # Test and dev tooling only; neither parent verifies RSA PKCS#1 v1.5 signatures.
-  - vulnerability: GHSA-86w9-cpqp-85rv
-    reason: >-
-      Accepted: e2e test and Netlify dev tooling only, no RSA signature verification in use;
-      no patched release exists (1.4.0 is latest); revisit when node-forge publishes a fix.
-    package:
-      name: node-forge
-      type: npm
-      version: 1.4.0
+    ## node-forge@1.4.0 (via google-p12-pem in tests and listhen via netlify-cli in storybook)
+    # Accepted risk: 1.4.0 is the latest release and no patched version is published.
+    # Test and dev tooling only; neither parent verifies RSA PKCS#1 v1.5 signatures.
+    - vulnerability: GHSA-86w9-cpqp-85rv
+      reason: >-
+          Accepted: e2e test and Netlify dev tooling only, no RSA signature verification in use; no patched release exists (1.4.0 is latest); revisit when node-forge publishes a fix.
+      package:
+          name: node-forge
+          type: npm
+          version: 1.4.0
 
-  ## sprintf-js@1.0.3 / 1.1.3 (via argparse@1 in nyc coverage, roarr via @electron/get)
-  # Accepted risk: 1.1.3 is the latest release and no patched version is published.
-  # Coverage and desktop build tooling only, formatting static strings.
-  - vulnerability: GHSA-hp3w-g68c-fv3c
-    reason: >-
-      Accepted: coverage and desktop build tooling with static format strings; no patched
-      release exists (1.1.3 is latest); revisit when sprintf-js publishes a fix.
-    package:
-      name: sprintf-js
-      type: npm
-      version: 1.0.3
-  - vulnerability: GHSA-hp3w-g68c-fv3c
-    reason: >-
-      Accepted: coverage and desktop build tooling with static format strings; no patched
-      release exists (1.1.3 is latest); revisit when sprintf-js publishes a fix.
-    package:
-      name: sprintf-js
-      type: npm
-      version: 1.1.3
+    ## sprintf-js@1.0.3 / 1.1.3 (via argparse@1 in nyc coverage, roarr via @electron/get)
+    # Accepted risk: 1.1.3 is the latest release and no patched version is published.
+    # Coverage and desktop build tooling only, formatting static strings.
+    - vulnerability: GHSA-hp3w-g68c-fv3c
+      reason: >-
+          Accepted: coverage and desktop build tooling with static format strings; no patched release exists (1.1.3 is latest); revisit when sprintf-js publishes a fix.
+      package:
+          name: sprintf-js
+          type: npm
+          version: 1.0.3
+    - vulnerability: GHSA-hp3w-g68c-fv3c
+      reason: >-
+          Accepted: coverage and desktop build tooling with static format strings; no patched release exists (1.1.3 is latest); revisit when sprintf-js publishes a fix.
+      package:
+          name: sprintf-js
+          type: npm
+          version: 1.1.3
 
-  ## postcss-selector-parser@6.1.2 (via stylelint 15, tailwindcss 3, purgecss 7, postcss-nested 6)
-  # Accepted risk: patched only in 7.1.6; every parent still requires ^6 and the 7.x API is
-  # incompatible. Reaching it needs the stylelint 16 and tailwindcss 4 migrations.
-  # Build tooling only — parses the repository's own stylesheets.
-  - vulnerability: GHSA-rj75-hqrm-r3gf
-    reason: >-
-      Accepted: build-time CSS tooling parsing repository stylesheets; patched only in 7.1.6;
-      blocked on stylelint 16 and tailwindcss 4 migrations.
-    package:
-      name: postcss-selector-parser
-      type: npm
-      version: 6.1.2
+    ## postcss-selector-parser@6.1.2 (via stylelint 15, tailwindcss 3, purgecss 7, postcss-nested 6)
+    # Accepted risk: patched only in 7.1.6; every parent still requires ^6 and the 7.x API is
+    # incompatible. Reaching it needs the stylelint 16 and tailwindcss 4 migrations.
+    # Build tooling only — parses the repository's own stylesheets.
+    - vulnerability: GHSA-rj75-hqrm-r3gf
+      reason: >-
+          Accepted: build-time CSS tooling parsing repository stylesheets; patched only in 7.1.6; blocked on stylelint 16 and tailwindcss 4 migrations.
+      package:
+          name: postcss-selector-parser
+          type: npm
+          version: 6.1.2
 
-  ## uuid@3.4.0 / 8.3.2 / 9.0.1 (via request, sockjs, istanbul-lib-processinfo,
-  ## socketcluster-client, gaxios and googleapis-common)
-  # Accepted risk: patched only in >=11.1.1; parents pin ^3, ^8 and ^9 (sockjs 0.3.24, the latest
-  # release, still requires ^8.3.2). The flaw needs a caller-supplied buffer to v3/v5/v6; every
-  # parent only calls v1/v4 without one.
-  - vulnerability: GHSA-w5hq-g745-h8pq
-    reason: >-
-      Accepted: parents only call v1/v4 without a buffer argument; patched only in >=11.1.1,
-      which no parent release accepts.
-    package:
-      name: uuid
-      type: npm
-      version: 3.4.0
-  - vulnerability: GHSA-w5hq-g745-h8pq
-    reason: >-
-      Accepted: parents only call v1/v4 without a buffer argument; patched only in >=11.1.1,
-      which no parent release accepts.
-    package:
-      name: uuid
-      type: npm
-      version: 8.3.2
-  - vulnerability: GHSA-w5hq-g745-h8pq
-    reason: >-
-      Accepted: parents only call v1/v4 without a buffer argument; patched only in >=11.1.1,
-      which no parent release accepts.
-    package:
-      name: uuid
-      type: npm
-      version: 9.0.1
+    ## uuid@3.4.0 / 8.3.2 / 9.0.1 (via request, sockjs, istanbul-lib-processinfo,
+    ## socketcluster-client, gaxios and googleapis-common)
+    # Accepted risk: patched only in >=11.1.1; parents pin ^3, ^8 and ^9 (sockjs 0.3.24, the latest
+    # release, still requires ^8.3.2). The flaw needs a caller-supplied buffer to v3/v5/v6; every
+    # parent only calls v1/v4 without one.
+    - vulnerability: GHSA-w5hq-g745-h8pq
+      reason: >-
+          Accepted: parents only call v1/v4 without a buffer argument; patched only in >=11.1.1, which no parent release accepts.
+      package:
+          name: uuid
+          type: npm
+          version: 3.4.0
+    - vulnerability: GHSA-w5hq-g745-h8pq
+      reason: >-
+          Accepted: parents only call v1/v4 without a buffer argument; patched only in >=11.1.1, which no parent release accepts.
+      package:
+          name: uuid
+          type: npm
+          version: 8.3.2
+    - vulnerability: GHSA-w5hq-g745-h8pq
+      reason: >-
+          Accepted: parents only call v1/v4 without a buffer argument; patched only in >=11.1.1, which no parent release accepts.
+      package:
+          name: uuid
+          type: npm
+          version: 9.0.1
 
-  ## glob@10.5.0 / 13.0.0 / 13.0.6 (via test-exclude, rimraf 5/6, cacache, sucrase,
-  ## ttag-cli, netlify-cli's @fastify/static and @vercel/nft)
-  # Accepted risk: patched only in 14.0.2, a major that also moves matching to minimatch 11.
-  # Every parent, at its latest release, still requires ^10 or ^13 (ttag-cli 1.12.0 pins 13.0.0),
-  # so the fix is only reachable through an incompatible override. The workspace's own glob
-  # dependencies are on 14. The flaw is an aborted async walk that keeps reading directories;
-  # build, test and dev tooling only, walking repository paths with repository-defined patterns.
-  - vulnerability: GHSA-3g3m-2fjr-6pw4
-    reason: >-
-      Accepted: build, test and dev tooling walking repository paths; patched only in 14.0.2,
-      which no parent release accepts yet.
-    package:
-      name: glob
-      type: npm
-      version: 10.5.0
-  - vulnerability: GHSA-3g3m-2fjr-6pw4
-    reason: >-
-      Accepted: build, test and dev tooling walking repository paths; patched only in 14.0.2,
-      which no parent release accepts yet.
-    package:
-      name: glob
-      type: npm
-      version: 13.0.0
-  - vulnerability: GHSA-3g3m-2fjr-6pw4
-    reason: >-
-      Accepted: build, test and dev tooling walking repository paths; patched only in 14.0.2,
-      which no parent release accepts yet.
-    package:
-      name: glob
-      type: npm
-      version: 13.0.6
+    ## glob@10.5.0 / 13.0.0 / 13.0.6 (via test-exclude, rimraf 5/6, cacache, sucrase,
+    ## ttag-cli, netlify-cli's @fastify/static and @vercel/nft)
+    # Accepted risk: patched only in 14.0.2, a major that also moves matching to minimatch 11.
+    # Every parent, at its latest release, still requires ^10 or ^13 (ttag-cli 1.12.0 pins 13.0.0),
+    # so the fix is only reachable through an incompatible override. The workspace's own glob
+    # dependencies are on 14. The flaw is an aborted async walk that keeps reading directories;
+    # build, test and dev tooling only, walking repository paths with repository-defined patterns.
+    - vulnerability: GHSA-3g3m-2fjr-6pw4
+      reason: >-
+          Accepted: build, test and dev tooling walking repository paths; patched only in 14.0.2, which no parent release accepts yet.
+      package:
+          name: glob
+          type: npm
+          version: 10.5.0
+    - vulnerability: GHSA-3g3m-2fjr-6pw4
+      reason: >-
+          Accepted: build, test and dev tooling walking repository paths; patched only in 14.0.2, which no parent release accepts yet.
+      package:
+          name: glob
+          type: npm
+          version: 13.0.0
+    - vulnerability: GHSA-3g3m-2fjr-6pw4
+      reason: >-
+          Accepted: build, test and dev tooling walking repository paths; patched only in 14.0.2, which no parent release accepts yet.
+      package:
+          name: glob
+          type: npm
+          version: 13.0.6
 
-  ## minimatch@3.1.5 / 5.1.9 / 9.0.9 / 10.2.6 (via eslint 9/10 and its plugins, typescript-eslint,
-  ## glob, test-exclude, electron-builder and @electron/asar, netlify-cli, ts-morph, serve)
-  # Accepted risk: patched only in 11.0.1, a major that removes makeRe(), Minimatch#regexp and the
-  # callable CommonJS export that 3.x callers use. Every parent, at its latest release, still
-  # requires ^3, ^5, ^9 or ^10. The amplification is in the optimizationLevel >= 2 preprocessing,
-  # which 3.1.5 and 5.1.9 do not have; for 9.0.9 and 10.2.6 it needs an attacker-supplied pattern.
-  # Lint, test, build and dev tooling only, with patterns from repository configuration.
-  - vulnerability: GHSA-g3hv-75wg-m249
-    reason: >-
-      Accepted: lint, test and build tooling with repository-defined patterns; patched only in
-      11.0.1, which no parent release accepts yet.
-    package:
-      name: minimatch
-      type: npm
-      version: 3.1.5
-  - vulnerability: GHSA-g3hv-75wg-m249
-    reason: >-
-      Accepted: lint, test and build tooling with repository-defined patterns; patched only in
-      11.0.1, which no parent release accepts yet.
-    package:
-      name: minimatch
-      type: npm
-      version: 5.1.9
-  - vulnerability: GHSA-g3hv-75wg-m249
-    reason: >-
-      Accepted: lint, test and build tooling with repository-defined patterns; patched only in
-      11.0.1, which no parent release accepts yet.
-    package:
-      name: minimatch
-      type: npm
-      version: 9.0.9
-  - vulnerability: GHSA-g3hv-75wg-m249
-    reason: >-
-      Accepted: lint, test and build tooling with repository-defined patterns; patched only in
-      11.0.1, which no parent release accepts yet.
-    package:
-      name: minimatch
-      type: npm
-      version: 10.2.6
+    ## minimatch@3.1.5 / 5.1.9 / 9.0.9 / 10.2.6 (via eslint 9/10 and its plugins, typescript-eslint,
+    ## glob, test-exclude, electron-builder and @electron/asar, netlify-cli, ts-morph, serve)
+    # Accepted risk: patched only in 11.0.1, a major that removes makeRe(), Minimatch#regexp and the
+    # callable CommonJS export that 3.x callers use. Every parent, at its latest release, still
+    # requires ^3, ^5, ^9 or ^10. The amplification is in the optimizationLevel >= 2 preprocessing,
+    # which 3.1.5 and 5.1.9 do not have; for 9.0.9 and 10.2.6 it needs an attacker-supplied pattern.
+    # Lint, test, build and dev tooling only, with patterns from repository configuration.
+    - vulnerability: GHSA-g3hv-75wg-m249
+      reason: >-
+          Accepted: lint, test and build tooling with repository-defined patterns; patched only in 11.0.1, which no parent release accepts yet.
+      package:
+          name: minimatch
+          type: npm
+          version: 3.1.5
+    - vulnerability: GHSA-g3hv-75wg-m249
+      reason: >-
+          Accepted: lint, test and build tooling with repository-defined patterns; patched only in 11.0.1, which no parent release accepts yet.
+      package:
+          name: minimatch
+          type: npm
+          version: 5.1.9
+    - vulnerability: GHSA-g3hv-75wg-m249
+      reason: >-
+          Accepted: lint, test and build tooling with repository-defined patterns; patched only in 11.0.1, which no parent release accepts yet.
+      package:
+          name: minimatch
+          type: npm
+          version: 9.0.9
+    - vulnerability: GHSA-g3hv-75wg-m249
+      reason: >-
+          Accepted: lint, test and build tooling with repository-defined patterns; patched only in 11.0.1, which no parent release accepts yet.
+      package:
+          name: minimatch
+          type: npm
+          version: 10.2.6
 
-  ## Rust
+    ## Rust
 
-  ## glib@0.18.5 (via tauri 2.11 -> gtk-rs 0.18 stack in applications/authenticator)
-  # Accepted risk: patched only in glib >=0.20.0. glib reaches the lockfile through the GTK3
-  # bindings that Tauri needs on Linux (gtk, gdk, gio, pango, cairo-rs, webkit2gtk, soup3),
-  # pulled by tauri-runtime-wry, muda and libappindicator. The gtk crate's latest release is
-  # 0.19.0, which still builds on glib 0.19, so no GTK3 binding exists on a patched glib and
-  # `cargo update -p glib` resolves no newer version.
-  - vulnerability: GHSA-wrw7-89jp-8q8g
-    reason: >-
-      Accepted: Linux GTK3 dependency chain pulled in by Tauri; the flaw is unsoundness in the
-      glib::VariantStrIter iterator impls, which the app never constructs. Patched only in glib
-      >=0.20.0, for which no GTK3 binding crate exists; tracked against a future Tauri/GTK4 move.
-    package:
-      name: glib
-      type: rust-crate
-      version: 0.18.5
+    ## glib@0.18.5 (via tauri 2.11 -> gtk-rs 0.18 stack in applications/authenticator)
+    # Accepted risk: patched only in glib >=0.20.0. glib reaches the lockfile through the GTK3
+    # bindings that Tauri needs on Linux (gtk, gdk, gio, pango, cairo-rs, webkit2gtk, soup3),
+    # pulled by tauri-runtime-wry, muda and libappindicator. The gtk crate's latest release is
+    # 0.19.0, which still builds on glib 0.19, so no GTK3 binding exists on a patched glib and
+    # `cargo update -p glib` resolves no newer version.
+    - vulnerability: GHSA-wrw7-89jp-8q8g
+      reason: >-
+          Accepted: Linux GTK3 dependency chain pulled in by Tauri; the flaw is unsoundness in the glib::VariantStrIter iterator impls, which the app never constructs. Patched only in glib >=0.20.0, for which no GTK3 binding crate exists; tracked against a future Tauri/GTK4 move.
+      package:
+          name: glib
+          type: rust-crate
+          version: 0.18.5

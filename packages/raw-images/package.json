@@ -18,8 +18,8 @@
     ],
     "scripts": {
         "build": "bash ./build-dcraw.sh && bash ./build-cr3.sh",
-        "format:check": "oxfmt --check \"**/*.{js,ts,tsx}\"",
-        "format:write": "oxfmt --write \"**/*.{js,ts,tsx}\"",
+        "format:check": "oxfmt --check",
+        "format:write": "oxfmt --write",
         "lint": "oxlint --quiet"
     },
     "devDependencies": {

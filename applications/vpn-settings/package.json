@@ -7,8 +7,8 @@
     "scripts": {
         "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --appMode=standalone",
         "check:types": "tsc --checkers 1",
-        "format:check": "oxfmt --check \"src/app/**/*.{js,ts,tsx}\"",
-        "format:write": "oxfmt --write \"src/app/**/*.{js,ts,tsx}\"",
+        "format:check": "oxfmt --check",
+        "format:write": "oxfmt --write",
         "i18n:extract:web": "proton-i18n extract",
         "i18n:upgrade": "proton-i18n extract --verbose && proton-i18n crowdin --verbose",
         "i18n:validate": "proton-i18n validate lint-functions",

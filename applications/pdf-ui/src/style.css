@@ -28,7 +28,9 @@ button {
     color: white;
     text-align: center;
     cursor: pointer;
-    transition: 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-position 0s;
+    transition:
+        0.15s cubic-bezier(0.22, 1, 0.36, 1),
+        background-position 0s;
 }
 
 button:hover {

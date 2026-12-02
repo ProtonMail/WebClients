@@ -274,17 +274,17 @@ const { chunkCallback, finishCallback } = createReduxCallbacks(
 ```typescript
 // Production
 const client = new LumoApiClient({
-    enableChatEndpoint: true
+    enableChatEndpoint: true,
 });
 
 // Custom endpoint
 const client = new LumoApiClient({
-    endpoint: 'https://staging-api.proton.me/ai/v1/chat/completions'
+    endpoint: 'https://staging-api.proton.me/ai/v1/chat/completions',
 });
 
 // Legacy endpoint
 const client = new LumoApiClient({
-    enableChatEndpoint: false  // Uses direct ML labs endpoint
+    enableChatEndpoint: false, // Uses direct ML labs endpoint
 });
 ```
 
@@ -293,19 +293,19 @@ const client = new LumoApiClient({
 ```typescript
 // Auto-encryption (recommended)
 const client = new LumoApiClient({
-    enableU2LEncryption: true
+    enableU2LEncryption: true,
 });
 
 // Manual encryption keys
 await client.callAssistant(api, turns, {
     requestKey: await generateRequestKey(),
     requestId: generateRequestId(),
-    autoGenerateEncryption: false
+    autoGenerateEncryption: false,
 });
 
 // No encryption
 const client = new LumoApiClient({
-    enableU2LEncryption: false
+    enableU2LEncryption: false,
 });
 ```
 

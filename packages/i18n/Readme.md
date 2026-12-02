@@ -32,7 +32,7 @@ I18N_TEMPLATE_FILE:<FILE SOURCE TO UPLOAD TO CROWDIN>
 
 You don't need these key if you don't manage crowdin, for extraction and validation we won't need them.
 
--   `I18N_TEMPLATE_FILE`: Default value -> `po/template.pot`
+- `I18N_TEMPLATE_FILE`: Default value -> `po/template.pot`
 
 > We need this key to detect the project as we require some custom code for it.
 

@@ -53,8 +53,8 @@
     --optional-link-hover: var(--interaction-norm-major-2);
     --optional-link-active: var(--interaction-norm-major-3);
 
-    --optional-background-elevated     : #1e1c26;
-	--optional-background-lowered      : #0e0d12;
+    --optional-background-elevated: #1e1c26;
+    --optional-background-lowered: #0e0d12;
 
     --optional-email-item-read-text-color: var(--text-weak);
 
@@ -64,8 +64,8 @@
     --optional-logo-text-product-color: white;
 
     --optional-promotion-text-color: white;
-	--optional-promotion-text-weak: #C1B2FF;
-	--optional-promotion-interaction-hover: rgb(138 110 255 / 0.2);
+    --optional-promotion-text-weak: #c1b2ff;
+    --optional-promotion-interaction-hover: rgb(138 110 255 / 0.2);
     --optional-promotion-background-start: rgb(138 110 255 / 0.3);
     --optional-promotion-background-end: rgb(99 61 255 / 0.1);
     --optional-promotion-secondary-color: #d783ff;

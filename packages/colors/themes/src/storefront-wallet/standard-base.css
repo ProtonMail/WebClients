@@ -1,42 +1,42 @@
 :root,
 .ui-standard {
-    --primary: #767DFF;
+    --primary: #767dff;
 
-    --signal-danger: #FF6464;
+    --signal-danger: #ff6464;
 
-    --signal-warning: #FF7A00;
+    --signal-warning: #ff7a00;
 
-    --signal-success: #6AC06B;
+    --signal-success: #6ac06b;
 
-    --signal-info: #767DFF;
+    --signal-info: #767dff;
 
-    --interaction-norm: #767DFF;
-    --interaction-norm-hover: #6367D7;
-    --interaction-norm-active: #6367D7;
+    --interaction-norm: #767dff;
+    --interaction-norm-hover: #6367d7;
+    --interaction-norm-active: #6367d7;
 
-    --interaction-weak: #E8E8E8;
-    --interaction-weak-hover: #CACBD3;
-    --interaction-weak-hover: #B3B6CC;
+    --interaction-weak: #e8e8e8;
+    --interaction-weak-hover: #cacbd3;
+    --interaction-weak-hover: #b3b6cc;
 
-    --text-norm: #191C32;
-    --text-weak: #767F8E;
-    --text-hint: #8E909F;
-    --text-disabled: #B3B6CC;
+    --text-norm: #191c32;
+    --text-weak: #767f8e;
+    --text-hint: #8e909f;
+    --text-disabled: #b3b6cc;
     --text-invert: white;
 
-    --field-norm: #B3B6CC;
-    --field-hover: #8E909F;
-    --field-disabled: #CFCFCF;
+    --field-norm: #b3b6cc;
+    --field-hover: #8e909f;
+    --field-disabled: #cfcfcf;
 
-    --focus-outline: #767DFF;
+    --focus-outline: #767dff;
     --focus-ring: rgb(117 124 255 / 0.2);
 
-    --border-norm: #CFCFCF;
-    --border-weak: #E6E8EC;
+    --border-norm: #cfcfcf;
+    --border-weak: #e6e8ec;
 
     --background-norm: white;
-    --background-weak: #F0F3F4;
-    --background-strong: #E6E8EC;
+    --background-weak: #f0f3f4;
+    --background-strong: #e6e8ec;
     --background-invert: #191927;
 
     --interaction-default: transparent;
@@ -52,20 +52,20 @@
     /* Optional colors */
 
     --optional-scrollbar-thumb-color: #d1cfcd;
-    
+
     --optional-shadow-primary-color: 118 125 255;
-    
+
     /* Reset because prominent part overrides those colors */
-    --optional-link-norm: #5B63F6;
-    --optional-link-hover: #4449E4;
-    --optional-link-active: #3E3C88;
+    --optional-link-norm: #5b63f6;
+    --optional-link-hover: #4449e4;
+    --optional-link-active: #3e3c88;
     --optional-mini-calendar-today-color: initial;
     --optional-logo-text-proton-color: initial;
     --optional-logo-text-product-color: initial;
 
-    --optional-promotion-text-color: #15006F;
-	--optional-promotion-text-weak: #50409b;
-	--optional-promotion-interaction-hover: rgb(109 74 255 / 0.08);
+    --optional-promotion-text-color: #15006f;
+    --optional-promotion-text-weak: #50409b;
+    --optional-promotion-interaction-hover: rgb(109 74 255 / 0.08);
     --optional-promotion-background-start: rgb(109 74 255 / 0.15);
     --optional-promotion-background-end: rgb(70 26 255 / 0.04);
     --optional-promotion-secondary-color: #d783ff;

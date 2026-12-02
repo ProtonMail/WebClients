@@ -28,9 +28,7 @@
 	}
 
 	&-circle {
-		stroke-dasharray:
-			#{$looping-length * 1px},
-			#{($total-length - $looping-length) * 1px};
+		stroke-dasharray: #{$looping-length * 1px}, #{($total-length - $looping-length) * 1px};
 		animation: anime-loader-stroke 1s linear infinite;
 
 		@keyframes anime-loader-stroke {

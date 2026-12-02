@@ -1,8 +1,8 @@
 # Content Blocks Migration Plan
 
 ## Problem
-Current Message structure only supports one tool call + one tool result. Cannot intersperse:
-`[text] → [tool call] → [tool result] → [text] → [another tool call] → [error]`
+
+Current Message structure only supports one tool call + one tool result. Cannot intersperse: `[text] → [tool call] → [tool result] → [text] → [another tool call] → [error]`
 
 ## Solution: Content Blocks Array
 
@@ -30,6 +30,7 @@ export type MessagePriv = {
 ## Backward Compatibility
 
 ### Reading old messages
+
 ```typescript
 function getContentBlocks(message: Message): ContentBlock[] {
     if (message.contentBlocks) return message.contentBlocks;
@@ -44,6 +45,7 @@ function getContentBlocks(message: Message): ContentBlock[] {
 ```
 
 ### Writing new messages
+
 - Always populate `contentBlocks`
 - For single tool call case, ALSO populate legacy fields for older clients
 - For multiple tool calls, only populate `contentBlocks`
@@ -73,4 +75,5 @@ function getContentBlocks(message: Message): ContentBlock[] {
 ```
 
 ## Key Insight
+
 Never remove old fields. New field is optional. Old messages work automatically via helper function.

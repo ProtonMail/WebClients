@@ -57,13 +57,13 @@ widestring = "1.2.1"
 # When bumping Tauri, check `cargo tree | grep windows` and update pins accordingly.
 windows-future = "0.3"
 windows = { version = "=0.62.2", features = [
-  "Foundation",
-  "Security_Credentials_UI",
-  "Security_Cryptography",
-  "Storage_Streams",
-  "Win32_Foundation",
-  "Win32_Security_Credentials",
-  "Win32_System_WinRT",
+    "Foundation",
+    "Security_Credentials_UI",
+    "Security_Cryptography",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Security_Credentials",
+    "Win32_System_WinRT",
 ] }
 
 [features]

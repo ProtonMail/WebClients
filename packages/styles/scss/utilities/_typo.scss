@@ -38,8 +38,8 @@
 			$dummy-map,
 			(
 				text-#{$name}: (
-						font-size: #{em($size)},
-					)
+					font-size: #{em($size)},
+				),
 			)
 		);
 	}

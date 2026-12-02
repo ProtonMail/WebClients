@@ -95,9 +95,7 @@ $searchoverlay-breakpoint: em(1000, 16);
 
 	/* Scrollable insides of the dropdown */
 	&-content {
-		block-size: calc(
-			var(--height) * 1px
-		); // The min size can't be greater than the remaining space when the dropdown is positioned
+		block-size: calc(var(--height) * 1px); // The min size can't be greater than the remaining space when the dropdown is positioned
 
 		min-inline-size: min(var(--min-width, 1.5em), var(--max-width-bounds));
 		min-block-size: min(var(--min-height, 1em), var(--max-height-bounds));

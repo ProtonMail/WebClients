@@ -10,6 +10,13 @@ export default createOxfmtConfig({
         'applications/**/public/assets/sandbox.js',
         // Generated bundles: formatting them only adds thousands of lines
         'packages/raw-images/dist/**',
+        'packages/colors/themes/dist/**',
+        'packages/styles/assets/css/**',
+        'applications/lumo/public/mockServiceWorker.js',
+        // Exported by other tools: Lottie animations and Xcode asset catalogs
+        'applications/lumo/src/app/components/Animations/**/*.json',
+        'packages/activation/src/oles/animations/*.json',
+        '**/*.xcassets/**',
         'applications/authenticator/src/lib/tauri/generated/__bindings__.ts',
         'applications/wallet/src/pkg/',
         'packages/i18n/test/input/**',
@@ -102,6 +109,8 @@ export default createOxfmtConfig({
             // Playwright configs keep their imports in the order they are written
             files: [
                 'tests/**/account/account.config.ts',
+                'tests/**/b2b/b2b.config.ts',
+                'tests/**/b2b/playwright.config.ts',
                 'tests/**/calendar/calendar.config.ts',
                 'tests/**/docs/playwright.config.ts',
                 'tests/**/drive/drive.config.ts',

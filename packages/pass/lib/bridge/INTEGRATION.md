@@ -33,13 +33,13 @@ const defaultVault = await PassBridge.vault.getDefault();
 const aliasItems = await PassBridge.alias.getAllByShareId(defaultVault.shareId);
 
 // Relevant information for alias items :
-const { item, aliasDetails } = aliasItems[0]
-const aliasEmail = aliasDetails.aliasEmail
-const aliasMailboxes = aliasDetails.mailboxes
-const { name, note } = item.data.metadata
+const { item, aliasDetails } = aliasItems[0];
+const aliasEmail = aliasDetails.aliasEmail;
+const aliasMailboxes = aliasDetails.mailboxes;
+const { name, note } = item.data.metadata;
 // note is obfuscated, if you need to read it :
-import { deobfuscate } from '@proton/pass/utils/obfuscate/xor'
-const clearNote = deobfuscate(note)
+import { deobfuscate } from '@proton/pass/utils/obfuscate/xor';
+const clearNote = deobfuscate(note);
 
 // Before creating a new alias, you need to request the current
 // alias options - these options have a validity window of 10 minutes

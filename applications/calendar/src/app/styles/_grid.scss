@@ -121,11 +121,7 @@ im.$media-expressions: $media-expressions;
 		block-size: calendarconfig.$calendar-hour-height-minimum;
 
 		// we need to check support of lvh, added also max support in case
-		@supports (
-			block-size: (
-				max(1rem, 100lvh),
-			)
-		) {
+		@supports (block-size: (max(1rem, 100lvh),)) {
 			block-size: calendarconfig.$calendar-hour-height;
 		}
 
@@ -168,11 +164,7 @@ im.$media-expressions: $media-expressions;
 	&-timeBlock {
 		block-size: calendarconfig.$calendar-hour-height-minimum;
 
-		@supports (
-			block-size: (
-				max(1rem, 100lvh),
-			)
-		) {
+		@supports (block-size: (max(1rem, 100lvh),)) {
 			block-size: calendarconfig.$calendar-hour-height;
 		}
 	}

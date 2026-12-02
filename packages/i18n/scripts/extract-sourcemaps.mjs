@@ -1,3 +1,4 @@
+import { glob } from 'glob';
 /*
  * Usage node extract-sourcemaps.mjs <bundleDir> <outputDir>
  *
@@ -10,7 +11,6 @@
  * matching `sources` slot - no mappings need to be decoded.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { glob } from 'glob';
 import path from 'node:path';
 
 // Writing the sources is I/O bound and a bundle holds thousands of tiny files,

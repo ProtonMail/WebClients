@@ -12,28 +12,28 @@
 
     --interaction-norm: #6d4aff;
 
-    --interaction-weak: #DED7F7;
+    --interaction-weak: #ded7f7;
 
-    --text-norm: #0F004D;
-    --text-weak: #776E94;
-    --text-hint: #8C86A6;
-    --text-disabled: #B9B5C8;
+    --text-norm: #0f004d;
+    --text-weak: #776e94;
+    --text-hint: #8c86a6;
+    --text-disabled: #b9b5c8;
     --text-invert: white;
 
-    --field-norm: #B1A8D5;
-    --field-hover: #867CB0;
-    --field-disabled: #C2B9E5;
+    --field-norm: #b1a8d5;
+    --field-hover: #867cb0;
+    --field-disabled: #c2b9e5;
 
     --focus-outline: #6d4aff;
     --focus-ring: rgb(109 74 255 / 0.2);
 
-    --border-norm: #C2B9E5;
-    --border-weak: #DFDAF4;
+    --border-norm: #c2b9e5;
+    --border-weak: #dfdaf4;
 
     --background-norm: white;
-    --background-weak: #EEEBFA;
-    --background-strong: #DED7F7;
-    --background-invert: #0F004D;
+    --background-weak: #eeebfa;
+    --background-strong: #ded7f7;
+    --background-invert: #0f004d;
 
     --interaction-default: transparent;
     --interaction-default-hover: rgb(191 181 233 / 0.2);
@@ -48,9 +48,9 @@
     /* Optional colors */
 
     --optional-scrollbar-thumb-color: #d1cfcd;
-    
+
     --optional-shadow-primary-color: 109 74 255;
-    
+
     /* Reset because prominent part overrides those colors */
     --optional-link-norm: initial;
     --optional-link-hover: initial;
@@ -59,9 +59,9 @@
     --optional-logo-text-proton-color: initial;
     --optional-logo-text-product-color: initial;
 
-    --optional-promotion-text-color: #15006F;
-	--optional-promotion-text-weak: #50409b;
-	--optional-promotion-interaction-hover: rgb(109 74 255 / 0.08);
+    --optional-promotion-text-color: #15006f;
+    --optional-promotion-text-weak: #50409b;
+    --optional-promotion-interaction-hover: rgb(109 74 255 / 0.08);
     --optional-promotion-background-start: rgb(109 74 255 / 0.15);
     --optional-promotion-background-end: rgb(70 26 255 / 0.04);
     --optional-promotion-secondary-color: #d783ff;
