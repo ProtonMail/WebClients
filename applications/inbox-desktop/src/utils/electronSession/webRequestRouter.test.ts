@@ -106,4 +106,41 @@ describe("WebRequestRouter", () => {
         expect(handler).toHaveBeenCalledWith(details);
         expect(callback).toHaveBeenCalledWith({});
     });
+
+    it("redirects to the URL returned by the redirect resolver", () => {
+        webRequestRouter.setRedirectResolver(() => "https://example.com/?redirected");
+
+        const callback = vi.fn();
+        beforeRequestListener!({ url: "https://example.com" }, callback);
+
+        expect(callback).toHaveBeenCalledWith({ redirectURL: "https://example.com/?redirected" });
+    });
+
+    it("keeps the redirect resolver registered after the last observer unsubscribes", () => {
+        webRequestRouter.setRedirectResolver(() => "https://example.com/?redirected");
+        const unsub = webRequestRouter.onBeforeRequest(vi.fn());
+
+        mockSession.webRequest.onBeforeRequest.mockClear();
+        unsub();
+
+        expect(mockSession.webRequest.onBeforeRequest).not.toHaveBeenCalledWith(null);
+        const callback = vi.fn();
+        beforeRequestListener!({ url: "https://example.com" }, callback);
+        expect(callback).toHaveBeenCalledWith({ redirectURL: "https://example.com/?redirected" });
+    });
+
+    it("notifies observers and does not redirect when the redirect resolver throws", () => {
+        const handler = vi.fn();
+        webRequestRouter.onBeforeRequest(handler);
+        webRequestRouter.setRedirectResolver(() => {
+            throw new Error("resolver failure");
+        });
+
+        const details = { url: "https://example.com" };
+        const callback = vi.fn();
+        beforeRequestListener!(details, callback);
+
+        expect(handler).toHaveBeenCalledWith(details);
+        expect(callback).toHaveBeenCalledWith({});
+    });
 });

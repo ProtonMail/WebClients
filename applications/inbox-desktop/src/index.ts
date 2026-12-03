@@ -28,6 +28,7 @@ import { logInitialAppInfo, logPostReadyInfo } from "./utils/log/logInitialAppIn
 import { registerSystemEventLog } from "./utils/log/appEventLog";
 import metrics, { registerMetricsLogTransport } from "./utils/metrics";
 import { measureRequestTime } from "./utils/log/measureRequestTime";
+import { forceCalendarOldGen } from "./utils/urls/calendarOldGen";
 import { initializeFeatureFlagManager } from "./utils/flags/manager";
 import { handleSecondInstance } from "./utils/event-handlers/second-instance";
 import { preventRemoteDebugging, registerDebugStartOptions } from "./debug/start-options";
@@ -178,6 +179,7 @@ import { enableNotInAccountMenuItems } from "./utils/menus/menuApplication";
     checkDefaultProtocols();
     connectNetLogger(getWebContentsViewName);
     measureRequestTime();
+    forceCalendarOldGen();
 
     initializeUpdateChecks();
     new Notification();

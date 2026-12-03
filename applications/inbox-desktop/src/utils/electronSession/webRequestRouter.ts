@@ -10,10 +10,12 @@ type OnBeforeRequestHandler = (details: Electron.OnBeforeRequestListenerDetails)
 type OnResponseStartedRequestHandler = (details: Electron.OnResponseStartedListenerDetails) => void;
 type OnCompletedRequestHandler = (details: Electron.OnCompletedListenerDetails) => void;
 type OnErrorOccurredRequestHandler = (details: Electron.OnErrorOccurredListenerDetails) => void;
+export type RedirectResolver = (details: Electron.OnBeforeRequestListenerDetails) => string | undefined;
 
 class WebRequestRouter {
     private static instance: WebRequestRouter;
     private _session: Session | null = null;
+    private redirectResolver: RedirectResolver | null = null;
     private readonly handlers = {
         onBeforeRequest: new Set<OnBeforeRequestHandler>(),
         onResponseStarted: new Set<OnResponseStartedRequestHandler>(),
@@ -66,18 +68,45 @@ class WebRequestRouter {
         };
     }
 
-    /** Subscribers are observation-only; requests are never blocked or redirected. */
-    public onBeforeRequest(handler: OnBeforeRequestHandler): Unsubscribe {
-        return this.sub(this.handlers.onBeforeRequest, handler, (listener) => {
-            if (listener === null) {
-                this.session.webRequest.onBeforeRequest(null);
-            } else {
-                this.session.webRequest.onBeforeRequest((details, callback) => {
-                    listener(details);
-                    callback({});
-                });
-            }
+    /** Subscribers are read-only; The redirect resolver can redirect requests. */
+    private registerOnBeforeRequest() {
+        if (this.handlers.onBeforeRequest.size === 0 && !this.redirectResolver) {
+            this.session.webRequest.onBeforeRequest(null);
+            return;
+        }
+
+        const notifyObservers = this.registerHandlers(this.handlers.onBeforeRequest);
+        this.session.webRequest.onBeforeRequest((details, callback) => {
+            notifyObservers(details);
+            const redirectURL = this.resolveRedirect(details);
+            callback(redirectURL ? { redirectURL } : {});
         });
+    }
+
+    public onBeforeRequest(handler: OnBeforeRequestHandler): Unsubscribe {
+        this.handlers.onBeforeRequest.add(handler);
+        this.registerOnBeforeRequest();
+
+        return () => {
+            this.handlers.onBeforeRequest.delete(handler);
+            this.registerOnBeforeRequest();
+        };
+    }
+
+    // Replaces any previous redirect resolvers; there is a single one currrently
+    // combine them if more are needed.
+    public setRedirectResolver(resolver: RedirectResolver) {
+        this.redirectResolver = resolver;
+        this.registerOnBeforeRequest();
+    }
+
+    private resolveRedirect(details: Electron.OnBeforeRequestListenerDetails) {
+        try {
+            return this.redirectResolver?.(details);
+        } catch (e) {
+            webRequestRouterLogger.error("redirect resolver threw", e);
+            return undefined;
+        }
     }
 
     public onResponseStarted(handler: OnResponseStartedRequestHandler): Unsubscribe {

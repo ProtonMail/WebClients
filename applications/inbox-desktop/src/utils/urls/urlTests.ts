@@ -1,5 +1,6 @@
 import { getAppURL } from "../../store/urlStore";
 import { mainLogger } from "../log";
+import { CALENDAR_GEN_PARAM, removeQueryParam } from "./urlHelpers";
 
 const sessionRegex = /(?!:\/u\/)(\d+)(?!:\/)/g;
 export const getLocalID = (url?: string): string | null => {
@@ -181,7 +182,24 @@ export const isCalendarCreateBookingURL = (urlString: string) => {
     }
 };
 
-export const isSameURL = (urlA: string, urlB: string) => {
+const removeCalendarGenParam = (urlString: string) => {
+    if (!isCalendar(urlString)) {
+        return urlString;
+    }
+
+    const url = new URL(urlString);
+    if (!url.searchParams.has(CALENDAR_GEN_PARAM)) {
+        return urlString;
+    }
+
+    url.search = removeQueryParam(url.search, CALENDAR_GEN_PARAM);
+    return url.href;
+};
+
+export const isSameURL = (urlStringA: string, urlStringB: string) => {
+    const urlA = removeCalendarGenParam(urlStringA);
+    const urlB = removeCalendarGenParam(urlStringB);
+
     if (urlA === urlB) {
         return true;
     }
