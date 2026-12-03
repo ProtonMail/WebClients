@@ -46,7 +46,10 @@ export const WaitingRoomCard = ({
 
     return (
         <div className="w-full flex flex-nowrap items-center gap-4">
-            <IcHourglass size={5} style={{ color: isPaidUser ? 'var(--interaction-weak-major-3)' : '#FEAE8A' }} />
+            <IcHourglass
+                size={5}
+                style={{ color: isPaidUser ? 'var(--interaction-weak-major-3)' : 'var(--signal-warning-major-2)' }}
+            />
             <div
                 className={clsx(
                     'waiting-room-card flex flex-nowrap flex-1 items-center gap-4 px-6 py-4 rounded-xl',

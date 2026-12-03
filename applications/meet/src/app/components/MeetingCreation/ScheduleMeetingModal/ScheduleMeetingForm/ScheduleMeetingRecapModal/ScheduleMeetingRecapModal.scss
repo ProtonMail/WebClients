@@ -50,7 +50,7 @@
 	border-radius: 2rem;
 	border: 1px solid var(--border-weak);
 	background-color: var(--background-card);
-	color: white;
+	color: var(--text-norm);
 }
 
 .meeting-details {
@@ -98,7 +98,7 @@
 	border: 1px solid var(--border-alpha-norm);
 	border-radius: var(--border-radius-xxl);
 	background-color: color-mix(in srgb, var(--background-norm) 50%, transparent);
-	box-shadow: 0 4px 16px 0 rgb(0 0 0 / 0.25) !important;
+	box-shadow: var(--shadow-sm) !important;
 	backdrop-filter: blur(8px);
 
 	.dropdown-content {
