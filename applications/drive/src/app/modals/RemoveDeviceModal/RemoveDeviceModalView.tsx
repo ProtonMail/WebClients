@@ -26,7 +26,7 @@ export const RemoveDeviceModalView = ({
     ...modalProps
 }: RemoveDeviceModalViewProps) => {
     const deviceName = (
-        <strong className="text-break" key="eslint-autofix-28D306">
+        <strong className="text-break" key="device-name">
             {name}
         </strong>
     );
@@ -71,7 +71,7 @@ export const RemoveDeviceModalView = ({
                 <Button type="button" onClick={onClose} disabled={submitting}>
                     {c('Action').t`Cancel`}
                 </Button>
-                <Button type="submit" loading={submitting} color="danger">
+                <Button type="submit" loading={submitting} disabled={!name} color="danger">
                     {c('Action').t`Remove device`}
                 </Button>
             </ModalTwoFooter>
