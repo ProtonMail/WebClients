@@ -9672,9 +9672,6 @@ importers:
       '@proton/pack':
         specifier: workspace:^
         version: link:../pack
-      '@proton/polyfill':
-        specifier: workspace:^
-        version: link:../polyfill
       '@proton/vitest-config':
         specifier: workspace:^
         version: link:../vitest-config

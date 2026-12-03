@@ -159,7 +159,7 @@ describe('callMeetCoreWithinDeadline', () => {
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => vi.useRealTimers());
 
-    const callWithinJoinDeadline = <T>(
+    const callWithinJoinDeadline = <T,>(
         meetCoreClient: MeetCoreClient,
         call: () => Promise<T>,
         reportMeetError = vi.fn()
