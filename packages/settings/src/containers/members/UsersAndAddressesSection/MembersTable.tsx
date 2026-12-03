@@ -144,6 +144,7 @@ export const MembersTable = ({
             impersonationDisabled: !!models.organization?.Settings.ImpersonationDisabledForPasswordChange,
             backupPasswordDisabled: !!models.organization?.Settings.SSOBackupPasswordDisabled,
             isOwner,
+            allowAdditionalAddresses: meta.showAddAddress && meta.hasMaxAddresses,
         });
 
         const disableEdit = hasPendingFamilyInvitation && !meta.allowStorageConfiguration;
