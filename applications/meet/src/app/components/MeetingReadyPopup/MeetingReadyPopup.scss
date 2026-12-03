@@ -13,13 +13,13 @@ im.$media-expressions: $media-expressions;
 
 	.link-container {
 		background: var(--meeting-list-placeholder-button-background);
-		border: 1px solid #2f3043;
+		border: 1px solid var(--border-weak);
 		border-radius: var(--border-radius-xxl);
 	}
 
 	.meeting-ready-popup {
 		--popup-background: color-mix(in srgb, var(--interaction-weak-minor-3) 60%, transparent);
-		--popup-border-color: #2f3043;
+		--popup-border-color: var(--border-weak);
 		--caret-size: 1rem;
 
 		position: relative;
