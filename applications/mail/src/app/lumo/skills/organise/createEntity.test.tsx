@@ -384,6 +384,64 @@ describe('the name clash check on create', () => {
     });
 });
 
+// After Confirm, the server's own refusal is the only thing that tells the model what went wrong.
+describe('a create the server refuses', () => {
+    const refusal = (Code: number, Error: string) => ({ status: 422, data: { Code, Error } });
+
+    it('names the existing folder when the store holds the clash the server reported', async () => {
+        const { references, createLabel, deps } = setUpNames();
+        createLabel.mockRejectedValue(refusal(2500, 'Label or folder with this name already exists'));
+
+        const create = createFolderModule.createHandler(deps)({ name: 'Receipts', parentId: null }, { references });
+
+        await expect(create).rejects.toThrow(ToolInputError);
+        await expect(create).rejects.toThrow(
+            `A folder called "Receipts" already exists: ${references.referenceFor('folder', 'RECEIPTS')}.`
+        );
+    });
+
+    it.each([
+        ['a clash the store does not hold', 2500, 'Label or folder with this name already exists'],
+        ['an invalid name', 2011, 'Invalid name'],
+    ])('passes the server message through for %s', async (_case, code, message) => {
+        const { references, createLabel, deps } = setUpNames();
+        createLabel.mockRejectedValue(refusal(code, message));
+
+        const create = createFolderModule.createHandler(deps)({ name: 'Taxes', parentId: null }, { references });
+
+        await expect(create).rejects.toThrow(ToolInputError);
+        await expect(create).rejects.toThrow(message);
+    });
+
+    // Only a clash refusal is checked against the store; any other refusal keeps the server's reason.
+    it('passes a refusal that is not a clash through, even for a name the store holds', async () => {
+        const { references, createLabel, deps } = setUpNames();
+        const limit = 'Folder limit reached. Please upgrade to a paid plan to add more folders';
+        createLabel.mockRejectedValue(refusal(2011, limit));
+
+        const create = createFolderModule.createHandler(deps)({ name: 'Receipts', parentId: null }, { references });
+
+        await expect(create).rejects.toThrow(limit);
+    });
+
+    it('lets a failure with no server message propagate unchanged', async () => {
+        const { references, createLabel, deps } = setUpNames();
+        const failure = new Error('network');
+        createLabel.mockRejectedValue(failure);
+
+        await expect(createLabelModule.createHandler(deps)({ name: 'Taxes' }, { references })).rejects.toBe(failure);
+    });
+
+    // An outage is not the model's to fix, and the engine only traces a failure that is not a ToolInputError.
+    it('lets a server failure propagate unchanged, even with a message', async () => {
+        const { references, createLabel, deps } = setUpNames();
+        const outage = { status: 503, data: { Code: 503, Error: 'Service unavailable' } };
+        createLabel.mockRejectedValue(outage);
+
+        await expect(createLabelModule.createHandler(deps)({ name: 'Taxes' }, { references })).rejects.toBe(outage);
+    });
+});
+
 // The one mutation family whose result reaches the model: without the reference in it, the model has to
 // re-read list_folders / list_labels before it can act on what it just created.
 describe('serializeForLumo', () => {

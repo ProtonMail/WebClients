@@ -1,5 +1,8 @@
 import { ToolInputError } from '@proton/llm/lib/lumoAgent/contracts/errors';
 import type { ReferenceRegistry } from '@proton/llm/lib/lumoAgent/contracts/types';
+import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { HTTP_STATUS_CODE } from '@proton/shared/lib/constants';
+import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Folder } from '@proton/shared/lib/interfaces/Folder';
 import type { Label } from '@proton/shared/lib/interfaces/Label';
 
@@ -89,4 +92,31 @@ export const assertNameFree = (
     throw new ToolInputError(
         `A ${kind} called "${existingName}" already exists${where}: ${reference}. Use it instead, or pick another name.`
     );
+};
+
+/**
+ * The statuses the server answers with when it refuses the request itself: a name clash (409), an invalid
+ * name or a reached limit (422). Anything else, an outage for one, is not the model's to fix.
+ */
+const INPUT_REFUSAL_STATUSES: number[] = [HTTP_STATUS_CODE.CONFLICT, HTTP_STATUS_CODE.UNPROCESSABLE_ENTITY];
+
+/**
+ * Hand the model the server's own words when it refuses a create or rename, instead of a bare failure. For a
+ * name clash, `recheck` runs the client's clash check again, so the store's copy of the clash is named with
+ * its reference; a clash the store does not hold falls back to the server's message. Any other failure
+ * propagates unchanged, so the engine still traces it.
+ */
+export const withReadableRefusal = async <T>(request: () => Promise<T>, recheck: () => void): Promise<T> => {
+    try {
+        return await request();
+    } catch (error) {
+        const { status, code, message } = getApiError(error);
+        if (!message || !INPUT_REFUSAL_STATUSES.includes(status)) {
+            throw error;
+        }
+        if (code === API_CUSTOM_ERROR_CODES.ALREADY_EXISTS) {
+            recheck();
+        }
+        throw new ToolInputError(message);
+    }
 };

@@ -12,7 +12,7 @@ import TextFieldBody from '@proton/llm/lib/lumoAgent/ui/cardBodies/TextFieldBody
 import type { CardBodyProps, CardRenderer } from '@proton/llm/lib/lumoAgent/ui/types';
 import sentenceValue from '@proton/lumo-ui/shared-components/sentenceValue/sentenceValue';
 
-import { EntityKind, assertNameFree } from '../../helpers/entityNames';
+import { EntityKind, assertNameFree, withReadableRefusal } from '../../helpers/entityNames';
 import { resolveTypedId } from '../../helpers/references';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 import { recordedName, referenceName } from './emailSelection';
@@ -76,7 +76,14 @@ export const createRenameLabelHandler =
             throw new ToolInputError(`That label is already called "${existing.Name}". There is nothing to rename.`);
         }
 
-        await mail.updateLabel({ labelID: existing.ID, label: { ...existing, Name: name.trim() } });
+        await withReadableRefusal(
+            () => {
+                return mail.updateLabel({ labelID: existing.ID, label: { ...existing, Name: name.trim() } });
+            },
+            () => {
+                createRenameLabelCheck(mail)({ label, name }, { references });
+            }
+        );
         // The registry keeps the name a read recorded, so later cards would otherwise name the old one.
         references.referenceFor('label', id, { title: name.trim() });
     };

@@ -13,7 +13,7 @@ import type { CardBodyProps, CardRenderer } from '@proton/llm/lib/lumoAgent/ui/t
 import sentenceValue from '@proton/lumo-ui/shared-components/sentenceValue/sentenceValue';
 
 import { assertNotDefaultFolder } from '../../helpers/defaultFolders';
-import { EntityKind, assertNameFree } from '../../helpers/entityNames';
+import { EntityKind, assertNameFree, withReadableRefusal } from '../../helpers/entityNames';
 import { assertReferenceKind, resolveTypedId } from '../../helpers/references';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 import { recordedName, referenceName } from './emailSelection';
@@ -90,7 +90,14 @@ export const createRenameFolderHandler =
             throw new ToolInputError('That folder no longer exists. Re-read the folder list for the ones that do.');
         }
 
-        await mail.updateLabel({ labelID: existing.ID, label: { ...existing, Name: name.trim() } });
+        await withReadableRefusal(
+            () => {
+                return mail.updateLabel({ labelID: existing.ID, label: { ...existing, Name: name.trim() } });
+            },
+            () => {
+                createRenameFolderCheck(mail)({ folder, name }, { references });
+            }
+        );
         // The registry keeps the name a read recorded, so later cards would otherwise name the old one.
         references.referenceFor('folder', id, { title: name.trim() });
     };

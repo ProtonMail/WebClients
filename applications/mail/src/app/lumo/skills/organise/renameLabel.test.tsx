@@ -175,3 +175,30 @@ describe('the name clash check on rename_label', () => {
         expect(() => checkLabel(travel)).not.toThrow();
     });
 });
+
+describe('a label rename the server refuses', () => {
+    it('passes the server message through when the store holds no clash', async () => {
+        const { references, labelReference, updateLabel, deps } = setUpNames();
+        updateLabel.mockRejectedValue({
+            status: 409,
+            data: { Code: 2500, Error: 'Label or folder with this name already exists' },
+        });
+
+        const rename = createRenameLabelHandler(deps)({ label: labelReference, name: 'Projects' }, { references });
+
+        await expect(rename).rejects.toThrow(ToolInputError);
+        await expect(rename).rejects.toThrow('Label or folder with this name already exists');
+    });
+
+    it('names the existing label when the store holds the clash the server reported', async () => {
+        const { references, labelReference, updateLabel, deps } = setUpNames();
+        updateLabel.mockRejectedValue({
+            status: 409,
+            data: { Code: 2500, Error: 'Label or folder with this name already exists' },
+        });
+
+        const rename = createRenameLabelHandler(deps)({ label: labelReference, name: 'Bills' }, { references });
+
+        await expect(rename).rejects.toThrow(`already exists: ${references.referenceFor('label', 'BILLS')}`);
+    });
+});

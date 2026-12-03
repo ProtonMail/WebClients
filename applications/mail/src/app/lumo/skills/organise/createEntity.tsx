@@ -20,7 +20,7 @@ import { LABEL_TYPE, MAX_FOLDER_NESTING_LEVEL, ROOT_FOLDER } from '@proton/share
 import type { Folder } from '@proton/shared/lib/interfaces/Folder';
 
 import { assertNotDefaultFolder } from '../../helpers/defaultFolders';
-import { EntityKind, assertNameFree } from '../../helpers/entityNames';
+import { EntityKind, assertNameFree, withReadableRefusal } from '../../helpers/entityNames';
 import { resolveTypedId } from '../../helpers/references';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 
@@ -120,14 +120,21 @@ const createEntityHandler =
             assertParentCanNest(parentFolderID, folders);
         }
         const parentName = folders.find((folder) => folder.ID === parentFolderID)?.Name;
-        const created = await mail.createLabel({
-            label: {
-                Name: name,
-                Color: getRandomAccentColor(),
-                ...ENTITY_DEFAULTS[kind],
-                ...(parentFolderID ? { ParentID: parentFolderID } : {}),
+        const created = await withReadableRefusal(
+            () => {
+                return mail.createLabel({
+                    label: {
+                        Name: name,
+                        Color: getRandomAccentColor(),
+                        ...ENTITY_DEFAULTS[kind],
+                        ...(parentFolderID ? { ParentID: parentFolderID } : {}),
+                    },
+                });
             },
-        });
+            () => {
+                createNameCheck(kind)(mail)({ name, parentId }, { references });
+            }
+        );
 
         return {
             reference: references.referenceFor(kind, created.ID, { title: created.Name }),
