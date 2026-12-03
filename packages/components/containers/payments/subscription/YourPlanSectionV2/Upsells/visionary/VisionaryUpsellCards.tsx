@@ -98,10 +98,12 @@ const VisionaryUpsellCards = ({
     };
 
     const handleUpgrade = (plan: OfferedPlanName) => {
+        sendCtaClick(isVisionary(plan) ? 'upgrade_visionary_window' : 'upgrade_unlimited_window');
         getModal(plan).openModal(false);
         void openSubscriptionModal({
             step: SUBSCRIPTION_STEPS.CHECKOUT,
             plan,
+            planIDs: { [plan]: 1 },
             cycle: CYCLE.YEARLY,
         });
     };
