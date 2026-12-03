@@ -52,6 +52,38 @@ describe("urlTests", () => {
         });
     });
 
+    describe("isSameURL", () => {
+        it("should ignore the calendar gen param", () => {
+            expect(
+                isSameURL("https://calendar.proton.me/u/0/week?gen=old", "https://calendar.proton.me/u/0/week"),
+            ).toBe(true);
+        });
+
+        it("should ignore the calendar gen param without re-encoding the other params", () => {
+            expect(
+                isSameURL(
+                    "https://calendar.proton.me/u/0/week?q=a%20b&gen=old",
+                    "https://calendar.proton.me/u/0/week?q=a%20b",
+                ),
+            ).toBe(true);
+        });
+
+        it("should compare the gen param on other apps", () => {
+            expect(
+                isSameURL("https://mail.proton.me/u/0/all-mail?gen=old", "https://mail.proton.me/u/0/all-mail"),
+            ).toBeFalsy();
+        });
+
+        it("should keep comparing the other query params", () => {
+            expect(
+                isSameURL(
+                    "https://calendar.proton.me/u/0/week?gen=old&date=1",
+                    "https://calendar.proton.me/u/0/week?date=2",
+                ),
+            ).toBeFalsy();
+        });
+    });
+
     describe("isURLAllowed", () => {
         it("should allow https app URLs", () => {
             expect(isURLAllowed("https://mail.proton.me/u/0/inbox")).toBe(true);

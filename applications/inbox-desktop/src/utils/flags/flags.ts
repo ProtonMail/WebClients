@@ -3,6 +3,7 @@ export enum FeatureFlag {
     ELECTRON_OS_VERSION_UPDATE_CONSTRAINTS_DISABLED = "InboxDesktopElectronAndOsVersionUpdateConstraintsDisabled",
     LOADER_STUCK_STATE_RECOVERY_DISABLED = "InboxDesktopLoaderStuckStateRecoveryDisabled",
     APP_SESSION_CACHE_DISABLED = "InboxDesktopAppSessionCacheDisabled",
+    CALENDAR_OLD_GEN_DISABLED = "InboxDesktopCalendarOldGenDisabled",
 
     // Only used for testing.
     INDA_TEST_FLAG_1 = "inda-test-flag-1",

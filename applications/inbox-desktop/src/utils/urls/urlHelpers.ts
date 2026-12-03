@@ -26,3 +26,13 @@ export const parseURLParams = (url: string): URLSearchParams | undefined => {
 
     return new URLSearchParams(url.substring(question + 1));
 };
+
+export const removeQueryParam = (search: string, name: string) =>
+    search
+        .replace(/^\?/, "")
+        .split("&")
+        .filter((pair) => pair !== "" && pair.split("=")[0] !== name)
+        .join("&");
+
+export const CALENDAR_GEN_PARAM = "gen";
+export const CALENDAR_OLD_GEN = "old";
