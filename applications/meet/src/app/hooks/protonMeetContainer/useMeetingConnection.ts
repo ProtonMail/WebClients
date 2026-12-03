@@ -45,7 +45,7 @@ import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
 import type { UseKeyManagementResult } from '../useKeyManagement';
 import type { UseLiveKitConnectionResult } from '../useLiveKitConnection';
 import { useStableCallback } from '../useStableCallback';
-import { REJOIN_RETRY_DELAYS_MS, type RejoinOutcome, runRejoinAttempts } from './rejoinAttempts';
+import { type RejoinOutcome, runRejoinAttempts } from './rejoinAttempts';
 import {
     AUTOMATIC_REJOIN_RUN_LIMIT,
     AUTOMATIC_REJOIN_RUN_WINDOW_MS,
@@ -72,7 +72,7 @@ interface ConnectWithMlsParams {
     isWaitingRoom?: boolean;
     accessDetails?: MeetingAccessDetails;
     signal?: AbortSignal;
-    notifyMlsErrors?: MlsErrorNotifications;
+    notifyMlsErrors: MlsErrorNotifications;
     silencedAccessTokenErrors?: boolean | number[];
 }
 
@@ -149,7 +149,6 @@ export const useMeetingConnection = ({
 }: UseMeetingConnectionParams): UseMeetingConnectionResult => {
     const isMeetSeamlessKeyRotationEnabled = useFlag('MeetSeamlessKeyRotationEnabled');
     const isMeetClientMetricsLogEnabled = useFlag('MeetClientMetricsLog');
-    const isHandleStalledLiveKitReconnectEnabled = useFlag('MeetHandleStalledLiveKitReconnect');
     const isPrepareLiveKitConnectionEnabled = useFlag('MeetPrepareLiveKitConnection');
 
     const dispatch = useMeetDispatch();
@@ -182,7 +181,7 @@ export const useMeetingConnection = ({
             isWaitingRoom = false,
             accessDetails,
             signal,
-            notifyMlsErrors = 'all',
+            notifyMlsErrors,
             silencedAccessTokenErrors,
         }: ConnectWithMlsParams): Promise<ConnectWithMlsResult> => {
             const fetchAccessDetails = async () => {
@@ -226,14 +225,12 @@ export const useMeetingConnection = ({
             const setupMls = () =>
                 handleMlsSetup(meetingLinkName, accessToken, password, isWaitingRoom, notifyMlsErrors);
             const { key: groupKey, epoch } =
-                (await (isHandleStalledLiveKitReconnectEnabled
-                    ? callMeetCoreWithinDeadline(meetCoreClient, setupMls, {
-                          name: 'joinMeeting',
-                          reportMeetError,
-                          timeoutMs: MEET_CORE_JOIN_TIMEOUT_MS,
-                          signal,
-                      })
-                    : setupMls())) || {};
+                (await callMeetCoreWithinDeadline(meetCoreClient, setupMls, {
+                    name: 'joinMeeting',
+                    reportMeetError,
+                    timeoutMs: MEET_CORE_JOIN_TIMEOUT_MS,
+                    signal,
+                })) || {};
             const mlsSetupMs = Math.round(performance.now() - t1);
             signal?.throwIfAborted();
 
@@ -293,9 +290,7 @@ export const useMeetingConnection = ({
                 }
                 // If LiveKit connection fails after MLS join, clean up MLS group to prevent inconsistent state
                 try {
-                    await (isHandleStalledLiveKitReconnectEnabled
-                        ? leaveMeetingOrRestart(meetCoreClient, reportMeetError)
-                        : meetCoreClient.leaveMeeting());
+                    await leaveMeetingOrRestart(meetCoreClient, reportMeetError);
                 } catch (leaveError) {
                     reportMeetError('Failed to leave MLS group after LiveKit connection failure', {
                         context: { error: leaveError },
@@ -336,12 +331,11 @@ export const useMeetingConnection = ({
         }
 
         const nowMs = Date.now();
-        const isLimitedAutomaticRun = isHandleStalledLiveKitReconnectEnabled && !manual;
         const isOverAutomaticRunLimit =
-            isLimitedAutomaticRun && !canStartAutomaticRejoinRun(automaticRunStartTimesMsRef.current, nowMs);
+            !manual && !canStartAutomaticRejoinRun(automaticRunStartTimesMsRef.current, nowMs);
         if (manual) {
             automaticRunStartTimesMsRef.current = [];
-        } else if (isLimitedAutomaticRun && !isOverAutomaticRunLimit) {
+        } else if (!isOverAutomaticRunLimit) {
             automaticRunStartTimesMsRef.current = recordAutomaticRejoinRunStart(
                 automaticRunStartTimesMsRef.current,
                 nowMs
@@ -384,11 +378,6 @@ export const useMeetingConnection = ({
 
         const meetingLinkName = meetingLinkNameRef.current;
 
-        const leaveMlsGroup = () =>
-            isHandleStalledLiveKitReconnectEnabled
-                ? leaveMeetingOrRestart(meetCoreClient, reportMeetError)
-                : meetCoreClient.leaveMeeting();
-
         const leaveRoomAndMeetCore = async () => {
             // Snapshot before room.disconnect() — the Disconnected handler clears this ref synchronously
             const wasMlsActive = mlsSetupDone.current;
@@ -404,7 +393,7 @@ export const useMeetingConnection = ({
             // handler) so it is properly awaited before a rejoin calls joinMeeting.
             if (wasMlsActive) {
                 try {
-                    await leaveMlsGroup();
+                    await leaveMeetingOrRestart(meetCoreClient, reportMeetError);
                 } catch {
                     // best effort
                 }
@@ -460,7 +449,7 @@ export const useMeetingConnection = ({
                 resetParticipantsBeforeFetch: true,
                 isWaitingRoom: waitingRoom && canManage,
                 signal,
-                notifyMlsErrors: isHandleStalledLiveKitReconnectEnabled ? 'actionable' : 'all',
+                notifyMlsErrors: 'actionable',
                 silencedAccessTokenErrors: [API_CUSTOM_ERROR_CODES.NOT_FOUND],
             });
         };
@@ -474,11 +463,7 @@ export const useMeetingConnection = ({
 
         const outcome = isOverAutomaticRunLimit
             ? await failWithoutRejoining()
-            : await runRejoinAttempts(rejoin, {
-                  signal,
-                  retryDelaysMs: isHandleStalledLiveKitReconnectEnabled ? REJOIN_RETRY_DELAYS_MS : [],
-                  waitWhileOffline: isHandleStalledLiveKitReconnectEnabled,
-              });
+            : await runRejoinAttempts(rejoin, signal);
 
         if (outcome.status === 'cancelled') {
             return 'cancelled';
@@ -508,7 +493,7 @@ export const useMeetingConnection = ({
             // Best-effort MLS leave in case handleMlsSetup succeeded but a later step failed
             if (mlsSetupDone.current) {
                 try {
-                    await leaveMlsGroup();
+                    await leaveMeetingOrRestart(meetCoreClient, reportMeetError);
                 } catch {
                     // best effort
                 }

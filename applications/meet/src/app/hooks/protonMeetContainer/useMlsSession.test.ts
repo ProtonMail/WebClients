@@ -107,7 +107,13 @@ const setup = async ({ liveCaptionsEnabled = true }: { liveCaptionsEnabled?: boo
     const rendered = renderHook(() => useMlsSession(createParams()));
 
     await act(async () => {
-        await rendered.result.current.handleMlsSetup(MEETING_LINK_NAME, 'access-token', MEETING_PASSWORD);
+        await rendered.result.current.handleMlsSetup(
+            MEETING_LINK_NAME,
+            'access-token',
+            MEETING_PASSWORD,
+            false,
+            'actionable'
+        );
     });
 
     // Only what happens after joining is under test.
@@ -147,16 +153,6 @@ describe('useMlsSession', () => {
             meetCoreClient.joinMeeting.mockRejectedValue(error);
             return renderHook(() => useMlsSession(createParams())).result.current;
         };
-
-        it('tells the user and marks the error as already shown', async () => {
-            const { handleMlsSetup } = joinMeetingFailing();
-
-            await expect(handleMlsSetup(MEETING_LINK_NAME, 'access-token', MEETING_PASSWORD)).rejects.toMatchObject({
-                message: expect.stringContaining('MLS setup failed'),
-                userNotified: true,
-            });
-            expect(notifyError).toHaveBeenCalledTimes(1);
-        });
 
         it('throws without telling the user when asked to notify only actionable errors', async () => {
             const { handleMlsSetup } = joinMeetingFailing();
@@ -225,7 +221,13 @@ describe('useMlsSession', () => {
 
         let join: Promise<unknown> = Promise.resolve();
         await act(async () => {
-            join = result.current.handleMlsSetup(MEETING_LINK_NAME, 'access-token', MEETING_PASSWORD);
+            join = result.current.handleMlsSetup(
+                MEETING_LINK_NAME,
+                'access-token',
+                MEETING_PASSWORD,
+                false,
+                'actionable'
+            );
         });
 
         expect(meetCoreClient.getGroupKey).toHaveBeenCalled();

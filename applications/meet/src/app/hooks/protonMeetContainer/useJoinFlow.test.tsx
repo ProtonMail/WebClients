@@ -256,8 +256,7 @@ describe('useJoinFlow with a meet-core call that never settles', () => {
         vi.useRealTimers();
     });
 
-    it('restarts meet-core and goes on with the join when MeetHandleStalledLiveKitReconnect is on', async () => {
-        mocks.enabledFlags.add('MeetHandleStalledLiveKitReconnect');
+    it('restarts meet-core and goes on with the join', async () => {
         const { result, params } = renderJoinFlow('meeting-abc');
 
         void result.current.joinMeeting('Alice');
@@ -272,7 +271,6 @@ describe('useJoinFlow with a meet-core call that never settles', () => {
     });
 
     it('shows the connection failure when meet-core cannot be restarted', async () => {
-        mocks.enabledFlags.add('MeetHandleStalledLiveKitReconnect');
         mocks.meetCoreClient.restart.mockResolvedValue(false);
         const { result } = renderJoinFlow('meeting-abc');
 
@@ -280,16 +278,6 @@ describe('useJoinFlow with a meet-core call that never settles', () => {
         await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS));
 
         expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionServiceUnreachable'));
-        expect(mocks.beginWaitingRoomJoin).not.toHaveBeenCalled();
-    });
-
-    it('keeps waiting for it when MeetHandleStalledLiveKitReconnect is off', async () => {
-        const { result } = renderJoinFlow('meeting-abc');
-
-        void result.current.joinMeeting('Alice');
-        await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS * 2));
-
-        expect(mocks.meetCoreClient.restart).not.toHaveBeenCalled();
         expect(mocks.beginWaitingRoomJoin).not.toHaveBeenCalled();
     });
 });
@@ -773,14 +761,10 @@ describe('useJoinFlow waiting room', () => {
     );
 
     it('shows only that the browser is offline when the MLS setup of the join after admission fails offline', async () => {
-        mockConnectWithMls.mockImplementation(async ({ notifyMlsErrors }) => {
+        mockConnectWithMls.mockImplementation(async () => {
             window.dispatchEvent(new Event('offline'));
-            const notifiesGenericError = notifyMlsErrors === 'all';
-            if (notifiesGenericError) {
-                mocks.notifyError('Failed to join meeting. Please try again later.');
-            }
             throw Object.assign(new Error('MLS setup failed: MaxRetriesReached'), {
-                userNotified: notifiesGenericError,
+                userNotified: false,
                 coreError: MeetCoreErrorEnum.MaxRetriesReached,
             });
         });

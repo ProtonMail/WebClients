@@ -147,6 +147,7 @@ const mockHistory = { push: vi.fn(), block: vi.fn(() => vi.fn()) };
 const mockMeetCoreClient = {
     endMeeting: vi.fn().mockResolvedValue(undefined),
     leaveMeeting: vi.fn().mockResolvedValue(undefined),
+    restart: vi.fn().mockResolvedValue(true),
 };
 const keyProvider = { cleanCurrent: vi.fn() } as unknown as ProtonMeetKeyProvider;
 

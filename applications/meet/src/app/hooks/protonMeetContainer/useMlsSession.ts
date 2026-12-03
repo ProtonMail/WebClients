@@ -35,7 +35,7 @@ interface UseMlsSessionParams {
 }
 
 /** Which MLS join errors `handleMlsSetup` notifies itself: the actionable ones are an outdated meeting and a wrong device clock. */
-export type MlsErrorNotifications = 'all' | 'actionable' | 'none';
+export type MlsErrorNotifications = 'actionable' | 'none';
 
 export interface UseMlsSessionResult {
     mlsSetupDone: MutableRefObject<boolean>;
@@ -43,8 +43,8 @@ export interface UseMlsSessionResult {
         meetingLinkName: string,
         accessToken: string,
         meetingPassword: string,
-        isWaitingRoom?: boolean,
-        notifyErrors?: MlsErrorNotifications
+        isWaitingRoom: boolean,
+        notifyErrors: MlsErrorNotifications
     ) => Promise<{ key: string; epoch: bigint } | undefined>;
 }
 
@@ -195,8 +195,8 @@ export const useMlsSession = ({
         meetingLinkName: string,
         accessToken: string,
         meetingPassword: string,
-        isWaitingRoom = false,
-        notifyErrors: MlsErrorNotifications = 'all'
+        isWaitingRoom: boolean,
+        notifyErrors: MlsErrorNotifications
     ): Promise<{ key: string; epoch: bigint } | undefined> => {
         if (!mlsSetupDone.current) {
             mlsSetupDone.current = true;
@@ -268,9 +268,6 @@ export const useMlsSession = ({
                 case MeetCoreErrorEnum.HttpClientError:
                 default:
                     meetingLogger.error('Failed to join the MLS session', error);
-                    if (notifyErrors === 'all') {
-                        message = c('Error').t`Failed to join meeting. Please try again later.`;
-                    }
             }
             const notifiedMessage = notifyErrors === 'none' ? undefined : message;
             if (notifiedMessage) {

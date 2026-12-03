@@ -46,14 +46,8 @@ const isLiveKitReconnecting = (state: ConnectionState | null) =>
     state === ConnectionState.Reconnecting || state === ConnectionState.SignalReconnecting;
 
 // LiveKit gives no reason (undefined) when it gives up reconnecting
-const shouldRejoinAfterDisconnect = (
-    reason: DisconnectReason | undefined,
-    isHandleStalledLiveKitReconnectEnabled: boolean
-) =>
-    reason === DisconnectReason.STATE_MISMATCH ||
-    (isHandleStalledLiveKitReconnectEnabled &&
-        reason !== DisconnectReason.CLIENT_INITIATED &&
-        !MEETING_ENDING_DISCONNECT_REASONS.has(reason));
+const shouldRejoinAfterDisconnect = (reason: DisconnectReason | undefined) =>
+    reason !== DisconnectReason.CLIENT_INITIATED && !MEETING_ENDING_DISCONNECT_REASONS.has(reason);
 
 export const getMeetingExpiredHostModalType = ({
     isPaidUser,
@@ -112,7 +106,6 @@ export const useRoomEventHandlers = ({
     const meetCoreClient = useMeetCoreClient();
     const api = useApi();
     const { showMeetingEnded } = useShowMeetingEnded(meetingLinkRef);
-    const isHandleStalledLiveKitReconnectEnabled = useFlag('MeetHandleStalledLiveKitReconnect');
     const meetUpsellEnabled = useFlag('MeetUpsell');
 
     const [liveKitConnectionState, setLiveKitConnectionState] = useState<ConnectionState | null>(null);
@@ -148,7 +141,7 @@ export const useRoomEventHandlers = ({
         // LiveKit flips between Reconnecting and SignalReconnecting within one recovery, so only
         // leaving both states ends the timeout.
         if (isLiveKitReconnecting(state)) {
-            if (isHandleStalledLiveKitReconnectEnabled && !reconnectStallTimeoutRef.current) {
+            if (!reconnectStallTimeoutRef.current) {
                 reconnectStallTimeoutRef.current = setTimeout(
                     handleReconnectStalled,
                     LIVEKIT_RECONNECT_STALL_TIMEOUT_MS
@@ -182,15 +175,12 @@ export const useRoomEventHandlers = ({
     );
 
     const handleDisconnected = useStableCallback((reason?: DisconnectReason) => {
-        if (shouldRejoinAfterDisconnect(reason, isHandleStalledLiveKitReconnectEnabled)) {
+        if (shouldRejoinAfterDisconnect(reason)) {
             disallowHealthCheck();
             dispatch(setIsReconnecting(true));
             dispatch(setJoinedRoom(false));
             setLiveKitConnectionState(null);
             joinedRoomLoggedRef.current = false;
-            if (!isHandleStalledLiveKitReconnectEnabled) {
-                cleanupMlsState();
-            }
             dispatch(resetChatAndReactions());
             dispatch(resetUiState());
             if (reason !== DisconnectReason.STATE_MISMATCH) {

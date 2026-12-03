@@ -111,26 +111,6 @@ describe('useRoomEventHandlers', () => {
     });
 
     describe('Disconnected handler', () => {
-        const enableRejoinOnDisconnect = () =>
-            useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
-
-        it('with the flag off, treats STATE_MISMATCH as recoverable and cleans up the MLS state as before', () => {
-            const params = createParams();
-            renderHook(() => useRoomEventHandlers(params));
-
-            act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.STATE_MISMATCH));
-
-            expect(params.disallowHealthCheck).toHaveBeenCalledTimes(1);
-            expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(true));
-            expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
-            expect(params.triggerFullReconnectionRef.current).toHaveBeenCalledWith(
-                RejoinReasonInfo.LivekitStateMismatch
-            );
-            expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
-            expect(params.cleanupMlsState).toHaveBeenCalledTimes(1);
-            expect(params.reportMeetError).not.toHaveBeenCalled();
-        });
-
         it.each<[string, DisconnectReason | undefined]>([
             ['none', undefined],
             ...[
@@ -142,35 +122,30 @@ describe('useRoomEventHandlers', () => {
                 DisconnectReason.CONNECTION_TIMEOUT,
                 DisconnectReason.MEDIA_FAILURE,
             ].map((reason): [string, DisconnectReason] => [DisconnectReason[reason], reason]),
-        ])(
-            'with the flag on, reason %s starts a rejoin that keeps the meeting and reports the reason',
-            (name, reason) => {
-                enableRejoinOnDisconnect();
-                const params = createParams();
-                renderHook(() => useRoomEventHandlers(params));
+        ])('reason %s starts a rejoin that keeps the meeting and reports the reason', (name, reason) => {
+            const params = createParams();
+            renderHook(() => useRoomEventHandlers(params));
 
-                act(() => getHandler(RoomEvent.Disconnected)(reason));
+            act(() => getHandler(RoomEvent.Disconnected)(reason));
 
-                expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(true));
-                expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
-                expect(params.triggerFullReconnectionRef.current).toHaveBeenCalledTimes(1);
-                expect(params.triggerFullReconnectionRef.current).toHaveBeenCalledWith(
-                    RejoinReasonInfo.WebsocketDisconnected
-                );
-                expect(params.meetingLinkNameRef.current).toBe('meeting-abc');
-                expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
-                expect(params.cleanupMlsState).not.toHaveBeenCalled();
-                expect(params.mlsSetupDone.current).toBe(true);
-                expect(params.reportMeetError).toHaveBeenCalledWith('Room disconnected unexpectedly, rejoining', {
-                    level: 'warning',
-                    context: { reason: name },
-                });
-                expect(mockHistory.push).not.toHaveBeenCalled();
-            }
-        );
+            expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(true));
+            expect(mockDispatch).toHaveBeenCalledWith(setJoinedRoom(false));
+            expect(params.triggerFullReconnectionRef.current).toHaveBeenCalledTimes(1);
+            expect(params.triggerFullReconnectionRef.current).toHaveBeenCalledWith(
+                RejoinReasonInfo.WebsocketDisconnected
+            );
+            expect(params.meetingLinkNameRef.current).toBe('meeting-abc');
+            expect(mockMeetCoreClient.leaveMeeting).not.toHaveBeenCalled();
+            expect(params.cleanupMlsState).not.toHaveBeenCalled();
+            expect(params.mlsSetupDone.current).toBe(true);
+            expect(params.reportMeetError).toHaveBeenCalledWith('Room disconnected unexpectedly, rejoining', {
+                level: 'warning',
+                context: { reason: name },
+            });
+            expect(mockHistory.push).not.toHaveBeenCalled();
+        });
 
-        it('with the flag on, STATE_MISMATCH rejoins with its own reason, no report, and leaves the MLS session for the rejoin to close', () => {
-            enableRejoinOnDisconnect();
+        it('STATE_MISMATCH rejoins with its own reason, no report, and leaves the MLS session for the rejoin to close', () => {
             const params = createParams();
             renderHook(() => useRoomEventHandlers(params));
 
@@ -193,8 +168,7 @@ describe('useRoomEventHandlers', () => {
                 DisconnectReason.ROOM_CLOSED,
                 DisconnectReason.CLIENT_INITIATED,
             ].map((reason) => [DisconnectReason[reason], reason])
-        )('with the flag on, %s tears down without rejoining', (_name, reason) => {
-            enableRejoinOnDisconnect();
+        )('%s tears down without rejoining', (_name, reason) => {
             const params = createParams();
             renderHook(() => useRoomEventHandlers(params));
 
@@ -237,17 +211,17 @@ describe('useRoomEventHandlers', () => {
             expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
         });
 
-        it('with the flag off, tears down and reports an abnormal disconnect without rejoining or navigating', () => {
+        it('tears down and reports a duplicate identity disconnect without rejoining or navigating', () => {
             const params = createParams();
             renderHook(() => useRoomEventHandlers(params));
 
-            act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.SERVER_SHUTDOWN));
+            act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.DUPLICATE_IDENTITY));
 
             expect(params.triggerFullReconnectionRef.current).not.toHaveBeenCalled();
             expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
             expect(params.cleanupMlsState).toHaveBeenCalledTimes(1);
             expect(params.reportMeetError).toHaveBeenCalledWith('Room disconnected unexpectedly', {
-                context: { error: 'SERVER_SHUTDOWN' },
+                context: { error: 'DUPLICATE_IDENTITY' },
             });
             expect(mockHistory.push).not.toHaveBeenCalled();
         });
@@ -295,11 +269,11 @@ describe('useRoomEventHandlers', () => {
             expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
         });
 
-        it('clears the meeting link name on an unexpected disconnect', () => {
+        it('clears the meeting link name on a duplicate identity disconnect', () => {
             const params = createParams();
             renderHook(() => useRoomEventHandlers(params));
 
-            act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.SERVER_SHUTDOWN));
+            act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.DUPLICATE_IDENTITY));
 
             expect(params.meetingLinkNameRef.current).toBe('');
         });
@@ -576,22 +550,6 @@ describe('useRoomEventHandlers', () => {
                     vi.advanceTimersByTime(ms);
                 });
             };
-
-            beforeEach(() => {
-                useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
-            });
-
-            it('does nothing when MeetHandleStalledLiveKitReconnect is disabled', () => {
-                useFlagMock.mockReturnValue(false);
-                const params = createParams();
-                renderHook(() => useRoomEventHandlers(params));
-
-                act(() => getHandler(RoomEvent.ConnectionStateChanged)(ConnectionState.Reconnecting));
-                advanceTimers(LIVEKIT_RECONNECT_STALL_TIMEOUT_MS);
-
-                expect(params.triggerFullReconnectionRef.current).not.toHaveBeenCalled();
-                expect(params.reportMeetError).not.toHaveBeenCalled();
-            });
 
             it('triggers a full reconnection when LiveKit stays reconnecting past the timeout', () => {
                 const params = createParams();

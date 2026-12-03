@@ -20,12 +20,6 @@ export type RejoinOutcome =
     | { status: 'failed'; attempts: number; error: unknown }
     | { status: 'cancelled'; attempts: number };
 
-interface RunRejoinAttemptsOptions {
-    signal: AbortSignal;
-    retryDelaysMs: readonly number[];
-    waitWhileOffline: boolean;
-}
-
 const RETRYABLE_MEET_CORE_ERRORS: ReadonlySet<MeetCoreErrorEnum> = new Set([
     MeetCoreErrorEnum.HttpClientError,
     MeetCoreErrorEnum.NetworkTimeout,
@@ -76,17 +70,14 @@ const waitForOnlineOrDelay = (delayMs: number, signal: AbortSignal) =>
 // nosemgrep: rules_lgpl_javascript_crypto_rule-node-insecure-random-generator -- retry backoff jitter, not security-sensitive
 const withJitter = (delayMs: number) => delayMs * (0.5 + Math.random() / 2);
 
-export const runRejoinAttempts = async (
-    attempt: () => Promise<void>,
-    { signal, retryDelaysMs, waitWhileOffline }: RunRejoinAttemptsOptions
-): Promise<RejoinOutcome> => {
+export const runRejoinAttempts = async (attempt: () => Promise<void>, signal: AbortSignal): Promise<RejoinOutcome> => {
     let attempts = 0;
     let onlineFailures = 0;
     let offlineMs = 0;
     let lastError: unknown;
 
     for (;;) {
-        if (waitWhileOffline && !navigator.onLine) {
+        if (!navigator.onLine) {
             if (offlineMs >= OFFLINE_GIVE_UP_MS) {
                 return { status: 'failed', attempts, error: lastError };
             }
@@ -99,7 +90,7 @@ export const runRejoinAttempts = async (
         }
 
         attempts += 1;
-        const attemptStartedOffline = waitWhileOffline && !navigator.onLine;
+        const attemptStartedOffline = !navigator.onLine;
         const attemptStartedAtMs = Date.now();
         try {
             await attempt();
@@ -114,13 +105,13 @@ export const runRejoinAttempts = async (
         if (signal.aborted) {
             return { status: 'cancelled', attempts };
         }
-        if (waitWhileOffline && !navigator.onLine) {
+        if (!navigator.onLine) {
             continue;
         }
-        if (onlineFailures === retryDelaysMs.length || !isRetryableRejoinError(lastError)) {
+        if (onlineFailures === REJOIN_RETRY_DELAYS_MS.length || !isRetryableRejoinError(lastError)) {
             return { status: 'failed', attempts, error: lastError };
         }
-        await waitForOnlineOrDelay(withJitter(retryDelaysMs[onlineFailures]), signal);
+        await waitForOnlineOrDelay(withJitter(REJOIN_RETRY_DELAYS_MS[onlineFailures]), signal);
         onlineFailures += 1;
     }
 };
