@@ -5,7 +5,7 @@
 	color: var(--text-weak);
 
 	/* soft shadow bg */
-	box-shadow: 0 8px 40px 0 rgb(0 0 0 / 0.16);
+	box-shadow: var(--shadow-md);
 
 	&:hover {
 		color: var(--text-norm);
