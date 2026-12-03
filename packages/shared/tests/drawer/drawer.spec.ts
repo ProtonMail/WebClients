@@ -8,6 +8,7 @@ import {
     drawerNativeApps,
     getDisplayContactsInDrawer,
     getDisplayDrawerApp,
+    getDrawerIframeSrc,
     getIsAuthorizedApp,
     getIsDrawerPostMessage,
     getIsIframedDrawerApp,
@@ -205,6 +206,28 @@ describe('drawer helpers', () => {
             const expected = `https://calendar.proton.pink/u/0/mail${path}`;
 
             expect(addParentAppToUrl(url, currentApp, false)).toEqual(expected);
+        });
+    });
+
+    describe('getDrawerIframeSrc', () => {
+        it('should force the old gen calendar', () => {
+            const src = 'https://calendar.proton.pink/u/0/mail?Action=VIEW&EventID=eventID';
+
+            expect(getDrawerIframeSrc(APPS.PROTONCALENDAR, src)).toEqual(
+                'https://calendar.proton.pink/u/0/mail?Action=VIEW&EventID=eventID&gen=old'
+            );
+        });
+
+        it('should not duplicate the old gen parameter', () => {
+            const src = 'https://calendar.proton.pink/u/0/mail?gen=old';
+
+            expect(getDrawerIframeSrc(APPS.PROTONCALENDAR, src)).toEqual(src);
+        });
+
+        it('should not change the src of other apps', () => {
+            const src = 'https://mail.proton.pink/u/0/inbox';
+
+            expect(getDrawerIframeSrc(APPS.PROTONMAIL, src)).toEqual(src);
         });
     });
 
