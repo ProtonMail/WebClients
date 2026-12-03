@@ -1960,6 +1960,10 @@
       ],
       "Amount due now": [
         "Maksettavaa nyt"
+      ],
+      "Total for ${ cycle } month": [
+        "Yhteensä ${ cycle } kuukaudeksi",
+        "Summa ${ cycle } kuukaudelle"
       ]
     },
     "Collapsible tooltip": {
@@ -7526,6 +7530,9 @@
       ],
       "We'll get back to you shortly.": [
         "Palaamme asiaan pian."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Tietojasi tuodaan tililtä ${ fromEmail }."
       ]
     },
     "info": {

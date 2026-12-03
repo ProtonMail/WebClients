@@ -1340,6 +1340,9 @@
       ],
       "Don't show this again": [
         "Больше не показывать это"
+      ],
+      "Yes, it was me": [
+        "Да, это я"
       ]
     },
     "Actions": {
@@ -1908,6 +1911,12 @@
         "Промежуточный итог за ${ cycle } месяца",
         "Промежуточный итог за ${ cycle } месяцев",
         "Промежуточный итог за ${ cycle } месяца"
+      ],
+      "Total for ${ cycle } month": [
+        "Итого за ${ cycle } месяц",
+        "Итого за ${ cycle } месяца",
+        "Итого за ${ cycle } месяцев",
+        "Итого за ${ cycle } месяца"
       ]
     },
     "Collapsible tooltip": {
@@ -4649,6 +4658,9 @@
       ],
       "Drawer": [
         "Боковая панель"
+      ],
+      "Time": [
+        "Время"
       ]
     },
     "Heading": {
@@ -7495,6 +7507,12 @@
       ],
       "1 vault per user": [
         "1 хранилище на пользователя"
+      ],
+      "Do you remember your password?": [
+        "Вы помните свой пароль?"
+      ],
+      "Sign-in approved": [
+        "Вход подтверждён"
       ]
     },
     "info": {
@@ -9514,6 +9532,9 @@
       ],
       "Support for up to 2 users": [
         "Поддержка до 2 пользователей"
+      ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
       ]
     },
     "new_plans: feature highlight": {
@@ -14078,6 +14099,9 @@
       ],
       "Verify it’s you": [
         "Подтвердите, что это вы"
+      ],
+      "Sign-in blocked": [
+        "Вход заблокирован"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -14181,6 +14205,9 @@
       ],
       "Version 6 OpenPGP key": [
         "Ключ OpenPGP версии 6"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Добавьте резервный адрес электронной почты или номер телефона, чтобы иметь возможность сбросить пароль, если забудете его."
       ]
     },
     "tooltip": {
@@ -14838,6 +14865,9 @@
       ],
       "Google Pay - card ending in ${ paymentMethod.Details.Last4 }": [
         "Google Pay — карта, заканчивающаяся на ${ paymentMethod.Details.Last4 }"
+      ],
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay — карта, заканчивающаяся на ${ Last4 }"
       ]
     },
     "Plan description": {

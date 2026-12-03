@@ -8266,6 +8266,18 @@
       ],
       "View request": [
         "Visa förfrågan"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Det finns inga uppgifter om enhet eller plats för denna inloggning. Bekräfta endast om det är du som loggar in just nu."
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Något gick fel och din import avbröts. Du kan försöka återuppta den."
+      ],
+      "This sign-in request is no longer pending": [
+        "Denna inloggningsförfrågan är inte längre väntande"
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Ditt lagringsutrymme är nästan fullt, så vi har pausat din import för att ge plats åt nya e-postmeddelanden. Du kan ändå återuppta den via inställningarna, eller uppgradera för att få mer lagringsutrymme."
       ]
     },
     "info": {
@@ -10390,6 +10402,9 @@
       "${ n } device": [
         "${ n } enhet",
         "${ n } enheter"
+      ],
+      "Unlimited items": [
+        "Obegränsade objekt"
       ]
     },
     "new_plans: feature highlight": {
@@ -12054,6 +12069,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Något gick fel. Google Pay-verifiering misslyckades."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Något gick fel. Verifiering av ${ IDEAL_WERO_BRAND_NAME } misslyckandes."
       ]
     },
     "Payments.info": {
@@ -13336,6 +13354,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Ditt paket köptes med en iOS-app. Så för att göra ändringar i ditt paket eller uppdatera dina betalningsuppgifter måste du gå till Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "För Apple App Store: logga in på ditt Apple App Store-konto och välj sedan ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "För Google Play: logga in på ditt Play Store-konto och tryck sedan på ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Hantera dina prenumerationer på Google Play och Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Dina paket köptes via apparna för Android och iOS. För att göra ändringar i dina paket eller uppdatera dina betalningsuppgifter behöver du därför gå till den butik som användes för respektive paket."
       ]
     },
     "subscription downgrading info": {
@@ -16283,6 +16313,14 @@
       ],
       "More usage": [
         "Mer användning"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-åtkomst, med ${ credits } kredit i månaden",
+        "API-åtkomst, med ${ credits } krediter i månaden"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-åtkomst, med ${ credits } krediter per månad och användare",
+        "API-åtkomst, med ${ credits } krediter per månad och användare"
       ]
     },
     "lumo_2026: Info": {

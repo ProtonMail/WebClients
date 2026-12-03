@@ -1686,6 +1686,9 @@
     "bf2023: Offers": {
       "30-day money-back guarantee": [
         "Garantie satisfait ou remboursé pendant 30 jours"
+      ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Satisfait ou remboursé, pendant 30 jours : annulez dans les 30 jours suivant votre achat et contactez notre ${ customerSupportLink } pour obtenir un remboursement."
       ]
     },
     "bf2023: Tooltip": {
@@ -8295,6 +8298,24 @@
       ],
       "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
         "Votre espace de stockage est presque plein, nous avons donc mis votre importation en pause afin de laisser de la place pour des nouveaux e-mails. Vous pouvez quand même la reprendre dans les paramètres, ou changer d'abonnement pour obtenir davantage d'espace."
+      ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Satisfait ou remboursé, pendant 30 jours : annulez dans les 30 jours suivant votre achat et contactez notre ${ customerSupportLink } pour obtenir un remboursement."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "En fonction de votre demande, un assistant IA pourra vous demander des précisions ou vous proposer une solution avant de vous transférer à un conseiller. ${ learnMoreLink }"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Vos données sont en cours d'importation depuis ${ fromEmail }."
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Les journaux nous aident à comprendre ce qui s'est passé avant que le problème ne survienne. Ils incluent les actions de l'application et les messages d'erreur, mais pas le contenu des messages."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Votre accès sera bientôt limité. ${ subscribeLink } pour conserver les avantages de l'abonnement ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ou ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Votre essai gratuit se terminera dans ${ daysRemainingText }. ${ subscribeLink } avant le ${ trialEndsOnFormatted } pour conserver les avantages de l'abonnement ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -10425,6 +10446,9 @@
       "${ n } device": [
         "${ n } appareil",
         "${ n } appareils"
+      ],
+      "Unlimited items": [
+        "Éléments illimités"
       ]
     },
     "new_plans: feature highlight": {
@@ -10543,6 +10567,9 @@
       ],
       "${ Brand } ending in ${ Last4 }": [
         "${ Brand } se terminant par ${ Last4 }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuit à vie pour les petites équipes afin de partager des comptes en toute sécurité et de gérer les utilisateurs."
       ]
     },
     "new_plans: Subtext": {
@@ -11765,6 +11792,9 @@
       ],
       "You'll lose access to:": [
         "Vous perdrez l'accès à :"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } est gratuit. Votre compte reste actif. Vos mots de passe, clés d'accès et notes sont en sécurité dans votre coffre-fort, prêts pour le remplissage."
       ]
     },
     "PassFamilyPlan2024": {
@@ -12130,6 +12160,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Une erreur s'est produite. La vérification Google Pay n'a pas abouti."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Une erreur s'est produite. La vérification ${ IDEAL_WERO_BRAND_NAME } n'a pas abouti."
       ]
     },
     "Payments.info": {
@@ -13412,6 +13445,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Votre abonnement a été acheté avec une application iOS. Pour apporter des modifications à votre abonnement ou mettre à jour vos données de paiement, vous devez donc vous rendre sur l'App Store d'Apple."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pour l'Apple App Store : connectez-vous à votre compte Apple App Store, puis sélectionnez ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pour Google Play : connectez-vous à votre compte Play Store, puis appuyez sur ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gérez vos abonnements sur Google Play et l'App Store d'Apple"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vos abonnements ont été achetés avec les applications Android et iOS. Pour les modifier ou mettre à jour vos informations de paiement, vous devez donc vous rendre sur la boutique utilisée pour chaque abonnement."
       ]
     },
     "subscription downgrading info": {
@@ -15987,6 +16032,9 @@
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "Vous ne pouvez pas modifier vos propres rôles. Demandez à un autre administrateur de les modifier."
+      ],
+      "This user gets administrator rights the next time they sign in.": [
+        "Cet utilisateur obtiendra les droits d'administrateur à sa prochaine connexion."
       ]
     },
     "Role": {
@@ -16374,6 +16422,12 @@
       ],
       "Subscribers only": [
         "Abonnés uniquement"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Une gamme de serveurs ${ VPN_APP_NAME } à plus grande capacité : chacun est partagé par beaucoup moins de personnes, et tous utilisent des adresses IP appartenant à ${ BRAND_NAME }. Connexion rapide les sélectionne automatiquement lorsqu'ils sont disponibles."
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Son nom rend hommage aux personnes dont le financement participatif (crowdfunding) a rendu possible ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } en 2014. Tous les services premium de ${ BRAND_NAME } réunis en un seul abonnement."
       ]
     },
     "bf2023: Action": {

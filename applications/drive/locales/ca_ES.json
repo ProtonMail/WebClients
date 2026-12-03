@@ -1445,7 +1445,7 @@
         "No, no he estat jo"
       ],
       "Resume import": [
-        "Repreneu la importació"
+        "Reprèn la importació"
       ],
       "Resume in settings": [
         "Repreneu-ho a les preferències"
@@ -1454,7 +1454,7 @@
         "reviseu les vostres sessions actives"
       ],
       "Yes, it was me": [
-        "Sí, era jo"
+        "Sí, he estat jo"
       ]
     },
     "Action: Docs": {
@@ -2098,8 +2098,8 @@
         "Import a pagar ara"
       ],
       "Total for ${ cycle } month": [
-        "Total per ${ cycle } mes",
-        "Total per ${ cycle } mesos"
+        "Total per a ${ cycle } mes",
+        "Total per a ${ cycle } mesos"
       ]
     },
     "Collapsible tooltip": {
@@ -3368,7 +3368,7 @@
         "Hem començat a importar els vostres correus electrònics des de Gmail. Us avisarem quan hagi acabat."
       ],
       "You can now send emails from ${ BRAND_NAME } using this address.": [
-        "Ara ja podeu enviar correus electrònics des de ${ BRAND_NAME } utilitzant aquesta adreça."
+        "Ara podeu enviar correus electrònics des de ${ BRAND_NAME } utilitzant aquesta adreça."
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "El vostre compte gratuït de ${ MAIL_APP_NAME } ve amb emmagatzematge limitat, de manera que només importarem ${ newUserStorageText } dels vostres missatges més recents de Gmail"
@@ -5226,7 +5226,7 @@
         "Nom d'usuari"
       ],
       "App": [
-        "Applicació"
+        "Aplicació"
       ],
       "Time": [
         "Hora"
@@ -5277,7 +5277,7 @@
         "SMS"
       ],
       "${ BRAND_NAME } apps": [
-        "Applicacions de ${ BRAND_NAME }"
+        "Aplicacions de ${ BRAND_NAME }"
       ]
     },
     "ICS event error": {
@@ -6085,7 +6085,7 @@
         "S'ha desfet l'assignació del contacte al grup ${ contactGroupName }."
       ],
       "Continue": [
-        "Continueu"
+        "Continua"
       ],
       "Continue using ${ DRIVE_APP_NAME } and unlock drive later": [
         "Continueu utilitzant ${ DRIVE_APP_NAME } i desbloquegeu la unitat més tard"
@@ -7864,7 +7864,7 @@
         "No s'han pogut afegir algunes fotos a l'àlbum"
       ],
       "Trust the \"${ activeSignerText }\" key to verify new messages from this contact.": [
-        "Confieu en la clau \"${ activeSignerText }\" per verificar els missatges nous d'aquest contacte."
+        "Confieu en la clau «${ activeSignerText }» per a verificar els missatges nous d'aquest contacte."
       ],
       "Included": [
         "Inclòs"
@@ -8101,7 +8101,7 @@
         "Llegeix aquest fitxer"
       ],
       "Do you remember your password?": [
-        "Recordeu la vostra contrasenya?"
+        "Recordeu la contrasenya?"
       ],
       "Link expired": [
         "L’enllaç ha caducat."
@@ -8344,7 +8344,7 @@
         "Un inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació."
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
-        "S'ha intentat un inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que heu estat vosaltres per continuar."
+        "S'ha fet un intent d'inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que ha estat vostre per a continuar."
       ],
       "Importing your data from ${ fromEmail }.": [
         "S'estan important les vostres dades des de ${ fromEmail }."
@@ -8362,10 +8362,10 @@
         "S'ha aprovat l'inici de sessió"
       ],
       "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
-        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per assegurar-vos que ningú més hi tingui accés."
+        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per a assegurar-vos que ningú més hi tingui accés."
       ],
       "Something went wrong and your import stopped. You can try to resume it.": [
-        "S'ha produït un error i la importació s'ha aturat. Podeu intentar reprendre-la."
+        "Alguna cosa ha anat malament i la importació s'ha aturat. Podeu intentar reprendre-la."
       ],
       "Storage almost full": [
         "L'emmagatzematge és gairebé ple"
@@ -8377,10 +8377,13 @@
         "Aplicació desconeguda"
       ],
       "View request": [
-        "Visualitzeu la sol·licitud"
+        "Mostra la sol·licitud"
       ],
       "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
-        "L'emmagatzematge és gairebé ple i hem pausat la importació per deixar espai per als correus electrònics nous. Podeu reprendre-la igualment a la configuració o millorar el pla per obtenir més espai d'emmagatzematge."
+        "L'emmagatzematge és gairebé ple i hem posat la importació en pausa per a deixar espai per a correus electrònics nous. Podeu reprendre-la igualment a les preferències o millorar el pla per a obtenir més espai d'emmagatzematge."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Segons la vostra consulta, un assistent d'IA podria demanar-vos més informació o oferir-vos una solució abans de transferir-vos a un assessor humà. ${ learnMoreLink }"
       ]
     },
     "info": {
@@ -11457,7 +11460,7 @@
         "La subscripció es renovarà aviat."
       ],
       "Last chance to get your first month of ${ plan } at this price.": [
-        "Última oportunitat per obtenir el primer mes de ${ plan } a aquest preu."
+        "Última oportunitat per a obtenir el primer mes de ${ plan } a aquest preu."
       ]
     },
     "Offer fearue": {
@@ -12235,6 +12238,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Alguna cosa ha anat malament. La verificació de Google Pay ha fallat."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Alguna cosa ha anat malament. Ha fallat la verificació de ${ IDEAL_WERO_BRAND_NAME }."
       ]
     },
     "Payments.info": {
@@ -13421,6 +13427,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestioneu les vostres subscripcions a Google Play i a l'App Store d'Apple"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -15349,10 +15367,10 @@
         "S'ha bloquejat l'inici de sessió"
       ],
       "Your import is paused": [
-        "La importació s'ha pausat"
+        "La importació s'ha posat en pausa"
       ],
       "Your import is paused to save space": [
-        "La importació s'ha posat en pausa per estalviar espai"
+        "La importació s'ha posat en pausa per a estalviar espai"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16411,6 +16429,14 @@
       ],
       "More usage": [
         "Més ús"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accés a l'API, amb ${ credits } crèdit al mes",
+        "Accés a l'API, amb ${ credits } crèdits al mes"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accés a l'API, amb ${ credits } crèdit al mes per usuari",
+        "Accés a l'API, amb ${ credits } crèdits al mes per usuari"
       ]
     },
     "lumo_2026: Info": {
