@@ -16,6 +16,8 @@ import { ParticipantCountMismatchTopBanner } from './ParticipantCountMismatchTop
 import { RecordingTopBanner } from './RecordingTopBanner';
 import { WaitingRoomTopBanner } from './WaitingRoomTopBanner';
 
+import './MeetingTopBanner.scss';
+
 export const MeetingTopBanner = () => {
     const dispatch = useMeetDispatch();
     const isRecordingInProgress = useMeetSelector(selectIsRecordingInProgress);

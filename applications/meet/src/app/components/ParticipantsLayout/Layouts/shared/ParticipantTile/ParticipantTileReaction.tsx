@@ -12,6 +12,8 @@ import { ConditionalTooltip } from '../../../../../atoms/ConditionalTooltip/Cond
 import { RAISE_HAND_EMOJI } from '../../../../../constants';
 import { useRaiseHand } from '../../../../../hooks/bridges/useRaiseHand';
 
+import './ParticipantTileReaction.scss';
+
 type Props = {
     participantIdentity: string;
     position: number;

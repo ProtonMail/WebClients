@@ -15,6 +15,24 @@
 	&:focus-within {
 		background: var(--interaction-norm-minor-3);
 	}
+
+	// Compound selectors so the modifiers beat the `.button` and `.text-rg` rules whatever the stylesheet order
+	&.option-button-menu {
+		inline-size: 100%;
+		max-inline-size: none;
+		margin-inline: 0;
+
+		&:hover,
+		&:focus-within,
+		&[aria-selected='true'] {
+			background: var(--interaction-weak-minor-1);
+		}
+	}
+
+	&.option-button-large {
+		padding-block: 1rem;
+		font-size: 1rem;
+	}
 }
 
 .option-button-no-hover {

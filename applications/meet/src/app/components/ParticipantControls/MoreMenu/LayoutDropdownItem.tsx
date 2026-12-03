@@ -60,7 +60,8 @@ export const LayoutDropdownItem = ({ options, selectedOption, containerRef, onLa
             >
                 <LayoutOptions
                     options={options}
-                    className="more-menu-layout-options gap-1 py-3 px-5"
+                    className="gap-1 py-3 px-5"
+                    size="large"
                     onClose={() => {
                         close();
                         onLayoutSelected();

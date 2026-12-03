@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 import clsx from '@proton/utils/clsx';
 
+import './SideBarTitle.scss';
+
 interface SideBarTitleProps {
     children: ReactNode;
     className?: string;

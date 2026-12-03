@@ -1,0 +1,4 @@
+.chat-message-reaction-picker {
+	// Meet sets --shadow-default-color to white, so the design-system shadows would glow.
+	--emoji-picker-shadow: var(--shadow-lg);
+}

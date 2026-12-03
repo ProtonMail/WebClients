@@ -13,6 +13,8 @@ import clsx from '@proton/utils/clsx';
 import type { FormValues, OnDateTimeChange } from './MeetingCreation/ScheduleMeetingModal/ScheduleMeetingForm/types';
 import { TimeInput } from './TimeInput/TimeInput';
 
+import './TimeInputBlock.scss';
+
 export const TimeInputBlock = ({
     name,
     values,

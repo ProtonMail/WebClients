@@ -1,4 +1,5 @@
 .background-tile {
+	aspect-ratio: var(--background-tile-aspect-ratio, 1);
 	border-color: var(--border-card);
 	border-radius: 1.25rem;
 	background-color: var(--interaction-weak);

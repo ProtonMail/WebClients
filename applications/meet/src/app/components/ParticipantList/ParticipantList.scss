@@ -5,6 +5,8 @@
 	border-end-end-radius: 2.5rem;
 
 	.tabs {
+		--participants-list-padding-block-start: 3rem;
+
 		position: relative;
 	}
 
@@ -19,30 +21,11 @@
 	}
 }
 
-.participants-list {
-	padding-block-end: 5rem;
-	scrollbar-width: thin;
-
-	&::-webkit-scrollbar {
-		inline-size: 6px;
-	}
-
-	&::-webkit-scrollbar-thumb {
-		background-color: var(--background-alpha-strong);
-		border-radius: 3px;
-	}
-}
-
-.tabs .participants-list {
-	padding-block: 3rem 5rem;
-}
-
 .participant-list-button-base {
 	color: var(--interaction-norm) !important;
 }
 
-.participant-list-button-background,
-.speaking-indicator-body {
+.participant-list-button-background {
 	background-color: var(--interaction-weak-minor-1) !important;
 
 	&:disabled {

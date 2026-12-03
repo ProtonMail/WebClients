@@ -9,6 +9,8 @@ import clsx from '@proton/utils/clsx';
 
 import { getRotatePersonalMeetingDisabledUntil } from '../../../utils/disableRotatePersonalMeeting';
 
+import './PersonalMeetingRotationButton.scss';
+
 interface PersonalMeetingRotationButtonProps {
     loadingRotatePersonalMeeting: boolean;
     handleRotatePersonalMeeting: () => void;

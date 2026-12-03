@@ -62,30 +62,9 @@
 	}
 }
 
-.pre-join-details-container {
-	justify-content: initial;
-	align-items: initial;
-
-	@include im.media('>medium') {
-		justify-content: center;
-		align-items: center;
-	}
-
-	@include im.media('>small') {
-		justify-content: initial;
-		align-items: initial;
-	}
-}
-
 .title {
 	font-size: 1.75rem;
 	line-height: 2.25rem;
-}
-
-.pre-join-details-header {
-	@include im.media('>small') {
-		min-block-size: 5.3rem !important;
-	}
 }
 
 .remember-my-name-on-this-device {

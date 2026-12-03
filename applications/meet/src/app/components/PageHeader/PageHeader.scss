@@ -180,14 +180,6 @@ im.$media-expressions: $media-expressions;
 	box-shadow: none !important;
 }
 
-.more-options-dropdown {
-	min-inline-size: rem(212);
-
-	.create-meeting-dropdown-menu:hover {
-		color: var(--text-weak);
-	}
-}
-
 .create-account-header-button {
 	color: var(--interaction-norm);
 

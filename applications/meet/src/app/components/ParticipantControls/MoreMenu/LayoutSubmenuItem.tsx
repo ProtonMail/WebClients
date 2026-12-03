@@ -90,7 +90,7 @@ export const LayoutSubmenuItem = ({ options, selectedOption, menuRef, onOpenChan
             >
                 <LayoutOptions
                     options={options}
-                    className="more-menu-layout-options items-start gap-0.5 py-3 px-2"
+                    className="items-start gap-0.5 py-3 px-2"
                     onClose={() => {
                         close();
                         onCloseMenu();

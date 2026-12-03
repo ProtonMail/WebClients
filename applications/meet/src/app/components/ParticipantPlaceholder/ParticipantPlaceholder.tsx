@@ -51,8 +51,7 @@ export const ParticipantPlaceholder = ({
                 className={clsx(
                     'text-center align-middle rounded-50 flex items-center justify-center color-invert text-semibold w-custom h-custom',
                     profileColor,
-                    getFontSizeClassName(viewSize),
-                    viewSize === 'large' ? 'radius-normal' : 'radius-small'
+                    getFontSizeClassName(viewSize)
                 )}
                 style={{
                     '--w-custom': `${sizeByViewSize[viewSize]}rem`,

@@ -31,7 +31,6 @@ describe('ParticipantPlaceholder', () => {
 
         const initialsContainer = screen.getByText('JD').closest('div');
         expect(initialsContainer).toHaveClass('text-3xl');
-        expect(initialsContainer).toHaveClass('radius-normal');
         expect(initialsContainer?.style.getPropertyValue('--w-custom')).toBe('5rem');
         expect(initialsContainer?.style.getPropertyValue('--h-custom')).toBe('5rem');
     });
@@ -48,7 +47,6 @@ describe('ParticipantPlaceholder', () => {
 
         const initialsContainer = screen.getByText('JD').closest('div');
         expect(initialsContainer).toHaveClass('text-lg');
-        expect(initialsContainer).toHaveClass('radius-small');
         expect(initialsContainer?.style.getPropertyValue('--w-custom')).toBe('2.5rem');
         expect(initialsContainer?.style.getPropertyValue('--h-custom')).toBe('2.5rem');
     });

@@ -7,7 +7,7 @@ import clsx from '@proton/utils/clsx';
 import './BackgroundTile.scss';
 
 export const BACKGROUND_TILE_CLASS =
-    'background-tile relative overflow-hidden flex items-center justify-center w-full ratio-square border border-2 color-norm transition-all';
+    'background-tile relative overflow-hidden flex items-center justify-center w-full border border-2 color-norm transition-all';
 
 interface BackgroundRemoval {
     onRemove: () => void;

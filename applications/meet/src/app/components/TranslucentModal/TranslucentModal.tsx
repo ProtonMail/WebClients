@@ -31,7 +31,7 @@ export const TranslucentModal = ({
                 <img src={brand} alt={MEET_APP_NAME} className="h-custom" style={{ '--h-custom': '2.5rem' }} />
                 <div className="header-buttons-container flex gap-1">
                     {headerButtons}
-                    <CloseButton onClose={onClose} />
+                    <CloseButton onClose={onClose} variant="muted" />
                 </div>
             </div>
             <div className="translucent-modal_container flex flex-1 flex-row items-center">
