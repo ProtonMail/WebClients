@@ -77,6 +77,7 @@ export interface Domain {
         'mail-intent': boolean;
         'sso-intent': boolean;
         'dark-web-monitoring': boolean;
+        'external-address': boolean;
     };
 }
 

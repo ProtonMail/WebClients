@@ -38,6 +38,15 @@ export const addDomain = (data: { Name: string; AllowedForSSO?: boolean; Allowed
     data,
 });
 
+export const updateDomainFlags = (
+    domainID: string,
+    data: { AllowedForMail?: boolean; AllowedForSSO?: boolean; AllowedForExternalAddress?: boolean }
+) => ({
+    url: `domains/${domainID}/flags`,
+    method: 'put',
+    data,
+});
+
 export const updateCatchAll = (domainID: string, AddressID: string | null) => ({
     url: `domains/${domainID}/catchall`,
     method: 'put',
