@@ -22,7 +22,7 @@ packages:
 catalogMode: strict
 catalog:
     '@ariakit/react': 0.4.29
-    '@astrojs/starlight': ^0.43.1
+    '@astrojs/starlight': ^0.43.2
     '@axe-core/playwright': ^4.14.0
     '@dnd-kit/abstract': ^0.5.3
     '@dnd-kit/collision': ^0.5.3
@@ -55,7 +55,7 @@ catalog:
     '@noble/hashes': ^1.8.0
     '@openpgp/web-stream-tools': ^0.3.1
     # Must stay on the same version as oxlint.
-    '@oxlint/plugins': 1.94.0
+    '@oxlint/plugins': 1.96.0
     '@pdfme/common': ^6.1.13
     '@pdfme/schemas': ^6.1.13
     # ci-base and the tests image install this version, through ci/bin/playwright-version.sh. Keep
@@ -76,24 +76,24 @@ catalog:
     '@sentry/browser': ^7.120.4
     '@sentry/electron': ^7.20.2
     '@sentry/types': ^7.120.4
-    '@storybook/addon-docs': ^10.6.8
-    '@storybook/react-webpack5': ^10.6.8
+    '@storybook/addon-docs': ^10.6.9
+    '@storybook/react-webpack5': ^10.6.9
     '@tanstack/react-virtual': ^3.14.13
     '@testing-library/dom': ^10.4.2
     '@testing-library/jest-dom': ^8.0.0
     '@testing-library/react': ^16.3.3
     '@testing-library/user-event': ^14.6.13
     '@tpe/quark-client': 1.25.0
-    '@types/chrome': ^0.3.7
+    '@types/chrome': ^0.3.9
     '@types/fs-extra': ^11.0.4
     '@types/history': ^4.7.11
     '@types/jsdom': ^21.1.7
-    '@types/lodash': ^4.17.27
+    '@types/lodash': ^4.17.28
     '@types/markdown-it': ^13.0.9
     '@types/mustache': ^4.2.6
-    '@types/node': ^26.6.6
+    '@types/node': ^26.6.11
     '@types/papaparse': ^5.5.2
-    '@types/react': ^18.3.31
+    '@types/react': ^18.3.32
     '@types/react-dom': ^18.3.7
     '@types/react-router': ^5.1.20
     '@types/react-router-dom': ^5.3.3
@@ -107,17 +107,17 @@ catalog:
     '@unleash/proxy-client-react': ^6.0.1
     '@vercel/webpack-asset-relocator-loader': 1.7.3
     '@vitejs/plugin-react': ^6.3.0
-    '@vitest/browser-playwright': ^5.1.1
-    '@vitest/coverage-v8': ^5.1.1
-    '@vitest/ui': ^5.1.1
+    '@vitest/browser-playwright': ^5.1.2
+    '@vitest/coverage-v8': ^5.1.2
+    '@vitest/ui': ^5.1.2
     '@webgpu/types': ^0.1.74
     '@xmldom/xmldom': ^0.9.12
     astro: ^7.4.13
-    autoprefixer: ^10.7.0
+    autoprefixer: ^10.7.1
     axios: ^1.20.0
     axios-retry: ^4.5.0
     browserslist: ^4.29.6
-    chart.js: ^4.6.1
+    chart.js: ^4.6.2
     client-zip: ^2.5.1
     clsx: ^2.1.1
     comlink: ^4.4.2
@@ -128,7 +128,7 @@ catalog:
     css-loader: ^7.1.5
     date-fns: ^4.4.0
     diff-dom: ^5.2.1
-    dompurify: ^3.4.18
+    dompurify: ^3.5.0
     dotenv: ^17.4.2
     # Pass desktop. Inbox and Meet desktop are on `catalog:legacy`.
     electron: 44.11.5
@@ -143,7 +143,7 @@ catalog:
     fork-ts-checker-webpack-plugin: ^9.2.0
     formik: ^2.4.9
     fs-extra: ^11.4.1
-    glob: ^14.0.6
+    glob: ^14.0.7
     googleapis: ^131.0.0
     happy-dom: ^21.0.4
     history: ^4.10.1
@@ -152,7 +152,7 @@ catalog:
     html2canvas: 1.4.1
     ibantools: 4.5.4
     idb: ^8.0.4
-    immer: 11.2.10
+    immer: 11.2.14
     include-media: ^2.0.0
     jsdom: ^31.0.1
     json-schema-to-typescript: ^13.1.2
@@ -168,13 +168,13 @@ catalog:
     msw: 2.12.14
     mustache: ^4.2.0
     node-loader: ^2.1.0
-    oxfmt: 0.79.0
-    oxlint: 1.94.0
-    oxlint-tsgolint: 7.0.2008
+    oxfmt: 0.81.0
+    oxlint: 1.96.0
+    oxlint-tsgolint: 7.0.2009
     papaparse: ^5.7.1
     path-browserify: ^1.0.1
     playwright: ^1.65.0
-    postcss: ^8.5.33
+    postcss: ^8.5.34
     react: ^18.3.1
     react-chartjs-2: ^5.3.1
     react-dom: ^18.3.1
@@ -190,7 +190,7 @@ catalog:
     rimraf: ^6.1.4
     sass: ^1.80.3
     semver: ^7.8.6
-    storybook: ^10.6.8
+    storybook: ^10.6.9
     style-loader: ^4.0.0
     stylelint: ^15.11.0
     stylelint-config-standard-scss: ^10.0.0
@@ -198,7 +198,7 @@ catalog:
     tailwindcss: ^3.4.19
     terser-webpack-plugin: ^5.6.1
     tinycolor2: ^1.6.0
-    tldts: ^7.5.5
+    tldts: ^7.6.4
     ts-loader: ^9.6.2
     ts-node: ^10.9.2
     tsx: ^4.23.15
@@ -207,15 +207,15 @@ catalog:
     turndown: ^7.2.5
     # A few workspaces (including the root) still declare the real `typescript` package directly.
     typescript: npm:@typescript/typescript6@^6.0.2
-    undici: ^8.13.1
+    undici: ^8.14.0
     unleash-proxy-client: ^3.8.3
     update-electron-app: ^3.3.0
     uuid: ^14.0.3
-    vite: ^8.3.8
+    vite: ^8.4.0
     vite-plugin-mkcert: ^1.17.12
     vite-plugin-singlefile: ^2.3.4
     vite-plugin-wasm: ^3.6.0
-    vitest: ^5.1.1
+    vitest: ^5.1.2
     wait-on: ^9.5.1
     webextension-polyfill: ^0.12.0
     webpack: ^5.113.0
@@ -233,7 +233,7 @@ catalogs:
     # packages/pack/webpack/react.ts and packages/vitest-config/src/react.ts, and type-check against it
     # through tsconfig.react19.json; once every app is here, this becomes the default catalog.
     react19:
-        '@types/react': ^19.3.0
+        '@types/react': ^19.3.3
         '@types/react-dom': ^19.3.0
         react: ^19.3.1
         react-dom: ^19.3.1
@@ -440,7 +440,7 @@ overrides:
     basic-ftp: '6.2.6'
     'brace-expansion@1.1.12': '1.1.22'
     'brace-expansion@2.0.2': '2.1.8'
-    'brace-expansion@5.0.9': '5.0.13'
+    'brace-expansion@5.0.9': '5.1.2'
     'brace-expansion@^1.1.7': '1.1.22'
     'brace-expansion@^2.0.1': '2.1.8'
     'compression@1.8.1': '1.8.2'
@@ -450,7 +450,7 @@ overrides:
     'devalue@^5.8.1': '5.9.4'
     electron-windows-msix: 'github:Swiip/electron-windows-msix#f1c1f4f46439c7d94569afdedd9561d09d4a1c54'
     electron-winstaller: '^5.4.4'
-    'dompurify@3.4.16': '3.4.18'
+    'dompurify@3.4.16': '3.5.0'
     'fast-uri@^2.0.0': '2.4.8'
     'fast-uri@^2.1.0': '2.4.8'
     'fast-uri@^3.0.1': '3.1.9'
@@ -461,11 +461,11 @@ overrides:
     'http-proxy-middleware@^3.0.5': '3.0.11'
     'http-proxy-middleware@^4.1.1': '4.2.2'
     'image-size@^0.7.4': 'npm:image-size-next@1.2.2'
-    'image-size@^1.2.1': '2.1.0'
-    immer: '11.2.10'
+    'image-size@^1.2.1': '2.3.0'
+    immer: '11.2.14'
     'immutable@^4.3.7': '4.3.9'
     'immutable@^5.0.2': '5.2.1'
-    'ip-address@^9.0.5': '10.7.6'
+    'ip-address@^9.0.5': '10.7.7'
     'js-yaml@4.1.0': '4.3.2'
     'js-yaml@4.3.1': '4.3.2'
     'js-yaml@^3.13.1': '3.15.2'
@@ -495,12 +495,12 @@ overrides:
     'nanoid@4.0.2': '5.1.16'
     'nanoid@^5.0.4': '5.1.16'
     'nanoid@^5.1.2': '5.1.16'
-    'node-forge@^1': '1.4.3'
-    'node-forge@^1.3.1': '1.4.3'
+    'node-forge@^1': '1.4.4'
+    'node-forge@^1.3.1': '1.4.4'
     node-gyp: '^11.5.0'
     # @tpe/quark-client pins 9.0.5 and only imports nodemailer/lib/mail-composer, which 10.x still
     # exports. 10.0.0 only raised the minimum Node.js version to 20.
-    'nodemailer@9.0.5': '10.6.1'
+    'nodemailer@9.0.5': '10.6.2'
     'path-to-regexp@0.1.12': '0.1.13'
     'path-to-regexp@~0.1.12': '0.1.13'
     'picomatch@^2.0.4': '2.3.2'
@@ -523,30 +523,30 @@ overrides:
     'qs@~6.5.2': '6.17.1'
     'rfc2047@^2.0.1': '2.0.1'
     safe-buffer: '^5.2.1'
-    'sharp@^0.32.6': '0.35.5'
-    'sharp@^0.34.0': '0.35.5'
-    'sharp@^0.34.3': '0.35.5'
+    'sharp@^0.32.6': '0.35.6'
+    'sharp@^0.34.0': '0.35.6'
+    'sharp@^0.34.3': '0.35.6'
     # @tpe/minimum-test-set declares simple-git but runs git through child_process instead.
     'simple-git@^3.33.0': '4.1.0'
     'svgo@^3.0.0': '3.3.5'
     'svgo@^3.2.0': '3.3.5'
-    tar: '^7.5.23'
-    'tar-fs@^2.0.0': '2.1.5'
-    'tar-fs@^3.0.4': '3.1.3'
+    tar: '^7.5.24'
+    'tar-fs@^2.0.0': '2.1.6'
+    'tar-fs@^3.0.4': '3.1.4'
     terser: '^5.51.4'
     'tmp@^0.0.33': '0.2.7'
     'toml@3.0.0': '4.3.0'
     'toml@^3.0.0': '4.3.0'
     'toml@4.3.0': '5.0.1'
     'undici@6.21.1': '6.29.1'
-    'undici@^8.0.0': '8.13.1'
+    'undici@^8.0.0': '8.14.0'
     'webpack-dev-middleware@^6.1.2': '8.6.3'
     'webpack-dev-middleware@^8.0.3': '8.6.3'
     'webpack-dev-server@^4.0.0': '6.1.0'
     'websocket-driver@>=0.5.1': '0.8.2'
     'websocket-driver@^0.7.4': '0.8.2'
     whatwg-url: '^14.2.0'
-    'ws@8.18.0': '8.23.0'
+    'ws@8.18.0': '8.23.1'
     'ws@^5.2.0': '5.2.8'
     'ws@^7.4.6': '7.5.14'
     'xlsx@0.18.5': 'https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz'
