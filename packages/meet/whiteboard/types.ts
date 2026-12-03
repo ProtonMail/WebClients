@@ -12,14 +12,16 @@ export type WhiteboardEvent =
       }
     | { kind: 'cursor'; x: number; y: number; tool: 'pointer' | 'laser'; button: 'up' | 'down' }
     | { kind: 'sceneFingerprint'; fingerprint: number }
-    | { kind: 'syncRequest' }
-    | { kind: 'snapshot'; elements: ExcalidrawElement[] };
+    /** One entry per element of the requester's scene, deleted ones included. */
+    | { kind: 'syncRequest'; versions: [id: string, version: number, versionNonce: number][] }
+    /** `wanted` lists the requester's elements the holder lacks or holds older, for the requester to push back. */
+    | { kind: 'snapshot'; elements: ExcalidrawElement[]; wanted: string[] };
 
 /** `stream` is a LiveKit byte stream: no 15 KB packet limit, and the only channel for addressed snapshots. */
 export type WhiteboardChannel = 'reliable' | 'unreliable' | 'stream';
 
 export interface WhiteboardTransport {
-    send(event: WhiteboardEvent, channel: WhiteboardChannel, destinations?: string[]): Promise<void>;
+    send(event: WhiteboardEvent, channel: WhiteboardChannel, destinations: string[]): Promise<void>;
     /**
      * `payload` is the decrypted JSON of one event. `senderIdentity` is the LiveKit identity the encryption was bound
      * to, not an MLS-verified sender: any meeting member holds the key.
@@ -59,7 +61,7 @@ export interface WhiteboardSync {
         pointer: { x: number; y: number; tool: 'pointer' | 'laser' };
         button: 'up' | 'down';
     }): void;
-    /** Asks the remote holders for a snapshot, lowest identity first, the next one when none arrives in time. */
+    /** Trades missing elements with a remote holder, lowest identity first, the next one on a late or empty answer. */
     requestSync(): void;
     getDebugState(): WhiteboardDebugState;
     dispose(): void;

@@ -83,7 +83,7 @@ const createReceiver = (groupKey = { key: GROUP_KEY, epoch: 5n }) => {
 
 const sendAsRemote = async (groupKey = { key: GROUP_KEY, epoch: 5n }) => {
     const sender = createParticipant(SENDER, groupKey);
-    await sender.transport.send(cursorEvent, 'unreliable');
+    await sender.transport.send(cursorEvent, 'unreliable', ['local']);
     const [[bytes]] = sender.room.localParticipant.publishData.mock.calls;
     return bytes as Uint8Array<ArrayBuffer>;
 };
@@ -106,7 +106,9 @@ const expectDropReported = (
         )
     );
 
-const parseEnvelope = (bytes: Uint8Array<ArrayBuffer>) => JSON.parse(new TextDecoder().decode(bytes));
+const ENVELOPE_HEADER_BYTES = 9;
+const AES_GCM_IV_BYTES = 12;
+const AES_GCM_TAG_BYTES = 16;
 
 describe('createWhiteboardTransport', () => {
     afterEach(() => {
@@ -243,6 +245,21 @@ describe('createWhiteboardTransport', () => {
             expect(meetCoreClient.getGroupKey).not.toHaveBeenCalled();
         });
 
+        it('drops a version 1 JSON envelope and a truncated header', async () => {
+            const { handler, reportMeetError, meetCoreClient, receive } = createReceiver();
+            const legacyEnvelope = new TextEncoder().encode(
+                JSON.stringify({ type: PublishableDataTypes.Whiteboard, version: 1, epoch: '5', message: 'ciphertext' })
+            );
+
+            receive(legacyEnvelope);
+            receive(new Uint8Array([2, 0, 0]));
+            await new Promise((resolve) => setTimeout(resolve, 10));
+
+            expect(handler).not.toHaveBeenCalled();
+            expect(reportMeetError).not.toHaveBeenCalled();
+            expect(meetCoreClient.getGroupKey).not.toHaveBeenCalled();
+        });
+
         it('ignores data packets on other topics', async () => {
             const bytes = await sendAsRemote();
             const { handler, meetCoreClient, receive } = createParticipant('local');
@@ -312,15 +329,29 @@ describe('createWhiteboardTransport', () => {
                 topic: PublishableDataTypes.Whiteboard,
                 destinationIdentities: ['a', 'b'],
             });
-            const [[bytes]] = room.localParticipant.publishData.mock.calls;
-            const envelope = parseEnvelope(bytes);
-            expect(envelope).toEqual({
-                type: PublishableDataTypes.Whiteboard,
+            const [[bytes]] = room.localParticipant.publishData.mock.calls as [Uint8Array<ArrayBuffer>][];
+            expect(bytes[0]).toBe(2);
+            expect(new DataView(bytes.buffer, bytes.byteOffset).getBigUint64(1)).toBe(5n);
+            expect(new TextDecoder().decode(bytes)).not.toContain('pointer');
+        });
+
+        it('frames the ciphertext after a 9-byte header, without growing it', async () => {
+            const { room, transport } = createParticipant('local');
+            const event: WhiteboardEvent = {
+                kind: 'stroke',
+                id: 'é'.repeat(1_000),
                 version: 1,
-                epoch: '5',
-                message: expect.any(String),
-            });
-            expect(envelope.message).not.toContain('pointer');
+                fromIndex: 0,
+                points: [],
+            };
+
+            await transport.send(event, 'reliable', ['a']);
+
+            const [[bytes]] = room.localParticipant.publishData.mock.calls as [Uint8Array<ArrayBuffer>][];
+            const plaintextBytes = new TextEncoder().encode(JSON.stringify(event)).byteLength;
+            expect(bytes.byteLength).toBe(
+                ENVELOPE_HEADER_BYTES + AES_GCM_IV_BYTES + plaintextBytes + AES_GCM_TAG_BYTES
+            );
         });
 
         const largeEvent: WhiteboardEvent = {

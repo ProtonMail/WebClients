@@ -60,7 +60,7 @@ const makeStroke = (points: [number, number][], version: number, versionNonce = 
 const drawingAppState = (element: ExcalidrawElement) => ({ newElement: element }) as unknown as AppState;
 
 const createFakeTransport = () => {
-    const sent: { event: WhiteboardEvent; channel: WhiteboardChannel; destinations?: string[] }[] = [];
+    const sent: { event: WhiteboardEvent; channel: WhiteboardChannel; destinations: string[] }[] = [];
     let handler: ((payload: string, sender: string) => void) | undefined;
     const transport: WhiteboardTransport = {
         send: async (event, channel, destinations) => {
@@ -127,6 +127,11 @@ const createNetwork = () => {
         sync: WhiteboardSync;
     }[] = [];
     const delivered: { event: WhiteboardEvent; sender: string }[] = [];
+    let dropDelivery: (delivery: {
+        event: WhiteboardEvent;
+        channel: WhiteboardChannel;
+        sender: string;
+    }) => boolean = () => false;
     const join = (identity: string) => {
         const transport = createFakeTransport();
         const onBoardFull = vi.fn();
@@ -152,21 +157,29 @@ const createNetwork = () => {
     };
     const deliver = () => {
         for (const from of peers) {
-            for (const { event, destinations } of from.transport.sent.splice(0)) {
+            for (const { event, channel, destinations } of from.transport.sent.splice(0)) {
                 delivered.push({ event, sender: from.identity });
+                if (dropDelivery({ event, channel, sender: from.identity })) {
+                    continue;
+                }
+                // LiveKit sends to everyone when the destination list is empty.
+                const isBroadcast = destinations.length === 0;
                 for (const to of peers) {
-                    if (to !== from && (!destinations || destinations.includes(to.identity))) {
+                    if (to !== from && (isBroadcast || destinations.includes(to.identity))) {
                         to.transport.receive(event, from.identity);
                     }
                 }
             }
         }
     };
-    const runFor = (milliseconds: number) => {
+    const runFor = async (milliseconds: number) => {
         for (let elapsed = 0; elapsed < milliseconds; elapsed += 1_000) {
-            vi.advanceTimersByTime(1_000);
+            await vi.advanceTimersByTimeAsync(1_000);
             deliver();
         }
+    };
+    const setDropDelivery = (predicate: typeof dropDelivery) => {
+        dropDelivery = predicate;
     };
     const broadcast = (event: object, sender: string) => {
         for (const peer of peers) {
@@ -176,7 +189,7 @@ const createNetwork = () => {
     const sceneFingerprints = () => peers.map((peer) => peer.sync.getDebugState().sceneFingerprint);
     const syncRequests = () => delivered.filter(({ event }) => event.kind === 'syncRequest');
     const dispose = () => peers.forEach((peer) => peer.sync.dispose());
-    return { join, runFor, broadcast, delivered, sceneFingerprints, syncRequests, dispose };
+    return { join, runFor, setDropDelivery, broadcast, delivered, sceneFingerprints, syncRequests, dispose };
 };
 
 const base62Digits = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
@@ -214,22 +227,33 @@ const drawInChanges = (
     }
 };
 
-/** Alice draws in an editor; the board holds `tombstoneCount` deleted shapes, then `liveCount` live ones. */
-const openBoard = (liveCount: number, tombstoneCount: number, identities = ['alice', 'bob']) => {
-    const network = createNetwork();
-    const [alice, ...others] = identities.map(network.join);
+const attachEditor = (sync: WhiteboardSync) => {
     const editor = createFakeEditor();
-    alice.sync.attachEditor(editor.api);
+    sync.attachEditor(editor.api);
     const draw = (elements: readonly ExcalidrawElement[]) => {
         editor.api.updateScene({ elements });
-        alice.sync.handleEditorChange(editor.getElements(), idleAppState);
+        sync.handleEditorChange(editor.getElements(), idleAppState);
     };
+    return { editor, draw };
+};
+
+const liveIds = (sync: WhiteboardSync) =>
+    sync
+        .getElements()
+        .filter(({ isDeleted }) => !isDeleted)
+        .map(({ id }) => id);
+
+/** Alice draws in an editor; the board holds `tombstoneCount` deleted shapes, then `liveCount` live ones. */
+const openBoard = async (liveCount: number, tombstoneCount: number, identities = ['alice', 'bob']) => {
+    const network = createNetwork();
+    const [alice, ...others] = identities.map(network.join);
+    const { editor, draw } = attachEditor(alice.sync);
     const editElements = (ids: Set<string>, overrides: Partial<ExcalidrawElement>) =>
         draw(editor.getElements().map((element) => (ids.has(element.id) ? nextVersion(element, overrides) : element)));
     const addShapes = (shapes: readonly ExcalidrawElement[]) => drawInChanges(editor.getElements(), shapes, draw);
     draw(shapesAt(0, tombstoneCount, { isDeleted: true, version: 2 }));
     addShapes(shapesAt(tombstoneCount, liveCount));
-    network.runFor(1_000);
+    await network.runFor(1_000);
     return { network, alice, others, editor, draw, editElements, addShapes, end: tombstoneCount + liveCount };
 };
 
@@ -292,6 +316,53 @@ describe('createWhiteboardSync', () => {
             vi.advanceTimersByTime(80);
 
             expect(fake.sentOfKind('update').map(({ event }) => event.elements[0].version)).toEqual([1, 3]);
+        });
+
+        it('sends updates only to the holders, and nothing while there are none', () => {
+            const first = makeElement({ id: 'first', index: 'a0' });
+            const second = makeElement({ id: 'second', index: 'a1' });
+            const third = makeElement({ id: 'third', index: 'a2' });
+            sync.handleEditorChange([first], idleAppState);
+            vi.advanceTimersByTime(100);
+            remoteHolders = [];
+            sync.handleEditorChange([first, second], idleAppState);
+            vi.advanceTimersByTime(100);
+            remoteHolders = ['bob'];
+            sync.handleEditorChange([first, second, third], idleAppState);
+            vi.advanceTimersByTime(100);
+
+            expect(
+                fake
+                    .sentOfKind('update')
+                    .map(({ event, destinations }) => [event.elements.map(({ id }) => id), destinations])
+            ).toEqual([
+                [['first'], ['dave', 'bob', 'carol']],
+                [['third'], ['bob']],
+            ]);
+        });
+
+        it('sends the elements of a failed update again with the next update', async () => {
+            const flaky = createFakeTransport();
+            const send = flaky.transport.send;
+            let failNextUpdate = true;
+            flaky.transport.send = (event, channel, destinations) => {
+                if (event.kind === 'update' && failNextUpdate) {
+                    failNextUpdate = false;
+                    return Promise.reject(new Error('Data channel closed'));
+                }
+                return send(event, channel, destinations);
+            };
+            const flakySync = createSync(flaky.transport, () => ['bob']);
+            const first = makeElement({ id: 'first', index: 'a0' });
+            flakySync.handleEditorChange([first], idleAppState);
+            await vi.advanceTimersByTimeAsync(100);
+            flakySync.handleEditorChange([first, makeElement({ id: 'second', index: 'a1' })], idleAppState);
+            await vi.advanceTimersByTimeAsync(100);
+
+            expect(flaky.sentOfKind('update').map(({ event }) => event.elements.map(({ id }) => id))).toEqual([
+                ['first', 'second'],
+            ]);
+            flakySync.dispose();
         });
 
         it('does not echo back elements received from others', () => {
@@ -359,7 +430,7 @@ describe('createWhiteboardSync', () => {
             sync.handleEditorChange([makeElement({ id: 'from-alice', index: 'a1', versionNonce: 7 })], idleAppState);
             fake.receive({ kind: 'update', elements: [makeElement({ id: 'from-bob', index: 'a1', versionNonce: 8 })] });
 
-            fake.receive({ kind: 'syncRequest' }, 'carol');
+            fake.receive({ kind: 'syncRequest', versions: [] }, 'carol');
             carol.receive(fake.sentOfKind('snapshot')[0].event, 'alice');
 
             const describeScene = (scene: WhiteboardSync) =>
@@ -572,15 +643,29 @@ describe('createWhiteboardSync', () => {
     });
 
     describe('late joiners', () => {
-        it('answers a sync request with a snapshot addressed to the requester only, deleted elements included', () => {
+        it('answers a sync request with what the requester lacks or holds older, deleted elements included, and names what it lacks itself', () => {
             sync.handleEditorChange(
                 [
                     makeElement({ id: 'first', index: 'a0' }),
                     makeElement({ id: 'erased', index: 'a1', isDeleted: true }),
+                    makeElement({ id: 'same', index: 'a2' }),
+                    makeElement({ id: 'older-here', index: 'a3' }),
+                    makeElement({ id: 'older-there', index: 'a4', version: 3 }),
                 ],
                 idleAppState
             );
-            fake.receive({ kind: 'syncRequest' }, 'carol');
+            fake.receive(
+                {
+                    kind: 'syncRequest',
+                    versions: [
+                        ['same', 1, 1],
+                        ['older-here', 2, 5],
+                        ['older-there', 2, 5],
+                        ['only-there', 1, 1],
+                    ],
+                },
+                'carol'
+            );
 
             const snapshots = fake.sentOfKind('snapshot');
             expect(snapshots).toHaveLength(1);
@@ -589,34 +674,73 @@ describe('createWhiteboardSync', () => {
             expect(snapshots[0].event.elements.map(({ id, isDeleted }) => [id, isDeleted])).toEqual([
                 ['first', false],
                 ['erased', true],
+                ['older-there', false],
+            ]);
+            expect(snapshots[0].event.wanted).toEqual(['older-here', 'only-there']);
+        });
+
+        it('answers a requester that already holds the whole scene with one empty snapshot', () => {
+            sync.handleEditorChange([makeElement({ id: 'first' })], idleAppState);
+            fake.receive({ kind: 'syncRequest', versions: [['first', 1, 1]] }, 'carol');
+
+            expect(fake.sentOfKind('snapshot').map(({ event, destinations }) => [event, destinations])).toEqual([
+                [{ kind: 'snapshot', elements: [], wanted: [] }, ['carol']],
             ]);
         });
 
-        it('answers each requester at most once every 5 seconds, a repeated request at the end of the window', () => {
+        it('answers a requester at most once per 5 seconds, then the last request it sent meanwhile', async () => {
             sync.handleEditorChange([makeElement({ id: 'first' })], idleAppState);
-            const snapshotDestinations = () => fake.sentOfKind('snapshot').map(({ destinations }) => destinations);
+            const answeredWanted = () => fake.sentOfKind('snapshot').map(({ event }) => event.wanted);
 
-            fake.receive({ kind: 'syncRequest' }, 'carol');
-            fake.receive({ kind: 'syncRequest' }, 'dave');
-            vi.advanceTimersByTime(3_000);
-            fake.receive({ kind: 'syncRequest' }, 'carol');
-            fake.receive({ kind: 'syncRequest' }, 'carol');
-            vi.advanceTimersByTime(1_999);
-            expect(snapshotDestinations()).toEqual([['carol'], ['dave']]);
+            for (let request = 0; request < 5; request += 1) {
+                fake.receive({ kind: 'syncRequest', versions: [[`carol-${request}`, 1, 1]] }, 'carol');
+                await vi.advanceTimersByTimeAsync(999);
+            }
+            expect(answeredWanted()).toEqual([['carol-0']]);
 
-            vi.advanceTimersByTime(1);
-            expect(snapshotDestinations()).toEqual([['carol'], ['dave'], ['carol']]);
+            await vi.advanceTimersByTimeAsync(5);
+            expect(answeredWanted()).toEqual([['carol-0'], ['carol-4']]);
+            expect(fake.sentOfKind('snapshot')[1].event.elements.map(({ id }) => id)).toEqual(['first']);
 
-            vi.advanceTimersByTime(10_000);
-            expect(snapshotDestinations()).toEqual([['carol'], ['dave'], ['carol']]);
+            await vi.advanceTimersByTimeAsync(20_000);
+            expect(answeredWanted()).toHaveLength(2);
         });
 
-        it('sends no delayed snapshot once disposed', () => {
+        it('keeps the requests that arrive while its snapshot is still sending as one answer, sent once it settled', async () => {
+            const slow = createFakeTransport();
+            const send = slow.transport.send;
+            const settleStreams: (() => void)[] = [];
+            slow.transport.send = async (event, channel, destinations) => {
+                await send(event, channel, destinations);
+                if (channel === 'stream') {
+                    await new Promise<void>((resolve) => settleStreams.push(resolve));
+                }
+            };
+            const slowSync = createSync(slow.transport, () => ['carol']);
+            slowSync.handleEditorChange([makeElement({ id: 'first' })], idleAppState);
+            const answeredWanted = () => slow.sentOfKind('snapshot').map(({ event }) => event.wanted);
+
+            slow.receive({ kind: 'syncRequest', versions: [] }, 'carol');
+            slow.receive({ kind: 'syncRequest', versions: [['carol-1', 1, 1]] }, 'carol');
+            await vi.advanceTimersByTimeAsync(10_000);
+            slow.receive({ kind: 'syncRequest', versions: [['carol-2', 1, 1]] }, 'carol');
+            await vi.advanceTimersByTimeAsync(10_000);
+            expect(answeredWanted()).toEqual([[]]);
+
+            settleStreams.splice(0).forEach((settle) => settle());
+            await vi.advanceTimersByTimeAsync(0);
+            expect(answeredWanted()).toEqual([[], ['carol-2']]);
+            slowSync.dispose();
+        });
+
+        it('sends no kept answer after it was disposed', async () => {
             sync.handleEditorChange([makeElement({ id: 'first' })], idleAppState);
-            fake.receive({ kind: 'syncRequest' }, 'carol');
-            fake.receive({ kind: 'syncRequest' }, 'carol');
+            fake.receive({ kind: 'syncRequest', versions: [] }, 'carol');
+            fake.receive({ kind: 'syncRequest', versions: [] }, 'carol');
+
             sync.dispose();
-            vi.advanceTimersByTime(5_000);
+            await vi.advanceTimersByTimeAsync(10_000);
+
             expect(fake.sentOfKind('snapshot')).toHaveLength(1);
         });
 
@@ -637,7 +761,7 @@ describe('createWhiteboardSync', () => {
             const carolSync = createSync(carol.transport, () => ['alice', 'bob']);
 
             carolSync.requestSync();
-            fake.receive({ kind: 'syncRequest' }, 'carol');
+            fake.receive(carol.sentOfKind('syncRequest')[0].event, 'carol');
             const snapshots = fake.sentOfKind('snapshot');
             for (const { event } of snapshots) {
                 carol.receive(event, 'alice');
@@ -645,7 +769,7 @@ describe('createWhiteboardSync', () => {
             vi.advanceTimersByTime(10_000);
 
             expect(
-                snapshots.every(({ channel, destinations }) => channel === 'stream' && destinations?.[0] === 'carol')
+                snapshots.every(({ channel, destinations }) => channel === 'stream' && destinations[0] === 'carol')
             ).toBe(true);
             expect(snapshots.every(({ event }) => parseWhiteboardEvent(JSON.stringify(event)) !== null)).toBe(true);
             expect(carolSync.getDebugState().elements).toEqual(sync.getDebugState().elements);
@@ -656,7 +780,7 @@ describe('createWhiteboardSync', () => {
         it('asks the lowest holder first, then the next one every 5 seconds until a snapshot arrives', () => {
             sync.requestSync();
             vi.advanceTimersByTime(5_000);
-            fake.receive({ kind: 'snapshot', elements: [makeElement({ id: 'remote' })] }, 'carol');
+            fake.receive({ kind: 'snapshot', elements: [makeElement({ id: 'remote' })], wanted: [] }, 'carol');
             vi.advanceTimersByTime(10_000);
 
             expect(fake.sentOfKind('syncRequest').map(({ destinations, channel }) => [destinations, channel])).toEqual([
@@ -673,6 +797,108 @@ describe('createWhiteboardSync', () => {
 
             expect(fake.sentOfKind('syncRequest')).toHaveLength(1);
         });
+
+        describe('the open request chain, asking bob first', () => {
+            const remoteShape = () => makeElement({ id: 'remote' });
+            type Answer = { from: string; withElements: boolean; wantsLocal?: boolean } | 'none';
+            const cases: [scene: string, answer: Answer, afterMilliseconds: number, expectedNextAsked: string[]][] = [
+                ['an empty board', { from: 'bob', withElements: true }, 20_000, []],
+                ['an empty board', { from: 'bob', withElements: false }, 1_000, ['carol']],
+                ['an empty board', { from: 'carol', withElements: false }, 5_000, ['carol']],
+                ['an empty board', { from: 'carol', withElements: true }, 20_000, []],
+                ['an empty board', 'none', 5_000, ['carol']],
+                ['a board with shapes', { from: 'bob', withElements: true }, 20_000, []],
+                ['a board with shapes', { from: 'bob', withElements: false, wantsLocal: true }, 1_000, ['carol']],
+                ['a board with shapes', { from: 'bob', withElements: false }, 20_000, []],
+                ['a board with shapes', { from: 'carol', withElements: false }, 5_000, ['carol']],
+                ['a board with shapes', 'none', 5_000, ['carol']],
+            ];
+
+            it.each(cases)('on %s, after %o, asks next %#', (scene, answer, afterMilliseconds, expectedNextAsked) => {
+                if (scene === 'a board with shapes') {
+                    sync.handleEditorChange([makeElement({ id: 'local' })], idleAppState);
+                }
+                sync.requestSync();
+                if (answer !== 'none') {
+                    fake.receive(
+                        {
+                            kind: 'snapshot',
+                            elements: answer.withElements ? [remoteShape()] : [],
+                            wanted: answer.wantsLocal ? ['local'] : [],
+                        },
+                        answer.from
+                    );
+                }
+                vi.advanceTimersByTime(afterMilliseconds);
+
+                const asked = fake.sentOfKind('syncRequest').map(({ destinations }) => destinations[0]);
+                expect(asked).toEqual(['bob', ...expectedNextAsked]);
+            });
+        });
+
+        it('pushes each wanted element once however often a snapshot names it', () => {
+            sync.handleEditorChange([makeElement({ id: 'local' })], idleAppState);
+            vi.advanceTimersByTime(1_000);
+            fake.sent.splice(0);
+
+            fake.receive({ kind: 'snapshot', elements: [], wanted: ['local', 'local', 'local', 'unknown'] }, 'bob');
+
+            const pushed = fake.sentOfKind('update').flatMap(({ event }) => event.elements.map(({ id }) => id));
+            expect(pushed).toEqual(['local']);
+        });
+
+        it('asks the next holder at once when the first one opened the board at the same moment and has nothing', async () => {
+            const network = createNetwork();
+            const bob = network.join('bob');
+            bob.sync.handleEditorChange(shapesAt(0, 100), idleAppState);
+            const [alice, carol] = ['alice', 'carol'].map(network.join);
+
+            alice.sync.requestSync();
+            carol.sync.requestSync();
+            await network.runFor(4_000);
+
+            expect(liveIds(bob.sync)).toHaveLength(100);
+            expect(liveIds(carol.sync)).toEqual(liveIds(bob.sync));
+            network.dispose();
+        });
+
+        it('asks past every holder that opened at the same moment, even after a live update reached the board', async () => {
+            const network = createNetwork();
+            const zed = network.join('zed');
+            const board = shapesAt(0, 100);
+            zed.sync.handleEditorChange(board, idleAppState);
+            const [, , carol] = ['alice', 'dave', 'carol'].map(network.join);
+
+            carol.sync.requestSync();
+            await network.runFor(1_000);
+            zed.sync.handleEditorChange([...board, ...shapesAt(100, 1)], idleAppState);
+            await network.runFor(3_000);
+
+            expect(liveIds(zed.sync)).toHaveLength(101);
+            expect(liveIds(carol.sync)).toEqual(liveIds(zed.sync));
+            network.dispose();
+        });
+
+        it('answers a sync request near the byte limit in snapshots the requester accepts', () => {
+            drawInChanges([], shapesAt(0, WHITEBOARD_LIMITS.maxElements), (elements) =>
+                sync.handleEditorChange(elements, idleAppState)
+            );
+            const entryBytes = JSON.stringify(['unknown-0000000', 1, 1]).length + 1;
+            const unknownIds = Array.from(
+                { length: Math.floor((WHITEBOARD_LIMITS.maxSnapshotBytes - 100) / entryBytes) },
+                (_, position) => `unknown-${String(position).padStart(7, '0')}`
+            );
+            const syncRequest = { kind: 'syncRequest', versions: unknownIds.map((id) => [id, 1, 1]) };
+            expect(JSON.stringify(syncRequest).length).toBeGreaterThan(WHITEBOARD_LIMITS.maxSnapshotBytes - 100);
+
+            fake.receive(syncRequest, 'carol');
+
+            const answers = fake.sentOfKind('snapshot').map(({ event }) => parseWhiteboardEvent(JSON.stringify(event)));
+            expect(answers.flatMap((answer) => (answer?.kind === 'snapshot' ? answer.elements : []))).toHaveLength(
+                WHITEBOARD_LIMITS.maxElements
+            );
+            expect(answers.flatMap((answer) => (answer?.kind === 'snapshot' ? answer.wanted : []))).toEqual(unknownIds);
+        });
     });
 
     describe('drift detection', () => {
@@ -683,6 +909,34 @@ describe('createWhiteboardSync', () => {
 
             fake.receive({ kind: 'sceneFingerprint', fingerprint: 1 });
             expect(fake.sentOfKind('syncRequest')).toHaveLength(1);
+        });
+
+        it('asks the holder whose fingerprint differs, with its versions, once until that holder answers', () => {
+            sync.handleEditorChange(
+                [
+                    makeElement({ id: 'first', index: 'a0', version: 3, versionNonce: 30 }),
+                    makeElement({ id: 'erased', index: 'a1', version: 2, versionNonce: 20, isDeleted: true }),
+                ],
+                idleAppState
+            );
+            const mismatchFrom = (holder: string) => {
+                for (let count = 0; count < 3; count += 1) {
+                    fake.receive({ kind: 'sceneFingerprint', fingerprint: 1 }, holder);
+                }
+            };
+            const syncRequests = () => fake.sentOfKind('syncRequest');
+
+            mismatchFrom('dave');
+            mismatchFrom('dave');
+            expect(syncRequests().map(({ destinations }) => destinations)).toEqual([['dave']]);
+            expect(syncRequests()[0].event.versions).toEqual([
+                ['first', 3, 30],
+                ['erased', 2, 20],
+            ]);
+
+            fake.receive({ kind: 'snapshot', elements: [], wanted: [] }, 'dave');
+            mismatchFrom('dave');
+            expect(syncRequests().map(({ destinations }) => destinations)).toEqual([['dave'], ['dave']]);
         });
 
         it('starts counting again after a matching fingerprint', () => {
@@ -731,13 +985,22 @@ describe('createWhiteboardSync', () => {
             expect(elements[0]).not.toHaveProperty('customData');
         });
 
-        it('drops an update that would grow the scene beyond the element limit', () => {
-            const elements = Array.from({ length: 5_000 }, (_, index) => makeElement({ id: `element-${index}` }));
-            fake.receive({ kind: 'snapshot', elements });
-            fake.receive({ kind: 'update', elements: [makeElement({ id: 'one-too-many' })] });
+        it('keeps the 5,000 first received live elements by index then id, refusing or evicting the rest', () => {
+            const elements = Array.from({ length: 5_000 }, (_, index) =>
+                makeElement({ id: `element-${index}`, index: 'a1' })
+            );
+            fake.receive({ kind: 'snapshot', elements, wanted: [] });
+            fake.receive({ kind: 'update', elements: [makeElement({ id: 'after-the-cap', index: 'a2' })] });
 
             expect(sync.getElements()).toHaveLength(5_000);
-            expect(sync.getElements().some(({ id }) => id === 'one-too-many')).toBe(false);
+            expect(sync.getElements().map(({ id }) => id)).not.toContain('after-the-cap');
+
+            fake.receive({ kind: 'update', elements: [makeElement({ id: 'before-the-cap', index: 'a0' })] });
+
+            const ids = sync.getElements().map(({ id }) => id);
+            expect(ids).toHaveLength(5_000);
+            expect(ids[0]).toBe('before-the-cap');
+            expect(ids).not.toContain('element-999');
         });
     });
 
@@ -759,7 +1022,7 @@ describe('createWhiteboardSync', () => {
                     points: [[0, 0]],
                 },
             ],
-        ])('leaves no trace of %s clicked without dragging, and fingerprints keep matching', (_, ghost) => {
+        ])('leaves no trace of %s clicked without dragging, and fingerprints keep matching', async (_, ghost) => {
             const network = createNetwork();
             const alice = network.join('alice');
             network.join('bob');
@@ -768,13 +1031,13 @@ describe('createWhiteboardSync', () => {
             const drawn = makeElement({ id: 'drawn' });
             editor.api.updateScene({ elements: [drawn] });
             alice.sync.handleEditorChange(editor.getElements(), idleAppState);
-            network.runFor(1_000);
+            await network.runFor(1_000);
 
             editor.api.updateScene({ elements: [drawn, ghost as ExcalidrawElement] });
             alice.sync.handleEditorChange(editor.getElements(), drawingAppState(ghost as ExcalidrawElement));
             editor.api.updateScene({ elements: [drawn] });
             alice.sync.handleEditorChange(editor.getElements(), idleAppState);
-            network.runFor(60_000);
+            await network.runFor(60_000);
 
             expect(editor.getElements().map(({ id }) => id)).toEqual(['drawn']);
             expect(alice.sync.getElements().map(({ id }) => id)).toEqual(['drawn']);
@@ -785,7 +1048,7 @@ describe('createWhiteboardSync', () => {
 
         it.each(['image', 'embeddable'])(
             'keeps a locally created %s out of the scene, the updates and the fingerprint',
-            (type) => {
+            async (type) => {
                 const network = createNetwork();
                 const alice = network.join('alice');
                 network.join('bob');
@@ -799,7 +1062,7 @@ describe('createWhiteboardSync', () => {
                 } as unknown as ExcalidrawElement;
                 editor.api.updateScene({ elements: [shape, blocked] });
                 alice.sync.handleEditorChange(editor.getElements(), idleAppState);
-                network.runFor(60_000);
+                await network.runFor(60_000);
 
                 const sentIds = network.delivered.flatMap(({ event }) =>
                     event.kind === 'update' ? event.elements.map(({ id }) => id) : []
@@ -812,7 +1075,7 @@ describe('createWhiteboardSync', () => {
             }
         );
 
-        it('keeps syncing past 5,000 created elements while fewer are live, and hands the board to a late opener', () => {
+        it('keeps syncing past 5,000 created elements while fewer are live, and hands the board to a late opener', async () => {
             const network = createNetwork();
             const alice = network.join('alice');
             const bob = network.join('bob');
@@ -822,20 +1085,15 @@ describe('createWhiteboardSync', () => {
             const draw = (elements: readonly ExcalidrawElement[]) =>
                 alice.sync.handleEditorChange(elements, idleAppState);
             drawInChanges([], first, draw);
-            network.runFor(1_000);
+            await network.runFor(1_000);
             const cleared = first.map((element) => ({ ...element, isDeleted: true, version: 2 }));
             const second = Array.from({ length: 1_000 }, (_, index) => makeElement({ id: `second-${index}` }));
             drawInChanges(cleared, second, draw);
-            network.runFor(1_000);
+            await network.runFor(1_000);
             const carol = network.join('carol');
             carol.sync.requestSync();
-            network.runFor(60_000);
+            await network.runFor(60_000);
 
-            const liveIds = (peer: WhiteboardSync) =>
-                peer
-                    .getElements()
-                    .filter(({ isDeleted }) => !isDeleted)
-                    .map(({ id }) => id);
             expect(liveIds(alice.sync)).toHaveLength(1_000);
             expect(liveIds(bob.sync)).toEqual(liveIds(alice.sync));
             expect(liveIds(carol.sync)).toEqual(liveIds(alice.sync));
@@ -850,7 +1108,7 @@ describe('createWhiteboardSync', () => {
         const tombstoneCount = 1_000;
         const changedCount = 20;
         const idsAt = (from: number) => new Set(shapesAt(from, changedCount).map(({ id }) => id));
-        type Board = ReturnType<typeof openBoard>;
+        type Board = Awaited<ReturnType<typeof openBoard>>;
         const events: { name: string; run: (board: Board) => void; expectedLive: (liveCount: number) => number }[] = [
             {
                 name: 'local new live elements',
@@ -910,10 +1168,10 @@ describe('createWhiteboardSync', () => {
             )
         )(
             '%s, %s: every peer keeps the same board and nobody asks for a snapshot',
-            (_, __, liveCount, event) => {
-                const board = openBoard(liveCount, tombstoneCount);
+            async (_, __, liveCount, event) => {
+                const board = await openBoard(liveCount, tombstoneCount);
                 event.run(board);
-                board.network.runFor(60_000);
+                await board.network.runFor(60_000);
 
                 const editedCount = board.alice.sync.getElements().filter(({ x }) => x === 1).length;
                 expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
@@ -927,11 +1185,11 @@ describe('createWhiteboardSync', () => {
             30_000
         );
 
-        it('removes a shape drawn at the cap from its author editor and reports the full board', () => {
-            const board = openBoard(maxElements, 0, ['alice', 'bob', 'carol']);
+        it('removes a shape drawn at the cap from its author editor and reports the full board', async () => {
+            const board = await openBoard(maxElements, 0, ['alice', 'bob', 'carol']);
             const extra = shapeAt(board.end);
             board.draw([...board.editor.getElements(), extra]);
-            board.network.runFor(120_000);
+            await board.network.runFor(120_000);
 
             expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
             expect(board.network.syncRequests()).toEqual([]);
@@ -941,11 +1199,11 @@ describe('createWhiteboardSync', () => {
             board.network.dispose();
         }, 30_000);
 
-        it('returns a shape revived by undo at the cap to its tombstone in the author editor', () => {
-            const board = openBoard(maxElements, 1);
+        it('returns a shape revived by undo at the cap to its tombstone in the author editor', async () => {
+            const board = await openBoard(maxElements, 1);
             const [tombstone] = board.editor.getElements();
             board.editElements(new Set([tombstone.id]), { isDeleted: false });
-            board.network.runFor(60_000);
+            await board.network.runFor(60_000);
 
             expect(board.editor.getElements()[0]).toBe(tombstone);
             expect(countLive(board.alice.sync)).toBe(maxElements);
@@ -955,11 +1213,11 @@ describe('createWhiteboardSync', () => {
             board.network.dispose();
         }, 30_000);
 
-        it('keeps a paste that crosses the cap up to the cap on every peer and in the author editor', () => {
-            const board = openBoard(maxElements - 200, 0);
+        it('keeps a paste that crosses the cap up to the cap on every peer and in the author editor', async () => {
+            const board = await openBoard(maxElements - 200, 0);
             const pasted = shapesAt(board.end, 201);
             board.draw([...board.editor.getElements(), ...pasted]);
-            board.network.runFor(60_000);
+            await board.network.runFor(60_000);
 
             expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
             expect(board.network.syncRequests()).toEqual([]);
@@ -973,17 +1231,17 @@ describe('createWhiteboardSync', () => {
             board.network.dispose();
         }, 30_000);
 
-        it('converges when undoing a clear would revive more shapes than the cap, late opener included', () => {
-            const board = openBoard(4_000, 0);
+        it('converges when undoing a clear would revive more shapes than the cap, late opener included', async () => {
+            const board = await openBoard(4_000, 0);
             const cleared = new Set(board.editor.getElements().map(({ id }) => id));
             board.editElements(cleared, { isDeleted: true });
-            board.network.runFor(1_000);
+            await board.network.runFor(1_000);
             board.addShapes(shapesAt(board.end, 2_000));
-            board.network.runFor(1_000);
+            await board.network.runFor(1_000);
             board.editElements(cleared, { isDeleted: false });
-            board.network.runFor(1_000);
+            await board.network.runFor(1_000);
             board.network.join('carol').sync.requestSync();
-            board.network.runFor(120_000);
+            await board.network.runFor(120_000);
 
             expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
             expect(board.network.syncRequests().map(({ sender }) => sender)).toEqual(['carol']);
@@ -1005,20 +1263,20 @@ describe('createWhiteboardSync', () => {
                 originalText: text,
             });
         const overLimitText = 'x'.repeat(200 * 1024);
-        const sentIds = (board: ReturnType<typeof openBoard>) =>
+        const sentIds = (board: Awaited<ReturnType<typeof openBoard>>) =>
             board.network.delivered.flatMap(({ event }) =>
                 event.kind === 'update' ? event.elements.map(({ id }) => id) : []
             );
-        const peerTexts = (board: ReturnType<typeof openBoard>, id: string) =>
+        const peerTexts = (board: Awaited<ReturnType<typeof openBoard>>, id: string) =>
             [board.alice, ...board.others].map(({ sync }) => sync.getElements().find((element) => element.id === id));
 
-        it('keeps a new text over 256 KB out of its author scene and editor, sends nothing and warns once', () => {
-            const board = openBoard(1, 0);
+        it('keeps a new text over 256 KB out of its author scene and editor, sends nothing and warns once', async () => {
+            const board = await openBoard(1, 0);
             const text = textAt(board.end, overLimitText);
             expect(serializedBytes(text)).toBeGreaterThan(maxChangeBytes);
 
             board.draw([...board.editor.getElements(), text]);
-            board.network.runFor(60_000);
+            await board.network.runFor(60_000);
 
             expect(board.editor.getElements().map(({ id }) => id)).not.toContain(text.id);
             expect(board.alice.sync.getElements().map(({ id }) => id)).not.toContain(text.id);
@@ -1030,14 +1288,14 @@ describe('createWhiteboardSync', () => {
             board.network.dispose();
         });
 
-        it('returns a text edited to over 256 KB to its last sent version in the editor and on every peer', () => {
-            const board = openBoard(1, 0);
+        it('returns a text edited to over 256 KB to its last sent version in the editor and on every peer', async () => {
+            const board = await openBoard(1, 0);
             const text = textAt(board.end, 'hello');
             board.draw([...board.editor.getElements(), text]);
-            board.network.runFor(1_000);
+            await board.network.runFor(1_000);
 
             board.editElements(new Set([text.id]), { text: overLimitText, originalText: overLimitText });
-            board.network.runFor(60_000);
+            await board.network.runFor(60_000);
 
             expect(board.editor.getElements().find(({ id }) => id === text.id)).toMatchObject({
                 text: 'hello',
@@ -1050,22 +1308,22 @@ describe('createWhiteboardSync', () => {
             board.network.dispose();
         });
 
-        it('refuses a paste of new shapes adding over 256 KB in full, and lets a smaller paste through', () => {
-            const board = openBoard(1, 0);
+        it('refuses a paste of new shapes adding over 256 KB in full, and lets a smaller paste through', async () => {
+            const board = await openBoard(1, 0);
             const largePaste = shapesAt(board.end, 1_000);
             const smallPaste = shapesAt(board.end + 1_000, 100);
             expect(serializedBytes(largePaste)).toBeGreaterThan(maxChangeBytes);
             expect(serializedBytes(smallPaste)).toBeLessThan(maxChangeBytes);
 
             board.draw([...board.editor.getElements(), ...largePaste]);
-            board.network.runFor(1_000);
+            await board.network.runFor(1_000);
 
             expect(board.editor.getElements()).toHaveLength(1);
             expect(countLive(board.alice.sync)).toBe(1);
             expect(countLive(board.others[0].sync)).toBe(1);
 
             board.draw([...board.editor.getElements(), ...smallPaste]);
-            board.network.runFor(60_000);
+            await board.network.runFor(60_000);
 
             expect(board.editor.getElements()).toHaveLength(101);
             expect(countLive(board.alice.sync)).toBe(101);
@@ -1076,14 +1334,14 @@ describe('createWhiteboardSync', () => {
             board.network.dispose();
         });
 
-        it('lets its author shorten and delete a text over 256 KB received from another client', () => {
-            const board = openBoard(1, 0);
+        it('lets its author shorten and delete a text over 256 KB received from another client', async () => {
+            const board = await openBoard(1, 0);
             const text = textAt(board.end, overLimitText);
             board.network.broadcast({ kind: 'update', elements: [text] }, 'dave');
             const shortened = overLimitText.slice(10);
 
             board.editElements(new Set([text.id]), { text: shortened, originalText: shortened });
-            board.network.runFor(1_000);
+            await board.network.runFor(1_000);
 
             expect(peerTexts(board, text.id).map((element) => element?.type === 'text' && element.text)).toEqual([
                 shortened,
@@ -1091,7 +1349,7 @@ describe('createWhiteboardSync', () => {
             ]);
 
             board.editElements(new Set([text.id]), { isDeleted: true });
-            board.network.runFor(60_000);
+            await board.network.runFor(60_000);
 
             expect(peerTexts(board, text.id).map((element) => element?.isDeleted)).toEqual([true, true]);
             expect(board.alice.onContentTooLarge).not.toHaveBeenCalled();
@@ -1100,15 +1358,15 @@ describe('createWhiteboardSync', () => {
             board.network.dispose();
         });
 
-        it('lets its author delete a text over 256 KB whose new random nonce has more digits', () => {
-            const board = openBoard(1, 0);
+        it('lets its author delete a text over 256 KB whose new random nonce has more digits', async () => {
+            const board = await openBoard(1, 0);
             const text = { ...textAt(board.end, overLimitText), versionNonce: 12_345_678 };
             board.network.broadcast({ kind: 'update', elements: [text] }, 'dave');
             const deleted = { ...text, isDeleted: true, version: text.version + 1, versionNonce: 1_987_654_321 };
             expect(serializedBytes(deleted)).toBeGreaterThan(serializedBytes(text));
 
             board.draw(board.editor.getElements().map((element) => (element.id === text.id ? deleted : element)));
-            board.network.runFor(60_000);
+            await board.network.runFor(60_000);
 
             expect(peerTexts(board, text.id).map((element) => element?.isDeleted)).toEqual([true, true]);
             expect(board.alice.onContentTooLarge).not.toHaveBeenCalled();
@@ -1117,18 +1375,18 @@ describe('createWhiteboardSync', () => {
             board.network.dispose();
         });
 
-        it('returns a text deleted with over 256 KB of content to its last sent version', () => {
-            const board = openBoard(1, 0);
+        it('returns a text deleted with over 256 KB of content to its last sent version', async () => {
+            const board = await openBoard(1, 0);
             const text = textAt(board.end, 'hello');
             board.draw([...board.editor.getElements(), text]);
-            board.network.runFor(1_000);
+            await board.network.runFor(1_000);
             const whitespace = ' '.repeat(200 * 1024);
             expect(serializedBytes({ ...text, text: whitespace, originalText: whitespace })).toBeGreaterThan(
                 maxChangeBytes
             );
 
             board.editElements(new Set([text.id]), { text: whitespace, originalText: whitespace, isDeleted: true });
-            board.network.runFor(60_000);
+            await board.network.runFor(60_000);
 
             expect(board.editor.getElements().find(({ id }) => id === text.id)).toMatchObject({
                 text: 'hello',
@@ -1142,14 +1400,14 @@ describe('createWhiteboardSync', () => {
             board.network.dispose();
         });
 
-        it('lets edits and undo revivals of 1,000 shapes through in one change each', () => {
-            const board = openBoard(1_000, 1_000);
+        it('lets edits and undo revivals of 1,000 shapes through in one change each', async () => {
+            const board = await openBoard(1_000, 1_000);
             const tombstoneIds = new Set(shapesAt(0, 1_000).map(({ id }) => id));
             const liveIds = new Set(shapesAt(1_000, 1_000).map(({ id }) => id));
 
             board.editElements(liveIds, { x: 1 });
             board.editElements(tombstoneIds, { isDeleted: false });
-            board.network.runFor(60_000);
+            await board.network.runFor(60_000);
 
             expect(countLive(board.alice.sync)).toBe(2_000);
             expect(countLive(board.others[0].sync)).toBe(2_000);
@@ -1159,6 +1417,117 @@ describe('createWhiteboardSync', () => {
             expect(board.network.syncRequests()).toEqual([]);
             board.network.dispose();
         });
+    });
+
+    describe('repairing diverged boards', () => {
+        const { maxElements } = WHITEBOARD_LIMITS;
+        const sameFingerprint = (network: ReturnType<typeof createNetwork>) =>
+            new Set(network.sceneFingerprints()).size === 1;
+
+        it('converges two boards that each pasted 2,600 shapes at the same moment on 5,000, late opener included', async () => {
+            const network = createNetwork();
+            const [alice, bob] = ['alice', 'bob'].map(network.join);
+            const aliceEditor = attachEditor(alice.sync);
+            const bobEditor = attachEditor(bob.sync);
+            const pastedCount = 2_600;
+            const pasteAt = (parity: number) =>
+                Array.from({ length: pastedCount }, (_, offset) => shapeAt(2 * offset + parity));
+            drawInChanges([], pasteAt(0), aliceEditor.draw);
+            drawInChanges([], pasteAt(1), bobEditor.draw);
+            await network.runFor(30_000);
+
+            const firstShapeIds = Array.from({ length: maxElements }, (_, position) => `shape-${position}`);
+            expect(sameFingerprint(network)).toBe(true);
+            expect(liveIds(alice.sync)).toEqual(firstShapeIds);
+            expect(liveIds(bob.sync)).toEqual(firstShapeIds);
+            expect(bobEditor.editor.getElements().map(({ id }) => id)).toEqual(
+                bob.sync.getElements().map(({ id }) => id)
+            );
+
+            network.join('carol').sync.requestSync();
+            await network.runFor(3_000);
+            expect(sameFingerprint(network)).toBe(true);
+            network.dispose();
+        }, 30_000);
+
+        it('repairs an undo of a 2,600-shape paste on holders that lost most of its deletions', async () => {
+            const network = createNetwork();
+            const [ann, hal, zed] = ['ann', 'hal', 'zed'].map(network.join);
+            const { editor, draw } = attachEditor(zed.sync);
+            drawInChanges([], shapesAt(0, 2_600), draw);
+            await network.runFor(1_000);
+            let reliableSends = 0;
+            network.setDropDelivery(
+                ({ channel, sender }) => sender === 'zed' && channel === 'reliable' && reliableSends++ % 6 !== 0
+            );
+            draw(editor.getElements().map((element) => nextVersion(element, { isDeleted: true })));
+            await network.runFor(1_000);
+            network.setDropDelivery(() => false);
+            expect(countLive(ann.sync)).toBeGreaterThan(1_000);
+
+            await network.runFor(30_000);
+
+            expect(sameFingerprint(network)).toBe(true);
+            expect([ann, hal, zed].map(({ sync }) => countLive(sync))).toEqual([0, 0, 0]);
+            network.dispose();
+        }, 30_000);
+
+        it('pushes a shape only the requester holds to the holder it syncs with', async () => {
+            const network = createNetwork();
+            const [alice, bob] = ['alice', 'bob'].map(network.join);
+            network.setDropDelivery(() => true);
+            alice.sync.handleEditorChange([shapeAt(0)], idleAppState);
+            await network.runFor(1_000);
+            network.setDropDelivery(() => false);
+
+            alice.sync.requestSync();
+            await network.runFor(2_000);
+
+            expect(bob.sync.getElements().map(({ id }) => id)).toEqual(['shape-0']);
+            expect(sameFingerprint(network)).toBe(true);
+            network.dispose();
+        });
+
+        it('repairs a lost update on boards holding more deleted shapes than an event may carry elements', async () => {
+            const board = await openBoard(0, WHITEBOARD_LIMITS.maxElementsPerEvent + 1);
+            const [bob] = board.others;
+            board.network.setDropDelivery(({ event }) => event.kind === 'update');
+            board.addShapes(shapesAt(board.end, 1));
+            await board.network.runFor(1_000);
+            board.network.setDropDelivery(() => false);
+            expect(liveIds(bob.sync)).toEqual([]);
+
+            await board.network.runFor(30_000);
+
+            expect(liveIds(bob.sync)).toEqual([`shape-${board.end}`]);
+            expect(sameFingerprint(board.network)).toBe(true);
+            board.network.dispose();
+        }, 30_000);
+
+        it('converges two full boards holding different shapes on the 5,000 first by index then id', async () => {
+            const network = createNetwork();
+            const [alice, bob] = ['alice', 'bob'].map(network.join);
+            const fullBoardOf = (owner: string) =>
+                Array.from({ length: maxElements }, (_, position) => shapeAt(position, { id: `${owner}-${position}` }));
+            network.setDropDelivery(() => true);
+            drawInChanges([], fullBoardOf('alice'), (elements) =>
+                alice.sync.handleEditorChange(elements, idleAppState)
+            );
+            drawInChanges([], fullBoardOf('bob'), (elements) => bob.sync.handleEditorChange(elements, idleAppState));
+            await network.runFor(1_000);
+            network.setDropDelivery(() => false);
+
+            await network.runFor(30_000);
+
+            const firstByIndexThenId = Array.from({ length: maxElements / 2 }, (_, position) => [
+                `alice-${position}`,
+                `bob-${position}`,
+            ]).flat();
+            expect(sameFingerprint(network)).toBe(true);
+            expect(liveIds(alice.sync)).toEqual(firstByIndexThenId);
+            expect(liveIds(bob.sync)).toEqual(firstByIndexThenId);
+            network.dispose();
+        }, 30_000);
     });
 
     describe('with the editor attached', () => {

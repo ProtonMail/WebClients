@@ -4,6 +4,7 @@ import type { ExcalidrawElement, ExcalidrawFreeDrawElement } from '@excalidraw/e
 import type { AppState, Collaborator, ExcalidrawImperativeAPI, SocketId } from '@excalidraw/excalidraw/types';
 
 import { SECOND } from '@proton/shared/lib/constants';
+import { wait } from '@proton/shared/lib/helpers/promise';
 
 import { isBlockedElement, isReceivableElement, parseWhiteboardEvent } from './parseWhiteboardEvent';
 import {
@@ -82,11 +83,7 @@ const compareByIndex = (first: ExcalidrawElement, second: ExcalidrawElement) => 
 
 const isLive = (element: ExcalidrawElement | undefined) => element !== undefined && !element.isDeleted;
 
-/**
- * The sender and every receiver keep only the changes this admits, so their scene fingerprints match: edits and deletions
- * always, a change that makes an element live (new, or revived by undo) only while the scene stays within the limit.
- */
-const admitElements = (
+const admitLocalChanges = (
     scene: ReadonlyMap<string, ExcalidrawElement>,
     changes: readonly ExcalidrawElement[]
 ): ExcalidrawElement[] => {
@@ -97,16 +94,29 @@ const admitElements = (
     for (const change of changes) {
         liveCount -= Number(!isLive(change) && isLive(scene.get(change.id)));
     }
-    return changes.filter((change) => {
-        if (!isLive(change) || isLive(scene.get(change.id))) {
-            return true;
-        }
-        if (liveCount >= WHITEBOARD_LIMITS.maxElements) {
-            return false;
-        }
-        liveCount += 1;
-        return true;
-    });
+    const madeLive = changes.filter((change) => isLive(change) && !isLive(scene.get(change.id))).sort(compareByIndex);
+    const refused = new Set(madeLive.slice(Math.max(0, WHITEBOARD_LIMITS.maxElements - liveCount)));
+    return changes.filter((change) => !refused.has(change));
+};
+
+const findIdsPastCapByIndex = (
+    scene: ReadonlyMap<string, ExcalidrawElement>,
+    changes: readonly ExcalidrawElement[]
+): Set<string> => {
+    const changed = new Map(scene);
+    for (const change of changes) {
+        changed.set(change.id, change);
+    }
+    const live = [...changed.values()].filter(isLive);
+    if (live.length <= WHITEBOARD_LIMITS.maxElements) {
+        return new Set();
+    }
+    return new Set(
+        live
+            .sort(compareByIndex)
+            .slice(WHITEBOARD_LIMITS.maxElements)
+            .map(({ id }) => id)
+    );
 };
 
 const withBookkeepingOf = (element: ExcalidrawElement, change: ExcalidrawElement) => ({
@@ -153,7 +163,9 @@ const findOversizedChanges = (
     return oversized;
 };
 
-const isRemoteNewer = (remote: ExcalidrawElement, local: ExcalidrawElement) =>
+type ElementVersion = Pick<ExcalidrawElement, 'version' | 'versionNonce'>;
+
+const isRemoteNewer = (remote: ElementVersion, local: ElementVersion) =>
     remote.version > local.version || (remote.version === local.version && remote.versionNonce < local.versionNonce);
 
 const getExtent = (points: readonly FreeDrawPoint[], axis: 0 | 1) => {
@@ -193,15 +205,18 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
     const collaborators = new Map<SocketId, Collaborator>();
     const collaboratorTimeouts = new Map<string, ReturnType<typeof setTimeout>>();
     const fingerprintMismatches = new Map<string, number>();
-    const snapshotThrottles = new Map<string, ReturnType<typeof createThrottle>>();
+    const syncRequestTimes = new Map<string, number>();
+    const answerWindows = new Map<string, { pendingVersions?: [string, number, number][] }>();
     let editor: ExcalidrawImperativeAPI | null = null;
     let activeStroke: { id: string; sentPointCount: number } | null = null;
     let pendingPointer: { x: number; y: number; tool: 'pointer' | 'laser'; button: 'up' | 'down' } | null = null;
-    let syncRequestTimeout: ReturnType<typeof setTimeout> | undefined;
+    let pendingSyncRequest:
+        | { holder: string; askedWithEmptyBoard: boolean; askNext: () => void; timeout: ReturnType<typeof setTimeout> }
+        | undefined;
 
     const getElements = () => [...scene.values()].sort(compareByIndex);
 
-    const sendWithoutRetry = (event: WhiteboardEvent, channel: WhiteboardChannel, destinations?: string[]) => {
+    const sendWithoutRetry = (event: WhiteboardEvent, channel: WhiteboardChannel, destinations: string[]) => {
         transport.send(event, channel, destinations).catch(() => undefined);
     };
 
@@ -217,8 +232,13 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
         for (const element of elements) {
             sentVersions.set(element.id, element.version);
         }
+        const holders = options.getRemoteHolders();
+        // LiveKit sends to everyone when the destination list is empty.
+        if (holders.length === 0) {
+            return;
+        }
         for (const chunk of splitBySerializedSize(elements, maxUpdateElementBytes)) {
-            transport.send({ kind: 'update', elements: chunk }, 'reliable').catch(() => {
+            transport.send({ kind: 'update', elements: chunk }, 'reliable', holders).catch(() => {
                 for (const element of chunk) {
                     if (sentVersions.get(element.id) === element.version) {
                         sentVersions.delete(element.id);
@@ -289,19 +309,23 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
     };
 
     const applyRemoteElements = (receivedElements: readonly ExcalidrawElement[]) => {
-        const remoteElements = admitElements(
-            scene,
-            receivedElements.filter((remote) => {
-                const local = scene.get(remote.id);
-                return !local || previewIds.has(remote.id) || isRemoteNewer(remote, local);
-            })
-        );
+        const newerElements = receivedElements.filter((remote) => {
+            const local = scene.get(remote.id);
+            return !local || previewIds.has(remote.id) || isRemoteNewer(remote, local);
+        });
+        const idsPastCap = findIdsPastCapByIndex(scene, newerElements);
+        for (const id of idsPastCap) {
+            scene.delete(id);
+            sentVersions.delete(id);
+            previewIds.delete(id);
+        }
+        const remoteElements = newerElements.filter(({ id }) => !idsPastCap.has(id));
         const remoteIds = new Set(remoteElements.map((element) => element.id));
         if (editor) {
             const reconciled = reconcileElements(
                 editor
                     .getSceneElementsIncludingDeleted()
-                    .filter((element) => !(previewIds.has(element.id) && remoteIds.has(element.id))),
+                    .filter(({ id }) => !idsPastCap.has(id) && !(previewIds.has(id) && remoteIds.has(id))),
                 remoteElements as RemoteExcalidrawElement[],
                 editor.getAppState()
             );
@@ -364,21 +388,33 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
 
     const getSceneFingerprint = () => hashElementsVersion(getElements());
 
-    const stopSyncRequest = () => clearTimeout(syncRequestTimeout);
+    const stopSyncRequest = () => {
+        clearTimeout(pendingSyncRequest?.timeout);
+        pendingSyncRequest = undefined;
+    };
 
-    const askHolder = (holders: string[], position: number) => {
+    const sendSyncRequest = (holder: string) => {
+        syncRequestTimes.set(holder, Date.now());
+        const versions = getElements().map(({ id, version, versionNonce }): [string, number, number] => [
+            id,
+            version,
+            versionNonce,
+        ]);
+        sendWithoutRetry({ kind: 'syncRequest', versions }, 'reliable', [holder]);
+    };
+
+    const askHolder = (holders: string[], position: number, askedWithEmptyBoard: boolean) => {
+        stopSyncRequest();
         const holder = holders[position];
         if (holder === undefined) {
             return;
         }
-        sendWithoutRetry({ kind: 'syncRequest' }, 'reliable', [holder]);
-        syncRequestTimeout = setTimeout(() => askHolder(holders, position + 1), staleMilliseconds);
+        sendSyncRequest(holder);
+        const askNext = () => askHolder(holders, position + 1, askedWithEmptyBoard);
+        pendingSyncRequest = { holder, askedWithEmptyBoard, askNext, timeout: setTimeout(askNext, staleMilliseconds) };
     };
 
-    const requestSync = () => {
-        stopSyncRequest();
-        askHolder([...options.getRemoteHolders()].sort(), 0);
-    };
+    const requestSync = () => askHolder([...options.getRemoteHolders()].sort(), 0, scene.size === 0);
 
     const handleSceneFingerprint = (sender: string, fingerprint: number) => {
         if (fingerprint === getSceneFingerprint()) {
@@ -390,14 +426,63 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
             fingerprintMismatches.set(sender, mismatches);
             return;
         }
-        fingerprintMismatches.clear();
-        requestSync();
+        fingerprintMismatches.delete(sender);
+        const isAwaitingAnswer = Date.now() - (syncRequestTimes.get(sender) ?? -Infinity) < staleMilliseconds;
+        if (!isAwaitingAnswer) {
+            sendSyncRequest(sender);
+        }
     };
 
-    const sendSnapshot = (requester: string) => {
-        const chunks = splitBySerializedSize(getElements(), maxSnapshotElementBytes, WHITEBOARD_LIMITS.maxElements);
-        for (const elements of chunks.length > 0 ? chunks : [[]]) {
-            sendWithoutRetry({ kind: 'snapshot', elements }, 'stream', [requester]);
+    const answerSyncRequest = (requester: string, versions: [string, number, number][]) => {
+        const openWindow = answerWindows.get(requester);
+        if (openWindow) {
+            openWindow.pendingVersions = versions;
+            return;
+        }
+        const requesterVersions = new Map(
+            versions.map(([id, version, versionNonce]) => [id, { version, versionNonce }])
+        );
+        const missing = getElements().filter((element) => {
+            const theirs = requesterVersions.get(element.id);
+            return !theirs || isRemoteNewer(element, theirs);
+        });
+        const wanted = versions
+            .filter(([id, version, versionNonce]) => {
+                const mine = scene.get(id);
+                return !mine || isRemoteNewer({ version, versionNonce }, mine);
+            })
+            .map(([id]) => id);
+        const chunks = splitBySerializedSize(
+            missing,
+            maxSnapshotElementBytes - getSerializedBytes(wanted),
+            WHITEBOARD_LIMITS.maxElements
+        );
+        const atLeastOneChunk = chunks.length > 0 ? chunks : [[]];
+        const events = atLeastOneChunk.map((elements, position): WhiteboardEvent => ({
+            kind: 'snapshot',
+            elements,
+            wanted: position === 0 ? wanted : [],
+        }));
+        answerWindows.set(requester, {});
+        void Promise.all([
+            Promise.allSettled(events.map((event) => transport.send(event, 'stream', [requester]))),
+            wait(staleMilliseconds),
+        ]).then(() => {
+            const pendingVersions = answerWindows.get(requester)?.pendingVersions;
+            answerWindows.delete(requester);
+            if (pendingVersions) {
+                answerSyncRequest(requester, pendingVersions);
+            }
+        });
+    };
+
+    const pushWantedElements = (holder: string, wanted: readonly string[]) => {
+        const elements = [...new Set(wanted)].flatMap((id) => {
+            const element = scene.get(id);
+            return element ? [{ ...element }] : [];
+        });
+        for (const chunk of splitBySerializedSize(elements, maxUpdateElementBytes)) {
+            sendWithoutRetry({ kind: 'update', elements: chunk }, 'reliable', [holder]);
         }
     };
 
@@ -411,8 +496,19 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
                 applyRemoteElements(event.elements);
                 return;
             case 'snapshot':
-                stopSyncRequest();
+                // An empty answer proves the boards matched only when the chain started with shapes and the holder wants none of them.
+                if (
+                    sender === pendingSyncRequest?.holder &&
+                    event.elements.length === 0 &&
+                    (pendingSyncRequest.askedWithEmptyBoard || event.wanted.length > 0)
+                ) {
+                    pendingSyncRequest.askNext();
+                } else if (event.elements.length > 0 || sender === pendingSyncRequest?.holder) {
+                    stopSyncRequest();
+                }
+                syncRequestTimes.delete(sender);
                 applyRemoteElements(event.elements);
+                pushWantedElements(sender, event.wanted);
                 return;
             case 'stroke':
                 applyStroke(event.id, event.version, event.fromIndex, event.points);
@@ -423,15 +519,9 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
             case 'sceneFingerprint':
                 handleSceneFingerprint(sender, event.fingerprint);
                 return;
-            case 'syncRequest': {
-                let snapshotThrottle = snapshotThrottles.get(sender);
-                if (!snapshotThrottle) {
-                    snapshotThrottle = createThrottle(staleMilliseconds, () => sendSnapshot(sender));
-                    snapshotThrottles.set(sender, snapshotThrottle);
-                }
-                snapshotThrottle.schedule();
+            case 'syncRequest':
+                answerSyncRequest(sender, event.versions);
                 return;
-            }
             default: {
                 const unhandled: never = event;
                 return unhandled;
@@ -474,7 +564,7 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
         }
         const oversized = findOversizedChanges(scene, changes);
         const fitting = changes.filter((change) => !oversized.has(change));
-        const admitted = admitElements(scene, fitting);
+        const admitted = admitLocalChanges(scene, fitting);
         for (const element of admitted) {
             scene.set(element.id, element);
         }
@@ -538,10 +628,7 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
             unsubscribe();
             clearInterval(sceneFingerprintInterval);
             stopSyncRequest();
-            for (const snapshotThrottle of snapshotThrottles.values()) {
-                snapshotThrottle.cancel();
-            }
-            snapshotThrottles.clear();
+            answerWindows.clear();
             updateThrottle.cancel();
             strokeThrottle.cancel();
             pointerThrottle.cancel();

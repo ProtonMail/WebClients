@@ -502,6 +502,31 @@ describe('useChat', () => {
             });
         });
 
+        it('should leave whiteboard packets to the whiteboard without decoding them as chat', async () => {
+            const room = createMockRoom();
+            useRoomContextMock.mockReturnValue(room);
+
+            const store = createStore();
+            const decodeChat = vi.fn();
+            const client = createMeetCoreClient({ decodeChat });
+
+            renderHook(() => useChat(), { wrapper: createWrapper(store, client) });
+
+            const handler = getDataReceivedHandler(room) as (
+                payload: Uint8Array<ArrayBuffer>,
+                participant: RemoteParticipant,
+                kind: unknown,
+                topic: string
+            ) => Promise<void>;
+
+            await act(async () => {
+                await handler(new Uint8Array([2, 0, 0, 0, 0, 0, 0, 0, 1, 255]), participant, undefined, 'whiteboard');
+            });
+
+            expect(decodeChat).not.toHaveBeenCalled();
+            expect(getMessages(store)).toEqual([]);
+        });
+
         it('should remove a reaction for an unreact event', async () => {
             const room = createMockRoom();
             useRoomContextMock.mockReturnValue(room);

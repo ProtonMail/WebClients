@@ -29,8 +29,8 @@ export const useIsRecordingInProgressReceiver = () => {
     participantsMapRef.current = participantsMap;
 
     const handleDataReceive = useCallback(
-        async (payload: Uint8Array<ArrayBuffer>, participant?: RemoteParticipant) => {
-            if (!participant || !payload) {
+        async (payload: Uint8Array<ArrayBuffer>, participant?: RemoteParticipant, _kind?: unknown, topic?: string) => {
+            if (!participant || !payload || topic === PublishableDataTypes.Whiteboard) {
                 return;
             }
 

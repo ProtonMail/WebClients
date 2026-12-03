@@ -16,7 +16,10 @@ const padded = (event: object, length: number) => {
 
 describe('parseWhiteboardEvent', () => {
     it('parses every event kind', () => {
-        expect(parseWhiteboardEvent('{"kind":"syncRequest"}')).toEqual({ kind: 'syncRequest' });
+        expect(parseWhiteboardEvent('{"kind":"syncRequest","versions":[["shape",2,7]]}')).toEqual({
+            kind: 'syncRequest',
+            versions: [['shape', 2, 7]],
+        });
         expect(parseWhiteboardEvent('{"kind":"sceneFingerprint","fingerprint":42}')).toEqual({
             kind: 'sceneFingerprint',
             fingerprint: 42,
@@ -35,9 +38,12 @@ describe('parseWhiteboardEvent', () => {
             fromIndex: 2,
             points: [[1, 2]],
         });
-        expect(parseWhiteboardEvent(JSON.stringify({ kind: 'snapshot', elements: [rectangle] }))).toMatchObject({
+        expect(
+            parseWhiteboardEvent(JSON.stringify({ kind: 'snapshot', elements: [rectangle], wanted: ['other'] }))
+        ).toMatchObject({
             kind: 'snapshot',
             elements: [{ id: 'shape', type: 'rectangle' }],
+            wanted: ['other'],
         });
     });
 
@@ -61,6 +67,14 @@ describe('parseWhiteboardEvent', () => {
         ],
         ['a stroke with a negative start index', '{"kind":"stroke","id":"s","version":1,"fromIndex":-1,"points":[]}'],
         ['an update without elements', '{"kind":"update"}'],
+        ['a sync request without versions', '{"kind":"syncRequest"}'],
+        ['a sync request with a numeric id', '{"kind":"syncRequest","versions":[[1,2,3]]}'],
+        ['a sync request with a version that is not a number', '{"kind":"syncRequest","versions":[["s","2",3]]}'],
+        ['a sync request with a non-finite nonce', '{"kind":"syncRequest","versions":[["s",2,1e999]]}'],
+        ['a sync request with a version missing its nonce', '{"kind":"syncRequest","versions":[["s",2]]}'],
+        ['a sync request with versions keyed by id', '{"kind":"syncRequest","versions":{"s":[2,3]}}'],
+        ['a snapshot without the wanted list', JSON.stringify({ kind: 'snapshot', elements: [rectangle] })],
+        ['a snapshot wanting a numeric id', JSON.stringify({ kind: 'snapshot', elements: [rectangle], wanted: [1] })],
         [
             'an update with an element missing its version',
             JSON.stringify({ kind: 'update', elements: [{ ...rectangle, version: undefined }] }),
@@ -77,21 +91,33 @@ describe('parseWhiteboardEvent', () => {
         const createElements = (count: number) =>
             Array.from({ length: count }, (_, index) => ({ ...rectangle, id: `shape-${index}`, index: null }));
         const parseSnapshot = (elements: object[]) =>
-            parseWhiteboardEvent(JSON.stringify({ kind: 'snapshot', elements }));
+            parseWhiteboardEvent(JSON.stringify({ kind: 'snapshot', elements, wanted: [] }));
 
         const atBound = parseSnapshot(createElements(WHITEBOARD_LIMITS.maxElementsPerEvent));
         expect(atBound?.kind === 'snapshot' && atBound.elements).toHaveLength(WHITEBOARD_LIMITS.maxElementsPerEvent);
         expect(parseSnapshot(createElements(WHITEBOARD_LIMITS.maxElementsPerEvent + 1))).toBeNull();
     });
 
-    it('accepts snapshots up to the snapshot limit and other events up to the event limit', () => {
+    it('accepts more versions and wanted ids than the per-event element bound', () => {
+        const ids = Array.from({ length: WHITEBOARD_LIMITS.maxElementsPerEvent + 1 }, (_, index) => `shape-${index}`);
+        const syncRequest = { kind: 'syncRequest', versions: ids.map((id) => [id, 1, 1]) };
+        const snapshot = { kind: 'snapshot', elements: [], wanted: ids };
+
+        expect(parseWhiteboardEvent(JSON.stringify(syncRequest))).toEqual(syncRequest);
+        expect(parseWhiteboardEvent(JSON.stringify(snapshot))).toEqual(snapshot);
+    });
+
+    it('accepts snapshots and sync requests up to the snapshot limit and other events up to the event limit', () => {
         const update = { kind: 'update', elements: [rectangle] };
-        const snapshot = { kind: 'snapshot', elements: [rectangle] };
+        const snapshot = { kind: 'snapshot', elements: [rectangle], wanted: [] };
+        const syncRequest = { kind: 'syncRequest', versions: [] };
 
         expect(parseWhiteboardEvent(padded(update, WHITEBOARD_LIMITS.maxEventBytes))).not.toBeNull();
         expect(parseWhiteboardEvent(padded(update, WHITEBOARD_LIMITS.maxEventBytes + 1))).toBeNull();
         expect(parseWhiteboardEvent(padded(snapshot, WHITEBOARD_LIMITS.maxSnapshotBytes))).not.toBeNull();
         expect(parseWhiteboardEvent(padded(snapshot, WHITEBOARD_LIMITS.maxSnapshotBytes + 1))).toBeNull();
+        expect(parseWhiteboardEvent(padded(syncRequest, WHITEBOARD_LIMITS.maxSnapshotBytes))).not.toBeNull();
+        expect(parseWhiteboardEvent(padded(syncRequest, WHITEBOARD_LIMITS.maxSnapshotBytes + 1))).toBeNull();
     });
 
     it('keeps the sender index and version of elements listed out of index order or sharing an index', () => {

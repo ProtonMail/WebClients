@@ -21,7 +21,19 @@ const isPoint = (value: unknown): value is [number, number] =>
 
 const isPointList = (value: unknown): value is [number, number][] => Array.isArray(value) && value.every(isPoint);
 
-const isWellFormedElement = (value: unknown) =>
+const isElementVersion = (value: unknown): value is [string, number, number] =>
+    Array.isArray(value) &&
+    value.length === 3 &&
+    typeof value[0] === 'string' &&
+    isFiniteNumber(value[1]) &&
+    isFiniteNumber(value[2]);
+
+const isString = (value: unknown): value is string => typeof value === 'string';
+
+const isListOf = <Item>(value: unknown, isItem: (item: unknown) => item is Item): value is Item[] =>
+    Array.isArray(value) && value.every(isItem);
+
+const isWellFormedElement = (value: unknown): value is ExcalidrawElement =>
     isRecord(value) &&
     typeof value.id === 'string' &&
     typeof value.type === 'string' &&
@@ -31,17 +43,13 @@ const isWellFormedElement = (value: unknown) =>
     (value.points === undefined || isPointList(value.points));
 
 const parseElements = (value: unknown): ExcalidrawElement[] | null => {
-    if (
-        !Array.isArray(value) ||
-        value.length > WHITEBOARD_LIMITS.maxElementsPerEvent ||
-        !value.every(isWellFormedElement)
-    ) {
+    if (!isListOf(value, isWellFormedElement) || value.length > WHITEBOARD_LIMITS.maxElementsPerEvent) {
         return null;
     }
-    const sentElements = new Map((value as ExcalidrawElement[]).map((element) => [element.id, element]));
+    const sentElements = new Map(value.map((element) => [element.id, element]));
     // restoreElements re-indexes and bumps the version of elements whose index doesn't ascend within the batch, but a
     // batch is only a slice of the scene: rewriting the sender's index and version would leave peers unable to converge.
-    const elements = restoreElements(value as ExcalidrawElement[], null).filter(isReceivableElement);
+    const elements = restoreElements(value, null).filter(isReceivableElement);
     return elements.map(({ customData, ...element }) => {
         const sent = sentElements.get(element.id) ?? element;
         return {
@@ -68,14 +76,22 @@ export const parseWhiteboardEvent = (payload: string): WhiteboardEvent | null =>
     if (!isRecord(value)) {
         return null;
     }
-    if (value.kind !== 'snapshot' && payloadBytes > WHITEBOARD_LIMITS.maxEventBytes) {
+    const mayHoldWholeScene = value.kind === 'snapshot' || value.kind === 'syncRequest';
+    if (!mayHoldWholeScene && payloadBytes > WHITEBOARD_LIMITS.maxEventBytes) {
         return null;
     }
     switch (value.kind) {
-        case 'update':
-        case 'snapshot': {
+        case 'update': {
             const elements = parseElements(value.elements);
-            return elements && { kind: value.kind, elements };
+            return elements && { kind: 'update', elements };
+        }
+        case 'snapshot': {
+            const { wanted } = value;
+            const elements = parseElements(value.elements);
+            if (!elements || !isListOf(wanted, isString)) {
+                return null;
+            }
+            return { kind: 'snapshot', elements, wanted };
         }
         case 'stroke': {
             const { id, version, fromIndex, points } = value;
@@ -107,7 +123,9 @@ export const parseWhiteboardEvent = (payload: string): WhiteboardEvent | null =>
                 ? { kind: 'sceneFingerprint', fingerprint: value.fingerprint }
                 : null;
         case 'syncRequest':
-            return { kind: 'syncRequest' };
+            return isListOf(value.versions, isElementVersion)
+                ? { kind: 'syncRequest', versions: value.versions }
+                : null;
         default:
             return null;
     }
