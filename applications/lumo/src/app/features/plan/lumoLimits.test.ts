@@ -24,9 +24,12 @@ const lumoEntitlements = (quantities: Partial<Record<EntitlementName, number>>):
     };
 };
 
-const free = { hasLumoPlus: false, hasLumoB2B: false };
-const plus = { hasLumoPlus: true, hasLumoB2B: false };
-const business = { hasLumoPlus: true, hasLumoB2B: true };
+const free = { tier: 'free', hasLumoPlus: false, hasLumoB2B: false } as const;
+const basic = { tier: 'basic', hasLumoPlus: true, hasLumoB2B: false } as const;
+const plus = { tier: 'plus', hasLumoPlus: true, hasLumoB2B: false } as const;
+const ultra = { tier: 'ultra', hasLumoPlus: true, hasLumoB2B: false } as const;
+const visionary = { tier: 'visionary', hasLumoPlus: true, hasLumoB2B: false } as const;
+const business = { tier: 'business', hasLumoPlus: true, hasLumoB2B: true } as const;
 
 const preLimitsFree = { maxActiveSkills: 1, skillSets: false, maxSchedules: 1, maxProjects: FREE_PROJECT_LIMIT };
 const prePlusLimits = {
@@ -57,8 +60,12 @@ describe('getLumoLimits', () => {
         });
 
         it('gives any Lumo seat the Lumo Plus limits, whatever the entitlements say', () => {
-            expect(getLumoLimits({ entitlements: basicEntitlements, ...plus, isLumoPlans2026 })).toEqual(prePlusLimits);
-            expect(getLumoLimits({ entitlements: ultraEntitlements, ...plus, isLumoPlans2026 })).toEqual(prePlusLimits);
+            expect(getLumoLimits({ entitlements: basicEntitlements, ...basic, isLumoPlans2026 })).toEqual(
+                prePlusLimits
+            );
+            expect(getLumoLimits({ entitlements: ultraEntitlements, ...ultra, isLumoPlans2026 })).toEqual(
+                prePlusLimits
+            );
         });
 
         it('gives a business seat the business limits', () => {
@@ -79,17 +86,17 @@ describe('getLumoLimits', () => {
             expect(getLumoLimits({ entitlements: basicEntitlements, ...free, isLumoPlans2026 })).toEqual(preLimitsFree);
         });
 
-        it('uses the Lumo Basic limits, although a Basic seat counts as a Lumo seat (§6: 5 / 5 / 3)', () => {
-            expect(getLumoLimits({ entitlements: basicEntitlements, ...plus, isLumoPlans2026 })).toEqual({
+        it('uses the Lumo Basic limits, without skill sets (§6: 5 / 5 / 3)', () => {
+            expect(getLumoLimits({ entitlements: basicEntitlements, ...basic, isLumoPlans2026 })).toEqual({
                 maxActiveSkills: 5,
-                skillSets: true,
+                skillSets: false,
                 maxSchedules: 3,
                 maxProjects: 5,
             });
         });
 
         it('uses the Lumo Ultra limits rather than the Lumo Plus ones (§6: max / max / 50)', () => {
-            expect(getLumoLimits({ entitlements: ultraEntitlements, ...plus, isLumoPlans2026 })).toMatchObject({
+            expect(getLumoLimits({ entitlements: ultraEntitlements, ...ultra, isLumoPlans2026 })).toMatchObject({
                 maxActiveSkills: UNLIMITED_ENTITLEMENT_QUANTITY,
                 maxSchedules: 50,
                 maxProjects: UNLIMITED_ENTITLEMENT_QUANTITY,
@@ -109,9 +116,21 @@ describe('getLumoLimits', () => {
             });
         });
 
-        it('falls back to the pre-2026 limits per tier when the entitlements failed to load', () => {
+        it('falls back to the limits of each tier when the entitlements failed to load', () => {
             expect(getLumoLimits({ entitlements: undefined, ...plus, isLumoPlans2026 })).toEqual(prePlusLimits);
             expect(getLumoLimits({ entitlements: undefined, ...free, isLumoPlans2026 })).toEqual(preLimitsFree);
+            expect(getLumoLimits({ entitlements: undefined, ...basic, isLumoPlans2026 })).toEqual({
+                maxActiveSkills: 5,
+                skillSets: false,
+                maxSchedules: 3,
+                maxProjects: 5,
+            });
+            expect(getLumoLimits({ entitlements: undefined, ...ultra, isLumoPlans2026 })).toMatchObject({
+                maxSchedules: 50,
+            });
+            expect(getLumoLimits({ entitlements: undefined, ...visionary, isLumoPlans2026 })).toMatchObject({
+                maxSchedules: 50,
+            });
         });
 
         it('falls back per limit when only some entitlements are granted', () => {

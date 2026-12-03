@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { useId } from 'react';
 
 import { clsx } from 'clsx';
@@ -11,7 +11,7 @@ import Radio from '@proton/components/components/input/Radio';
 import { CYCLE } from '@proton/payments/core/constants';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 
-import type { TierCardPrice } from './utils';
+import type { TierCardPrice } from '../lumoPricing';
 import { formatLumoPrice, getLumoPlanDetails, getLumoSavingsLabel } from './utils';
 
 import './PlanTierCard.scss';
@@ -23,6 +23,10 @@ interface TierCardAction {
     onClick?: () => void;
     /** Disables the action while it is unavailable or pending. */
     disabled?: boolean;
+    /** Short highlight inside the button, such as "Save 20%". */
+    badge?: string;
+    /** Fills the button in the brand color, as the card's main action. Defaults to false; recommended plans always are. */
+    primary?: boolean;
 }
 
 export interface PlanTierCardProps {
@@ -47,6 +51,31 @@ export interface PlanTierCardProps {
     /** Selects this compact card. Omit to disable its radio. */
     onSelect?: () => void;
 }
+
+interface PlanTierFeatureListProps {
+    features: readonly { id: string; text: ReactNode }[];
+    /** Larger bullets for the compact radio card. Defaults to false. */
+    compact?: boolean;
+    /** Spacing and typography of the list. */
+    className: string;
+}
+
+/** A plan's features as a bulleted list. */
+export const PlanTierFeatureList = ({ features, compact = false, className }: PlanTierFeatureListProps) => (
+    <ul className={className}>
+        {features.map(({ id, text }) => (
+            <li key={id} className="flex flex-nowrap items-start gap-2.5">
+                <Dot
+                    size={compact ? 18 : 16}
+                    strokeWidth={6}
+                    className={clsx('shrink-0', !compact && 'mt-0.5')}
+                    aria-hidden="true"
+                />
+                <span>{text}</span>
+            </li>
+        ))}
+    </ul>
+);
 
 // translator: ${price} is a formatted monthly price including the currency symbol. “mo” is short for month.
 const getCompactMonthlyPriceLabel = (price: ReactElement | string) => c('collider_2025:Label').jt`${price}/mo`;
@@ -74,18 +103,6 @@ export const PlanTierCard = ({
     const previousPrice = savings ? formatLumoPrice(currency, savings.monthlyAmount) : undefined;
     // translator: Badge on the recommended subscription plan.
     const recommendedLabel = c('collider_2025:Label').t`Recommended`;
-
-    const featureItems = features.map(({ id, text }) => (
-        <li key={id} className="flex flex-nowrap items-start gap-2.5">
-            <Dot
-                size={compact ? 18 : 16}
-                strokeWidth={6}
-                className={clsx('shrink-0', !compact && 'mt-0.5')}
-                aria-hidden="true"
-            />
-            <span>{text}</span>
-        </li>
-    ));
 
     if (compact) {
         return (
@@ -140,10 +157,12 @@ export const PlanTierCard = ({
                         </span>
                     )}
                 </Radio>
-                {selected && featureItems.length > 0 && (
-                    <ul className="unstyled flex flex-column flex-nowrap gap-1.5 m-0 pr-4 pb-3 pl-12 lumo-body-medium text-break">
-                        {featureItems}
-                    </ul>
+                {selected && features.length > 0 && (
+                    <PlanTierFeatureList
+                        features={features}
+                        compact
+                        className="unstyled flex flex-column flex-nowrap gap-1.5 m-0 pr-4 pb-3 pl-12 lumo-body-medium text-break"
+                    />
                 )}
             </Card>
         );
@@ -164,6 +183,9 @@ export const PlanTierCard = ({
     const savingsLabel = savings ? getLumoSavingsLabel(savings.percent) : undefined;
     const actionLabel = action.label ?? (variant === 'current' ? currentPlanLabel : undefined);
     const actionDisabled = action.disabled || !action.onClick;
+    // The current plan only has an action when it can switch to yearly billing, which starts at a lower price.
+    const isYearlySwitch = variant === 'current' && Boolean(action.label);
+    const isPrimaryAction = variant === 'recommended' || Boolean(action.primary);
 
     const price = (
         <strong key="price" className="lumo-plan-tier-card__price lumo-headline-small lumo-color-glyph">
@@ -204,43 +226,63 @@ export const PlanTierCard = ({
                 {description && <p className="m-0 lumo-body-medium lumo-color-glyph-mid">{description}</p>}
             </div>
 
-            {/* Price details */}
+            {/* Price details: always three rows, so a grid of cards can line each row up across cards. */}
             <div className="lumo-plan-tier-card__pricing flex flex-column flex-nowrap gap-1">
-                {previousPrice && <s className="lumo-body-small lumo-color-glyph-mid">{previousPrice}</s>}
+                <div className="lumo-plan-tier-card__previous-price lumo-body-small lumo-color-glyph-mid">
+                    {isYearlySwitch && monthlyPrice !== undefined
+                        ? // translator: Shown above the price of the user's current plan when they can switch it to cheaper yearly billing.
+                          c('collider_2025:Label').t`Starting from`
+                        : previousPrice && <s>{previousPrice}</s>}
+                </div>
                 <p className="m-0 lumo-body-medium lumo-color-glyph-mid">
                     {monthlyPrice === undefined ? c('collider_2025:Error').t`Price unavailable` : monthlyPriceLabel}
                 </p>
-                {(priceDetails || savingsLabel) && (
-                    <div className="flex flex-wrap items-center justify-space-between gap-x-2 lumo-body-small lumo-color-glyph-mid">
-                        {priceDetails && <span>{priceDetails}</span>}
-                        {savingsLabel && (
-                            <span className="lumo-plan-tier-card__savings px-2 py-0.5 radius-full lumo-label-small lumo-color-glyph-brand-text">
-                                {savingsLabel}
-                            </span>
-                        )}
-                    </div>
-                )}
+                <div className="lumo-plan-tier-card__price-details flex flex-wrap items-center justify-space-between gap-x-2 lumo-body-small lumo-color-glyph-mid">
+                    {priceDetails && <span>{priceDetails}</span>}
+                    {savingsLabel && (
+                        <span className="lumo-plan-tier-card__savings px-2 py-0.5 radius-full lumo-label-small lumo-color-glyph-brand-text">
+                            {savingsLabel}
+                        </span>
+                    )}
+                </div>
             </div>
 
             {/* Action button */}
             {actionLabel && (
                 <Button
                     className="lumo-plan-tier-card__action"
-                    color={variant === 'recommended' ? 'norm' : 'weak'}
-                    shape={variant === 'recommended' || (variant === 'current' && actionDisabled) ? 'solid' : 'outline'}
+                    color={isPrimaryAction ? 'norm' : 'weak'}
+                    shape={isPrimaryAction || (variant === 'current' && actionDisabled) ? 'solid' : 'outline'}
                     fullWidth
                     disabled={actionDisabled}
                     onClick={action.onClick}
                 >
-                    {actionLabel}
+                    {action.badge ? (
+                        <span className="inline-flex flex-wrap items-center justify-center gap-x-2">
+                            {actionLabel}
+                            <span
+                                className={clsx(
+                                    'px-2 py-0.5 radius-full lumo-label-small',
+                                    isPrimaryAction
+                                        ? 'lumo-plan-tier-card__action-badge'
+                                        : 'lumo-plan-tier-card__savings lumo-color-glyph-brand-text'
+                                )}
+                            >
+                                {action.badge}
+                            </span>
+                        </span>
+                    ) : (
+                        actionLabel
+                    )}
                 </Button>
             )}
 
             {/* Plan features */}
-            {featureItems.length > 0 && (
-                <ul className="lumo-plan-tier-card__features unstyled flex flex-column flex-nowrap gap-3 m-0 lumo-body-medium">
-                    {featureItems}
-                </ul>
+            {features.length > 0 && (
+                <PlanTierFeatureList
+                    features={features}
+                    className="lumo-plan-tier-card__features unstyled flex flex-column flex-nowrap gap-3 m-0 lumo-body-medium"
+                />
             )}
         </Card>
     );

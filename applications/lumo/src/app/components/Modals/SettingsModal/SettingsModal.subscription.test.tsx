@@ -32,7 +32,7 @@ import { formatUser } from '@proton/shared/lib/user/helpers';
 import { LumoPlanProvider } from '../../../providers/LumoPlanProvider';
 import type * as LumoTheme from '../../../providers/LumoThemeProvider';
 import type * as UserAgent from '../../../util/userAgent';
-import { getNativeAppInfo } from '../../../util/userAgent';
+import { getNativeAppInfo, isNativeMobileApp } from '../../../util/userAgent';
 import SettingsModal from './SettingsModal';
 
 vi.mock('@proton/account/allSubscriptions/hooks', () => ({ useAllSubscriptions: vi.fn() }));
@@ -66,6 +66,7 @@ vi.mock('../../Composer/hooks/useNativeComposerVisibilityApi', () => ({ useNativ
 vi.mock('../../../util/userAgent', async (importOriginal) => ({
     ...(await importOriginal<typeof UserAgent>()),
     getNativeAppInfo: vi.fn(),
+    isNativeMobileApp: vi.fn(),
 }));
 
 const lumoGrants = [EntitlementName.FlagsLumo, EntitlementName.MaxLumoSeats, EntitlementName.LumoApi];
@@ -149,6 +150,7 @@ const mockAccount = ({ plan, role, hasSeat, driveLumoAddon, external, nativePlat
     ]);
     mockBillingPermissions(true, user.isAdmin);
     vi.mocked(getNativeAppInfo).mockReturnValue(nativePlatform ? { version: '2.1.1', platform: nativePlatform } : null);
+    vi.mocked(isNativeMobileApp).mockReturnValue(Boolean(nativePlatform));
 };
 
 const settings = () => (
@@ -242,6 +244,31 @@ const scenarios: Scenario[] = [
         card: ['Lumo Plus', 'Bought on Google Play. Manage or cancel it there.'],
     },
     { name: 'Lumo Plus via web', plan: PLANS.LUMO, hasSeat: true, badges: ['Lumo Plus'] },
+    {
+        name: 'Lumo Plus via web in the iOS app',
+        plan: PLANS.LUMO,
+        hasSeat: true,
+        nativePlatform: 'ios',
+        badges: ['Lumo Plus'],
+        card: ['Lumo Plus', 'Bought on the web. Manage it in your Proton account.'],
+    },
+    {
+        name: 'Lumo Plus via web in the Android app',
+        plan: PLANS.LUMO,
+        hasSeat: true,
+        nativePlatform: 'android',
+        badges: ['Lumo Plus'],
+        card: ['Lumo Plus', 'Bought on the web. Manage it in your Proton account.'],
+    },
+    {
+        name: 'Lumo Plus via Apple App Store in the iOS app',
+        plan: PLANS.LUMO,
+        external: SubscriptionPlatform.iOS,
+        hasSeat: true,
+        nativePlatform: 'ios',
+        badges: ['Lumo Plus'],
+        card: ['Lumo Plus', 'Bought on Apple App Store. Manage or cancel it there.'],
+    },
     { name: 'Free', badges: [], actions: [upgrade] },
     {
         name: 'Drive Professional admin with the Lumo add-on',

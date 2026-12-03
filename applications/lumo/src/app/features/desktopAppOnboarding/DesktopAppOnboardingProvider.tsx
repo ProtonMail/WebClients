@@ -17,7 +17,7 @@ import { useDeviceSettings } from '../../providers/DeviceSettingsProvider';
 import { useIsGuest } from '../../providers/IsGuestProvider';
 import { useLumoSelector } from '../../redux/hooks';
 import { selectMasterKeyState } from '../../redux/selectors';
-import { useOfferFlags } from '../../upsells/providers/LumoUpsellModalProvider';
+import { useLumoUpsellModal } from '../../upsells/providers/LumoUpsellModalProvider';
 import useLumoPlusUpsellButtonConfig from '../../upsells/useLumoPlusUpsellButtonConfig';
 import type { DesktopAppOnboardingEndMethod } from '../../util/telemetry';
 import {
@@ -73,9 +73,9 @@ export const DesktopAppOnboardingProvider = ({ children }: Props) => {
     const { desktopAppOnboarding: isFlagEnabled, skills: hasCustomize } = useLumoFlags();
     const isGuest = useIsGuest();
     const isMasterKeyReady = useLumoSelector(selectMasterKeyState).status === 'ready';
-    const { isLumoPlanLoading } = useLumoPlan();
-    const { loadingOffer } = useOfferFlags();
-    // The same config as the sidebar's upgrade button: null when there's nothing to sell (Plus, Business, members).
+    const { hasLumoPlus, isLumoPlanLoading } = useLumoPlan();
+    const { loadingOffer } = useLumoUpsellModal();
+    // The same config as the sidebar's upgrade button: null when there's nothing to sell (Ultra, Business, members).
     const upsellConfig = useLumoPlusUpsellButtonConfig(LUMO_UPSELL_PATHS.DESKTOP_APP_ONBOARDING);
     const {
         notificationSettings: { permission, requestPermission, openSettings },
@@ -100,7 +100,9 @@ export const DesktopAppOnboardingProvider = ({ children }: Props) => {
     const hasNotificationsApi = typeof window !== 'undefined' && !!window.LumoNotifications;
     const isPermissionSettled = !hasNotificationsApi || permission !== undefined || isPermissionWaitOver;
     const isPlanSettled = !isLumoPlanLoading && !loadingOffer;
-    const canUpgrade = !!upsellConfig && (!!upsellConfig.path || !!upsellConfig.onUpgrade);
+    // The final upsell step sells Lumo Plus, so it is for users without a Lumo seat. Basic and Plus subscribers can still
+    // upgrade from the sidebar.
+    const canUpgrade = !hasLumoPlus && !!upsellConfig && (!!upsellConfig.path || !!upsellConfig.onUpgrade);
 
     useEffect(() => {
         if (!isEligible || isPermissionSettled) {

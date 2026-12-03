@@ -11,7 +11,7 @@ import { getBillingCycleText } from '@proton/components/containers/payments/subs
 import { CYCLE, PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
-import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
 import { getLumoPlanDetails } from '../../../features/plan/components/utils';
@@ -52,6 +52,11 @@ type ExternallyManagedSubscriptionSectionProps =
           tier: LumoTierPlan;
       }
     | {
+          /** A Lumo tier bought on the web, seen in the native app, which can't manage it. */
+          managedBy: 'web';
+          tier: LumoTierPlan;
+      }
+    | {
           /** A Lumo seat or potential add-on managed by a business or other organization. */
           managedBy: 'organization';
           /** Branded name of the base business subscription, if available. */
@@ -80,7 +85,7 @@ type OrganizationSubscription = Extract<ExternallyManagedSubscriptionSectionProp
 
 interface SubscriptionDetails {
     title: string;
-    summary: string;
+    summary?: string;
     description?: string;
     features?: ReturnType<typeof getLumoPlanDetails>['features'];
 }
@@ -169,6 +174,7 @@ const getSubscriptionDetails = (props: ExternallyManagedSubscriptionSectionProps
     if (props.managedBy === 'organization') {
         return getOrganizationDetails(props);
     }
+
     if (props.managedBy === 'family') {
         const { planName, hasLumoSeat } = props;
         if (!hasLumoSeat) {
@@ -188,6 +194,13 @@ const getSubscriptionDetails = (props: ExternallyManagedSubscriptionSectionProps
             // translator: The family admin is the person who manages the shared Proton Family or Proton Duo plan.
             description: c('collider_2025: Info').t`To change your plan, please ask your family admin.`,
         };
+    }
+
+    if (props.managedBy === 'web') {
+        const { title, features } = getLumoPlanDetails(props.tier);
+        // translator: Shown in the mobile app for a Lumo plan bought on the website. The user changes or cancels it in their Proton account on the web.
+        const description = c('collider_2025: Info').t`Bought on the web. Manage it in your ${BRAND_NAME} account.`;
+        return { title, description, features };
     }
 
     const { subscription, tier } = props;
@@ -277,7 +290,7 @@ export const ExternallyManagedSubscriptionSection = (props: ExternallyManagedSub
                     className="flex flex-column flex-nowrap gap-1.5 p-5 text-break"
                 >
                     <p className="m-0 lumo-title-large">{title}</p>
-                    <p className="m-0 lumo-body-medium">{summary}</p>
+                    {summary && <p className="m-0 lumo-body-medium">{summary}</p>}
                     {description && <p className="m-0 lumo-body-medium lumo-color-glyph-mid">{description}</p>}
                     {props.managedBy === 'organization' && <OrganizationActions {...props} />}
                 </Card>

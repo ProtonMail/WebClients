@@ -36,7 +36,7 @@ export const SidebarBottomUserArea = () => {
     }
 
     return (
-        <div className="desktop-sidebar-user-dropdown flex flex-row flex-nowrap items-center justify-space-between gap-2 w-full">
+        <div className="desktop-sidebar-user-dropdown flex flex-row flex-nowrap items-center justify-space-between gap-2 w-full mt-1 pt-2 border-top lumo-border">
             <div className="sidebar-item-text w-full">{userDropdown}</div>
         </div>
     );

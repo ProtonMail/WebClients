@@ -2,6 +2,7 @@ import { c, msgid } from 'ttag';
 
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
+import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import {
     type FileAnalysisLimitNotice,
@@ -9,7 +10,8 @@ import {
     clearFileAnalysisLimitNotice,
     useFileAnalysisLimitNotice,
 } from '../../services/fileAnalysisAllowance';
-import { type ConversationId, LUMO_API_ERRORS, LUMO_USER_TYPE } from '../../types';
+import type { ConversationId } from '../../types';
+import { LUMO_USER_TYPE } from '../../types';
 import UpsellCard from '../../upsells/components/UpsellCard';
 import ChatContainerItem from '../ChatContainerItem';
 
@@ -26,11 +28,24 @@ interface CardProps {
     onDismiss?: () => void;
 }
 
+const getUpgradeOffer = (isGuest: boolean, upgradePlanName: string | undefined) => {
+    if (isGuest) {
+        return c('collider_2025: Error Message').t`Sign up for free to work with larger files.`;
+    }
+    if (upgradePlanName) {
+        // translator: ${upgradePlanName} is the higher Lumo plan that handles larger files, such as Lumo Ultra.
+        return c('collider_2025: Error Message').t`Upgrade to ${upgradePlanName} to work with large files.`;
+    }
+    return c('collider_2025: Error Message').t`Upgrade to ${LUMO_SHORT_APP_NAME} Plus to work with large files.`;
+};
+
 /** Explains that reading the file needs more Lite questions than are left, then offers the usual upgrade. */
 export const FileAnalysisLimitCard = ({ shortfall, stage, onDismiss }: CardProps) => {
     const { hasLumoPlus, lumoUserType } = useLumoPlan();
+    const { upgradePlanName } = useLumoPlanOptions();
 
-    if (hasLumoPlus || lumoUserType === LUMO_USER_TYPE.PAID) {
+    // Paid seats see it only when a plan with more messages is on sale: Plus for Basic, Ultra for Plus.
+    if ((hasLumoPlus || lumoUserType === LUMO_USER_TYPE.PAID) && !upgradePlanName) {
         return null;
     }
 
@@ -58,20 +73,15 @@ export const FileAnalysisLimitCard = ({ shortfall, stage, onDismiss }: CardProps
     const title = isGuest
         ? c('collider_2025: Error Title').t`Sign up to work with larger files`
         : c('collider_2025: Error Title').t`Upgrade to work with larger files`;
-    const offer = isGuest
-        ? c('collider_2025: Error Message').t`Sign up for free to work with larger files.`
-        : c('collider_2025: Error Message').t`Upgrade to ${LUMO_SHORT_APP_NAME} Plus to work with large files.`;
+    const offer = getUpgradeOffer(isGuest, upgradePlanName);
 
     return (
         <UpsellCard
             showSadCat={false}
             inChat={stage !== 'staged'}
             error={{
-                userType: lumoUserType,
                 errorTitle: title,
                 errorMessage: `${reason} ${offer}`,
-                errorType: LUMO_API_ERRORS.TIER_LIMIT,
-                timestamp: 0,
             }}
             onDismiss={onDismiss}
         />

@@ -17,7 +17,7 @@ import { type LumoLimits, getLumoLimits, usesLumoEntitlementLimits } from './lum
  * enforced from a guess. With the flag off nothing waits for the entitlements.
  */
 export const useLumoLimits = (): { limits: LumoLimits; isLoading: boolean } => {
-    const { hasLumoPlus, hasLumoB2B, isGuest, isLumoPlanLoading } = useLumoPlan();
+    const { lumoTier, hasLumoPlus, hasLumoB2B, isGuest, isLumoPlanLoading } = useLumoPlan();
     const isLumoPlans2026 = useFlag('LumoPlans2026');
     const dispatch = useLumoDispatch();
     const { value: entitlements, error } = useLumoSelector(selectEntitlements);
@@ -32,8 +32,8 @@ export const useLumoLimits = (): { limits: LumoLimits; isLoading: boolean } => {
     }, [dispatch, usesEntitlements]);
 
     const limits = useMemo(() => {
-        return getLumoLimits({ entitlements, hasLumoPlus, hasLumoB2B, isLumoPlans2026 });
-    }, [entitlements, hasLumoPlus, hasLumoB2B, isLumoPlans2026]);
+        return getLumoLimits({ entitlements, tier: lumoTier, hasLumoPlus, hasLumoB2B, isLumoPlans2026 });
+    }, [entitlements, lumoTier, hasLumoPlus, hasLumoB2B, isLumoPlans2026]);
 
     const isEntitlementsLoading = usesEntitlements && entitlements === undefined && error === undefined;
 

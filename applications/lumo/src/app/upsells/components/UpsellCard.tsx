@@ -12,7 +12,7 @@ import './UpsellCard.scss';
 
 interface WrapperProps {
     children: React.ReactNode;
-    error: TierError;
+    error: Pick<TierError, 'errorTitle' | 'errorMessage'>;
     showSadCat?: boolean;
     /** In the chat rather than above the composer: no upward nudge over the content above. */
     inChat?: boolean;
@@ -70,7 +70,7 @@ const UpsellCardWrapper = ({ children, error, showSadCat = true, inChat = false,
 UpsellCardWrapper.displayName = 'UpsellCardWrapper';
 
 interface Props {
-    error: TierError;
+    error: Pick<TierError, 'errorTitle' | 'errorMessage'>;
     showSadCat?: boolean;
     inChat?: boolean;
     onDismiss?: () => void;

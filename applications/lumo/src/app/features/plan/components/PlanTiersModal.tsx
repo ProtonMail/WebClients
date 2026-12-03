@@ -16,10 +16,11 @@ import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import lumoCat from '@proton/styles/assets/img/lumo/lumo-cat-happy.svg';
 
 import { useIsLumoSmallScreen } from '../../../hooks/useIsLumoSmallScreen';
+import type { BillingCycle } from '../lumoPricing';
 import type { PlanTierCardProps } from './PlanTierCard';
 import { PlanTierCard } from './PlanTierCard';
 import { PlanTierTabs } from './PlanTierTabs';
-import type { BillingCycle } from './utils';
+import { PlansLoadError } from './PlansLoadError';
 import { getLumoSavingsLabel } from './utils';
 
 import './PlanTiersModal.scss';
@@ -44,7 +45,7 @@ export interface PlanTiersModalProps {
     status?: 'loading' | 'error' | 'ready';
     /** Retries loading the options. Omit to hide the retry button. */
     onRetry?: () => void;
-    /** Shows progress on the compact primary action and disables desktop actions. Defaults to false. */
+    /** Shows progress on the compact primary action. Card actions carry their own disabled state. Defaults to false. */
     actionLoading?: boolean;
     /** Localized billing disclosure shown below the compact action. */
     disclosure?: ReactNode;
@@ -108,10 +109,7 @@ export const PlanTiersModal = ({
             <div className="lumo-plan-tiers-modal__body flex flex-column flex-nowrap min-h-0 overflow-auto">
                 <PlanTiersHeader />
                 {status === 'error' ? (
-                    <div className="flex flex-column items-center gap-3 px-6 py-8 text-center">
-                        <p className="m-0 lumo-body-medium">{c('collider_2025:Error').t`Unable to load plans.`}</p>
-                        {onRetry && <Button onClick={onRetry}>{c('collider_2025:Action').t`Try again`}</Button>}
-                    </div>
+                    <PlansLoadError onRetry={onRetry} className="items-center px-6 py-8 text-center" />
                 ) : (
                     <PlanTierTabs value={cycle} onChange={onCycleChange} savingsLabel={savingsLabel}>
                         {/* Stays mounted from loading to ready so screen readers announce the message. */}
@@ -136,12 +134,7 @@ export const PlanTiersModal = ({
                                             title={title}
                                             price={price}
                                             variant={variant}
-                                            action={
-                                                action && {
-                                                    ...action,
-                                                    disabled: actionLoading || action.disabled,
-                                                }
-                                            }
+                                            action={action}
                                         />
                                     ))}
                                 </div>

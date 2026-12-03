@@ -1,0 +1,70 @@
+// Plan cards in a grid share their rows: header, up to three price rows (comparison price, main price, billing
+// details), action and features. A price row that no card in the grid uses is dropped, with its gap, such as all three
+// when the only card is the business plans tile.
+@mixin plan-tier-card-rows {
+	--lumo-plan-tier-main-price-rows: 1;
+	--lumo-plan-tier-previous-price-rows: 1;
+	--lumo-plan-tier-price-details-rows: 1;
+
+	&:not(:has(.lumo-plan-tier-card__pricing:not(:empty))) {
+		--lumo-plan-tier-main-price-rows: 0;
+		--lumo-plan-tier-previous-price-rows: 0;
+		--lumo-plan-tier-price-details-rows: 0;
+
+		.lumo-plan-tier-card__pricing {
+			display: none;
+		}
+	}
+
+	&:not(:has(.lumo-plan-tier-card__previous-price:not(:empty))) {
+		--lumo-plan-tier-previous-price-rows: 0;
+
+		.lumo-plan-tier-card__previous-price {
+			display: none;
+		}
+	}
+
+	&:not(:has(.lumo-plan-tier-card__price-details:not(:empty))) {
+		--lumo-plan-tier-price-details-rows: 0;
+
+		.lumo-plan-tier-card__price-details {
+			display: none;
+		}
+	}
+
+	@supports (grid-template-rows: subgrid) {
+		--lumo-plan-tier-price-rows: calc(
+			var(--lumo-plan-tier-main-price-rows) + var(--lumo-plan-tier-previous-price-rows) +
+				var(--lumo-plan-tier-price-details-rows)
+		);
+
+		> .lumo-plan-tier-card {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-row: span calc(3 + var(--lumo-plan-tier-price-rows));
+
+			// Cards without an action still line up their features with the other cards.
+			> .lumo-plan-tier-card__action {
+				grid-row: calc(2 + var(--lumo-plan-tier-price-rows));
+			}
+
+			> .lumo-plan-tier-card__features {
+				grid-row: calc(3 + var(--lumo-plan-tier-price-rows));
+			}
+		}
+
+		.lumo-plan-tier-card__pricing {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			grid-row: span var(--lumo-plan-tier-price-rows);
+			justify-content: normal;
+			align-items: end;
+			min-block-size: auto;
+		}
+
+		.lumo-plan-tier-card__price-details {
+			align-self: start;
+		}
+	}
+}

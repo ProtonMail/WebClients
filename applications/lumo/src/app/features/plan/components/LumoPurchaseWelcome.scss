@@ -1,0 +1,14 @@
+.lumo-purchase-welcome.modal-two-dialog {
+	--size: 32.5rem;
+}
+
+.lumo-purchase-welcome {
+	&__close {
+		inset-block-start: var(--lumo-space-20);
+		inset-inline-end: var(--lumo-space-16);
+	}
+
+	&__body {
+		padding-block-start: 4.75rem;
+	}
+}

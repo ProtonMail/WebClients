@@ -1,16 +1,17 @@
 import { c } from 'ttag';
 
 import { getLumoFree2026Features, getLumoTierAllFeatures } from '@proton/payments-hooks/features/lumo';
-import type { CYCLE } from '@proton/payments/core/constants';
 import { PLAN_NAMES, PLANS } from '@proton/payments/core/constants';
 import { getCurrencyFormattingConfig } from '@proton/payments/core/currencies';
-import type { Currency, Cycle } from '@proton/payments/core/interface';
+import type { Currency } from '@proton/payments/core/interface';
 import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { localeCode } from '@proton/shared/lib/i18n';
 import { getIntlLocale } from '@proton/shared/lib/i18n/helper';
 
-export type BillingCycle = CYCLE.MONTHLY | CYCLE.YEARLY;
+import type { BillingCycle } from '../lumoPricing';
+import type { LumoPlanPurchase, PurchaseOptions } from '../useLumoPlanPurchase';
+import type { PlanTierCardProps } from './PlanTierCard';
 
 const LUMO_TIER_DESCRIPTIONS: Record<LumoTierPlan, () => string> = {
     [PLANS.LUMO_BASIC]: () => c('lumo_2026: Info').t`For everyday chats`,
@@ -54,19 +55,54 @@ export const getLumoSavingsLabel = (discount: number) => {
     return c('collider_2025:Label').t`Save ${percentage}`;
 };
 
-/** What a plan card shows as its price. */
-export interface TierCardPrice {
-    /** Charged once per `cycle`, in the currency's minor units. `undefined` when the plan has no price. */
-    amount?: number;
-    /** Billing period in months. */
-    cycle: Cycle;
-    /** ISO currency used to format the price and any comparison amount. */
-    currency: Currency;
-    /** Yearly savings over paying monthly, in percent, with the monthly price it is measured against. */
-    savings?: {
-        /** Percentage saved compared with paying monthly. */
-        percent: number;
-        /** Monthly comparison price in the currency's minor units. */
-        monthlyAmount: number;
-    };
-}
+/** Purchase buttons name the plan without "Lumo", such as "Upgrade to Plus". Whole messages, so each translates on its own. */
+const LUMO_TIER_PURCHASE_LABELS: Record<LumoTierPlan, { get: () => string; upgrade: () => string }> = {
+    [PLANS.LUMO_BASIC]: {
+        // translator: Basic is the Lumo Basic plan. Do not translate.
+        get: () => c('collider_2025:Action').t`Get Basic`,
+        // translator: Basic is the Lumo Basic plan. Do not translate.
+        upgrade: () => c('collider_2025:Action').t`Upgrade to Basic`,
+    },
+    [PLANS.LUMO]: {
+        // translator: Plus is the Lumo Plus plan. Do not translate.
+        get: () => c('collider_2025:Action').t`Get Plus`,
+        // translator: Plus is the Lumo Plus plan. Do not translate.
+        upgrade: () => c('collider_2025:Action').t`Upgrade to Plus`,
+    },
+    [PLANS.LUMO_ULTRA]: {
+        // translator: Ultra is the Lumo Ultra plan. Do not translate.
+        get: () => c('collider_2025:Action').t`Get Ultra`,
+        // translator: Ultra is the Lumo Ultra plan. Do not translate.
+        upgrade: () => c('collider_2025:Action').t`Upgrade to Ultra`,
+    },
+};
+
+/** "Upgrade to Plus" for subscribers, "Get Plus" for users without a Lumo plan. */
+const getLumoTierPurchaseLabel = (tier: LumoTierPlan, isUpgrade: boolean) => {
+    const labels = LUMO_TIER_PURCHASE_LABELS[tier];
+    return isUpgrade ? labels.upgrade() : labels.get();
+};
+
+/** "Current plan" on the user's plan, "Recommended" on the highlighted plan. */
+export const getTierCardVariant = (
+    tier: LumoTierPlan | undefined,
+    isCurrent: boolean,
+    recommended: LumoTierPlan | undefined
+): PlanTierCardProps['variant'] => {
+    if (isCurrent) {
+        return 'current';
+    }
+    return tier && tier === recommended ? 'recommended' : 'default';
+};
+
+/** The "Get" or "Upgrade to" button of a plan on sale, disabled while it can't be bought or a checkout is open. */
+export const getTierPurchaseAction = (
+    purchase: LumoPlanPurchase,
+    tier: LumoTierPlan,
+    cycle: BillingCycle,
+    options: PurchaseOptions
+): NonNullable<PlanTierCardProps['action']> => ({
+    label: getLumoTierPurchaseLabel(tier, Boolean(purchase.current)),
+    disabled: purchase.checkoutLoading || !purchase.canBuy(tier, cycle),
+    onClick: () => purchase.openCheckout(tier, cycle, options),
+});

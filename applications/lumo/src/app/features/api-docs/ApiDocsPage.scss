@@ -25,6 +25,14 @@ im.$media-expressions: $media-expressions;
 
 .api-docs-page-body-panel {
 	box-sizing: border-box;
+
+	// Fills the page height without shrinking below its content, so a short card such as the plan upgrade can
+	// center itself with auto margins.
+	&--fill {
+		display: flex;
+		flex: 1 0 auto;
+		flex-direction: column;
+	}
 }
 
 .api-docs-page-layout {

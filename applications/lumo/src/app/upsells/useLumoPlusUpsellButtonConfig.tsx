@@ -8,9 +8,10 @@ import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 
 import { LUMO_PLUS_UPGRADE_PATH, LUMO_SIGNUP_PATH } from '../constants';
+import { useLumoPlanOptions } from '../features/plan/useLumoPlanOptions';
 import { useLumoPlan } from '../hooks/useLumoPlan';
 import { useIsGuest } from '../providers/IsGuestProvider';
-import { openLumoUpsellModal, useOfferFlags } from './providers/LumoUpsellModalProvider';
+import { openLumoUpsellModal, useLumoUpsellModal } from './providers/LumoUpsellModalProvider';
 
 interface UpsellConfigOptions {
     enableGuestModal?: boolean;
@@ -20,7 +21,9 @@ const useLumoPlusUpsellButtonConfig = (feature: UPSELL_FEATURE, options?: Upsell
     const isGuest = useIsGuest();
     const { canShowLumoUpsellFree, canShowLumoUpsellB2C, canShowLumoUpsellB2B } = useLumoPlan();
 
-    const { hasBlackFridayOffer, hasBlackFridayFreeOffer, loadingOffer } = useOfferFlags();
+    const { hasBlackFridayOffer, hasBlackFridayFreeOffer, loadingOffer } = useLumoUpsellModal();
+
+    const { upgradePlanName } = useLumoPlanOptions();
 
     const guestModal = useModalStateObject();
 
@@ -61,6 +64,17 @@ const useLumoPlusUpsellButtonConfig = (feature: UPSELL_FEATURE, options?: Upsell
             };
         }
 
+        if (upgradePlanName) {
+            return {
+                // translator: A link at the end of the chat-limit message. ${upgradePlanName} is the higher Lumo tier.
+                getChatCTAContent: () => c('collider_2025: Link').t`upgrade to ${upgradePlanName}.`,
+                onUpgrade: () => openLumoUpsellModal(feature),
+                showInSidebar: true,
+                showInNavbar: canShowLumoUpsellFree,
+                showInSettingsModal: canShowLumoUpsellFree,
+            };
+        }
+
         if (canShowLumoUpsellFree) {
             return {
                 getChatCTAContent: () => c('collider_2025: Link').t`upgrade to ${LUMO_SHORT_APP_NAME} Plus.`,
@@ -97,6 +111,7 @@ const useLumoPlusUpsellButtonConfig = (feature: UPSELL_FEATURE, options?: Upsell
         hasBlackFridayOffer,
         hasBlackFridayFreeOffer,
         isGuest,
+        upgradePlanName,
         canShowLumoUpsellFree,
         canShowLumoUpsellB2C,
         canShowLumoUpsellB2B,

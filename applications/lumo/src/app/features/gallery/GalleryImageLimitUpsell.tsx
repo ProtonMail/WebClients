@@ -2,7 +2,6 @@ import { c } from 'ttag';
 
 import { LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
-import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { isLimitExhausted, useRemainingLimits } from '../../services/usageLimitsStore';
 import BasicUpgradeButton from '../../upsells/primitives/BasicUpgradeButton';
 import useLumoPlusUpsellButtonConfig from '../../upsells/useLumoPlusUpsellButtonConfig';
@@ -12,11 +11,11 @@ import './GalleryImageLimitUpsell.scss';
 
 export const GalleryImageLimitUpsell = () => {
     const remainingLimits = useRemainingLimits();
-    const { hasLumoPlus } = useLumoPlan();
     const upsellConfig = useLumoPlusUpsellButtonConfig(LUMO_UPSELL_PATHS.GALLERY_IMAGE_LIMIT);
 
     const imageLimitExhausted = isLimitExhausted(remainingLimits?.images);
-    const showUpsell = imageLimitExhausted && !hasLumoPlus && Boolean(upsellConfig?.onUpgrade || upsellConfig?.path);
+    // The upsell config is empty when there is no plan with more images to offer, such as for Ultra.
+    const showUpsell = imageLimitExhausted && Boolean(upsellConfig?.onUpgrade || upsellConfig?.path);
 
     if (!showUpsell) {
         return null;

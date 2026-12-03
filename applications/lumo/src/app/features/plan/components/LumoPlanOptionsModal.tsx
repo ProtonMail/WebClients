@@ -1,0 +1,60 @@
+import { useState } from 'react';
+
+import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
+import { CYCLE } from '@proton/payments/core/constants';
+import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
+import type { UPSELL_FEATURE } from '@proton/shared/lib/constants';
+
+import type { BillingCycle } from '../lumoPricing';
+import { getTierCardPrice, getYearlySavings } from '../lumoPricing';
+import { useLumoPlanOptions } from '../useLumoPlanOptions';
+import { useLumoPlanPurchase } from '../useLumoPlanPurchase';
+import { PlanTiersModal } from './PlanTiersModal';
+import { getTierCardVariant, getTierPurchaseAction } from './utils';
+
+interface Props {
+    modalProps: ModalStateProps;
+    feature?: UPSELL_FEATURE;
+    onFirstPurchase: (tier: LumoTierPlan) => void;
+}
+
+/** The plan table opened from the upgrade entry points: the current plan, then every plan on sale. */
+const LumoPlanOptionsModal = ({ modalProps, feature, onFirstPurchase }: Props) => {
+    const { planTable, currentPlan, recommended } = useLumoPlanOptions();
+    const purchase = useLumoPlanPurchase();
+    const [selectedCycle, setSelectedCycle] = useState<BillingCycle>();
+    const cycle = selectedCycle ?? purchase.cycle;
+    const { current, currency } = purchase;
+    const purchaseOptions = { feature, onSubscribed: modalProps.onClose, onFirstPurchase };
+
+    const cards = planTable.map((planCard) => {
+        const tier = planCard === 'free' ? undefined : planCard;
+        const plan = tier && purchase.getPlan(tier);
+        const onSale = planCard === currentPlan ? undefined : tier;
+        return {
+            tier,
+            title: plan?.Title,
+            price: getTierCardPrice({ tier, plan, current, cycle, currency }),
+            variant: getTierCardVariant(tier, planCard === currentPlan, recommended),
+            selectable: Boolean(onSale && purchase.canBuy(onSale, cycle)),
+            yearlySavings: onSale
+                ? getYearlySavings(plan?.Pricing[CYCLE.MONTHLY], plan?.Pricing[CYCLE.YEARLY])
+                : undefined,
+            action: onSale ? getTierPurchaseAction(purchase, onSale, cycle, purchaseOptions) : undefined,
+        };
+    });
+
+    return (
+        <PlanTiersModal
+            modalProps={modalProps}
+            cards={cards}
+            cycle={cycle}
+            onCycleChange={setSelectedCycle}
+            status={purchase.hasError ? 'error' : purchase.isLoading ? 'loading' : 'ready'}
+            onRetry={purchase.retry}
+            actionLoading={purchase.checkoutLoading}
+        />
+    );
+};
+
+export default LumoPlanOptionsModal;
