@@ -8,7 +8,7 @@ im.$media-expressions: $media-expressions;
 	border-color: color-mix(in srgb, var(--background-invert), transparent 96%);
 	background: color-mix(in srgb, var(--background-card) 60%, transparent);
 	backdrop-filter: blur(6px);
-	box-shadow: 0 0.25rem 0.25rem 0 rgb(0 0 0 / 0.25);
+	box-shadow: var(--shadow-sm);
 }
 
 .prejoin-backgrounds-sheet {

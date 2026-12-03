@@ -46,9 +46,9 @@ im.$media-expressions: $media-expressions;
 
 .device-settings {
 	background:
-		linear-gradient(180deg, rgb(0 0 0 / 0) 60.62%, rgb(0 0 0 / 0.4) 100%),
+		linear-gradient(180deg, transparent 60.62%, color-mix(in srgb, var(--backdrop-norm) 60%, transparent) 100%),
 		linear-gradient(0deg, var(--background-strong), var(--background-strong));
-	box-shadow: 0 0.5rem 2.5rem 0 #00000029;
+	box-shadow: var(--shadow-md);
 	border-radius: 2rem;
 	font-weight: 500;
 	inline-size: 100%;
