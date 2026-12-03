@@ -1,5 +1,5 @@
 import type { AppState, ExcalidrawImperativeAPI, ExcalidrawProps } from '@excalidraw/excalidraw/types';
-import { render } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 
 import { WhiteboardEditor } from './WhiteboardEditor';
 import type { WhiteboardSync } from './types';
@@ -76,5 +76,121 @@ describe('WhiteboardEditor', () => {
         expect(api.updateScene).toHaveBeenCalledWith({ appState: { openSidebar: null } });
         expect(sync.attachEditor).toHaveBeenCalledWith(api);
         expect(sync.handleEditorChange).toHaveBeenCalledTimes(2);
+    });
+
+    describe('Help dialog focus without its hidden links', () => {
+        const element = (tag: string, attributes: Record<string, string>, ...children: (Node | string)[]) => {
+            const node = document.createElement(tag);
+            Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));
+            node.append(...children);
+            return node;
+        };
+
+        const openHelp = (...content: Node[]) => {
+            const dialog = element(
+                'div',
+                { class: 'Modal HelpDialog', role: 'dialog', 'aria-labelledby': 'dialog-title' },
+                element('div', { class: 'Modal__content', tabindex: '0' }, ...content)
+            );
+            document.body.appendChild(dialog);
+            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" />);
+            changeAppState({ openDialog: { name: 'help' } });
+            vi.runAllTimers();
+            return dialog;
+        };
+
+        const pressTab = (target: Element, shiftKey = false) => {
+            const tab = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true });
+            target.dispatchEvent(tab);
+            return tab;
+        };
+
+        beforeEach(() => vi.useFakeTimers());
+
+        afterEach(() => {
+            document.querySelectorAll('.HelpDialog').forEach((dialog) => dialog.remove());
+            vi.useRealTimers();
+        });
+
+        it('focuses the dialog content and keeps Tab there when the dialog has no Close button', () => {
+            const dialog = openHelp(
+                element('h2', { id: 'editor-1-dialog-title', class: 'Dialog__title' }, 'Help'),
+                element(
+                    'div',
+                    { class: 'HelpDialog__header' },
+                    element('a', { href: 'https://docs.excalidraw.com' }, 'Docs')
+                )
+            );
+            const content = dialog.querySelector('.Modal__content');
+
+            expect(document.activeElement).toBe(content);
+            expect(pressTab(content!).defaultPrevented).toBe(true);
+            expect(document.activeElement).toBe(content);
+            expect(screen.getByRole('dialog', { name: 'Help' })).toBe(dialog);
+        });
+
+        it('focuses the Close button and keeps Tab and Shift+Tab on it at the mobile breakpoint', () => {
+            const close = element('button', { class: 'Dialog__close', type: 'button' }, 'Close');
+            openHelp(close);
+
+            expect(document.activeElement).toBe(close);
+            expect(pressTab(close).defaultPrevented).toBe(true);
+            expect(pressTab(close, true).defaultPrevented).toBe(true);
+            expect(document.activeElement).toBe(close);
+        });
+
+        it('does not move focus again on later changes while Help stays open', () => {
+            openHelp();
+            const outside = document.createElement('button');
+            document.body.appendChild(outside);
+            outside.focus();
+
+            changeAppState({ openDialog: { name: 'help' } });
+            vi.runAllTimers();
+
+            expect(document.activeElement).toBe(outside);
+            outside.remove();
+        });
+
+        it('follows the Close button when the viewport crosses the mobile breakpoint while Help is open', () => {
+            const dialog = openHelp();
+            const content = dialog.querySelector<HTMLElement>('.Modal__content')!;
+
+            const close = element('button', { class: 'Dialog__close', type: 'button' }, 'Close');
+            content.append(close);
+            pressTab(content);
+            expect(document.activeElement).toBe(close);
+
+            close.remove();
+            expect(pressTab(document.body).defaultPrevented).toBe(true);
+            expect(document.activeElement).toBe(content);
+        });
+
+        it('leaves Tab alone once Help closes', () => {
+            openHelp();
+
+            changeAppState({ openDialog: null });
+
+            expect(pressTab(document.body).defaultPrevented).toBe(false);
+        });
+
+        it('leaves Tab alone once the whiteboard closes with Help open', () => {
+            openHelp();
+
+            cleanup();
+
+            expect(pressTab(document.body).defaultPrevented).toBe(false);
+        });
+
+        it('leaves Tab to a dialog opened over Help', () => {
+            openHelp();
+            const leave = element('button', { type: 'button' }, 'Leave');
+            document.body.appendChild(leave);
+            leave.focus();
+
+            expect(pressTab(leave).defaultPrevented).toBe(false);
+            expect(document.activeElement).toBe(leave);
+            leave.remove();
+        });
     });
 });

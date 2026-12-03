@@ -28,6 +28,36 @@ const uiOptions: ExcalidrawProps['UIOptions'] = {
     },
 };
 
+// With its links hidden, the Help dialog's only Tab stop is its body, or its Close button, which Excalidraw
+// renders only below its mobile breakpoint and adds or removes when the viewport crosses it.
+const getHelpFocusStop = () => {
+    const content = document.querySelector<HTMLElement>('.HelpDialog .Modal__content');
+    return content?.querySelector<HTMLElement>('.Dialog__close') ?? content;
+};
+
+const isFocusInHelpOrLost = (target: EventTarget | null, stop: HTMLElement) =>
+    target === document.body || !!stop.closest('.HelpDialog')?.contains(target as Node);
+
+const keepTabInHelp = (event: KeyboardEvent) => {
+    const stop = getHelpFocusStop();
+    if (event.key === 'Tab' && stop && isFocusInHelpOrLost(event.target, stop)) {
+        event.preventDefault();
+        stop.focus();
+    }
+};
+
+const focusHelpWithoutHiddenLinks = () => {
+    setTimeout(() => {
+        const content = document.querySelector<HTMLElement>('.HelpDialog .Modal__content');
+        // Excalidraw labels its dialogs with `dialog-title`, but renders the title with a per-editor id prefix.
+        const title = content?.querySelector('.Dialog__title');
+        if (title?.id) {
+            content?.closest('[role="dialog"]')?.setAttribute('aria-labelledby', title.id);
+        }
+        getHelpFocusStop()?.focus();
+    });
+};
+
 const toExcalidrawLanguage = (locale: string) => {
     const normalized = locale.replace('_', '-').toLowerCase();
     const languageCodes = languages.map((language) => language.code);
@@ -47,6 +77,7 @@ interface WhiteboardEditorProps {
 
 export const WhiteboardEditor = ({ sync, theme, langCode }: WhiteboardEditorProps) => {
     const editorRef = useRef<ExcalidrawImperativeAPI | null>(null);
+    const isHelpOpenRef = useRef(false);
 
     useEffect(() => {
         // A crash or reload skips the unmount cleanup and leaves the drafts behind.
@@ -54,6 +85,7 @@ export const WhiteboardEditor = ({ sync, theme, langCode }: WhiteboardEditorProp
         return () => {
             sync.detachEditor();
             removeEditorDrafts();
+            document.removeEventListener('keydown', keepTabInHelp, true);
         };
     }, [sync]);
 
@@ -68,6 +100,14 @@ export const WhiteboardEditor = ({ sync, theme, langCode }: WhiteboardEditorProp
         if (appState.openSidebar?.tab === 'library') {
             editorRef.current?.updateScene({ appState: { openSidebar: null } });
         }
+        const isHelpOpen = appState.openDialog?.name === 'help';
+        if (isHelpOpen && !isHelpOpenRef.current) {
+            document.addEventListener('keydown', keepTabInHelp, true);
+            focusHelpWithoutHiddenLinks();
+        } else if (!isHelpOpen && isHelpOpenRef.current) {
+            document.removeEventListener('keydown', keepTabInHelp, true);
+        }
+        isHelpOpenRef.current = isHelpOpen;
     };
 
     return (
