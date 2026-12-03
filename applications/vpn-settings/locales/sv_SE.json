@@ -352,6 +352,9 @@
       "Add external address": [
         "Lägg till extern adress"
       ],
+      "Add options": [
+        "Lägg till alternativ"
+      ],
       "Add payment method": [
         "Lägg till betalningsmetod"
       ],
@@ -469,9 +472,6 @@
       "Choose my own password": [
         "Välj mitt eget lösenord"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Gör anspråk på ${ BRAND_NAME }-adress"
-      ],
       "Claim it": [
         "Gör anspråk på den"
       ],
@@ -520,14 +520,8 @@
       "Connect apps and devices": [
         "Anslut appar och enheter"
       ],
-      "Connect Gmail address": [
-        "Anslut Gmail-adress"
-      ],
       "Connect to video conferencing": [
         "Anslut till videokonferens"
-      ],
-      "Connect your email": [
-        "Anslut din e-post"
       ],
       "Connected": [
         "Ansluten"
@@ -880,9 +874,6 @@
       "Get more": [
         "Skaffa fler"
       ],
-      "Get more addresses": [
-        "Skaffa fler adresser"
-      ],
       "Get more licenses": [
         "Skaffa fler licenser"
       ],
@@ -924,9 +915,6 @@
       ],
       "Got it": [
         "Förstått"
-      ],
-      "Got it, connect my Gmail": [
-        "Jag förstår, anslut min Gmail"
       ],
       "Group owner": [
         "Gruppägare"
@@ -1012,9 +1000,6 @@
       "Learn about recovery options": [
         "Lär dig om återställningsalternativ"
       ],
-      "Learn how this works": [
-        "Lär dig hur detta fungerar"
-      ],
       "Learn more": [
         "Lär dig mer"
       ],
@@ -1099,6 +1084,9 @@
       "No": [
         "Nej"
       ],
+      "No, it wasn't me": [
+        "Nej, det var inte jag"
+      ],
       "No, thanks": [
         "Nej tack"
       ],
@@ -1122,12 +1110,6 @@
       ],
       "Or": [
         "Eller"
-      ],
-      "Or remove forwarding address": [
-        "Eller ta bort vidarebefordringsadress"
-      ],
-      "Or use a different Gmail address": [
-        "Eller använd en annan Gmail-adress"
       ],
       "Organization": [
         "Organisation"
@@ -1179,6 +1161,9 @@
       ],
       "Recover previous account": [
         "Återställ tidigare konto"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Återställningspoäng ${ score } av ${ maxScore }, ${ scoreLabel }, visa detaljer"
       ],
       "Refer a friend": [
         "Hänvisa en vän"
@@ -1294,8 +1279,14 @@
       "Review changes": [
         "Granska ändringar"
       ],
+      "Review options": [
+        "Granska alternativ"
+      ],
       "Review recovery options": [
         "Granska återställningsalternativ"
+      ],
+      "review your active sessions": [
+        "granska dina aktiva sessioner"
       ],
       "Revoke": [
         "Återkalla"
@@ -1411,11 +1402,11 @@
       "Set up account recovery": [
         "Ställ in kontoåterställning"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Ställ in automatisk vidarebefordran från Gmail"
-      ],
       "Set up email forwarding": [
         "Ställ in vidarebefordran av e-post"
+      ],
+      "Set up recovery": [
+        "Ställ in återställning"
       ],
       "Settings": [
         "Inställningar"
@@ -1467,9 +1458,6 @@
       ],
       "Signing in": [
         "Loggar in"
-      ],
-      "Skip": [
-        "Hoppa över"
       ],
       "Skip to main content": [
         "Hoppa över till huvudinnehåll"
@@ -1642,9 +1630,6 @@
       "Use recovery code": [
         "Använd återställningskod"
       ],
-      "Use this Gmail address": [
-        "Använd denna Gmail-adress"
-      ],
       "Use your current email instead": [
         "Använd din nuvarande e-post istället"
       ],
@@ -1687,9 +1672,6 @@
       "View all reports": [
         "Visa alla rapporter"
       ],
-      "View guide": [
-        "Visa guide"
-      ],
       "View invoice": [
         "Visa faktura"
       ],
@@ -1698,6 +1680,9 @@
       ],
       "View recovery setup details": [
         "Visa konfigurationsdetaljer för återställning"
+      ],
+      "View request": [
+        "Visa förfrågan"
       ],
       "Void": [
         "Annullera"
@@ -1719,6 +1704,9 @@
       ],
       "Yes": [
         "Ja"
+      ],
+      "Yes, it was me": [
+        "Ja, det var jag"
       ],
       "Your server will be provisioned in the next days": [
         "Din server kommer att provisioneras under de närmaste dagarna"
@@ -2031,26 +2019,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Detta kommer att koppla från alla routrar och klienter som använder detta certifikat."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "${ nameToDisplay }s inkorg"
-      ],
-      "5 trackers removed": [
-        "5 spårare borttagna"
-      ],
-      "Auto forwarded": [
-        "Automatiskt vidarebefordrad"
-      ],
-      "Email received": [
-        "E-post mottagen"
-      ],
-      "Encrypted": [
-        "Krypterad"
-      ],
-      "New email": [
-        "Ny e-post"
       ]
     },
     "Assistant toggle": {
@@ -2621,11 +2589,6 @@
       ],
       "Take a tour": [
         "Ta en rundtur"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Dina senaste mejl kommer att importeras först. Mejl du redan har importerat kommer inte att kopieras igen."
       ]
     },
     "Cancellation upsell": {
@@ -4012,9 +3975,6 @@
       "Available storage: ${ storageText }": [
         "Tillgängligt lagringsutrymme: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Blocka Googles möjlighet att profilera dig. Gmail kan inte se vad du gör i ${ MAIL_APP_NAME }."
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Hämta över din e-post, kalenderhändelser och kontakter från annan leverantör."
       ],
@@ -4105,9 +4065,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Det verkar som kontaktlistan du importerar innehåller några grupper. Granska hur dessa grupper ska importeras."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Håll olika delar av ditt liv åtskilda och din inkorg organiserad med ytterligare adresser."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Håll ditt team säkert när du är på språng med våra appar för webb, iOS, Android, Windows, Mac och Linux."
       ],
@@ -4120,9 +4077,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "De flesta problem kan lösas på några minuter med våra steg-för-steg-guider."
       ],
-      "No ads. No trackers": [
-        "Inga annonser. Inga spårare"
-      ],
       "No one in your organization can connect to shared servers.": [
         "Ingen i din organisation kan ansluta till delade servrar."
       ],
@@ -4134,9 +4088,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "När den har kopplats bort kommer du inte längre att kunna skicka eller ta emot e-post som ${ address.Email } i ${ BRAND_NAME }. E-postmeddelanden som skickas till den här adressen kommer fortfarande att hamna i Gmail, men inte i ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Läs, svara och håll koll på Gmail inifrån ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Ställ in konton för alla användare och bjud in dem att gå med i ${ BRAND_NAME }."
@@ -4152,13 +4103,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Detta kan hända om behörigheter togs bort eller ditt lösenord har ändrats."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "För att ansluta en annan Gmail-adress, ta bort extra Gmail-adresser som vidarebefordras till ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "För att ansluta upp till ${ MAX_SYNC_PAID_USER } Gmail-adress, uppgradera till ${ planName }.",
-        "För att ansluta upp till ${ MAX_SYNC_PAID_USER } Gmail-adresser, uppgradera till ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "För att fortsätta ta emot och skicka Gmail-meddelanden i ${ BRAND_NAME }, återanslut ditt konto."
@@ -4193,20 +4137,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Vi kommer pausa importerna vid 80 % lagringsutrymme för att reservera utrymme för nya meddelanden."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Vi kommer importera din gamla e-post och synkronisera nya meddelanden från Gmail framöver."
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Vi har börjat importera din e-post från Gmail. Vi meddelar dig när det är klart."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Du har redan en Gmail-adress som vidarebefordras till ${ MAIL_APP_NAME }. Anslut den nedan för att skicka och ta emot e-post direkt från ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Du har redan Gmail-adresser som vidarebefordras till ${ MAIL_APP_NAME }. Anslut en nedan för att skicka och ta emot e-post direkt från ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Du kan importera händelser i iCal-format (ICS-fil). Filen bör ha en maximal storlek på ${ MAX_IMPORT_FILE_SIZE_STRING } och ha upp till ${ MAX_IMPORT_EVENTS_STRING } händelser. Om din fil är större, dela upp den i mindre filer."
@@ -4223,10 +4158,6 @@
       "You can reconnect this address at any time.": [
         "Du kan återansluta denna adress när som helst."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Du vidarebefordrar ${ numAddressesOrSync } Gmail-adress till ${ MAIL_APP_NAME }.",
-        "Du vidarebefordrar ${ numAddressesOrSync } Gmail-adresser till ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Du har anslutit ${ MAX_SYNC_PAID_USER } Gmail‑adress. För att lägga till en till, inaktivera först ett av dina anslutna konton.",
         "Du har anslutit ${ MAX_SYNC_PAID_USER } Gmail‑adresser. För att lägga till en till, inaktivera först ett av dina anslutna konton."
@@ -4239,14 +4170,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi kommer bara att importera dina senaste Gmail-e-postmeddelanden."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Ditt paket stöder ${ MAX_SYNC_FREE_USER } Gmail-adress.",
-        "Ditt paket stöder ${ MAX_SYNC_FREE_USER } Gmail-adresser."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Ditt paket stöder totalt ${ MAX_SYNC_PAID_USER } Gmail-adress",
-        "Ditt paket stöder ett totalt antal av ${ MAX_SYNC_PAID_USER } Gmail-adresser"
       ]
     },
     "description": {
@@ -5037,7 +4960,7 @@
         "De kommer automatiskt att få åtkomst **idag**, den **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst."
       ],
       "They will receive access automatically in **${ days } day**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
-        "De kommer automatiskt att få åtkomst om  **${ days } dag**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst.",
+        "De kommer automatiskt att få åtkomst om **${ days } dag**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst.",
         "De kommer automatiskt att få åtkomst om **${ days } dagar**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst."
       ],
       "This will take effect immediately.": [
@@ -5168,9 +5091,6 @@
       ],
       "Address could not be added.": [
         "Adress kunde inte läggas till."
-      ],
-      "Address is already added to your account": [
-        "Adress är redan tillagd till ditt konto"
       ],
       "Address primary private key not found": [
         "Adressens privata nyckel hittades inte"
@@ -5382,9 +5302,6 @@
       "No contacts found to import": [
         "Inga kontakter hittades att importera"
       ],
-      "No drive found to import": [
-        "Ingen drive hittades att importera"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Inga e-postmeddelanden hittades att importera - kontot har ingen inkorg"
       ],
@@ -5435,9 +5352,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Betalningar är för närvarande inte tillgängliga, försök igen senare"
-      ],
-      "Permissions request failed.": [
-        "Behörighetsbegäran misslyckades."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Lägg till en betalningsmetod innan du återaktiverar din prenumeration"
@@ -5580,12 +5494,6 @@
       ],
       "Some service account keys could not be decrypted.": [
         "Några tjänstekontonycklar kunde inte avkrypteras."
-      ],
-      "Something went wrong while converting the address": [
-        "Något gick fel när adressen konverterades"
-      ],
-      "Something went wrong while creating the address": [
-        "Något gick fel när adressen skapades"
       ],
       "Something went wrong while fetching available domains": [
         "Något gick fel vid hämtning av tillgängliga domäner"
@@ -6504,6 +6412,9 @@
       "This will delete all security keys linked to your account.": [
         "Detta kommer ta bort alla säkerhetsnycklar länkade till ditt konto."
       ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Använd den här enhetens fingeravtryck, ansikte, PIN-kod eller skärmlås"
       ],
@@ -6661,7 +6572,7 @@
         "Framtvinga identitetsbaserade åtkomstkontroller"
       ],
       "Get real-time connection insights, monitor suspicious activity and export data to SIEM tools for your private gateways": [
-        "\nFå insikter om anslutningar i realtid, övervaka misstänkt aktivitet och exportera data till SIEM-verktyg för dina privata gateways"
+        "Få insikter om anslutningar i realtid, övervaka misstänkt aktivitet och exportera data till SIEM-verktyg för dina privata gateways"
       ],
       "In addition to connection monitoring, private gateways let you grant access by user or group - all running on dedicated servers with static IPs.": [
         "Förutom anslutningsövervakning låter privata gateways dig bevilja åtkomst per användare eller grupp – alla körs på dedikerade servrar med statiska IP-adresser."
@@ -6688,17 +6599,6 @@
       ],
       "Many issues can be resolved quickly with our help guides. If you need more support, our team is here to help.": [
         "Många problem kan lösas snabbt med våra hjälpguider. Om du behöver mer support finns vårt team här för att hjälpa till."
-      ]
-    },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Automatiskt vidarebefordrad"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail-meddelanden till din inkorg"
-      ],
-      "Sign in with Google": [
-        "Logga in med Google"
       ]
     },
     "Go to sign in": {
@@ -6760,6 +6660,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Best deal": [
         "Bästa erbjudandet"
       ],
@@ -6780,9 +6683,6 @@
       ],
       "Event": [
         "Händelse"
-      ],
-      "Good to know before you connect": [
-        "Bra att veta innan du ansluter"
       ],
       "IP address": [
         "IP-adress"
@@ -6832,6 +6732,9 @@
       "Status": [
         "Status"
       ],
+      "Time": [
+        "Tid"
+      ],
       "User": [
         "Användare"
       ],
@@ -6854,9 +6757,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Användarnamn"
       ]
     },
     "Header for domain modal": {
@@ -6915,6 +6815,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7438,6 +7341,10 @@
         "${ remainingAddresses.length } adress till",
         "${ remainingAddresses.length } adresser till"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande.",
+        "${ requestCount } nya inloggningar till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } resultat hittades",
         "${ resultsCount } resultat hittades"
@@ -7508,9 +7415,6 @@
       "**${ email }** won't be able to reset their password with this request. Are you sure?": [
         "**${ email }** kommer inte att kunna återställa sitt lösenord med den här begäran. Är du säker?"
       ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** används också för att logga in på ett separat ${ BRAND_NAME } konto, utanför ${ MAIL_APP_NAME }."
-      ],
       "**Enable automatic backups** for peace of mind": [
         "**Aktivera automatiska säkerhetskopieringar** för sinnesro"
       ],
@@ -7566,11 +7470,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Ett namn som hjälper dig att identifiera var du använder det så att du enkelt kan återkalla det eller förlänga det senare."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ett telefonnummer kan endast användas för att verifiera ett ${ BRAND_NAME }-konto"
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "Ett tjänstekonto är en maskinidentitet som tillhör din organisation snarare än en enskild användare. Använd det för att automatisera ${ BRAND_NAME } tjänster via CLI eller API. Ingen kan logga in på ett tjänstekonto – det agerar enbart genom åtkomstpolletter."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Ett inloggningsförsök till ditt ${ BRAND_NAME }-konto gjordes med ditt lösenord. Bekräfta att det var du för att fortsätta."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En användare är ett konto som är associerat till ett enda användarnamn, brevlåda och person"
@@ -7722,6 +7632,9 @@
       ],
       "Already allocated": [
         "Redan tilldelad"
+      ],
+      "Already approved this sign-in?": [
+        "Har du redan godkänt denna inloggning?"
       ],
       "Already used": [
         "Redan använd"
@@ -7908,6 +7821,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klicka på \"Begär ny kod\" för att få en ny verifieringskod skickad till ${ strong }. Om telefonnumret är felaktigt klickar du på \"Redigera\" för att korrigera det."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Klicka på ${ viewRequest } och följ sedan anvisningarna."
       ],
       "Click **Request password reset** and follow the prompts.": [
         "Klicka på **Begär lösenordsåterställning** och följ anvisningarna."
@@ -8455,11 +8371,11 @@
       "Groups": [
         "Grupper"
       ],
+      "Having problems? ${ contactSupport }": [
+        "Har du problem? ${ contactSupport }"
+      ],
       "here": [
         "här"
-      ],
-      "Here's what happens when you continue:": [
-        "Här är vad som händer när du fortsätter:"
       ],
       "High Priority": [
         "Hög prioritet"
@@ -8487,6 +8403,9 @@
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "Om möjligt, när du loggar in, använd en enhet eller en webbläsare där du har loggat in tidigare."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "\nOm uppmaningen inte visas, gå till dina kontoinställningar i någon av apparna eller webbläsarna som anges ovan."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Om du har problem med att skapa ditt konto, begär en inbjudan så svarar vi inom en arbetsdag."
@@ -8557,6 +8476,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importerar din data från ${ fromEmail } till ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerar din data från ${ fromEmail }."
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "I nästa steg kommer du kunna skicka in en insättning med en Bitcoin-adress."
@@ -8675,6 +8597,9 @@
       ],
       "Live chat": [
         "Livechatt"
+      ],
+      "Load history is still being collected.": [
+        "Belastningshistorik samlas fortfarande in."
       ],
       "Loading": [
         "Laddar"
@@ -8799,14 +8724,11 @@
       "Next billing date": [
         "Nästa faktureringsdatum"
       ],
-      "Next time you sign in to your other account": [
-        "Nästa gång du loggar in på ditt andra konto"
-      ],
-      "No addresses exist": [
-        "Inga adresser finns"
-      ],
       "No countries enabled": [
         "Inga länder aktiverade"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Det finns inga uppgifter om enhet eller plats för denna inloggning. Bekräfta endast om det är du som loggar in just nu."
       ],
       "No gateways": [
         "Inga gateways"
@@ -8835,8 +8757,8 @@
       "No single sign-on": [
         "Ingen enkel inloggning"
       ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Ingenting ändras i ditt andra ${ BRAND_NAME } konto."
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Inte godkänd än. Godkänn inloggningen på din andra enhet och försök sedan igen."
       ],
       "Number of dedicated servers in the organization": [
         "Antal dedikerade servrar i organisationen"
@@ -8867,6 +8789,9 @@
       ],
       "Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.": [
         "Endast skiftläge och skiljetecken (punkter, bindestreck och understreck) kan ändras här. Lägg till en ny adress om du vill använda en annan."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Öppna en av dina aktiva sessioner på din andra enhet:"
       ],
       "Open source": [
         "Öppen källkod"
@@ -9062,7 +8987,7 @@
         "Offentlig delning av dokument stöds ännu inte."
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
-        "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system.\n"
+        "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system."
       ],
       "Recently used servers:": [
         "Nyligen använda servrar:"
@@ -9227,11 +9152,17 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Logga in på ${ MAIL_APP_NAME } för att aktivera din adress"
       ],
+      "Sign-in approved": [
+        "Inloggning godkänd"
+      ],
       "Sign-in complete": [
         "Inloggning slutförd"
       ],
       "Signed up": [
         "Registrerade sig"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Eftersom någon annan kan känna till ditt lösenord bör du byta det nu och ${ reviewSessions } för att säkerställa att ingen annan har åtkomst."
       ],
       "Smart Routed through a different country.": [
         "Smart-dirigerad via ett annat land."
@@ -9433,9 +9364,6 @@
       "This file is too large to preview": [
         "Denna fil är för stor för att förhandsgranska"
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Den här Gmail-adressen är registrerad med ett annat ${ BRAND_NAME } konto ( ${ VPN_SHORT_APP_NAME }${ DRIVE_SHORT_APP_NAME }${ PASS_SHORT_APP_NAME }${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, och andra). Vi arbetar för att göra den här kopplingen felfri men just nu måste du ta några få steg."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Detta är en fras på 12 ord som du blev ombedd att ställa in."
       ],
@@ -9457,11 +9385,20 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Detta meddelande når inte supportteamet, om du har ett problem med vår tjänst eller behöver ytterligare åtgärder från vår sida ${ supportLink }."
       ],
+      "This page will continue to the next step.": [
+        "Denna sida kommer att fortsätta till nästa steg."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Detta lösenord används för att logga in på ditt ${ BRAND_NAME }-konto"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Denna tjänst är inte tillgänglig för användare som loggar in med enkel inloggning."
+      ],
+      "This sign-in request is no longer pending": [
+        "Denna inloggningsförfrågan är inte längre väntande"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Denna inloggning godkändes inte. Den nekades från en annan session, eller så gick begäran ut."
       ],
       "This user is currently responsible for payments for your organization. By demoting this member, you will become responsible for payments for your organization.": [
         "Denna användare ansvarar för närvarande för betalningar för din organisation. Genom att degradera denna medlem, kommer du bli ansvarig för betalningar för din organisation."
@@ -9554,7 +9491,7 @@
         "För att dekryptera och visa dina låsta data efter en lösenordsåterställning, välj en återställningsmetod."
       ],
       "To enable Always-on VPN, the configuration profile needs to be installed on every Mac — the ${ VPN_APP_NAME } client enforces the device profile automatically once it is in place.": [
-        "\nFör att aktivera Alltid-På VPN måste konfigurationsprofilen installeras på varje Mac – klienten ${ VPN_APP_NAME } tillämpar enhetsprofilen automatiskt så snart den finns på plats."
+        "För att aktivera Alltid-På VPN måste konfigurationsprofilen installeras på varje Mac – klienten ${ VPN_APP_NAME } tillämpar enhetsprofilen automatiskt så snart den finns på plats."
       ],
       "To enable Always-on VPN, the device profile needs to reach ${ policiesPath } on every device — the ${ VPN_APP_NAME } client detects it there and enforces the profile automatically. ${ learnMore }.": [
         "För att aktivera Alltid-på VPN måste enhetsprofilen nå ${ policiesPath } på varje enhet – klienten ${ VPN_APP_NAME } identifierar den där och tillämpar profilen automatiskt. ${ learnMore }."
@@ -9592,6 +9529,9 @@
       "To proceed, we must verify the request.": [
         "För att fortsätta måste vi verifiera begäran."
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "För att skydda ditt konto behöver vi säkerställa att det är du."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "För att återfå åtkomst till ditt konto och dina data, ange återställningsfrasen på 12 ord associerad med ditt konto."
       ],
@@ -9600,9 +9540,6 @@
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "För att säkra din internetanslutning, ladda ner och installera ${ VPN_APP_NAME }-applikationen för din enhet och anslut till en server."
-      ],
-      "Today": [
-        "Idag"
       ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Fyll på ditt konto med krediter som du kan använda för att prenumerera på en ny plan eller förnya din nuvarande plan. Du får en kredit för varje ${ i18nCurrency } som spenderas."
@@ -9651,6 +9588,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Unikt ID genererat av din identitetsleverantör, vanligtvis i form av en URL som innehåller identitetsleverantörens namn (t.ex. https://idp.exempel.se/XXXXX)."
+      ],
+      "Unknown app": [
+        "Okänd app"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Om du inte loggar ut från ditt konto eller ändrar ditt lösenord kommer din session att förbli aktiv. Sessioner löper ut efter 60 dagars inaktivitet."
@@ -9718,9 +9658,6 @@
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Använd en befintlig e-post eller skapa en gratis ${ protonDomain }-adress."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Använd flera e-postadresser med ${ MAIL_APP_NAME }. Lägg till en ny ${ BRAND_NAME }-adress eller anslut ett annat e-postkonto för att hantera allt från en inkorg."
-      ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Använd den bästa servern enligt nuvarande belastning och position: ${ formattedBestServerName }"
       ],
@@ -9772,6 +9709,9 @@
       "Version number successfully copied to clipboard": [
         "Versionsnummer kopierat till urklipp"
       ],
+      "View request": [
+        "Visa förfrågan"
+      ],
       "View VPN session details for your organization.": [
         "Visa VPN-sessionsdetaljer för din organisation."
       ],
@@ -9783,6 +9723,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN med dedikerade servrar och IP-adresser"
+      ],
+      "Waiting for your approval…": [
+        "Väntar på ditt godkännande …"
       ],
       "Want to learn more?": [
         "Vill du lära dig mer?"
@@ -10138,9 +10081,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "Du kommer inte att kunna återställa låsta data med dina nedladdade återställningsfiler. Detta kommer också att inaktivera enhetsbaserad återställning."
       ],
-      "You'll choose a new username": [
-        "Du får välja ett nytt användarnamn"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Du får kreditbelöningen 1 månad efter att din vän har börjat prenumerera på ett årspaket, och 2 månader efter att de har börjat prenumerera på ett månadspaket."
       ],
@@ -10153,9 +10093,6 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Du kommer sedan att faktureras varje ${ renewCycle } månad med ${ renewAmountStr }. Du kan avbryta när som helst.",
         "Du kommer sedan att faktureras var ${ renewCycle }:e månader med ${ renewAmountStr }. Du kan avbryta när som helst."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "Du använder den för att logga in från och med nu. Det är den enda förändringen."
       ],
       "You're now signed in on your TV.": [
         "Du är nu inloggad på din TV."
@@ -10226,9 +10163,6 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Din gratis provperiod slutar om ${ daysRemainingText }. ${ subscribeLink } innan ${ trialEndsOnFormatted } för att behålla dina ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } förmåner."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Din Gmail ansluter till denna ${ MAIL_APP_NAME }-adress"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Din information är säker hos oss. Vi kommer endast kontakta dig när det krävs för att tillhandahålla våra tjänster."
@@ -10534,12 +10468,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Tillfälligt otillgänglig. Återkom senare.)"
       ],
-      "0 of 1 email address available": [
-        "0 av 1 e-postadress tillgänglig"
-      ],
-      "1 of 1 email address available": [
-        "1 av 1 e-postadress tillgänglig"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Kom åt ${ PASS_APP_NAME } säkert från terminalen, perfekt för skript, automatisering och utvecklingsarbetsflöden."
       ],
@@ -10678,6 +10606,9 @@
       "BTC amount": [
         "BTC-belopp"
       ],
+      "Built-in 2FA authenticator": [
+        "Inbyggd 2FA-autentiserare"
+      ],
       "Calendar": [
         "Kalender"
       ],
@@ -10791,6 +10722,9 @@
       ],
       "Current email": [
         "Nuvarande e-post"
+      ],
+      "Current load": [
+        "Nuvarande belastning"
       ],
       "Custom domain": [
         "Anpassad domän"
@@ -10994,9 +10928,6 @@
       "Import to:": [
         "Importera till:"
       ],
-      "Import your emails": [
-        "Importera din e-post"
-      ],
       "Include application logs in bug report": [
         "Inkludera applikationsloggar i felrapport"
       ],
@@ -11042,8 +10973,14 @@
       "Last name": [
         "Efternamn"
       ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
+      ],
       "Level for NetShield blocker filtering": [
         "Nivå på blockeringsfiltrering för NetShield"
+      ],
+      "Load of ${ ip }": [
+        "Laddning av ${ ip }"
       ],
       "Login restrictions": [
         "Inloggningsbegränsningar"
@@ -11333,9 +11270,6 @@
       "Select an identity provider to start": [
         "Välj en identitetsleverantör att starta"
       ],
-      "Select which Gmail address to connect": [
-        "Välj vilken Gmail-adress att ansluta"
-      ],
       "Send crash reports": [
         "Skicka kraschrapporter"
       ],
@@ -11570,12 +11504,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Till"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } av ${ maxBYOEAddresses } e-postadress tillgänglig",
-        "${ byoeAddressesAvailableCount } av ${ maxBYOEAddresses } e-postadresser tillgängliga"
       ]
     },
     "Label for adding a new custom domain": {
@@ -12019,11 +11947,13 @@
       "5x Plus usage": [
         "5x Plus användning"
       ],
-      "API access, with ${ credit } a month credit": [
-        "API tillgång, med ${ credit } en månads kredit"
+      "API access, with ${ credits } credit a month": [
+        "API-åtkomst, med ${ credits } kredit i månaden",
+        "API-åtkomst, med ${ credits } krediter i månaden"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "API tillgång, med ${ credit } en månads kredit per användare"
+      "API access, with ${ credits } credit a month per user": [
+        "API-åtkomst, med ${ credits } krediter per månad och användare",
+        "API-åtkomst, med ${ credits } krediter per månad och användare"
       ],
       "Everything in Basic, and:": [
         "Allt i Gratis, och:"
@@ -13038,6 +12968,9 @@
       "Unlimited folders, labels, and filters": [
         "Obegränsade mappar, etiketter och filter"
       ],
+      "Unlimited items": [
+        "Obegränsade objekt"
+      ],
       "Unlimited labels": [
         "Obegränsade etiketter"
       ],
@@ -13217,6 +13150,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Obegränsad integritet och mer lagringsutrymme för upp till 2 personer."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Du har ett kampanjpris på minst en av dina prenumerationer. Om du tar bort ditt konto förlorar du alla kampanjpriser, och dessa kommer inte att vara tillgängliga om du skapar ett nytt konto."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Du har ett kampanjpris på ditt nuvarande paket. Om du tar bort ditt konto kommer du förlora ditt kampanjpris och det blir inte tillgängligt om du skapar ett nytt konto."
@@ -14786,6 +14722,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Något gick fel. Verifiering av ${ IDEAL_WERO_BRAND_NAME } misslyckandes."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Något gick fel. Google Pay-verifiering misslyckades."
       ]
@@ -15269,11 +15208,17 @@
       "Check your access to your recovery options": [
         "Kontrollera din åtkomst till dina återställningsalternativ"
       ],
+      "Complete recovery setup": [
+        "Slutför återställningskonfigurationen"
+      ],
       "Critical": [
         "Kritiskt"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "Bli inte utelåst från ditt ${ BRAND_NAME }-konto"
+      ],
+      "Excellent recovery setup": [
+        "Utmärkt återställningskonfiguration"
       ],
       "How you increased your account protection": [
         "Hur du ökade ditt kontoskydd"
@@ -15281,8 +15226,14 @@
       "Inactive recovery options": [
         "Inaktiva återställningsalternativ"
       ],
+      "Incomplete recovery setup": [
+        "Ofullständig återställningskonfiguration"
+      ],
       "Maximum": [
         "Maximalt"
+      ],
+      "No recovery options": [
+        "Lägg till återställningsalternativ"
       ],
       "Partial": [
         "Delvis"
@@ -15299,11 +15250,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Poäng: ${ score }/${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Stabil återställningskonfiguration"
+      ],
       "Strong": [
         "Stark"
       ],
       "Take precautions to avoid losing access": [
         "Vidta försiktighetsåtgärder för att undvika förlora åtkomst."
+      ],
+      "Unsafe recovery setup": [
+        "Osäker återställningskonfiguration"
       ],
       "Weak": [
         "Svag"
@@ -16045,11 +16002,11 @@
       "Sign in wasn't successfully completed.": [
         "Inloggning lyckades inte slutföras."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Inloggning med SSO är inte tillgängligt för **${ email }**. Kontrollera att ägarskapet för **${ domainName }** fortfarande är verifierat och att ditt paket inkluderar SSO, och försök sedan igen."
+      ],
       "Something went wrong": [
         "Något gick fel"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "E-postadressen **${ email }** finns redan som en ${ BRAND_NAME }-användare. Ange e-postadressen av en användare från din identitetsleverantör."
       ]
     },
     "saml: Info": {
@@ -16064,6 +16021,9 @@
       ],
       "Test in progress...": [
         "Test pågår …"
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "För att testa din SAML-konfiguration måste du verifiera ägarskapet för domänen **${ domainName }**. Denna verifiering kan ta upp till en timme."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Vi mottog ett giltigt SAML-svar från din identitetsleverantör. SSO är aktiverat för din organisation."
@@ -17522,6 +17482,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "För Apple App Store: logga in på ditt Apple App Store-konto och välj sedan ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "För Google Play: logga in på ditt Play Store-konto och tryck sedan på ${ subscriptions }."
+      ],
       "Got it": [
         "Förstått"
       ],
@@ -17534,6 +17500,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Hantera din prenumeration på ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Hantera dina prenumerationer på Google Play och Apple App Store"
+      ],
       "Subscriptions": [
         "Prenumeration"
       ],
@@ -17542,6 +17511,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Ditt paket köptes med en iOS-app. Så för att göra ändringar i ditt paket eller uppdatera dina betalningsuppgifter måste du gå till Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Dina paket köptes via apparna för Android och iOS. För att göra ändringar i dina paket eller uppdatera dina betalningsuppgifter behöver du därför gå till den butik som användes för respektive paket."
       ]
     },
     "subscription downgrading info": {
@@ -17905,9 +17877,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande förnyas i slutet av faktureringsperioden. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Dessutom, om du glömmer att göra en manuell betalning och automatisk betalning är inaktiverad för alla betalningsmetoder, kan vi automatiskt nedgradera ditt konto vilket kommer att leda till förlust av många funktioner."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande förnyas i slutet av faktureringsperioden. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Vi kan inte automatiskt nedgradera dig eftersom om du överskrider den kostnadsfria lagringskvoten eller använder andra betalda funktioner. Vi kan inte automatiskt ta bort filer, e-postmeddelanden eller annan data åt dig. Om du inaktiverar automatisk betalning, kom ihåg att betala din nästa prenumerationsfaktura före förfallodagen för att förhindra kontoavstängning."
       ]
     },
     "Subscription saving": {
@@ -18613,9 +18582,6 @@
       "Amount due": [
         "Att betala"
       ],
-      "An address for each role": [
-        "En adress för varje roll"
-      ],
       "App": [
         "App"
       ],
@@ -18646,6 +18612,9 @@
       "Are you sure?": [
         "Är du säker?"
       ],
+      "Are you trying to sign in?": [
+        "Försöker du logga in?"
+      ],
       "Ask your emergency contacts for help": [
         "Be dina nödkontakter om hjälp"
       ],
@@ -18663,9 +18632,6 @@
       ],
       "Bring ${ BRAND_NAME } to Work. Earn credits.": [
         "Ta med ${ BRAND_NAME } till Work. Tjäna krediter."
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Ta med din Gmail till ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Kan du komma åt din session i webbläsaren?"
@@ -18741,9 +18707,6 @@
       ],
       "Confirm": [
         "Bekräfta"
-      ],
-      "Connect a Gmail address": [
-        "Anslut en Gmail-adress"
       ],
       "Connect apps and devices": [
         "Anslut appar och enheter"
@@ -19156,9 +19119,6 @@
       "Groups": [
         "Grupper"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Notera: Denna Gmail är länkat med ett annat ${ BRAND_NAME } konto"
-      ],
       "Help and feedback": [
         "Hjälp och feedback"
       ],
@@ -19179,6 +19139,9 @@
       ],
       "How did you find out about us?": [
         "Hur fick du reda på oss?"
+      ],
+      "How to approve this session": [
+        "Hur man godkänner denna session"
       ],
       "How to choose a good logo": [
         "Hur man väljer en bra logga"
@@ -19430,9 +19393,6 @@
       "Remove email": [
         "Ta bort e-post"
       ],
-      "Remove forwarding address": [
-        "Ta bort vidarebefordringsadress"
-      ],
       "Remove recovery phone number": [
         "Ta bort telefonnummer för återställning"
       ],
@@ -19514,9 +19474,6 @@
       "Select contact group": [
         "Välj kontaktgrupp"
       ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Skicka och ta emot Gmail med ${ MAIL_APP_NAME }"
-      ],
       "Send email reminders?": [
         "Skicka e-postpåminnelser?"
       ],
@@ -19579,6 +19536,9 @@
       ],
       "Sign out": [
         "Logga ut"
+      ],
+      "Sign-in blocked": [
+        "Inloggning blockerad"
       ],
       "Sign-in protection": [
         "Inloggningsskydd"

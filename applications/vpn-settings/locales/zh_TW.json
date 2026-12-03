@@ -89,6 +89,9 @@
       "Add external address": [
         "添加外部電子郵件地址"
       ],
+      "Add options": [
+        "新增選項"
+      ],
       "Add PayPal": [
         "加入 PayPal"
       ],
@@ -185,9 +188,6 @@
       "Choose my own password": [
         "選擇我自己的密碼"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "獲取 ${ BRAND_NAME } 電郵位址"
-      ],
       "Claim it": [
         "就是它了"
       ],
@@ -233,14 +233,8 @@
       "Connect apps and devices": [
         "連線應用程式和裝置"
       ],
-      "Connect Gmail address": [
-        "連線 Gmail 地址"
-      ],
       "Connect to video conferencing": [
         "連接視訊會議"
-      ],
-      "Connect your email": [
-        "連接您的電子郵件"
       ],
       "Connected": [
         "已連線"
@@ -560,9 +554,6 @@
       "Get more": [
         "取得更多"
       ],
-      "Get more addresses": [
-        "取得更多電子郵件位址"
-      ],
       "Get more licenses": [
         "取得授權"
       ],
@@ -680,9 +671,6 @@
       "Learn about recovery options": [
         "了解復原選項"
       ],
-      "Learn how this works": [
-        "了解運作方式"
-      ],
       "Learn more": [
         "瞭解詳情"
       ],
@@ -784,12 +772,6 @@
       ],
       "Or": [
         "或"
-      ],
-      "Or remove forwarding address": [
-        "或移除轉寄位址"
-      ],
-      "Or use a different Gmail address": [
-        "或使用其他 Gmail 位址"
       ],
       "Organization": [
         "組織"
@@ -1049,9 +1031,6 @@
       "Set up account recovery": [
         "設定帳號復原"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "設定從 Gmail 自動轉寄"
-      ],
       "Set up email forwarding": [
         "設定電子郵件轉發"
       ],
@@ -1102,9 +1081,6 @@
       ],
       "Signing in": [
         "正在登入"
-      ],
-      "Skip": [
-        "略過"
       ],
       "Skip to main content": [
         "跳至主要內容"
@@ -1253,9 +1229,6 @@
       "Use recovery code": [
         "使用復原碼"
       ],
-      "Use this Gmail address": [
-        "使用此 Gmail 位址"
-      ],
       "Use your current email instead": [
         "沿用您目前的電郵位址"
       ],
@@ -1294,9 +1267,6 @@
       ],
       "View all reports": [
         "瀏覽全部報告"
-      ],
-      "View guide": [
-        "檢視指南"
       ],
       "View invoice": [
         "查看帳單"
@@ -1591,26 +1561,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "這將會把使用此憑證的所有路由器和客戶端都中斷連線。"
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "${ nameToDisplay } 的收件匣"
-      ],
-      "5 trackers removed": [
-        "已移除 5 個追蹤程式"
-      ],
-      "Auto forwarded": [
-        "自動轉寄"
-      ],
-      "Email received": [
-        "收到的電子郵件"
-      ],
-      "Encrypted": [
-        "已加密"
-      ],
-      "New email": [
-        "新電子郵件"
       ]
     },
     "Assistant toggle": {
@@ -2192,8 +2142,14 @@
       "Subtotal for ${ cycle } month": [
         "${ cycle } 個月小計"
       ],
+      "Summary": [
+        "摘要"
+      ],
       "Total": [
         "總共"
+      ],
+      "Total for ${ cycle } month": [
+        "${ cycle } 個月總計"
       ]
     },
     "Collapsible tooltip": {
@@ -3426,9 +3382,6 @@
       "Available storage: ${ storageText }": [
         "可用儲存空間: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "阻止 Google 建立您的個人檔案。Gmail 無法查看您在 ${ MAIL_APP_NAME } 中的活動"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "從其他提供商移轉您的電子郵件、行事曆事件與聯絡人。"
       ],
@@ -3516,9 +3469,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "您正在匯入的聯絡人清單似乎包含一些群組，請查看並選擇應如何匯入這些群組。"
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "將您生活的不同部分切分及使用不同的地址整理您的收件匣。"
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "使用我們適用於網頁、iOS、Android、Windows、Mac 和 Linux 的應用程式，讓您的團隊隨時隨地保持安全。"
       ],
@@ -3531,9 +3481,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "大多數問題都可以在幾分鐘內透過我們的逐步指南解決。"
       ],
-      "No ads. No trackers": [
-        "無廣告。無追蹤器"
-      ],
       "No one in your organization can connect to shared servers.": [
         "於您的組織內無人可連接至於共享伺服器"
       ],
@@ -3545,9 +3492,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "一旦中斷連線，您將無法再於 ${ BRAND_NAME } 中以 ${ address.Email } 的身分傳送或接收電子郵件。傳送至此地址的電子郵件仍會寄達 Gmail，但不會寄達 ${ MAIL_APP_NAME }。"
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "直接在 ${ MAIL_APP_NAME } 中閱讀、回覆並隨時掌握 Gmail 動態"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "設定所有使用者的帳號，並邀請他們加入 ${ BRAND_NAME }。"
@@ -3563,12 +3507,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "此可能發生於權限被移除或您的密碼被變更。"
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "若要連線至不同的 Gmail 位址、移除額外的 轉寄至 ${ BRAND_NAME } 的Gmail 位址。"
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "若連接至多 ${ MAX_SYNC_PAID_USER } Gmail 位址,升級至 ${ planName } 方案。"
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "若要於 ${ BRAND_NAME } 要持續接收和傳送 Gmail 的訊息，請重新連接至您的帳號。"
@@ -3603,20 +3541,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "我們將暫停匯入於 80% 的儲存空間以為新訊息保留空間。"
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "我們將會匯入您舊的電子郵件，並同步此後來自 Gmail 的新訊息"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "我們已匯入來自於 Gmail 的電子郵件。完成時我們將讓您知道。"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "很遺憾看到您要離開。如果您有時間，我們非常希望能了解您想要取消的原因。您的意見回饋有助於我們為大家將 ${ BRAND_NAME } 變得更好。"
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "您已有個 Gmail 位址轉寄至 ${ MAIL_APP_NAME }。於下方連接至它以直接於 ${ MAIL_APP_NAME } 傳送和接收電子郵件。"
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "您已有 Gmail 位址轉寄至 ${ MAIL_APP_NAME }。請在下方連線一個位址，以便直接從 ${ MAIL_APP_NAME } 傳送和接收電子郵件。"
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "您可以使用 iCal 格式 (ICS 檔案) 匯入事件。檔案大小上限為 ${ MAX_IMPORT_FILE_SIZE_STRING }，上限為 ${ MAX_IMPORT_EVENTS_STRING } 個事件。若您的檔案超出此限，請將其分割為較小的檔案。"
@@ -3633,9 +3562,6 @@
       "You can reconnect this address at any time.": [
         "您可以隨時重新連接此地址。"
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "您正在轉寄 ${ numAddressesOrSync } Gmail 位址至 ${ MAIL_APP_NAME }，"
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "您將連線至 ${ MAX_SYNC_PAID_USER } Gmail 位址。若要添加另一個，請先停用您連線的帳號。"
       ],
@@ -3647,12 +3573,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "您免費的 ${ MAIL_APP_NAME } 帳號儲存空間有限所以我們將只匯入您最新的 Gmail 電子郵。"
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "您的帳號支援 ${ MAX_SYNC_FREE_USER } Gmail 位址。"
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "您的帳號支援最多 ${ MAX_SYNC_PAID_USER } Gmail 位址"
       ]
     },
     "description": {
@@ -4537,9 +4457,6 @@
       "Address could not be added.": [
         "位址無法被添加。"
       ],
-      "Address is already added to your account": [
-        "位址已添加至您的帳號"
-      ],
       "Address primary private key not found": [
         "找不到電子郵件位址主要私密金鑰"
       ],
@@ -4735,9 +4652,6 @@
       "No contacts found to import": [
         "沒有找到聯絡人可以匯入"
       ],
-      "No drive found to import": [
-        "找不到可匯入的雲端硬碟"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "沒有找到電子郵件可以匯入 - 該帳號沒有收件匣"
       ],
@@ -4782,9 +4696,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "付款目前無法使用，請稍後再試"
-      ],
-      "Permissions request failed.": [
-        "權限請求失敗。"
       ],
       "Please add a payment method before reactivating your subscription": [
         "在重新啟用您的訂閱之前，請新增付款方式"
@@ -4905,12 +4816,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "您有部分的標籤名稱超出 ${ MAIL_APP_NAME } 的字數上限。請自訂匯入以編輯該等名稱。"
-      ],
-      "Something went wrong while converting the address": [
-        "轉換位址時發生錯誤"
-      ],
-      "Something went wrong while creating the address": [
-        "建立位址時發生錯誤"
       ],
       "Something went wrong while fetching available domains": [
         "擷取可用網域時發生錯誤"
@@ -5878,17 +5783,6 @@
         "許多問題都可以透過我們的說明指南快速解決。如果您需要更多支援，我們的團隊隨時為您提供協助。"
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "自動轉寄"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail 訊息到您的收件匣"
-      ],
-      "Sign in with Google": [
-        "使用 Google 帳號登入"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "已有帳號？${ signIn }"
@@ -5947,6 +5841,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "應用程式"
+      ],
       "Best deal": [
         "最划算"
       ],
@@ -6016,6 +5913,9 @@
       "Status": [
         "狀態"
       ],
+      "Time": [
+        "時間"
+      ],
       "User": [
         "使用者"
       ],
@@ -6038,9 +5938,6 @@
       ],
       "Status": [
         "狀態"
-      ],
-      "Username": [
-        "使用者名稱"
       ]
     },
     "Header for domain modal": {
@@ -7518,6 +7415,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "正在把你的資料從 ${ fromEmail } 匯入至 ${ toEmail }。"
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "自 ${ fromEmail } 匯入您的資料。"
+      ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "在下一步驟裡，您將可以使用比特幣數位錢包，提交單筆存款。"
       ],
@@ -7736,9 +7636,6 @@
       ],
       "Next billing date": [
         "下一個結算日期"
-      ],
-      "No addresses exist": [
-        "無任何電郵位址"
       ],
       "No countries enabled": [
         "未啟用任何國家/地區"
@@ -8484,6 +8381,9 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "由您的身分識別者產生的唯一 ID，形式通常是一個包含身分提供者名稱的 URL (範例：https://idp.example.com/XXXXX)。"
       ],
+      "Unknown app": [
+        "不明的應用程式"
+      ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "除非您登出您的帳號或更改您的密碼，您的工作階段將保持使用。工作階段閒置 60 天後逾期。"
       ],
@@ -8538,8 +8438,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "使用復原方法以停用您的雙重身分驗證方式。"
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "在 ${ MAIL_APP_NAME } 中使用多個電子郵件地址。新增新的 ${ BRAND_NAME } 地址或連線另一個電子郵件帳號，以便從同一個收件匣管理所有內容。"
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "使用現有的電子郵件或建立免費的 ${ protonDomain } 位址。"
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "根據目前的負載與地理位置挑選最佳的伺服器： ${ formattedBestServerName }"
@@ -8889,9 +8789,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "您將再也不能使用您先前下載的帳號救援檔案恢復被鎖定的資料。此操作將一併停用基於裝置的復原方法。"
       ],
-      "You'll choose a new username": [
-        "您將選擇個新的使用者名稱"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "若您的朋友訂閱年費方案，您將在 1 個月後獲得點數獎勵；若他們訂閱月費方案，則會在 2 個月後獲得。"
       ],
@@ -8960,9 +8857,6 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "您的免費試用包含 1 台專用伺服器。"
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "您的 Gmail 連線至此 ${ MAIL_APP_NAME } 位址"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "您可以放心提供資訊，我們只在某些服務要求與您驗證時才會連絡您。"
@@ -9236,12 +9130,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(暫時無法使用。請稍後再試。)"
       ],
-      "0 of 1 email address available": [
-        "1 個電子郵件地址中有 0 個可用"
-      ],
-      "1 of 1 email address available": [
-        "1 個電子郵件地址中有 1 個可用"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "透過終端機安全地存取 ${ PASS_APP_NAME }，適合程式、自動化、和開發流程。"
       ],
@@ -9364,6 +9252,9 @@
       ],
       "BTC amount": [
         "比特幣金額"
+      ],
+      "Built-in 2FA authenticator": [
+        "內建雙重驗證驗證器"
       ],
       "Calendar": [
         "行事曆"
@@ -9670,9 +9561,6 @@
       ],
       "Import to:": [
         "匯入到："
-      ],
-      "Import your emails": [
-        "匯入您的電子郵件"
       ],
       "Include application logs in bug report": [
         "在錯誤報告中納入應用程式日誌"
@@ -9983,9 +9871,6 @@
       "Select an identity provider to start": [
         "選取身分供應商以開始"
       ],
-      "Select which Gmail address to connect": [
-        "選取 Gmail 位址以連線"
-      ],
       "Send crash reports": [
         "傳送故障報告"
       ],
@@ -10201,11 +10086,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "收件者"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ maxBYOEAddresses } 中的 ${ byoeAddressesAvailableCount } 電子郵件地址可用"
       ]
     },
     "Label for adding a new custom domain": {
@@ -14149,9 +14029,6 @@
       ],
       "Something went wrong": [
         "發生錯誤"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "電子郵件地址 **${ email }** 已作為 ${ BRAND_NAME } 使用者存在。請輸入來自您的身分提供者的使用者電子郵件地址。"
       ]
     },
     "saml: Info": {
@@ -15850,9 +15727,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "我們的系統將不再以此付款方法自動向您收費，惟您的訂購授權仍會在繳款單週期屆滿時續約。若您想降級或更改您的訂購授權，您仍需於繳款單週期完結前自行辦妥。再者，若您忘記手動進行付款，且所有付款方法的自動付款都已停用，我們可能會降級您的帳號，將導致失去許多功能。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "我們的系統將不再以此付款方法自動向您收費，惟您的訂購授權仍會在繳款單週期屆滿時續約。若您想降級或更改您的訂購授權，您仍需於繳款單週期完結前自行辦妥。我們無法自動為您降級，因為若您已超過免費方案的儲存空間配額，或是在使用其它付款功能，我們無法為您自動刪除檔案、電子郵件或其它資料。若您停用自動付款，請記得在到期日之前繳付您下一張訂購授權帳單，以免帳號被暫停。"
       ]
     },
     "Subscription saving": {
@@ -16492,9 +16366,6 @@
       "Amount due": [
         "應付金額"
       ],
-      "An address for each role": [
-        "每一職位一個地址"
-      ],
       "App": [
         "應用程式"
       ],
@@ -16539,9 +16410,6 @@
       ],
       "Block trackers and malware": [
         "遮蔽追蹤器和其他惡意軟體"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "帶入您的 Gmail 至 ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "您可以在瀏覽器中存取您的工作階段嗎？"
@@ -16608,9 +16476,6 @@
       ],
       "Confirm": [
         "確認"
-      ],
-      "Connect a Gmail address": [
-        "連線 Gmail 位址"
       ],
       "Connect apps and devices": [
         "連線應用程式和裝置"
@@ -16987,9 +16852,6 @@
       "Groups": [
         "群組"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "注意: 此 Gmail 已於其他 ${ BRAND_NAME } 帳號連結"
-      ],
       "Help and feedback": [
         "尋求協助與反映意見"
       ],
@@ -17245,9 +17107,6 @@
       "Remove email": [
         "移除電子郵件"
       ],
-      "Remove forwarding address": [
-        "移除轉寄位址"
-      ],
       "Remove recovery phone number": [
         "移除復原電話號碼"
       ],
@@ -17319,9 +17178,6 @@
       ],
       "Select contact group": [
         "選擇聯絡人群組"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "透過 ${ MAIL_APP_NAME } 傳送和計送 Gmail"
       ],
       "Send email reminders?": [
         "傳送電郵提醒？"

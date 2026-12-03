@@ -185,9 +185,6 @@
       "Choose my own password": [
         "Odaberite vlastitu lozinku"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Zatražite ${ BRAND_NAME } adresu"
-      ],
       "Claim it": [
         "Preuzmi"
       ],
@@ -233,14 +230,8 @@
       "Connect apps and devices": [
         "Poveži apl. i uređaje"
       ],
-      "Connect Gmail address": [
-        "Poveži Gmail adresu"
-      ],
       "Connect to video conferencing": [
         "Poveži se s videokonferencijom"
-      ],
-      "Connect your email": [
-        "Povežite svoju e-poštu"
       ],
       "Connected": [
         "Povezano"
@@ -560,9 +551,6 @@
       "Get more": [
         "Nabavi više"
       ],
-      "Get more addresses": [
-        "Nabavite više adresa"
-      ],
       "Get more licenses": [
         "Nabavite više licenci"
       ],
@@ -778,12 +766,6 @@
       ],
       "Or": [
         "Ili"
-      ],
-      "Or remove forwarding address": [
-        "Ili uklonite adresu za prosljeđivanje"
-      ],
-      "Or use a different Gmail address": [
-        "Ili upotrijebite drugu Gmail adresu"
       ],
       "Organization": [
         "Organizacija"
@@ -1043,9 +1025,6 @@
       "Set up account recovery": [
         "Postavi oporavak korisničkog računa"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Postavite automatsko prosljeđivanje iz Gmaila"
-      ],
       "Set up email forwarding": [
         "Postavi prosljeđivanje e-pošte"
       ],
@@ -1096,9 +1075,6 @@
       ],
       "Signing in": [
         "Prijavljivanje"
-      ],
-      "Skip": [
-        "Preskoči"
       ],
       "Skip to main content": [
         "Preskoči na glavni sadržaj"
@@ -1240,9 +1216,6 @@
       ],
       "Use recovery code": [
         "Koristi kȏd za oporavak"
-      ],
-      "Use this Gmail address": [
-        "Upotrijebite ovu Gmail adresu"
       ],
       "Use your current email instead": [
         "Umjesto toga upotrijebi trenutačnu e-poštu"
@@ -1596,26 +1569,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "To će odspojiti sve routere i klijente koji koriste ovaj certifikat."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Pristigla pošta ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "5 pratitelja uklonjeno"
-      ],
-      "Auto forwarded": [
-        "Automatski proslijeđeno"
-      ],
-      "Email received": [
-        "E-pošta primljena"
-      ],
-      "Encrypted": [
-        "Šifrirano"
-      ],
-      "New email": [
-        "Nova e-pošta"
       ]
     },
     "Assistant toggle": {
@@ -2199,8 +2152,16 @@
         "Međuzbroj za ${ cycle } mjeseca",
         "Međuzbroj za ${ cycle } mjeseci"
       ],
+      "Summary": [
+        "Sažetak"
+      ],
       "Total": [
         "Ukupno"
+      ],
+      "Total for ${ cycle } month": [
+        "Ukupno za ${ cycle } mjesec",
+        "Ukupno za ${ cycle } mjeseca",
+        "Ukupno za ${ cycle } mjeseci"
       ]
     },
     "Collapsible tooltip": {
@@ -3437,9 +3398,6 @@
       "Available storage: ${ storageText }": [
         "Dostupna pohrana: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Blokirajte Googleovu sposobnost profiliranja. Gmail ne može vidjeti što radite u aplikaciji ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Prenesite svoju e-poštu, kalendarske događaje i kontakte od drugog davatelja usluga."
       ],
@@ -3527,9 +3485,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Popis kontakata koji uvozite sadrži neke grupe. Pregledajte kako bi ove grupe trebalo uvesti."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Držite različite dijelove svog života odvojenima i organizirajte svoju pristiglu poštu uz dodatne adrese."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Održavajte svoj tim sigurnim u pokretu uz naše apl. za web, iOS, Android, Windows, Mac i Linux."
       ],
@@ -3554,9 +3509,6 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Nakon što se odspoji, više nećete moći slati niti primati e-poštu kao ${ address.Email } u ${ BRAND_NAME }. E-poruke poslane na ovu adresu i dalje će stizati u Gmail, ali ne i u ${ MAIL_APP_NAME }."
       ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Čitajte, odgovarajte i budite u tijeku s Gmailom unutar aplikacije ${ MAIL_APP_NAME }"
-      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Postavite korisničke račune za sve korisnike i pozovite ih da se pridruže ${ BRAND_NAME }."
       ],
@@ -3571,14 +3523,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Ovo se može dogoditi ako su dozvole uklonjene ili je Vaša lozinka promijenjena."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Za povezivanje druge Gmail adrese, uklonite dodatne Gmail adrese koje prosljeđuju na ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Za povezivanje do ${ MAX_SYNC_PAID_USER } Gmail adrese, nadogradite na paket ${ planName }.",
-        "Za povezivanje do ${ MAX_SYNC_PAID_USER } Gmail adrese, nadogradite na paket ${ planName }.",
-        "Za povezivanje do ${ MAX_SYNC_PAID_USER } Gmail adresa, nadogradite na paket ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Za nastavak primanja i slanja Gmail poruka u usluzi ${ BRAND_NAME }, ponovno povežite svoj korisnički račun."
@@ -3613,20 +3557,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Pauzirat ćemo uvoz pri 80% popunjenosti pohrane kako bismo sačuvali prostor za nove poruke."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Uvest ćemo vašu staru e-poštu i sinkronizirati nove poruke s Gmaila ubuduće"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Započeli smo s uvozom Vaše e-pošte s Gmaila. Obavijestit ćemo Vas kada bude gotov."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Žao nam je što odlazite. Ako imate trenutak, bili bismo vam jako zahvalni kada biste nam rekli zašto želite otkazati. Vaše povratne informacije pomažu nam da učinimo ${ BRAND_NAME } boljim za sve."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Već imate Gmail adresu koja prosljeđuje na ${ MAIL_APP_NAME }. Povežite je u nastavku za slanje i primanje e-pošte izravno iz aplikacije ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Već imate Gmail adrese koje prosljeđuju na ${ MAIL_APP_NAME }. Povežite jednu u nastavku za slanje i primanje e-pošte izravno iz aplikacije ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Možete uvesti događaje u iCal formatu (ICS datoteka). Datoteka bi trebala imati maksimalnu veličinu od ${ MAX_IMPORT_FILE_SIZE_STRING } i imati do ${ MAX_IMPORT_EVENTS_STRING } događaja. Ako je vaša datoteka veća, podijelite je na manje datoteke."
@@ -3643,11 +3578,6 @@
       "You can reconnect this address at any time.": [
         "Ovu adresu možete ponovno povezati u bilo kojem trenutku."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Prosljeđujete ${ numAddressesOrSync } Gmail adresu u aplikaciju ${ MAIL_APP_NAME }.",
-        "Prosljeđujete ${ numAddressesOrSync } Gmail adrese u aplikaciju ${ MAIL_APP_NAME }.",
-        "Prosljeđujete ${ numAddressesOrSync } Gmail adresa u aplikaciju ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Povezali ste ${ MAX_SYNC_PAID_USER } Gmail adresu. Da biste dodali drugu, najprije onemogućite jedan od svojih povezanih korisničkih računa.",
         "Povezali ste ${ MAX_SYNC_PAID_USER } Gmail adrese. Da biste dodali drugu, najprije onemogućite jedan od svojih povezanih korisničkih računa.",
@@ -3661,16 +3591,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Vaš besplatni korisnički račun za ${ MAIL_APP_NAME } dolazi s ograničenom pohranom pa ćemo uvesti samo Vašu najnoviju Gmail e-poštu."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Vaš plan podržava ${ MAX_SYNC_FREE_USER } Gmail adresu.",
-        "Vaš plan podržava ${ MAX_SYNC_FREE_USER } Gmail adrese.",
-        "Vaš plan podržava ${ MAX_SYNC_FREE_USER } Gmail adresa."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Vaš plan podržava ukupno ${ MAX_SYNC_PAID_USER } Gmail adresu",
-        "Vaš plan podržava ukupno ${ MAX_SYNC_PAID_USER } Gmail adrese",
-        "Vaš plan podržava ukupno ${ MAX_SYNC_PAID_USER } Gmail adresa"
       ]
     },
     "description": {
@@ -4569,9 +4489,6 @@
       "Address could not be added.": [
         "Nije moguće dodati adresu."
       ],
-      "Address is already added to your account": [
-        "Adresa je već dodana na Vaš korisnički račun"
-      ],
       "Address primary private key not found": [
         "Primarni privatni ključ adrese nije pronađen"
       ],
@@ -4773,9 +4690,6 @@
       "No contacts found to import": [
         "Nisu pronađeni kontakti za uvoz"
       ],
-      "No drive found to import": [
-        "Nije pronađen disk za uvoz"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nije pronađena e-pošta za uvoz - korisnički račun nema pristiglu poštu"
       ],
@@ -4820,9 +4734,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Plaćanje trenutno nije dostupno, pokušajte ponovo kasnije"
-      ],
-      "Permissions request failed.": [
-        "Zahtjev za dopuštenja nije uspio."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Molimo dodajte način plaćanja prije ponovne aktivacije Vaše pretplate"
@@ -4947,12 +4858,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Neki nazivi vaših oznaka premašuju ${ MAIL_APP_NAME }ovo maksimalno ograničenje broja znakova. Prilagodite uvoz da biste uredili te nazive."
-      ],
-      "Something went wrong while converting the address": [
-        "Došlo je do pogreške prilikom pretvaranja adrese"
-      ],
-      "Something went wrong while creating the address": [
-        "Došlo je do pogreške prilikom stvaranja adrese"
       ],
       "Something went wrong while fetching available domains": [
         "Došlo je do pogreške prilikom dohvaćanja dostupnih domena"
@@ -5950,17 +5855,6 @@
         "Mnogi se problemi mogu brzo riješiti uz naše vodiče za pomoć. Ako trebate dodatnu podršku, naš tim je tu da pomogne."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Automatsko prosljeđivanje"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail poruke u svoju pristiglu poštu"
-      ],
-      "Sign in with Google": [
-        "Prijava putem Google računa"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Već imate račun? ${ signIn }"
@@ -6112,9 +6006,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Korisničko ime"
       ]
     },
     "Header for domain modal": {
@@ -7886,9 +7777,6 @@
       "Next billing date": [
         "Sljedeći datum naplate"
       ],
-      "No addresses exist": [
-        "Ne postoji ni jedna adresa e-pošte"
-      ],
       "No countries enabled": [
         "Nema omogućenih država"
       ],
@@ -8699,8 +8587,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Koristite metodu oporavka za onemogućavanje Vaših metoda dvofaktorske autentikacije."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Upotrijebite više adresa e-pošte s aplikacijom ${ MAIL_APP_NAME }. Dodajte novu ${ BRAND_NAME } adresu ili povežite drugi račun e-pošte kako biste svime upravljali iz jedne pristigle pošte."
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Upotrijebite postojeću adresu e-pošte ili stvorite besplatnu adresu ${ protonDomain }."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Koristi najbolji poslužitelj prema trenutnom opterećenju i položaju: ${ formattedBestServerName }"
@@ -9435,12 +9323,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Privremeno nedostupno. Provjerite ponovno kasnije.)"
       ],
-      "0 of 1 email address available": [
-        "Dostupno je 0 od 1 adrese e-pošte"
-      ],
-      "1 of 1 email address available": [
-        "Dostupna je 1 od 1 adrese e-pošte"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Pristupite ${ PASS_APP_NAME } na siguran način iz terminala, idealno za skriptiranje, automatizaciju i razvojne procese."
       ],
@@ -9563,6 +9445,9 @@
       ],
       "BTC amount": [
         "Iznos u BTC-u"
+      ],
+      "Built-in 2FA authenticator": [
+        "Ugrađeni 2FA autentifikator"
       ],
       "Calendar": [
         "Kalendar"
@@ -9868,9 +9753,6 @@
       ],
       "Import to:": [
         "Uvoz u:"
-      ],
-      "Import your emails": [
-        "Uvezite svoju e-poštu"
       ],
       "Include application logs in bug report": [
         "Uključi zapisnike apl. u prijavu pogreške"
@@ -10178,9 +10060,6 @@
       "Select an identity provider to start": [
         "Za početak odaberite davatelja identiteta"
       ],
-      "Select which Gmail address to connect": [
-        "Odaberite koju Gmail adresu želite povezati"
-      ],
       "Send crash reports": [
         "Slanje izvještaja o rušenju"
       ],
@@ -10387,13 +10266,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Za"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "Dostupna je ${ byoeAddressesAvailableCount } od ${ maxBYOEAddresses } adresa e-pošte",
-        "Dostupne su ${ byoeAddressesAvailableCount } od ${ maxBYOEAddresses } adrese e-pošte",
-        "Dostupno je ${ byoeAddressesAvailableCount } od ${ maxBYOEAddresses } adresa e-pošte"
       ]
     },
     "Label for adding a new custom domain": {
@@ -14409,9 +14281,6 @@
       ],
       "Something went wrong": [
         "Nešto je pošlo po zlu"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Adresa e-pošte **${ email }** već postoji kao ${ BRAND_NAME } korisnik. Unesite adresu e-pošte korisnika od svog davatelja identiteta."
       ]
     },
     "saml: Info": {
@@ -16219,9 +16088,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite unazaditi ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Štoviše, ako zaboravite izvršiti ručno plaćanje, a automatsko plaćanje je onemogućeno za sve načine plaćanja, možemo automatski unazaditi Vaš korisnički račun što će dovesti do gubitka mnogih značajki."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite unazaditi ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Ne možemo Vas automatski unazaditi jer ako prekoračite kvotu prostora za pohranu na besplatnom planu ili koristite druge plaćene značajke, ne možemo automatski izbrisati datoteke, e-poštu ili druge podatke za Vas. Ako onemogućite automatsko plaćanje, sjetite se platiti sljedeću fakturu pretplate prije roka kako biste spriječili suspenziju korisničkog računa."
       ]
     },
     "Subscription saving": {
@@ -16875,9 +16741,6 @@
       "Amount due": [
         "Dospjeli iznos"
       ],
-      "An address for each role": [
-        "Adresa za svaku ulogu"
-      ],
       "App": [
         "Aplikacija"
       ],
@@ -16922,9 +16785,6 @@
       ],
       "Block trackers and malware": [
         "Blokirajte pratitelje i zlonamjerne programe"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Prenesite svoj Gmail u aplikaciju ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Možete li pristupiti svojoj sesiji u pregledniku?"
@@ -16988,9 +16848,6 @@
       ],
       "Confirm": [
         "Potvrdi"
-      ],
-      "Connect a Gmail address": [
-        "Poveži Gmail adresu"
       ],
       "Connect apps and devices": [
         "Poveži apl. i uređaje"
@@ -17627,9 +17484,6 @@
       "Remove email": [
         "Ukloni e-poštu"
       ],
-      "Remove forwarding address": [
-        "Ukloni adresu za prosljeđivanje"
-      ],
       "Remove recovery phone number": [
         "Ukloni telefonski broj za oporavak"
       ],
@@ -17701,9 +17555,6 @@
       ],
       "Select contact group": [
         "Odaberi grupu kontakta"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Šaljite i primajte Gmail koristeći ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Slanje podsjetnika e-poštom?"

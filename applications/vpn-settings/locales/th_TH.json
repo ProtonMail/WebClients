@@ -185,9 +185,6 @@
       "Choose my own password": [
         "เลือกรหัสผ่านด้วยตัวเอง"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "รับสิทธิ์ที่อยู่ ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "รับสิทธิ์ใช้งาน"
       ],
@@ -233,14 +230,8 @@
       "Connect apps and devices": [
         "เชื่อมต่อแอปและอุปกรณ์"
       ],
-      "Connect Gmail address": [
-        "เชื่อมต่อที่อยู่ Gmail"
-      ],
       "Connect to video conferencing": [
         "เชื่อมต่อกับการประชุมทางวิดีโอ"
-      ],
-      "Connect your email": [
-        "เชื่อมต่ออีเมล"
       ],
       "Connected": [
         "เชื่อมต่อแล้ว"
@@ -560,9 +551,6 @@
       "Get more": [
         "รับเพิ่มเติม"
       ],
-      "Get more addresses": [
-        "รับที่อยู่เพิ่มเติม"
-      ],
       "Get more licenses": [
         "รับสิทธิ์ใช้งานเพิ่มเติม"
       ],
@@ -778,12 +766,6 @@
       ],
       "Or": [
         "หรือ"
-      ],
-      "Or remove forwarding address": [
-        "หรือลบที่อยู่การส่งต่อออก"
-      ],
-      "Or use a different Gmail address": [
-        "หรือใช้ที่อยู่ Gmail อื่น"
       ],
       "Organization": [
         "องค์กร"
@@ -1043,9 +1025,6 @@
       "Set up account recovery": [
         "ตั้งค่าการกู้คืนบัญชี"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "ตั้งค่าการส่งต่ออัตโนมัติจาก Gmail"
-      ],
       "Set up email forwarding": [
         "ตั้งค่าการส่งต่ออีเมล"
       ],
@@ -1096,9 +1075,6 @@
       ],
       "Signing in": [
         "กำลังเข้าสู่ระบบ"
-      ],
-      "Skip": [
-        "ข้าม"
       ],
       "Skip to main content": [
         "ข้ามไปยังเนื้อหาหลัก"
@@ -1240,9 +1216,6 @@
       ],
       "Use recovery code": [
         "ใช้การกู้คืนโค้ด"
-      ],
-      "Use this Gmail address": [
-        "ใช้ที่อยู่ Gmail นี้"
       ],
       "Use your current email instead": [
         "ใช้อีเมลปัจจุบันของคุณแทน"
@@ -1576,26 +1549,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "การดำเนินการนี้จะยกเลิกการเชื่อมต่อเราเตอร์และไคลเอนต์ทั้งหมดที่ใช้ใบรับรองนี้"
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "กล่องขาเข้าของ ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "ลบตัวติดตามออก 5 ตัว"
-      ],
-      "Auto forwarded": [
-        "ส่งต่ออัตโนมัติ"
-      ],
-      "Email received": [
-        "อีเมลที่ได้รับ"
-      ],
-      "Encrypted": [
-        "เข้ารหัสแล้ว"
-      ],
-      "New email": [
-        "อีเมลใหม่"
       ]
     },
     "Assistant toggle": {
@@ -2165,8 +2118,14 @@
       "Subtotal for ${ cycle } month": [
         "ยอดรวมย่อยสำหรับ ${ cycle } เดือน"
       ],
+      "Summary": [
+        "สรุป"
+      ],
       "Total": [
         "รวม"
+      ],
+      "Total for ${ cycle } month": [
+        "ยอดรวมทั้งสิ้นสำหรับ ${ cycle } เดือน"
       ]
     },
     "Collapsible tooltip": {
@@ -3399,9 +3358,6 @@
       "Available storage: ${ storageText }": [
         "พื้นที่จัดเก็บที่ใช้งานได้: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "บล็อกไม่ให้ Google สร้างโปรไฟล์ข้อมูล Gmail จะไม่สามารถเห็นการใช้งานใน ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "ย้ายอีเมล กิจกรรมในปฏิทิน และรายชื่อติดต่อจากผู้ให้บริการรายอื่น"
       ],
@@ -3489,9 +3445,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "ดูเหมือนว่ารายชื่อติดต่อที่กำลังนำเข้ามามีบางกลุ่มรวมอยู่ด้วย โปรดดูว่าจะสามารถจะนำกลุ่มติดต่อนี้เข้ามาอย่างไร"
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "แยกส่วนต่างๆ ของชีวิตและจัดระเบียบกล่องขาเข้าด้วยที่อยู่เพิ่มเติม"
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "ดูแลรักษาความปลอดภัยของทีมได้ทุกที่ด้วยแอปสำหรับเว็บ, iOS, Android, Windows, Mac และ Linux"
       ],
@@ -3516,9 +3469,6 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "เมื่อยกเลิกการเชื่อมต่อแล้ว จะไม่สามารถส่งหรือรับอีเมลในฐานะ ${ address.Email } ใน ${ BRAND_NAME } ได้อีกต่อไป อีเมลที่ส่งไปยังที่อยู่นี้จะยังคงส่งไปถึง Gmail แต่จะไม่ส่งไปถึง ${ MAIL_APP_NAME }"
       ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "อ่าน ตอบกลับ และติดตามความเคลื่อนไหวของ Gmail ได้จากภายใน ${ MAIL_APP_NAME }"
-      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "ตั้งค่าบัญชีสำหรับผู้ใช้ทุกคนและเชิญให้เข้าร่วม ${ BRAND_NAME }"
       ],
@@ -3533,12 +3483,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "กรณีนี้อาจเกิดขึ้นหากสิทธิ์การใช้งานถูกลบออกหรือรหัสผ่านถูกเปลี่ยน"
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "หากต้องการเชื่อมต่อที่อยู่อีเมล Gmail อื่น ให้ลบที่อยู่อีเมล Gmail ที่ส่งต่อไปยัง ${ BRAND_NAME } ออก"
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "หากต้องการเชื่อมต่อที่อยู่ Gmail สูงสุด ${ MAX_SYNC_PAID_USER } รายการ ให้อัปเกรดเป็น ${ planName }"
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "เพื่อรับและส่งข้อความ Gmail ใน ${ BRAND_NAME } ต่อไป โปรดเชื่อมต่อบัญชีอีกครั้ง"
@@ -3573,20 +3517,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "จะหยุดการนำเข้าชั่วคราวเมื่อพื้นที่จัดเก็บถึง 80% เพื่อสำรองพื้นที่สำหรับข้อความใหม่"
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "จะนำเข้าอีเมลเก่าและซิงค์ข้อความใหม่จาก Gmail นับจากนี้เป็นต้นไป"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "เริ่มนำเข้าอีเมลจาก Gmail แล้ว จะแจ้งให้ทราบเมื่อดำเนินการเสร็จสิ้น"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "รู้สึกเสียดายที่ต้องจากไป หากมีเวลา โปรดแชร์เหตุผลที่ต้องการยกเลิก ข้อเสนอแนะมีส่วนช่วยให้ ${ BRAND_NAME } ดีขึ้นสำหรับทุกคน"
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "มีที่อยู่ Gmail ที่ส่งต่อมายัง ${ MAIL_APP_NAME } อยู่แล้ว เชื่อมต่อที่อยู่ดังกล่าวที่ด้านล่างเพื่อส่งและรับอีเมลโดยตรงผ่าน ${ MAIL_APP_NAME }"
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "มีที่อยู่ Gmail ที่ส่งต่อมายัง ${ MAIL_APP_NAME } อยู่แล้ว เชื่อมต่อที่อยู่ใดที่อยู่หนึ่งด้านล่างเพื่อส่งและรับอีเมลโดยตรงผ่าน ${ MAIL_APP_NAME }"
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "สามารถนำเข้ากิจกรรมในรูปแบบ iCal (ไฟล์ ICS) ไฟล์ควรมีขนาดสูงสุด ${ MAX_IMPORT_FILE_SIZE_STRING } และมีกิจกรรมไม่เกิน ${ MAX_IMPORT_EVENTS_STRING } กิจกรรม หากไฟล์มีขนาดใหญ่กว่านี้ โปรดแบ่งเป็นไฟล์ย่อย"
@@ -3603,9 +3538,6 @@
       "You can reconnect this address at any time.": [
         "เชื่อมต่อที่อยู่นี้ใหม่ได้ทุกเมื่อ"
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "กำลังส่งต่อที่อยู่ Gmail ${ numAddressesOrSync } รายการไปยัง ${ MAIL_APP_NAME }"
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "คุณได้เชื่อมต่อที่อยู่ Gmail ${ MAX_SYNC_PAID_USER } รายการแล้ว หากต้องการเพิ่มรายการอื่น โปรดปิดใช้งานบัญชีที่เชื่อมต่ออยู่รายการใดรายการหนึ่งก่อน"
       ],
@@ -3617,12 +3549,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "บัญชี ${ MAIL_APP_NAME } แบบฟรีมีพื้นที่จัดเก็บที่จำกัด ดังนั้นจะนำเข้าเฉพาะอีเมล Gmail ล่าสุดเท่านั้น"
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "แผนของคุณรองรับที่อยู่ Gmail ${ MAX_SYNC_FREE_USER } รายการ"
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "แผนรองรับที่อยู่ Gmail รวม ${ MAX_SYNC_PAID_USER } รายการ"
       ]
     },
     "description": {
@@ -4507,9 +4433,6 @@
       "Address could not be added.": [
         "ไม่สามารถเพิ่มที่อยู่ได้"
       ],
-      "Address is already added to your account": [
-        "เพิ่มที่อยู่นี้ในบัญชีแล้ว"
-      ],
       "Address primary private key not found": [
         "ไม่พบคีย์ส่วนตัวของที่อยู่หลัก"
       ],
@@ -4705,9 +4628,6 @@
       "No contacts found to import": [
         "ไม่พบผู้ติดต่อที่จะนำเข้า"
       ],
-      "No drive found to import": [
-        "ไม่พบไดรฟ์ที่จะนำเข้า"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "ไม่พบอีเมลที่จะนำเข้า - บัญชีไม่มีกล่องจดหมายเข้า"
       ],
@@ -4752,9 +4672,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "ขณะนี้การชำระค่าบริการยังไม่พร้อมใช้งาน โปรดลองใหม่ในภายหลัง"
-      ],
-      "Permissions request failed.": [
-        "คำขอสิทธิ์ล้มเหลว"
       ],
       "Please add a payment method before reactivating your subscription": [
         "โปรดเพิ่มวิธีการชำระเงินก่อนเปิดใช้งานการสมัครสมาชิกอีกครั้ง"
@@ -4875,12 +4792,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "บางชื่อป้ายกำกับของคุณเกินขีดจำกัดจำนวนตัวอักษรสูงสุดของ ${ MAIL_APP_NAME } แล้วโปรดปรับแก้การนำเข้าเพื่อแก้ไขชื่อเหล่านี้"
-      ],
-      "Something went wrong while converting the address": [
-        "เกิดข้อผิดพลาดขณะแปลงที่อยู่"
-      ],
-      "Something went wrong while creating the address": [
-        "เกิดข้อผิดพลาดขณะสร้างที่อยู่"
       ],
       "Something went wrong while fetching available domains": [
         "เกิดข้อผิดพลาดขณะดึงข้อมูลโดเมนที่มีอยู่"
@@ -5848,17 +5759,6 @@
         "ปัญหาหลายอย่างสามารถแก้ไขได้อย่างรวดเร็วด้วยคู่มือช่วยเหลือ หากต้องการการสนับสนุนเพิ่มเติม ทีมงานพร้อมให้ความช่วยเหลือเสมอ"
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "ส่งต่อโดยอัตโนมัติ"
-      ],
-      "Gmail messages to your inbox": [
-        "ข้อความ Gmail ไปยังกล่องขาเข้า"
-      ],
-      "Sign in with Google": [
-        "เข้าสู่ระบบด้วย Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "มีบัญชีอยู่แล้วใช่หรือไม่? ${ signIn }"
@@ -6008,9 +5908,6 @@
       ],
       "Status": [
         "สถานะ"
-      ],
-      "Username": [
-        "ชื่อผู้ใช้งาน"
       ]
     },
     "Header for domain modal": {
@@ -7680,9 +7577,6 @@
       "Next billing date": [
         "วันที่เรียกเก็บเงินครั้งถัดไป"
       ],
-      "No addresses exist": [
-        "ไม่มีที่อยู่นี้ในระบบ"
-      ],
       "No countries enabled": [
         "ไม่มีการเปิดใช้งานประเทศ"
       ],
@@ -8475,8 +8369,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "ใช้วิธีการกู้คืนเพื่อปิดใช้งานวิธีการยืนยันตัวตนผ่านสองขั้นตอนของคุณ"
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "ใช้ที่อยู่อีเมลหลายรายการด้วย ${ MAIL_APP_NAME } เพิ่มที่อยู่ ${ BRAND_NAME } ใหม่หรือเชื่อมต่อบัญชีอีเมลอื่นเพื่อจัดการทุกอย่างจากกล่องขาเข้าเดียว"
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "ใช้อีเมลที่มีอยู่หรือสร้างที่อยู่ ${ protonDomain } ฟรี"
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "ใช้เซิร์ฟเวอร์ที่ดีที่สุดตามภาระงานและตำแหน่งปัจจุบัน: ${ formattedBestServerName }"
@@ -9175,12 +9069,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(ไม่สามารถใช้งานได้ชั่วคราว โปรดกลับมาตรวจสอบในภายหลัง)"
       ],
-      "0 of 1 email address available": [
-        "มีที่อยู่อีเมล 0 จาก 1 ที่อยู่"
-      ],
-      "1 of 1 email address available": [
-        "มีที่อยู่อีเมล 1 จาก 1 ที่อยู่"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "เข้าถึง ${ PASS_APP_NAME } อย่างปลอดภัยจากเทอร์มินัล เหมาะสำหรับการเขียนสคริปต์ ระบบอัตโนมัติ และเวิร์กโฟลว์การพัฒนา"
       ],
@@ -9303,6 +9191,9 @@
       ],
       "BTC amount": [
         "จำนวน BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "ตัวยืนยันตัวตน 2FA ในตัว"
       ],
       "Calendar": [
         "ปฏิทิน"
@@ -9606,9 +9497,6 @@
       ],
       "Import to:": [
         "นำเข้าไปยัง:"
-      ],
-      "Import your emails": [
-        "นำเข้าอีเมล"
       ],
       "Include application logs in bug report": [
         "รวมบันทึกแอปพลิเคชันในรายงานบั๊ก"
@@ -9916,9 +9804,6 @@
       "Select an identity provider to start": [
         "เลือกผู้ให้บริการข้อมูลระบุตัวตนเพื่อเริ่มต้น"
       ],
-      "Select which Gmail address to connect": [
-        "เลือกที่อยู่ Gmail ที่ต้องการเชื่อมต่อ"
-      ],
       "Send crash reports": [
         "ส่งรายงานข้อขัดข้อง"
       ],
@@ -10123,11 +10008,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "ถึง"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "มีที่อยู่อีเมล ${ byoeAddressesAvailableCount } จาก ${ maxBYOEAddresses } ที่อยู่"
       ]
     },
     "Label for adding a new custom domain": {
@@ -14025,9 +13905,6 @@
       ],
       "Something went wrong": [
         "มีบางอย่างผิดพลาด"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "ที่อยู่อีเมล **${ email }** มีอยู่แล้วในฐานะผู้ใช้ ${ BRAND_NAME } โปรดป้อนที่อยู่อีเมลของผู้ใช้จากผู้ให้บริการข้อมูลระบุตัวตน"
       ]
     },
     "saml: Info": {
@@ -15723,9 +15600,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "ระบบจะไม่หักค่าบริการอัตโนมัติด้วยวิธีการชำระเงินนี้อีกต่อไป แต่การสมัครสมาชิกจะยังคงต่ออายุเมื่อสิ้นสุดรอบการชำระเงิน หากต้องการดาวน์เกรดหรือเปลี่ยนการสมัครสมาชิก จะต้องดำเนินการด้วยตนเองก่อนสิ้นสุดรอบบิล นอกจากนี้ หากลืมชำระเงินด้วยตนเองและปิดใช้งานการชำระเงินอัตโนมัติสำหรับทุกวิธีการชำระเงิน เราอาจดาวน์เกรดบัญชีอัตโนมัติ ซึ่งจะทำให้สูญเสียคุณสมบัติหลายประการ"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "ระบบจะไม่หักค่าบริการอัตโนมัติด้วยวิธีการชำระเงินนี้อีกต่อไป แต่การสมัครสมาชิกจะยังคงต่ออายุเมื่อสิ้นสุดรอบการชำระเงิน หากต้องการดาวน์เกรดหรือเปลี่ยนการสมัครสมาชิก จะต้องดำเนินการด้วยตนเองก่อนสิ้นสุดรอบบิล เราไม่สามารถดาวน์เกรดให้โดยอัตโนมัติได้ เนื่องจากหากใช้พื้นที่จัดเก็บเกินโควตาของ Free plan หรือใช้คุณสมบัติที่ต้องชำระเงินอื่นๆ เราไม่สามารถลบไฟล์ อีเมล หรือข้อมูลอื่นๆ แทนได้ หากปิดใช้งานการชำระเงินอัตโนมัติ โปรดจำไว้ว่าต้องชำระใบแจ้งหนี้การสมัครสมาชิกถัดไปก่อนวันครบกำหนดเพื่อป้องกันการระงับบัญชี"
       ]
     },
     "Subscription saving": {
@@ -16365,9 +16239,6 @@
       "Amount due": [
         "ยอดเงินค้างชำระ"
       ],
-      "An address for each role": [
-        "หนึ่งที่อยู่สำหรับแต่ละบทบาท"
-      ],
       "App": [
         "แอป"
       ],
@@ -16412,9 +16283,6 @@
       ],
       "Block trackers and malware": [
         "บล็อกตัวติดตามและมัลแวร์"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "นำ Gmail เข้ามาใน ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "สามารถเข้าถึงเซสชันในเบราว์เซอร์ได้หรือไม่?"
@@ -16478,9 +16346,6 @@
       ],
       "Confirm": [
         "ยืนยัน"
-      ],
-      "Connect a Gmail address": [
-        "เชื่อมต่อที่อยู่ Gmail"
       ],
       "Connect apps and devices": [
         "เชื่อมต่อแอปและอุปกรณ์"
@@ -17109,9 +16974,6 @@
       "Remove email": [
         "ลบอีเมลออก"
       ],
-      "Remove forwarding address": [
-        "ลบที่อยู่การส่งต่อออก"
-      ],
       "Remove recovery phone number": [
         "ลบหมายเลขโทรศัพท์กู้คืน"
       ],
@@ -17183,9 +17045,6 @@
       ],
       "Select contact group": [
         "เลือกกลุ่มรายชื่อติดต่อ"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "ส่งและรับ Gmail ผ่าน ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "ส่งอีเมลแจ้งเตือนหรือไม่?"

@@ -427,9 +427,6 @@
       "Choose my own password": [
         "Chagua nenosiri langu mwenyewe"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Dai anwani ya ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Dai"
       ],
@@ -478,14 +475,8 @@
       "Connect apps and devices": [
         "Unganisha programu na vifaa"
       ],
-      "Connect Gmail address": [
-        "Unganisha anwani ya Gmail"
-      ],
       "Connect to video conferencing": [
         "Unganisha na vikao vya video"
-      ],
-      "Connect your email": [
-        "Unganisha barua pepe yako"
       ],
       "Connected": [
         "Imeunganishwa"
@@ -814,9 +805,6 @@
       "Get more": [
         "Pata zaidi"
       ],
-      "Get more addresses": [
-        "Pata anwani zaidi"
-      ],
       "Get more licenses": [
         "Pata leseni zaidi"
       ],
@@ -855,9 +843,6 @@
       ],
       "Got it": [
         "Nimeelewa"
-      ],
-      "Got it, connect my Gmail": [
-        "Sawa, unganisha Gmail yangu"
       ],
       "Group owner": [
         "Mmiliki wa kikundi"
@@ -939,9 +924,6 @@
       ],
       "Learn about recovery options": [
         "Jifunze kuhusu chaguo za urejeshaji"
-      ],
-      "Learn how this works": [
-        "Jifunze jinsi inavyofanya kazi"
       ],
       "Learn more": [
         "Pata maelezo zaidi"
@@ -1044,12 +1026,6 @@
       ],
       "Or": [
         "Au"
-      ],
-      "Or remove forwarding address": [
-        "Au ondoa anwani ya kusambazia"
-      ],
-      "Or use a different Gmail address": [
-        "Au tumia anwani nyingine ya Gmail"
       ],
       "Organization": [
         "Shirika"
@@ -1318,9 +1294,6 @@
       "Set up account recovery": [
         "Sanidi urejeshaji wa akaunti"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Sanidi usambazaji otomatiki kutoka Gmail"
-      ],
       "Set up email forwarding": [
         "Sanidi usambazaji wa barua pepe"
       ],
@@ -1371,9 +1344,6 @@
       ],
       "Signing in": [
         "Inaingia"
-      ],
-      "Skip": [
-        "Ruka"
       ],
       "Skip to main content": [
         "Ruka hadi maudhui makuu"
@@ -1537,9 +1507,6 @@
       "Use recovery code": [
         "Tumia msimbo wa urejeshaji"
       ],
-      "Use this Gmail address": [
-        "Tumia anwani hii ya Gmail"
-      ],
       "Use your current email instead": [
         "Tumia barua pepe yako ya sasa badala yake"
       ],
@@ -1581,9 +1548,6 @@
       ],
       "View all reports": [
         "Tazama ripoti zote"
-      ],
-      "View guide": [
-        "Angalia mwongozo"
       ],
       "View invoice": [
         "Ona ankara"
@@ -1913,26 +1877,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Hii itatenganisha vipanga njia vyote na wateja wanaotumia cheti hiki."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Kikasha cha ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "Vifuatiliaji 5 vimeondolewa"
-      ],
-      "Auto forwarded": [
-        "Imesambazwa kiotomatiki"
-      ],
-      "Email received": [
-        "Barua pepe imepokelewa"
-      ],
-      "Encrypted": [
-        "Imesimbwa fiche"
-      ],
-      "New email": [
-        "Barua pepe mpya"
       ]
     },
     "Assistant toggle": {
@@ -2495,11 +2439,6 @@
       ],
       "Take a tour": [
         "Fanya ziara"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Barua pepe zako mpya zaidi zitaletwa kwanza. Barua pepe ambazo umekwisha kuleta hazitanakiliwa tena."
       ]
     },
     "Cancellation upsell": {
@@ -3825,9 +3764,6 @@
       "Available storage: ${ storageText }": [
         "Hifadhi inayopatikana: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Zuia Google kutengeneza wasifu wako. Gmail haiwezi kuona unachofanya katika ${ MAIL_APP_NAME }."
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Leteza barua pepe zako, matukio ya kalenda, na mawasiliano yako kutoka kwa mtoa huduma mwingine."
       ],
@@ -3915,9 +3851,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Inaonekana orodha ya anwani unayoleta ina baadhi ya vikundi. Tafadhali kagua jinsi vikundi hivi vinapaswa kuletwa."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Tenganisha sehemu tofauti za maisha yako na uweke kikasha chako kimepangwa kwa kutumia anwani za ziada."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Linda timu yako unapotembea kwa programu zetu za wavuti, iOS, Android, Windows, Mac, na Linux."
       ],
@@ -3930,9 +3863,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Matatizo mengi yanaweza kutatuliwa ndani ya dakika chache kwa kutumia mwongozo wetu wa hatua kwa hatua."
       ],
-      "No ads. No trackers": [
-        "Hakuna matangazo. Hakuna vifuatiliaji"
-      ],
       "No one in your organization can connect to shared servers.": [
         "Hakuna mtu katika shirika lako anayeweza kuunganisha na seva zinazoshirikishwa."
       ],
@@ -3944,9 +3874,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Baada ya kutenganishwa, hutaweza tena kutuma au kupokea barua pepe kama ${ address.Email } ndani ya ${ BRAND_NAME }. Barua pepe zitakazotumwa kwa anwani hii zitafika bado kwenye Gmail, lakini si kwenye ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Soma, jibu na ufuate Gmail yote kutoka ndani ya ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Sanidi akaunti kwa watumiaji wote na ukaribishe wajiunge na ${ BRAND_NAME }."
@@ -3962,13 +3889,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Hii inaweza kutokea ikiwa ruhusa zimeondolewa au nenosiri lako limebadilishwa."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Ili kuunganisha anwani nyingine ya Gmail, ondoa anwani zaidi za Gmail zinazosambaza kwa ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Ili kuunganisha hadi ${ MAX_SYNC_PAID_USER } anwani ya Gmail, pandisha daraja hadi ${ planName }.",
-        "Ili kuunganisha hadi ${ MAX_SYNC_PAID_USER } anwani za Gmail, pandisha daraja hadi ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Ili kuendelea kupokea na kutuma ujumbe wa Gmail katika ${ BRAND_NAME }, tafadhali unganisha upya akaunti yako."
@@ -4003,20 +3923,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Tutasitisha uletaji tunapofikia hifadhi ya 80% ili kutenga nafasi kwa ujumbe mpya."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Tutaleta barua pepe zako za zamani na kusawazisha ujumbe mpya kutoka Gmail kuanzia sasa"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Tumeanza kuleta barua pepe zako kutoka Gmail. Tutakujulisha inapokamilika."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Tunahuzunika kuwa unaondoka. Ukiwa na muda, tunathamini sana kusikia kwa nini ungependa kughairi. Maoni yako husaidia kufanya ${ BRAND_NAME } iwe bora kwa kila mtu."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Tayari una anwani ya Gmail inayosambaza barua pepe kwa ${ MAIL_APP_NAME }. Iunganishe hapa chini ili kutuma na kupokea barua pepe moja kwa moja kutoka ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Tayari una anwani za Gmail zinazosambazia ${ MAIL_APP_NAME }. Unganisha moja hapa chini ili kutuma na kupokea barua pepe moja kwa moja kutoka ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Unaweza kuleta matukio yenye muundo wa iCal (faili la ICS). Faili linapaswa kuwa na ukubwa wa ${ MAX_IMPORT_FILE_SIZE_STRING } kwa kiwango cha juu na matukio hadi ${ MAX_IMPORT_EVENTS_STRING }. Ikiwa faili lako ni kubwa zaidi, tafadhali igawe katika faili ndogo zaidi."
@@ -4033,10 +3944,6 @@
       "You can reconnect this address at any time.": [
         "Unaweza kuunganisha tena anwani hii wakati wowote."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Unasambaza anwani ${ numAddressesOrSync } ya Gmail kwa ${ MAIL_APP_NAME }.",
-        "Unasambaza anwani ${ numAddressesOrSync } za Gmail kwa ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Umeunganisha anwani ${ MAX_SYNC_PAID_USER } ya Gmail. Ili kuongeza nyingine, kwanza zima moja ya akaunti zako zilizounganishwa.",
         "Umeunganisha anwani ${ MAX_SYNC_PAID_USER } za Gmail. Ili kuongeza nyingine, kwanza zima moja ya akaunti zako zilizounganishwa."
@@ -4049,14 +3956,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Akaunti yako ya bila malipo ya ${ MAIL_APP_NAME } inakuja na hifadhi ndogo, hivyo tutaleta barua pepe zako za hivi karibuni tu za Gmail."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Mpango wako unaauni anwani ${ MAX_SYNC_FREE_USER } ya Gmail.",
-        "Mpango wako unaauni anwani ${ MAX_SYNC_FREE_USER } za Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Mpango wako unaauni jumla ya anwani ${ MAX_SYNC_PAID_USER } ya Gmail.",
-        "Mpango wako unaauni jumla ya anwani ${ MAX_SYNC_PAID_USER } za Gmail"
       ]
     },
     "description": {
@@ -4957,9 +4856,6 @@
       "Address could not be added.": [
         "Anwani haikuweza kuongezwa."
       ],
-      "Address is already added to your account": [
-        "Anwani tayari imeongezwa kwenye akaunti yako"
-      ],
       "Address primary private key not found": [
         "Ufunguo msingi wa faragha wa anwani haupatikani"
       ],
@@ -5164,9 +5060,6 @@
       "No contacts found to import": [
         "Hakuna mawasiliano yaliyopatikana ya kuleta."
       ],
-      "No drive found to import": [
-        "Hifadhi ya kuleta haikupatikana."
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Hakuna barua pepe zilizopatikana za kuleta, akaunti haina kikasha."
       ],
@@ -5211,9 +5104,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Malipo hayapatikani kwa sasa. Tafadhali jaribu tena baadaye."
-      ],
-      "Permissions request failed.": [
-        "Ombi la ruhusa halikuweza kutimizwa."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Tafadhali ongeza njia ya kulipa kabla ya kuamsha upya usajili wako"
@@ -5347,12 +5237,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Baadhi ya majina yako ya lebo yamevuka kikomo cha herufi cha juu cha ${ MAIL_APP_NAME }. Tafadhali binafsisha uletaji ili kuhariri majina haya."
-      ],
-      "Something went wrong while converting the address": [
-        "Hitilafu imetokea wakati wa kubadilisha anwani."
-      ],
-      "Something went wrong while creating the address": [
-        "Hitilafu imetokea wakati wa kuunda anwani."
       ],
       "Something went wrong while fetching available domains": [
         "Hitilafu imetokea wakati wa kuleta vikoa vinavyopatikana"
@@ -6397,17 +6281,6 @@
         "Matatizo mengi yanaweza kutatuliwa kwa haraka kwa miongozo yetu ya usaidizi. Ikiwa unahitaji usaidizi zaidi, timu yetu iko hapa kukusaidia."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Sambaza kiotomatiki"
-      ],
-      "Gmail messages to your inbox": [
-        "Ujumbe wa Gmail kwenye kikasha chako"
-      ],
-      "Sign in with Google": [
-        "Ingia kwa Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Una akaunti tayari? ${ signIn }"
@@ -6488,9 +6361,6 @@
       "Event": [
         "Tukio"
       ],
-      "Good to know before you connect": [
-        "Mambo ya kujua kabla ya kuunganisha"
-      ],
       "IP address": [
         "Anwani ya IP"
       ],
@@ -6561,9 +6431,6 @@
       ],
       "Status": [
         "Hali"
-      ],
-      "Username": [
-        "Jina la mtumiaji"
       ]
     },
     "Header for domain modal": {
@@ -7190,9 +7057,6 @@
       ],
       "(formerly Twitter)": [
         "(zamani Twitter)"
-      ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** pia hutumika kuingia katika akaunti tofauti ya ${ BRAND_NAME }, nje ya ${ MAIL_APP_NAME }."
       ],
       "**Enable automatic backups** for peace of mind": [
         "**Washa nakala rudufu za kiotomatiki** kwa utulivu wa akili yako"
@@ -8096,9 +7960,6 @@
       "here": [
         "hapa"
       ],
-      "Here's what happens when you continue:": [
-        "Haya ndiyo yanayotokea ukiendelea:"
-      ],
       "High Priority": [
         "Kipaumbele cha Juu"
       ],
@@ -8424,12 +8285,6 @@
       "Next billing date": [
         "Tarehe ya malipo ijayo"
       ],
-      "Next time you sign in to your other account": [
-        "Wakati ujao unapoingia katika akaunti yako nyingine"
-      ],
-      "No addresses exist": [
-        "Hakuna anwani"
-      ],
       "No countries enabled": [
         "Hakuna nchi iliyowashwa"
       ],
@@ -8453,9 +8308,6 @@
       ],
       "No single sign-on": [
         "Hakuna single sign-on"
-      ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Hakuna kinachobadilika katika akaunti yako nyingine ya ${ BRAND_NAME }."
       ],
       "Number of dedicated servers in the organization": [
         "Idadi ya seva za kipekee katika shirika"
@@ -9040,9 +8892,6 @@
       "This file is too large to preview": [
         "Faili hili ni kubwa mno kuhakikisha"
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Anwani hii ya Gmail imesajiliwa na akaunti nyingine ya ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI na nyinginezo). Tunaendelea kufanya muunganisho huu kuwa rahisi zaidi, ila kwa sasa utahitaji kufanya hatua chache."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Hii ni kifungu cha maneno 12 ambacho uliombwa kuweka."
       ],
@@ -9190,9 +9039,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Ili kuimarisha usalama wa muunganisho wako wa intaneti, pakua na sakinisha programu tumizi ya ${ VPN_APP_NAME } kwenye kifaa chako, kisha unganisha kwenye seva."
       ],
-      "Today": [
-        "Leo"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Jaza akaunti yako kwa salio unaloweza kulitumia kujisajili kwa mpango mpya au kusasisha mpango wako wa sasa. Unapata salio moja kwa kila ${ i18nCurrency } unayotumia."
       ],
@@ -9300,9 +9146,6 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Tumia barua pepe iliyopo au tengeneza anwani ya bure ${ protonDomain }."
-      ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Tumia anwani nyingi za barua pepe na ${ MAIL_APP_NAME }. Ongeza anwani mpya ya ${ BRAND_NAME } au unganisha akaunti nyingine ya barua pepe ili kudhibiti kila kitu kutoka kikasha kimoja."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Tumia seva bora kulingana na mzigo wa sasa na eneo: ${ formattedBestServerName }"
@@ -9691,9 +9534,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "Hutaweza kurejesha data iliyofungwa kwa kutumia faili zako za urejeshaji zilizopakuliwa. Hii pia itazima urejeshaji unaotegemea kifaa."
       ],
-      "You'll choose a new username": [
-        "Utachagua jina jipya la mtumiaji"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Utapokea zawadi ya salio mwezi 1 baada ya rafiki yako kujisajili kwenye mpango wa kila mwaka, na miezi 2 baada ya kujisajili kwenye mpango wa kila mwezi."
       ],
@@ -9706,9 +9546,6 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Kisha utalipishwa kila baada ya mwezi ${ renewCycle } kwa ${ renewAmountStr }. Unaweza kughairi wakati wowote.",
         "Kisha utalipwa kila baada ya miezi ${ renewCycle } kwa ${ renewAmountStr }. Unaweza kughairi wakati wowote."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "Utaitumia kuingia kuanzia hapo. Hilo ndilo badiliko pekee."
       ],
       "You're now signed in on your TV.": [
         "Sasa umeingia kwenye TV yako."
@@ -9770,9 +9607,6 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "Jaribio lako la bure lina seva 1 maalum."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Gmail yako inaunganishwa na anwani hii ya ${ MAIL_APP_NAME }"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Taarifa zako ziko salama kwetu. Tutawasiliana nawe tu inapohitajika ili kutoa huduma zetu."
@@ -10062,12 +9896,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Haipatikani kwa sasa. Tafadhali jaribu tena baadaye.)"
       ],
-      "0 of 1 email address available": [
-        "Anwani 0 kati ya 1 ya barua pepe zinapatikana"
-      ],
-      "1 of 1 email address available": [
-        "Anwani 1 kati ya 1 ya barua pepe inapatikana"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Fikia ${ PASS_APP_NAME } kwa usalama kutoka kwenye terminali, jambo linalofaa kwa scripting, automation na mtiririko wa kazi wa maendeleo."
       ],
@@ -10202,6 +10030,9 @@
       ],
       "BTC amount": [
         "Kiasi cha BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Kithibitishaji cha uthibitishaji wa hatua mbili kilichojengwa ndani"
       ],
       "Calendar": [
         "Kalenda"
@@ -10516,9 +10347,6 @@
       "Import to:": [
         "Leta kwa:"
       ],
-      "Import your emails": [
-        "Leta barua pepe zako"
-      ],
       "Include application logs in bug report": [
         "Weka kumbukumbu za programu tumizi kwenye ripoti ya kasoro"
       ],
@@ -10831,9 +10659,6 @@
       "Select an identity provider to start": [
         "Teua mtoa huduma ya utambulisho ili kuanza"
       ],
-      "Select which Gmail address to connect": [
-        "Teua anwani ya Gmail ya kuunganisha"
-      ],
       "Send crash reports": [
         "Tuma ripoti za hitilafu za programu"
       ],
@@ -11056,12 +10881,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Kwa"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } kati ya ${ maxBYOEAddresses } anwani ya barua pepe inapatikana",
-        "${ byoeAddressesAvailableCount } kati ya ${ maxBYOEAddresses } anwani za barua pepe zinapatikana"
       ]
     },
     "Label for adding a new custom domain": {
@@ -15235,9 +15054,6 @@
       ],
       "Something went wrong": [
         "Hitilafu fulani imetokea."
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Anwani ya barua pepe **${ email }** tayari ipo kama mtumiaji wa ${ BRAND_NAME }. Tafadhali weka anwani ya barua pepe ya mtumiaji kutoka kwa mtoa huduma wako wa utambulisho."
       ]
     },
     "saml: Info": {
@@ -17029,9 +16845,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Mfumo wetu hautakutozia tena malipo kiotomatiki kwa kutumia njia hii ya malipo, lakini usajili wako utaendelea kuonyeshwa upya mwisho wa mzunguko wa malipo. Ikiwa unataka kushusha daraja au kubadilisha usajili wako, bado utalazimika kufanya hivyo mwenyewe kabla ya kipindi cha malipo kuisha. Aidha, ikiwa utasahau kulipa mwenyewe na malipo ya kiotomatiki yamezimwa kwa njia zote za malipo, tunaweza kukushusha daraja la akaunti yako kiotomatiki, jambo litakalopelekea kupoteza vipengele vingi."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Mfumo wetu hautakutozia tena malipo kiotomatiki kwa kutumia njia hii ya malipo, lakini usajili wako utaendelea kuonyeshwa upya mwisho wa mzunguko wa malipo. Ikiwa unataka kushusha daraja au kubadilisha usajili wako, bado utalazimika kufanya hivyo mwenyewe kabla ya kipindi cha malipo kuisha. Hatuwezi kukushusha daraja kiotomatiki kwa sababu ikiwa umevuka kiasi cha hifadhi cha Free plan au unatumia vipengele vingine vinavyolipishwa, hatuwezi kufuta faili, barua pepe, au data nyingine kwa niaba yako kiotomatiki. Ukizima malipo ya kiotomatiki, kumbuka kulipa ankara yako ijayo ya usajili kabla ya tarehe ya mwisho ili kuepuka kusimamishwa kwa akaunti."
       ]
     },
     "Subscription saving": {
@@ -17698,9 +17511,6 @@
       "Amount due": [
         "Kiasi kinachotakiwa"
       ],
-      "An address for each role": [
-        "Anwani ya kila cheo"
-      ],
       "App": [
         "Programu"
       ],
@@ -17745,9 +17555,6 @@
       ],
       "Block trackers and malware": [
         "Zuia vifuatiliaji na programu hasidi"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Leta Gmail yako ndani ya ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Je, unaweza kufikia kipindi chako katika kivinjari?"
@@ -17820,9 +17627,6 @@
       ],
       "Confirm": [
         "Thibitisha"
-      ],
-      "Connect a Gmail address": [
-        "Unganisha anwani ya Gmail"
       ],
       "Connect apps and devices": [
         "Unganisha programu na vifaa"
@@ -18217,9 +18021,6 @@
       "Groups": [
         "Vikundi"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Taarifa: Gmail hii imeunganishwa na akaunti nyingine ya ${ BRAND_NAME }"
-      ],
       "Help and feedback": [
         "Msaada na maoni"
       ],
@@ -18481,9 +18282,6 @@
       "Remove email": [
         "Ondoa barua pepe"
       ],
-      "Remove forwarding address": [
-        "Ondoa anwani ya kusambaza"
-      ],
       "Remove recovery phone number": [
         "Ondoa namba ya simu ya urejeshaji"
       ],
@@ -18561,9 +18359,6 @@
       ],
       "Select contact group": [
         "Teua kikundi cha anwani"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Tuma na pokea Gmail kwa kutumia ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Tuma kumbusho za barua pepe?"

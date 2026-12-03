@@ -352,6 +352,9 @@
       "Add external address": [
         "Afegeix una adreça externa"
       ],
+      "Add options": [
+        "Afegiu opcions"
+      ],
       "Add payment method": [
         "Afegeix un mètode de pagament"
       ],
@@ -469,9 +472,6 @@
       "Choose my own password": [
         "Deixa'm triar la meva contrasenya"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Aconseguiu l'adreça de ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Reclameu-la"
       ],
@@ -520,14 +520,8 @@
       "Connect apps and devices": [
         "Connecta aplicacions i dispositius"
       ],
-      "Connect Gmail address": [
-        "Connecta l'adreça de Gmail"
-      ],
       "Connect to video conferencing": [
         "Connecta't a la videoconferència"
-      ],
-      "Connect your email": [
-        "Connecteu el vostre correu electrònic"
       ],
       "Connected": [
         "Connectat"
@@ -880,9 +874,6 @@
       "Get more": [
         "Aconsegueix-ne més"
       ],
-      "Get more addresses": [
-        "Obteniu més adreces"
-      ],
       "Get more licenses": [
         "Obteniu més llicències"
       ],
@@ -917,16 +908,13 @@
         "Ves al panell ${ index }"
       ],
       "Go to today": [
-        "Va a avui"
+        "Ves a avui"
       ],
       "Google": [
         "Google"
       ],
       "Got it": [
         "D'acord"
-      ],
-      "Got it, connect my Gmail": [
-        "Entesos. Connecta el meu Gmail"
       ],
       "Group owner": [
         "Propietari del grup"
@@ -1012,9 +1000,6 @@
       "Learn about recovery options": [
         "Mostra informació sobre les opcions de recuperació"
       ],
-      "Learn how this works": [
-        "Vegeu com funciona això"
-      ],
       "Learn more": [
         "Més informació"
       ],
@@ -1099,6 +1084,9 @@
       "No": [
         "No"
       ],
+      "No, it wasn't me": [
+        "No, no he estat jo"
+      ],
       "No, thanks": [
         "No, gràcies"
       ],
@@ -1122,12 +1110,6 @@
       ],
       "Or": [
         "O"
-      ],
-      "Or remove forwarding address": [
-        "O esborreu l'adreça de reenviament"
-      ],
-      "Or use a different Gmail address": [
-        "O utilitzeu una altra adreça de Gmail"
       ],
       "Organization": [
         "Organització"
@@ -1180,6 +1162,9 @@
       "Recover previous account": [
         "Recupera el compte anterior"
       ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Puntuació de recuperació ${ score } de ${ maxScore }, ${ scoreLabel }, vegeu els detalls"
+      ],
       "Refer a friend": [
         "Recomana una amistat"
       ],
@@ -1226,7 +1211,7 @@
         "Esborra el codi de regal"
       ],
       "Remove logo": [
-        "Elimina el logotip"
+        "Esborra el logotip"
       ],
       "Remove pending server ${ serverLocation }": [
         "Esborra el servidor pendent ${ serverLocation }"
@@ -1294,8 +1279,14 @@
       "Review changes": [
         "Revisa els canvis"
       ],
+      "Review options": [
+        "Reviseu les opcions"
+      ],
       "Review recovery options": [
         "Revisa les opcions de recuperació"
+      ],
+      "review your active sessions": [
+        "reviseu les vostres sessions actives"
       ],
       "Revoke": [
         "Revoca"
@@ -1411,11 +1402,11 @@
       "Set up account recovery": [
         "Configura la recuperació del compte"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Configura el reenviament automàtic des de Gmail"
-      ],
       "Set up email forwarding": [
         "Configura el reenviament de correu"
+      ],
+      "Set up recovery": [
+        "Configureu la recuperació"
       ],
       "Settings": [
         "Preferències"
@@ -1468,9 +1459,6 @@
       "Signing in": [
         "S'està iniciant la sessió"
       ],
-      "Skip": [
-        "Omet"
-      ],
       "Skip to main content": [
         "Ves al contingut principal"
       ],
@@ -1511,7 +1499,7 @@
         "Assistència"
       ],
       "Switch": [
-        "Alternar"
+        "Commuta"
       ],
       "Switch account": [
         "Canvia de compte"
@@ -1642,9 +1630,6 @@
       "Use recovery code": [
         "Utilitza un codi de recuperació"
       ],
-      "Use this Gmail address": [
-        "Utilitza aquesta adreça de Gmail"
-      ],
       "Use your current email instead": [
         "Utilitzeu el vostre correu electrònic actual."
       ],
@@ -1670,7 +1655,7 @@
         "Verifica el domini"
       ],
       "Verify now": [
-        "Verifiqueu-ho ara"
+        "Verifica-ho ara"
       ],
       "Verify password": [
         "Verifica la contrasenya"
@@ -1687,9 +1672,6 @@
       "View all reports": [
         "Mostra tots els informes"
       ],
-      "View guide": [
-        "Veure la guia"
-      ],
       "View invoice": [
         "Mostra la factura"
       ],
@@ -1698,6 +1680,9 @@
       ],
       "View recovery setup details": [
         "Mostra els detalls de la configuració de recuperació"
+      ],
+      "View request": [
+        "Mostra la sol·licitud"
       ],
       "Void": [
         "Nul"
@@ -1719,6 +1704,9 @@
       ],
       "Yes": [
         "Sí"
+      ],
+      "Yes, it was me": [
+        "Sí, he estat jo"
       ],
       "Your server will be provisioned in the next days": [
         "El vostre servidor serà aprovisionat en els pròxims dies"
@@ -1968,7 +1956,7 @@
         "S'ha revocat el permís"
       ],
       "Sign-in": [
-        "Iniciar sessió"
+        "Inicia la sessió"
       ]
     },
     "Admin": {
@@ -2031,26 +2019,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Això desconnectarà tots els rúters i clients que utilitzin aquest certificat."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Enviat a ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "S'han esborrat 5 rastrejadors"
-      ],
-      "Auto forwarded": [
-        "Reenviat automàticament"
-      ],
-      "Email received": [
-        "S'ha rebut el correu"
-      ],
-      "Encrypted": [
-        "Xifrat"
-      ],
-      "New email": [
-        "Correu nou"
       ]
     },
     "Assistant toggle": {
@@ -2623,11 +2591,6 @@
         "Feu una visita guiada"
       ]
     },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Els vostres correus electrònics més recents s'importaran primer. Els que ja heu importat no es tornaran a copiar."
-      ]
-    },
     "Cancellation upsell": {
       "${ maxSpaceTB } storage": [
         "Emmagatzematge de ${ maxSpaceTB }"
@@ -2710,8 +2673,8 @@
         "Total"
       ],
       "Total for ${ cycle } month": [
-        "Total per ${ cycle } mes",
-        "Total per ${ cycle } mesos"
+        "Total per a ${ cycle } mes",
+        "Total per a ${ cycle } mesos"
       ]
     },
     "claimed address": {
@@ -4012,9 +3975,6 @@
       "Available storage: ${ storageText }": [
         "Emmagatzematge disponible: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Bloquegeu la capacitat de Google de crear el vostre perfil. Gmail no podrà veure què feu a ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Porteu el vostre correu electrònic, els esdeveniments del calendari i els contactes des d'un altre proveïdor."
       ],
@@ -4105,9 +4065,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Sembla que la llista de contactes que esteu important conté alguns grups. Reviseu com s'han d'importar aquests grups."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Manteniu les diferents parts de la vostra vida separades i la safata d'entrada organitzada amb adreces addicionals."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Mantingueu el vostre equip segur a tot arreu amb les nostres aplicacions per a web, iOS, Android, Windows, Mac i Linux."
       ],
@@ -4120,9 +4077,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "La majoria de problemes es poden resoldre en pocs minuts amb les nostres guies pas a pas."
       ],
-      "No ads. No trackers": [
-        "Sense anuncis. Sense rastrejadors"
-      ],
       "No one in your organization can connect to shared servers.": [
         "Ningú de la vostra organització no es pot connectar a servidors compartits."
       ],
@@ -4134,9 +4088,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Un cop desconnectat, ja no podreu enviar ni rebre correus electrònics com a ${ address.Email } a ${ BRAND_NAME }. Els correus enviats a aquesta adreça continuaran arribant a Gmail, però no a ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Llegiu, responeu i estigueu al dia de Gmail des de ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Configureu comptes per a tots els usuaris i convideu-los a unir-se a ${ BRAND_NAME }."
@@ -4152,13 +4103,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Això podria passar si s'han suprimit els permisos o s'ha canviat la contrasenya."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Per connectar una adreça de Gmail diferent, elimineu les adreces de Gmail addicionals que es reenvien a ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Per connectar fins a ${ MAX_SYNC_PAID_USER } adreça de Gmail, milloreu a ${ planName }.",
-        "Per connectar fins a ${ MAX_SYNC_PAID_USER } adreces de Gmail, milloreu a ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
@@ -4193,20 +4137,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Posarem en pausa les importacions al 80% de l'emmagatzematge a fi de reservar espai per a missatges nous."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Importarem els vostres correus antics i, d'ara endavant, sincronitzarem els missatges nous des de Gmail"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Hem començat a importar els vostres correus electrònics des de Gmail. Us avisarem quan hagi acabat."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ens sap greu que marxeu. Si teniu un moment, us agrairíem molt que ens diguéssiu per què voleu cancel·lar la subscripció. Els vostres comentaris ens ajuden a fer que ${ BRAND_NAME } sigui millor per a tothom."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Ja teniu una adreça de Gmail que es reenvia a ${ MAIL_APP_NAME }. Connecteu-la a continuació per enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Ja teniu adreces de Gmail que es reenvien a ${ MAIL_APP_NAME }. Connecteu-ne una a continuació per enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Pots importar esdeveniments en format iCal (fitxer ICS).\nEl fitxer ha de tenir una mida màxima de ${ MAX_IMPORT_FILE_SIZE_STRING } i tenir fins a ${ MAX_IMPORT_EVENTS_STRING } esdeveniments. Si el fitxer és més gran, dividiu-lo en fitxers més petits."
@@ -4218,18 +4153,14 @@
         "Podeu combinar les adreces en un compte principal de ${ BRAND_NAME } mitjançant la nostra guia de suport."
       ],
       "You can now send emails from ${ BRAND_NAME } using this address.": [
-        "Ara ja podeu enviar correus electrònics des de ${ BRAND_NAME } utilitzant aquesta adreça."
+        "Ara podeu enviar correus electrònics des de ${ BRAND_NAME } utilitzant aquesta adreça."
       ],
       "You can reconnect this address at any time.": [
         "Podeu tornar a connectar aquesta adreça en qualsevol moment."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Esteu reenviant ${ numAddressesOrSync } adreça de Gmail a ${ MAIL_APP_NAME }.",
-        "Esteu reenviant ${ numAddressesOrSync } adreces de Gmail a ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
-        "Heu connectat ${ MAX_SYNC_PAID_USER } adreça de Gmail. Per afegir-ne una altra, primer desactiveu un dels vostres comptes connectats.",
-        "Heu connectat ${ MAX_SYNC_PAID_USER } adreces de Gmail. Per afegir-ne una altra, primer desactiveu un dels vostres comptes connectats."
+        "Heu connectat ${ MAX_SYNC_PAID_USER } adreça de Gmail. Per a afegir-ne una altra, primer desactiveu un dels vostres comptes connectats.",
+        "Heu connectat ${ MAX_SYNC_PAID_USER } adreces de Gmail. Per a afegir-ne una altra, primer desactiveu un dels vostres comptes connectats."
       ],
       "You've connected one external account address to ${ MAIL_APP_NAME }.": [
         "Heu connectat una adreça d'un compte extern a ${ MAIL_APP_NAME }."
@@ -4239,14 +4170,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "El compte gratuït de ${ MAIL_APP_NAME } ve amb emmagatzematge limitat, de manera que només importarem els vostres correus electrònics més recents de Gmail."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "El vostre pla admet ${ MAX_SYNC_FREE_USER } adreça de Gmail.",
-        "El vostre pla admet ${ MAX_SYNC_FREE_USER } adreces de Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "El vostre pla admet un total de ${ MAX_SYNC_PAID_USER } adreça de Gmail",
-        "El vostre pla admet un total de ${ MAX_SYNC_PAID_USER } adreces de Gmail"
       ]
     },
     "description": {
@@ -5169,9 +5092,6 @@
       "Address could not be added.": [
         "No s'ha pogut afegir l'adreça."
       ],
-      "Address is already added to your account": [
-        "L'adreça ja s'ha afegit al vostre compte"
-      ],
       "Address primary private key not found": [
         "No s'ha trobat la clau privada primària de l'adreça"
       ],
@@ -5382,9 +5302,6 @@
       "No contacts found to import": [
         "No s'ha trobat cap contacte per importar"
       ],
-      "No drive found to import": [
-        "No s'ha trobat cap unitat per importar"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "No s'han trobat correus electrònics per a importar. El compte no té una safata d'entrada"
       ],
@@ -5436,9 +5353,6 @@
       "Payments are currently not available, please try again later": [
         "Els pagaments actualment no estan disponibles, proveu-ho més tard"
       ],
-      "Permissions request failed.": [
-        "La sol·licitud de permisos ha fallat."
-      ],
       "Please add a payment method before reactivating your subscription": [
         "Afegiu un mètode de pagament abans de reactivar la subscripció"
       ],
@@ -5446,7 +5360,7 @@
         "Comproveu si el vostre ABN està registrat per a l'IVA transfronterer"
       ],
       "Please complete the billing details": [
-        "Empleneu les dades de facturació"
+        "Completeu les dades de facturació"
       ],
       "Please configure a custom domain before adding addresses.": [
         "Configureu un domini personalitzat abans d'afegir adreces."
@@ -5580,12 +5494,6 @@
       ],
       "Some service account keys could not be decrypted.": [
         "No s'han pogut desxifrar algunes claus dels comptes de servei."
-      ],
-      "Something went wrong while converting the address": [
-        "Alguna cosa ha anat malament en convertir l'adreça"
-      ],
-      "Something went wrong while creating the address": [
-        "Alguna cosa ha anat malament mentre es creava l'adreça"
       ],
       "Something went wrong while fetching available domains": [
         "Alguna cosa ha anat malament mentre s'obtenien els dominis disponibles"
@@ -6690,17 +6598,6 @@
         "Molts problemes es poden resoldre ràpidament amb les nostres guies d'ajuda. Si necessiteu més suport, el nostre equip és aquí per ajudar-vos."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Reenvieu automàticament"
-      ],
-      "Gmail messages to your inbox": [
-        "els missatges de Gmail a la vostra safata d'entrada"
-      ],
-      "Sign in with Google": [
-        "Inicia la sessió amb Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Ja teniu un compte? ${ signIn }"
@@ -6760,6 +6657,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicació"
+      ],
       "Best deal": [
         "Millor oferta"
       ],
@@ -6780,9 +6680,6 @@
       ],
       "Event": [
         "Esdeveniment"
-      ],
-      "Good to know before you connect": [
-        "Informació útil abans de connectar-vos"
       ],
       "IP address": [
         "Adreça IP"
@@ -6832,6 +6729,9 @@
       "Status": [
         "Estat"
       ],
+      "Time": [
+        "Hora"
+      ],
       "User": [
         "Usuari"
       ],
@@ -6854,9 +6754,6 @@
       ],
       "Status": [
         "Estat"
-      ],
-      "Username": [
-        "Nom d'usuari"
       ]
     },
     "Header for domain modal": {
@@ -6915,6 +6812,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicacions de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7438,6 +7338,10 @@
         "${ remainingAddresses.length } adreça més",
         "${ remainingAddresses.length } adreces més"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació.",
+        "${ requestCount } inicis de sessió nous al vostre compte de ${ BRAND_NAME } necessiten la vostra aprovació."
+      ],
       "${ resultsCount } result found": [
         "S'ha trobat ${ resultsCount } resultat",
         "S'han trobat ${ resultsCount } resultats"
@@ -7508,9 +7412,6 @@
       "**${ email }** won't be able to reset their password with this request. Are you sure?": [
         "**${ email }** no podrà restablir la contrasenya amb aquesta sol·licitud. N'esteu segur?"
       ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** també s'utilitza per a iniciar la sessió en un compte de ${ BRAND_NAME } separat, fora de ${ MAIL_APP_NAME }."
-      ],
       "**Enable automatic backups** for peace of mind": [
         "**Habiliteu còpies de seguretat automàtiques** per la vostra tranquil·litat"
       ],
@@ -7566,11 +7467,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Un nom que us ajudarà a identificar on l'utilitzeu perquè pugueu revocar-lo o ampliar-lo fàcilment més tard."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un número de telèfon només es pot utilitzar per verificar un sol compte de ${ BRAND_NAME }."
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "Un compte de servei és una identitat de màquina que pertany a la vostra organització i no a un únic usuari. Utilitzeu-lo per a automatitzar els serveis de ${ BRAND_NAME } mitjançant la CLI o l'API. Ningú no pot iniciar la sessió en un compte de servei; actua només mitjançant testimonis d'accés."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "S'ha fet un intent d'inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que ha estat vostre per a continuar."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un usuari és un compte associat amb un sol nom d'usuari, una bústia de correu i una persona"
@@ -7723,6 +7630,9 @@
       "Already allocated": [
         "Ja assignat"
       ],
+      "Already approved this sign-in?": [
+        "Ja heu aprovat aquest inici de sessió?"
+      ],
       "Already used": [
         "Ja utilitzat"
       ],
@@ -7809,6 +7719,9 @@
       ],
       "Balance from your previous subscription": [
         "Saldo de la vostra subscripció anterior"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Segons la vostra consulta, un assistent d'IA podria demanar-vos més informació o oferir-vos una solució abans de transferir-vos a un assessor humà. ${ learnMoreLink }"
       ],
       "Basic, Plus or Visionary subscription required": [
         "Es requereix una subscripció Basic, Plus o Visionary"
@@ -7909,6 +7822,9 @@
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Feu clic a \"Sol·licitar un nou codi\" per rebre un codi de verificació nou a ${ strong }. Si aquest número de telèfon és incorrecte, feu clic a \"Editar\" per corregir-lo."
       ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Cliqueu ${ viewRequest } i seguiu les indicacions."
+      ],
       "Click **Request password reset** and follow the prompts.": [
         "Feu clic a **Sol·licita el restabliment de la contrasenya** i seguiu les indicacions."
       ],
@@ -7949,7 +7865,7 @@
         "Contacteu amb el nostre equip d'atenció al client per a desactivar l'autenticació de doble factor del vostre compte,o per a recuperar el compte d'una altra manera."
       ],
       "Continue": [
-        "Continueu"
+        "Continua"
       ],
       "Continue to allow **${ affiliationsText }** from **${ organizationValue.Name }** to join your ${ BRAND_NAME } organization.": [
         "Continueu permetent que **${ affiliationsText }** de **${ organizationValue.Name }** s'uneixi a la vostra organització ${ BRAND_NAME }."
@@ -8125,7 +8041,7 @@
         "No oblideu aquesta contrasenya. Si l'oblideu, no podreu administrar la vostra organització."
       ],
       "Do you remember your password?": [
-        "Recordeu la vostra contrasenya?"
+        "Recordeu la contrasenya?"
       ],
       "Do you want to revoke all other sessions than the current one?": [
         "Voleu revocar totes les altres sessions i l’actual?"
@@ -8455,11 +8371,11 @@
       "Groups": [
         "Grups"
       ],
+      "Having problems? ${ contactSupport }": [
+        "Teniu problemes? ${ contactSupport }"
+      ],
       "here": [
         "aquí"
-      ],
-      "Here's what happens when you continue:": [
-        "Això és el que passa quan continueu:"
       ],
       "High Priority": [
         "Alta prioritat"
@@ -8487,6 +8403,9 @@
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "Si és possible, en iniciar la sessió, feu servir un dispositiu o un navegador on hàgiu iniciat la sessió anteriorment."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Si no es mostra la indicació, aneu a la configuració del compte a qualsevol de les aplicacions o dels navegadors web que s'indiquen a continuació."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Si teniu problemes per crear el vostre compte, sol·liciteu una invitació i us respondrem en un dia laborable."
@@ -8557,6 +8476,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "S'estan important les vostres dades des de ${ fromEmail } a ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "S'estan important les vostres dades des de ${ fromEmail }."
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "Al següent pas, podreu enviar un dipòsit utilitzant una adreça de Bitcoin."
@@ -8675,6 +8597,9 @@
       ],
       "Live chat": [
         "Xat en directe"
+      ],
+      "Load history is still being collected.": [
+        "Encara s'està recopilant l'historial de càrrega."
       ],
       "Loading": [
         "Carregant"
@@ -8799,14 +8724,11 @@
       "Next billing date": [
         "Pròxima data de facturació"
       ],
-      "Next time you sign in to your other account": [
-        "La pròxima vegada que inicieu la sessió al vostre altre compte"
-      ],
-      "No addresses exist": [
-        "No existeix cap adreça de correu electrònic"
-      ],
       "No countries enabled": [
         "No hi ha cap país habilitat"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hi ha cap detall disponible sobre el dispositiu ni la ubicació d'aquest inici de sessió. Confirmeu-lo només si esteu iniciant la sessió ara mateix."
       ],
       "No gateways": [
         "Sense passarel·les"
@@ -8835,8 +8757,8 @@
       "No single sign-on": [
         "Sense inici de sessió únic"
       ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Res no canvia al vostre altre compte de ${ BRAND_NAME }."
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Encara no s'ha aprovat. Aproveu l'inici de sessió a l'altre dispositiu i torneu-ho a provar."
       ],
       "Number of dedicated servers in the organization": [
         "Nombre de servidors dedicats a l'organització"
@@ -8867,6 +8789,9 @@
       ],
       "Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.": [
         "Només podeu canviar les majúscules i la puntuació (punts, guionets i guions baixos). Per a utilitzar una adreça diferent, afegiu-ne una de nova."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Obriu una de les sessions actives a l'altre dispositiu:"
       ],
       "Open source": [
         "Codi obert"
@@ -9227,11 +9152,17 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Inicieu la sessió a ${ MAIL_APP_NAME } per activar la vostra adreça"
       ],
+      "Sign-in approved": [
+        "S'ha aprovat l'inici de sessió"
+      ],
       "Sign-in complete": [
         "S’ha completat l'inici de sessió"
       ],
       "Signed up": [
         "Registat"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per a assegurar-vos que ningú més hi tingui accés."
       ],
       "Smart Routed through a different country.": [
         "Encaminat intel·ligentment a través d'un país diferent."
@@ -9433,9 +9364,6 @@
       "This file is too large to preview": [
         "Aquest fitxer és massa gran per a previsualitzar-lo."
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Aquesta adreça de Gmail està registrada amb un altre compte de ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI i d'altres). Estem treballant per a fer que aquesta connexió sigui fluida, però, de moment, heu de seguir uns quants passos."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Això és una frase de 12 paraules que se't va demanar definir."
       ],
@@ -9457,11 +9385,20 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Aquest missatge no arribarà a l'equip de suport. Si teniu un problema amb el nostre servei o necessiteu més assistència per part nostra, ${ supportLink }"
       ],
+      "This page will continue to the next step.": [
+        "Aquesta pàgina continuarà al pas següent."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Aquesta contrasenya s'utilitza per iniciar la sessió al vostre compte de ${ BRAND_NAME }"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Aquest servei no està disponible per als usuaris que inicien la sessió amb l’inici de sessió únic."
+      ],
+      "This sign-in request is no longer pending": [
+        "Aquesta sol·licitud d'inici de sessió ja no està pendent"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "No s'ha aprovat aquest inici de sessió. S'ha denegat des d'una altra sessió o la sol·licitud ha caducat."
       ],
       "This user is currently responsible for payments for your organization. By demoting this member, you will become responsible for payments for your organization.": [
         "Actualment, aquest usuari és responsable dels pagaments de la vostra organització. Degradant aquest membre, sereu responsable dels pagaments de la vostra organització."
@@ -9592,6 +9529,9 @@
       "To proceed, we must verify the request.": [
         "Per a continuar, hem de verificar la sol·licitud."
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "Per a protegir el compte, hem de confirmar que sou vós."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "Per a recuperar l'accés al compte i a les dades, introduïu la frase de recuperació de 12 paraules associada al vostre compte."
       ],
@@ -9600,9 +9540,6 @@
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Per protegir la vostra connexió a internet, descarregueu i instal·leu l'aplicació de ${ VPN_APP_NAME } per al vostre dispositiu i connecteu a un servidor."
-      ],
-      "Today": [
-        "Avui"
       ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Recarregeu el compte amb crèdits que podeu utilitzar per a subscriure-us a un nou pla o per a renovar l'actual. Obteniu un crèdit per cada ${ i18nCurrency } gastat."
@@ -9652,6 +9589,9 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Identificador únic generat pel vostre proveïdor d'identitat, normalment en forma d'URL que conté el nom del proveïdor d'identitat dins d'ell (p. ex. https://idp.exemple.com/XXXXX)."
       ],
+      "Unknown app": [
+        "Aplicació desconeguda"
+      ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Tret que tanqueu la sessió del vostre compte o canvieu la vostra contrasenya, la vostra sessió es mantindrà activa. Les sessions expiraran després de 30 dies d'inactivitat."
       ],
@@ -9671,7 +9611,7 @@
         "No s'ha verificat l'adreça de correu electrònic."
       ],
       "Upgrade anytime to bring over the rest": [
-        "Milloreu el pla en qualsevol moment per portar la resta"
+        "Milloreu el pla en qualsevol moment per a portar la resta"
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Milloreu ara per obtenir característiques prèmium, productes i emmagatzematge a un preu especial"
@@ -9717,9 +9657,6 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Utilitzeu un correu electrònic existent o creeu una adreça gratuïta de ${ protonDomain } ."
-      ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Utilitzeu diverses adreces de correu electrònic amb ${ MAIL_APP_NAME }. Afegiu una adreça nova de ${ BRAND_NAME } o connecteu un altre compte de correu electrònic per a gestionar-ho tot des d'una única safata d'entrada."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Utilitzeu el millor servidor segons la càrrega i la ubicació actuals: ${ formattedBestServerName }"
@@ -9772,6 +9709,9 @@
       "Version number successfully copied to clipboard": [
         "El número de versió s'ha copiat al porta-retalls."
       ],
+      "View request": [
+        "Mostra la sol·licitud"
+      ],
       "View VPN session details for your organization.": [
         "Mostra els detalls de la sessió VPN de la vostra organització."
       ],
@@ -9783,6 +9723,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN amb adreces IP i servidors dedicats"
+      ],
+      "Waiting for your approval…": [
+        "S'està esperant la vostra aprovació…"
       ],
       "Want to learn more?": [
         "Voleu saber-ne més?"
@@ -9950,7 +9893,7 @@
         "Assistent d'escriptura"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Les llicències d'assistent d'escriptura ja no es venen."
+        "Les llicències de l'assistent d'escriptura ja no es venen."
       ],
       "X": [
         "X"
@@ -10138,9 +10081,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "No podreu recuperar dades bloquejades utilitzant els fitxers de recuperació descarregats. També es desactivarà la recuperació basada en dispositiu."
       ],
-      "You'll choose a new username": [
-        "Triareu un nom d'usuari nou"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Rebreu la recompensa en crèdit un mes després que el vostre amic se subscrigui a un pla anual i dos mesos després que ho faci a un pla mensual."
       ],
@@ -10153,9 +10093,6 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
         "Llavors se us facturarà cada ${ renewCycle } mesos a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "A partir d'ara l'utilitzareu per a iniciar la sessió. Aquest és l'únic canvi."
       ],
       "You're now signed in on your TV.": [
         "Ja heu iniciat la sessió al televisor."
@@ -10226,9 +10163,6 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "La vostra prova gratuïta acabarà d'aquí a ${ daysRemainingText }. ${ subscribeLink } abans del ${ trialEndsOnFormatted } per mantenir els vostres avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "El vostre Gmail es connecta a aquesta adreça de ${ MAIL_APP_NAME }"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "La vostra informació està segura amb nosaltres. Només ens posarem en contacte quan sigui necessari per oferir els nostres serveis."
@@ -10534,12 +10468,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(No disponible temporalment. Comproveu-ho de nou més tard.)"
       ],
-      "0 of 1 email address available": [
-        "0 d'1 adreça de correu electrònic disponible"
-      ],
-      "1 of 1 email address available": [
-        "1 d'1 adreça de correu electrònic disponible"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Accediu a ${ PASS_APP_NAME } de manera segura des del terminal. És ideal per a scripts, automatització i fluxos de treball de desenvolupament."
       ],
@@ -10678,6 +10606,9 @@
       "BTC amount": [
         "Import de BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrat"
+      ],
       "Calendar": [
         "Calendari"
       ],
@@ -10791,6 +10722,9 @@
       ],
       "Current email": [
         "Correu electrònic actual"
+      ],
+      "Current load": [
+        "Càrrega actual"
       ],
       "Custom domain": [
         "Domini personalitzat"
@@ -10994,9 +10928,6 @@
       "Import to:": [
         "Importar a:"
       ],
-      "Import your emails": [
-        "Importeu els vostres correus electrònics"
-      ],
       "Include application logs in bug report": [
         "Inclou els registres de l'aplicació a l'informe d'errors"
       ],
@@ -11042,8 +10973,14 @@
       "Last name": [
         "Cognom"
       ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
+      ],
       "Level for NetShield blocker filtering": [
         "Nivell de filtratge del bloquejador NetShield"
+      ],
+      "Load of ${ ip }": [
+        "Càrrega de ${ ip }"
       ],
       "Login restrictions": [
         "Restriccions d'inici de sessió"
@@ -11333,9 +11270,6 @@
       "Select an identity provider to start": [
         "Seleccioneu un proveïdor d'identitat per començar"
       ],
-      "Select which Gmail address to connect": [
-        "Seleccioneu quina adreça de Gmail voleu connectar"
-      ],
       "Send crash reports": [
         "Envia informes d'error"
       ],
@@ -11570,12 +11504,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Per a"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "Hi ha ${ byoeAddressesAvailableCount } adreça de correu electrònic disponible de ${ maxBYOEAddresses }",
-        "Hi ha ${ byoeAddressesAvailableCount } adreces de correu electrònic disponibles de ${ maxBYOEAddresses }"
       ]
     },
     "Label for adding a new custom domain": {
@@ -12014,31 +11942,33 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x ús bàsic"
+        "2x l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x d'ús Plus"
+        "5x l'ús del pla Plus"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Accés a l'API, amb ${ credit } de crèdit al mes"
+      "API access, with ${ credits } credit a month": [
+        "Accés a l'API, amb ${ credits } crèdit al mes",
+        "Accés a l'API, amb ${ credits } crèdits al mes"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Accés a l'API, amb ${ credit } de crèdit al mes per usuari"
+      "API access, with ${ credits } credit a month per user": [
+        "Accés a l'API, amb ${ credits } crèdit al mes per usuari",
+        "Accés a l'API, amb ${ credits } crèdits al mes per usuari"
       ],
       "Everything in Basic, and:": [
-        "Tot el de pla Basic, i a més:"
+        "Tot el del pla Basic, i a més:"
       ],
       "Everything in Free, and:": [
-        "Tot el del Free, i:"
+        "Tot el del pla Free, i:"
       ],
       "Everything in Plus, and:": [
-        "Tot el de Plus, i a més:"
+        "Tot el del pla Plus, i:"
       ],
       "Extended image generation": [
         "Generació d'imatges ampliada"
       ],
       "Includes:": [
-        "Inclou"
+        "Inclou:"
       ],
       "Limited image generation": [
         "Generació d'imatges limitada"
@@ -12050,16 +11980,16 @@
         "Habilitats, projectes i tasques programades limitats"
       ],
       "Maximum image generation": [
-        "Generació màxima d'imatges"
+        "Màxim de generació d'imatges"
       ],
       "Maximum Skills and Projects": [
-        "Màxim d'Habilitats i Projectes"
+        "Màxim d'habilitats i projectes"
       ],
       "More image generation": [
         "Més generació d'imatges"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "Més Habilitats, Projectes i tasques programades"
+        "Més habilitats, projectes i tasques programades"
       ],
       "More usage": [
         "Més ús"
@@ -13038,6 +12968,9 @@
       "Unlimited folders, labels, and filters": [
         "Carpetes, etiquetes i filtres il·limitats"
       ],
+      "Unlimited items": [
+        "Elements il·limitats"
+      ],
       "Unlimited labels": [
         "Etiquetes il·limitades"
       ],
@@ -13217,6 +13150,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Privadesa il·limitada i més emmagatzematge per a fins a 2 persones."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Actualment gaudiu d'un preu promocional en almenys una de les vostres subscripcions. Si suprimiu el compte, perdreu tots els preus promocionals i no estaran disponibles si en creeu un de nou."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Esteu gaudint d'un preu promocional al vostre pla actual. Si elimineu el vostre compte, perdreu el preu promocional i no estarà disponible si creeu un compte nou."
@@ -13697,7 +13633,7 @@
         "S'ha copiat la clau al porta-retalls."
       ],
       "Members can now reset their password with their recovery phrase": [
-        "Els membres ja poden restablir la seva contrasenya amb la frase de recuperació"
+        "Els membres ara poden restablir la contrasenya amb la frase de recuperació"
       ],
       "Monitoring disabled": [
         "S'ha desactivat la supervisió."
@@ -13794,7 +13730,7 @@
         "Última oportunitat d'aconseguir un 80% de descompte el primer mes de ${ plan }."
       ],
       "Last chance to get your first month of ${ plan } at this price.": [
-        "Última oportunitat per obtenir el primer mes de ${ plan } a aquest preu."
+        "Última oportunitat per a obtenir el primer mes de ${ plan } a aquest preu."
       ],
       "Last day to save": [
         "Últim dia per a estalviar"
@@ -14369,7 +14305,7 @@
         "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per a emplenar-se automàticament."
       ],
       "Activity log": [
         "Registre d'activitats"
@@ -14669,7 +14605,7 @@
         "Aquesta oferta no està disponible amb el pla actual."
       ],
       "Tax ${ rate }%": [
-        "Impost ${ rate }%"
+        "Impost: ${ rate }%"
       ],
       "Taxes ${ rate }%": [
         "Impostos ${ rate }%"
@@ -14780,6 +14716,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Alguna cosa ha anat malament. Ha fallat la verificació de ${ IDEAL_WERO_BRAND_NAME }."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Alguna cosa ha anat malament. La verificació de Google Pay ha fallat."
       ]
@@ -15263,11 +15202,17 @@
       "Check your access to your recovery options": [
         "Comproveu l'accés a les opcions de recuperació"
       ],
+      "Complete recovery setup": [
+        "Configuració completa de la recuperació"
+      ],
       "Critical": [
         "Crític"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "No us quedeu sense accés al compte de ${ BRAND_NAME }"
+      ],
+      "Excellent recovery setup": [
+        "Configuració de recuperació excel·lent"
       ],
       "How you increased your account protection": [
         "Com heu augmentat la protecció del compte"
@@ -15275,8 +15220,14 @@
       "Inactive recovery options": [
         "Opcions de recuperació inactives"
       ],
+      "Incomplete recovery setup": [
+        "Configuració de recuperació incompleta"
+      ],
       "Maximum": [
         "Màxim"
+      ],
+      "No recovery options": [
+        "No hi ha opcions de recuperació"
       ],
       "Partial": [
         "Parcial"
@@ -15293,11 +15244,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Puntuació: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Configuració de recuperació sòlida"
+      ],
       "Strong": [
         "Forta"
       ],
       "Take precautions to avoid losing access": [
         "Preneu precaucions per a evitar perdre l'accés"
+      ],
+      "Unsafe recovery setup": [
+        "Configuració de recuperació no segura"
       ],
       "Weak": [
         "Feble"
@@ -16039,11 +15996,11 @@
       "Sign in wasn't successfully completed.": [
         "No s'ha completat l'inici de sessió."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "L'inici de sessió amb SSO no està disponible per a **${ email }**. Comproveu que la propietat de **${ domainName }** continuï verificada i que el vostre pla inclogui SSO, i torneu-ho a provar."
+      ],
       "Something went wrong": [
         "Alguna cosa ha anat malament."
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "L'adreça de correu electrònic **${ email }** ja existeix com a usuari de ${ BRAND_NAME }. Introduïu l'adreça de correu electrònic d'un usuari del vostre proveïdor d'identitat."
       ]
     },
     "saml: Info": {
@@ -16058,6 +16015,9 @@
       ],
       "Test in progress...": [
         "Prova en curs..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Per provar la configuració de SAML, heu de verificar la propietat del domini **${ domainName }**. Aquesta verificació pot trigar fins a una hora."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Hem rebut una resposta SAML vàlida del vostre proveïdor d'identitat. L'inici de sessió únic (SSO) està activat per a la vostra organització."
@@ -16698,7 +16658,7 @@
     },
     "sheets_2025:Action": {
       "Open in ${ appName }": [
-        "Obriu-ho a ${ appName }"
+        "Obre a ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
         "Obriu-ho a ${ appName } (Beta)"
@@ -17519,6 +17479,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+      ],
       "Got it": [
         "Entesos"
       ],
@@ -17531,6 +17497,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestioneu la vostra subscripció en ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestioneu les vostres subscripcions a Google Play i a l'App Store d'Apple"
+      ],
       "Subscriptions": [
         "Subscripcions"
       ],
@@ -17539,6 +17508,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -17902,9 +17874,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "El nostre sistema ja no us cobrarà automàticament amb aquest mètode de pagament, però la vostra subscripció es renovarà al final del cicle de facturació. Si voleu baixar de categoria o canviar la vostra subscripció, encara heu de fer-ho abans del final del període de facturació. A més, si oblideu fer un pagament manual i la facturació automàtica està desactivada per a tots els mètodes de pagament, es pot baixar la categoria del vostre compte automàticament, cosa que portarà a la pèrdua de moltes característiques."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "El nostre sistema ja no us cobrarà automàticament utilitzant aquest mètode de pagament, però la subscripció encara es renovarà al final del cicle de facturació. Si voleu canviar a un pla inferior o canviar la subscripció, haureu de fer-ho abans del final del període de facturació. No us podem canviar automàticament a un pla inferior perquè, si esteu per sobre de la quota d'emmagatzematge del pla gratuït o utilitzant altres característiques de pagament, no podem suprimir automàticament fitxers, correus electrònics o altres dades. Si desactiveu el pagament automàtic, recordeu pagar la vostra pròxima factura de subscripció abans de la data de venciment per a evitar la suspensió del compte."
       ]
     },
     "Subscription saving": {
@@ -18610,9 +18579,6 @@
       "Amount due": [
         "Import a deure"
       ],
-      "An address for each role": [
-        "Una adreça per a cada rol"
-      ],
       "App": [
         "Applicació"
       ],
@@ -18643,6 +18609,9 @@
       "Are you sure?": [
         "N'esteu segur?"
       ],
+      "Are you trying to sign in?": [
+        "Esteu intentant iniciar la sessió?"
+      ],
       "Ask your emergency contacts for help": [
         "Demaneu ajuda als vostres contactes d'emergència"
       ],
@@ -18660,9 +18629,6 @@
       ],
       "Bring ${ BRAND_NAME } to Work. Earn credits.": [
         "Porteu ${ BRAND_NAME } a la feina. Guanyeu crèdits."
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Porteu el vostre Gmail a ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Podeu accedir a la vostra sessió al navegador?"
@@ -18738,9 +18704,6 @@
       ],
       "Confirm": [
         "Confirma"
-      ],
-      "Connect a Gmail address": [
-        "Connecta una adreça de Gmail"
       ],
       "Connect apps and devices": [
         "Connexió d'aplicacions i dispositius"
@@ -19153,9 +19116,6 @@
       "Groups": [
         "Grups"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Atenció: Aquest Gmail està enllaçat a un altre compte de ${ BRAND_NAME }"
-      ],
       "Help and feedback": [
         "Ajuda i comentaris"
       ],
@@ -19176,6 +19136,9 @@
       ],
       "How did you find out about us?": [
         "Com ens heu conegut?"
+      ],
+      "How to approve this session": [
+        "Com aprovar aquesta sessió"
       ],
       "How to choose a good logo": [
         "Com triar un bon logo"
@@ -19427,9 +19390,6 @@
       "Remove email": [
         "Esborra el correu electrònic"
       ],
-      "Remove forwarding address": [
-        "Esborra l'adreça de reenviament"
-      ],
       "Remove recovery phone number": [
         "Esborra el número de telèfon de recuperació"
       ],
@@ -19511,9 +19471,6 @@
       "Select contact group": [
         "Seleccionar grup de contactes"
       ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Envieu i rebeu correus de Gmail mitjançant ${ MAIL_APP_NAME }"
-      ],
       "Send email reminders?": [
         "Voleu enviar recordatoris per correu electrònic?"
       ],
@@ -19576,6 +19533,9 @@
       ],
       "Sign out": [
         "Tanca la sessió"
+      ],
+      "Sign-in blocked": [
+        "S'ha bloquejat l'inici de sessió"
       ],
       "Sign-in protection": [
         "Protecció d'inici de sessió"
@@ -20063,7 +20023,7 @@
         "Per exemple, **contrasenya, qwerty**, etc."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
-        "Genereu una frase de recuperació per protegir el compte davant la pèrdua de dades."
+        "Genereu una frase de recuperació per a protegir el compte davant la pèrdua de dades."
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail classifica automàticament alguns correus electrònics com ara Social o Promocions. Podeu seleccionar on importar aquests correus electrònics."

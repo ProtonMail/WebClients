@@ -352,6 +352,9 @@
       "Add external address": [
         "Adăugare adresă externă"
       ],
+      "Add options": [
+        "Adăugare opțiuni"
+      ],
       "Add payment method": [
         "Adăugare metodă de plată"
       ],
@@ -469,9 +472,6 @@
       "Choose my own password": [
         "Aleg parola mea"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Revendicați adresa ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Revendicați"
       ],
@@ -520,14 +520,8 @@
       "Connect apps and devices": [
         "Conectați aplicații și dispozitive"
       ],
-      "Connect Gmail address": [
-        "Conectați adresa Gmail"
-      ],
       "Connect to video conferencing": [
         "Conectați-vă la conferințe video"
-      ],
-      "Connect your email": [
-        "Conectați-vă adresa de e-mail"
       ],
       "Connected": [
         "Conectat"
@@ -880,9 +874,6 @@
       "Get more": [
         "Obțineți mai mult"
       ],
-      "Get more addresses": [
-        "Obțineți mai multe adrese"
-      ],
       "Get more licenses": [
         "Obținere mai multe licențe"
       ],
@@ -924,9 +915,6 @@
       ],
       "Got it": [
         "Am înțeles"
-      ],
-      "Got it, connect my Gmail": [
-        "Am înțeles, conectez contul Gmail"
       ],
       "Group owner": [
         "Proprietar grup"
@@ -1012,9 +1000,6 @@
       "Learn about recovery options": [
         "Aflați despre opțiunile de recuperare"
       ],
-      "Learn how this works": [
-        "Aflați cum funcționează"
-      ],
       "Learn more": [
         "Detalii"
       ],
@@ -1099,6 +1084,9 @@
       "No": [
         "Nu"
       ],
+      "No, it wasn't me": [
+        "Nu, nu am fost eu"
+      ],
       "No, thanks": [
         "Nu, mulțumesc"
       ],
@@ -1122,12 +1110,6 @@
       ],
       "Or": [
         "Sau"
-      ],
-      "Or remove forwarding address": [
-        "Sau eliminați adresa de transferare"
-      ],
-      "Or use a different Gmail address": [
-        "Sau utilizați o altă adresă Gmail"
       ],
       "Organization": [
         "Organizația"
@@ -1179,6 +1161,9 @@
       ],
       "Recover previous account": [
         "Recuperare cont anterior"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Scor de recuperare ${ score } din ${ maxScore }, ${ scoreLabel }, vedeți detalii"
       ],
       "Refer a friend": [
         "Recomandați persoane"
@@ -1294,8 +1279,14 @@
       "Review changes": [
         "Revizuire modificări"
       ],
+      "Review options": [
+        "Revizuire opțiuni"
+      ],
       "Review recovery options": [
         "Revizuire opțiuni de recuperare"
+      ],
+      "review your active sessions": [
+        "revizuiți-vă sesiunile active"
       ],
       "Revoke": [
         "Anulare"
@@ -1411,11 +1402,11 @@
       "Set up account recovery": [
         "Setare recuperare cont"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Setare transferare automată din Gmail"
-      ],
       "Set up email forwarding": [
         "Setare transferare mesaje"
+      ],
+      "Set up recovery": [
+        "Configurare recuperare"
       ],
       "Settings": [
         "Setări"
@@ -1467,9 +1458,6 @@
       ],
       "Signing in": [
         "Conectare"
-      ],
-      "Skip": [
-        "Omitere"
       ],
       "Skip to main content": [
         "Salt la conținutul principal"
@@ -1642,9 +1630,6 @@
       "Use recovery code": [
         "Folosire cod de recuperare"
       ],
-      "Use this Gmail address": [
-        "Utilizare această adresă de Gmail"
-      ],
       "Use your current email instead": [
         "Folosire adresă de e-mail actuală"
       ],
@@ -1687,9 +1672,6 @@
       "View all reports": [
         "Afișare toate rapoartele"
       ],
-      "View guide": [
-        "Afișare ghid"
-      ],
       "View invoice": [
         "Afișare factură"
       ],
@@ -1698,6 +1680,9 @@
       ],
       "View recovery setup details": [
         "Afișare detalii setare recuperare"
+      ],
+      "View request": [
+        "Vizualizare solicitare"
       ],
       "Void": [
         "Golire"
@@ -1719,6 +1704,9 @@
       ],
       "Yes": [
         "Da"
+      ],
+      "Yes, it was me": [
+        "Da, eu am fost"
       ],
       "Your server will be provisioned in the next days": [
         "Serverul vă va fi furnizat în următoarele zile."
@@ -2043,26 +2031,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Aceasta va deconecta toate ruterele și clienții care folosesc acest certificat."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Mesajele lui ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "5 urmăritori eliminați"
-      ],
-      "Auto forwarded": [
-        "Transferat automat"
-      ],
-      "Email received": [
-        "Mesaj primit"
-      ],
-      "Encrypted": [
-        "Criptat"
-      ],
-      "New email": [
-        "Mesaj nou"
       ]
     },
     "Assistant toggle": {
@@ -2642,11 +2610,6 @@
       ],
       "Take a tour": [
         "Faceți un tur"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Cele mai recente e-mailuri vor fi importate primele. Cele importate deja nu vor mai fi copiate."
       ]
     },
     "Cancellation upsell": {
@@ -4039,9 +4002,6 @@
       "Available storage: ${ storageText }": [
         "Spațiu disponibil: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Blocați capacitatea Google de a vă analiza profilul. Gmail nu poate vedea ce faceți în ${ MAIL_APP_NAME }."
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Aduceți-vă mesajele, evenimentele din calendar și contactele de la un alt furnizor."
       ],
@@ -4132,9 +4092,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Se pare că lista de contacte pe care o importați conține unele grupuri. Examinați modul în care aceste grupuri ar trebui importate."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Păstrați diferite părți ale vieții separate și contul de e-mail organizat cu adrese suplimentare."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Păstrați-vă echipa în siguranță din mers cu aplicațiile noastre pentru web, iOS, Android, Windows, Mac și Linux."
       ],
@@ -4147,9 +4104,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Majoritatea problemelor pot fi rezolvate în câteva minute cu ajutorul ghidurilor noastre pas cu pas."
       ],
-      "No ads. No trackers": [
-        "Fără reclame. Fără instrumente de urmărire."
-      ],
       "No one in your organization can connect to shared servers.": [
         "Nu se poate conecta nimeni din organizație la serverele partajate."
       ],
@@ -4161,9 +4115,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "După deconectare, nu veți mai putea trimite sau primi mesaje ca ${ address.Email } în ${ BRAND_NAME }. Mesajele trimise la această adresă vor ajunge în continuare în Gmail, dar nu și în ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Citiți, răspundeți și rămâneți deasupra lui Gmail direct din ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Configurați conturi pentru toți utilizatorii și invitați-i să se alăture la ${ BRAND_NAME }."
@@ -4179,14 +4130,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Acest lucru se poate întâmpla dacă permisiunile au fost eliminate sau parola a fost modificată."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Pentru a conecta o altă adresă Gmail, eliminați adresele Gmail suplimentare care se transferă către ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Pentru a conecta până la ${ MAX_SYNC_PAID_USER } adresă Gmail, treceți la ${ planName }.",
-        "Pentru a conecta până la ${ MAX_SYNC_PAID_USER } adrese Gmail, treceți la ${ planName }.",
-        "Pentru a conecta până la ${ MAX_SYNC_PAID_USER } de adrese Gmail, treceți la ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Pentru a continua să primiți și să trimiteți mesaje Gmail în ${ BRAND_NAME }, reconectați-vă conturile."
@@ -4221,20 +4164,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Importarea se va opri la 80% din spațiul de stocare pentru a rezerva spațiu pentru mesajele noi."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Se vor importa mesajele vechi și de acum înainte se vor sincroniza mesajele noi din Gmail."
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "S-a început importarea mesajelor de pe Gmail. Vă vom anunța când va fi gata."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ne pare rău să vă vedem plecând. Dacă aveți un moment, am aprecia foarte mult să aflăm de ce doriți să anulați. Feedback-ul dvs. ne ajută să facem ${ BRAND_NAME } mai bun pentru toată lumea."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Aveți deja o adresă Gmail care transferă mesajele către ${ MAIL_APP_NAME }. Conectați-o mai jos pentru a trimite și primi mesaje direct din ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Aveți deja o adresă Gmail care transferă mesajele către ${ MAIL_APP_NAME }. Conectați una mai jos pentru a trimite și primi mesaje direct din ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Puteți importa evenimente în format iCal (fișier ICS). Fișierul ar trebui să aibă dimensiunea maximă de ${ MAX_IMPORT_FILE_SIZE_STRING } și să aibă până la ${ MAX_IMPORT_EVENTS_STRING } evenimente. Dacă fișierul este mai mare, împărțiți-l în fișiere mai mici."
@@ -4251,11 +4185,6 @@
       "You can reconnect this address at any time.": [
         "Puteți reconecta această adresă oricând."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Transferați ${ numAddressesOrSync } adresă Gmail către ${ MAIL_APP_NAME }.",
-        "Transferați ${ numAddressesOrSync } adrese Gmail către ${ MAIL_APP_NAME }.",
-        "Transferați ${ numAddressesOrSync } de adrese Gmail către ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Ați conectat ${ MAX_SYNC_PAID_USER } adresă de Gmail. Pentru a adăuga alta, mai întâi dezactivați unul dintre conturile conectate.",
         "Ați conectat ${ MAX_SYNC_PAID_USER } adrese Gmail. Pentru a adăuga alta, dezactivați mai întâi unul dintre conturile conectate.",
@@ -4269,16 +4198,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Contul gratuit ${ MAIL_APP_NAME } are un spațiu de stocare limitat, așa că se vor importa doar cele mai recente mesaje din Gmail."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Planul actual permite ${ MAX_SYNC_FREE_USER } adresă Gmail.",
-        "Planul actual permite ${ MAX_SYNC_FREE_USER } adrese Gmail.",
-        "Planul actual permite ${ MAX_SYNC_FREE_USER } de adrese Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adresă Gmail",
-        "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adrese Gmail",
-        "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } de adrese Gmail"
       ]
     },
     "description": {
@@ -5209,9 +5128,6 @@
       "Address could not be added.": [
         "Adresa nu a putut fi adăugată."
       ],
-      "Address is already added to your account": [
-        "Adresa este deja adăugată în cont."
-      ],
       "Address primary private key not found": [
         "Nu s-a găsit adresa cheii private primare"
       ],
@@ -5425,9 +5341,6 @@
       "No contacts found to import": [
         "Nu s-au găsit contacte de importat."
       ],
-      "No drive found to import": [
-        "Nu s-a găsit nici o unitate de importat."
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nu s-au găsit mesaje de importat - contul nu are căsuță poștală."
       ],
@@ -5478,9 +5391,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Plățile nu sunt disponibile acum. Reîncercați mai târziu."
-      ],
-      "Permissions request failed.": [
-        "Solicitarea de permisiuni a eșuat."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Adăugați o metodă de plată înainte de a vă reactiva abonamentul."
@@ -5627,12 +5537,6 @@
       ],
       "Some service account keys could not be decrypted.": [
         "Unele chei de cont de serviciu nu au putut fi decriptate."
-      ],
-      "Something went wrong while converting the address": [
-        "Ceva nu a mers bine în timpul convertirii adresei."
-      ],
-      "Something went wrong while creating the address": [
-        "Ceva nu a mers bine în timpul creării adresei."
       ],
       "Something went wrong while fetching available domains": [
         "Ceva nu a funcționat corect la preluarea domeniilor disponibile."
@@ -6752,17 +6656,6 @@
         "Multe probleme pot fi rezolvate rapid cu ajutorul ghidurilor noastre de asistență. Dacă aveți nevoie de mai mult sprijin, echipa noastră este aici pentru a vă ajute."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Transferare automată"
-      ],
-      "Gmail messages to your inbox": [
-        "mesajele Gmail către adresa de primire"
-      ],
-      "Sign in with Google": [
-        "Conectare cu Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Aveți deja un cont? ${ signIn }"
@@ -6823,6 +6716,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicație"
+      ],
       "Best deal": [
         "Cea mai rentabilă"
       ],
@@ -6843,9 +6739,6 @@
       ],
       "Event": [
         "Eveniment"
-      ],
-      "Good to know before you connect": [
-        "Bine de știut înainte de conectare"
       ],
       "IP address": [
         "Adresa IP"
@@ -6895,6 +6788,9 @@
       "Status": [
         "Stare"
       ],
+      "Time": [
+        "Ora"
+      ],
       "User": [
         "Utilizator"
       ],
@@ -6917,9 +6813,6 @@
       ],
       "Status": [
         "Stare"
-      ],
-      "Username": [
-        "Nume de utilizator"
       ]
     },
     "Header for domain modal": {
@@ -6979,6 +6872,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7532,6 +7428,11 @@
         "încă ${ remainingAddresses.length } adrese",
         "încă ${ remainingAddresses.length } de adrese"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }"
+      ],
       "${ resultsCount } result found": [
         "Rezultate găsite: ${ resultsCount }",
         "Rezultate găsite: ${ resultsCount }",
@@ -7609,9 +7510,6 @@
       "**${ email }** won't be able to reset their password with this request. Are you sure?": [
         "**${ email }** nu își va putea reseta parola prin intermediul acestei solicitări. Sigur continuați?"
       ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** este utilizată și pentru a vă conecta la un cont ${ BRAND_NAME } separat, din afara ${ MAIL_APP_NAME }."
-      ],
       "**Enable automatic backups** for peace of mind": [
         "**Activați conservările automate** pentru liniștea personală."
       ],
@@ -7668,11 +7566,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Un nume care vă ajută să identificați unde o folosiți pentru a o anula sau extinde mai târziu."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "O nouă autentificare în contul ${ BRAND_NAME } vă necesită aprobarea."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un număr de telefon poate fi folosit doar pentru verificarea unui cont ${ BRAND_NAME }."
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "Un cont de serviciu este o identitate a dispozitivului care aparține organizației, nu unui utilizator individual. Utilizați-l pentru a automatiza serviciile ${ BRAND_NAME } prin intermediul CLI sau API. Nimeni nu se poate autentifica într-un cont de serviciu; acesta acționează exclusiv prin intermediul tokenurilor de acces."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Cineva a încercat să vă acceseze contul ${ BRAND_NAME } folosind parola. Confirmați-vă pentru a continua."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utilizator este un cont asociat cu un singur nume de utilizator, căsuță poștală și persoană."
@@ -7832,6 +7736,9 @@
       "Already allocated": [
         "Deja alocat"
       ],
+      "Already approved this sign-in?": [
+        "Deja ați aprobat această autentificare?"
+      ],
       "Already used": [
         "Deja folosit"
       ],
@@ -7918,6 +7825,9 @@
       ],
       "Balance from your previous subscription": [
         "Balanța de la abonamentul anterior"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
       ],
       "Basic, Plus or Visionary subscription required": [
         "Este necesar abonamentul „Basic”,„Plus” sau „Visionary”"
@@ -8017,6 +7927,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Faceți clic pe «Solicitare cod nou» pentru a primi un cod nou de verificare trimis la ${ strong }. Dacă această acest număr de telefon nu este corect, apăsați pe «Editare» pentru a-l corecta."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Faceți clic pe ${ viewRequest }, apoi urmați instrucțiunile."
       ],
       "Click **Request password reset** and follow the prompts.": [
         "Apăsați pe **Solicitare resetare parolă** și urmați instrucțiunile."
@@ -8570,11 +8483,11 @@
       "Groups": [
         "Grupuri"
       ],
+      "Having problems? ${ contactSupport }": [
+        "Aveți probleme? ${ contactSupport }"
+      ],
       "here": [
         "aici"
-      ],
-      "Here's what happens when you continue:": [
-        "Iată ce se va întâmpla după ce continuați:"
       ],
       "High Priority": [
         "Prioritate înaltă"
@@ -8602,6 +8515,9 @@
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "Dacă este posibil, la conectare, folosiți un dispozitiv sau un navigator web pe care v-ați mai conectat anterior."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Dacă solicitarea nu apare, accesați-vă setările contului în oricare dintre aplicațiile sau navigatoare web menționate mai sus."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Dacă aveți probleme cu crearea contului, solicitați o invitație și vom răspunde în termen de o zi lucrătoare."
@@ -8673,6 +8589,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Se importă datele de la ${ fromEmail } la ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Se importă datele de la ${ fromEmail }."
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "În pasul următor, veți putea trimite o depunere folosind o adresă de Bitcoin."
@@ -8792,6 +8711,9 @@
       ],
       "Live chat": [
         "conversație live"
+      ],
+      "Load history is still being collected.": [
+        "Istoricul încărcărilor încă este colectat."
       ],
       "Loading": [
         "Se încarcă"
@@ -8916,14 +8838,11 @@
       "Next billing date": [
         "Data facturii următoare"
       ],
-      "Next time you sign in to your other account": [
-        "Data viitoare când vă conectați la celălalt cont"
-      ],
-      "No addresses exist": [
-        "Nu există adrese"
-      ],
       "No countries enabled": [
         "Nu există țări activate"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Nu sunt disponibile detalii despre dispozitiv sau loc pentru această autentificare. Confirmați doar dacă vă autentificați chiar acum."
       ],
       "No gateways": [
         "Nu există porți de acces"
@@ -8952,8 +8871,8 @@
       "No single sign-on": [
         "Fără conectare unică"
       ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Nimic nu se schimbă în celălalt cont al ${ BRAND_NAME }."
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Încă neaprobată. Aprobați autentificarea pe celălalt dispozitiv și apoi reîncercați."
       ],
       "Number of dedicated servers in the organization": [
         "Număr servere dedicate din organizație"
@@ -8984,6 +8903,9 @@
       ],
       "Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.": [
         "Doar scrierea cu majuscule și semnele de punctuație (puncte, cratime și sublinieri) pot fi modificate aici. Pentru a utiliza o adresă diferită, adăugați una nouă."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Deschideți una dintre sesiunile active pe celălalt dispozitiv:"
       ],
       "Open source": [
         "Cod sursă public"
@@ -9349,11 +9271,17 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Conectați-vă la ${ MAIL_APP_NAME } pentru a vă activa adresa."
       ],
+      "Sign-in approved": [
+        "Autentificare aprobată"
+      ],
       "Sign-in complete": [
         "Autentificare finalizată"
       ],
       "Signed up": [
         "Înscris"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Întrucât este posibil ca și altcineva să vă cunoască parola, schimbați-o acum și ${ reviewSessions } pentru a vă asigura că nimeni altcineva nu are acces."
       ],
       "Smart Routed through a different country.": [
         "Direcționare inteligentă printr-o altă țară."
@@ -9555,9 +9483,6 @@
       "This file is too large to preview": [
         "Acest fișier este prea mare pentru a fi examinat."
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Această adresă de Gmail este înregistrată cu un alt cont ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI și altele). Lucrăm pentru a face această conexiune perfectă, dar deocamdată va trebui să parcurgeți câțiva pași."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Aceasta este o frază de 12 cuvinte care vi s-a solicitat să o setați."
       ],
@@ -9579,11 +9504,20 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Acest mesaj nu va ajunge la echipa de asistență. Dacă aveți o problemă cu serviciul nostru sau aveți nevoie de acțiuni suplimentare din partea noastră ${ supportLink }."
       ],
+      "This page will continue to the next step.": [
+        "Această pagină va continua cu pasul următor."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Această parolă este folosită pentru a vă conecta la contul ${ BRAND_NAME }"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Acest serviciu nu este disponibil pentru utilizatorii care se conectează cu ajutorul funcției de conectare unică."
+      ],
+      "This sign-in request is no longer pending": [
+        "Această solicitare de autentificare nu mai este în așteptare."
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Această autentificare nu a fost aprobată. A fost respinsă dintr-o altă sesiune sau solicitarea a expirat."
       ],
       "This user is currently responsible for payments for your organization. By demoting this member, you will become responsible for payments for your organization.": [
         "Acest utilizator este în prezent responsabil pentru plăţile organizaţiei. Retrogradând acest membru, veți deveni responsabil pentru plăţile organizaţiei."
@@ -9714,6 +9648,9 @@
       "To proceed, we must verify the request.": [
         "Pentru a continua, trebuie să verificăm solicitarea."
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "Pentru a vă proteja contul, trebuie să ne asigurăm că sunteți dumneavoastră."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "Pentru a vă recăpăta accesul la cont și date, introduceți fraza de recuperare din 12 cuvinte asociată contului."
       ],
@@ -9722,9 +9659,6 @@
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Pentru a vă securiza conexiunea la internet, descărcați și instalați aplicația ${ VPN_APP_NAME } pentru dispozitivul utilizat și conectați-vă la un server."
-      ],
-      "Today": [
-        "Azi"
       ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Alimentați-vă contul cu credite pe care le puteți folosi pentru a vă cumpăra un plan nou sau pentru a-l reînnoi pe cel existent. Veți obține câte un credit pentru fiecare ${ i18nCurrency } cheltuit."
@@ -9773,6 +9707,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "ID unic generat de furnizorul de identitate, de obicei sub forma unei adrese URL care conține numele furnizorului de identitate (ex. https://idp.exemplu.com/XXXX)."
+      ],
+      "Unknown app": [
+        "Aplicație necunoscută"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Dacă nu vă deconectați din cont sau nu vă schimbați parola, sesiunea curentă va rămâne activă. Sesiunea expiră după 60 de zile de inactivitate."
@@ -9840,9 +9777,6 @@
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Folosiți o adresă de e-mail existentă sau creați o adresă gratuită ${ protonDomain }."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Folosiți mai multe adrese de e-mail cu ${ MAIL_APP_NAME }. Adăugați o adresă ${ BRAND_NAME } nouă sau conectați un alt cont de e-mail pentru a gestiona totul dintr-un singur loc."
-      ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Folosire cel mai bun server ținând cont de încărcarea și poziția sa: ${ formattedBestServerName }"
       ],
@@ -9894,6 +9828,9 @@
       "Version number successfully copied to clipboard": [
         "Numărul versiunii a fost copiat în memorie."
       ],
+      "View request": [
+        "Vizualizare solicitare"
+      ],
       "View VPN session details for your organization.": [
         "Vizualizați detaliile sesiunii VPN pentru organizație."
       ],
@@ -9905,6 +9842,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN cu servere și adrese IP dedicate"
+      ],
+      "Waiting for your approval…": [
+        "Vi se așteaptă aprobarea…"
       ],
       "Want to learn more?": [
         "Doriți să aflați mai multe?"
@@ -10269,9 +10209,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "Nu veți putea recupera datele blocate folosind fișierele de recuperare descărcate. Aceasta va dezactiva și recuperarea pe bază de dispozitiv."
       ],
-      "You'll choose a new username": [
-        "Veți alege un nume de utilizator nou."
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Vei primi recompensa în credite la o lună după ce persoana se abonează la un plan anual și la două luni după ce se abonează la un plan lunar."
       ],
@@ -10285,9 +10222,6 @@
         "Se va factura apoi la fiecare ${ renewCycle } lună cu ${ renewAmountStr }. Puteți anula oricând.",
         "Se va factura apoi la fiecare ${ renewCycle } luni cu ${ renewAmountStr }. Puteți anula oricând.",
         "Se va factura apoi la fiecare ${ renewCycle } de luni cu ${ renewAmountStr }. Puteți anula oricând."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "O veți folosi pentru a vă autentifica în viitor. Aceasta este singura schimbare."
       ],
       "You're now signed in on your TV.": [
         "V-ați autentificat pe televizor."
@@ -10359,9 +10293,6 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Perioada de probare gratuită se va încheia peste ${ daysRemainingText }. ${ subscribeLink } înainte de ${ trialEndsOnFormatted } pentru a păstra beneficiile din ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Contul Gmail vi se conectează la această adresă ${ MAIL_APP_NAME }."
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Informațiile vă sunt în siguranță la noi. Vă vom contacta doar atunci când este necesar să vă furnizăm serviciile."
@@ -10675,12 +10606,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Temporar indisponibil. Reveniți mai târziu.)"
       ],
-      "0 of 1 email address available": [
-        "Adrese de e-mail disponibile: 0 din 1"
-      ],
-      "1 of 1 email address available": [
-        "Adrese de e-mail disponibile: 1 din 1"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Accesați ${ PASS_APP_NAME } în siguranță de la terminal, ideal pentru editare comenzi, automatizare și fluxuri de lucru de dezvoltare."
       ],
@@ -10819,6 +10744,9 @@
       "BTC amount": [
         "Suma BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autentificator A2F încorporat"
+      ],
       "Calendar": [
         "Calendar"
       ],
@@ -10932,6 +10860,9 @@
       ],
       "Current email": [
         "E-mail actual"
+      ],
+      "Current load": [
+        "Încărcare curentă"
       ],
       "Custom domain": [
         "Domeniu personal"
@@ -11136,9 +11067,6 @@
       "Import to:": [
         "Importare în:"
       ],
-      "Import your emails": [
-        "Importați-vă mesajele"
-      ],
       "Include application logs in bug report": [
         "Includere jurnale aplicație în raportul de eroare"
       ],
@@ -11184,8 +11112,14 @@
       "Last name": [
         "Nume de familie"
       ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
+      ],
       "Level for NetShield blocker filtering": [
         "Nivelul pentru filtrarea blocatorului NetShield"
+      ],
+      "Load of ${ ip }": [
+        "Încărcarea pentru ${ ip }"
       ],
       "Login restrictions": [
         "Restricții de conectare"
@@ -11475,9 +11409,6 @@
       "Select an identity provider to start": [
         "Selectați un furnizor de identitate pentru a începe"
       ],
-      "Select which Gmail address to connect": [
-        "Selectați ce adresă Gmail doriți să conectați"
-      ],
       "Send crash reports": [
         "Trimitere rapoarte de erori"
       ],
@@ -11713,13 +11644,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Către"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "Adrese de e-mail disponibile: ${ byoeAddressesAvailableCount } din ${ maxBYOEAddresses }",
-        "Adrese de e-mail disponibile: ${ byoeAddressesAvailableCount } din ${ maxBYOEAddresses }",
-        "Adrese de e-mail disponibile: ${ byoeAddressesAvailableCount } din ${ maxBYOEAddresses }"
       ]
     },
     "Label for adding a new custom domain": {
@@ -12164,11 +12088,15 @@
       "5x Plus usage": [
         "Utilizare Plus 5X"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Acces la API, cu ${ credit } credit pe lună"
+      "API access, with ${ credits } credit a month": [
+        "Acces la API, cu ${ credits } credit pe lună",
+        "Acces la API, cu ${ credits } credite pe lună",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acces la API, cu ${ credit } credit pe lună per utilizator"
+      "API access, with ${ credits } credit a month per user": [
+        "Acces la API, cu ${ credits } credit pe lună per utilizator",
+        "Acces la API, cu ${ credits } credite pe lună per utilizator",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
       "Everything in Basic, and:": [
         "Torul din Basic și:"
@@ -13218,6 +13146,9 @@
       "Unlimited folders, labels, and filters": [
         "Foldere, etichete și filtre nelimitate"
       ],
+      "Unlimited items": [
+        "Articole nelimitate"
+      ],
       "Unlimited labels": [
         "Etichete nelimitate"
       ],
@@ -13404,6 +13335,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Confidențialitate nelimitată și mai mult spațiu de stocare pentru maxim două persoane."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Beneficiați de un preț promoțional pentru cel puțin unul dintre abonamente. Dacă vă ștergeți contul, veți pierde toate prețurile promoționale, iar acestea nu vor mai fi disponibile dacă vă creați un cont nou."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Vă bucurați de un preț promoțional la planul dvs. actual. Dacă vă ștergeți contul, veți pierde prețul promoțional și nu va fi disponibil dacă creați un cont nou."
@@ -14991,6 +14925,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ceva nu a mers bine. Verificarea lui ${ IDEAL_WERO_BRAND_NAME } a eșuat."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "A apărut o problemă. Verificarea Google Pay a eșuat."
       ]
@@ -15476,11 +15413,17 @@
       "Check your access to your recovery options": [
         "Verificați accesul la opțiunile de recuperare"
       ],
+      "Complete recovery setup": [
+        "Configurare completă recuperare"
+      ],
       "Critical": [
         "Critic"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "Nu vă blocați accesul la contul ${ BRAND_NAME }"
+      ],
+      "Excellent recovery setup": [
+        "Configurație excelentă de recuperare"
       ],
       "How you increased your account protection": [
         "Cum v-ați sporit protecția contului"
@@ -15488,8 +15431,14 @@
       "Inactive recovery options": [
         "Opțiuni de recuperare inactive"
       ],
+      "Incomplete recovery setup": [
+        "Configurare incompletă a recuperării"
+      ],
       "Maximum": [
         "Maxim"
+      ],
+      "No recovery options": [
+        "Nu există opțiuni de recuperare"
       ],
       "Partial": [
         "Parțial"
@@ -15506,11 +15455,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Scor: ${ score }/${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Configurație solidă de recuperare"
+      ],
       "Strong": [
         "Puternică"
       ],
       "Take precautions to avoid losing access": [
         "Luați măsuri de precauție pentru a evita pierderea accesului"
+      ],
+      "Unsafe recovery setup": [
+        "Configurare recuperare nesigură"
       ],
       "Weak": [
         "Slabă"
@@ -16258,11 +16213,11 @@
       "Sign in wasn't successfully completed.": [
         "Înscrierea nu o fost finalizată corect."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Autentificarea prin SSO nu este disponibilă pentru **${ email }**. Asigurați-vă că deținerea domeniului **${ domainName }** este în continuare verificată și că abonamentul include SSO, apoi reîncercați."
+      ],
       "Something went wrong": [
         "Ceva nu a mers bine."
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Adresa de e-mail **${ email }** există deja ca utilizator ${ BRAND_NAME }. Introduceți adresa de e-mail a unui utilizator de la furnizorul de identitate."
       ]
     },
     "saml: Info": {
@@ -16277,6 +16232,9 @@
       ],
       "Test in progress...": [
         "Testare în desfășurare..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Pentru a testa configurația SAML, trebuie să verificați deținerea domeniului **${ domainName }**. Această verificare poate dura până la o oră."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Am primit un răspuns SAML valid de la furnizorul dvs. de identitate. SSO este activat pentru organizația proprie."
@@ -17789,6 +17747,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pentru Apple App Store: conectați-vă la contul Apple App Store, apoi selectați ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pentru Google Play: conectați-vă la contul din Magazin Play, apoi apăsați pe ${ subscriptions }."
+      ],
       "Got it": [
         "Am înțeles"
       ],
@@ -17801,6 +17765,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestionați-vă abonamentul pe ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestionați-vă abonamentele pe Magazin Play și Apple App Store"
+      ],
       "Subscriptions": [
         "Abonamente"
       ],
@@ -17809,6 +17776,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Abonamentul a fost achiziționat din aplicația iOS. Pentru a face modificări la acesta sau a actualiza detaliile de plată, va trebui să o faceți din App Store de la Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonamentele au fost achiziționate folosind aplicațiile Android și iOS. Așadar, pentru a modifica abonamentele sau a actualiza detaliile de plată, va trebui să accesați magazinul pe care l-ați folosit pentru fiecare abonament."
       ]
     },
     "subscription downgrading info": {
@@ -18177,9 +18147,6 @@
         "Păstrare plată automată"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
         "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
       ]
     },
@@ -18893,9 +18860,6 @@
       "Amount due": [
         "Suma datorată"
       ],
-      "An address for each role": [
-        "O adresă pentru fiecare rol"
-      ],
       "App": [
         "Aplicație"
       ],
@@ -18926,6 +18890,9 @@
       "Are you sure?": [
         "Confirmați?"
       ],
+      "Are you trying to sign in?": [
+        "Încercați să vă autentificați?"
+      ],
       "Ask your emergency contacts for help": [
         "Cereți ajutor de la contactele de urgență"
       ],
@@ -18943,9 +18910,6 @@
       ],
       "Bring ${ BRAND_NAME } to Work. Earn credits.": [
         "Duceți ${ BRAND_NAME } la serviciu. Câștigați credite."
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Aduceți-vă contul Gmail în ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Vă puteți accesa sesiunea din navigatorul web?"
@@ -19021,9 +18985,6 @@
       ],
       "Confirm": [
         "Confirmare"
-      ],
-      "Connect a Gmail address": [
-        "Conectați adresa de Gmail"
       ],
       "Connect apps and devices": [
         "Conectați aplicații și dispozitive"
@@ -19439,9 +19400,6 @@
       "Groups": [
         "Grupuri"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Atenție: acest cont de Gmail este conectat la un alt cont ${ BRAND_NAME }."
-      ],
       "Help and feedback": [
         "Ajutor și feedback"
       ],
@@ -19462,6 +19420,9 @@
       ],
       "How did you find out about us?": [
         "Cum ați aflat de noi?"
+      ],
+      "How to approve this session": [
+        "Cum să aprobați această sesiune"
       ],
       "How to choose a good logo": [
         "Cum să alegeți un logo bun"
@@ -19714,9 +19675,6 @@
       "Remove email": [
         "Eliminare e-mail"
       ],
-      "Remove forwarding address": [
-        "Eliminare adresă de transferare"
-      ],
       "Remove recovery phone number": [
         "Eliminare număr de telefon de recuperare"
       ],
@@ -19798,9 +19756,6 @@
       "Select contact group": [
         "Selectare grup contacte"
       ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Trimiteți și primiți mesaje Gmail folosind ${ MAIL_APP_NAME }"
-      ],
       "Send email reminders?": [
         "Trimiteți notificări pe e-mail?"
       ],
@@ -19863,6 +19818,9 @@
       ],
       "Sign out": [
         "Deconectare"
+      ],
+      "Sign-in blocked": [
+        "Autentificare blocată"
       ],
       "Sign-in protection": [
         "Protecție la autentificare"

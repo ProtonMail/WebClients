@@ -36,6 +36,9 @@
       "AI assistant": [
         "Tekoälyavustaja"
       ],
+      "Cancel plan": [
+        "Peru tilaus"
+      ],
       "Close account": [
         "Sulje tili"
       ],
@@ -45,6 +48,9 @@
       "Custom domain": [
         "Oma verkkotunnus"
       ],
+      "Dark mode": [
+        "Tumma tila"
+      ],
       "Download apps": [
         "Lataa sovellukset"
       ],
@@ -53,6 +59,9 @@
       ],
       "Included apps": [
         "Sisällytetyt sovellukset"
+      ],
+      "Leave group": [
+        "Poistu ryhmästä"
       ],
       "Light mode": [
         "Vaalea tila"
@@ -208,6 +217,9 @@
       "Change password": [
         "Vaihda salasana"
       ],
+      "Change plan": [
+        "Muuta tilausta"
+      ],
       "Change second password": [
         "Vaihda toinen salasana"
       ],
@@ -225,9 +237,6 @@
       ],
       "Choose my own password": [
         "Valitse oma salasana"
-      ],
-      "Claim ${ BRAND_NAME } address": [
-        "Hanki oma ${ BRAND_NAME }-osoite"
       ],
       "Claim it": [
         "Lunasta se"
@@ -274,14 +283,8 @@
       "Connect apps and devices": [
         "Yhdistä sovelluksia ja laitteita"
       ],
-      "Connect Gmail address": [
-        "Yhdistä Gmail-osoite"
-      ],
       "Connect to video conferencing": [
         "Yhdistä videoneuvotteluun"
-      ],
-      "Connect your email": [
-        "Yhdistä sähköpostinne"
       ],
       "Connected": [
         "Yhdistetty"
@@ -607,9 +610,6 @@
       "Get more": [
         "Hanki lisää"
       ],
-      "Get more addresses": [
-        "Hanki lisää osoitteita"
-      ],
       "Get more licenses": [
         "Hanki lisää lisenssejä"
       ],
@@ -831,12 +831,6 @@
       ],
       "Or": [
         "Tai"
-      ],
-      "Or remove forwarding address": [
-        "Tai poista välitysosoite"
-      ],
-      "Or use a different Gmail address": [
-        "Tai käytä toista Gmail-osoitetta"
       ],
       "Organization": [
         "Organisaatio"
@@ -1096,9 +1090,6 @@
       "Set up account recovery": [
         "Määritä tilin palautus"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Määritä automaattivälitys Gmailista"
-      ],
       "Set up email forwarding": [
         "Määritä sähköpostin ohjaus"
       ],
@@ -1149,9 +1140,6 @@
       ],
       "Signing in": [
         "Kirjaudutaan"
-      ],
-      "Skip": [
-        "Ohita"
       ],
       "Skip to main content": [
         "Siirry suoraan sisältöön"
@@ -1305,9 +1293,6 @@
       ],
       "Use recovery code": [
         "Käytä palautuskoodia"
-      ],
-      "Use this Gmail address": [
-        "Käytä tätä Gmail-osoitetta"
       ],
       "Use your current email instead": [
         "Käytä sen sijaan nykyistä sähköpostiosoitettasi"
@@ -1654,26 +1639,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Tämä katkaisee kaikkien tätä varmennettä käyttävien reitittimien ja asiakaspäätteiden yhteydet."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Postilaatikko: ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "5 seurantaa poistetaan"
-      ],
-      "Auto forwarded": [
-        "Se ohjataan automaattisesti"
-      ],
-      "Email received": [
-        "Viesti vastaanotetaan"
-      ],
-      "Encrypted": [
-        "ja viesti salataan"
-      ],
-      "New email": [
-        "Uusi viesti saapuu"
       ]
     },
     "Assistant toggle": {
@@ -2262,8 +2227,15 @@
         "Välisumma ${ cycle } kuukaudelle",
         "Välisumma ${ cycle } kuukaudelle"
       ],
+      "Summary": [
+        "Yhteenveto"
+      ],
       "Total": [
         "Summa"
+      ],
+      "Total for ${ cycle } month": [
+        "Yhteensä ${ cycle } kuukaudeksi",
+        "Summa ${ cycle } kuukaudelle"
       ]
     },
     "Collapsible tooltip": {
@@ -3498,9 +3470,6 @@
       "Available storage: ${ storageText }": [
         "Käytettävissä oleva tallennustila: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Estä Googlen mahdollisuus profiloida sinua. Gmail ei näe, mitä teet ${ MAIL_APP_NAME }-palvelussa"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Tuo sähköpostit, kalenteritapahtumat ja yhteystiedot toiselta palveluntarjoajalta."
       ],
@@ -3588,9 +3557,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Yhteystiedot, joita olet tuomassa, näyttävät sisältävän ryhmiä. Määritä miten ryhmät tuodaan."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Pidä elämäsi eri osat erillään ja postilaatikkosi järjestyksessä lisäosoitteiden avulla."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Pidä tiimisi turvassa myös liikkeellä ollessasi verkko-, iOS-, Android-, Windows-, Mac- ja Linux-sovellustemme avulla."
       ],
@@ -3615,9 +3581,6 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Kun yhteys on katkaistu, et voi enää lähettää tai vastaanottaa sähköposteja osoitteesta ${ address.Email } palvelussa ${ BRAND_NAME }. Tähän osoitteeseen lähetetyt sähköpostit saapuvat edelleen Gmailiin, mutta eivät sovellukseen ${ MAIL_APP_NAME }."
       ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Lue, vastaa ja pysy ajan tasalla Gmailista suoraan ${ MAIL_APP_NAME } -sovelluksessa"
-      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Määritä tilit kaikille käyttäjille ja kutsu heidät liittymään ${ BRAND_NAME }iin."
       ],
@@ -3632,13 +3595,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Tämä voi johtua, jos käyttöoikeudet on poistettu tai salasanasi on vaihdettu."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Lisätäksesi toisen Gmail-osoitteen, poista ylimääräiset Gmail-osoitteet, jotka ohjaavat viestit ${ BRAND_NAME }-palveluun."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Yhdistääksesi jopa ${ MAX_SYNC_PAID_USER } Gmail-osoite, päivitä tilauksesi ${ planName } -tasolle.",
-        "Yhdistääksesi jopa ${ MAX_SYNC_PAID_USER } Gmail-osoitetta, päivitä tilauksesi ${ planName } -tasolle."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Jotta voit jatkaa Gmail-viestien vastaanottamista ja lähettämistä ${ BRAND_NAME } -palvelussa, yhdistä tilisi uudelleen."
@@ -3673,20 +3629,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Pysäytämme tuonnit, kun tallennustilasta on käytössä 80 %, varataksemme tilaa uusille viesteille."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Tuomme vanhat sähköpostisi ja synkronoimme uudet viestit Gmailista jatkossa"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Olemme aloittaneet sähköpostienne tuomisen Gmailista. Ilmoitamme teille, kun se on valmis."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "On ikävä nähdä teidän lähtevän. Jos teillä on hetki aikaa, arvostaisimme kovasti, jos kertoisitte, miksi haluatte peruuttaa. Palautteenne auttaa meitä tekemään ${ BRAND_NAME } -palvelusta paremman kaikille."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Sinulla on jo Gmail-osoite, joka ohjataan ${ MAIL_APP_NAME } -sovellukseen. Yhdistä se alla, jotta voit lähettää ja vastaanottaa sähköposteja suoraan ${ MAIL_APP_NAME } -sovelluksesta."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Sinulla on jo Gmail-osoitteita, jotka ohjataan ${ MAIL_APP_NAME }-sovellukseen. Liitä jokin alla olevista osoitteista, jotta voit lähettää ja vastaanottaa sähköposteja suoraan ${ MAIL_APP_NAME }-sovelluksesta."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Voit tuoda tapahtumia iCal-muodossa (ICS-tiedostosta). Tiedosto voi olla enintään ${ MAX_IMPORT_FILE_SIZE_STRING } kokoinen ja sisältää enintään ${ MAX_IMPORT_EVENTS_STRING } tapahtumaa. Jos tiedosto on suurempi, jaa se pienempiin tiedostoihin."
@@ -3703,10 +3650,6 @@
       "You can reconnect this address at any time.": [
         "Voit yhdistää tämän osoitteen uudelleen milloin tahansa."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Välität ${ numAddressesOrSync } Gmail-osoitteen sovellukseen ${ MAIL_APP_NAME }.",
-        "Välität ${ numAddressesOrSync } Gmail-osoitetta sovellukseen ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Olet liittänyt ${ MAX_SYNC_PAID_USER } Gmail-osoitteen. Jos haluat lisätä uuden, poista ensin käytöstä jokin liitetyistä tileistäsi.",
         "Olet liittänyt ${ MAX_SYNC_PAID_USER } Gmail-osoitetta. Jos haluat lisätä uuden, poista ensin käytöstä jokin liitetyistä tileistäsi."
@@ -3719,14 +3662,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Maksuttomaan ${ MAIL_APP_NAME }-tiliinne kuuluu rajoitetusti tallennustilaa, joten tuomme vain viimeisimmät Gmail-sähköpostinne."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Pakettisi tukee ${ MAX_SYNC_FREE_USER } Gmail-osoitteen.",
-        "Pakettisi tukee ${ MAX_SYNC_FREE_USER } Gmail-osoitetta."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Tilauksesi kattaa yhteensä ${ MAX_SYNC_PAID_USER } Gmail-osoitteen",
-        "Tilauksesi kattaa yhteensä ${ MAX_SYNC_PAID_USER } Gmail-osoitetta"
       ]
     },
     "description": {
@@ -4254,6 +4189,9 @@
       "Add 1 more": [
         "Lisää vielä 1"
       ],
+      "Add contact": [
+        "Lisää yhteystieto"
+      ],
       "Add emergency contact": [
         "Lisää hätäyhteyshenkilö"
       ],
@@ -4624,9 +4562,6 @@
       "Address could not be added.": [
         "Osoitetta ei voitu lisätä."
       ],
-      "Address is already added to your account": [
-        "Osoite on jo lisätty tilillesi"
-      ],
       "Address primary private key not found": [
         "Osoitteen ensisijaista yksityistä avainta ei löytynyt"
       ],
@@ -4825,9 +4760,6 @@
       "No contacts found to import": [
         "Tuotavia yhteystietoja ei löytynyt"
       ],
-      "No drive found to import": [
-        "Tuotavaa asemaa ei löytynyt"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Tuotavia viestejä ei löytynyt - tilillä ei ole saapuneet-kansiota"
       ],
@@ -4872,9 +4804,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Maksut eivät ole tällä hetkellä käytettävissä. Yritä myöhemmin uudelleen"
-      ],
-      "Permissions request failed.": [
-        "Käyttöoikeuspyyntö epäonnistui."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Lisätkää maksutapa ennen kuin aktivoitte tilauksenne uudelleen"
@@ -4997,12 +4926,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Joidenkin tunnisteiden nimet ylittävät ${ MAIL_APP_NAME }n enimmäismerkkimäärän. Muuta nimiä muokkaamalla tuontia."
-      ],
-      "Something went wrong while converting the address": [
-        "Jotain meni vikaan muutettaessa osoitetta"
-      ],
-      "Something went wrong while creating the address": [
-        "Jotain meni vikaan luotaessa osoitetta"
       ],
       "Something went wrong while fetching available domains": [
         "Jotain meni vikaan haettaessa käytettävissä olevia verkkotunnuksia"
@@ -6005,17 +5928,6 @@
         "Monet ongelmat voidaan ratkaista nopeasti tukioppaidemme avulla. Jos tarvitsette lisää tukea, tiimimme on täällä auttamassa."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Automaattiohjaa"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail-viestit postilaatikkoosi"
-      ],
-      "Sign in with Google": [
-        "Kirjaudu Googlella"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Onko sinulla jo tili? ${ signIn }"
@@ -6166,9 +6078,6 @@
       ],
       "Status": [
         "Tila"
-      ],
-      "Username": [
-        "Käyttäjätunnus"
       ]
     },
     "Header for domain modal": {
@@ -7117,6 +7026,9 @@
       "Choose an Entity ID to continue.": [
         "Valitse entiteetti-ID jatkaaksesi."
       ],
+      "Choose one:": [
+        "Valitse yksi:"
+      ],
       "Choose your service to connect with": [
         "Valitse palvelu, johon haluat yhdistää"
       ],
@@ -7694,6 +7606,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Tietojasi tuodaan tililtä ${ fromEmail } tilille ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Tietojasi tuodaan tililtä ${ fromEmail }."
+      ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "Seuraavassa vaiheessa voit tehdä talletuksen Bitcoin-osoitteella."
       ],
@@ -7919,9 +7834,6 @@
       ],
       "Next billing date": [
         "Seuraava laskutuspäivä"
-      ],
-      "No addresses exist": [
-        "Osoitteita ei ole"
       ],
       "No countries enabled": [
         "Maita ei ole käytössä"
@@ -8631,9 +8543,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Suojataksesi Internet-yhteytesi, lataa ja asenna ${ VPN_APP_NAME } -sovellus laitteellesi ja yhdistä palvelimeen."
       ],
-      "Today": [
-        "Tänään"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Lisää tilillesi krediittejä, joilla voit maksaa tilauspäivityksen tai nykyisen tilauksen uudistuksen. Saat yhden krediitin jokaista kuluttamaasi ${ i18nCurrency } kohden."
       ],
@@ -8739,8 +8648,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Poista kaksivaiheinen tunnistautuminen käytöstä palautustapaa käyttämällä."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Käytä useita sähköpostiosoitteita ${ MAIL_APP_NAME }in kautta. Lisää uusi ${ BRAND_NAME }-osoite tai yhdistä toinen sähköpostitili hallinnoidaksesi kaikkea yhdestä postilaatikosta."
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Käytä olemassa olevaa sähköpostia tai luo ilmainen ${ protonDomain } -osoite."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Käytä nykyisen kuormituksen ja sijainnin perusteella parasta palvelinta: ${ formattedBestServerName }"
@@ -9472,12 +9381,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Tilapäisesti pois käytöstä. Yritä myöhemmin uudelleen.)"
       ],
-      "0 of 1 email address available": [
-        "0/1 sähköpostiosoitetta käytettävissä"
-      ],
-      "1 of 1 email address available": [
-        "1/1 sähköpostiosoitetta käytettävissä"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Käytä ${ PASS_APP_NAME } turvallisesti terminaalista käsin. Sopii erinomaisesti skriptaukseen, automaatioon ja kehitystyöhön."
       ],
@@ -9606,6 +9509,9 @@
       ],
       "BTC amount": [
         "BTC-summa"
+      ],
+      "Built-in 2FA authenticator": [
+        "Sisäänrakennettu kaksivaiheinen todentaja"
       ],
       "Calendar": [
         "Kalenterin"
@@ -9917,9 +9823,6 @@
       "Import to:": [
         "Tuo kohteeseen:"
       ],
-      "Import your emails": [
-        "Tuo sähköpostisi"
-      ],
       "Include application logs in bug report": [
         "Sisällytä sovelluslokit vikailmoitukseen"
       ],
@@ -10229,9 +10132,6 @@
       "Select an identity provider to start": [
         "Aloita valitsemalla identiteetintarjoaja"
       ],
-      "Select which Gmail address to connect": [
-        "Valitse, mikä Gmail-osoite liitetään"
-      ],
       "Send crash reports": [
         "Lähetä virheraportteja"
       ],
@@ -10443,12 +10343,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Vastaanottaja"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } / ${ maxBYOEAddresses } käytettävissä oleva sähköpostiosoite",
-        "${ byoeAddressesAvailableCount } / ${ maxBYOEAddresses } käytettävissä olevaa sähköpostiosoitetta"
       ]
     },
     "Label for adding a new custom domain": {
@@ -12744,6 +12638,9 @@
       ]
     },
     "organization key reset": {
+      "Reset key": [
+        "Nollaa avain"
+      ],
       "See ${ n } user": [
         "Näytä ${ n } käyttäjä",
         "Näytä ${ n } käyttäjää"
@@ -14451,9 +14348,6 @@
       ],
       "Something went wrong": [
         "Jotain meni pieleen"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Sähköpostiosoite **${ email }** on jo olemassa ${ BRAND_NAME }-käyttäjänä. Syötä käyttäjän sähköpostiosoite identiteetintarjoajaltasi."
       ]
     },
     "saml: Info": {
@@ -14720,6 +14614,11 @@
       ],
       "to be deleted": [
         "poistettava"
+      ]
+    },
+    "Service account status": {
+      "Disabled": [
+        "Pois käytöstä"
       ]
     },
     "Service provider": {
@@ -15580,6 +15479,9 @@
     "State": {
       "Canceling your subscription, please wait": [
         "Tilaustasi perutaan. Odota."
+      ],
+      "Disabled": [
+        "Pois käytöstä"
       ]
     },
     "Status": {
@@ -16208,9 +16110,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Jos unohdat suorittaa maksun itse ja automaattiveloitus on estetty kaikilta maksutavoilta, voidaan tilauksesi alentaa automaattisesti, jolloin menetät useita ominaisuuksia."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Tilaustasi ei voida alentaa automaattisesti, koska emme voi poistaa tiedostoja, viestejä tai muita tietoja puolestasi, jos olet ylittänyt ilmaistilauksen tallennustilakiintiön tai käytät muita maksullisia ominaisuuksia. Jos poistat automaattiveloituksen käytöstä, muista maksaa seuraava tilauslaskusi ennen eräpäivää estääksesi tilin jäädyttämisen."
       ]
     },
     "Subscription saving": {
@@ -16513,6 +16412,9 @@
       ],
       "/user per month": [
         "kuukaudessa/käyttäjä"
+      ],
+      "/user/month": [
+        "/käyttäjä/kuukausi"
       ],
       "/year": [
         "/vuosi"
@@ -16863,9 +16765,6 @@
       "Amount due": [
         "Veloitettava summa"
       ],
-      "An address for each role": [
-        "Osoite jokaiselle roolille"
-      ],
       "App": [
         "Sovellus"
       ],
@@ -16911,9 +16810,6 @@
       "Block trackers and malware": [
         "Estä seuranta ja haittasisältö"
       ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Tuo Gmailisi ${ MAIL_APP_NAME }iin"
-      ],
       "Can you access your session in the browser?": [
         "Pääsetkö istuntoosi selaimella?"
       ],
@@ -16931,6 +16827,9 @@
       ],
       "Cannot add more users": [
         "Käyttäjiä ei voi lisätä enempää"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Card verification": [
         "Kortin vahvistus"
@@ -16979,9 +16878,6 @@
       ],
       "Confirm": [
         "Vahvista"
-      ],
-      "Connect a Gmail address": [
-        "Yhdistä Gmail-osoite"
       ],
       "Connect apps and devices": [
         "Yhdistä sovelluksia ja laitteita"
@@ -17626,9 +17522,6 @@
       "Remove email": [
         "Poista sähköposti"
       ],
-      "Remove forwarding address": [
-        "Poista välitysosoite"
-      ],
       "Remove recovery phone number": [
         "Poista palautuspuhelinnumero"
       ],
@@ -17703,9 +17596,6 @@
       ],
       "Select contact group": [
         "Valitse yhteystietoryhmä"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Lähetä ja vastaanota Gmail-viestejä ${ MAIL_APP_NAME } -sovelluksella"
       ],
       "Send email reminders?": [
         "Lähetetäänkö muistutuksia sähköpostitse?"
@@ -18777,6 +18667,17 @@
       ],
       "Replay video": [
         "Toista video uudelleen"
+      ]
+    },
+    "Visionary upsell": {
+      "Calendars": [
+        "Kalenterit"
+      ],
+      "Group plans": [
+        "Ryhmätilaukset"
+      ],
+      "Storage": [
+        "Tallennustila"
       ]
     },
     "VPN B2B cancellation reason": {

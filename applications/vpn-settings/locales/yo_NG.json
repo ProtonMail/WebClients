@@ -427,9 +427,6 @@
       "Choose my own password": [
         "Yàn ọ̀rọ̀ ìgbaniwọlé fúnra mi"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Gba àdírẹ́sì ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Gba á"
       ],
@@ -478,14 +475,8 @@
       "Connect apps and devices": [
         "So àwọn áàpù àti àwọn irin iṣẹ́ mọ́"
       ],
-      "Connect Gmail address": [
-        "So àdírẹ́sì Gmail mọ́"
-      ],
       "Connect to video conferencing": [
         "So pọ̀ mọ́ ìpàdé fídíò"
-      ],
-      "Connect your email": [
-        "So ímeèlì yín mọ́"
       ],
       "Connected": [
         "Ti so pọ̀"
@@ -814,9 +805,6 @@
       "Get more": [
         "Gba síwájú sí i"
       ],
-      "Get more addresses": [
-        "Gba àwọn àdírẹ́sì míìràn"
-      ],
       "Get more licenses": [
         "Ẹ gba àwọn ìwé àṣẹ mìíràn"
       ],
@@ -855,9 +843,6 @@
       ],
       "Got it": [
         "Ó yá"
-      ],
-      "Got it, connect my Gmail": [
-        "Ó yé mi, so Gmail mi pọ̀"
       ],
       "Group owner": [
         "Olùní ẹgbẹ́"
@@ -939,9 +924,6 @@
       ],
       "Learn about recovery options": [
         "Ẹ mọ̀ nípa àwọn àṣàyàn ìgbàpadà"
-      ],
-      "Learn how this works": [
-        "Kọ́ bí èyí ṣe ń ṣiṣẹ́"
       ],
       "Learn more": [
         "Mọ̀ síi"
@@ -1044,12 +1026,6 @@
       ],
       "Or": [
         "Tàbí"
-      ],
-      "Or remove forwarding address": [
-        "Tàbí yọ àdírẹ́sì fífi ránṣẹ́ kúrò"
-      ],
-      "Or use a different Gmail address": [
-        "Tàbí lo àdírẹ́sì Gmail míràn"
       ],
       "Organization": [
         "Àjọ"
@@ -1318,9 +1294,6 @@
       "Set up account recovery": [
         "Ṣètò gígbà padà àkántì"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Ṣètò kí ó máa fúnra rẹ̀ fi ránṣẹ́ láti Gmail"
-      ],
       "Set up email forwarding": [
         "Ṣètò ìtúnránṣẹ́ ímeèlì"
       ],
@@ -1371,9 +1344,6 @@
       ],
       "Signing in": [
         "Ó ń wọlé"
-      ],
-      "Skip": [
-        "Fò ó"
       ],
       "Skip to main content": [
         "Fò kọjá sí àkóri àkọ́kọ́"
@@ -1537,9 +1507,6 @@
       "Use recovery code": [
         "Lo kóòdù ìmúbọ̀sípò"
       ],
-      "Use this Gmail address": [
-        "Lo àdírẹ́sì Gmail yìí"
-      ],
       "Use your current email instead": [
         "Lò ímeèlì yín lọ́wọ́lọ́wọ́ dání"
       ],
@@ -1581,9 +1548,6 @@
       ],
       "View all reports": [
         "Wò gbogbo àwọn ìròyìn"
-      ],
-      "View guide": [
-        "Wo ìtọ́sọ́nà"
       ],
       "View invoice": [
         "Wo ìwé owó"
@@ -1902,26 +1866,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Èyí yóò tú ìsopọ̀ gbogbo àwọn ráótà àti àwọn oníbàárà tí ń lo ìwé ẹ̀rí yìí."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Àpótí ìfìwéránṣẹ́ ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "A yọ 5 olùtọpa kúrò"
-      ],
-      "Auto forwarded": [
-        "Ìtúnránṣẹ́ láìrọ̀wọ̀to"
-      ],
-      "Email received": [
-        "Ímeèlì dé"
-      ],
-      "Encrypted": [
-        "A sọ ọ́ di àṣírí"
-      ],
-      "New email": [
-        "Ímeèlì tuntun"
       ]
     },
     "Assistant toggle": {
@@ -2475,11 +2419,6 @@
       ],
       "Take a tour": [
         "Ẹ yí ká"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Àwọn ímeèlì tuntun yín ni a máa kọ́kọ́ gbé wọlé. A kò ní tún àwọn ímeèlì tí ẹ ti gbé wọlé dà kọ́ mọ́."
       ]
     },
     "Cancellation upsell": {
@@ -3799,9 +3738,6 @@
       "Available storage: ${ storageText }": [
         "Ìfipamọ́ tí ó wà: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Ẹ dì Google lọ̀n kí ó má ṣe àkọsílẹ̀ ìhùwàsí yín. Gmail kò lè rí ohun tí ẹ ń ṣe ní ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Mu ímeèlì yín, àwọn ìṣẹ̀lẹ̀ kàlẹ́ndà àti àwọn alábáṣepọ̀ yín wá láti ọ̀dọ̀ olùpèsè mìíràn."
       ],
@@ -3889,9 +3825,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Ó dàbí pé àwọn ẹgbẹ́ kan wà nínú àkójọ àwọn olùbánisọ̀rọ̀ tí ẹ ń gbé wọlé. Jọ̀wọ́, ẹ ṣàyèwò bí a ṣe yóò gbé àwọn ẹgbẹ́ wọnyí wọlé."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Lo àwọn àdírẹ́sì àfìkùn láti fi yà àwọn apá ìgbésí ayé yín kọ̀ sí ara wọn àti láti jẹ́ kí àpótí ìfìwéránṣẹ́ yín dúró déédéde."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Dààbò bo ẹgbẹ́ yín ní ìrìnàjò pẹ̀lú àwọn áàpù wa fún wẹ́ẹ̀bù, iOS, Android, Windows, Mac àti Linux."
       ],
@@ -3904,9 +3837,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Ìṣòro ọ̀pọ̀lọpọ̀ lè parun nínú ìṣẹ́jú díẹ̀ pẹ̀lú ìtọ́sọ́nà ìgbésẹ̀ ní ìgbésẹ̀ wa."
       ],
-      "No ads. No trackers": [
-        "Kò sí àwọn ìpolongo. Kò sí àwọn olùtọpa."
-      ],
       "No one in your organization can connect to shared servers.": [
         "Ẹnikẹ́ni ní àjọ yín kò lè so pọ̀ mọ́ àwọn sáfà tí a ń ṣe alábàápín wọn."
       ],
@@ -3918,9 +3848,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Lẹ́yìn tí a bá ti tú ìsopọ̀, ẹ kò níi lè fi ránṣẹ́ tàbí gba ímeèlì mọ́ gẹ́gẹ́ bí ${ address.Email } nínú ${ BRAND_NAME }. Ímeèlì tí a bá fi ránṣẹ́ sí àdírẹ́sì yìí yóò dé Gmail, ṣùgbọ́n kò níi wọ ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Kà, fèsì, àti máa bá Gmail léyìn láti inú ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Ṣètò àwọn àkántì fún gbogbo àwọn olùmúlò kí ẹ sì pè wọ́n láti darapọ̀ mọ́ ${ BRAND_NAME }."
@@ -3936,12 +3863,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Èyí leè ṣẹlẹ̀ tí wọ́n bá ti yọ àwọn àṣẹ kúrò tàbí tí ọ̀rọ̀ ìgbaniwọlé yín bá ti yí."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Láti so àdírẹ́sì Gmail míràn mọ́, ẹ yọ àwọn àdírẹ́sì Gmail tí wọ́n ń fi ránṣẹ́ sí ${ BRAND_NAME } kúrò."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Láti so àwọn àdírẹ́sì Gmail tó tó ${ MAX_SYNC_PAID_USER } mọ́, ẹ gbé e ga sí ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Láti máa gba iṣẹ́-rírán Gmail àti fi wọn ránṣẹ́ ní ${ BRAND_NAME }, jọ̀wọ́, ẹ tún so àkántì yín mọ́."
@@ -3976,20 +3897,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "A máa dá gbígbé wọlé dúró ní 80% ìfipamọ́ kí a lè fi ààyè fún àwọn iṣẹ́-rírán tuntun."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "A ó kó àwọn ímeèlì àgbà yín wọlé, a ó sì máa ṣe ìṣàsepọ̀ fún àwọn iṣẹ́-rírán tuntun láti Gmail láti ìgbà yìí lọ wá."
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "A ti bẹ̀rẹ̀ síni kó àwọn ímeèlì yín wọlé láti Gmail. A máa kí yín lẹ́nu nígbà tí yóò bá ti parí."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ó ṣe ìbànújẹ́ fún wa láti rí ẹ tọ ọ̀nà ilé. Bí ẹ bá ní àsìkò díẹ̀, a ó fẹ́ràn láti gbọ́ ohun tí ó mú kí ẹ fẹ́ fagi lé e. Ìfèsí yín ń ràn wá lọ́wọ́ láti jẹ́ kí ${ BRAND_NAME } dára jù fún gbogbo ènìyàn."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Àdírẹ́sì Gmail tí ó ń fi ránṣẹ́ sí ${ MAIL_APP_NAME } ti wà ní ọ̀dọ̀ yín tẹ́lẹ̀. Ẹ so á mọ́ nísálẹ̀ kí ẹ leè fi ímeèlì ránṣẹ́ àti gba á láti ọ̀dọ̀ ${ MAIL_APP_NAME } nítaàrẹ̀."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Àwọn àdírẹ́sì Gmail tí ó ń fi ránṣẹ́ sí ${ MAIL_APP_NAME } ti wà ní ọ̀dọ̀ yín tẹ́lẹ̀. Ẹ so ọ̀kan mọ́ nísálẹ̀ kí ẹ leè fi ímeèlì ránṣẹ́ àti gba á láti ọ̀dọ̀ ${ MAIL_APP_NAME } nítaàrẹ̀."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Ẹ lè kó àwọn ìṣẹ̀lẹ̀ wọlé ní ìfọ́rmát iCal (fáìlì ICS). Títóbi fáìlì náà kò gbọdọ̀ gà ju ${ MAX_IMPORT_FILE_SIZE_STRING } lọ, kí ó sì ní àwọn ìṣẹ̀lẹ̀ tí kì í pọ̀ ju ${ MAX_IMPORT_EVENTS_STRING } lọ. Bí fáìlì yín bá tóbí ju bẹ́ẹ̀ lọ, jọ̀wọ́, ẹ pín ó sí àwọn fáìlì tó kéré jù."
@@ -4006,9 +3918,6 @@
       "You can reconnect this address at any time.": [
         "Ẹ lè so àdírẹ́sì yìí mọ́ padà ní ìgbà èyíkéyìí."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Ẹ ń fi àdírẹ́sì Gmail ${ numAddressesOrSync } ránṣẹ́ sí ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Ẹ ti so ${ MAX_SYNC_PAID_USER } àdírẹ́sì Gmail pọ̀. Kí ẹ leè fi ọ̀kan míràn kún, ẹ kọ́kọ́ paná ọ̀kan nínú àwọn àkántì tí ẹ ti so pọ̀."
       ],
@@ -4020,12 +3929,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Àkántì ọ̀fẹ́ ${ MAIL_APP_NAME } yín wá pẹ̀lú ìfipamọ́ tí ó díẹ̀, nítorí náà a máa kó àwọn ímeèlì Gmail yín tí ó ṣẹ̀ṣẹ̀ wáyé nìkan wọlé."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Ètò yín gbà àwọn àdírẹ́sì Gmail ${ MAX_SYNC_FREE_USER }."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Ètò yín gbà àwọn àdírẹ́sì Gmail ${ MAX_SYNC_PAID_USER } papọ̀"
       ]
     },
     "description": {
@@ -4919,9 +4822,6 @@
       "Address could not be added.": [
         "A kò lè fi àdírẹ́sì náà kún."
       ],
-      "Address is already added to your account": [
-        "Àdírẹ́sì náà ti wà nínú àkántì yín tẹ́lẹ̀."
-      ],
       "Address primary private key not found": [
         "Kọ́kọ́rọ́ ti àṣírí ìṣáájú àdírẹ́sì kò wà."
       ],
@@ -5123,9 +5023,6 @@
       "No contacts found to import": [
         "A kò rí olùbásọpọ̀ kan láti gbé wọlé."
       ],
-      "No drive found to import": [
-        "A kò rí ibi ìpamọ́ kankan láti gbé wọlé."
-      ],
       "No emails found to import - the account does not have an inbox": [
         "A kò rí ímeèlì kankan láti gbé wọlé, àkántì náà kò ní àpótí ìfìwéránṣẹ́."
       ],
@@ -5170,9 +5067,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Ìsanwó kò wà lọ́wọ́lọ́wọ́, ẹ tún gbìyànjú nígbà mìíràn."
-      ],
-      "Permissions request failed.": [
-        "Ìbẹ̀ àṣẹ kò ṣàṣeyọrí."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Ẹ fi ọ̀nà ìsanwó kan kún kí ẹ tó gbé ìforúkọsílẹ̀ yín ṣiṣẹ́ padà."
@@ -5302,12 +5196,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Àwọn orúkọ àkọlé kan kọjá iye lẹ́tà tó pọ̀ jùlú ti ${ MAIL_APP_NAME }. Jọ̀wọ́, ẹ ya gbígbé wọlé náà lọ́nà àdáni láti ṣe àtúkọ àwọn orúkọ wọ̀nyí."
-      ],
-      "Something went wrong while converting the address": [
-        "Àṣìṣe kan wáyé nígbà ìyípadà àdírẹ́sì náà."
-      ],
-      "Something went wrong while creating the address": [
-        "Àṣìṣe kan wáyé nígbà ìṣẹ̀dá àdírẹ́sì náà."
       ],
       "Something went wrong while fetching available domains": [
         "Àṣìṣe kan wáyé nígbà ìmúwá àwọn ojú òpó tí ó wà."
@@ -6337,17 +6225,6 @@
         "Ìṣòro ọ̀pọ̀lọpọ̀ lè yanjú kíákíá pẹ̀lú àwọn ìtọ́sọ́nà ìrànlọ́wọ́ wa. Tí ẹ bá ṣe nílò àtìlẹ́yìn síwájú sí i, ẹgbẹ́ wa wà níbí láti ràn yín lọ́wọ́."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Fi ránṣẹ́ ní ọ̀nà àdàkọ"
-      ],
-      "Gmail messages to your inbox": [
-        "Iṣẹ́-rírán Gmail sí àpótí ìfìwéránṣẹ́ yín"
-      ],
-      "Sign in with Google": [
-        "Wọlé pẹ̀lú Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Ṣé ẹ ti ní àkántì tẹ́lẹ̀? ${ signIn }"
@@ -6427,9 +6304,6 @@
       "Event": [
         "Ìṣẹ̀lẹ̀"
       ],
-      "Good to know before you connect": [
-        "Ohun tó yẹ kí ẹ mọ̀ ṣáájú kí ẹ tó so pọ̀"
-      ],
       "IP address": [
         "Àdírẹ́sì IP"
       ],
@@ -6500,9 +6374,6 @@
       ],
       "Status": [
         "Ìpò"
-      ],
-      "Username": [
-        "Orúkọ olùmúlò"
       ]
     },
     "Header for domain modal": {
@@ -7097,9 +6968,6 @@
       ],
       "(formerly Twitter)": [
         "(tẹ́lẹ̀ ni Twitter)"
-      ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** ni a tún ń lò láti wọlé sí àkántì ${ BRAND_NAME } ọ̀tọ̀, ní ẹ̀yìn ${ MAIL_APP_NAME }."
       ],
       "**Enable automatic backups** for peace of mind": [
         "**Fi ààyè gba àwọn àtìlẹ́yìn aládàáṣe** fún àlàáfíà ọkàn yín"
@@ -7989,9 +7857,6 @@
       "here": [
         "níbí"
       ],
-      "Here's what happens when you continue:": [
-        "Èyí ni ohun tó máa ṣẹlẹ̀ tí ẹ bá tẹ̀síwájú:"
-      ],
       "High Priority": [
         "Ìpàtàkì gíga"
       ],
@@ -8319,12 +8184,6 @@
       "Next billing date": [
         "Ọjọ́ ìsanwó tí ń bọ̀"
       ],
-      "Next time you sign in to your other account": [
-        "Nígbà tí ẹ bá tún wọlé sínú àkántì yín mìíràn"
-      ],
-      "No addresses exist": [
-        "Kò sí àdírẹ́sì kankan."
-      ],
       "No countries enabled": [
         "A kò fi ààyè gba orílẹ̀ èdè kankan."
       ],
@@ -8348,9 +8207,6 @@
       ],
       "No single sign-on": [
         "Kò sí Single Sign-On"
-      ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Kò sí ohun tí ó yí padà nínú àkántì ${ BRAND_NAME } mìíràn yín."
       ],
       "Number of dedicated servers in the organization": [
         "Iye àwọn sáfà tí a fi sílẹ̀ fún yín nínú àjọ náà"
@@ -8925,9 +8781,6 @@
       "This file is too large to preview": [
         "Fáìlì yìí ti tóbí púpọ̀, a kò lè ṣe àyẹ̀wò ṣáájú rẹ̀."
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Àdírẹ́sì Gmail yìí ti wà ní àforúkọ pẹ̀lú àkántì ${ BRAND_NAME } mìíràn (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, àti àwọn mìíràn). A ń ṣiṣẹ́ láti jẹ́ kí àsopọ̀ yìí rọ̀rún, ṣùgbọ́n nísìnyìí, ẹ gbọdọ̀ ṣe ìgbésẹ̀ díẹ̀."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Eyí ni gbólóhùn tí ó ní ọ̀rọ̀ 12 tí a sì kí ẹ ṣètò tẹ́lẹ̀."
       ],
@@ -9075,9 +8928,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Láti dáàbò bó àsopọ̀ ayélujára yín, ẹ gbà aplikéṣàn ${ VPN_APP_NAME } fún irin iṣẹ́ yín wọlé, ẹ gbé áàpù náà sórí irin iṣẹ́ yín, kí ẹ sì so pọ̀ mọ́ sáfà kan."
       ],
-      "Today": [
-        "Òní"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Ẹ kún àkántì yín lọ pẹ̀lú àwọn krẹ́díìtì tí ẹ lè lò láti fi orúkọ sílẹ̀ fún ètò tuntun kan tàbí láti tún ètò tí ẹ ń lò báyìí ṣe. Ẹ ní krẹ́díìtì kan fún gbogbo owó ${ i18nCurrency } tí ẹ bá lu."
       ],
@@ -9185,9 +9035,6 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Ẹ lè lò ímeèlì kan tí ó wà tàbí kí ẹ ṣẹ̀dá àdírẹ́sì ${ protonDomain } ọ̀fẹ́."
-      ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Lo oríṣiríṣi àdírẹ́sì ímeèlì pẹ̀lú ${ MAIL_APP_NAME }. Fi àdírẹ́sì ${ BRAND_NAME } tuntun kún un tàbí so àkántì ímeèlì mìíràn mọ́ láti bójú tó gbogbo rẹ̀ láti inú àpótí ìfìwéránṣẹ́ kan."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Lò sáfà tó dára jùlọ ní àmúṣápọ̀ pẹ̀lú àpọ̀jọ iṣẹ́ tí ó wáyé báyìí àti ipò: ${ formattedBestServerName }"
@@ -9567,9 +9414,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "Ẹ kò ní lè gbà dátà tí a ti tì mọ́ padà nípa lílo àwọn fáìlì ìgbàpadà tí ẹ ti gbà láti orí ẹ̀rọ. Èyí náà yóò sì paná ìgbàpadà láti irin iṣẹ́."
       ],
-      "You'll choose a new username": [
-        "Ẹ máa yan orúkọ olùmúlò tuntun"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Ẹ óò gba ẹ̀bùn krẹ́díìtì ní oṣù kan lẹ́yìn tí ọ̀rẹ́ yín bá fi orúkọ sílẹ̀ fún ètò ọdún kan, ní oṣù méjì sì lẹ́yìn tí ó bá fi orúkọ sílẹ̀ fún ètò oṣù kan."
       ],
@@ -9581,9 +9425,6 @@
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Lẹ́yìn èyí, a óò san owó ìsanwó ní ìgbà gbogbo ${ renewCycle } oṣù ní ${ renewAmountStr }. Ẹ lè fagi lé e nígbàkúgbà."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "Ẹ yóò lò ó láti wọlé láti ìgbà yẹn lọ. Ìyẹn ni ìyípadà kan ṣoṣo."
       ],
       "You're now signed in on your TV.": [
         "Ẹ ti wọlé lórí TV yín."
@@ -9644,9 +9485,6 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "Ìdánwò ọ̀fẹ́ yín kún ní sáfà èyí tí a fún yín lókòókan."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Gmail yín so pọ̀ mọ́ àdírẹ́sì ${ MAIL_APP_NAME } yìí"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Àlàyé yín wà ní ààbò lọ́wọ́ wa. A óò kàn sí yín nìkan nígbà tí ó bá ye kí a pèsè àwọn iṣẹ́ wa."
@@ -9929,12 +9767,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Kò sí lọwọ́lọwọ́ fún ìgbà díẹ̀. Ẹ jọ̀wọ́ padà wá tó kù.)"
       ],
-      "0 of 1 email address available": [
-        "0 nínú 1 àdírẹ́sì ímeèlì ń wà"
-      ],
-      "1 of 1 email address available": [
-        "1 nínú 1 àdírẹ́sì ímeèlì ń wà"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Ẹ ní ìráàyèsí sí ${ PASS_APP_NAME } ní ìbámu àṣírí láti inú tẹ́mínàlì, èyí tí ó dára fún kíkọ ìwé àṣẹ, automation, àti ìgbésẹ̀ ìdàgbàsókè ìṣẹ́."
       ],
@@ -10069,6 +9901,9 @@
       ],
       "BTC amount": [
         "Iye owó BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Olùjẹ́rìísí 2FA tí a fi sinu inú"
       ],
       "Calendar": [
         "Kàlẹ́ndà"
@@ -10382,9 +10217,6 @@
       "Import to:": [
         "Gbé e wọlé sí:"
       ],
-      "Import your emails": [
-        "Kó àwọn ímeèlì yín wọlé"
-      ],
       "Include application logs in bug report": [
         "Fi àwọn àkọsílẹ̀ aplikéṣàn kún ìjábọ̀ àṣìṣe ẹ̀rọ"
       ],
@@ -10697,9 +10529,6 @@
       "Select an identity provider to start": [
         "Ẹ yan olùpese ìdánimọ̀ kan láti bẹ̀rẹ̀"
       ],
-      "Select which Gmail address to connect": [
-        "Ẹ yan àdírẹ́sì Gmail tí ẹ fẹ́ so pọ̀"
-      ],
       "Send crash reports": [
         "Fi ìjábọ̀ àìṣiṣẹ́ ránṣẹ́"
       ],
@@ -10921,11 +10750,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Sí"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } nínú ${ maxBYOEAddresses } àwọn àdírẹ́sì ímeèlì ń wà"
       ]
     },
     "Label for adding a new custom domain": {
@@ -15068,9 +14892,6 @@
       ],
       "Something went wrong": [
         "Àṣìṣe kan wáyé."
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Àdírẹ́sì ímeèlì **${ email }** ti wà tẹ́lẹ̀ gẹ́gẹ́ bí olùmúlò ${ BRAND_NAME }. Jọ̀wọ́, ẹ tẹ̀ àdírẹ́sì ímeèlì olùmúlò kan láti ọ̀dọ̀ olùpèsè ìdánimọ̀ yín wọlé."
       ]
     },
     "saml: Info": {
@@ -16813,9 +16634,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Ètò wa kò ní sanwó fún yín mọ́ nípa lílo ọ̀nà ìsanwó yìí, ṣùgbọ́n ìforúkọsílẹ̀ yín yóò tún máa dìde ní ìparí sáà ìdíyeléni. Tí ẹ bá fẹ́ rẹ̀ ìforúkọsílẹ̀ yín sílẹ̀ tàbí yí i padà, a nílò kí ẹ fúnra yín ṣe é ṣáájú ìparí àsìkò ìsanwó. Lẹ́ẹ̀kansi, tí ẹ bá gbagbé láti san owó lọ́wọ́, àti pé wọ́n ti paná ìsanwó àìfọwọ́yọ̀ fún gbogbo ọ̀nà ìsanwó, a lè rẹ̀ àkántì yín sílẹ̀ ní àìfọwọ́yọ̀, èyí tí yóò fa ìpàdánù ọ̀pọ̀lọpọ̀ àwọn àbùdá."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Ètò wa kò ní sanwó fún yín mọ́ nípa lílo ọ̀nà ìsanwó yìí, ṣùgbọ́n ìforúkọsílẹ̀ yín yóò tún máa dìde ní ìparí sáà ìdíyeléni. Tí ẹ bá fẹ́ rẹ̀ ìforúkọsílẹ̀ yín sílẹ̀ tàbí yí i padà, a nílò kí ẹ fúnra yín ṣe é ṣáájú ìparí àsìkò ìsanwó. A kò lè rẹ̀ yín sílẹ̀ ní àìfọwọ́yọ̀ nítorí pé tí ẹ bá ti kọja ìfipamọ́ tó jẹyọ fún Free plan tàbí tí ẹ bá ń lo àwọn àbùdá ìsanwó mìíràn, a kò lè pa fáìlì, ímeèlì, tàbí àwọn dátà mìíràn rẹ́ fún yín ní àìfọwọ́yọ̀. Tí ẹ bá paná ìsanwó àìfọwọ́yọ̀, rántí láti san owó ìwérò ìforúkọsílẹ̀ tí ó ń bọ̀ ṣáájú ọjọ́ ìsanwó rẹ̀ láti dẹ́kun ìdádúró àkántì yín."
       ]
     },
     "Subscription saving": {
@@ -17479,9 +17297,6 @@
       "Amount due": [
         "Owó tí a ní láti san"
       ],
-      "An address for each role": [
-        "Àdírẹ́sì kan fún ipò iṣẹ́ kọ̀ọ̀kan"
-      ],
       "App": [
         "Áàpù"
       ],
@@ -17526,9 +17341,6 @@
       ],
       "Block trackers and malware": [
         "Dẹ́kun àwọn olùtọpa àti máálweà"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Gba Gmail yín wá sí ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Ṣé ẹ lè ní ìráàyèsí sí sáà yín nínú bráósà?"
@@ -17601,9 +17413,6 @@
       ],
       "Confirm": [
         "Jẹ́rìísí"
-      ],
-      "Connect a Gmail address": [
-        "So àdírẹ́sì Gmail kan mọ́"
       ],
       "Connect apps and devices": [
         "So àwọn áàpù àti àwọn irin iṣẹ́ mọ́"
@@ -17995,9 +17804,6 @@
       "Groups": [
         "Àwọn ẹgbẹ́"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Ìkìlọ̀: Gmail yìí ti so mọ́ àkántì ${ BRAND_NAME } mìíràn"
-      ],
       "Help and feedback": [
         "Ìrànlọ́wọ́ àti ìfèsí"
       ],
@@ -18262,9 +18068,6 @@
       "Remove email": [
         "Yọ ímeèlì kúrò"
       ],
-      "Remove forwarding address": [
-        "Yọ àdírẹ́sì ìtúnṣe ìfiránṣẹ́ kúrò"
-      ],
       "Remove recovery phone number": [
         "Yọ nọ́mbà fónì ìgbàpadà kúrò"
       ],
@@ -18342,9 +18145,6 @@
       ],
       "Select contact group": [
         "Yan ẹgbẹ́ kíkàn sí"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Fi Gmail ránṣẹ́ àti gba á nípasẹ̀ ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Ṣe kí a fi àwọn ìṣàkíyèsí ímeèlì ránṣẹ́?"

@@ -469,9 +469,6 @@
       "Choose my own password": [
         "Выбраць свой уласны пароль"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Атрымаць адрас ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Атрымаць яго"
       ],
@@ -520,14 +517,8 @@
       "Connect apps and devices": [
         "Падключыць праграмы і прылады"
       ],
-      "Connect Gmail address": [
-        "Падключыць адрас Gmail"
-      ],
       "Connect to video conferencing": [
         "Падключыцца да відэаканферэнцыі"
-      ],
-      "Connect your email": [
-        "Падключыць сваю электронную пошту"
       ],
       "Connected": [
         "Падключана"
@@ -880,9 +871,6 @@
       "Get more": [
         "Атрымаць больш"
       ],
-      "Get more addresses": [
-        "Атрымаць больш адрасоў"
-      ],
       "Get more licenses": [
         "Атрымаць больш ліцэнзій"
       ],
@@ -924,9 +912,6 @@
       ],
       "Got it": [
         "Зразумела"
-      ],
-      "Got it, connect my Gmail": [
-        "Зразумела. Падключыць мой Gmail"
       ],
       "Group owner": [
         "Уладальнік групы"
@@ -1011,9 +996,6 @@
       ],
       "Learn about recovery options": [
         "Даведацца аб варыянтах аднаўлення"
-      ],
-      "Learn how this works": [
-        "Паказаць як гэта працуе"
       ],
       "Learn more": [
         "Даведацца больш"
@@ -1122,12 +1104,6 @@
       ],
       "Or": [
         "Або"
-      ],
-      "Or remove forwarding address": [
-        "Або выдаліце адрас перасылкі"
-      ],
-      "Or use a different Gmail address": [
-        "Ці скарыстайцеся іншым адрасам Gmail"
       ],
       "Organization": [
         "Арганізацыя"
@@ -1411,9 +1387,6 @@
       "Set up account recovery": [
         "Наладзіць аднаўленне ўліковага запісу"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Наладзьце аўтаперасылку з Gmail"
-      ],
       "Set up email forwarding": [
         "Наладзіць перасылку лістоў"
       ],
@@ -1467,9 +1440,6 @@
       ],
       "Signing in": [
         "Адбываецца ўваход"
-      ],
-      "Skip": [
-        "Прапусціць"
       ],
       "Skip to main content": [
         "Перайсці да асноўнага змесціва"
@@ -1642,9 +1612,6 @@
       "Use recovery code": [
         "Выкарыстаць код аднаўлення"
       ],
-      "Use this Gmail address": [
-        "Выкарыстоўваць гэты адрас Gmail"
-      ],
       "Use your current email instead": [
         "Выкарыстоўваць бягучы адрас электроннай пошты"
       ],
@@ -1686,9 +1653,6 @@
       ],
       "View all reports": [
         "Паглядзець усе справаздачы"
-      ],
-      "View guide": [
-        "Паглядзець дапаможнік"
       ],
       "View invoice": [
         "Паглядзець рахунак"
@@ -2043,26 +2007,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Гэта адключыць усе маршрутызатары і кліенты, якія выкарыстоўваюць гэты сертыфікат."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Паштовая скрыня ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "Выдалены 5 праграм сачэння"
-      ],
-      "Auto forwarded": [
-        "Пераслана аўтаматычна"
-      ],
-      "Email received": [
-        "Атрыманы ліст"
-      ],
-      "Encrypted": [
-        "Зашыфравана"
-      ],
-      "New email": [
-        "Новы ліст"
       ]
     },
     "Assistant toggle": {
@@ -2634,11 +2578,6 @@
       ],
       "Take a tour": [
         "Пачаць знаёмства"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Вашы самыя апошнія лісты будуць імпартаваны першымі. Ужо імпартаваныя лісты паўторна капіявацца не будуць."
       ]
     },
     "Cancellation upsell": {
@@ -4019,9 +3958,6 @@
       "Available storage: ${ storageText }": [
         "Даступна ў сховішчы: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Не давайце магчымасці Google ствараць ваш профіль. Gmail больш не зможа бачыць, што вы робіце ў ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Перанясіце свае лісты, падзеі календара і кантакты ад іншага пастаўшчыка."
       ],
@@ -4112,9 +4048,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Здаецца, што спіс кантактаў, які вы імпартуеце, змяшчае некаторыя групы. Паглядзіце, як неабходна імпартаваць такія групы."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Адасобце розныя часткі свайго жыцця і ўпарадкуйце сваю паштовую скрыню з дадатковымі адрасамі."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Забяспечвайце бяспеку сваёй каманды дзе б яны не знаходзіліся з дапамогай нашых праграм для браўзера, iOS, Android, Windows, Mac і Linux."
       ],
@@ -4127,9 +4060,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Большасць праблем могуць быць вырашаны за некалькіх хвілін з дапамогай нашых пакрокавых дапаможнікаў."
       ],
-      "No ads. No trackers": [
-        "Без рэкламы і праграм сачэння"
-      ],
       "No one in your organization can connect to shared servers.": [
         "Ніводны ўдзельнік вашай арганізацыі не можа падключацца да абагуленых сервераў."
       ],
@@ -4141,9 +4071,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "У вас больш не будзе магчымасці адпраўляць або атрымліваць лісты як ${ address.Email } у ${ BRAND_NAME } пасля яго адключэння. Лісты адпраўленыя на гэты адрас усё яшчэ будуць дастаўляцца ў Gmail, але не ў ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Чытайце, адказвайце і будзьце ў курсе таго, што адбываецца ў Gmail з дапамогай ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Наладзьце ўліковыя запісы для ўсіх карыстальнікаў і запрасіце іх далучыцца да ${ BRAND_NAME }."
@@ -4159,15 +4086,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Гэта магло адбыцца з-за таго, што дазволы былі выдалены або ваш пароль зменены."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Выдаліце дадатковыя адрасы Gmail, якія перасылаюцца на ${ BRAND_NAME }. Гэта дзеянне неабходна для падключэння іншага адраса Gmail."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Абнавіце свой тарыфны план да ${ planName }, каб падключыць да ${ MAX_SYNC_PAID_USER } адраса Gmail.",
-        "Абнавіце свой тарыфны план да ${ planName }, каб падключыць да ${ MAX_SYNC_PAID_USER } адрасоў Gmail.",
-        "Абнавіце свой тарыфны план да ${ planName }, каб падключыць да ${ MAX_SYNC_PAID_USER } адрасоў Gmail.",
-        "Абнавіце свой тарыфны план да ${ planName }, каб падключыць да ${ MAX_SYNC_PAID_USER } адрасоў Gmail."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Перападключыце свой уліковы запіс, каб працягнуць атрыманне і адпраўку паведамленняў Gmail у ${ BRAND_NAME }."
@@ -4202,20 +4120,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Імпартаванне будзе прыпынена, калі сховішча будзе запоўнена на 80%. Гэта дазволіць зарэзерваваць астатняе месца для новых паведамленняў."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Адбудзецца імпартаванне вашых старых лістоў і сінхранізацыя новых паведамленняў з Gmail у будучыні"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Пачалося імпартаванне вашых лістоў з Gmail. Вы будзеце апавешчаны, калі працэс будзе завершаны."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Нам шкада, што вы пакідаеце нас. Мы будзем вам вельмі ўдзячныя, калі вы знойдзеце крыху часу паведаміць аб прычынах скасавання сваёй падпіскі. Вашы водгукі дапамагаюць зрабіць ${ BRAND_NAME } яшчэ лепш для кожнага карыстальніка."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "У вас ужо ёсць адрас Gmail, які перасылае лісты ў ${ MAIL_APP_NAME }. Падключыце яго ніжэй, каб адпраўляць і атрымліваць лісты наўпрост з ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "У вас ужо ёсць адрасы Gmail, якія перасылаюць лісты ў ${ MAIL_APP_NAME }. Падключыце адзін з іх ніжэй, каб адпраўляць і атрымліваць лісты наўпрост з ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Вы можаце імпартаваць падзеі ў фармаце iCal (файл ICS). Максімальна памер файла павінен быць ${ MAX_IMPORT_FILE_SIZE_STRING } і мець не больш за ${ MAX_IMPORT_EVENTS_STRING } падзей. Падзяліце свой файл на меншыя часткі, калі ён занадта вялікі."
@@ -4232,12 +4141,6 @@
       "You can reconnect this address at any time.": [
         "Вы можаце перападключыць гэты адрас у любы момант."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Вы перасылаеце ${ numAddressesOrSync } адрас Gmail у ${ MAIL_APP_NAME }.",
-        "Вы перасылаеце ${ numAddressesOrSync } адрасы Gmail у ${ MAIL_APP_NAME }.",
-        "Вы перасылаеце ${ numAddressesOrSync } адрасоў Gmail у ${ MAIL_APP_NAME }.",
-        "Вы перасылаеце ${ numAddressesOrSync } адрасоў Gmail у ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Вы падключылі ${ MAX_SYNC_PAID_USER } адрас Gmail. Спачатку адключыце адзін са сваіх падключаных уліковых запісаў, каб дадаць яшчэ адзін.",
         "Вы падключылі ${ MAX_SYNC_PAID_USER } адрасы Gmail. Спачатку адключыце адзін са сваіх падключаных уліковых запісаў, каб дадаць яшчэ адзін.",
@@ -4252,18 +4155,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "У вашага бясплатнага ўліковага запісу ${ MAIL_APP_NAME } абмежаваная ёмістасць сховішча і таму, удалося імпартаваць толькі самыя апошнія вашы лісты з Gmail."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Ваш тарыфны план падтрымлівае ${ MAX_SYNC_FREE_USER } адрас Gmail.",
-        "Ваш тарыфны план падтрымлівае ${ MAX_SYNC_FREE_USER } адрасы Gmail.",
-        "Ваш тарыфны план падтрымлівае ${ MAX_SYNC_FREE_USER } адрасоў Gmail.",
-        "Ваш тарыфны план падтрымлівае ${ MAX_SYNC_FREE_USER } адрасоў Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Ваш тарыфны план у сукупнасці падтрымлівае ${ MAX_SYNC_PAID_USER } адрас Gmail",
-        "Ваш тарыфны план агулам падтрымлівае ${ MAX_SYNC_PAID_USER } адрасы Gmail",
-        "Ваш тарыфны план у сукупнасці падтрымлівае ${ MAX_SYNC_PAID_USER } адрасоў Gmail",
-        "Ваш тарыфны план у сукупнасці падтрымлівае ${ MAX_SYNC_PAID_USER } адрасоў Gmail"
       ]
     },
     "description": {
@@ -5190,9 +5081,6 @@
       "Address could not be added.": [
         "Немагчыма дадаць адрас."
       ],
-      "Address is already added to your account": [
-        "Адрас ужо дададзены ў ваш уліковы запіс"
-      ],
       "Address primary private key not found": [
         "Асноўны закрыты ключ адраса не знойдзены"
       ],
@@ -5409,9 +5297,6 @@
       "No contacts found to import": [
         "Не знойдзены кантакты для імпартавання"
       ],
-      "No drive found to import": [
-        "Не знойдзены дыск для імпартавання"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Не знойдзена лістоў для імпартавання - уліковы запіс не мае ўваходных"
       ],
@@ -5459,9 +5344,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Плацяжы ў цяперашні час недаступны. Паўтарыце спробу пазней"
-      ],
-      "Permissions request failed.": [
-        "Збой запыту дазволаў."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Дадайце спосаб аплаты перад тым, як аднавіць сваю падпіску"
@@ -5606,12 +5488,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Назвы некаторых вашых метак перавышаюць максімальнае абмежаванне па колькасці сімвалаў ${ MAIL_APP_NAME }. Наладзьце імпартаванне, каб змяніць гэтыя назвы."
-      ],
-      "Something went wrong while converting the address": [
-        "Нешта пайшло не так пры пераўтварэнні адраса"
-      ],
-      "Something went wrong while creating the address": [
-        "Нешта пайшло не так пры стварэнні адраса"
       ],
       "Something went wrong while fetching available domains": [
         "Нешта пайшло не так пры атрыманні даступных даменаў"
@@ -6710,17 +6586,6 @@
         "Большасць праблем могуць быць хутка вырашаны з дапамогай нашых дапаможнікаў. Наша каманда заўсёды гатова дапамагчы, калі вы не можаце вырашыць праблему самастойна."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Аўтаматычна перасылаць"
-      ],
-      "Gmail messages to your inbox": [
-        "паведамленні Gmail у вашу паштовую скрыню"
-      ],
-      "Sign in with Google": [
-        "Увайсці праз Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Ужо ёсць уліковы запіс? ${ signIn }"
@@ -6803,9 +6668,6 @@
       "Event": [
         "Падзея"
       ],
-      "Good to know before you connect": [
-        "Варта ведаць перад падключэннем"
-      ],
       "IP address": [
         "IP-адрас"
       ],
@@ -6876,9 +6738,6 @@
       ],
       "Status": [
         "Статус"
-      ],
-      "Username": [
-        "Імя карыстальніка"
       ]
     },
     "Header for domain modal": {
@@ -7590,9 +7449,6 @@
       ],
       "(formerly Twitter)": [
         "(раней вядомы як Twitter)"
-      ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "Адрас электроннай пошты **${ emailAddress }** таксама выкарыстоўваецца для ўваходу ў асобны ўліковы запіс ${ BRAND_NAME } па-за межамі ${ MAIL_APP_NAME }."
       ],
       "**Enable automatic backups** for peace of mind": [
         "**Уключыць аўтаматычнае рэзерваванне** для душэўнага спакою"
@@ -8527,9 +8383,6 @@
       "here": [
         "тут"
       ],
-      "Here's what happens when you continue:": [
-        "Вось што адбудзецца, калі вы працягнеце:"
-      ],
       "High Priority": [
         "Высокі прыярытэт"
       ],
@@ -8857,12 +8710,6 @@
       "Next billing date": [
         "Дата наступнай аплаты:"
       ],
-      "Next time you sign in to your other account": [
-        "Наступны раз уваход будзе выкананы ў ваш іншы ўліковы запіс"
-      ],
-      "No addresses exist": [
-        "Няма адрасоў"
-      ],
       "No countries enabled": [
         "Няма ўключаных краін"
       ],
@@ -8889,9 +8736,6 @@
       ],
       "No single sign-on": [
         "Няма адзінага ўваходу"
-      ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "У вашым іншым уліковым запісе ${ BRAND_NAME } нічога не зменіцца."
       ],
       "Number of dedicated servers in the organization": [
         "Колькасць вылучаных сервераў у арганізацыі"
@@ -9493,9 +9337,6 @@
       "This file is too large to preview": [
         "Занадта вялікі файл для папярэдняга прагляду"
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Гэты адрас Gmail зарэгістраваны з іншым уліковым запісам ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ШІ ${ LUMO_SHORT_APP_NAME } і іншыя сэрвісы). Наша каманда працуе над тым, каб гэта падключэнне было бясшвовым. У цяперашні час вам неабходна выканаць некалькі крокаў."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Гэта фраза з 12 слоў, якую вам прапанавалі задаць."
       ],
@@ -9640,9 +9481,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Для абароны вашага падключэння да інтэрнэту, вам неабходна спампаваць і ўсталяваць праграму ${ VPN_APP_NAME } для вашай прылады і падключыцца да сервера."
       ],
-      "Today": [
-        "Сёння"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Папаўняйце свой уліковы запіс крэдытамі, якія вы можаце выкарыстоўваць для падпіскі на новы тарыфны план або падаўжэння свайго бягучага тарыфнага плана. Вы атрымліваеце адзін крэдыт за кожны выдаткаваны ${ i18nCurrency }."
       ],
@@ -9750,9 +9588,6 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Выкарыстоўвайце існуючую электронную пошту або стварыце бясплатны адрас з даменам ${ protonDomain }."
-      ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Выкарыстоўвайце некалькі адрасоў электроннай пошты з ${ MAIL_APP_NAME }. Дадайце новы адрас ${ BRAND_NAME } або падключыце іншы ўліковы запіс электроннай пошты, каб кіраваць усім з адной паштовай скрыні."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Выкарыстоўваць лепшы сервер у адпаведнасці з бягучай нагрузкай і размяшчэннем: ${ formattedBestServerName }"
@@ -10171,9 +10006,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "У вас не будзе магчымасці аднавіць заблакіраваныя даныя з дапамогай спампаваных файлаў аднаўлення. Гэта таксама адключыць аднаўленне з дапамогай даверанай прылады."
       ],
-      "You'll choose a new username": [
-        "Вы выберыце новае імя карыстальніка"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Вы атрымаеце ўзнагароду ў крэдытах праз 1 месяц пасля таго, як ваш сябар падпішацца на гадавы тарыфны план. Праз 2 месяцы можна разлічваць на ўзнагароду, калі ваш сябар падпішацца на месячны тарыфны план."
       ],
@@ -10188,9 +10020,6 @@
         "Пасля гэтага вам будзе выстаўляцца рахунак кожны ${ renewCycle } месяцы ў памеры ${ renewAmountStr }. Скасаваць можна ў любы час.",
         "Пасля гэтага вам будзе выстаўляцца рахунак кожны ${ renewCycle } месяцаў у памеры ${ renewAmountStr }. Скасаваць можна ў любы час.",
         "Пасля гэтага вам будзе выстаўляцца рахунак кожны ${ renewCycle } месяцаў у памеры ${ renewAmountStr }. Скасаваць можна ў любы час."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "З гэтага часу вы будзеце выкарыстоўваць яго для ўваходу. Гэта адзінае змяненне."
       ],
       "You're now signed in on your TV.": [
         "Вы ўвайшлі ў сістэму на сваім тэлевізары."
@@ -10254,9 +10083,6 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "Ваш бясплатны пробны перыяд уключае 1 вылучаны сервер."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Ваш Gmail падключаны да гэтага адраса ${ MAIL_APP_NAME }"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "З намі ваша інфармацыя ў бяспецы. Мы будзем звязвацца з вамі, толькі па меры неабходнасці, каб забяспечыць нашымі сэрвісамі."
@@ -10569,12 +10395,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Часова недаступна. Паспрабуйце яшчэ раз пазней.)"
       ],
-      "0 of 1 email address available": [
-        "Даступна 0 з 1 адраса электроннай пошты"
-      ],
-      "1 of 1 email address available": [
-        "Даступна 1 з 1 адраса электроннай пошты"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Бяспечна атрымлівайце доступ да ${ PASS_APP_NAME } з тэрмінала. Ідэальна пасуе для напісання сцэнарыяў, аўтаматызацыі і працоўных працэсаў распрацоўкі."
       ],
@@ -10712,6 +10532,9 @@
       ],
       "BTC amount": [
         "Сума BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Убудаваны аўтэнтыфікатар 2ФА"
       ],
       "Calendar": [
         "Каляндар"
@@ -11030,9 +10853,6 @@
       ],
       "Import to:": [
         "Імпартаваць у:"
-      ],
-      "Import your emails": [
-        "Імпартаванне вашых лістоў"
       ],
       "Include application logs in bug report": [
         "Уключыць журналы праграмы ў справаздачу аб памылцы"
@@ -11370,9 +11190,6 @@
       "Select an identity provider to start": [
         "Выберыце пастаўшчыка пасведчанняў, каб пачаць"
       ],
-      "Select which Gmail address to connect": [
-        "Выберыце, які адрас Gmail неабходна падключыць"
-      ],
       "Send crash reports": [
         "Адпраўляць справаздачы аб збоях"
       ],
@@ -11609,14 +11426,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Каму"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "Даступна адрасоў электроннай пошты ${ byoeAddressesAvailableCount } з ${ maxBYOEAddresses }",
-        "Даступна адрасоў электроннай пошты ${ byoeAddressesAvailableCount } з ${ maxBYOEAddresses }",
-        "Даступна адрасоў электроннай пошты ${ byoeAddressesAvailableCount } з ${ maxBYOEAddresses }",
-        "Даступна адрасоў электроннай пошты ${ byoeAddressesAvailableCount } з ${ maxBYOEAddresses }"
       ]
     },
     "Label for adding a new custom domain": {
@@ -12061,12 +11870,6 @@
       ],
       "5x Plus usage": [
         "Выкарыстанне 5x Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Доступ па API з аплатай у ${ credit } месячнага крэдыту"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Доступ па API з аплатай у ${ credit } месячнага крэдыту за карыстальніка"
       ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
@@ -16161,9 +15964,6 @@
       ],
       "Something went wrong": [
         "Нешта пайшло не так"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Адрас электроннай пошты **${ email }** ужо існуе як карыстальнік ${ BRAND_NAME }. Увядзіце адрас электроннай пошты карыстальніка ад вашага пастаўшчыка пасведчанняў."
       ]
     },
     "saml: Info": {
@@ -18136,9 +17936,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша сістэма больш не будзе аўтаматычна спаганяць з вас сродкі выкарыстоўваючы гэты спосаб аплаты, але ваша падпіска ўсё яшчэ будзе падаўжацца ў канцы перыяду аплаты. Вам усё роўна трэба рабіць гэта самастойна да завяршэння разліковага перыяду, калі вы захочаце панізіць або змяніць сваю падпіску. Звярніце ўвагу, што калі вы забудзеце зрабіць плацеж уручную і аўтаматычная аплата будзе адключана для ўсіх спосабаў аплаты, мы пакідаем за сабой права панізіць ваш уліковы запіс у аўтаматычным рэжыме, што прывядзе да страты многіх функцый."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша сістэма больш не будзе аўтаматычна спаганяць з вас сродкі выкарыстоўваючы гэты спосаб аплаты, але ваша падпіска ўсё яшчэ будзе падаўжацца ў канцы перыяду аплаты. Вам усё роўна трэба рабіць гэта самастойна да завяршэння разліковага перыяду, калі вы захочаце панізіць або змяніць сваю падпіску. Мы не зможам аўтаматычна панізіць ваш тарыфны план, бо калі вы перавысілі бясплатную квоту яго сховішча або выкарыстоўваеце іншыя платныя функцыі, то аўтаматычна выдаліць файлы, лісты або іншыя даныя будзе немагчыма. Калі вы адключыце аўтаматычную аплату, то не забывайце аплачваць падпіску свайго рахунку да даты завяршэння плацежнага перыяду, каб прадухіліць яго прыпыненне."
       ]
     },
     "Subscription saving": {
@@ -18858,9 +18655,6 @@
       "Amount due": [
         "Да аплаты"
       ],
-      "An address for each role": [
-        "Адрас для кожнай ролі"
-      ],
       "App": [
         "Праграма"
       ],
@@ -18908,9 +18702,6 @@
       ],
       "Bring ${ BRAND_NAME } to Work. Earn credits.": [
         "Пачніце карыстацца ${ BRAND_NAME } на працы і зарабіце крэдыты."
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Перанясіце свае лісты Gmail у ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Ці можаце вы атрымаць доступ да вашага сеанса ў браўзеры?"
@@ -18986,9 +18777,6 @@
       ],
       "Confirm": [
         "Пацвердзіць"
-      ],
-      "Connect a Gmail address": [
-        "Падключэнне адраса Gmail"
       ],
       "Connect apps and devices": [
         "Падключэнне праграм і прылад"
@@ -19407,9 +19195,6 @@
       "Groups": [
         "Групы"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Увага! Гэты Gmail звязаны з іншым уліковым запісам ${ BRAND_NAME }"
-      ],
       "Help and feedback": [
         "Даведка і зваротная сувязь"
       ],
@@ -19683,9 +19468,6 @@
       "Remove email": [
         "Выдаліць электронную пошту"
       ],
-      "Remove forwarding address": [
-        "Выдаліць адрас перасылкі"
-      ],
       "Remove recovery phone number": [
         "Выдаліць нумар тэлефона для аднаўлення доступу"
       ],
@@ -19766,9 +19548,6 @@
       ],
       "Select contact group": [
         "Выбар групы кантактаў"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Адпраўка і атрыманне лістоў Gmail з дапамогай ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Адправіць напаміны поштай?"

@@ -185,9 +185,6 @@
       "Choose my own password": [
         "Pumili ng aking sariling password"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "I-claim ang ${ BRAND_NAME } address"
-      ],
       "Claim it": [
         "I-claim ito"
       ],
@@ -233,14 +230,8 @@
       "Connect apps and devices": [
         "Ikonekta ang mga app at device"
       ],
-      "Connect Gmail address": [
-        "Kumonekta ng Gmail address"
-      ],
       "Connect to video conferencing": [
         "Kumonekta sa video conferencing"
-      ],
-      "Connect your email": [
-        "Kumonekta ng email"
       ],
       "Connected": [
         "Konektado"
@@ -560,9 +551,6 @@
       "Get more": [
         "Kumuha ng higit pa"
       ],
-      "Get more addresses": [
-        "Kumuha ng higit pang address"
-      ],
       "Get more licenses": [
         "Kumuha ng higit pang lisensya"
       ],
@@ -778,12 +766,6 @@
       ],
       "Or": [
         "O"
-      ],
-      "Or remove forwarding address": [
-        "O alisin ang forwarding address"
-      ],
-      "Or use a different Gmail address": [
-        "O gumamit ng ibang Gmail address"
       ],
       "Organization": [
         "Organisasyon"
@@ -1043,9 +1025,6 @@
       "Set up account recovery": [
         "I-set up ang pag-recover ng account"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "I-set up ang awtomatikong pag-forward mula sa Gmail"
-      ],
       "Set up email forwarding": [
         "I-set up ang pag-forward ng email"
       ],
@@ -1096,9 +1075,6 @@
       ],
       "Signing in": [
         "Nagsa-sign in"
-      ],
-      "Skip": [
-        "Laktawan"
       ],
       "Skip to main content": [
         "Laktawan at pumunta sa pangunahing nilalaman"
@@ -1240,9 +1216,6 @@
       ],
       "Use recovery code": [
         "Gamitin ang recovery code"
-      ],
-      "Use this Gmail address": [
-        "Gamitin ang Gmail address na ito"
       ],
       "Use your current email instead": [
         "Gamitin na lang ang kasalukuyang email"
@@ -1586,26 +1559,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Idi-disconnect nito ang lahat ng router at client na gumagamit ng sertipikong ito."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Inbox ni ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "5 tracker ang inalis"
-      ],
-      "Auto forwarded": [
-        "Awtomatikong na-forward"
-      ],
-      "Email received": [
-        "Natanggap na email"
-      ],
-      "Encrypted": [
-        "Naka-encrypt"
-      ],
-      "New email": [
-        "Bagong email"
       ]
     },
     "Assistant toggle": {
@@ -2182,8 +2135,15 @@
         "Subtotal para sa ${ cycle } buwan",
         "Subtotal para sa ${ cycle } na buwan"
       ],
+      "Summary": [
+        "Buod"
+      ],
       "Total": [
         "Kabuuan"
+      ],
+      "Total for ${ cycle } month": [
+        "Kabuuan para sa ${ cycle } buwan",
+        "Kabuuan para sa ${ cycle } na buwan"
       ]
     },
     "Collapsible tooltip": {
@@ -3418,9 +3378,6 @@
       "Available storage: ${ storageText }": [
         "Available storage: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "I-block ang kakayahan ng Google na i-profile ka. Hindi makikita ng Gmail ang mga ginagawa mo sa ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Ilipat ang email, mga kaganapan sa kalendaryo, at mga contact mula sa ibang provider."
       ],
@@ -3508,9 +3465,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Mukhang may mga pangkat ang listahan ng contact na ini-import mo. Pakisuri kung paano dapat i-import ang mga pangkat na ito."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Panatilihing hiwalay ang iba't ibang bahagi ng buhay at organisado ang inbox gamit ang mga karagdagang address."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Panatilihing ligtas ang iyong team habang on the go gamit ang aming mga app para sa web, iOS, Android, Windows, Mac, at Linux."
       ],
@@ -3535,9 +3489,6 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Kapag na-disconnect na, hindi ka na makakapagpadala o makakatanggap ng mga email gamit ang ${ address.Email } sa ${ BRAND_NAME }. Darating pa rin sa Gmail ang mga email na ipinadala sa address na ito, ngunit hindi sa ${ MAIL_APP_NAME }."
       ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Basahin, mag-reply, at manatiling nakatutok sa Gmail mula sa loob ng ${ MAIL_APP_NAME }"
-      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "I-set up ang mga account para sa lahat ng user at imbitahan silang sumali sa ${ BRAND_NAME }."
       ],
@@ -3552,13 +3503,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Maaaring mangyari ito kung naalis ang mga pahintulot o nabago ang password."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Para kumonekta ng ibang Gmail address, alisin ang mga dagdag na Gmail address na nag-i-forward sa ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Upang kumonekta ng hanggang ${ MAX_SYNC_PAID_USER } na Gmail address, i-upgrade sa ${ planName }.",
-        "Upang kumonekta ng hanggang ${ MAX_SYNC_PAID_USER } na Gmail address, i-upgrade sa ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Para magpatuloy sa pagtanggap at pag-ipadala ng mga mensahe sa Gmail sa ${ BRAND_NAME }, pakikonektahin muli ang account."
@@ -3593,20 +3537,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "I-pa-pause ang mga i-import sa 80% ng storage upang maglaan ng espasyo para sa mga bagong mensahe."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "I-import namin ang iyong mga lumang email at isi-sync ang mga bagong mensahe mula sa Gmail sa hinaharap"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Sinimulan na ang pag-import ng mga email mula sa Gmail. Ipaaalam kapag tapos na."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ikinalulungkot na makita ang pag-alis. Kung may oras, lubos na pasasalamatan kung maibabahagi ang dahilan ng pag-kanselahin. Ang feedback ay nakakatulong upang mapabuti ang ${ BRAND_NAME } para sa lahat."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "May Gmail address na i-forward sa ${ MAIL_APP_NAME }. Kumonekta sa ibaba upang ipadala at tumanggap ng email nang direkta mula sa ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "May mga Gmail address na nag-i-forward sa ${ MAIL_APP_NAME }. Kumonekta ng isa sa ibaba para ipadala at tumanggap ng email nang direkta mula sa ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Maaari kang mag-import ng mga kaganapan sa iCal format (ICS file). Ang file ay dapat may maximum na laki na ${ MAX_IMPORT_FILE_SIZE_STRING } at may hanggang ${ MAX_IMPORT_EVENTS_STRING } na kaganapan. Kung mas malaki ang iyong file, hatiin ito sa mas maliliit na file."
@@ -3623,10 +3558,6 @@
       "You can reconnect this address at any time.": [
         "Maaari mong i-reconnect ang address na ito anumang oras."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "I-forward ang ${ numAddressesOrSync } Gmail address sa ${ MAIL_APP_NAME }.",
-        "I-forward ang ${ numAddressesOrSync } Gmail address sa ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Nakakonekta ka na ng ${ MAX_SYNC_PAID_USER } Gmail address. Upang magdagdag ng isa pa, huwag munang paganahin ang isa sa iyong mga nakakonektang account.",
         "Nakakonekta ka na ng ${ MAX_SYNC_PAID_USER } na Gmail address. Upang magdagdag ng isa pa, huwag munang paganahin ang isa sa iyong mga nakakonektang account."
@@ -3639,14 +3570,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ang libreng account na ${ MAIL_APP_NAME } ay may limitadong storage, kaya i-import lamang ang mga pinakabagong email mula sa Gmail."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Suporta ng plano ang ${ MAX_SYNC_FREE_USER } Gmail address.",
-        "Suporta ng plano ang ${ MAX_SYNC_FREE_USER } Gmail address."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Suporta ng plano ang kabuuang ${ MAX_SYNC_PAID_USER } Gmail address",
-        "Sinusuportahan ng plano ang kabuuang ${ MAX_SYNC_PAID_USER } Gmail address"
       ]
     },
     "description": {
@@ -4538,9 +4461,6 @@
       "Address could not be added.": [
         "Hindi maidagdag ang address."
       ],
-      "Address is already added to your account": [
-        "Ang address ay naidagdag na sa account"
-      ],
       "Address primary private key not found": [
         "Hindi mahanap ang pangunahing pribadong key ng address"
       ],
@@ -4739,9 +4659,6 @@
       "No contacts found to import": [
         "Walang nakitang contact na mai-import"
       ],
-      "No drive found to import": [
-        "Walang nakitang drive na mai-import"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Walang nakitang email na mai-import - walang inbox ang account"
       ],
@@ -4786,9 +4703,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Kasalukuyang hindi available ang mga pagbabayad, pakisubukang muli mamaya"
-      ],
-      "Permissions request failed.": [
-        "Nabigo ang kahilingan sa mga pahintulot."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Mangyaring magdagdag ng paraan ng pagbabayad bago i-reactivate ang subscription"
@@ -4911,12 +4825,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Lumampas ang ilan sa mga pangalan ng iyong label sa limitasyon ng character ng ${ MAIL_APP_NAME }. I-customize ang import para i-edit ang mga pangalang ito."
-      ],
-      "Something went wrong while converting the address": [
-        "Nagkaroon ng mali habang kino-convert ang address"
-      ],
-      "Something went wrong while creating the address": [
-        "Nagkaroon ng problema habang ginagawa ang address"
       ],
       "Something went wrong while fetching available domains": [
         "May naganap na error habang kinukuha ang mga available na domain"
@@ -5899,17 +5807,6 @@
         "Maraming isyu ang maaaring mabilis na malutas sa tulong ng aming mga gabay sa tulong. Kung kailangan mo ng higit pang suporta, narito ang aming team para tumulong."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Awtomatikong i-forward"
-      ],
-      "Gmail messages to your inbox": [
-        "Mga mensahe sa Gmail patungo sa inbox"
-      ],
-      "Sign in with Google": [
-        "Mag-sign in gamit ang Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Mayroon nang account? ${ signIn }"
@@ -6060,9 +5957,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Username"
       ]
     },
     "Header for domain modal": {
@@ -7783,9 +7677,6 @@
       "Next billing date": [
         "Susunod na petsa ng billing"
       ],
-      "No addresses exist": [
-        "Walang address na umiiral"
-      ],
       "No countries enabled": [
         "Walang pinaganang bansa"
       ],
@@ -8587,8 +8478,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Gumamit ng paraan ng pag-recover upang huwag paganahin ang mga method ng two-factor authentication."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Gumamit ng maramihang email address sa ${ MAIL_APP_NAME }. Magdagdag ng bagong address sa ${ BRAND_NAME } o kumonekta ng isa pang email account upang pamahalaan ang lahat mula sa isang inbox."
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Gumamit ng email na mayroon ka na o gumawa ng libreng ${ protonDomain } address."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Gamitin ang pinakamahusay na server ayon sa kasalukuyang load at posisyon: ${ formattedBestServerName }"
@@ -9305,12 +9196,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Pansamantalang hindi available. Pakitingnan muli mamaya.)"
       ],
-      "0 of 1 email address available": [
-        "0 sa 1 email address ang available"
-      ],
-      "1 of 1 email address available": [
-        "1 ng 1 email address ang available"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "I-access ang ${ PASS_APP_NAME } nang ligtas mula sa terminal, mainam para sa scripting, automation, at development workflow."
       ],
@@ -9433,6 +9318,9 @@
       ],
       "BTC amount": [
         "Halaga ng BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Built-in na 2FA authenticator"
       ],
       "Calendar": [
         "Kalendaryo"
@@ -9737,9 +9625,6 @@
       ],
       "Import to:": [
         "I-import sa:"
-      ],
-      "Import your emails": [
-        "I-import ang iyong mga email"
       ],
       "Include application logs in bug report": [
         "Isama ang mga application log sa ulat ng bug"
@@ -10047,9 +9932,6 @@
       "Select an identity provider to start": [
         "Pumili ng identity provider upang magsimula"
       ],
-      "Select which Gmail address to connect": [
-        "Piliin ang Gmail address na ikokonekta"
-      ],
       "Send crash reports": [
         "Ipadala ang mga ulat ng pag-crash"
       ],
@@ -10255,12 +10137,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Sa"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } sa ${ maxBYOEAddresses } email address ang available",
-        "${ byoeAddressesAvailableCount } sa ${ maxBYOEAddresses } na email address ang available"
       ]
     },
     "Label for adding a new custom domain": {
@@ -14217,9 +14093,6 @@
       ],
       "Something went wrong": [
         "Nagkaroon ng problema"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Umiiral na ang email address na **${ email }** bilang user ng ${ BRAND_NAME }. Pakilagay ang email address ng isang user mula sa iyong Identity Provider."
       ]
     },
     "saml: Info": {
@@ -15971,9 +15844,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Hindi ka na sisingilin ng aming system nang automatic gamit ang paraan ng pagbabayad na ito, ngunit magre-renew pa rin ang iyong subscription sa pagtatapos ng siklo ng pagsingil. Kung gusto mong i-downgrade o baguhin ang iyong subscription, kailangan mo pa ring gawin ito nang mag-isa bago matapos ang panahon ng pagsingil. Bukod pa rito, kung nakalimutan mong magbayad nang manu-mano at hindi pinagana ang auto-pay para sa lahat ng paraan ng pagbabayad, maaari naming i-auto-downgrade ang iyong account na magreresulta sa pagkawala ng maraming feature."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Hindi ka na sisingilin ng aming system nang automatic gamit ang paraan ng pagbabayad na ito, ngunit magre-renew pa rin ang iyong subscription sa pagtatapos ng siklo ng pagsingil. Kung gusto mong i-downgrade o baguhin ang iyong subscription, kailangan mo pa ring gawin ito nang mag-isa bago matapos ang panahon ng pagsingil. Hindi ka namin maaaring i-auto-downgrade dahil kung lampas ka na sa quota ng storage ng Free plan o gumagamit ng iba pang mga bayad na feature, hindi kami maaaring mag-auto delete ng mga file, email, o iba pang data para sa iyo. Kung hindi mo papaganahin ang awtomatikong pagbabayad, tandaang bayaran ang iyong susunod na invoice ng subscription bago ang takdang petsa upang maiwasan ang pagsususpinde ng account."
       ]
     },
     "Subscription saving": {
@@ -16620,9 +16490,6 @@
       "Amount due": [
         "Halagang babayaran"
       ],
-      "An address for each role": [
-        "Isang address para sa bawat tungkulin"
-      ],
       "App": [
         "App"
       ],
@@ -16667,9 +16534,6 @@
       ],
       "Block trackers and malware": [
         "I-block ang mga tracker at malware"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Ilipat ang Gmail sa ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Maaari mo bang i-access ang iyong session sa browser?"
@@ -16733,9 +16597,6 @@
       ],
       "Confirm": [
         "Kumpirmahin"
-      ],
-      "Connect a Gmail address": [
-        "Kumonekta ng Gmail address"
       ],
       "Connect apps and devices": [
         "Ikonekta ang mga app at device"
@@ -17368,9 +17229,6 @@
       "Remove email": [
         "Alisin ang email"
       ],
-      "Remove forwarding address": [
-        "Alisin ang forwarding address"
-      ],
       "Remove recovery phone number": [
         "Alisin ang recovery phone number"
       ],
@@ -17442,9 +17300,6 @@
       ],
       "Select contact group": [
         "Piliin ang grupo ng contact"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Magpadala at tumanggap ng Gmail gamit ang ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Magpadala ng mga paalala sa email?"

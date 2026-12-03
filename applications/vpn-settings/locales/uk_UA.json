@@ -196,9 +196,6 @@
       "Choose my own password": [
         "Обрати власний пароль"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Зареєструвати адресу ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Вказати її"
       ],
@@ -244,14 +241,8 @@
       "Connect apps and devices": [
         "Підключіть програми та пристрої"
       ],
-      "Connect Gmail address": [
-        "Підключити адресу Gmail"
-      ],
       "Connect to video conferencing": [
         "Підключіться до відеоконференцій"
-      ],
-      "Connect your email": [
-        "Підключіть свою електронну пошту"
       ],
       "Connected": [
         "Під'єднано"
@@ -589,9 +580,6 @@
       "Get more": [
         "Отримати більше"
       ],
-      "Get more addresses": [
-        "Отримати більше адрес"
-      ],
       "Get more licenses": [
         "Отримати більше ліцензій"
       ],
@@ -816,12 +804,6 @@
       ],
       "Or": [
         "Або"
-      ],
-      "Or remove forwarding address": [
-        "Або вилучіть адресу пересилання"
-      ],
-      "Or use a different Gmail address": [
-        "Або використовувати іншу адресу Gmail"
       ],
       "Organization": [
         "Організація"
@@ -1090,9 +1072,6 @@
       "Set up account recovery": [
         "Налаштувати відновлення облікового запису"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Налаштувати автопересилання з Gmail"
-      ],
       "Set up email forwarding": [
         "Налаштувати пересилання пошти"
       ],
@@ -1143,9 +1122,6 @@
       ],
       "Signing in": [
         "Виконується вхід"
-      ],
-      "Skip": [
-        "Пропустити"
       ],
       "Skip to main content": [
         "Перейти до основного вмісту"
@@ -1200,6 +1176,9 @@
       ],
       "Test SAML configuration": [
         "Протестувати налаштування SAML"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Перемкнути ${ LUMO_SHORT_APP_NAME }"
       ],
       "Top up": [
         "Поповнити"
@@ -1288,9 +1267,6 @@
       "Use recovery code": [
         "Використати код відновлення"
       ],
-      "Use this Gmail address": [
-        "Використовувати цю адресу Gmail"
-      ],
       "Use your current email instead": [
         "Використати натомість вашу поточну адресу е-пошти"
       ],
@@ -1329,9 +1305,6 @@
       ],
       "View all reports": [
         "Переглянути всі звіти"
-      ],
-      "View guide": [
-        "Переглянути посібник"
       ],
       "View invoice": [
         "Переглянути рахунок"
@@ -1488,6 +1461,12 @@
       ],
       "Domains": [
         "Домени"
+      ],
+      "Managed Service Provider": [
+        "Постачальник керованих сервісів"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Організації з додатком Managed Service Provider можуть створювати дочірні організації та керувати ними."
       ],
       "Servers": [
         "Сервери"
@@ -1659,26 +1638,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Це від'єднає всі маршрутизатори та клієнти, котрі використовують цей сертифікат."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Поштова скринька ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "Вилучено 5 елементів стеження"
-      ],
-      "Auto forwarded": [
-        "Автоматично переслано"
-      ],
-      "Email received": [
-        "Лист отримано"
-      ],
-      "Encrypted": [
-        "Зашифровано"
-      ],
-      "New email": [
-        "Новий лист"
       ]
     },
     "Assistant toggle": {
@@ -2268,6 +2227,9 @@
         "${ users } користувачів",
         "${ users } користувача"
       ],
+      "Amount due": [
+        "Сума до сплати"
+      ],
       "Subtotal": [
         "Проміжний підсумок"
       ],
@@ -2277,8 +2239,17 @@
         "Проміжний підсумок за ${ cycle } місяців",
         "Проміжний підсумок за ${ cycle } місяця"
       ],
+      "Summary": [
+        "Підсумок"
+      ],
       "Total": [
         "Усього"
+      ],
+      "Total for ${ cycle } month": [
+        "Разом за ${ cycle } місяць",
+        "Разом за ${ cycle } місяці",
+        "Разом за ${ cycle } місяців",
+        "Разом за ${ cycle } місяців"
       ]
     },
     "Collapsible tooltip": {
@@ -3517,9 +3488,6 @@
       "Available storage: ${ storageText }": [
         "Доступне сховище: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Заблокуйте можливість Google аналізувати ваші дані. Gmail не бачитиме, що ви робите в ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Перенесіть свою електронну пошту, події календаря та контакти від іншого постачальника."
       ],
@@ -3607,9 +3575,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Схоже, що список контактів, який ви імпортуєте, містить групи. Перегляньте, як ці групи повинні бути імпортовані."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Тримайте різні частини свого життя окремо, а поштову скриньку організуйте за допомогою додаткових адрес."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Захистіть свою команду в дорозі за допомогою наших програм для вебу, iOS, Android, Windows, Mac і Linux."
       ],
@@ -3634,9 +3599,6 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Після від'єднання ви більше не зможете надсилати або отримувати листи як ${ address.Email } у ${ BRAND_NAME }. Листи, надіслані на цю адресу, все одно надходитимуть у Gmail, але не в ${ MAIL_APP_NAME }."
       ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Читайте, відповідайте та керуйте Gmail безпосередньо в ${ MAIL_APP_NAME }"
-      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Налаштуйте облікові записи для всіх користувачів і запросіть їх приєднатися до ${ BRAND_NAME }."
       ],
@@ -3651,15 +3613,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Це може статися, якщо дозволи було вилучено або ваш пароль змінився."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Щоб під'єднати іншу адресу Gmail, спочатку вилучіть додаткові адреси Gmail, з яких налаштовано пересилання до ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Щоб під'єднати до ${ MAX_SYNC_PAID_USER } адресу Gmail, покращте тарифний план до ${ planName }.",
-        "Щоб під'єднати до ${ MAX_SYNC_PAID_USER } адрес Gmail, покращте тарифний план до ${ planName }.",
-        "Щоб під'єднати до ${ MAX_SYNC_PAID_USER } адрес Gmail, покращте тарифний план до ${ planName }.",
-        "Щоб під'єднати до ${ MAX_SYNC_PAID_USER } адреси Gmail, покращте тарифний план до ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Щоб і надалі отримувати й надсилати повідомлення Gmail у ${ BRAND_NAME }, повторно підключіть свій обліковий запис."
@@ -3694,20 +3647,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Ми призупинимо імпорт, коли сховище буде заповнено на 80%, щоб зберегти місце для нових повідомлень."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Ми імпортуємо ваші старі листи та синхронізуватимемо нові повідомлення з Gmail надалі"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Ми почали імпортувати ваші електронні листи з Gmail. Ми повідомимо вас, коли процес завершиться."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Нам прикро, що ви йдете. Якщо у вас є хвилинка, ми будемо дуже вдячні почути причину, чому ви хочете скасувати передплату. Ваш відгук допомагає нам зробити ${ BRAND_NAME } кращим для кожного."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "У вас уже є адреса Gmail, з якої налаштовано пересилання до ${ MAIL_APP_NAME }. Підключіть її нижче, щоб надсилати й отримувати електронні листи безпосередньо з ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "У вас уже є адреси Gmail, з яких налаштовано пересилання до ${ MAIL_APP_NAME }. Підключіть одну з них нижче, щоб надсилати й отримувати електронні листи безпосередньо з ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Ви можете імпортувати події в форматі iCal (файл ICS). Максимальний розмір файлу повинен бути ${ MAX_IMPORT_FILE_SIZE_STRING } та містити до ${ MAX_IMPORT_EVENTS_STRING } подій. Якщо ваш файл більший, розділіть його на менші файли."
@@ -3724,12 +3668,6 @@
       "You can reconnect this address at any time.": [
         "Ви можете знову під'єднати цю адресу в будь-який час."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Ви пересилаєте ${ numAddressesOrSync } адресу Gmail до ${ MAIL_APP_NAME }.",
-        "Ви пересилаєте ${ numAddressesOrSync } адреси Gmail до ${ MAIL_APP_NAME }.",
-        "Ви пересилаєте ${ numAddressesOrSync } адрес Gmail до ${ MAIL_APP_NAME }.",
-        "Ви пересилаєте ${ numAddressesOrSync } адреси Gmail до ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Ви під'єднали ${ MAX_SYNC_PAID_USER } адресу Gmail. Щоб додати іншу, спочатку вимкніть один із під'єднаних облікових записів.",
         "Ви під'єднали ${ MAX_SYNC_PAID_USER } адреси Gmail. Щоб додати іншу, спочатку вимкніть один із під'єднаних облікових записів.",
@@ -3744,18 +3682,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ваш безкоштовний обліковий запис ${ MAIL_APP_NAME } має обмежений обсяг сховища, тому ми імпортуємо лише ваші найновіші електронні листи з Gmail."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Ваш тарифний план підтримує ${ MAX_SYNC_FREE_USER } адресу Gmail.",
-        "Ваш тарифний план підтримує ${ MAX_SYNC_FREE_USER } адреси Gmail.",
-        "Ваш тарифний план підтримує ${ MAX_SYNC_FREE_USER } адрес Gmail.",
-        "Ваш тарифний план підтримує ${ MAX_SYNC_FREE_USER } адреси Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Ваш тарифний план загалом підтримує ${ MAX_SYNC_PAID_USER } адресу Gmail",
-        "Ваш тарифний план загалом підтримує ${ MAX_SYNC_PAID_USER } адреси Gmail",
-        "Ваш тарифний план загалом підтримує ${ MAX_SYNC_PAID_USER } адрес Gmail",
-        "Ваш тарифний план загалом підтримує ${ MAX_SYNC_PAID_USER } адреси Gmail"
       ]
     },
     "description": {
@@ -4661,9 +4587,6 @@
       "Address could not be added.": [
         "Не вдалося додати адресу."
       ],
-      "Address is already added to your account": [
-        "Адресу вже додано до вашого облікового запису"
-      ],
       "Address primary private key not found": [
         "Основний приватний ключ адреси не знайдено"
       ],
@@ -4693,6 +4616,9 @@
       ],
       "Company name or personal name is required": [
         "Необхідно вказати назву компанії або особисте ім'я"
+      ],
+      "Could not grant access to the organization key": [
+        "Не вдалося надати доступ до ключа організації"
       ],
       "Couldn't load invoices. Please try again later.": [
         "Не вдалося завантажити рахунки-фактури. Будь ласка, спробуйте ще раз пізніше."
@@ -4868,9 +4794,6 @@
       "No contacts found to import": [
         "Не знайдено контактів для імпортування"
       ],
-      "No drive found to import": [
-        "Не знайдено диска для імпортування"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Не знайдено електронних листів для імпортування - обліковий запис не має вхідних"
       ],
@@ -4915,9 +4838,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Зараз неможливо виконати оплату. Спробуйте знову пізніше"
-      ],
-      "Permissions request failed.": [
-        "Помилка запиту дозволів."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Будь ласка, додайте спосіб оплати перед повторною активацією вашої передплати"
@@ -5044,12 +4964,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Назви деяких ваших міток перевищують обмеження кількості символів ${ MAIL_APP_NAME }. Будь ласка, налаштуйте імпорт для зміни цих назв."
-      ],
-      "Something went wrong while converting the address": [
-        "Під час конвертації адреси сталася помилка"
-      ],
-      "Something went wrong while creating the address": [
-        "Під час створення адреси сталася помилка"
       ],
       "Something went wrong while fetching available domains": [
         "Під час отримання доступних доменів сталася помилка"
@@ -6080,17 +5994,6 @@
         "Багато проблем можна швидко вирішити за допомогою наших інструкцій. Якщо вам потрібна додаткова підтримка, наша команда завжди готова допомогти."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Автоматичне пересилання"
-      ],
-      "Gmail messages to your inbox": [
-        "повідомлень Gmail до вашої скриньки"
-      ],
-      "Sign in with Google": [
-        "Увійти за допомогою Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Уже маєте обліковий запис? ${ signIn }"
@@ -6243,9 +6146,6 @@
       ],
       "Status": [
         "Стан"
-      ],
-      "Username": [
-        "Ім'я користувача"
       ]
     },
     "Header for domain modal": {
@@ -6961,6 +6861,9 @@
         "+${ invisibleCount } ще",
         "+${ invisibleCount } ще"
       ],
+      "1 vault per user": [
+        "1 сховище на користувача"
+      ],
       "2FA disabled": [
         "Двофакторна автентифікація вимкнена"
       ],
@@ -7447,6 +7350,9 @@
       "Disabling the data backup on this device will prevent you from automatically unlocking your encrypted data after a password reset.": [
         "Вимкнення резервного копіювання даних на цьому пристрої завадить автоматичному розблокуванню ваших зашифрованих даних після скидання пароля."
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Знижки базуються на стандартній місячній ціні. Вашу підписку буде продовжено за стандартною річною ціною після завершення платіжного циклу."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Відкрийте для себе нові функції, які стали доступними, та почніть користуватися ними просто зараз!"
       ],
@@ -7467,6 +7373,9 @@
       ],
       "Do NOT forget this password. If you forget it, you will not be able to manage your organization.": [
         "ЗАПАМ'ЯТАЙТЕ цей пароль. Якщо ви його забудете, то не зможете керувати своєю організацією."
+      ],
+      "Do you remember your password?": [
+        "Ви пам’ятаєте свій пароль?"
       ],
       "Do you want to revoke all other sessions than the current one?": [
         "Хочете відкликати всі інші сеанси, окрім поточного?"
@@ -7816,6 +7725,9 @@
       "If you lose your two-factor-enabled device, these codes can be used instead of the 6-digit two-factor authentication code to sign in to your account. Each code can only be used once.": [
         "Якщо ви втратите свій пристрій двоетапної перевірки, можна скористатися цими кодами замість 6-значного коду перевірки для входу в обліковий запис. Кожен код можна використати лише один раз."
       ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Якщо ви втратили доступ до свого застосунку-автентифікатора, можете скористатися одним із 16 резервних кодів відновлення, наданих під час налаштування двофакторної автентифікації. ${ learnMoreLink }"
+      ],
       "If you recently reset your password, you can ${ recoveryMethodLink } to unlock your data. If this is due to an old password reset, you can stop the message from showing again.": [
         "Якщо ви нещодавно скинули свій пароль, ви можете скористатися посиланням ${ recoveryMethodLink }, щоб розблокувати свої дані. Якщо це сталося через старе скидання пароля, ви можете зупинити повторне відображення повідомлення."
       ],
@@ -8073,9 +7985,6 @@
       ],
       "Next billing date": [
         "Дата наступного виставлення рахунку"
-      ],
-      "No addresses exist": [
-        "Немає адрес"
       ],
       "No countries enabled": [
         "Країни не увімкнені"
@@ -8812,9 +8721,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Щоб захистити своє з'єднання з інтернетом, завантажте та встановіть програму ${ VPN_APP_NAME } для вашого пристрою і під'єднайтеся до сервера."
       ],
-      "Today": [
-        "Сьогодні"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Поповніть свій рахунок кредитом, який ви зможете використати для передплати нового тарифного плану чи поновлення поточного плану. Ви отримаєте один кредит за кожен витрачений ${ i18nCurrency }."
       ],
@@ -8917,8 +8823,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Використовуйте метод відновлення, щоб вимкнути методи двофакторної автентифікації."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Використовуйте кілька адрес електронної пошти в ${ MAIL_APP_NAME }. Додайте нову адресу ${ BRAND_NAME } або підключіть інший обліковий запис електронної пошти, щоб керувати всім з однієї скриньки."
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Використайте наявну електронну пошту або створіть безкоштовну адресу ${ protonDomain }."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Використовуйте найкращий сервер відповідно до поточного навантаження та розташування: ${ formattedBestServerName }"
@@ -9021,6 +8927,9 @@
       ],
       "We use 3-D Secure to protect your payments": [
         "Ми використовуємо 3-D Secure для захисту ваших платежів"
+      ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Ми перенаправимо вас до ${ IDEAL_WERO_BRAND_NAME } у новій вкладці браузера, щоб завершити цю транзакцію. Якщо ви використовуєте блокувальники спливних вікон, будь ласка, вимкніть їх, щоб продовжити."
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Ми перенаправимо вас на PayPal на новій вкладці браузера для завершення цієї транзакції. Якщо ви користуєтесь блокувальниками вмісту, вимкніть їх перед продовженням."
@@ -9674,12 +9583,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Тимчасово недоступно. Повторіть спробу пізніше.)"
       ],
-      "0 of 1 email address available": [
-        "Доступно 0 з 1 адреси електронної пошти"
-      ],
-      "1 of 1 email address available": [
-        "Доступна 1 з 1 адреси електронної пошти"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Отримуйте безпечний доступ до ${ PASS_APP_NAME } з терміналу — ідеально для сценаріїв, автоматизації та процесів розробки."
       ],
@@ -9802,6 +9705,9 @@
       ],
       "BTC amount": [
         "Сума в BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Вбудований автентифікатор 2FA"
       ],
       "Calendar": [
         "Календар"
@@ -10112,9 +10018,6 @@
       "Import to:": [
         "Імпортувати до:"
       ],
-      "Import your emails": [
-        "Імпортувати ваші листи"
-      ],
       "Include application logs in bug report": [
         "Додати журнали програми до звіту про помилку"
       ],
@@ -10421,9 +10324,6 @@
       "Select an identity provider to start": [
         "Виберіть постачальника ідентифікації, щоб почати"
       ],
-      "Select which Gmail address to connect": [
-        "Виберіть, яку адресу Gmail підключити"
-      ],
       "Send crash reports": [
         "Надсилати звіти про збої"
       ],
@@ -10631,14 +10531,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Кому"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "Доступна ${ byoeAddressesAvailableCount } з ${ maxBYOEAddresses } адрес електронної пошти",
-        "Доступні ${ byoeAddressesAvailableCount } з ${ maxBYOEAddresses } адрес електронної пошти",
-        "Доступно ${ byoeAddressesAvailableCount } з ${ maxBYOEAddresses } адрес електронної пошти",
-        "Доступно ${ byoeAddressesAvailableCount } з ${ maxBYOEAddresses } адрес електронної пошти"
       ]
     },
     "Label for adding a new custom domain": {
@@ -10877,6 +10769,9 @@
       "Pay invoice": [
         "Сплатити рахунок"
       ],
+      "Pay it": [
+        "Оплатити це"
+      ],
       "Privacy policy": [
         "Політика приватності"
       ],
@@ -11080,12 +10975,6 @@
       ],
       "5x Plus usage": [
         "Використання 5x Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Доступ до API з щомісячним лімітом у розмірі ${ credit }"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Доступ до API з ${ credit } кредиту на місяць на кожного користувача"
       ],
       "Everything in Basic, and:": [
         "Усе, що в Basic, а також:"
@@ -11598,6 +11487,9 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } та ${ PROTON_SENTINEL_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } письмовий асистент з розширеним доступом"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } — помічник у написанні текстів з обмеженим доступом"
@@ -12665,6 +12557,11 @@
         "Контрольний список відновлення"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Тепер ви маєте доступ до нового ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Notification": {
       "${ reason } has been disabled": [
         "${ reason } вимкнено"
@@ -12790,6 +12687,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Остання можливість отримати знижку 80% на перший місяць ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Остання можливість отримати перший місяць ${ plan } за цією ціною."
+      ],
       "Last day to save": [
         "Останній день для заощадження"
       ],
@@ -12891,6 +12791,12 @@
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " відвідайте наш ${ helpCenterLink } або ${ contactSupportLink }."
       ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Додати спосіб оплати**, щоб і далі користуватися всіма функціями після завершення пробного періоду."
+      ],
+      "Add a payment method": [
+        "Додати спосіб оплати"
+      ],
       "Cancel anytime before ${ cancelDate }.": [
         "Скасуйте будь-коли до ${ cancelDate }."
       ],
@@ -12911,6 +12817,9 @@
       ],
       "Once your full subscription starts...": [
         "Коли почнеться дія повної передплати..."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "Ви можете скасувати протягом 30 днів і отримати пропорційне відшкодування."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Ви все одно можете скасувати передплату протягом 30 днів і отримати пропорційне відшкодування."
@@ -13384,6 +13293,9 @@
       "Billing Country": [
         "Країна платника"
       ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Переходячи, ви погоджуєтеся з нашими ${ termsLink }."
+      ],
       "Card number": [
         "Номер картки"
       ],
@@ -13425,6 +13337,9 @@
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
         "Спосіб оплати потрібен для активації передплати після закінчення пробного періоду."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Перехід на інший план неможливий з таких причин:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "Будь ласка, спочатку активуйте свою підписку, щоб зменшити кількість доповнень."
@@ -13545,6 +13460,9 @@
       "Invalid security code": [
         "Неправильний код безпеки"
       ],
+      "Please enter the account holder name": [
+        "Будь ласка, введіть ім’я власника облікового запису"
+      ],
       "Something went wrong. Please try again later.": [
         "Щось пішло не так. Будь ласка, спробуйте ще раз пізніше."
       ],
@@ -13560,12 +13478,22 @@
         "Щось пішло не так. Перевірка Google Pay не вдалася."
       ]
     },
+    "Payments.iDEAL": {
+      "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
+        "Підтверджуючи, ви уповноважуєте ${ BRAND_NAME } та Stripe, нашого постачальника платіжних послуг, стягувати майбутні платежі за вашу підписку з цього банківського рахунку за допомогою прямого дебетування SEPA, а ваш банк - списувати ці платежі. Ваш перший платіж здійснюється зараз через ${ IDEAL_WERO_BRAND_NAME }. Ваш план автоматично поновлюється, доки ви його не скасуєте; ми повідомлятимемо вас перед кожним стягненням. Щодо стягнень за прямим дебетуванням, ви можете вимагати повернення коштів від свого банку протягом 8 тижнів з дати списання, відповідно до умов вашої угоди з банком. Це не стосується платежу через ${ IDEAL_WERO_BRAND_NAME }, який ви здійснюєте зараз."
+      ]
+    },
     "Payments.info": {
       "Credit for the unused portion of your previous plan subscription": [
         "Кредит за невикористану частину передплати вашого попереднього тарифного плану"
       ],
       "Credits will be added to your balance": [
         "Кредити будуть додані до вашого балансу"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Зміна платіжної адреси може вплинути на податки в майбутніх рахунках-фактурах."
       ]
     },
     "Payments.Lifetime Subscription": {
@@ -13610,6 +13538,11 @@
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
         "Ціна поновлення залежить від платіжного регіону та податкового номера ПДВ."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay – картка, що закінчується на ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -14791,9 +14724,6 @@
       ],
       "Something went wrong": [
         "Щось пішло не так"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Адреса електронної пошти **${ email }** вже існує як користувач ${ BRAND_NAME }. Будь ласка, введіть адресу електронної пошти користувача від вашого постачальника ідентифікаційних даних."
       ]
     },
     "saml: Info": {
@@ -16657,9 +16587,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша система більше не стягуватиме плату з використанням цього способу оплати, але ваша передплата все одно поновиться в кінці платіжного періоду. Якщо ви хочете перейти на тарифний план нижчого рівня чи змінити передплату, вам доведеться зробити це власноруч до завершення платіжного періоду. Крім того, якщо ви забудете виконати платіж вручну, а автоматична оплата буде вимкнена для всіх способів оплати, ми можемо автоматично перевести вас на тарифний план нижчого рівня, що призведе до втрати доступу до багатьох функцій."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша система більше не стягуватиме плату з використанням цього способу оплати, але вашу передплату все одно потрібно поновити в кінці платіжного періоду. Якщо ви хочете перейти на тарифний план нижчого рівня чи змінити передплату, вам доведеться зробити це власноруч до завершення платіжного періоду. Ми не можемо автоматично перевести вас на тарифний план нижчого рівня, оскільки ви перевищили обмеження безплатного сховища або використовуєте інші платні функції, і ми не можемо автоматично видаляти ваші файли, електронні листи та інші дані. Якщо ви вимкнете автоматичний платіж, обов'язково сплатіть достатню суму для продовження передплати до завершення платіжного періоду, щоб уникнути вимкнення облікового запису."
       ]
     },
     "Subscription saving": {
@@ -17323,9 +17250,6 @@
       "Amount due": [
         "До сплати"
       ],
-      "An address for each role": [
-        "Адреса для кожної ролі"
-      ],
       "App": [
         "Програма"
       ],
@@ -17370,9 +17294,6 @@
       ],
       "Block trackers and malware": [
         "Блокування стеження і зловмисних програм"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Перенесіть свій Gmail до ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Чи можете ви отримати доступ до свого сеансу в браузері?"
@@ -17436,9 +17357,6 @@
       ],
       "Confirm": [
         "Підтвердити"
-      ],
-      "Connect a Gmail address": [
-        "Підключити адресу Gmail"
       ],
       "Connect apps and devices": [
         "Підключіть програми та пристрої"
@@ -17824,9 +17742,6 @@
       "Groups": [
         "Групи"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Зверніть увагу: цей обліковий запис Gmail пов’язаний з іншим обліковим записом ${ BRAND_NAME }"
-      ],
       "Help and feedback": [
         "Довідка та відгуки"
       ],
@@ -18082,9 +17997,6 @@
       "Remove email": [
         "Вилучити електронну пошту"
       ],
-      "Remove forwarding address": [
-        "Вилучити адресу для пересилання"
-      ],
       "Remove recovery phone number": [
         "Вилучити номер телефону для відновлення"
       ],
@@ -18156,9 +18068,6 @@
       ],
       "Select contact group": [
         "Вибрати групу контактів"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Надсилайте та отримуйте Gmail за допомогою ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Надіслати нагадування поштою?"
@@ -18246,6 +18155,9 @@
       ],
       "Spam, block, and allow lists": [
         "Спам, блокування та списки дозволених"
+      ],
+      "Special offer": [
+        "Спеціальна пропозиція"
       ],
       "Start a new import": [
         "Почати новий імпорт"
@@ -18568,6 +18480,9 @@
     "Tooltip": {
       "A change on the Gmail side is blocking ${ BRAND_NAME } from connecting. Grant permission to reestablish email functionality": [
         "Зміна на стороні Gmail блокує з'єднання ${ BRAND_NAME }. Надайте дозвіл для відновлення функціональності електронної пошти"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Додайте резервну електронну адресу або телефон, щоб ви могли скинути пароль, якщо забудете його."
       ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "Додано до вашого тарифного плану: ${ mergedAddonTitles }"
