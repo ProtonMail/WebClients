@@ -74,4 +74,39 @@ describe('protonClassNames', () => {
         expect(element.querySelector('b, [style*="font-weight"]')).not.toBeNull();
         expect(getClassNames()).toEqual(EXPECTED_CLASS_NAMES);
     });
+
+    describe('remote images', () => {
+        const PROXY_URL = 'https://mail.proton.me/api/core/v4/images?Url=https%3A%2F%2Fexample.test%2Fa.png';
+        const REMOTE_IMAGE = `<img src="${PROXY_URL}" proton-src="https://example.test/a.png" alt="Logo">`;
+
+        const selectImage = () => {
+            editor.setDOMSelection({ type: 'image', image: element.querySelector('img')! });
+        };
+
+        it('should be needed, as roosterjs 9 drops proton-src otherwise', () => {
+            createEditor(`<div>Text ${REMOTE_IMAGE}</div>`, false);
+
+            expect(element.querySelector('img')?.hasAttribute('proton-src')).toBe(false);
+        });
+
+        it('should keep the original URL when the image is selected and rendered again', () => {
+            createEditor(`<div>Text ${REMOTE_IMAGE}</div>`);
+            selectImage();
+            editor.formatContentModel(() => true);
+
+            const image = element.querySelector('img')!;
+            expect(image.getAttribute('proton-src')).toBe('https://example.test/a.png');
+            expect(image.getAttribute('src')).toBe(PROXY_URL);
+            expect(image.getAttribute('alt')).toBe('Logo');
+        });
+
+        it('should keep the original URL when an inserted image is rendered again', () => {
+            createEditor('<div>Text</div>');
+            element.insertAdjacentHTML('beforeend', `<div>${REMOTE_IMAGE}</div>`);
+            selectImage();
+            editor.formatContentModel(() => true);
+
+            expect(element.querySelector('img')?.getAttribute('proton-src')).toBe('https://example.test/a.png');
+        });
+    });
 });

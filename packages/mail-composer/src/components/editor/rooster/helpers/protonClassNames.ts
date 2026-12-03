@@ -57,13 +57,37 @@ const classNameApplier: FormatApplier<ClassNameFormat> = (format, element) => {
     }
 };
 
+/**
+ * A remote image's `src` is the proxy URL and `proton-src` its original URL, which replaces `src` when the draft is saved.
+ * The Content Model drops attributes it does not know, so an image it renders again, for example after a click,
+ * would be saved with the proxy URL only
+ */
+const PROTON_ATTRIBUTE_PREFIX = 'proton-';
+
+/** Format values must be primitives, so the attributes are kept as JSON `[name, value]` pairs */
+type ProtonAttributesFormat = ContentModelImageFormat & { protonAttributes?: string };
+
+const protonAttributesParser: FormatParser<ProtonAttributesFormat> = (format, element) => {
+    const attributes = Array.from(element.attributes).filter(({ name }) => name.startsWith(PROTON_ATTRIBUTE_PREFIX));
+    if (attributes.length) {
+        format.protonAttributes = JSON.stringify(attributes.map(({ name, value }) => [name, value]));
+    }
+};
+
+const protonAttributesApplier: FormatApplier<ProtonAttributesFormat> = (format, element) => {
+    if (format.protonAttributes) {
+        const attributes: [string, string][] = JSON.parse(format.protonAttributes);
+        attributes.forEach(([name, value]) => element.setAttribute(name, value));
+    }
+};
+
 export const getProtonClassNamesDomToModelOption = (
     formatContainerProcessor: ElementProcessor<HTMLElement>
 ): DomToModelOption => ({
     processorOverride: { div: getDivProcessor(formatContainerProcessor) },
-    additionalFormatParsers: { container: [classNameParser], image: [classNameParser] },
+    additionalFormatParsers: { container: [classNameParser], image: [classNameParser, protonAttributesParser] },
 });
 
 export const protonClassNamesModelToDomOption: ModelToDomOption = {
-    additionalFormatAppliers: { container: [classNameApplier], image: [classNameApplier] },
+    additionalFormatAppliers: { container: [classNameApplier], image: [classNameApplier, protonAttributesApplier] },
 };
