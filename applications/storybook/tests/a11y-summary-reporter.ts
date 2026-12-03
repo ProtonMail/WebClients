@@ -28,6 +28,7 @@ export default class A11ySummaryReporter implements Reporter {
         const summary: Summary = {
             commit: process.env.CI_COMMIT_SHA ?? null,
             scanned: stories.filter((story) => this.results.get(story)).length,
+            entries: stories,
             notScanned: stories.filter((story) => !this.results.get(story)),
             violations: stories.flatMap((story) =>
                 (this.results.get(story) ?? []).map((finding) => ({ story, ...finding }))
