@@ -37,7 +37,7 @@ export const useAddAddressModal = (members: Member[] | undefined) => {
     const membersThatCanGetAddress = (members ?? []).filter(canGetAddress);
 
     const addAddress = (member?: Member) => {
-        // For one member, they must be able to get one. From the users table header, someone must.
+        // For one member, they must be able to get one. From the Console Add address action, someone must.
         if (member ? !canGetAddress(member) : !membersThatCanGetAddress.length) {
             createNotification({ type: 'error', text: getDomainAddressError() });
             return;

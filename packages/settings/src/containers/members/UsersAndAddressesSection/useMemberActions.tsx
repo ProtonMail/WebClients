@@ -160,7 +160,7 @@ export const useMemberActions = ({
         loadingSubscriptions || loadingOrganization || loadingCustomDomains || hasReachedInvitationLimit;
 
     const loadingAddAddresses = loadingOrganization || loadingCustomDomains || loadingMembers;
-    const disableAddAddressButton =
+    const disableAddAddress =
         loadingAddAddresses || permissions === null || organization?.State === ORGANIZATION_STATE.DELINQUENT;
 
     const hasSetupActiveOrganizationWithKeys =
@@ -455,7 +455,7 @@ export const useMemberActions = ({
         showAddAddress,
         canInviteProtonUsers,
         disableInviteUserButton,
-        disableAddAddressButton,
+        disableAddAddress,
         hasSetupActiveOrganizationWithKeys,
         hasMaxAddresses,
         hasReachedInvitationLimit,

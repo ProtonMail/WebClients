@@ -16,11 +16,13 @@ const getPermissions = ({
     organizationKeyState = OrganizationKeyState.Active,
     member,
     addresses = [{ ID: 'address-id', Email: 'member@example.com' }],
+    allowAdditionalAddresses = true,
 }: {
     impersonationDisabled?: boolean;
     organizationKeyState?: OrganizationKeyState;
     member?: Partial<Member>;
     addresses?: { ID: string; Email: string }[];
+    allowAdditionalAddresses?: boolean;
 }) =>
     getMemberPermissions({
         permissions: { 'account.user.update': true } as unknown as OrgPermissions,
@@ -43,6 +45,7 @@ const getPermissions = ({
         backupPasswordDisabled: false,
         ssoDomainsSet: new Set(),
         isOwner: true,
+        allowAdditionalAddresses,
     });
 
 describe('getMemberPermissions', () => {
@@ -65,15 +68,21 @@ describe('getMemberPermissions', () => {
     });
 
     it('adds an address to a member without one, to a non-private member only with a usable organization key', () => {
-        expect(getPermissions({ addresses: [] }).canAddFirstAddress).toBeTruthy();
-        expect(getPermissions({ addresses: [], member: { SSO: 1 } }).canAddFirstAddress).toBeFalsy();
+        expect(getPermissions({ addresses: [] }).canAddAddress).toBeTruthy();
+        expect(getPermissions({ addresses: [], member: { SSO: 1 } }).canAddAddress).toBeFalsy();
         expect(
             getPermissions({
                 addresses: [],
                 organizationKeyState: OrganizationKeyState.Activate,
                 member: { Private: MEMBER_PRIVATE.UNREADABLE },
-            }).canAddFirstAddress
+            }).canAddAddress
         ).toBeTruthy();
+    });
+
+    it('adds a further address only when the plan allows more addresses', () => {
+        expect(getPermissions({}).canAddAddress).toBeTruthy();
+        expect(getPermissions({ allowAdditionalAddresses: false }).canAddAddress).toBeFalsy();
+        expect(getPermissions({ addresses: [], allowAdditionalAddresses: false }).canAddAddress).toBeTruthy();
     });
 
     it.each([
@@ -84,11 +93,11 @@ describe('getMemberPermissions', () => {
     ])('hides the actions that need the organization key while it cannot be used (%s)', (state) => {
         const { canLogin, canChangePassword } = getPermissions({ organizationKeyState: state });
         const { canSetupMember } = getPermissions({ organizationKeyState: state, member: memberWithoutKeys });
-        const { canAddFirstAddress } = getPermissions({ organizationKeyState: state, addresses: [] });
+        const { canAddAddress } = getPermissions({ organizationKeyState: state, addresses: [] });
 
         expect(canLogin).toBe(false);
         expect(canChangePassword).toBe(false);
         expect(canSetupMember).toBeFalsy();
-        expect(canAddFirstAddress).toBeFalsy();
+        expect(canAddAddress).toBeFalsy();
     });
 });

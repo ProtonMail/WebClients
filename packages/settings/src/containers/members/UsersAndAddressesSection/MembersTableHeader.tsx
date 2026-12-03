@@ -12,7 +12,6 @@ import { getInvitationAcceptLimit, getInvitationLimit } from './helper';
 import type { UseUserMemberActions } from './useMemberActions';
 
 const GuardedAddUserButton = withPermissionGuard('account.user.create')(Button);
-const GuardedAddAddressButton = withPermissionGuard('account.user.update')(Button);
 
 export const MembersTableHeader = ({
     app,
@@ -58,16 +57,6 @@ export const MembersTableHeader = ({
                             ) : (
                                 <Info title={getInvitationAcceptLimit(meta.maxInvitations)} />
                             ))}
-
-                        {meta.hasMaxAddresses && (
-                            <GuardedAddAddressButton
-                                shape="outline"
-                                disabled={meta.disableAddAddressButton}
-                                onClick={() => actions.handleAddAddress()}
-                            >
-                                {c('Action').t`Add address`}
-                            </GuardedAddAddressButton>
-                        )}
                     </>
                 )}
             </div>

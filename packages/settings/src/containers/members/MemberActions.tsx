@@ -77,6 +77,7 @@ export const getMemberPermissions = ({
     backupPasswordDisabled,
     ssoDomainsSet,
     isOwner,
+    allowAdditionalAddresses,
 }: {
     permissions: OrgPermissions | null;
     appName: APP_NAMES;
@@ -91,6 +92,8 @@ export const getMemberPermissions = ({
     backupPasswordDisabled: boolean;
     ssoDomainsSet: ReturnType<typeof getSSODomainsSet>;
     isOwner: boolean;
+    /** The plan includes addresses and the organization isn't an MSP subsidiary, so members can get more than their first one. Not a quota check. */
+    allowAdditionalAddresses: boolean;
 }) => {
     const hasSetupOrganizationWithKeys = hasOrganizationSetupWithKeys(organization);
     const hasSetupOrganization = hasOrganizationSetup(organization);
@@ -153,11 +156,12 @@ export const getMemberPermissions = ({
         // it there is no step in the login flow to enter it, so the password would be unusable.
         !(isMemberSSO && backupPasswordDisabled);
 
-    const canAddFirstAddress =
+    const canAddAddress =
         getCanAddAddressToMember(member) &&
         // Only needs the organization key when it generates the member's keys
         (!getCanGenerateMemberKeys(member) || canUseOrganizationKey) &&
-        addresses?.length === 0 &&
+        addresses !== undefined &&
+        (addresses.length === 0 || allowAdditionalAddresses) &&
         !!permissions?.['account.user.update'];
 
     const hasSSOAddress = Boolean(
@@ -184,7 +188,7 @@ export const getMemberPermissions = ({
     );
 
     return {
-        canAddFirstAddress,
+        canAddAddress,
         canDelete,
         canEdit,
         canRevokeSessions,
@@ -237,7 +241,7 @@ const MemberActions = ({
     permissions: {
         canEdit,
         canUpdateMemberState,
-        canAddFirstAddress,
+        canAddAddress,
         canLogin,
         canRevokeSessions,
         canSetupMember,
@@ -279,7 +283,7 @@ const MemberActions = ({
                 void withLoading(onLogin(member));
             },
         },
-        canAddFirstAddress && {
+        canAddAddress && {
             key: 'addAddress',
             text: c('Member action').t`Add address`,
             disabled: isOrganizationDelinquent,
