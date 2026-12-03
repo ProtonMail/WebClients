@@ -366,6 +366,7 @@ const Step1 = ({
         signupTrial,
         checkTrial,
         planName: selectedPlan.Name,
+        urlVariant: vpn2024SignupExperimentVariant,
     });
 
     const disablePayButton = loadingPaymentDetails;

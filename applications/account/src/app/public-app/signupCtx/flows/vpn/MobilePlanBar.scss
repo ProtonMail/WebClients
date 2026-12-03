@@ -2,6 +2,12 @@
 
 $easing: cubic-bezier(0.22, 1, 0.36, 1);
 
+@keyframes signup-v1-mobile-bar-in {
+	from {
+		transform: translateY(100%);
+	}
+}
+
 // Keep the end of the page reachable above the fixed bar
 .signup-v1-mobile-checkout {
 	padding-block-end: var(--signup-v1-mobile-bar-block-size, 0);
@@ -18,6 +24,7 @@ $easing: cubic-bezier(0.22, 1, 0.36, 1);
 	padding-block-end: calc(var(--space-2) + env(safe-area-inset-bottom));
 	box-shadow: 0 calc(-1 * var(--1px)) calc(var(--1px) * 4)
 		rgb(var(--shadow-color, var(--shadow-default-color)) / var(--shadow-norm-opacity));
+	animation: signup-v1-mobile-bar-in 0.3s $easing;
 }
 
 .signup-v1-mobile-bar-details {
@@ -64,6 +71,10 @@ $easing: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.signup-v1-mobile-bar {
+		animation: none;
+	}
+
 	.signup-v1-mobile-bar-details,
 	.signup-v1-mobile-bar-chevron {
 		transition: none;
