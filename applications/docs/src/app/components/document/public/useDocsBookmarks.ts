@@ -31,9 +31,9 @@ export const useDocsBookmarks = ({ token, urlPassword, customPassword, user }: P
 
     const abortController = new AbortController()
     const loadBookmarks = async () => {
-      let tokens: Set<string>
+      let loaded: Set<string>
       try {
-        tokens = await loadBookmarkTokens(abortController.signal)
+        loaded = await loadBookmarkTokens(abortController.signal)
       } catch (error) {
         if (!abortController.signal.aborted) {
           traceErrorSDK(error, 'DocsDriveCompatSDK')
@@ -41,13 +41,15 @@ export const useDocsBookmarks = ({ token, urlPassword, customPassword, user }: P
         }
         return
       }
-      setBookmarksTokens(tokens)
+      // Merged, so a bookmark added while the list loads isn't dropped by it: Save for later resumed after sign-in
+      // runs while the list loads, and should still read Open in Drive
+      setBookmarksTokens((prevState) => new Set([...prevState, ...loaded]))
     }
     void withLoading(loadBookmarks())
     return () => {
       abortController.abort()
     }
-  }, [user])
+  }, [createNotification, user, withLoading])
 
   const isAlreadyBookmarked = useMemo(() => {
     return bookmarksTokens.has(token)
@@ -62,7 +64,7 @@ export const useDocsBookmarks = ({ token, urlPassword, customPassword, user }: P
       return
     }
     setBookmarksTokens((prevState) => new Set([...prevState, token]))
-  }, [api, token, urlPassword, customPassword])
+  }, [api, createNotification, token, urlPassword, customPassword])
 
   return {
     isLoading,

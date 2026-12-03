@@ -145,6 +145,25 @@ describe('useDocsBookmarks', () => {
     expect(createNotification).not.toHaveBeenCalled()
   })
 
+  it('keeps a bookmark added while the list loads, as a Save for later resumed after sign-in is', async () => {
+    let finishLoad!: () => void
+    const loaded = new Promise<void>((resolve) => (finishLoad = resolve))
+    vi.mocked(getDrive).mockReturnValue({
+      createBookmark,
+      iterateBookmarks: async function* () {
+        await loaded
+        yield { ok: true, value: { uid: 'other' } }
+      },
+    } as any)
+    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }))
+
+    await act(() => result.current.addBookmark())
+    await act(async () => finishLoad())
+
+    await waitFor(() => expect(result.current.isLoading).toBe(false))
+    expect(result.current.isAlreadyBookmarked).toBe(true)
+  })
+
   it('treats degraded bookmark as already bookmarked', async () => {
     mockBookmarks([{ ok: false, error: { uid: 'token' } }])
 
