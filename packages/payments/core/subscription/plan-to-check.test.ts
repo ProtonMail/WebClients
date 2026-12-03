@@ -27,7 +27,7 @@ describe('getPlanToCheck', () => {
 });
 
 describe('getPlanToCheck with an offer', () => {
-    it('does not inject an auto coupon while an offer is active', () => {
+    it('still injects the auto coupon next to the offer, the backend decides which applies', () => {
         const result = getPlanToCheck({
             planIDs: { [PLANS.VPN2024]: 1 },
             cycle: CYCLE.YEARLY,
@@ -35,7 +35,7 @@ describe('getPlanToCheck with an offer', () => {
             offer: 'SPRING',
         });
 
-        expect(result.coupon).toBeUndefined();
+        expect(result.coupon).toBe('VPNINTROPRICE2025');
         expect(result.offer).toBe('SPRING');
     });
 });
@@ -56,17 +56,10 @@ describe('getSubscriptionDataFromPlanToCheck', () => {
         expect(data.Codes).toEqual([]);
     });
 
-    it('drops the coupon when an offer is present, because offers and coupons do not stack', () => {
+    it('sends the offer and the coupon together, the backend decides which applies', () => {
         const data = getSubscriptionDataFromPlanToCheck({ ...base, offer: 'SPRING', coupon: 'COUPON' });
 
         expect(data.Offer).toBe('SPRING');
-        expect(data.Codes).toEqual([]);
-    });
-
-    it('treats a blank offer as no offer', () => {
-        const data = getSubscriptionDataFromPlanToCheck({ ...base, offer: '  ', coupon: 'COUPON' });
-
-        expect(data).not.toHaveProperty('Offer');
         expect(data.Codes).toEqual(['COUPON']);
     });
 

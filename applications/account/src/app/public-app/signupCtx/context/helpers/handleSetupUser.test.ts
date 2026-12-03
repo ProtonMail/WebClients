@@ -3,7 +3,7 @@ import { deviceRecovery } from '@proton/shared/lib/recoveryFile/deviceRecoveryHe
 import { addApiMock, apiMock, clearApiMocks } from '@proton/test-api/vitest/api';
 
 import { SignupType } from '../../../signup/interfaces';
-import { handleSetPassword, handleSetupUser } from './handleSetupUser';
+import { handleSetPassword, handleSetupUser, handleSubscribeUser } from './handleSetupUser';
 
 vi.mock('@proton/shared/lib/srp', () => ({
     srpAuth: vi.fn(async () => ({ json: async () => ({ UID: 'uid', AccessToken: 'token' }) })),
@@ -97,5 +97,56 @@ describe('the session a signup persists', () => {
             expect.objectContaining({ keyPassword: 'key-password', persistent: true })
         );
         expect(persistSession).toHaveBeenLastCalledWith(expect.objectContaining({ trusted: true }));
+    });
+});
+
+describe('the subscription a signup creates', () => {
+    const subscribe = async (checkResult: {
+        Coupon?: { Code: string } | null;
+        OfferName?: string | null;
+        requestData: { Offer?: string };
+    }) => {
+        const sent: any[] = [];
+        clearApiMocks();
+        addApiMock('payments/v5/subscription', ({ data }) => {
+            sent.push(data);
+            return { Subscription: {} };
+        });
+
+        await handleSubscribeUser(
+            apiMock,
+            {
+                planIDs: { mail2022: 1 },
+                currency: 'CHF',
+                cycle: 12,
+                checkResult: { AmountDue: 100, ...checkResult } as any,
+                paymentToken: undefined,
+                billingAddress: { CountryCode: 'CH', State: null },
+                vatNumber: undefined,
+            },
+            { productParam: 'generic', build: 'proton-account', telemetryContext: 'other' }
+        );
+
+        return sent[0];
+    };
+
+    it('sends the checked offer without codes', async () => {
+        const data = await subscribe({ Coupon: null, OfferName: 'SUMMITDEAL', requestData: { Offer: 'SUMMITDEAL' } });
+
+        expect(data.Offer).toBe('SUMMITDEAL');
+        expect(data.Codes).toBeUndefined();
+    });
+
+    it('sends no offer when the check did not apply it', async () => {
+        const data = await subscribe({ Coupon: null, OfferName: null, requestData: { Offer: 'SUMMITDEAL' } });
+
+        expect(data).not.toHaveProperty('Offer');
+    });
+
+    it('sends the coupon without an offer', async () => {
+        const data = await subscribe({ Coupon: { Code: 'COUPON1' }, requestData: {} });
+
+        expect(data.Offer).toBeUndefined();
+        expect(data.Codes).toEqual(['COUPON1']);
     });
 });

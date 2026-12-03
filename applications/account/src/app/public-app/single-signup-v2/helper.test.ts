@@ -27,6 +27,7 @@ import {
     getOtherUserSessions,
     getSessionCycle,
     getSubscriptionData,
+    getSubscriptionDataCycleMapping,
     getUserInfo,
 } from './helper';
 import type { SubscriptionDataCycleMapping } from './helper';
@@ -1132,5 +1133,71 @@ describe('getCurrencyForNewAudience', () => {
                 },
             })
         ).toBe('USD');
+    });
+});
+
+describe('getSubscriptionDataCycleMapping offer', () => {
+    const regularPlansMap = getTestPlansMap('USD');
+    const vpnPlan = regularPlansMap[PLANS.VPN2024]!;
+    const offerPrice = 4800;
+    const offerPlansMap = {
+        ...regularPlansMap,
+        [PLANS.VPN2024]: {
+            ...vpnPlan,
+            Pricing: { ...vpnPlan.Pricing, [CYCLE.YEARLY]: offerPrice },
+            DefaultPricing: vpnPlan.Pricing,
+            Offers: { [CYCLE.YEARLY]: { Name: 'SUMMITDEAL', Description: 'Summit' } },
+        },
+    } as PlansMap;
+    const signupConfiguration = {
+        cycles: [CYCLE.YEARLY],
+        planCards: {
+            [Audience.B2C]: [{ plan: PLANS.VPN2024, subsection: null, type: 'standard', guarantee: false }],
+            [Audience.B2B]: [],
+        },
+    } as unknown as SignupConfiguration;
+
+    it('prices each card with the offer without checking it when there is no coupon', async () => {
+        const checkSubscription = vi.fn();
+
+        const mapping = await getSubscriptionDataCycleMapping({
+            paymentsApi: { checkSubscription } as unknown as PaymentsApi,
+            plansMap: offerPlansMap as any,
+            coupon: null,
+            offer: 'SUMMITDEAL',
+            signupConfiguration,
+            billingAddress: { CountryCode: 'CH', State: null },
+        });
+
+        expect(checkSubscription).not.toHaveBeenCalled();
+        const checkResult = mapping[PLANS.VPN2024]?.[CYCLE.YEARLY]?.checkResult;
+        expect(checkResult?.AmountDue).toBe(offerPrice);
+        expect(checkResult?.OfferName).toBe('SUMMITDEAL');
+    });
+
+    it('checks each card with the offer and the coupon', async () => {
+        const checkSubscription = vi.fn().mockResolvedValue({
+            Amount: offerPrice,
+            AmountDue: offerPrice,
+            Cycle: CYCLE.YEARLY,
+            Currency: 'USD',
+            Coupon: null,
+            OfferName: 'SUMMITDEAL',
+            requestData: {},
+        });
+
+        await getSubscriptionDataCycleMapping({
+            paymentsApi: { checkSubscription } as unknown as PaymentsApi,
+            plansMap: offerPlansMap as any,
+            coupon: 'COUPON1',
+            offer: 'SUMMITDEAL',
+            signupConfiguration,
+            billingAddress: { CountryCode: 'CH', State: null },
+        });
+
+        expect(checkSubscription).toHaveBeenCalledWith(
+            expect.objectContaining({ Offer: 'SUMMITDEAL', CouponCode: 'COUPON1' }),
+            expect.anything()
+        );
     });
 });

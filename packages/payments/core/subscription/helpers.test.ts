@@ -10,7 +10,7 @@ import { FREE_PLAN } from './freePlans';
 import {
     getAutoCoupon,
     getCodes,
-    getOfferOrCodes,
+    getAppliedOffer,
     getSoonestEndingSubscription,
     getSubscriptionPlanTitle,
     getSubscriptionPlanTitles,
@@ -710,22 +710,16 @@ describe('getCodes', () => {
     });
 });
 
-describe('getOfferOrCodes', () => {
-    it('returns only the offer and drops every code', () => {
-        expect(getOfferOrCodes({ offer: 'SPRING', codes: ['GIFT', 'COUPON'] })).toEqual({
-            Offer: 'SPRING',
-            Codes: [],
-        });
+describe('getAppliedOffer', () => {
+    it('returns the requested offer when the check applied it', () => {
+        expect(getAppliedOffer({ OfferName: 'SPRING', requestData: { Offer: 'SPRING' } } as any)).toBe('SPRING');
     });
 
-    it('trims the offer name', () => {
-        expect(getOfferOrCodes({ offer: '  SPRING ', codes: [] })).toEqual({ Offer: 'SPRING', Codes: [] });
+    it.each([null, undefined, ''])('returns no offer when the check returned OfferName %p', (OfferName) => {
+        expect(getAppliedOffer({ OfferName, requestData: { Offer: 'SPRING' } } as any)).toBeUndefined();
     });
 
-    it.each([undefined, null, '', '   '])('keeps the codes and sends no Offer key for %p', (offer) => {
-        const result = getOfferOrCodes({ offer, codes: ['COUPON'] });
-
-        expect(result).toEqual({ Codes: ['COUPON'] });
-        expect(result).not.toHaveProperty('Offer');
+    it('returns no offer when there is no check result', () => {
+        expect(getAppliedOffer(undefined)).toBeUndefined();
     });
 });

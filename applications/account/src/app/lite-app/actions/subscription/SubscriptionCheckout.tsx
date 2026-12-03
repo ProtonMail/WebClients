@@ -103,6 +103,7 @@ const SubscriptionCheckoutWithPayments = ({
                     paramCurrency: checkoutModel.currency,
                     planToCheck: {
                         coupon: checkoutModel.coupon,
+                        offer: checkoutModel.offer,
                         cycle: transition.cycle,
                         planIDs: transition.planIDs,
                     },

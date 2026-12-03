@@ -168,6 +168,20 @@ describe('getAvailablePlansToCheck', () => {
         ]);
     });
 
+    it('checks every plan with the offer of the selection', () => {
+        const selection = {
+            planIDs: { [PLANS.MAIL]: 1 },
+            cycle: CYCLE.YEARLY,
+            currency: 'CHF' as const,
+            offer: 'SPRING',
+        };
+
+        expect(getAvailablePlansToCheck({ ...params, selection })).toEqual([
+            { ...bundle, currency: 'CHF', coupon: 'COUPON', offer: 'SPRING' },
+            { ...drive, currency: 'CHF', coupon: 'COUPON', offer: 'SPRING' },
+        ]);
+    });
+
     it('returns nothing without available plans', () => {
         expect(getAvailablePlansToCheck({ ...params, availablePlans: undefined })).toEqual([]);
     });

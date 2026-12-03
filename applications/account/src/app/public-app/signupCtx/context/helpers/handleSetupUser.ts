@@ -4,7 +4,7 @@ import { createPaymentSubscription } from '@proton/payments/core/api/createPayme
 import type { BillingAddress } from '@proton/payments/core/billing-address/billing-address';
 import type { Currency, Cycle, ExtendedTokenPayment, PlanIDs } from '@proton/payments/core/interface';
 import { hasFreePlanIDs } from '@proton/payments/core/planIDs';
-import { getCodes } from '@proton/payments/core/subscription/helpers';
+import { getAppliedOffer, getCodes } from '@proton/payments/core/subscription/helpers';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
@@ -63,6 +63,7 @@ export const handleSubscribeUser = async (
     }
 
     const Codes = getCodes({ coupon: subscriptionData.checkResult.Coupon?.Code });
+    const Offer = getAppliedOffer(subscriptionData.checkResult);
 
     const { Subscription } = await createPaymentSubscription(
         api,
@@ -77,6 +78,7 @@ export const handleSubscribeUser = async (
                 Payment: subscriptionData.paymentToken,
                 Amount: subscriptionData.checkResult.AmountDue,
                 ...(Codes.length ? { Codes } : undefined),
+                ...(Offer ? { Offer } : undefined),
             },
         },
         {

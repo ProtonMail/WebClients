@@ -82,4 +82,43 @@ describe('SubscriptionCheckout', () => {
             planIDs: { [PLANS.MAIL]: 1, [ADDON_NAMES.LUMO_MAIL]: 1 },
         });
     });
+
+    it('initializes the checkout with the offer of the checkout model', async () => {
+        const freeSubscription = buildSubscription({ planName: PLANS.MAIL, cycle: CYCLE.YEARLY, currency: 'CHF' });
+        const initialize = vi.fn().mockResolvedValue(undefined);
+        vi.mocked(usePayments).mockReturnValue({
+            initialize,
+            plansMap: getTestPlansMap('CHF'),
+            selectNewPlan: vi.fn(),
+        } as unknown as PaymentsValue);
+        vi.mocked(useMultiSubscriptionContext).mockReturnValue(
+            buildMultiSubscriptionContextFromSubscription(freeSubscription)
+        );
+        const checkoutModel = {
+            planIDs: { [PLANS.MAIL]: 1 },
+            cycle: CYCLE.YEARLY,
+            currency: 'CHF',
+            offer: 'SUMMITDEAL',
+        } as Model;
+
+        render(
+            <SubscriptionCheckout
+                onStepChange={vi.fn()}
+                checkoutModel={checkoutModel}
+                onSubscribed={vi.fn()}
+                onUnsubscribed={vi.fn()}
+                onClose={vi.fn()}
+                subscription={freeSubscription}
+                disablePlanSelection={false}
+            />
+        );
+
+        await waitFor(() => expect(initialize).toHaveBeenCalledTimes(1));
+        expect(initialize.mock.calls[0][0].planToCheck).toEqual({
+            coupon: undefined,
+            offer: 'SUMMITDEAL',
+            cycle: CYCLE.YEARLY,
+            planIDs: { [PLANS.MAIL]: 1 },
+        });
+    });
 });

@@ -18,6 +18,7 @@ import metrics from '@proton/metrics/metricsInstance';
 import observeApiError from '@proton/metrics/observeApiError';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import { VatReverseChargeErrorModal } from '@proton/payments-ui/ui/billing-address/containers/VatReverseChargeErrorModal';
+import { useGetIsOffersEnabled } from '@proton/payments-ui/ui/subscriptions/useSubscriptionSearchParams';
 import { loadInitialBillingAddress } from '@proton/payments/core/billing-address/load-initial-billing-address';
 import { DEFAULT_CYCLE, PAYMENT_METHOD_TYPES, PLANS } from '@proton/payments/core/constants';
 import { getPreferredCurrency } from '@proton/payments/core/currencies';
@@ -209,6 +210,7 @@ const SingleSignupContainerV2 = ({
 
     const history = useHistory();
     const location = useLocationWithoutLocale<{ invite?: InviteData }>();
+    const getIsOffersEnabled = useGetIsOffersEnabled();
     const audience = (() => {
         if (
             [
@@ -522,6 +524,7 @@ const SingleSignupContainerV2 = ({
             plans: model.plans,
             paymentsApi: getPaymentsApi(silentApi),
             coupon: signupParameters.coupon,
+            offer: signupParameters.offer,
             billingAddress: model.subscriptionData.billingAddress,
         });
 
@@ -582,13 +585,14 @@ const SingleSignupContainerV2 = ({
             }
 
             const paymentsApi = getPaymentsApi(silentApi);
+            const offer = signupParameters.offer && (await getIsOffersEnabled()) ? signupParameters.offer : undefined;
 
             const [
                 { plans, freePlan },
                 { paymentStatus, billingAddress: savedOrDetectedBillingInformation },
                 resolvedProvisioning,
             ] = await Promise.all([
-                getPlans({ api: silentApi }),
+                getPlans({ api: silentApi, offer }),
                 loadInitialBillingAddress({
                     getPaymentStatus: () => getPaymentStatus({ api: silentApi }),
                     getFullBillingAddress: paymentsApi.getFullBillingAddress,
@@ -603,7 +607,7 @@ const SingleSignupContainerV2 = ({
             // signup agree on it
             // Read after the requests above, so the flags (requested when the route opened) usually arrived already
             const isPassB2BAutoTrialFlagEnabled = await getIsPassB2BAutoTrialEnabled();
-            const flagSignupParameters = { ...urlSignupParameters, isPassB2BAutoTrialFlagEnabled };
+            const flagSignupParameters = { ...urlSignupParameters, isPassB2BAutoTrialFlagEnabled, offer };
             const dependencySignupParameters = {
                 ...flagSignupParameters,
                 ...getSignupConfiguration({
@@ -723,6 +727,7 @@ const SingleSignupContainerV2 = ({
                         currency,
                         cycle,
                         coupon,
+                        offer: modifiedSignupParameters.offer,
                         billingAddress: initialBillingAddress,
                         trial: dependencyTrial,
                         ValidateBillingAddress: true,
@@ -739,6 +744,7 @@ const SingleSignupContainerV2 = ({
                     // if plan parameters are defined, we assume we won't be showing the plan cards
                     // and that we won't need to fetch the subscription data from the API call with each coupon
                     coupon: planParameters.defined ? null : coupon,
+                    offer: modifiedSignupParameters.offer,
                     billingAddress: initialBillingAddress,
                 }),
             ]);
@@ -750,6 +756,7 @@ const SingleSignupContainerV2 = ({
                           plans,
                           paymentsApi,
                           coupon: planParameters.defined ? null : coupon,
+                          offer: modifiedSignupParameters.offer,
                           billingAddress: initialBillingAddress,
                       });
 
@@ -793,6 +800,9 @@ const SingleSignupContainerV2 = ({
             const signupParametersDiff: Partial<SignupParameters2> = {};
             if (isPassB2BAutoTrialFlagEnabled) {
                 signupParametersDiff.isPassB2BAutoTrialFlagEnabled = true;
+            }
+            if (offer !== signupParameters.offer) {
+                signupParametersDiff.offer = offer;
             }
             if (signupParameters.mode === SignupMode.Invite && signupParameters.hideFreePlan) {
                 signupParametersDiff.hideFreePlan = false;
@@ -947,6 +957,7 @@ const SingleSignupContainerV2 = ({
                     currency: model.subscriptionData.currency,
                     planIDs,
                     coupon: signupParameters.coupon,
+                    offer: signupParameters.offer,
                     billingAddress: model.subscriptionData.billingAddress,
                     trial: signupTrial,
                     ValidateBillingAddress: true,
@@ -1067,6 +1078,7 @@ const SingleSignupContainerV2 = ({
                     currency,
                     planIDs,
                     coupon: model.subscriptionData.checkResult?.Coupon?.Code,
+                    offer: signupParameters.offer,
                     billingAddress: model.subscriptionData.billingAddress,
                     trial: signupTrial,
                     ValidateBillingAddress: true,
@@ -1090,6 +1102,7 @@ const SingleSignupContainerV2 = ({
                           plans: model.plans,
                           paymentsApi: getPaymentsApi(silentApi),
                           coupon: signupParameters.coupon,
+                          offer: signupParameters.offer,
                           billingAddress: model.subscriptionData.billingAddress,
                       });
 

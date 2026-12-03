@@ -1240,6 +1240,25 @@ describe('AccountStepPaymentSummary - Regression Tests', () => {
             expect(document.body.textContent).toContain('8.85');
         });
 
+        it('should prefer subscriptionData.checkResult when an offer is present', async () => {
+            const model = createMockModel();
+
+            model.subscriptionData.checkResult.OfferName = 'SUMMITDEAL';
+            model.subscriptionData.checkResult.OfferDiscount = [{ Name: PLANS.PASS, Amount: -300 }];
+
+            renderAccountStepPaymentSummary(model, {}, undefined, {
+                ...model.subscriptionData.checkResult,
+                OfferName: undefined,
+                OfferDiscount: undefined,
+            });
+
+            await waitFor(() => {
+                expect(screen.getByText(/Summary/i)).toBeInTheDocument();
+            });
+
+            expect(screen.getByTestId('plan-amount-with-discount-per-month')).toHaveTextContent('1.99');
+        });
+
         it('should use options.checkResult when no coupon code is present on subscriptionData', async () => {
             const model = createMockModel();
             const optionsCheckResult = {

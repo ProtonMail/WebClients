@@ -255,13 +255,9 @@ export const usePaymentsApi = (
         };
 
         const checkSubscription = async (
-            requestData: CheckSubscriptionData,
+            data: CheckSubscriptionData,
             requestOptions: CheckSubscriptionRequestOptions = {}
         ): Promise<SubscriptionEstimation> => {
-            // An offer is never sent with coupons. CouponCode is cleared too, otherwise the v4/v5
-            // patch below would copy it back into Codes.
-            const data = requestData.Offer ? { ...requestData, Codes: [], CouponCode: undefined } : requestData;
-
             captureWrongPlanIDs(data.Plans, { source: 'check' });
 
             if (isLifetimePlanSelected(data.Plans)) {

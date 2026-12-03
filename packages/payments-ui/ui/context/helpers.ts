@@ -279,7 +279,14 @@ export const getAvailablePlansToCheck = ({
     plansMap: FullPlansMap;
 }): PlanToCheck[] =>
     availablePlans
-        .map((plan) => getPlanToCheck({ ...plan, currency, coupon: 'coupon' in plan ? plan.coupon : selectionCoupon }))
+        .map((plan) =>
+            getPlanToCheck({
+                ...plan,
+                currency,
+                coupon: 'coupon' in plan ? plan.coupon : selectionCoupon,
+                offer: selection?.offer,
+            })
+        )
         .filter((plan) => {
             // There needs to be a coupon for it to be worth to ask the API.
             const hasCoupon = !!plan.coupon;

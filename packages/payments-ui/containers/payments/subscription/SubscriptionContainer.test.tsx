@@ -1,10 +1,11 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 
+import * as PlanSelectionModule from '@proton/components/containers/payments/subscription/PlanSelection';
 import { organizationDefaultResponse } from '@proton/components/hooks/helpers/tests/vitest/useOrganization';
 import { plansDefaultResponse } from '@proton/components/hooks/helpers/tests/vitest/usePlans';
 import { defaultSubscriptionCache } from '@proton/components/hooks/helpers/tests/vitest/useSubscription';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
-import type { CheckSubscriptionData } from '@proton/payments/core/api/api';
+import { type CheckSubscriptionData, queryPlans } from '@proton/payments/core/api/api';
 import { DEFAULT_TAX_BILLING_ADDRESS } from '@proton/payments/core/billing-address/billing-address';
 import { getOptimisticCheckResult } from '@proton/payments/core/checkout';
 import {
@@ -842,7 +843,7 @@ describe('SubscriptionContainer subscription guards', () => {
             props.offer = 'SPRING';
         });
 
-        it('checks the offer without any code when PaymentsOffers is on', async () => {
+        it('checks the offer together with the coupon when PaymentsOffers is on', async () => {
             mockCheckResult();
             enableOffersFlag();
             renderWithProviders(<ContextSubscriptionContainer {...props} />);
@@ -852,15 +853,16 @@ describe('SubscriptionContainer subscription guards', () => {
             const payloads = getCheckPayloads();
             payloads.forEach((payload) => {
                 expect(payload.Offer).toBe('SPRING');
-                expect(payload.Codes).toEqual([]);
+                expect(payload.Codes).toEqual(['COUPON']);
             });
         });
 
-        it('subscribes with the offer and without any code', async () => {
-            mockCheckResult({ AmountDue: 0 });
+        it('subscribes with the offer the check applied', async () => {
+            mockCheckResult({ AmountDue: 0, OfferName: 'SPRING' });
             enableOffersFlag();
             const { container } = renderWithProviders(<ContextSubscriptionContainer {...props} />);
-            await waitUntilChecked();
+            await waitFor(() => expect(getCheckPayloads().length).toBeGreaterThan(0));
+            await waitFor(() => expect(screen.getByTestId('subscription-amout-due')).toBeInTheDocument());
 
             fireEvent.submit(container.querySelector('form')!);
 
@@ -868,20 +870,51 @@ describe('SubscriptionContainer subscription guards', () => {
                 expect(apiMock).toHaveBeenCalledWith(
                     expect.objectContaining({
                         url: 'payments/v5/subscription',
-                        data: expect.objectContaining({ Offer: 'SPRING', Codes: [] }),
+                        data: expect.objectContaining({ Offer: 'SPRING' }),
                     })
                 );
             });
         });
 
-        it('never checks the other cycles with an offer', async () => {
+        it('subscribes without the offer when the check did not apply it', async () => {
+            mockCheckResult({ AmountDue: 0, OfferName: null });
+            enableOffersFlag();
+            const { container } = renderWithProviders(<ContextSubscriptionContainer {...props} />);
+            await waitFor(() => expect(getCheckPayloads().length).toBeGreaterThan(0));
+            await waitFor(() => expect(screen.getByTestId('subscription-amout-due')).toBeInTheDocument());
+
+            fireEvent.submit(container.querySelector('form')!);
+
+            await waitFor(() => {
+                expect(apiMock).toHaveBeenCalledWith(expect.objectContaining({ url: 'payments/v5/subscription' }));
+            });
+            const subscribeCall = apiMock.mock.calls.find(([request]) => request.url === 'payments/v5/subscription');
+            expect(subscribeCall![0].data.Offer).toBeUndefined();
+        });
+
+        it('checks the other cycles with the offer and the coupon', async () => {
             mockCheckResult();
             enableOffersFlag();
             renderWithProviders(<ContextSubscriptionContainer {...props} />);
-            await waitUntilChecked();
+            await waitFor(() =>
+                expect(new Set(getCheckPayloads().map((payload) => payload.Cycle)).size).toBeGreaterThan(1)
+            );
 
-            const cycles = new Set(getCheckPayloads().map((payload) => payload.Cycle));
-            expect(cycles.size).toBe(1);
+            getCheckPayloads().forEach((payload) => expect(payload.Offer).toBe('SPRING'));
+        });
+
+        it('prices the plan selection with the coupon next to the offer when PaymentsOffers is on', async () => {
+            props.step = SUBSCRIPTION_STEPS.PLAN_SELECTION;
+            const planSelection = vi.spyOn(PlanSelectionModule, 'default');
+            mockCheckResult();
+            enableOffersFlag();
+            renderWithProviders(<ContextSubscriptionContainer {...props} />);
+            await screen.findByText('Select a plan');
+
+            expect(planSelection).toHaveBeenCalled();
+            planSelection.mock.calls.forEach(([planSelectionProps]) => {
+                expect(planSelectionProps.coupon).toBe('COUPON');
+            });
         });
 
         it('ignores the offer and keeps the coupon when PaymentsOffers is off', async () => {
@@ -898,18 +931,29 @@ describe('SubscriptionContainer subscription guards', () => {
             });
         });
 
-        it('treats a blank offer as no offer when PaymentsOffers is on', async () => {
-            props.offer = '   ';
+        const getPlansOffers = () =>
+            apiMock.mock.calls
+                .map(([request]) => request)
+                .filter((request) => request.url === queryPlans({}).url)
+                .map((request) => request.params?.Offer);
+
+        it('loads the plans with the offer when PaymentsOffers is on', async () => {
             mockCheckResult();
             enableOffersFlag();
             renderWithProviders(<ContextSubscriptionContainer {...props} />);
             await waitUntilChecked();
-            await waitFor(() => expect(getCheckPayloads().length).toBeGreaterThan(0));
 
-            getCheckPayloads().forEach((payload) => {
-                expect(payload).not.toHaveProperty('Offer');
-                expect(payload.Codes).toEqual(['COUPON']);
-            });
+            await waitFor(() => expect(getPlansOffers()).toContain('SPRING'));
+        });
+
+        it('never loads the plans with the offer when PaymentsOffers is off', async () => {
+            mockCheckResult();
+            vi.spyOn(useFlagModule, 'useFlag').mockReturnValue(false);
+            renderWithProviders(<ContextSubscriptionContainer {...props} />);
+            await waitUntilChecked();
+            await wait(0);
+
+            expect(getPlansOffers().filter(Boolean)).toEqual([]);
         });
     });
 });

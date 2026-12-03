@@ -703,11 +703,11 @@ describe('useSubscriptionCheck', () => {
             return (deps.paymentsApi.checkSubscription as Mock).mock.calls[0][0];
         };
 
-        it('sends the offer and no codes, because offers and codes do not stack', async () => {
+        it('sends the offer and the codes together, the backend decides which applies', async () => {
             const payload = await checkAndGetPayload({ offer: 'SPRING', coupon: 'COUPON', gift: 'GIFT' });
 
             expect(payload.Offer).toBe('SPRING');
-            expect(payload.Codes).toEqual([]);
+            expect(payload.Codes).toEqual(['GIFT', 'COUPON']);
         });
 
         it('keeps the coupon-only payload without an offer', async () => {

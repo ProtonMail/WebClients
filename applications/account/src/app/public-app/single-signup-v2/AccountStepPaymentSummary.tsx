@@ -120,7 +120,8 @@ const AccountStepPaymentSummary = ({
     loadingPaymentDetails,
     isPaymentlessTrial,
 }: Props) => {
-    const hasCouponCode = !!model.subscriptionData?.checkResult.Coupon?.Code;
+    const hasDiscountCode =
+        !!model.subscriptionData?.checkResult.Coupon?.Code || !!model.subscriptionData?.checkResult.OfferName;
     const isTrial = options.checkResult.SubscriptionMode === SubscriptionMode.Trial;
     const loading = model.loadingDependencies || loadingPaymentDetails;
     const scribeToLumo = useFlag(MailFeatureFlag.ScribeToLumo);
@@ -132,12 +133,12 @@ const AccountStepPaymentSummary = ({
         existingUser: !!model.session?.resumedSessionResult.UID,
     });
 
-    const checkoutPlanIDs = hasCouponCode ? model.subscriptionData.planIDs : options.planIDs;
+    const checkoutPlanIDs = hasDiscountCode ? model.subscriptionData.planIDs : options.planIDs;
     const checkoutView = createCheckoutView(
         {
             planIDs: checkoutPlanIDs,
             plansMap: model.plansMap,
-            checkResult: hasCouponCode ? model.subscriptionData.checkResult : options.checkResult,
+            checkResult: hasDiscountCode ? model.subscriptionData.checkResult : options.checkResult,
             isTrial,
             couponConfig,
             app,

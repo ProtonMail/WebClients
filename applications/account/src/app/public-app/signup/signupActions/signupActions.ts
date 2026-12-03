@@ -13,7 +13,7 @@ import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createP
 import { disableStorageSelection } from '@proton/organization/members/helper';
 import { createPaymentSubscription } from '@proton/payments/core/api/createPaymentSubscription';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
-import { getCodes } from '@proton/payments/core/subscription/helpers';
+import { getAppliedOffer, getCodes } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
 import { getAllAddresses, updateAddress } from '@proton/shared/lib/api/addresses';
@@ -307,6 +307,7 @@ export const handleSubscribeUser = async ({
 
     const isTrial = subscriptionData.checkResult.SubscriptionMode === SubscriptionMode.Trial;
     const Codes = getCodes({ coupon: subscriptionData.checkResult.Coupon?.Code });
+    const Offer = getAppliedOffer(subscriptionData.checkResult);
 
     const { Subscription } = await createPaymentSubscription(
         api,
@@ -320,6 +321,7 @@ export const handleSubscribeUser = async ({
                 Payment: subscriptionData.payment,
                 Amount: subscriptionData.checkResult.AmountDue,
                 ...(Codes.length ? { Codes } : undefined),
+                ...(Offer ? { Offer } : undefined),
                 ...(isTrial ? { StartTrial: true } : {}),
                 // Redeems a sales-provisioned link in the same request.
                 ...(provisioningToken ? { ProvisioningToken: provisioningToken } : {}),

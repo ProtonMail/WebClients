@@ -1,7 +1,7 @@
 import type { CheckSubscriptionData } from '../api/api';
 import { type BillingAddress, getBillingAddressPayload } from '../billing-address/billing-address';
 import type { Currency, Cycle, PlanIDs } from '../interface';
-import { getAutoCoupon, getOfferOrCodes } from './helpers';
+import { getAutoCoupon } from './helpers';
 
 export interface PlanToCheck {
     planIDs: PlanIDs;
@@ -31,7 +31,8 @@ export const getSubscriptionDataFromPlanToCheck = ({
     Plans: planIDs,
     Currency: currency,
     Cycle: cycle,
-    ...getOfferOrCodes({ offer, codes: coupon ? [coupon] : [] }),
+    ...(offer ? { Offer: offer } : {}),
+    Codes: coupon ? [coupon] : [],
     BillingAddress: getBillingAddressPayload({
         billingAddress: BillingAddress,
         vatId: VatId,
@@ -42,10 +43,6 @@ export const getSubscriptionDataFromPlanToCheck = ({
 });
 
 export function getPlanToCheck(params: PlanToCheck): PlanToCheck {
-    if (params.offer?.trim()) {
-        return params;
-    }
-
     const coupon = getAutoCoupon({
         coupon: params.coupon,
         planIDs: params.planIDs,

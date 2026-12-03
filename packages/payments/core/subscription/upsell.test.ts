@@ -46,6 +46,20 @@ describe('getUpgradePath', () => {
         expect(params.get('target')).toBeNull();
     });
 
+    it('emits the offer and drops the coupon', () => {
+        const path = getUpgradePath({
+            user: freeUser,
+            app: APPS.PROTONMAIL,
+            plan: PLANS.MAIL,
+            coupon: COUPON_CODES.BLACK_FRIDAY_2025,
+            offer: 'SUMMITDEAL',
+        });
+        const params = new URLSearchParams(path.split('?')[1]);
+
+        expect(params.get('offer')).toBe('SUMMITDEAL');
+        expect(params.get('coupon')).toBeNull();
+    });
+
     it.each(['checkout', 'compare'] as const)('drops target=%s for free users', (target) => {
         expect(getUpgradePath({ user: freeUser, app: APPS.PROTONMAIL, target })).toBe('/upgrade');
     });

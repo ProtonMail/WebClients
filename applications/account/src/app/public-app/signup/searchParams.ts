@@ -1,12 +1,13 @@
 import { forceAddonsMinMaxConstraints } from '@proton/components/containers/payments/planCustomizer/helpers';
 import { getAddonLimit } from '@proton/payments/core/addon/addons';
-import { type ADDON_NAMES, ADDON_PREFIXES, COUPON_CODES, CURRENCIES, PLANS } from '@proton/payments/core/constants';
+import { type ADDON_NAMES, ADDON_PREFIXES, COUPON_CODES, PLANS } from '@proton/payments/core/constants';
 import type { Currency } from '@proton/payments/core/interface';
 import { getSupportedAddons, isAddonType } from '@proton/payments/core/plan/addons';
 import { getPlanMaxIPs } from '@proton/payments/core/plan/feature-limits';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import { getValidCycle } from '@proton/payments/core/subscription/helpers';
 import { getPlanByName, planToPlanIDs } from '@proton/payments/core/subscription/plans-map-wrapper';
+import { extractSubscriptionSearchParams } from '@proton/payments/core/subscription/search-params';
 import type { OtherProductParam, ProductParam } from '@proton/shared/lib/apps/product';
 import { otherProductParamValues } from '@proton/shared/lib/apps/product';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
@@ -107,14 +108,10 @@ export const getSignupSearchParams = (
     searchParams: URLSearchParams,
     defaults?: Partial<SignupDefaults>
 ) => {
-    const maybeCurrency = searchParams.get('currency')?.toUpperCase() as Currency | undefined;
-    const currency = maybeCurrency && CURRENCIES.includes(maybeCurrency) ? maybeCurrency : undefined;
+    const { currency, minimumCycle, coupon: rawCoupon, offer } = extractSubscriptionSearchParams(searchParams);
 
     const maybeCycle = Number(searchParams.get('billing')) || Number(searchParams.get('cycle'));
     const cycle = getValidCycle(maybeCycle);
-
-    const maybeMinimumCycle = Number(searchParams.get('minimumCycle'));
-    const minimumCycle = getValidCycle(maybeMinimumCycle);
 
     const maybeUsers = Number(searchParams.get('users'));
     const users = maybeUsers >= 1 && maybeUsers <= getAddonLimit(ADDON_PREFIXES.MEMBER) ? maybeUsers : undefined;
@@ -132,7 +129,7 @@ export const getSignupSearchParams = (
 
     const referrer = searchParams.get('referrer') || undefined; // referral ID
     const invite = searchParams.get('invite') || undefined;
-    const maybeCoupon = searchParams.get('coupon')?.toUpperCase() || undefined;
+    const maybeCoupon = rawCoupon?.toUpperCase();
     // The business referral coupon is whitelist-only and the whitelist entry needs a referrer: `/check` doesn't
     // enforce it but subscribing does, so without one it's dropped rather than failing at payment.
     const coupon = maybeCoupon === COUPON_CODES.BUSINESS_REFERRAL_2026 && !referrer ? undefined : maybeCoupon;
@@ -161,6 +158,7 @@ export const getSignupSearchParams = (
     return {
         email,
         coupon,
+        offer,
         currency,
         cycle: cycle || defaults?.cycle,
         minimumCycle,

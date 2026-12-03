@@ -29,6 +29,7 @@ export async function getSubscriptionPrices({
     previousEstimation,
     subscription,
     provisioningToken,
+    offer,
 }: {
     paymentsApi: PaymentsApi;
     planIDs: PlanIDs;
@@ -36,6 +37,7 @@ export async function getSubscriptionPrices({
     cycle: Cycle;
     billingAddress?: BillingAddressExtended;
     coupon?: string;
+    offer?: string;
     trial?: boolean;
     ValidateBillingAddress?: boolean;
     VatId: string | undefined;
@@ -82,6 +84,10 @@ export async function getSubscriptionPrices({
 
     if (provisioningToken) {
         data.ProvisioningToken = provisioningToken;
+    }
+
+    if (offer) {
+        data.Offer = offer;
     }
 
     return paymentsApi.checkSubscription(data, { previousEstimation });

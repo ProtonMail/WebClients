@@ -648,7 +648,8 @@ describe('Step1 - subscription guards', () => {
 
     const renderSignedInStep1 = (
         subscription = buildSubscription(PLANS.BUNDLE),
-        multiSubscriptionContext = buildMultiSubscriptionContextFromSubscription(subscription)
+        multiSubscriptionContext = buildMultiSubscriptionContextFromSubscription(subscription),
+        signupParameters = createMockSignupParameters()
     ) => {
         const requests: CheckRequest[] = [];
         const api = vi.fn((query: any) => {
@@ -697,7 +698,7 @@ describe('Step1 - subscription guards', () => {
                     initialSessionsLength={false}
                     signInPath="/switch"
                     signupConfiguration={createMockSignupConfiguration()}
-                    signupParameters={createMockSignupParameters()}
+                    signupParameters={signupParameters}
                     isLargeViewport
                     measure={vi.fn()}
                     onComplete={vi.fn()}
@@ -764,6 +765,23 @@ describe('Step1 - subscription guards', () => {
             CouponCode: COUPON_CODES.VPN_INTRO_2025,
             Codes: [COUPON_CODES.VPN_INTRO_2025],
         });
+    });
+
+    it('sends the offer of the link together with the auto coupon when the cycle changes', async () => {
+        const subscription = buildSubscription(PLANS.BUNDLE);
+        const { nextRequest } = renderSignedInStep1(
+            subscription,
+            buildMultiSubscriptionContextFromSubscription(subscription),
+            { ...createMockSignupParameters(), offer: 'SUMMITDEAL' }
+        );
+        await userEvent.click(await screen.findByTestId('select-vpn'));
+        await act(async () => (await nextRequest(0)).resolve());
+
+        await userEvent.click(screen.getByTestId('change-cycle'));
+
+        const { data } = await nextRequest(1);
+        expect(data.Offer).toBe('SUMMITDEAL');
+        expect(data.Codes).toEqual(['VPNINTROPRICE2025']);
     });
 
     it('does not ask to validate guards when the selected Lumo Plus runs next to Mail Plus yearly', async () => {

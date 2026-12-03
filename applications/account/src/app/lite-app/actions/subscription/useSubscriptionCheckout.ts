@@ -20,7 +20,7 @@ import { ProrationMode } from '@proton/payments/core/api/api';
 import type { PaymentMethodType } from '@proton/payments/core/interface';
 import type { PaymentProcessorType } from '@proton/payments/core/payment-processors/interface';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
-import { getCodes } from '@proton/payments/core/subscription/helpers';
+import { getAppliedOffer, getCodes } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { getShouldCalendarPreventSubscripitionChange } from '@proton/shared/lib/calendar/plans';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
@@ -72,6 +72,9 @@ const useSubscriptionCheckout = ({ onStepChange, onSubscribed, onUnsubscribed }:
 
     const availableCurrencies = useAvailableCurrenciesForPlan(plansMap[planName], multiSubscriptionContext);
 
+    const Offer = getAppliedOffer(checkResult);
+    const Codes = getCodes({ gift: checkResult?.Gift ? coupon : '', coupon: checkResult?.Coupon?.Code });
+
     const handleSubscribe = async (
         operations: Operations,
         { operationsSubscriptionData, paymentMethodValue }: SubscriptionContext
@@ -109,9 +112,9 @@ const useSubscriptionCheckout = ({ onStepChange, onSubscribed, onUnsubscribed }:
                     paymentFacade.methods.savedMethods ?? []
                 );
 
-                const codes = getCodes({ gift: checkResult?.Gift ? coupon : '', coupon: checkResult?.Coupon?.Code });
                 await operations.subscribe({
-                    Codes: codes,
+                    Codes,
+                    Offer,
                     Plans: planIDs,
                     Cycle: cycle,
                     product: app,
@@ -158,7 +161,8 @@ const useSubscriptionCheckout = ({ onStepChange, onSubscribed, onUnsubscribed }:
                     Plans: planIDs,
                     Cycle: cycle,
                     product: appName,
-                    Codes: getCodes({ gift: coupon, coupon: checkResult?.Coupon?.Code }),
+                    Codes,
+                    Offer,
                     taxBillingAddress: billingAddress,
                     StartTrial: checkResult?.SubscriptionMode === SubscriptionMode.Trial,
                     vatNumber: vatNumber,

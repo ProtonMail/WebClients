@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
-import { usePlans } from '@proton/account/plans/hooks';
+import { usePlans, usePlansWithOffer } from '@proton/account/plans/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
@@ -23,6 +23,7 @@ import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { usePaymentsApi } from '@proton/payments-hooks/react-extensions/usePaymentsApi';
 import SubscriptionContainer from '@proton/payments-ui/containers/payments/subscription/SubscriptionContainer';
+import { useSubscriptionSearchParams } from '@proton/payments-ui/ui/subscriptions/useSubscriptionSearchParams';
 import type { BillingAddressExtended } from '@proton/payments/core/billing-address/billing-address';
 import { loadInitialBillingAddress } from '@proton/payments/core/billing-address/load-initial-billing-address';
 import { CURRENCIES, PLANS, PLAN_TYPES } from '@proton/payments/core/constants';
@@ -125,7 +126,10 @@ const SubscribeAccount = ({
     const [type, setType] = useState<SubscribeType | undefined>(undefined);
 
     const [subscription, loadingSubscription] = useSubscription();
-    const [plansResult, loadingPlans] = usePlans();
+    const [regularPlansResult, loadingPlans] = usePlans();
+    const { offer } = useSubscriptionSearchParams(searchParams);
+    const [offerPlansResult, loadingOfferPlans] = usePlansWithOffer(offer);
+    const plansResult = offerPlansResult ?? regularPlansResult;
     const [entitlementCatalog, loadingEntitlementCatalog] = useEntitlementCatalog();
     const multiSubscriptionContext = useMultiSubscriptionContext();
     const plans = plansResult?.plans || [];
@@ -161,6 +165,7 @@ const SubscribeAccount = ({
         !subscription ||
         loadingSubscription ||
         loadingPlans ||
+        loadingOfferPlans ||
         loadingOrganization ||
         loadingEntitlementCatalog ||
         !paymentStatus ||
@@ -366,6 +371,7 @@ const SubscribeAccount = ({
                                     currency={parsedCurrency}
                                     plan={plan}
                                     coupon={coupon}
+                                    offer={offerPlansResult ? offer : undefined}
                                     disablePlanSelection={disablePlanSelectionValue}
                                     disableCycleSelector={disableCycleSelectorValue}
                                     disableThanksStep
