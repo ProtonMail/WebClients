@@ -105,6 +105,14 @@ const getLumoClient = (): Promise<LumoApiClient> => {
     return clientPromise;
 };
 
+const isWebUrl = (url: string): boolean => {
+    try {
+        return ['http:', 'https:'].includes(new URL(url).protocol);
+    } catch {
+        return false;
+    }
+};
+
 /** Parse a `web_search`/`proton_info` result payload into the sources the chip renders; tolerant of noise. */
 const extractWebSources = (content: string): ServerToolSource[] => {
     try {
@@ -115,7 +123,8 @@ const extractWebSources = (content: string): ServerToolSource[] => {
         }
         return results
             .filter((entry: any) => entry?.url)
-            .map((entry: any) => ({ url: String(entry.url), title: String(entry.title ?? entry.url) }));
+            .map((entry: any) => ({ url: String(entry.url), title: String(entry.title ?? entry.url) }))
+            .filter((source) => isWebUrl(source.url));
     } catch {
         return [];
     }
