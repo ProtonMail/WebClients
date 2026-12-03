@@ -78,6 +78,36 @@ describe.each([
 
         expect(element.querySelector('blockquote')?.textContent).toBe('Plain');
     });
+
+    describe('createLink with the caret inside a link', () => {
+        const caretInLink = (offset: number) => {
+            editor.setContent('<div>hello <a href="https://proton.me">world</a></div>');
+            const range = document.createRange();
+            range.setStart(element.querySelector('a')!.firstChild!, offset);
+            editor.select(range);
+        };
+        const links = () => [...element.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')]);
+
+        it('changes the URL of the whole link', async () => {
+            const api = await load();
+            caretInLink(2);
+
+            api.createLink(editor, 'https://proton.me/mail', undefined, 'world');
+
+            expect(links()).toEqual([['world', 'https://proton.me/mail']]);
+            expect(element.textContent).toBe('hello world');
+        });
+
+        it('replaces the text of the whole link when the text to display changes', async () => {
+            const api = await load();
+            caretInLink(2);
+
+            api.createLink(editor, 'https://proton.me/mail', undefined, 'Proton Mail');
+
+            expect(links()).toEqual([['Proton Mail', 'https://proton.me/mail']]);
+            expect(element.textContent).toBe('hello Proton Mail');
+        });
+    });
 });
 
 describe('roosterFormatApi with roosterjs 9', () => {

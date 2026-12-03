@@ -102,6 +102,25 @@ const selectStartWhenNothingSelected = (editor: EditorAdapter) => {
     editor.setDOMSelection({ type: 'range', range, isReverted: false });
 };
 
+/**
+ * With the caret inside a link and nothing selected, roosterjs 9 inserts a new link at the caret, splitting the old one,
+ * while roosterjs 8 edits the link. Selecting the whole link makes roosterjs 9 edit it too.
+ */
+const selectLinkAtCaret = (editor: EditorAdapter) => {
+    editor.focus();
+    const selection = editor.getDOMSelection();
+    if (selection?.type !== 'range' || !selection.range.collapsed) {
+        return;
+    }
+    const link = editor.getDOMHelper().findClosestElementAncestor(selection.range.startContainer, 'a[href]');
+    if (!link) {
+        return;
+    }
+    const range = editor.getDocument().createRange();
+    range.selectNodeContents(link);
+    editor.setDOMSelection({ type: 'range', range, isReverted: false });
+};
+
 export const loadRoosterV9FormatApi = async (): Promise<RoosterFormatApi> => {
     const [rooster, { unquoteSelectedBlocks }] = await Promise.all([
         import(/* webpackChunkName: "roosterjs-v9" */ 'roosterjs-content-model-api'),
@@ -141,8 +160,10 @@ export const loadRoosterV9FormatApi = async (): Promise<RoosterFormatApi> => {
             rooster.setDirection(editor, direction === DIRECTION.RIGHT_TO_LEFT ? 'rtl' : 'ltr');
         }),
         insertImage: formatWith(rooster.insertImage),
-        createLink: (editor, link, altText, displayText) =>
-            rooster.insertLink(editor as EditorAdapter, link, altText, displayText),
+        createLink: (editor, link, altText, displayText) => {
+            selectLinkAtCaret(editor as EditorAdapter);
+            rooster.insertLink(editor as EditorAdapter, link, altText, displayText);
+        },
     };
 };
 
