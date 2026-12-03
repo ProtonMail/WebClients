@@ -312,8 +312,9 @@ const EditorWrapper = ({
         const content = editorActionsRef.current.getContent();
         const contentDocument = parseStringToDOM(content).body;
 
-        if (contentDocument) {
-            removeEmbeddedHTML(contentDocument, attachment);
+        // Deleting the image in the editor also removes its attachment, which calls this with the image already gone.
+        // Setting the same content again would then add an undo step, which roosterjs 9 does not skip
+        if (contentDocument && removeEmbeddedHTML(contentDocument, attachment)) {
             editorActionsRef.current.setContent(contentDocument.innerHTML);
         }
     }, []);

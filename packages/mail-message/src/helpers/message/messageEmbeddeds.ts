@@ -169,11 +169,13 @@ export const replaceEmbeddedAttachments = (
 
 /**
  * Remove an embedded attachment from the document
+ * @returns whether the document contained the attachment
  */
 export const removeEmbeddedHTML = (document: Element, attachment: Attachment) => {
     const { cid, cloc } = readContentIDandLocation(attachment);
     const elements = findEmbedded(cid, cloc, document);
-    elements.map((node) => node.remove());
+    elements.forEach((node) => node.remove());
+    return elements.length > 0;
 };
 
 /**
