@@ -34,6 +34,7 @@ import type { FullPlansMap, Subscription, SubscriptionEstimation } from '@proton
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import {
     getChangedSubscription,
+    getChangedSubscriptionTerm,
     isSubscriptionCheckForbiddenWithReason,
 } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
@@ -123,9 +124,8 @@ async function normalizeModel(newModel: Model, props: NormalizeModelProps): Prom
 
     if (!props.skipPlanTransitionChecks) {
         const changedSubscription = getSubscriptionChangedBy(newModel.planIDs);
-        const changedSubscriptionTerm = changedSubscription?.UpcomingSubscription ?? changedSubscription;
+        const changedSubscriptionTerm = getChangedSubscriptionTerm(props.multiSubscriptionContext, newModel.planIDs);
         const planTransitionForbidden = getIsPlanTransitionForbidden({
-            subscription: changedSubscription,
             plansMap: props.plansMapRef.current,
             planIDs: newModel.planIDs,
             multiSubscriptionContext: props.multiSubscriptionContext,

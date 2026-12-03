@@ -33,7 +33,6 @@ const useSubscriptionPlanTransitionModals = ({
     onPlusUpgrade,
     multiSubscriptionContext,
 }: Props) => {
-    const changedSubscription = getChangedSubscription(multiSubscriptionContext, planIDs);
     const [upsellModal, setUpsellModal, renderUpsellModal] = useModalState();
     const [plusToPlusUpsell, setPlusToPlusUpsell] = useState<{ unlockPlan: Plan | undefined } | null>(null);
     const {
@@ -45,7 +44,6 @@ const useSubscriptionPlanTransitionModals = ({
 
     const initializePlanTransition = async (): Promise<PlanTransition> => {
         const planTransitionForbidden = getIsPlanTransitionForbidden({
-            subscription: changedSubscription,
             plansMap,
             planIDs,
             multiSubscriptionContext,
@@ -64,6 +62,7 @@ const useSubscriptionPlanTransitionModals = ({
             setUpsellModal(true);
             return { proceed: false };
         } else if (planTransitionForbidden?.type === 'lumo-plus') {
+            const changedSubscription = getChangedSubscription(multiSubscriptionContext, planIDs);
             const allowedCycles = getAllowedCycles({
                 subscription: changedSubscription,
                 planIDs,

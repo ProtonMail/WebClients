@@ -1,5 +1,6 @@
 import { getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
+import { hasLumo } from '@proton/shared/lib/payments/subscription/helpers/plan-matching';
 
 import { type ADDON_NAMES, ADDON_PREFIXES, PLANS } from '../constants';
 import { EntitlementName } from '../entitlements/entitlement-names';
@@ -54,31 +55,22 @@ const hasLumoSeatsOutsideB2CLumoPlan = ({ subscriptions, entitlementCatalog }: M
     );
 };
 
+const isB2CLumoSubscriptionOrLumoPlusWithoutCatalog = (context: CatalogContext, subscription: Subscription) =>
+    context.entitlementCatalog ? isB2CLumoSubscription(context, subscription) : hasLumo(subscription);
+
+export const isStoreB2CLumoSubscription = (context: CatalogContext, subscription: Subscription): boolean =>
+    isManagedExternally(subscription) && isB2CLumoSubscriptionOrLumoPlusWithoutCatalog(context, subscription);
+
 const getStoreB2CLumoSubscription = ({
     subscriptions,
     entitlementCatalog,
 }: Pick<MultiSubscriptionContext, 'subscriptions' | 'entitlementCatalog'>): Subscription | undefined => {
-    return subscriptions.find(
-        (subscription) =>
-            isManagedExternally(subscription) && isB2CLumoSubscription({ entitlementCatalog }, subscription)
-    );
+    return subscriptions.find((subscription) => isStoreB2CLumoSubscription({ entitlementCatalog }, subscription));
 };
 
-const areAllManagedExternally = (subscriptions: Subscription[]): boolean => {
-    return subscriptions.length > 0 && subscriptions.every((subscription) => isManagedExternally(subscription));
-};
-
-export const canModifySubscriptions = ({
-    subscriptions,
-    entitlementCatalog,
-}: Pick<MultiSubscriptionContext, 'subscriptions' | 'entitlementCatalog'>): boolean => {
-    if (!areAllManagedExternally(subscriptions)) {
-        return true;
-    }
-
-    const [onlySubscription, ...otherSubscriptions] = subscriptions;
-    return otherSubscriptions.length === 0 && isB2CLumoSubscription({ entitlementCatalog }, onlySubscription);
-};
+export const hasStoreB2CLumoSubscription = (
+    context: Pick<MultiSubscriptionContext, 'subscriptions' | 'entitlementCatalog'>
+): boolean => getStoreB2CLumoSubscription(context) !== undefined;
 
 export const isSingleUserB2CPlan = (entitlementCatalog: EntitlementCatalog | undefined, planIDs: PlanIDs): boolean => {
     const planName = getPlanNameFromIDs(planIDs);

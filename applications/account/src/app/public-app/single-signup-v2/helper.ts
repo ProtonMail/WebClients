@@ -26,10 +26,7 @@ import type {
 } from '@proton/payments/core/interface';
 import { getAddonsFromIDs, getPlanFromIDs, hasPlanIDs, switchPlan } from '@proton/payments/core/planIDs';
 import { getPrice } from '@proton/payments/core/price-helpers';
-import {
-    getIsPlanTransitionForbidden,
-    isForbiddenLumoPlus,
-} from '@proton/payments/core/subscription/forbidden-plan-transition';
+import { getIsPlanTransitionForbidden } from '@proton/payments/core/subscription/forbidden-plan-transition';
 import { FREE_PLAN, getFreeCheckResult } from '@proton/payments/core/subscription/freePlans';
 import {
     getAutoCoupon,
@@ -46,7 +43,7 @@ import {
 } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap, hasCycle } from '@proton/payments/core/subscription/plans-map-wrapper';
 import {
-    getChangedSubscription,
+    getChangedSubscriptionTerm,
     getGrantedProductFlags,
     getPurchaseOutcome,
     isForbiddenModification,
@@ -270,14 +267,6 @@ const getUpsellDataHelper = (
     };
 };
 
-export const getChangedSubscriptionTerm = (
-    multiSubscriptionContext: MultiSubscriptionContext,
-    planIDs: PlanIDs
-): Subscription | undefined => {
-    const changedSubscription = getChangedSubscription(multiSubscriptionContext, planIDs);
-    return changedSubscription?.UpcomingSubscription ?? changedSubscription;
-};
-
 const isPlusPlanIncludedInUnlimited = (
     multiSubscriptionContext: MultiSubscriptionContext,
     planName: PLANS | ADDON_NAMES | undefined
@@ -392,18 +381,13 @@ const getUpsell = ({
     }
 
     if (currentPlan && planParameters.defined) {
-        // if this is the case when user has a subscription and wants to buy Lumo Plus then we don't need to block them
-        // by showing the upsell. Insted, this situation will be handled in another function that will call
-        // `isForbiddenLumoPlus()` again and will replace the plan with PlanIDs { [currentPlanName]: 1,
-        // [lumo-addon-for-current-plan]: 1 }
-        if (
-            isForbiddenLumoPlus({
-                subscription,
-                newPlanName: planParameters.plan.Name,
+        const lumoPlanBecomesAddonOfChangedSubscription =
+            getIsPlanTransitionForbidden({
                 plansMap,
+                planIDs: planParameters.planIDs,
                 multiSubscriptionContext,
-            })
-        ) {
+            })?.type === 'lumo-plus';
+        if (lumoPlanBecomesAddonOfChangedSubscription) {
             return noUpsell;
         }
 
@@ -563,7 +547,6 @@ const hasAccess = ({
 
 export const getUpdatedPlanIDs = ({
     options,
-    subscription,
     plansMap,
     toApp,
     plans,
@@ -578,15 +561,17 @@ export const getUpdatedPlanIDs = ({
     plansMap: PlansMap;
     plans: Plan[];
     toApp: APP_NAMES | undefined;
-    subscription: Subscription | undefined;
     organization: Organization | undefined;
 }) => {
-    if (!subscription || !organization || !options.planIDs) {
+    if (!organization || !options.planIDs) {
+        return;
+    }
+    const subscription = getChangedSubscriptionTerm(multiSubscriptionContext, options.planIDs);
+    if (!subscription) {
         return;
     }
     const currentPlan = getPlan(subscription);
     const planTransitionForbidden = getIsPlanTransitionForbidden({
-        subscription,
         plansMap,
         planIDs: options.planIDs,
         multiSubscriptionContext,
@@ -902,7 +887,6 @@ export const getUserInfo = async ({
     });
 
     const replacePlanIfChangeIsForbidden = getUpdatedPlanIDs({
-        subscription: changedSubscription,
         organization,
         plans,
         toApp,

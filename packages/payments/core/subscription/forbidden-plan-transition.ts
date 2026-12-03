@@ -4,17 +4,16 @@ import { hasVisionary } from '@proton/shared/lib/payments/subscription/helpers/p
 import isTruthy from '@proton/utils/isTruthy';
 
 import { type ADDON_NAMES, ADDON_PREFIXES, PLANS } from '../constants';
-import type { FreeSubscription, PlanIDs } from '../interface';
+import type { PlanIDs } from '../interface';
 import { getSupportedAddons, hasAddonFromPlanIDs, isAddonType } from '../plan/addons';
 import { clearPlanIDs } from '../planIDs';
-import { isFreeSubscription } from '../type-guards';
 import { getPlan } from './helpers';
 import { isManagedExternally } from './helpers/external-management';
 import { getPlanIDs } from './helpers/plan-ids';
 import type { Subscription } from './interface';
 import { shouldReplaceB2CLumoPlanWithAddon } from './lumo-purchase-rules';
 import type { MultiSubscriptionContext } from './multi-subscription-context';
-import { getPurchaseOutcome } from './purchase-eligibility';
+import { getChangedSubscriptionTerm } from './purchase-eligibility';
 import { SelectedPlan } from './selected-plan';
 
 const isLumoPlanReplacedByAddon = (
@@ -28,25 +27,21 @@ const isLumoPlanReplacedByAddon = (
     return shouldReplaceB2CLumoPlanWithAddon(multiSubscriptionContext, newPlanName);
 };
 
-export function isForbiddenLumoPlus({
-    subscription,
+function isForbiddenLumoPlus({
+    changedSubscription,
     newPlanName,
     plansMap,
     multiSubscriptionContext,
 }: {
-    subscription: Subscription | FreeSubscription | null | undefined;
+    changedSubscription: Subscription | undefined;
     newPlanName: PLANS | ADDON_NAMES | undefined;
     plansMap: PlansMap;
     multiSubscriptionContext: MultiSubscriptionContext;
 }) {
-    if (
-        !subscription ||
-        isFreeSubscription(subscription) ||
-        !isLumoPlanReplacedByAddon(newPlanName, multiSubscriptionContext)
-    ) {
+    if (!changedSubscription || !isLumoPlanReplacedByAddon(newPlanName, multiSubscriptionContext)) {
         return false;
     }
-    const currentPlanIDs = getPlanIDs(subscription);
+    const currentPlanIDs = getPlanIDs(changedSubscription);
     // If the current plan is legacy VPN, we delete it and move to vpn 2024 since it has the lumo addon.
     if (currentPlanIDs[PLANS.VPN]) {
         delete currentPlanIDs[PLANS.VPN];
@@ -68,8 +63,8 @@ export function isForbiddenLumoPlus({
         const currentPlanSelected = SelectedPlan.createNormalized(
             newPlanIDs,
             plansMap,
-            subscription.Cycle,
-            subscription.Currency
+            changedSubscription.Cycle,
+            changedSubscription.Currency
         );
 
         return {
@@ -81,23 +76,23 @@ export function isForbiddenLumoPlus({
 }
 
 function isForbiddenMeetPlus({
-    subscription,
+    changedSubscription,
     newPlanName,
     newPlanIDs,
     plansMap,
 }: {
-    subscription: Subscription | FreeSubscription | null | undefined;
+    changedSubscription: Subscription | undefined;
     newPlanName: PLANS | ADDON_NAMES | undefined;
     newPlanIDs?: PlanIDs;
     plansMap: PlansMap;
 }) {
-    if (!subscription || isFreeSubscription(subscription)) {
+    if (!changedSubscription) {
         return false;
     }
 
     // Case 1: user picks Meet plan → stay on current plan and add the meet addon
     if (newPlanName === PLANS.MEET) {
-        const currentPlanIDs = getPlanIDs(subscription);
+        const currentPlanIDs = getPlanIDs(changedSubscription);
         // If the current plan is legacy VPN, we delete it and move to vpn 2024 since it has the meet addon.
         if (currentPlanIDs[PLANS.VPN]) {
             delete currentPlanIDs[PLANS.VPN];
@@ -120,8 +115,8 @@ function isForbiddenMeetPlus({
             const currentPlanSelected = SelectedPlan.createNormalized(
                 updatedPlanIDs,
                 plansMap,
-                subscription.Cycle,
-                subscription.Currency
+                changedSubscription.Cycle,
+                changedSubscription.Currency
             );
             return {
                 planName: currentPlanSelected.getPlanName(),
@@ -135,10 +130,10 @@ function isForbiddenMeetPlus({
     // Skip if mobile (multi-subs path) or if the meet addon is already present in newPlanIDs.
     if (
         newPlanIDs &&
-        !isManagedExternally(subscription) &&
+        !isManagedExternally(changedSubscription) &&
         !hasAddonFromPlanIDs(ADDON_PREFIXES.MEET, clearPlanIDs(newPlanIDs))
     ) {
-        const currentPlanIDs = getPlanIDs(subscription);
+        const currentPlanIDs = getPlanIDs(changedSubscription);
         const currentPlanName = getPlanNameFromIDs(currentPlanIDs);
         if (currentPlanName === PLANS.MEET && getHasPlusPlan(newPlanName)) {
             const newPlanSupportedAddons = getSupportedAddons(newPlanIDs);
@@ -154,8 +149,8 @@ function isForbiddenMeetPlus({
                 const newPlanSelected = SelectedPlan.createNormalized(
                     updatedPlanIDs,
                     plansMap,
-                    subscription.Cycle,
-                    subscription.Currency
+                    changedSubscription.Cycle,
+                    changedSubscription.Currency
                 );
                 return {
                     planName: newPlanSelected.getPlanName(),
@@ -168,35 +163,22 @@ function isForbiddenMeetPlus({
     return false;
 }
 
-const getReplacedSubscriptions = (multiSubscriptionContext: MultiSubscriptionContext, newPlanIDs: PlanIDs) => {
-    const outcome = getPurchaseOutcome(multiSubscriptionContext, newPlanIDs);
-    return outcome.type === 'replaces' ? [outcome.subscription] : [];
-};
-
 function isForbiddenPlusToPlus({
-    subscription,
+    changedSubscription,
     newPlanIDs,
-    multiSubscriptionContext,
 }: {
-    subscription: Subscription | FreeSubscription | null | undefined;
+    changedSubscription: Subscription | undefined;
     newPlanIDs: PlanIDs;
-    multiSubscriptionContext: MultiSubscriptionContext;
 }): boolean {
-    if (!subscription) {
+    if (!changedSubscription) {
         return false;
     }
     const newPlanName = getPlanNameFromIDs(newPlanIDs);
-    const comparedSubscriptions = multiSubscriptionContext.lumoMultiSubscriptions
-        ? getReplacedSubscriptions(multiSubscriptionContext, newPlanIDs)
-        : [subscription];
-    const subscribedPlans = comparedSubscriptions
-        .map((comparedSubscription) => getPlan(comparedSubscription))
-        .filter(isTruthy)
-        .filter(
-            /**
+    const subscribedPlans = [getPlan(changedSubscription)].filter(isTruthy).filter(
+        /**
          Ignore pass lifetime, they should always be allowed to change to another plus plan
          **/ (plan) => plan.Name !== PLANS.PASS_LIFETIME
-        );
+    );
     const isSubscribedToAPlusPlan = subscribedPlans.some((subscribedPlan) => getHasPlusPlan(subscribedPlan.Name));
     const isNotSamePlanName = !subscribedPlans.some((subscribedPlan) => subscribedPlan.Name === newPlanName);
 
@@ -245,7 +227,7 @@ function isForbiddenPlusToPlus({
     // case for multi-subs. If user has Lumo Plus on mobile then they are ALLOWED to buy other Plus plans on web. After
     // that, they will have one mobile and one web subscription.
     const lumoPlusMobileToAnotherPlus =
-        isSubscribedToLumoPlus && isNewPlanAPlusPlan && isManagedExternally(subscription);
+        isSubscribedToLumoPlus && isNewPlanAPlusPlan && isManagedExternally(changedSubscription);
 
     const isSubscribedToMeetPlus = subscribedPlans.some((subscribedPlan) => subscribedPlan.Name === PLANS.MEET);
     const newPlanIDsHaveMeetAddon =
@@ -254,7 +236,7 @@ function isForbiddenPlusToPlus({
 
     // case for multi-subs. If user has Meet Plus on mobile then they are ALLOWED to buy other Plus plans on web.
     const meetPlusMobileToAnotherPlus =
-        isSubscribedToMeetPlus && isNewPlanAPlusPlan && isManagedExternally(subscription);
+        isSubscribedToMeetPlus && isNewPlanAPlusPlan && isManagedExternally(changedSubscription);
 
     return Boolean(
         isSubscribedToAPlusPlan &&
@@ -268,46 +250,45 @@ function isForbiddenPlusToPlus({
     );
 }
 
-export function isVisionaryDowngrade({
-    subscription,
+function isVisionaryDowngrade({
+    changedSubscription,
     planIDs,
 }: {
-    subscription: Subscription | FreeSubscription | null | undefined;
+    changedSubscription: Subscription | undefined;
     planIDs: PlanIDs;
 }) {
     const userSelectedVisionary = (planIDs[PLANS.VISIONARY] ?? 0) > 0;
-    return !!subscription && hasVisionary(subscription) && !userSelectedVisionary;
+    return !!changedSubscription && hasVisionary(changedSubscription) && !userSelectedVisionary;
 }
 
 export function getIsPlanTransitionForbidden({
-    subscription,
     plansMap,
     planIDs,
     multiSubscriptionContext,
 }: {
-    subscription: Subscription | FreeSubscription | null | undefined;
     planIDs: PlanIDs;
     plansMap: PlansMap;
     multiSubscriptionContext: MultiSubscriptionContext;
 }) {
+    const changedSubscription = getChangedSubscriptionTerm(multiSubscriptionContext, planIDs);
     const newPlan = getPlanFromPlanIDs(plansMap, planIDs);
     const newPlanName = newPlan?.Name;
 
-    const lumoForbidden = isForbiddenLumoPlus({ plansMap, subscription, newPlanName, multiSubscriptionContext });
+    const lumoForbidden = isForbiddenLumoPlus({ plansMap, changedSubscription, newPlanName, multiSubscriptionContext });
     if (lumoForbidden) {
         return { type: 'lumo-plus', newPlanIDs: lumoForbidden.planIDs, newPlanName: lumoForbidden.planName } as const;
     }
 
-    const meetForbidden = isForbiddenMeetPlus({ plansMap, subscription, newPlanName, newPlanIDs: planIDs });
+    const meetForbidden = isForbiddenMeetPlus({ plansMap, changedSubscription, newPlanName, newPlanIDs: planIDs });
     if (meetForbidden) {
         return { type: 'meet-plus', newPlanIDs: meetForbidden.planIDs, newPlanName: meetForbidden.planName } as const;
     }
 
-    if (isForbiddenPlusToPlus({ subscription, newPlanIDs: planIDs, multiSubscriptionContext })) {
+    if (isForbiddenPlusToPlus({ changedSubscription, newPlanIDs: planIDs })) {
         return { type: 'plus-to-plus', newPlanName } as const;
     }
 
-    if (isVisionaryDowngrade({ subscription, planIDs })) {
+    if (isVisionaryDowngrade({ changedSubscription, planIDs })) {
         return { type: 'visionary-downgrade' } as const;
     }
 

@@ -18,6 +18,7 @@ import type { CouponConfigMetadata } from '@proton/payments/core/coupon-config/i
 import type { PlanIDs } from '@proton/payments/core/interface';
 import { hasAddonFromPlanIDs } from '@proton/payments/core/plan/addons';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
+import { getChangedSubscriptionTerm } from '@proton/payments/core/subscription/purchase-eligibility';
 import { type APP_NAMES, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
@@ -29,7 +30,6 @@ import clsx from '@proton/utils/clsx';
 import RightSummary from './RightSummary';
 import SaveLabel from './SaveLabel';
 import { getSummaryPlan } from './configuration';
-import { getChangedSubscriptionTerm } from './helper';
 import type { OptimisticOptions, SignupModelV2 } from './interface';
 import { getPaymentlessTrialRenewalNotice } from './paymentlessTrial';
 

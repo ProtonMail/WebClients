@@ -1435,9 +1435,11 @@ describe('useSubscriptionCheck', () => {
 
             await result.current.check(lumoUltraYearly);
 
-            expect(getIsPlanTransitionForbidden).toHaveBeenCalledWith(
-                expect.objectContaining({ subscription: webLumoPlus })
-            );
+            expect(getIsPlanTransitionForbidden).toHaveBeenCalledWith({
+                plansMap: expect.anything(),
+                planIDs: { [PLANS.LUMO_ULTRA]: 1 },
+                multiSubscriptionContext: deps.multiSubscriptionContext,
+            });
             const calledModel = (deps.setters.setModel as Mock).mock.calls[0][0] as Model;
             expect(calledModel.planIDs).toEqual({ [PLANS.LUMO]: 1 });
         });

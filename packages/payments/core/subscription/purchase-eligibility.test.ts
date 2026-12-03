@@ -16,6 +16,7 @@ import {
     canPurchasePlan,
     getAvailableSubscriptionActions,
     getChangedSubscription,
+    getChangedSubscriptionTerm,
     getPurchaseOutcome,
     getSubscriptionChangedByPlan,
     isCheckoutBlockedByStoreSubscriptions,
@@ -139,6 +140,24 @@ describe('getChangedSubscription', () => {
     });
 });
 
+describe('getChangedSubscriptionTerm', () => {
+    const upcomingMailPlus = buildSubscription(PLANS.MAIL, { Cycle: CYCLE.MONTHLY });
+    const mailPlusWithUpcomingTerm = buildSubscription(PLANS.MAIL, { UpcomingSubscription: upcomingMailPlus });
+
+    it('returns the upcoming term of the changed subscription, or the subscription when it has none', () => {
+        const context = buildMultiSubscriptionContext([mailPlusWithUpcomingTerm, webLumoPlus]);
+
+        expect(getChangedSubscriptionTerm(context, { [PLANS.BUNDLE]: 1 })).toBe(upcomingMailPlus);
+        expect(getChangedSubscriptionTerm(context, { [PLANS.LUMO]: 1 })).toBe(webLumoPlus);
+    });
+
+    it('returns nothing when no subscription changes', () => {
+        const context = buildMultiSubscriptionContext([mailPlusWithUpcomingTerm]);
+
+        expect(getChangedSubscriptionTerm(context, { [PLANS.LUMO]: 1 })).toBeUndefined();
+    });
+});
+
 describe('getSubscriptionChangedByPlan', () => {
     it('finds the subscription that buying the plan alone changes', () => {
         const context = buildMultiSubscriptionContext([webMailPlus, webLumoPlus]);
@@ -230,6 +249,25 @@ describe('canModify with the Lumo purchase rules', () => {
 
     it('lets a free user modify with the flag on', () => {
         expect(canModify(withFlagOn())).toBe(true);
+    });
+
+    it.each([PLANS.LUMO_BASIC, PLANS.LUMO, PLANS.LUMO_ULTRA])(
+        'lets a store %s subscriber add a subscription with the flag off once the catalog is loaded',
+        (lumoPlan) => {
+            const subscription = buildLumoSubscription(lumoPlan, { External: SubscriptionPlatform.iOS });
+
+            expect(canModify(buildMultiSubscriptionContext([subscription], false))).toBe(true);
+        }
+    );
+
+    it.each([
+        [PLANS.LUMO_BASIC, false],
+        [PLANS.LUMO, true],
+        [PLANS.LUMO_ULTRA, false],
+    ])('without a catalog, with the flag off, recognises only store Lumo Plus: %s gives %s', (lumoPlan, expected) => {
+        const subscription = buildLumoSubscription(lumoPlan, { External: SubscriptionPlatform.iOS });
+
+        expect(canModify(buildMultiSubscriptionContextFromSubscription(subscription))).toBe(expected);
     });
 });
 
@@ -1353,6 +1391,17 @@ describe('isForbiddenModification with the Lumo purchase rules', () => {
         expect(isForbiddenModification(buildMultiSubscriptionContext([storeLumoPlus], false), selection)).toBe(flagOff);
         expect(isForbiddenModification(buildMultiSubscriptionContext([storeLumoPlus]), selection)).toBe(flagOn);
     });
+
+    it.each([PLANS.LUMO_BASIC, PLANS.LUMO_ULTRA])(
+        'forbids Duo for a store %s subscriber with the flag off, as for store Lumo Plus',
+        (lumoPlan) => {
+            const storeLumo = buildLumoSubscription(lumoPlan, { External: SubscriptionPlatform.iOS });
+            const context = buildMultiSubscriptionContext([storeLumo], false);
+
+            expect(isForbiddenModification(context, { [PLANS.DUO]: 1 })).toBe(true);
+            expect(isForbiddenModification(context, { [PLANS.MAIL]: 1 })).toBe(false);
+        }
+    );
 
     it('reports another Lumo tier as not available in the check', () => {
         expect(
