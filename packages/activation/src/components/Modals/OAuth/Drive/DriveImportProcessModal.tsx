@@ -114,16 +114,19 @@ export const DriveImportProcessModal = () => {
             title={isDone ? c('Title').t`Import started` : c('Title').t`Preparing your import`}
         >
             <p className="color-weak m-0">
-                {isDone
-                    ? c('Info').t`We're copying your files from Google Drive to ${DRIVE_APP_NAME}.`
-                    : c('Info').t`Connecting to Google Drive and preparing your import.`}
+                {isDone ? (
+                    <>
+                        {c('Info').t`We're copying your files from Google Drive to ${DRIVE_APP_NAME}.`}{' '}
+                        <Href href={getKnowledgeBaseUrl('/import-files-google-drive')}>{c('Link').t`Learn more`}</Href>
+                    </>
+                ) : (
+                    c('Info').t`Connecting to Google Drive and preparing your import.`
+                )}
             </p>
             {isDone && (
                 <>
-                    <p className="mt-2 mb-6">
-                        <Href href={getKnowledgeBaseUrl('/import-files-google-drive')}>{c('Link').t`Learn more`}</Href>
-                    </p>
                     <EasySwitchStepFeatureList
+                        className="mt-6"
                         items={[
                             {
                                 icon: <IcArrowsRotate />,
