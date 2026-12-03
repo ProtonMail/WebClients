@@ -19,7 +19,7 @@ const staleMilliseconds = 5 * SECOND;
 const mismatchesBeforeSync = 3;
 const maxStrokePointBytes = 800;
 const maxPreviewPoints = 50_000;
-const maxUpdateElementBytes = WHITEBOARD_LIMITS.maxEventBytes - 1_000;
+const maxUpdateElementBytes = 256 * 1024;
 const maxSnapshotElementBytes = WHITEBOARD_LIMITS.maxSnapshotBytes - 1_000;
 const textEncoder = new TextEncoder();
 
@@ -49,12 +49,14 @@ const createThrottle = (intervalMilliseconds: number, task: () => void) => {
     };
 };
 
+const getSerializedBytes = (item: unknown) => textEncoder.encode(JSON.stringify(item)).byteLength;
+
 const splitBySerializedSize = <Item>(items: readonly Item[], maxBytes: number, maxItems = Infinity): Item[][] => {
     const chunks: Item[][] = [];
     let chunk: Item[] = [];
     let chunkBytes = 0;
     for (const item of items) {
-        const itemBytes = textEncoder.encode(JSON.stringify(item)).byteLength + 1;
+        const itemBytes = getSerializedBytes(item) + 1;
         if (chunk.length >= maxItems || (chunk.length > 0 && chunkBytes + itemBytes > maxBytes)) {
             chunks.push(chunk);
             chunk = [];
@@ -105,6 +107,50 @@ const admitElements = (
         liveCount += 1;
         return true;
     });
+};
+
+const withBookkeepingOf = (element: ExcalidrawElement, change: ExcalidrawElement) => ({
+    ...element,
+    isDeleted: change.isDeleted,
+    version: change.version,
+    versionNonce: change.versionNonce,
+    updated: change.updated,
+});
+
+/**
+ * Only the sender refuses: a receiver refusing what an older sender keeps would resync with it forever. An element over
+ * the limit is refused only when new or its content grew (the random versionNonce alone can lengthen it), so one
+ * admitted earlier can still be edited or deleted.
+ */
+const findOversizedChanges = (
+    scene: ReadonlyMap<string, ExcalidrawElement>,
+    changes: readonly ExcalidrawElement[]
+): Set<ExcalidrawElement> => {
+    const oversized = new Set<ExcalidrawElement>();
+    const added: ExcalidrawElement[] = [];
+    let addedBytes = 0;
+    for (const change of changes) {
+        const known = scene.get(change.id);
+        if (change.version === known?.version) {
+            continue;
+        }
+        const bytes = getSerializedBytes(change);
+        if (!known && isLive(change)) {
+            added.push(change);
+            addedBytes += bytes;
+        } else if (
+            bytes > maxUpdateElementBytes &&
+            (!known || bytes > getSerializedBytes(withBookkeepingOf(known, change)))
+        ) {
+            oversized.add(change);
+        }
+    }
+    if (addedBytes > maxUpdateElementBytes) {
+        for (const change of added) {
+            oversized.add(change);
+        }
+    }
+    return oversized;
 };
 
 const isRemoteNewer = (remote: ExcalidrawElement, local: ExcalidrawElement) =>
@@ -426,7 +472,9 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
                 changes.push(element);
             }
         }
-        const admitted = admitElements(scene, changes);
+        const oversized = findOversizedChanges(scene, changes);
+        const fitting = changes.filter((change) => !oversized.has(change));
+        const admitted = admitElements(scene, fitting);
         for (const element of admitted) {
             scene.set(element.id, element);
         }
@@ -449,6 +497,11 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
             replaceEditorScene(
                 elements.flatMap((element) => (refusedIds.has(element.id) ? (scene.get(element.id) ?? []) : [element]))
             );
+        }
+        if (oversized.size > 0) {
+            options.onContentTooLarge();
+        }
+        if (admitted.length < fitting.length) {
             options.onBoardFull();
         }
         if (editor && (editorIsBehind || editorHoldsBlockedElements || isMissingSceneElements(editorIds))) {
