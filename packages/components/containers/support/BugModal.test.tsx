@@ -21,7 +21,7 @@ const TOGGLE_LABEL = 'Let our AI help with this request';
 
 const mockApi = vi.fn().mockResolvedValue({});
 
-const setup = ({ enabledFlags, isPaidUser = true }: { enabledFlags: string[]; isPaidUser?: boolean }) => {
+const setup = ({ enabledFlags, isPaidUser = false }: { enabledFlags: string[]; isPaidUser?: boolean }) => {
     vi.mocked(useApi).mockReturnValue(mockApi);
     vi.mocked(useConfig).mockReturnValue({
         APP_NAME: APPS.PROTONCALENDAR,
@@ -61,21 +61,15 @@ describe('BugModal AI agent consent', () => {
         mockApi.mockClear();
     });
 
-    it('sends consent without showing the disclaimer when only the AI agent flag is on', async () => {
+    it('shows a free user the disclaimer without the checkbox and sends consent when the opt-out flag is off', async () => {
         setup({ enabledFlags: ['SupportTicketAIAgent'] });
 
-        expectNoConsentUI();
+        expect(screen.getByText(DISCLAIMER)).toBeInTheDocument();
+        expect(screen.queryByLabelText(TOGGLE_LABEL)).not.toBeInTheDocument();
         expect(await submitReport()).toHaveProperty('AIAgentConsent', true);
     });
 
-    it('sends no consent key when the AI agent flag is off', async () => {
-        setup({ enabledFlags: [] });
-
-        expectNoConsentUI();
-        expect(await submitReport()).not.toHaveProperty('AIAgentConsent');
-    });
-
-    it('shows the disclaimer and toggle outside Mail and sends consent when the toggle is left on', async () => {
+    it('shows a free user the disclaimer and checkbox outside Mail and sends consent when left on', async () => {
         setup({ enabledFlags: ['SupportTicketAIAgent', 'SupportTicketAIAgentOptOut'] });
 
         expect(screen.getByText(DISCLAIMER)).toBeInTheDocument();
@@ -83,7 +77,7 @@ describe('BugModal AI agent consent', () => {
         expect(await submitReport()).toHaveProperty('AIAgentConsent', true);
     });
 
-    it('sends no consent key when the user switches the opt-out toggle off', async () => {
+    it('sends no consent key when a free user switches the checkbox off', async () => {
         setup({ enabledFlags: ['SupportTicketAIAgent', 'SupportTicketAIAgentOptOut'] });
 
         fireEvent.click(screen.getByLabelText(TOGGLE_LABEL));
@@ -91,15 +85,15 @@ describe('BugModal AI agent consent', () => {
         expect(await submitReport()).not.toHaveProperty('AIAgentConsent');
     });
 
-    it('sends no consent key for a free user even with both flags on', async () => {
-        setup({ enabledFlags: ['SupportTicketAIAgent', 'SupportTicketAIAgentOptOut'], isPaidUser: false });
+    it('shows a free user nothing and sends no consent key when the AI agent flag is off', async () => {
+        setup({ enabledFlags: ['SupportTicketAIAgentOptOut'] });
 
         expectNoConsentUI();
         expect(await submitReport()).not.toHaveProperty('AIAgentConsent');
     });
 
-    it('ignores the opt-out flag when the AI agent flag is off', async () => {
-        setup({ enabledFlags: ['SupportTicketAIAgentOptOut'] });
+    it('shows a paid user nothing and sends no consent key even with both flags on', async () => {
+        setup({ enabledFlags: ['SupportTicketAIAgent', 'SupportTicketAIAgentOptOut'], isPaidUser: true });
 
         expectNoConsentUI();
         expect(await submitReport()).not.toHaveProperty('AIAgentConsent');
