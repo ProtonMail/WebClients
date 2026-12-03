@@ -173,23 +173,6 @@ describe('parseOpenAction', () => {
   })
 })
 
-describe("parseOpenAction with the QA override's engine", () => {
-  test('creates a doc when the engine is the only parameter', () => {
-    expect(parseOpenAction(new URLSearchParams({ engine: 'v1' }), '/doc')).toEqual({ type: 'doc', mode: 'new' })
-  })
-
-  test('opens the document the other parameters name', () => {
-    const params = new URLSearchParams({ mode: 'open', volumeId: 'test-volume', linkId: 'test-link', engine: 'v0' })
-
-    expect(parseOpenAction(params, '/doc')).toEqual({
-      type: 'doc',
-      mode: 'open',
-      volumeId: 'test-volume',
-      linkId: 'test-link',
-    })
-  })
-})
-
 describe('replaceLastPathSegment', () => {
   it('should preserve user portion when replacing last segment', () => {
     expect(replaceLastPathSegment('/u/1/foo', 'bar')).toBe('/u/1/bar')

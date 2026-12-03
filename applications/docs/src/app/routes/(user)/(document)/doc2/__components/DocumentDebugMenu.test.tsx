@@ -7,9 +7,17 @@ import type { DebugArtifacts, HistoryEntry, SquashErrorReason } from '@proton-do
 import JSZip from 'jszip'
 
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
+import { getPickedEngine, getPickedDefaultEngine, isEngineOverrideHonoured } from '~/utils/engine'
 
 import { createFakeSession } from '../__utils/createFakeSession'
 import { DocumentDebugMenu, type DocumentDebugMenuProps } from './DocumentDebugMenu'
+
+vi.mock('~/utils/engine', async () => ({
+  ...(await vi.importActual('~/utils/engine')),
+  getPickedEngine: vi.fn(),
+  getPickedDefaultEngine: vi.fn(),
+  isEngineOverrideHonoured: vi.fn(),
+}))
 
 const mockDownloadFile = vi.fn()
 vi.mock('@proton/shared/lib/helpers/downloadFile', () => ({
@@ -308,5 +316,69 @@ describe('DocumentDebugMenu', () => {
     expect(mocks.sendUpdate).toHaveBeenCalledWith(new Uint8Array([1]))
     expect(logger.error).toHaveBeenCalledWith('Update Replay Tool failed to apply an update', failure)
     expect(screen.getByRole('button', { name: 'Apply next update' })).toBeEnabled()
+  })
+})
+
+describe('DocumentDebugMenu: the Engine setting', () => {
+  const reload = vi.fn()
+
+  beforeEach(() => {
+    vi.mocked(isEngineOverrideHonoured).mockReturnValue(true)
+    vi.mocked(getPickedEngine).mockReturnValue({ engine: 'v1', reason: 'flag' })
+    vi.mocked(getPickedDefaultEngine).mockReturnValue('v1')
+    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload })
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    reload.mockClear()
+    localStorage.removeItem('docs-engine')
+  })
+
+  test("shows Default, with the flag's engine for this load, where the override is honoured", async () => {
+    renderMenu()
+    await open()
+
+    const select = screen.getByRole('combobox', { name: 'Engine' })
+    expect(select).toHaveValue('default')
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
+      'Default (v1)',
+      'docs-core (v0)',
+      'realtime-sdk (v1)',
+    ])
+  })
+
+  test('docs-core (v0) stores docs-engine v0 and reloads, so the document opens on v0', async () => {
+    renderMenu()
+    await open()
+
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Engine' }), 'docs-core (v0)')
+
+    expect(localStorage.getItem('docs-engine')).toBe('v0')
+    expect(reload).toHaveBeenCalledTimes(1)
+  })
+
+  test('shows the stored override, and Default clears it and reloads', async () => {
+    localStorage.setItem('docs-engine', 'v1')
+    vi.mocked(getPickedEngine).mockReturnValue({ engine: 'v1', reason: 'override' })
+    vi.mocked(getPickedDefaultEngine).mockReturnValue('v0')
+    renderMenu()
+    await open()
+
+    const select = screen.getByRole('combobox', { name: 'Engine' })
+    expect(select).toHaveValue('v1')
+    await userEvent.selectOptions(select, 'Default (v0)')
+
+    expect(localStorage.getItem('docs-engine')).toBeNull()
+    expect(reload).toHaveBeenCalledTimes(1)
+  })
+
+  test('is not there on beta or live, where the override is ignored', async () => {
+    vi.mocked(isEngineOverrideHonoured).mockReturnValue(false)
+    renderMenu()
+    await open()
+
+    expect(screen.getByTestId('debug-menu')).toBeInTheDocument()
+    expect(screen.queryByRole('combobox', { name: 'Engine' })).not.toBeInTheDocument()
   })
 })

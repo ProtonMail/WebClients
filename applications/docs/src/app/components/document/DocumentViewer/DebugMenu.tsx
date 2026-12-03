@@ -12,6 +12,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { c } from 'ttag'
 import { useApplication } from '~/utils/application-context'
 import { downloadLogsAsJSON } from '~/utils/downloadLogs'
+import { EngineSetting } from '~/components/document/EngineSetting'
 import type { AuthenticatedDocControllerInterface } from '@proton/docs-core/AuthenticatedDocController/AuthenticatedDocControllerInterface'
 import type { EditorControllerInterface } from '@proton/docs-core/EditorController/EditorController'
 import type { DocumentState, PublicDocumentState } from '@proton/docs-core/State/DocumentState'
@@ -224,6 +225,7 @@ export function DebugMenu({ docController, editorController, documentState, docu
           </button>
         </div>
         <div className="mb-1 flex max-h-[min(42rem,calc(100vh-2rem))] flex-col flex-nowrap gap-2 overflow-y-auto px-1 *:flex-shrink-0">
+          {!isSpreadsheet && <EngineSetting />}
           <div className="flex flex-col gap-0.5 px-1">
             <div className="font-semibold">Diagnostics</div>
             <div className="color-weak text-sm">

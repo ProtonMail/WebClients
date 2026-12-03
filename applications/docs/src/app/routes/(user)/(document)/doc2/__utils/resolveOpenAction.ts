@@ -1,7 +1,5 @@
 import type { DocumentAction } from '@proton/docs-shared/DocumentAction'
 
-import { ENGINE_PARAM } from '~/utils/engine'
-
 export type OpenResolution =
   /**
    * `downloadOnOpen`: Drive's Download, which saves the document as docx once it is open. `historyOnOpen`: the version
@@ -74,11 +72,9 @@ export function loggableResolution(resolution: OpenResolution): { kind: OpenReso
   return resolution.kind === 'error' ? { kind: resolution.kind, reason: resolution.reason } : { kind: resolution.kind }
 }
 
-// Only a URL with no parameters at all, but the QA override's engine, creates a document, so a broken link never does.
+// Only a URL with no parameters at all creates a document, so a broken link never does.
 function resolveMissingAction(search: string): OpenResolution {
-  const params = new URLSearchParams(search)
-  params.delete(ENGINE_PARAM)
-  if (params.size === 0) {
+  if (new URLSearchParams(search).size === 0) {
     return { kind: 'create' }
   }
   return { kind: 'error', reason: 'invalidUrl' }
