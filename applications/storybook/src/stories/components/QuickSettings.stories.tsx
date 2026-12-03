@@ -61,6 +61,7 @@ export const Default: Story = {
                         <QuickSettingsSectionRow
                             label="Toggle"
                             labelInfo={<Info title="Optional info tooltip" />}
+                            labelProps={{ htmlFor: 'toggle-basic' }}
                             action={
                                 <Toggle
                                     id="toggle-basic"
@@ -103,6 +104,7 @@ export const Default: Story = {
                         />
                         <QuickSettingsSectionRow
                             label="Toggle"
+                            labelProps={{ htmlFor: 'toggle-basic2' }}
                             action={
                                 <Toggle
                                     id="toggle-basic2"

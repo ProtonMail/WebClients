@@ -140,6 +140,7 @@ const Thresholded = (args: TrendChartProps) => {
                     <span className="text-sm color-weak">Threshold</span>
                     <div className="w-custom" style={{ '--w-custom': '10rem' }}>
                         <Slider
+                            aria-label="Threshold"
                             min={THRESHOLD_CONTROL.min}
                             max={THRESHOLD_CONTROL.max}
                             step={THRESHOLD_CONTROL.step}

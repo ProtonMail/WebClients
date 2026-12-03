@@ -29,7 +29,14 @@ export const Default: Story = {
     render: () => {
         const [isChecked, setIsChecked] = useState(true);
 
-        return <Toggle id="toggle-basic" checked={isChecked} onChange={() => setIsChecked(!isChecked)} />;
+        return (
+            <Toggle
+                aria-label="toggle"
+                id="toggle-basic"
+                checked={isChecked}
+                onChange={() => setIsChecked(!isChecked)}
+            />
+        );
     },
 };
 
@@ -52,6 +59,7 @@ export const Loading: Story = {
 
         return (
             <Toggle
+                aria-label="toggle-loading"
                 id="toggle-loading"
                 checked={isChecked}
                 loading={loading}
@@ -70,8 +78,8 @@ export const Loading: Story = {
 export const Disabled: Story = {
     render: () => (
         <>
-            <Toggle id="toggle-disabled-unchecked" disabled className="mr-4" />
-            <Toggle id="toggle-disabled-checked" checked disabled />
+            <Toggle aria-label="disabled, off" id="toggle-disabled-unchecked" disabled className="mr-4" />
+            <Toggle aria-label="disabled, on" id="toggle-disabled-checked" checked disabled />
         </>
     ),
 };
