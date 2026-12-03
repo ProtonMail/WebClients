@@ -424,6 +424,9 @@
       "Go back": [
         "Retour"
       ],
+      "Go to today": [
+        "Aller à aujourd'hui"
+      ],
       "Got it": [
         "J'ai compris"
       ],
@@ -574,6 +577,9 @@
       "OK": [
         "OK"
       ],
+      "Open item": [
+        "Ouvrir l'élément"
+      ],
       "Open navigation": [
         "Ouvrir la navigation"
       ],
@@ -648,6 +654,9 @@
       ],
       "Remove member": [
         "Retirer le membre"
+      ],
+      "Remove passkey": [
+        "Retirer la clé d'accès"
       ],
       "Rename": [
         "Renommer"
@@ -778,6 +787,9 @@
       "Submitting report...": [
         "Envoyer le rapport"
       ],
+      "Switch vault": [
+        "Changer de coffre-fort"
+      ],
       "Sync alias": [
         "Synchroniser l'alias",
         "Synchroniser les alias"
@@ -787,6 +799,9 @@
       ],
       "To mailbox": [
         "Vers la messagerie"
+      ],
+      "Toggle section": [
+        "Activer/Désactiver la section"
       ],
       "Transfer aliases": [
         "Transférer les alias"
@@ -899,6 +914,12 @@
         "Application de bureau ${ appName }"
       ]
     },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Déplacer un élément vers un autre coffre-fort effacera ses liens sécurisés.",
+        "Déplacer des éléments vers un autre coffre-fort effacera leurs liens sécurisés."
+      ]
+    },
     "Button": {
       "More info": [
         "Plus d'informations"
@@ -921,6 +942,9 @@
       "${ count } more": [
         "${ count } de plus",
         "${ count } de plus"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } est disponible avec l'abonnement ${ unlimited }. Changez d'abonnement pour un accès instantané."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } est disponible avec un abonnement payant. Changez d'abonnement pour y accéder immédiatement."
@@ -949,6 +973,9 @@
       ],
       "Change your passwords": [
         "Modifiez vos mots de passe"
+      ],
+      "Check if you're reusing passwords": [
+        "Vérifiez si vous réutilisez des mots de passe"
       ],
       "Check if your passwords have been exposed": [
         "Vérifiez si vos mots de passe ont été compromis"
@@ -1737,6 +1764,9 @@
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } sélectionné"
       ],
+      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
+        "${ importantBold } Cela n'empêche pas les lecteurs de récupérer des mots de passe par d'autres moyens."
+      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } souhaite partager un élément avec un groupe que vous administrez."
       ],
@@ -1838,6 +1868,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Les jetons d'accès peuvent être utilisés grâce à ${ passCliLink } afin d'automatiser votre CI/CD ou de donner des accès limités à votre agent IA."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Accédez à vos données ${ PASS_SHORT_APP_NAME } en cas de perte de connexion Internet ou si les serveurs de ${ BRAND_NAME } sont inaccessibles."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Ajoutez un moyen de paiement afin que votre abonnement se poursuive à la fin de votre version d'essai."
@@ -1982,6 +2015,9 @@
       ],
       "Choose how you want to sign in": [
         "Choisissez la manière dont vous souhaitez vous connecter"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Sélectionnez les coffres-forts pour « ${ token.Name } » et attribuez à chacun le rôle de « Lecteur » ou « Éditeur ». L'accès « Gestionnaire » (le cas échéant) est indiqué comme étant en lecture seule."
       ],
       "Confirm your extra password to proceed with its removal.": [
         "Confirmez votre mot de passe supplémentaire pour le retirer."
@@ -2213,6 +2249,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Obtenez un nombre illimité d'alias, profitez de fonctionnalités exceptionnelles et soutenez-nous en vous abonnant à Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Bénéficiez d'un nombre illimité d'alias, profitez de fonctionnalités exclusives et débloquez tous les services premium de ${ BRAND_NAME } en passant à l'abonnement ${ unlimited }."
+      ],
       "here": [
         "ici"
       ],
@@ -2377,6 +2416,9 @@
       "Moving all items from \"${ payload.content.name }\"": [
         "Déplacement de tous les éléments depuis « ${ payload.content.name } »"
       ],
+      "Moving an item to another vault will erase its secure links.": [
+        "Le déplacement d'un élément vers un autre coffre-fort entraînera la suppression de ses liens sécurisés."
+      ],
       "Moving items": [
         "Déplacement des éléments"
       ],
@@ -2409,6 +2451,9 @@
       ],
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Aucune clé SSH n'a été trouvée dans ${ PASS_SHORT_APP_NAME }. Créez des clés SSH à utiliser avec l'agent."
+      ],
+      "No vault access": [
+        "Aucun accès au coffre-fort"
       ],
       "No vaults available.": [
         "Aucun coffre-fort n'est disponible."
@@ -2468,6 +2513,9 @@
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Ouvrez les paramètres Safari pour l'extension et vérifiez que les autorisations du site sont activées pour les domaines ${ BRAND_NAME }."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Facultatif. Choisissez des coffres-forts et attribuez un rôle à chacun : Lecture est en lecture seule ; Éditeur peut créer, modifier et supprimer des éléments mais ne peut pas partager les coffres-forts ou gérer les membres. Vous pouvez modifier cela ultérieurement."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Nos alertes privilégient la sécurité. Si vous ne reconnaissez pas les informations compromises, vous pouvez ignorer ce rapport."
@@ -2761,6 +2809,18 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Utilisez simplement ${ emailBold } la prochaine fois que vous aurez besoin d'un alias : il sera ${ automaticallyBold } créé la première fois qu'il recevra un e-mail. Pour un contrôle plus précis, vous pouvez également définir ${ rulesHyperLink }."
       ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "Pour démarrer ${ PASS_APP_NAME } hors ligne, vous devrez saisir votre mot de passe ${ BRAND_NAME }."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "Pour démarrer ${ PASS_APP_NAME } hors ligne, vous devrez saisir votre mot de passe de secours."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "Démarrer ${ PASS_APP_NAME } hors-ligne demandera votre mot de passe supplémentaire."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "Démarrer ${ PASS_APP_NAME } hors-ligne demandera votre deuxième mot de passe."
+      ],
       "Successfully exported all your items": [
         "Tous vos éléments ont été exportés."
       ],
@@ -2924,6 +2984,9 @@
       "Unconfigured": [
         "Non configuré"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Alias illimités, double authentification, surveillance du dark web"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Nombre illimité d'alias ​​hide-my-emaill et gestion avancée des alias"
       ],
@@ -3003,6 +3066,12 @@
       "Viewer": [
         "Lecteur"
       ],
+      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
+        "Les utilisateurs peuvent toujours remplir automatiquement leurs mots de passe, mais ceux-ci n'apparaîtront pas dans ${ PASS_APP_NAME }. Cela dissuade la consultation informelle et réduit le risque de divulgation accidentelle."
+      ],
+      "Viewers can still autofill. Editors and admins always see passwords.": [
+        "Les lecteurs peuvent utiliser le remplissage. Les éditeurs et administrateurs peuvent toujours voir les mots de passe."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Nous avons des difficultés à synchroniser les données sur votre espace de stockage local. Assurez-vous que vous disposez de suffisamment d'espace disque pour que ${ PASS_SHORT_APP_NAME } fonctionne correctement."
       ],
@@ -3045,6 +3114,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Vous pouvez maintenant utiliser votre second mot de passe pour accéder à ${ PASS_SHORT_APP_NAME } hors ligne"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Vous pouvez désactiver le mode hors-ligne à tout moment dans les paramètres ${ BRAND_NAME } Pass."
       ],
       "You cannot change the mailboxes for this alias.": [
         "Vous ne pouvez pas modifier la véritable adresse e-mail associée à cet alias."
@@ -4539,11 +4611,20 @@
       "Command line interface (CLI)": [
         "Interface de ligne de commande (CLI)"
       ],
+      "Detailed activity logs": [
+        "Journaux d'activité détaillés"
+      ],
       "Enterprise policies": [
         "Politiques de l'entreprise"
       ],
       "File attachment": [
         "Fichier joint"
+      ],
+      "Folders and subfolders": [
+        "Dossiers et sous-dossiers"
+      ],
+      "Group sharing": [
+        "Partage en groupe"
       ],
       "SIEM integration": [
         "Intégration SIEM"
@@ -5269,6 +5350,9 @@
       "Hidden vaults": [
         "Coffres-forts cachés"
       ],
+      "Hide passwords from viewers?": [
+        "Masquer les mots de passe pour les lecteurs ?"
+      ],
       "Hide-my-email aliases": [
         "Alias « hide-my-email »"
       ],
@@ -5579,6 +5663,9 @@
       "Unlock ${ brandNameJSX }": [
         "Débloquer ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Obtenir Pass Plus"
+      ],
       "Unverified": [
         "Non vérifié"
       ],
@@ -5753,6 +5840,9 @@
       ],
       "A description of the problem is required": [
         "Une description du problème est nécessaire."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Le jeton d'accès a été créé, mais certaines permissions de coffre-fort n'ont pas pu être appliquées. Utilisez Gérer l'accès au coffre-fort pour réessayer."
       ],
       "Addresses already invited.": [
         "Les adresses ont déjà été invitées."

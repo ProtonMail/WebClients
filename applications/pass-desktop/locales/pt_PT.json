@@ -908,6 +908,12 @@
         "${ appName } Aplicação de PC"
       ]
     },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Mover um item para outro cofre irá limpar as suas hiperligações seguras.",
+        "Mover os itens para outro cofre irá limpar as as suas hiperligações seguras."
+      ]
+    },
     "Button": {
       "More info": [
         "Mais informação"
@@ -2119,7 +2125,7 @@
         "A ativar o modo offline..."
       ],
       "Enabling password auto-lock": [
-        "Ativando o bloqueio automático de senha"
+        "A ativar o bloqueio automático por palavra-passe"
       ],
       "Enabling password lock failed": [
         "Ativar o bloqueio por palavra-passe falhou"
@@ -4292,7 +4298,7 @@
         "Texto"
       ],
       "The best of ${ BRAND_NAME } with one subscription": [
-        "O melhor da ${ BRAND_NAME } com uma sola subscrição"
+        "O melhor da ${ BRAND_NAME } com uma subscrição"
       ],
       "Theme": [
         " Tema"
@@ -4716,7 +4722,7 @@
         "Envie ficheiros a partir do seu dispositivo."
       ],
       "You can attach files to items for a better organization": [
-        "Pode anexar ficheiros aos itens para uma melhor organização."
+        "Pode anexar ficheiros aos itens para uma melhor organização"
       ]
     },
     "pass_upsell_2026: Action": {
