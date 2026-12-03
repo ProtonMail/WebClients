@@ -1829,6 +1829,9 @@
       ],
       "Yes, it was me": [
         "Evet, bendim"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME } uygulamasında aç"
       ]
     },
     "action": {
@@ -10232,6 +10235,25 @@
       ],
       "View request": [
         "İsteği görüntüle"
+      ],
+      "Couldn't save": [
+        "Kaydedilemedi"
+      ],
+      "Encrypted": [
+        "Şifrelenmiş"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "${ count } dosya şifrelenip ${ DRIVE_SHORT_APP_NAME } konumuna kaydediliyor. Bu e-postadan ayrılsanız bile işlemler devam edecek.",
+        "${ count } dosya şifrelenip ${ DRIVE_SHORT_APP_NAME } konumuna kaydediliyor. Bu e-postadan ayrılsanız bile işlemler devam edecek."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Şifreleme işlemi devam ediyor ve dosya ${ DRIVE_SHORT_APP_NAME } konumuna kaydediliyor. Bu e-postadan çıksanız bile işlem devam edecek."
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME } konumuna kaydedildi"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ announced.name } dosyası ${ DRIVE_SHORT_APP_NAME } uygulamasına yükleniyor"
       ]
     },
     "info": {
@@ -12110,6 +12132,14 @@
       ],
       "More usage": [
         "Daha fazla kullanım"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Ayda ${ credits } kredi ile API erişimi",
+        "Ayda ${ credits } kredi ile API erişimi"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi",
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi"
       ]
     },
     "lumo_2026: Info": {
@@ -12343,6 +12373,10 @@
       ],
       "How to import emails from Yahoo": [
         "Yahoo e-postaları nasıl içe aktarılır"
+      ],
+      "Re-sign contact": [
+        "Kişiyi yeniden imzala",
+        "Kişileri yeniden imzala"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12987,6 +13021,9 @@
       "${ n } device": [
         "${ n } aygıt",
         "${ n } aygıt"
+      ],
+      "Unlimited items": [
+        "Sınırsız öğe"
       ]
     },
     "new_plans: feature highlight": {
@@ -14364,6 +14401,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Bir sorun çıktı. Google Pay doğrulaması tamamlanamadı."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Bir hata oluştu. ${ IDEAL_WERO_BRAND_NAME } doğrulaması başarısız oldu."
       ]
     },
     "Payments.iDEAL": {
@@ -15872,6 +15912,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Tarifeniz bir iOS uygulaması kullanılarak satın alınmış. Bu nedenle, tarifenizde değişiklik yapmak ya da ödeme bilgilerinizi güncellemek için Apple App Store uygulamasını kullanmalısınız."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store için: Apple App Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğini seçin."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play için: Play Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğine basın."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Google Play ve Apple App Store üzerindeki aboneliklerinizi yönetin"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Tarifelerinizi Android ve iOS uygulamaları üzerinden satın almışsınız. Dolayısıyla tarifelerinizde değişiklik yapmak veya ödeme bilgilerinizi güncellemek için her bir tarife için kullandığınız mağazaya gitmeniz gerekecek."
       ]
     },
     "subscription downgrading info": {
@@ -17904,6 +17956,10 @@
       ],
       "Sign-in blocked": [
         "Oturum açma engellendi"
+      ],
+      "Insert image": [
+        "Resim ekle",
+        "Resim ekle"
       ]
     },
     "Title header for keys table": {
@@ -18679,6 +18735,12 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "${ passBasicPlanTitle } tarifesine düşür"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Anahtara güven",
+        "Anahtarlara güven"
       ]
     }
   }

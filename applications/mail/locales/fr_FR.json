@@ -1826,6 +1826,9 @@
       ],
       "Yes, it was me": [
         "Oui, c'était moi."
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Ouvrir dans ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "action": {
@@ -10185,6 +10188,43 @@
       ],
       "View request": [
         "Afficher la demande"
+      ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Satisfait ou remboursé, pendant 30 jours : annulez dans les 30 jours suivant votre achat et contactez notre ${ customerSupportLink } pour obtenir un remboursement."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "En fonction de votre demande, un assistant IA pourra vous demander des précisions ou vous proposer une solution avant de vous transférer à un conseiller. ${ learnMoreLink }"
+      ],
+      "Couldn't save": [
+        "La sauvegarde n'a pas abouti"
+      ],
+      "Encrypted": [
+        "Chiffré"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Chiffrement et enregistrement de ${ count } fichiers dans ${ DRIVE_SHORT_APP_NAME } en cours. Cela se poursuivra même si vous fermez cet e-mail.",
+        "Chiffrement et enregistrement de ${ count } fichiers dans ${ DRIVE_SHORT_APP_NAME } en cours. Cela se poursuivra même si vous fermez cet e-mail."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Chiffrement et enregistrement dans ${ DRIVE_SHORT_APP_NAME } en cours. Cela se poursuivra même si vous quittez cet e-mail."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Vos données sont en cours d'importation depuis ${ fromEmail }."
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Les journaux nous aident à comprendre ce qui s'est passé avant que le problème ne survienne. Ils incluent les actions de l'application et les messages d'erreur, mais pas le contenu des messages."
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Enregistré dans ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Importation de ${ announced.name } vers ${ DRIVE_SHORT_APP_NAME } en cours"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Votre accès sera bientôt limité. ${ subscribeLink } pour conserver les avantages de l'abonnement ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ou ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Votre essai gratuit se terminera dans ${ daysRemainingText }. ${ subscribeLink } avant le ${ trialEndsOnFormatted } pour conserver les avantages de l'abonnement ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -12229,6 +12269,10 @@
       ],
       "How to import emails from Yahoo": [
         "Comment importer des messages depuis Yahoo"
+      ],
+      "Re-sign contact": [
+        "Signer à nouveau le contact",
+        "Signer à nouveau les contacts"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12873,6 +12917,9 @@
       "${ n } device": [
         "${ n } appareil",
         "${ n } appareils"
+      ],
+      "Unlimited items": [
+        "Éléments illimités"
       ]
     },
     "new_plans: feature highlight": {
@@ -12970,6 +13017,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Une confidentialité protégée en toutes circonstances et plus de stockage pour jusqu'à 2 personnes."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuit à vie pour les petites équipes afin de partager des comptes en toute sécurité et de gérer les utilisateurs."
       ]
     },
     "new_plans: label": {
@@ -13969,6 +14019,9 @@
       ],
       "You'll lose access to:": [
         "Vous perdrez l'accès à :"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } est gratuit. Votre compte reste actif. Vos mots de passe, clés d'accès et notes sont en sécurité dans votre coffre-fort, prêts pour le remplissage."
       ]
     },
     "PassFamilyPlan2024": {
@@ -14234,6 +14287,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Une erreur s'est produite. La vérification Google Pay n'a pas abouti."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Une erreur s'est produite. La vérification ${ IDEAL_WERO_BRAND_NAME } n'a pas abouti."
       ]
     },
     "Payments.iDEAL": {
@@ -15742,6 +15798,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Votre abonnement a été acheté avec une application iOS. Pour apporter des modifications à votre abonnement ou mettre à jour vos données de paiement, vous devez donc vous rendre sur l'App Store d'Apple."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pour l'Apple App Store : connectez-vous à votre compte Apple App Store, puis sélectionnez ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pour Google Play : connectez-vous à votre compte Play Store, puis appuyez sur ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gérez vos abonnements sur Google Play et l'App Store d'Apple"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vos abonnements ont été achetés avec les applications Android et iOS. Pour les modifier ou mettre à jour vos informations de paiement, vous devez donc vous rendre sur la boutique utilisée pour chaque abonnement."
       ]
     },
     "subscription downgrading info": {
@@ -17774,6 +17842,10 @@
       ],
       "Sign-in blocked": [
         "Connexion bloquée"
+      ],
+      "Insert image": [
+        "Insérer l'image",
+        "Insérer les images"
       ]
     },
     "Title header for keys table": {
@@ -18005,6 +18077,9 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Vous pourrez attribuer des rôles une fois l'invitation acceptée par l'utilisateur."
+      ],
+      "This user gets administrator rights the next time they sign in.": [
+        "Cet utilisateur obtiendra les droits d'administrateur à sa prochaine connexion."
       ]
     },
     "Validation": {
@@ -18064,6 +18139,12 @@
       ],
       "Subscribers only": [
         "Abonnés uniquement"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Une gamme de serveurs ${ VPN_APP_NAME } à plus grande capacité : chacun est partagé par beaucoup moins de personnes, et tous utilisent des adresses IP appartenant à ${ BRAND_NAME }. Connexion rapide les sélectionne automatiquement lorsqu'ils sont disponibles."
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Son nom rend hommage aux personnes dont le financement participatif (crowdfunding) a rendu possible ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } en 2014. Tous les services premium de ${ BRAND_NAME } réunis en un seul abonnement."
       ]
     },
     "VPN B2B cancellation reason": {
@@ -18530,6 +18611,17 @@
       ],
       "More usage": [
         "Davantage d'utilisation"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Faire confiance à la clé",
+        "Faire confiance aux clés"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Satisfait ou remboursé, pendant 30 jours : annulez dans les 30 jours suivant votre achat et contactez notre ${ customerSupportLink } pour obtenir un remboursement."
       ]
     }
   }

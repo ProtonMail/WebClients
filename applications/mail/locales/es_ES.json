@@ -1826,6 +1826,12 @@
       ],
       "Yes, it was me": [
         "Sí, fui yo."
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Abrir en ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "review your active sessions": [
+        "Revise sus sesiones activas"
       ]
     },
     "action": {
@@ -6635,6 +6641,9 @@
       ],
       "App": [
         "Aplicación"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Hint": {
@@ -6661,6 +6670,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } aplicaciones"
       ]
     },
     "ICS event error": {
@@ -10198,6 +10210,43 @@
       ],
       "View request": [
         "Ver solicitud"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un nuevo acceso en su ${ BRAND_NAME } cuenta necesita su aprobación."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Un intento de inicio de sesión en su cuenta ${ BRAND_NAME } fue hecho usando su password. Confirme que fue usted par continuar."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Con base en su consulta, un asistente IA podría pedirle más información u ofrecerle una solución antes de transferirlo a un asesor humano. ${ learnMoreLink }"
+      ],
+      "Couldn't save": [
+        "No se pudo guardar"
+      ],
+      "Encrypted": [
+        "Cifrado"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Encriptando y guardando archivo ${ count } a ${ DRIVE_SHORT_APP_NAME }. Continuarán aún si usted abandona este correo electrónico.",
+        "Encriptando y guardando archivos ${ count } a ${ DRIVE_SHORT_APP_NAME }. Continuarán aun si usted abandona este correo electrónico."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Encriptando y guardando a ${ DRIVE_SHORT_APP_NAME }. Continuará aun si abandona este correo electrónico."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Detalles de su dispositivo o ubicación no están disponibles para este inicio de sesión. Solo confirme si usted está iniciando sesión ahora."
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Guardado en ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Como alguien más podría conocer su contraseña, cámbiela ahora y ${ reviewSessions } para estar seguro de que nadie más tenga acceso."
+      ],
+      "This sign-in request is no longer pending": [
+        "Esta solicitud de inicio de sesión ya no está pendiente"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Cargando ${ announced.name } en ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "info": {
@@ -11576,6 +11625,9 @@
       ],
       "Built-in 2FA authenticator": [
         "Autenticador de 2FA integrado"
+      ],
+      "Let our AI help with this request": [
+        "Deja que nuestra AI ayude con esta solicitud"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12306,6 +12358,10 @@
       ],
       "How to import emails from Yahoo": [
         "Cómo importar correos electrónicos desde Yahoo"
+      ],
+      "Re-sign contact": [
+        "Re suscribir contacto",
+        "Re-suscribir contactos"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -14327,6 +14383,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Se ha producido un error. Falló la verificación de Google Pay."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Algo salió mal. ${ IDEAL_WERO_BRAND_NAME } falló verificación."
       ]
     },
     "Payments.iDEAL": {
@@ -17864,6 +17923,13 @@
       ],
       "Are you trying to sign in?": [
         "¿Estás intentando iniciar sesión?"
+      ],
+      "Insert image": [
+        "Insertar imagen",
+        "Insertar imágenes"
+      ],
+      "Sign-in blocked": [
+        "Inicio de sesión bloqueada"
       ]
     },
     "Title header for keys table": {
@@ -18639,6 +18705,12 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Pasar a ${ passBasicPlanTitle }"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Llave confiable",
+        "Llaves confiables"
       ]
     }
   }

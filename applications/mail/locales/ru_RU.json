@@ -949,7 +949,7 @@
         "Переместить"
       ],
       "Move all to archive": [
-        "Переместить всё в Архив"
+        "Переместить все в архив"
       ],
       "Move all to trash": [
         "Переместить все в корзину"
@@ -1715,6 +1715,9 @@
       ],
       "Zoom out": [
         "Уменьшить масштаб"
+      ],
+      "Yes, it was me": [
+        "Да, это я"
       ]
     },
     "action": {
@@ -2715,6 +2718,12 @@
       ],
       "Total": [
         "Итого"
+      ],
+      "Total for ${ cycle } month": [
+        "Итого за ${ cycle } месяц",
+        "Итого за ${ cycle } месяца",
+        "Итого за ${ cycle } месяцев",
+        "Итого за ${ cycle } месяца"
       ]
     },
     "Collapsible tooltip": {
@@ -6243,6 +6252,9 @@
       ],
       "Username": [
         "Имя пользователя"
+      ],
+      "Time": [
+        "Время"
       ]
     },
     "Hint": {
@@ -7181,10 +7193,10 @@
         "Вы уверены, что хотите сбросить импорт?"
       ],
       "Are you sure you want to move all messages in this location to archive?": [
-        "Вы уверены, что хотите переместить все сообщения отсюда в Архив?"
+        "Вы уверены, что хотите переместить все сообщения отсюда в архив?"
       ],
       "Are you sure you want to move all messages in this location to trash?": [
-        "Вы уверены, что хотите переместить все сообщения отсюда в Корзину?"
+        "Вы уверены, что хотите переместить все сообщения отсюда в корзину?"
       ],
       "Are you sure you want to permanently delete ${ count } conversation?": [
         "Вы уверены, что хотите безвозвратно удалить ${ count } цепочку писем?",
@@ -9342,6 +9354,39 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Вы всего в нескольких нажатиях от почтового ящика, свободного от хлама"
+      ],
+      "Couldn't save": [
+        "Не удалось сохранить"
+      ],
+      "Create folder": [
+        "Создать папку"
+      ],
+      "Dismiss": [
+        "Отклонить"
+      ],
+      "Do you remember your password?": [
+        "Вы помните свой пароль?"
+      ],
+      "Edit a contact": [
+        "Изменить контакт"
+      ],
+      "Edit contact": [
+        "Изменить контакт"
+      ],
+      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Привет, Lumo, я уезжаю и хочу настроить автоответчик. Спроси у меня даты и текст сообщения, а затем покажи мне его, прежде чем включить функцию."
+      ],
+      "Move emails": [
+        "Переместить письма"
+      ],
+      "Rename folder": [
+        "Переименовать папку"
+      ],
+      "Rename this folder": [
+        "Переименовать папку"
+      ],
+      "Sign-in approved": [
+        "Вход подтверждён"
       ]
     },
     "info": {
@@ -10571,6 +10616,12 @@
       ],
       "Built-in 2FA authenticator": [
         "Встроенная двухфакторная аутентификация"
+      ],
+      "Long tasks (≥ 50 ms)": [
+        "Длительные задачи (≥ 50 мс)"
+      ],
+      "New name": [
+        "Новое название"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11911,6 +11962,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Мы сканируем Темную паутину на предмет утечки ваших адресов или псевдонимов ${ BRAND_NAME } и немедленно оповещаем вас, если что-то находим."
+      ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
       ]
     },
     "new_plans: feature highlight": {
@@ -12633,6 +12687,12 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Ваш домен и подписка готовы к использованию."
+      ],
+      "Outlook or Hotmail": [
+        "Outlook или Hotmail"
+      ],
+      "You can change this anytime in settings.": [
+        "Вы можете изменить это в любой момент в настройках."
       ]
     },
     "Onboarding Proton": {
@@ -16213,7 +16273,7 @@
         "Переместить все сообщения"
       ],
       "Move all messages to archive": [
-        "Переместить все сообщения в Архив"
+        "Переместить все сообщения в архив"
       ],
       "Move all messages to trash": [
         "Переместить все сообщения в корзину"
@@ -16715,6 +16775,12 @@
       ],
       "Your shorter address is now ready": [
         "Ваш укороченный адрес готов"
+      ],
+      "Filter on": [
+        "Фильтр по"
+      ],
+      "Sign-in blocked": [
+        "Вход заблокирован"
       ]
     },
     "Title header for keys table": {
@@ -16835,6 +16901,9 @@
       ],
       "Version 6 OpenPGP key": [
         "Ключ OpenPGP версии 6"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Добавьте резервный адрес электронной почты или номер телефона, чтобы иметь возможность сбросить пароль, если забудете его."
       ]
     },
     "tooltip": {
@@ -17472,6 +17541,11 @@
       ],
       "Passcode:": [
         "Код доступа:"
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay — карта, заканчивающаяся на ${ Last4 }"
       ]
     }
   }

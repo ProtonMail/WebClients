@@ -1691,6 +1691,9 @@
       ],
       "Zoom out": [
         "Pomanjšaj"
+      ],
+      "Hide": [
+        "Skrij"
       ]
     },
     "action": {
@@ -2673,6 +2676,12 @@
       ],
       "Total": [
         "Skupaj"
+      ],
+      "Total for ${ cycle } month": [
+        "Skupaj za ${ cycle } mesec",
+        "Skupaj za ${ cycle } meseca",
+        "Skupaj za ${ cycle } mesece",
+        "Skupaj za ${ cycle } mesecev"
       ]
     },
     "Collapsible tooltip": {
@@ -13849,6 +13858,24 @@
         "Za ponastavitev gesla imate ${ timeRemaining.inDays } dneva.",
         "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni.",
         "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni."
+      ],
+      "You have ${ timeRemaining.inHours } hour to reset your password.": [
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } uro.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } uri.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } ure.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } ur."
+      ],
+      "You have ${ timeRemaining.inMinutes } minute to reset your password.": [
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minuto.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minuti.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minute.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minut."
+      ],
+      "You have ${ timeRemaining.inSeconds } second to reset your password.": [
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekundo.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekundi.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekunde.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekund."
       ]
     },
     "session_recovery:available:link": {
