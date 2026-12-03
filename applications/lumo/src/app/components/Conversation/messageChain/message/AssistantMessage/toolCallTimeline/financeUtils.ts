@@ -1,11 +1,10 @@
 /**
- * Recharts-free finance helpers (types, formatters, parser).
+ * Chart-free finance helpers (types, formatters, parser).
  *
  * Kept separate from FinanceToolResult/FinanceComparisonResult so that code on the
  * conversation render path (RenderBlocks) can parse finance tool results and reference
- * their types WITHOUT statically pulling in recharts (~341KB decoded). The chart
- * components themselves are lazy-loaded and only fetch recharts when a finance card
- * actually renders.
+ * their types WITHOUT statically pulling in chart.js. The chart components themselves
+ * are lazy-loaded and only fetch chart.js when a finance card actually renders.
  */
 
 import { dateLocale } from '@proton/shared/lib/i18n';

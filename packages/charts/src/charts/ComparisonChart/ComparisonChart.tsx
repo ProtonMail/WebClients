@@ -6,6 +6,7 @@ import type { ChartData } from 'chart.js';
 import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 import clsx from '@proton/utils/clsx';
 
+import { useChartFont } from '../../font';
 import { seriesFill } from '../../palette';
 import { TREND_CHART_THRESHOLD_PLUGIN_ID } from '../../plugins/trendChartThreshold/trendChartThreshold';
 import type { LineChartOptions } from '../../primitives/LineChart';
@@ -40,6 +41,7 @@ export const ComparisonChart = ({
     className,
 }: ComparisonChartProps) => {
     const colors = useChartColors();
+    const font = useChartFont();
     const reducedMotion = useReducedMotion();
     const { tooltipOptions, tooltip } = useHtmlTooltip(renderTooltip);
 
@@ -86,6 +88,8 @@ export const ComparisonChart = ({
                     dash: SOLID,
                 },
                 tooltip: {
+                    titleFont: font,
+                    bodyFont: font,
                     callbacks: {
                         label: ({ dataset, parsed: { y } }) => {
                             if (y === null) {
@@ -103,6 +107,7 @@ export const ComparisonChart = ({
                 x: {
                     grid: { display: false },
                     ticks: {
+                        font,
                         maxRotation: 0,
                         autoSkip: transformXAxisValue === undefined,
                         color: colors.textWeak,
@@ -120,6 +125,7 @@ export const ComparisonChart = ({
                         axis.width = Math.max(VALUE_AXIS_WIDTH, axis.width);
                     },
                     ticks: {
+                        font,
                         color: colors.textWeak,
                         callback(value) {
                             return transformYAxisValue === undefined
@@ -132,6 +138,7 @@ export const ComparisonChart = ({
         }),
         [
             colors,
+            font,
             baseline,
             transformXAxisValue,
             transformYAxisValue,

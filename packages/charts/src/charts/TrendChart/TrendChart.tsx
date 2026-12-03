@@ -6,6 +6,7 @@ import { color as parseColor } from 'chart.js/helpers';
 import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 import clsx from '@proton/utils/clsx';
 
+import { useChartFont } from '../../font';
 import { TREND_CHART_PLACEHOLDER_TICKS_PLUGIN_ID } from '../../plugins/trendChartPlaceholderTicks/trendChartPlaceholderTicks';
 import { TREND_CHART_THRESHOLD_PLUGIN_ID } from '../../plugins/trendChartThreshold/trendChartThreshold';
 import type { LineChartOptions } from '../../primitives/LineChart';
@@ -62,6 +63,7 @@ export const TrendChart = ({
     className,
 }: TrendChartProps) => {
     const colors = useChartColors();
+    const font = useChartFont();
     const reducedMotion = useReducedMotion();
     const isLoading = mode === 'load';
     const series = isLoading ? SKELETON_SERIES : (data ?? []);
@@ -114,6 +116,8 @@ export const TrendChart = ({
                     color: colors.primary,
                 },
                 tooltip: {
+                    titleFont: font,
+                    bodyFont: font,
                     displayColors: false,
                     callbacks: {
                         ...(showTooltipLabel ? {} : { title: () => '' }),
@@ -135,6 +139,7 @@ export const TrendChart = ({
                         axis.paddingRight = AXIS.rightOverhang;
                     },
                     ticks: {
+                        font,
                         maxRotation: 0,
                         autoSkip: false,
                         callback(value, index, ticks) {
@@ -185,6 +190,7 @@ export const TrendChart = ({
                                   );
                               },
                     ticks: {
+                        font,
                         ...(isLoading ? { maxTicksLimit: 4 } : {}),
                         ...(wholeValues ? { precision: 0 } : {}),
                         major: { enabled: true },
@@ -207,6 +213,7 @@ export const TrendChart = ({
         }),
         [
             colors,
+            font,
             threshold,
             labelsThreshold,
             pinnedMin,

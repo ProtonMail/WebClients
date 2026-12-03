@@ -155,4 +155,12 @@ describe('<ComparisonChart />', () => {
 
         expect(screen.getByRole('img', { name: 'Price change' })).toBeInTheDocument();
     });
+
+    it('writes its axes and tooltip in the chart font', () => {
+        render(<ComparisonChart labels={labels} series={series} />);
+
+        expect(scales().x?.ticks?.font).toEqual({ size: 12 });
+        expect(scales().y?.ticks?.font).toEqual({ size: 12 });
+        expect(tooltip()).toMatchObject({ titleFont: { size: 12 }, bodyFont: { size: 12 } });
+    });
 });

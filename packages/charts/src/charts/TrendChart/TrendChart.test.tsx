@@ -1115,3 +1115,17 @@ describe('TrendChart missed readings', () => {
         expect(lastDataset().data).toEqual([null, null]);
     });
 });
+
+describe('TrendChart text', () => {
+    it('writes its axes and tooltip in the chart font', () => {
+        render(<TrendChart data={data} />);
+        const { scales, plugins } = captured.calls[captured.calls.length - 1].options as {
+            scales: { x: { ticks: { font: unknown } }; y: { ticks: { font: unknown } } };
+            plugins: { tooltip: { titleFont: unknown; bodyFont: unknown } };
+        };
+
+        expect(scales.x.ticks.font).toEqual({ size: 12 });
+        expect(scales.y.ticks.font).toEqual({ size: 12 });
+        expect(plugins.tooltip).toMatchObject({ titleFont: { size: 12 }, bodyFont: { size: 12 } });
+    });
+});

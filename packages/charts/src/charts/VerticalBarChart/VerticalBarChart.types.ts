@@ -70,7 +70,8 @@ export interface VerticalBarChartProps {
     /** Whether the columns fill their slots, rather than staying thin bars with room between them. */
     wideColumns?: boolean;
     /**
-     * Handy callback if you want to transform how the X Axis value is rendered.
+     * Handy callback if you want to transform how the X Axis value is rendered. Return `''` to leave a column
+     * unlabelled: every label is then offered to the callback. Without it, chart.js drops the labels that would collide.
      * @example transformXAxisValue: (label, index) => (index % 7 === 0 ? label : '')
      */
     transformXAxisValue?: (label: string, index: number) => string;

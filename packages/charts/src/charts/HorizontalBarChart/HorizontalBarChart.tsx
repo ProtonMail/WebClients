@@ -4,6 +4,7 @@ import type { AriaAttributes } from 'react';
 import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 import clsx from '@proton/utils/clsx';
 
+import { useChartFont } from '../../font';
 import { BAR_CHART_ACTIVE_ROW_PLUGIN_ID } from '../../plugins/barChartActiveRow/barChartActiveRow';
 import { BAR_CHART_VALUE_LABELS_PLUGIN_ID } from '../../plugins/barChartValueLabels/barChartValueLabels';
 import {
@@ -66,6 +67,7 @@ export const HorizontalBarChart = ({
     className,
 }: HorizontalBarChartProps) => {
     const colors = useChartColors();
+    const font = useChartFont();
     const reducedMotion = useReducedMotion();
     const isLoading = mode === 'load';
     const series = isLoading ? SKELETON_SERIES : (data ?? NO_ROWS);
@@ -100,6 +102,7 @@ export const HorizontalBarChart = ({
             plugins: {
                 legend: { display: false },
                 [BAR_CHART_VALUE_LABELS_PLUGIN_ID]: {
+                    font,
                     enabled: !isLoading,
                     readings: valueLabels,
                     textColor: colors.textWeak,
@@ -116,6 +119,8 @@ export const HorizontalBarChart = ({
                     axes: ['y'],
                 },
                 tooltip: {
+                    titleFont: font,
+                    bodyFont: font,
                     enabled: !isLoading,
                     displayColors: false,
                     position: ROW_CURSOR_POSITIONER_ID,
@@ -155,6 +160,7 @@ export const HorizontalBarChart = ({
                           }
                         : undefined,
                     ticks: {
+                        font,
                         autoSkip: false,
                         color: colors.textWeak,
                         callback(value, index) {
@@ -172,6 +178,7 @@ export const HorizontalBarChart = ({
         }),
         [
             colors,
+            font,
             min,
             max,
             gridLines,
