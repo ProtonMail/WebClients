@@ -1,6 +1,5 @@
 @use 'sass:math';
 @use '~@proton/styles/scss/lib/config' as *;
-@use '~@proton/styles/scss/lib/rem' as *;
 
 .device-select {
 	&#{&} {
@@ -41,11 +40,4 @@
 .device-select__dropdown-item {
 	background-color: transparent !important;
 	color: var(--color-weak);
-}
-
-.device-select--dropdown {
-	box-shadow: 0 0 rem(17) 0 #00000057 !important;
-	border-radius: var(--border-radius-xxl) !important;
-	padding: rem(12) !important;
-	border: none !important;
 }

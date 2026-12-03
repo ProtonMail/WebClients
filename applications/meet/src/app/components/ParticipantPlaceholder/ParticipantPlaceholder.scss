@@ -1,3 +1,7 @@
 .participant-placeholder {
-	background-image: linear-gradient(180deg, rgb(0 0 0 / 0) 52.27%, rgb(0 0 0 / 0.4) 100%);
+	background-image: linear-gradient(
+		180deg,
+		transparent 52.27%,
+		color-mix(in srgb, var(--backdrop-norm) 60%, transparent) 100%
+	);
 }

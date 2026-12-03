@@ -29,7 +29,7 @@
 
 	// Compound selector to outrank the global thin-scrollbar rule (`html:not(…) *`).
 	&.scrollbar-always-visible {
-		scrollbar-color: rgb(255 255 255 / 0.3) rgb(255 255 255 / 0.06);
+		scrollbar-color: rgb(255 255 255 / 0.3) var(--background-alpha-norm);
 
 		&::-webkit-scrollbar {
 			inline-size: 0.25rem;
@@ -43,7 +43,7 @@
 
 		&::-webkit-scrollbar-track {
 			border-radius: 0.125rem;
-			background-color: rgb(255 255 255 / 0.06);
+			background-color: var(--background-alpha-norm);
 		}
 	}
 

@@ -191,6 +191,11 @@ $profile-colors:
 .device-selector-dropdown {
 	max-inline-size: 50vw;
 
+	&.dropdown {
+		// `!important` to beat `.dropdown { box-shadow: none !important; }` in PageHeader.scss.
+		box-shadow: var(--shadow-sm) !important;
+	}
+
 	@include im.media('<=small') {
 		inline-size: calc(100vw - 3rem);
 		max-inline-size: calc(100vw - 3rem) !important;
