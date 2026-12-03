@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 
 import { fireEvent, render, screen } from '@testing-library/react';
@@ -30,6 +31,9 @@ vi.mock('../../components/Guest/SignInLink', () => ({ SignInButton: () => <butto
 vi.mock('./apiModels', () => ({ fetchApiModels: vi.fn(() => new Promise(() => {})) }));
 vi.mock('../api-keys/ApiKeysPanel', () => ({ __esModule: true, default: () => <div>API keys panel</div> }));
 vi.mock('../api-keys/ApiUsagePanel', () => ({ ApiUsagePanel: () => <div>API usage panel</div> }));
+vi.mock('../plan/components/ApiUpgradeCard', () => ({
+    ApiUpgradeCard: ({ fallback }: { fallback: ReactNode }) => fallback,
+}));
 
 const API_NOT_INCLUDED = "Your plan doesn't include API access.";
 const ASK_FOR_SEAT = 'Ask your organization administrator to assign a Lumo seat to your account to use the API.';

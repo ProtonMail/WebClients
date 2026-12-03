@@ -2,14 +2,22 @@ import { c } from 'ttag';
 
 import { LUMO_SHORT_APP_NAME, LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
+import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import { SidebarUpsellSection } from '../../layouts/sidebar/components/SidebarUpsellSection';
 import { useLumoPlan } from '../../providers/LumoPlanProvider';
+import BasicUpgradeButton from '../primitives/BasicUpgradeButton';
 import GetLumoPlusButton from '../primitives/GetLumoPlusButton';
+import { openLumoUpsellModal } from '../providers/LumoUpsellModalProvider';
 import useLumoPlusUpsellButtonConfig from '../useLumoPlusUpsellButtonConfig';
 
 export const LumoSidebarUpsell = ({ feature = LUMO_UPSELL_PATHS.SIDEBAR_BUTTON }) => {
     const lumoPlusConfig = useLumoPlusUpsellButtonConfig(feature);
     const { canShowTalkToAdminLumoUpsell, hasLumoPlus } = useLumoPlan();
+    const { showPlanCards } = useLumoPlanOptions();
+
+    if (showPlanCards) {
+        return <BasicUpgradeButton fullWidth iconName="Gem" onClick={() => openLumoUpsellModal(feature)} />;
+    }
 
     if (hasLumoPlus || (!canShowTalkToAdminLumoUpsell && (!lumoPlusConfig || !lumoPlusConfig.showInSidebar))) {
         return null;

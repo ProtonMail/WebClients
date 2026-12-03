@@ -5,7 +5,7 @@ import { c } from 'ttag';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
 import { CYCLE } from '@proton/payments/core/constants';
 
-import type { BillingCycle } from './utils';
+import type { BillingCycle } from '../lumoPricing';
 
 import './PlanTierTabs.scss';
 

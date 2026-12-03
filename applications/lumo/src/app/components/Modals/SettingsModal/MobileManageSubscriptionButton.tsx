@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
@@ -32,7 +33,7 @@ const MobileManageSubscriptionButton = ({ platform }: { platform: SubscriptionPl
             path={MobileSelectors.manageSubscriptionPath}
             shape="solid"
             color="norm"
-            className={MobileSelectors.manageSubscriptionTrigger}
+            className={clsx(MobileSelectors.manageSubscriptionTrigger, 'mt-4')}
         >
             {c('collider_2025: Action').t`Manage Subscription`}
         </ButtonLike>

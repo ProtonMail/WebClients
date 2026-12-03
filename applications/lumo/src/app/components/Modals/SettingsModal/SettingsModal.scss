@@ -88,14 +88,10 @@ im.$media-expressions: $media-expressions;
 		flex-direction: column;
 
 		@include im.media('>small') {
-			min-block-size: 70vh;
-			block-size: 70vh;
-
-			// Memory panel is list-heavy, so it gets more vertical room.
-			&:has(.memory-panel) {
-				min-block-size: 76vh;
-				block-size: 76vh;
-			}
+			// 80vh, capped at 740px: a min-block-size above the max would win over it.
+			min-block-size: min(80vh, rem(740));
+			max-block-size: rem(740);
+			block-size: 80vh;
 		}
 
 		// Mobile specific adjustments

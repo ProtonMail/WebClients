@@ -2,8 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 
+import type { BillingCycle } from '../lumoPricing';
 import { PlanTiersModal } from './PlanTiersModal';
-import type { BillingCycle } from './utils';
 
 vi.mock('../../../hooks/useIsLumoSmallScreen', () => ({
     useIsLumoSmallScreen: () => ({ isSmallScreen: false }),

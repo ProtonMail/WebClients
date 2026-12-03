@@ -1,10 +1,12 @@
 @use '~@proton/styles/scss/lib/config' as *;
 @use '~@proton/styles/scss/lib/include-media' as im;
 
+@use './plan-tier-card-grid' as *;
+
 im.$breakpoints: $breakpoints-product;
 im.$media-expressions: $media-expressions;
 
-// Web purchase layouts: four cards at full width, three at 1024 px, and a sheet at the shared small breakpoint.
+// Four plans wrap into two rows before the compact plan selector takes over.
 .lumo-plan-tiers-modal-backdrop.modal-two {
 	padding: clamp(var(--lumo-space-16), 3.125vw, var(--lumo-space-32));
 
@@ -30,9 +32,10 @@ im.$media-expressions: $media-expressions;
 				}
 
 				@media (width < 1264px) {
-					// Leave room for all paid tiers on the narrower desktop layout.
-					.lumo-plan-tiers-modal__plans > .lumo-plan-tier-card:first-child {
-						display: none;
+					--size: 52.5rem;
+
+					.lumo-plan-tiers-modal__plans {
+						grid-template-columns: repeat(2, minmax(0, 1fr));
 					}
 				}
 			}
@@ -69,32 +72,11 @@ im.$media-expressions: $media-expressions;
 		}
 
 		// Align corresponding rows of the desktop cards.
-		@supports (grid-template-rows: subgrid) {
-			> .lumo-plan-tier-card {
-				display: grid;
-				grid-template-rows: subgrid;
-				grid-row: span 4;
-				align-items: start;
+		@include plan-tier-card-rows;
 
-				> .lumo-plan-tier-card__action {
-					grid-row: 3;
-				}
-
-				// Cards without an action still align their features with the other cards.
-				> .lumo-plan-tier-card__features {
-					grid-row: 4;
-				}
-			}
-
-			.lumo-plan-tier-card__pricing {
-				min-block-size: auto;
-			}
+		> .lumo-plan-tier-card {
+			align-items: start;
 		}
-	}
-
-	&__plans:has(.lumo-plan-tier-card__pricing > s) .lumo-plan-tier-card__pricing:not(:has(> s)) {
-		// Keep main prices aligned where only some plans show a comparison price.
-		padding-block-start: var(--lumo-space-24);
 	}
 
 	@include im.media('>small') {

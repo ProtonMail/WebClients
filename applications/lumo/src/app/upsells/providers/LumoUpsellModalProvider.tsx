@@ -1,11 +1,23 @@
-import React, { Suspense, createContext, lazy, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, {
+    Suspense,
+    createContext,
+    lazy,
+    useCallback,
+    useContext,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 
 import { useConfig } from '@proton/app-context/useConfig';
 import { useModalStateWithData } from '@proton/components/components/modalTwo/useModalState';
+import type { LumoTierPlan } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import type { UPSELL_FEATURE } from '@proton/shared/lib/constants';
 import { UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { getUpsellRefFromApp } from '@proton/shared/lib/helpers/ref';
 
+import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import useGuestSafeOfferConfig from '../hooks/useGuestSafeOfferConfig';
 
 import './OfferModal.scss';
@@ -15,17 +27,21 @@ import './OfferModal.scss';
 // a user action (clicking upgrade) or when an offer is available, so lazy-load them to keep
 // that UI off the first-paint (guest/composer) critical path.
 const LumoPlusUpsellModal = lazy(() => import('../LumoPlusUpsellModal'));
+const LumoPlanOptionsModal = lazy(() => import('../../features/plan/components/LumoPlanOptionsModal'));
+const LumoPurchaseWelcome = lazy(() => import('../../features/plan/components/LumoPurchaseWelcome'));
 const OfferModalRenderer = lazy(() => import('./OfferModalRenderer'));
 
-// Optimized context that separates concerns
-interface OfferFlagsContextValue {
+interface UpsellModalContextValue {
+    /** Opens the offer, the plan cards or the Lumo Plus upsell, once the plan options are known. */
+    openUpgrade: (feature?: UPSELL_FEATURE) => void;
+    openPurchaseWelcome: (tier: LumoTierPlan) => void;
     hasBlackFridayOffer: boolean;
     hasBlackFridayFreeOffer: boolean;
     hasBlackFridayPaidOffer: boolean;
     loadingOffer: boolean;
 }
 
-const OfferFlagsContext = createContext<OfferFlagsContextValue | null>(null);
+const LumoUpsellModalContext = createContext<UpsellModalContextValue | null>(null);
 
 // Custom event for opening upsell modals
 interface OpenLumoUpsellModalEvent extends CustomEvent {
@@ -39,6 +55,10 @@ interface LumoUpsellModalProviderProps {
 export const LumoUpsellModalProvider: React.FC<LumoUpsellModalProviderProps> = ({ children }) => {
     const { APP_NAME } = useConfig();
     const { config: offerConfig, isLoading: loadingOffer } = useGuestSafeOfferConfig();
+
+    const { showPlanCards, isLoading: planOptionsLoading } = useLumoPlanOptions();
+    const [comparison, setComparison, renderComparison] = useModalStateWithData<{ feature?: UPSELL_FEATURE }>();
+    const [welcome, openPurchaseWelcome, renderWelcome] = useModalStateWithData<LumoTierPlan>();
 
     const offerFlags = useMemo(() => {
         const hasBlackFridayFreeOffer = false; // Keeping for backward compatibility
@@ -61,27 +81,52 @@ export const LumoUpsellModalProvider: React.FC<LumoUpsellModalProviderProps> = (
         upsellRef: string;
     }>();
 
-    // Listen for custom events to open modals
-    useEffect(() => {
-        const handleOpenModal = (event: Event) => {
-            const customEvent = event as OpenLumoUpsellModalEvent;
-            const { feature } = customEvent.detail;
-
-            // If we have an active offer config, show the offer modal instead
+    /** The plan cards when they're on, otherwise an active offer, otherwise the regular Lumo Plus upsell modal. */
+    const openUpgradeModal = useCallback(
+        (feature?: UPSELL_FEATURE) => {
+            if (showPlanCards) {
+                setComparison({ feature });
+                return;
+            }
+            // Offers come from the user's other Proton plans and don't know about Lumo tiers, so they only replace
+            // the upsells from before the plan cards.
             if (hasOfferConfigRef.current) {
                 setShowOfferModal(true);
                 return;
             }
-
-            // Otherwise show the regular Lumo Plus upsell modal
-            const upsellRef =
-                getUpsellRefFromApp({
-                    app: APP_NAME,
-                    feature,
-                    component: UPSELL_COMPONENT.BUTTON,
-                }) || '';
-
+            if (!feature) {
+                return;
+            }
+            const upsellRef = getUpsellRefFromApp({ app: APP_NAME, feature, component: UPSELL_COMPONENT.BUTTON }) || '';
             setLumoPlusUpsellModal({ feature, upsellRef });
+        },
+        [APP_NAME, showPlanCards, setComparison, setLumoPlusUpsellModal]
+    );
+
+    // An upgrade clicked before the plan options are known waits for them, so it isn't sent to the wrong modal.
+    const [pendingUpgrade, setPendingUpgrade] = useState<{ feature?: UPSELL_FEATURE }>();
+    useEffect(() => {
+        if (pendingUpgrade && !planOptionsLoading) {
+            setPendingUpgrade(undefined);
+            openUpgradeModal(pendingUpgrade.feature);
+        }
+    }, [pendingUpgrade, planOptionsLoading, openUpgradeModal]);
+
+    const openUpgrade = useCallback(
+        (feature?: UPSELL_FEATURE) => {
+            if (planOptionsLoading) {
+                setPendingUpgrade({ feature });
+                return;
+            }
+            openUpgradeModal(feature);
+        },
+        [planOptionsLoading, openUpgradeModal]
+    );
+
+    // Listen for custom events to open modals
+    useEffect(() => {
+        const handleOpenModal = (event: Event) => {
+            openUpgrade((event as OpenLumoUpsellModalEvent).detail.feature);
         };
 
         window.addEventListener('open-lumo-upsell-modal', handleOpenModal);
@@ -89,25 +134,29 @@ export const LumoUpsellModalProvider: React.FC<LumoUpsellModalProviderProps> = (
         return () => {
             window.removeEventListener('open-lumo-upsell-modal', handleOpenModal);
         };
-    }, [APP_NAME, setLumoPlusUpsellModal]);
+    }, [openUpgrade]);
 
-    const offerFlagsContextValue = useMemo<OfferFlagsContextValue>(
+    const contextValue = useMemo<UpsellModalContextValue>(
         () => ({
             hasBlackFridayOffer: offerFlags.hasBlackFridayOffer,
             hasBlackFridayFreeOffer: offerFlags.hasBlackFridayFreeOffer,
             hasBlackFridayPaidOffer: offerFlags.hasBlackFridayPaidOffer,
             loadingOffer,
+            openUpgrade,
+            openPurchaseWelcome,
         }),
         [
             offerFlags.hasBlackFridayOffer,
             offerFlags.hasBlackFridayFreeOffer,
             offerFlags.hasBlackFridayPaidOffer,
             loadingOffer,
+            openUpgrade,
+            openPurchaseWelcome,
         ]
     );
 
     return (
-        <OfferFlagsContext.Provider value={offerFlagsContextValue}>
+        <LumoUpsellModalContext.Provider value={contextValue}>
             {children}
 
             {/* Render Lumo Plus upsell modal when no offer is available */}
@@ -120,6 +169,17 @@ export const LumoUpsellModalProvider: React.FC<LumoUpsellModalProviderProps> = (
                 </Suspense>
             )}
 
+            <Suspense fallback={null}>
+                {showPlanCards && renderComparison && comparison.data && (
+                    <LumoPlanOptionsModal
+                        modalProps={comparison}
+                        feature={comparison.data.feature}
+                        onFirstPurchase={openPurchaseWelcome}
+                    />
+                )}
+                {renderWelcome && welcome.data && <LumoPurchaseWelcome modalProps={welcome} tier={welcome.data} />}
+            </Suspense>
+
             {offerConfig && (
                 <Suspense fallback={null}>
                     <OfferModalRenderer
@@ -129,7 +189,7 @@ export const LumoUpsellModalProvider: React.FC<LumoUpsellModalProviderProps> = (
                     />
                 </Suspense>
             )}
-        </OfferFlagsContext.Provider>
+        </LumoUpsellModalContext.Provider>
     );
 };
 
@@ -142,11 +202,11 @@ export const openLumoUpsellModal = (feature: UPSELL_FEATURE, contextMessage?: st
     );
 };
 
-// Hook to consume offer flags from context
-export const useOfferFlags = (): OfferFlagsContextValue => {
-    const context = useContext(OfferFlagsContext);
+/** Opens the plan comparison and welcome dialogs, and reads the offer flags. */
+export const useLumoUpsellModal = (): UpsellModalContextValue => {
+    const context = useContext(LumoUpsellModalContext);
     if (!context) {
-        throw new Error('useOfferFlags must be used within a LumoUpsellModalProvider');
+        throw new Error('useLumoUpsellModal must be used within a LumoUpsellModalProvider');
     }
     return context;
 };

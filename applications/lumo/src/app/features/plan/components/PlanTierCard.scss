@@ -13,6 +13,11 @@
 		background-color: color-mix(in srgb, var(--lumo-control-brand-fill) 14%, transparent);
 	}
 
+	// On the brand-filled button the badge takes the button's text color, over a light tint of it.
+	&__action-badge {
+		background-color: color-mix(in srgb, currentcolor 20%, transparent);
+	}
+
 	&--selected {
 		--border-norm: var(--lumo-control-brand-fill);
 	}

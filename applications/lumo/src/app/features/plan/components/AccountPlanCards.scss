@@ -1,0 +1,16 @@
+@use './plan-tier-card-grid' as *;
+
+.lumo-account-plan-cards__grid {
+	display: grid;
+
+	// At most two columns, and a single card keeps one of them; one column when two don't fit.
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(14rem, calc((100% - var(--lumo-space-16)) / 2))), 1fr));
+	gap: var(--lumo-space-16);
+
+	.lumo-plan-tier-card__pricing {
+		justify-content: end;
+		min-block-size: 5.75rem;
+	}
+
+	@include plan-tier-card-rows;
+}

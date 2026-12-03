@@ -54,7 +54,7 @@ vi.mock('../../redux/selectors', () => ({
     },
 }));
 vi.mock('../../upsells/providers/LumoUpsellModalProvider', () => ({
-    useOfferFlags: () => {
+    useLumoUpsellModal: () => {
         return { loadingOffer: false };
     },
 }));

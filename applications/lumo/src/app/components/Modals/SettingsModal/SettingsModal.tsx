@@ -36,6 +36,9 @@ import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import { isOrganizationDuo, isOrganizationFamily } from '@proton/shared/lib/organization/helper';
 import { getPlanName as getSubscriptionPlanName } from '@proton/shared/lib/payments/subscription/helpers/plan-info';
 
+import { AccountPlanCards } from '../../../features/plan/components/AccountPlanCards';
+import { getCurrentLumoSubscription } from '../../../features/plan/lumoSubscription';
+import { useLumoPlanOptions } from '../../../features/plan/useLumoPlanOptions';
 import { useLumoUserSettings } from '../../../hooks';
 import { useDictationLanguage } from '../../../hooks/useDictationLanguage';
 import { useDriveFolderIndexing } from '../../../hooks/useDriveFolderIndexing';
@@ -56,6 +59,7 @@ import { SearchService } from '../../../services/search/searchService';
 import type { SpaceId } from '../../../types';
 import { LumoSettingsUpsellSection } from '../../../upsells/composed/LumoSettingsUpsellSection';
 import { sendArtifactCreationDefaultChangedEvent } from '../../../util/telemetry';
+import { isNativeMobileApp } from '../../../util/userAgent';
 import { getInitials } from '../../../util/username';
 import LumoThemeButton from '../../Buttons/LumoThemeButton';
 import { ChatSearchSelect, FileSearchSelect } from '../../ChatSearchSelect/ChatSearchSelect';
@@ -588,8 +592,16 @@ const AccountSubscriptionSkeleton = ({ showActions }: AccountSubscriptionSkeleto
 const AccountSettingsPanel = ({ onClose }: { onClose?: () => void }) => {
     const [user] = useUser();
     const [organization] = useOrganization();
-    const { hasLumoSeat, isVisionary, hasLumoB2B, isLumoPlanLoading } = useLumoPlan();
+    const { hasLumoSeat, isVisionary, hasLumoB2B, isLumoPlanLoading, userIsMember } = useLumoPlan();
+    const planOptions = useLumoPlanOptions();
     const [subscriptions, subscriptionsLoading] = useAllSubscriptions();
+    const currentLumoSubscription = getCurrentLumoSubscription(subscriptions);
+    // Subscribers manage their plan here even when there is nothing left to buy.
+    const showPlanCards =
+        planOptions.isWebPurchaseEnabled &&
+        !userIsMember &&
+        (planOptions.showPlanCards || Boolean(currentLumoSubscription));
+
     const [entitlements, entitlementsLoading] = useEntitlementChecksForOrgAndUser();
     const [{ permissions }, userPermissionsLoading] = useUserPermissions();
     const { apiKeyManagement } = useLumoFlags();
@@ -673,8 +685,14 @@ const AccountSettingsPanel = ({ onClose }: { onClose?: () => void }) => {
                   onOpenApi: onClose,
               } as const)
             : undefined;
+    // The native apps sell only through their store, so a plan bought on the web is managed in the Proton account.
+    const webPlan =
+        isNativeMobileApp() && currentLumoSubscription && !isManagedExternally(currentLumoSubscription.subscription)
+            ? ({ managedBy: 'web', tier: currentLumoSubscription.tier } as const)
+            : undefined;
     const managedSubscription =
         storePlan ??
+        webPlan ??
         businessPlan ??
         (familyPlanName ? ({ managedBy: 'family', planName: familyPlanName, hasLumoSeat } as const) : undefined);
     const isSubscriptionLoading =
@@ -684,8 +702,10 @@ const AccountSettingsPanel = ({ onClose }: { onClose?: () => void }) => {
     const businessBadge = businessPlan
         ? (businessPlanName ?? (user.isMember && businessPlan.lumo === 'included' ? businessMemberBadge : undefined))
         : undefined;
-    const planName = storePlan
-        ? PLAN_NAMES[storePlan.tier]
+    // A Lumo tier names itself (Basic, Plus or Ultra); the generic badges cover seats from other plans.
+    const lumoTier = storePlan?.tier ?? currentLumoSubscription?.tier;
+    const planName = lumoTier
+        ? PLAN_NAMES[lumoTier]
         : (businessBadge ?? familyPlanName ?? getPlanName(hasLumoSeat, isVisionary, hasLumoB2B));
     const { isEnabled: isNativeAuthEnabled, trigger: triggerAuthAction } = useLumoAuthAction();
 
@@ -700,7 +720,7 @@ const AccountSettingsPanel = ({ onClose }: { onClose?: () => void }) => {
     };
 
     return (
-        <div className="flex flex-column flex-nowrap gap-4 w-full min-w-0">
+        <div className="flex flex-column flex-nowrap shrink-0 gap-4 w-full min-w-0">
             <ButtonLike
                 as={SettingsLink}
                 path={''}
@@ -733,11 +753,16 @@ const AccountSettingsPanel = ({ onClose }: { onClose?: () => void }) => {
                 <LumoIcon name="ChevronRight" className="shrink-0 lumo-color-glyph-mid" size={16} aria-hidden="true" />
             </ButtonLike>
 
-            <div className="shrink-0">
-                {managedSubscription ? (
-                    <ExternallyManagedSubscriptionSection {...managedSubscription} />
-                ) : isSubscriptionLoading ? (
+            <div className="shrink-0 pb-4">
+                {isSubscriptionLoading ? (
                     <AccountSubscriptionSkeleton showActions={isBusiness && !unreadableSubscriptionsReason} />
+                ) : managedSubscription ? (
+                    <ExternallyManagedSubscriptionSection {...managedSubscription} />
+                ) : showPlanCards ? (
+                    <AccountPlanCards
+                        current={currentLumoSubscription}
+                        loading={<AccountSubscriptionSkeleton showActions={false} />}
+                    />
                 ) : (
                     <LumoSettingsUpsellSection />
                 )}

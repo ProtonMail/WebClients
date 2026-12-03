@@ -25,6 +25,7 @@ import {
 } from '../../services/apiUsageDebugStore';
 import ApiKeysPanel from '../api-keys/ApiKeysPanel';
 import { ApiUsagePanel } from '../api-keys/ApiUsagePanel';
+import { ApiUpgradeCard } from '../plan/components/ApiUpgradeCard';
 import { ApiDocsCodeBlock } from './ApiDocsCodeBlock';
 import { ApiDocsNotice, ApiDocsParamTable, ApiDocsSectionHeader, MethodBadge } from './ApiDocsElements';
 import { ApiDocsEndpointsSection, getEndpointGroupTitle } from './ApiDocsEndpointsSection';
@@ -194,6 +195,13 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
     const debugApiAccessDenied = useDebugApiAccessDenied();
     const apiAccessDenied = isOrgMember && debugApiAccessDenied;
     const hasApiAccess = hasLumoApi && (hasLumoPlus || isOrgAdmin);
+    // ApiUpgradeCard decides whether the plan with API access is on sale.
+    const apiNotIncluded =
+        apiKeyManagement && !isGuest && !isOrgMember && !effectiveOrgAdmin ? (
+            <ApiUpgradeCard fallback={<ApiNotIncludedNotice />} />
+        ) : (
+            <ApiNotIncludedNotice />
+        );
     const canManageApiKeys = !isGuest && apiKeyManagement && hasApiAccess && !apiAccessDenied;
     /** Organization preview only reveals mocked UI and does not grant backend permissions. */
     const canViewApiUsage =
@@ -432,7 +440,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                     )}
 
                     {docsTab === 'usage' && (
-                        <div className="api-docs-page-body-panel w-full min-w-0">
+                        <div className="api-docs-page-body-panel api-docs-page-body-panel--fill w-full min-w-0">
                             {!canViewApiUsage && (
                                 <>
                                     <h1 className="mt-0 mb-1 lumo-headline-small">
@@ -462,7 +470,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                             ) : canViewApiUsage ? (
                                 <ApiUsagePanel />
                             ) : !hasLumoApi ? (
-                                <ApiNotIncludedNotice />
+                                apiNotIncluded
                             ) : canShowTalkToAdminLumoUpsell && !hasLumoPlus ? (
                                 <AskForSeatNotice />
                             ) : (
@@ -477,7 +485,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                     )}
 
                     {docsTab === 'keys' && (
-                        <div className="api-docs-page-body-panel w-full min-w-0">
+                        <div className="api-docs-page-body-panel api-docs-page-body-panel--fill w-full min-w-0">
                             {isGuest ? (
                                 <div className="flex flex-column flex-nowrap items-start gap-4 p-6 border radius-12 lumo-bg-control-fill">
                                     <p className="m-0 lumo-color-glyph-mid">
@@ -493,7 +501,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                             ) : canManageApiKeys ? (
                                 <ApiKeysPanel />
                             ) : !hasLumoApi ? (
-                                <ApiNotIncludedNotice />
+                                apiNotIncluded
                             ) : canShowTalkToAdminLumoUpsell && !hasLumoPlus ? (
                                 <AskForSeatNotice />
                             ) : (

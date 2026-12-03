@@ -14,7 +14,6 @@ import { SkillLimitModal } from '../../features/skills/components/SkillLimitModa
 import { getSkillHandle } from '../../features/skills/skillMarkdown';
 import { useSkillLimit } from '../../features/skills/useSkillLimit';
 import { useLumoFlags } from '../../hooks/useLumoFlags';
-import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { useArtifactCreation } from '../../providers/ArtifactCreationProvider';
 import { useIsGuest } from '../../providers/IsGuestProvider';
 import { useWebSearch } from '../../providers/WebSearchProvider';
@@ -59,7 +58,6 @@ export const ToolMenuDropdown = ({
         artifactsView: isArtifactsViewFlagEnabled,
     } = useLumoFlags();
     const dispatch = useLumoDispatch();
-    const { hasLumoPlus } = useLumoPlan();
     const remainingLimits = useRemainingLimits();
     const imageLimitExhausted = isLimitExhausted(remainingLimits?.images);
     const imageUpsellConfig = useLumoPlusUpsellButtonConfig(LUMO_UPSELL_PATHS.COMPOSER_IMAGE_SELECTOR);
@@ -145,8 +143,9 @@ export const ToolMenuDropdown = ({
     ];
     const showSkills = isToolsFlagEnabled && isSkillsFlagEnabled && (canUseAgents || isGuest);
     const visibleToolMenuItems = toolMenuItems.filter((item) => item.canShow);
+    // The upsell config is empty when there is no plan with more images to offer, such as for Ultra.
     const showImageUpsellFooter =
-        imageLimitExhausted && !hasLumoPlus && Boolean(imageUpsellConfig?.onUpgrade || imageUpsellConfig?.path);
+        imageLimitExhausted && Boolean(imageUpsellConfig?.onUpgrade || imageUpsellConfig?.path);
     const showToolToggles = isToolsFlagEnabled || isArtifactsViewFlagEnabled;
 
     return (
