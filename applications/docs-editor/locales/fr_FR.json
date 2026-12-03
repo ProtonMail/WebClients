@@ -291,6 +291,9 @@
       ],
       "slateblue": [
         "bleu ardoise"
+      ],
+      "default": [
+        "défaut"
       ]
     },
     "Confirm": {
@@ -734,6 +737,9 @@
       ],
       "Sheet names can't start or end with an apostrophe": [
         "Les noms de feuilles ne peuvent pas commencer ni se terminer par une apostrophe"
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "Les noms de feuilles ne peuvent pas contenir les caractères \\ / ? * [ ] ou :"
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -2840,6 +2846,23 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "Le collage d'images provenant d'un site externe n'est pas pris en charge. Téléchargez l'image et utilisez plutôt la fonction « Insérer une image »."
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "Close": [
+        "Fermer"
+      ],
+      "Got it": [
+        "J'ai compris"
+      ],
+      "New in Sheets": [
+        "Nouveautés dans Sheets"
+      ],
+      "Quick stats for your selection": [
+        "Statistiques rapides sur votre sélection"
+      ],
+      "Select cells to see their sum, average and count at the bottom of the sheet.": [
+        "Sélectionnez des cellules pour afficher leur somme, leur moyenne et leur nombre au bas de la feuille."
       ]
     }
   }
