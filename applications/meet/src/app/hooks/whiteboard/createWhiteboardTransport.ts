@@ -5,36 +5,42 @@ import { DataPacket_Kind } from 'livekit-client';
 import type { ReportMeetError } from '@proton/meet/hooks/useMeetErrorReporting';
 import type { WhiteboardChannel, WhiteboardEvent, WhiteboardTransport } from '@proton/meet/whiteboard/types';
 import { WHITEBOARD_LIMITS } from '@proton/meet/whiteboard/types';
-import { binaryStringToUint8Array, uint8ArrayToBinaryString } from '@proton/shared/lib/helpers/encoding';
 
 import { PublishableDataTypes } from '../../types';
 import type { MeetCoreClient } from '../../wasm/MeetCoreClient';
 import { NEXT_KEY_TIMEOUT_MS, createWhiteboardKeyring } from './whiteboardKeyring';
 
-const WHITEBOARD_ENVELOPE_VERSION = 1;
+const WHITEBOARD_ENVELOPE_VERSION = 2;
 const MAX_EPOCHS_AHEAD = 2n;
 
-const MAX_JSON_ESCAPED_CHARACTERS_PER_BYTE = '\\u00ff'.length;
+const VERSION_BYTES = 1;
+const EPOCH_BYTES = 8;
+const ENVELOPE_HEADER_BYTES = VERSION_BYTES + EPOCH_BYTES;
 const ENVELOPE_OVERHEAD_BYTES = 64 * 1024;
-export const MAX_WHITEBOARD_ENVELOPE_BYTES =
-    WHITEBOARD_LIMITS.maxSnapshotBytes * MAX_JSON_ESCAPED_CHARACTERS_PER_BYTE + ENVELOPE_OVERHEAD_BYTES;
+export const MAX_WHITEBOARD_ENVELOPE_BYTES = WHITEBOARD_LIMITS.maxSnapshotBytes + ENVELOPE_OVERHEAD_BYTES;
 
 interface WhiteboardEnvelope {
-    type: PublishableDataTypes.Whiteboard;
-    version: number;
-    epoch: string;
-    message: string;
+    epoch: bigint;
+    ciphertext: Uint8Array<ArrayBuffer>;
 }
 
-const isWhiteboardEnvelope = (value: unknown): value is WhiteboardEnvelope => {
-    const envelope = value as Partial<WhiteboardEnvelope> | null;
-    return (
-        envelope?.type === PublishableDataTypes.Whiteboard &&
-        envelope.version === WHITEBOARD_ENVELOPE_VERSION &&
-        typeof envelope.epoch === 'string' &&
-        /^\d{1,20}$/.test(envelope.epoch) &&
-        typeof envelope.message === 'string'
-    );
+const sealEnvelope = ({ epoch, ciphertext }: WhiteboardEnvelope) => {
+    const bytes = new Uint8Array(ENVELOPE_HEADER_BYTES + ciphertext.byteLength);
+    const header = new DataView(bytes.buffer);
+    header.setUint8(0, WHITEBOARD_ENVELOPE_VERSION);
+    header.setBigUint64(VERSION_BYTES, epoch);
+    bytes.set(ciphertext, ENVELOPE_HEADER_BYTES);
+    return bytes;
+};
+
+const openEnvelope = (bytes: Uint8Array<ArrayBuffer>): WhiteboardEnvelope | undefined => {
+    if (bytes.byteLength < ENVELOPE_HEADER_BYTES || bytes[0] !== WHITEBOARD_ENVELOPE_VERSION) {
+        return undefined;
+    }
+    return {
+        epoch: new DataView(bytes.buffer, bytes.byteOffset).getBigUint64(VERSION_BYTES),
+        ciphertext: bytes.subarray(ENVELOPE_HEADER_BYTES),
+    };
 };
 
 const textEncoder = new TextEncoder();
@@ -85,8 +91,7 @@ export const createWhiteboardTransport = ({
     const reportReceiveError = (error: unknown) => reportMeetError('Failed to receive whiteboard event', error);
 
     const open = async (
-        envelope: WhiteboardEnvelope,
-        epoch: bigint,
+        { epoch, ciphertext }: WhiteboardEnvelope,
         senderIdentity: string,
         key: Promise<AesGcmCryptoKey> | undefined
     ) => {
@@ -96,7 +101,7 @@ export const createWhiteboardTransport = ({
         try {
             const decrypted = await decryptData(
                 await key,
-                binaryStringToUint8Array(envelope.message),
+                ciphertext,
                 getSenderBoundAdditionalData(epoch, senderIdentity)
             );
             return textDecoder.decode(decrypted);
@@ -111,11 +116,11 @@ export const createWhiteboardTransport = ({
     };
 
     const decrypt = async (envelope: WhiteboardEnvelope, senderIdentity: string, reliable: boolean) => {
-        const epoch = BigInt(envelope.epoch);
+        const { epoch } = envelope;
         const deadline = Date.now() + NEXT_KEY_TIMEOUT_MS;
         let key = keyring.getForEpoch(epoch);
         while (true) {
-            const message = await open(envelope, epoch, senderIdentity, key);
+            const message = await open(envelope, senderIdentity, key);
             if (message !== undefined || !reliable) {
                 return message;
             }
@@ -131,14 +136,8 @@ export const createWhiteboardTransport = ({
     };
 
     const receiveEnvelope = async (bytes: Uint8Array<ArrayBuffer>, senderIdentity: string, reliable: boolean) => {
-        let envelope: unknown;
-        try {
-            envelope = JSON.parse(textDecoder.decode(bytes));
-        } catch {
-            return;
-        }
-
-        if (!isWhiteboardEnvelope(envelope)) {
+        const envelope = openEnvelope(bytes);
+        if (!envelope) {
             return;
         }
 
@@ -147,7 +146,7 @@ export const createWhiteboardTransport = ({
             if (reliable) {
                 reportMeetError('Failed to decrypt whiteboard event', {
                     level: 'error',
-                    context: { participantIdentity: senderIdentity, epoch: envelope.epoch },
+                    context: { participantIdentity: senderIdentity, epoch: `${envelope.epoch}` },
                 });
             }
             return;
@@ -185,20 +184,14 @@ export const createWhiteboardTransport = ({
     room.on('dataReceived', handleDataReceived);
     room.registerByteStreamHandler(PublishableDataTypes.Whiteboard, handleByteStream);
 
-    const send = async (event: WhiteboardEvent, channel: WhiteboardChannel, destinations?: string[]) => {
+    const send = async (event: WhiteboardEvent, channel: WhiteboardChannel, destinations: string[]) => {
         const { epoch, key } = await keyring.getCurrent();
-        const encrypted = await encryptData(
+        const ciphertext = await encryptData(
             key,
             textEncoder.encode(JSON.stringify(event)),
             getSenderBoundAdditionalData(epoch, room.localParticipant.identity)
         );
-        const envelope: WhiteboardEnvelope = {
-            type: PublishableDataTypes.Whiteboard,
-            version: WHITEBOARD_ENVELOPE_VERSION,
-            epoch: `${epoch}`,
-            message: uint8ArrayToBinaryString(encrypted),
-        };
-        const bytes = textEncoder.encode(JSON.stringify(envelope));
+        const bytes = sealEnvelope({ epoch, ciphertext });
         const options = { topic: PublishableDataTypes.Whiteboard, destinationIdentities: destinations };
 
         switch (channel) {
