@@ -7,6 +7,7 @@ import { useGetBreachesCounts } from '@proton/account/breaches/breachNotificatio
 import { useConfig } from '@proton/app-context/useConfig';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { APPS } from '@proton/shared/lib/constants';
+import { getDrawerIframeSrc } from '@proton/shared/lib/drawer/helpers';
 import { DRAWER_NATIVE_APPS } from '@proton/shared/lib/drawer/interfaces';
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
@@ -124,7 +125,7 @@ const DrawerApp = ({
                                     key={app}
                                     id={`drawer-app-iframe-${app}`}
                                     className={clsx(['drawer-app-view h-full w-full', appInView !== app && 'hidden'])}
-                                    src={src}
+                                    src={src && getDrawerIframeSrc(app, src)}
                                     title={c('Info').t`Calendar side panel`}
                                     allow="clipboard-read; clipboard-write"
                                 />

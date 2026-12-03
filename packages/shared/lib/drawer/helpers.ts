@@ -143,6 +143,21 @@ export const addParentAppToUrl = (url: string, currentApp: APP_NAMES, replacePat
     return targetUrl.href;
 };
 
+/**
+ * NGC web replaces the old gen calendar on the calendar domain, but the drawer only supports the old gen.
+ * The `gen=old` URL parameter makes the infra serve the old gen calendar.
+ */
+export const getDrawerIframeSrc = (app: string, src: string) => {
+    if (app !== APPS.PROTONCALENDAR) {
+        return src;
+    }
+
+    const url = new URL(src);
+    url.searchParams.set('gen', 'old');
+
+    return url.href;
+};
+
 export const getDisplayContactsInDrawer = (app: APP_NAMES) => {
     return app === APPS.PROTONMAIL || app === APPS.PROTONCALENDAR || app === APPS.PROTONDRIVE;
 };
