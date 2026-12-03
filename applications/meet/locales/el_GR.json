@@ -38,6 +38,9 @@
       "microphone on": [
         "μικρόφωνο ενεργό"
       ],
+      "Participants": [
+        "Συμμετέχοντες"
+      ],
       "speaking": [
         "μιλάει"
       ]
@@ -288,17 +291,17 @@
       "Close this banner": [
         "Κλείσιμο αυτού του banner"
       ],
+      "Close whiteboard": [
+        "Κλείσιμο λευκοπίνακα"
+      ],
       "Continue": [
         "Συνέχεια"
       ],
-      "Continue without camera": [
-        "Συνέχεια χωρίς κάμερα"
+      "Continue without it": [
+        "Συνέχεια χωρίς αυτό"
       ],
-      "Continue without camera and microphone": [
-        "Συνέχεια χωρίς κάμερα και μικρόφωνο"
-      ],
-      "Continue without microphone": [
-        "Συνέχεια χωρίς μικρόφωνο"
+      "Continue without them": [
+        "Συνέχιση χωρίς αυτά"
       ],
       "Copy address": [
         "Αντιγραφή διεύθυνσης"
@@ -573,6 +576,9 @@
       "Open mention from ${ senderName } in chat": [
         "Ανοιχτή αναφορά από ${ senderName } στη συνομιλία"
       ],
+      "Open whiteboard": [
+        "Άνοιγμα λευκοπίνακα"
+      ],
       "Participants": [
         "Συμμετέχοντες"
       ],
@@ -725,6 +731,10 @@
       "Share screen": [
         "Κοινοποίηση οθόνης"
       ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Εμφάνιση ${ hiddenReplyCount } προηγούμενης απάντησης",
+        "Εμφάνιση ${ hiddenReplyCount } προηγούμενων απαντήσεων"
+      ],
       "Show captions": [
         "Εμφάνιση υποτίτλων"
       ],
@@ -736,6 +746,9 @@
       ],
       "Show timezones": [
         "Εμφάνιση ζωνών ώρας"
+      ],
+      "Show whiteboard": [
+        "Εμφάνιση λευκοπίνακα"
       ],
       "Sign in": [
         "Είσοδος"
@@ -781,6 +794,9 @@
       ],
       "Start Recording Track Stats": [
         "Έναρξη Καταγραφής Στατιστικών"
+      ],
+      "Start whiteboard": [
+        "Εκκίνηση λευκοπίνακα"
       ],
       "Start your own meeting": [
         "Ξεκινήστε τη δική σας σύσκεψη"
@@ -872,6 +888,9 @@
       "Verify account": [
         "Επαλήθευση λογαριασμού"
       ],
+      "View": [
+        "Προβολή"
+      ],
       "View invoice": [
         "Προβολή τιμολογίου"
       ],
@@ -889,6 +908,19 @@
       ],
       "Waiting room enabled": [
         "Η αίθουσα αναμονής είναι ενεργοποιημένη"
+      ],
+      "Whiteboard": [
+        "Λευκοπίνακας"
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Συνέχιση χωρίς αυτό"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Συνέχιση χωρίς αυτό"
       ]
     },
     "Alt": {
@@ -2377,6 +2409,12 @@
       "No microphone detected": [
         "Δεν εντοπίστηκε μικρόφωνο"
       ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Η ακύρωση θορύβου δεν μπόρεσε να φορτωθεί για τη δοκιμή του μικροφώνου, επομένως η αναπαραγωγή της ηχογράφησης γίνεται χωρίς αυτήν."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Η ακύρωση θορύβου σταμάτησε να λειτουργεί και απενεργοποιήθηκε. Ενεργοποιήστε την ξανά στις ρυθμίσεις ήχου."
+      ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
         "Η ακύρωση θορύβου απενεργοποιήθηκε επειδή η συσκευή σας λειτουργεί αργά. Ενεργοποιήστε την ξανά στις ρυθμίσεις ήχου."
       ],
@@ -2401,9 +2439,6 @@
       "Operation failed, try again later": [
         "Η λειτουργία απέτυχε, δοκιμάστε ξανά αργότερα"
       ],
-      "Organization key is not decrypted": [
-        "Το κλειδί οργανισμού δεν είναι αποκρυπτογραφημένο"
-      ],
       "Part of the file appears to be corrupted": [
         "Μέρος του αρχείου φαίνεται να είναι κατεστραμμένο"
       ],
@@ -2413,8 +2448,8 @@
       "Paste the full meeting link": [
         "Επικολλήστε τον πλήρη σύνδεσμο της σύσκεψης"
       ],
-      "Personal meeting not created. Refresh the page to try again.": [
-        "Η προσωπική σύσκεψη δε δημιουργήθηκε. Ανανεώστε τη σελίδα για να προσπαθήσετε ξανά."
+      "Personal meeting not created.": [
+        "Η προσωπική συνάντηση δε δημιουργήθηκε."
       ],
       "Photo is already in the target album": [
         "Η φωτογραφία είναι ήδη στο άλμπουμ προορισμού"
@@ -2518,6 +2553,9 @@
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
         "Ο σύνδεσμος ενδέχεται να είναι ελλιπής ή να έχει λήξει. Ελέγξτε τον ή ξεκινήστε νέα σύσκεψη."
       ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Δεν ήταν δυνατός ο τερματισμός της σύσκεψης. Ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά."
+      ],
       "The selected microphone is no longer available.": [
         "Το επιλεγμένο μικρόφωνο δεν είναι πλέον διαθέσιμο."
       ],
@@ -2613,6 +2651,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Δεν μπορέσαμε να αποστείλουμε κωδικό επιβεβαίωσης με αυτήν τη μέθοδο."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Δεν ήταν δυνατό το άνοιγμα του λευκοπίνακα. Δοκιμάστε ξανά."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Λανθασμένη φράση ανάκτησης. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλη μέθοδο ανάκτησης."
@@ -2816,6 +2857,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2938,6 +2982,12 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ένας αριθμός τηλεφώνου μπορεί να χρησιμοποιηθεί μόνο για την επαλήθευση ενός λογαριασμού ${ BRAND_NAME }"
       ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Ένα VPN, μια επέκταση προγράμματος περιήγησης ή ένα δίκτυο εργασίας ή σχολείου προκαλεί συχνά αυτό το ζήτημα."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Ένα VPN, ένα τείχος προστασίας ή το δίκτυό σας ενδέχεται να το μπλοκάρουν, ή η υπηρεσία μας μπορεί να είναι απασχολημένη."
+      ],
       "Adding ${ name }": [
         "Προσθήκη ${ name }"
       ],
@@ -2995,6 +3045,9 @@
       "Background blur initializing": [
         "Αρχικοποίηση θολώματος φόντου"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Με βάση το ερώτημά σας, ένας βοηθός Τεχνητής Νοημοσύνης μπορεί να σας ζητήσει περισσότερες πληροφορίες ή να σας παράσχει μια λύση πριν σας μεταφέρει σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Πριν αιτηθείτε νέο κωδικό επαλήθευσης, ελέγξτε τον φάκελό σας Ενοχλητικά και ότι η ${ strong } είναι η σωστή διεύθυνση."
       ],
@@ -3025,17 +3078,17 @@
       "Check that you copied the full meeting link and try again.": [
         "Βεβαιωθείτε ότι έχετε αντιγράψει ολόκληρο τον σύνδεσμο της σύσκεψης και δοκιμάστε ξανά."
       ],
-      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
-        "Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά. Αν αυτό δε λειτουργήσει, δοκιμάστε ένα άλλο πρόγραμμα περιήγησης."
-      ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Ελέγξτε τις ρυθμίσεις του συστήματός σας για να βεβαιωθείτε ότι υπάρχει διαθέσιμη κάμερα."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Ελέγξτε τις ρυθμίσεις του συστήματός σας για να βεβαιωθείτε ότι υπάρχει διαθέσιμο μικρόφωνο."
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Ελέγξτε το Wi-Fi ή τα δεδομένα κινητής τηλεφωνίας σας και, στη συνέχεια, δοκιμάστε ξανά."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Κάντε κλικ στην επιλογή \"Αίτηση νέου κωδικού\" για να σταλεί ένας νέος κωδικός επαλήθευσης στο ${ strong }. Εάν αυτός ο αριθμός τηλεφώνου είναι εσφαλμένος, κάντε κλικ στο \"Επεξεργασία\" για να τον διορθώσετε."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Συνδέστε μία κάμερα ή ελέγξτε τις ρυθμίσεις του συστήματός σας."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Συνδέστε ένα μικρόφωνο ή ελέγξτε τις ρυθμίσεις του συστήματός σας."
       ],
       "Connection lost": [
         "Η σύνδεση διακόπηκε"
@@ -3087,12 +3140,6 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Οι εκπτώσεις βασίζονται στην τυπική μηνιαία τιμολόγηση. Η συνδρομή σας θα ανανεωθεί με την τυπική ετήσια χρέωση όταν λήξει ο κύκλος χρέωσης."
-      ],
-      "Do you want people to hear you in the meeting?": [
-        "Θέλεις να σε ακούνε οι άλλοι στη σύσκεψη;"
-      ],
-      "Do you want people to see you in the meeting?": [
-        "Θέλεις να σε βλέπουν οι άλλοι στη σύσκεψη;"
       ],
       "Download current logs": [
         "Λήψη τρεχόντων αρχείων καταγραφής"
@@ -3400,17 +3447,23 @@
       "Now using ${ first }.": [
         "Τώρα χρησιμοποιείται το ${ first }."
       ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Σε δίκτυο εργασίας ή σχολείου, ζητήστε από το τμήμα IT να επιτρέψει τις κλήσεις μέσω του ${ MEET_APP_NAME }"
+      ],
       "Only meetings you created appear here": [
         "Εδώ εμφανίζονται μόνο οι συσκέψεις που έχετε δημιουργήσει εσείς"
-      ],
-      "Open external link": [
-        "Άνοιγμα εξωτερικού συνδέσμου"
       ],
       "Open the window you want to share, then try again.": [
         "Ανοίξτε το παράθυρο που θέλετε να κοινοποιήσετε και, στη συνέχεια, δοκιμάστε ξανά."
       ],
       "Other accounts": [
         "Άλλοι λογαριασμοί"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Οι άλλοι θα μπορούν να σας ακούσουν. Μπορείτε να το απενεργοποιήσετε ανά πάσα στιγμή."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Οι άλλοι θα μπορούν να σας δουν. Μπορείτε να το απενεργοποιήσετε ανά πάσα στιγμή."
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "Οι κρυπτογραφημένες συναντήσεις μας από άκρο σε άκρο προστατεύουν την ιδιωτικότητα και ενισχύουν την πραγματικά ελεύθερη έκφραση."
@@ -3619,6 +3672,9 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Ο διοργανωτής δε βρίσκεται στη σύσκεψη αυτή τη στιγμή. Ο αριθμός των συμμετεχόντων θα συμφωνεί και πάλι μόλις εισέλθει ο διοργανωτής."
       ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Ο λευκοπίνακας είναι γεμάτος. Διαγράψτε ορισμένα σχήματα για να προσθέσετε νέα."
+      ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει τη διατερματική κρυπτογράφηση που χρησιμοποιεί το ${ MEET_APP_NAME } για την προστασία κάθε σύσκεψης."
       ],
@@ -3627,6 +3683,9 @@
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Αυτό είναι μια κρυπτογραφημένη συνομιλία από άκρη σε άκρη με προσωρινά μηνύματα, τα οποία εξαφανίζονται στο τέλος της κλήσης."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Αυτός ο σύνδεσμος ανοίγει σε νέα καρτέλα. Συνεχίστε μόνο αν εμπιστεύεστε τον ιστότοπο."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
         "Αυτή η σύσκεψη έχει χρονικό περιορισμό. Η κλήση θα διακοπεί σύντομα."
@@ -3685,6 +3744,18 @@
       "Tomorrow — ${ absoluteDate }": [
         "Αύριο — ${ absoluteDate }"
       ],
+      "Try another network, like your phone’s hotspot": [
+        "Δοκίμασε ένα άλλο δίκτυο, όπως το hotspot του τηλεφώνου σου"
+      ],
+      "Try these:": [
+        "Try these:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Απενεργοποιήστε τυχόν VPN ή διακομιστή μεσολάβησης"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Απενεργοποιήστε τις επεκτάσεις του προγράμματος περιήγησης, όπως τα προγράμματα αποκλεισμού διαφημίσεων"
+      ],
       "Turn off camera": [
         "Απενεργοποίηση κάμερας"
       ],
@@ -3717,6 +3788,9 @@
       ],
       "Virtual background initializing": [
         "Αρχικοποίηση εικονικού φόντου"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Περιμένετε λίγα λεπτά, σε περίπτωση που το ζήτημα αφορά εμάς."
       ],
       "Waiting for speech…": [
         "Αναμονή για ομιλία…"
@@ -3760,14 +3834,14 @@
       "You are almost there": [
         "Σχεδόν τελειώσατε"
       ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Μπορείτε να τερματίσετε τη σύσκεψη για όλους μόλις επανασυνδεθείτε."
+      ],
       "You can now return to the application to continue": [
         "Τώρα μπορείτε να επιστρέψετε στην εφαρμογή για να συνεχίσετε"
       ],
       "You can save up to ${ max } of your own backgrounds.": [
         "Μπορείτε να αποθηκεύσετε έως και ${ max } από τα δικά σας φόντα."
-      ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Μπορείτε να απενεργοποιήσετε το μικρόφωνο και την κάμερά σας ανά πάσα στιγμή κατά τη διάρκεια της σύσκεψης."
       ],
       "You have too many meetings in progress": [
         "Έχετε πάρα πολλές συσκέψεις σε εξέλιξη."
@@ -3816,9 +3890,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ο αριθμός τηλεφώνου σας θα χρησιμοποιηθεί μόνο για αυτή την εφάπαξ επαλήθευση."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Είστε έτοιμοι να ανοίξετε έναν σύνδεσμο σε νέα καρτέλα. Βεβαιωθείτε ότι εμπιστεύεστε τον ιστότοπο πριν συνεχίσετε."
       ]
     },
     "Label": {
@@ -3997,6 +4068,9 @@
       "Leave meeting options": [
         "Επιλογές αποχώρησης από τη σύσκεψη"
       ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
+      ],
       "Library background": [
         "Φόντο βιβλιοθήκης"
       ],
@@ -4146,6 +4220,9 @@
       ],
       "What happened?": [
         "Τι συνέβη;"
+      ],
+      "Whiteboard": [
+        "Λευκοπίνακας"
       ],
       "Your password (admin)": [
         "Ο κωδικός σας (διαχειριστής)"
@@ -4387,6 +4464,12 @@
       "Link copied to clipboard": [
         "Ο σύνδεσμος αντιγράφηκε στο πρόχειρο"
       ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Αντιγράψτε τον από την ενότητα Οι αίθουσές μου."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Η αίθουσα δημιουργήθηκε, αλλά δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Αντιγράψτε τον από την ενότητα Οι αίθουσές μου."
+      ],
       "Room name updated": [
         "Το όνομα της αίθουσας ενημερώθηκε"
       ],
@@ -4432,14 +4515,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Οι μη ιδιωτικοί χρήστες μπορούν να προβιβαστούν σε διαχειριστή όταν έχουν κλειδιά εγκατάστασης"
+      ],
       "Organization key does not exist.": [
         "Το κλειδί οργανισμού δεν υπάρχει."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Το κλειδί οργανισμού πρέπει να ενεργοποιηθεί για να εκχωρήσει δικαιώματα διαχειριστή"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Η άδεια απορρίφθηκε, τα δικαιώματα διαχειριστή έχουν περιοριστεί."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Οι ιδιώτες χρήστες μπορούν να προβιβαστούν σε διαχειριστή όταν συνδεθούν για πρώτη φορά"
+      ],
       "The organization key must be activated first.": [
         "Το κλειδί οργανισμού πρέπει πρώτα να ενεργοποιηθεί."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Πρέπει να διαγράψετε όλες τις ομάδες πριν τη δημιουργία νέου κλειδιού οργανισμού"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Πρέπει να ιδιωτικοποιήσετε όλους τους χρήστες πριν δημιουργήσετε ένα νέο κλειδί οργανισμού"
       ],
       "You need access to the organization key to perform this operation.": [
         "Χρειάζεστε πρόσβαση στο κλειδί οργανισμού για να εκτελέσετε αυτήν τη λειτουργία."
@@ -4688,6 +4786,9 @@
       "Assign a new host": [
         "Ανάθεση νέου οικοδεσπότη"
       ],
+      "Audio and video are blocked": [
+        "Ο ήχος και το βίντεο είναι αποκλεισμένα"
+      ],
       "Audio Output Testing": [
         "Έλεγχος Εξόδου Ήχου"
       ],
@@ -4721,6 +4822,9 @@
       "Camera is blocked": [
         "Η κάμερα είναι αποκλεισμένη"
       ],
+      "Can’t connect to the call": [
+        "Δεν είναι δυνατή η σύνδεση στην κλήση"
+      ],
       "Can’t join from this browser": [
         "Δεν είναι δυνατή η συμμετοχή από αυτό το πρόγραμμα περιήγησης"
       ],
@@ -4729,9 +4833,6 @@
       ],
       "Chat": [
         "Συνομιλία"
-      ],
-      "Connection failed": [
-        "Αποτυχία σύνδεσης"
       ],
       "Constants": [
         "Σταθερές"
@@ -4854,6 +4955,12 @@
       "MLS members": [
         "Μέλη MLS"
       ],
+      "No camera detected": [
+        "Δεν εντοπίστηκε κάμερα"
+      ],
+      "No microphone detected": [
+        "Δεν εντοπίστηκε μικρόφωνο"
+      ],
       "No one is waiting": [
         "Κανείς δεν περιμένει"
       ],
@@ -4862,6 +4969,9 @@
       ],
       "No screen or window found": [
         "Δεν βρέθηκε οθόνη ή παράθυρο"
+      ],
+      "Open external link": [
+        "Άνοιγμα εξωτερικού συνδέσμου"
       ],
       "Participant counts don’t match": [
         "Οι αριθμοί των συμμετεχόντων δεν συμπίπτουν."
@@ -4953,6 +5063,12 @@
       "Two-factor authentication": [
         "Έλεγχος ταυτότητας δύο παραγόντων"
       ],
+      "Use your camera?": [
+        "Να χρησιμοποιηθεί η κάμερά σας;"
+      ],
+      "Use your microphone?": [
+        "Χρήση του μικροφώνου σας;"
+      ],
       "Verify it’s you": [
         "Επαλήθευση ταυτότητας"
       ],
@@ -4973,6 +5089,9 @@
       ],
       "Your recording is ready": [
         "Η ηχογράφηση σας είναι έτοιμη"
+      ],
+      "You’re offline": [
+        "Είστε εκτός σύνδεσης"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5001,6 +5120,25 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Μπορείτε να δημιουργήσετε έναν νέο σύνδεσμο συνάντησης μία φορά ανά ημέρα."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Οι διαχειριστές δεν μπορούν να έχουν πρόσβαση στα δεδομένα των ιδιωτών χρηστών και δεν μπορούν να επαναφέρουν τον κωδικό πρόσβασής τους."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Αυτός ο χρήστης αποκτά δικαιώματα διαχειριστή την επόμενη φορά που θα συνδεθεί."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Αναβαθμίστε σε ένα υποστηριζόμενο πρόγραμμα για να χρησιμοποιήσετε ρόλους διαχειριστή."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Δεν μπορείς να αλλάξεις τους δικούς σου ρόλους. Ζήτησε από έναν άλλον διαχειριστή να τους αλλάξει."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Θα μπορείτε να αναθέσετε ρόλους μόλις ο χρήστης αποδεχτεί την πρόσκληση."
       ]
     },
     "Validation": {

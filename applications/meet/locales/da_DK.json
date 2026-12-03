@@ -285,12 +285,6 @@
       "Continue": [
         "Fortsæt"
       ],
-      "Continue without camera": [
-        "Fortsæt uden kamera"
-      ],
-      "Continue without microphone": [
-        "Fortsæt uden mikrofon"
-      ],
       "Copy address": [
         "Kopier adresse"
       ],
@@ -859,6 +853,9 @@
       ],
       "Verify account": [
         "Bekræft konto"
+      ],
+      "View": [
+        "Vis"
       ],
       "View invoice": [
         "Vis faktura"
@@ -2203,9 +2200,6 @@
       "Operation failed, try again later": [
         "Handlingen mislykkedes, prøv igen sere"
       ],
-      "Organization key is not decrypted": [
-        "Organisationsnøgle er ikke dekrypteret"
-      ],
       "Part of the file appears to be corrupted": [
         "En del af filen er tilsyneladende beskadiget"
       ],
@@ -2718,12 +2712,6 @@
       "Chat with everyone": [
         "Chat med alle"
       ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Kontroller dine systemindstillinger for at sikre, at et kamera er tilgængeligt."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Kontrollér dine systemindstillinger for at sikre, at en mikrofon er tilgængelig."
-      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klik på \"Anmod om ny kode\" for at få en ny bekræftelseskode sendt til ${ strong }. Hvis dette telefonnummer er forkert, skal du klikke på \"Redigér\" for at rette det."
       ],
@@ -2771,12 +2759,6 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Rabatter beregnes ud fra den normale månedspris. Dit abonnement fornyes til den årlige standardpris når faktureringsperioden udløber."
-      ],
-      "Do you want people to hear you in the meeting?": [
-        "Ønsker du at folk kan høre dig i mødet?"
-      ],
-      "Do you want people to see you in the meeting?": [
-        "Ønsker du at folk kan se dig i mødet?"
       ],
       "Download current logs": [
         "Download aktuelle logs"
@@ -3080,9 +3062,6 @@
       ],
       "Only meetings you created appear here": [
         "Kun møder oprettet af dig vises her"
-      ],
-      "Open external link": [
-        "Åbn eksternt link"
       ],
       "Open the window you want to share, then try again.": [
         "Åbn det vindue du vil dele, og prøv derefter igen."
@@ -3414,9 +3393,6 @@
       "You can save up to ${ max } of your own backgrounds.": [
         "Du kan gemme op til ${ max } af dine egne baggrunde."
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Du kan stadig slå din mikrofon og dit kamera fra når som helst under mødet"
-      ],
       "You have too many meetings in progress": [
         "Du har for mange igangværende møder"
       ],
@@ -3464,9 +3440,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Dit telefonnummer vil kun blive anvendt til denne engangsbekræftelse."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Du er ved at åbne et link i en ny fane. Vær sikker på, at webstedet er troværdigt, før du fortsætter."
       ]
     },
     "Label": {
@@ -4068,14 +4041,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Ikke-private brugere kan forfremmes til admin, når de har opsætningsnøgler"
+      ],
       "Organization key does not exist.": [
         "Organisationsnøglen findes ikke."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Organisationsnøgle skal aktiveres for at give administratorrettigheder"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Tilladelse nægtet, administratorrettigheder er blevet begrænset."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Private brugere kan blive forfremmet til administrator, når de har logget ind for første gang"
+      ],
       "The organization key must be activated first.": [
         "Organisationsnøglen skal først aktiveres."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Du skal slette alle grupper, før du genererer en ny organisationsnøgle."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Du skal privatisere alle brugere, før du genererer en ny organisationsnøgle"
       ],
       "You need access to the organization key to perform this operation.": [
         "Du skal have adgang til organisationsnøglen for at udføre denne handling."
@@ -4607,6 +4595,25 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Du kan generere et nyt mødelink én gang om dagen."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Administratorer kan ikke tilgå private brugeres data eller nulstille deres adgangskode."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Denne bruger får administratorrettigheder næste gang de logger ind."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Opgrader til en understøttet plan for at bruge administratorroller."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Du kan ikke ændre dine egne roller. Bed en anden administrator om at ændre dem."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Du vil kunne tildele roller når brugeren har accepteret invitationen."
       ]
     },
     "Validation": {

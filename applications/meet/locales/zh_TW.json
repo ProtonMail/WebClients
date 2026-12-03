@@ -195,12 +195,6 @@
       "Continue": [
         "繼續"
       ],
-      "Continue without camera": [
-        "在無相機的情況下繼續"
-      ],
-      "Continue without microphone": [
-        "繼續，不進行麥克風"
-      ],
       "Copy address": [
         "複製電子郵件地址"
       ],
@@ -635,6 +629,9 @@
       ],
       "Verify account": [
         "驗證帳號"
+      ],
+      "View": [
+        "檢視"
       ],
       "View invoice": [
         "查看帳單"
@@ -1847,9 +1844,6 @@
       "Operation failed, try again later": [
         "作業失敗。稍後再試。"
       ],
-      "Organization key is not decrypted": [
-        "組織金鑰未解密"
-      ],
       "Passwords do not match": [
         "密碼不一致"
       ],
@@ -2219,12 +2213,6 @@
       "Chat with everyone": [
         "與所有人聊天"
       ],
-      "Check your system settings to make sure that a camera is available.": [
-        "檢查您的系統設定，確保有可用的相機。"
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "檢查您的系統設定，確保有可用的麥克風。"
-      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "按一下「重新傳送驗證碼」向 ${ strong } 傳送新的驗證碼。如此手機號碼不正確，請按一下「編輯」作出修正。"
       ],
@@ -2492,9 +2480,6 @@
       "Only meetings you created appear here": [
         "只有您建立的會議會顯示在此處"
       ],
-      "Open external link": [
-        "開啟外部連結"
-      ],
       "Other accounts": [
         "其他帳號"
       ],
@@ -2717,9 +2702,6 @@
       "You can now return to the application to continue": [
         "您現在可以返回應用程式並繼續"
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "您仍可在會議中隨時關閉您的麥克風和相機"
-      ],
       "You left the meeting": [
         "您已離開會議"
       ],
@@ -2749,9 +2731,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "您的手機號碼只會用於此一次性驗證。"
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "您即將在新索引標籤中開啟連結。請確保您信任該網站後再繼續。"
       ]
     },
     "Label": {
@@ -3104,14 +3083,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "如取有設定金鑰, 非私人用戶便可以提升至管理員"
+      ],
       "Organization key does not exist.": [
         "組織金鑰不存在。"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "需啟用組織金鑰才能授予管理員權限"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "權限被拒，系統管理員權限受限。"
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "私有使用者首次登入後即可提升至管理員"
+      ],
       "The organization key must be activated first.": [
         "必須先啟用組織金鑰。"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "在產生新的組織金鑰前，您必須刪除所有群組"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "在產生新的組織金鑰前，用戶必須將所有使用者私有化"
       ],
       "You need access to the organization key to perform this operation.": [
         "您要先存取至組織金鑰以完成此操作"
@@ -3533,6 +3527,9 @@
       ],
       "Your recording is ready": [
         "您的錄影已就緒"
+      ],
+      "You’re offline": [
+        "您已離線"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3552,6 +3549,19 @@
       ],
       "You can generate a new meeting link once per day.": [
         "您每天可以產生一次新的會議連結。"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "管理員無法存取私有使用者的資料，也無法重設其密碼。"
+      ]
+    },
+    "user_modal": {
+      "Upgrade to a supported plan to use admin roles.": [
+        "升級到支援使用管理員角色的方案。"
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "一旦使用者接受邀請，您便能分配角色。"
       ]
     },
     "Validation": {

@@ -38,6 +38,9 @@
       "microphone on": [
         "microfono attivo"
       ],
+      "Participants": [
+        "Partecipanti"
+      ],
       "speaking": [
         "sta parlando"
       ]
@@ -288,17 +291,17 @@
       "Close this banner": [
         "Chiudi questo banner"
       ],
+      "Close whiteboard": [
+        "Chiudi lavagna"
+      ],
       "Continue": [
         "Continua"
       ],
-      "Continue without camera": [
-        "Continua senza la webcam"
+      "Continue without it": [
+        "Continua senza fotocamera o microfono"
       ],
-      "Continue without camera and microphone": [
-        "Procedi senza fotocamera e microfono"
-      ],
-      "Continue without microphone": [
-        "Continua senza microfono"
+      "Continue without them": [
+        "Continua senza"
       ],
       "Copy address": [
         "Copia l'indirizzo"
@@ -573,6 +576,9 @@
       "Open mention from ${ senderName } in chat": [
         "Menzione pubblica da parte di ${ senderName } nella chat"
       ],
+      "Open whiteboard": [
+        "Apri lavagna"
+      ],
       "Participants": [
         "Partecipanti"
       ],
@@ -725,6 +731,10 @@
       "Share screen": [
         "Condividi schermo"
       ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Mostra ${ hiddenReplyCount } risposta precedenti",
+        "Mostra ${ hiddenReplyCount } risposte precedenti"
+      ],
       "Show captions": [
         "Utilizza sottotitoli"
       ],
@@ -736,6 +746,9 @@
       ],
       "Show timezones": [
         "Mostra fusi orari"
+      ],
+      "Show whiteboard": [
+        "Mostra lavagna"
       ],
       "Sign in": [
         "Accedi"
@@ -781,6 +794,9 @@
       ],
       "Start Recording Track Stats": [
         "Avvia statistiche registrazione traccia"
+      ],
+      "Start whiteboard": [
+        "Avvia lavagna"
       ],
       "Start your own meeting": [
         "Avvia la tua riunione"
@@ -872,6 +888,9 @@
       "Verify account": [
         "Verifica account"
       ],
+      "View": [
+        "Visualizza"
+      ],
       "View invoice": [
         "Visualizza fattura"
       ],
@@ -889,6 +908,19 @@
       ],
       "Waiting room enabled": [
         "Sala d'attesa attivata"
+      ],
+      "Whiteboard": [
+        "Lavagna"
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continua senza fotocamera"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continua senza microfono"
       ]
     },
     "Alt": {
@@ -2377,6 +2409,12 @@
       "No microphone detected": [
         "Nessun microfono rilevato"
       ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Impossibile caricare la funzione di cancellazione del rumore per il test del microfono, pertanto la registrazione verrà riprodotta senza di essa."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "La cancellazione del rumore ha smesso di funzionare ed è stata disattivata. Riattivala nelle impostazioni audio."
+      ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
         "La cancellazione del rumore è stata disattivata perché il dispositivo è lento. Riattivala nelle impostazioni audio."
       ],
@@ -2401,9 +2439,6 @@
       "Operation failed, try again later": [
         "Operazione non riuscita. Riprova più tardi."
       ],
-      "Organization key is not decrypted": [
-        "La chiave dell'organizzazione non è decriptata"
-      ],
       "Part of the file appears to be corrupted": [
         "Parte del file sembra essere danneggiata"
       ],
@@ -2413,8 +2448,8 @@
       "Paste the full meeting link": [
         "Incolla il link completo della riunione"
       ],
-      "Personal meeting not created. Refresh the page to try again.": [
-        "Riunione personale non creata. Ricarica la pagina e riprova."
+      "Personal meeting not created.": [
+        "Riunione personale non creata."
       ],
       "Photo is already in the target album": [
         "La foto è già presente nell'album di destinazione."
@@ -2518,6 +2553,9 @@
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
         "Il link potrebbe essere incompleto o scaduto. Verificalo o avvia una nuova riunione."
       ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Impossibile terminare la riunione. Verifica la tua connessione e riprova."
+      ],
       "The selected microphone is no longer available.": [
         "Il microfono selezionato non è più disponibile."
       ],
@@ -2613,6 +2651,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Non è stato possibile inviare un codice di verifica con questo metodo."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Impossibile aprire la lavagna. Riprova."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Frase di recupero errata. Riprova o usa un altro metodo di recupero."
@@ -2816,6 +2857,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "App ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2938,6 +2982,12 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ogni numero di telefono può essere utilizzato per verificare un unico account ${ BRAND_NAME }"
       ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Spesso ciò è causato da una VPN, un'estensione del browser o una rete aziendale o scolastica."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Potrebbe essere che una VPN, un firewall o la tua rete lo stiano bloccando, oppure il nostro servizio potrebbe essere occupato."
+      ],
       "Adding ${ name }": [
         "Aggiunta di ${ name }"
       ],
@@ -3025,17 +3075,17 @@
       "Check that you copied the full meeting link and try again.": [
         "Verifica di aver copiato il link completo della riunione e riprova."
       ],
-      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
-        "Verifica la tua connessione internet e riprova. Se non funziona, prova con un altro browser."
-      ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Controlla le tue impostazioni di sistema per assicurarti che una fotocamera sia disponibile."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Controlla le tue impostazioni di sistema per assicurarti che una webcam sia disponibile."
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Verifica la tua connessione Wi-Fi o dati mobili, quindi riprova."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Clicca \"Richiedi nuovo codice\" per ricevere un nuovo codice di verifica al ${ strong }. Se questo numero telefonico è incorretto, clicca su \"Modifica\" per correggerlo."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Collega una fotocamera o controlla le impostazioni di sistema."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Collega un microfono o controlla le impostazioni di sistema."
       ],
       "Connection lost": [
         "Connessione persa"
@@ -3087,12 +3137,6 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Gli sconti si basano sui prezzi mensili standard. Il tuo abbonamento si rinnoverà alla tariffa annuale standard al termine del ciclo di fatturazione."
-      ],
-      "Do you want people to hear you in the meeting?": [
-        "Vuoi che le persone ti ascoltino durante la riunione?"
-      ],
-      "Do you want people to see you in the meeting?": [
-        "Vuoi che le persone ti vedano durante la riunione?"
       ],
       "Download current logs": [
         "Scarica i log correnti"
@@ -3400,17 +3444,23 @@
       "Now using ${ first }.": [
         "${ first } in uso."
       ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Su una rete aziendale o scolastica, chiedi al dipartimento IT di consentire le chiamate ${ MEET_APP_NAME }"
+      ],
       "Only meetings you created appear here": [
         "Solo le riunioni che hai creato compaiono qui"
-      ],
-      "Open external link": [
-        "Apri link esterno"
       ],
       "Open the window you want to share, then try again.": [
         "Apri la finestra che desideri condividere, quindi riprova."
       ],
       "Other accounts": [
         "Altri account"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Altri potranno sentirti. È possibile disattivarlo in qualsiasi momento."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Altri potranno vederti. È possibile disattivarlo in qualsiasi momento."
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "Le nostre riunioni crittografate end-to-end proteggono la privacy e promuovono la vera libera espressione."
@@ -3619,6 +3669,9 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "L'organizzatore non è presente alla riunione in questo momento. Il conteggio dei partecipanti verrà aggiornato non appena l'organizzatore si unirà."
       ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "La lavagna è piena. Elimina alcune forme per aggiungerne di nuove."
+      ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Questo browser non supporta la crittografia end-to-end che ${ MEET_APP_NAME } utilizza per proteggere ogni riunione."
       ],
@@ -3627,6 +3680,9 @@
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Questa è una chat crittografata end-to-end con messaggi temporanei, che scompaiono alla fine della chiamata."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Questo link si aprirà in una nuova scheda. Prosegui solo se consideri il sito affidabile."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
         "Questa riunione ha una durata limitata. La chiamata terminerà a breve."
@@ -3685,6 +3741,18 @@
       "Tomorrow — ${ absoluteDate }": [
         "Domani — ${ absoluteDate }"
       ],
+      "Try another network, like your phone’s hotspot": [
+        "Prova un'altra rete, come l'hotspot del tuo telefono."
+      ],
+      "Try these:": [
+        "Prova questi:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Disattiva qualsiasi VPN o proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Disattiva le estensioni del browser, come gli ad blocker"
+      ],
       "Turn off camera": [
         "Disattiva la webcam"
       ],
@@ -3717,6 +3785,9 @@
       ],
       "Virtual background initializing": [
         "Inizializzazione dello sfondo virtuale in corso"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Attendi qualche minuto, nel caso il problema dovesse derivare da noi"
       ],
       "Waiting for speech…": [
         "In attesa del discorso…"
@@ -3760,14 +3831,14 @@
       "You are almost there": [
         "Ci sei quasi"
       ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Una volta ristabilita la connessione, è possibile terminare la riunione per tutti i partecipanti."
+      ],
       "You can now return to the application to continue": [
         "Ora puoi tornare all'applicazione per continuare"
       ],
       "You can save up to ${ max } of your own backgrounds.": [
         "Puoi salvare fino a ${ max } dei tuoi sfondi."
-      ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Puoi comunque disattivare il microfono e la webcam in qualsiasi momento durante la riunione"
       ],
       "You have too many meetings in progress": [
         "Hai troppe riunioni in corso"
@@ -3816,9 +3887,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Questo numero di telefono verrà utilizzato esclusivamente per questa unica verifica."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Stai per aprire un link in una nuova scheda. Assicurati di fidarti del sito web prima di continuare."
       ]
     },
     "Label": {
@@ -3997,6 +4065,9 @@
       "Leave meeting options": [
         "Opzioni per lasciare la riunione"
       ],
+      "Let our AI help with this request": [
+        "Lascia che la nostra IA ti aiuti con questa richiesta"
+      ],
       "Library background": [
         "Informazioni sulla biblioteca"
       ],
@@ -4146,6 +4217,9 @@
       ],
       "What happened?": [
         "Cos'è successo?"
+      ],
+      "Whiteboard": [
+        "Lavagna"
       ],
       "Your password (admin)": [
         "La tua password (admin)"
@@ -4387,6 +4461,12 @@
       "Link copied to clipboard": [
         "Link copiato negli appunti"
       ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Impossibile copiare il link. Copialo da Le mie stanze."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Stanza creata, ma non è stato possibile copiare il link. Copialo da Le mie stanze."
+      ],
       "Room name updated": [
         "Nome della stanza aggiornato"
       ],
@@ -4432,14 +4512,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Gli utenti non privati possono essere promossi ad amministratore quando dispongono delle chiavi di configurazione"
+      ],
       "Organization key does not exist.": [
         "Chiave dell'organizzazione non esistente."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "La chiave dell'organizzazione deve essere attivata per poter concedere i privilegi di amministratore"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Autorizzazione negata, i privilegi di amministratore sono stati limitati."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Gli utenti privati possono essere promossi ad amministratore quando effettuano l'accesso per la prima volta"
+      ],
       "The organization key must be activated first.": [
         "La chiave dell'organizzazione deve essere prima attivata."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "È necessario eliminare tutti i gruppi prima di generare una nuova chiave di organizzazione"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Devi rendere privati tutti gli utenti prima di poter generare una nuova chiave dell’organizzazione"
       ],
       "You need access to the organization key to perform this operation.": [
         "Devi avere accesso alla chiave dell'organizzazione per eseguire questa operazione."
@@ -4688,6 +4783,9 @@
       "Assign a new host": [
         "Assegna un nuovo host"
       ],
+      "Audio and video are blocked": [
+        "L'audio e il video sono bloccati"
+      ],
       "Audio Output Testing": [
         "Test output audio"
       ],
@@ -4721,6 +4819,9 @@
       "Camera is blocked": [
         "La fotocamera è bloccata"
       ],
+      "Can’t connect to the call": [
+        "Impossibile connettersi alla chiamata"
+      ],
       "Can’t join from this browser": [
         "Impossibile partecipare da questo browser"
       ],
@@ -4729,9 +4830,6 @@
       ],
       "Chat": [
         "Chat"
-      ],
-      "Connection failed": [
-        "Connessione non riuscita"
       ],
       "Constants": [
         "Costanti"
@@ -4854,6 +4952,12 @@
       "MLS members": [
         "Membri della MLS"
       ],
+      "No camera detected": [
+        "Nessuna fotocamera rilevata"
+      ],
+      "No microphone detected": [
+        "Nessun microfono rilevato"
+      ],
       "No one is waiting": [
         "Nessuno è in attesa"
       ],
@@ -4862,6 +4966,9 @@
       ],
       "No screen or window found": [
         "Nessuno schermo o finestra rilevati"
+      ],
+      "Open external link": [
+        "Apri link esterno"
       ],
       "Participant counts don’t match": [
         "Il numero dei partecipanti non corrisponde"
@@ -4953,6 +5060,12 @@
       "Two-factor authentication": [
         "Autenticazione a due fattori"
       ],
+      "Use your camera?": [
+        "Vuoi usare la fotocamera?"
+      ],
+      "Use your microphone?": [
+        "Vuoi usare il microfono?"
+      ],
       "Verify it’s you": [
         "Verifica che sia tu"
       ],
@@ -4973,6 +5086,9 @@
       ],
       "Your recording is ready": [
         "La tua registrazione è pronta"
+      ],
+      "You’re offline": [
+        "Sei offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5001,6 +5117,25 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Puoi generare un nuovo link per la riunione una volta al giorno."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Gli amministratori non possono accedere ai dati degli utenti privati ​​e non possono reimpostare la loro password."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Questo utente otterrà i diritti di amministratore al prossimo accesso."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Passa a un piano supportato per utilizzare i ruoli amministratore"
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Non puoi modificare i tuoi ruoli. Chiedi a un altro amministratore di modificarli."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Potrai assegnare i ruoli non appena l'utente avrà accettato l'invito."
       ]
     },
     "Validation": {

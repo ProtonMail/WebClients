@@ -297,15 +297,6 @@
       "Continue": [
         "Працягнуць"
       ],
-      "Continue without camera": [
-        "Працягнуць без камеры"
-      ],
-      "Continue without camera and microphone": [
-        "Працягнуць без камеры і мікрафона"
-      ],
-      "Continue without microphone": [
-        "Працягнуць без мікрафона"
-      ],
       "Copy address": [
         "Скапіяваць адрас"
       ],
@@ -881,6 +872,9 @@
       ],
       "Verify account": [
         "Спраўдзіць уліковы запіс"
+      ],
+      "View": [
+        "Паглядзець"
       ],
       "View invoice": [
         "Паглядзець рахунак"
@@ -2389,9 +2383,6 @@
       "Operation failed, try again later": [
         "Збой выканання аперацыі. Паўтарыце спробу пазней"
       ],
-      "Organization key is not decrypted": [
-        "Ключ арганізацыі не расшыфраваны"
-      ],
       "Part of the file appears to be corrupted": [
         "Здаецца, што частка файла пашкоджана"
       ],
@@ -2962,12 +2953,6 @@
       "Chat with everyone": [
         "Чат з усімі"
       ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Праверце сістэмныя налады, каб пераканацца ў даступнасці камеры."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Праверце сістэмныя налады, каб пераканацца ў даступнасці мікрафона."
-      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Націсніце \"Запытаць новы код\", каб атрымаць новы код спраўджання на ${ strong }. Калі нумар тэлефона з'яўляецца няправільным, то неабходна націснуць \"Рэдагаваць\" для яго выпраўлення."
       ],
@@ -3021,12 +3006,6 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Скідкі разлічваюцца на падставе стандартнай платы за месяц. Ваша падпіска будзе аўтаматычна падаўжацца па стандартнай гадавой стаўцы пасля заканчэння перыяду аплаты."
-      ],
-      "Do you want people to hear you in the meeting?": [
-        "Вы хочаце, каб людзі чулі вас на сустрэчы?"
-      ],
-      "Do you want people to see you in the meeting?": [
-        "Вы хочаце, каб людзі бачылі вас на сустрэчы?"
       ],
       "Download current logs": [
         "Спампоўванне бягучых журналаў"
@@ -3327,9 +3306,6 @@
       ],
       "Only meetings you created appear here": [
         "У гэтым месцы будуць толькі сустрэчы, створаныя вамі"
-      ],
-      "Open external link": [
-        "Адкрыць знешнюю спасылку"
       ],
       "Open the window you want to share, then try again.": [
         "Адкрыйце акно, якое хочаце абагуліць, а потым зноў паўтарыце спробу."
@@ -3643,9 +3619,6 @@
       "You can save up to ${ max } of your own backgrounds.": [
         "Вы можаце захаваць да ${ max } сваіх уласных фонаў."
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Вы ўсё яшчэ можаце адключыць мікрафон і камеру ў любы час падчас сустрэчы"
-      ],
       "You have too many meetings in progress": [
         "У вас выконваецца занадта шмат сустрэч"
       ],
@@ -3693,9 +3666,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ваш нумар тэлефона будзе выкарыстаны толькі для бягучай аднаразовай праверкі."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Вы збіраецеся адкрыць спасылку ў новай укладцы. Пераканайцеся, што вы давяраеце вэб-сайту перад працягам."
       ]
     },
     "Label": {
@@ -4315,14 +4285,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Прыватныя карыстальнікі могуць атрымаць правы адміністратара пры наладжванні ключоў"
+      ],
       "Organization key does not exist.": [
         "Ключ арганізацыі не існуе."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Ключ арганізацыі павінен быць актываваны, каб даць прывілеі адміністратара"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "У доступе адмоўлена, а правы адміністратара абмежаваны."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Прыватныя карыстальнікі могуць атрымаць правы адміністратара пры першым уваходзе ў сістэму"
+      ],
       "The organization key must be activated first.": [
         "Спачатку неабходна актываваць ключ арганізацыі."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Вы павінны выдаліць усе групы перад генерацыяй новага ключа арганізацыі"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Вы павінны прыватызаваць усіх карыстальнікаў перад генерацыяй новага ключа арганізацыі"
       ],
       "You need access to the organization key to perform this operation.": [
         "Вам патрэбны доступ да ключа арганізацыі, каб выканаць гэту аперацыю."
@@ -4615,9 +4600,6 @@
       "Chat": [
         "Чат"
       ],
-      "Connection failed": [
-        "Збой падключэння"
-      ],
       "Constants": [
         "Канстанты"
       ],
@@ -4888,6 +4870,22 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Вы можаце генерыраваць новую спасылку для сустрэчы адзін раз у дзень."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Адміністратары не могуць атрымліваць доступ да даных прыватных карыстальнікаў, а таксама аднаўляць іх паролі."
+      ]
+    },
+    "user_modal": {
+      "Upgrade to a supported plan to use admin roles.": [
+        "Палепшыце да сумяшчальнага тарыфнага плана, каб выкарыстоўваць ролі адміністратараў."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Вы не можаце змяніць сваю ўласную ролю. Папрасіце іншага адміністратара зрабіць гэта."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Вы зможаце прызначаць ролі, як толькі карыстальнік прыме запрашэнне."
       ]
     },
     "Validation": {

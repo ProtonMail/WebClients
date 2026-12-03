@@ -291,15 +291,6 @@
       "Continue": [
         "Weiter"
       ],
-      "Continue without camera": [
-        "Ohne Kamera fortfahren"
-      ],
-      "Continue without camera and microphone": [
-        "Ohne Kamera und Mikrofon fortfahren"
-      ],
-      "Continue without microphone": [
-        "Ohne Mikrofon fortfahren"
-      ],
       "Copy address": [
         "Adresse kopieren"
       ],
@@ -871,6 +862,9 @@
       ],
       "Verify account": [
         "Konto verifizieren"
+      ],
+      "View": [
+        "Anzeigen"
       ],
       "View invoice": [
         "Rechnung anzeigen"
@@ -2359,9 +2353,6 @@
       "Operation failed, try again later": [
         "Vorgang fehlgeschlagen, versuche es später erneut"
       ],
-      "Organization key is not decrypted": [
-        "Organisationsschlüssel ist nicht entschlüsselt"
-      ],
       "Part of the file appears to be corrupted": [
         "Ein Teil der Datei scheint beschädigt zu sein"
       ],
@@ -2370,9 +2361,6 @@
       ],
       "Paste the full meeting link": [
         "Vollständigen Link zum Meeting einfügen"
-      ],
-      "Personal meeting not created. Refresh the page to try again.": [
-        "Persönliches Meeting wurde nicht erstellt. Aktualisiere die Seite, um es erneut zu versuchen."
       ],
       "Photo is already in the target album": [
         "Foto befindet sich bereits im Zielalbum"
@@ -2961,15 +2949,6 @@
       "Check that you copied the full meeting link and try again.": [
         "Überprüfe, ob der vollständige Link zum Meeting kopiert wurde, und versuche es erneut."
       ],
-      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
-        "Überprüfe deine Internetverbindung und versuche es erneut. Sollte das nicht helfen, versuche es mit einem anderen Browser."
-      ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Überprüfe deine Systemeinstellungen, um sicherzustellen, dass eine Kamera verfügbar ist."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Überprüfe deine Systemeinstellungen, um sicherzustellen, dass ein Mikrofon verfügbar ist."
-      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klicke auf „Neuen Code anfordern“, um einen neuen Verifizierungscode an ${ strong } senden zu lassen. Wenn diese Telefonnummer nicht stimmt, klicke auf „Bearbeiten“, um sie zu korrigieren."
       ],
@@ -3020,12 +2999,6 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Die Rabatte beziehen sich auf die regulären monatlichen Preise. Dein Abonnement verlängert sich nach Ablauf des Abrechnungszeitraums zum regulären Jahrespreis."
-      ],
-      "Do you want people to hear you in the meeting?": [
-        "Möchtest du, dass andere dich im Meeting hören?"
-      ],
-      "Do you want people to see you in the meeting?": [
-        "Möchtest du, dass dich andere im Meeting sehen?"
       ],
       "Download current logs": [
         "Aktuelle Protokolle herunterladen"
@@ -3335,9 +3308,6 @@
       ],
       "Only meetings you created appear here": [
         "Nur Meetings, die du erstellt hast, werden hier angezeigt"
-      ],
-      "Open external link": [
-        "Externen Link öffnen"
       ],
       "Open the window you want to share, then try again.": [
         "Öffne das Fenster, das du teilen möchtest, und versuche es dann erneut."
@@ -3696,9 +3666,6 @@
       "You can save up to ${ max } of your own backgrounds.": [
         "Du kannst bis zu ${ max } eigene Hintergründe speichern."
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Du kannst dein Mikrofon und deine Kamera jederzeit im Meeting ausschalten"
-      ],
       "You have too many meetings in progress": [
         "Es sind zu viele Meetings gleichzeitig aktiv."
       ],
@@ -3746,9 +3713,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Deine Telefonnummer wird nur für diese einmalige Überprüfung verwendet."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Du bist dabei, einen Link in einem neuen Tab zu öffnen. Stelle sicher, dass du der Website vertraust, bevor du fortfährst."
       ]
     },
     "Label": {
@@ -3923,6 +3887,9 @@
       ],
       "Leave meeting options": [
         "Besprechungsoptionen verlassen"
+      ],
+      "Let our AI help with this request": [
+        "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
       ],
       "Library background": [
         "Bibliothekshintergrund"
@@ -4359,14 +4326,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Nicht-private Benutzer können zu Administratoren befördert werden, wenn sie Setup-Schlüssel haben"
+      ],
       "Organization key does not exist.": [
         "Organisation-Schlüssel ist nicht vorhanden."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Der Organisationsschlüssel muss aktiviert sein, um Admin-Rechte zu erhalten"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Berechtigung verweigert, Administrationsprivilegien wurden eingeschränkt."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Private Benutzer können zum Administrator befördert werden, wenn sie sich zum ersten Mal angemeldet haben."
+      ],
       "The organization key must be activated first.": [
         "Der Organisationsschlüssel muss zuerst aktiviert werden."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Du musst alle Gruppen löschen, bevor du einen neuen Organisationsschlüssel erzeugst."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Du musst alle Benutzer privatisieren, bevor du einen neuen Organisationsschlüssel erzeugst."
       ],
       "You need access to the organization key to perform this operation.": [
         "Du benötigst Zugriff auf den Organisationsschlüssel, um diese Operation durchzuführen."
@@ -4651,11 +4633,11 @@
       "Can’t join from this browser": [
         "Mit diesem Browser ist das Beitreten nicht möglich"
       ],
+      "Captcha": [
+        "Captcha"
+      ],
       "Chat": [
         "Chat"
-      ],
-      "Connection failed": [
-        "Verbindungsaufbau gescheitert"
       ],
       "Constants": [
         "Konstanten"
@@ -4925,6 +4907,25 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Du kannst einmal täglich einen neuen Meeting-Link generieren."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Admins haben keinen Zugriff auf die Daten privater Nutzer und können deren Passwort nicht zurücksetzen."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Dieser Nutzer erhält bei seiner nächsten Anmeldung Administratorrechte."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Zu einem unterstützten Abonnement upgraden, um Administratorrollen nutzen zu können."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Du kannst deine eigene Funktion nicht ändern. Bitte einen anderen Administrator, dies zu tun."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Sobald der Benutzer die Einladung angenommen hat, kannst du ihm Rollen zuweisen."
       ]
     },
     "Validation": {
