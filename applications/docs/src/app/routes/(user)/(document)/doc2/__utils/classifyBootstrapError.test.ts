@@ -1,4 +1,5 @@
-import { ValidationError } from '@proton/drive/sdk'
+import { ConnectionError, ServerError, ValidationError } from '@proton/drive/sdk'
+import { ApiError } from '@proton/shared/lib/fetch/ApiError'
 import { AppVersionBadError } from '@proton/shared/lib/api/helpers/errors'
 import { DocsApiError, DocsApiErrorCode } from '@proton-docs/realtime-sdk'
 
@@ -34,8 +35,17 @@ describe('classifyBootstrapError', () => {
       false,
       new ValidationError('Item not found', 2501),
     ],
-    ['an error that is not a DocsApiError', 'bootstrapFailed', true, new Error('Drive failed')],
-    ['a thrown string', 'bootstrapFailed', true, 'failed'],
+    ["Drive's server error", 'bootstrapFailed', true, new ServerError('Internal error')],
+    ["Drive's connection error", 'bootstrapFailed', true, new ConnectionError('Network error')],
+    ["the app API's answer", 'bootstrapFailed', true, new ApiError('Internal Server Error', 500, 'StatusCodeError')],
+    ["the app API's request with no answer", 'bootstrapFailed', true, new ApiError('Offline', 0, 'OfflineError')],
+    [
+      "the app's own exception",
+      'clientFailed',
+      true,
+      new TypeError("Cannot read properties of undefined (reading 'x')"),
+    ],
+    ['a thrown string', 'clientFailed', true, 'failed'],
   ])('%s is %s, retryable: %s', (_, failure, retryable, error) => {
     expect(classifyBootstrapError(error)).toBe(failure)
     expect(isRetryableBootstrapFailure(failure)).toBe(retryable)

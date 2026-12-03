@@ -1197,8 +1197,8 @@ describe('DocumentViewerV2', () => {
       (fake) => (fake.mocks.bootstrap.mockRejectedValueOnce(new DocsApiError('getCommitData')), {}),
     ],
     [
-      'any other failure',
-      'Bootstrap failed: bootstrapFailed',
+      "an exception of the app's own",
+      'Bootstrap failed: clientFailed',
       true,
       (fake) => (fake.mocks.bootstrap.mockRejectedValueOnce(new Error('Boom')), {}),
     ],

@@ -58,6 +58,8 @@ import { useRetryOnActivity } from '../__utils/useRetryOnActivity'
 import { useSessionNotices } from '../__utils/useSessionNotices'
 import { useSessionTelemetry } from '../__utils/useSessionTelemetry'
 import { useStopFollowUps } from '../__utils/useStopFollowUps'
+import { useEngineFallback } from '../__utils/useEngineFallback'
+import { BootScreen } from './BootScreen'
 import { BootstrapErrorPage } from './BootstrapErrorPage'
 import { DocumentHeaderV2 } from './DocumentHeaderV2'
 import { DocumentShell } from './DocumentShell'
@@ -308,6 +310,7 @@ export function PublicDocumentViewer({
   const waitingForActivity = useRetryOnActivity(liveSession)
   useStopFollowUps(liveSession, showModal)
   useSessionTelemetry(liveSession, 'public')
+  const fallingBack = useEngineFallback({ status, visibility: 'public', appVersion: APP_VERSION, showAlert: showModal })
   useLeaveWarning(liveSession)
   useEditorBasicsInSync(exportInvoker, {
     isDarkMode,
@@ -325,6 +328,11 @@ export function PublicDocumentViewer({
       onDownloadOnOpen?.(saveExport(exportInvoker, name, 'docx', logger))
     }
   }, [downloadOnOpen, exportInvoker, node, logger, onDownloadOnOpen])
+
+  // v1 crashed, and the page reloads on v0
+  if (fallingBack) {
+    return <BootScreen />
+  }
 
   if (status.name === 'failed') {
     const { reason } = status

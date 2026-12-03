@@ -18,6 +18,7 @@ import { useCoreEventSubscription } from '~/drive-sdk/core-event-subscriber'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { HOMEPAGE_PATHS, HOMEPAGE_RECENTS_PATH } from '../__utils/homepage-paths'
 import { PrivateBootScreen } from '../(document)/doc2/__components/BootScreen'
+import { EngineFallbackBoundary } from '../(document)/doc2/__components/EngineFallbackBoundary'
 
 // container
 // ---------
@@ -108,9 +109,11 @@ export function DocumentEnginePage() {
 
   if (choice.engine === 'v1') {
     return (
-      <Suspense fallback={<PrivateBootScreen />}>
-        <DocumentPageV2 />
-      </Suspense>
+      <EngineFallbackBoundary visibility="private">
+        <Suspense fallback={<PrivateBootScreen />}>
+          <DocumentPageV2 />
+        </Suspense>
+      </EngineFallbackBoundary>
     )
   }
 

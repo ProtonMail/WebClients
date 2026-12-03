@@ -7,6 +7,9 @@ import { isDevOrBlack } from '@proton/shared/lib/env'
 import { setSentryTags } from '@proton/shared/lib/helpers/sentry'
 import { useFlag } from '@proton/unleash/useFlag'
 
+import config from '~/config'
+import { isPinActive, readFallbackPin, reportPinnedFallbackOnce } from './engineFallback'
+
 /**
  * The engine a page load opens a text document on: `v0` the legacy one (docs-core), `v1` doc2 (the realtime SDK). These
  * are the names people see, in Sentry, in traces and in the `?engine=` override, never "legacy" or "doc2".
@@ -18,9 +21,10 @@ type Engine = 'v0' | 'v1'
  * - `sheet`: a spreadsheet, which only v0 opens;
  * - `override`: `?engine=v0` or `?engine=v1`, or the browser's `docs-engine` (`ENGINE_STORAGE_KEY`), honoured only in
  *   dev, on black and on the alpha release channel;
+ * - `fallback`: v1 crashed in this browser, which pinned v0 (`engineFallback.ts`);
  * - `flag`: `DocsRealtimeSdkEnabled`, on for v1, off (or failed) for v0.
  */
-export type EngineChoice = { engine: Engine; reason: 'sheet' | 'override' | 'flag' }
+export type EngineChoice = { engine: Engine; reason: 'sheet' | 'override' | 'fallback' | 'flag' }
 
 export const ENGINE_PARAM = 'engine'
 
@@ -45,6 +49,8 @@ export type EngineInputs = {
    * the account's own channel doesn't allow, and reloads, before the app renders.
    */
   isAlphaChannel: boolean
+  /** v1 crashed in this browser, on this app version, and pinned v0 (`engineFallback.ts`) */
+  isFallbackPinned: boolean
 }
 
 export function chooseEngine({
@@ -53,6 +59,7 @@ export function chooseEngine({
   isRealtimeSdkEnabled,
   isDevOrBlack,
   isAlphaChannel,
+  isFallbackPinned,
 }: EngineInputs): EngineChoice {
   const params = new URLSearchParams(search)
   // `/new?type=spreadsheet` and a link that names a sheet: only v0 opens spreadsheets
@@ -66,6 +73,10 @@ export function chooseEngine({
         return { engine: override, reason: 'override' }
       }
     }
+  }
+  // After the override, so QA still reaches v1 in a browser that fell back
+  if (isFallbackPinned) {
+    return { engine: 'v0', reason: 'fallback' }
   }
   return { engine: isRealtimeSdkEnabled ? 'v1' : 'v0', reason: 'flag' }
 }
@@ -109,6 +120,7 @@ export function useEngine({ search }: { search: string }): EngineChoice | undefi
             isRealtimeSdkEnabled,
             isDevOrBlack: isDevOrBlack(),
             isAlphaChannel: versionCookieAtLoad === 'alpha',
+            isFallbackPinned: isPinActive(readFallbackPin(), { now: Date.now(), appVersion: config.APP_VERSION }),
           }),
         )
       : undefined)
@@ -132,7 +144,7 @@ function readStoredOverride(): string | null {
 
 let tagged: Engine | undefined
 
-/** Tags Sentry's events with the load's engine, and traces the pick once */
+/** Tags Sentry's events with the load's engine, and traces the pick once; a fallback's load reports the fallback */
 function tagEngine({ engine, reason }: EngineChoice) {
   if (tagged === engine) {
     return
@@ -140,4 +152,7 @@ function tagEngine({ engine, reason }: EngineChoice) {
   tagged = engine
   setSentryTags({ engine })
   void OpenTracer.trace('boot_engine_picked', { engine, reason })
+  if (reason === 'fallback') {
+    reportPinnedFallbackOnce()
+  }
 }
