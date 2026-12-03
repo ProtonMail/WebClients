@@ -88,12 +88,6 @@
       "Change sort order": [
         "Cambiar el orden"
       ],
-      "characters": [
-        "caracteres"
-      ],
-      "characters out of": [
-        "caracteres de"
-      ],
       "Chat with us": [
         "Chatea con nosotros"
       ],
@@ -358,8 +352,14 @@
       "Next month": [
         "Mes siguiente"
       ],
+      "No, it wasn't me": [
+        "No, no he sido yo"
+      ],
       "No, thanks": [
         "No, gracias"
+      ],
+      "Not now": [
+        "Ahora no"
       ],
       "OK": [
         "Aceptar"
@@ -465,6 +465,9 @@
       ],
       "Restoring...": [
         "Restaurando..."
+      ],
+      "review your active sessions": [
+        "Revise sus sesiones activas"
       ],
       "Save": [
         "Guardar"
@@ -668,11 +671,8 @@
       "Word count": [
         "Conteo de palabras"
       ],
-      "words": [
-        "palabras"
-      ],
-      "words out of": [
-        "palabras de"
+      "Yes, it was me": [
+        "Sí, fui yo."
       ]
     },
     "Addon": {
@@ -2476,6 +2476,9 @@
       "Failed to get inviter keys": [
         "No se han podido obtener las claves de la persona que invitó"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "No se ha podido importar el documento porque el formato de archivo no es compatible."
+      ],
       "Failed to load 'My files' folder": [
         "No se ha podido cargar la carpeta 'Mis archivos'"
       ],
@@ -2579,9 +2582,6 @@
       "No file data was received. Please try again.": [
         "No se han recibido datos del archivo. Inténtalo de nuevo."
       ],
-      "No valid address found": [
-        "No se ha encontrado una dirección válida."
-      ],
       "Not a valid number": [
         "No es un número válido."
       ],
@@ -2593,9 +2593,6 @@
       ],
       "Operation failed, try again later": [
         "Error en la operación. Inténtalo más tarde."
-      ],
-      "Organization key is not decrypted": [
-        "La clave de la organización no está descifrada."
       ],
       "Part of the file appears to be corrupted": [
         "Parte del archivo parece estar dañada"
@@ -3056,6 +3053,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicación"
+      ],
       "Domain": [
         "Dominio"
       ],
@@ -3064,6 +3064,9 @@
       ],
       "Password ends with": [
         "La contraseña termina con"
+      ],
+      "Time": [
+        "Hora"
       ],
       "Username": [
         "Nombre de usuario"
@@ -3079,6 +3082,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } aplicaciones"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3137,6 +3143,10 @@
       "${ planName } expires today.": [
         "${ planName } expira hoy."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuevo acceso en tu ${ BRAND_NAME } cuenta necesita tu aprovación.",
+        "${ requestCount } nuevos accesos en tu ${ BRAND_NAME } cuenta necesita tu aprobación."
+      ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } seleccionado",
         "${ selection.selectedIds.length } seleccionados"
@@ -3169,11 +3179,17 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Consigues ${ referrerRewardAmount }** en créditos por cada persona que se suscriba."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un nuevo acceso en su ${ BRAND_NAME } cuenta necesita su aprobación."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un número telefónico solo puede utilizarse para verificar una cuenta de ${ BRAND_NAME }."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Una conexión segura es esencial al trabajar remotamente. Una VPN protege los datos de la empresa de amenazas cibernéticas y mantiene tu trabajo privado."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Un intento de inicio de sesión en su cuenta ${ BRAND_NAME } fue hecho usando su password. Confirme que fue usted par continuar."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un usuario es una cuenta asociada a un único nombre de usuario, bandeja de entrada y persona"
@@ -3217,6 +3233,9 @@
       "Author is not provided on public link": [
         "El enlace público no incluye el autor"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Con base en su consulta, un asistente IA podría pedirle más información u ofrecerle una solución antes de transferirlo a un asesor humano. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Antes de solicitar un nuevo código de verificación, verifica tu carpeta de spam y verifica que ${ strong } la dirección es correcta."
       ],
@@ -3258,9 +3277,6 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Haz clic en \"Solicitar nuevo código\" para enviarte un nuevo código de verificación a ${ strong }. Si esta dirección de correo electrónico es incorrecta, haz clic en \"Editar\" para corregirla."
-      ],
-      "Comments are not available yet": [
-        "Los comentarios todavía no están disponibles"
       ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Conéctate a ${ VPN_APP_NAME } para navegar de forma privada."
@@ -3404,12 +3420,6 @@
       "Failing signatures will be re-signed by you": [
         "Las firmas con errores serán firmadas de nuevo por ti."
       ],
-      "File \"${ name }\" was deleted during download": [
-        "El archivo \"${ name }\" se ha eliminado durante la descarga."
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "La carpeta \"${ link.name }\" se ha eliminado durante la descarga."
-      ],
       "Forgot password?": [
         "¿Has olvidado la contraseña?"
       ],
@@ -3469,6 +3479,9 @@
       ],
       "In restrictive countries": [
         "En países con restricciones"
+      ],
+      "Initializing…": [
+        "Inicializando…"
       ],
       "Internet connection lost": [
         "Se ha perdido la conexión a internet."
@@ -3557,6 +3570,9 @@
       ],
       "New": [
         "Nuevo"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Detalles de su dispositivo o ubicación no están disponibles para este inicio de sesión. Solo confirme si usted está iniciando sesión ahora."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "No se ha indicado ningún documento en la URL. Vuelve a ${ DRIVE_APP_NAME } y selecciona un documento."
@@ -3711,6 +3727,12 @@
       "Show table of contents": [
         "Mostrar tabla de contenidos"
       ],
+      "Sign-in approved": [
+        "Inicio de sesión aprobado"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Como alguien más podría conocer su contraseña, cámbiela ahora y ${ reviewSessions } para estar seguro de que nadie más tenga acceso."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Algunas ediciones están tardando en sincronizarse más de lo esperado."
       ],
@@ -3829,6 +3851,9 @@
       "This message will be presented again later": [
         "Este mensaje se mostrará de nuevo más tarde."
       ],
+      "This sign-in request is no longer pending": [
+        "Esta solicitud de inicio de sesión ya no está pendiente"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Los sitios web y los ISP (proveedores de servicios de internet) pueden usar este código único para vincular tu ubicación e historial de navegación a tu dispositivo."
       ],
@@ -3859,6 +3884,9 @@
       "Undo successful": [
         "Se ha deshecho la acción."
       ],
+      "Unknown app": [
+        "Aplicación desconocida"
+      ],
       "Update recent documents": [
         "Actualizar los documentos recientes"
       ],
@@ -3879,6 +3907,9 @@
       ],
       "View only": [
         "Solo lectura"
+      ],
+      "View request": [
+        "Ver solicitud"
       ],
       "VPN IP": [
         "IP de VPN"
@@ -4139,6 +4170,9 @@
       "Browser version": [
         "Versión del navegador"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador de 2FA integrado"
+      ],
       "can edit": [
         "se puede editar"
       ],
@@ -4234,6 +4268,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Autenticador de 2FA integrado"
+      ],
+      "Let our AI help with this request": [
+        "Deja que nuestra AI ayude con esta solicitud"
       ],
       "Loading": [
         "Cargando"
@@ -4520,12 +4557,6 @@
       ],
       "5x Plus usage": [
         "Uso de 5x Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Acceso con API, con ${ credit } de crédito mensual"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acceso API, con un crédito mensual de ${ credit } por usuario."
       ],
       "Everything in Basic, and:": [
         "Todo en Básico, y:"
@@ -5577,10 +5608,6 @@
         "No se ha podido mover ${ count } elemento a la papelera",
         "No se han podido mover ${ count } elementos a la papelera"
       ],
-      "${ count } item failed to be decrypted": [
-        "Error al descifrar ${ count } elemento",
-        "Error al descifrar ${ count } elementos"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } elemento movido",
         "${ numberOfItems } elementos movidos"
@@ -5607,9 +5634,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Como este documento estaba en una carpeta compartida, solo el propietario de la carpeta puede restaurarlo"
-      ],
-      "Cannot load next page": [
-        "Error al cargar la siguiente página"
       ],
       "Document deleted permanently": [
         "Documento eliminado permanentemente"
@@ -7087,6 +7111,9 @@
       "Are you sure?": [
         "¿Estás seguro?"
       ],
+      "Are you trying to sign in?": [
+        "¿Estás intentando iniciar sesión?"
+      ],
       "Cancel subscription?": [
         "¿Cancelar suscripción?"
       ],
@@ -7347,6 +7374,9 @@
       ],
       "Sign out": [
         "Cerrar sesión"
+      ],
+      "Sign-in blocked": [
+        "Inicio de sesión bloqueada"
       ],
       "Simplify email distribution": [
         "Simplifica la distribución de correo electrónico"

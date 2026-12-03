@@ -76,12 +76,6 @@
       "Change sort order": [
         "Změnit pořadí"
       ],
-      "characters": [
-        "znaků"
-      ],
-      "characters out of": [
-        "znaků z"
-      ],
       "Chat with us": [
         "Chatujte s námi"
       ],
@@ -327,6 +321,9 @@
       ],
       "No, thanks": [
         "Ne, děkuji"
+      ],
+      "Not now": [
+        "Nyní ne"
       ],
       "OK": [
         "OK"
@@ -624,12 +621,6 @@
       ],
       "Word count": [
         "Počet slov"
-      ],
-      "words": [
-        "slov"
-      ],
-      "words out of": [
-        "slov z"
       ]
     },
     "Addon": {
@@ -2386,14 +2377,8 @@
       "Missing signature": [
         "Chybí podpis"
       ],
-      "No valid address found": [
-        "Nebyla nalezena žádná platná adresa"
-      ],
       "Not a valid number": [
         "Neplatné číslo"
-      ],
-      "Organization key is not decrypted": [
-        "Klíč organizace není dešifrován"
       ],
       "Passwords do not match": [
         "Hesla se neshodují"
@@ -2994,12 +2979,6 @@
       "Failing signatures will be re-signed by you": [
         "Chybějící podpisy budou znovu podepsány vámi"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Soubor \"${ name }\" byl smazán během stahování"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Složka \"${ link.name }\" byla smazána během stahování"
-      ],
       "Forgot password?": [
         "Zapomněli jste heslo?"
       ],
@@ -3050,6 +3029,9 @@
       ],
       "In restrictive countries": [
         "V restriktivních zemích"
+      ],
+      "Initializing…": [
+        "Inicializace..."
       ],
       "Internet connection lost": [
         "Připojení k Internetu bylo ztraceno"
@@ -3634,6 +3616,9 @@
       ],
       "Browser version": [
         "Verze prohlížeče"
+      ],
+      "Built-in 2FA authenticator": [
+        "Vestavěné 2FA ověřování"
       ],
       "can edit": [
         "může upravovat"
@@ -4996,12 +4981,6 @@
         "${ count } položek se nepodařilo přesunout do koše",
         "${ count } položek se nepodařilo přesunout do koše"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } položku se nepodařilo dešifrovat",
-        "${ count } položky se nepodařilo dešifrovat",
-        "${ count } položek se nepodařilo dešifrovat",
-        "${ count } položek se nepodařilo dešifrovat"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } položka přesunuta",
         "${ numberOfItems } položky přesunuty",
@@ -5031,9 +5010,6 @@
       ],
       "Access updated": [
         "Přístup aktualizován"
-      ],
-      "Cannot load next page": [
-        "Další stránku se nepodařilo načíst"
       ],
       "Document moved to trash": [
         "Dokument byl přesunut do koše"

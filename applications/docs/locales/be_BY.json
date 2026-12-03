@@ -88,12 +88,6 @@
       "Change sort order": [
         "Змяніць парадак сартавання"
       ],
-      "characters": [
-        "сімвалаў"
-      ],
-      "characters out of": [
-        "сімвалаў з"
-      ],
       "Chat with us": [
         "Чат з намі"
       ],
@@ -360,6 +354,9 @@
       ],
       "No, thanks": [
         "Не, дзякуй"
+      ],
+      "Not now": [
+        "Не цяпер"
       ],
       "OK": [
         "OK"
@@ -669,12 +666,6 @@
       ],
       "Word count": [
         "Колькасць слоў"
-      ],
-      "words": [
-        "слоў"
-      ],
-      "words out of": [
-        "слоў з"
       ]
     },
     "Addon": {
@@ -2497,6 +2488,9 @@
       "Failed to get inviter keys": [
         "Не ўдалося атрымаць ключы запрашэння"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Не ўдалося імпартаваць дакумент з прычыны таго, што фармат файла не падтрымліваецца."
+      ],
       "Failed to load 'My files' folder": [
         "Не ўдалося загрузіць папку \"Мае файлы\""
       ],
@@ -2602,9 +2596,6 @@
       "No file data was received. Please try again.": [
         "Ніякія даныя файла не былі атрыманы. Паўтарыце спробу."
       ],
-      "No valid address found": [
-        "Не знойдзена сапраўдных адрасоў"
-      ],
       "Not a valid number": [
         "Несапраўдны нумар"
       ],
@@ -2616,9 +2607,6 @@
       ],
       "Operation failed, try again later": [
         "Збой выканання аперацыі. Паўтарыце спробу пазней"
-      ],
-      "Organization key is not decrypted": [
-        "Ключ арганізацыі не расшыфраваны"
       ],
       "Part of the file appears to be corrupted": [
         "Здаецца, што частка файла пашкоджана"
@@ -3270,9 +3258,6 @@
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Націсніце \"Запытаць новы код\", каб атрымаць новы код спраўджання на ${ strong }. Калі нумар тэлефона з'яўляецца няправільным, то неабходна націснуць \"Рэдагаваць\" для яго выпраўлення."
       ],
-      "Comments are not available yet": [
-        "Каментарыі пакуль недаступныя"
-      ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Падключыцеся да ${ VPN_APP_NAME } для прыватнага прагляду"
       ],
@@ -3417,12 +3402,6 @@
       "Failing signatures will be re-signed by you": [
         "Няўдалыя подпісы будуць паўторна падпісаны вамі"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Файл \"${ name }\" быў выдалены падчас спампоўвання"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Папка \"${ link.name }\" была выдалена падчас спампоўвання"
-      ],
       "Forgot password?": [
         "Забылі пароль?"
       ],
@@ -3479,6 +3458,9 @@
       ],
       "In restrictive countries": [
         "У краінах, якія абмяжоўваюць інтэрнэт"
+      ],
+      "Initializing…": [
+        "Ініцыялізацыя…"
       ],
       "Internet connection lost": [
         "Падключэнне да інтэрнэту страчана"
@@ -4127,6 +4109,9 @@
       "Browser version": [
         "Версія браўзера"
       ],
+      "Built-in 2FA authenticator": [
+        "Убудаваны аўтэнтыфікатар 2ФА"
+      ],
       "can edit": [
         "можа рэдагаваць"
       ],
@@ -4508,12 +4493,6 @@
       ],
       "5x Plus usage": [
         "Выкарыстанне 5x Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Доступ па API з аплатай у ${ credit } месячнага крэдыту"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Доступ па API з аплатай у ${ credit } месячнага крэдыту за карыстальніка"
       ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
@@ -5628,12 +5607,6 @@
         "Не ўдалося перамясціць ${ count } элементаў у сметніцу",
         "Не ўдалося перамясціць ${ count } элементаў у сметніцу"
       ],
-      "${ count } item failed to be decrypted": [
-        "Не ўдалося расшыфраваць ${ count } элемент",
-        "Не ўдалося расшыфраваць ${ count } элементы",
-        "Не ўдалося расшыфраваць ${ count } элементаў",
-        "Не ўдалося расшыфраваць ${ count } элементаў"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } элемент перамешчаны",
         "${ numberOfItems } элементы перамешчаны",
@@ -5663,9 +5636,6 @@
       ],
       "Access updated": [
         "Доступ абноўлены"
-      ],
-      "Cannot load next page": [
-        "Немагчыма загрузіць наступную старонку"
       ],
       "Document deleted permanently": [
         "Дакумент незваротна выдалены"

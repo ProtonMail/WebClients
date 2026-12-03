@@ -55,6 +55,9 @@
       "Add people or groups to share": [
         "Ajouter des personnes ou des groupes pour partager"
       ],
+      "Ask me next time": [
+        "Demande-moi la prochaine fois"
+      ],
       "Attach screenshot(s)": [
         "Joindre une ou plusieurs captures d’écran"
       ],
@@ -84,12 +87,6 @@
       ],
       "Change sort order": [
         "Modifier l'ordre de tri"
-      ],
-      "characters": [
-        "caractères"
-      ],
-      "characters out of": [
-        "caractères sur"
       ],
       "Chat with us": [
         "Discutez avec nous"
@@ -256,6 +253,9 @@
       "Go to ${ planOrAppName }": [
         "Accéder à ${ planOrAppName }"
       ],
+      "Go to today": [
+        "Aller à aujourd'hui"
+      ],
       "Got it": [
         "J'ai compris"
       ],
@@ -349,8 +349,14 @@
       "Next month": [
         "Mois suivant"
       ],
+      "No, it wasn't me": [
+        "Non, ce n'était pas moi."
+      ],
       "No, thanks": [
         "Non merci"
+      ],
+      "Not now": [
+        "Plus tard"
       ],
       "OK": [
         "OK"
@@ -378,6 +384,9 @@
       ],
       "Plain Text (.txt)": [
         "Texte brut (.txt)"
+      ],
+      "Preview logs": [
+        "Aperçu des journaux"
       ],
       "Previous month": [
         "Mois précédent"
@@ -454,11 +463,17 @@
       "Restoring...": [
         "Restauration…"
       ],
+      "review your active sessions": [
+        "passez en revue vos sessions actives"
+      ],
       "Save": [
         "Enregistrer"
       ],
       "Save changes": [
         "Enregistrer les modifications"
+      ],
+      "Save preferences": [
+        "Enregistrer les préférences"
       ],
       "Search": [
         "Rechercher"
@@ -568,6 +583,9 @@
       "Toggle debug mode": [
         "Activer/Désactiver le mode de débogage"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Afficher/masquer les sous-dossiers de ${ itemName }"
+      ],
       "Trashing...": [
         "Envoi vers la corbeille..."
       ],
@@ -650,11 +668,8 @@
       "Word count": [
         "Nombre de mots"
       ],
-      "words": [
-        "mots"
-      ],
-      "words out of": [
-        "mots sur"
+      "Yes, it was me": [
+        "Oui, c'était moi."
       ]
     },
     "Addon": {
@@ -816,6 +831,11 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Gestionnaire de mots de passe version premium"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Satisfait ou remboursé, pendant 30 jours : annulez dans les 30 jours suivant votre achat et contactez notre ${ customerSupportLink } pour obtenir un remboursement."
       ]
     },
     "BF2024: Deal details": {
@@ -2454,6 +2474,9 @@
       "Failed to get inviter keys": [
         "Les clés de l'inviteur n'ont pas pu être récupérées."
       ],
+      "Failed to import document due to unsupported file format.": [
+        "L'importation du document n'a pas abouti car le format de fichier n'est pas pris en charge."
+      ],
       "Failed to load 'My files' folder": [
         "Le chargement du dossier « Mes fichiers » n'a pas abouti."
       ],
@@ -2548,9 +2571,6 @@
       "No file data was received. Please try again.": [
         "Aucune donnée de fichier n'a été reçue. Veuillez réessayer."
       ],
-      "No valid address found": [
-        "Aucune adresse valide n'a été trouvée."
-      ],
       "Not a valid number": [
         "Le numéro n'est pas valide."
       ],
@@ -2562,9 +2582,6 @@
       ],
       "Operation failed, try again later": [
         "L'opération n'a pas abouti. Réessayez plus tard"
-      ],
-      "Organization key is not decrypted": [
-        "La clé de l'organisation n'est pas déchiffrée."
       ],
       "Part of the file appears to be corrupted": [
         "Une partie du fichier semble corrompue."
@@ -2639,6 +2656,9 @@
       "Some items could not be loaded": [
         "Certains éléments n'ont pas pu être chargés"
       ],
+      "Some of the document could not be read, so your changes can't be saved.": [
+        "Une partie du document n'a pas pu être lue ; vos modifications ne peuvent donc pas être enregistrées."
+      ],
       "Some of your recent changes could not be saved, so editing is disabled. Copy any work you need, then reload.": [
         "Certaines de vos modifications récentes n'ont pas pu être enregistrées, l'édition est donc désactivée. Copiez le contenu souhaité, puis actualisez."
       ],
@@ -2660,6 +2680,24 @@
       "The address might be misspelled": [
         "L'adresse est peut-être mal orthographiée."
       ],
+      "The comment thread wasn't deleted.": [
+        "Le fil de commentaires n'a pas été supprimé."
+      ],
+      "The comment thread wasn't reopened.": [
+        "Le fil de commentaires n'a pas été rouvert."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "Le fil de commentaires n'a pas été rouvert : il a été supprimé."
+      ],
+      "The comment thread wasn't resolved.": [
+        "Le fil de commentaires n’a pas été résolu."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "Le fil de commentaires n’a pas été résolu : il a été supprimé."
+      ],
+      "The comment wasn't deleted.": [
+        "Le commentaire n'a pas été supprimé."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Le document que vous tentez de convertir est trop grand. Cela peut se produire si le document contient un grand nombre d'images ou d'autres médias. Veuillez réessayer avec un document plus petit."
       ],
@@ -2672,11 +2710,32 @@
       "The link to your item failed to be deleted": [
         "Le lien vers votre élément n'a pas pu être supprimé."
       ],
+      "The suggestion wasn't accepted.": [
+        "La suggestion n'a pas été retenue."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "La suggestion n'a pas été retenue : le fil de discussion correspondant a été supprimé."
+      ],
+      "The suggestion wasn't rejected.": [
+        "La suggestion n'a pas été rejetée."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "La suggestion n'a pas été rejetée : son fil de discussion a été supprimé."
+      ],
+      "The suggestion wasn't restored.": [
+        "La suggestion n'a pas été restaurée."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "La suggestion n'a pas été rétablie : le fil de discussion correspondant a été supprimé."
+      ],
       "The uploaded file does not match the original. Please try again.": [
         "Le fichier importé ne correspond pas à l'original. Veuillez réessayer."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
         "Une erreur est survenue lors du traitement des mises à jour du document. Veuillez recharger la page et réessayer."
+      ],
+      "This document is too large to copy. Download it to keep a copy of your work.": [
+        "Ce document est trop volumineux pour être copié. Téléchargez-le afin de conserver une copie de votre travail."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Ce champ dépasse le maximum de ${ maximumLength } caractères."
@@ -2756,6 +2815,9 @@
       "We are having trouble syncing your document. Please refresh the page.": [
         "Nous rencontrons des difficultés à synchroniser votre document. Veuillez actualiser la page."
       ],
+      "We couldn't check whether you can take it out of trash.": [
+        "Nous n'avons pas pu vérifier s'il était possible de le récupérer dans la poubelle."
+      ],
       "We couldn’t import this file into ${ SHEETS_APP_NAME }. You can try to copy and paste the contents into a new ${ SHEETS_APP_NAME }.": [
         "Nous n'avons pas pu importer ce fichier dans ${ SHEETS_APP_NAME }. Vous pouvez essayer de copier-coller le contenu dans une nouvelle ${ SHEETS_APP_NAME }."
       ],
@@ -2786,8 +2848,26 @@
       "You do not have access to this shared item": [
         "Vous n'avez pas accès à cet élément partagé"
       ],
+      "Your comment wasn't saved.": [
+        "Votre commentaire n'a pas été enregistré."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "La modification que vous avez apportée à un commentaire n'a pas été enregistrée."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Votre modification n'a pas été enregistrée : le commentaire ou le fil de discussion correspondant a été supprimé."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Votre dernière modification est trop volumineuse pour être enregistrée, la fonction d'édition est donc désactivée. Copiez le contenu souhaité, puis actualisez."
+      ],
+      "Your reply wasn't saved.": [
+        "Votre réponse n'a pas été enregistrée."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Votre réponse n'a pas été enregistrée : le fil de discussion a été supprimé."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Votre suggestion n'a pas été enregistrée ; personne ne peut donc l'accepter ni la rejeter."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Appareil indéchiffrable"
@@ -2863,6 +2943,9 @@
       ],
       "Security key": [
         "Clé de sécurité"
+      ],
+      "Still waiting?": [
+        "Vous attendez toujours ?"
       ]
     },
     "fido2: Label": {
@@ -2953,6 +3036,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Application"
+      ],
       "Domain": [
         "Domaine"
       ],
@@ -2961,6 +3047,9 @@
       ],
       "Password ends with": [
         "Le mot de passe se termine par"
+      ],
+      "Time": [
+        "Heure"
       ],
       "Username": [
         "Nom d'utilisateur"
@@ -2976,6 +3065,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Applications ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3034,6 +3126,10 @@
       "${ planName } expires today.": [
         "${ planName } arrive à expiration aujourd'hui."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord.",
+        "${ requestCount } nouvelles connexions à votre compte ${ BRAND_NAME } nécessitent votre accord."
+      ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } sélectionné",
         "${ selection.selectedIds.length } sélectionnés"
@@ -3066,11 +3162,23 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Vous obtenez ${ referrerRewardAmount }** en crédits pour chaque ami abonné."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Une nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Une nouvelle version de ${ DOCS_APP_NAME } est disponible."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Une nouvelle version de ${ DOCS_APP_NAME } est disponible. Actualisez la page pour ouvrir le document."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un numéro de téléphone ne peut être utilisé que pour vérifier un seul compte ${ BRAND_NAME }."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Une connexion sécurisée est essentielle en télétravail. Un VPN protège les données de l'entreprise des cybermenaces et préserve la confidentialité de votre travail."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Une tentative de connexion à votre compte ${ BRAND_NAME } a été réalisée avec votre mot de passe. Confirmez qu'il s'agissait bien de vous pour continuer."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utilisateur est un compte associé à un seul nom d'utilisateur, une seule boite aux lettres et une seule personne."
@@ -3086,6 +3194,9 @@
       ],
       "Accept/decline": [
         "Accepter/refuser"
+      ],
+      "Accepting invitation…": [
+        "Acceptation de l'invitation…"
       ],
       "Ad targeting": [
         "Ciblage publicitaire"
@@ -3114,6 +3225,9 @@
       "Author is not provided on public link": [
         "L'auteur n'est pas fourni pour le lien public."
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "En fonction de votre demande, un assistant IA pourra vous demander des précisions ou vous proposer une solution avant de vous transférer à un conseiller. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Avant de demander un nouveau code de vérification, nous vous recommandons de vérifier votre dossier indésirables/spam et de vous assurer que l'adresse ${ strong } est correcte."
       ],
@@ -3135,6 +3249,9 @@
       "Can view only": [
         "Peut voir seulement"
       ],
+      "Can't connect": [
+        "Impossible de se connecter"
+      ],
       "Can't move a folder into itself": [
         "Impossible de déplacer un dossier dans lui-même"
       ],
@@ -3147,20 +3264,26 @@
       "characters without spaces": [
         "caractères sans espace"
       ],
+      "Checking invitations…": [
+        "Vérification des invitations…"
+      ],
       "Choose a plan that works best for you.": [
         "Choisissez l'abonnement qui vous convient le mieux."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Cliquez sur Demander un nouveau code pour envoyer un nouveau code de vérification à ${ strong }. Si ce numéro de téléphone n'est pas correct, cliquez sur Modifier pour le corriger."
       ],
-      "Comments are not available yet": [
-        "Les commentaires ne sont pas encore disponibles."
-      ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Connectez-vous à ${ VPN_APP_NAME } pour surfer en privé."
       ],
       "Continue": [
         "Continuer"
+      ],
+      "Converting document...": [
+        "Conversion du document en cours..."
+      ],
+      "Converting document…": [
+        "Conversion du document…"
       ],
       "Copied to clipboard": [
         "Copié dans le presse-papiers"
@@ -3183,6 +3306,12 @@
       ],
       "Create end-to-end encrypted documents and spreadsheets.": [
         "Créer des documents et feuilles de calcul chiffrées de bout en bout"
+      ],
+      "Create the copy you asked for.": [
+        "Créez la copie que vous avez demandée."
+      ],
+      "Creating new document...": [
+        "Création d'un nouveau document..."
       ],
       "Creating new document…": [
         "Création d'un document en cours…"
@@ -3265,6 +3394,12 @@
       "Enter your own password (as trusted contact).": [
         "Saisissez votre propre mot de passe (en tant que contacts de confiance)."
       ],
+      "Error converting document: ${ errorMessage }": [
+        "Erreur lors de la conversion du document : ${ errorMessage }"
+      ],
+      "Error loading document: ${ errorDetail }": [
+        "Erreur lors du chargement du document : ${ errorDetail }"
+      ],
       "Error syncing": [
         "Erreur de synchronisation"
       ],
@@ -3283,12 +3418,6 @@
       "Failing signatures will be re-signed by you": [
         "Vous signerez à nouveau les signatures avec des erreurs."
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Le fichier « ${ name } » a été supprimé pendant le téléchargement."
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Le dossier « ${ link.name } » a été supprimé pendant le téléchargement."
-      ],
       "Forgot password?": [
         "Mot de passe oublié ?"
       ],
@@ -3300,6 +3429,12 @@
       ],
       "Get a professional @your-company.com email, 1 TB of secure storage per user, longer video calls, and more with ${ BRAND_NAME } Workspace.": [
         "Avec ${ BRAND_NAME } Workspace, bénéficiez d'une adresse e-mail professionnelle @votre-entreprise.com, 1 To d'espace de stockage sécurisé par utilisateur, d'appels vidéo plus longs et bien plus encore."
+      ],
+      "Get email updates for comments and suggestions added to your documents.": [
+        "Recevez des notifications par e-mail pour être informé des commentaires et suggestions ajoutés à vos documents."
+      ],
+      "Get Notified About Comments": [
+        "Recevoir des notifications concernant les commentaires"
       ],
       "Governments and ISPs can monitor your online activity. By hiding your real IP and encrypting your activity your browsing becomes private.": [
         "Les gouvernements et les FAI peuvent surveiller vos activités en ligne. En masquant votre véritable IP et en chiffrant vos activités, votre navigation devient privée."
@@ -3342,6 +3477,9 @@
       ],
       "In restrictive countries": [
         "Dans les pays avec des restrictions"
+      ],
+      "Initializing…": [
+        "Initialisation…"
       ],
       "Internet connection lost": [
         "La connexion internet est perdue."
@@ -3397,6 +3535,9 @@
       "Loading...": [
         "Chargement en cours"
       ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Les journaux nous aident à comprendre ce qui s'est passé avant que le problème ne survienne. Ils incluent les actions de l'application et les messages d'erreur, mais pas le contenu des messages."
+      ],
       "Looks like you're offline. The document can not be edited while you are offline. Please check your device's connectivity.": [
         "Il semble que vous soyez hors ligne. Le document ne peut pas être modifié lorsque vous êtes hors ligne. Veuillez vérifier la connectivité de votre appareil."
       ],
@@ -3405,6 +3546,9 @@
       ],
       "Low Priority": [
         "Priorité basse"
+      ],
+      "Making a copy...": [
+        "Création d'une copie..."
       ],
       "Max ${ MAX_SHARED_URL_PASSWORD_LENGTH } character": [
         "${ MAX_SHARED_URL_PASSWORD_LENGTH } caractère maximum",
@@ -3424,6 +3568,12 @@
       ],
       "New": [
         "Nouveau"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Aucun appareil ou informations de localisation n'est disponible pour cette connexion. Confirmez uniquement si vous tentez actuellement de vous connecter."
+      ],
+      "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
+        "Aucun document n'a été fourni dans l'URL. Revenez à ${ DRIVE_APP_NAME } et sélectionnez un document."
       ],
       "No recent documents match your search.": [
         "Aucun document récent ne correspond à votre recherche."
@@ -3451,6 +3601,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Ouvrez le guide pour les actions recommandées et les liens utiles."
+      ],
+      "Opening document…": [
+        "Ouverture du document en cours"
       ],
       "Opening...": [
         "Ouverture..."
@@ -3490,6 +3643,9 @@
       ],
       "Please try again in a few moments": [
         "Réessayez dans quelques instants."
+      ],
+      "Preparing editor…": [
+        "Préparation de l'éditeur en cours"
       ],
       "Private browsing (or “incognito” mode) is only useful for keeping your activity hidden on your device. It stops your browser from saving history and cookies, but it doesn’t make you invisible. Your ISP, network administrator, and the websites you visit can still see what you do online.": [
         "La navigation privée (ou mode « incognito ») sert uniquement à masquer vos activités sur votre appareil. Elle empêche votre navigateur d'enregistrer l'historique et les cookies, mais ne vous rend pas invisible. Votre FAI, votre administrateur réseau et les sites internet que vous consultez peuvent toujours voir ce que vous faites en ligne."
@@ -3569,6 +3725,12 @@
       "Show table of contents": [
         "Afficher la table des matières"
       ],
+      "Sign-in approved": [
+        "Connexion approuvée"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Une autre personne pourrait connaître votre mot de passe. Changez-le maintenant et ${ reviewSessions } pour vous assurer que personne d'autre n'a accès."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "La synchronisation de certaines modifications prend plus de temps que prévu."
       ],
@@ -3615,6 +3777,9 @@
       "Symbols (#$&)": [
         "Symboles (#$&)"
       ],
+      "Syncing latest changes…": [
+        "Synchronisation des dernières modifications…"
+      ],
       "The authorship of edits in the document could not be verified. Do you want to mark this document as verified? You can choose to Ignore to decide later.": [
         "La provenance des modifications dans le document n'a pas pu être vérifiée. Voulez-vous marquer ce document comme vérifié ? Vous pouvez choisir d'ignorer et décider plus tard."
       ],
@@ -3633,6 +3798,12 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Les informations exposées ont été divulguées par un service tiers. Les informations de votre compte ${ BRAND_NAME } restent sécurisées et chiffrées. ${ learnMoreLink }"
       ],
+      "The file could not be loaded.": [
+        "Le fichier n'a pas pu être chargé."
+      ],
+      "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
+        "L'URL que vous avez saisie semble avoir été copiée de manière incorrecte depuis Slack. Lorsque vous copiez des liens longs depuis Slack, cliquez avec le bouton droit de la souris sur le lien, puis sélectionnez « Copier le lien » au lieu de copier directement le texte de l'URL tronquée."
+      ],
       "There are no documents in the trash.": [
         "Il n'y a aucun document dans la corbeille."
       ],
@@ -3642,8 +3813,14 @@
       "This document can't be edited right now.": [
         "Ce document ne peut pas être modifié pour le moment."
       ],
+      "This document does not exist, or it was deleted.": [
+        "Ce document n'existe pas ou a été supprimé."
+      ],
       "This document has grown too large to edit. You can remove older revisions to continue editing.": [
         "Ce document est devenu trop volumineux pour être modifié. Vous pouvez supprimer les anciennes révisions pour continuer à le modifier."
+      ],
+      "This document has grown too large, and your latest changes couldn’t be saved. Copy any work you need to keep it.": [
+        "Ce document est devenu trop volumineux et vos dernières modifications n'ont pas pu être enregistrées. Veuillez copier tout ce que vous souhaitez conserver."
       ],
       "This document has grown too large, and your latest changes couldn’t be saved. Download a copy to keep your work.": [
         "Ce document est devenu trop volumineux et vos dernières modifications n'ont pas pu être enregistrées. Veuillez télécharger une copie pour conserver votre travail."
@@ -3675,6 +3852,9 @@
       "This message will be presented again later": [
         "Ce message sera de nouveau présenté plus tard."
       ],
+      "This sign-in request is no longer pending": [
+        "Cette demande de connexion n'est plus en attente"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Ce code unique peut être utilisé par les sites web et les FAI (Fournisseurs d'accès internet) pour lier votre emplacement et votre historique de navigation à votre appareil."
       ],
@@ -3686,6 +3866,9 @@
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
         "Pour garantir la sécurité de votre compte, veuillez confirmer que c'est bien vous avant de continuer."
+      ],
+      "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
+        "Afin de faciliter le dépannage, des informations de débogage seront téléchargées sur votre Drive et partagées en toute sécurité avec l'équipe d'assistance de ${ BRAND_NAME }. Ces informations peuvent inclure le contenu de fichiers. Vous pouvez mettre fin au partage à tout moment, et les données partagées seront supprimées une fois l'examen terminé."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Pour vous aider à vous souvenir de votre mot de passe, nous vous demanderons occasionnellement de le saisir. Nous vous le demanderons de moins en moins."
@@ -3701,6 +3884,9 @@
       ],
       "Undo successful": [
         "L'annulation a abouti."
+      ],
+      "Unknown app": [
+        "Application inconnue"
       ],
       "Update recent documents": [
         "Mettre à jour les documents récents"
@@ -3722,6 +3908,9 @@
       ],
       "View only": [
         "Lecture seule"
+      ],
+      "View request": [
+        "Afficher la demande"
       ],
       "VPN IP": [
         "Adresse IP du VPN"
@@ -3746,6 +3935,9 @@
       ],
       "What do you want to do?": [
         "Que voulez-vous faire ?"
+      ],
+      "What you wrote:": [
+        "Ce que vous avez écrit :"
       ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Lorsque la boîte de dialogue s'ouvre, sélectionnez « Destination », choisissez « Enregistrer au format PDF », puis cliquez sur Enregistrer."
@@ -3841,6 +4033,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Votre abonnement ${ plan } sera remplacé par l'abonnement ${ PASS_SHORT_APP_NAME } Lifetime. Le solde restant sera ajouté à votre compte. L'abonnement ${ PASS_SHORT_APP_NAME } Lifetime n'a pas de prix de renouvellement : il s'agit d'un paiement unique pour un accès à vie à ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Votre accès sera bientôt limité. ${ subscribeLink } pour conserver les avantages de l'abonnement ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ou ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Votre compte a au moins une facture en retard. Votre accès sera bientôt restreint. ${ payInvoiceLink }"
       ],
@@ -3853,6 +4048,9 @@
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "La synchronisation n'a pas abouti. Drive tentera d'enregistrer automatiquement les modifications. Veuillez ne pas fermer cette page web."
       ],
+      "Your current document will be replaced with this version.": [
+        "Votre document actuel sera remplacé par cette version."
+      ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Votre document actuel sera remplacé par cette version. Les commentaires et suggestions seront retirés du document, mais resteront accessibles dans l'historique des commentaires."
       ],
@@ -3864,6 +4062,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "Votre adresse e-mail ne sera utilisée que pour cette vérification unique."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Votre essai gratuit se terminera dans ${ daysRemainingText }. ${ subscribeLink } avant le ${ trialEndsOnFormatted } pour conserver les avantages de l'abonnement ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Vos informations ont été trouvées le ${ displayedDate }."
@@ -3967,6 +4168,9 @@
       "Browser version": [
         "Version du navigateur"
       ],
+      "Built-in 2FA authenticator": [
+        "Authentificateur A2F intégré"
+      ],
       "can edit": [
         "peut modifier"
       ],
@@ -4030,6 +4234,9 @@
       "Email address": [
         "Adresse e-mail"
       ],
+      "Enable email notifications": [
+        "Activer les notifications par e-mail"
+      ],
       "Expiry": [
         "Expiration"
       ],
@@ -4048,11 +4255,20 @@
       "Include application logs in bug report": [
         "Inclure les journaux d'application dans le rapport de bug"
       ],
+      "Include debug information": [
+        "Inclure les informations de débogage"
+      ],
+      "Include document name in notification": [
+        "Inclure le nom du document dans la notification"
+      ],
       "Include message and file name in invite email": [
         "Inclure le message et le nom du fichier dans l'e-mail d'invitation"
       ],
       "Integrated 2FA authenticator": [
         "Authentification à deux facteurs (A2F) intégrée"
+      ],
+      "Let our AI help with this request": [
+        "Permettez à notre IA vous aider sur cette demande"
       ],
       "Loading": [
         "Chargement en cours"
@@ -4209,6 +4425,9 @@
       "clearing your browser cache": [
         "videz le cache de votre navigateur"
       ],
+      "Customer Support": [
+        "Service client"
+      ],
       "Enforcing 2FA for organizations": [
         "Application de l’A2F pour les organisations"
       ],
@@ -4298,7 +4517,7 @@
         "En savoir plus"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
-        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer d'abonnement."
+        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer votre abonnement."
       ],
       "upgrade for more storage": [
         "changer d'abonnement pour augmenter votre espace de stockage"
@@ -4325,6 +4544,17 @@
     "Log preference": {
       "Enable ${ reason }": [
         "Activer ${ reason }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "2x Basic usage": [
+        "2x Utilisation basique"
+      ],
+      "Includes:": [
+        "Inclut :"
+      ],
+      "More usage": [
+        "Davantage d'utilisation"
       ]
     },
     "mail_signup_2024: Info": {
@@ -4869,6 +5099,9 @@
       "Unlimited folders, labels, and filters": [
         "Nombre illimité de dossiers, de labels et de filtres"
       ],
+      "Unlimited items": [
+        "Éléments illimités"
+      ],
       "Unlimited labels": [
         "Nombre illimité de labels"
       ],
@@ -4994,6 +5227,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Passez au niveau supérieur pour gérer vos mots de passe et protéger votre identité."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuit à vie pour les petites équipes afin de partager des comptes en toute sécurité et de gérer les utilisateurs."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Payez une fois et sécurisez vos mots de passe et votre identité pour toujours."
@@ -5319,9 +5555,9 @@
       "\"${ newName }\" renamed successfully": [
         "« ${ newName } » a été renommé."
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } élément n'a pas pu être déchiffré.",
-        "${ count } éléments n'ont pas pu être déchiffrés."
+      "${ count } item could not be moved to trash": [
+        "${ count } élément n'a pas pu être déplacé vers la corbeille",
+        "${ count } éléments n'ont pas pu être déplacés vers la corbeille"
       ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } élément a été déplacé",
@@ -5350,9 +5586,6 @@
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Ce document se trouvant dans un dossier partagé, seul le propriétaire du dossier peut le restaurer."
       ],
-      "Cannot load next page": [
-        "Impossible de charger la page suivante"
-      ],
       "Document deleted permanently": [
         "Le document a définitivement été supprimé"
       ],
@@ -5368,6 +5601,9 @@
       "Failed to delete document": [
         "Impossible de supprimer le document"
       ],
+      "Failed to load saved items": [
+        "Échec du chargement des éléments enregistrés"
+      ],
       "Failed to load sharing details": [
         "Les informations du partage n'ont pas pu être chargés"
       ],
@@ -5379,6 +5615,12 @@
       ],
       "Failed to restore document": [
         "Le document n'a pas pu être restauré."
+      ],
+      "Failed to save for later": [
+        "Échec de l'enregistrement pour plus tard"
+      ],
+      "Failed to submit report": [
+        "Échec de l'envoi du rapport"
       ],
       "Failed to trash document": [
         "Le document n'a pas pu être mis à la corbeille"
@@ -5403,6 +5645,9 @@
       ],
       "Recent documents updated": [
         "Les documents récents ont été mis à jour."
+      ],
+      "Report submitted successfully": [
+        "Le rapport a bien été envoyé"
       ],
       "Setting updated. Editors can change permissions and share.": [
         "Les paramètres ont été mis à jour. Les éditeurs peuvent modifier les autorisations et partager."
@@ -5652,6 +5897,9 @@
       "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
         "${ PASS_BASIC_VAULTS } coffres-forts par utilisateur"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } est gratuit. Votre compte reste actif. Vos mots de passe, clés d'accès et notes sont en sécurité dans votre coffre-fort, prêts pour le remplissage."
       ],
       "Activity log": [
         "Journal d'activités"
@@ -6241,6 +6489,9 @@
       ]
     },
     "sheets_2025:Info": {
+      "Creating new spreadsheet...": [
+        "Création d'une nouvelle feuille de calcul..."
+      ],
       "Detect automatically": [
         "Détecter automatiquement"
       ],
@@ -6623,6 +6874,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pour l'Apple App Store : connectez-vous à votre compte Apple App Store, puis sélectionnez ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pour Google Play : connectez-vous à votre compte Play Store, puis appuyez sur ${ subscriptions }."
+      ],
       "Got it": [
         "J'ai compris"
       ],
@@ -6635,6 +6892,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gérez votre abonnement sur ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gérez vos abonnements sur Google Play et l'App Store d'Apple"
+      ],
       "Subscriptions": [
         "Abonnements"
       ],
@@ -6643,6 +6903,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Votre abonnement a été acheté avec une application iOS. Pour apporter des modifications à votre abonnement ou mettre à jour vos données de paiement, vous devez donc vous rendre sur l'App Store d'Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vos abonnements ont été achetés avec les applications Android et iOS. Pour les modifier ou mettre à jour vos informations de paiement, vous devez donc vous rendre sur la boutique utilisée pour chaque abonnement."
       ]
     },
     "subscription downgrading info": {
@@ -6797,6 +7060,9 @@
       ],
       "Are you sure?": [
         "Êtes-vous sûr ?"
+      ],
+      "Are you trying to sign in?": [
+        "Tentez-vous de vous connecter ?"
       ],
       "Cancel subscription?": [
         "Annuler l'abonnement ?"
@@ -7008,6 +7274,9 @@
       "Report a problem": [
         "Signaler un bug"
       ],
+      "Report issue": [
+        "Signaler un problème"
+      ],
       "Request new code": [
         "Demander un nouveau code"
       ],
@@ -7055,6 +7324,9 @@
       ],
       "Sign out": [
         "Se déconnecter"
+      ],
+      "Sign-in blocked": [
+        "Connexion bloquée"
       ],
       "Simplify email distribution": [
         "Simplifiez la distribution des messages"
@@ -7257,6 +7529,9 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Cet utilisateur obtiendra les droits d'administrateur à sa prochaine connexion."
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "Passez à une formule prise en charge pour pouvoir utiliser les rôles d'administrateur."
       ],
@@ -7389,6 +7664,9 @@
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
         "Les rapports ne sont pas chiffrés de bout en bout, nous vous invitons à ne pas envoyer d'informations sensibles."
+      ],
+      "Some of the document could not be read, so editing is disabled.": [
+        "Une partie du document n'a pas pu être lue ; la modification est donc désactivée."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "Les paramètres de date et heure de votre appareil ne sont pas synchronisés. ${ learnMore }"

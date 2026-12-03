@@ -88,12 +88,6 @@
       "Change sort order": [
         "Cambia l'ordine"
       ],
-      "characters": [
-        "caratteri"
-      ],
-      "characters out of": [
-        "caratteri senza"
-      ],
       "Chat with us": [
         "Chatta con noi"
       ],
@@ -355,8 +349,14 @@
       "Next month": [
         "Mese successivo"
       ],
+      "No, it wasn't me": [
+        "No, non ero io"
+      ],
       "No, thanks": [
         "No, grazie"
+      ],
+      "Not now": [
+        "Non ora"
       ],
       "OK": [
         "OK"
@@ -462,6 +462,9 @@
       ],
       "Restoring...": [
         "Ripristino..."
+      ],
+      "review your active sessions": [
+        "esamina le tue sessioni attive"
       ],
       "Save": [
         "Salva"
@@ -665,11 +668,8 @@
       "Word count": [
         "Conteggio delle parole"
       ],
-      "words": [
-        "parole"
-      ],
-      "words out of": [
-        "parole senza"
+      "Yes, it was me": [
+        "Sì, ero io"
       ]
     },
     "Addon": {
@@ -2477,6 +2477,9 @@
       "Failed to get inviter keys": [
         "Impossibile ottenere le chiavi dell'invitante"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Impossibile importare il documento a causa di un formato di file non supportato."
+      ],
       "Failed to load 'My files' folder": [
         "Impossibile caricare la cartella \"I miei file\""
       ],
@@ -2580,9 +2583,6 @@
       "No file data was received. Please try again.": [
         "Non sono stati ricevuti dati del file. Riprova."
       ],
-      "No valid address found": [
-        "Nessun indirizzo valido trovato"
-      ],
       "Not a valid number": [
         "Numero non valido"
       ],
@@ -2594,9 +2594,6 @@
       ],
       "Operation failed, try again later": [
         "Operazione non riuscita. Riprova più tardi."
-      ],
-      "Organization key is not decrypted": [
-        "La chiave dell'organizzazione non è decriptata"
       ],
       "Part of the file appears to be corrupted": [
         "Parte del file sembra essere danneggiata"
@@ -3057,6 +3054,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Domain": [
         "Dominio"
       ],
@@ -3065,6 +3065,9 @@
       ],
       "Password ends with": [
         "La password termina con"
+      ],
+      "Time": [
+        "Ora"
       ],
       "Username": [
         "Utente"
@@ -3080,6 +3083,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "App ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3138,6 +3144,10 @@
       "${ planName } expires today.": [
         "${ planName } scade oggi."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione.",
+        "${ requestCount } nuovi accessi al tuo account ${ BRAND_NAME } necessitano della tua approvazione."
+      ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } selezionato",
         "${ selection.selectedIds.length } selezionati"
@@ -3170,11 +3180,23 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Ottieni ${ referrerRewardAmount }** in crediti per ogni amico che si abbona."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "È disponibile una nuova versione di ${ DOCS_APP_NAME }."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "È disponibile una nuova versione di ${ DOCS_APP_NAME }. Aggiorna la pagina per aprire il documento."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ogni numero di telefono può essere utilizzato per verificare un unico account ${ BRAND_NAME }"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Una connessione sicura è essenziale quando si lavora da remoto. Una VPN protegge i dati aziendali dalle minacce informatiche e mantiene il tuo lavoro privato."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "È stato effettuato un tentativo di accesso al tuo account ${ BRAND_NAME } utilizzando la tua password. Conferma di essere tu per continuare."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utente è un account associato a un unico nome utente, una sola casella di posta e una sola persona"
@@ -3190,6 +3212,9 @@
       ],
       "Accept/decline": [
         "Accetta/rifiuta"
+      ],
+      "Accepting invitation…": [
+        "Accettazione dell'invito in corso..."
       ],
       "Ad targeting": [
         "Targeting degli annunci"
@@ -3254,14 +3279,14 @@
       "characters without spaces": [
         "caratteri senza spazi"
       ],
+      "Checking invitations…": [
+        "Verifica degli inviti in corso..."
+      ],
       "Choose a plan that works best for you.": [
         "Scegli un piano che funziona meglio per te."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Clicca \"Richiedi nuovo codice\" per ricevere un nuovo codice di verifica al ${ strong }. Se questo numero telefonico è incorretto, clicca su \"Modifica\" per correggerlo."
-      ],
-      "Comments are not available yet": [
-        "I commenti non sono ancora disponibili"
       ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Connettiti a ${ VPN_APP_NAME } per navigare in privato"
@@ -3271,6 +3296,9 @@
       ],
       "Converting document...": [
         "Conversione del documento..."
+      ],
+      "Converting document…": [
+        "Conversione del documento in corso..."
       ],
       "Copied to clipboard": [
         "Copiato negli appunti"
@@ -3405,12 +3433,6 @@
       "Failing signatures will be re-signed by you": [
         "Le firme non valide saranno rifirmate da te"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Il file \"${ name }\" è stato eliminato durante il download"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "La cartella \"${ link.name }\" è stata eliminata durante il download"
-      ],
       "Forgot password?": [
         "Hai dimenticato la password?"
       ],
@@ -3470,6 +3492,9 @@
       ],
       "In restrictive countries": [
         "Nei paesi con restrizioni"
+      ],
+      "Initializing…": [
+        "Inizializzazione…"
       ],
       "Internet connection lost": [
         "Connessione ad Internet interrotta"
@@ -3558,6 +3583,9 @@
       ],
       "New": [
         "Nuovo"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Per questo accesso non sono disponibili informazioni sul dispositivo o sulla posizione. Conferma solo se stai effettuando l'accesso ora."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Nessun documento fornito nell'URL. Torna a ${ DRIVE_APP_NAME } e selezionane uno."
@@ -3712,6 +3740,12 @@
       "Show table of contents": [
         "Mostra sommario"
       ],
+      "Sign-in approved": [
+        "Accesso approvato"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Poiché qualcun altro potrebbe conoscere la tua password, cambiala ora e ${ reviewSessions } per assicurarti che nessun altro abbia accesso."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "La sincronizzazione di alcune modifiche sta richiedendo più tempo del solito."
       ],
@@ -3779,6 +3813,9 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Le informazioni sono state rese pubbliche da un servizio di terze parti. Quelle relative al tuo account ${ BRAND_NAME } rimangono sicure e crittografate. ${ learnMoreLink }"
       ],
+      "The file could not be loaded.": [
+        "Impossibile caricare il file."
+      ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
         "L'URL inserito non sembra essere stato copiato correttamente. Quando copi link lunghi da Slack, usa tasto destro e \"Copia link\" invece di copiarlo direttamente."
       ],
@@ -3830,6 +3867,9 @@
       "This message will be presented again later": [
         "Questo messaggio sarà mostrato nuovamente più avanti"
       ],
+      "This sign-in request is no longer pending": [
+        "Questa richiesta di accesso non è più in sospeso"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Questo codice univoco può essere utilizzato dai siti Web e dagli ISP (fornitori di servizi Internet) per collegare la tua posizione e la cronologia di navigazione al tuo dispositivo"
       ],
@@ -3860,6 +3900,9 @@
       "Undo successful": [
         "Annullamento riuscito"
       ],
+      "Unknown app": [
+        "App sconosciuta"
+      ],
       "Update recent documents": [
         "Aggiorna i documenti recenti"
       ],
@@ -3880,6 +3923,9 @@
       ],
       "View only": [
         "Solo visualizzazione"
+      ],
+      "View request": [
+        "Visualizza richiesta"
       ],
       "VPN IP": [
         "IP della VPN"
@@ -4140,6 +4186,9 @@
       "Browser version": [
         "Versione del browser"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticazione 2FA integrata"
+      ],
       "can edit": [
         "può modificare"
       ],
@@ -4235,6 +4284,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Autenticatore 2FA integrato"
+      ],
+      "Let our AI help with this request": [
+        "Lascia che la nostra IA ti aiuti con questa richiesta"
       ],
       "Loading": [
         "Caricamento in corso"
@@ -4522,11 +4574,13 @@
       "5x Plus usage": [
         "Utilizzo 5x Plus"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Accesso all'API, con un credito di ${ credit } al mese"
+      "API access, with ${ credits } credit a month": [
+        "Accesso all'API, con ${ credits } credito al mese",
+        "Accesso all'API, con ${ credits } crediti al mese"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Accesso all'API, con un credito di ${ credit } al mese per utente"
+      "API access, with ${ credits } credit a month per user": [
+        "Accesso all'API, con ${ credits } credito al mese per utente",
+        "Accesso all'API, con ${ credits } crediti al mese per utente"
       ],
       "Everything in Basic, and:": [
         "Tutte le funzionalità del piano base, più:"
@@ -5121,6 +5175,9 @@
       "Unlimited folders, labels, and filters": [
         "Cartelle, etichette e filtri illimitati"
       ],
+      "Unlimited items": [
+        "Elementi illimitati"
+      ],
       "Unlimited labels": [
         "Etichette illimitate"
       ],
@@ -5578,10 +5635,6 @@
         "Impossibile spostare ${ count } l'elemento nel cestino",
         "Impossibile spostare ${ count } gli elementi nel cestino"
       ],
-      "${ count } item failed to be decrypted": [
-        "Decrittografia di ${ count } elemento non riuscita",
-        "Decrittografia di ${ count } elementi non riuscita"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } oggetto spostato",
         "${ numberOfItems } oggetti spostati"
@@ -5608,9 +5661,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Poiché questo documento si trovava in una cartella condivisa, solo il proprietario della cartella può ripristinarlo"
-      ],
-      "Cannot load next page": [
-        "Impossibile caricare la pagina successiva"
       ],
       "Document deleted permanently": [
         "Documento eliminato definitivamente"
@@ -6913,6 +6963,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Per l'App Store di Apple: accedi al tuo account App Store di Apple, quindi seleziona ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Per Google Play: accedi al tuo account Play Store, quindi premi ${ subscriptions }."
+      ],
       "Got it": [
         "Ho capito"
       ],
@@ -6925,6 +6981,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestisci il tuo abbonamento su ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestisci i tuoi abbonamenti su Google Play e sull'App Store di Apple"
+      ],
       "Subscriptions": [
         "Abbonamenti"
       ],
@@ -6933,6 +6992,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Il piano è stato acquistato dall'app per iOS. Per modificare il piano o aggiornare le informazioni di pagamento devi farlo attraverso l'Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "I tuoi piani sono stati acquistati tramite le app per Android e iOS. Pertanto, per modificare i tuoi piani o aggiornare i dati di pagamento, dovrai accedere allo store che hai utilizzato per ciascun piano."
       ]
     },
     "subscription downgrading info": {
@@ -7087,6 +7149,9 @@
       ],
       "Are you sure?": [
         "Sei sicuro?"
+      ],
+      "Are you trying to sign in?": [
+        "Stai cercando di accedere?"
       ],
       "Cancel subscription?": [
         "Vuoi annullare l'abbonamento?"
@@ -7348,6 +7413,9 @@
       ],
       "Sign out": [
         "Esci dall'account"
+      ],
+      "Sign-in blocked": [
+        "Accesso bloccato"
       ],
       "Simplify email distribution": [
         "Semplifica la distribuzione di email"

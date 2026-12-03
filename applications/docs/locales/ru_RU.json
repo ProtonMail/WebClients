@@ -76,12 +76,6 @@
       "Change sort order": [
         "Изменить порядок сортировки"
       ],
-      "characters": [
-        "символы"
-      ],
-      "characters out of": [
-        "символов из"
-      ],
       "Chat with us": [
         "Поговорите с нами"
       ],
@@ -327,6 +321,9 @@
       ],
       "No, thanks": [
         "Нет, спасибо"
+      ],
+      "Not now": [
+        "Не сейчас"
       ],
       "OK": [
         "OK"
@@ -625,11 +622,8 @@
       "Word count": [
         "Количество слов"
       ],
-      "words": [
-        "слова"
-      ],
-      "words out of": [
-        "слов из"
+      "Yes, it was me": [
+        "Да, это я"
       ]
     },
     "Addon": {
@@ -2383,14 +2377,8 @@
       "Missing signature": [
         "Подпись отсутствует"
       ],
-      "No valid address found": [
-        "Не найдено действительных адресов"
-      ],
       "Not a valid number": [
         "Номер недействителен"
-      ],
-      "Organization key is not decrypted": [
-        "Ключ организации не расшифрован"
       ],
       "Passwords do not match": [
         "Пароли не совпадают"
@@ -2694,6 +2682,9 @@
       "Password ends with": [
         "Пароль заканчивается на"
       ],
+      "Time": [
+        "Время"
+      ],
       "Username": [
         "Имя пользователя"
       ]
@@ -2913,6 +2904,9 @@
       "Display word count": [
         "Показывать количество слов"
       ],
+      "Do you remember your password?": [
+        "Вы помните свой пароль?"
+      ],
       "Document is in trash": [
         "Документ находится в Корзине"
       ],
@@ -2982,12 +2976,6 @@
       "Failing signatures will be re-signed by you": [
         "Неудавшиеся подписи будут вами переподписаны"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Файл \"${ name }\" был удален во время загрузки"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Папка \"${ link.name }\" была удалена во время загрузки"
-      ],
       "Forgot password?": [
         "Забыли пароль?"
       ],
@@ -3035,6 +3023,9 @@
       ],
       "In restrictive countries": [
         "В странах, где действуют ограничения"
+      ],
+      "Initializing…": [
+        "Инициализация…"
       ],
       "Internet connection lost": [
         "Подключение к Интернету потеряно"
@@ -3248,6 +3239,9 @@
       ],
       "Show table of contents": [
         "Показать оглавление"
+      ],
+      "Sign-in approved": [
+        "Вход подтверждён"
       ],
       "Some edits are taking longer to sync than expected.": [
         "Некоторые изменения синхронизируются дольше, чем ожидается."
@@ -3604,6 +3598,9 @@
       ],
       "Browser version": [
         "Версия браузера"
+      ],
+      "Built-in 2FA authenticator": [
+        "Встроенная двухфакторная аутентификация"
       ],
       "can edit": [
         "может редактировать"
@@ -4498,6 +4495,9 @@
       "Unlimited folders, labels, and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
       ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
+      ],
       "Unlimited labels": [
         "Неограниченное количество ярлыков"
       ],
@@ -4952,12 +4952,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" успешно переименовано"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } элемент не удалось расшифровать",
-        "${ count } элемента не удалось расшифровать",
-        "${ count } элементов не удалось расшифровать",
-        "${ count } элементов не удалось расшифровать"
-      ],
       "${ numberOfItems } item moved": [
         "Перемещен ${ numberOfItems } элемент",
         "Перемещено ${ numberOfItems } элемента",
@@ -4987,9 +4981,6 @@
       ],
       "Access updated": [
         "Доступ обновлен"
-      ],
-      "Cannot load next page": [
-        "Не удалось загрузить следующую страницу"
       ],
       "Document moved to trash": [
         "Документ перемещен в корзину"
@@ -6660,6 +6651,9 @@
       "Sign out": [
         "Выйти"
       ],
+      "Sign-in blocked": [
+        "Вход заблокирован"
+      ],
       "Simplify email distribution": [
         "Упрощение рассылки электронной почты"
       ],
@@ -6748,6 +6742,9 @@
       ]
     },
     "Tooltip": {
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Добавьте резервный адрес электронной почты или номер телефона, чтобы иметь возможность сбросить пароль, если забудете его."
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "Добавьте этот общий файл к вашему ${ DRIVE_APP_NAME } для легкого доступа к нему в дальнейшем."
       ],

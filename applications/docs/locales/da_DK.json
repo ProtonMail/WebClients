@@ -88,12 +88,6 @@
       "Change sort order": [
         "Skift sorteringsrækkefølge"
       ],
-      "characters": [
-        "tegn"
-      ],
-      "characters out of": [
-        "tegn ud af"
-      ],
       "Chat with us": [
         "Chat med os"
       ],
@@ -354,6 +348,9 @@
       ],
       "No, thanks": [
         "Nej tak"
+      ],
+      "Not now": [
+        "Ikke nu"
       ],
       "OK": [
         "Ok"
@@ -658,12 +655,6 @@
       ],
       "Word count": [
         "Antal ord"
-      ],
-      "words": [
-        "ord"
-      ],
-      "words out of": [
-        "ord ud af"
       ]
     },
     "Addon": {
@@ -2461,6 +2452,9 @@
       "Failed to get inviter keys": [
         "Kunne ikke hente invitationsnøgler"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Dokumentet kunne ikke importeres, da filformatet ikke understøttes."
+      ],
       "Failed to load 'My files' folder": [
         "Kunne ikke indlæse 'Mine filer'-mappen"
       ],
@@ -2555,9 +2549,6 @@
       "No file data was received. Please try again.": [
         "Ingen fildata blev modtaget. Prøv igen."
       ],
-      "No valid address found": [
-        "Ingen gyldig adresse fundet"
-      ],
       "Not a valid number": [
         "Ikke et gyldigt nummer"
       ],
@@ -2569,9 +2560,6 @@
       ],
       "Operation failed, try again later": [
         "Handlingen mislykkedes, prøv igen sere"
-      ],
-      "Organization key is not decrypted": [
-        "Organisationsnøgle er ikke dekrypteret"
       ],
       "Part of the file appears to be corrupted": [
         "En del af filen er tilsyneladende beskadiget"
@@ -3298,12 +3286,6 @@
       "Failing signatures will be re-signed by you": [
         "Manglende signaturer vil blive genunderskrevet af dig."
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Filen \"${ name }\" blev slettet under download"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Mappen \"${ link.name }\" blev slettet under download"
-      ],
       "Forgot password?": [
         "Glemt din adgangskode?"
       ],
@@ -3363,6 +3345,9 @@
       ],
       "In restrictive countries": [
         "I restriktive lande"
+      ],
+      "Initializing…": [
+        "Igangsætter..."
       ],
       "Internet connection lost": [
         "Internetforbindelse mistet"
@@ -4015,6 +4000,9 @@
       "Browser version": [
         "Browser-version"
       ],
+      "Built-in 2FA authenticator": [
+        "Indbygget tofaktorgodkendelse"
+      ],
       "can edit": [
         "kan redigere"
       ],
@@ -4396,12 +4384,6 @@
       ],
       "5x Plus usage": [
         "5x Plus forbrug"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "API-adgang med ${ credit } i kredit om måneden"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API-adgang med ${ credit } i kredit om måneden per bruger"
       ],
       "Everything in Basic, and:": [
         "Alt i Basic, og:"
@@ -5440,10 +5422,6 @@
         "${ count } element kunne ikke flyttes til papirkurven",
         "${ count } elementer kunne ikke flyttes til papirkurven"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } element kunne ikke dekrypteres",
-        "${ count } elementer kunne ikke dekrypteres"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } element flyttet",
         "${ numberOfItems } elementer flyttet"
@@ -5470,9 +5448,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Da dette dokument befandt sig i en delt mappe, er det kun mappens ejer, der kan gendanne det"
-      ],
-      "Cannot load next page": [
-        "Næste side kunne ikke indlæses"
       ],
       "Document moved to trash": [
         "Dokument flyttet til papirkurven"

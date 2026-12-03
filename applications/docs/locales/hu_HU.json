@@ -76,12 +76,6 @@
       "Change sort order": [
         "Rendezési sorrend módosítása"
       ],
-      "characters": [
-        "karakterek"
-      ],
-      "characters out of": [
-        "karakterek a"
-      ],
       "Chat with us": [
         "Beszélgetés indítása"
       ],
@@ -157,6 +151,9 @@
       "Dismiss": [
         "Elvetés"
       ],
+      "Dismiss notification": [
+        "Értesítés elvetése"
+      ],
       "Download": [
         "Letöltés"
       ],
@@ -222,6 +219,9 @@
       ],
       "Help and resources": [
         "Súgó és források"
+      ],
+      "Hide": [
+        "Elrejtés"
       ],
       "Hide more benefits": [
         "Több előny elrejtése"
@@ -300,6 +300,9 @@
       ],
       "No, thanks": [
         "Köszönöm, nem"
+      ],
+      "Not now": [
+        "Most nem"
       ],
       "OK": [
         "OK"
@@ -559,12 +562,6 @@
       ],
       "Word count": [
         "Szavak száma"
-      ],
-      "words": [
-        "szavak"
-      ],
-      "words out of": [
-        "szavakat a"
       ]
     },
     "Addon": {
@@ -2190,14 +2187,8 @@
         "A név maximum ${ MAX_NODE_NAME_LENGTH } karakter hosszú lehet",
         "A név maximum ${ MAX_NODE_NAME_LENGTH } karakter hosszú lehet"
       ],
-      "No valid address found": [
-        "Nincs érvényes cím"
-      ],
       "Not a valid number": [
         "Érvénytelen szám"
-      ],
-      "Organization key is not decrypted": [
-        "A szervezeti kulcs nincs visszafejtve"
       ],
       "Part of the file appears to be corrupted": [
         "A fájl egy része sérült"
@@ -2687,12 +2678,6 @@
       "Failing signatures will be re-signed by you": [
         "Az elmaradt aláírásokat Ön fogja újra aláírni."
       ],
-      "File \"${ name }\" was deleted during download": [
-        "\"${ name }\" fájl törölve lett letöltés közben"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "\"${ link.name }\" mappa törölve lett letöltés közben"
-      ],
       "Forgot password?": [
         "Elfelejtette a jelszavát?"
       ],
@@ -2728,6 +2713,9 @@
       ],
       "In restrictive countries": [
         "Korlátozó országokban"
+      ],
+      "Initializing…": [
+        "Inicializálás…"
       ],
       "Internet connection lost": [
         "Az internetkapcsolat megszakadt"
@@ -4410,10 +4398,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName } sikeresen átnevezve"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } elem visszafejtése nem sikerült",
-        "${ count } elem visszafejtése nem sikerült"
-      ],
       "${ numberOfItems } item moved to trash": [
         "${ numberOfItems } elem áthelyezve a lomtárba",
         "${ numberOfItems } elem áthelyezve a lomtárba"
@@ -4433,9 +4417,6 @@
       ],
       "Access updated": [
         "Hozzáférés frissítve"
-      ],
-      "Cannot load next page": [
-        "A következő oldal betöltése nem sikerült"
       ],
       "Document moved to trash": [
         "Dokumentum a lomtárba helyezve"
@@ -4979,6 +4960,18 @@
       "You have ${ timeRemaining.inDays } day to reset your password.": [
         "${ timeRemaining.inDays } nap áll rendelkezésére, hogy visszaállítsa jelszavát.",
         "${ timeRemaining.inDays } nap áll rendelkezésére, hogy visszaállítsa jelszavát."
+      ],
+      "You have ${ timeRemaining.inHours } hour to reset your password.": [
+        "${ timeRemaining.inHours } óra áll rendelkezésére, hogy visszaállítsa jelszavát.",
+        "${ timeRemaining.inHours } óra áll rendelkezésére, hogy visszaállítsa jelszavát."
+      ],
+      "You have ${ timeRemaining.inMinutes } minute to reset your password.": [
+        "${ timeRemaining.inMinutes } perc áll rendelkezésére, hogy visszaállítsa jelszavát.",
+        "${ timeRemaining.inMinutes } perc áll rendelkezésére, hogy visszaállítsa jelszavát."
+      ],
+      "You have ${ timeRemaining.inSeconds } second to reset your password.": [
+        "${ timeRemaining.inSeconds } másodperc áll rendelkezésére, hogy visszaállítsa jelszavát.",
+        "${ timeRemaining.inSeconds } másodperc áll rendelkezésére, hogy visszaállítsa jelszavát."
       ]
     },
     "session_recovery:available:link": {

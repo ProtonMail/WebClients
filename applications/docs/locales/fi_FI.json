@@ -79,12 +79,6 @@
       "Change sort order": [
         "Muuta lajittelujärjestystä"
       ],
-      "characters": [
-        "merkkiä"
-      ],
-      "characters out of": [
-        "merkkiä /"
-      ],
       "Chat with us": [
         "Keskustele kanssamme"
       ],
@@ -105,6 +99,9 @@
       ],
       "Collapse list of pending invitations": [
         "Pienennä odottavien kutsujen lista"
+      ],
+      "Comments": [
+        "Kommentit"
       ],
       "Connect apps and devices": [
         "Yhdistä sovelluksia ja laitteita"
@@ -330,6 +327,9 @@
       ],
       "No, thanks": [
         "Ei kiitos"
+      ],
+      "Not now": [
+        "Ei nyt"
       ],
       "OK": [
         "OK"
@@ -628,12 +628,6 @@
       ],
       "Word count": [
         "Sanamäärä"
-      ],
-      "words": [
-        "sanaa"
-      ],
-      "words out of": [
-        "sanaa /"
       ]
     },
     "Addon": {
@@ -2375,14 +2369,8 @@
       "Name must not be empty": [
         "Nimi ei voi olla tyhjä"
       ],
-      "No valid address found": [
-        "Kelvollista osoitetta ei löytynyt"
-      ],
       "Not a valid number": [
         "Virheellinen numero"
-      ],
-      "Organization key is not decrypted": [
-        "Organisaatioavaimen salausta ei ole purettu"
       ],
       "Passwords do not match": [
         "Salasanat eivät täsmää"
@@ -2976,12 +2964,6 @@
       "Failing signatures will be re-signed by you": [
         "Epäonnistuneet allekirjoitukset korvataan omalla allekirjoituksellasi"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "\"${ name }\" poistettiin latauksen aikana"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Kansio \"${ link.name }\" poistettiin kesken latauksen"
-      ],
       "Forgot password?": [
         "Unohtunut salasana?"
       ],
@@ -3041,6 +3023,9 @@
       ],
       "In restrictive countries": [
         "Rajoittavissa maissa"
+      ],
+      "Initializing…": [
+        "Valmistellaan…"
       ],
       "Internet connection lost": [
         "Internet-yhteyttä ei ole"
@@ -3228,6 +3213,9 @@
       ],
       "Saving...": [
         "Tallennetaan..."
+      ],
+      "Saving…": [
+        "Tallennetaan…"
       ],
       "Scan the QR code with your mobile device": [
         "Skannaa QR-koodi mobiililaitteellasi"
@@ -3627,6 +3615,9 @@
       "Browser version": [
         "Selaimen versio"
       ],
+      "Built-in 2FA authenticator": [
+        "Sisäänrakennettu kaksivaiheinen todentaja"
+      ],
       "can edit": [
         "voi muokata"
       ],
@@ -3678,6 +3669,9 @@
       "Disable this link on a specific date": [
         "Poista tämä linkki käytöstä tiettynä päivänä"
       ],
+      "Document": [
+        "Dokumentti"
+      ],
       "Don't show this again": [
         "Älä näytä tätä uudelleen"
       ],
@@ -3719,6 +3713,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Sisäänrakennettu kaksivaiheinen todentaja"
+      ],
+      "Loading": [
+        "Ladataan"
       ],
       "Log in or sign up ": [
         "Kirjaudu tai rekisteröidy "
@@ -3777,6 +3774,9 @@
       "Reveal password": [
         "Näytä salasana"
       ],
+      "Select all": [
+        "Valitse kaikki"
+      ],
       "Selected": [
         "Valittu"
       ],
@@ -3788,6 +3788,9 @@
       ],
       "Skip feedback": [
         "Ohita palaute"
+      ],
+      "Spreadsheet": [
+        "Laskentataulukko"
       ],
       "Stop sharing": [
         "Lopeta jakaminen"
@@ -4932,10 +4935,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" nimettiin uudelleen"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } kohteen salauksen purku epäonnistui",
-        "${ count } kohteen salauksen purku epäonnistui"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } kohde siirretty",
         "${ numberOfItems } kohdetta siirretty"
@@ -4963,8 +4962,8 @@
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Koska tämä tiedosto oli jaetussa kansiossa, vain kansion omistaja voi palauttaa sen"
       ],
-      "Cannot load next page": [
-        "Seuraavan sivun lataus epäonnistui"
+      "Document deleted permanently": [
+        "Tiedosto poistettiin pysyvästi"
       ],
       "Document moved to trash": [
         "Dokumentti siirrettiin roskakoriin"
@@ -6338,6 +6337,9 @@
       ],
       "Cancel subscription?": [
         "Perutaanko tilaus?"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Change access to viewer?": [
         "Muutetaanko käyttöoikeus katseluun?"

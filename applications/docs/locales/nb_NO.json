@@ -88,12 +88,6 @@
       "Change sort order": [
         "Endre sorteringsrekkefølge"
       ],
-      "characters": [
-        "tegn"
-      ],
-      "characters out of": [
-        "tegn ut av"
-      ],
       "Chat with us": [
         "Snakk med oss"
       ],
@@ -355,8 +349,14 @@
       "Next month": [
         "Neste måned"
       ],
+      "No, it wasn't me": [
+        "Nei, det var ikke meg"
+      ],
       "No, thanks": [
         "Nei, takk"
+      ],
+      "Not now": [
+        "Ikke nå"
       ],
       "OK": [
         "OK"
@@ -462,6 +462,9 @@
       ],
       "Restoring...": [
         "Gjenoppretter..."
+      ],
+      "review your active sessions": [
+        "gjennomgå dine aktive økter"
       ],
       "Save": [
         "Lagre"
@@ -665,11 +668,8 @@
       "Word count": [
         "Ordtelling"
       ],
-      "words": [
-        "ord"
-      ],
-      "words out of": [
-        "ord ut av"
+      "Yes, it was me": [
+        "Ja, det var meg"
       ]
     },
     "Addon": {
@@ -2477,6 +2477,9 @@
       "Failed to get inviter keys": [
         "Kunne ikke hente invitasjonsnøkler"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Kunne ikke importere dokumentet på grunn av filformat som ikke støttes."
+      ],
       "Failed to load 'My files' folder": [
         "Kunne ikke laste inn mappen \"Mine filer\""
       ],
@@ -2580,9 +2583,6 @@
       "No file data was received. Please try again.": [
         "Ingen fildata ble mottatt. Prøv på nytt."
       ],
-      "No valid address found": [
-        "Ingen gyldig adresse funnet"
-      ],
       "Not a valid number": [
         "Ikke et gyldig tall"
       ],
@@ -2594,9 +2594,6 @@
       ],
       "Operation failed, try again later": [
         "Operasjon mislyktes, prøv igjen senere"
-      ],
-      "Organization key is not decrypted": [
-        "Organisasjonsnøkkel er ikke dekryptert"
       ],
       "Part of the file appears to be corrupted": [
         "En del av filen ser ut til å være ødelagt"
@@ -3057,6 +3054,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Domain": [
         "Domene"
       ],
@@ -3065,6 +3065,9 @@
       ],
       "Password ends with": [
         "Passordet slutter med"
+      ],
+      "Time": [
+        "Tidspunkt"
       ],
       "Username": [
         "Brukernavn"
@@ -3080,6 +3083,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apper"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3138,6 +3144,10 @@
       "${ planName } expires today.": [
         "${ planName } utløper i dag."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg.",
+        "${ requestCount } nye pålogginger på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } valgt",
         "${ selection.selectedIds.length } valgt"
@@ -3170,11 +3180,23 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "** Du får ${ referrerRewardAmount }** i kreditter for hver venn som abonnerer."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "En ny versjon av ${ DOCS_APP_NAME } er tilgjengelig."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "En ny versjon av ${ DOCS_APP_NAME } er tilgjengelig. Oppdater siden for å åpne dokumentet."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Et telefonnummer kan bare brukes til å bekrefte en ${ BRAND_NAME }-konto"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "En sikker tilkobling er avgjørende når du jobber eksternt. Et VPN beskytter bedriftsdata mot cybertrusler og holder arbeidet ditt privat."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Et påloggingsforsøk på ${ BRAND_NAME }-kontoen ble gjort med passordet ditt. Bekreft at det var deg for å fortsette."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En bruker er en konto assosiert med et enkelt brukernavn, postboks og person"
@@ -3190,6 +3212,9 @@
       ],
       "Accept/decline": [
         "Godta/avslå"
+      ],
+      "Accepting invitation…": [
+        "Aksepterer invitasjonen…"
       ],
       "Ad targeting": [
         "Annonsemålretting"
@@ -3254,14 +3279,14 @@
       "characters without spaces": [
         "tegn uten mellomrom"
       ],
+      "Checking invitations…": [
+        "Sjekker invitasjoner…"
+      ],
       "Choose a plan that works best for you.": [
         "Velg en plan som fungerer best for deg."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klikk \"be om ny kode\" for å få en ny verifiseringskode sendt til ${ strong }. Hvis dette telefonnummeret er feil, klikker du \"rediger\" for å rette det opp."
-      ],
-      "Comments are not available yet": [
-        "Kommentarer er ikke tilgjengelige ennå"
       ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Koble til ${ VPN_APP_NAME } for å surfe privat"
@@ -3271,6 +3296,9 @@
       ],
       "Converting document...": [
         "Konverterer dokument..."
+      ],
+      "Converting document…": [
+        "Konverterer dokument…"
       ],
       "Copied to clipboard": [
         "Kopiert til utklippstavlen"
@@ -3405,12 +3433,6 @@
       "Failing signatures will be re-signed by you": [
         "Sviktende signaturer vil bli signert på nytt av deg"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Fil \"${ name }\" ble slettet under nedlasting"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Mappe \"${ link.name }\" ble slettet under nedlasting"
-      ],
       "Forgot password?": [
         "Glemt passord?"
       ],
@@ -3470,6 +3492,9 @@
       ],
       "In restrictive countries": [
         "I restriktive land"
+      ],
+      "Initializing…": [
+        "Initialiserer…"
       ],
       "Internet connection lost": [
         "Mistet internettilkobling"
@@ -3558,6 +3583,9 @@
       ],
       "New": [
         "Ny"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Ingen informasjon om enhet eller sted er tilgjengelig for denne påloggingen. Bekreft bare hvis du logger på akkurat nå."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Ingen dokument oppgitt i nettadressen. Gå tilbake til ${ DRIVE_APP_NAME } og velg et dokument."
@@ -3712,6 +3740,12 @@
       "Show table of contents": [
         "Vis innholdsfortegnelse"
       ],
+      "Sign-in approved": [
+        "Pålogging godkjent"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Siden noen andre kanskje kjenner passordet ditt, endre det nå og ${ reviewSessions } for å sikre at ingen andre har tilgang."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Noen redigeringer tar lengre tid å synkronisere enn forventet."
       ],
@@ -3779,6 +3813,9 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Den eksponerte informasjonen ble lekket fra en tredjepartstjeneste. ${ BRAND_NAME }-kontoinformasjonen din forblir sikker og kryptert. ${ learnMoreLink }."
       ],
+      "The file could not be loaded.": [
+        "Kan ikke laste filen."
+      ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
         "Nettadressen du skrev inn, ser ut til å være kopiert feil fra Slack. Når du kopierer lange koblinger fra Slack, høyreklikker du på koblingen og velger \"Kopier kobling\" i stedet for å kopiere den avkortede URL-teksten direkte."
       ],
@@ -3822,13 +3859,16 @@
         "Dette er et navn eller kallenavn for organisasjonen din som brukerne dine vil se. Du kan endre det når som helst."
       ],
       "This link is not supported on this page.": [
-        "Denne lenken støttes ikke på denne siden."
+        "Denne koblingen støttes ikke på denne siden."
       ],
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "Dette betyr at Internett-leverandøren din og nettstedene du besøker, ikke kan koble personopplysningene dine til nettaktiviteten din."
       ],
       "This message will be presented again later": [
         "Denne meldingen vil bli presentert igjen senere"
+      ],
+      "This sign-in request is no longer pending": [
+        "Denne påloggingsforespørselen venter ikke lenger"
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Denne unike koden kan brukes av nettsteder og Internett-leverandører for å koble posisjonen og nettleserloggen din til enheten din."
@@ -3860,6 +3900,9 @@
       "Undo successful": [
         "Angre vellykket"
       ],
+      "Unknown app": [
+        "Ukjent app"
+      ],
       "Update recent documents": [
         "Oppdater nylige dokumenter"
       ],
@@ -3880,6 +3923,9 @@
       ],
       "View only": [
         "Vis bare"
+      ],
+      "View request": [
+        "Vis forespørsel"
       ],
       "VPN IP": [
         "VPN-IP"
@@ -4140,6 +4186,9 @@
       "Browser version": [
         "Nettleserversjon"
       ],
+      "Built-in 2FA authenticator": [
+        "Innebygget 2FA-autentisering"
+      ],
       "can edit": [
         "kan redigere"
       ],
@@ -4235,6 +4284,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Integrert 2FA-autentisering"
+      ],
+      "Let our AI help with this request": [
+        "La vår KI hjelpe med denne forespørselen"
       ],
       "Loading": [
         "Laster"
@@ -4521,12 +4573,6 @@
       ],
       "5x Plus usage": [
         "5x Plus bruk"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "API-tilgang med ${ credit } i månedlig kreditt"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API-tilgang med ${ credit } i månedlig kreditt per bruker"
       ],
       "Everything in Basic, and:": [
         "Alt i Basic, og:"
@@ -5121,6 +5167,9 @@
       "Unlimited folders, labels, and filters": [
         "Ubegrenset antall mapper, etiketter og filtre"
       ],
+      "Unlimited items": [
+        "Ubegrenset antall elementer"
+      ],
       "Unlimited labels": [
         "Ubegrenset antall etiketter"
       ],
@@ -5578,10 +5627,6 @@
         "${ count } element kunne ikke flyttes til papirkurven",
         "${ count } elementer kunne ikke flyttes til papirkurven"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } element ble ikke dekryptert",
-        "${ count } elementer ble ikke dekryptert"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } element flyttet",
         "${ numberOfItems } elementer flyttet"
@@ -5608,9 +5653,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Siden dette dokumentet lå i en delt mappe, er det bare mappeieren som kan gjenopprette det."
-      ],
-      "Cannot load next page": [
-        "Kan ikke laste inn neste side"
       ],
       "Document deleted permanently": [
         "Dokument slettet permanent"
@@ -7088,6 +7130,9 @@
       "Are you sure?": [
         "Er du sikker?"
       ],
+      "Are you trying to sign in?": [
+        "Prøver du å logge på?"
+      ],
       "Cancel subscription?": [
         "Avbryte abonnement?"
       ],
@@ -7348,6 +7393,9 @@
       ],
       "Sign out": [
         "Logg av"
+      ],
+      "Sign-in blocked": [
+        "Pålogging blokkert"
       ],
       "Simplify email distribution": [
         "Forenkle distribusjon av e-post"

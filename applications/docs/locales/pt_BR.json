@@ -88,12 +88,6 @@
       "Change sort order": [
         "Alterar ordem de classificação"
       ],
-      "characters": [
-        "caracteres"
-      ],
-      "characters out of": [
-        "caracteres de"
-      ],
       "Chat with us": [
         "Converse conosco"
       ],
@@ -358,8 +352,14 @@
       "Next month": [
         "Próximo mês"
       ],
+      "No, it wasn't me": [
+        "Não, não fui eu"
+      ],
       "No, thanks": [
         "Não, obrigado"
+      ],
+      "Not now": [
+        "Agora não"
       ],
       "OK": [
         "OK"
@@ -465,6 +465,9 @@
       ],
       "Restoring...": [
         "Restaurando..."
+      ],
+      "review your active sessions": [
+        "revise suas sessões ativas"
       ],
       "Save": [
         "Salvar"
@@ -668,11 +671,8 @@
       "Word count": [
         "Contagem de palavras"
       ],
-      "words": [
-        "palavras"
-      ],
-      "words out of": [
-        "palavras de"
+      "Yes, it was me": [
+        "Sim, era eu"
       ]
     },
     "Addon": {
@@ -2474,14 +2474,26 @@
       "Failed to fetch sharing info": [
         "Erro ao obter as informações para compartilhar"
       ],
+      "Failed to get invitee keys": [
+        "Falha ao obter as chaves do convidado"
+      ],
       "Failed to get inviter keys": [
         "Não conseguiu obter as chaves do convidado"
+      ],
+      "Failed to import document due to unsupported file format.": [
+        "Não foi possível importar o documento porque o formato do arquivo não é compatível."
       ],
       "Failed to load 'My files' folder": [
         "Falha ao carregar a pasta 'Meus arquivos'"
       ],
       "Failed to load recent documents": [
         "Falha ao carregar os documentos recentes"
+      ],
+      "Failed to load the membership": [
+        "Falha ao carregar a associação"
+      ],
+      "Failed to load the membership data": [
+        "Falha ao carregar os dados da associação"
       ],
       "Failed to remove older revisions": [
         "Falha ao remover revisões antigas"
@@ -2506,6 +2518,9 @@
       ],
       "Failed to verify invitation": [
         "Erro ao verificar o convite"
+      ],
+      "Failed to verify membership": [
+        "Falha ao verificar a associação"
       ],
       "File download failed due to empty response": [
         "O download do arquivo falhou devido à resposta vazia"
@@ -2571,9 +2586,6 @@
       "No file data was received. Please try again.": [
         "Nenhum dado de arquivo foi recebido. Tente novamente."
       ],
-      "No valid address found": [
-        "Nenhum endereço válido encontrado"
-      ],
       "Not a valid number": [
         "Não é um número válido"
       ],
@@ -2585,9 +2597,6 @@
       ],
       "Operation failed, try again later": [
         "Erro na operação, tente novamente mais tarde"
-      ],
-      "Organization key is not decrypted": [
-        "A chave de organização não está descriptografada"
       ],
       "Part of the file appears to be corrupted": [
         "Parte do arquivo parece estar corrompida"
@@ -2936,8 +2945,14 @@
       "Something went wrong authenticating with your security key. Please try again.": [
         "Ocorreu um erro ao autenticar com sua chave de segurança. Tente novamente."
       ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "A solicitação da chave de segurança foi cancelada ou expirou. Tente novamente."
+      ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Este navegador não suporta chaves de segurança. Tente um navegador diferente."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Seu dispositivo não conseguiu concluir a solicitação da chave de segurança. Tente novamente ou use outro método de login."
       ]
     },
     "fido2: Info": {
@@ -3042,6 +3057,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicativo"
+      ],
       "Domain": [
         "Domínio"
       ],
@@ -3050,6 +3068,9 @@
       ],
       "Password ends with": [
         "Senha termina com"
+      ],
+      "Time": [
+        "Horário"
       ],
       "Username": [
         "Nome de usuário"
@@ -3065,6 +3086,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Apps do ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3123,6 +3147,10 @@
       "${ planName } expires today.": [
         "${ planName } expira hoje."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
+        "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+      ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } selecionado",
         "${ selection.selectedIds.length } selecionados"
@@ -3155,11 +3183,23 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Ganhe ${ referrerRewardAmount }** créditos para cada amigo que se inscrever."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Um novo início de sessão na sua conta da ${ BRAND_NAME } precisa da sua aprovação."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Uma nova versão do ${ DOCS_APP_NAME } está disponível."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Uma nova versão do ${ DOCS_APP_NAME } está disponível. Atualize a página para abrir o documento."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Um número de telefone apenas pode ser usado para verificar uma conta da ${ BRAND_NAME }"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Uma conexão segura é essencial ao trabalhar remotamente. Uma VPN protege os dados da empresa contra ameaças cibernéticas e mantém seu trabalho privado."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Uma tentativa de início de sessão na sua conta da ${ BRAND_NAME } foi feita usando sua senha. Confirme que foi você para continuar."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Um usuário é uma conta associada com um único nome de usuário, caixa de correio e pessoa"
@@ -3175,6 +3215,9 @@
       ],
       "Accept/decline": [
         "Aceitar/recusar"
+      ],
+      "Accepting invitation…": [
+        "Aceitando convite…"
       ],
       "Ad targeting": [
         "Segmentação de anúncios"
@@ -3239,14 +3282,14 @@
       "characters without spaces": [
         "caracteres sem espaços"
       ],
+      "Checking invitations…": [
+        "Verificando convites…"
+      ],
       "Choose a plan that works best for you.": [
         "Escolha um plano que funcione melhor para você."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Clique em \"Solicitar novo código\" para que um novo código seja enviado para ${ strong }. Se esse número de telefone estiver incorreto, clique em \"Editar\" para corrigir isso."
-      ],
-      "Comments are not available yet": [
-        "Comentários ainda não estão disponíveis"
       ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Conecte-se ao ${ VPN_APP_NAME } para navegar de forma privada."
@@ -3256,6 +3299,9 @@
       ],
       "Converting document...": [
         "Convertendo o documento..."
+      ],
+      "Converting document…": [
+        "Convertendo documento…"
       ],
       "Copied to clipboard": [
         "Copiado para a área de transferência"
@@ -3390,12 +3436,6 @@
       "Failing signatures will be re-signed by you": [
         "As assinaturas que não forem aceitas serão assinadas novamente por você"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Arquivo \"${ name }\" foi deletado durante o download"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Pasta \"${ link.name }\" foi deletada durante o download"
-      ],
       "Forgot password?": [
         "Esqueceu sua senha?"
       ],
@@ -3455,6 +3495,9 @@
       ],
       "In restrictive countries": [
         "Em países restritivos"
+      ],
+      "Initializing…": [
+        "Inicializando…"
       ],
       "Internet connection lost": [
         "Perda de conexão com a internet"
@@ -3543,6 +3586,9 @@
       ],
       "New": [
         "Novo"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Não há detalhes de dispositivo ou localização disponíveis para este início de sessão. Só confirme se você estiver iniciado a sessão agora."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Nenhum documento fornecido no URL. Retorne ao ${ DRIVE_APP_NAME } e selecione um documento."
@@ -3697,6 +3743,12 @@
       "Show table of contents": [
         "Mostrar tabela de conteúdos"
       ],
+      "Sign-in approved": [
+        "Início de sessão aprovado"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Como outra pessoa pode saber sua senha, altere-a agora e ${ reviewSessions } para garantir que ninguém mais tenha acesso."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Algumas edições estão demorando mais do que o esperado para serem sincronizadas."
       ],
@@ -3764,6 +3816,9 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "As informações expostas vazaram de um serviço de terceiros. As informações da sua conta ${ BRAND_NAME } permanecem seguras e criptografadas. ${ learnMoreLink }"
       ],
+      "The file could not be loaded.": [
+        "Não foi possível carregar o arquivo."
+      ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
         "O URL que você inseriu parece ter sido copiado incorretamente do Slack. Ao copiar links longos do Slack, clique com o botão direito no link e selecione \"Copiar link\" em vez de copiar o texto do URL truncado diretamente."
       ],
@@ -3815,6 +3870,9 @@
       "This message will be presented again later": [
         "Esta mensagem será mostrada novamente mais tarde"
       ],
+      "This sign-in request is no longer pending": [
+        "Esta solicitação de início de sessão não está mais pendente"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Esse código único pode ser usado por sites e provedores de serviços de internet para vincular sua localização e histórico de navegação ao seu dispositivo"
       ],
@@ -3845,6 +3903,9 @@
       "Undo successful": [
         "A ação foi desfeita."
       ],
+      "Unknown app": [
+        "Aplicativo desconhecido"
+      ],
       "Update recent documents": [
         "Atualizar documentos recentes"
       ],
@@ -3865,6 +3926,9 @@
       ],
       "View only": [
         "Somente visualização"
+      ],
+      "View request": [
+        "Ver solicitação"
       ],
       "VPN IP": [
         "IP da VPN"
@@ -3889,6 +3953,9 @@
       ],
       "What do you want to do?": [
         "O que você deseja fazer?"
+      ],
+      "What you wrote:": [
+        "O que você escreveu:"
       ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Quando o diálogo abrir, altere o \"Destino\" para \"Salvar como PDF\" e, em seguida, clique em Salvar."
@@ -3986,6 +4053,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Sua assinatura do ${ plan } será substituída pela versão ${ PASS_SHORT_APP_NAME } Lifetime. O saldo restante da sua assinatura será adicionado à sua conta. A oferta vitalícia do ${ PASS_SHORT_APP_NAME } não tem preço de renovação, é um pagamento único para acesso vitalício ao ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Seu acesso será restringido em breve. ${ subscribeLink } para manter ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefícios ou ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Sua conta tem pelo menos uma fatura vencida. O seu acesso será restringido em breve. ${ payInvoiceLink }"
@@ -4119,6 +4189,9 @@
       "Browser version": [
         "Versão do navegador"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrado"
+      ],
       "can edit": [
         "pode editar"
       ],
@@ -4214,6 +4287,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Autenticador A2F integrado"
+      ],
+      "Let our AI help with this request": [
+        "Deixe nossa IA ajudar com esta solicitação"
       ],
       "Loading": [
         "Carregando"
@@ -4496,16 +4572,10 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2x o uso Basic"
+        "2x o uso do plano Basic"
       ],
       "5x Plus usage": [
-        "5x uso do Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Acesso à API com um crédito ${ credit } ao mês"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acesso à API com um crédito ${ credit } ao mês por usuário"
+        "5x o uso do plano Plus"
       ],
       "Everything in Basic, and:": [
         "Tudo do plano básico e e:"
@@ -5100,6 +5170,9 @@
       "Unlimited folders, labels, and filters": [
         "Pastas ilimitadas, marcadores e filtros"
       ],
+      "Unlimited items": [
+        "Itens ilimitados"
+      ],
       "Unlimited labels": [
         "Marcadores ilimitados"
       ],
@@ -5225,6 +5298,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Para um gerenciamento de senhas e proteção de identidade de nível superior."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuito para sempre para pequenas equipes compartilharem contas com segurança e gerenciarem usuários."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Pague uma vez, proteja suas senhas e identidade para sempre."
@@ -5554,10 +5630,6 @@
         "Não foi possível mover ${ count } item para a lixeira",
         "Não foi possível mover ${ count } itens para a lixeira"
       ],
-      "${ count } item failed to be decrypted": [
-        "Erro ao descriptografar ${ count } item",
-        "Erro ao descriptografar ${ count } itens"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } item movido",
         "${ numberOfItems } itens movidos"
@@ -5584,9 +5656,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Como este documento estava em uma pasta compartilhada, somente o proprietário da pasta pode restaurá-lo"
-      ],
-      "Cannot load next page": [
-        "Não foi possível carregar a próxima página"
       ],
       "Document deleted permanently": [
         "Documento excluído permanentemente"
@@ -5907,6 +5976,9 @@
         "${ PASS_BASIC_VAULTS } cofre por usuário",
         "${ PASS_BASIC_VAULTS } cofres por usuário"
       ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "O ${ passBasicPlanTitle } é gratuito. Sua conta continua ativa. Suas senhas, chaves de acesso e notas ficam seguras no seu cofre, prontas para o preenchimento automático."
+      ],
       "Activity log": [
         "Registro de atividade"
       ],
@@ -5919,8 +5991,14 @@
       "File attachments (up to 10GB)": [
         "Anexar arquivos (até 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Nenhum ${ DARK_WEB_MONITORING_NAME }"
+      ],
       "No policy management": [
         "Nenhum gerenciamento de política"
+      ],
+      "No reporting": [
+        "Nenhum relatório"
       ],
       "Team policies": [
         "Políticas de equipe"
@@ -6880,6 +6958,9 @@
       ]
     },
     "Subscription change warning": {
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Para Google Play: basta iniciar sessão na sua conta da Play Store e pressionar ${ subscriptions }."
+      ],
       "Got it": [
         "Entendido"
       ],
@@ -7054,6 +7135,9 @@
       ],
       "Are you sure?": [
         "Você tem certeza?"
+      ],
+      "Are you trying to sign in?": [
+        "Você está tentando iniciar sessão?"
       ],
       "Cancel subscription?": [
         "Cancelar assinatura?"
@@ -7316,6 +7400,9 @@
       "Sign out": [
         "Encerrar sessão"
       ],
+      "Sign-in blocked": [
+        "Início de sessão bloqueado"
+      ],
       "Simplify email distribution": [
         "Simplifique a distribuição dos e-mails"
       ],
@@ -7419,6 +7506,9 @@
       "Change shared item settings": [
         "Alterar configurações de itens compartilhados"
       ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Crie uma frase de recuperação para poder recuperar seus dados caso esqueça sua senha."
+      ],
       "Generate a recovery phrase to protect your account against data loss.": [
         "Gere uma frase de recuperação para proteger sua conta contra a perda de dados."
       ],
@@ -7433,6 +7523,9 @@
       ],
       "Shared with end-to-end encryption": [
         "Compartilhado com criptografia de ponta a ponta"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Alguns dos seus dados estão bloqueados. Use um método de recuperação para desbloqueá-los."
       ],
       "This link has expired. Please extend expiration date": [
         "Este link expirou. Estenda a data de validade"

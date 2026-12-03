@@ -88,12 +88,6 @@
       "Change sort order": [
         "Alterar a ordem de classificação"
       ],
-      "characters": [
-        "carateres"
-      ],
-      "characters out of": [
-        "caracteres de"
-      ],
       "Chat with us": [
         "Converse connosco"
       ],
@@ -343,8 +337,14 @@
       "Next month": [
         "Mês seguinte"
       ],
+      "No, it wasn't me": [
+        "Não, não fui eu"
+      ],
       "No, thanks": [
         "Não, obrigado"
+      ],
+      "Not now": [
+        "Agora não"
       ],
       "OK": [
         "Aceitar"
@@ -444,6 +444,9 @@
       ],
       "Restoring...": [
         "A restaurar..."
+      ],
+      "review your active sessions": [
+        "reveja as suas sessões ativas"
       ],
       "Save": [
         "Guardar"
@@ -644,11 +647,8 @@
       "Word count": [
         "Contador de palavra"
       ],
-      "words": [
-        "palavras"
-      ],
-      "words out of": [
-        "palavras de"
+      "Yes, it was me": [
+        "Sim, fui eu"
       ]
     },
     "Addon": {
@@ -2483,9 +2483,6 @@
       "No file data was received. Please try again.": [
         "Não foram recebidos dados do ficheiro. Por favor, tente novamente."
       ],
-      "No valid address found": [
-        "Nenhum endereço válido encontrado"
-      ],
       "Not a valid number": [
         "O número não é válido."
       ],
@@ -2497,9 +2494,6 @@
       ],
       "Operation failed, try again later": [
         "Operação falhou, tente novamente mais tarde"
-      ],
-      "Organization key is not decrypted": [
-        "A chave da organização não está encriptada."
       ],
       "Part of the file appears to be corrupted": [
         "Parte do ficheiro parece estar corrompida"
@@ -2783,18 +2777,27 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
+        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
+        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
       ],
       "Security key": [
         "Chave de segurança"
+      ],
+      "Touch your security key to continue.": [
+        "Toque no seu código de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -2885,6 +2888,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicação"
+      ],
       "Domain": [
         "Domínio"
       ],
@@ -2893,6 +2899,9 @@
       ],
       "Password ends with": [
         "A palavra-passe termina com"
+      ],
+      "Time": [
+        "Hora"
       ],
       "Username": [
         "Nome de utilizador"
@@ -2908,6 +2917,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicações de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3193,12 +3205,6 @@
       "Failing signatures will be re-signed by you": [
         "As assinaturas com falha serão assinadas novamente por si"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "O ficheiro \"${ name }\" foi eliminado durante a transferência."
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "A pasta \"${ link.name }\" foi eliminada durante a transferência."
-      ],
       "Forgot password?": [
         "Esqueceu-se da palavra-passe?"
       ],
@@ -3252,6 +3258,9 @@
       ],
       "In restrictive countries": [
         "Nos países com restrições"
+      ],
+      "Initializing…": [
+        "A inicializar…"
       ],
       "Internet connection lost": [
         "Ligação à Internet perdida"
@@ -3464,6 +3473,9 @@
       "Show table of contents": [
         "Mostrar tabela de conteúdos"
       ],
+      "Sign-in approved": [
+        "Autenticação aprovada"
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Algumas edições demoram mais do que o esperado para sincronizar."
       ],
@@ -3570,6 +3582,9 @@
       "Undo successful": [
         "A ação foi desfeita."
       ],
+      "Unknown app": [
+        "Aplicação desconhecida"
+      ],
       "Update recent documents": [
         "Atualizar os documentos recentes"
       ],
@@ -3590,6 +3605,9 @@
       ],
       "View only": [
         "Ver apenas"
+      ],
+      "View request": [
+        "Ver pedido"
       ],
       "VPN IP": [
         "IP da VPN"
@@ -3832,6 +3850,9 @@
       "Browser version": [
         "Versão do navegador"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrado"
+      ],
       "can edit": [
         "pode editar"
       ],
@@ -3912,6 +3933,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Autenticador A2F integrado"
+      ],
+      "Let our AI help with this request": [
+        "Deixe que a nossa AI ajude com este pedido"
       ],
       "Log in or sign up ": [
         "Iniciar sessão ou registar-se "
@@ -4175,11 +4199,13 @@
       "5x Plus usage": [
         "5x mais utilização Plus"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Acesso à API, com um crédito de ${ credit } por mês"
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API, com ${ credits } crédito por mês",
+        "Acesso à API, com ${ credits } créditos por mês"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acesso à API, com um crédito de ${ credit } por mês por utilizador"
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por utilizador",
+        "Acesso à API, com ${ credits } créditos por mês por utilizador"
       ],
       "Everything in Basic, and:": [
         "Tudo o que está incluído no plano Básico, e:"
@@ -4593,7 +4619,7 @@
         "Acordo de tratamento de dados do RGPD"
       ],
       "Generate emails with a prompt": [
-        "Gere e-mails com um prompt"
+        "Gerar ''e-mails'' com uma instrução"
       ],
       "Group management (coming soon)": [
         "Gestão de grupos (em breve)"
@@ -4741,6 +4767,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Pastas, etiquetas e filtros ilimitados"
+      ],
+      "Unlimited items": [
+        "Itens ilimitados"
       ],
       "Unlimited labels": [
         "Etiquetas ilimitadas"
@@ -5192,10 +5221,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" renomeado"
       ],
-      "${ count } item failed to be decrypted": [
-        "Erro ao desencriptar ${ count } item",
-        "Erro ao desencriptar ${ count } itens"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } item movido",
         "${ numberOfItems } itens movidos"
@@ -5219,9 +5244,6 @@
       ],
       "Access updated": [
         "O acesso foi atualizado."
-      ],
-      "Cannot load next page": [
-        "Não é possível carregar a página seguinte."
       ],
       "Document deleted permanently": [
         "Documento eliminado para sempre"
@@ -6469,6 +6491,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store, depois selecione ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Para Google Play: inicie a sessão na sua conta da Play Store, depois pressione ${ subscriptions }."
+      ],
       "Got it": [
         "Entendido"
       ],
@@ -6481,6 +6509,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gere a sua subscrição em ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Controle as suas subscrições na Google Play e Apple App Store"
+      ],
       "Subscriptions": [
         "Subscrições"
       ],
@@ -6489,6 +6520,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "O seu plano foi adquirido através de uma aplicação iOS. Por isso, para fazer alterações ao seu plano ou atualizar os seus dados de pagamento, terá de ir à Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Os seus planos foram adquiridos através das aplicações Android e iOS. Por isso, para efetuar alterações aos seus planos ou atualizar os seus dados de pagamento, terá de aceder à loja que utilizou para cada plano."
       ]
     },
     "subscription downgrading info": {
@@ -6643,6 +6677,9 @@
       ],
       "Are you sure?": [
         "Tem a certeza?"
+      ],
+      "Are you trying to sign in?": [
+        "Está a tentar registar-se"
       ],
       "Cancel subscription?": [
         "Cancelar subscrição?"
@@ -6892,6 +6929,9 @@
       ],
       "Sign out": [
         "Terminar sessão"
+      ],
+      "Sign-in blocked": [
+        "Autenticação bloqueada"
       ],
       "Simplify email distribution": [
         "Simplifique a distribuição de e-mails"

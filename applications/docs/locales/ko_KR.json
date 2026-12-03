@@ -82,12 +82,6 @@
       "Change sort order": [
         "정렬 순서 변경"
       ],
-      "characters": [
-        "자"
-      ],
-      "characters out of": [
-        "개의 글자들 다음 중에서:"
-      ],
       "Chat with us": [
         "채팅으로 문의하기"
       ],
@@ -333,6 +327,9 @@
       ],
       "No, thanks": [
         "아니요, 괜찮아요"
+      ],
+      "Not now": [
+        "다음에"
       ],
       "OK": [
         "확인"
@@ -633,12 +630,6 @@
       ],
       "Word count": [
         "단어 개수"
-      ],
-      "words": [
-        "개 (단어)"
-      ],
-      "words out of": [
-        "개의 단어들 다음 중에서:"
       ]
     },
     "Addon": {
@@ -2504,9 +2495,6 @@
       "No file data was received. Please try again.": [
         "수신된 데이터가 없습니다. 다시 시도하세요."
       ],
-      "No valid address found": [
-        "유효한 주소를 찾을 수 없습니다"
-      ],
       "Not a valid number": [
         "유효하지 않은 번호"
       ],
@@ -2518,9 +2506,6 @@
       ],
       "Operation failed, try again later": [
         "작업에 실패했습니다. 나중에 다시 시도하세요."
-      ],
-      "Organization key is not decrypted": [
-        "조직 키는 해독되지 않았습니다"
       ],
       "Part of the file appears to be corrupted": [
         "파일 일부가 손상되었을 가능성이 있습니다"
@@ -3202,12 +3187,6 @@
       "Failing signatures will be re-signed by you": [
         "실패한 서명이 사용자로 재서명됩니다."
       ],
-      "File \"${ name }\" was deleted during download": [
-        "파일 \"${ name }\"는 다은로드 도중 삭제되었습니다"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "폴더 \"${ link.name }\"가 다운로드 도중에 삭제되었습니다"
-      ],
       "Forgot password?": [
         "비밀번호를 잊으셨나요?"
       ],
@@ -3267,6 +3246,9 @@
       ],
       "In restrictive countries": [
         "제한적인 국가에서 사용시"
+      ],
+      "Initializing…": [
+        "초기화 중…"
       ],
       "Internet connection lost": [
         "인터넷 연결 없음"
@@ -3851,6 +3833,9 @@
       ],
       "Browser version": [
         "브라우저 버전"
+      ],
+      "Built-in 2FA authenticator": [
+        "내장형 2단계 인증기"
       ],
       "can edit": [
         "편집 가능"
@@ -5171,9 +5156,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "현재 문서가 공유된 폴더에 있으므로 폴더의 소유자만 복원할 수 있습니다."
-      ],
-      "Cannot load next page": [
-        "다음 페이지 불러오기 실패"
       ],
       "Document moved to trash": [
         "문서가 휴지통으로 이동되었습니다"

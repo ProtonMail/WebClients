@@ -76,12 +76,6 @@
       "Change sort order": [
         "Ubah susunan pengurutan"
       ],
-      "characters": [
-        "karakter"
-      ],
-      "characters out of": [
-        "karakter dari"
-      ],
       "Chat with us": [
         "Mengobrol dengan kami"
       ],
@@ -327,6 +321,9 @@
       ],
       "No, thanks": [
         "Tidak, terima kasih"
+      ],
+      "Not now": [
+        "Tidak sekarang"
       ],
       "OK": [
         "OK"
@@ -621,12 +618,6 @@
       ],
       "Word count": [
         "Jumlah kata"
-      ],
-      "words": [
-        "kata"
-      ],
-      "words out of": [
-        "kata dari"
       ]
     },
     "Addon": {
@@ -2336,14 +2327,8 @@
       "Missing signature": [
         "Tanda tangan hilang"
       ],
-      "No valid address found": [
-        "Tidak ada alamat valid yang ditemukan"
-      ],
       "Not a valid number": [
         "Nomor telepon tidak valid"
-      ],
-      "Organization key is not decrypted": [
-        "Kunci organisasi tidak didekripsi"
       ],
       "Passwords do not match": [
         "Kata sandi tidak sesuai"
@@ -2902,12 +2887,6 @@
       "Failing signatures will be re-signed by you": [
         "Tanda tangan yang gagal akan ditandatangani ulang oleh Anda"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "File \"${ name }\" telah dihapus pada saat pengunduhan sedang berlangsung"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Folder \"${ link.name }\" telah dihapus pada saat pengunduhan sedang berlangsung"
-      ],
       "Forgot password?": [
         "Lupa kata sandi?"
       ],
@@ -2955,6 +2934,9 @@
       ],
       "In restrictive countries": [
         "Di negara dengan pembatasan yang ketat"
+      ],
+      "Initializing…": [
+        "Memulai…"
       ],
       "Internet connection lost": [
         "Koneksi internet terputus"
@@ -3512,6 +3494,9 @@
       ],
       "Browser version": [
         "Versi peramban"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autentikator 2FA terintegrasi"
       ],
       "can edit": [
         "dapat menyunting"
@@ -4791,9 +4776,6 @@
       ],
       "Access updated": [
         "Akses telah diperbarui"
-      ],
-      "Cannot load next page": [
-        "Halaman selanjutnya tidak dapat dimuat"
       ],
       "Document moved to trash": [
         "Dokumen dipindahkan ke tempat sampah"

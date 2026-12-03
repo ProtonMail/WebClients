@@ -88,12 +88,6 @@
       "Change sort order": [
         "Αλλαγή σειράς ταξινόμησης"
       ],
-      "characters": [
-        "χαρακτήρες"
-      ],
-      "characters out of": [
-        "χαρακτήρες από"
-      ],
       "Chat with us": [
         "Επικοινωνήστε μαζί μας"
       ],
@@ -355,8 +349,14 @@
       "Next month": [
         "Επόμενος μήνας"
       ],
+      "No, it wasn't me": [
+        "Όχι, δεν ήμουν εγώ"
+      ],
       "No, thanks": [
         "Όχι, ευχαριστώ"
+      ],
+      "Not now": [
+        "Όχι τώρα"
       ],
       "OK": [
         "ΟΚ"
@@ -462,6 +462,9 @@
       ],
       "Restoring...": [
         "Γίνεται επαναφορά..."
+      ],
+      "review your active sessions": [
+        "ελέγξτε τις ενεργές συνεδρίες σας"
       ],
       "Save": [
         "Αποθήκευση"
@@ -665,11 +668,8 @@
       "Word count": [
         "Καταμέτρηση λέξεων"
       ],
-      "words": [
-        "λέξεις"
-      ],
-      "words out of": [
-        "λέξεις από"
+      "Yes, it was me": [
+        "Ναι, ήμουν εγώ"
       ]
     },
     "Addon": {
@@ -2477,6 +2477,9 @@
       "Failed to get inviter keys": [
         "Αποτυχία λήψης κλειδιών προσκλητού"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Η εισαγωγή του εγγράφου απέτυχε λόγω μη υποστηριζόμενης μορφής αρχείου."
+      ],
       "Failed to load 'My files' folder": [
         "Αποτυχία φόρτωσης του φακέλου \"Τα αρχεία μου\""
       ],
@@ -2580,9 +2583,6 @@
       "No file data was received. Please try again.": [
         "Δεν ελήφθησαν δεδομένα αρχείου. Δοκιμάστε ξανά."
       ],
-      "No valid address found": [
-        "Δεν βρέθηκε έγκυρη διεύθυνση"
-      ],
       "Not a valid number": [
         "Μη έγκυρος αριθμός"
       ],
@@ -2594,9 +2594,6 @@
       ],
       "Operation failed, try again later": [
         "Η λειτουργία απέτυχε, δοκιμάστε ξανά αργότερα"
-      ],
-      "Organization key is not decrypted": [
-        "Το κλειδί οργανισμού δεν είναι αποκρυπτογραφημένο"
       ],
       "Part of the file appears to be corrupted": [
         "Μέρος του αρχείου φαίνεται να είναι κατεστραμμένο"
@@ -3057,6 +3054,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Εφαρμογή"
+      ],
       "Domain": [
         "Τομέας"
       ],
@@ -3065,6 +3065,9 @@
       ],
       "Password ends with": [
         "Ο κωδικός πρόσβασης τελειώνει με"
+      ],
+      "Time": [
+        "Ώρα"
       ],
       "Username": [
         "Όνομα Χρήστη"
@@ -3080,6 +3083,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3138,6 +3144,10 @@
       "${ planName } expires today.": [
         "Το ${ planName } λήγει σήμερα."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας.",
+        "${ requestCount } νέες συνδέσεις στον ${ BRAND_NAME } λογαριασμό σας χρειάζονται την έγκρισή σας."
+      ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } επιλεγμένο",
         "${ selection.selectedIds.length } επιλεγμένα"
@@ -3170,11 +3180,23 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Λαμβάνετε ${ referrerRewardAmount }** σε πιστώσεις για κάθε φίλο που εγγράφεται."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Μία νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Μια νέα έκδοση του ${ DOCS_APP_NAME } είναι διαθέσιμη."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Μια νέα έκδοση του ${ DOCS_APP_NAME } είναι διαθέσιμη. Ανανεώστε τη σελίδα για να ανοίξετε το έγγραφο."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ένας αριθμός τηλεφώνου μπορεί να χρησιμοποιηθεί μόνο για την επαλήθευση ενός λογαριασμού ${ BRAND_NAME }"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Μια ασφαλής σύνδεση είναι απαραίτητη όταν εργάζεστε εξ αποστάσεως. Ένα VPN προστατεύει εταιρικά δεδομένα από απειλές στον κυβερνοχώρο και διατηρεί την εργασία σας ιδιωτική."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Έγινε μια προσπάθεια σύνδεσης στον λογαριασμό σας ${ BRAND_NAME } χρησιμοποιώντας τον κωδικό πρόσβασής σας. Επιβεβαιώστε ότι ήσασταν εσείς για να συνεχίσετε."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Χρήστης νοείται ένας λογαριασμός συσχετισμένος με μοναδικό όνομα χρήστη, θυρίδα και πρόσωπο"
@@ -3190,6 +3212,9 @@
       ],
       "Accept/decline": [
         "Αποδοχή/απόρριψη"
+      ],
+      "Accepting invitation…": [
+        "Αποδοχή πρόσκλησης…"
       ],
       "Ad targeting": [
         "Στόχευση διαφημίσεων"
@@ -3217,6 +3242,9 @@
       ],
       "Author is not provided on public link": [
         "Ο συγγραφέας δεν παρέχεται σε δημόσιο σύνδεσμο"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Με βάση το ερώτημά σας, ένας βοηθός Τεχνητής Νοημοσύνης μπορεί να σας ζητήσει περισσότερες πληροφορίες ή να σας παράσχει μια λύση πριν σας μεταφέρει σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Πριν αιτηθείτε νέο κωδικό επαλήθευσης, ελέγξτε τον φάκελό σας Ενοχλητικά και ότι η ${ strong } είναι η σωστή διεύθυνση."
@@ -3254,14 +3282,14 @@
       "characters without spaces": [
         "χαρακτήρες χωρίς κενά"
       ],
+      "Checking invitations…": [
+        "Έλεγχος προσκλήσεων…"
+      ],
       "Choose a plan that works best for you.": [
         "Επιλέξτε το πλάνο που σας ταιριάζει καλύτερα."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Κάντε κλικ στην επιλογή \"Αίτηση νέου κωδικού\" για να σταλεί ένας νέος κωδικός επαλήθευσης στο ${ strong }. Εάν αυτός ο αριθμός τηλεφώνου είναι εσφαλμένος, κάντε κλικ στο \"Επεξεργασία\" για να τον διορθώσετε."
-      ],
-      "Comments are not available yet": [
-        "Τα σχόλια δεν είναι ακόμα διαθέσιμα"
       ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Συνδεθείτε στο ${ VPN_APP_NAME } για ιδιωτική περιήγηση"
@@ -3271,6 +3299,9 @@
       ],
       "Converting document...": [
         "Μετατροπή εγγράφου..."
+      ],
+      "Converting document…": [
+        "Μετατροπή εγγράφου…"
       ],
       "Copied to clipboard": [
         "Αντιγράφηκε στο πρόχειρο"
@@ -3405,12 +3436,6 @@
       "Failing signatures will be re-signed by you": [
         "Οι υπογραφές που δε λείπουν θα υπογράφονται εκ νέου από εσάς"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Το αρχείο \"${ name }\" διαγράφηκε κατά τη λήψη"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Ο φάκελος \"${ link.name }\" διαγράφηκε κατά τη λήψη"
-      ],
       "Forgot password?": [
         "Ξεχάσατε τον κωδικό πρόσβασης;"
       ],
@@ -3470,6 +3495,9 @@
       ],
       "In restrictive countries": [
         "Σε περιοριστικές χώρες"
+      ],
+      "Initializing…": [
+        "Προετοιμασία…"
       ],
       "Internet connection lost": [
         "Απώλεια σύνδεσης στο διαδίκτυο"
@@ -3558,6 +3586,9 @@
       ],
       "New": [
         "Νέο"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Δεν παρέχεται έγγραφο στη διεύθυνση URL. Επιστρέψτε στο ${ DRIVE_APP_NAME } και επιλέξτε ένα έγγραφο."
@@ -3712,6 +3743,12 @@
       "Show table of contents": [
         "Εμφάνιση πίνακα περιεχομένων"
       ],
+      "Sign-in approved": [
+        "Η σύνδεση εγκρίθηκε"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Επειδή κάποιος άλλος μπορεί να γνωρίζει τον κωδικό πρόσβασής σας, αλλάξτε τον τώρα και ${ reviewSessions } για να βεβαιωθείτε ότι κανένας άλλος δεν έχει πρόσβαση."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Ο συγχρονισμός ορισμένων αλλαγών διαρκεί περισσότερο από τον αναμενόμενο."
       ],
@@ -3779,6 +3816,9 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Οι εκτεθειμένες πληροφορίες διέρρευσαν από μια υπηρεσία τρίτου μέρους. Οι πληροφορίες του λογαριασμού σας ${ BRAND_NAME } παραμένουν ασφαλείς και κρυπτογραφημένες. ${ learnMoreLink }"
       ],
+      "The file could not be loaded.": [
+        "Δεν ήταν δυνατή η φόρτωση του αρχείου."
+      ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
         "Η διεύθυνση URL που εισαγάγατε φαίνεται να έχει αντιγραφεί εσφαλμένα από το Slack. Κατά την αντιγραφή μεγάλων συνδέσμων από το Slack, κάντε δεξί κλικ στον σύνδεσμο και, στη συνέχεια, επιλέξτε \"Αντιγραφή συνδέσμου\" αντί να αντιγράψετε απευθείας το περικομμένο κείμενο του URL."
       ],
@@ -3830,6 +3870,9 @@
       "This message will be presented again later": [
         "Αυτό το μήνυμα θα εμφανιστεί ξανά αργότερα"
       ],
+      "This sign-in request is no longer pending": [
+        "Αυτό το αίτημα σύνδεσης δε βρίσκεται πλέον σε εκκρεμότητα"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Αυτός ο μοναδικός κωδικός μπορεί να χρησιμοποιηθεί από ιστότοπους και ISP (internet service providers) για τη σύνδεση της τοποθεσίας και του ιστορικού περιήγησής σας με τη συσκευή σας."
       ],
@@ -3860,6 +3903,9 @@
       "Undo successful": [
         "Επιτυχής αναίρεση"
       ],
+      "Unknown app": [
+        "Άγνωστη εφαρμογή"
+      ],
       "Update recent documents": [
         "Ενημέρωση πρόσφατων εγγράφων"
       ],
@@ -3880,6 +3926,9 @@
       ],
       "View only": [
         "Ανάγνωση μόνο"
+      ],
+      "View request": [
+        "Προβολή αίτησης"
       ],
       "VPN IP": [
         "VPN IP"
@@ -4140,6 +4189,9 @@
       "Browser version": [
         "Έκδοση προγράμματος περιήγησης"
       ],
+      "Built-in 2FA authenticator": [
+        "Ενσωματωμένη εφαρμογή ταυτοποίησης 2FA"
+      ],
       "can edit": [
         "μπορεί να επεξεργαστεί"
       ],
@@ -4235,6 +4287,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Ενσωματωμένος ελεγκτής 2FA"
+      ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
       ],
       "Loading": [
         "Φόρτωση"
@@ -4522,11 +4577,13 @@
       "5x Plus usage": [
         "5 φορές περισσότερη χρήση"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Πρόσβαση σε API, με πίστωση ${ credit } ανά μήνα"
+      "API access, with ${ credits } credit a month": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις τον μήνα"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Πρόσβαση σε API, με πίστωση ${ credit } ανά μήνα για κάθε χρήστη"
+      "API access, with ${ credits } credit a month per user": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση ανά χρήστη τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις ανά χρήστη τον μήνα"
       ],
       "Everything in Basic, and:": [
         "Τα πάντα στο Basic, και:"
@@ -5121,6 +5178,9 @@
       "Unlimited folders, labels, and filters": [
         "Απεριόριστοι φάκελοι, ετικέτες και φίλτρα"
       ],
+      "Unlimited items": [
+        "Απεριόριστα στοιχεία"
+      ],
       "Unlimited labels": [
         "Απεριόριστες ετικέτες"
       ],
@@ -5578,10 +5638,6 @@
         "Δεν ήταν δυνατή η μετακίνηση ${ count } στοιχείου στον κάδο απορριμμάτων",
         "Δεν ήταν δυνατή η μετακίνηση ${ count } στοιχείων στον κάδο απορριμμάτων"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } αντικείμενο απέτυχε να αποκρυπτογραφηθεί",
-        "${ count } αντικείμενα απέτυχαν να αποκρυπτογραφηθούν"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } στοιχείο μετακινήθηκε",
         "${ numberOfItems } στοιχεία μετακινήθηκαν"
@@ -5608,9 +5664,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Επειδή αυτό το έγγραφο βρισκόταν σε έναν κοινόχρηστο φάκελο, μόνο ο κάτοχος του φακέλου μπορεί να το επαναφέρει"
-      ],
-      "Cannot load next page": [
-        "Η επόμενη σελίδα απέτυχε να φορτωθεί"
       ],
       "Document deleted permanently": [
         "Το έγγραφο διαγράφηκε οριστικά"
@@ -6913,6 +6966,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Για το Apple App Store: συνδεθείτε στον λογαριασμό σας στο Apple App Store και, στη συνέχεια, επιλέξτε ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Για το Google Play: συνδεθείτε στον λογαριασμό σας στο Play Store και, στη συνέχεια, πατήστε ${ subscriptions }."
+      ],
       "Got it": [
         "Το κατάλαβα"
       ],
@@ -6925,6 +6984,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Διαχείριση της συνδρομής σας στο ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Διαχειριστείτε τις συνδρομές σας στο Google Play και στο Apple App Store"
+      ],
       "Subscriptions": [
         "Συνδρομές"
       ],
@@ -6933,6 +6995,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Το πλάνο σας αγοράστηκε χρησιμοποιώντας μια εφαρμογή iOS. Επομένως, για να κάνετε αλλαγές στο πλάνο σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Τα πλάνα σας αγοράστηκαν μέσω των εφαρμογών για Android και iOS. Επομένως, για να κάνετε αλλαγές στα πλάνα σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο κατάστημα που χρησιμοποιήσατε για το κάθε πλάνο."
       ]
     },
     "subscription downgrading info": {
@@ -7087,6 +7152,9 @@
       ],
       "Are you sure?": [
         "Είστε σίγουρος/η;"
+      ],
+      "Are you trying to sign in?": [
+        "Προσπαθείτε να συνδεθείτε;"
       ],
       "Cancel subscription?": [
         "Ακύρωση συνδρομής;"
@@ -7348,6 +7416,9 @@
       ],
       "Sign out": [
         "Αποσύνδεση"
+      ],
+      "Sign-in blocked": [
+        "Η σύνδεση αποκλείστηκε"
       ],
       "Simplify email distribution": [
         "Απλοποιήστε τη διανομή μηνυμάτων ηλεκτρονικού ταχυδρομείου"
