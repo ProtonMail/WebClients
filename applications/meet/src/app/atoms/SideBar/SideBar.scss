@@ -1,6 +1,6 @@
 .meet-side-bar {
 	border-radius: var(--border-radius-xxl);
-	box-shadow: 0 0.5rem 2.5rem 0 #00000029;
+	box-shadow: var(--shadow-md);
 	background-color: var(--background-card);
 
 	&:focus {
@@ -26,7 +26,7 @@
 	&.side-bar-transparent-header {
 		z-index: 2;
 		backdrop-filter: blur(5px);
-		background: linear-gradient(0deg, rgb(40 36 62 / 0) 0%, #28243e 100%);
+		background: linear-gradient(0deg, transparent 0%, var(--background-card) 100%);
 	}
 }
 

@@ -1,6 +1,6 @@
 .meeting-info-wrapper {
 	background-color: var(--background-alpha-weak);
-	border: 1px solid #ffffff05;
+	border: 1px solid var(--border-alpha-weak);
 	font-weight: 500 !important;
 
 	.time-cell {
@@ -24,7 +24,7 @@
 	background-color: var(--background-alpha-weak);
 
 	&--warning {
-		border-color: rgb(255 151 97 / 0.08);
-		background-color: rgb(255 151 97 / 0.14);
+		border-color: color-mix(in srgb, var(--signal-warning) 8%, transparent);
+		background-color: color-mix(in srgb, var(--signal-warning) 14%, transparent);
 	}
 }

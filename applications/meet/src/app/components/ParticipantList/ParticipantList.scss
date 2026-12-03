@@ -14,7 +14,7 @@
 		inset-inline: 0;
 		z-index: 1;
 		padding-block-end: 0;
-		background: linear-gradient(180deg, #28243e 0%, rgb(40 36 62 / 0) 100%);
+		background: linear-gradient(180deg, var(--background-card) 0%, transparent 100%);
 		backdrop-filter: blur(5px);
 	}
 }
@@ -28,7 +28,7 @@
 	}
 
 	&::-webkit-scrollbar-thumb {
-		background-color: rgb(255 255 255 / 0.2);
+		background-color: var(--background-alpha-strong);
 		border-radius: 3px;
 	}
 }
