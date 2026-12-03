@@ -2184,8 +2184,8 @@ importers:
         specifier: 0.1.2
         version: 0.1.2(@protontech/drive-sdk@0.24.0(@protontech/crypto@2.2.0(@types/node@26.6.6)(@typescript/typescript6@6.0.2)))(@types/react@18.3.31)(immer@11.2.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@proton-docs/realtime-sdk':
-        specifier: 0.21.0
-        version: 0.21.0(@types/node@26.6.6)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
+        specifier: 0.21.7
+        version: 0.21.7(@types/node@26.6.6)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       '@proton/account':
         specifier: workspace:^
         version: link:../../packages/account
@@ -18375,8 +18375,8 @@ packages:
       react: ^18.3.1
       react-dom: ^18.3.1
 
-  '@proton-docs/realtime-sdk@0.21.0':
-    resolution: {integrity: sha256-2fY29HKCSZwWqjiRlw8HFEkQMkpnRcHTnkjqohk+NT0=}
+  '@proton-docs/realtime-sdk@0.21.7':
+    resolution: {integrity: sha256-JpFlmBGJrxTE75cDkacGBfOAiYypaq3OjXm9VVg1lik=}
     peerDependencies:
       yjs: ^13.5.0
 
@@ -36149,7 +36149,7 @@ snapshots:
       - '@types/react'
       - immer
 
-  '@proton-docs/realtime-sdk@0.21.0(@types/node@26.6.6)(@typescript/typescript6@6.0.2)(yjs@13.6.27)':
+  '@proton-docs/realtime-sdk@0.21.7(@types/node@26.6.6)(@typescript/typescript6@6.0.2)(yjs@13.6.27)':
     dependencies:
       '@protontech/crypto': 2.2.0(@types/node@26.6.6)(@typescript/typescript6@6.0.2)
       fflate: 0.8.3
