@@ -1,7 +1,7 @@
 import { Provider } from 'react-redux';
 
 import { configureStore } from '@reduxjs/toolkit';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 
 import { SpotlightSources, layoutReducer, setSpotlightSource } from '@proton/meet/store/slices/layoutSlice';
 import { screenShareStatusReducer } from '@proton/meet/store/slices/screenShareStatusSlice';
@@ -10,8 +10,10 @@ import {
     setIsRemoteWhiteboardOpen,
     whiteboardReducer,
 } from '@proton/meet/store/slices/whiteboardSlice';
+import type { WhiteboardSync } from '@proton/meet/whiteboard/types';
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
 
+import { endWhiteboardSession, setWhiteboardSession } from '../../../hooks/whiteboard/whiteboardSession';
 import { MoreMenuSheet } from './MoreMenuSheet';
 
 const mocks = vi.hoisted(() => ({
@@ -69,6 +71,10 @@ describe('More options whiteboard entry', () => {
         flags.isWhiteboardEnabled = true;
     });
 
+    afterEach(() => {
+        act(() => endWhiteboardSession());
+    });
+
     it('is listed right after Share screen', () => {
         renderSheet();
 
@@ -92,6 +98,15 @@ describe('More options whiteboard entry', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Close whiteboard' }));
 
         expect(mocks.closeWhiteboard).toHaveBeenCalledTimes(1);
+    });
+
+    it('opens the board the participant closed while nobody else has it open', () => {
+        setWhiteboardSession({ sync: {} as WhiteboardSync, WhiteboardEditor: () => <div />, dispose: vi.fn() });
+        renderSheet();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Open whiteboard' }));
+
+        expect(mocks.openWhiteboard).toHaveBeenCalledTimes(1);
     });
 
     it.each([
