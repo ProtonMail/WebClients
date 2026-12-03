@@ -1829,6 +1829,9 @@
       ],
       "Total": [
         "總共"
+      ],
+      "Total for ${ cycle } month": [
+        "${ cycle } 個月總計"
       ]
     },
     "Collapsible tooltip": {
@@ -3746,9 +3749,6 @@
       "No contacts found to import": [
         "沒有找到聯絡人可以匯入"
       ],
-      "No drive found to import": [
-        "找不到可匯入的雲端硬碟"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "沒有找到電子郵件可以匯入 - 該帳號沒有收件匣"
       ],
@@ -3772,9 +3772,6 @@
       ],
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "部份群組無聯絡人：${ noContactGroupList }"
-      ],
-      "Organization key is not decrypted": [
-        "組織金鑰未解密"
       ],
       "Password is required": [
         "密碼為必填"
@@ -4556,6 +4553,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "應用程式"
+      ],
       "Contacts": [
         "聯絡人"
       ],
@@ -4579,6 +4579,9 @@
       ],
       "Security Center": [
         "安全中心"
+      ],
+      "Time": [
+        "時間"
       ],
       "Username": [
         "使用者名稱"
@@ -5501,6 +5504,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "正在把你的資料從 ${ fromEmail } 匯入至 ${ toEmail }。"
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "自 ${ fromEmail } 匯入您的資料。"
+      ],
       "In restrictive countries": [
         "在受限制的國家"
       ],
@@ -6049,6 +6055,9 @@
       ],
       "Try new ${ BRAND_NAME } features, updates and products before they are released to the public. This will reload the application": [
         "在它們公開前，嘗試新的 ${ BRAND_NAME } 功能，更新與產品。這將會重新載入應用程式"
+      ],
+      "Unknown app": [
+        "不明的應用程式"
       ],
       "Upgrade anytime to bring over the rest": [
         "隨時升級以匯入其餘內容"
@@ -6657,6 +6666,9 @@
       ],
       "BTC amount": [
         "比特幣金額"
+      ],
+      "Built-in 2FA authenticator": [
+        "內建雙重驗證驗證器"
       ],
       "Calendar": [
         "行事曆"
@@ -10769,9 +10781,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "我們的系統將不再以此付款方法自動向您收費，惟您的訂購授權仍會在繳款單週期屆滿時續約。若您想降級或更改您的訂購授權，您仍需於繳款單週期完結前自行辦妥。再者，若您忘記手動進行付款，且所有付款方法的自動付款都已停用，我們可能會降級您的帳號，將導致失去許多功能。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "我們的系統將不再以此付款方法自動向您收費，惟您的訂購授權仍會在繳款單週期屆滿時續約。若您想降級或更改您的訂購授權，您仍需於繳款單週期完結前自行辦妥。我們無法自動為您降級，因為若您已超過免費方案的儲存空間配額，或是在使用其它付款功能，我們無法為您自動刪除檔案、電子郵件或其它資料。若您停用自動付款，請記得在到期日之前繳付您下一張訂購授權帳單，以免帳號被暫停。"
       ]
     },
     "Subscription saving": {

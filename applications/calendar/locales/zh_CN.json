@@ -353,6 +353,9 @@
       "Done": [
         "完成"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "降级至 ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "下载"
       ],
@@ -653,6 +656,9 @@
       "No, I won't attend": [
         "不，我不会参加"
       ],
+      "No, it wasn't me": [
+        "不是我本人"
+      ],
       "No, thanks": [
         "不，谢谢"
       ],
@@ -775,6 +781,9 @@
       ],
       "Resume indexing": [
         "恢复索引"
+      ],
+      "review your active sessions": [
+        "查看您的活跃会话"
       ],
       "Save": [
         "保存"
@@ -1040,6 +1049,9 @@
       "Yes, I'll attend": [
         "是，我将参加"
       ],
+      "Yes, it was me": [
+        "是我本人"
+      ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "您不能发送超过 ${ maxAttachments } 个联系人的 vCard 文件"
       ],
@@ -1116,6 +1128,9 @@
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME } 写作助手（适用于 ${ quantity } 位用户）"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME } 写作助手席位"
+      ],
       "${ price } per dedicated server": [
         "${ price } 每个专用服务器"
       ],
@@ -1136,6 +1151,9 @@
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME } 席位"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } 个 ${ LUMO_SHORT_APP_NAME } 写作助手席位"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } 个 ${ MEET_APP_NAME } 许可证"
@@ -3801,9 +3819,6 @@
       "No contacts found to import": [
         "未找到可导入的联系人"
       ],
-      "No drive found to import": [
-        "未找到要导入的云端硬盘"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "未找到可导入的邮件——账户无收件箱"
       ],
@@ -3827,9 +3842,6 @@
       ],
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "某个/些群组没有联系人：${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "机构密钥尚未解密"
       ],
       "Password is required": [
         "密码必须填写"
@@ -4631,6 +4643,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "应用"
+      ],
       "Contacts": [
         "通讯录"
       ],
@@ -4655,6 +4670,9 @@
       "Security Center": [
         "安全中心"
       ],
+      "Time": [
+        "时间"
+      ],
       "Username": [
         "用户名"
       ]
@@ -4668,6 +4686,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 应用"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5018,6 +5039,9 @@
       "${ contactsLength } contact": [
         "${ contactsLength } 位联系人"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 天"
+      ],
       "${ firstItems } and ${ lastItem }": [
         "${ firstItems } 和 ${ lastItem }"
       ],
@@ -5068,6 +5092,9 @@
       ],
       "${ providerFoldersNumLocalized } label found in Gmail": [
         "已在 Gmail 中找到 ${ providerFoldersNumLocalized } 个标签"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有 ${ requestCount } 次新的登录需要您批准。"
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "已选择 ${ selectedCalendarsTotal }/${ providerCalendars.length } 份日历"
@@ -5138,11 +5165,17 @@
       "A cancellation email will be sent to the event participants. Would you like to delete this event?": [
         "您将向活动参与者发送一封取消邮件。您确定想要删除此日程吗？"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有新的登录需要您批准。"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "每个手机号只能用于验证一个 ${ BRAND_NAME } 账户"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "远程办公时，安全连接是必不可少的第一道防线。VPN 不仅能帮助企业数据抵御网络威胁，更能为您的日常工作构筑隐私屏障，让敏感信息始终处于加密保护之中。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "有人使用您的密码尝试登录您的 ${ BRAND_NAME } 账户。请确认是您本人以继续。"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "一个用户即一个关联了单一用户名、邮箱和自然人的账户"
@@ -5597,6 +5630,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "将您的数据从 ${ fromEmail } 导入至 ${ toEmail }。"
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "正在从 ${ fromEmail } 导入您的数据。"
+      ],
       "In restrictive countries": [
         "在网络受限的国家"
       ],
@@ -5740,6 +5776,9 @@
       ],
       "No contacts added yet": [
         "尚未添加联系人"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "此登录没有可用的设备或位置详情。仅当您此刻正在登录时才确认。"
       ],
       "No email address": [
         "无邮箱地址"
@@ -5972,6 +6011,12 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "分享此页面，让其他人可以预约您日历中的时间。您可以在侧边栏的“预约页面”下找到并编辑它。"
       ],
+      "Sign-in approved": [
+        "登录已批准"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "由于其他人可能知道您的密码，请立即更改密码，并 ${ reviewSessions }，以确保他人无法访问。"
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "某些国家/地区会屏蔽或限制访问某些网站。Proton VPN 能够帮助您突破网络审查，同时保护您的网络活动和身份隐私。"
       ],
@@ -6098,6 +6143,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "这意味着您的互联网服务提供商和您访问的网站都无法将您的个人身份信息与在线行为相关联。"
       ],
+      "This sign-in request is no longer pending": [
+        "此登录请求已不再等待处理"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "这段独特的识别码可能会被网站和互联网服务提供商（ISP）利用，将您的地理位置和浏览历史记录与您的设备相关联，从而导致您的隐私信息被追踪。"
       ],
@@ -6121,6 +6169,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "为了防止垃圾邮件和滥用行为，请进行人机验证。"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "为帮助保障账户安全，请先确认确实是您本人再继续。"
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "为了帮助您记住密码，我们会要求您定期输入密码，后续提醒频率会逐渐降低。"
@@ -6158,6 +6209,9 @@
       "UnionPay logo": [
         "UnionPay 标志"
       ],
+      "Unknown app": [
+        "未知应用"
+      ],
       "Upgrade anytime to bring over the rest": [
         "随时升级以迁移剩余内容"
       ],
@@ -6184,6 +6238,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "版本号已成功复制"
+      ],
+      "View request": [
+        "查看请求"
       ],
       "Visa Secure logo": [
         "Visa Secure 图标"
@@ -6289,6 +6346,9 @@
       ],
       "Writing assistant": [
         "写作助手"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "写作助手席位已停止售卖。"
       ],
       "Yearly": [
         "每年"
@@ -6413,6 +6473,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "您的 ${ plan } 订阅将被替换为 ${ PASS_SHORT_APP_NAME } Lifetime。订阅的差价将计入您的账户。${ PASS_SHORT_APP_NAME } 终身优惠没有续订价格，只需一次性付款即可终身访问 ${ PASS_SHORT_APP_NAME }。"
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "您的访问权限即将受到限制。${ subscribeLink } 以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益，或 ${ downgradeLink }。"
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "您的账户有逾期未支付的账单，很快将被限制使用。${ payInvoiceLink }"
       ],
@@ -6451,6 +6514,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "您的免费试用已成功转换为月度订阅。您的续订日期是 ${ nextBillingDate }。"
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "您的免费试用将在 ${ daysRemainingText } 后结束。请在 ${ trialEndsOnFormatted } 前 ${ subscribeLink }，以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益。"
       ],
       "Your information was found on ${ displayedDate }": [
         "您的信息在 ${ displayedDate } 找到"
@@ -6697,6 +6763,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 账户密码"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } 用户名"
       ],
@@ -6783,6 +6852,9 @@
       ],
       "BTC amount": [
         "比特币金额"
+      ],
+      "Built-in 2FA authenticator": [
+        "内置 2FA 验证器"
       ],
       "Calendar": [
         "日历"
@@ -7011,6 +7083,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "若您有任何日程冲突、会迟到或无法等待的活动，请让其他人了解。"
+      ],
+      "Let our AI help with this request": [
+        "让我们的 AI 协助处理此请求"
       ],
       "Location": [
         "位置"
@@ -7522,6 +7597,67 @@
         "启用 ${ reason }"
       ]
     },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2 倍基础版用量"
+      ],
+      "5x Plus usage": [
+        "5 倍 Plus 用量"
+      ],
+      "Everything in Basic, and:": [
+        "包含基础版的所有功能，以及："
+      ],
+      "Everything in Free, and:": [
+        "包含免费版的所有功能，以及："
+      ],
+      "Everything in Plus, and:": [
+        "包含 Plus 的所有功能，以及："
+      ],
+      "Extended image generation": [
+        "扩展图像生成"
+      ],
+      "Includes:": [
+        "包含："
+      ],
+      "Limited image generation": [
+        "有限的图像生成"
+      ],
+      "Limited messages and chat history": [
+        "有限的消息和聊天记录"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "有限的技能、项目和计划任务"
+      ],
+      "Maximum image generation": [
+        "图像生成数量上限最高"
+      ],
+      "Maximum Skills and Projects": [
+        "技能与项目数量上限最高"
+      ],
+      "More image generation": [
+        "更多图像生成"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "更多的技能、项目和计划任务"
+      ],
+      "More usage": [
+        "更多用量"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "适合编程与开发"
+      ],
+      "For everyday chats": [
+        "适合日常聊天"
+      ],
+      "For getting more done": [
+        "助您高效完成更多工作"
+      ]
+    },
     "Mail import summary": {
       "Import all messages from ${ itemsToImportCount } folder and label them as": [
         "导入 ${ itemsToImportCount } 个文件夹中的所有邮件并加标签"
@@ -7910,6 +8046,9 @@
       ],
       "${ n } custom email domain": [
         "${ n } 个自有域名"
+      ],
+      "${ n } device": [
+        "${ n } 台设备"
       ],
       "${ n } email address": [
         "${ n } 个邮箱地址"
@@ -8396,6 +8535,9 @@
       "For next-level password management and identity protection.": [
         "体验更高等级的密码管理与身份保护。"
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小团队永久免费，可安全共享账户并管理用户。"
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "仅需一次支付，即可永久保护您的密码和身份。"
       ],
@@ -8455,11 +8597,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }：通过端到端加密确保日程安全。包括支持自定义日历、日历共享等功能。"
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }：创建、编辑端到端加密文档并实时协作。"
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }：使用加密云存储保护您的文件。包括自动同步、加密文件共享等功能。"
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }：采用端到端加密技术守护您的邮件安全。支持自有域名、15 个邮箱地址、无限量的 Hide-my-email 别名等高级功能。"
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }：创建、编辑端到端加密表格并实时协作。"
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }：访问被屏蔽的内容，私密浏览。包括 ${ serversAndCountries }、最快 VPN 速度、访问全球流媒体服务、恶意软件和广告拦截器、快速 BitTorrent 下载等。"
@@ -9214,9 +9362,29 @@
         "${ upsellPlanTitle } 套餐"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "确认降级"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "继续使用 ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } 个用户账户"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "每位用户 ${ PASS_BASIC_DEVICES } 台设备"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最多 ${ PASS_BASIC_MAX_USERS } 个席位"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "每位用户 ${ PASS_BASIC_VAULTS } 个保险库"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } 免费。您的账户保持活跃。您的密码、通行密钥和笔记都安全保存在保险库中，随时可自动填充。"
       ],
       "Activity log": [
         "活动日志"
@@ -9230,8 +9398,34 @@
       "File attachments (up to 10GB)": [
         "文件附件 (最大 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "无 ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "无策略管理"
+      ],
+      "No reporting": [
+        "没有报告"
+      ],
       "Team policies": [
         "团队政策"
+      ],
+      "Unlimited devices": [
+        "无限设备"
+      ],
+      "Unlimited seats": [
+        "无限席位"
+      ],
+      "Unlimited vaults": [
+        "无限保险库"
+      ],
+      "You'll lose access to:": [
+        "您将失去以下内容的访问权限："
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "降级至 ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -10969,9 +11163,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "我们的系统将不再使用此付款方式自动扣款，但您的订阅仍会在计费周期结束时自动续订。如果您希望降级或更改订阅，您仍需在当前计费周期结束前手动操作。此外，如果您忘记手动付款且所有付款方式的自动支付均已禁用，我们可能会自动将您的账户降级，这将导致多项功能失效。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "我们的系统将不再使用此支付方式自动扣费，但您的订阅仍会在当前结算周期结束时续订。如果您想降级或更改订阅，仍需在结算周期结束前自行操作。我们无法为您自动降级，因为如果您超出免费套餐的存储配额或正在使用其他付费功能，我们无法自动删除您的文件、邮件或其他数据。如果您关闭自动支付，请记得在到期日前支付下一期的订阅账单，以免账户被暂停使用。"
       ]
     },
     "Subscription saving": {
@@ -11396,6 +11587,9 @@
       "Are you sure?": [
         "是否确定？"
       ],
+      "Are you trying to sign in?": [
+        "您正在尝试登录吗？"
+      ],
       "Auto-deletion is active": [
         "自动删除已启用"
       ],
@@ -11425,6 +11619,9 @@
       ],
       "Cannot create more Booking pages": [
         "无法创建更多预约页面"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Card verification": [
         "银行卡验证"
@@ -11921,11 +12118,17 @@
       "Sign out": [
         "登出"
       ],
+      "Sign-in blocked": [
+        "登录已被阻止"
+      ],
       "Simplify email distribution": [
         "简化电子邮件分发"
       ],
       "Simplify password management": [
         "简化密码管理"
+      ],
+      "Special offer": [
+        "特别优惠"
       ],
       "Start a new import": [
         "开始导入"
@@ -12119,6 +12322,12 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "添加数据恢复方式，以便在忘记密码时解锁您的数据。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "添加密保邮箱或手机号，以便在忘记密码时重置密码。"
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "“自动”表示使用编辑区中指定的格式，“纯文本”则表示向此人发送的邮件一律使用纯文本。"
       ],
@@ -12127,6 +12336,9 @@
       ],
       "Change start date to unselect": [
         "将开始日期更改为取消选择"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "创建恢复短语，以便在忘记密码时恢复您的数据。"
       ],
       "Customize import to reduce the number of folders": [
         "自定义导入，减少文件夹数量。"
@@ -12155,6 +12367,9 @@
       "Encrypted data with verified digital signature": [
         "已加密并验证数字签名"
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "生成恢复短语，保护您的账户免遭数据丢失。"
+      ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail会自动对某些电子邮件（如社交或促销）进行分类。 您可以选择这些电子邮件导入的位置。"
       ],
@@ -12179,6 +12394,9 @@
       "Show side panel": [
         "显示侧边栏"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "您的部分数据已锁定，请使用恢复方式解锁。"
+      ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "系统子文件夹在 ${ MAIL_APP_NAME } 中将作为独立的文件夹显示"
       ],
@@ -12202,6 +12420,12 @@
       ],
       "Version 6 OpenPGP key": [
         "第 6 版 OpenPGP 密钥"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "您的恢复文件已过期。请下载新的恢复文件，以便仍能恢复您的数据。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的恢复短语已过期。请获取新的恢复短语，以便仍能恢复您的数据。"
       ]
     },
     "tooltip": {
@@ -12316,6 +12540,71 @@
       ],
       "Open in a new tab": [
         "在新标签页中打开"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "每位用户 ${ devicesPerUser } 台设备"
+      ],
+      "${ storage } shared": [
+        "共享 ${ storage }"
+      ],
+      "10 years": [
+        "10 年"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "更高容量层级的 ${ VPN_APP_NAME } 服务器：每台服务器的共享人数大幅减少，且使用 ${ BRAND_NAME } 自有的 IP 地址。在可用的情况下，快速连接会自动选择它们。"
+      ],
+      "Calendars": [
+        "日历"
+      ],
+      "Custom email domains": [
+        "自定义邮箱域名"
+      ],
+      "Email addresses": [
+        "邮箱地址"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email 别名"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "新增 ${ BRAND_NAME } 服务，无需额外付费"
+      ],
+      "Password vaults": [
+        "密码保险库"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "高级版 Mail、Calendar、Drive 和 Pass"
+      ],
+      "Previous versions": [
+        "先前版本"
+      ],
+      "Storage": [
+        "存储空间"
+      ],
+      "Subscribers only": [
+        "仅限订阅者"
+      ],
+      "Ultra servers": [
+        "Ultra 服务器"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra 服务器，专为您保留"
+      ],
+      "Unlimited": [
+        "无限制"
+      ],
+      "Up to ${ limit }": [
+        "最多 ${ limit }"
+      ],
+      "Users": [
+        "用户"
+      ],
+      "VPN devices at once": [
+        "同时连接的 VPN 设备数"
       ]
     },
     "VPN B2B cancellation reason": {

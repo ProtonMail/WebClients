@@ -671,6 +671,9 @@
       "No, I won't attend": [
         "Nie, nebudem sa zúčastňovať"
       ],
+      "No, it wasn't me": [
+        "Nie, nie som to ja"
+      ],
       "No, thanks": [
         "Nie, ďakujem"
       ],
@@ -793,6 +796,9 @@
       ],
       "Resume indexing": [
         "Obnoviť indexovanie"
+      ],
+      "review your active sessions": [
+        "skontrolujte svoje aktívne relácie"
       ],
       "Save": [
         "Uložiť"
@@ -1057,6 +1063,9 @@
       ],
       "Yes, I'll attend": [
         "Áno, budem sa zúčastňovať"
+      ],
+      "Yes, it was me": [
+        "Áno, som to ja"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Nemôžete odoslať vCard súbory viac ako ${ maxAttachments } kontaktu",
@@ -1711,7 +1720,7 @@
         "${ name } zatiaľ na pozvánku neodpovedal(a)"
       ],
       "${ name } tentatively accepted the invitation": [
-        "${ name } predbežne prijal(a) pozvanie"
+        "${ name } predbežne prijíma pozvánku"
       ],
       "This event has been canceled": [
         "Táto udalosť bola zrušená"
@@ -3933,9 +3942,6 @@
       "No contacts found to import": [
         "Neboli nájdené žiadne kontakty na import"
       ],
-      "No drive found to import": [
-        "Nenašiel sa žiadny disk na import"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Neboli nájdené žiadne emaily na import - účet nemá priečinok Doručená pošta"
       ],
@@ -3965,9 +3971,6 @@
         "Niektoré skupny nemajú žiadne kontakty: ${ noContactGroupList } ",
         "Niektoré skupny nemajú žiadne kontakty: ${ noContactGroupList } ",
         "Niektoré skupny nemajú žiadne kontakty: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "Kľúč organizácie nie je dešifrovaný"
       ],
       "Password is required": [
         "Heslo je požadované"
@@ -4814,6 +4817,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplikácia"
+      ],
       "Contacts": [
         "Kontakty"
       ],
@@ -4838,6 +4844,9 @@
       "Security Center": [
         "Centrum zabezpečenia"
       ],
+      "Time": [
+        "Čas"
+      ],
       "Username": [
         "Používateľské meno"
       ]
@@ -4854,6 +4863,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5315,6 +5327,12 @@
         "${ providerFoldersNumLocalized } nájdených štítkov v G maile",
         "${ providerFoldersNumLocalized } nájdených štítkov v G maile"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nové prihlásenia do vášho účtu ${ BRAND_NAME } vyžadujú vaše schválenie.",
+        "${ requestCount } nového prihlásenia do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nových prihlásení do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } z ${ providerCalendars.length } kalendára",
         "${ selectedCalendarsTotal } z ${ providerCalendars.length } kalendárov",
@@ -5402,11 +5420,17 @@
       "A cancellation email will be sent to the event participants. Would you like to delete this event?": [
         "Účastníkom udalosti bude zaslaný email o zrušení. Naozaj chcete túto udalosť zmazať?"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Telefónne číslo možno použiť iba na overenie jedného účtu ${ BRAND_NAME }"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Bezpečné pripojenie je pri práci na diaľku nevyhnutné. VPN chráni firemné údaje pred kybernetickými hrozbami a udržiava vašu prácu v súkromí."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Niekto sa pokúsil prihlásiť do vášho účtu ${ BRAND_NAME } pomocou vášho hesla. Ak chcete pokračovať, potvrďte, že ste to boli vy."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Používateľ je účet spojený s jedným používateľským menom, poštovou schránkou a osobou"
@@ -5885,6 +5909,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importujú sa vaše údaje z ${ fromEmail } do ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importujú sa vaše údaje z ${ fromEmail }."
+      ],
       "In restrictive countries": [
         "V krajinách s reštriktívnym režimom"
       ],
@@ -6028,6 +6055,9 @@
       ],
       "No contacts added yet": [
         "Zatiaľ neboli pridané žiadne kontakty"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Pre toto prihlásenie nie sú k dispozícii žiadne podrobnosti o zariadení ani lokalite. Potvrďte ho, iba ak sa práve teraz prihlasujete."
       ],
       "No email address": [
         "Žiadna emailová adresa"
@@ -6266,6 +6296,12 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "Zdieľajte túto stránku, aby si ostatní mohli rezervovať čas vo vašom kalendári. Môžete ju nájsť a upraviť v bočnom paneli v časti Rezervačné stránky."
       ],
+      "Sign-in approved": [
+        "Prihlásenie bolo schválené"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Keďže vaše heslo môže poznať niekto iný, ihneď ho zmeňte a ${ reviewSessions }, aby ste mali istotu, že k účtu nemá prístup nikto iný."
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Niektoré vlády blokujú alebo obmedzujú prístup na určité webové stránky. VPN pomáha obísť cenzúru a zároveň zachováva súkromie vašich aktivít a identity."
       ],
@@ -6395,6 +6431,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "To znamená, že poskytovateľ internetových služieb a navštívené webové lokality nemôžu spájať vaše osobné údaje s vašou online aktivitou."
       ],
+      "This sign-in request is no longer pending": [
+        "Táto žiadosť o prihlásenie už nečaká na vybavenie"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Tento jedinečný kód môžu webové stránky a poskytovatelia internetových služieb (ISP) použiť na prepojenie vašej polohy a histórie prehliadania s vaším zariadením"
       ],
@@ -6458,6 +6497,9 @@
       "UnionPay logo": [
         "Logo UnionPay"
       ],
+      "Unknown app": [
+        "Neznáma aplikácia"
+      ],
       "Upgrade anytime to bring over the rest": [
         "Kedykoľvek si môžete zvýšiť úroveň a preniesť aj zvyšok"
       ],
@@ -6484,6 +6526,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Číslo verzie bolo úspešne skopírované do schránky"
+      ],
+      "View request": [
+        "Zobraziť žiadosť"
       ],
       "Visa Secure logo": [
         "Visa Secure logo"
@@ -7123,6 +7168,9 @@
       "BTC amount": [
         "Suma BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Zabudovaný 2FA autentifikátor"
+      ],
       "Calendar": [
         "Kalendár"
       ],
@@ -7350,6 +7398,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "Dajte ostatným vedieť, ak máte konflikt, meškáte alebo nemôžete čakať na udalosť."
+      ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
       ],
       "Location": [
         "Poloha"
@@ -7876,12 +7927,6 @@
       ],
       "5x Plus usage": [
         "5-násobné využitie Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Prístup k API s kreditom ${ credit } na mesiac"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Prístup k API s kreditom ${ credit } na mesiac na používateľa"
       ],
       "Everything in Basic, and:": [
         "Všetko z plánu Basic a navyše:"
@@ -8787,6 +8832,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Neobmedzené množstvo priečinkov, štítkov a filtrov"
+      ],
+      "Unlimited items": [
+        "Neobmedzený počet položiek"
       ],
       "Unlimited labels": [
         "Neobmedzený počet štítkov"
@@ -10349,7 +10397,7 @@
         "Pridať popis"
       ],
       "Add location": [
-        "Pridať polohu"
+        "Pridať lokalitu"
       ],
       "Add participants": [
         "Pridať účastníkov"
@@ -11781,9 +11829,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Náš systém vám už nebude automaticky účtovať poplatky pomocou tohto spôsobu platby, ale vaše predplatné sa na konci fakturačného cyklu aj tak obnoví. Ak chcete prejsť na nižšiu verziu alebo zmeniť svoje predplatné, musíte to urobiť sami pred koncom fakturačného obdobia. Okrem toho, ak zabudnete uskutočniť manuálnu platbu a automatické platby sú deaktivované pre všetky spôsoby platby, môže vám byť automaticky ponížená verzia vášho účtu, čo povedie k strate mnohých funkcií."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Náš systém vám už nebude automaticky účtovať poplatky pomocou tohto spôsobu platby, ale vaše predplatné sa na konci fakturačného cyklu stále obnoví. Ak chcete zmeniť svoje predplatné alebo prejsť na nižší plán, musíte to urobiť sami pred koncom fakturačného obdobia. Nemôžeme vás automaticky presunúť na nižší plán, pretože ak ste prekročili kvótu úložiska bezplatného plánu alebo používate iné platené funkcie, nemôžeme za vás automaticky vymazať súbory, emaily alebo iné údaje. Ak zakážate automatické platby, nezabudnite uhradiť ďalšiu faktúru za predplatné pred dátumom splatnosti, aby ste predišli pozastaveniu účtu."
       ]
     },
     "Subscription saving": {
@@ -12209,7 +12254,7 @@
         "Pridať platobnú kartu"
       ],
       "Add event location": [
-        "Pridať miesto udalosti"
+        "Pridajte lokalitu udalosti"
       ],
       "Add event title": [
         "Pridať názov udalosti"
@@ -12252,6 +12297,9 @@
       ],
       "Are you sure?": [
         "Ste si istí?"
+      ],
+      "Are you trying to sign in?": [
+        "Pokúšate sa prihlásiť?"
       ],
       "Auto-deletion is active": [
         "Automatické mazanie je aktívne"
@@ -12789,6 +12837,9 @@
       ],
       "Sign out": [
         "Odhlásiť sa"
+      ],
+      "Sign-in blocked": [
+        "Prihlásenie bolo zablokované"
       ],
       "Simplify email distribution": [
         "Zjednodušte distribúciu emailov"

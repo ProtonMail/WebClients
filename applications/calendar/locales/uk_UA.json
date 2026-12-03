@@ -476,6 +476,9 @@
       "Go to today": [
         "Перейти до сьогоднішнього дня"
       ],
+      "Google Drive": [
+        "Google Диск"
+      ],
       "Got it": [
         "Зрозуміло"
       ],
@@ -1175,6 +1178,12 @@
       ],
       "Domains": [
         "Домени"
+      ],
+      "Managed Service Provider": [
+        "Постачальник керованих сервісів"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Організації з додатком Managed Service Provider можуть створювати дочірні організації та керувати ними."
       ],
       "Servers": [
         "Сервери"
@@ -1892,6 +1901,9 @@
         "${ users } користувачів",
         "${ users } користувача"
       ],
+      "Amount due": [
+        "Сума до сплати"
+      ],
       "Subtotal": [
         "Проміжний підсумок"
       ],
@@ -1903,6 +1915,12 @@
       ],
       "Total": [
         "Усього"
+      ],
+      "Total for ${ cycle } month": [
+        "Разом за ${ cycle } місяць",
+        "Разом за ${ cycle } місяці",
+        "Разом за ${ cycle } місяців",
+        "Разом за ${ cycle } місяців"
       ]
     },
     "Collapsible tooltip": {
@@ -3604,6 +3622,9 @@
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } – ваше ім'я користувача. Щоб створити ${ emailAddress }, відкрийте Налаштування > Особистість й адреси > Короткий домен (pm.me)"
       ],
+      "A contact with this email address already exists": [
+        "Контакт із цією адресою електронної пошти вже існує"
+      ],
       "A group with this name already exists": [
         "Група з такою назвою вже існує"
       ],
@@ -3672,6 +3693,9 @@
       ],
       "Content search cannot be enabled. Please restart the application or clear data.": [
         "Неможливо ввімкнути пошук вмісту. Перезапустіть програму або очистьте дані."
+      ],
+      "Could not grant access to the organization key": [
+        "Не вдалося надати доступ до ключа організації"
       ],
       "Decryption error: Decryption of this event's content failed.": [
         "Помилка розшифрування: Не вдалося розшифрувати вміст цієї події."
@@ -3856,9 +3880,6 @@
       "No contacts found to import": [
         "Не знайдено контактів для імпортування"
       ],
-      "No drive found to import": [
-        "Не знайдено диска для імпортування"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Не знайдено електронних листів для імпортування - обліковий запис не має вхідних"
       ],
@@ -3888,9 +3909,6 @@
         "В деяких групах немає контактів: ${ noContactGroupList }",
         "В деяких групах немає контактів: ${ noContactGroupList }",
         "В деяких групах немає контактів: ${ noContactGroupList }"
-      ],
-      "Organization key is not decrypted": [
-        "Ключ організації не розшифровано"
       ],
       "Password is required": [
         "Пароль обов'язковий"
@@ -5277,6 +5295,9 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Ви отримуєте ${ referrerRewardAmount }** як кредит за кожного запрошеного друга, який підпишеться."
       ],
+      "1 vault per user": [
+        "1 сховище на користувача"
+      ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Гарантія повернення коштів протягом 30 днів. Ви можете скасувати покупку протягом 30 днів і звернутися до ${ customerSupportLink } для повернення коштів."
       ],
@@ -5574,6 +5595,9 @@
       "Discard changes?": [
         "Відхилити зміни?"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Знижки базуються на стандартній місячній ціні. Вашу підписку буде продовжено за стандартною річною ціною після завершення платіжного циклу."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Відкрийте для себе нові функції, які стали доступними, та почніть користуватися ними просто зараз!"
       ],
@@ -5585,6 +5609,9 @@
       ],
       "Display events for calendar ${ Name }": [
         "Показувати події для календаря ${ Name }"
+      ],
+      "Do you remember your password?": [
+        "Ви пам’ятаєте свій пароль?"
       ],
       "Don’t see anything? Remember to turn off pop-up blockers.": [
         "Нічого не відбувається? Перевірте, чи не увімкнено блокування спливних вікон."
@@ -5738,6 +5765,9 @@
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Якщо ви не можете знайти лист у вхідних повідомленнях, перевірте свою теку спаму."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Якщо ви втратили доступ до свого застосунку-автентифікатора, можете скористатися одним із 16 резервних кодів відновлення, наданих під час налаштування двофакторної автентифікації. ${ learnMoreLink }"
       ],
       "Import ${ calendarCount } of ${ totalCalendarsCount } calendar": [
         "Імпорт ${ calendarCount } з ${ totalCalendarsCount } календаря",
@@ -6372,6 +6402,9 @@
       "We use 3-D Secure to protect your payments": [
         "Ми використовуємо 3-D Secure для захисту ваших платежів"
       ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Ми перенаправимо вас до ${ IDEAL_WERO_BRAND_NAME } у новій вкладці браузера, щоб завершити цю транзакцію. Якщо ви використовуєте блокувальники спливних вікон, будь ласка, вимкніть їх, щоб продовжити."
+      ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Ми перенаправимо вас на PayPal на новій вкладці браузера для завершення цієї транзакції. Якщо ви користуєтесь блокувальниками вмісту, вимкніть їх перед продовженням."
       ],
@@ -6608,6 +6641,9 @@
       ],
       "Your files will be encrypted and then saved": [
         "Ваші файли буде зашифровано, а потім збережено"
+      ],
+      "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
+        "Ваш безоплатний пробний період закінчився. Оформіть підписку зараз, щоб доступ вашої команди не переривався, а облікові записи залишалися захищеними."
       ],
       "Your free trial was successfully converted to a ${ cycle }-month subscription. Your renewal date is ${ nextBillingDate }.": [
         "Ваш безплатний пробний період успішно переведено на передплату на ${ cycle } міс. Дата наступного поновлення — ${ nextBillingDate }."
@@ -6958,6 +6994,9 @@
       ],
       "BTC amount": [
         "Сума в BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Вбудований автентифікатор 2FA"
       ],
       "Calendar": [
         "Календар"
@@ -7594,6 +7633,9 @@
       "Pay invoice": [
         "Сплатити рахунок"
       ],
+      "Pay it": [
+        "Оплатити це"
+      ],
       "Reactivate now": [
         "Повторно активувати"
       ],
@@ -7703,12 +7745,6 @@
       ],
       "5x Plus usage": [
         "Використання 5x Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Доступ до API з щомісячним лімітом у розмірі ${ credit }"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Доступ до API з ${ credit } кредиту на місяць на кожного користувача"
       ],
       "Everything in Basic, and:": [
         "Усе, що в Basic, а також:"
@@ -8167,6 +8203,9 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } та ${ PROTON_SENTINEL_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } письмовий асистент з розширеним доступом"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } — помічник у написанні текстів з обмеженим доступом"
@@ -9048,6 +9087,11 @@
         "Підтримка ${ n } власних доменів електронної пошти"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Тепер ви маєте доступ до нового ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Note": {
       "Note:": [
         "Примітка:"
@@ -9317,6 +9361,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Остання можливість отримати знижку 80% на перший місяць ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Остання можливість отримати перший місяць ${ plan } за цією ціною."
+      ],
       "Last day to save": [
         "Останній день для заощадження"
       ],
@@ -9449,6 +9496,12 @@
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " відвідайте наш ${ helpCenterLink } або ${ contactSupportLink }."
       ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Додати спосіб оплати**, щоб і далі користуватися всіма функціями після завершення пробного періоду."
+      ],
+      "Add a payment method": [
+        "Додати спосіб оплати"
+      ],
       "Cancel anytime before ${ cancelDate }.": [
         "Скасуйте будь-коли до ${ cancelDate }."
       ],
@@ -9469,6 +9522,9 @@
       ],
       "Once your full subscription starts...": [
         "Коли почнеться дія повної передплати..."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "Ви можете скасувати протягом 30 днів і отримати пропорційне відшкодування."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Ви все одно можете скасувати передплату протягом 30 днів і отримати пропорційне відшкодування."
@@ -9709,6 +9765,9 @@
       "Billing Country": [
         "Країна платника"
       ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Переходячи, ви погоджуєтеся з нашими ${ termsLink }."
+      ],
       "Card number": [
         "Номер картки"
       ],
@@ -9750,6 +9809,9 @@
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
         "Спосіб оплати потрібен для активації передплати після закінчення пробного періоду."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Перехід на інший план неможливий з таких причин:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "Будь ласка, спочатку активуйте свою підписку, щоб зменшити кількість доповнень."
@@ -9858,6 +9920,9 @@
       "Invalid security code": [
         "Неправильний код безпеки"
       ],
+      "Please enter the account holder name": [
+        "Будь ласка, введіть ім’я власника облікового запису"
+      ],
       "Something went wrong. Please try again later.": [
         "Щось пішло не так. Будь ласка, спробуйте ще раз пізніше."
       ],
@@ -9873,12 +9938,22 @@
         "Щось пішло не так. Перевірка Google Pay не вдалася."
       ]
     },
+    "Payments.iDEAL": {
+      "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
+        "Підтверджуючи, ви уповноважуєте ${ BRAND_NAME } та Stripe, нашого постачальника платіжних послуг, стягувати майбутні платежі за вашу підписку з цього банківського рахунку за допомогою прямого дебетування SEPA, а ваш банк - списувати ці платежі. Ваш перший платіж здійснюється зараз через ${ IDEAL_WERO_BRAND_NAME }. Ваш план автоматично поновлюється, доки ви його не скасуєте; ми повідомлятимемо вас перед кожним стягненням. Щодо стягнень за прямим дебетуванням, ви можете вимагати повернення коштів від свого банку протягом 8 тижнів з дати списання, відповідно до умов вашої угоди з банком. Це не стосується платежу через ${ IDEAL_WERO_BRAND_NAME }, який ви здійснюєте зараз."
+      ]
+    },
     "Payments.info": {
       "Credit for the unused portion of your previous plan subscription": [
         "Кредит за невикористану частину передплати вашого попереднього тарифного плану"
       ],
       "Credits will be added to your balance": [
         "Кредити будуть додані до вашого балансу"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Зміна платіжної адреси може вплинути на податки в майбутніх рахунках-фактурах."
       ]
     },
     "Payments.ModificationWarning": {
@@ -9915,6 +9990,11 @@
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
         "Ціна продовження залежить від регіону виставлення рахунку та номера ПДВ."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay – картка, що закінчується на ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -11433,9 +11513,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша система більше не стягуватиме плату з використанням цього способу оплати, але ваша передплата все одно поновиться в кінці платіжного періоду. Якщо ви хочете перейти на тарифний план нижчого рівня чи змінити передплату, вам доведеться зробити це власноруч до завершення платіжного періоду. Крім того, якщо ви забудете виконати платіж вручну, а автоматична оплата буде вимкнена для всіх способів оплати, ми можемо автоматично перевести вас на тарифний план нижчого рівня, що призведе до втрати доступу до багатьох функцій."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша система більше не стягуватиме плату з використанням цього способу оплати, але вашу передплату все одно потрібно поновити в кінці платіжного періоду. Якщо ви хочете перейти на тарифний план нижчого рівня чи змінити передплату, вам доведеться зробити це власноруч до завершення платіжного періоду. Ми не можемо автоматично перевести вас на тарифний план нижчого рівня, оскільки ви перевищили обмеження безплатного сховища або використовуєте інші платні функції, і ми не можемо автоматично видаляти ваші файли, електронні листи та інші дані. Якщо ви вимкнете автоматичний платіж, обов'язково сплатіть достатню суму для продовження передплати до завершення платіжного періоду, щоб уникнути вимкнення облікового запису."
       ]
     },
     "Subscription saving": {
@@ -12445,6 +12522,9 @@
       "Simplify password management": [
         "Спростіть керування паролями"
       ],
+      "Special offer": [
+        "Спеціальна пропозиція"
+      ],
       "Start a new import": [
         "Почати новий імпорт"
       ],
@@ -12634,6 +12714,9 @@
       ]
     },
     "Tooltip": {
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Додайте резервну електронну адресу або телефон, щоб ви могли скинути пароль, якщо забудете його."
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "Автоматично означає, що для надсилання цьому користувачу використовується формат редактора. Звичайний текст означає, що повідомлення завжди перетворюватиметься у звичайний текст під час надсилання."
       ],

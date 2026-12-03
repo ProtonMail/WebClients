@@ -101,6 +101,9 @@
       "Add notification": [
         "通知を追加"
       ],
+      "Add payment method": [
+        "お支払い方法を追加"
+      ],
       "Add phone number": [
         "電話番号を追加"
       ],
@@ -136,6 +139,9 @@
       ],
       "Cancel subscription": [
         "サブスクリプションをキャンセル"
+      ],
+      "Cancel trial": [
+        "試用をキャンセル"
       ],
       "Cancel trial and pay": [
         "トライアルをキャンセルして支払う"
@@ -647,6 +653,9 @@
       "No, I won't attend": [
         "いいえ、参加しません"
       ],
+      "No, it wasn't me": [
+        "いいえ、自分ではありません"
+      ],
       "No, thanks": [
         "いいえ"
       ],
@@ -766,6 +775,9 @@
       ],
       "Resume indexing": [
         "インデックス作成"
+      ],
+      "review your active sessions": [
+        "アクティブなセッションを確認"
       ],
       "Save": [
         "保存"
@@ -1030,6 +1042,9 @@
       ],
       "Yes, I'll attend": [
         "はい、参加します"
+      ],
+      "Yes, it was me": [
+        "はい、自分です"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "${ maxAttachments }件を超える連絡先のvCardファイルを送信できません。"
@@ -3789,9 +3804,6 @@
       "No contacts found to import": [
         "インポートする連絡先が見つかりません"
       ],
-      "No drive found to import": [
-        "インポートするドライブが見つかりません"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "インポートするメールがありません - アカウントに受信箱がありません"
       ],
@@ -3815,9 +3827,6 @@
       ],
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "次のグループには連絡先が追加されていません: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "組織の鍵が復号されていません"
       ],
       "Password is required": [
         "パスワードは必須です"
@@ -4625,6 +4634,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "アプリ"
+      ],
       "Contacts": [
         "連絡先"
       ],
@@ -4649,6 +4661,9 @@
       "Security Center": [
         "セキュリティセンター"
       ],
+      "Time": [
+        "時刻"
+      ],
       "Username": [
         "ユーザー名"
       ]
@@ -4662,6 +4677,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }アプリ"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5066,6 +5084,9 @@
       "${ providerFoldersNumLocalized } label found in Gmail": [
         "${ providerFoldersNumLocalized } ラベルが Gmail に見つかりました"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } 件の新しいサインインについて、${ BRAND_NAME }アカウントへのアクセスの承認が必要です。"
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ providerCalendars.length } のうち ${ selectedCalendarsTotal } のカレンダー"
       ],
@@ -5135,11 +5156,17 @@
       "A cancellation email will be sent to the event participants. Would you like to delete this event?": [
         "取り消しメールが予定の参加者に送信されます。この予定を削除しますか？"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } アカウントへの新しいサインインについて承認が必要です。"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "電話番号は、1つの ${ BRAND_NAME } アカウントの認証にのみ使用できます。"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "リモートワークには、安全な接続が欠かせません。VPNは、企業のデータをサイバーの脅威から保護し、業務内容を秘匿いたします。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } アカウントへのサインインが、パスワードを使用して試行されました。続行するには、ご本人による操作であることを確認してください。"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "ユーザーとは、1つのユーザー名、メールボックス、人物に関連するアカウントのことです"
@@ -5594,6 +5621,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "データを ${ fromEmail } から ${ toEmail } にインポートしています。"
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail }からデータをインポートしています。"
+      ],
       "In restrictive countries": [
         "規制が厳しい国"
       ],
@@ -5737,6 +5767,9 @@
       ],
       "No contacts added yet": [
         "まだ連絡先が追加されていません"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "このサインインのデバイスや場所の詳細が確認できません。現在サインインしている場合にのみ承認してください。"
       ],
       "No email address": [
         "メールアドレスなし"
@@ -5969,6 +6002,12 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "他のお客様がお客様のカレンダーで時間を予約できるように、このページを共有してください。サイドバーの「予約ページ」で、見つけて編集できます。"
       ],
+      "Sign-in approved": [
+        "サインインを承認しました"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "他の人があなたのパスワードを知っている可能性があるため、今すぐパスワードを変更し、${ reviewSessions }して、他の誰にもアクセスできないようにしてください。"
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "一部の政府は、特定のウェブサイトへの利用をブロックまたは制限します。VPNは、お客様の活動と個人情報を秘匿し、検閲を回避するのに役立ちます。"
       ],
@@ -6095,6 +6134,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "これは、お客様のISPと利用したウェブサイトが、お客様のオンライン上の活動と個人情報を紐づけられないことを意味します。"
       ],
+      "This sign-in request is no longer pending": [
+        "このサインインのリクエストは保留中ではなくなりました"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "この固有のコードは、ウェブサイトやプロバイダ(ISP)が、位置情報や閲覧履歴をお客様のデバイスと紐づけるのに利用します。"
       ],
@@ -6158,6 +6200,9 @@
       "UnionPay logo": [
         "UnionPayのロゴ"
       ],
+      "Unknown app": [
+        "不明なアプリ"
+      ],
       "Upgrade anytime to bring over the rest": [
         "残りを持ち越すためにいつでもアップグレードできます"
       ],
@@ -6184,6 +6229,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "バージョン番号がクリップボードにコピーされました"
+      ],
+      "View request": [
+        "リクエストを表示"
       ],
       "Visa Secure logo": [
         "Visa Secure ロゴ"
@@ -6793,6 +6841,9 @@
       "BTC amount": [
         "Bitcoin 金額"
       ],
+      "Built-in 2FA authenticator": [
+        "2要素認証システム内蔵"
+      ],
       "Calendar": [
         "カレンダー"
       ],
@@ -7020,6 +7071,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "他の人に、都合が悪い場合、遅れる場合、または予定まで待てない場合を知らせましょう。"
+      ],
+      "Let our AI help with this request": [
+        "AIにこのリクエストを手伝ってもらう"
       ],
       "Location": [
         "場所"
@@ -8286,6 +8340,9 @@
       "Unlimited folders, labels, and filters": [
         "制限なしのフォルダー、ラベル、フィルター"
       ],
+      "Unlimited items": [
+        "無限のアイテム"
+      ],
       "Unlimited labels": [
         "ラベル制限なし"
       ],
@@ -9082,6 +9139,9 @@
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**それまではいつでもキャンセルできます。** トライアルが終了するまで、無料で ${ planTitle } をご利用いただけます。"
       ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**試用後に気が変わりましたか？**初回のお支払いから30日以内にキャンセルしていただくと、使用しなかった期間分の料金が返金されます。"
+      ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**正式なサブスクリプションの開始後も…** 30日以内であればキャンセルして日割り計算による返金を受けることができます。"
       ],
@@ -9548,6 +9608,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "${ IDEAL_WERO_BRAND_NAME }の確認中に問題が発生しました。"
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "何か問題が発生しました。Google Payの認証に失敗しました。"
       ]
@@ -11028,9 +11091,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションのダウングレードまたは変更をご希望の場合は、請求期間の終了前にご自身で行っていただく必要があります。さらに、手動によるお支払いをお忘れになり、自動支払いがすべての支払方法で無効になっている場合、当社はお客様のアカウントを自動ダウングレードすることがあり、これにより多くの機能が失われます。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションをダウングレードまたは変更したい場合は、請求期間の終了前にご自身で行う必要があります。無料プランのストレージ容量を超過している場合、またはその他の有料機能を使用している場合、ファイル、メール、その他のデータを自動削除できないため、自動ダウングレードはできません。自動支払いを無効にした場合は、アカウントの停止を防ぐために、期日までに次回の請求書を支払うことを忘れないでください。"
       ]
     },
     "Subscription saving": {
@@ -11454,6 +11514,9 @@
       ],
       "Are you sure?": [
         "本当によろしいですか？"
+      ],
+      "Are you trying to sign in?": [
+        "サインインしようとしていますか？"
       ],
       "Auto-deletion is active": [
         "自動削除が有効です"
@@ -11980,6 +12043,9 @@
       "Sign out": [
         "サインアウト"
       ],
+      "Sign-in blocked": [
+        "サインインをブロックしました"
+      ],
       "Simplify email distribution": [
         "メール配信を簡単に"
       ],
@@ -12181,6 +12247,12 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、データ回復オプションを追加しましょう。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "パスワードを忘れたときリセットできるよう、回復用メールアドレスまたは回復用電話番号を設定しましょう。"
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "「自動」はこのユーザーに送信する際の書式が、自動選択される事を示しています。「プレーンテキスト」は、常にプレーンテキストに変換されてメッセージが送信されることを示します。"
       ],
@@ -12189,6 +12261,9 @@
       ],
       "Change start date to unselect": [
         "開始日を未選択に変更"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、回復フレーズを生成しておきましょう。"
       ],
       "Customize import to reduce the number of folders": [
         "フォルダー数を減らすためにインポートをカスタマイズします"
@@ -12217,6 +12292,9 @@
       "Encrypted data with verified digital signature": [
         "検証済みデジタル署名付きの暗号化データ"
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "アカウントをデータの喪失から守るため、回復フレーズを生成しましょう。"
+      ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmailは「ソーシャル」や「プロモーション」など、自動的にメールを種類分けしているものがあります。各種類のメールをどこにインポートするかを選択できます。"
       ],
@@ -12241,6 +12319,9 @@
       "Show side panel": [
         "サイドパネルを表示"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "データの一部にアクセスできません。回復オプションを使用して復元しましょう。"
+      ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "システムのサブフォルダーは ${ MAIL_APP_NAME } のそれぞれのフォルダーとして表示されます"
       ],
@@ -12264,6 +12345,12 @@
       ],
       "Version 6 OpenPGP key": [
         "OpenPGPキー バージョン6"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "回復ファイルの期限が切れました。万が一の場合データを回復できるよう、新しいファイルをダウンロードしましょう。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "回復フレーズの期限が切れました。万が一の場合データを回復できるよう、新しいフレーズを設定しましょう。"
       ]
     },
     "tooltip": {

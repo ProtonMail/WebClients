@@ -480,7 +480,7 @@
         "Ves a la següent cita disponible"
       ],
       "Go to today": [
-        "Va a avui"
+        "Ves a avui"
       ],
       "Google Drive": [
         "Google Drive"
@@ -665,6 +665,9 @@
       "No, I won't attend": [
         "No, no hi assistiré"
       ],
+      "No, it wasn't me": [
+        "No, no he estat jo"
+      ],
       "No, thanks": [
         "No, gràcies"
       ],
@@ -787,6 +790,9 @@
       ],
       "Resume indexing": [
         "Continua la indexació"
+      ],
+      "review your active sessions": [
+        "reviseu les vostres sessions actives"
       ],
       "Save": [
         "Desa"
@@ -1051,6 +1057,9 @@
       ],
       "Yes, I'll attend": [
         "Sí, hi assistiré"
+      ],
+      "Yes, it was me": [
+        "Sí, he estat jo"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "No podeu enviar fitxers vCard de més d'${ maxAttachments } contacte.",
@@ -1917,8 +1926,8 @@
         "Total"
       ],
       "Total for ${ cycle } month": [
-        "Total per ${ cycle } mes",
-        "Total per ${ cycle } mesos"
+        "Total per a ${ cycle } mes",
+        "Total per a ${ cycle } mesos"
       ]
     },
     "Collapsible tooltip": {
@@ -3274,7 +3283,7 @@
         "Podeu marcar per suprimir els contactes que no voleu ni fusionar ni conservar.\nLa supressió només es farà un cop es faci clic al botó de combinació"
       ],
       "You can now send emails from ${ BRAND_NAME } using this address.": [
-        "Ara ja podeu enviar correus electrònics des de ${ BRAND_NAME } utilitzant aquesta adreça."
+        "Ara podeu enviar correus electrònics des de ${ BRAND_NAME } utilitzant aquesta adreça."
       ],
       "Your account and data recovery methods are set and 2FA is enabled.": [
         "El compte i els mètodes de recuperació de dades estan definits i el 2FA està activat."
@@ -3857,9 +3866,6 @@
       "No contacts found to import": [
         "No s'ha trobat cap contacte per importar"
       ],
-      "No drive found to import": [
-        "No s'ha trobat cap unitat per importar"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "No s'han trobat correus electrònics per a importar. El compte no té una safata d'entrada"
       ],
@@ -3885,9 +3891,6 @@
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "Un dels grups no té contactes: ${ noContactGroupList }",
         "Alguns grups no tenen contactes: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "La clau de l'organització no està desxifrada"
       ],
       "Password is required": [
         "La contrasenya és obligatòria"
@@ -4708,6 +4711,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicació"
+      ],
       "Contacts": [
         "Contactes"
       ],
@@ -4732,6 +4738,9 @@
       "Security Center": [
         "Centre de seguretat"
       ],
+      "Time": [
+        "Hora"
+      ],
       "Username": [
         "Nom d'usuari"
       ]
@@ -4746,6 +4755,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicacions de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5169,6 +5181,10 @@
         "${ providerFoldersNumLocalized } etiqueta trobada a Gmail",
         "${ providerFoldersNumLocalized } etiquetes trobades a Gmail"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació.",
+        "${ requestCount } inicis de sessió nous al vostre compte de ${ BRAND_NAME } necessiten la vostra aprovació."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } de ${ providerCalendars.length } calendari",
         "${ selectedCalendarsTotal } de ${ providerCalendars.length } calendaris"
@@ -5244,11 +5260,17 @@
       "A cancellation email will be sent to the event participants. Would you like to delete this event?": [
         "Un correu electrònic serà enviat als participants de l'esdeveniment. Voleu esborrar aquest esdeveniment?"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un número de telèfon només es pot utilitzar per verificar un sol compte de ${ BRAND_NAME }."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Una connexió segura és essencial quan es treballa a distància. Una VPN protegeix les dades de l'empresa de les amenaces cibernètiques i manté la feina privada."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "S'ha fet un intent d'inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que ha estat vostre per a continuar."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un usuari és un compte associat amb un sol nom d'usuari, una bústia de correu i una persona"
@@ -5367,6 +5389,9 @@
       "Balance from your previous subscription": [
         "Saldo de la vostra subscripció anterior"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Segons la vostra consulta, un assistent d'IA podria demanar-vos més informació o oferir-vos una solució abans de transferir-vos a un assessor humà. ${ learnMoreLink }"
+      ],
       "Based on your time zone": [
         "En funció de la vostra zona horària"
       ],
@@ -5446,7 +5471,7 @@
         "S'ha desfet l'assignació del contacte al grup ${ contactGroupName }."
       ],
       "Continue": [
-        "Continueu"
+        "Continua"
       ],
       "Copy the link to clipboard": [
         "Copia l'enllaç al porta-retalls"
@@ -5536,7 +5561,7 @@
         "Mostra els esdeveniments per al calendari ${ Name }"
       ],
       "Do you remember your password?": [
-        "Recordeu la vostra contrasenya?"
+        "Recordeu la contrasenya?"
       ],
       "Don’t see anything? Remember to turn off pop-up blockers.": [
         "No veieu res? Recordeu desactivar els bloquejadors de finestres emergents."
@@ -5711,6 +5736,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "S'estan important les vostres dades des de ${ fromEmail } a ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "S'estan important les vostres dades des de ${ fromEmail }."
+      ],
       "In restrictive countries": [
         "En països amb restriccions"
       ],
@@ -5854,6 +5882,9 @@
       ],
       "No contacts added yet": [
         "Encara no s'han afegit contactes"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hi ha cap detall disponible sobre el dispositiu ni la ubicació d'aquest inici de sessió. Confirmeu-lo només si esteu iniciant la sessió ara mateix."
       ],
       "No email address": [
         "Sense adreça de correu electrònic"
@@ -6088,6 +6119,12 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "Compartiu aquesta pàgina perquè d'altres puguin reservar temps al vostre calendari. La podreu trobar i editar a la barra lateral, a Pàgines de reserves."
       ],
+      "Sign-in approved": [
+        "S'ha aprovat l'inici de sessió"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per a assegurar-vos que ningú més hi tingui accés."
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Alguns governs bloquegen o restringeixen l'accés a determinats llocs web. Una VPN ajuda a evitar la censura mentre manté la vostra activitat i identitat privades."
       ],
@@ -6215,6 +6252,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "Això vol dir que el vostre proveïdor d'accés a internet i els llocs web que visiteu no poden connectar la informació personal amb l'activitat en línia."
       ],
+      "This sign-in request is no longer pending": [
+        "Aquesta sol·licitud d'inici de sessió ja no està pendent"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Els llocs web i els ISP (proveïdors de serveis d'internet) poden utilitzar aquest codi únic per a enllaçar la ubicació i l'historial de navegació al dispositiu."
       ],
@@ -6278,6 +6318,9 @@
       "UnionPay logo": [
         "Logo d'UnionPay"
       ],
+      "Unknown app": [
+        "Aplicació desconeguda"
+      ],
       "Upgrade anytime to bring over the rest": [
         "Milloreu el pla en qualsevol moment per portar la resta"
       ],
@@ -6304,6 +6347,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "El número de versió s'ha copiat al porta-retalls."
+      ],
+      "View request": [
+        "Mostra la sol·licitud"
       ],
       "Visa Secure logo": [
         "Logo de Visa Secure"
@@ -6411,7 +6457,7 @@
         "Assistent d'escriptura"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Les llicències d'assistent d'escriptura ja no es venen."
+        "Les llicències de l'assistent d'escriptura ja no es venen."
       ],
       "Yearly": [
         "Anual"
@@ -6925,6 +6971,9 @@
       "BTC amount": [
         "Import de BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrat"
+      ],
       "Calendar": [
         "Calendari"
       ],
@@ -7152,6 +7201,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "Feu saber als altres si teniu algun conflicte, si arribareu tard o si no podeu esperar a l'esdeveniment."
+      ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
       ],
       "Location": [
         "Ubicació"
@@ -7670,31 +7722,33 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x ús bàsic"
+        "2x l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x d'ús Plus"
+        "5x l'ús del pla Plus"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Accés a l'API, amb ${ credit } de crèdit al mes"
+      "API access, with ${ credits } credit a month": [
+        "Accés a l'API, amb ${ credits } crèdit al mes",
+        "Accés a l'API, amb ${ credits } crèdits al mes"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Accés a l'API, amb ${ credit } de crèdit al mes per usuari"
+      "API access, with ${ credits } credit a month per user": [
+        "Accés a l'API, amb ${ credits } crèdit al mes per usuari",
+        "Accés a l'API, amb ${ credits } crèdits al mes per usuari"
       ],
       "Everything in Basic, and:": [
-        "Tot el de pla Basic, i a més:"
+        "Tot el del pla Basic, i a més:"
       ],
       "Everything in Free, and:": [
-        "Tot el del Free, i:"
+        "Tot el del pla Free, i:"
       ],
       "Everything in Plus, and:": [
-        "Tot el de Plus, i a més:"
+        "Tot el del pla Plus, i:"
       ],
       "Extended image generation": [
         "Generació d'imatges ampliada"
       ],
       "Includes:": [
-        "Inclou"
+        "Inclou:"
       ],
       "Limited image generation": [
         "Generació d'imatges limitada"
@@ -7706,16 +7760,16 @@
         "Habilitats, projectes i tasques programades limitats"
       ],
       "Maximum image generation": [
-        "Generació màxima d'imatges"
+        "Màxim de generació d'imatges"
       ],
       "Maximum Skills and Projects": [
-        "Màxim d'Habilitats i Projectes"
+        "Màxim d'habilitats i projectes"
       ],
       "More image generation": [
         "Més generació d'imatges"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "Més Habilitats, Projectes i tasques programades"
+        "Més habilitats, projectes i tasques programades"
       ],
       "More usage": [
         "Més ús"
@@ -8520,6 +8574,9 @@
       "Unlimited folders, labels, and filters": [
         "Carpetes, etiquetes i filtres il·limitats"
       ],
+      "Unlimited items": [
+        "Elements il·limitats"
+      ],
       "Unlimited labels": [
         "Etiquetes il·limitades"
       ],
@@ -9204,7 +9261,7 @@
         "Última oportunitat d'aconseguir un 80% de descompte el primer mes de ${ plan }."
       ],
       "Last chance to get your first month of ${ plan } at this price.": [
-        "Última oportunitat per obtenir el primer mes de ${ plan } a aquest preu."
+        "Última oportunitat per a obtenir el primer mes de ${ plan } a aquest preu."
       ],
       "Last day to save": [
         "Últim dia per a estalviar"
@@ -9530,7 +9587,7 @@
         "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per a emplenar-se automàticament."
       ],
       "Activity log": [
         "Registre d'activitats"
@@ -9835,6 +9892,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Alguna cosa ha anat malament. Ha fallat la verificació de ${ IDEAL_WERO_BRAND_NAME }."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Alguna cosa ha anat malament. La verificació de Google Pay ha fallat."
       ]
@@ -10998,6 +11058,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+      ],
       "Got it": [
         "Entesos"
       ],
@@ -11010,6 +11076,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestioneu la vostra subscripció en ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestioneu les vostres subscripcions a Google Play i a l'App Store d'Apple"
+      ],
       "Subscriptions": [
         "Subscripcions"
       ],
@@ -11018,6 +11087,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -11351,9 +11423,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "El nostre sistema ja no us cobrarà automàticament amb aquest mètode de pagament, però la vostra subscripció es renovarà al final del cicle de facturació. Si voleu baixar de categoria o canviar la vostra subscripció, encara heu de fer-ho abans del final del període de facturació. A més, si oblideu fer un pagament manual i la facturació automàtica està desactivada per a tots els mètodes de pagament, es pot baixar la categoria del vostre compte automàticament, cosa que portarà a la pèrdua de moltes característiques."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "El nostre sistema ja no us cobrarà automàticament utilitzant aquest mètode de pagament, però la subscripció encara es renovarà al final del cicle de facturació. Si voleu canviar a un pla inferior o canviar la subscripció, haureu de fer-ho abans del final del període de facturació. No us podem canviar automàticament a un pla inferior perquè, si esteu per sobre de la quota d'emmagatzematge del pla gratuït o utilitzant altres característiques de pagament, no podem suprimir automàticament fitxers, correus electrònics o altres dades. Si desactiveu el pagament automàtic, recordeu pagar la vostra pròxima factura de subscripció abans de la data de venciment per a evitar la suspensió del compte."
       ]
     },
     "Subscription saving": {
@@ -11792,6 +11861,9 @@
       ],
       "Are you sure?": [
         "N'esteu segur?"
+      ],
+      "Are you trying to sign in?": [
+        "Esteu intentant iniciar la sessió?"
       ],
       "Auto-deletion is active": [
         "La supressió automàtica està activada."
@@ -12324,6 +12396,9 @@
       "Sign out": [
         "Tanca la sessió"
       ],
+      "Sign-in blocked": [
+        "S'ha bloquejat l'inici de sessió"
+      ],
       "Simplify email distribution": [
         "Simplifiqueu la distribució de correu electrònic"
       ],
@@ -12571,7 +12646,7 @@
         "Dades xifrades amb signatura digital verificada"
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
-        "Genereu una frase de recuperació per protegir el compte davant la pèrdua de dades."
+        "Genereu una frase de recuperació per a protegir el compte davant la pèrdua de dades."
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail classifica automàticament alguns correus electrònics com ara Social o Promocions. Podeu seleccionar on importar aquests correus electrònics."

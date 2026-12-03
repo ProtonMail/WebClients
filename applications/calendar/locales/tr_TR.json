@@ -665,6 +665,9 @@
       "No, I won't attend": [
         "Hayır, katılmayacağım"
       ],
+      "No, it wasn't me": [
+        "Hayır, ben değildim"
+      ],
       "No, thanks": [
         "Hayır, teşekkürler"
       ],
@@ -787,6 +790,9 @@
       ],
       "Resume indexing": [
         "Dizine eklemeyi sürdür"
+      ],
+      "review your active sessions": [
+        "aktif oturumlarınızı gözden geçirin"
       ],
       "Save": [
         "Kaydet"
@@ -1051,6 +1057,9 @@
       ],
       "Yes, I'll attend": [
         "Evet, katılacağım"
+      ],
+      "Yes, it was me": [
+        "Evet, bendim"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "En fazla ${ maxAttachments } kişinin vCard dosyasını gönderebilirsiniz",
@@ -3857,9 +3866,6 @@
       "No contacts found to import": [
         "İçe aktarılabilecek bir kişi kaydı bulunamadı"
       ],
-      "No drive found to import": [
-        "İçe aktarılacak bir sürücü bulunamadı"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "İçe aktarılabilecek bir e-posta bulunamadı. Bu hesabın bir Gelen kutusu yok"
       ],
@@ -3885,9 +3891,6 @@
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "Gruplardan birinde kişi yok: ${ noContactGroupList }",
         "Gruplardan bazılarında kişi yok: ${ noContactGroupList }"
-      ],
-      "Organization key is not decrypted": [
-        "Kuruluş anahtarının şifresi çözülmedi"
       ],
       "Password is required": [
         "Parolanın yazılması zorunludur"
@@ -4708,6 +4711,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Uygulama"
+      ],
       "Contacts": [
         "Kişiler"
       ],
@@ -4732,6 +4738,9 @@
       "Security Center": [
         "Güvenlik merkezi"
       ],
+      "Time": [
+        "Zaman"
+      ],
       "Username": [
         "Kullanıcı adı"
       ]
@@ -4746,6 +4755,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
+      ],
       "CAPTCHA": [
         "Güvenlik kodu"
       ],
@@ -5169,6 +5181,10 @@
         "Gmail üzerinde ${ providerFoldersNumLocalized } etiket bulundu",
         "Gmail üzerinde ${ providerFoldersNumLocalized } etiket bulundu"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } / ${ providerCalendars.length } takvim",
         "${ selectedCalendarsTotal } / ${ providerCalendars.length } takvim"
@@ -5244,11 +5260,17 @@
       "A cancellation email will be sent to the event participants. Would you like to delete this event?": [
         "Etkinlik katılımcılarına bir iptal bildirimi e-postası gönderilecek. Bu etkinliği silmek ister misiniz?"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılacak yeni bir oturum açma işlemi için onayınız gerekiyor."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Uzaktan çalışırken güvenli bir bağlantı kullanmak şarttır. VPN, şirket verilerini siber tehditlerden korur ve işinizin güvende kalmasını sağlar."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. Devam etmek için bu işlemin sizin tarafınızdan yapıldığını onaylayın."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Bir kullanıcı, tek bir kullanıcı adı, e-posta kutusu ya da kişi ile ilişkili olan bir hesaptır"
@@ -5711,6 +5733,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "${ fromEmail } verileriniz ${ toEmail } içine aktarılıyor."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail } üzerindeki verileriniz içe aktarılıyor."
+      ],
       "In restrictive countries": [
         "Kısıtlama uygulayan ülkelerde"
       ],
@@ -5854,6 +5879,9 @@
       ],
       "No contacts added yet": [
         "Henüz bir kişi eklenmemiş"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Bu oturum açma işlemi için herhangi bir aygıt veya konum bilgisi mevcut değil. Yalnızca şu anda oturum açıyorsanız bunu onaylayın."
       ],
       "No email address": [
         "E-posta adresi yok"
@@ -6088,6 +6116,12 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "Bu sayfayı paylaşarak başkalarının takviminizden randevu almasını sağlayın. Bu sayfayı kenar çubuğundaki Rezervasyon sayfaları altında bulabilir ve düzenleyebilirsiniz."
       ],
+      "Sign-in approved": [
+        "Oturum açma onaylandı"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve ${ reviewSessions } bölümünü kontrol ederek başka kimsenin erişimi olmadığından emin olun."
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Bazı devletler belirli sitelere erişimi engeller veya kısıtlar. VPN, etkinliğinizi ve kimliğinizi güvenli tutarken engellemeyi aşmanıza yardımcı olur."
       ],
@@ -6215,6 +6249,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "Bu durumda, internet hizmeti sağlayıcınız ve ziyaret ettiğiniz siteler kişisel bilgilerinizi çevrim içi etkinliğinizle ilişkilendiremez."
       ],
+      "This sign-in request is no longer pending": [
+        "Bu oturum açma isteği artık beklemede değil"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Bu benzersiz kod, siteler ve internet hizmeti sağlayıcıları tarafından konumunuzu ve tarama geçmişinizi aygıtınızla ilişkilendirmek için kullanılabilir."
       ],
@@ -6278,6 +6315,9 @@
       "UnionPay logo": [
         "UnionPay logosu"
       ],
+      "Unknown app": [
+        "Bilinmeyen uygulama"
+      ],
       "Upgrade anytime to bring over the rest": [
         "Geri kalanını getirmek için istediğiniz zaman tarifenizi yükseltebilirsiniz"
       ],
@@ -6304,6 +6344,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Sürüm numarası kopyalandı"
+      ],
+      "View request": [
+        "İsteği görüntüle"
       ],
       "Visa Secure logo": [
         "Visa Secure logosu"
@@ -6925,6 +6968,9 @@
       "BTC amount": [
         "BTC tutarı"
       ],
+      "Built-in 2FA authenticator": [
+        "Hazır iki adımlı kimlik doğrulayıcı"
+      ],
       "Calendar": [
         "Takvim"
       ],
@@ -7152,6 +7198,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "Farklı bir düşünceniz varsa, geç kalacaksanız veya etkinliği bekleyemeyecekseniz diğerlerine bildirin."
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
       ],
       "Location": [
         "Konum"
@@ -7675,11 +7724,13 @@
       "5x Plus usage": [
         "5 kat Plus kullanım"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month": [
+        "Ayda ${ credits } kredi ile API erişimi",
+        "Ayda ${ credits } kredi ile API erişimi"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Kullanıcı başına aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month per user": [
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi",
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi"
       ],
       "Everything in Basic, and:": [
         "Basic tarifesindeki her şey ve:"
@@ -8519,6 +8570,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Sınırsız sayıda klasör, etiket ve süzgeç"
+      ],
+      "Unlimited items": [
+        "Sınırsız öğe"
       ],
       "Unlimited labels": [
         "Sınırsız sayıda etiket"
@@ -9835,6 +9889,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Bir hata oluştu. ${ IDEAL_WERO_BRAND_NAME } doğrulaması başarısız oldu."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Bir sorun çıktı. Google Pay doğrulaması tamamlanamadı."
       ]
@@ -10998,6 +11055,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store için: Apple App Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğini seçin."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play için: Play Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğine basın."
+      ],
       "Got it": [
         "Anladım"
       ],
@@ -11010,6 +11073,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Aboneliğinizi ${ subscriptionManager } üzerinden yönetin"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Google Play ve Apple App Store üzerindeki aboneliklerinizi yönetin"
+      ],
       "Subscriptions": [
         "Abonelikler"
       ],
@@ -11018,6 +11084,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Tarifeniz bir iOS uygulaması kullanılarak satın alınmış. Bu nedenle, tarifenizde değişiklik yapmak ya da ödeme bilgilerinizi güncellemek için Apple App Store uygulamasını kullanmalısınız."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Tarifelerinizi Android ve iOS uygulamaları üzerinden satın almışsınız. Dolayısıyla tarifelerinizde değişiklik yapmak veya ödeme bilgilerinizi güncellemek için her bir tarife için kullandığınız mağazaya gitmeniz gerekecek."
       ]
     },
     "subscription downgrading info": {
@@ -11351,9 +11420,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Sistemimiz artık bu ödeme yöntemini kullanarak sizden otomatik olarak ücret almayacak. Ancak aboneliğiniz fatura döneminin sonunda yine de yenilenecek. Abonelik tarifenizi düşürmek ya da değiştirmek istiyorsanız, fatura dönemi sona ermeden önce bunu sizin yapmanız gerekir. Ayrıca, el ile ödeme yapmayı unutursanız ve tüm ödeme yöntemleri için otomatik ödeme kapatılmışsa, hesabınızın tarifesini otomatik olarak düşürebiliriz ve bu da birçok özelliği kaybetmenize neden olur."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Sistemimiz artık bu ödeme yöntemini kullanarak sizden otomatik olarak ücret almayacak. Ancak aboneliğiniz fatura döneminin sonunda yine de yenilenecek. Abonelik tarifenizi düşürmek ya da değiştirmek istiyorsanız, fatura dönemi sona ermeden önce bunu sizin yapmanız gerekir. Free tarifesinin depolama kotasını aşarsanız ya da diğer ücretli özellikleri kullanıyorsanız dosyaları, e-postaları veya diğer verileri sizin için otomatik olarak silemeyeceğimizden otomatik olarak tarifenizi düşüremeyiz. Otomatik ödemeyi kapatırsanız, hesabın askıya alınmasını önlemek için bir sonraki faturanızı son ödeme tarihinden önce el ile ödemeyi unutmayın."
       ]
     },
     "Subscription saving": {
@@ -11792,6 +11858,9 @@
       ],
       "Are you sure?": [
         "Emin misiniz?"
+      ],
+      "Are you trying to sign in?": [
+        "Oturum açmaya mı çalışıyorsunuz?"
       ],
       "Auto-deletion is active": [
         "Otomatik silme özelliği açık"
@@ -12323,6 +12392,9 @@
       ],
       "Sign out": [
         "Oturumu kapat"
+      ],
+      "Sign-in blocked": [
+        "Oturum açma engellendi"
       ],
       "Simplify email distribution": [
         "E-posta dağıtımını kolaylaştırın"
