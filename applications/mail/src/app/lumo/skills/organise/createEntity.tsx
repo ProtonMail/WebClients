@@ -20,6 +20,7 @@ import { LABEL_TYPE, MAX_FOLDER_NESTING_LEVEL, ROOT_FOLDER } from '@proton/share
 import type { Folder } from '@proton/shared/lib/interfaces/Folder';
 
 import { assertNotDefaultFolder } from '../../helpers/defaultFolders';
+import { EntityKind, assertNameFree } from '../../helpers/entityNames';
 import { resolveTypedId } from '../../helpers/references';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 
@@ -44,11 +45,9 @@ export interface CreatedEntityResult {
     parent?: { reference: string; name: string };
 }
 
-type EntityKind = 'folder' | 'label';
-
 const ENTITY_DEFAULTS: Record<EntityKind, { Type: LABEL_TYPE; Notify: number }> = {
-    folder: { Type: LABEL_TYPE.MESSAGE_FOLDER, Notify: 1 },
-    label: { Type: LABEL_TYPE.MESSAGE_LABEL, Notify: 0 },
+    [EntityKind.FOLDER]: { Type: LABEL_TYPE.MESSAGE_FOLDER, Notify: 1 },
+    [EntityKind.LABEL]: { Type: LABEL_TYPE.MESSAGE_LABEL, Notify: 0 },
 };
 
 /**
@@ -90,6 +89,24 @@ const assertParentCanNest = (parentFolderID: string, folders: Folder[]) => {
     throw new ToolInputError(
         `Folders nest at most ${MAX_FOLDER_NESTING_LEVEL} levels deep, and "${parentName}" is already at that depth, so nothing can be created inside it. Nest under one of its ancestors instead, or pass \`parentId\`: null for a top-level folder.`
     );
+};
+
+/**
+ * A default-folder parent is already refused by the definition's own check, which runs first. A parent the
+ * picker would not offer (unknown, deleted, too deep, not a folder) passes: the card drops it, so the check
+ * on the approved params judges the name where it lands, and the handler reports what is left.
+ */
+const createNameCheck = (kind: EntityKind) => {
+    return (mail: MailToolDeps): NonNullable<ToolDefinition<CreateEntityParams>['checkParams']> => {
+        return ({ name, parentId }, { references }) => {
+            const folders = mail.getFolders();
+            const parentFolderID = parentId ? references.idFor(parentId) : undefined;
+            if (parentId && !(parentFolderID && isOfferedParent(parentFolderID, folders))) {
+                return;
+            }
+            assertNameFree({ kind, name, parentFolderID }, folders, mail.getLabels(), references);
+        };
+    };
 };
 
 /** Both entities are created through the same `createLabel` endpoint; {@link ENTITY_DEFAULTS} is what differs. */
@@ -153,7 +170,7 @@ export const createFolderDefinition: ToolDefinition<CreateEntityParams, CreatedE
             assertNotDefaultFolder(parentId, 'hold folders of their own');
         }
     },
-    serializeForLumo: serializeCreated('folder'),
+    serializeForLumo: serializeCreated(EntityKind.FOLDER),
     summarizeChip: () => ({ label: c('Info').t`Create folder` }),
 };
 
@@ -175,7 +192,7 @@ export const createLabelDefinition: ToolDefinition<CreateEntityParams, CreatedEn
             call: { name: 'Receipts' },
         },
     ],
-    serializeForLumo: serializeCreated('label'),
+    serializeForLumo: serializeCreated(EntityKind.LABEL),
     summarizeChip: () => ({ label: c('Info').t`Create label` }),
 };
 
@@ -299,12 +316,14 @@ const createLabelCardRenderer = entityCardRenderer(
 
 export const createFolderModule: MailToolModule = {
     definition: createFolderDefinition,
-    createHandler: createEntityHandler('folder'),
+    createHandler: createEntityHandler(EntityKind.FOLDER),
+    createCheckParams: createNameCheck(EntityKind.FOLDER),
     cardRenderer: createFolderCardRenderer,
 };
 
 export const createLabelModule: MailToolModule = {
     definition: createLabelDefinition,
-    createHandler: createEntityHandler('label'),
+    createHandler: createEntityHandler(EntityKind.LABEL),
+    createCheckParams: createNameCheck(EntityKind.LABEL),
     cardRenderer: createLabelCardRenderer,
 };
