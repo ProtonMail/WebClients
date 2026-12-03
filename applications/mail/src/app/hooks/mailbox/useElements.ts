@@ -513,14 +513,19 @@ export const useElements: UseElements = ({
 
     useElementsEvents(conversationMode);
 
-    return {
-        labelID: stateParams.labelID,
-        elements,
-        elementIDs,
-        placeholderCount,
-        loading,
-        total: totalReturned,
-    };
+    const stateLabelID = stateParams.labelID;
+
+    return useMemo(
+        () => ({
+            labelID: stateLabelID,
+            elements,
+            elementIDs,
+            placeholderCount,
+            loading,
+            total: totalReturned,
+        }),
+        [stateLabelID, elements, elementIDs, placeholderCount, loading, totalReturned]
+    );
 };
 
 /**
