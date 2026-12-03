@@ -6,14 +6,21 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import Toggle from '../../components/toggle/Toggle';
 
 interface Props {
+    showDisclaimer: boolean;
     showOptOut: boolean;
     aiAgentConsent: boolean;
     onAIAgentConsentChange: (value: boolean) => void;
     disabled?: boolean;
 }
 
-const BugModalAIAgentConsent = ({ showOptOut, aiAgentConsent, onAIAgentConsentChange, disabled }: Props) => {
-    if (!showOptOut) {
+const BugModalAIAgentConsent = ({
+    showDisclaimer,
+    showOptOut,
+    aiAgentConsent,
+    onAIAgentConsentChange,
+    disabled,
+}: Props) => {
+    if (!showDisclaimer) {
         return null;
     }
 
@@ -29,14 +36,16 @@ const BugModalAIAgentConsent = ({ showOptOut, aiAgentConsent, onAIAgentConsentCh
                 {c('Info')
                     .jt`Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${learnMoreLink}`}
             </p>
-            <Toggle
-                id="aiAgentConsent"
-                checked={aiAgentConsent}
-                onChange={({ target: { checked } }) => onAIAgentConsentChange(checked)}
-                disabled={disabled}
-            >
-                {c('Label').t`Let our AI help with this request`}
-            </Toggle>
+            {showOptOut && (
+                <Toggle
+                    id="aiAgentConsent"
+                    checked={aiAgentConsent}
+                    onChange={({ target: { checked } }) => onAIAgentConsentChange(checked)}
+                    disabled={disabled}
+                >
+                    {c('Label').t`Let our AI help with this request`}
+                </Toggle>
+            )}
         </div>
     );
 };

@@ -138,7 +138,8 @@ const BugModal = ({
     const [uploadingScreenshots, setUploadingScreenshots] = useState(false);
     const { collectLogs, collectLogsInboxDesktop, includeLogs, setIncludeLogs, setPreloadedLogs, getLogAttachments } =
         useBugModalLogs(app);
-    const { showOptOut, aiAgentConsent, setAIAgentConsent, hasAIAgentConsent } = useBugModalAIAgentConsent(isPaidUser);
+    const { showDisclaimer, showOptOut, aiAgentConsent, setAIAgentConsent, hasAIAgentConsent } =
+        useBugModalAIAgentConsent(isPaidUser);
 
     const link = <Href key="linkClearCache" href={clearCacheLink}>{c('Link').t`clearing your browser cache`}</Href>;
 
@@ -379,6 +380,7 @@ const BugModal = ({
                     </CollapsibleContent>
                 </Collapsible>
                 <BugModalAIAgentConsent
+                    showDisclaimer={showDisclaimer}
                     showOptOut={showOptOut}
                     aiAgentConsent={aiAgentConsent}
                     onAIAgentConsentChange={setAIAgentConsent}
