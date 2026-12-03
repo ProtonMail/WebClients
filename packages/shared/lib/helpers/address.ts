@@ -3,7 +3,7 @@ import unary from '@proton/utils/unary';
 import { ADDRESS_FLAGS, ADDRESS_TYPE, MEMBER_TYPE } from '../constants';
 import type { Address } from '../interfaces/Address';
 import type { Domain } from '../interfaces/Domain';
-import type { Member } from '../interfaces/Member';
+import { MEMBER_STATE, type Member } from '../interfaces/Member';
 import type { UserModel } from '../interfaces/User';
 import { getIsDomainActive } from '../organization/domain';
 import { getIsAddressActive } from './addressStatus';
@@ -46,8 +46,9 @@ export const getPrimaryAddress = (addresses: Address[]) => {
     return address;
 };
 
-/** The API doesn't add addresses to SSO users. */
-export const getCanAddAddressToMember = (member: Pick<Member, 'SSO'>) => !member.SSO;
+/** The API doesn't add addresses to SSO users, nor to invited users until they accept. */
+export const getCanAddAddressToMember = (member: Pick<Member, 'SSO' | 'State'>) =>
+    !member.SSO && member.State !== MEMBER_STATE.STATUS_INVITED;
 
 export const getAvailableAddressDomains = ({
     member,
