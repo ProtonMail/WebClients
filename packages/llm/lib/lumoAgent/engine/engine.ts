@@ -259,7 +259,7 @@ export const createClientToolExecutor = (config: ClientToolExecutorConfig): Lumo
      */
     const guardParams = (definition: ToolDefinition, params: Record<string, any>): ClientToolResult | undefined => {
         try {
-            definition.checkParams?.(params);
+            definition.checkParams?.(params, { references });
         } catch (error) {
             if (error instanceof ToolInputError) {
                 return errorResult(error.message);

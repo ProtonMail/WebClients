@@ -30,11 +30,14 @@ export const decryptedParent = (id: string): MessageState =>
         messageDocument: { initialized: true, document: window.document.createElement('div') },
     }) as unknown as MessageState;
 
+/** The compose checks read no references, so any registry will do. */
+export const CHECK_CONTEXT = { references: createReferenceRegistry() };
+
 /** What `checkParams` threw; the engine only turns a ToolInputError into an error for the model. */
 export const checkParamsRejection = <Params>(definition: ToolDefinition<Params>, params: Record<string, any>) => {
     let thrown: unknown;
     try {
-        definition.checkParams!(params as Params);
+        definition.checkParams!(params as Params, CHECK_CONTEXT);
     } catch (error) {
         thrown = error;
     }

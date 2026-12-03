@@ -6,7 +6,7 @@ import { MESSAGE_FLAGS } from '@proton/shared/lib/mail/constants';
 
 import { DraftKind } from '../../helpers/draftKind';
 import { conversationReferenceFor } from '../../helpers/references';
-import { ADA, checkParamsRejection, composeHarness, decryptedParent } from './compose.test.helpers';
+import { ADA, CHECK_CONTEXT, checkParamsRejection, composeHarness, decryptedParent } from './compose.test.helpers';
 import type { CreateDraftParams } from './createDraft';
 import { createCreateDraftHandler, createDraftDefinition } from './createDraft';
 
@@ -336,7 +336,9 @@ describe('create_draft', () => {
         it.each(createDraftDefinition.examples!.map((example) => [example.context, example.call]))(
             'accepts the documented call: %s',
             (_context, call) => {
-                expect(() => createDraftDefinition.checkParams!(call as CreateDraftParams)).not.toThrow();
+                expect(() =>
+                    createDraftDefinition.checkParams!(call as CreateDraftParams, CHECK_CONTEXT)
+                ).not.toThrow();
             }
         );
 

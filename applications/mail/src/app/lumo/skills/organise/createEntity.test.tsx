@@ -112,7 +112,10 @@ describe('createFolderModule', () => {
     // Checked on the arguments, so the engine refuses it before the confirm card and before any API call.
     it('refuses a default folder as the parent', () => {
         const check = () =>
-            createFolderDefinition.checkParams?.({ name: 'Hotels', parentId: DefaultFolderReference.INBOX });
+            createFolderDefinition.checkParams?.(
+                { name: 'Hotels', parentId: DefaultFolderReference.INBOX },
+                { references: createReferenceRegistry() }
+            );
 
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/default folder/);

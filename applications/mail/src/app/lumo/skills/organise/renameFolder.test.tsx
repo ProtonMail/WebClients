@@ -45,14 +45,21 @@ describe('renameFolderDefinition', () => {
     // Checked on the arguments, so the engine refuses it before the confirm card and before any API call.
     it('refuses a default folder', () => {
         const check = () =>
-            renameFolderDefinition.checkParams?.({ folder: DefaultFolderReference.INBOX, name: 'Mail' });
+            renameFolderDefinition.checkParams?.(
+                { folder: DefaultFolderReference.INBOX, name: 'Mail' },
+                { references: createReferenceRegistry() }
+            );
 
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/cannot be renamed/);
     });
 
     it('refuses a folder that is no reference before the confirm card', () => {
-        const check = () => renameFolderDefinition.checkParams?.({ folder: 'null', name: 'Mail' });
+        const check = () =>
+            renameFolderDefinition.checkParams?.(
+                { folder: 'null', name: 'Mail' },
+                { references: createReferenceRegistry() }
+            );
 
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/not a folder reference/);

@@ -199,13 +199,32 @@ const withCheckTelemetry = (definition: ToolDefinition, telemetry: LumoMailConfi
 
     return {
         ...definition,
-        checkParams: (params) => {
+        checkParams: (params, context) => {
             try {
-                checkParams(params);
+                checkParams(params, context);
             } catch (error) {
                 telemetry.toolFailed(name, kind);
                 throw error;
             }
+        },
+    };
+};
+
+/** The module's store-bound check runs after the definition's own store-free one. */
+const withStoreCheck = (
+    definition: ToolDefinition,
+    storeCheck: NonNullable<ToolDefinition['checkParams']> | undefined
+): ToolDefinition => {
+    const { checkParams } = definition;
+    if (!storeCheck) {
+        return definition;
+    }
+
+    return {
+        ...definition,
+        checkParams: (params, context) => {
+            checkParams?.(params, context);
+            storeCheck(params, context);
         },
     };
 };
@@ -224,14 +243,16 @@ export const buildLumoMailConfig = (
     standalonePrompt: boolean,
     getModelChoice: () => LumoModelChoice
 ): LumoAgentConfig => {
-    const definitions: ToolDefinition[] = MODULES.map(({ definition: rawDefinition, createGuide }) => {
-        const definition = withCheckTelemetry(rawDefinition, telemetry);
-        if (!createGuide) {
-            return definition;
+    const definitions: ToolDefinition[] = MODULES.map(
+        ({ definition: rawDefinition, createCheckParams, createGuide }) => {
+            const definition = withCheckTelemetry(withStoreCheck(rawDefinition, createCheckParams?.(deps)), telemetry);
+            if (!createGuide) {
+                return definition;
+            }
+            // needsGuide too: a guide is only ever reachable through `load_guide`.
+            return { ...definition, needsGuide: true, guide: () => createGuide(deps) };
         }
-        // needsGuide too: a guide is only ever reachable through `load_guide`.
-        return { ...definition, needsGuide: true, guide: () => createGuide(deps) };
-    });
+    );
 
     const handlers: ToolHandlers = Object.fromEntries(
         MODULES.map(({ definition, createHandler }) => [

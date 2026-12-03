@@ -159,6 +159,8 @@ export interface DraftChangeability {
 export interface MailToolModule {
     definition: ToolDefinition;
     createHandler: (deps: MailToolDeps) => ToolHandler;
+    /** An argument check that reads the store, run after the definition's own store-free one. */
+    createCheckParams?: (deps: MailToolDeps) => NonNullable<ToolDefinition['checkParams']>;
     createGuide?: (deps: MailToolDeps) => string;
     cardRenderer?: CardRenderer;
 }

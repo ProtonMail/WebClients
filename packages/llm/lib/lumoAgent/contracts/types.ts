@@ -97,6 +97,11 @@ interface ToolExample {
     call: Record<string, any>;
 }
 
+/** What {@link ToolDefinition.checkParams} is handed besides the params: the references they cite resolve here. */
+export interface CheckParamsContext {
+    references: ReferenceRegistry;
+}
+
 /** The compact, always-visible summary rendered on a tool chip in the chat. */
 export interface ChipSummary {
     /** e.g. "Read 12 emails on screen". The exact payload sent to the model is shown on expansion. */
@@ -152,10 +157,10 @@ export interface ToolDefinition<Params = any, Result = any> {
      */
     examples?: ToolExample[];
     /**
-     * Cheap, store-free checks on the arguments themselves, run before a mutation's confirm card and again on
-     * the approved params. Throws a ToolInputError naming what to change.
+     * Cheap, synchronous checks; a product may close over its own store. Run before a mutation's confirm card
+     * and again on the approved params. Throws a ToolInputError naming what to change.
      */
-    checkParams?(params: Params): void;
+    checkParams?(params: Params, context: CheckParamsContext): void;
     /** Concise text fed back to the model. Uses the {@link ReferenceRegistry} to render real ids as references. */
     serializeForLumo(result: Result, references: ReferenceRegistry): string;
     /** The transparency chip shown for this tool's run. */
