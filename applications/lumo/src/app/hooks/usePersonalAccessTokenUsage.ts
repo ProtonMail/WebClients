@@ -4,7 +4,7 @@ import { useApi } from '@proton/app-context/useApi';
 import { DAY } from '@proton/shared/lib/constants';
 
 import type { UsageDay, UsageSummaryResponse } from '../remote/usage';
-import { getUsageSummaryRequest } from '../remote/usage';
+import { getInputTokens, getUsageSummaryRequest } from '../remote/usage';
 
 export interface TokenUsageDay {
     Date: string;
@@ -31,7 +31,7 @@ export const getLastUtcDates = (dayCount: number, now: Date): string[] =>
 
 export const getTokenUsageDays = (days: UsageDay[]): TokenUsageDay[] =>
     days.map((day) => {
-        const inputTokenCount = day.Usage.reduce((sum, entry) => sum + entry.InputTokens, 0);
+        const inputTokenCount = day.Usage.reduce((sum, entry) => sum + getInputTokens(entry), 0);
         const outputTokenCount = day.Usage.reduce((sum, entry) => sum + entry.OutputTokens, 0);
         return {
             Date: day.Date,

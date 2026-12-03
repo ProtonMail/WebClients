@@ -533,7 +533,7 @@ im.$media-expressions: $media-expressions;
 
 	&__stats {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 
 		span {
 			color: var(--lumo-glyph-mid);
@@ -545,10 +545,6 @@ im.$media-expressions: $media-expressions;
 			font: var(--lumo-type-label-small);
 			font-variant-numeric: tabular-nums;
 		}
-	}
-
-	&__rates-note {
-		border-block-start: var(--border-width-1) dashed var(--lumo-border);
 	}
 }
 

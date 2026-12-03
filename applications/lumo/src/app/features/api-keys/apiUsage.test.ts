@@ -6,7 +6,7 @@ import type { UsageRow } from './apiUsage';
 import {
     getApiMemberUsage,
     isApiAccessOnForEveryone,
-    getApiModelUsage,
+    getModelUsage,
     getAverageDailySpend,
     getUsageDays,
     getCostLabel,
@@ -115,19 +115,26 @@ describe('sumUsage', () => {
                 row({ InputTokens: 15, OutputTokens: 20, CostMicros: 1_500_000 }),
                 row({ InputTokens: 1, OutputTokens: 2, CostMicros: 500_000 }),
             ])
-        ).toEqual({ inputTokens: 16, outputTokens: 22, cost: 2 });
+        ).toEqual({ inputTokens: 16, cachedInputTokens: 0, outputTokens: 22, cost: 2 });
     });
 
     it('has no cost when a model has no known price', () => {
         expect(sumUsage([row({ CostMicros: null }), row({ CostMicros: 250_000 })]).cost).toBeNull();
+    });
+
+    it('counts cached input tokens as input, and apart', () => {
+        expect(sumUsage([row({ InputTokens: 10, CachedInputTokens: 5 }), row({ InputTokens: 1 })])).toMatchObject({
+            inputTokens: 16,
+            cachedInputTokens: 5,
+        });
     });
 });
 
 describe('getUsageDays', () => {
     it('gives one entry per date, with zeros for days without usage', () => {
         expect(getUsageDays([row({ Date: '2026-11-02', InputTokens: 3 })], ['2026-11-01', '2026-11-02'])).toEqual([
-            { date: '2026-11-01', inputTokens: 0, outputTokens: 0, cost: 0 },
-            { date: '2026-11-02', inputTokens: 3, outputTokens: 0, cost: 0 },
+            { date: '2026-11-01', inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, cost: 0 },
+            { date: '2026-11-02', inputTokens: 3, cachedInputTokens: 0, outputTokens: 0, cost: 0 },
         ]);
     });
 });
@@ -176,14 +183,17 @@ describe('getSourceUsageDays', () => {
     });
 });
 
-describe('getApiModelUsage', () => {
+describe('getModelUsage', () => {
     it('only counts the rows of that model', () => {
         expect(
-            getApiModelUsage(
-                [row({ Model: 'lumo-lite', InputTokens: 1 }), row({ Model: 'lumo-max', InputTokens: 7 })],
+            getModelUsage(
+                [
+                    row({ Model: 'lumo-lite', InputTokens: 1 }),
+                    row({ Model: 'lumo-max', InputTokens: 7, CachedInputTokens: 3 }),
+                ],
                 'lumo-max'
             )
-        ).toEqual({ model: 'lumo-max', inputTokens: 7, outputTokens: 0, cost: 0 });
+        ).toEqual({ model: 'lumo-max', uncachedInputTokens: 7, cachedInputTokens: 3, outputTokens: 0, cost: 0 });
     });
 });
 
@@ -245,7 +255,7 @@ describe('getApiMemberUsage', () => {
             isCurrentMember: true,
             totalTokens: 17,
             cost: 1.5,
-            models: [{ model: 'lumo-lite', inputTokens: 10, outputTokens: 2, cost: 1.5 }],
+            models: [{ model: 'lumo-lite', uncachedInputTokens: 10, cachedInputTokens: 0, outputTokens: 2, cost: 1.5 }],
         });
     });
 
@@ -279,8 +289,29 @@ describe('getApiMemberUsage', () => {
 
         expect(alice.cost).toBe(3.5);
         expect(alice.models).toEqual([
-            { model: 'lumo-max', inputTokens: 15, outputTokens: 0, cost: 3 },
-            { model: 'lumo-lite', inputTokens: 3, outputTokens: 0, cost: 0.5 },
+            { model: 'lumo-max', uncachedInputTokens: 15, cachedInputTokens: 0, outputTokens: 0, cost: 3 },
+            { model: 'lumo-lite', uncachedInputTokens: 3, cachedInputTokens: 0, outputTokens: 0, cost: 0.5 },
+        ]);
+    });
+
+    it('splits cached input from input in each model’s usage', () => {
+        const [alice] = getApiMemberUsage(
+            [
+                {
+                    MemberID: 'member-alice',
+                    Totals: totals({}),
+                    Usage: [
+                        entry({ InputTokens: 10, CachedInputTokens: 5 }),
+                        entry({ ClientType: 'frontend', InputTokens: 2 }),
+                    ],
+                },
+            ],
+            members,
+            API_BILLED
+        );
+
+        expect(alice.models).toEqual([
+            { model: 'lumo-lite', uncachedInputTokens: 12, cachedInputTokens: 5, outputTokens: 0, cost: 0 },
         ]);
     });
 
@@ -301,7 +332,9 @@ describe('getApiMemberUsage', () => {
         );
 
         expect(alice.cost).toBe(1);
-        expect(alice.models).toEqual([{ model: 'lumo-max', inputTokens: 15, outputTokens: 0, cost: 1 }]);
+        expect(alice.models).toEqual([
+            { model: 'lumo-max', uncachedInputTokens: 15, cachedInputTokens: 0, outputTokens: 0, cost: 1 },
+        ]);
     });
 
     it('lists each model the member used, an unpriced one without a cost', () => {
@@ -321,8 +354,8 @@ describe('getApiMemberUsage', () => {
         );
 
         expect(alice.models).toEqual([
-            { model: 'lumo-lite', inputTokens: 15, outputTokens: 2, cost: 1.5 },
-            { model: 'lumo-next', inputTokens: 4, outputTokens: 1, cost: null },
+            { model: 'lumo-lite', uncachedInputTokens: 15, cachedInputTokens: 0, outputTokens: 2, cost: 1.5 },
+            { model: 'lumo-next', uncachedInputTokens: 4, cachedInputTokens: 0, outputTokens: 1, cost: null },
         ]);
     });
 

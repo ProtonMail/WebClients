@@ -28,7 +28,7 @@ import {
     type UsageRow,
     type UsageSource,
     filterRowsBySource,
-    getApiModelUsage,
+    getModelUsage,
     getAverageDailySpend,
     getCostLabel,
     getPeriodDates,
@@ -44,8 +44,14 @@ const escapeCsvValue = (value: string | number) => `"${String(value).replaceAll(
 
 const exportUsageCsv = (days: ApiUsageDay[]) => {
     const rows = [
-        ['date', 'input_tokens', 'output_tokens', 'credits_used'],
-        ...days.map((day) => [day.date, day.inputTokens, day.outputTokens, day.cost?.toFixed(6) ?? '']),
+        ['date', 'input_tokens', 'input_cached_tokens', 'output_tokens', 'credits_used'],
+        ...days.map((day) => [
+            day.date,
+            day.inputTokens,
+            day.cachedInputTokens,
+            day.outputTokens,
+            day.cost?.toFixed(6) ?? '',
+        ]),
     ];
     const csv = rows.map((row) => row.map(escapeCsvValue).join(',')).join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -88,7 +94,7 @@ const ApiUsageOverviewContent = ({ rows, dates }: { rows: UsageRow[]; dates: str
     const totals = sumUsage(rows);
     const apiTotals = sumUsage(filterRowsBySource(rows, 'api'));
     const chatTotals = sumUsage(filterRowsBySource(rows, 'chat'));
-    const modelUsage = API_TOKEN_PRICING_MODEL_IDS.map((model) => getApiModelUsage(rows, model));
+    const modelUsage = API_TOKEN_PRICING_MODEL_IDS.map((model) => getModelUsage(rows, model));
     const modelRows = selectedModel === 'all' ? rows : rows.filter((row) => row.Model === selectedModel);
     const chartDays = getSourceUsageDays(filterRowsBySource(modelRows, selectedSource), dates);
     return (
@@ -184,13 +190,7 @@ const ApiUsageOverviewContent = ({ rows, dates }: { rows: UsageRow[]; dates: str
 
             <div className="api-usage-models-grid gap-2.5">
                 {modelUsage.map((usage) => (
-                    <ApiUsageModelStats
-                        key={usage.model}
-                        model={usage.model}
-                        inputTokens={usage.inputTokens}
-                        outputTokens={usage.outputTokens}
-                        formattedCost={getCostLabel(usage.cost)}
-                    />
+                    <ApiUsageModelStats key={usage.model} usage={usage} />
                 ))}
             </div>
         </div>
@@ -579,6 +579,7 @@ export const ApiUsageDashboard = ({
                         to={periodDates.at(-1)}
                         periodLabel={periodLabel}
                         billedClientTypes={usageSummary.billedClientTypes}
+                        isUsageSummaryLoading={usageSummary.isLoading}
                         isUsageSummaryError={usageSummary.error}
                     />
                 </section>

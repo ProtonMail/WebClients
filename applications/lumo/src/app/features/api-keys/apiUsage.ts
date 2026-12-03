@@ -4,13 +4,28 @@ import { LUMO_APP_NAME, MEMBER_ROLE } from '@proton/shared/lib/constants';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import { getIsMemberDisabled, getIsMemberInvited } from '@proton/shared/lib/keys/memberHelper';
 
-import type { BilledClientType, UsageDay, UsageEntry, UsageMemberRow } from '../../remote/usage';
-import { API_TOKEN_CREDITS_PER_MILLION, type ApiTokenPricingModelId, formatCredits } from '../api-docs/apiTokenPricing';
+import {
+    type BilledClientType,
+    type UsageDay,
+    type UsageEntry,
+    type UsageMemberRow,
+    getInputTokens,
+} from '../../remote/usage';
+import { API_TOKEN_CREDITS_PER_MILLION, formatCredits } from '../api-docs/apiTokenPricing';
 
 export type UsageRow = UsageEntry & { Date: string };
 
 type ApiUsageTotals = {
     inputTokens: number;
+    cachedInputTokens: number;
+    outputTokens: number;
+    cost: number | null;
+};
+
+export type ApiModelUsage = {
+    model: string;
+    uncachedInputTokens: number;
+    cachedInputTokens: number;
     outputTokens: number;
     cost: number | null;
 };
@@ -64,12 +79,25 @@ const sumCostMicros = (rows: UsageEntry[]) =>
         0
     );
 
-export const sumUsage = (rows: UsageRow[]): ApiUsageTotals => {
+export const sumUsage = (rows: UsageEntry[]): ApiUsageTotals => {
     const costMicros = sumCostMicros(rows);
     return {
-        inputTokens: rows.reduce((sum, row) => sum + row.InputTokens, 0),
+        inputTokens: rows.reduce((sum, row) => sum + getInputTokens(row), 0),
+        cachedInputTokens: rows.reduce((sum, row) => sum + (row.CachedInputTokens ?? 0), 0),
         outputTokens: rows.reduce((sum, row) => sum + row.OutputTokens, 0),
         cost: costMicros === null ? null : costMicros / CREDIT_MICROS,
+    };
+};
+
+export const getModelUsage = (usage: UsageEntry[], model: string): ApiModelUsage => {
+    const entries = usage.filter((entry) => entry.Model === model);
+    const { cachedInputTokens, outputTokens, cost } = sumUsage(entries);
+    return {
+        model,
+        uncachedInputTokens: entries.reduce((sum, entry) => sum + entry.InputTokens, 0),
+        cachedInputTokens,
+        outputTokens,
+        cost,
     };
 };
 
@@ -94,11 +122,6 @@ export const getSourceUsageDays = (rows: UsageRow[], dates: string[]) =>
         };
     });
 
-export const getApiModelUsage = (rows: UsageRow[], model: ApiTokenPricingModelId) => ({
-    model,
-    ...sumUsage(rows.filter((row) => row.Model === model)),
-});
-
 export type ApiMemberUsage = {
     id: string;
     name: string;
@@ -107,7 +130,7 @@ export type ApiMemberUsage = {
     accessUnavailableReason: string | undefined;
     totalTokens: number;
     cost: number | null;
-    models: { model: string; inputTokens: number; outputTokens: number; cost: number | null }[];
+    models: ApiModelUsage[];
 };
 
 const toCredits = (costMicros: number | null) => (costMicros === null ? null : costMicros / CREDIT_MICROS);
@@ -155,15 +178,7 @@ const getIdleMemberRows = (rows: UsageMemberRow[], members: Member[]): UsageMemb
         .map(({ ID }) => ({ MemberID: ID, Totals: NO_USAGE, Usage: [] }));
 
 const getMemberModelUsage = (usage: UsageEntry[]) =>
-    [...new Set(usage.map(({ Model }) => Model))].map((model) => {
-        const entries = usage.filter((entry) => entry.Model === model);
-        return {
-            model,
-            inputTokens: entries.reduce((sum, entry) => sum + entry.InputTokens, 0),
-            outputTokens: entries.reduce((sum, entry) => sum + entry.OutputTokens, 0),
-            cost: toCredits(sumCostMicros(entries)),
-        };
-    });
+    [...new Set(usage.map(({ Model }) => Model))].map((model) => getModelUsage(usage, model));
 
 export const getApiMemberUsage = (
     rows: UsageMemberRow[],

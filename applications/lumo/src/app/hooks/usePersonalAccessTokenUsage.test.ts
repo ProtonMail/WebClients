@@ -95,6 +95,14 @@ describe('getTokenUsageDays', () => {
         ).toEqual([{ Date: '2026-11-01', InputTokenCount: 40, OutputTokenCount: 4, TokenCount: 44, ApiCalls: 3 }]);
     });
 
+    it('counts cached input tokens as input', () => {
+        expect(
+            getTokenUsageDays([
+                { Date: '2026-11-01', Usage: [entry({ InputTokens: 10, CachedInputTokens: 5, OutputTokens: 1 })] },
+            ])
+        ).toMatchObject([{ InputTokenCount: 15, TokenCount: 16 }]);
+    });
+
     it('keeps each day’s usage on its own day, with zeros for a day without usage', () => {
         expect(
             getTokenUsageDays([
