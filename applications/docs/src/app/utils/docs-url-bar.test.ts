@@ -173,16 +173,15 @@ describe('parseOpenAction', () => {
   })
 })
 
-describe('parseOpenAction on the doc2 paths', () => {
-  // Not 'new': with the flag off they redirect to the homepage, and openAction outlives that redirect.
-  test.each(['/doc2', '/new2', '/u/0/doc2', '/u/0/new2'])('%s with no parameters has no action', (pathname) => {
-    expect(parseOpenAction(new URLSearchParams(), pathname)).toBeNull()
+describe("parseOpenAction with the QA override's engine", () => {
+  test('creates a doc when the engine is the only parameter', () => {
+    expect(parseOpenAction(new URLSearchParams({ engine: 'v1' }), '/doc')).toEqual({ type: 'doc', mode: 'new' })
   })
 
-  test.each(['/doc2', '/new2', '/u/0/doc2'])('%s opens a doc', (pathname) => {
-    const params = new URLSearchParams({ mode: 'open', volumeId: 'test-volume', linkId: 'test-link' })
+  test('opens the document the other parameters name', () => {
+    const params = new URLSearchParams({ mode: 'open', volumeId: 'test-volume', linkId: 'test-link', engine: 'v0' })
 
-    expect(parseOpenAction(params, pathname)).toEqual({
+    expect(parseOpenAction(params, '/doc')).toEqual({
       type: 'doc',
       mode: 'open',
       volumeId: 'test-volume',

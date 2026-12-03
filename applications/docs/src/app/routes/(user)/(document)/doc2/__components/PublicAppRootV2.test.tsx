@@ -6,6 +6,8 @@ import { CompatRouter } from 'react-router-dom-v5-compat'
 
 import { HandshakeInfoVendorType } from '@proton/shared/lib/interfaces/drive/sharing'
 
+import { resetPickedEngineForTests } from '~/utils/engine'
+
 import type { PublicLinkV2State, SignedInLink } from '../__utils/usePublicLinkV2'
 import { PublicAppRootV2 } from './PublicAppRootV2'
 
@@ -13,9 +15,20 @@ import { PublicAppRootV2 } from './PublicAppRootV2'
 const ProtonSheet = 2 as HandshakeInfoVendorType
 
 let mockRealtimeSdkEnabled = true
+let mockDevOrBlack = false
 let mockFlagsStatus = { flagsReady: true, flagsError: null as unknown }
 let mockLinkState: PublicLinkV2State
-vi.mock('~/utils/flags', () => ({ useRealtimeSdkEnabled: () => mockRealtimeSdkEnabled }))
+vi.mock('@proton/unleash/useFlag', () => ({
+  useFlag: (name: string) => name === 'DocsRealtimeSdkEnabled' && mockRealtimeSdkEnabled,
+}))
+vi.mock('@proton/shared/lib/env', async () => ({
+  ...(await vi.importActual('@proton/shared/lib/env')),
+  isDevOrBlack: () => mockDevOrBlack,
+}))
+vi.mock('@proton/shared/lib/helpers/sentry', async () => ({
+  ...(await vi.importActual('@proton/shared/lib/helpers/sentry')),
+  setSentryTags: vi.fn(),
+}))
 vi.mock('@unleash/proxy-client-react', async () => ({
   ...(await vi.importActual('@unleash/proxy-client-react')),
   useFlagsStatus: () => mockFlagsStatus,
@@ -59,7 +72,9 @@ const READY: PublicLinkV2State = {
 
 describe('PublicAppRootV2', () => {
   beforeEach(() => {
+    resetPickedEngineForTests()
     mockRealtimeSdkEnabled = true
+    mockDevOrBlack = false
     mockFlagsStatus = { flagsReady: true, flagsError: null }
     mockLinkState = READY
   })
@@ -68,7 +83,7 @@ describe('PublicAppRootV2', () => {
     vi.restoreAllMocks()
   })
 
-  test.each(['/doc2', '/u/1/doc2'])(
+  test.each(['/doc', '/u/1/doc', '/'])(
     'renders doc2 public page on %s with DocsRealtimeSdkEnabled on',
     async (pathname) => {
       renderAt(pathname)
@@ -78,16 +93,24 @@ describe('PublicAppRootV2', () => {
     },
   )
 
-  test('hands over to the public app with DocsRealtimeSdkEnabled off, whose path check corrects /doc2 to /doc', () => {
+  test.each(['/doc', '/u/1/doc'])('hands over to the public app on %s with DocsRealtimeSdkEnabled off', (pathname) => {
     mockRealtimeSdkEnabled = false
-    renderAt('/doc2')
+    renderAt(pathname)
+
+    expect(screen.getByText('public app')).toBeInTheDocument()
+  })
+
+  test('on dev or black, /doc follows the flag', () => {
+    mockRealtimeSdkEnabled = false
+    mockDevOrBlack = true
+    renderAt('/doc')
 
     expect(screen.getByText('public app')).toBeInTheDocument()
   })
 
   test('waits until Unleash is ready, then picks the page', async () => {
     mockFlagsStatus = { flagsReady: false, flagsError: null }
-    const { rerender } = renderAt('/doc2')
+    const { rerender } = renderAt('/doc')
 
     // Doc2's boot screen: no product is known yet
     expect(screen.getByTestId('boot-screen')).toBeInTheDocument()
@@ -101,13 +124,13 @@ describe('PublicAppRootV2', () => {
   test('reads the flag as Unleash has it when Unleash fails', () => {
     mockRealtimeSdkEnabled = false
     mockFlagsStatus = { flagsReady: false, flagsError: new Error('Unleash is down') }
-    renderAt('/doc2')
+    renderAt('/doc')
 
     expect(screen.getByText('public app')).toBeInTheDocument()
   })
 
   test('keeps the page it picked when the flag changes later', async () => {
-    const { rerender } = renderAt('/doc2')
+    const { rerender } = renderAt('/doc')
     mockRealtimeSdkEnabled = false
     rerender()
 
@@ -116,7 +139,7 @@ describe('PublicAppRootV2', () => {
 
   test('waits for the handshake with the boot screen, naming no product, as no document type is known yet', () => {
     mockLinkState = { ...READY, isReady: false, vendorType: undefined, signedIn: undefined }
-    renderAt('/doc2')
+    renderAt('/doc')
 
     expect(screen.getByTestId('boot-screen')).toBeInTheDocument()
     expect(screen.queryByTestId('loading-screen')).not.toBeInTheDocument()
@@ -124,7 +147,7 @@ describe('PublicAppRootV2', () => {
 
   test("waits for the sign-in of a document's link with Proton Docs' Loading Screen, once the handshake names it", () => {
     mockLinkState = { ...READY, isReady: false, signedIn: undefined }
-    renderAt('/doc2')
+    renderAt('/doc')
 
     expect(screen.getByRole('status')).toHaveTextContent('Initializing…')
     expect(screen.getByText('Proton Docs')).toBeInTheDocument()
@@ -134,7 +157,7 @@ describe('PublicAppRootV2', () => {
   test('loads a spreadsheet in the public app on /sheet, before any password', () => {
     const replace = vi.spyOn(window.location, 'replace').mockImplementation(() => {})
     mockLinkState = { ...READY, isReady: false, isPasswordNeeded: true, vendorType: ProtonSheet, signedIn: undefined }
-    renderAt('/u/1/doc2')
+    renderAt('/u/1/doc')
 
     // Proton Sheets' Loading Screen, the handshake having named a spreadsheet
     expect(screen.getByRole('status')).toHaveTextContent('Initializing…')

@@ -2,17 +2,17 @@ import GlobalLoader from '@proton/components/components/globalLoader/GlobalLoade
 import GlobalLoaderProvider from '@proton/components/components/globalLoader/GlobalLoaderProvider'
 import LocationErrorBoundary from '@proton/components/containers/app/LocationErrorBoundary'
 import { Suspense, lazy } from 'react'
-import { Routes, Route, useSearchParams, Navigate } from 'react-router-dom-v5-compat'
+import { Routes, Route, useSearchParams, Navigate, useLocation } from 'react-router-dom-v5-compat'
 
 import { ApplicationProvider } from '~/utils/application-context'
 import { DocsNotificationsProvider } from '../__utils/notifications-context'
 import {
-  DOCUMENT_CREATION_PATHS,
   DOCUMENT_EDITOR_PATH,
-  DOCUMENT_V2_PATHS,
+  DOCUMENT_ENGINE_PATHS,
+  SHEET_EDITOR_PATH,
   DocsUrlContextProvider,
 } from '~/utils/docs-url-bar'
-import { useRealtimeSdkEnabled } from '~/utils/flags'
+import { useEngine } from '~/utils/engine'
 import { useInitializeApplication } from './useInitializeApplication'
 import { useCoreEventSubscription } from '~/drive-sdk/core-event-subscriber'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
@@ -60,20 +60,14 @@ const DocumentPage = lazy(() => import('../(document)/doc/page'))
 const DocumentPageV2 = lazy(() => import('../(document)/doc2/page'))
 const HomepagePage = lazy(() => import('../(homepage)/recents/page'))
 
-function AppRoutes() {
-  const isRealtimeSdkEnabled = useRealtimeSdkEnabled()
-
-  const documentPage = (
+export function AppRoutes() {
+  const sheetPage = (
     <Suspense>
       <DocumentPage />
     </Suspense>
   )
 
-  const documentPageV2 = (
-    <Suspense fallback={<PrivateBootScreen />}>
-      <DocumentPageV2 />
-    </Suspense>
-  )
+  const documentPage = <DocumentEnginePage />
 
   const homepagePage = (
     <Suspense>
@@ -83,13 +77,12 @@ function AppRoutes() {
 
   return (
     <Routes>
-      {/* document */}
-      {DOCUMENT_CREATION_PATHS.map((path) => (
+      {/* spreadsheet: always the legacy engine, v0 */}
+      <Route path={SHEET_EDITOR_PATH} element={sheetPage} />
+      {/* text document: the engine the load picks, v0 or v1 (doc2) */}
+      {DOCUMENT_ENGINE_PATHS.map((path) => (
         <Route key={path} path={path} element={documentPage} />
       ))}
-      {/* document on the realtime SDK, flagged; off, these paths fall through to the wildcard */}
-      {isRealtimeSdkEnabled &&
-        DOCUMENT_V2_PATHS.map((path) => <Route key={path} path={path} element={documentPageV2} />)}
       {/* homepage */}
       {HOMEPAGE_PATHS.map((path) => (
         <Route key={path} path={path} element={homepagePage} />
@@ -97,6 +90,34 @@ function AppRoutes() {
       {/* catch-all redirect: ?mode=open -> document, else -> homepage */}
       <Route path="*" element={<WildcardRoute />} />
     </Routes>
+  )
+}
+
+/**
+ * A text document's page, on the engine the load picks once the flags are ready or have failed: v0, the legacy page, or
+ * v1, doc2's. Picked once per load, so a flag that changes later never unmounts it, and nothing redirects from one
+ * engine to the other.
+ */
+export function DocumentEnginePage() {
+  const { search } = useLocation()
+  const choice = useEngine({ search })
+
+  if (!choice) {
+    return <PrivateBootScreen />
+  }
+
+  if (choice.engine === 'v1') {
+    return (
+      <Suspense fallback={<PrivateBootScreen />}>
+        <DocumentPageV2 />
+      </Suspense>
+    )
+  }
+
+  return (
+    <Suspense fallback={<PrivateBootScreen />}>
+      <DocumentPage />
+    </Suspense>
   )
 }
 

@@ -96,7 +96,7 @@ describe('useDocumentFileActions', () => {
       act(() => result.current.newDocument())
 
       expect(getNewWindow).toHaveBeenCalledWith(
-        'http://docs.localhost/u/3/doc2?mode=create&volumeId=VOLUME&parentLinkId=PARENT',
+        'http://docs.localhost/u/3/doc?mode=create&volumeId=VOLUME&parentLinkId=PARENT',
       )
     })
 
@@ -105,7 +105,7 @@ describe('useDocumentFileActions', () => {
 
       act(() => result.current.newDocument())
 
-      expect(getNewWindow).toHaveBeenCalledWith('http://docs.localhost/u/3/doc2')
+      expect(getNewWindow).toHaveBeenCalledWith('http://docs.localhost/u/3/doc')
     })
 
     test.each([
@@ -116,7 +116,7 @@ describe('useDocumentFileActions', () => {
 
       act(() => result.current.newDocument())
 
-      expect(getNewWindow).toHaveBeenCalledWith('http://docs.localhost/u/3/doc2')
+      expect(getNewWindow).toHaveBeenCalledWith('http://docs.localhost/u/3/doc')
     })
 
     test('does nothing before the node is there', () => {
@@ -246,7 +246,7 @@ describe('useDocumentFileActions', () => {
         state: STATE,
       })
       expect(newWindow.handle.location.assign).toHaveBeenCalledWith(
-        'http://docs.localhost/u/3/doc2?mode=open&volumeId=VOLUME&linkId=COPY',
+        'http://docs.localhost/u/3/doc?mode=open&volumeId=VOLUME&linkId=COPY',
       )
       expect(newWindow.close).not.toHaveBeenCalled()
     })
@@ -377,7 +377,7 @@ describe('useDocumentFileActions', () => {
         state: REVISION_STATE,
       })
       expect(newWindow.handle.location.assign).toHaveBeenCalledWith(
-        'http://docs.localhost/u/3/doc2?mode=open&volumeId=VOLUME&linkId=COPY',
+        'http://docs.localhost/u/3/doc?mode=open&volumeId=VOLUME&linkId=COPY',
       )
     })
 

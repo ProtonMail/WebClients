@@ -14,7 +14,7 @@ import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatf
 import { getDefaultDocumentName } from '@proton/docs-shared/isDefaultDocumentName'
 
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
-import { DOCUMENT_V2_PATH } from '~/utils/docs-url-bar'
+import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
 import { constructDriveFolderUrl } from '~/utils/open-drive-folder'
 import type { useRealtimeClient } from './useRealtimeClient'
 import type { CreateDocumentNode } from './useCreateDocumentNode'
@@ -39,7 +39,7 @@ function getSiblingFolder(node: DocumentNode | undefined, canOrganize: boolean):
 
 /** The doc2 URL that creates a text document next to `node`, or in My files when it is the bare doc2 URL. */
 export function getNewDocumentHref(node: DocumentNode, canOrganize: boolean, localID: number | undefined): string {
-  const url = new URL(getAppHref(DOCUMENT_V2_PATH, APPS.PROTONDOCS, localID))
+  const url = new URL(getAppHref(DOCUMENT_EDITOR_PATH, APPS.PROTONDOCS, localID))
   const folder = getSiblingFolder(node, canOrganize)
   if (folder) {
     url.searchParams.set('mode', 'create')
@@ -106,7 +106,7 @@ export async function duplicateWithState(
 }
 
 export function getDocumentHref(nodeMeta: NodeMeta, localID: number | undefined): string {
-  const url = new URL(getAppHref(DOCUMENT_V2_PATH, APPS.PROTONDOCS, localID))
+  const url = new URL(getAppHref(DOCUMENT_EDITOR_PATH, APPS.PROTONDOCS, localID))
   url.searchParams.set('mode', 'open')
   url.searchParams.set('volumeId', nodeMeta.volumeId)
   url.searchParams.set('linkId', nodeMeta.linkId)

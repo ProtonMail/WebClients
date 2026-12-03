@@ -3,8 +3,10 @@ import { useFlag } from '@proton/unleash/useFlag'
 import { isDevOrBlack } from '@proton/shared/lib/env'
 
 /*
-SDK switch flags:
-- DocsRealtimeSdkEnabled - no dependencies, always on in dev and black
+SDK switch flags, read once per page load by useEngine (engine.ts), never live:
+- DocsRealtimeSdkEnabled - on, every text document the load opens (/doc, /new, public links) runs on v1, doc2; off, on
+  v0, legacy. /sheet always runs v0. ?engine=v0 or ?engine=v1 forces the load's engine, only in dev, on black and on the
+  alpha release channel (engine.ts), never on beta or live.
 
 Other flags:
 - DocsHomepageBulkTrash - no dependencies
@@ -13,10 +15,6 @@ Other flags:
 - DocsHomepageModule - no dependencies. The homepage from the published @proton-docs/homepage package instead of
   app/homepage.
 */
-
-export function useRealtimeSdkEnabled() {
-  return useFlag('DocsRealtimeSdkEnabled') || isDevOrBlack()
-}
 
 // Other flags
 

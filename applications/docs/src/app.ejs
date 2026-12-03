@@ -48,12 +48,12 @@
         <%= defineWebpackConfig %>
     </script>
 
-    <!-- doc2's boot curtain: on a doc2 page, /doc2 or /new2, a static copy of doc2's boot screen, the shared loader page naming no
-         product, paints first, until the app puts its own on the page (index.tsx removes it). After a public link
-         accepted an invite and redirected here, the build's static Loading Screen of the document's type paints in its
-         place, rendered from the Loading Screen by bootScreens.tsx at build time. The script only marks the path and
-         the type; the theme's colours aren't loaded yet. Every screen is `hidden` and only this style shows it, so if
-         the style were blocked none would appear. -->
+    <!-- doc2's boot curtain: on a text document's page, /doc or /new, whichever engine the load then picks, a static
+         copy of doc2's boot screen, the shared loader page naming no product, paints first, until the app puts its own on the page (index.tsx removes it). After a public link accepted an invite
+         and redirected here, the build's static Loading Screen of the document's type paints in its place, rendered
+         from the Loading Screen by bootScreens.tsx at build time. The script only marks the path and the type; the
+         theme's colours aren't loaded yet. Every screen is `hidden` and only this style shows it, so if the style were
+         blocked none would appear. -->
     <% var doc2BootScreens = require('./app/routes/(user)/(document)/doc2/__components/bootScreens.tsx').renderDoc2BootScreens() %>
     <script src="/assets/doc2-boot.js?v=<%= doc2BootVersion %>"></script>
     <style>

@@ -7,7 +7,7 @@ import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatf
 import { c } from 'ttag'
 
 import { useApplication } from '~/utils/application-context'
-import { DOCUMENT_V2_PATH } from '~/utils/docs-url-bar'
+import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
 import type { CreateDocumentNode } from './useCreateDocumentNode'
 import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
 
@@ -38,7 +38,7 @@ export function useCreateDocument(parent: NodeMeta | undefined, createDocumentNo
         return
       }
       const search = new URLSearchParams({ mode: 'open', volumeId, linkId })
-      navigate({ pathname: DOCUMENT_V2_PATH, search: `?${search}` }, { replace: true })
+      navigate({ pathname: DOCUMENT_EDITOR_PATH, search: `?${search}` }, { replace: true })
     }
 
     createDocument().catch((error) => {

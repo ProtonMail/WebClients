@@ -12,6 +12,7 @@ import type { ProtonDocumentType } from '@proton/shared/lib/helpers/mimetype'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom-v5-compat'
 import { useIsSheetsEnabled } from './flags'
+import { ENGINE_PARAM } from './engine'
 
 const DocsUrlContext = createContext<{
   searchParams: URLSearchParams
@@ -180,14 +181,17 @@ export function useDocsUrlBar() {
   return value
 }
 
-const SHEET_EDITOR_PATH = '/sheet'
+export const SHEET_EDITOR_PATH = '/sheet'
 export const DOCUMENT_EDITOR_PATH = '/doc'
 const DOCUMENT_NEW_PATH = '/new'
-export const DOCUMENT_CREATION_PATHS = [DOCUMENT_EDITOR_PATH, SHEET_EDITOR_PATH, DOCUMENT_NEW_PATH]
-export const DOCUMENT_V2_PATH = '/doc2'
-export const DOCUMENT_V2_PATHS = [DOCUMENT_V2_PATH, '/new2']
+/** The text document's pages, which open on the engine the load picks, v0 or v1 */
+export const DOCUMENT_ENGINE_PATHS = [DOCUMENT_EDITOR_PATH, DOCUMENT_NEW_PATH]
+const DOCUMENT_CREATION_PATHS = [SHEET_EDITOR_PATH, ...DOCUMENT_ENGINE_PATHS]
 
-export function parseOpenAction(searchParams: URLSearchParams, pathname: string): DocumentAction | null {
+export function parseOpenAction(urlSearchParams: URLSearchParams, pathname: string): DocumentAction | null {
+  // The QA override names the engine, not the action
+  const searchParams = new URLSearchParams(urlSearchParams)
+  searchParams.delete(ENGINE_PARAM)
   let type = stripLocalBasenameFromPathname(pathname).slice(1) as DocumentAction['type']
   const mode = (searchParams.get('mode') ?? 'open') as DocumentAction['mode']
   const action = searchParams.get('action') as RedirectAction | undefined

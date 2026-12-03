@@ -17,8 +17,8 @@ import { loggableResolution, resolveOpenAction } from './__utils/resolveOpenActi
 export type PublicDocumentPageV2Props = PublicLinkHandoff
 
 /**
- * doc2's page for a public link, which doc2's public app renders on `/doc2` once it signed into the share URL, with
- * `DocsRealtimeSdkEnabled` on. Unleash is ready by then, so `DocsPublicEditing` reads as the server has it.
+ * doc2's page for a public link, which doc2's public app renders on `/doc` once it signed into the share URL, when the
+ * load picked v1. Unleash is ready by then, so `DocsPublicEditing` reads as the server has it.
  */
 export default function PublicDocumentPageV2(handoff: PublicDocumentPageV2Props) {
   const application = useApplication()

@@ -15,9 +15,10 @@ const styleMock = require.resolve('@proton/components/__mocks__/styleMock.js')
 // Add a spec to this list if it fails on node with a ReferenceError (window, document...).
 const domFiles = [
   'src/app/utils/docs-url-bar.test.ts',
+  'src/app/utils/engine.test.ts',
   'src/app/utils/flags.test.ts',
   'src/app/utils/printShortcut.test.ts',
-  'src/app/routes/**/doc2/__utils/{ClientEditorBridge,createClientHandler,debugDownloads,signRealtimeDocumentUpdate,documentFileActions,downloadExport,fetchExternalImageAsBase64,loadDocument,publicRedirects,resolveOpenAction,verifySignature}.test.ts',
+  'src/app/routes/**/doc2/__utils/{ClientEditorBridge,convertInFrame,createClientHandler,debugDownloads,signRealtimeDocumentUpdate,documentFileActions,downloadExport,fetchExternalImageAsBase64,loadDocument,publicRedirects,resolveOpenAction,verifySignature}.test.ts',
   'src/app/routes/**/doc2/__utils/comments/verifyCommentSignature.test.ts',
   'src/app/components/document/public/utils.test.ts',
   // Hook specs that render with Testing Library or read window

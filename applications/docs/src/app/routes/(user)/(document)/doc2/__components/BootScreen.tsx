@@ -19,7 +19,7 @@ export function BootScreen() {
 }
 
 /**
- * The signed-in app's boot screen on a `/doc2` URL: after a public link accepted an invite to its document and
+ * The signed-in app's boot screen on a `/doc` or `/new` URL: after a public link accepted an invite to its document and
  * redirected here, the Loading Screen of the type the marker names, at "Opening document…", the open's first stage,
  * as app.ejs's boot screen for that type painted it; otherwise the boot screen.
  */

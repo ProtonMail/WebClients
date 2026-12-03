@@ -52,6 +52,7 @@ import { DocumentSizeLimitModal } from './DocumentSizeLimitModal'
 import { useHistoryViewerModal } from './HistoryViewerModal'
 import { IdleActivityCatcher } from './IdleActivityCatcher'
 import { LoadingScreen } from './LoadingScreen'
+import { SheetRedirect } from './SheetRedirect'
 import { OpenActionError } from './OpenActionError'
 import { SessionStatus } from './SessionStatus'
 import { SquashSignatureCheckModal } from './SquashSignatureCheckModal'
@@ -264,6 +265,9 @@ export function DocumentViewerV2({
 
   if (status.name === 'failed') {
     const { reason } = status
+    if (reason === 'spreadsheet') {
+      return <SheetRedirect />
+    }
     if (reason === 'unsupported' || reason === 'unreadableUpdate' || reason === 'editorFailed') {
       return <OpenActionError reason={reason} onRetry={reason === 'unsupported' ? undefined : onRetry} />
     }

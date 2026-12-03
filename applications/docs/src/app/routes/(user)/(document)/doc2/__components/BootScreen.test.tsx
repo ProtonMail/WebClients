@@ -150,22 +150,27 @@ describe("the boot curtain script's reading of the accepted-invite marker", () =
   })
 
   test.each([
-    { case: 'no marker', path: `/u/1/doc2${SEARCH}`, marker: undefined, type: null },
+    { case: 'no marker', path: `/u/1/doc${SEARCH}`, marker: undefined, type: null },
     {
       case: "the URL's document's",
-      path: `/u/1/doc2${SEARCH}`,
+      path: `/u/1/doc${SEARCH}`,
       marker: { node: 'VOLUME/LINK', type: 'doc' },
       type: 'doc',
     },
-    { case: 'a sheet', path: `/doc2${SEARCH}`, marker: { node: 'VOLUME/LINK', type: 'sheet' }, type: 'sheet' },
+    { case: 'a sheet', path: `/doc${SEARCH}`, marker: { node: 'VOLUME/LINK', type: 'sheet' }, type: 'sheet' },
     {
       case: "another document's",
-      path: `/u/1/doc2${SEARCH}`,
+      path: `/u/1/doc${SEARCH}`,
       marker: { node: 'VOLUME/OTHER', type: 'doc' },
       type: null,
     },
-    { case: 'an unreadable one', path: `/u/1/doc2${SEARCH}`, marker: 'VOLUME/LINK', type: null },
-    { case: 'one off /doc2', path: `/u/1/doc${SEARCH}`, marker: { node: 'VOLUME/LINK', type: 'doc' }, type: null },
+    { case: 'an unreadable one', path: `/u/1/doc${SEARCH}`, marker: 'VOLUME/LINK', type: null },
+    {
+      case: "one off a document's page",
+      path: `/u/1/sheet${SEARCH}`,
+      marker: { node: 'VOLUME/LINK', type: 'doc' },
+      type: null,
+    },
   ])('with $case, marks $type', ({ path, marker, type }) => {
     if (marker !== undefined) {
       sessionStorage.setItem('doc2-invite-accepted', typeof marker === 'string' ? marker : JSON.stringify(marker))
@@ -175,14 +180,14 @@ describe("the boot curtain script's reading of the accepted-invite marker", () =
     runInNewContext(script, { window, document, URLSearchParams, URL })
 
     expect(document.documentElement.getAttribute('data-doc2-boot-type')).toBe(type)
-    if (path.includes('/doc2')) {
+    if (!path.includes('/sheet')) {
       expect(peekAcceptedInviteType(new URL(`https://docs.proton.me${path}`).search) ?? null).toBe(type)
     }
   })
 
   // A new document's URL names no document, so a marker left in the tab names none of it: the plain curtain
-  test.each(['/new2', '/u/1/new2', '/new2/', '/u/1/new2?parentLinkId=LINK'])(
-    "on %s, doc2's new document page, shows the boot curtain as on /doc2, and no type, even with a marker left",
+  test.each(['/new', '/u/1/new', '/new/', '/u/1/new?parentLinkId=LINK'])(
+    "on %s, a new document's page, shows the boot curtain as on /doc, and no type, even with a marker left",
     (path) => {
       sessionStorage.setItem('doc2-invite-accepted', JSON.stringify({ node: 'VOLUME/LINK', type: 'doc' }))
       setLocation(`https://docs.proton.me${path}`)
@@ -194,7 +199,7 @@ describe("the boot curtain script's reading of the accepted-invite marker", () =
     },
   )
 
-  test.each(['/new', '/u/1/new', '/doc'])('on %s, shows nothing, as before', (path) => {
+  test.each(['/sheet', '/u/1/sheet', '/recents', '/doc2', '/u/1/new2'])('on %s, shows nothing', (path) => {
     setLocation(`https://docs.proton.me${path}`)
 
     runInNewContext(script, { window, document, URLSearchParams, URL })
@@ -235,7 +240,7 @@ describe("the boot curtain script's loading bar", () => {
     document.body.innerHTML = `<div id="doc2-boot-doc">${BAR}</div>`
     const app = document.createElement('div')
     app.innerHTML = BAR
-    setLocation(`https://docs.proton.me/u/1/doc2${SEARCH}`)
+    setLocation(`https://docs.proton.me/u/1/doc${SEARCH}`)
 
     const frames = runScript(12_345)
     frames.shift()!()
@@ -250,7 +255,7 @@ describe("the boot curtain script's loading bar", () => {
 
   test('looks again on the next frame while the page is still parsing and no bar runs yet, then stops', () => {
     stubAnimations({})
-    setLocation(`https://docs.proton.me/u/1/doc2${SEARCH}`)
+    setLocation(`https://docs.proton.me/u/1/doc${SEARCH}`)
     const readyState = vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading')
 
     const frames = runScript(1_000)
@@ -262,8 +267,8 @@ describe("the boot curtain script's loading bar", () => {
     expect(frames).toHaveLength(0)
   })
 
-  test('off /doc2, never looks', () => {
-    setLocation('https://docs.proton.me/u/1/doc')
+  test("off a text document's page, never looks", () => {
+    setLocation('https://docs.proton.me/u/1/sheet')
 
     expect(runScript(1_000)).toHaveLength(0)
   })

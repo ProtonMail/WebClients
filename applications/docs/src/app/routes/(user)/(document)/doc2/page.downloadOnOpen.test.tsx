@@ -59,7 +59,7 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
   })
 
   test('mode download has the viewer download, even once the address bar opens the document', () => {
-    renderAt('/doc2?mode=download&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=download&volumeId=VOLUME&linkId=LINK')
 
     expect(replaceState).toHaveBeenCalled()
     expect(screen.getByTestId('viewer-download')).toHaveTextContent('true')
@@ -67,7 +67,7 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
   })
 
   test('a retry after the viewer downloaded does not download again', async () => {
-    renderAt('/doc2?mode=download&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=download&volumeId=VOLUME&linkId=LINK')
 
     await userEvent.click(screen.getByRole('button', { name: 'Downloaded' }))
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
@@ -77,7 +77,7 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
   })
 
   test('a retry before the viewer downloaded still downloads', async () => {
-    renderAt('/doc2?mode=download&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=download&volumeId=VOLUME&linkId=LINK')
 
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
 
@@ -86,7 +86,7 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
   })
 
   test('mode open neither downloads nor opens the history', () => {
-    renderAt('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
 
     expect(screen.getByTestId('viewer-download')).toHaveTextContent('false')
     expect(screen.getByTestId('viewer-history')).toHaveTextContent('false')
@@ -94,7 +94,7 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
   })
 
   test('mode history has the viewer open the history, even once the address bar opens the document', () => {
-    renderAt('/doc2?mode=history&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=history&volumeId=VOLUME&linkId=LINK')
 
     const addressBar = new URL(replaceState.mock.lastCall![2] as string)
     expect(addressBar.search).toBe('?mode=open&volumeId=VOLUME&linkId=LINK')
@@ -104,7 +104,7 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
   })
 
   test('a retry after the viewer opened the history does not open it again', async () => {
-    renderAt('/doc2?mode=history&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=history&volumeId=VOLUME&linkId=LINK')
 
     await userEvent.click(screen.getByRole('button', { name: 'History opened' }))
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
@@ -114,7 +114,7 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
   })
 
   test('a retry before the viewer opened the history still opens it', async () => {
-    renderAt('/doc2?mode=history&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=history&volumeId=VOLUME&linkId=LINK')
 
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
 
@@ -134,7 +134,7 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
               <CompatRouter>
                 <DocsUrlContextProvider>
                   <Routes>
-                    <Route path="/doc2" element={<DocumentPageV2 />} />
+                    <Route path="/doc" element={<DocumentPageV2 />} />
                   </Routes>
                 </DocsUrlContextProvider>
               </CompatRouter>
