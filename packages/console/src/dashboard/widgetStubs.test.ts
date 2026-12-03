@@ -1,4 +1,4 @@
-import type { OrganizationWidgetId } from './widgetContract';
+import type { OrganizationWidgetId, ProductGroup, ProductWidgetId } from './widgetContract';
 import { getDefaultWidgetQuery, getWidgetStub } from './widgetStubs';
 
 const query = getDefaultWidgetQuery(new Date('2026-11-12T15:19:00Z'));
@@ -10,6 +10,13 @@ const widgets: OrganizationWidgetId[] = [
     'available-seats',
     'users-without-2fa',
     'failed-sign-ins',
+];
+
+const productWidgets: [ProductWidgetId, ProductGroup][] = [
+    ['phishing-blocked', 'mail'],
+    ['mail-volume', 'mail'],
+    ['users-at-risk', 'pass'],
+    ['active-vpn-users', 'vpn'],
 ];
 
 describe('getDefaultWidgetQuery', () => {
@@ -35,6 +42,26 @@ describe('getWidgetStub', () => {
             period: { from: query.from, to: query.to },
         });
         expect(response.data.body).not.toBeNull();
+    });
+
+    it.each(productWidgets)('serves %s under the %s product', (widget, product) => {
+        const response = getWidgetStub(widget, query);
+
+        expect(response).toMatchObject({ widget, product, state: 'ok' });
+        expect(response.data.body).not.toBeNull();
+    });
+
+    it('sends mail volume as received and sent series over the same days, totalled in the hero', () => {
+        const { data } = getWidgetStub('mail-volume', query);
+
+        if (data.body?.type !== 'timeSeries') {
+            throw new Error('Expected a time series');
+        }
+        const [received, sent] = data.body.series;
+        expect([received.name, sent.name]).toEqual(['Received', 'Sent']);
+        expect(sent.points.map(({ time }) => time)).toEqual(received.points.map(({ time }) => time));
+        const total = [...received.points, ...sent.points].reduce((sum, { value }) => sum + value, 0);
+        expect(data.hero?.value).toBe(total);
     });
 
     it('returns one point per day bucket in a time series', () => {
