@@ -31,6 +31,7 @@ import { getPlanName } from '@proton/payments/core/subscription/helpers';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { getPurchaseOutcome } from '@proton/payments/core/subscription/purchase-eligibility';
+import { extractSubscriptionSearchParams } from '@proton/payments/core/subscription/search-params';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import {
     buildLumoSubscription,
@@ -67,7 +68,7 @@ const callGetParameters = (search: string, overrides: { subscription?: any } = {
         overrides.subscription ?? buildSubscription({ planName: PLANS.BUNDLE, currency: 'CHF', cycle: CYCLE.YEARLY });
 
     return getParameters({
-        search,
+        subscriptionSearchParams: extractSubscriptionSearchParams(search),
         plans,
         user: userDefault,
         paymentStatus,
@@ -211,10 +212,10 @@ describe('getParameters', () => {
     });
 
     describe('offer', () => {
-        it('passes the offer through and drops the coupon', () => {
+        it('passes the offer and the coupon through as given', () => {
             const { offer, coupon, totals } = callGetParameters('?plan=bundle2022&offer=demo&coupon=SAVE');
             expect(offer).toBe('demo');
-            expect(coupon).toBeUndefined();
+            expect(coupon).toBe('SAVE');
             expect(totals).not.toHaveProperty('offer');
         });
 
@@ -371,7 +372,7 @@ describe('getParameters', () => {
             otherSubscription: Subscription
         ) =>
             getParameters({
-                search,
+                subscriptionSearchParams: extractSubscriptionSearchParams(search),
                 plans,
                 user: userDefault,
                 paymentStatus,
@@ -406,7 +407,7 @@ describe('getParameters', () => {
             const multiSubscriptionContext = buildMultiSubscriptionContext([webMailPlusMonthly, iosLumoPlus]);
 
             const { plan, cycle } = getParameters({
-                search: '?plan=lumo2024',
+                subscriptionSearchParams: extractSubscriptionSearchParams('?plan=lumo2024'),
                 plans,
                 user: userDefault,
                 paymentStatus,
@@ -520,6 +521,26 @@ describe('<AutomaticSubscriptionModal />', () => {
                 disableCycleSelector: false,
             })
         );
+    });
+
+    it('opens the subscription modal with the offer and the coupon when PaymentsOffers is on', async () => {
+        vi.spyOn(useFlagModule, 'useFlag').mockImplementation((flag) => flag === 'PaymentsOffers');
+
+        renderModal('?plan=bundle2022&offer=demo&coupon=SAVE');
+
+        await waitFor(() => expect(mockOpenSubscriptionModal).toHaveBeenCalledTimes(1));
+
+        expect(mockOpenSubscriptionModal.mock.calls[0][0]).toMatchObject({ offer: 'demo', coupon: 'SAVE' });
+    });
+
+    it('opens the subscription modal with the coupon and without the offer when PaymentsOffers is off', async () => {
+        vi.spyOn(useFlagModule, 'useFlag').mockReturnValue(false);
+
+        renderModal('?plan=bundle2022&offer=demo&coupon=SAVE');
+
+        await waitFor(() => expect(mockOpenSubscriptionModal).toHaveBeenCalledTimes(1));
+
+        expect(mockOpenSubscriptionModal.mock.calls[0][0]).toMatchObject({ offer: undefined, coupon: 'SAVE' });
     });
 
     it('does not open the modal when no plan resolves', async () => {

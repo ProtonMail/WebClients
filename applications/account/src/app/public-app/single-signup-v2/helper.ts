@@ -149,6 +149,7 @@ export const getSubscriptionData = async (
             cycle: options.cycle,
             billingAddress: options.billingAddress,
             coupon: options.coupon,
+            offer: options.offer,
             trial: options.trial,
             ValidateBillingAddress: options.ValidateBillingAddress,
             VatId: options.VatId,
@@ -1046,6 +1047,7 @@ const getPlanCardSubscriptionData = async ({
     plansMap,
     paymentsApi,
     coupon: maybeCoupon,
+    offer,
     cycles,
     billingAddress,
     trial,
@@ -1055,6 +1057,7 @@ const getPlanCardSubscriptionData = async ({
     plansMap: PlansMap;
     paymentsApi: PaymentsApi;
     coupon?: string | null;
+    offer?: string;
     billingAddress: BillingAddress;
     trial?: boolean;
 }): Promise<SubscriptionDataCycleMapping> => {
@@ -1094,6 +1097,7 @@ const getPlanCardSubscriptionData = async ({
                         planIDs,
                         cycle,
                         coupon,
+                        offer,
                         currency,
                         billingAddress,
                         info: true,
@@ -1200,12 +1204,14 @@ export const getSubscriptionDataCycleMapping = async ({
     paymentsApi,
     plansMap,
     coupon,
+    offer,
     signupConfiguration,
     billingAddress,
 }: {
     paymentsApi: PaymentsApi;
     plansMap: FullPlansMap;
     coupon: string | undefined | null;
+    offer?: string;
     signupConfiguration: SignupConfiguration;
     billingAddress: BillingAddress;
 }) => {
@@ -1220,6 +1226,7 @@ export const getSubscriptionDataCycleMapping = async ({
                 cycles: signupConfiguration.cycles,
                 paymentsApi,
                 coupon,
+                offer,
                 billingAddress,
             });
         })

@@ -25,7 +25,6 @@ import { getFreeCheckResult } from '@proton/payments/core/subscription/freePlans
 import {
     getAutoCoupon,
     getCodes,
-    getOfferOrCodes,
     getPlanIDs,
     isModifyingPaidSubscriptionSelection,
     isSubscriptionSelectionEqual,
@@ -360,8 +359,6 @@ export function useSubscriptionContainerInnerCheck(props: UseSubscriptionContain
                         ? { coupon: subscriptionCouponCode }
                         : { gift: copyNewModel.gift, coupon };
 
-                const offerOrCodes = getOfferOrCodes({ offer: copyNewModel.offer, codes: getCodes(codesArgument) });
-
                 // selectedMethod variable prevails over paymentFacadeSelectedMethodType because it's passed in the
                 // onMethod change handler. So this variable changes before paymentFacadeSelectedMethodType is
                 // updated. We must take into account the case when user unselects a direct debit method, making
@@ -370,7 +367,8 @@ export function useSubscriptionContainerInnerCheck(props: UseSubscriptionContain
                 const currentlySelectedMethod = selectedMethod ?? paymentFacadeSelectedMethodType;
 
                 const checkPayload: CheckSubscriptionData = {
-                    ...offerOrCodes,
+                    ...(copyNewModel.offer ? { Offer: copyNewModel.offer } : {}),
+                    Codes: getCodes(codesArgument),
                     Plans: copyNewModel.planIDs,
                     Currency: copyNewModel.currency,
                     Cycle: copyNewModel.cycle,

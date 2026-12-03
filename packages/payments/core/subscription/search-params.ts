@@ -27,7 +27,7 @@ type SubscriptionSearchParamsBase = {
      * disallow the user to change the plan via UI
      */
     fixedPlan?: true;
-    /** Name of a private offer, e.g. SUMMITDEAL. Mutually exclusive with `coupon`: the parser and builder drop `coupon` when an offer is present. */
+    /** Name of a private offer, e.g. SUMMITDEAL. The builder drops `coupon` when an offer is present. */
     offer?: string;
     /**
      * @deprecated use fixedPlan=true
@@ -108,8 +108,8 @@ export const extractSubscriptionSearchParams = (
 ): Omit<SubscriptionSearchParams, 'billing' | 'addon' | 'edit' | 'type'> => {
     const params = new URLSearchParams(search);
 
-    const offer = params.get('offer') || undefined;
-    const coupon = offer ? undefined : params.get('coupon') || undefined;
+    const offer = params.get('offer')?.trim() || undefined;
+    const coupon = params.get('coupon') || undefined;
 
     const rawFixedPlan = params.has('fixedPlan');
     const rawFixedCycle = params.has('fixedCycle');

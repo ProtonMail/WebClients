@@ -75,11 +75,11 @@ import type { PaymentProcessorHook } from '@proton/payments/core/payment-process
 import { hasPlanIDs, switchPlan } from '@proton/payments/core/planIDs';
 import { getFreeCheckResult } from '@proton/payments/core/subscription/freePlans';
 import {
+    getAppliedOffer,
     getAutoCoupon,
     getCodes,
     getIsB2BAudienceFromSubscription,
     getMaximumCycleForApp,
-    getOfferOrCodes,
     getPlanIDs,
     hasDeprecatedVPN,
     shouldPassIsTrial as shouldPassIsTrialPayments,
@@ -337,7 +337,7 @@ const SubscriptionContainerInner = ({
     maximumCycle: maybeMaximumCycle,
     currency: maybeCurrency,
     coupon: maybeCoupon,
-    offer: maybeOffer,
+    offer,
     plan,
     planIDs: maybePlanIDs,
     onSubscribed,
@@ -460,9 +460,6 @@ const SubscriptionContainerInner = ({
         );
     }, [subscriptionToEdit, organization, plans, maybePlanIDs, multiSubscriptionContext]);
 
-    const isOffersEnabled = useFlag('PaymentsOffers');
-    const offer = (isOffersEnabled && maybeOffer?.trim()) || undefined;
-
     const [model, setModel] = useState<Model>(() => {
         const step = getInitialCheckoutStep(planIDs, maybeStep);
 
@@ -566,20 +563,17 @@ const SubscriptionContainerInner = ({
 
     const amount = model.step === SUBSCRIPTION_STEPS.CHECKOUT ? amountDue : 0;
 
-    const getCodesForSubscription = () => {
-        return getCodes({
-            // the gift code is always set by user directly, it can't come from subscription or from
-            // /check endpoint
-            gift: model.gift,
-            // the coupon can come from multiple sources but must be always validated by /check
-            // endpoint. If the endpoint doesn't return the code back then it's invalid and we
-            // should not use it for subscription endpoint.
-            coupon: checkResult?.Coupon?.Code,
-        });
-    };
-
     const isTrial = checkResult?.SubscriptionMode === SubscriptionMode.Trial;
-    const { Codes, Offer } = getOfferOrCodes({ offer: model.offer, codes: getCodesForSubscription() });
+    const Offer = getAppliedOffer(checkResult);
+    const Codes = getCodes({
+        // the gift code is always set by user directly, it can't come from subscription or from
+        // /check endpoint
+        gift: model.gift,
+        // the coupon can come from multiple sources but must be always validated by /check
+        // endpoint. If the endpoint doesn't return the code back then it's invalid and we
+        // should not use it for subscription endpoint.
+        coupon: checkResult?.Coupon?.Code,
+    });
 
     const handleSubscribe = async (
         operations: Operations,
@@ -822,8 +816,6 @@ const SubscriptionContainerInner = ({
             })
         );
 
-        const hasOffer = !!checkPayload.Offer;
-
         const additionalPayloads = additionalCycles.map((Cycle) => {
             const autoCoupon = getAutoCoupon({
                 planIDs: newModel.planIDs,
@@ -854,13 +846,7 @@ const SubscriptionContainerInner = ({
         // full pricing.
         //
         // And of course if don't have any coupon codes, we don't need to run additional checks.
-        if (
-            currentCycleHasCustomBilling ||
-            additionalCyclesHaveCustomBilling ||
-            hasForbiddenCheck ||
-            hasOffer ||
-            noCoupons
-        ) {
+        if (currentCycleHasCustomBilling || additionalCyclesHaveCustomBilling || hasForbiddenCheck || noCoupons) {
             return;
         }
 
@@ -1564,9 +1550,11 @@ const SubscriptionContainerInner = ({
 };
 
 const SubscriptionContainer = (props: SubscriptionContainerProps) => {
+    const isOffersEnabled = useFlag('PaymentsOffers');
+    const offer = (isOffersEnabled && props.offer) || undefined;
     return (
-        <PaymentsContextProvider>
-            <SubscriptionContainerInner {...props} />
+        <PaymentsContextProvider offer={offer}>
+            <SubscriptionContainerInner {...props} offer={offer} />
         </PaymentsContextProvider>
     );
 };

@@ -114,12 +114,11 @@ describe('usePaymentsApi', () => {
             return apiMock.mock.calls.find(([call]) => call.url === 'payments/v5/subscription/check')?.[0].data;
         };
 
-        it('strips coupon codes from an offer check, including the legacy CouponCode', async () => {
-            const sent = await checkAndGetSentData({ Offer: 'SUMMITDEAL', Codes: ['GIFT'], CouponCode: 'LEGACY' });
+        it('sends the offer next to the codes, the backend decides which applies', async () => {
+            const sent = await checkAndGetSentData({ Offer: 'SUMMITDEAL', Codes: ['COUPON1'] });
 
             expect(sent.Offer).toBe('SUMMITDEAL');
-            expect(sent.Codes).toEqual([]);
-            expect(sent.CouponCode).toBeUndefined();
+            expect(sent.Codes).toEqual(['COUPON1']);
         });
 
         it('keeps filling Codes from the legacy CouponCode without an offer', async () => {

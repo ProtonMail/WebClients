@@ -104,6 +104,21 @@ describe('signup subscription creation', () => {
         ['signupActions (single signup)', runLegacy],
         ['signupCtx', runSignupCtx],
     ] as const)('%s', (_, run) => {
+        it('creates the subscription with the checked offer and no codes', async () => {
+            await run({ checkResult: checkResult({ OfferName: 'SUMMITDEAL', requestData: { Offer: 'SUMMITDEAL' } }) });
+
+            const [call] = getSubscribeCalls();
+            expect(call.data.Offer).toBe('SUMMITDEAL');
+            expect(call.data).not.toHaveProperty('Codes');
+        });
+
+        it('creates the subscription without the offer when the check did not apply it', async () => {
+            await run({ checkResult: checkResult({ OfferName: null, requestData: { Offer: 'SUMMITDEAL' } }) });
+
+            const [call] = getSubscribeCalls();
+            expect(call.data).not.toHaveProperty('Offer');
+        });
+
         it('creates the subscription with the plan, cycle, currency, amount and payment token', async () => {
             await run({ checkResult: checkResult() });
 

@@ -220,20 +220,21 @@ describe('offer search param', () => {
         });
     });
 
+    it('trims the offer name and treats a blank one as no offer', () => {
+        expect(extractSubscriptionSearchParams('?offer=%20SUMMITDEAL%20').offer).toBe('SUMMITDEAL');
+        expect(extractSubscriptionSearchParams('?offer=%20%20').offer).toBeUndefined();
+    });
+
     it('keeps type=offer meaning fixedCycle', () => {
         expect(extractSubscriptionSearchParams('?plan=mail2022&type=offer')).toMatchObject({
             fixedCycle: true,
         });
     });
 
-    it('ignores the coupon when an offer is present, in either order', () => {
+    it('returns the raw coupon next to the offer', () => {
         expect(extractSubscriptionSearchParams('?offer=SUMMITDEAL&coupon=X')).toMatchObject({
             offer: 'SUMMITDEAL',
-            coupon: undefined,
-        });
-        expect(extractSubscriptionSearchParams('?coupon=X&offer=SUMMITDEAL')).toMatchObject({
-            offer: 'SUMMITDEAL',
-            coupon: undefined,
+            coupon: 'X',
         });
     });
 
@@ -241,6 +242,6 @@ describe('offer search param', () => {
         const search = getSubscriptionSearchParamsString({ plan: PLANS.MAIL, offer: 'SUMMITDEAL', coupon: 'X' });
 
         expect(new URLSearchParams(search).get('coupon')).toBeNull();
-        expect(extractSubscriptionSearchParams(search)).toMatchObject({ offer: 'SUMMITDEAL', coupon: undefined });
+        expect(extractSubscriptionSearchParams(search)).toMatchObject({ offer: 'SUMMITDEAL' });
     });
 });

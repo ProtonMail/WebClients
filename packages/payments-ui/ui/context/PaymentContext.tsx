@@ -5,7 +5,7 @@ import { c } from 'ttag';
 
 import { entitlementCatalogThunk, selectEntitlementCatalog } from '@proton/account/entitlementCatalog';
 import { paymentStatusThunk, selectPaymentStatus } from '@proton/account/paymentStatus';
-import { plansThunk, selectPlans } from '@proton/account/plans';
+import { getPlansThunk, selectPlans } from '@proton/account/plans';
 import { selectSubscription, subscriptionThunk } from '@proton/account/subscription';
 import { selectUser } from '@proton/account/user';
 import type { CreateNotificationOptions } from '@proton/app-context/notifications/interfaces';
@@ -61,6 +61,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
 import { useCouponConfig } from '../coupon-config/useCouponConfig';
+import { useGetIsOffersEnabled } from '../subscriptions/useSubscriptionSearchParams';
 import {
     type PaymentsContextProviderState,
     checkMultiplePlans,
@@ -86,6 +87,8 @@ export interface PaymentsContextProviderProps {
      * its initial address once. The price checks don't send them
      */
     billingDetails?: BillingAddressExtraProperties;
+    /** Private offer, read once at mount: its plans are loaded instead of the regular ones. */
+    offer?: string;
 }
 
 const selectInitialPaymentData = createSelector(
@@ -109,6 +112,7 @@ export const PaymentsContextProvider = ({
     cachedPlans,
     withGuards = false,
     billingDetails,
+    offer,
 }: PaymentsContextProviderProps) => {
     const { APP_NAME } = useConfig();
 
@@ -122,6 +126,7 @@ export const PaymentsContextProvider = ({
         entitlementCatalog: entitlementCatalogInitial,
     } = useSelector(selectInitialPaymentData); // Avoid using model hooks to avoid fetching data
     const dispatch = useDispatch();
+    const getIsOffersEnabled = useGetIsOffersEnabled();
     const lumoMultiSubscriptions = useFlag('LumoMultiSubscriptions');
 
     const { createNotification } = useNotifications();
@@ -133,7 +138,7 @@ export const PaymentsContextProvider = ({
         getInitialState({
             user,
             subscription: subscriptionInitial,
-            plansData: plansInitial,
+            plansData: offer ? undefined : plansInitial,
             cachedPlans,
             paymentStatus: paymentStatusInitial,
             entitlementCatalog: entitlementCatalogInitial,
@@ -413,11 +418,11 @@ export const PaymentsContextProvider = ({
         return calculateSubscriptionEstimation({ planToCheck: newPlanToCheck });
     };
 
-    const preloadPaymentsData = async ({ api: apiOverride }: { api?: Api } = {}) => {
+    const preloadPaymentsData = async ({ api: apiOverride, offer }: { api?: Api; offer?: string } = {}) => {
         const api = apiOverride ?? defaultApi;
 
         const [plansData, { paymentStatus, billingAddress }, subscription, entitlementCatalog] = await Promise.all([
-            dispatch(plansThunk({ api })),
+            dispatch(getPlansThunk({ offer, api })),
             loadInitialBillingAddress({
                 getPaymentStatus: () => dispatch(paymentStatusThunk({ api })),
                 getFullBillingAddress: paymentsApiRef.current.getFullBillingAddress,
@@ -452,13 +457,19 @@ export const PaymentsContextProvider = ({
     const initializeInner = async ({
         api,
         paramCurrency,
-        planToCheck: requestedPlanToCheck,
+        planToCheck: ungatedPlanToCheck,
         availablePlans,
         vatNumber,
         telemetryContext,
         product,
     }: InitializeProps) => {
-        const { plansData, paymentStatus: status, subscription } = await preloadPaymentsData({ api });
+        const offer = ungatedPlanToCheck?.offer && (await getIsOffersEnabled()) ? ungatedPlanToCheck.offer : undefined;
+        const requestedPlanToCheck = ungatedPlanToCheck && { ...ungatedPlanToCheck, offer };
+        const {
+            plansData,
+            paymentStatus: status,
+            subscription,
+        } = await preloadPaymentsData({ api, offer: requestedPlanToCheck?.offer });
         const plans = plansData.plans;
 
         const selectedPlanName = requestedPlanToCheck ? getPlanNameFromIDs(requestedPlanToCheck.planIDs) : undefined;
@@ -557,7 +568,11 @@ export const PaymentsContextProvider = ({
             return;
         }
 
-        preloadPaymentsData().catch(noop);
+        preloadPaymentsData({ offer }).catch((error) => {
+            if (offer) {
+                setState({ initializationStatus: { ...stateRef.current.initializationStatus, error } });
+            }
+        });
     }, []);
 
     const changeSelection = (change: Partial<PlanToCheck>) =>

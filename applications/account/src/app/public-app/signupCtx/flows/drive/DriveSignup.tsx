@@ -8,13 +8,13 @@ import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentCont
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { PlanIDs } from '@proton/payments/core/interface';
 import { hasFreePlanIDs } from '@proton/payments/core/planIDs';
+import { extractSubscriptionSearchParams } from '@proton/payments/core/subscription/search-params';
 import { APPS } from '@proton/shared/lib/constants';
 import { getIsB2BAudienceFromPlan, getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
 
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider, useSignup } from '../../context/SignupContext';
 import getAvailablePlansWithCycles from '../../helpers/getAvailablePlansWithCycles';
-import * as signupSearchParams from '../../helpers/signupSearchParams';
 import DisplayNameStep from './steps/DisplayNameStep';
 import OrgNameStep from './steps/OrgNameStep';
 import PaymentStep from './steps/PaymentStep';
@@ -181,6 +181,7 @@ export const availablePlans = getAvailablePlansWithCycles(
 const DriveSignup = (props: BaseSignupContextProps) => {
     const location = useLocation();
     const searchParams = new URLSearchParams(location.search);
+    const { offer, coupon, plan, cycle, currency } = extractSubscriptionSearchParams(searchParams);
 
     return (
         <SignupContextProvider
@@ -193,10 +194,11 @@ const DriveSignup = (props: BaseSignupContextProps) => {
             paymentsDataConfig={{
                 availablePlans,
                 plan: {
-                    planIDs: getPlanIDsFromPlan(signupSearchParams.getPlan(searchParams)),
-                    currency: signupSearchParams.getCurrency(searchParams),
-                    cycle: signupSearchParams.getCycle(searchParams) || CYCLE.YEARLY,
-                    coupon: signupSearchParams.getCoupon(searchParams),
+                    planIDs: getPlanIDsFromPlan(plan),
+                    currency,
+                    cycle: cycle || CYCLE.YEARLY,
+                    coupon: coupon?.toUpperCase(),
+                    offer,
                 },
                 telemetryContext: 'ctx-signup-drive',
             }}

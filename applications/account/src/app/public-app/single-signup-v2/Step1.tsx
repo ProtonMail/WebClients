@@ -298,6 +298,7 @@ const Step1 = ({
             cycle: values.cycle,
             billingAddress: values.billingAddress,
             coupon: values.coupon,
+            offer: signupParameters.offer,
             trial: values.trial,
             ValidateBillingAddress: true,
             VatId: values.vatNumber,

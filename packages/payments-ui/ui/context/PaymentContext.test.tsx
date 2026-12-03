@@ -6,6 +6,7 @@ import { getModelState } from '@proton/account/testing/getModelState';
 import { getStoreWrapper } from '@proton/payments-hooks/testing/renderWithProviders';
 import { type PaymentsContextType, usePayments } from '@proton/payments-hooks/ui/context/paymentsContext';
 import { PAYMENTS_API_ERROR_CODES } from '@proton/payments/core/api-error-codes';
+import { queryPlans } from '@proton/payments/core/api/api';
 import type { BillingAddressExtraProperties } from '@proton/payments/core/billing-address/billing-address';
 import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
@@ -21,8 +22,9 @@ import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { getLongTestPlans } from '@proton/payments/testing/data-plans';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
-import { addApiMock, apiMock } from '@proton/test-api/vitest/api';
+import { addApiMock, addApiResolver, apiMock } from '@proton/test-api/vitest/api';
 import { useFlag } from '@proton/unleash/useFlag';
+import isTruthy from '@proton/utils/isTruthy';
 
 import { useBillingAddress } from '../billing-address/hooks/useBillingAddress';
 import { PaymentsContextProvider } from './PaymentContext';
@@ -37,6 +39,13 @@ const createNotification = vi.fn();
 
 vi.mock('@proton/app-context/useNotifications', () => ({
     useNotifications: () => ({ createNotification }),
+}));
+
+const unleashClient = { offersEnabled: true, isReady: () => true, isEnabled: () => unleashClient.offersEnabled };
+
+vi.mock('@unleash/proxy-client-react', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    useUnleashClient: () => unleashClient,
 }));
 
 vi.mock('@proton/unleash/useFlag', () => ({
@@ -104,12 +113,14 @@ const renderContext = ({
     entitlementCatalog,
     paymentStatus,
     billingDetails,
+    offer,
     onRender,
     children,
 }: {
     withGuards?: boolean;
     paymentStatus?: PaymentStatus;
     billingDetails?: BillingAddressExtraProperties;
+    offer?: string;
     subscriptionState?: ReturnType<typeof getSubscriptionState>;
     plans?: Plan[];
     entitlementCatalog?: EntitlementCatalog;
@@ -136,7 +147,12 @@ const renderContext = ({
 
     render(
         <Wrapper>
-            <PaymentsContextProvider preload={false} withGuards={withGuards} billingDetails={billingDetails}>
+            <PaymentsContextProvider
+                preload={!!offer}
+                offer={offer}
+                withGuards={withGuards}
+                billingDetails={billingDetails}
+            >
                 <Probe />
                 {children}
             </PaymentsContextProvider>
@@ -1038,5 +1054,135 @@ describe('PaymentsContext with web Mail Plus yearly and web Lumo Plus monthly', 
 
         expect(sentData()).toHaveLength(1);
         expect(sentData()[0]).not.toHaveProperty('ValidateGuards', true);
+    });
+});
+
+describe('PaymentsContext private offer', () => {
+    const offerPlans = getLongTestPlans('CHF').map((plan) =>
+        plan.Name === PLANS.VPN2024 ? { ...plan, Offers: { 12: { Name: 'SUMMITDEAL', Description: 'Summit' } } } : plan
+    );
+    const requestedOffers: (string | undefined)[] = [];
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        requestedOffers.length = 0;
+        unleashClient.offersEnabled = true;
+        addApiMock(queryPlans({}).url, ({ params }) => {
+            requestedOffers.push(params?.Offer);
+            return { Code: 1000, Plans: params?.Offer ? offerPlans : getLongTestPlans('CHF') };
+        });
+        checkSubscription.mockImplementation((data, { signal } = {}) =>
+            respondWith(signal, Promise.resolve(buildCheckResult({ Currency: data.Currency })))
+        );
+    });
+
+    const initialize = (getContext: () => PaymentsContextType, offer?: string, coupon?: string) =>
+        act(() =>
+            getContext().initialize({
+                api: apiMock,
+                planToCheck: { planIDs: vpnYearly.planIDs, cycle: vpnYearly.cycle, offer, coupon },
+                paramCurrency: 'CHF',
+                telemetryContext: 'other',
+                product: 'proton-vpn-settings',
+            })
+        );
+
+    it('loads the plans priced with the offer of the selection and checks it with the offer', async () => {
+        const { getContext } = renderContext({ paymentStatus });
+
+        await initialize(getContext, 'SUMMITDEAL');
+
+        expect(requestedOffers).toContain('SUMMITDEAL');
+        expect(getContext().plansMap[PLANS.VPN2024]?.Offers?.[12]?.Name).toBe('SUMMITDEAL');
+        expect(sentData()[0]).toEqual(expect.objectContaining({ Offer: 'SUMMITDEAL', Codes: ['VPNINTROPRICE2025'] }));
+    });
+
+    it('checks the offer together with the coupon that comes with it', async () => {
+        const { getContext } = renderContext({ paymentStatus });
+
+        await initialize(getContext, 'SUMMITDEAL', 'COUPON1');
+
+        expect(sentData()[0]).toEqual(expect.objectContaining({ Offer: 'SUMMITDEAL', Codes: ['COUPON1'] }));
+    });
+
+    it('ignores the offer and checks the coupon when PaymentsOffers is off', async () => {
+        unleashClient.offersEnabled = false;
+        const { getContext } = renderContext({ paymentStatus });
+
+        await initialize(getContext, 'SUMMITDEAL', 'COUPON1');
+
+        expect(requestedOffers.filter(isTruthy)).toEqual([]);
+        expect(sentData()[0]).toEqual(expect.objectContaining({ Codes: ['COUPON1'] }));
+        expect(sentData()[0].Offer).toBeUndefined();
+    });
+
+    it('keeps the regular plans without an offer', async () => {
+        const { getContext } = renderContext({ paymentStatus });
+
+        await initialize(getContext);
+
+        expect(requestedOffers.filter(isTruthy)).toEqual([]);
+        expect(getContext().plansMap[PLANS.VPN2024]?.Offers?.[12]).toBeUndefined();
+    });
+});
+
+describe('PaymentsContext private offer without initialize', () => {
+    const offerPlans = getLongTestPlans('CHF').map((plan) =>
+        plan.Name === PLANS.VPN2024
+            ? {
+                  ...plan,
+                  Pricing: { ...plan.Pricing, [CYCLE.YEARLY]: 4788 },
+                  DefaultPricing: plan.Pricing,
+                  Offers: { [CYCLE.YEARLY]: { Name: 'SUMMITDEAL', Description: 'Summit' } },
+              }
+            : plan
+    );
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        addApiMock(queryPlans({}).url, ({ params }) => ({
+            Code: 1000,
+            Plans: params?.Offer ? offerPlans : getLongTestPlans('CHF'),
+        }));
+    });
+
+    it('prices the plan cards with the offer once the regular plans are already loaded', async () => {
+        const { getContext } = renderContext({ paymentStatus, offer: 'SUMMITDEAL' });
+
+        await waitFor(() =>
+            expect(getContext().plansMap[PLANS.VPN2024]?.Offers?.[CYCLE.YEARLY]?.Name).toBe('SUMMITDEAL')
+        );
+
+        const price = getContext().getPriceOrFallback({
+            planIDs: vpnYearly.planIDs,
+            cycle: CYCLE.YEARLY,
+            currency: 'CHF',
+        });
+        expect(price.checkoutUi.withDiscountPerMonth).toBe(399);
+    });
+
+    it('is not preloaded until the offer plans are loaded', async () => {
+        const plansRequest = addApiResolver(queryPlans({}).url);
+        const { getContext } = renderContext({ paymentStatus, offer: 'SUMMITDEAL' });
+
+        expect(getContext().preloaded).toBe(false);
+        expect(getContext().plans).toEqual([]);
+
+        await act(async () => plansRequest.resolve({ Code: 1000, Plans: offerPlans }));
+
+        await waitFor(() => expect(getContext().preloaded).toBe(true));
+        expect(getContext().plansMap[PLANS.VPN2024]?.Offers?.[CYCLE.YEARLY]?.Name).toBe('SUMMITDEAL');
+    });
+
+    it('reports the failed offer plans and stays not preloaded', async () => {
+        const error = new Error('offer plans failed');
+        const plansRequest = addApiResolver(queryPlans({}).url);
+        const { getContext } = renderContext({ paymentStatus, offer: 'SUMMITDEAL' });
+
+        await act(async () => plansRequest.reject(error));
+
+        await waitFor(() => expect(getContext().initializationStatus.error).toBe(error));
+        expect(getContext().preloaded).toBe(false);
+        expect(getContext().plans).toEqual([]);
     });
 });

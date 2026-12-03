@@ -8,12 +8,12 @@ import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentCont
 import { CYCLE, DEFAULT_CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { PlanIDs } from '@proton/payments/core/interface';
 import { hasFreePlanIDs } from '@proton/payments/core/planIDs';
+import { extractSubscriptionSearchParams } from '@proton/payments/core/subscription/search-params';
 import { APPS } from '@proton/shared/lib/constants';
 
 import { SignupType } from '../../../signup/interfaces';
 import { type BaseSignupContextProps, SignupContextProvider, useSignup } from '../../context/SignupContext';
 import getAvailablePlansWithCycles from '../../helpers/getAvailablePlansWithCycles';
-import * as signupSearchParams from '../../helpers/signupSearchParams';
 import DisplayNameStep from './steps/DisplayNameStep';
 import PaymentStep from './steps/PaymentStep';
 import RecoveryPhraseStep from './steps/RecoveryPhraseStep';
@@ -132,8 +132,8 @@ const availablePlans = getAvailablePlansWithCycles(
 const MeetB2CPlanSignup = (props: BaseSignupContextProps) => {
     const location = useLocation();
     const searchParams = new URLSearchParams(location.search);
+    const { offer, coupon, plan: requestedPlan, cycle, currency } = extractSubscriptionSearchParams(searchParams);
 
-    const requestedPlan = signupSearchParams.getPlan(searchParams);
     const selectedPlan: SupportedPlan = isSupportedPlan(requestedPlan) ? requestedPlan : defaultPlan;
 
     return (
@@ -148,9 +148,10 @@ const MeetB2CPlanSignup = (props: BaseSignupContextProps) => {
                 availablePlans,
                 plan: {
                     planIDs: planIDsByPlan[selectedPlan],
-                    currency: signupSearchParams.getCurrency(searchParams),
-                    cycle: signupSearchParams.getCycle(searchParams) || DEFAULT_CYCLE,
-                    coupon: signupSearchParams.getCoupon(searchParams),
+                    currency,
+                    cycle: cycle || DEFAULT_CYCLE,
+                    coupon: coupon?.toUpperCase(),
+                    offer,
                 },
                 telemetryContext: 'ctx-signup-meet-b2c-plan',
             }}

@@ -32,7 +32,7 @@ import type { Subscription } from '@proton/payments/core/subscription/interface'
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { getSubscriptionChangedByPlan } from '@proton/payments/core/subscription/purchase-eligibility';
-import { extractSubscriptionSearchParams } from '@proton/payments/core/subscription/search-params';
+import type { extractSubscriptionSearchParams } from '@proton/payments/core/subscription/search-params';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { APPS } from '@proton/shared/lib/constants';
@@ -43,6 +43,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { type Eligibility, type PlanCombination, getEligibility } from './eligibility';
+import { useSubscriptionSearchParams } from './useSubscriptionSearchParams';
 
 interface Props extends ModalProps {
     discount: number;
@@ -108,13 +109,13 @@ const UpsellPrompt = ({ discount, planCombination: { plan, cycle }, onConfirm, .
 };
 
 export const getParameters = ({
-    search,
+    subscriptionSearchParams,
     plans,
     user,
     paymentStatus,
     multiSubscriptionContext,
 }: {
-    search: string;
+    subscriptionSearchParams: ReturnType<typeof extractSubscriptionSearchParams>;
     plans: Plan[];
     user: UserModel;
     paymentStatus: PaymentStatus;
@@ -133,7 +134,7 @@ export const getParameters = ({
         fixedCycle,
         upsellRef,
         ...totals
-    } = extractSubscriptionSearchParams(search);
+    } = subscriptionSearchParams;
 
     const parsedTarget = (() => {
         if (target === 'compare') {
@@ -204,6 +205,7 @@ export const getParameters = ({
 export const AutomaticSubscriptionModal = () => {
     const history = useHistory();
     const { search } = useLocation();
+    const subscriptionSearchParams = useSubscriptionSearchParams(search ?? '');
 
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
     const [plansResult, loadingPlans] = usePlans();
@@ -253,7 +255,7 @@ export const AutomaticSubscriptionModal = () => {
             upsellRef,
             subscriptionToExpand,
         } = getParameters({
-            search: search ?? '',
+            subscriptionSearchParams,
             plans,
             user,
             paymentStatus,

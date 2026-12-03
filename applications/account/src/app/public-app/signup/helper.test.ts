@@ -140,3 +140,27 @@ describe('getSubscriptionPrices ProvisioningToken', () => {
         expect(checkSubscription.mock.calls[0][0]).not.toHaveProperty('ProvisioningToken');
     });
 });
+
+describe('getSubscriptionPrices offer', () => {
+    const params = { currency: 'USD', VatId: undefined, planIDs: { [PLANS.VPN2024]: 1 }, cycle: CYCLE.YEARLY } as const;
+
+    it('checks with the offer and the coupon, the backend decides which applies', async () => {
+        const { paymentsApi, checkSubscription } = getPaymentsApiMock();
+
+        await getSubscriptionPrices({ ...params, paymentsApi, coupon: 'COUPON1', offer: 'SUMMITDEAL' });
+
+        const payload = checkSubscription.mock.calls[0][0];
+        expect(payload.Offer).toBe('SUMMITDEAL');
+        expect(payload.CouponCode).toBe('COUPON1');
+    });
+
+    it('checks with the coupon without an offer', async () => {
+        const { paymentsApi, checkSubscription } = getPaymentsApiMock();
+
+        await getSubscriptionPrices({ ...params, paymentsApi, coupon: 'COUPON1' });
+
+        const payload = checkSubscription.mock.calls[0][0];
+        expect(payload).not.toHaveProperty('Offer');
+        expect(payload.CouponCode).toBe('COUPON1');
+    });
+});

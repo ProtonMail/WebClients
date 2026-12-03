@@ -1,4 +1,4 @@
-import { SERVICES, getProductParams } from './searchParams';
+import { SERVICES, getProductParams, getSignupSearchParams } from './searchParams';
 
 describe('search params helper', () => {
     const values = [
@@ -105,5 +105,14 @@ describe('search params helper', () => {
     ];
     it.each(values)('$pathname?$params should be $expectation', ({ params, pathname, expectation }) => {
         expect(getProductParams(pathname, new URLSearchParams(params))).toEqual(expectation);
+    });
+});
+
+describe('getSignupSearchParams offer', () => {
+    it('returns the offer and the uppercased coupon as given', () => {
+        const result = getSignupSearchParams('/signup', new URLSearchParams('coupon=coupon1&offer=SUMMITDEAL'));
+
+        expect(result.offer).toBe('SUMMITDEAL');
+        expect(result.coupon).toBe('COUPON1');
     });
 });

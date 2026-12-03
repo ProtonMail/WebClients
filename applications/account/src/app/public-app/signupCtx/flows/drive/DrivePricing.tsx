@@ -6,10 +6,10 @@ import { c } from 'ttag';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { usePaymentOptimistic } from '@proton/payments-ui/ui/context/PaymentContextOptimistic';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
+import { extractSubscriptionSearchParams } from '@proton/payments/core/subscription/search-params';
 import { APPS } from '@proton/shared/lib/constants';
 
 import { ACCOUNT_PATHS } from '../../../../accountPaths';
-import * as signupSearchParams from '../../helpers/signupSearchParams';
 import { availablePlans } from './DriveSignup';
 import { Footer } from './components/Layout/Footer';
 import Layout from './components/Layout/Layout';
@@ -27,6 +27,7 @@ const DrivePricing = () => {
 
     const location = useLocation();
     const searchParams = new URLSearchParams(location.search);
+    const { offer, coupon, cycle, currency } = extractSubscriptionSearchParams(searchParams);
 
     useEffect(() => {
         const run = async () => {
@@ -34,10 +35,11 @@ const DrivePricing = () => {
                 api: silentApi,
                 planToCheck: {
                     planIDs: {},
-                    cycle: signupSearchParams.getCycle(searchParams) || CYCLE.YEARLY,
-                    coupon: signupSearchParams.getCoupon(searchParams),
+                    cycle: cycle || CYCLE.YEARLY,
+                    coupon: coupon?.toUpperCase(),
+                    offer,
                 },
-                paramCurrency: signupSearchParams.getCurrency(searchParams),
+                paramCurrency: currency,
                 availablePlans: availablePlans,
                 product: APPS.PROTONDRIVE,
                 telemetryContext: 'ctx-signup-drive',

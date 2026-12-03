@@ -138,6 +138,7 @@ export interface Options {
     cycle: CYCLE;
     currency: Currency;
     coupon?: string;
+    offer?: string;
     plansMap: PlansMap;
     planIDs: PlanIDs | undefined;
     billingAddress: BillingAddressExtended;

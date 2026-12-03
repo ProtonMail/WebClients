@@ -63,7 +63,8 @@
         "./ui/headless-checkout/tax-helpers": "./ui/headless-checkout/tax-helpers.tsx",
         "./ui/subscriptions/AutomaticSubscriptionModal": "./ui/subscriptions/AutomaticSubscriptionModal.tsx",
         "./ui/subscriptions/CheckoutLinkRedirect": "./ui/subscriptions/CheckoutLinkRedirect.tsx",
-        "./ui/subscriptions/eligibility": "./ui/subscriptions/eligibility.ts"
+        "./ui/subscriptions/eligibility": "./ui/subscriptions/eligibility.ts",
+        "./ui/subscriptions/useSubscriptionSearchParams": "./ui/subscriptions/useSubscriptionSearchParams.ts"
     },
     "scripts": {
         "check:types": "tsc --checkers 1",
