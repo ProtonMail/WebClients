@@ -1197,9 +1197,6 @@
       "Manage subscription": [
         "Gestionar suscripción"
       ],
-      "Mixed tools example": [
-        "Ejemplo de herramientas combinadas"
-      ],
       "New chat": [
         "Nuevo chat"
       ],
@@ -1238,9 +1235,6 @@
       ],
       "Send message": [
         "Enviar mensaje"
-      ],
-      "Server-side tools example": [
-        "Ejemplo de herramientas del lado del servidor"
       ],
       "Set up a connector": [
         "Configurar un conector"
@@ -1326,9 +1320,6 @@
       ],
       "Use Apertus": [
         "Usar Apertus"
-      ],
-      "View all models": [
-        "Ver todos los modelos"
       ],
       "View authentication": [
         "Ver autenticación"
@@ -1794,9 +1785,6 @@
       "Automatic top-up could not be saved. Please try again.": [
         "No se pudo guardar la recarga automática. Intente de nuevo."
       ],
-      "Available models could not be loaded.": [
-        "No se pudieron cargar los modelos disponibles."
-      ],
       "Could not download this file.": [
         "No se pudo descargar este archivo."
       ],
@@ -2223,9 +2211,6 @@
       " files are hidden (unsupported file types)": [
         " archivos están ocultos (tipos de archivo no soportados)"
       ],
-      " header. Keys are scoped to your account and can be revoked from ": [
-        " cabecera. Las claves están dentro del ámbito de su cuenta y se pueden revocar desde "
-      ],
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "«${ fileName }» tiene múltiples hojas. Seleccione las hojas para incluir en el contexto de la conversación."
       ],
@@ -2277,6 +2262,9 @@
         "${ LUMO_SHORT_APP_NAME } puede buscar ${ searchableFiles } de ${ totalFiles } archivo en esta carpeta. Vincule una carpeta más pequeña para incluir el resto.",
         "${ LUMO_SHORT_APP_NAME } puede buscar ${ searchableFiles } de ${ totalFiles } archivos en esta carpeta. Vincule una carpeta más pequeña para incluir el resto."
       ],
+      "${ LUMO_SHORT_APP_NAME } never runs your functions. When the model wants one, the response ends with ${ toolCallsReason } and lists the calls with their JSON-encoded arguments. Run them, then repeat the request with the assistant message you received and one ${ toolRole } message per call, matched by ${ toolCallId }. Send the same tools again, and loop until the model stops asking.": [
+        "${ LUMO_SHORT_APP_NAME } nunca ejecuta sus funciones. Cuando el modelo requiere una, la respuesta finaliza con ${ toolCallsReason } y enumera las llamadas con sus argumentos codificados en JSON. Ejecútelas y luego repita la solicitud con el mensaje del asistente que recibió y un mensaje ${ toolRole } por cada llamada, que coincide con ${ toolCallId }. Envíe las mismas herramientas nuevamente y repita el proceso hasta que el modelo deje de solicitarlas."
+      ],
       "${ onDemandCount } large file is read on demand: ${ LUMO_SHORT_APP_NAME } looks up the parts it needs instead of loading it all.": [
         "${ onDemandCount } archivo grande se lee bajo demanda: ${ LUMO_SHORT_APP_NAME } busca las partes que necesita en lugar de cargarlo todo.",
         "${ onDemandCount } archivos grandes se leen bajo demanda: ${ LUMO_SHORT_APP_NAME } busca las partes que necesita en lugar de cargarlos todos."
@@ -2326,17 +2314,11 @@
       "Add to active": [
         "Añadir a activos"
       ],
-      "Add your key to the authorization header and call a model.": [
-        "Añada su clave al encabezado de autorización y llamar a un modelo."
-      ],
       "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
         "Añadiendo ${ formattedAmount } cuando su balance alcance ${ formattedThreshold }"
       ],
       "Advanced account and network security in one plan": [
         "Seguridad avanzada de la cuenta y red en un solo plan"
-      ],
-      "All API requests must include your API key in the ": [
-        "Todas las solicitudes de API deben incluir su clave de API en el "
       ],
       "All files in this chat": [
         "Todos los archivos en este chat"
@@ -2368,9 +2350,6 @@
       "Attached Files": [
         "Archivos adjuntos"
       ],
-      "Authenticates the request. Never expose this in client-side code.": [
-        "Autentica la solicitud. Nunca exponga esto en el código del lado del cliente."
-      ],
       "Auto-matched": [
         "Coincidencia automática"
       ],
@@ -2380,17 +2359,14 @@
       "Be cautious of unfamiliar domains or excessive subdomains": [
         "Tenga cuidado con dominios desconocidos o subdominios excesivos."
       ],
+      "Besides standard chunks, a streamed response can contain ${ toolCallEvent } events when a server-side tool call starts and ${ toolResultEvent } events when it finishes, paired by id. ${ LUMO_SHORT_APP_NAME } has already run those tools: use the events to show progress or sources. Calls to your own functions only arrive in ${ toolCallsDelta }. Skip any event you do not recognise.": [
+        "Además de los fragmentos estándar, una respuesta transmitida puede contener ${ toolCallEvent } eventos cuando se inicia una llamada a una herramienta del servidor y ${ toolResultEvent } eventos cuando finaliza, emparejados por ID. ${ LUMO_SHORT_APP_NAME } ya ha ejecutado esas herramientas: use los eventos para mostrar el progreso o las fuentes. Las llamadas a sus propias funciones solo llegan en ${ toolCallsDelta }. Omita cualquier evento que no reconozca."
+      ],
       "Bought on ${ storeName }. Manage or cancel it there.": [
         "Comprada en ${ storeName }. Gestiónela o cancélela allá."
       ],
-      "Build privacy-first assistants with streaming and persistent context.": [
-        "Cree asistentes que prioricen la privacidad, con transmisión de datos y contexto persistente."
-      ],
       "Cached input ${ formattedCacheInput } per 1M tokens.": [
         "Entrada en caché ${ formattedCacheInput } por cada 1M de tokens."
-      ],
-      "Chain tool calls to orchestrate multi-step pipelines end-to-end.": [
-        "Encadene llamadas a herramientas para orquestar flujos de trabajo de varios pasos de principio a fin."
       ],
       "characters not shown": [
         "caracteres no mostrados"
@@ -2407,9 +2383,6 @@
       "Check this is the site you expect to visit": [
         "Verifique que este sea el sitio que espera visitar."
       ],
-      "Check your organization access and create credentials before making your first API request.": [
-        "Compruebe el acceso de su organización y cree credenciales antes de realizar su primera solicitud a la API."
-      ],
       "Context estimate unavailable.": [
         "Estimación de contexto no disponible."
       ],
@@ -2424,9 +2397,6 @@
       ],
       "Couldn't open the rich text editor, so you're editing the Markdown source.": [
         "No se pudo abrir el editor de texto enriquecido así que está editando el código fuente Markdown."
-      ],
-      "Create a key and store it securely. It is only shown once.": [
-        "Cree una clave y guárdela de forma segura. Solo se mostrará una vez."
       ],
       "Created by ${ LUMO_SHORT_APP_NAME } in this conversation.": [
         "Creado por ${ LUMO_SHORT_APP_NAME } en esta conversación."
@@ -2488,9 +2458,6 @@
       "Expires tomorrow": [
         "Expira mañana"
       ],
-      "Extract, analyze, and summarise documents, PDFs, and images.": [
-        "Extraiga, analice y resuma documentos, archivos PDF e imágenes."
-      ],
       "Feedback about Apertus may also be shared with the Apertus team.": [
         "Los comentarios sobre Apertus también pueden ser compartidos con el equipo de Apertus."
       ],
@@ -2535,6 +2502,9 @@
       ],
       "Generate them from your recent chats, or add one with + above.": [
         "Genérelas desde sus chats recientes, o añada una con el signo + arriba."
+      ],
+      "Generated and edited images arrive as ${ imageDataEvent } stream events holding a base64-encoded PNG, so enable streaming when you use the image tools: a request without streaming that produces an image fails.": [
+        "Las imágenes generadas y editadas llegan como eventos de flujo ${ imageDataEvent } que contienen un PNG codificado en base64, así que habilite el flujo cuando use las herramientas de imagen: una solicitud sin flujo que produzca una imagen fallará."
       ],
       "Generating…": [
         "Generando…"
@@ -2599,9 +2569,6 @@
       "Manage files": [
         "Gestionar archivos"
       ],
-      "Manage keys after you sign in": [
-        "Gestionar claves luego de iniciar sesión"
-      ],
       "Managed by your organization": [
         "Gestionado por su organización"
       ],
@@ -2637,9 +2604,6 @@
       ],
       "Need more usage? Add API credits.": [
         "¿Necesita más uso? Añada créditos de la API."
-      ],
-      "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
-        "Nunca incluya claves de API en paquetes del lado del cliente. Use variables de entorno y un proxy del lado del servidor en producción."
       ],
       "No API models are currently available.": [
         "No hay modelos de la API actualmente disponibles."
@@ -2698,17 +2662,11 @@
       "Partial content": [
         "Contenido parcial"
       ],
-      "Pass a model ID in your request. Prices are in credits per million tokens (MTok).": [
-        "Incluya un ID de modelo en su solicitud. Los precios se expresan en créditos por millón de tokens (MTok)."
-      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Pause las recargas automáticas hasta el próximo mes una vez que alcancen este monto."
       ],
       "Pay only for the tokens you use. Prices in credits per 1M tokens.": [
         "Pague solo los tokens que utilice. Precios en créditos por 1M de tokens."
-      ],
-      "Pay per token. Prices in credits per 1 million tokens (MTok).": [
-        "Pague por token. Precios en créditos por 1 millón de tokens (MTok)."
       ],
       "PDF": [
         "PDF"
@@ -2739,9 +2697,6 @@
       ],
       "Preparing ${ formatLabel }… (${ current } of ${ total })": [
         "Preparando ${ formatLabel }… (${ current } de ${ total })"
-      ],
-      "Pricing not yet listed": [
-        "Precio aún no listado"
       ],
       "Private video calls for the conversations that matter.": [
         "Videollamadas privadas para las conversaciones que importan."
@@ -2800,8 +2755,8 @@
       "Secure connection (encrypted)": [
         "Conexión segura (cifrada)"
       ],
-      "Set up billing and authentication before making your first API request.": [
-        "Configure la facturación y la autenticación antes de realizar su primera solicitud a la API."
+      "Send images as ${ imageUrlPart } content parts holding a base64 data URL (PNG, JPEG, GIF or WebP); remote URLs are not supported. Every image gets an ID, which the image tools take. To choose it, put one ${ imageMarker } marker per image in the text of the same message: markers are matched to images by position. Images without a marker get a generated ID. To keep working on an image ${ LUMO_SHORT_APP_NAME } generated, send it back in the assistant message that produced it, with the id from its ${ imageDataEvent } event. Keep to 10 images or fewer per request.": [
+        "Envíe imágenes como partes de contenido ${ imageUrlPart } que contengan una URL de datos base64 (PNG, JPEG, GIF o WebP); no se admiten URL remotas. Cada imagen obtiene un ID, que las herramientas de imagen toman. Para seleccionarlo, coloque un marcador ${ imageMarker } por imagen en el texto del mismo mensaje: los marcadores se asocian a las imágenes por posición. Las imágenes sin marcador obtienen un ID generado. Para continuar trabajando en una imagen que ${ LUMO_SHORT_APP_NAME } generó, envíela de vuelta en el mensaje del asistente que la produjo, con el ID de su evento ${ imageDataEvent }. Mantenga 10 imágenes o menos por solicitud."
       ],
       "Shared by ${ file.sharedBy }": [
         "Compartido por ${ file.sharedBy }"
@@ -2863,9 +2818,6 @@
       "The ${ LUMO_SHORT_APP_NAME } API gives you programmatic access to language models with ${ BRAND_NAME }'s privacy architecture built in. No data training on your requests. No tracking.": [
         "La API de ${ LUMO_SHORT_APP_NAME } le brinda acceso programático a modelos de lenguaje con la arquitectura de privacidad integrada de ${ BRAND_NAME }. Sin entrenamiento de datos en sus solicitudes. Sin seguimiento."
       ],
-      "The ${ LUMO_SHORT_APP_NAME } API is a RESTful interface that follows the OpenAI API schema — drop in your existing client with a one-line change.": [
-        "La API de ${ LUMO_SHORT_APP_NAME } es una interfaz RESTful que sigue el esquema de la API de OpenAI: simplemente añada a su cliente existente con un cambio de una sola línea."
-      ],
       "There was an error processing this file.": [
         "Ocurrió un error al procesar este archivo."
       ],
@@ -2914,6 +2866,9 @@
       "To change your plan, please ask your family admin.": [
         "Para cambiar su plan, pídalo al administrador familiar."
       ],
+      "To continue a streamed conversation, add the server-side tool calls to the messages you send next: an assistant message with the text streamed before the calls and their ${ toolCallsField } (arguments as a JSON string), one ${ toolRole } message per result (content as a JSON string), then the text streamed after the results as another assistant message.": [
+        "Para continuar una conversación transmitida, añada las llamadas a las herramientas del servidor a los mensajes que envíe a continuación: un mensaje auxiliar con el texto transmitido antes de las llamadas y sus ${ toolCallsField } (argumentos como una cadena JSON), un mensaje ${ toolRole } por resultado (contenido como una cadena JSON) y, a continuación, el texto transmitido después de los resultados como otro mensaje auxiliar."
+      ],
       "To get ${ LUMO_SHORT_APP_NAME }, ask your organization's admin to add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }.": [
         "Para obtener ${ LUMO_SHORT_APP_NAME }, pida al administrador de su organización añadir ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }."
       ],
@@ -2935,8 +2890,8 @@
       "Top up from your default payment method when your balance runs low.": [
         "Recargue de su método de pago por defecto cuando su balance sea bajo."
       ],
-      "Top up your API balance so requests can run without interruption.": [
-        "Recargue su balance de la API para que las solicitudes se ejecuten sin interrupción."
+      "Treat tool arguments as untrusted input. Validate them before acting, and ask the user to confirm anything destructive or costly.": [
+        "Trate los argumentos de la herramienta como datos de entrada no confiables. Valídelos antes de actuar y solicite al usuario que confirme cualquier acción destructiva o costosa."
       ],
       "Trying...": [
         "Intentando..."
@@ -3012,9 +2967,6 @@
       ],
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Ha alcanzado el límite de imágenes para este periodo. Actualice su cuenta para seguir creando imágenes."
-      ],
-      "Your administrator manages the shared API balance for your organization.": [
-        "Su administrador gestiona el balance compartido de la API para la organización."
       ],
       "Your memories are already up to date.": [
         "Su memoria ya está actualizada."
@@ -3150,14 +3102,8 @@
       "Conditional": [
         "Condicional"
       ],
-      "Context": [
-        "Contexto"
-      ],
       "Custom tools": [
         "Herramientas personalizadas"
-      ],
-      "Default: ": [
-        "Por defecto: "
       ],
       "Description": [
         "Descripción"
@@ -3216,9 +3162,6 @@
       "Method": [
         "Método"
       ],
-      "Model": [
-        "Modelo"
-      ],
       "Model and response mode": [
         "Modelo y modo de respuesta"
       ],
@@ -3246,9 +3189,6 @@
       "Notifications on": [
         "Notificaciones activadas"
       ],
-      "optional": [
-        "opcional"
-      ],
       "Organization API balance": [
         "Balance de la API de la organización"
       ],
@@ -3264,9 +3204,6 @@
       "Path": [
         "Ruta"
       ],
-      "per 1M tokens": [
-        "por 1M de tokens"
-      ],
       "Prompt": [
         "Prompt"
       ],
@@ -3278,9 +3215,6 @@
       ],
       "Removed": [
         "Eliminada"
-      ],
-      "required": [
-        "obligatorio"
       ],
       "Research brief": [
         "Resumen de investigación"
@@ -3384,9 +3318,6 @@
       "create a free account.": [
         "cree una cuenta gratuita."
       ],
-      "Manage keys": [
-        "Gestionar claves"
-      ],
       "New chat": [
         "Nuevo chat"
       ],
@@ -3423,9 +3354,6 @@
       ],
       "Overview": [
         "Resumen"
-      ],
-      "Tools": [
-        "Herramientas"
       ]
     },
     "collider_2025: Notification": {
@@ -3714,9 +3642,6 @@
       ]
     },
     "collider_2025: Title": {
-      "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }": [
-        "API de ${ LUMO_SHORT_APP_NAME } · ${ spec.versionLabel }"
-      ],
       "${ LUMO_SHORT_APP_NAME } Business": [
         "${ LUMO_SHORT_APP_NAME } Business"
       ],
@@ -3783,9 +3708,6 @@
       "Balance settings": [
         "Ajustes del balance"
       ],
-      "Build intelligent apps.": [
-        "Cree aplicaciones inteligentes."
-      ],
       "Chat": [
         "Chat"
       ],
@@ -3813,20 +3735,11 @@
       "Connectors": [
         "Conectores"
       ],
-      "Conversational AI": [
-        "IA conversacional"
-      ],
       "Create new API key": [
         "Crear una clave de API"
       ],
       "Creations": [
         "Creaciones"
-      ],
-      "Custom tools": [
-        "Herramientas personalizadas"
-      ],
-      "Data tools": [
-        "Herramientas de datos"
       ],
       "Data visualizations": [
         "Visualización de datos"
@@ -3837,17 +3750,11 @@
       "Dictation language": [
         "Idioma de dictado"
       ],
-      "Document intelligence": [
-        "Inteligencia de documentos"
-      ],
       "Don't lose the thread": [
         "No pierda el hilo"
       ],
       "Export all chats": [
         "Exportar todos los chats"
-      ],
-      "Generate an API key": [
-        "Generar una clave de API"
       ],
       "Generated code": [
         "Código generado"
@@ -3869,9 +3776,6 @@
       ],
       "Help improve open-source AI": [
         "Ayude a mejorar la IA de código abierto"
-      ],
-      "Image tools": [
-        "Herramientas de imagen"
       ],
       "Included in your plan": [
         "Incluido en su plan"
@@ -3936,12 +3840,6 @@
       "Personalizes general chats": [
         "Personaliza los chats generales"
       ],
-      "Pricing": [
-        "Precios"
-      ],
-      "Privacy included by default.": [
-        "Privacidad incluida por defecto."
-      ],
       "Project chats in Recent": [
         "Chats del proyecto en Recientes"
       ],
@@ -3975,12 +3873,6 @@
       "Search index": [
         "Índice de búsqueda"
       ],
-      "Security note:": [
-        "Nota de seguridad:"
-      ],
-      "Server-side tools": [
-        "Herramientas del lado del servidor"
-      ],
       "Set tasks to repeat": [
         "Configurar tareas que se repiten"
       ],
@@ -4005,9 +3897,6 @@
       "Tools": [
         "Herramientas"
       ],
-      "Top up balance": [
-        "Recargar balance"
-      ],
       "Turn off memory?": [
         "¿Desactivar memoria?"
       ],
@@ -4031,12 +3920,6 @@
       ],
       "What can ${ LUMO_SHORT_APP_NAME } see?": [
         "¿Qué puede ver ${ LUMO_SHORT_APP_NAME }?"
-      ],
-      "What you can build": [
-        "Lo que puede crear"
-      ],
-      "Workflow automation": [
-        "Automatización de flujos de trabajo"
       ],
       "Workflow Builder": [
         "Creador de flujos de trabajo"
@@ -10776,9 +10659,6 @@
       "Operation failed, try again later": [
         "Operación fallida, intente de nuevo más tarde"
       ],
-      "Organization key is not decrypted": [
-        "La clave de la organización no está descifrada"
-      ],
       "Part of the file appears to be corrupted": [
         "Parte del archivo parece estar corrupto"
       ],
@@ -11157,6 +11037,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicaciones de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -11910,6 +11793,9 @@
       "BTC amount": [
         "Importe en BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador de 2FA integrado"
+      ],
       "Card details": [
         "Detalles de la tarjeta"
       ],
@@ -12023,6 +11909,9 @@
       ],
       "Last name": [
         "Apellido"
+      ],
+      "Let our AI help with this request": [
+        "Permita a nuestra IA ayudar con esta solicitud"
       ],
       "Main reason for cancelling": [
         "Razón principal de cancelación"
@@ -12631,12 +12520,6 @@
       ],
       "5x Plus usage": [
         "Uso 5 veces superior al plan Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Acceso a la API, con un crédito de ${ credit } al mes"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acceso a la API, con un crédito de ${ credit } al mes por usuario"
       ],
       "Everything in Basic, and:": [
         "Todo en Basic y:"
@@ -14657,9 +14540,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si quiere pasar a un plan inferior o cambiar la suscripción, debe hacerlo usted mismo antes del final del periodo de facturación. Además, si olvida realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que pasaremos automáticamente la cuenta a un plan inferior, lo que provocará la pérdida de muchas funciones."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si quiere pasar a un plan inferior o cambiar la suscripción, debe hacerlo usted mismo antes del final del periodo de facturación. No podemos pasar automáticamente la cuenta a un plan inferior porque si supera la cuota de almacenamiento del plan gratuito o si usa otras funciones de pago, no podemos eliminar automáticamente archivos, correos electrónicos u otros datos por usted. Si desactiva el pago automático, recuerde pagar su próxima factura de suscripción antes de la fecha de vencimiento para evitar la suspensión de la cuenta."
       ]
     },
     "Subscription saving": {

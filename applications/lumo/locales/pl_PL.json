@@ -944,6 +944,9 @@
         "${ users } użytkowników",
         "${ users } użytkowników"
       ],
+      "Amount due": [
+        "Kwota do zapłaty"
+      ],
       "Amount due after trial": [
         "Kwota należna po zakończeniu okresu próbnego"
       ],
@@ -961,6 +964,12 @@
       ],
       "Total": [
         "Razem"
+      ],
+      "Total for ${ cycle } month": [
+        "Łącznie za ${ cycle } miesiąc",
+        "Łącznie za ${ cycle } miesiące",
+        "Łącznie za ${ cycle } miesięcy",
+        "Łącznie za ${ cycle } miesiąca"
       ]
     },
     "Collapsible tooltip": {
@@ -1667,9 +1676,6 @@
       " files are hidden (unsupported file types)": [
         " pliki są ukryte (nieobsługiwane typy plików)"
       ],
-      " header. Keys are scoped to your account and can be revoked from ": [
-        " nagłówku. Klucze są przypisane do Twojego konta i można je unieważnić w "
-      ],
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "\"${ fileName }\" ma wiele arkuszy. Wybierz arkusze, które chcesz uwzględnić w kontekście wątku."
       ],
@@ -1724,9 +1730,6 @@
       "Advanced account and network security in one plan": [
         "Zaawansowane bezpieczeństwo konta i sieci w jednym planie"
       ],
-      "All API requests must include your API key in the ": [
-        "Wszystkie żądania do interfejsu API muszą zawierać Twój klucz interfejsu API w "
-      ],
       "All files in this chat": [
         "Wszystkie pliki w tym czacie"
       ],
@@ -1745,20 +1748,11 @@
       "Attached Files": [
         "Załączone pliki"
       ],
-      "Authenticates the request. Never expose this in client-side code.": [
-        "Uwierzytelnia żądanie. Nigdy nie ujawniaj go w kodzie po stronie klienta."
-      ],
       "Auto-matched": [
         "Dopasowano automatycznie"
       ],
       "Be cautious of unfamiliar domains or excessive subdomains": [
         "Zachowaj ostrożność w przypadku nieznanych domen lub nadmiernej liczby subdomen"
-      ],
-      "Build privacy-first assistants with streaming and persistent context.": [
-        "Buduj asystentów stawiających na prywatność ze streamingiem i trwałym kontekstem."
-      ],
-      "Chain tool calls to orchestrate multi-step pipelines end-to-end.": [
-        "Łącz wywołania narzędzi w łańcuchy, aby koordynować wieloetapowe potoki end-to-end."
       ],
       "characters not shown": [
         "niewyświetlane znaki"
@@ -1882,12 +1876,6 @@
       ],
       "Manage files": [
         "Zarządzaj plikami"
-      ],
-      "Manage keys after you sign in": [
-        "Zarządzaj kluczami po zalogowaniu się"
-      ],
-      "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
-        "Nigdy nie osadzaj kluczy interfejsu API w pakietach po stronie klienta. W środowisku produkcyjnym korzystaj ze zmiennych środowiskowych i serwera proxy."
       ],
       "No content available.": [
         "Brak dostępnej zawartości."
@@ -2131,12 +2119,6 @@
       "Conditional": [
         "Warunek"
       ],
-      "Context": [
-        "Kontekst"
-      ],
-      "Default: ": [
-        "Domyślnie: "
-      ],
       "Description": [
         "Opis"
       ],
@@ -2176,9 +2158,6 @@
       "Not factually correct": [
         "Nieprawdziwe informacje"
       ],
-      "optional": [
-        "opcjonalnie"
-      ],
       "Other": [
         "Inne"
       ],
@@ -2193,9 +2172,6 @@
       ],
       "Python": [
         "Python"
-      ],
-      "required": [
-        "wymagane"
       ],
       "Research brief": [
         "Brief badawczy"
@@ -2259,9 +2235,6 @@
       ],
       "create a free account.": [
         "utwórz bezpłatne konto."
-      ],
-      "Manage keys": [
-        "Zarządzaj kluczami"
       ],
       "New chat": [
         "Nowy czat"
@@ -2470,9 +2443,6 @@
       ]
     },
     "collider_2025: Title": {
-      "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }": [
-        "Interfejs API ${ LUMO_SHORT_APP_NAME } · ${ spec.versionLabel }"
-      ],
       "${ LUMO_SHORT_APP_NAME } Business": [
         "${ LUMO_SHORT_APP_NAME } Business"
       ],
@@ -2500,9 +2470,6 @@
       "Auto update memory": [
         "Automatycznie aktualizuj pamięć"
       ],
-      "Build intelligent apps.": [
-        "Twórz inteligentne aplikacje."
-      ],
       "Chat": [
         "Czat"
       ],
@@ -2512,14 +2479,8 @@
       "Clear chat-based memories?": [
         "Wyczyścić wspomnienia z czatów?"
       ],
-      "Conversational AI": [
-        "Konwersacyjna sztuczna inteligencja"
-      ],
       "Create new API key": [
         "Utwórz nowy klucz interfejsu API"
-      ],
-      "Document intelligence": [
-        "Inteligentna analiza dokumentów"
       ],
       "Don't lose the thread": [
         "Nie strać wątku"
@@ -2557,9 +2518,6 @@
       "Personalizes general chats": [
         "Personalizuje czaty ogólne"
       ],
-      "Privacy included by default.": [
-        "Prywatność zapewniona domyślnie."
-      ],
       "Raw response": [
         "Surowa odpowiedź"
       ],
@@ -2575,9 +2533,6 @@
       "Saved memories": [
         "Zapisane wspomnienia"
       ],
-      "Security note:": [
-        "Uwaga dotycząca bezpieczeństwa:"
-      ],
       "Theme": [
         "Motyw"
       ],
@@ -2592,12 +2547,6 @@
       ],
       "Visionary": [
         "Visionary"
-      ],
-      "What you can build": [
-        "Co możesz zbudować"
-      ],
-      "Workflow automation": [
-        "Automatyzacja przepływu pracy"
       ],
       "Workflow Builder": [
         "Kreator przepływów pracy"
@@ -5165,6 +5114,9 @@
       "Company name or personal name is required": [
         "Wymagana jest nazwa firmy lub imię i nazwisko"
       ],
+      "Could not grant access to the organization key": [
+        "Nie udało się przyznać dostępu do klucza organizacji"
+      ],
       "Could not unlock this item": [
         "Nie można odblokować elementu"
       ],
@@ -5227,9 +5179,6 @@
       ],
       "Not a valid number": [
         "Numer telefonu nie jest prawidłowy"
-      ],
-      "Organization key is not decrypted": [
-        "Klucz organizacji nie został odszyfrowany"
       ],
       "Passwords do not match": [
         "Hasła nie pasują do siebie"
@@ -5668,6 +5617,9 @@
       "default email address": [
         "domyślny adres e-mail"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Zniżki są ustalane na podstawie standardowych cen za miesiąc. Po zakończeniu cyklu rozliczeniowego subskrypcja zostanie odnowiona z uwzględnieniem standardowej ceny za rok."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Poznaj nowe funkcje i zacznij z nich korzystać!"
       ],
@@ -5751,6 +5703,9 @@
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Jeśli nie widzisz wiadomości w skrzynce odbiorczej, sprawdź folder spam."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "W następnym kroku wyślesz środki za pomocą adresu Bitcoin."
@@ -6173,6 +6128,9 @@
       ],
       "BTC amount": [
         "Kwota BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Wbudowany moduł uwierzytelniania dwustopniowego (2FA)"
       ],
       "Card details": [
         "Szczegóły karty"
@@ -6876,6 +6834,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
@@ -7724,6 +7685,9 @@
       "Once your full subscription starts...": [
         "Po rozpoczęciu subskrypcji..."
       ],
+      "to keep using all of the features after your trial ends.": [
+        "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
+      ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Możesz anulować subskrypcję w ciągu 30 dni i otrzymać proporcjonalny zwrot kosztów."
       ],
@@ -7925,6 +7889,9 @@
       "Payment method required for the subscription to be activated after the trial ends.": [
         "Metoda płatności jest wymagana, aby aktywować subskrypcję po zakończeniu wersji próbnej."
       ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Zmiana planu jest niemożliwa z następujących powodów:"
+      ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "Reaktywuj subskrypcję, aby zmniejszyć liczbę dodatków."
       ],
@@ -8044,6 +8011,9 @@
       "Invalid security code": [
         "Kod zabezpieczający jest nieprawidłowy"
       ],
+      "Please enter the account holder name": [
+        "Podaj nazwę właściciela konta"
+      ],
       "Something went wrong. Please try again later.": [
         "Coś poszło nie tak. Spróbuj ponownie później."
       ],
@@ -8070,6 +8040,11 @@
       ],
       "Credits will be added to your balance": [
         "Środki zostaną dodane do Twojego salda"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Zmiana adresu rozliczeniowego może wpłynąć na wysokość podatków naliczanych na przyszłych fakturach."
       ]
     },
     "Payments.ModificationWarning": {
@@ -8714,9 +8689,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Nasz system nie będzie automatycznie obciążał Cię za pomocą tej metody płatności, ale Twoja subskrypcja będzie odnawiana do końca cyklu rozliczeniowego. Jeśli chcesz obniżyć lub zmienić subskrypcję, musisz zrobić to samodzielnie przed końcem okresu rozliczeniowego. Dodatkowo, jeśli zapomnisz dokonać ręcznej płatności, a automatyczna płatność jest wyłączona dla wszystkich metod płatności, możemy automatycznie obniżyć Twój plan, co spowoduje utratę wielu funkcji."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Nasz system nie będzie automatycznie obciążał Cię za pomocą tej metody płatności, ale Twoja subskrypcja będzie odnawiana do końca cyklu rozliczeniowego. Jeśli chcesz obniżyć lub zmienić subskrypcję, musisz zrobić to samodzielnie przed końcem okresu rozliczeniowego. Nie możemy automatycznie obniżyć Twojego planu, jeśli przekroczono darmowy limit przestrzeni dyskowej lub korzystasz z innych płatnych funkcji. Nie możemy automatycznie usunąć plików, wiadomości i innych danych. Jeśli wyłączysz automatyczną płatność, pamiętaj o opłaceniu następnej faktury przed terminem płatności, aby zapobiec zawieszeniu konta."
       ]
     },
     "Subscription saving": {

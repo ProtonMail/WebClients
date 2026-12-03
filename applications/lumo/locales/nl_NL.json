@@ -536,6 +536,9 @@
       "Domains": [
         "Domeinen"
       ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
+      ],
       "Servers": [
         "Servers"
       ],
@@ -1712,9 +1715,6 @@
       " files are hidden (unsupported file types)": [
         " bestanden zijn verborgen (niet ondersteunde bestandstypen)"
       ],
-      " header. Keys are scoped to your account and can be revoked from ": [
-        " header. Sleutels zijn beperkt tot uw account en kunnen worden ingetrokken vanuit "
-      ],
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "\"${ fileName }\" bevat meerdere werkbladen. Selecteer de werkbladen die u in de conversatie wilt opnemen."
       ],
@@ -1773,9 +1773,6 @@
       "Advanced account and network security in one plan": [
         "Geavanceerde account- en netwerkbeveiliging in één abonnement"
       ],
-      "All API requests must include your API key in the ": [
-        "Alle API-verzoeken moeten uw API-sleutel bevatten in de "
-      ],
       "All files in this chat": [
         "Alle bestanden in dit gesprek"
       ],
@@ -1794,20 +1791,11 @@
       "Attached Files": [
         "Bijgevoegde bestanden"
       ],
-      "Authenticates the request. Never expose this in client-side code.": [
-        "Verifieert het verzoek. Stel deze nooit bloot in client-side code."
-      ],
       "Auto-matched": [
         "Automatisch gematcht"
       ],
       "Be cautious of unfamiliar domains or excessive subdomains": [
         "Wees voorzichtig met onbekende domeinen of excessieve subdomeinen"
-      ],
-      "Build privacy-first assistants with streaming and persistent context.": [
-        "Bouw privacygerichte assistenten met streaming en persistente context."
-      ],
-      "Chain tool calls to orchestrate multi-step pipelines end-to-end.": [
-        "Keten van toolaanroepen om meertraps pijplijnen end-to-end te orkestreren."
       ],
       "characters not shown": [
         "tekens niet weergegeven"
@@ -1952,12 +1940,6 @@
       ],
       "Manage files": [
         "Bestanden beheren"
-      ],
-      "Manage keys after you sign in": [
-        "Beheer sleutels nadat u bent ingelogd"
-      ],
-      "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
-        "Insluit nooit API-sleutels in client-side bundels. Gebruik omgevingsvariabelen en een server-side proxy in productie."
       ],
       "No connected connectors": [
         "Geen aangesloten connectoren"
@@ -2243,12 +2225,6 @@
       "Conditional": [
         "Voorwaardelijk"
       ],
-      "Context": [
-        "Context"
-      ],
-      "Default: ": [
-        "Standaard: "
-      ],
       "Description": [
         "Beschrijving"
       ],
@@ -2294,9 +2270,6 @@
       "Not factually correct": [
         "Niet feitelijk correct"
       ],
-      "optional": [
-        "optioneel"
-      ],
       "Other": [
         "Overige"
       ],
@@ -2311,9 +2284,6 @@
       ],
       "Python": [
         "Python"
-      ],
-      "required": [
-        "vereist"
       ],
       "Research brief": [
         "Onderzoeksbrief"
@@ -2383,9 +2353,6 @@
       ],
       "create a free account.": [
         "maak een gratis account aan."
-      ],
-      "Manage keys": [
-        "Beheer sleutels"
       ],
       "New chat": [
         "Nieuwe chat"
@@ -2615,9 +2582,6 @@
       ]
     },
     "collider_2025: Title": {
-      "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }": [
-        "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }"
-      ],
       "${ LUMO_SHORT_APP_NAME } Business": [
         "${ LUMO_SHORT_APP_NAME } Business"
       ],
@@ -2645,9 +2609,6 @@
       "Auto update memory": [
         "Geheugen automatisch bijwerken"
       ],
-      "Build intelligent apps.": [
-        "Bouw intelligente apps."
-      ],
       "Chat": [
         "Chat"
       ],
@@ -2657,14 +2618,8 @@
       "Clear chat-based memories?": [
         "Op chat gebaseerde herinneringen wissen?"
       ],
-      "Conversational AI": [
-        "Conversatie-AI"
-      ],
       "Create new API key": [
         "Maak nieuwe API-sleutel"
-      ],
-      "Document intelligence": [
-        "Documentintelligentie"
       ],
       "Don't lose the thread": [
         "Raak de draad niet kwijt"
@@ -2708,9 +2663,6 @@
       "Personalizes general chats": [
         "Personaliseert algemene chats"
       ],
-      "Privacy included by default.": [
-        "Privacy standaard inbegrepen."
-      ],
       "Raw response": [
         "Ruwe respons"
       ],
@@ -2726,9 +2678,6 @@
       "Saved memories": [
         "Opgeslagen herinneringen"
       ],
-      "Security note:": [
-        "Beveiligingsopmerking:"
-      ],
       "Theme": [
         "Thema"
       ],
@@ -2743,12 +2692,6 @@
       ],
       "Visionary": [
         "Visionary"
-      ],
-      "What you can build": [
-        "Wat u kunt bouwen"
-      ],
-      "Workflow automation": [
-        "Workflowautomatisering"
       ],
       "Workflow Builder": [
         "Workflow Builder"
@@ -3234,6 +3177,9 @@
       "Save to ${ DRIVE_APP_NAME }": [
         "Opslaan op ${ DRIVE_APP_NAME }"
       ],
+      "See all plans": [
+        "Bekijk alle abonnementen"
+      ],
       "Select all": [
         "Alles selecteren"
       ],
@@ -3296,6 +3242,9 @@
       ],
       "Upgrade to Plus": [
         "Upgrade naar Plus"
+      ],
+      "Upgrade to Ultra": [
+        "Upgrade naar Ultra"
       ],
       "Upload file": [
         "Bestand opladen"
@@ -3362,6 +3311,11 @@
       ],
       "Writing Assistant": [
         "Schrijfassistent"
+      ]
+    },
+    "collider_2025:Alt text": {
+      "Get ${ PLAN_NAMES[plan] }": [
+        "Ontvang ${ PLAN_NAMES[plan] }"
       ]
     },
     "collider_2025:Badge": {
@@ -3515,11 +3469,34 @@
       "Advanced AI models": [
         "Geavanceerde AI-modellen"
       ],
+      "Maximum Schedules": [
+        "Maximum aantal Schema's"
+      ],
+      "Maximum Skills and Projects": [
+        "Maximum aantal Vaardigheden en Projecten"
+      ],
+      "More Projects": [
+        "Meer projecten"
+      ],
+      "More Schedules": [
+        "Meer Schema's"
+      ],
+      "More Skills": [
+        "Meer Vaardigheden"
+      ],
       "Priority access & faster responses": [
         "Prioriteitstoegang en snellere reacties"
       ],
       "Unlimited custom ${ LUMO_SHORT_APP_NAME }s": [
         "Onbeperkt aantal aangepaste ${ LUMO_SHORT_APP_NAME }s"
+      ],
+      "Up to ${ limit } Project": [
+        "Tot ${ limit } Project",
+        "Tot ${ limit } Projecten"
+      ],
+      "Up to ${ limit } Schedule": [
+        "Tot ${ limit } Schema",
+        "Tot ${ limit } Schema's"
       ]
     },
     "collider_2025:Filter": {
@@ -3583,6 +3560,18 @@
       "${ LUMO_SHORT_APP_NAME } remembers your preferences, so each conversation can build on the last. It can also handle longer chats and larger documents.": [
         "${ LUMO_SHORT_APP_NAME } onthoudt uw voorkeuren, zodat elk gesprek kan voortbouwen op het vorige. Het kan ook langere chats en grotere documenten aan."
       ],
+      "${ planName } includes up to ${ limit } Project.": [
+        "${ planName } omvat maximaal ${ limit } Project.",
+        "${ planName } omvat maximaal ${ limit } Projecten."
+      ],
+      "${ planName } includes up to ${ limit } Schedule.": [
+        "${ planName } omvat tot ${ limit } Schema.",
+        "${ planName } omvat tot ${ limit } Schema's."
+      ],
+      "${ planName } includes up to ${ limit } Skill.": [
+        "${ planName } omvat tot ${ limit } Vaardigheid.",
+        "${ planName } omvat tot ${ limit } Vaardigheden."
+      ],
       "${ project.conversationCount } conversation": [
         "${ project.conversationCount } gesprek"
       ],
@@ -3623,6 +3612,9 @@
       ],
       "Ask a question to get started. Your conversation is private.": [
         "Stel een vraag om aan de slag te gaan. Uw gesprek is privé."
+      ],
+      "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to create more projects.": [
+        "Vraag de beheerder van uw organisatie om een ​​${ LUMO_SHORT_APP_NAME } licentie om meer projecten te maken."
       ],
       "Auto-retrieved": [
         "Automatisch opgehaald"
@@ -3710,6 +3702,9 @@
       ],
       "data points": [
         "datapunten"
+      ],
+      "Delete a project to create another.": [
+        "Verwijder een project om een ​​ander project te maken."
       ],
       "Discover what Big Tech AI could piece together about you from your chat history — and get a privacy score you can share.": [
         "Ontdek wat Big Tech AI over u zou kunnen afleiden uit uw chatgeschiedenis, en ontvang een privacyscore die u kunt delen."
@@ -3947,6 +3942,87 @@
       "Under your data, click Export data": [
         "Klik onder uw gegevens op gegevens Exporteren"
       ],
+      "Upgrade to ${ plus } for maximum Schedules, 2x Basic usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximale Schema's, 2x basisgebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for maximum Schedules, more usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximaal aantal Schema's, meer gebruik en uitgebreide beeldgeneratie."
+      ],
+      "Upgrade to ${ plus } for maximum Skills and Projects, 2x Basic usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximum aantal Vaardigheden en Projecten, 2x Basisgebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for maximum Skills and Projects, more usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximum aantal Vaardigheden en Projecten, meer gebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for more Projects, 2x Basic usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor meer Projecten, 2x Basisgebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for more Projects, more usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor meer Projecten, meer gebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for more Schedules, 2x Basic usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor meer Schema's, 2x Basisgebruik en uitgebreide beeldgeneratie."
+      ],
+      "Upgrade to ${ plus } for more Schedules, more usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor meer Schema's, meer gebruik en uitgebreide beeldgeneratie."
+      ],
+      "Upgrade to ${ plus } for more Skills, 2x Basic usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor meer Vaardigheden, 2x Basisgebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for more Skills, more usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor meer Vaardigheden, meer gebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Project, 2x Basic usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximaal ${ limit } Project, 2x basisgebruik en uitgebreide generatie van afbeeldingen.",
+        "Upgrade naar ${ plus } voor maximaal ${ limit } Projecten, 2x basisgebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Project, more usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximaal ${ limit } Project, meer gebruik en uitgebreide generatie van afbeeldingen.",
+        "Upgrade naar ${ plus } voor maximaal ${ limit } Projecten, meer gebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Schedule, 2x Basic usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximaal ${ limit } Schema, 2x basisgebruik en uitgebreide generatie van afbeeldingen.",
+        "Upgrade naar ${ plus } voor maximaal ${ limit } Schema's, 2x basisgebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Schedule, more usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximaal ${ limit } Schema, meer gebruik en uitgebreide generatie van afbeeldingen.",
+        "Upgrade naar ${ plus } voor maximaal ${ limit } Schema's, meer gebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Skill, 2x Basic usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximaal ${ limit } vaardigheid, 2x Basisgebruik en uitgebreide generatie van afbeeldingen.",
+        "Upgrade naar ${ plus } voor maximaal ${ limit } vaardigheden, 2x Basisgebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Skill, more usage and extended image generation.": [
+        "Upgrade naar ${ plus } voor maximaal ${ limit } vaardigheid, meer gebruik en uitgebreide generatie van afbeeldingen.",
+        "Upgrade naar ${ plus } voor maximaal ${ limit } vaardigheden, meer gebruik en uitgebreide generatie van afbeeldingen."
+      ],
+      "Upgrade to ${ ultra } for maximum Schedules, 5x Plus usage, maximum image generation and API access.": [
+        "Upgrade naar ${ ultra } voor maximum aantal Schema's, 5x Plus-gebruik, maximale beeldgeneratie en API-toegang."
+      ],
+      "Upgrade to ${ ultra } for maximum Skills and Projects, 5x Plus usage, maximum image generation and API access.": [
+        "Upgrade naar ${ ultra } voor maximum aantal Vaardigheden en Projecten, 5x Plus-gebruik, maximale beeldgeneratie en API-toegang."
+      ],
+      "Upgrade to ${ ultra } for more Projects, 5x Plus usage, maximum image generation and API access.": [
+        "Upgrade naar ${ ultra } voor meer Projecten, 5x Plus-gebruik, maximale beeldgeneratie en API-toegang."
+      ],
+      "Upgrade to ${ ultra } for more Schedules, 5x Plus usage, maximum image generation and API access.": [
+        "Upgrade naar ${ ultra } voor meer Schema's, 5x Plus-gebruik, maximale beeldgeneratie en API-toegang."
+      ],
+      "Upgrade to ${ ultra } for more Skills, 5x Plus usage, maximum image generation and API access.": [
+        "Upgrade naar ${ ultra } voor meer Vaardigheden, 5x Plus-gebruik, maximale beeldgeneratie en API-toegang."
+      ],
+      "Upgrade to ${ ultra } for up to ${ limit } Project, 5x Plus usage, maximum image generation and API access.": [
+        "Upgrade naar ${ ultra } voor maximaal ${ limit } Project, 5x Plus-gebruik, maximale generatie van afbeeldingen en API-toegang.",
+        "Upgrade naar ${ ultra } voor maximaal ${ limit } Projecten, 5x Plus-gebruik, maximale generatie van afbeeldingen en API-toegang."
+      ],
+      "Upgrade to ${ ultra } for up to ${ limit } Schedule, 5x Plus usage, maximum image generation and API access.": [
+        "Upgrade naar ${ ultra } voor maximaal ${ limit } Schema, 5x Plus-gebruik, maximale generatie van afbeeldingen en API-toegang.",
+        "Upgrade naar ${ ultra } voor maximaal ${ limit } Schema's, 5x Plus-gebruik, maximale generatie van afbeeldingen en API-toegang."
+      ],
+      "Upgrade to ${ ultra } for up to ${ limit } Skill, 5x Plus usage, maximum image generation and API access.": [
+        "Upgrade naar ${ ultra } voor maximaal ${ limit } Vaardigheid, 5x Plus-gebruik, maximale generatie van afbeeldingen en API-toegang.",
+        "Upgrade naar ${ ultra } voor maximaal ${ limit } Vaardigheden, 5x Plus-gebruik, maximale generatie van afbeeldingen en API-toegang."
+      ],
       "Use the Max model for complex work or the Lite model for everyday tasks. Choose Fast mode for quick answers or Thinking mode for tougher questions.": [
         "Gebruik het Max-model voor complex werk of het Lite-model voor dagelijkse taken. Kies de modus Snel voor snelle antwoorden of de modus Denken voor lastigere vragen."
       ],
@@ -3973,6 +4049,10 @@
       ],
       "You're viewing version ${ versionNumber } of ${ versionCount }, from ${ time }.": [
         "U bekijkt versie ${ versionNumber } van ${ versionCount }, vanaf ${ time }."
+      ],
+      "Your current plan includes up to ${ maxProjects } project.": [
+        "Uw huidige abonnement omvat maximaal ${ maxProjects } project.",
+        "Uw huidige abonnement omvat maximaal ${ maxProjects } projecten."
       ],
       "Your export is encrypted in transit and processed without being stored on ${ LUMO_SHORT_APP_NAME }'s servers.": [
         "Uw export wordt onderweg gecodeerd en verwerkt zonder te worden opgeslagen op de servers van ${ LUMO_SHORT_APP_NAME }."
@@ -4715,6 +4795,15 @@
       "${ LUMO_SHORT_APP_NAME } can't start": [
         "${ LUMO_SHORT_APP_NAME } kan niet starten"
       ],
+      "Add more Projects with ${ planName }": [
+        "Voeg meer projecten toe met ${ planName }"
+      ],
+      "Add more Schedules with ${ planName }": [
+        "Voeg meer Schema's toe met ${ planName }"
+      ],
+      "Add more Skills with ${ planName }": [
+        "Voeg meer Vaardigheden toe met ${ planName }"
+      ],
       "An AI assistant should empower you, not exploit you for your data.": [
         "Een AI-assistent zou u moeten versterken, niet uitbuiten voor uw gegevens."
       ],
@@ -4948,6 +5037,9 @@
       ],
       "You saw the profile? Now protect the person behind it.": [
         "Heeft u het profiel gezien? Bescherm nu de persoon erachter."
+      ],
+      "You've reached your project limit": [
+        "U heeft uw projectlimiet bereikt"
       ],
       "Your image gallery is empty": [
         "Uw afbeeldingengalerij is leeg"
@@ -6287,9 +6379,6 @@
       "Operation failed, try again later": [
         "Bewerking mislukt. Probeer het later opnieuw"
       ],
-      "Organization key is not decrypted": [
-        "Organisatiesleutel is niet ontsleuteld"
-      ],
       "Part of the file appears to be corrupted": [
         "Een deel van het bestand lijkt beschadigd te zijn"
       ],
@@ -7336,6 +7425,9 @@
       "BTC amount": [
         "BTC-bedrag"
       ],
+      "Built-in 2FA authenticator": [
+        "Ingebouwde 2FA-authenticator"
+      ],
       "Card details": [
         "Kaart details"
       ],
@@ -7449,6 +7541,9 @@
       ],
       "Last name": [
         "Achternaam"
+      ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
       ],
       "Main reason for cancelling": [
         "Hoofdreden voor annulering"
@@ -7910,9 +8005,6 @@
     "lumo_2026: feature": {
       "5x Plus usage": [
         "5 × Plus gebruik"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API toegang, met ${ credit } per maand krediet per gebruiker"
       ],
       "Everything in Free, and:": [
         "Alles in het Free Plan, en:"
@@ -9850,9 +9942,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Ons systeem zal u niet langer automatisch aanrekenen met deze betalingsmethode, maar uw abonnement zal nog steeds vernieuwen op het einde van de facturatieperiode. Als u wilt downgraden of uw abonnement wilt wijzigen, moet u dit nog steeds zelf doen vóór het einde van de facturatieperiode. Aanvullend, als u vergeet om een manuele betaling uit te voeren en automatisch betalen uitgeschakeld is voor alle betaalmethodes, wordt uw account mogelijk gedowngraded, wat zal leiden tot het verliezen van veel functies."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Ons systeem zal u niet langer automatisch aanrekenen met deze betalingsmethode, maar uw abonnement zal nog steeds vernieuwen op het einde van de facturatieperiode. Als u wilt downgraden of uw abonnement wilt wijzigen, moet u dit nog steeds zelf doen vóór het einde van de facturatieperiode. We kunnen u niet downgraden, omdat we bestanden, e-mails en andere date niet automatisch kunnen verwijderen indien de gratis opslagruimte wordt overschreden of u gebruik maakt van andere betalende functies. Als u automatische betaling uitschakelt, mag u niet vergeten om uw volgende abonnementsfactuur te betalen voordat de vervaldatum wordt bereikt om te vermijden dat uw account wordt geschorst."
       ]
     },
     "Subscription saving": {

@@ -951,6 +951,12 @@
       ],
       "Total": [
         "Итого"
+      ],
+      "Total for ${ cycle } month": [
+        "Итого за ${ cycle } месяц",
+        "Итого за ${ cycle } месяца",
+        "Итого за ${ cycle } месяцев",
+        "Итого за ${ cycle } месяца"
       ]
     },
     "Collapsible tooltip": {
@@ -990,6 +996,9 @@
       ],
       "Add to active": [
         "Добавить в активные"
+      ],
+      "Add user": [
+        "Добавить пользователя"
       ],
       "Already in KB": [
         "Уже в базе знаний"
@@ -1125,6 +1134,9 @@
         "Обновить на основе чатов (${ newPromptsSinceLastUpdate } новых)",
         "Обновить на основе чатов (${ newPromptsSinceLastUpdate } новых)",
         "Обновить на основе чатов (${ newPromptsSinceLastUpdate } новых)"
+      ],
+      "Upload": [
+        "Загрузить"
       ],
       "Upload file to Drive": [
         "Загрузить файл в хранилище"
@@ -1430,6 +1442,9 @@
       ]
     },
     "collider_2025: Error": {
+      "Could not download this file.": [
+        "Не удалось загрузить этот файл."
+      ],
       "Could not generate a workflow. Try again.": [
         "Не удалось создать рабочий процесс. Попробуйте еще раз."
       ],
@@ -1689,9 +1704,6 @@
       " files are hidden (unsupported file types)": [
         " файлы скрыты (неподдерживаемые типы файлов)"
       ],
-      " header. Keys are scoped to your account and can be revoked from ": [
-        " заголовок. Ключи привязаны к вашему аккаунту, и их можно отозвать в "
-      ],
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "В файле \"${ fileName }\" несколько листов. Выберите листы, которые хотите включить в контекст цепочки писем."
       ],
@@ -1725,6 +1737,9 @@
         "Срок действия ${ urgentTotal } чатов истекает в течение 24 часов",
         "Срок действия ${ urgentTotal } чатов истекает в течение 24 часов"
       ],
+      "${ used } / ${ maximum } tokens (${ percentageUsed }%)": [
+        "${ used } / ${ maximum } токенов (${ percentageUsed }%)"
+      ],
       "A workflow that uploads a folder of PDFs, extracts text, asks ${ LUMO_SHORT_APP_NAME } to summarize each file, and writes one Markdown summary per document.": [
         "Рабочий процесс, который загружает папку с PDF, извлекает текст, запрашивает у ${ LUMO_SHORT_APP_NAME } краткое содержание каждого файла и записывает по одному резюме в формате Markdown для каждого документа."
       ],
@@ -1746,9 +1761,6 @@
       "Advanced account and network security in one plan": [
         "Расширенная безопасность аккаунта и сети в одном тарифе"
       ],
-      "All API requests must include your API key in the ": [
-        "Все запросы к API должны содержать ваш ключ API в "
-      ],
       "All files in this chat": [
         "Все файлы в этом чате"
       ],
@@ -1767,20 +1779,11 @@
       "Attached Files": [
         "Прикрепленные файлы"
       ],
-      "Authenticates the request. Never expose this in client-side code.": [
-        "Выполняет аутентификацию запроса. Никогда не раскрывайте его в клиентском коде."
-      ],
       "Auto-matched": [
         "Автоматически сопоставлено"
       ],
       "Be cautious of unfamiliar domains or excessive subdomains": [
         "Будьте осторожны с незнакомыми доменами или чрезмерным количеством поддоменов"
-      ],
-      "Build privacy-first assistants with streaming and persistent context.": [
-        "Создавайте ориентированных на конфиденциальность ассистентов со стримингом и постоянным контекстом."
-      ],
-      "Chain tool calls to orchestrate multi-step pipelines end-to-end.": [
-        "Объединяйте вызовы инструментов в цепочки для сквозной координации многоэтапных конвейеров."
       ],
       "characters not shown": [
         "символы не показаны"
@@ -1799,6 +1802,9 @@
       ],
       "Conversation": [
         "Цепочка писем"
+      ],
+      "Created by ${ LUMO_SHORT_APP_NAME } in this conversation.": [
+        "Создано ${ LUMO_SHORT_APP_NAME } в этой беседе."
       ],
       "Describe a workflow in plain language and get a graph plus runnable code. Sign in to use this feature.": [
         "Опишите рабочий процесс простыми словами и получите граф, а также готовый к запуску код. Войдите, чтобы использовать эту функцию."
@@ -1887,6 +1893,9 @@
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Принять сообщение клиента, классифицировать срочность и тему с помощью ${ LUMO_SHORT_APP_NAME }, определить необходимость передачи вопроса на следующий уровень, а затем составить черновик ответа или передать задачу специалисту."
       ],
+      "Instructions": [
+        "Инструкции"
+      ],
       "Last 30 days": [
         "Последние 30 дней"
       ],
@@ -1908,11 +1917,8 @@
       "Manage files": [
         "Управление файлами"
       ],
-      "Manage keys after you sign in": [
-        "Управляйте ключами после входа"
-      ],
-      "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
-        "Никогда не встраивайте API-ключи в клиентские сборки. В рабочей среде используйте переменные окружения и прокси-сервер на стороне сервера."
+      "Managed by your organization": [
+        "Управляется вашей организацией"
       ],
       "No connected connectors": [
         "Нет подключенных коннекторов"
@@ -1949,6 +1955,9 @@
       ],
       "Please wait for files to finish processing": [
         "Дождитесь завершения обработки файлов"
+      ],
+      "PPTX": [
+        "PPTX"
       ],
       "Private video calls for the conversations that matter.": [
         "Конфиденциальные видеозвонки для важных цепочек писем."
@@ -2058,6 +2067,9 @@
       "This chat will be removed tomorrow unless you upgrade to ${ LUMO_SHORT_APP_NAME } Plus.": [
         "Этот чат будет удален завтра, если вы не улучшите подписку до ${ LUMO_SHORT_APP_NAME } Plus."
       ],
+      "This file was removed from project knowledge.": [
+        "Этот файл был удалён из базы знаний проекта."
+      ],
       "This folder is empty": [
         "Эта папка пуста"
       ],
@@ -2070,6 +2082,9 @@
       "tokens / 30d": [
         "токенов / 30 дн."
       ],
+      "Tools": [
+        "Инструменты"
+      ],
       "Trying...": [
         "Попытка..."
       ],
@@ -2081,6 +2096,9 @@
       ],
       "Upgrade for unlimited chats, projects, larger file uploads, and more.": [
         "Улучшите подписку для неограниченного количества чатов, проектов, загрузки файлов большего размера и многого другого."
+      ],
+      "Upload from your computer": [
+        "Загрузить с вашего компьютера"
       ],
       "Uploading \"${ file.name }\" to ${ DRIVE_APP_NAME }...": [
         "Загрузка \"${ file.name }\" в ${ DRIVE_APP_NAME }..."
@@ -2171,12 +2189,6 @@
       "Conditional": [
         "Условие"
       ],
-      "Context": [
-        "Контекст"
-      ],
-      "Default: ": [
-        "По умолчанию: "
-      ],
       "Description": [
         "Описание"
       ],
@@ -2213,11 +2225,11 @@
       "Model and response mode": [
         "Модель и режим ответов"
       ],
+      "No ads or tracking": [
+        "Без рекламы или отслеживания"
+      ],
       "Not factually correct": [
         "Фактически неверно"
-      ],
-      "optional": [
-        "необязательно"
       ],
       "Other": [
         "Другое"
@@ -2233,9 +2245,6 @@
       ],
       "Python": [
         "Python"
-      ],
-      "required": [
-        "обязательно"
       ],
       "Research brief": [
         "Исследовательский бриф"
@@ -2260,6 +2269,9 @@
       ],
       "Token type": [
         "Тип токена"
+      ],
+      "Total tokens": [
+        "Всего токенов"
       ],
       "TypeScript": [
         "TypeScript"
@@ -2297,14 +2309,14 @@
       "Already have an account? ${ linkSignup }": [
         "У вас уже есть аккаунт? ${ linkSignup }"
       ],
+      "API keys": [
+        "Ключи API"
+      ],
       "Create a free account": [
         "Создать бесплатный аккаунт"
       ],
       "create a free account.": [
         "создать бесплатный аккаунт."
-      ],
-      "Manage keys": [
-        "Управление ключами"
       ],
       "New chat": [
         "Новый чат"
@@ -2359,6 +2371,9 @@
       ],
       "Auto-detect": [
         "Автоопределение"
+      ],
+      "This project": [
+        "Этот проект"
       ]
     },
     "collider_2025: Personality": {
@@ -2519,9 +2534,6 @@
       ]
     },
     "collider_2025: Title": {
-      "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }": [
-        "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }"
-      ],
       "${ LUMO_SHORT_APP_NAME } Business": [
         "${ LUMO_SHORT_APP_NAME } Business"
       ],
@@ -2549,9 +2561,6 @@
       "Auto update memory": [
         "Автоматическое обновление воспоминаний"
       ],
-      "Build intelligent apps.": [
-        "Создавайте умные приложения."
-      ],
       "Chat": [
         "Чат"
       ],
@@ -2570,17 +2579,11 @@
       "Connectors": [
         "Коннекторы"
       ],
-      "Conversational AI": [
-        "Разговорный ИИ"
-      ],
       "Create new API key": [
         "Создать новый API-ключ"
       ],
       "Dictation language": [
         "Язык диктовки"
-      ],
-      "Document intelligence": [
-        "Анализ документов"
       ],
       "Don't lose the thread": [
         "Не теряйте нить разговора"
@@ -2621,9 +2624,6 @@
       "Personalizes general chats": [
         "Персонализирует общие чаты"
       ],
-      "Privacy included by default.": [
-        "Конфиденциальность включена по умолчанию."
-      ],
       "Project chats in Recent": [
         "Чаты проектов в Недавние"
       ],
@@ -2642,11 +2642,11 @@
       "Saved memories": [
         "Сохраненные воспоминания"
       ],
-      "Security note:": [
-        "Примечание по безопасности:"
-      ],
       "Theme": [
         "Тема"
+      ],
+      "Token usage": [
+        "Использование токенов"
       ],
       "Tokens per day": [
         "Токены в день"
@@ -2665,12 +2665,6 @@
       ],
       "Voice": [
         "Голос"
-      ],
-      "What you can build": [
-        "Что вы можете создать"
-      ],
-      "Workflow automation": [
-        "Автоматизация рабочих процессов"
       ],
       "Workflow Builder": [
         "Конструктор рабочих процессов"
@@ -2834,6 +2828,9 @@
       "Get ${ LUMO_SHORT_APP_NAME } Plus": [
         "Получить ${ LUMO_SHORT_APP_NAME } Plus"
       ],
+      "Get ${ LUMO_SHORT_APP_NAME } Pro": [
+        "Получить ${ LUMO_SHORT_APP_NAME } Pro"
+      ],
       "Upgrade": [
         "Перейти на новый тариф"
       ],
@@ -2936,8 +2933,14 @@
       "Add more information to improve the response": [
         "Добавьте больше информации, чтобы улучшить ответ"
       ],
+      "Add to favorites": [
+        "Добавить в избранное"
+      ],
       "Ask the model to be more careful and thorough": [
         "Попросить модель быть более внимательной и тщательной"
+      ],
+      "Back": [
+        "Назад"
       ],
       "Cancel": [
         "Отмена"
@@ -2959,6 +2962,9 @@
       ],
       "Close": [
         "Закрыть"
+      ],
+      "Code": [
+        "Код"
       ],
       "Connector settings": [
         "Настройки коннектора"
@@ -2989,6 +2995,9 @@
       ],
       "Delete project": [
         "Удалить проект"
+      ],
+      "Delete row": [
+        "Удалить строку"
       ],
       "Describe desired changes...": [
         "Опишите желаемые изменения..."
@@ -3068,8 +3077,14 @@
       "Not now": [
         "Не сейчас"
       ],
+      "Open task": [
+        "Открыть задачу"
+      ],
       "Previous message": [
         "Предыдущее сообщение"
+      ],
+      "Quote": [
+        "Цитата"
       ],
       "Regenerate": [
         "Сгенерировать новый"
@@ -3091,6 +3106,9 @@
       ],
       "Remove file": [
         "Удалить файл"
+      ],
+      "Remove from this task": [
+        "Удалить из этой задачи"
       ],
       "Rename chat": [
         "Переименовать чат"
@@ -3122,6 +3140,9 @@
       "Show sidebar": [
         "Показать боковую панель"
       ],
+      "Slides": [
+        "Слайды"
+      ],
       "Start a chat": [
         "Начать чат"
       ],
@@ -3136,6 +3157,9 @@
       ],
       "Try this": [
         "Попробуйте это"
+      ],
+      "Undo": [
+        "Отменить"
       ],
       "Unlink Folder": [
         "Отвязать папку"
@@ -3155,6 +3179,9 @@
       "Upload your AI export": [
         "Загрузите экспортированные данные ИИ"
       ],
+      "Versions and actions": [
+        "Версии и действия"
+      ],
       "View": [
         "Смотреть"
       ],
@@ -3163,6 +3190,9 @@
       ],
       "What needs changed?": [
         "Что нужно изменить?"
+      ],
+      "Word (.docx)": [
+        "Word (.docx)"
       ]
     },
     "collider_2025:Agent": {
@@ -3240,6 +3270,9 @@
       "Expand": [
         "Развернуть"
       ],
+      "Hide templates": [
+        "Скрыть шаблоны"
+      ],
       "Images": [
         "Изображения"
       ],
@@ -3257,6 +3290,9 @@
       ],
       "Search": [
         "Поиск"
+      ],
+      "Search chats": [
+        "Поиск чатов"
       ],
       "Send": [
         "Отправить"
@@ -3283,6 +3319,9 @@
       "Cannot link the root folder. Please select a subfolder.": [
         "Невозможно привязать корневую папку. Пожалуйста, выберите подпапку."
       ],
+      "Could not copy to clipboard": [
+        "Не удалось скопировать в буфер обмена"
+      ],
       "Could not load connectors": [
         "Не удалось загрузить коннекторы"
       ],
@@ -3297,6 +3336,9 @@
       ],
       "Database connection lost. Please refresh the page to continue.": [
         "Соединение с базой данных потеряно. Пожалуйста, обновите страницу, чтобы продолжить."
+      ],
+      "Enter a name": [
+        "Введите название"
       ],
       "Error uploading file: ${ file.name }": [
         "Ошибка загрузки файла: ${ file.name }"
@@ -3408,6 +3450,9 @@
       "AIs from Big Tech are built on harvesting your data. But ${ LUMO_SHORT_APP_NAME } is different. It was created by the scientists behind innovative, privacy-first services like ${ MAIL_APP_NAME } and ${ VPN_APP_NAME }. And it's owned by a Swiss nonprofit, whose mission is to advance privacy and never make money from user data.": [
         "ИИ от технологических гигантов созданы для сбора ваших данных. Но ${ LUMO_SHORT_APP_NAME } работает иначе. Оно было создано учеными, стоящими за инновационными, ориентированными на конфиденциальность сервисами вроде ${ MAIL_APP_NAME } и ${ VPN_APP_NAME }. Кроме того, оно принадлежит швейцарской некоммерческой организации, миссия которой — продвигать конфиденциальность и никогда не зарабатывать на данных пользователей."
       ],
+      "All chats": [
+        "Все чаты"
+      ],
       "All messages and chat history": [
         "Все сообщения и история чата"
       ],
@@ -3425,6 +3470,9 @@
       ],
       "Built-in ${ BRAND_NAME } agent": [
         "Встроенный агент ${ BRAND_NAME }"
+      ],
+      "Code": [
+        "Код"
       ],
       "Connect and enable the selected connectors before scheduling this task.": [
         "Перед планированием этой задачи подключите и активируйте выбранные коннекторы."
@@ -3510,6 +3558,12 @@
       "No connected connectors": [
         "Нет подключенных коннекторов"
       ],
+      "No favorites yet. Star a chat to find it here quickly.": [
+        "Пока нет избранного. Поставьте звёздочку чату, чтобы быстро найти его здесь."
+      ],
+      "No matching skills": [
+        "Нет подходящих навыков"
+      ],
       "No personal details are on this card — just your exposure score by area. Lower means you gave away less.": [
         "На этой карточке нет личных данных — только ваш показатель уязвимости по областям. Чем он ниже, тем меньше информации вы раскрыли."
       ],
@@ -3537,6 +3591,12 @@
       "See what Big Tech AI knows about you. Made with ${ LUMO_SHORT_APP_NAME }.": [
         "Узнайте, что ИИ технологических гигантов знает о вас. Создано с помощью ${ LUMO_SHORT_APP_NAME }."
       ],
+      "Skills": [
+        "Навыки"
+      ],
+      "Something here is waiting for you": [
+        "Здесь что-то ждёт вашего ответа"
+      ],
       "Something went wrong analysing this export. Please try again.": [
         "При анализе этого экспорта произошла ошибка. Пожалуйста, попробуйте снова."
       ],
@@ -3545,6 +3605,15 @@
       ],
       "This project already has files. Please remove all files before linking a Drive folder.": [
         "В этом проекте уже есть файлы. Пожалуйста, удалите все файлы перед привязкой папки хранилища."
+      ],
+      "This project's chats": [
+        "Чаты этого проекта"
+      ],
+      "This project's files": [
+        "Файлы этого проекта"
+      ],
+      "This skill no longer exists.": [
+        "Этот навык больше не существует."
       ],
       "This usually happens when:": [
         "Обычно это происходит, когда:"
@@ -3632,14 +3701,26 @@
       "Describe what to change": [
         "Опишите, что нужно изменить"
       ],
+      "Description": [
+        "Описание"
+      ],
       "Description (optional)": [
         "Описание (необязательно)"
+      ],
+      "Details": [
+        "Подробности"
       ],
       "Draw a sketch": [
         "Нарисуйте эскиз"
       ],
       "Edit conversation title": [
         "Редактировать название беседы"
+      ],
+      "Excel Document": [
+        "Документ Excel"
+      ],
+      "File": [
+        "Файл"
       ],
       "Fine": [
         "Тонкий"
@@ -3671,6 +3752,9 @@
       "It doesn't expire": [
         "Срок действия не истекает"
       ],
+      "JPEG Image": [
+        "Изображение JPEG"
+      ],
       "Last 30 days": [
         "Последние 30 дней"
       ],
@@ -3698,8 +3782,17 @@
       "Not connected": [
         "Не подключено"
       ],
+      "OCaml File": [
+        "Файл OCaml"
+      ],
+      "ODT Document": [
+        "Документ ODT"
+      ],
       "Permission": [
         "Разрешение"
+      ],
+      "Platform": [
+        "Платформа"
       ],
       "Politics": [
         "Политика"
@@ -3722,6 +3815,9 @@
       "Skill": [
         "Навык"
       ],
+      "SQL File": [
+        "Файл SQL"
+      ],
       "Thick": [
         "Толстый"
       ],
@@ -3743,6 +3839,9 @@
     "collider_2025:Option": {
       "Date created": [
         "Дата создания"
+      ],
+      "Export": [
+        "Экспорт"
       ],
       "Favorites": [
         "Избранное"
@@ -3767,6 +3866,9 @@
       "Describe the role, scope, and behavior you want ${ LUMO_SHORT_APP_NAME } to adopt.": [
         "Опишите должность, сферу деятельности и поведение, которые вы хотите задать для ${ LUMO_SHORT_APP_NAME }."
       ],
+      "Describe your image...": [
+        "Опишите ваше изображение..."
+      ],
       "Draw and/or describe what to change, \"remove the items\", etc.": [
         "Нарисуйте и/или опишите, что нужно изменить, например: «удалить элементы» и т. д."
       ],
@@ -3781,6 +3883,9 @@
       ],
       "Help with login, password and recovery issues.": [
         "Помощь при проблемах с именем пользователя, паролем и восстановлением доступа."
+      ],
+      "Search chats": [
+        "Поиск чатов"
       ],
       "Search connectors": [
         "Поиск коннекторов"
@@ -4016,11 +4121,17 @@
       "Market Cap": [
         "Рыночная капитализация"
       ],
+      "No matches": [
+        "Нет совпадений"
+      ],
       "One moment": [
         "Один момент"
       ],
       "P/E Ratio": [
         "Коэффициент P/E"
+      ],
+      "page ${ page } of ${ pages }": [
+        "страница ${ page } из ${ pages }"
       ],
       "Performance comparison": [
         "Сравнение производительности"
@@ -4054,6 +4165,9 @@
       ],
       "Thinking...": [
         "Размышление..."
+      ],
+      "This chat": [
+        "Этот чат"
       ],
       "Thought this through": [
         "Вопрос полностью проработан"
@@ -4264,6 +4378,12 @@
       ],
       "No chat history yet. Let's start chatting!": [
         "Истории чата пока нет. Давайте начнем общаться!"
+      ],
+      "No favorites yet": [
+        "Пока нет избранного"
+      ],
+      "No matching chats": [
+        "Нет подходящих чатов"
       ],
       "Nothing here yet": [
         "Здесь пока ничего нет"
@@ -5512,9 +5632,6 @@
       "Not a valid number": [
         "Номер недействителен"
       ],
-      "Organization key is not decrypted": [
-        "Ключ организации не расшифрован"
-      ],
       "Passwords do not match": [
         "Пароли не совпадают"
       ],
@@ -6442,6 +6559,9 @@
       ],
       "BTC amount": [
         "Сумма BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Встроенная двухфакторная аутентификация"
       ],
       "Card details": [
         "Данные карты"
@@ -7515,6 +7635,9 @@
       "Unlimited folders, labels, and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
       ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
+      ],
       "Unlimited labels": [
         "Неограниченное количество ярлыков"
       ],
@@ -8351,6 +8474,11 @@
         "Цена продления зависит от региона выставления счета и номера НДС."
       ]
     },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay — карта, заканчивающаяся на ${ Last4 }"
+      ]
+    },
     "Payments.Sepa": {
       "By confirming this payment, you authorize ${ BRAND_NAME } and Stripe, our payment service provider, to instruct your bank to debit your account accordingly. You can get a refund within 8 weeks from the debit date, under the conditions of your agreement with your bank.": [
         "Подтверждая этот платеж, вы уполномочиваете ${ BRAND_NAME } и Stripe, нашего поставщика платежных услуг, дать указание вашему банку списать средства с вашего счета. Вы можете получить деньги обратно в течение 8 недель с момента списания, в соответствии с условиями вашего договора с банком."
@@ -8952,9 +9080,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Кроме того, если вы забудете произвести платёж вручную, и автоматический платёж будет отключен для всех способов оплаты, мы можем перевести ваш аккаунт на более дешёвую подписку, что приведёт к потере многих функций."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Мы не можем автоматически понизить ваш уровень подписки, так как если вы превшаете лимит бесплатного хранилища или используете платные функции, мы не можем автоматически удалить файлы, электронные письма или другие данные. Если вы отключите автоматический платёж, не забудьте оплатить следующий счёт по подписке до даты окончания, чтобы избежать блокировки аккаунта."
       ]
     },
     "Subscription saving": {
