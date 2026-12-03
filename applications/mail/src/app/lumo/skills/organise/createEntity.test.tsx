@@ -14,7 +14,7 @@ import type { Label } from '@proton/shared/lib/interfaces/Label';
 import { mailTestRender } from '../../../helpers/tests/render';
 import { DefaultFolderReference } from '../../helpers/defaultFolders';
 import type { MailToolDeps } from '../../toolModule';
-import type { CreatedEntityResult } from './createEntity';
+import type { CreateEntityParams, CreatedEntityResult } from './createEntity';
 import {
     createFolderCardRenderer,
     createFolderDefinition,
@@ -271,6 +271,116 @@ describe('createLabelModule', () => {
         expect(createLabel).toHaveBeenCalledWith({
             label: { Name: 'Receipts', Color: expect.any(String), Type: LABEL_TYPE.MESSAGE_LABEL, Notify: 0 },
         });
+    });
+});
+
+/** The trailing space is deliberate: the server compares names trimmed and ignoring case. */
+const RECEIPTS_FOLDER = buildFolder({ ID: 'RECEIPTS', Name: 'Receipts ', Path: 'Receipts' });
+const HOTELS_IN_TRAVEL = buildFolder({ ID: 'HOTELS', Name: 'Hotels', Path: 'Travel/Hotels', ParentID: 'TRAVEL' });
+const BILLS_LABEL = buildLabel({ ID: 'BILLS', Name: 'Bills' });
+
+const setUpNames = () => {
+    const references = createReferenceRegistry();
+    const folders = [...NESTED_FOLDERS, buildFolder({ ID: 'WORK', Name: 'Work', Path: 'Work' }), RECEIPTS_FOLDER];
+    const createLabel = vi.fn();
+    const deps = {
+        getFolders: () => [...folders, HOTELS_IN_TRAVEL],
+        getLabels: () => [BILLS_LABEL],
+        createLabel,
+    } as unknown as MailToolDeps;
+    const checkFolder = (params: CreateEntityParams) =>
+        createFolderModule.createCheckParams!(deps)(params, { references });
+    const checkLabel = (params: CreateEntityParams) =>
+        createLabelModule.createCheckParams!(deps)(params, { references });
+
+    return { references, createLabel, deps, checkFolder, checkLabel };
+};
+
+// Caught before the confirm card, so the user never confirms a create the server then refuses.
+describe('the name clash check on create', () => {
+    it('refuses a top-level folder named like one, ignoring case and spaces, and names the existing folder', () => {
+        const { references, checkFolder } = setUpNames();
+
+        const check = () => checkFolder({ name: 'receipts', parentId: null });
+
+        expect(check).toThrow(ToolInputError);
+        expect(check).toThrow(
+            `A folder called "Receipts" already exists: ${references.referenceFor('folder', 'RECEIPTS')}.`
+        );
+    });
+
+    // At the top level a folder and a label share one set of names on the server.
+    it('refuses a top-level folder named like a label, and says the two kinds cannot share a name', () => {
+        const { references, checkFolder } = setUpNames();
+
+        const check = () => checkFolder({ name: 'BILLS', parentId: null });
+
+        expect(check).toThrow(`A label called "Bills" already exists: ${references.referenceFor('label', 'BILLS')}`);
+        expect(check).toThrow(/folders and labels at the top level cannot share a name/);
+    });
+
+    it('refuses a label named like a top-level folder', () => {
+        const { references, checkLabel } = setUpNames();
+
+        const check = () => checkLabel({ name: 'Receipts' });
+
+        expect(check).toThrow(
+            `A folder called "Receipts" already exists: ${references.referenceFor('folder', 'RECEIPTS')}`
+        );
+        expect(check).toThrow(/cannot share a name/);
+    });
+
+    it('refuses a sub-folder named like one already in that parent', () => {
+        const { references, checkFolder } = setUpNames();
+        const travel = references.referenceFor('folder', 'TRAVEL', { title: 'Travel' });
+
+        const check = () => checkFolder({ name: 'hotels', parentId: travel });
+
+        expect(check).toThrow(
+            `A folder called "Hotels" already exists in "Travel": ${references.referenceFor('folder', 'HOTELS')}`
+        );
+    });
+
+    it('lets the same name through under another parent and at the top level', () => {
+        const { references, checkFolder, checkLabel } = setUpNames();
+        const work = references.referenceFor('folder', 'WORK', { title: 'Work' });
+
+        expect(() => checkFolder({ name: 'Hotels', parentId: work })).not.toThrow();
+        expect(() => checkFolder({ name: 'Hotels', parentId: null })).not.toThrow();
+        expect(() => checkLabel({ name: 'Hotels' })).not.toThrow();
+    });
+
+    // Labels only share names with top-level folders, never with the folders inside a parent.
+    it('lets a sub-folder take the name of a label', () => {
+        const { references, checkFolder } = setUpNames();
+        const travel = references.referenceFor('folder', 'TRAVEL', { title: 'Travel' });
+
+        expect(() => checkFolder({ name: 'Bills', parentId: travel })).not.toThrow();
+    });
+
+    // The handler reports the unknown parent, so a top-level clash must not hide that error.
+    it('leaves a parent the registry does not know to the handler', () => {
+        const { checkFolder } = setUpNames();
+
+        expect(() => checkFolder({ name: 'Receipts', parentId: 'folder-unknown' })).not.toThrow();
+    });
+
+    // The card swaps a parent the picker cannot offer for "No parent folder", so a clash inside it is moot.
+    it('leaves a parent already at the nesting limit to the card', () => {
+        const { references, deps } = setUpNames();
+        const france = references.referenceFor('folder', 'FRANCE', { title: 'France' });
+        const paris = buildFolder({
+            ID: 'PARIS',
+            Name: 'Paris',
+            Path: 'Travel/Europe/France/Paris',
+            ParentID: 'FRANCE',
+        });
+        const withParis = { ...deps, getFolders: () => [...deps.getFolders(), paris] };
+
+        const check = () =>
+            createFolderModule.createCheckParams!(withParis)({ name: 'paris', parentId: france }, { references });
+
+        expect(check).not.toThrow();
     });
 });
 

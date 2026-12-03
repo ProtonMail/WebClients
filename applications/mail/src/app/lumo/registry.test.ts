@@ -1,10 +1,12 @@
 import { ToolInputError } from '@proton/llm/lib/lumoAgent/contracts/errors';
-import type { JSONSchema, ToolDefinition } from '@proton/llm/lib/lumoAgent/contracts/types';
+import type { JSONSchema, ReferenceRegistry, ToolDefinition } from '@proton/llm/lib/lumoAgent/contracts/types';
 import { LOAD_GUIDE_TOOL_NAME, resolveGuide } from '@proton/llm/lib/lumoAgent/engine/loadGuide';
 import { createReferenceRegistry } from '@proton/llm/lib/lumoAgent/engine/referenceRegistry';
 import { LumoClientType } from '@proton/lumo-api-client/types-api';
 import type { CategoryTab } from '@proton/mail/features/categoriesView/categoriesConstants';
 import { CATEGORIES_COLOR_SHADES } from '@proton/mail/features/categoriesView/categoriesConstants';
+import { buildFolder } from '@proton/mail/testing/buildFolder';
+import { buildLabel } from '@proton/mail/testing/buildLabel';
 import type { CategoryLabelID } from '@proton/shared/lib/constants';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import { getTimezone } from '@proton/shared/lib/date/timezone';
@@ -99,6 +101,63 @@ describe('the telemetry wrapper around a tool argument check', () => {
 
         expect(telemetry.toolFailed).not.toHaveBeenCalled();
         expect(telemetry.toolSucceeded).not.toHaveBeenCalled();
+    });
+});
+
+// The store-bound name check is composed in by the config, so only the built definitions run it.
+describe('the name clash check on the folder and label tools', () => {
+    const nameCheck = (name: string) => {
+        const telemetry = buildTelemetry();
+        const deps = buildMailToolDeps({
+            getFolders: () => [
+                buildFolder({ ID: 'RECEIPTS', Name: 'Receipts', Path: 'Receipts' }),
+                buildFolder({ ID: 'TRAVEL', Name: 'Travel', Path: 'Travel' }),
+            ],
+            getLabels: () => [buildLabel({ ID: 'BILLS', Name: 'Bills' })],
+        });
+        const { definitions } = buildLumoMailConfig(deps, telemetry, false, getMaxModel);
+        const references = createReferenceRegistry();
+        const checkParams = definitions.find((definition) => definition.name === name)!.checkParams!;
+
+        return { telemetry, references, check: (params: Record<string, any>) => checkParams(params, { references }) };
+    };
+
+    const paramsFor = (tool: string, name: string, references: ReferenceRegistry): Record<string, any> => {
+        switch (tool) {
+            case 'create_folder':
+                return { name, parentId: null };
+            case 'rename_folder':
+                return { folder: references.referenceFor('folder', 'TRAVEL'), name };
+            case 'rename_label':
+                return { label: references.referenceFor('label', 'BILLS'), name };
+            default:
+                return { name };
+        }
+    };
+
+    const TOOLS = ['create_folder', 'create_label', 'rename_folder', 'rename_label'];
+
+    it.each(TOOLS)('refuses a taken name for %s and reports it as a failed run', (tool) => {
+        const { telemetry, references, check } = nameCheck(tool);
+
+        expect(() => check(paramsFor(tool, 'receipts', references))).toThrow(ToolInputError);
+
+        expect(telemetry.toolFailed).toHaveBeenCalledWith(tool, 'mutation');
+    });
+
+    it.each(TOOLS)('reports nothing for a free name for %s', (tool) => {
+        const { telemetry, references, check } = nameCheck(tool);
+
+        check(paramsFor(tool, 'Taxes', references));
+
+        expect(telemetry.toolFailed).not.toHaveBeenCalled();
+    });
+
+    // The definition's own check runs first, so a default-folder parent is refused as such, not as a clash.
+    it('still runs the definition check first for create_folder', () => {
+        const { check } = nameCheck('create_folder');
+
+        expect(() => check({ name: 'Receipts', parentId: DefaultFolderReference.INBOX })).toThrow(/default folder/);
     });
 });
 

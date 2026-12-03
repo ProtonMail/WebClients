@@ -13,6 +13,7 @@ import type { CardBodyProps, CardRenderer } from '@proton/llm/lib/lumoAgent/ui/t
 import sentenceValue from '@proton/lumo-ui/shared-components/sentenceValue/sentenceValue';
 
 import { assertNotDefaultFolder } from '../../helpers/defaultFolders';
+import { EntityKind, assertNameFree } from '../../helpers/entityNames';
 import { assertReferenceKind, resolveTypedId } from '../../helpers/references';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 import { recordedName, referenceName } from './emailSelection';
@@ -50,6 +51,29 @@ export const renameFolderDefinition: ToolDefinition<RenameFolderParams, void> = 
     // Surfaced via the confirm card, not the working set, so these stay trivial (see the shared contract).
     serializeForLumo: () => '',
     summarizeChip: () => ({ label: c('Info').t`Rename folder` }),
+};
+
+/** A folder that is gone passes: the handler reports it with its own message. */
+const createRenameFolderCheck = (
+    mail: MailToolDeps
+): NonNullable<ToolDefinition<RenameFolderParams>['checkParams']> => {
+    return ({ folder, name }, { references }) => {
+        const id = references.idFor(folder);
+        const folders = mail.getFolders();
+        const existing = folders.find((candidate) => {
+            return candidate.ID === id;
+        });
+        if (!existing) {
+            return;
+        }
+        const parentFolderID = existing.ParentID ? String(existing.ParentID) : undefined;
+        assertNameFree(
+            { kind: EntityKind.FOLDER, name, parentFolderID, excludeID: existing.ID },
+            folders,
+            mail.getLabels(),
+            references
+        );
+    };
 };
 
 /**
@@ -103,5 +127,6 @@ const renameFolderCardRenderer: CardRenderer = {
 export const renameFolderModule: MailToolModule = {
     definition: renameFolderDefinition,
     createHandler: createRenameFolderHandler,
+    createCheckParams: createRenameFolderCheck,
     cardRenderer: renameFolderCardRenderer,
 };
