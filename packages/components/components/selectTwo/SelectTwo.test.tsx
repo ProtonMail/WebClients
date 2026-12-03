@@ -345,15 +345,15 @@ describe('SelectTwo component', () => {
             expect(getAnchor(output)).not.toHaveAttribute('aria-describedby');
         });
 
-        it('is named by its field label and described by its selected value', () => {
+        it('is named by its field label followed by its selected value', () => {
             const output = render(
                 <InputFieldTwo as={SelectTwo} label="Language" value="two" assistiveText="Pick one">
                     {options}
                 </InputFieldTwo>
             );
 
-            const button = output.getByRole('button', { name: 'Language' });
-            expect(button).toHaveAccessibleDescription('two Pick one');
+            const button = output.getByRole('button', { name: 'Language two' });
+            expect(button).toHaveAccessibleDescription('Pick one');
         });
 
         it('uses the selected value as the name in a field without a label', () => {
@@ -366,7 +366,7 @@ describe('SelectTwo component', () => {
             expect(output.getByTestId('dropdown-button')).toHaveAccessibleName('two');
         });
 
-        it('is named by aria-labelledby and described by its selected value', () => {
+        it('is named by aria-labelledby followed by its selected value', () => {
             const output = render(
                 <>
                     <span id="external-label">Font size</span>
@@ -376,8 +376,8 @@ describe('SelectTwo component', () => {
                 </>
             );
 
-            expect(getAnchor(output)).toHaveAccessibleName('Font size');
-            expect(getAnchor(output)).toHaveAccessibleDescription('two');
+            expect(getAnchor(output)).toHaveAccessibleName('Font size two');
+            expect(getAnchor(output)).not.toHaveAttribute('aria-describedby');
         });
 
         it('keeps an aria-label passed by the caller and describes the selected value', () => {
@@ -391,15 +391,15 @@ describe('SelectTwo component', () => {
             expect(getAnchor(output)).toHaveAccessibleDescription('two');
         });
 
-        it('describes the placeholder when labelled and nothing is selected', () => {
+        it('names it by its label and placeholder when nothing is selected', () => {
             const output = render(
                 <InputFieldTwo as={SelectTwo} label="Language" placeholder="Choose a language" assistiveText="Pick one">
                     {options}
                 </InputFieldTwo>
             );
 
-            const button = output.getByRole('button', { name: 'Language' });
-            expect(button).toHaveAccessibleDescription('Choose a language Pick one');
+            const button = output.getByRole('button', { name: 'Language Choose a language' });
+            expect(button).toHaveAccessibleDescription('Pick one');
         });
 
         it('lists every selected value in multiple selection mode', () => {
@@ -410,6 +410,28 @@ describe('SelectTwo component', () => {
             );
 
             expect(getAnchor(output)).toHaveAccessibleName('one, two');
+        });
+
+        it('is named by the content of renderSelected', () => {
+            const output = render(
+                <SelectTwo
+                    multiple
+                    value={['one', 'two']}
+                    renderSelected={(selected) => (
+                        <ul>
+                            {selected?.map((value) => (
+                                <li key={value}>{value.toUpperCase()}</li>
+                            ))}
+                        </ul>
+                    )}
+                    data-testid="dropdown-button"
+                >
+                    {options}
+                </SelectTwo>
+            );
+
+            expect(getAnchor(output)).not.toHaveAttribute('aria-label');
+            expect(getAnchor(output)).toHaveAccessibleName('ONE TWO');
         });
     });
 });

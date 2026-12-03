@@ -17,13 +17,13 @@ describe('SearchableSelect accessible name', () => {
         expect(getByTestId('dropdown-button')).toHaveAccessibleName('two');
     });
 
-    it('is named by its field label and described by its selected value', () => {
+    it('is named by its field label followed by its selected value', () => {
         const { getByRole } = render(
             <InputFieldTwo as={SearchableSelect} label="Country" value="two" assistiveText="Pick one">
                 {options}
             </InputFieldTwo>
         );
 
-        expect(getByRole('button', { name: 'Country' })).toHaveAccessibleDescription('two Pick one');
+        expect(getByRole('button', { name: 'Country two' })).toHaveAccessibleDescription('Pick one');
     });
 });

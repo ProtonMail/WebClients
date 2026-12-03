@@ -196,9 +196,6 @@ const SelectTwo = <V extends any>({
     };
 
     const selectedChildren = (selectedIndexes ?? []).map((i) => optionChildren[i]);
-    const valueLabel = getSelectedValueLabel(selectedChildren);
-
-    const allowOptionToggling = multiple && optionChildren.length > 1;
 
     return (
         <SelectProvider {...select}>
@@ -211,7 +208,7 @@ const SelectTwo = <V extends any>({
                 noCaret={noDropdownCaret}
                 caretIcon={caretIcon}
                 caretClassName={caretClassName}
-                valueLabel={valueLabel}
+                valueLabel={renderSelected ? undefined : getSelectedValueLabel(selectedChildren)}
                 fullWidth={fullWidth}
                 {...rest}
                 ref={anchorRef}
@@ -235,7 +232,7 @@ const SelectTwo = <V extends any>({
                 className={clsx([
                     'select-dropdown',
                     dropdownClassName,
-                    allowOptionToggling && 'select-dropdown--togglable',
+                    multiple && optionChildren.length > 1 && 'select-dropdown--togglable',
                 ])}
             >
                 {dropdownHeading && (

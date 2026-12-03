@@ -143,6 +143,7 @@ export const ControlledOpenState: Story = {
             <SelectTwo
                 isOpen={open}
                 value={value}
+                placeholder="Choose a value"
                 onChange={({ value: v }) => setValue(v)}
                 onOpen={() => setOpen(true)}
                 onClose={() => setOpen(false)}

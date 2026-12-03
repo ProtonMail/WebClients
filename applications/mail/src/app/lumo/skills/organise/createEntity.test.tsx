@@ -165,7 +165,7 @@ describe('the create-folder card body', () => {
     };
 
     const location = () => {
-        return screen.getByRole('button', { name: 'Folder location' });
+        return screen.getByRole('button', { name: /^Folder location/ });
     };
 
     const pick = async (option: string) => {
