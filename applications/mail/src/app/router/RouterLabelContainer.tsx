@@ -59,10 +59,6 @@ export const RouterLabelContainer = ({
         handleCheckOnlyOne,
         handleCheckRange,
         handleCheckAll,
-        deleteAllModal,
-        deleteSelectionModal,
-        selectAllMarkModal,
-        selectAllMoveModal,
     } = actions;
 
     const listRef = useRef<HTMLDivElement>(null);
@@ -196,10 +192,6 @@ export const RouterLabelContainer = ({
             <MailToolbar placement="list" actions={actions} elementsData={elementsData} />
             <div className="flex flex-1 flex-nowrap">{mailboxColumns}</div>
             {commanderRender ? <Commander list={commanderList} {...commanderModalProps} /> : null}
-            {deleteAllModal}
-            {selectAllMoveModal}
-            {selectAllMarkModal}
-            {deleteSelectionModal}
             {hotkeyMarkAllModal}
             {hotkeySelectAllMoveModal}
             {hotkeyDeleteAllShortcutModal}

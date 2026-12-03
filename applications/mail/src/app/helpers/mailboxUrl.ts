@@ -42,7 +42,7 @@ const stringToPage = (string: string | undefined): number => {
     }
     const pageNumber = parseInt(string, 10);
     if (!Number.isNaN(pageNumber)) {
-        return pageNumber - 1;
+        return Math.max(0, pageNumber - 1);
     }
     return 0;
 };
@@ -134,7 +134,7 @@ export const keywordToString = (keyword: string): string | undefined => {
     return trimmed || undefined;
 };
 
-export const pageFromUrl = (location: Location) => stringToPage(getSearchParams(location.hash).page);
+export const pageFromUrl = (location: Pick<Location, 'hash'>) => stringToPage(getSearchParams(location.hash).page);
 
 export const sortFromUrl = (location: Location, labelID?: string) =>
     stringToSort(getSearchParams(location.hash).sort, labelID);
