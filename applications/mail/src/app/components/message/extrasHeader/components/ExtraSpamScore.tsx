@@ -57,12 +57,10 @@ const ExtraSpamScore = ({ message }: Props) => {
 
     const isSuspiciousFlagged = isSuspicious(message.data);
 
-    if (
-        !(
-            (isAutoFlaggedPhishing(message.data) || isSuspiciousFlagged) &&
-            (!isManualFlaggedHam(message.data) || LabelIDs.includes(MAILBOX_LABEL_IDS.SPAM))
-        )
-    ) {
+    if (!(
+        (isAutoFlaggedPhishing(message.data) || isSuspiciousFlagged) &&
+        (!isManualFlaggedHam(message.data) || LabelIDs.includes(MAILBOX_LABEL_IDS.SPAM))
+    )) {
         return null;
     }
 
@@ -111,7 +109,9 @@ const ExtraSpamScore = ({ message }: Props) => {
                         data-testid="spam-banner:mark-legitimate-prompt-btn"
                         color="norm"
                         onClick={() => markAsLegitimate()}
-                    >{c('Action').t`Mark legitimate`}</Button>,
+                    >
+                        {c('Action').t`Mark legitimate`}
+                    </Button>,
                     <Button onClick={spamScoreModalProps.onClose}>{c('Action').t`Cancel`}</Button>,
                 ]}
                 {...spamScoreModalProps}

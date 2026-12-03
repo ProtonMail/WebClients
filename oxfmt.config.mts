@@ -13,6 +13,7 @@ export default createOxfmtConfig({
         'packages/colors/themes/dist/**',
         'packages/styles/assets/css/**',
         'applications/lumo/public/mockServiceWorker.js',
+        'applications/meet/public/assets/background-blur/**',
         // Exported by other tools: Lottie animations and Xcode asset catalogs
         'applications/lumo/src/app/components/Animations/**/*.json',
         'packages/activation/src/oles/animations/*.json',
