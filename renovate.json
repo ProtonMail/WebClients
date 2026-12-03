@@ -140,6 +140,22 @@
             "allowedVersions": "<0.2.0"
         },
         {
+            "description": "Electron and the packages built around it run privileged code in every desktop app (Pass, Inbox, Meet). Pass desktop is on `catalog:` and Inbox and Meet desktop on `catalog:legacy` until INWEB-1584. Kept in their own MR so its desktop review and smoke test don't hold up the non-major group. @electron-forge/* and @electron/fuses match here but stay disabled by the exclusion rule below.",
+            "groupName": "Electron",
+            "matchPackageNames": [
+                "electron",
+                "electron-builder",
+                "electron-log",
+                "electron-store",
+                "electron-winstaller",
+                "update-electron-app",
+                "@sentry/electron",
+                "@electron/**",
+                "@electron-forge/**",
+                "@electron-internal/**"
+            ]
+        },
+        {
             "groupName": "pass-desktop and inbox-desktop exclusions",
             "enabled": false,
             "matchPackageNames": ["@electron-forge/*", "@electron/fuses", "@vercel/webpack-asset-relocator-loader"]
