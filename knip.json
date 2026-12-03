@@ -71,7 +71,7 @@
         "applications/console": {
             "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}"],
             "project": ["src/**/*.{ts,tsx}"],
-            "ignoreDependencies": ["@proton/styles", "react-router"]
+            "ignoreDependencies": ["@proton/styles", "@unleash/proxy-client-react", "react-router"]
         },
         "applications/docs": {
             "entry": [
