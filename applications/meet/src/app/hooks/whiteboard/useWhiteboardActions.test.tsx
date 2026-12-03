@@ -215,3 +215,32 @@ describe('a full board', () => {
         expect(mocks.createNotification).toHaveBeenCalledTimes(2);
     });
 });
+
+describe('content too large for the whiteboard', () => {
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it('warns at most once every five seconds while the engine keeps refusing it', async () => {
+        const { syncs, openWhiteboard } = setup();
+        await act(() => openWhiteboard());
+        vi.useFakeTimers();
+        const { onContentTooLarge } = syncs[0].options;
+
+        onContentTooLarge();
+        onContentTooLarge();
+        vi.advanceTimersByTime(4_999);
+        onContentTooLarge();
+
+        expect(mocks.createNotification).toHaveBeenCalledTimes(1);
+        expect(mocks.createNotification).toHaveBeenCalledWith({
+            type: 'warning',
+            text: 'This is too large to add to the whiteboard. Try adding less at a time.',
+        });
+
+        vi.advanceTimersByTime(1);
+        onContentTooLarge();
+
+        expect(mocks.createNotification).toHaveBeenCalledTimes(2);
+    });
+});

@@ -90,6 +90,7 @@ const createSync = (transport: WhiteboardTransport, getRemoteHolders: () => stri
             color: { background: '#ffffff', stroke: '#000000' },
         }),
         onBoardFull: vi.fn(),
+        onContentTooLarge: vi.fn(),
     });
 
 const createFakeEditor = () => {
@@ -122,16 +123,19 @@ const createNetwork = () => {
         identity: string;
         transport: ReturnType<typeof createFakeTransport>;
         onBoardFull: () => void;
+        onContentTooLarge: () => void;
         sync: WhiteboardSync;
     }[] = [];
     const delivered: { event: WhiteboardEvent; sender: string }[] = [];
     const join = (identity: string) => {
         const transport = createFakeTransport();
         const onBoardFull = vi.fn();
+        const onContentTooLarge = vi.fn();
         const peer = {
             identity,
             transport,
             onBoardFull,
+            onContentTooLarge,
             sync: createWhiteboardSync({
                 transport: transport.transport,
                 getRemoteHolders: () => peers.map((other) => other.identity).filter((other) => other !== identity),
@@ -140,6 +144,7 @@ const createNetwork = () => {
                     color: { background: '#ffffff', stroke: '#000000' },
                 }),
                 onBoardFull,
+                onContentTooLarge,
             }),
         };
         peers.push(peer);
@@ -196,6 +201,19 @@ const nextVersion = (element: ExcalidrawElement, overrides: Partial<ExcalidrawEl
     ({ ...element, ...overrides, version: element.version + 1, versionNonce: nextNonce() }) as ExcalidrawElement;
 const countLive = (sync: WhiteboardSync) => sync.getElements().filter(({ isDeleted }) => !isDeleted).length;
 
+// One change may add at most 256 KB of new elements, about 600 of these shapes.
+const shapesPerChange = 500;
+const drawInChanges = (
+    existing: readonly ExcalidrawElement[],
+    added: readonly ExcalidrawElement[],
+    draw: (elements: readonly ExcalidrawElement[]) => void,
+    elementsPerChange = shapesPerChange
+) => {
+    for (let start = 0; start < added.length; start += elementsPerChange) {
+        draw([...existing, ...added.slice(0, start + elementsPerChange)]);
+    }
+};
+
 /** Alice draws in an editor; the board holds `tombstoneCount` deleted shapes, then `liveCount` live ones. */
 const openBoard = (liveCount: number, tombstoneCount: number, identities = ['alice', 'bob']) => {
     const network = createNetwork();
@@ -208,9 +226,11 @@ const openBoard = (liveCount: number, tombstoneCount: number, identities = ['ali
     };
     const editElements = (ids: Set<string>, overrides: Partial<ExcalidrawElement>) =>
         draw(editor.getElements().map((element) => (ids.has(element.id) ? nextVersion(element, overrides) : element)));
-    draw([...shapesAt(0, tombstoneCount, { isDeleted: true, version: 2 }), ...shapesAt(tombstoneCount, liveCount)]);
+    const addShapes = (shapes: readonly ExcalidrawElement[]) => drawInChanges(editor.getElements(), shapes, draw);
+    draw(shapesAt(0, tombstoneCount, { isDeleted: true, version: 2 }));
+    addShapes(shapesAt(tombstoneCount, liveCount));
     network.runFor(1_000);
-    return { network, alice, others, editor, draw, editElements, end: tombstoneCount + liveCount };
+    return { network, alice, others, editor, draw, editElements, addShapes, end: tombstoneCount + liveCount };
 };
 
 describe('createWhiteboardSync', () => {
@@ -611,7 +631,7 @@ describe('createWhiteboardSync', () => {
                 ),
                 id: `stroke-${strokeIndex}`,
             }));
-            sync.handleEditorChange(strokes, idleAppState);
+            drawInChanges([], strokes, (elements) => sync.handleEditorChange(elements, idleAppState), 40);
             expect(JSON.stringify(sync.getElements()).length).toBeGreaterThan(WHITEBOARD_LIMITS.maxSnapshotBytes);
             const carol = createFakeTransport();
             const carolSync = createSync(carol.transport, () => ['alice', 'bob']);
@@ -799,11 +819,13 @@ describe('createWhiteboardSync', () => {
             const first = Array.from({ length: WHITEBOARD_LIMITS.maxElements }, (_, index) =>
                 makeElement({ id: `first-${index}` })
             );
-            alice.sync.handleEditorChange(first, idleAppState);
+            const draw = (elements: readonly ExcalidrawElement[]) =>
+                alice.sync.handleEditorChange(elements, idleAppState);
+            drawInChanges([], first, draw);
             network.runFor(1_000);
             const cleared = first.map((element) => ({ ...element, isDeleted: true, version: 2 }));
             const second = Array.from({ length: 1_000 }, (_, index) => makeElement({ id: `second-${index}` }));
-            alice.sync.handleEditorChange([...cleared, ...second], idleAppState);
+            drawInChanges(cleared, second, draw);
             network.runFor(1_000);
             const carol = network.join('carol');
             carol.sync.requestSync();
@@ -934,8 +956,8 @@ describe('createWhiteboardSync', () => {
         }, 30_000);
 
         it('keeps a paste that crosses the cap up to the cap on every peer and in the author editor', () => {
-            const board = openBoard(3_000, 0);
-            const pasted = shapesAt(board.end, 2_001);
+            const board = openBoard(maxElements - 200, 0);
+            const pasted = shapesAt(board.end, 201);
             board.draw([...board.editor.getElements(), ...pasted]);
             board.network.runFor(60_000);
 
@@ -956,7 +978,7 @@ describe('createWhiteboardSync', () => {
             const cleared = new Set(board.editor.getElements().map(({ id }) => id));
             board.editElements(cleared, { isDeleted: true });
             board.network.runFor(1_000);
-            board.draw([...board.editor.getElements(), ...shapesAt(board.end, 2_000)]);
+            board.addShapes(shapesAt(board.end, 2_000));
             board.network.runFor(1_000);
             board.editElements(cleared, { isDeleted: false });
             board.network.runFor(1_000);
@@ -968,6 +990,175 @@ describe('createWhiteboardSync', () => {
             expect(countLive(board.alice.sync)).toBe(maxElements);
             board.network.dispose();
         }, 30_000);
+    });
+
+    describe('content too large to send', () => {
+        const maxChangeBytes = 256 * 1024;
+        const serializedBytes = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).byteLength;
+        const textAt = (position: number, text: string) =>
+            makeElement({
+                id: `text-${position}`,
+                type: 'text',
+                index: fractionalIndex(position),
+                versionNonce: nextNonce(),
+                text,
+                originalText: text,
+            });
+        const overLimitText = 'x'.repeat(200 * 1024);
+        const sentIds = (board: ReturnType<typeof openBoard>) =>
+            board.network.delivered.flatMap(({ event }) =>
+                event.kind === 'update' ? event.elements.map(({ id }) => id) : []
+            );
+        const peerTexts = (board: ReturnType<typeof openBoard>, id: string) =>
+            [board.alice, ...board.others].map(({ sync }) => sync.getElements().find((element) => element.id === id));
+
+        it('keeps a new text over 256 KB out of its author scene and editor, sends nothing and warns once', () => {
+            const board = openBoard(1, 0);
+            const text = textAt(board.end, overLimitText);
+            expect(serializedBytes(text)).toBeGreaterThan(maxChangeBytes);
+
+            board.draw([...board.editor.getElements(), text]);
+            board.network.runFor(60_000);
+
+            expect(board.editor.getElements().map(({ id }) => id)).not.toContain(text.id);
+            expect(board.alice.sync.getElements().map(({ id }) => id)).not.toContain(text.id);
+            expect(sentIds(board)).not.toContain(text.id);
+            expect(board.alice.onContentTooLarge).toHaveBeenCalledTimes(1);
+            expect(board.alice.onBoardFull).not.toHaveBeenCalled();
+            expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
+            expect(board.network.syncRequests()).toEqual([]);
+            board.network.dispose();
+        });
+
+        it('returns a text edited to over 256 KB to its last sent version in the editor and on every peer', () => {
+            const board = openBoard(1, 0);
+            const text = textAt(board.end, 'hello');
+            board.draw([...board.editor.getElements(), text]);
+            board.network.runFor(1_000);
+
+            board.editElements(new Set([text.id]), { text: overLimitText, originalText: overLimitText });
+            board.network.runFor(60_000);
+
+            expect(board.editor.getElements().find(({ id }) => id === text.id)).toMatchObject({
+                text: 'hello',
+                version: text.version,
+            });
+            expect(peerTexts(board, text.id).map((element) => element?.version)).toEqual([text.version, text.version]);
+            expect(board.alice.onContentTooLarge).toHaveBeenCalledTimes(1);
+            expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
+            expect(board.network.syncRequests()).toEqual([]);
+            board.network.dispose();
+        });
+
+        it('refuses a paste of new shapes adding over 256 KB in full, and lets a smaller paste through', () => {
+            const board = openBoard(1, 0);
+            const largePaste = shapesAt(board.end, 1_000);
+            const smallPaste = shapesAt(board.end + 1_000, 100);
+            expect(serializedBytes(largePaste)).toBeGreaterThan(maxChangeBytes);
+            expect(serializedBytes(smallPaste)).toBeLessThan(maxChangeBytes);
+
+            board.draw([...board.editor.getElements(), ...largePaste]);
+            board.network.runFor(1_000);
+
+            expect(board.editor.getElements()).toHaveLength(1);
+            expect(countLive(board.alice.sync)).toBe(1);
+            expect(countLive(board.others[0].sync)).toBe(1);
+
+            board.draw([...board.editor.getElements(), ...smallPaste]);
+            board.network.runFor(60_000);
+
+            expect(board.editor.getElements()).toHaveLength(101);
+            expect(countLive(board.alice.sync)).toBe(101);
+            expect(countLive(board.others[0].sync)).toBe(101);
+            expect(board.alice.onContentTooLarge).toHaveBeenCalledTimes(1);
+            expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
+            expect(board.network.syncRequests()).toEqual([]);
+            board.network.dispose();
+        });
+
+        it('lets its author shorten and delete a text over 256 KB received from another client', () => {
+            const board = openBoard(1, 0);
+            const text = textAt(board.end, overLimitText);
+            board.network.broadcast({ kind: 'update', elements: [text] }, 'dave');
+            const shortened = overLimitText.slice(10);
+
+            board.editElements(new Set([text.id]), { text: shortened, originalText: shortened });
+            board.network.runFor(1_000);
+
+            expect(peerTexts(board, text.id).map((element) => element?.type === 'text' && element.text)).toEqual([
+                shortened,
+                shortened,
+            ]);
+
+            board.editElements(new Set([text.id]), { isDeleted: true });
+            board.network.runFor(60_000);
+
+            expect(peerTexts(board, text.id).map((element) => element?.isDeleted)).toEqual([true, true]);
+            expect(board.alice.onContentTooLarge).not.toHaveBeenCalled();
+            expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
+            expect(board.network.syncRequests()).toEqual([]);
+            board.network.dispose();
+        });
+
+        it('lets its author delete a text over 256 KB whose new random nonce has more digits', () => {
+            const board = openBoard(1, 0);
+            const text = { ...textAt(board.end, overLimitText), versionNonce: 12_345_678 };
+            board.network.broadcast({ kind: 'update', elements: [text] }, 'dave');
+            const deleted = { ...text, isDeleted: true, version: text.version + 1, versionNonce: 1_987_654_321 };
+            expect(serializedBytes(deleted)).toBeGreaterThan(serializedBytes(text));
+
+            board.draw(board.editor.getElements().map((element) => (element.id === text.id ? deleted : element)));
+            board.network.runFor(60_000);
+
+            expect(peerTexts(board, text.id).map((element) => element?.isDeleted)).toEqual([true, true]);
+            expect(board.alice.onContentTooLarge).not.toHaveBeenCalled();
+            expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
+            expect(board.network.syncRequests()).toEqual([]);
+            board.network.dispose();
+        });
+
+        it('returns a text deleted with over 256 KB of content to its last sent version', () => {
+            const board = openBoard(1, 0);
+            const text = textAt(board.end, 'hello');
+            board.draw([...board.editor.getElements(), text]);
+            board.network.runFor(1_000);
+            const whitespace = ' '.repeat(200 * 1024);
+            expect(serializedBytes({ ...text, text: whitespace, originalText: whitespace })).toBeGreaterThan(
+                maxChangeBytes
+            );
+
+            board.editElements(new Set([text.id]), { text: whitespace, originalText: whitespace, isDeleted: true });
+            board.network.runFor(60_000);
+
+            expect(board.editor.getElements().find(({ id }) => id === text.id)).toMatchObject({
+                text: 'hello',
+                isDeleted: false,
+                version: text.version,
+            });
+            expect(peerTexts(board, text.id).map((element) => element?.version)).toEqual([text.version, text.version]);
+            expect(board.alice.onContentTooLarge).toHaveBeenCalledTimes(1);
+            expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
+            expect(board.network.syncRequests()).toEqual([]);
+            board.network.dispose();
+        });
+
+        it('lets edits and undo revivals of 1,000 shapes through in one change each', () => {
+            const board = openBoard(1_000, 1_000);
+            const tombstoneIds = new Set(shapesAt(0, 1_000).map(({ id }) => id));
+            const liveIds = new Set(shapesAt(1_000, 1_000).map(({ id }) => id));
+
+            board.editElements(liveIds, { x: 1 });
+            board.editElements(tombstoneIds, { isDeleted: false });
+            board.network.runFor(60_000);
+
+            expect(countLive(board.alice.sync)).toBe(2_000);
+            expect(countLive(board.others[0].sync)).toBe(2_000);
+            expect(board.others[0].sync.getElements().filter(({ x }) => x === 1)).toHaveLength(1_000);
+            expect(board.alice.onContentTooLarge).not.toHaveBeenCalled();
+            expect(new Set(board.network.sceneFingerprints()).size).toBe(1);
+            expect(board.network.syncRequests()).toEqual([]);
+            board.network.dispose();
+        });
     });
 
     describe('with the editor attached', () => {

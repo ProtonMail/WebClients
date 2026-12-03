@@ -24,7 +24,7 @@ import {
     setWhiteboardSession,
 } from './whiteboardSession';
 
-const BOARD_FULL_NOTICE_INTERVAL_MS = 5 * SECOND;
+const REFUSAL_NOTICE_INTERVAL_MS = 5 * SECOND;
 
 export const useWhiteboardActions = () => {
     const room = useRoomContext();
@@ -56,6 +56,13 @@ export const useWhiteboardActions = () => {
         });
     };
 
+    const notifyContentTooLarge = () => {
+        createNotification({
+            type: 'warning',
+            text: c('Info').t`This is too large to add to the whiteboard. Try adding less at a time.`,
+        });
+    };
+
     const handleOpenWhiteboard = async () => {
         dispatch(openWhiteboard());
         const isOpen = () => selectIsWhiteboardOpen(store.getState());
@@ -78,7 +85,8 @@ export const useWhiteboardActions = () => {
             transport,
             getRemoteHolders: () => getRemoteWhiteboardHolders(room),
             getCollaboratorInfo,
-            onBoardFull: throttle(notifyBoardFull, BOARD_FULL_NOTICE_INTERVAL_MS, { trailing: false }),
+            onBoardFull: throttle(notifyBoardFull, REFUSAL_NOTICE_INTERVAL_MS, { trailing: false }),
+            onContentTooLarge: throttle(notifyContentTooLarge, REFUSAL_NOTICE_INTERVAL_MS, { trailing: false }),
         });
         exposeWhiteboardDebug();
 

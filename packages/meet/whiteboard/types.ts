@@ -39,6 +39,8 @@ export interface WhiteboardSyncOptions {
     getCollaboratorInfo: (identity: string) => WhiteboardCollaboratorInfo;
     /** Called when the editor holds new shapes the live element cap kept out of the scene. */
     onBoardFull: () => void;
+    /** Called when the editor holds content too large to send, kept out of the scene. */
+    onContentTooLarge: () => void;
 }
 
 export interface WhiteboardDebugState {
