@@ -178,6 +178,7 @@ export const TopUpModal = ({
         latestCheck?.amount === debouncedAmount && latestCheck.currency === currency ? latestCheck : undefined;
     const currentCheck = checkOfCurrentAmount?.result;
     const checkFailed = !!checkOfCurrentAmount && !currentCheck;
+    const guardRefusal = currentCheck?.GuardResult;
     const checkLoading = !!checkTopUp && !lowAmount && !checkOfCurrentAmount;
     const amountDueUnknown = checkLoading || checkFailed;
     const amountToChargeUnknown = debouncedAmount !== amount || amountDueUnknown;
@@ -223,7 +224,7 @@ export const TopUpModal = ({
                 <Button
                     color="norm"
                     loading={loading}
-                    disabled={amountToChargeUnknown}
+                    disabled={amountToChargeUnknown || !!guardRefusal}
                     type="submit"
                     data-testid="top-up-button"
                 >
@@ -237,7 +238,7 @@ export const TopUpModal = ({
             <Button
                 color="norm"
                 loading={loading}
-                disabled={paymentFacade.methods.loading || amountToChargeUnknown || lowAmount}
+                disabled={paymentFacade.methods.loading || amountToChargeUnknown || lowAmount || !!guardRefusal}
                 type="submit"
                 data-testid="top-up-button"
             >
@@ -259,7 +260,7 @@ export const TopUpModal = ({
                     );
                 }
 
-                if (amountDueUnknown || (checkTopUp && lowAmount)) {
+                if (amountToChargeUnknown || (checkTopUp && lowAmount) || guardRefusal) {
                     return (
                         <ButtonLike disabled loading={checkLoading} data-testid="top-up-button">
                             {topUpText}
@@ -390,6 +391,11 @@ export const TopUpModal = ({
                 {checkFailed && (
                     <p className="color-danger mt-0 mb-4" data-testid="top-up-check-error">
                         {c('Error').t`The total could not be calculated. Change the amount to try again.`}
+                    </p>
+                )}
+                {guardRefusal && (
+                    <p className="color-danger mt-0 mb-4" data-testid="top-up-guard-error">
+                        {guardRefusal}
                     </p>
                 )}
                 {paidByAccountCredit ? (

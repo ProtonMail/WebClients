@@ -13,7 +13,7 @@ import Toggle from '@proton/components/components/toggle/Toggle';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 
 import { formatCredits } from '../api-docs/apiTokenPricing';
-import { parseApiAmount } from './apiKeysHelpers';
+import { getSpendingLimitSummary, parseApiAmount } from './apiKeysHelpers';
 
 const MIN_AUTO_TOP_UP_AMOUNT = 25;
 const MAX_AUTO_TOP_UP_AMOUNT = 100;
@@ -205,12 +205,20 @@ export const ApiBalanceSettingsModal = ({
     const formattedSpent = formatCredits(spent);
     const formattedLimit = isLimitValid ? formatCredits(parsedLimit) : '';
     const formattedSavedAmount = formatCredits(savedAmount);
-    const savesAutoTopUpChange =
-        !openedSettings.autoTopUp.enabled ||
-        savedAmount !== openedSettings.autoTopUp.amount ||
-        savedThreshold !== openedSettings.autoTopUp.threshold;
+    const edited = autoTopUpEnabled
+        ? {
+              autoTopUp: { enabled: true, amount: savedAmount, threshold: savedThreshold },
+              spendingLimit: {
+                  enabled: limitEnabled,
+                  limit: isLimitValid ? parsedLimit : openedSettings.spendingLimit.limit,
+              },
+          }
+        : { ...openedSettings, autoTopUp: { ...openedSettings.autoTopUp, enabled: false } };
+    const hasChanges =
+        isSectionChanged(openedSettings.autoTopUp, edited.autoTopUp, ['amount', 'threshold']) ||
+        isSectionChanged(openedSettings.spendingLimit, edited.spendingLimit, ['limit']);
     const immediateTopUpWarning =
-        autoTopUpEnabled && isAutoTopUpValid && canChargeAutoTopUp && savesAutoTopUpChange && balance !== undefined
+        autoTopUpEnabled && isAutoTopUpValid && canChargeAutoTopUp && hasChanges && balance !== undefined
             ? getImmediateTopUpWarning({
                   balance,
                   amount: savedAmount,
@@ -219,23 +227,18 @@ export const ApiBalanceSettingsModal = ({
                   spendingLimit: limitEnabled && parsedLimit !== null ? parsedLimit : undefined,
               })
             : undefined;
+    const spendingLimitSummary = isLimitValid
+        ? getSpendingLimitSummary(
+              spent,
+              { enabled: autoTopUpEnabled, amount: savedAmount },
+              { enabled: limitEnabled, limit: parsedLimit }
+          )
+        : undefined;
 
     const handleSave = async () => {
         if (!isAutoTopUpValid) {
             return;
         }
-        const edited = autoTopUpEnabled
-            ? {
-                  autoTopUp: { enabled: true, amount: savedAmount, threshold: savedThreshold },
-                  spendingLimit: {
-                      enabled: limitEnabled,
-                      limit: isLimitValid ? parsedLimit : openedSettings.spendingLimit.limit,
-                  },
-              }
-            : { ...openedSettings, autoTopUp: { ...openedSettings.autoTopUp, enabled: false } };
-        const hasChanges =
-            isSectionChanged(openedSettings.autoTopUp, edited.autoTopUp, ['amount', 'threshold']) ||
-            isSectionChanged(openedSettings.spendingLimit, edited.spendingLimit, ['limit']);
         if (!hasChanges) {
             modalProps.onClose?.();
             return;
@@ -269,11 +272,11 @@ export const ApiBalanceSettingsModal = ({
                         label={c('collider_2025: Label').t`When balance reaches`}
                         value={threshold}
                         onValue={setThreshold}
-                        invalid={!isThresholdValid}
+                        invalid={isAmountValid && !isThresholdValid}
                     />
-                    {!isThresholdValid && (
+                    {isAmountValid && !isThresholdValid && (
                         <p className="m-0 lumo-body-small lumo-color-signal-danger">
-                            {getThresholdRangeMessage(savedAmount)}
+                            {getThresholdRangeMessage(parsedAmount)}
                         </p>
                     )}
                     <AmountField
@@ -323,6 +326,9 @@ export const ApiBalanceSettingsModal = ({
                                 {c('collider_2025: Error')
                                     .t`Limit must be a whole amount of at least ${formattedSavedAmount}`}
                             </p>
+                        )}
+                        {spendingLimitSummary?.isLimitReached && (
+                            <p className="m-0 lumo-body-small lumo-color-signal-warning">{spendingLimitSummary.text}</p>
                         )}
                     </SettingSection>
                 </SettingSection>

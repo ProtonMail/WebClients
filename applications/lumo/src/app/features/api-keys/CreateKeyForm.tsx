@@ -9,6 +9,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import Select from '@proton/components/components/select/Select';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
+import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
 
 import {
@@ -59,22 +60,23 @@ export const CreateKeyForm = ({
             }
 
             const personalAccessTokenKey = await buildPersonalAccessTokenKey(primaryKey.publicKey);
-            const response = await api<CreatePersonalAccessTokenResponse>(
-                createPersonalAccessTokenRequest({
+            const response = await api<CreatePersonalAccessTokenResponse>({
+                ...createPersonalAccessTokenRequest({
                     Name: name.trim(),
                     Products: ['lumo'],
                     PersonalAccessTokenKey: personalAccessTokenKey,
                     ExpireTime: getExpirationTimestamp(Number(expirationDays)),
-                })
-            );
+                }),
+                silence: true,
+            });
 
             if (response.PersonalAccessToken.Token) {
                 onCreated(response.PersonalAccessToken.Token);
             }
-        } catch {
+        } catch (error) {
             createNotification({
                 type: 'error',
-                text: c('collider_2025: Error').t`Failed to create API key`,
+                text: getApiErrorMessage(error) || c('collider_2025: Error').t`Failed to create API key`,
             });
         } finally {
             setIsSubmitting(false);

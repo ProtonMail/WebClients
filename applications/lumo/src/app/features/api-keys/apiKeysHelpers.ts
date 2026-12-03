@@ -1,6 +1,6 @@
 import { CryptoProxy } from '@protontech/crypto';
 import type { PublicKeyReference } from '@protontech/crypto';
-import { c } from 'ttag';
+import { c, msgid } from 'ttag';
 
 import { dateLocale } from '@proton/shared/lib/i18n';
 
@@ -45,7 +45,7 @@ export const getTokenStatus = (expireTime: number): TokenStatus => {
 };
 
 export const formatTokenCount = (n: number): string => {
-    if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
+    if (n >= 999_950) return `${(n / 1_000_000).toFixed(1)}M`;
     if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
     return String(n);
 };
@@ -53,6 +53,9 @@ export const formatTokenCount = (n: number): string => {
 const DAYS_IN_A_YEAR = 365;
 
 export const getBalanceEstimate = (balance: number, averageDailySpend: number) => {
+    if (balance <= 0) {
+        return undefined;
+    }
     if (averageDailySpend <= 0) {
         return c('collider_2025: Info').t`Usage estimate unavailable`;
     }
@@ -63,7 +66,11 @@ export const getBalanceEstimate = (balance: number, averageDailySpend: number) =
     if (estimatedDays > DAYS_IN_A_YEAR) {
         return c('collider_2025: Info').t`More than a year left at current usage`;
     }
-    return c('collider_2025: Info').t`About ${estimatedDays} days left at current usage`;
+    return c('collider_2025: Info').ngettext(
+        msgid`About ${estimatedDays} day left at current usage`,
+        `About ${estimatedDays} days left at current usage`,
+        estimatedDays
+    );
 };
 
 export const getSpendingLimitSummary = (
@@ -104,7 +111,7 @@ export const parseApiAmount = (value: string): number | null => {
 };
 
 export const shortDayLabel = (isoDate: string) =>
-    new Date(isoDate).toLocaleDateString(dateLocale.code, { month: 'short', day: 'numeric' });
+    new Date(isoDate).toLocaleDateString(dateLocale.code, { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 /** Placeholder sparkline shown when a key has no usage yet */
 export const GHOST_DATA = [3, 5, 7, 4, 8, 6, 3, 5, 9, 4, 7, 6, 3, 8, 5, 4, 7, 3, 6, 9, 4, 5, 8, 3, 7, 6, 4, 8, 5, 7];

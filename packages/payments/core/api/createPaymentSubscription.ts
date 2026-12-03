@@ -151,6 +151,7 @@ export interface ProductCheckResponse {
     Credit: number;
     TaxInclusive: 0 | 1;
     Taxes: Tax[];
+    GuardResult?: string | null;
 }
 
 export function getCheckLumoCreditConfig(

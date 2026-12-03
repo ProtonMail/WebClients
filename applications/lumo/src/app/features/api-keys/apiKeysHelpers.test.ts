@@ -1,4 +1,4 @@
-import { getBalanceEstimate, getSpendingLimitSummary } from './apiKeysHelpers';
+import { formatTokenCount, getBalanceEstimate, getSpendingLimitSummary, shortDayLabel } from './apiKeysHelpers';
 
 describe('getBalanceEstimate', () => {
     it('counts the whole days the balance lasts at the average daily spend', () => {
@@ -18,6 +18,35 @@ describe('getBalanceEstimate', () => {
 
     it('has no estimate without spend', () => {
         expect(getBalanceEstimate(25, 0)).toBe('Usage estimate unavailable');
+    });
+
+    it('uses the singular for one day', () => {
+        expect(getBalanceEstimate(5, 5)).toBe('About 1 day left at current usage');
+    });
+
+    it('has no estimate without a positive balance', () => {
+        expect(getBalanceEstimate(0, 5)).toBeUndefined();
+        expect(getBalanceEstimate(-3, 5)).toBeUndefined();
+        expect(getBalanceEstimate(0, 0)).toBeUndefined();
+    });
+});
+
+describe('formatTokenCount', () => {
+    it('switches to millions when thousands would round to 1000.0k', () => {
+        expect(formatTokenCount(999_950)).toBe('1.0M');
+        expect(formatTokenCount(999_949)).toBe('999.9k');
+    });
+});
+
+describe('shortDayLabel', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
+    it('labels a UTC usage date with its own day west of UTC', () => {
+        vi.stubEnv('TZ', 'America/New_York');
+        expect(new Date('2026-12-03').getDate()).toBe(2);
+        expect(shortDayLabel('2026-12-03')).toBe('Dec 3');
     });
 });
 
