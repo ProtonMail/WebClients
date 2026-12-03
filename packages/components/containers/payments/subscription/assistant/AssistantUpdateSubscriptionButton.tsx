@@ -15,8 +15,7 @@ import SettingsLink from '../../../../components/link/SettingsLink';
 const AssistantUpdateSubscriptionButton = () => {
     const [user] = useUser();
     const [allSubscriptions = []] = useAllSubscriptions();
-    const subscriptionToExtend =
-        getSubscriptionSupportingAddon(allSubscriptions, ADDON_PREFIXES.SCRIBE) ?? allSubscriptions[0];
+    const subscriptionToExtend = getSubscriptionSupportingAddon(allSubscriptions, ADDON_PREFIXES.SCRIBE);
     const [canUpdateBilling] = useCanUpdateBilling();
     const upsellRef = getUpsellRef({
         app: APP_UPSELL_REF_PATH.ACCOUNT_UPSELL_REF_PATH,
@@ -25,7 +24,7 @@ const AssistantUpdateSubscriptionButton = () => {
         isSettings: true,
     });
 
-    if (!canUpdateBilling) {
+    if (!canUpdateBilling || !subscriptionToExtend) {
         return null;
     }
 
