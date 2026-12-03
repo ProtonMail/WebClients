@@ -1,6 +1,6 @@
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import type { FreeSubscription } from '@proton/payments/core/interface';
-import type { Subscription } from '@proton/payments/core/subscription/interface';
+import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
+import { canPurchasePlan } from '@proton/payments/core/subscription/purchase-eligibility';
 import { APPS } from '@proton/shared/lib/constants';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
@@ -8,9 +8,9 @@ import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
 import {
     checkAppIsValid,
     checkCycleIsValid,
-    checkPlanIsValid,
     checkTimeSubscribedIsValid,
     checksAllPass,
+    findSubscriptionWithPlan,
     hasNoScheduledSubscription,
     hasSubscription,
     isWebSubscription,
@@ -22,12 +22,14 @@ import { MINIMUM_DAYS_SUBSCRIBED_TO_UNLIMITED } from './interface';
 
 interface EligibilityProps {
     user: UserModel;
-    subscription?: Subscription | FreeSubscription;
+    multiSubscriptionContext: MultiSubscriptionContext;
     protonConfig: ProtonConfig;
     parentApp?: (typeof APPS)[keyof typeof APPS];
 }
 
-export const getIsEligible = ({ user, subscription, protonConfig, parentApp }: EligibilityProps) => {
+export const getIsEligible = ({ user, multiSubscriptionContext, protonConfig, parentApp }: EligibilityProps) => {
+    const subscription = findSubscriptionWithPlan([PLANS.BUNDLE], multiSubscriptionContext.subscriptions);
+
     return checksAllPass(
         userCanPay(user),
         userNotDelinquent(user),
@@ -37,7 +39,7 @@ export const getIsEligible = ({ user, subscription, protonConfig, parentApp }: E
         hasNoScheduledSubscription(subscription),
         checkAppIsValid([APPS.PROTONMAIL, APPS.PROTONDRIVE], protonConfig, parentApp),
         checkCycleIsValid([CYCLE.YEARLY, CYCLE.TWO_YEARS], subscription),
-        checkPlanIsValid([PLANS.BUNDLE], subscription),
-        checkTimeSubscribedIsValid(MINIMUM_DAYS_SUBSCRIBED_TO_UNLIMITED, subscription)
+        checkTimeSubscribedIsValid(MINIMUM_DAYS_SUBSCRIBED_TO_UNLIMITED, subscription),
+        canPurchasePlan(multiSubscriptionContext, PLANS.DUO, [CYCLE.YEARLY])
     );
 };

@@ -2,6 +2,11 @@ import { subDays } from 'date-fns';
 
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
+import {
+    buildLumoSubscription,
+    buildMultiSubscriptionContext,
+} from '@proton/payments/testing/buildMultiSubscriptionContext';
+import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { APPS } from '@proton/shared/lib/constants';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
@@ -45,12 +50,15 @@ const eligibleDriveSubscription = {
     PeriodStart: subDays(new Date(), 180).getTime() / 1000,
 } as Subscription;
 
-describe('go unlimited offer eligibility', () => {
+describe.each([false, true])('go unlimited offer eligibility, LumoMultiSubscriptions %s', (lumoMultiSubscriptions) => {
+    const contextOf = (subscription: Subscription | undefined) =>
+        buildMultiSubscriptionContext(subscription ? [subscription] : [], lumoMultiSubscriptions);
+
     it('should return true, the user met all mail requirements', () => {
         expect(
             getIsEligible({
                 user: eligibleUser,
-                subscription: eligibleMailSubscription,
+                multiSubscriptionContext: contextOf(eligibleMailSubscription),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
@@ -61,7 +69,7 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: eligibleUser,
-                subscription: eligibleDriveSubscription,
+                multiSubscriptionContext: contextOf(eligibleDriveSubscription),
                 protonConfig: validDriveConfig,
                 parentApp: APPS.PROTONDRIVE,
             })
@@ -72,7 +80,7 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: eligibleUser,
-                subscription: undefined,
+                multiSubscriptionContext: contextOf(undefined),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
@@ -83,7 +91,10 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: eligibleUser,
-                subscription: { ...eligibleDriveSubscription, External: SubscriptionPlatform.Android },
+                multiSubscriptionContext: contextOf({
+                    ...eligibleDriveSubscription,
+                    External: SubscriptionPlatform.Android,
+                }),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
@@ -94,7 +105,10 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: eligibleUser,
-                subscription: { ...eligibleMailSubscription, External: SubscriptionPlatform.iOS },
+                multiSubscriptionContext: contextOf({
+                    ...eligibleMailSubscription,
+                    External: SubscriptionPlatform.iOS,
+                }),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
@@ -105,7 +119,7 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: eligibleUser,
-                subscription: { ...eligibleMailSubscription, Cycle: CYCLE.MONTHLY },
+                multiSubscriptionContext: contextOf({ ...eligibleMailSubscription, Cycle: CYCLE.MONTHLY }),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
@@ -116,10 +130,10 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: eligibleUser,
-                subscription: {
+                multiSubscriptionContext: contextOf({
                     ...eligibleMailSubscription,
                     UpcomingSubscription: eligibleMailSubscription,
-                },
+                }),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
@@ -130,7 +144,10 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: eligibleUser,
-                subscription: { ...eligibleMailSubscription, PeriodStart: subDays(new Date(), 2).getTime() / 1000 },
+                multiSubscriptionContext: contextOf({
+                    ...eligibleMailSubscription,
+                    PeriodStart: subDays(new Date(), 2).getTime() / 1000,
+                }),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
@@ -141,7 +158,7 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: { ...eligibleUser, canPay: false },
-                subscription: eligibleMailSubscription,
+                multiSubscriptionContext: contextOf(eligibleMailSubscription),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
@@ -152,7 +169,7 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: { ...eligibleUser, isDelinquent: true },
-                subscription: eligibleMailSubscription,
+                multiSubscriptionContext: contextOf(eligibleMailSubscription),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
@@ -163,10 +180,82 @@ describe('go unlimited offer eligibility', () => {
         expect(
             getIsEligible({
                 user: { ...eligibleUser, Flags: { 'pass-lifetime': true } as any },
-                subscription: eligibleMailSubscription,
+                multiSubscriptionContext: contextOf(eligibleMailSubscription),
                 protonConfig: validMailConfig,
                 parentApp: APPS.PROTONMAIL,
             })
         ).toBeFalsy();
     });
+});
+
+describe('go unlimited offer eligibility with several subscriptions', () => {
+    const subscribedLongAgo = { PeriodStart: subDays(new Date(), 180).getTime() / 1000 };
+    const webMailPlus = buildSubscription(PLANS.MAIL, { ...subscribedLongAgo, ID: 'web-mail' });
+    const iosMailPlus = buildSubscription(PLANS.MAIL, {
+        ...subscribedLongAgo,
+        ID: 'ios-mail',
+        External: SubscriptionPlatform.iOS,
+    });
+    const webDrivePlus = buildSubscription(PLANS.DRIVE, { ...subscribedLongAgo, ID: 'web-drive' });
+    const monthlyMailPlus = buildSubscription(
+        { planName: PLANS.MAIL, currency: 'EUR', cycle: CYCLE.MONTHLY },
+        { ...subscribedLongAgo, ID: 'monthly-mail' }
+    );
+    const webVpnPlus = buildSubscription(PLANS.VPN2024, { ID: 'web-vpn' });
+    const webLumoPlus = buildLumoSubscription(PLANS.LUMO, { ID: 'web-lumo' });
+    const iosLumoPlus = buildLumoSubscription(PLANS.LUMO, { ID: 'ios-lumo', External: SubscriptionPlatform.iOS });
+
+    it.each([
+        {
+            name: 'web Lumo Plus listed before web Mail Plus',
+            subscriptions: [webLumoPlus, webMailPlus],
+            flagOff: true,
+            flagOn: true,
+        },
+        {
+            name: 'iOS Lumo Plus and web Mail Plus',
+            subscriptions: [iosLumoPlus, webMailPlus],
+            flagOff: true,
+            flagOn: true,
+        },
+        {
+            name: 'web Lumo Plus and web Drive Plus',
+            subscriptions: [webLumoPlus, webDrivePlus],
+            flagOff: true,
+            flagOn: true,
+        },
+        {
+            name: 'web Lumo Plus and iOS Mail Plus',
+            subscriptions: [webLumoPlus, iosMailPlus],
+            flagOff: false,
+            flagOn: false,
+        },
+        {
+            name: 'web Lumo Plus and monthly Mail Plus',
+            subscriptions: [webLumoPlus, monthlyMailPlus],
+            flagOff: false,
+            flagOn: false,
+        },
+        { name: 'web Lumo Plus only', subscriptions: [webLumoPlus], flagOff: false, flagOn: false },
+        {
+            name: 'web Mail Plus and web VPN Plus',
+            subscriptions: [webMailPlus, webVpnPlus],
+            flagOff: true,
+            flagOn: false,
+        },
+    ] as const)(
+        '$name: $flagOff with LumoMultiSubscriptions off, $flagOn with it on',
+        ({ subscriptions, flagOff, flagOn }) => {
+            const isEligibleWith = (lumoMultiSubscriptions: boolean) =>
+                getIsEligible({
+                    user: eligibleUser,
+                    multiSubscriptionContext: buildMultiSubscriptionContext([...subscriptions], lumoMultiSubscriptions),
+                    protonConfig: validMailConfig,
+                    parentApp: APPS.PROTONMAIL,
+                });
+
+            expect(isEligibleWith(false)).toBe(flagOff);
+            expect(isEligibleWith(true)).toBe(flagOn);
+        }
+    );
 });

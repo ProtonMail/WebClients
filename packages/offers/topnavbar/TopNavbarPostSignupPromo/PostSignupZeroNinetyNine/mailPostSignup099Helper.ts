@@ -1,6 +1,5 @@
 import { differenceInDays, differenceInHours, fromUnixTime } from 'date-fns';
 
-import type { FreeSubscription } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { APPS } from '@proton/shared/lib/constants';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
@@ -18,7 +17,7 @@ import { ZERO_NINETY_NINE_ACCOUNT_AGE_HOURS, ZERO_NINETY_NINE_DURATION } from '.
 
 interface Props {
     user: UserModel;
-    subscription?: Subscription | FreeSubscription;
+    subscriptions: Subscription[];
     protonConfig: ProtonConfig;
     parentApp?: (typeof APPS)[keyof typeof APPS];
     offerStartDateTimeStamp: number;
@@ -26,7 +25,7 @@ interface Props {
 
 export const getIsUserEligibleForZeroNinetyNine = ({
     user,
-    subscription,
+    subscriptions,
     protonConfig,
     parentApp,
     offerStartDateTimeStamp,
@@ -47,7 +46,7 @@ export const getIsUserEligibleForZeroNinetyNine = ({
         userCanPay(user),
         userNotDelinquent(user),
         noPassLifetime(user),
-        hasNoScheduledSubscription(subscription),
+        subscriptions.every((subscription) => hasNoScheduledSubscription(subscription)),
         checkAppIsValid([APPS.PROTONMAIL], protonConfig, parentApp),
         isAccountOldEnough,
         isOfferStillValid

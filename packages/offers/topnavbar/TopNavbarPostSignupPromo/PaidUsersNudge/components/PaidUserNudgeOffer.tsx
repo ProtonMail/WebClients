@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -11,11 +11,13 @@ import useUpsellConfig from '@proton/components/components/upsell/config/useUpse
 import useFeature from '@proton/features/useFeature';
 import { IcLightLightbulb } from '@proton/icons/icons/IcLightLightbulb';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { getUpgradePath } from '@proton/payments/core/subscription/upsell';
 import { TelemetryPaidUsersNudge } from '@proton/shared/lib/api/telemetry';
 import { APPS_WITH_IN_APP_PAYMENTS } from '@proton/shared/lib/constants';
 
 import { SpotlightWithPromo } from '../../common/SpotlightWithPromo';
+import { findSubscriptionWithPlan } from '../../common/helpers/eligibilityChecks';
 import { HIDE_OFFER, ReminderCoupons } from '../helpers/interface';
 import { getOfferUpsellConfig, getPlanCopy } from '../helpers/offerConfigHelpers';
 import { getSubscriptionAge, getWindowCoupon, isLastDayOfWindow } from '../helpers/paidUserNudgeHelper';
@@ -32,10 +34,14 @@ interface Props {
     isLoading: boolean;
 }
 
-export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Props) => {
+const NudgedSubscriptionOffer = ({
+    offerConfig,
+    openSpotlight,
+    isLoading,
+    subscription,
+}: Props & { subscription: Subscription }) => {
     const { APP_NAME } = useConfig();
     const { sendPaidUserNudgeReport } = usePaidUsersNudgeTelemetry({ plan: offerConfig.currentPlan });
-    const [subscription, loadingSubscription] = useSubscription();
 
     // Outside of a window (e.g. the spotlight stays open past its last day) fall back to the first window coupon
     const coupon = getWindowCoupon(getSubscriptionAge(subscription)) ?? ReminderCoupons.day4;
@@ -56,10 +62,6 @@ export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Pr
     const [isLastOfferDay, setIsLastOfferDay] = useState(false);
 
     useEffect(() => {
-        if (!subscription) {
-            return;
-        }
-
         const isLastDay = isLastDayOfWindow(getSubscriptionAge(subscription));
         setIsLastOfferDay(isLastDay);
     }, [subscription]);
@@ -131,7 +133,7 @@ export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Pr
         void update(HIDE_OFFER);
     };
 
-    if (loading || loadingSubscription || isLoading || prices.yearlyPrice === 0) {
+    if (loading || isLoading || prices.yearlyPrice === 0) {
         return null;
     }
 
@@ -159,13 +161,14 @@ export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Pr
                 setSpotlightState(false);
                 sendTelemetryEvent(TelemetryPaidUsersNudge.closeOffer);
             }}
-            promoLoading={loading || loadingSubscription || isLoading}
+            promoLoading={loading || isLoading}
             spotlightInnerClassName={isLastOfferDay ? undefined : 'p-0'}
             spotlightContent={
                 isLastOfferDay ? (
                     <NudgeOfferSpotlight imgSrc={offerConfig.spotlightImage} prices={prices} />
                 ) : (
                     <NudgeOfferContent
+                        subscription={subscription}
                         imgSrc={offerConfig.spotlightImage}
                         onClick={handleClick}
                         prices={prices}
@@ -177,4 +180,15 @@ export const PaidUserNudgeOffer = ({ offerConfig, openSpotlight, isLoading }: Pr
             }
         />
     );
+};
+
+export const PaidUserNudgeOffer = (props: Props) => {
+    const [subscriptions = [], loadingSubscription] = useAllSubscriptions();
+    const subscription = findSubscriptionWithPlan([props.offerConfig.currentPlan], subscriptions);
+
+    if (loadingSubscription || !subscription) {
+        return null;
+    }
+
+    return <NudgedSubscriptionOffer {...props} subscription={subscription} />;
 };

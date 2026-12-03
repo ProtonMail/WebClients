@@ -119,6 +119,14 @@ export const checkPlanIsValid = (
     return false;
 };
 
+export const findSubscriptionWithPlan = (
+    plans: (typeof PLANS)[keyof typeof PLANS][],
+    subscriptions: Subscription[]
+): Subscription | undefined =>
+    subscriptions.find((subscription) =>
+        subscription.Plans?.some(({ Name }) => isValidPlanName(Name) && plans.includes(Name))
+    );
+
 /**
  * Checks the amount of time a user has been subscribed against a provided minimum time.
  *

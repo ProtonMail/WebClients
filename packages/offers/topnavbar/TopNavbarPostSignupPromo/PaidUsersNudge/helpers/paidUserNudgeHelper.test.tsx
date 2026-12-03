@@ -1,7 +1,7 @@
 import { addDays, startOfDay, subDays, subHours } from 'date-fns';
 
 import { COUPON_CODES } from '@proton/payments/core/constants';
-import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 
 import { HIDE_OFFER, OfferDuration, ReminderDates } from './interface';
 import {
@@ -111,7 +111,7 @@ describe('Mail Paid user nudge', () => {
                 CreateTime: createTime,
                 PeriodStart: mockDate.getTime() / 1000,
                 Plans: [],
-            }) as unknown as MaybeFreeSubscription;
+            }) as unknown as Subscription;
 
         it('computes the age from the create time and not from the period start', () => {
             const createTime = subDays(mockDate, 40).getTime() / 1000;

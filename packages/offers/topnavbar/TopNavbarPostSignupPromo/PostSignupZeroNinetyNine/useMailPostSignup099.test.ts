@@ -2,7 +2,7 @@ import { renderHook } from '@testing-library/react';
 import { getUnixTime, subDays } from 'date-fns';
 import type { Mock } from 'vitest';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { FeatureCode } from '@proton/features/interface';
@@ -19,8 +19,8 @@ vi.mock('react-router', () => {
 vi.mock('@proton/account/user/hooks');
 const mockUseUser = useUser as Mock;
 
-vi.mock('@proton/account/subscription/hooks');
-const mockUseSubscription = useSubscription as Mock;
+vi.mock('@proton/account/allSubscriptions/hooks');
+const mockUseAllSubscriptions = useAllSubscriptions as Mock;
 
 vi.mock('@proton/app-context/useConfig');
 const mockUseConfig = useConfig as Mock;
@@ -54,7 +54,7 @@ describe('useMailPostSignup099', () => {
             },
             false,
         ]);
-        mockUseSubscription.mockReturnValue([undefined, false]);
+        mockUseAllSubscriptions.mockReturnValue([[], false]);
         mockUseConfig.mockReturnValue({ APP_NAME: APPS.PROTONMAIL });
         mockUseFlag.mockReturnValue(true);
         setFeatures({});

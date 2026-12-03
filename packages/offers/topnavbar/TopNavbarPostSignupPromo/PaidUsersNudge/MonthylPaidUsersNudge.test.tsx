@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { subDays } from 'date-fns';
 import type { Mock } from 'vitest';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
@@ -65,9 +65,9 @@ vi.mock('@proton/account/user/hooks', () => ({
     useUser: vi.fn().mockReturnValue([]),
 }));
 
-vi.mock('@proton/account/subscription/hooks', () => ({
+vi.mock('@proton/account/allSubscriptions/hooks', () => ({
     __esModule: true,
-    useSubscription: vi.fn().mockReturnValue([]),
+    useAllSubscriptions: vi.fn().mockReturnValue([]),
 }));
 
 vi.mock('@proton/features/useFeature', () => ({
@@ -87,12 +87,22 @@ vi.mock('@proton/app-context/useConfig');
 const mockUseConfig = useConfig as Mock;
 
 const mockUseUpsellConfig = useUpsellConfig as Mock;
-const mockUseSubscription = useSubscription as Mock;
+const mockUseAllSubscriptions = useAllSubscriptions as Mock;
 const mockUsePaidUsersNudgeTelemetry = usePaidUsersNudgeTelemetry as Mock;
 const mockUseSettingsLink = useSettingsLink as Mock;
 const mockUseUser = useUser as Mock;
 
+const subscriptionCreated = (plan: PLANS, daysAgo: number, Amount = 499) => ({
+    CreateTime: Math.floor(subDays(new Date(), daysAgo).getTime() / 1000),
+    Amount,
+    Plans: [{ Name: plan }],
+});
+
 describe('MonthylPaidUsersNudge', () => {
+    beforeEach(() => {
+        mockUseAllSubscriptions.mockReturnValue([[subscriptionCreated(PLANS.MAIL, 5)], false]);
+    });
+
     it('Should create appropriate config for Mail', () => {
         mockUseConfig.mockReturnValue({
             APP_NAME: APPS.PROTONMAIL,
@@ -131,6 +141,8 @@ describe('MonthylPaidUsersNudge', () => {
             isLoading: false,
             openSpotlight: true,
         });
+
+        mockUseAllSubscriptions.mockReturnValue([[subscriptionCreated(PLANS.DRIVE, 5)], false]);
 
         render(<MonthylPaidUsersNudge plan={PLANS.DRIVE} />);
 
@@ -183,14 +195,27 @@ describe('MonthylPaidUsersNudge', () => {
         expect(planCopy).not.toBeInTheDocument();
     });
 
+    it('Should not show the offer without a subscription to the nudged plan', () => {
+        mockUseConfig.mockReturnValue({
+            APP_NAME: APPS.PROTONMAIL,
+        });
+        mockedPaidUserNudge.mockReturnValue({
+            isEligible: true,
+            isLoading: false,
+            openSpotlight: true,
+        });
+        mockUseAllSubscriptions.mockReturnValue([[subscriptionCreated(PLANS.DRIVE, 5)], false]);
+
+        render(<MonthylPaidUsersNudge plan={PLANS.MAIL} />);
+
+        expect(screen.queryByTestId('monthly-offer:plan-copy')).not.toBeInTheDocument();
+    });
+
     describe('checkout and purchase report', () => {
         const subscriptionAge = 5;
 
         beforeEach(() => {
-            mockUseSubscription.mockReturnValue([
-                { CreateTime: Math.floor(subDays(new Date(), subscriptionAge).getTime() / 1000) },
-                false,
-            ]);
+            mockUseAllSubscriptions.mockReturnValue([[subscriptionCreated(PLANS.MAIL, subscriptionAge)], false]);
             mockedPaidUserNudge.mockReturnValue({
                 isEligible: true,
                 isLoading: false,
@@ -199,7 +224,7 @@ describe('MonthylPaidUsersNudge', () => {
         });
 
         afterEach(() => {
-            mockUseSubscription.mockReturnValue([]);
+            mockUseAllSubscriptions.mockReturnValue([]);
             mockUseUser.mockReturnValue([]);
         });
 
@@ -243,6 +268,7 @@ describe('MonthylPaidUsersNudge', () => {
 
         it('reports the purchase once, with the plan and the subscription age', () => {
             mockUseConfig.mockReturnValue({ APP_NAME: APPS.PROTONACCOUNT });
+            mockUseAllSubscriptions.mockReturnValue([[subscriptionCreated(PLANS.BUNDLE, subscriptionAge)], false]);
             const sendPaidUserNudgeReport = vi.fn();
             mockUsePaidUsersNudgeTelemetry.mockReturnValue({ sendPaidUserNudgeReport });
 
@@ -256,6 +282,28 @@ describe('MonthylPaidUsersNudge', () => {
                 event: TelemetryPaidUsersNudge.userSubscribed,
                 dimensions: { subscriptionAge },
             });
+        });
+
+        it('takes the coupon and the renewal copy from the Mail Plus subscription when Lumo Plus is listed first', () => {
+            mockUseConfig.mockReturnValue({ APP_NAME: APPS.PROTONPASS });
+            mockUseUser.mockReturnValue([{ isFree: false }]);
+            mockUseAllSubscriptions.mockReturnValue([
+                [subscriptionCreated(PLANS.LUMO, subscriptionAge, 100), subscriptionCreated(PLANS.MAIL, 36)],
+                false,
+            ]);
+            const goToSettings = vi.fn();
+            mockUseSettingsLink.mockReturnValue(goToSettings);
+
+            render(<MonthylPaidUsersNudge plan={PLANS.MAIL} />);
+
+            expect(screen.getByText('Limited-time offer')).toBeInTheDocument();
+            expect(screen.queryByText('Your subscription renews soon')).not.toBeInTheDocument();
+
+            clickOfferButton();
+
+            const [path] = goToSettings.mock.lastCall!;
+            const params = new URLSearchParams(path.split('?')[1]);
+            expect(params.get('coupon')).toBe(COUPON_CODES.ANNUALOFFER33);
         });
     });
 });

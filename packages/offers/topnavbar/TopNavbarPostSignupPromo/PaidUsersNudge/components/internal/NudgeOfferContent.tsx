@@ -1,10 +1,10 @@
 import { format } from 'date-fns';
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import Price from '@proton/components/components/price/Price';
 import { useAutomaticCurrency } from '@proton/payments-hooks/client-extensions/useAutomaticCurrency';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import clsx from '@proton/utils/clsx';
 
@@ -13,6 +13,7 @@ import { getSubscriptionAge, getWindowEndDate } from '../../helpers/paidUserNudg
 import { NudgeOfferPromoChild } from './NudgeOfferPromoChild';
 
 interface Props {
+    subscription: Subscription;
     imgSrc: string;
     onClick: () => void;
     onNeverShow: () => void;
@@ -21,11 +22,10 @@ interface Props {
     loading: boolean;
 }
 
-export const NudgeOfferContent = ({ imgSrc, onClick, onNeverShow, prices, planCopy, loading }: Props) => {
+export const NudgeOfferContent = ({ subscription, imgSrc, onClick, onNeverShow, prices, planCopy, loading }: Props) => {
     const [currency] = useAutomaticCurrency();
-    const [subscription] = useSubscription();
 
-    const isOneDollarUser = subscription?.Amount === 100;
+    const isOneDollarUser = subscription.Amount === 100;
 
     const offerEndDate = getWindowEndDate(getSubscriptionAge(subscription));
     const formattedDate = offerEndDate ? format(offerEndDate, 'PPP', { locale: dateLocale }) : undefined;

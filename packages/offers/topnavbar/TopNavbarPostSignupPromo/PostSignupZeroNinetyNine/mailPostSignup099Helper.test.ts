@@ -1,6 +1,5 @@
 import { getUnixTime, subDays, subHours } from 'date-fns';
 
-import type { FreeSubscription } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { APPS } from '@proton/shared/lib/constants';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
@@ -22,12 +21,10 @@ const getUser = (overrides: Record<string, unknown> = {}) => {
     } as unknown as UserModel;
 };
 
-const freeSubscription = { isFreeSubscription: true } as unknown as FreeSubscription;
-
 const getEligibility = (overrides: Parameters<typeof getIsUserEligibleForZeroNinetyNine>[0] | object = {}) => {
     return getIsUserEligibleForZeroNinetyNine({
         user: getUser(),
-        subscription: freeSubscription,
+        subscriptions: [],
         protonConfig,
         offerStartDateTimeStamp: 0,
         ...overrides,
@@ -39,7 +36,7 @@ describe('Mail post signup 0.99 eligibility', () => {
         it('should be eligible when the user has had a subscription before', () => {
             // The whole point of this promo: a lapsed subscriber is a valid target,
             // whereas the one dollar intro offer excludes them.
-            expect(getEligibility({ subscription: freeSubscription })).toBeTruthy();
+            expect(getEligibility({ subscriptions: [] })).toBeTruthy();
         });
     });
 
@@ -92,7 +89,17 @@ describe('Mail post signup 0.99 eligibility', () => {
                 UpcomingSubscription: { PeriodStart: getUnixTime(today) },
             } as unknown as Subscription;
 
-            expect(getEligibility({ subscription })).toBeFalsy();
+            expect(getEligibility({ subscriptions: [subscription] })).toBeFalsy();
+        });
+
+        it('should not be eligible when any of several subscriptions has a scheduled change', () => {
+            const withoutScheduledChange = {} as Subscription;
+            const withScheduledChange = {
+                UpcomingSubscription: { PeriodStart: getUnixTime(today) },
+            } as unknown as Subscription;
+
+            expect(getEligibility({ subscriptions: [withoutScheduledChange, withScheduledChange] })).toBe(false);
+            expect(getEligibility({ subscriptions: [withoutScheduledChange, withoutScheduledChange] })).toBe(true);
         });
 
         it('should not be eligible outside of Mail', () => {
