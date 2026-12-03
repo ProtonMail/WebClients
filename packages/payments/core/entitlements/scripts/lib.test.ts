@@ -1,3 +1,6 @@
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+
 const {
     kebabToPascal,
     enumKeyFor,
@@ -9,6 +12,10 @@ const {
     filterRemovedFeatures,
     compareKeys,
     render,
+    dropReleaseCandidates,
+    formatOverrides,
+    summarizeEntitlementChanges,
+    renderSyncDescription,
 } = require('./lib');
 
 describe('kebabToPascal', () => {
@@ -276,5 +283,104 @@ describe('render', () => {
 
         expect(output).toContain('/** the description */');
         expect(output).not.toContain('@deprecated');
+    });
+});
+
+describe('dropReleaseCandidates', () => {
+    it('removes the given ids and keeps the other overrides', () => {
+        const overrides = { names: { a: 'A' }, releaseCandidates: ['lumo-api', 'lumo-credits'], removed: ['x'] };
+
+        expect(dropReleaseCandidates(overrides, ['lumo-api'])).toEqual({
+            names: { a: 'A' },
+            releaseCandidates: ['lumo-credits'],
+            removed: ['x'],
+        });
+    });
+});
+
+describe('formatOverrides', () => {
+    it('reproduces the committed overrides.json byte for byte', () => {
+        const committed = readFileSync(join(__dirname, 'overrides.json'), 'utf8');
+
+        expect(formatOverrides(JSON.parse(committed))).toBe(committed);
+    });
+
+    it('keeps arrays on one line and empty collections inline', () => {
+        expect(formatOverrides({ names: {}, releaseCandidates: [], removed: ['a', 'b'] })).toBe(
+            '{\n    "names": {},\n    "releaseCandidates": [],\n    "removed": ["a", "b"]\n}\n'
+        );
+    });
+
+    it('expands an array that does not fit in 120 columns, like oxfmt', () => {
+        const fitsIn120 = 'a'.repeat(101);
+        const needs121 = 'a'.repeat(102);
+
+        expect(formatOverrides({ removed: [fitsIn120] })).toBe(`{\n    "removed": ["${fitsIn120}"]\n}\n`);
+        expect(formatOverrides({ removed: [needs121] })).toBe(`{\n    "removed": [\n        "${needs121}"\n    ]\n}\n`);
+    });
+});
+
+describe('summarizeEntitlementChanges', () => {
+    const overrides = {};
+
+    it('lists added, newly deprecated and removed ids', () => {
+        const current = render(
+            [
+                { id: 'kept', description: 'same', status: 'active' },
+                { id: 'archived-now', description: '', status: 'active' },
+                { id: 'gone', description: '', status: 'active' },
+                { id: 'already-archived', description: '', status: 'archived' },
+            ],
+            overrides
+        );
+        const next = render(
+            [
+                { id: 'kept', description: 'same', status: 'active' },
+                { id: 'archived-now', description: '', status: 'archived' },
+                { id: 'already-archived', description: '', status: 'archived' },
+                { id: 'lumo-new', description: 'New thing', status: 'active' },
+            ],
+            overrides
+        );
+
+        expect(summarizeEntitlementChanges(current, next)).toEqual({
+            added: ['lumo-new'],
+            deprecated: ['archived-now'],
+            removed: ['gone'],
+        });
+    });
+
+    it('treats every id as added when there is no current file', () => {
+        const next = render([{ id: 'vpn', description: '', status: 'active' }], overrides);
+
+        expect(summarizeEntitlementChanges('', next)).toEqual({ added: ['vpn'], deprecated: [], removed: [] });
+    });
+});
+
+describe('renderSyncDescription', () => {
+    it('lists only the kinds of change that happened', () => {
+        const description = renderSyncDescription({
+            added: ['lumo-new', 'lumo-other'],
+            deprecated: [],
+            removed: ['gone'],
+            droppedReleaseCandidates: ['lumo-api'],
+        });
+
+        expect(description).toContain('- New: `lumo-new`, `lumo-other`\n');
+        expect(description).toContain('- Gone from the enum: `gone`\n');
+        expect(description).toContain('- Dropped from `releaseCandidates`, now in prod Chargebee: `lumo-api`\n');
+        expect(description).not.toContain('@deprecated');
+        expect(description).not.toContain('Only descriptions or enum keys changed');
+    });
+
+    it('says when only descriptions or enum keys changed', () => {
+        const description = renderSyncDescription({
+            added: [],
+            deprecated: [],
+            removed: [],
+            droppedReleaseCandidates: [],
+        });
+
+        expect(description).toContain('## Changes\n\n- Only descriptions or enum keys changed.\n');
     });
 });

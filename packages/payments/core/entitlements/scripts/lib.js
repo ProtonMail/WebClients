@@ -145,6 +145,97 @@ function render(features, overrides) {
     return lines.join('\n');
 }
 
+function dropReleaseCandidates(overrides, ids) {
+    const dropped = new Set(ids);
+    return {
+        ...overrides,
+        releaseCandidates: (overrides.releaseCandidates ?? []).filter((id) => !dropped.has(id)),
+    };
+}
+
+const OXFMT_PRINT_WIDTH = 120;
+const EXPANDED_FLAT_ARRAY = /\[\n\s+([^[\]{}]*?)\n\s+\]/g;
+
+function inlineArrayLineLength(json, arrayStart, arrayEnd, inlineArray) {
+    const lineStart = json.lastIndexOf('\n', arrayStart) + 1;
+    const nextNewline = json.indexOf('\n', arrayEnd);
+    const lineEnd = nextNewline === -1 ? json.length : nextNewline;
+    return arrayStart - lineStart + inlineArray.length + (lineEnd - arrayEnd);
+}
+
+function formatOverrides(overrides) {
+    const json = JSON.stringify(overrides, null, 4);
+    const withInlineArrays = json.replace(EXPANDED_FLAT_ARRAY, (expandedArray, items, arrayStart) => {
+        const inlineArray = `[${items.split(/,\n\s+/).join(', ')}]`;
+        const arrayEnd = arrayStart + expandedArray.length;
+        const fits = inlineArrayLineLength(json, arrayStart, arrayEnd, inlineArray) <= OXFMT_PRINT_WIDTH;
+        return fits ? inlineArray : expandedArray;
+    });
+    return `${withInlineArrays}\n`;
+}
+
+const ENUM_MEMBER = /^\s+\w+ = '([^']+)',$/;
+const DEPRECATED_TAG = /^\s+\* @deprecated /;
+
+function readEnumMembers(source) {
+    const deprecatedById = new Map();
+    let deprecated = false;
+    for (const line of source.split('\n')) {
+        if (DEPRECATED_TAG.test(line)) {
+            deprecated = true;
+            continue;
+        }
+        const member = ENUM_MEMBER.exec(line);
+        if (member) {
+            deprecatedById.set(member[1], deprecated);
+            deprecated = false;
+        }
+    }
+    return deprecatedById;
+}
+
+function summarizeEntitlementChanges(currentSource, nextSource) {
+    const current = readEnumMembers(currentSource);
+    const next = readEnumMembers(nextSource);
+    const nextIds = [...next.keys()];
+    return {
+        added: nextIds.filter((id) => !current.has(id)),
+        deprecated: nextIds.filter((id) => current.get(id) === false && next.get(id)),
+        removed: [...current.keys()].filter((id) => !next.has(id)),
+    };
+}
+
+function formatIds(ids) {
+    return ids.map((id) => `\`${id}\``).join(', ');
+}
+
+function renderSyncDescription({ added, deprecated, removed, droppedReleaseCandidates }) {
+    const changeLines = [
+        ['New', added],
+        ['Archived or deleted in Chargebee, now `@deprecated`', deprecated],
+        ['Gone from the enum', removed],
+        ['Dropped from `releaseCandidates`, now in prod Chargebee', droppedReleaseCandidates],
+    ]
+        .filter(([, ids]) => ids.length)
+        .map(([label, ids]) => `- ${label}: ${formatIds(ids)}`);
+
+    return [
+        '## Why',
+        '',
+        'The entitlements in prod Chargebee changed, and `entitlement-names.ts` must follow them before code can use them.',
+        '',
+        '## Changes',
+        '',
+        ...(changeLines.length ? changeLines : ['- Only descriptions or enum keys changed.']),
+        '',
+        '## Before merging',
+        '',
+        '- An awkward enum key gets an entry in `names` in `overrides.json`: regenerate and push both files to this branch.',
+        '- Failing type checks mean code still uses an entitlement that Chargebee renamed or removed.',
+        '',
+    ].join('\n');
+}
+
 module.exports = {
     kebabToPascal,
     enumKeyFor,
@@ -157,4 +248,8 @@ module.exports = {
     jsDocLinesFor,
     compareKeys,
     render,
+    dropReleaseCandidates,
+    formatOverrides,
+    summarizeEntitlementChanges,
+    renderSyncDescription,
 };
