@@ -5,6 +5,7 @@ import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import AccountLogo from './AccountLogo';
 import AuthenticatorLogo from './AuthenticatorLogo';
 import CalendarLogo from './CalendarLogo';
+import ConsoleLogo from './ConsoleLogo';
 import DocsLogo from './DocsLogo';
 import DriveLogo from './DriveLogo';
 import type { LogoProps as LogoBaseProps } from './LogoBase';
@@ -44,9 +45,12 @@ const Logo = ({ appName, fallback = null, ...rest }: LogoProps) => {
         return <AccountLogo {...rest} />;
     }
 
-    // TODO: Remove PROTONCONSOLE once we have a proper logo for it
-    if (appName === PROTONMAIL || appName === PROTONCONSOLE) {
+    if (appName === PROTONMAIL) {
         return <MailLogo {...rest} />;
+    }
+
+    if (appName === PROTONCONSOLE) {
+        return <ConsoleLogo {...rest} />;
     }
 
     if (appName === PROTONCALENDAR) {
