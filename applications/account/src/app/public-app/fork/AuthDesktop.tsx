@@ -75,11 +75,13 @@ const AuthDesktop = ({ state }: { state: AuthDesktopState }) => {
 
                     if (result.type === 'invalid-code') {
                         return (
-                            <View image={userExclamationImg} title={c('Title').t`This sign-in code is no longer valid`}>
+                            <View
+                                image={userExclamationImg}
+                                title={c('Title').t`This sign-in request is no longer valid`}
+                            >
                                 <Text className="mt-4">
                                     {getBoldFormattedText(
-                                        c('Info')
-                                            .t`Go back to **${applicationName}** to get a new code and sign in again.`
+                                        c('Info').t`Go back to **${applicationName}** and sign in again.`
                                     )}
                                 </Text>
                             </View>
