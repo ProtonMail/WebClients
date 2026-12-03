@@ -1,3 +1,7 @@
 .empty-list-icon {
-	background: radial-gradient(50% 50% at 50% 50%, rgb(143 139 255 / 0.22) 0%, rgb(143 139 255 / 0) 100%);
+	background: radial-gradient(
+		50% 50% at 50% 50%,
+		color-mix(in srgb, var(--primary) 22%, transparent) 0%,
+		transparent 100%
+	);
 }

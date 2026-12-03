@@ -4,6 +4,6 @@
 	}
 
 	.emoji-reaction-button.emoji-reaction-button--active {
-		background: rgb(255 255 255 / 0.2);
+		background: var(--background-alpha-strong);
 	}
 }

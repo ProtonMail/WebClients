@@ -1,7 +1,7 @@
 .mention-suggestions {
 	padding: 0.375rem;
 	background-color: var(--background-card);
-	box-shadow: 0 8px 24px 0 rgb(0 0 0 / 0.4);
+	box-shadow: var(--shadow-lg);
 	scrollbar-width: thin;
 }
 

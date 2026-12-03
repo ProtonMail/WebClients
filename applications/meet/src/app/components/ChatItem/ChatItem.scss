@@ -3,7 +3,7 @@
 // Portaled to the body, so it sits outside .chat-item.
 .chat-message-reaction-picker {
 	// Meet sets --shadow-default-color to white, so the design-system shadows would glow.
-	--emoji-picker-shadow: 0 0 3rem rgb(0 0 0 / 0.4);
+	--emoji-picker-shadow: var(--shadow-lg);
 }
 
 .chat-item {
@@ -67,7 +67,7 @@
 		font-size: rem(12) !important;
 
 		&:hover {
-			background: rgb(255 255 255 / 0.2);
+			background: var(--background-alpha-strong);
 		}
 
 		&:focus-visible {

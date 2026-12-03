@@ -9,6 +9,6 @@
 }
 
 .waiting-room-tab-footer {
-	background: linear-gradient(180deg, rgb(40 36 62 / 0) 0%, #28243e 100%);
+	background: linear-gradient(180deg, transparent 0%, var(--background-card) 100%);
 	backdrop-filter: blur(5px);
 }
