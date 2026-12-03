@@ -222,6 +222,39 @@ describe('generateThumbnail', () => {
         );
     });
 
+    it.each([
+        [0, 0],
+        [1, 4095],
+        [4096, 100_000],
+        [100_000, 100_000],
+        [48_213_377, 48_200_000],
+    ])('should send file size %i to Sentry with reduced precision', async (fileSize, reducedFileSize) => {
+        mockProcess.mockRejectedValue(
+            new CanvasError('Failed to draw image on canvas', { context: { handler: 'ImageHandler', fileSize } })
+        );
+
+        const blob = new Blob(['test'], { type: 'image/jpeg' });
+        const { thumbnailsPromise } = generateThumbnail(blob, 'test.jpg', blob.size);
+        await thumbnailsPromise;
+
+        const [, context] = mockTraceError.mock.calls[0];
+        const { extra } = context as { extra: Record<string, unknown> };
+        expect(extra).toEqual({ handler: 'ImageHandler', fileSize: reducedFileSize });
+    });
+
+    it('should send no file size to Sentry when it is unknown', async () => {
+        mockProcess.mockRejectedValue(
+            new CanvasError('Failed to draw image on canvas', { context: { handler: 'ImageHandler' } })
+        );
+
+        const blob = new Blob(['test'], { type: 'image/jpeg' });
+        const { thumbnailsPromise } = generateThumbnail(blob, 'test.jpg', blob.size);
+        await thumbnailsPromise;
+
+        const [, context] = mockTraceError.mock.calls[0];
+        expect((context as { extra: Record<string, unknown> }).extra).toEqual({ handler: 'ImageHandler' });
+    });
+
     it('should omit the mimeType tag when the input MIME type is unknown', async () => {
         mockProcess.mockRejectedValue(
             new CanvasError('Failed to draw image on canvas', { context: { handler: 'ImageHandler' } })

@@ -2,6 +2,7 @@ import metrics from '@proton/metrics/metricsInstance';
 import type { HttpsProtonMeDriveThumbnailErrorsTotalV1SchemaJson } from '@proton/metrics/types/drive_thumbnail_errors_total_v1.schema';
 import { traceError } from '@proton/shared/lib/helpers/sentry';
 
+import { reduceSizePrecision } from '../../../internal/telemetry';
 import { FileTooLargeError, NoHandlerError, ThumbnailError, UnsupportedFormatError, wrapError } from './thumbnailError';
 
 type ThumbnailErrorMetricLabels = HttpsProtonMeDriveThumbnailErrorsTotalV1SchemaJson['Labels'];
@@ -41,6 +42,13 @@ const KNOWN_UNSUPPORTED_MIME_TYPES = new Set([
     'video/matroska',
     'video/x-matroska',
 ]);
+
+// The exact size of a user's file can identify it, so Sentry gets it with reduced precision, as the SDK
+// metrics do (principle S4).
+function toSentryExtra(context: Record<string, unknown>): Record<string, unknown> {
+    const { fileSize } = context;
+    return typeof fileSize === 'number' ? { ...context, fileSize: reduceSizePrecision(fileSize) } : context;
+}
 
 export function reportThumbnailSuccess(handlerName: string): void {
     const handler = HANDLER_NAME_TO_LABEL[handlerName];
@@ -91,15 +99,14 @@ function reportGenerationError(thumbnailError: ThumbnailError): void {
             errorType,
             ...(typeof mimeType === 'string' && { mimeType }),
         },
-        extra: thumbnailError.context,
+        extra: toSentryExtra(thumbnailError.context),
     });
 }
 
 export function reportThumbnailError(error: unknown): void {
     const thumbnailError = error instanceof ThumbnailError ? error : wrapError(error);
     if (thumbnailError instanceof FileTooLargeError) {
-        // A deliberate size skip, not a failure. Its context carries the exact file size, so it never
-        // goes to Sentry.
+        // A deliberate size skip, not a failure, so it is never reported.
         return;
     }
     if (thumbnailError instanceof NoHandlerError) {
