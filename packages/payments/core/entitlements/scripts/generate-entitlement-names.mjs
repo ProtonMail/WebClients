@@ -32,7 +32,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const { mergeReleaseCandidateFeatures, filterRemovedFeatures, render } = require('./lib.js');
+const {
+    mergeReleaseCandidateFeatures,
+    filterRemovedFeatures,
+    render,
+    dropReleaseCandidates,
+    formatOverrides,
+    summarizeEntitlementChanges,
+    renderSyncDescription,
+} = require('./lib.js');
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const OVERRIDES_PATH = join(SCRIPT_DIR, 'overrides.json');
@@ -68,6 +76,46 @@ function readCurrent(path) {
     }
 }
 
+function readOption(name) {
+    const index = process.argv.indexOf(name);
+    return index === -1 ? undefined : process.argv[index + 1];
+}
+
+function checkInSync({ current, next, supersededByChargebee, featureCount }) {
+    if (supersededByChargebee.length) {
+        console.error('overrides.json releaseCandidates are out of sync with Chargebee.');
+        console.error('Remove the ids above from releaseCandidates and commit the change.');
+        process.exit(1);
+    }
+    if (current !== next) {
+        console.error('entitlement-names.ts is out of sync with Chargebee.');
+        console.error('Run: pnpm --filter @proton/payments run generate:entitlement-names');
+        process.exit(1);
+    }
+    console.log(`entitlement-names.ts is up to date (${featureCount} entitlements).`);
+}
+
+function writeGenerated({ overrides, current, next, supersededByChargebee, featureCount, summaryPath }) {
+    if (current === next && !supersededByChargebee.length) {
+        console.log(`entitlement-names.ts is up to date (${featureCount} entitlements).`);
+        return;
+    }
+    if (supersededByChargebee.length) {
+        writeFileSync(OVERRIDES_PATH, formatOverrides(dropReleaseCandidates(overrides, supersededByChargebee)));
+        console.log(`Dropped from releaseCandidates in overrides.json: ${supersededByChargebee.join(', ')}`);
+    }
+    writeFileSync(OUTPUT_PATH, next);
+    console.log(`Wrote ${featureCount} entitlements to entitlement-names.ts`);
+    if (summaryPath) {
+        const changes = summarizeEntitlementChanges(current, next);
+        writeFileSync(
+            summaryPath,
+            renderSyncDescription({ ...changes, droppedReleaseCandidates: supersededByChargebee })
+        );
+        console.log(`Wrote the change summary to ${summaryPath}`);
+    }
+}
+
 async function main() {
     const apiKey = process.env.CHARGEBEE_API_KEY;
     const site = process.env.CHARGEBEE_SITE;
@@ -85,7 +133,7 @@ async function main() {
         chargebeeFeatures,
         overrides
     );
-    if (supersededByChargebee.length) {
+    if (checkMode && supersededByChargebee.length) {
         console.error(
             `Release-candidate entitlements are already in Chargebee (prod) and must be removed from releaseCandidates in overrides.json: ${supersededByChargebee.join(', ')}`
         );
@@ -96,28 +144,20 @@ async function main() {
             `End-of-life entitlements are still active in Chargebee — they are excluded from the enum, but verify the "removed" list in overrides.json: ${removedStillActive.join(', ')}`
         );
     }
-    const next = render(features, overrides);
-    const current = readCurrent(OUTPUT_PATH);
-
-    if (checkMode && supersededByChargebee.length) {
-        console.error('overrides.json releaseCandidates are out of sync with Chargebee.');
-        console.error('Remove the ids above from releaseCandidates and commit the change.');
-        process.exit(1);
-    }
-
-    if (current === next) {
-        console.log(`entitlement-names.ts is up to date (${features.length} entitlements).`);
-        return;
-    }
+    const state = {
+        overrides,
+        current: readCurrent(OUTPUT_PATH),
+        next: render(features, overrides),
+        supersededByChargebee,
+        featureCount: features.length,
+        summaryPath: readOption('--summary'),
+    };
 
     if (checkMode) {
-        console.error('entitlement-names.ts is out of sync with Chargebee.');
-        console.error('Run: pnpm --filter @proton/payments run generate:entitlement-names');
-        process.exit(1);
+        checkInSync(state);
+        return;
     }
-
-    writeFileSync(OUTPUT_PATH, next);
-    console.log(`Wrote ${features.length} entitlements to entitlement-names.ts`);
+    writeGenerated(state);
 }
 
 await main();
