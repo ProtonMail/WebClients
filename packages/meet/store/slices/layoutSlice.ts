@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import type { MeetState } from '../rootReducer';
 import { selectIsScreenShare, setParticipantScreenShare } from './screenShareStatusSlice';
+import { closeWhiteboard, openWhiteboard } from './whiteboardSlice';
 
 export enum ParticipantsLayouts {
     Gallery = 'Gallery',
@@ -12,12 +13,14 @@ export enum ParticipantsLayouts {
 export enum SpotlightSources {
     ActiveSpeaker = 'ActiveSpeaker',
     ScreenShare = 'ScreenShare',
+    Whiteboard = 'Whiteboard',
 }
 
 interface LayoutState {
     participantsLayout: ParticipantsLayouts;
     spotlightSource: SpotlightSources;
     layoutBeforeScreenShare: ParticipantsLayouts | null;
+    layoutBeforeWhiteboard: ParticipantsLayouts | null;
     participantSideBarOpen: boolean;
 }
 
@@ -25,6 +28,7 @@ const initialState: LayoutState = {
     participantsLayout: ParticipantsLayouts.Gallery,
     spotlightSource: SpotlightSources.ActiveSpeaker,
     layoutBeforeScreenShare: null,
+    layoutBeforeWhiteboard: null,
     participantSideBarOpen: true,
 };
 
@@ -35,8 +39,13 @@ const slice = createSlice({
         setParticipantsLayout: (state, action: PayloadAction<ParticipantsLayouts>) => {
             state.participantsLayout = action.payload;
             state.layoutBeforeScreenShare = null;
+            state.layoutBeforeWhiteboard = null;
         },
         setSpotlightSource: (state, action: PayloadAction<SpotlightSources>) => {
+            state.layoutBeforeWhiteboard =
+                action.payload === SpotlightSources.Whiteboard
+                    ? (state.layoutBeforeWhiteboard ?? state.participantsLayout)
+                    : null;
             state.spotlightSource = action.payload;
             state.participantsLayout = ParticipantsLayouts.Speaker;
             state.layoutBeforeScreenShare = null;
@@ -58,12 +67,32 @@ const slice = createSlice({
                 return;
             }
 
+            if (state.spotlightSource === SpotlightSources.Whiteboard) {
+                return;
+            }
+
             state.spotlightSource = SpotlightSources.ActiveSpeaker;
 
             if (state.layoutBeforeScreenShare) {
                 state.participantsLayout = state.layoutBeforeScreenShare;
                 state.layoutBeforeScreenShare = null;
             }
+        });
+        builder.addCase(openWhiteboard, (state) => {
+            state.layoutBeforeWhiteboard = state.participantsLayout;
+            state.spotlightSource = SpotlightSources.Whiteboard;
+            state.participantsLayout = ParticipantsLayouts.Speaker;
+        });
+        builder.addCase(closeWhiteboard, (state) => {
+            if (state.spotlightSource === SpotlightSources.Whiteboard) {
+                state.spotlightSource = SpotlightSources.ActiveSpeaker;
+
+                if (state.layoutBeforeWhiteboard) {
+                    state.participantsLayout = state.layoutBeforeWhiteboard;
+                }
+            }
+
+            state.layoutBeforeWhiteboard = null;
         });
     },
 });
@@ -75,6 +104,8 @@ export const selectSpotlightSource = (state: MeetState) => state.layout.spotligh
 export const selectParticipantSideBarOpen = (state: MeetState) => state.layout.participantSideBarOpen;
 export const selectIsSpotlightLayout = (state: MeetState) =>
     state.layout.participantsLayout === ParticipantsLayouts.Speaker;
+export const selectIsWhiteboardShown = (state: MeetState) =>
+    selectIsSpotlightLayout(state) && state.layout.spotlightSource === SpotlightSources.Whiteboard;
 
 /** Both the sidebar render and its page size read this, otherwise the extra tile overflows the slots. */
 export const selectShowsScreenShareInSidebar = (state: MeetState) =>
