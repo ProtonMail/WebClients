@@ -52,8 +52,8 @@ export const Default: Story = {
                     value="Alice Anderson"
                     action={
                         <SettingsValueRow.EditButton
-                            title="Edit display name"
-                            aria-label="Edit display name"
+                            title="Change display name"
+                            aria-label="Change display name"
                             onClick={() => {}}
                         />
                     }
@@ -83,8 +83,8 @@ export const WithDescription: Story = {
                     value="alice.anderson@proton.me"
                     action={
                         <SettingsValueRow.EditButton
-                            title="Edit email address"
-                            aria-label="Edit email address"
+                            title="Change email address"
+                            aria-label="Change email address"
                             onClick={() => {}}
                         />
                     }
@@ -151,8 +151,8 @@ export const LongValue: Story = {
                     value="alice.anderson.with.a.very.long.email.address@a-very-long-domain-name.example.com"
                     action={
                         <SettingsValueRow.EditButton
-                            title="Edit email address"
-                            aria-label="Edit email address"
+                            title="Change email address"
+                            aria-label="Change email address"
                             onClick={() => {}}
                         />
                     }
@@ -195,7 +195,13 @@ export const MultipleRows: Story = {
                 <SettingsValueRow
                     label={<SettingsValueRow.Label>Username</SettingsValueRow.Label>}
                     value="alice.anderson@proton.me"
-                    action={<SettingsValueRow.EditButton title="Edit username" onClick={() => {}} />}
+                    action={
+                        <SettingsValueRow.EditButton
+                            aria-label="Change username"
+                            title="Change username"
+                            onClick={() => {}}
+                        />
+                    }
                 />
             </SettingsIconRow>
 
@@ -205,7 +211,13 @@ export const MultipleRows: Story = {
                 <SettingsValueRow
                     label={<SettingsValueRow.Label>Display name</SettingsValueRow.Label>}
                     value="Alice Anderson"
-                    action={<SettingsValueRow.EditButton title="Edit display name" onClick={() => {}} />}
+                    action={
+                        <SettingsValueRow.EditButton
+                            aria-label="Change display name"
+                            title="Change display name"
+                            onClick={() => {}}
+                        />
+                    }
                 />
             </SettingsIconRow>
 
@@ -214,7 +226,13 @@ export const MultipleRows: Story = {
             <SettingsIconRow icon={<IcPassword size={6} className="color-weak" />}>
                 <SettingsValueRow
                     label={<SettingsValueRow.Label>Password</SettingsValueRow.Label>}
-                    action={<SettingsValueRow.EditButton title="Change password" onClick={() => {}} />}
+                    action={
+                        <SettingsValueRow.EditButton
+                            aria-label="Change password"
+                            title="Change password"
+                            onClick={() => {}}
+                        />
+                    }
                 />
             </SettingsIconRow>
         </Card>
