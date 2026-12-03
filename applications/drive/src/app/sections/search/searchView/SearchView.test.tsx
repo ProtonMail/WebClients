@@ -36,7 +36,7 @@ vi.mock('../../../statelessComponents/ToolbarRow/ToolbarRow', async () => {
     };
 });
 
-vi.mock('../../../statelessComponents/DriveExplorer/DriveExplorer', async () => {
+vi.mock('@proton/drive/components/DriveExplorer/DriveExplorer', async () => {
     const React = await import('react');
     return {
         DriveExplorer: () => React.createElement('div', { 'data-testid': 'drive-explorer' }),

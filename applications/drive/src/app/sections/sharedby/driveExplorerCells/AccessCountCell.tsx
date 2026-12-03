@@ -1,11 +1,10 @@
 import { c } from 'ttag';
 
+import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
+import { nodeTypeComparator, numberComparator, stringComparator, SortField } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
 
-import { nodeTypeComparator, numberComparator, stringComparator } from '../../../modules/sorting/comparators';
-import { SortField } from '../../../modules/sorting/types';
-import type { CellDefinitionConfig } from '../../../statelessComponents/DriveExplorer/types';
 import { formatAccessCount } from '../../../utils/formatters';
 
 export interface AccessCountCellProps {

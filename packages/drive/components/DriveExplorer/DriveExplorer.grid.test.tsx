@@ -4,8 +4,8 @@ import userEvent from '@testing-library/user-event';
 import type * as DomHelpers from '@proton/shared/lib/helpers/dom';
 import { LayoutSetting } from '@proton/shared/lib/interfaces/drive/userSettings';
 
-import { SelectionState } from '../../modules/selection/types';
 import { DriveExplorer } from './DriveExplorer';
+import { SelectionState } from './types';
 import type { DriveExplorerSelection, GridDefinition } from './types';
 
 const layout = vi.hoisted(() => ({ rootFontSize: 16, width: 0 }));

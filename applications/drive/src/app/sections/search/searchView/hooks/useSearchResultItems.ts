@@ -3,6 +3,7 @@ import { useCallback, useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
+import type { SortConfig, SortField } from '@proton/drive/modules/sorting';
 import { loadThumbnail } from '@proton/drive/modules/thumbnails';
 import { NodeType, getDrive, getDrivePerNodeType, splitNodeUid } from '@proton/drive/sdk';
 import type { SORT_DIRECTION } from '@proton/shared/lib/constants';
@@ -11,7 +12,6 @@ import isTruthy from '@proton/utils/isTruthy';
 import useDriveNavigation from '../../../../legacy/hooks/drive/useNavigate';
 import { useDrivePreviewModal } from '../../../../modals/preview';
 import { useSelectionStore } from '../../../../modules/selection';
-import type { SortConfig, SortField } from '../../../../modules/sorting/types';
 import { useUserSettings } from '../../../../modules/userSettings';
 import { getOpenInDocsInfo, openDocsOrSheetsDocument } from '../../../../utils/docs/openInDocs';
 import { useSearchViewStore } from '../../searchView/store';

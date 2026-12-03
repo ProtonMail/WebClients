@@ -1,14 +1,14 @@
-import { SORT_DIRECTION } from '@proton/shared/lib/constants';
-
 import {
     type SortConfig,
     SortField,
     dateComparator,
+    nodeTypeComparator,
     numberComparator,
     sortItems,
     stringComparator,
-} from '../../modules/sorting';
-import { nodeTypeComparator } from '../../modules/sorting/comparators';
+} from '@proton/drive/modules/sorting';
+import { SORT_DIRECTION } from '@proton/shared/lib/constants';
+
 import type { FolderViewItem } from './useFolder.store';
 
 function getFolderSortValue(item: FolderViewItem, field: SortField) {

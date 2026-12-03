@@ -1,5 +1,4 @@
-import { NodeType } from '@proton/drive/sdk';
-
+import { NodeType } from '../../sdk';
 import type { Comparator } from './types';
 
 /**

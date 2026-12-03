@@ -1,11 +1,11 @@
 import { useShallow } from 'zustand/react/shallow';
 
 import type { Breakpoints } from '@proton/components/hooks/useActiveBreakpoint';
+import { GridItemContent } from '@proton/drive/components/DriveExplorer/cells/gridComponents/GridItemContent';
+import { GridItemName } from '@proton/drive/components/DriveExplorer/cells/gridComponents/GridItemName';
+import type { CellDefinition, GridDefinition } from '@proton/drive/components/DriveExplorer/types';
 import { useThumbnail } from '@proton/drive/modules/thumbnails';
 
-import { GridItemContent } from '../../../statelessComponents/DriveExplorer/cells/gridComponents/GridItemContent';
-import { GridItemName } from '../../../statelessComponents/DriveExplorer/cells/gridComponents/GridItemName';
-import type { CellDefinition, GridDefinition } from '../../../statelessComponents/DriveExplorer/types';
 import { DateCell } from '../../commonDriveExplorerCells/DateCell';
 import { LocationCell, defaultLocationCellConfig } from '../../commonDriveExplorerCells/LocationCell';
 import { NameCell, defaultNameCellConfig } from '../../commonDriveExplorerCells/NameCell';

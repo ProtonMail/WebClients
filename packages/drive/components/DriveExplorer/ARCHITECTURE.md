@@ -119,7 +119,7 @@ DriveExplorer virtualized file browser component for Proton Drive. It provides b
 
 ### Common Cell Definitions
 
-Located in `sections/commonDriveExplorerCells/`:
+Located in `applications/drive/src/app/sections/commonDriveExplorerCells/`:
 
 - **NameCell** - File/folder name with icon and signature indicator
     - Shows thumbnail or file icon
@@ -242,3 +242,9 @@ const conditions: DriveExplorerConditions = {
     contextMenu={contextMenu}
 />
 ```
+
+## Known layering exceptions
+
+The explorer is a component, but it depends on `modules/sorting` (`SortField` and `SortConfig`, used by `CellDefinition` and `DriveExplorerSort` in `types.ts`, `SortableHeaderCell` and `HeaderCellContent`). The Drive app's logic module `applications/drive/src/app/modules/selection` also takes `SelectionState` from `@proton/drive/components/DriveExplorer/types`.
+
+Both were carried over from the Drive app when the explorer moved to `packages/drive`. Removing the sorting dependency means making the explorer, and `CellDefinition`, generic over the sort field.

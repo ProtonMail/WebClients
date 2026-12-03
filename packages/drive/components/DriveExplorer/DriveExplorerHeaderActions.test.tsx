@@ -2,9 +2,9 @@ import { render, screen } from '@testing-library/react';
 
 import { LayoutSetting } from '@proton/shared/lib/interfaces/drive/userSettings';
 
-import { SelectionState } from '../../modules/selection/types';
-import { SortField } from '../../modules/sorting/types';
+import { SortField } from '../../modules/sorting';
 import { DriveExplorer } from './DriveExplorer';
+import { SelectionState } from './types';
 import type { CellDefinition, DriveExplorerSelection, SelectionMethods } from './types';
 
 function makeSelectionMethods(overrides: Partial<SelectionMethods> = {}): SelectionMethods {

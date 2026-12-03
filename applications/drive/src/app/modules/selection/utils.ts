@@ -1,4 +1,4 @@
-import { SelectionState } from './types';
+import { SelectionState } from '@proton/drive/components/DriveExplorer/types';
 
 /**
  * Calculate the selection state based on selected and total items

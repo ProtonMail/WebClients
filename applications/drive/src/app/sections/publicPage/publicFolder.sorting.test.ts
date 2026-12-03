@@ -1,9 +1,7 @@
+import { stringComparator, SortField, sortItems } from '@proton/drive/modules/sorting';
 import { NodeType } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import { sortItems } from '../../modules/sorting';
-import { stringComparator } from '../../modules/sorting/comparators';
-import { SortField } from '../../modules/sorting/types';
 import { getPublicFolderSortValue } from './publicFolder.sorting';
 import type { PublicFolderItem } from './usePublicFolder.store';
 

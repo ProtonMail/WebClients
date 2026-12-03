@@ -1,6 +1,5 @@
 import type { TreeItemWithChildren } from '@proton/drive/modules/directoryTree';
-
-import { stringComparator } from '../../modules/sorting';
+import { stringComparator } from '@proton/drive/modules/sorting';
 
 export const generateSidebarItemStyle = (nestingLevel: number = 0) => {
     return { marginLeft: `${(nestingLevel * 10) / 16}rem` };

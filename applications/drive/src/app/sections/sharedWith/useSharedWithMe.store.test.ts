@@ -1,7 +1,7 @@
+import { SortField } from '@proton/drive/modules/sorting';
 import type { MemberRole, NodeType } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import { SortField } from '../../modules/sorting';
 import { defaultSharedWithMeSortConfig } from './sharedWithMe.sorting';
 import { type DirectShareItem, type InvitationItem, ItemType } from './types';
 import { useSharedWithMeStore } from './useSharedWithMe.store';

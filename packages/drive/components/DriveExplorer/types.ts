@@ -2,8 +2,16 @@ import type { ReactNode } from 'react';
 
 import type { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import type { SelectionState } from '../../modules/selection';
-import type { SortConfig, SortField } from '../../modules/sorting/types';
+import type { SortConfig, SortField } from '../../modules/sorting';
+
+/**
+ * Selection state of the whole list, shown by the select-all checkbox
+ */
+export enum SelectionState {
+    NONE = 0,
+    ALL = 1,
+    SOME = 2,
+}
 
 export interface DragMoveControls {
     handleDragOver: (event: React.DragEvent<HTMLTableRowElement>) => void;

@@ -3,10 +3,10 @@ import { create } from 'zustand';
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
 import { BusDriverEventName, getBusDriver } from '@proton/drive/modules/busDriver';
+import { type SortConfig, SortField, sortItems } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
 import { useInvitationCountStore } from '../../modules/invitations';
-import { type SortConfig, SortField, sortItems } from '../../modules/sorting';
 import { getSignatureIssues } from '../../utils/sdk/getSignatureIssues';
 import { defaultSharedWithMeSortConfig, getSharedWithMeSortValue } from './sharedWithMe.sorting';
 import { type BookmarkItem, type DirectShareItem, type InvitationItem, ItemType, type SharedWithMeItem } from './types';

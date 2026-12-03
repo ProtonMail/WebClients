@@ -3,8 +3,7 @@ import { type MouseEvent, useCallback } from 'react';
 import Checkbox from '@proton/components/components/input/Checkbox';
 import clsx from '@proton/utils/clsx';
 
-import { SelectionState } from '../../../legacy/components/FileBrowser/hooks/useSelectionControls';
-import type { SelectionMethods } from '../types';
+import { type SelectionMethods, SelectionState } from '../types';
 
 export interface CheckboxCellProps {
     uid: string;

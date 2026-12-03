@@ -1,5 +1,6 @@
+import { SelectionState } from '@proton/drive/components/DriveExplorer/types';
+
 import { useSelectionStore } from './selection.store';
-import { SelectionState } from './types';
 
 describe('selectionStore', () => {
     beforeEach(() => {

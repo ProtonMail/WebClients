@@ -1,9 +1,9 @@
 import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
-import { NodeType } from '@proton/drive/sdk';
 import { splitExtension } from '@proton/shared/lib/helpers/file';
 import { rtlSanitize } from '@proton/shared/lib/helpers/string';
 
-import { SignatureIcon } from '../../../SignatureIcon';
+import { NodeType } from '../../../../sdk';
+import { SignatureIcon } from '../../../SignatureIcon/SignatureIcon';
 
 export interface GridItemNameProps {
     name: string;

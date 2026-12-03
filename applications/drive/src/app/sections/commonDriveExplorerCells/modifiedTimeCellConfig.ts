@@ -1,10 +1,8 @@
 import { c } from 'ttag';
 
+import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
+import { dateComparator, stringComparator, SortField } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
-
-import { dateComparator, stringComparator } from '../../modules/sorting/comparators';
-import { SortField } from '../../modules/sorting/types';
-import type { CellDefinitionConfig } from '../../statelessComponents/DriveExplorer/types';
 
 export const defaultModifiedTimeCellConfig: CellDefinitionConfig = {
     id: 'modified',

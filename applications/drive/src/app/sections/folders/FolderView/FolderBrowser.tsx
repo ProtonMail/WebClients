@@ -5,8 +5,16 @@ import { useShallow } from 'zustand/react/shallow';
 import { DriveImportOngoingStep } from '@proton/activation/src/components/Modals/OAuth/Drive/DriveImportOngoingStep';
 import { DriveImportPausedStep } from '@proton/activation/src/components/Modals/OAuth/Drive/DriveImportPausedStep';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
+import { DriveExplorer } from '@proton/drive/components/DriveExplorer/DriveExplorer';
+import type {
+    DriveExplorerA11y,
+    DriveExplorerEvents,
+    DriveExplorerSelection,
+    DriveExplorerSort,
+} from '@proton/drive/components/DriveExplorer/types';
 import { useMoveNodes } from '@proton/drive/modules/moveNodes';
 import type { MoveNodesItemMap } from '@proton/drive/modules/moveNodes';
+import type { SortConfig, SortField } from '@proton/drive/modules/sorting';
 import { loadThumbnail } from '@proton/drive/modules/thumbnails';
 import { MemberRole, getDrive, splitNodeUid } from '@proton/drive/sdk';
 import type { SORT_DIRECTION } from '@proton/shared/lib/constants';
@@ -17,14 +25,6 @@ import useDriveNavigation from '../../../legacy/hooks/drive/useNavigate';
 import { useContextMenuStore } from '../../../modules/contextMenu';
 import { useSelectionStore } from '../../../modules/selection';
 import { useDriveDragMove } from '../../../modules/selection/useDriveDragMove';
-import type { SortConfig, SortField } from '../../../modules/sorting';
-import { DriveExplorer } from '../../../statelessComponents/DriveExplorer/DriveExplorer';
-import type {
-    DriveExplorerA11y,
-    DriveExplorerEvents,
-    DriveExplorerSelection,
-    DriveExplorerSort,
-} from '../../../statelessComponents/DriveExplorer/types';
 import { ToolbarRow } from '../../../statelessComponents/ToolbarRow/ToolbarRow';
 import { getOpenInDocsInfo, openDocsOrSheetsDocument } from '../../../utils/docs/openInDocs';
 import { EmptyDeviceRoot } from '../EmptyFolder/EmptyDeviceRoot';

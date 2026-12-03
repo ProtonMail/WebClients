@@ -1,7 +1,6 @@
+import { nodeTypeComparator, stringComparator, type SortConfig, SortField } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import { nodeTypeComparator, stringComparator } from '../../modules/sorting/comparators';
-import { type SortConfig, SortField } from '../../modules/sorting/types';
 import type { TrashItem } from './useTrash.store';
 
 export const defaultTrashSortConfig: SortConfig = [

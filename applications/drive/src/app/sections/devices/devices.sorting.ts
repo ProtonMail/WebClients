@@ -1,6 +1,6 @@
+import { SortField, sortItems, stringComparator } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import { SortField, sortItems, stringComparator } from '../../modules/sorting';
 import type { StoreDevice } from './useDevices.store';
 
 const SORT_CONFIG = [{ field: SortField.name, comparator: stringComparator }];

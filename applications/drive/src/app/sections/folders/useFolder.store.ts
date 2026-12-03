@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 
 import type { EnrichedError } from '@proton/drive/legacy/errorHandling';
+import type { SortConfig } from '@proton/drive/modules/sorting';
+import { SortField } from '@proton/drive/modules/sorting';
 import type { NodeType } from '@proton/drive/sdk';
 import { MemberRole } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import type { SortConfig } from '../../modules/sorting';
-import { SortField } from '../../modules/sorting';
 import { sortFolderItems } from './folder.sorting';
 import type { ImportingFolder } from './getImportingFolders';
 

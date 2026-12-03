@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 
 import type { NormalizedNode } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
+import type { SortConfig } from '@proton/drive/modules/sorting';
+import { SortField, sortItems } from '@proton/drive/modules/sorting';
 import type { NodeEntity, NodeType } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import type { SortConfig } from '../../modules/sorting';
-import { SortField, sortItems } from '../../modules/sorting';
 import { getNodeStorageSize } from '../../utils/sdk/getNodeStorageSize';
 import { defaultTrashSortConfig, getTrashSortValue } from './trash.sorting';
 

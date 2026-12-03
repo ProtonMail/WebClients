@@ -2,9 +2,8 @@ import { useRef, useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import type { DragMoveControls } from '@proton/drive/components/DriveExplorer/types';
 import { CUSTOM_DATA_FORMAT } from '@proton/shared/lib/drive/constants';
-
-import type { DragMoveControls } from '../../statelessComponents/DriveExplorer/types';
 
 interface UseDriveDragMoveOptions {
     isAvailableTarget: (uid: string) => boolean;

@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 
 import { LayoutSetting } from '@proton/shared/lib/interfaces/drive/userSettings';
 
-import { SelectionState } from '../../modules/selection/types';
 import { DriveExplorer } from './DriveExplorer';
+import { SelectionState } from './types';
 import type { CellDefinition, DriveExplorerEvents, DriveExplorerSelection, SelectionMethods } from './types';
 
 function makeSelectionMethods(overrides: Partial<SelectionMethods> = {}): SelectionMethods {

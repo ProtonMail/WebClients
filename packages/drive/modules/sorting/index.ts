@@ -1,4 +1,4 @@
-export { dateComparator, numberComparator, stringComparator } from './comparators';
+export { dateComparator, nodeTypeComparator, numberComparator, stringComparator } from './comparators';
 
 export { sortItems } from './utils';
 

@@ -3,20 +3,20 @@ import { useCallback, useEffect, useRef } from 'react';
 import { c } from 'ttag';
 import { useShallow } from 'zustand/react/shallow';
 
+import { DriveExplorer } from '@proton/drive/components/DriveExplorer/DriveExplorer';
+import type {
+    DriveExplorerA11y,
+    DriveExplorerEvents,
+    DriveExplorerSelection,
+} from '@proton/drive/components/DriveExplorer/types';
+import { SortField } from '@proton/drive/modules/sorting';
 import { splitNodeUid } from '@proton/drive/sdk';
 
 import EmptyDevices from '../../legacy/components/sections/Devices/EmptyDevices';
 import useDriveNavigation from '../../legacy/hooks/drive/useNavigate';
 import { useContextMenuStore } from '../../modules/contextMenu';
 import { useSelectionStore } from '../../modules/selection';
-import { SortField } from '../../modules/sorting';
 import { useUserSettings } from '../../modules/userSettings';
-import { DriveExplorer } from '../../statelessComponents/DriveExplorer/DriveExplorer';
-import type {
-    DriveExplorerA11y,
-    DriveExplorerEvents,
-    DriveExplorerSelection,
-} from '../../statelessComponents/DriveExplorer/types';
 import { getDevicesCells, getDevicesGrid } from './DevicesDriveExplorerCells';
 import { DevicesItemContextMenu } from './connectedComponents/DevicesItemContextMenu';
 import { getDeviceItemAriaLabel } from './deviceItemAriaLabel';
