@@ -58,10 +58,10 @@ im.$media-expressions: $media-expressions;
 	block-size: calc(var(--glow-h) * var(--prejoin-glow-unit));
 	border-radius: 50%;
 	background: radial-gradient(
-		100% 100% at 0 0,
-		rgb(var(--glow-color) / var(--glow-alpha)) 0%,
-		rgb(var(--glow-color) / calc(var(--glow-alpha) * 0.35)) 60%,
-		rgb(var(--glow-color) / 0) 100%
+		100% 100% at 0 0 in srgb,
+		color-mix(in srgb, var(--glow-color) calc(var(--glow-alpha) * 100%), transparent) 0%,
+		color-mix(in srgb, var(--glow-color) calc(var(--glow-alpha) * 35%), transparent) 60%,
+		transparent 100%
 	);
 	opacity: var(--glow-opacity, 0.8);
 	filter: blur(calc(var(--glow-blur) * var(--prejoin-glow-unit)));
@@ -72,7 +72,7 @@ im.$media-expressions: $media-expressions;
 		--glow-y: 38.89%;
 		--glow-w: 1100;
 		--glow-h: 1100;
-		--glow-color: 150 138 239;
+		--glow-color: var(--interaction-norm);
 		--glow-alpha: 0.55;
 		--glow-opacity: 0.6;
 		--glow-blur: 50;
@@ -83,7 +83,7 @@ im.$media-expressions: $media-expressions;
 		--glow-y: 116.67%;
 		--glow-w: 1500;
 		--glow-h: 600;
-		--glow-color: 13 8 32;
+		--glow-color: rgb(13 8 32);
 		--glow-alpha: 0.7;
 		--glow-opacity: 1;
 		--glow-blur: 65;
@@ -94,7 +94,7 @@ im.$media-expressions: $media-expressions;
 		--glow-y: 55.56%;
 		--glow-w: 900;
 		--glow-h: 900;
-		--glow-color: 76 43 252;
+		--glow-color: var(--ui-purple-interaction-major-2);
 		--glow-alpha: 0.34;
 		--glow-blur: 60;
 	}
@@ -104,7 +104,7 @@ im.$media-expressions: $media-expressions;
 		--glow-y: 77.78%;
 		--glow-w: 1100;
 		--glow-h: 700;
-		--glow-color: 149 129 255;
+		--glow-color: var(--ui-purple-interaction-norm);
 		--glow-alpha: 0.32;
 		--glow-blur: 65;
 	}
@@ -114,7 +114,7 @@ im.$media-expressions: $media-expressions;
 		--glow-y: 22.22%;
 		--glow-w: 1100;
 		--glow-h: 1100;
-		--glow-color: 185 171 255;
+		--glow-color: var(--ui-purple-interaction-minor-1);
 		--glow-alpha: 0.45;
 		--glow-blur: 55;
 	}
