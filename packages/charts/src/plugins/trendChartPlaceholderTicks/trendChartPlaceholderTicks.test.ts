@@ -42,7 +42,7 @@ const draw = (options: TrendChartPlaceholderTicksOptions, { x = [100], y = [50],
             ctx,
             chartArea: { left: 46, top: 10, right: 648, bottom: 162 },
             scales: { x: scaleOf(x), y: scaleOf(y) },
-        } as unknown as Chart<'line'>,
+        } as unknown as Chart,
         {} as never,
         options,
         false
@@ -93,7 +93,7 @@ describe('trendChartPlaceholderTicksPlugin', () => {
         const { ctx, blocks } = ctxSpy();
 
         trendChartPlaceholderTicksPlugin.afterDatasetsDraw?.(
-            { ctx, chartArea: undefined, scales: {} } as unknown as Chart<'line'>,
+            { ctx, chartArea: undefined, scales: {} } as unknown as Chart,
             {} as never,
             { enabled: true, color: '#6d4aff' },
             false
