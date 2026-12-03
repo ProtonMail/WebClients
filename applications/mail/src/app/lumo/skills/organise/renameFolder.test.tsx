@@ -210,3 +210,28 @@ describe('the name clash check on rename_folder', () => {
         expect(() => check('Work')).not.toThrow();
     });
 });
+
+describe('a rename the server refuses', () => {
+    it('names the existing folder when the store holds the clash the server reported', async () => {
+        const { references, renamed, updateLabel, deps } = setUpNames();
+        updateLabel.mockRejectedValue({
+            status: 409,
+            data: { Code: 2500, Error: 'Label or folder with this name already exists' },
+        });
+
+        const rename = renameFolderModule.createHandler(deps)({ folder: renamed, name: 'Work' }, { references });
+
+        await expect(rename).rejects.toThrow(ToolInputError);
+        await expect(rename).rejects.toThrow(`already exists: ${references.referenceFor('folder', 'WORK')}`);
+    });
+
+    it('passes the server message through when the store holds no clash', async () => {
+        const { references, renamed, updateLabel, deps } = setUpNames();
+        updateLabel.mockRejectedValue({ status: 422, data: { Code: 2011, Error: 'Invalid name' } });
+
+        const rename = renameFolderModule.createHandler(deps)({ folder: renamed, name: 'Trips' }, { references });
+
+        await expect(rename).rejects.toThrow(ToolInputError);
+        await expect(rename).rejects.toThrow('Invalid name');
+    });
+});
