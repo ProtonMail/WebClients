@@ -34,7 +34,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { MEET_CORE_JOIN_TIMEOUT_MS, MEET_CORE_STALL_TIMEOUT_MS } from '../../wasm/meetCoreStallRecovery';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
-import { OFFLINE_GIVE_UP_MS, OFFLINE_RECHECK_MS, REJOIN_RETRY_DELAYS_MS } from './rejoinAttempts';
+import { OFFLINE_RECHECK_MS, REJOIN_RETRY_DELAYS_MS } from './rejoinAttempts';
 import {
     type MeetingAccessDetails,
     type UseMeetingConnectionResult,
@@ -145,6 +145,7 @@ const baseConnectParams = {
     meetingPassword: 'pw',
     displayName: 'Alice',
     timeoutMs: 20_000,
+    notifyMlsErrors: 'actionable' as const,
 };
 
 describe('useMeetingConnection', () => {
@@ -217,7 +218,7 @@ describe('useMeetingConnection', () => {
             expect(mockGetAccessDetails).toHaveBeenCalledWith(
                 expect.objectContaining({ meetingLinkName: 'meeting-abc' })
             );
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'all');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
             expect(params.keyProvider.setKeyWithEpoch).toHaveBeenCalledWith('group-key', 1n);
             expect(mockRoom.setE2EEEnabled).toHaveBeenCalledWith(true);
             expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalledWith('wss://x', 'tok', 20_000);
@@ -343,7 +344,7 @@ describe('useMeetingConnection', () => {
 
             expect(params.getQueryParticipantsCount).toHaveBeenCalledWith('meeting-abc');
             expect(mockDispatch).toHaveBeenCalledWith(setPrejoinParticipantCount(5));
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'all');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
         });
 
         it('does not query the participant count when not requested', async () => {
@@ -356,7 +357,7 @@ describe('useMeetingConnection', () => {
 
             expect(params.getQueryParticipantsCount).not.toHaveBeenCalled();
             expect(mockDispatch).not.toHaveBeenCalledWith(setPrejoinParticipantCount(5));
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'all');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
         });
 
         it('forwards the waiting room flag to MLS setup', async () => {
@@ -367,7 +368,7 @@ describe('useMeetingConnection', () => {
                 await result.current.connectWithMls({ ...baseConnectParams, isWaitingRoom: true });
             });
 
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', true, 'all');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', true, 'actionable');
         });
 
         it('asks the token request not to notify the given API errors', async () => {
@@ -485,7 +486,7 @@ describe('useMeetingConnection', () => {
                 });
 
                 expect(status).toBe('joined');
-                expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', true, 'all');
+                expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', true, 'actionable');
             });
 
             it.each([
@@ -588,7 +589,6 @@ describe('useMeetingConnection', () => {
 
             it('retries the attempt when the meeting info request has no connection, instead of using the stored state', async () => {
                 vi.useFakeTimers();
-                useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
                 setStoreState({ waitingRoom: false, canManageWaitingRoom: false });
                 answerMeetingInfo(Object.assign(new Error('offline'), { name: 'OfflineError' }), {
                     WaitingRoom: 1,
@@ -612,7 +612,6 @@ describe('useMeetingConnection', () => {
             });
 
             it('waits for the network before sending an admitted participant back to the prejoin', async () => {
-                useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
                 answerMeetingInfo({ WaitingRoom: 1, ManageWaitingRoom: 0 });
                 const onLine = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false);
                 const params = createParams();
@@ -673,7 +672,7 @@ describe('useMeetingConnection', () => {
                 await result.current.performFullReconnection(RejoinReasonInfo.Other);
             });
 
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'all');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
         });
 
         it('silences only the meeting-not-found token error, which shows the Meeting ended modal instead', async () => {
@@ -762,26 +761,8 @@ describe('useMeetingConnection', () => {
         });
 
         describe('when leaving the MLS group hangs', () => {
-            beforeEach(() => {
-                vi.useFakeTimers();
-                useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
-            });
+            beforeEach(() => vi.useFakeTimers());
             afterEach(() => vi.useRealTimers());
-
-            it('does not restart meet-core when MeetHandleStalledLiveKitReconnect is disabled', async () => {
-                useFlagMock.mockReturnValue(false);
-                mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(new Promise(() => {}));
-                const params = createParams({ mlsSetupDone: { current: true } });
-                const { result } = renderHook(() => useMeetingConnection(params));
-
-                await act(async () => {
-                    void result.current.performFullReconnection(RejoinReasonInfo.LivekitConnectionTimeout);
-                    await vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS);
-                });
-
-                expect(mockMeetCoreClient.restart).not.toHaveBeenCalled();
-                expect(params.handleMlsSetup).not.toHaveBeenCalled();
-            });
 
             it('restarts meet-core and still rejoins after a LiveKit stall', async () => {
                 mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(new Promise(() => {}));
@@ -859,10 +840,7 @@ describe('useMeetingConnection', () => {
         describe('when joining the MLS group hangs', () => {
             const neverSettles = () => new Promise<never>(() => {});
 
-            beforeEach(() => {
-                vi.useFakeTimers();
-                useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
-            });
+            beforeEach(() => vi.useFakeTimers());
             afterEach(() => vi.useRealTimers());
 
             it('abandons the join at the deadline, restarting meet-core, and rejoins on the next attempt', async () => {
@@ -943,24 +921,10 @@ describe('useMeetingConnection', () => {
                 expect(mockDispatch).toHaveBeenCalledTimes(dispatchCountAtCancel);
                 expect(params.reportMeetError).not.toHaveBeenCalled();
             });
-
-            it('waits for the join however long it takes when MeetHandleStalledLiveKitReconnect is disabled', async () => {
-                useFlagMock.mockReturnValue(false);
-                const params = createParams({ handleMlsSetup: vi.fn(neverSettles) });
-                const { result } = renderHook(() => useMeetingConnection(params));
-
-                void result.current.performFullReconnection(RejoinReasonInfo.Other);
-                await act(() => vi.advanceTimersByTimeAsync(10 * MEET_CORE_JOIN_TIMEOUT_MS));
-
-                expect(mockMeetCoreClient.restart).not.toHaveBeenCalled();
-                expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
-                expect(result.current.isReconnectingRef.current).toBe(true);
-            });
         });
 
         describe('MLS join failure notifications', () => {
-            it('a rejoin leaves them to the rejoin UI when MeetHandleStalledLiveKitReconnect is enabled', async () => {
-                useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
+            it('a rejoin leaves them to the rejoin UI', async () => {
                 const params = createParams();
                 const { result } = renderHook(() => useMeetingConnection(params));
 
@@ -969,17 +933,7 @@ describe('useMeetingConnection', () => {
                 expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
             });
 
-            it('a rejoin still shows them when MeetHandleStalledLiveKitReconnect is disabled', async () => {
-                const params = createParams();
-                const { result } = renderHook(() => useMeetingConnection(params));
-
-                await act(() => result.current.performFullReconnection(RejoinReasonInfo.Other));
-
-                expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'all');
-            });
-
-            it('a connect passes on which ones its caller asks for, whatever MeetHandleStalledLiveKitReconnect', async () => {
-                useFlagMock.mockImplementation((name: string) => name === 'MeetHandleStalledLiveKitReconnect');
+            it('a connect passes on which ones its caller asks for', async () => {
                 const params = createParams();
                 const { result } = renderHook(() => useMeetingConnection(params));
 
@@ -1000,9 +954,7 @@ describe('useMeetingConnection', () => {
                 isOnline = true;
                 vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => isOnline);
                 vi.spyOn(Math, 'random').mockReturnValue(1);
-                useFlagMock.mockImplementation(
-                    (name: string) => name === 'MeetHandleStalledLiveKitReconnect' || name === 'MeetClientMetricsLog'
-                );
+                useFlagMock.mockImplementation((name: string) => name === 'MeetClientMetricsLog');
             });
             afterEach(() => {
                 vi.restoreAllMocks();
@@ -1244,27 +1196,6 @@ describe('useMeetingConnection', () => {
                 expect(params.reportMeetError).not.toHaveBeenCalled();
                 expect(mockMeetCoreClient.logUserRejoin).not.toHaveBeenCalled();
             });
-
-            it('makes one attempt, even offline, when MeetHandleStalledLiveKitReconnect is disabled', async () => {
-                useFlagMock.mockImplementation((name: string) => name === 'MeetClientMetricsLog');
-                isOnline = false;
-                mockGetAccessDetails.mockRejectedValue(offlineError);
-                const params = createParams();
-                const { result } = renderHook(() => useMeetingConnection(params));
-
-                const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
-
-                await expect(run).resolves.toBe('failed');
-                await act(() => vi.advanceTimersByTimeAsync(OFFLINE_GIVE_UP_MS));
-                expect(mockGetAccessDetails).toHaveBeenCalledTimes(1);
-                expect(mockDispatch).toHaveBeenCalledWith(setReconnectionFailed(true));
-                expect(mockMeetCoreClient.logUserRejoin).toHaveBeenCalledWith(
-                    expect.any(BigInt),
-                    1,
-                    RejoinReasonInfo.Other,
-                    false
-                );
-            });
         });
 
         describe('when the server keeps disconnecting right after each rejoin', () => {
@@ -1279,9 +1210,7 @@ describe('useMeetingConnection', () => {
 
             beforeEach(() => {
                 vi.useFakeTimers();
-                useFlagMock.mockImplementation(
-                    (name: string) => name === 'MeetHandleStalledLiveKitReconnect' || name === 'MeetClientMetricsLog'
-                );
+                useFlagMock.mockImplementation((name: string) => name === 'MeetClientMetricsLog');
             });
             afterEach(() => vi.useRealTimers());
 
@@ -1396,17 +1325,6 @@ describe('useMeetingConnection', () => {
                 result.current.isReconnectingRef.current = false;
 
                 await rejoinThreeTimesThirtySecondsApart(result);
-            });
-
-            it('has no limit when MeetHandleStalledLiveKitReconnect is disabled', async () => {
-                useFlagMock.mockImplementation((name: string) => name === 'MeetClientMetricsLog');
-                const params = createParams();
-                const { result } = renderHook(() => useMeetingConnection(params));
-                await rejoinThreeTimesThirtySecondsApart(result);
-
-                await expect(result.current.performFullReconnection(reason)).resolves.toBe('joined');
-                expect(mockGetAccessDetails).toHaveBeenCalledTimes(4);
-                expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
             });
         });
     });

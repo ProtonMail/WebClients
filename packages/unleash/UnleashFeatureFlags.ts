@@ -430,7 +430,6 @@ enum MeetFeatureFlag {
     MeetParticipantCountMismatch = 'MeetParticipantCountMismatch',
     MeetTranscription = 'MeetTranscription',
     MeetExtendedTelemetry = 'MeetExtendedTelemetry',
-    MeetHandleStalledLiveKitReconnect = 'MeetHandleStalledLiveKitReconnect',
     MeetJoinLeaveSoundsNotifications = 'MeetJoinLeaveSoundsNotifications',
 }
 

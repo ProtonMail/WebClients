@@ -21,15 +21,10 @@ const goOnline = () => {
     window.dispatchEvent(new Event('online'));
 };
 
-const startRun = (attempt: () => Promise<void>, options: Partial<Parameters<typeof runRejoinAttempts>[1]> = {}) => {
+const startRun = (attempt: () => Promise<void>) => {
     const controller = new AbortController();
     let settled = false;
-    const outcome = runRejoinAttempts(attempt, {
-        signal: controller.signal,
-        retryDelaysMs: REJOIN_RETRY_DELAYS_MS,
-        waitWhileOffline: true,
-        ...options,
-    }).finally(() => {
+    const outcome = runRejoinAttempts(attempt, controller.signal).finally(() => {
         settled = true;
     });
     return { outcome, controller, isSettled: () => settled };
@@ -234,18 +229,6 @@ describe('runRejoinAttempts', () => {
         goOnline();
 
         await expect(outcome).resolves.toEqual({ status: 'joined', attempts: 2 });
-        expect(vi.getTimerCount()).toBe(0);
-    });
-
-    it('without retry delays or offline waits, makes exactly one attempt, even while offline', async () => {
-        isOnline = false;
-        const attempt = vi.fn().mockRejectedValue(offlineError);
-
-        await expect(startRun(attempt, { retryDelaysMs: [], waitWhileOffline: false }).outcome).resolves.toEqual({
-            status: 'failed',
-            attempts: 1,
-            error: offlineError,
-        });
         expect(vi.getTimerCount()).toBe(0);
     });
 

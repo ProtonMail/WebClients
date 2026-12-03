@@ -221,7 +221,6 @@ export const useJoinFlow = ({
     const isMeetClientMetricsLogEnabled = useFlag('MeetClientMetricsLog');
     const meetJoinTelemetryEnabled = useFlag('MeetJoinTelemetry');
     const telemetryKillSwitchEnabled = useFlag('MeetQualityTelemetryKillSwitch');
-    const isHandleStalledLiveKitReconnectEnabled = useFlag('MeetHandleStalledLiveKitReconnect');
 
     const joinBlockedRef = useRef(false);
     const loadingStartTimeRef = useRef(0);
@@ -476,14 +475,11 @@ export const useJoinFlow = ({
     // Resolves false when meet-core could not be restarted (the direct client cannot be), as the join cannot go on.
     const logStartToJoinRoom = async () => {
         try {
-            if (isHandleStalledLiveKitReconnectEnabled) {
-                const outcome = await callMeetCoreOrRestart(meetCoreClient, () => meetCoreClient.logStartToJoinRoom(), {
-                    name: 'logStartToJoinRoom',
-                    reportMeetError,
-                });
-                return outcome !== 'stuck';
-            }
-            await meetCoreClient.logStartToJoinRoom();
+            const outcome = await callMeetCoreOrRestart(meetCoreClient, () => meetCoreClient.logStartToJoinRoom(), {
+                name: 'logStartToJoinRoom',
+                reportMeetError,
+            });
+            return outcome !== 'stuck';
         } catch (error) {
             reportMeetError('Failed to log start to join room', { context: { error } });
         }

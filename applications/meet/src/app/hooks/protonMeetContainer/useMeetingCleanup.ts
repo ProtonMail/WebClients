@@ -7,12 +7,11 @@ import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting'
 import { useMeetDispatch } from '@proton/meet/store/hooks';
 import { setJoinedRoom } from '@proton/meet/store/slices/connectionSlice';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
-import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { toMeetCoreErrorEnum } from '../../wasm/meetCoreError';
-import { MeetCoreRestartedError, leaveMeetingAndRestartIfBroken } from '../../wasm/meetCoreStallRecovery';
+import { leaveMeetingAndRestartIfBroken } from '../../wasm/meetCoreStallRecovery';
 import { useStableCallback } from '../useStableCallback';
 
 interface UseMeetingCleanupParams {
@@ -46,7 +45,6 @@ export const useMeetingCleanup = ({
     const room = useRoomContext();
     const meetCoreClient = useMeetCoreClient();
     const { reportMeetError } = useMeetErrorReporting();
-    const isHandleStalledLiveKitReconnectEnabled = useFlag('MeetHandleStalledLiveKitReconnect');
 
     const cleanupMeeting = useStableCallback(({ meetingEnded = false }: CleanupMeetingOptions = {}) => {
         cancelReconnection();
@@ -56,18 +54,10 @@ export const useMeetingCleanup = ({
         void room.disconnect();
         // Ending the meeting already closes meet-core's socket on the server side, so a leave would only fail.
         if (meetingEnded) {
-            if (isHandleStalledLiveKitReconnectEnabled) {
-                void meetCoreClient.restart().catch(noop);
-            }
+            void meetCoreClient.restart().catch(noop);
         } else {
-            const leave = isHandleStalledLiveKitReconnectEnabled
-                ? leaveMeetingAndRestartIfBroken(meetCoreClient, reportMeetError)
-                : meetCoreClient.leaveMeeting();
-            void leave.catch((error: unknown) => {
-                if (
-                    toMeetCoreErrorEnum(error) === MeetCoreErrorEnum.ParticipantNotFound ||
-                    error instanceof MeetCoreRestartedError
-                ) {
+            void leaveMeetingAndRestartIfBroken(meetCoreClient, reportMeetError).catch((error: unknown) => {
+                if (toMeetCoreErrorEnum(error) === MeetCoreErrorEnum.ParticipantNotFound) {
                     return;
                 }
                 reportMeetError('Failed to leave meeting', { context: { error } });

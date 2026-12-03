@@ -170,10 +170,6 @@ describe('rejoining from the Connection lost modal', () => {
 });
 
 describe('rejoining after an unexpected LiveKit disconnect', () => {
-    beforeEach(() => {
-        (useFlag as unknown as Mock).mockImplementation((flag: string) => flag === 'MeetHandleStalledLiveKitReconnect');
-    });
-
     it.each([
         ['no reason', undefined],
         ['SERVER_SHUTDOWN', DisconnectReason.SERVER_SHUTDOWN],
