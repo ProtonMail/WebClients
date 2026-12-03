@@ -1,5 +1,9 @@
 .upsell-banner {
-	background: linear-gradient(270deg, rgb(78 65 142 / 0.2) 0%, rgb(52 41 107 / 0.2) 100%);
+	background: linear-gradient(
+		270deg,
+		color-mix(in srgb, var(--gradient-banner-start) 20%, transparent) 0%,
+		color-mix(in srgb, var(--gradient-banner-end) 20%, transparent) 100%
+	);
 
 	.upsell-banner-icon {
 		color: var(--interaction-norm);

@@ -14,7 +14,9 @@
 
 .dropdown.leave-meeting-popup {
 	background-color: var(--transparent-background);
-	box-shadow: 0 4px 44px 0 rgb(0 0 0 / 0.35);
+
+	// `!important` to beat `.dropdown { box-shadow: none !important; }` in PageHeader.scss.
+	box-shadow: var(--shadow-lg) !important;
 	backdrop-filter: blur(14px);
 	border-color: var(--info-card-border);
 

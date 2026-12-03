@@ -21,7 +21,7 @@
 	}
 
 	&:hover {
-		color: white;
+		color: var(--text-norm);
 
 		.shield {
 			display: none !important;
