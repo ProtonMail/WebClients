@@ -344,6 +344,47 @@ describe('WebsocketConnection', () => {
     expect(connection.connect).toHaveBeenCalled()
   })
 
+  describe('token cache', () => {
+    let fetchRealtimeToken: { execute: ReturnType<typeof vi.fn> }
+
+    // As LoadDocument builds it: the token fetched alongside the meta, for the latest commit
+    const connectWithLoadedToken = () => {
+      connection.destroy()
+      documentState = new DocumentState({
+        entitlements: {} as DocumentEntitlements,
+        currentCommitId: 'commit-1',
+        realtimeConnectionToken: 'loaded-token',
+      } as DocumentStateValues)
+      fetchRealtimeToken = { execute: vi.fn().mockResolvedValue(ApiResult.ok({ token: 'fetched-token' })) }
+      connection = new WebsocketConnection(
+        documentState,
+        { onFailToGetToken: vi.fn(), onConnecting: vi.fn() } as unknown as WebsocketCallbacks,
+        fetchRealtimeToken as unknown as FetchRealtimeToken,
+        metricService,
+        { error: vi.fn(), info: vi.fn(), warn: vi.fn() } as unknown as LoggerInterface,
+        'proton-docs',
+        '0.0.0.0',
+      )
+    }
+
+    it('uses the token the document load fetched instead of fetching another', async () => {
+      connectWithLoadedToken()
+
+      const result = await connection.getTokenOrFailConnection()
+
+      expect(result.getValue().token).toBe('loaded-token')
+      expect(fetchRealtimeToken.execute).not.toHaveBeenCalled()
+    })
+
+    it('clears the token when the commit id changes', () => {
+      connectWithLoadedToken()
+
+      documentState.setProperty('currentCommitId', 'commit-2')
+
+      expect(connection.getCachedToken()).toBeUndefined()
+    })
+  })
+
   describe('getTokenOrFailConnection', () => {
     it('should call callbacks.onFailToGetToken if it fails', async () => {
       connection.destroy()

@@ -90,8 +90,10 @@ export class WebsocketConnection implements WebsocketConnectionInterface {
       }
     })
 
-    this.documentState.subscribeToProperty('currentCommitId', (commitId, oldCommitId) => {
-      if (commitId !== oldCommitId) {
+    // Subscribers are called at once with the current commit id, so compare with the token's own commit id, not the
+    // previous value, or the token cached above is cleared straight away
+    this.documentState.subscribeToProperty('currentCommitId', (commitId) => {
+      if (this.realtimeToken && commitId !== this.realtimeToken.commitId) {
         this.clearTokenCache()
       }
     })

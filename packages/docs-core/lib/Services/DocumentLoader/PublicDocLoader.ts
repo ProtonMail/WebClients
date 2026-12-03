@@ -83,7 +83,7 @@ export class PublicDocLoader implements DocLoaderInterface<PublicDocumentState> 
     const publicEditingEnabled = this.publicEditingEnabled()
     const { primaryAddressKeys, localID } = options ?? {}
 
-    const loadResult = await this.loadDocument.executePublic(nodeMeta, publicEditingEnabled, primaryAddressKeys)
+    const loadResult = await this.loadDocument.executePublic(nodeMeta, publicEditingEnabled, await primaryAddressKeys)
     if (loadResult.isFailed()) {
       this.logger.error('Failed to load document', loadResult.getError())
       this.statusObservers.forEach((observer) => {
