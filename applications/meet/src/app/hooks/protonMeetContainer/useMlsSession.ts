@@ -12,6 +12,7 @@ import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 
 import { CAPTIONS_AGENT_RETRY_DELAYS_MS } from '../../constants';
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { publishGroupKey } from '../../utils/groupKeyChanges';
 import { retry } from '../../utils/retry';
 import {
     setupAgentLeftEvent,
@@ -241,6 +242,7 @@ export const useMlsSession = ({
             const groupKeyData = await meetCoreClient.getGroupKey();
 
             currentKeyRef.current = groupKeyData.key;
+            publishGroupKey(groupKeyData.key, groupKeyData.epoch);
 
             await refreshMlsGroupState(groupKeyData.epoch);
 

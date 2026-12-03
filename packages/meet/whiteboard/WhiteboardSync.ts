@@ -140,7 +140,7 @@ const appendStrokePoints = (
 };
 
 export const createWhiteboardSync = (options: WhiteboardSyncOptions): WhiteboardSync => {
-    const { boardId, transport } = options;
+    const { transport } = options;
     const scene = new Map<string, ExcalidrawElement>();
     const sentVersions = new Map<string, number>();
     const previewIds = new Set<string>();
@@ -172,7 +172,7 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
             sentVersions.set(element.id, element.version);
         }
         for (const chunk of splitBySerializedSize(elements, maxUpdateElementBytes)) {
-            transport.send({ kind: 'update', boardId, elements: chunk }, 'reliable').catch(() => {
+            transport.send({ kind: 'update', elements: chunk }, 'reliable').catch(() => {
                 for (const element of chunk) {
                     if (sentVersions.get(element.id) === element.version) {
                         sentVersions.delete(element.id);
@@ -211,7 +211,7 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
         let fromIndex = activeStroke.sentPointCount;
         const newPoints = element.points.slice(fromIndex).map(([x, y]): [number, number] => [x, y]);
         for (const points of splitBySerializedSize(newPoints, maxStrokePointBytes)) {
-            sendLiveToHolders({ kind: 'stroke', boardId, id: element.id, version: element.version, fromIndex, points });
+            sendLiveToHolders({ kind: 'stroke', id: element.id, version: element.version, fromIndex, points });
             fromIndex += points.length;
         }
         activeStroke.sentPointCount = element.points.length;
@@ -219,7 +219,7 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
 
     const pointerThrottle = createThrottle(throttleMilliseconds, () => {
         if (pendingPointer) {
-            sendLiveToHolders({ kind: 'cursor', boardId, ...pendingPointer });
+            sendLiveToHolders({ kind: 'cursor', ...pendingPointer });
             pendingPointer = null;
         }
     });
@@ -325,7 +325,7 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
         if (holder === undefined) {
             return;
         }
-        sendWithoutRetry({ kind: 'syncRequest', boardId }, 'reliable', [holder]);
+        sendWithoutRetry({ kind: 'syncRequest' }, 'reliable', [holder]);
         syncRequestTimeout = setTimeout(() => askHolder(holders, position + 1), staleMilliseconds);
     };
 
@@ -351,13 +351,13 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
     const sendSnapshot = (requester: string) => {
         const chunks = splitBySerializedSize(getElements(), maxSnapshotElementBytes, WHITEBOARD_LIMITS.maxElements);
         for (const elements of chunks.length > 0 ? chunks : [[]]) {
-            sendWithoutRetry({ kind: 'snapshot', boardId, elements }, 'stream', [requester]);
+            sendWithoutRetry({ kind: 'snapshot', elements }, 'stream', [requester]);
         }
     };
 
     const handlePayload = (payload: string, sender: string) => {
         const event = parseWhiteboardEvent(payload);
-        if (!event || event.boardId !== boardId) {
+        if (!event) {
             return;
         }
         switch (event.kind) {
@@ -395,15 +395,8 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
 
     const unsubscribe = transport.onReceive(handlePayload);
     const sceneFingerprintInterval = setInterval(() => {
-        sendLiveToHolders({ kind: 'sceneFingerprint', boardId, fingerprint: getSceneFingerprint() });
+        sendLiveToHolders({ kind: 'sceneFingerprint', fingerprint: getSceneFingerprint() });
     }, staleMilliseconds);
-
-    for (const element of options.initialElements ?? []) {
-        scene.set(element.id, element);
-    }
-    if (scene.size > 0) {
-        updateThrottle.schedule();
-    }
 
     const isMissingSceneElements = (ids: ReadonlySet<string>) => {
         // Fewer ids than scene elements proves one is missing; otherwise blocked editor elements may pad the count.
@@ -464,7 +457,6 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
     };
 
     return {
-        boardId,
         getElements,
         attachEditor: (api) => {
             editor = api;
@@ -479,7 +471,6 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
         },
         requestSync,
         getDebugState: () => ({
-            boardId,
             elements: getElements().map((element) => ({
                 id: element.id,
                 type: element.type,

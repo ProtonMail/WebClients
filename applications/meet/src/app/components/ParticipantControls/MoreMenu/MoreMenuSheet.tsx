@@ -23,7 +23,7 @@ interface Props {
 }
 
 export const MoreMenuSheet = ({ onClose, toggles, actions, layout }: Props) => {
-    const { participants, chat, raiseHand, screenShare } = useMeetingActions();
+    const { participants, chat, raiseHand, screenShare, whiteboard } = useMeetingActions();
     const sheetRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
 
@@ -40,7 +40,7 @@ export const MoreMenuSheet = ({ onClose, toggles, actions, layout }: Props) => {
         onClose();
     };
 
-    const meetingActions: MoreMenuAction[] = [participants, chat, raiseHand, screenShare].filter(isTruthy);
+    const meetingActions: MoreMenuAction[] = [participants, chat, raiseHand, screenShare, whiteboard].filter(isTruthy);
 
     return (
         <SlideClosable onClose={onClose}>

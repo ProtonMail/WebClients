@@ -1,0 +1,121 @@
+import { useRoomContext } from '@livekit/components-react';
+import throttle from 'lodash/throttle';
+import { c } from 'ttag';
+
+import { useNotifications } from '@proton/app-context/useNotifications';
+import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting';
+import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
+import { SpotlightSources, setSpotlightSource } from '@proton/meet/store/slices/layoutSlice';
+import { selectParticipantName } from '@proton/meet/store/slices/participants/participantsSlice';
+import { closeWhiteboard, openWhiteboard, selectIsWhiteboardOpen } from '@proton/meet/store/slices/whiteboardSlice';
+import type { WhiteboardCollaboratorInfo } from '@proton/meet/whiteboard/types';
+import { SECOND } from '@proton/shared/lib/constants';
+
+import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { exposeWhiteboardDebug } from '../../dev/whiteboardDebug';
+import { getParticipantDisplayColorsByIdentity } from '../../utils/participantDisplayColors/getParticipantDisplayColorsByIdentity';
+import { resolveParticipantCanvasColor } from '../../utils/participantDisplayColors/resolveParticipantCanvasColor';
+import { createWhiteboardTransport } from './createWhiteboardTransport';
+import { WHITEBOARD_ATTRIBUTE, WHITEBOARD_HOLDER_VALUE, getRemoteWhiteboardHolders } from './whiteboardHolders';
+import {
+    endWhiteboardSession,
+    getWhiteboardSession,
+    loadWhiteboardModule,
+    setWhiteboardSession,
+} from './whiteboardSession';
+
+const BOARD_FULL_NOTICE_INTERVAL_MS = 5 * SECOND;
+
+export const useWhiteboardActions = () => {
+    const room = useRoomContext();
+    const store = useMeetStore();
+    const dispatch = useMeetDispatch();
+    const meetCoreClient = useMeetCoreClient();
+    const { reportMeetError } = useMeetErrorReporting();
+    const { createNotification } = useNotifications();
+
+    const publishWhiteboardAttribute = (value: typeof WHITEBOARD_HOLDER_VALUE | '') => {
+        room.localParticipant
+            .setAttributes({ [WHITEBOARD_ATTRIBUTE]: value })
+            .catch((error: unknown) => reportMeetError('Failed to publish the whiteboard presence', error));
+    };
+
+    const getCollaboratorInfo = (identity: string): WhiteboardCollaboratorInfo => {
+        const color = resolveParticipantCanvasColor(getParticipantDisplayColorsByIdentity(identity).profileColor);
+
+        return {
+            username: selectParticipantName(store.getState(), identity),
+            color: { background: color, stroke: color },
+        };
+    };
+
+    const notifyBoardFull = () => {
+        createNotification({
+            type: 'warning',
+            text: c('Info').t`The whiteboard is full. Delete some shapes to add new ones.`,
+        });
+    };
+
+    const handleOpenWhiteboard = async () => {
+        dispatch(openWhiteboard());
+        const isOpen = () => selectIsWhiteboardOpen(store.getState());
+
+        const whiteboardModule = await loadWhiteboardModule().catch((error: unknown) => {
+            if (isOpen()) {
+                reportMeetError('Failed to load the whiteboard', error);
+                createNotification({ type: 'error', text: c('Error').t`Whiteboard could not be opened. Try again.` });
+                dispatch(closeWhiteboard());
+            }
+            return null;
+        });
+        const isStartedByEarlierOpen = getWhiteboardSession() !== null;
+        if (!whiteboardModule || !isOpen() || isStartedByEarlierOpen) {
+            return;
+        }
+
+        const transport = createWhiteboardTransport({ room, meetCoreClient, reportMeetError });
+        const sync = whiteboardModule.createWhiteboardSync({
+            transport,
+            getRemoteHolders: () => getRemoteWhiteboardHolders(room),
+            getCollaboratorInfo,
+            onBoardFull: throttle(notifyBoardFull, BOARD_FULL_NOTICE_INTERVAL_MS, { trailing: false }),
+        });
+        exposeWhiteboardDebug();
+
+        setWhiteboardSession({
+            sync,
+            WhiteboardEditor: whiteboardModule.WhiteboardEditor,
+            dispose: () => {
+                sync.dispose();
+                transport.dispose();
+            },
+        });
+        publishWhiteboardAttribute(WHITEBOARD_HOLDER_VALUE);
+        sync.requestSync();
+    };
+
+    const handleCloseWhiteboard = () => {
+        endWhiteboardSession();
+        publishWhiteboardAttribute('');
+        dispatch(closeWhiteboard());
+    };
+
+    const handleRepublishWhiteboardPresence = () => {
+        if (!selectIsWhiteboardOpen(store.getState())) {
+            return;
+        }
+        publishWhiteboardAttribute(WHITEBOARD_HOLDER_VALUE);
+        getWhiteboardSession()?.sync.requestSync();
+    };
+
+    const handleShowWhiteboard = () => {
+        dispatch(setSpotlightSource(SpotlightSources.Whiteboard));
+    };
+
+    return {
+        openWhiteboard: handleOpenWhiteboard,
+        closeWhiteboard: handleCloseWhiteboard,
+        showWhiteboard: handleShowWhiteboard,
+        republishWhiteboardPresence: handleRepublishWhiteboardPresence,
+    };
+};

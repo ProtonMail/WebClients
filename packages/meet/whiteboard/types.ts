@@ -2,26 +2,28 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { AppState, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 
 export type WhiteboardEvent =
-    | { kind: 'update'; boardId: string; elements: ExcalidrawElement[] }
+    | { kind: 'update'; elements: ExcalidrawElement[] }
     | {
           kind: 'stroke';
-          boardId: string;
           id: string;
           version: number;
           fromIndex: number;
           points: [number, number][];
       }
-    | { kind: 'cursor'; boardId: string; x: number; y: number; tool: 'pointer' | 'laser'; button: 'up' | 'down' }
-    | { kind: 'sceneFingerprint'; boardId: string; fingerprint: number }
-    | { kind: 'syncRequest'; boardId: string }
-    | { kind: 'snapshot'; boardId: string; elements: ExcalidrawElement[] };
+    | { kind: 'cursor'; x: number; y: number; tool: 'pointer' | 'laser'; button: 'up' | 'down' }
+    | { kind: 'sceneFingerprint'; fingerprint: number }
+    | { kind: 'syncRequest' }
+    | { kind: 'snapshot'; elements: ExcalidrawElement[] };
 
 /** `stream` is a LiveKit byte stream: no 15 KB packet limit, and the only channel for addressed snapshots. */
 export type WhiteboardChannel = 'reliable' | 'unreliable' | 'stream';
 
 export interface WhiteboardTransport {
     send(event: WhiteboardEvent, channel: WhiteboardChannel, destinations?: string[]): Promise<void>;
-    /** `payload` is the decrypted JSON of one event, from a sender whose LiveKit identity matched its MLS sender. */
+    /**
+     * `payload` is the decrypted JSON of one event. `senderIdentity` is the LiveKit identity the encryption was bound
+     * to, not an MLS-verified sender: any meeting member holds the key.
+     */
     onReceive(handler: (payload: string, senderIdentity: string) => void): () => void;
 }
 
@@ -31,19 +33,15 @@ export interface WhiteboardCollaboratorInfo {
 }
 
 export interface WhiteboardSyncOptions {
-    boardId: string;
     transport: WhiteboardTransport;
-    /** Remote participants whose `whiteboard` attribute is this board, in any order. */
+    /** Remote participants who hold the board (a non-empty `whiteboard` attribute), in any order. */
     getRemoteHolders: () => string[];
     getCollaboratorInfo: (identity: string) => WhiteboardCollaboratorInfo;
-    /** Elements carried over from a board this participant left for this one, sent to the other holders. */
-    initialElements?: readonly ExcalidrawElement[];
     /** Called when the editor holds new shapes the live element cap kept out of the scene. */
     onBoardFull: () => void;
 }
 
 export interface WhiteboardDebugState {
-    boardId: string;
     elements: { id: string; type: string; version: number; isDeleted: boolean; pointCount?: number }[];
     sceneFingerprint: number;
     collaboratorIdentities: string[];
@@ -51,7 +49,6 @@ export interface WhiteboardDebugState {
 
 /** Lives for as long as the local participant holds the board, with or without the editor mounted. */
 export interface WhiteboardSync {
-    readonly boardId: string;
     getElements(): readonly ExcalidrawElement[];
     attachEditor(api: ExcalidrawImperativeAPI): void;
     detachEditor(): void;

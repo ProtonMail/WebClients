@@ -1,3 +1,4 @@
+import CopyPlugin from 'copy-webpack-plugin';
 import { config as dotenvConfig } from 'dotenv';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import path from 'node:path';
@@ -76,6 +77,14 @@ const result = (opts: WebpackEnvArguments): Configuration => {
         addDevEntry(config);
     }
 
+    // Excalidraw ships ESM with extensionless imports such as `roughjs/bin/rough`.
+    config.module?.rules?.push({
+        test: /\.js$/,
+        include: /[\\/]node_modules[\\/]@excalidraw[\\/]excalidraw[\\/]/,
+        resolve: { fullySpecified: false },
+        use: path.resolve(__dirname, 'webpack/excalidrawFontFallbackLoader.js'),
+    });
+
     return {
         ...config,
         resolve: {
@@ -92,6 +101,14 @@ const result = (opts: WebpackEnvArguments): Configuration => {
             ...config.plugins,
             new webpack.ProvidePlugin({
                 Buffer: [require.resolve('buffer'), 'Buffer'],
+            }),
+            new CopyPlugin({
+                patterns: [
+                    {
+                        from: path.join(path.dirname(require.resolve('@excalidraw/excalidraw')), 'fonts'),
+                        to: 'assets/excalidraw/fonts',
+                    },
+                ],
             }),
         ],
     };

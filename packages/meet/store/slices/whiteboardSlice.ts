@@ -4,40 +4,35 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { MeetState } from '../rootReducer';
 
 interface WhiteboardState {
-    remoteBoardId: string | null;
-    openBoardId: string | null;
+    isRemoteWhiteboardOpen: boolean;
+    isOpen: boolean;
 }
 
 const initialState: WhiteboardState = {
-    remoteBoardId: null,
-    openBoardId: null,
+    isRemoteWhiteboardOpen: false,
+    isOpen: false,
 };
 
 const slice = createSlice({
     name: 'whiteboard',
     initialState,
     reducers: {
-        setRemoteWhiteboardBoardId: (state, action: PayloadAction<string | null>) => {
-            state.remoteBoardId = action.payload;
+        setIsRemoteWhiteboardOpen: (state, action: PayloadAction<boolean>) => {
+            state.isRemoteWhiteboardOpen = action.payload;
         },
-        openWhiteboard: (state, action: PayloadAction<string>) => {
-            state.openBoardId = action.payload;
-        },
-        switchWhiteboardBoard: (state, action: PayloadAction<string>) => {
-            state.openBoardId = action.payload;
+        openWhiteboard: (state) => {
+            state.isOpen = true;
         },
         closeWhiteboard: (state) => {
-            state.openBoardId = null;
+            state.isOpen = false;
         },
         resetWhiteboard: () => initialState,
     },
 });
 
-export const { setRemoteWhiteboardBoardId, openWhiteboard, switchWhiteboardBoard, closeWhiteboard, resetWhiteboard } =
-    slice.actions;
+export const { setIsRemoteWhiteboardOpen, openWhiteboard, closeWhiteboard, resetWhiteboard } = slice.actions;
 
-export const selectRemoteWhiteboardBoardId = (state: MeetState) => state.whiteboard.remoteBoardId;
-export const selectOpenWhiteboardBoardId = (state: MeetState) => state.whiteboard.openBoardId;
-export const selectIsWhiteboardOpen = (state: MeetState) => state.whiteboard.openBoardId !== null;
+export const selectIsRemoteWhiteboardOpen = (state: MeetState) => state.whiteboard.isRemoteWhiteboardOpen;
+export const selectIsWhiteboardOpen = (state: MeetState) => state.whiteboard.isOpen;
 
 export const whiteboardReducer = { whiteboard: slice.reducer };

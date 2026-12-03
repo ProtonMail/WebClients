@@ -10,6 +10,7 @@ import {
     emitWaitingRoomJoinDecision,
     emitWaitingRoomJoinRequest,
 } from '../wasm/waitingRoomCallbacks';
+import { forgetGroupKey } from './groupKeyChanges';
 
 declare global {
     interface Window {
@@ -86,6 +87,7 @@ export const cleanupWasmDependencies = () => {
     window.agentLeftEvent = { on_agent_left: async () => {} };
 
     resetMeetCoreCallbacks();
+    forgetGroupKey();
 };
 
 export const setupWasmDependencies = ({

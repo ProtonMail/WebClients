@@ -2,6 +2,7 @@ import { useMeetSelector } from '@proton/meet/store/hooks';
 import {
     ParticipantsLayouts,
     SpotlightSources,
+    selectIsWhiteboardShown,
     selectParticipantsLayout,
     selectSpotlightSource,
 } from '@proton/meet/store/slices/layoutSlice';
@@ -9,6 +10,7 @@ import { selectIsScreenShare } from '@proton/meet/store/slices/screenShareStatus
 import { selectIsSideBarOpen } from '@proton/meet/store/slices/uiStateSlice';
 
 import { useIsLargerThanMd } from '../../hooks/useIsLargerThanMd';
+import { WhiteboardLayout } from '../Whiteboard/WhiteboardLayout';
 import { ParticipantGalleryLayout } from './Layouts/ParticipantGalleryLayout';
 import { ShareScreenLayout } from './Layouts/ShareScreenLayout';
 import { SpeakerLayout } from './Layouts/SpeakerLayout';
@@ -20,6 +22,11 @@ export const ParticipantsLayout = () => {
     const isScreenShare = useMeetSelector(selectIsScreenShare);
     const participantsLayout = useMeetSelector(selectParticipantsLayout);
     const spotlightSource = useMeetSelector(selectSpotlightSource);
+    const isWhiteboardShown = useMeetSelector(selectIsWhiteboardShown);
+
+    if (isWhiteboardShown) {
+        return <WhiteboardLayout />;
+    }
 
     if (participantsLayout === ParticipantsLayouts.Speaker) {
         return spotlightSource === SpotlightSources.ScreenShare && isScreenShare ? (

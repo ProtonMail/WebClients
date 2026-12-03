@@ -5,12 +5,14 @@ import { IcMeetChat } from '@proton/icons/icons/IcMeetChat';
 import { IcMeetHand } from '@proton/icons/icons/IcMeetHand';
 import { IcMeetParticipants } from '@proton/icons/icons/IcMeetParticipants';
 import { IcMeetScreenShare } from '@proton/icons/icons/IcMeetScreenShare';
+import { IcPenSquare } from '@proton/icons/icons/IcPenSquare';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { selectIsLocalScreenShare } from '@proton/meet/store/slices/screenShareStatusSlice';
 import { MeetingSideBars, toggleSideBarState } from '@proton/meet/store/slices/uiStateSlice';
 
 import { useMeetContext } from '../../../contexts/MeetContext';
 import { useRaiseHand } from '../../../hooks/bridges/useRaiseHand';
+import { useWhiteboardControl } from '../../../hooks/whiteboard/useWhiteboardControl';
 import type { MoreMenuAction } from './MoreMenuItems';
 
 export const useMeetingActions = () => {
@@ -18,6 +20,7 @@ export const useMeetingActions = () => {
     const { stopScreenShare, startScreenShare } = useMeetContext();
     const isSharing = useMeetSelector(selectIsLocalScreenShare);
     const { isHandRaised, toggleHand } = useRaiseHand();
+    const whiteboardControl = useWhiteboardControl();
 
     const participants: MoreMenuAction = {
         id: 'participants',
@@ -57,5 +60,14 @@ export const useMeetingActions = () => {
           }
         : undefined;
 
-    return { participants, chat, raiseHand, screenShare };
+    const whiteboard: MoreMenuAction | undefined = whiteboardControl.isAvailable
+        ? {
+              id: 'whiteboard',
+              Icon: IcPenSquare,
+              label: whiteboardControl.label,
+              onClick: whiteboardControl.onSelect,
+          }
+        : undefined;
+
+    return { participants, chat, raiseHand, screenShare, whiteboard };
 };

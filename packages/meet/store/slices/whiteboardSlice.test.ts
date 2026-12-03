@@ -12,8 +12,7 @@ import {
     closeWhiteboard,
     openWhiteboard,
     resetWhiteboard,
-    setRemoteWhiteboardBoardId,
-    switchWhiteboardBoard,
+    setIsRemoteWhiteboardOpen,
     whiteboardReducer,
 } from './whiteboardSlice';
 
@@ -24,62 +23,47 @@ const initialWhiteboard = reduceWhiteboard(undefined, { type: 'init' });
 const initialLayout = reduceLayout(undefined, { type: 'init' });
 
 describe('whiteboardSlice', () => {
-    it('keeps the remote holders board apart from the board it holds', () => {
-        const held = reduceWhiteboard(initialWhiteboard, openWhiteboard('board-a'));
+    it('keeps the board open when the last remote holder leaves', () => {
+        const following = reduceWhiteboard(initialWhiteboard, setIsRemoteWhiteboardOpen(true));
+        const held = reduceWhiteboard(following, openWhiteboard());
 
-        expect(reduceWhiteboard(held, setRemoteWhiteboardBoardId('board-b'))).toEqual({
-            remoteBoardId: 'board-b',
-            openBoardId: 'board-a',
+        expect(reduceWhiteboard(held, setIsRemoteWhiteboardOpen(false))).toEqual({
+            isRemoteWhiteboardOpen: false,
+            isOpen: true,
         });
     });
 
-    it('keeps the remote holders board on close', () => {
-        const following = reduceWhiteboard(initialWhiteboard, setRemoteWhiteboardBoardId('board-a'));
-        const held = reduceWhiteboard(following, openWhiteboard('board-a'));
+    it('keeps the remote holder on close', () => {
+        const following = reduceWhiteboard(initialWhiteboard, setIsRemoteWhiteboardOpen(true));
+        const held = reduceWhiteboard(following, openWhiteboard());
 
-        expect(reduceWhiteboard(held, closeWhiteboard())).toEqual({ remoteBoardId: 'board-a', openBoardId: null });
-    });
-
-    it('switches the board it holds to another one', () => {
-        const held = reduceWhiteboard(initialWhiteboard, openWhiteboard('board-b'));
-
-        expect(reduceWhiteboard(held, switchWhiteboardBoard('board-a')).openBoardId).toBe('board-a');
+        expect(reduceWhiteboard(held, closeWhiteboard())).toEqual({ isRemoteWhiteboardOpen: true, isOpen: false });
     });
 
     it('resets to no board', () => {
-        const following = reduceWhiteboard(initialWhiteboard, setRemoteWhiteboardBoardId('board-a'));
-        const held = reduceWhiteboard(following, openWhiteboard('board-a'));
+        const following = reduceWhiteboard(initialWhiteboard, setIsRemoteWhiteboardOpen(true));
+        const held = reduceWhiteboard(following, openWhiteboard());
 
-        expect(reduceWhiteboard(held, resetWhiteboard())).toEqual({ remoteBoardId: null, openBoardId: null });
+        expect(reduceWhiteboard(held, resetWhiteboard())).toEqual({ isRemoteWhiteboardOpen: false, isOpen: false });
     });
 });
 
 describe('layoutSlice whiteboard spotlight', () => {
     it('opening the board spotlights it in the speaker layout', () => {
-        const state = reduceLayout(initialLayout, openWhiteboard('board-a'));
+        const state = reduceLayout(initialLayout, openWhiteboard());
 
         expect(state.spotlightSource).toBe(SpotlightSources.Whiteboard);
         expect(state.participantsLayout).toBe(ParticipantsLayouts.Speaker);
     });
 
-    it.each([
-        ['shown', SpotlightSources.Whiteboard],
-        ['hidden behind a screen share', SpotlightSources.ScreenShare],
-    ])('switching a board %s leaves the spotlight and layout as they are', (_, spotlightSource) => {
-        const opened = reduceLayout(initialLayout, openWhiteboard('board-b'));
-        const before = reduceLayout(opened, setSpotlightSource(spotlightSource));
-
-        expect(reduceLayout(before, switchWhiteboardBoard('board-a'))).toEqual(before);
-    });
-
     it('closing the board moves a whiteboard spotlight back to the active speaker', () => {
-        const shown = reduceLayout(initialLayout, openWhiteboard('board-a'));
+        const shown = reduceLayout(initialLayout, openWhiteboard());
 
         expect(reduceLayout(shown, closeWhiteboard()).spotlightSource).toBe(SpotlightSources.ActiveSpeaker);
     });
 
     it('closing the board leaves a screen share spotlight alone', () => {
-        const opened = reduceLayout(initialLayout, openWhiteboard('board-a'));
+        const opened = reduceLayout(initialLayout, openWhiteboard());
         const screenShare = reduceLayout(opened, setSpotlightSource(SpotlightSources.ScreenShare));
 
         expect(reduceLayout(screenShare, closeWhiteboard()).spotlightSource).toBe(SpotlightSources.ScreenShare);
@@ -87,7 +71,7 @@ describe('layoutSlice whiteboard spotlight', () => {
 
     it('a screen share that stops leaves a whiteboard spotlight alone', () => {
         const sharing = reduceLayout(initialLayout, setParticipantScreenShare('remote'));
-        const whiteboardShown = reduceLayout(sharing, openWhiteboard('board-a'));
+        const whiteboardShown = reduceLayout(sharing, openWhiteboard());
 
         expect(reduceLayout(whiteboardShown, setParticipantScreenShare(null)).spotlightSource).toBe(
             SpotlightSources.Whiteboard
@@ -103,14 +87,14 @@ describe('layoutSlice whiteboard spotlight', () => {
     });
 
     it('closing the board returns a gallery user to the gallery', () => {
-        const shown = reduceLayout(initialLayout, openWhiteboard('board-a'));
+        const shown = reduceLayout(initialLayout, openWhiteboard());
 
         expect(reduceLayout(shown, closeWhiteboard()).participantsLayout).toBe(ParticipantsLayouts.Gallery);
     });
 
     it('a board opened and closed during a screen share still returns to the gallery when the share stops', () => {
         const sharing = reduceLayout(initialLayout, setParticipantScreenShare('remote'));
-        const shown = reduceLayout(sharing, openWhiteboard('board-a'));
+        const shown = reduceLayout(sharing, openWhiteboard());
         const closed = reduceLayout(shown, closeWhiteboard());
 
         expect(reduceLayout(closed, setParticipantScreenShare(null)).participantsLayout).toBe(
@@ -119,7 +103,7 @@ describe('layoutSlice whiteboard spotlight', () => {
     });
 
     it('a layout the user picks while the board is shown is kept on close', () => {
-        const shown = reduceLayout(initialLayout, openWhiteboard('board-a'));
+        const shown = reduceLayout(initialLayout, openWhiteboard());
         const picked = reduceLayout(shown, setParticipantsLayout(ParticipantsLayouts.Speaker));
 
         expect(reduceLayout(picked, closeWhiteboard()).participantsLayout).toBe(ParticipantsLayouts.Speaker);
@@ -128,7 +112,7 @@ describe('layoutSlice whiteboard spotlight', () => {
 
 describe('layoutSlice layout after the board closes', () => {
     const galleryWithNoBoard = initialLayout;
-    const boardInSpotlightWithSavedLayout = reduceLayout(galleryWithNoBoard, openWhiteboard('board-a'));
+    const boardInSpotlightWithSavedLayout = reduceLayout(galleryWithNoBoard, openWhiteboard());
     const boardOpenWithAnotherSpotlight = reduceLayout(
         boardInSpotlightWithSavedLayout,
         setSpotlightSource(SpotlightSources.ActiveSpeaker)
@@ -146,7 +130,7 @@ describe('layoutSlice layout after the board closes', () => {
     };
 
     const events = {
-        openWhiteboard: [openWhiteboard('board-a')],
+        openWhiteboard: [openWhiteboard()],
         showWhiteboard: [setSpotlightSource(SpotlightSources.Whiteboard)],
         spotlightActiveSpeaker: [setSpotlightSource(SpotlightSources.ActiveSpeaker)],
         pickGallery: [setParticipantsLayout(ParticipantsLayouts.Gallery)],
