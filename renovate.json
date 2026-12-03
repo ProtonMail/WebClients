@@ -180,6 +180,11 @@
             "groupName": "ignore drive-test-metrics",
             "matchPackageNames": ["drive/qa/drive-test-metrics"],
             "enabled": false
+        },
+        {
+            "description": "Changes under the Drive paths of the root FLANDERS.md need a Drive web team (@drive/web) approval. Kept in their own MR so they don't block the non-major group. Kept last so it wins over the other groups for these files.",
+            "groupName": "Drive",
+            "matchFileNames": ["applications/drive/**", "packages/drive/**", "tests/drive/**", "ci/jobs/e2e/drive/**"]
         }
     ]
 }
