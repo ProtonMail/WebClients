@@ -9,7 +9,7 @@ export function createWhatsNewMessages(): Pick<SheetsMessages, 'whatsNew'> {
       close: c('sheets_2025:Spreadsheet whats new').t`Close`,
       quickStatsTitle: c('sheets_2025:Spreadsheet whats new').t`Quick stats for your selection`,
       quickStatsDescription: c('sheets_2025:Spreadsheet whats new')
-        .t`Select cells to see their sum, average and count at the bottom of the sheet.`,
+        .t`Select cells to see their sum, average, and count at the bottom of the sheet.`,
     },
   }
 }
