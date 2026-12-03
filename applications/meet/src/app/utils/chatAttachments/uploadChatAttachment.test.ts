@@ -4,19 +4,26 @@ import { MemberRole, NodeType, NodeWithSameNameExistsValidationError, Validation
 import { DAY } from '@proton/shared/lib/constants';
 
 import { getChatFilesFolderUidStorageKey } from './chatFilesFolderStorageKey';
-import { trashChatAttachment, uploadChatAttachment } from './uploadChatAttachment';
+import { trashChatAttachment, trashExpiredChatAttachments, uploadChatAttachment } from './uploadChatAttachment';
 
 const mocks = vi.hoisted(() => ({
     resolveDriveFolderUid: vi.fn(),
+    findDriveFolderUidAtPath: vi.fn(),
     generateThumbnail: vi.fn(),
     getFileUploader: vi.fn(),
     getAvailableName: vi.fn(),
     shareNode: vi.fn(),
     unshareNode: vi.fn(),
     trashNodes: vi.fn(),
+    iterateFolderChildrenNodeUids: vi.fn(),
+    iterateNodes: vi.fn(),
+    getSharingInfo: vi.fn(),
 }));
 
-vi.mock('../drive/driveFolder', () => ({ resolveDriveFolderUid: mocks.resolveDriveFolderUid }));
+vi.mock('../drive/driveFolder', () => ({
+    resolveDriveFolderUid: mocks.resolveDriveFolderUid,
+    findDriveFolderUidAtPath: mocks.findDriveFolderUidAtPath,
+}));
 
 vi.mock('@proton/drive/public/thumbnails', () => ({ generateThumbnail: mocks.generateThumbnail }));
 
@@ -28,6 +35,9 @@ vi.mock('@proton/drive/sdk', async (importOriginal) => ({
         shareNode: mocks.shareNode,
         unshareNode: mocks.unshareNode,
         trashNodes: mocks.trashNodes,
+        iterateFolderChildrenNodeUids: mocks.iterateFolderChildrenNodeUids,
+        iterateNodes: mocks.iterateNodes,
+        getSharingInfo: mocks.getSharingInfo,
     }),
 }));
 
@@ -226,6 +236,131 @@ describe('trashChatAttachment', () => {
         trashResults({ uid: 'node-1', ok: false, error: new ValidationError('Node not found', 2501) });
 
         await trashChatAttachment('node-1', report);
+
+        expect(report).not.toHaveBeenCalled();
+    });
+});
+
+describe('trashExpiredChatAttachments', () => {
+    const linkExpirations = new Map<string, Date | undefined>();
+
+    const file = (uid: string, ageInDays: number, extra: object = {}) => ({
+        uid,
+        type: NodeType.File,
+        creationTime: new Date(NOW.getTime() - ageInDays * DAY),
+        isSharedByUrl: false,
+        ...extra,
+    });
+
+    const linkedFile = (uid: string, ageInDays: number, linkExpiresInDays: number | undefined, extra: object = {}) => {
+        linkExpirations.set(
+            uid,
+            linkExpiresInDays === undefined ? undefined : new Date(NOW.getTime() + linkExpiresInDays * DAY)
+        );
+        return file(uid, ageInDays, { isSharedByUrl: true, ...extra });
+    };
+
+    const listFolder = (...nodes: ({ uid: string } | { missingUid: string })[]) => {
+        mocks.iterateFolderChildrenNodeUids.mockImplementation(async function* () {
+            yield* nodes.map((node) => ('uid' in node ? node.uid : node.missingUid));
+        });
+        mocks.iterateNodes.mockImplementation(async function* () {
+            yield* nodes;
+        });
+    };
+
+    const sweep = (signal = new AbortController().signal) => trashExpiredChatAttachments({ signal, report });
+
+    beforeEach(() => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(NOW);
+        mocks.findDriveFolderUidAtPath.mockResolvedValue('folder-1');
+        mocks.getSharingInfo.mockImplementation(async (uid: string) => ({
+            urlAccess: { expirationTime: linkExpirations.get(uid) },
+        }));
+        trashResults();
+    });
+
+    afterEach(() => {
+        linkExpirations.clear();
+        vi.useRealTimers();
+        vi.clearAllMocks();
+    });
+
+    it('trashes only the files whose public link has expired', async () => {
+        listFolder(
+            linkedFile('expired-1', 9, -2),
+            linkedFile('expired-2', 30, -23),
+            linkedFile('link-extended', 30, 5),
+            linkedFile('link-without-expiry', 30, undefined),
+            linkedFile('recent', 2, 5),
+            file('no-link', 30),
+            file('folder', 30, { type: NodeType.Folder, isSharedByUrl: true }),
+            linkedFile('trashed', 30, -23, { trashTime: new Date() }),
+            { missingUid: 'gone' }
+        );
+
+        await sweep();
+
+        expect(mocks.trashNodes).toHaveBeenCalledTimes(1);
+        expect(mocks.trashNodes).toHaveBeenCalledWith(['expired-1', 'expired-2'], expect.any(AbortSignal));
+        expect(mocks.getSharingInfo).not.toHaveBeenCalledWith('no-link');
+        expect(mocks.getSharingInfo).not.toHaveBeenCalledWith('recent');
+        expect(report).not.toHaveBeenCalled();
+    });
+
+    it('sweeps only the folder at My files/Proton Meet/Chat files, never a remembered one the user may have renamed or moved', async () => {
+        listFolder(linkedFile('expired', 9, -2));
+        const controller = new AbortController();
+
+        await sweep(controller.signal);
+
+        expect(mocks.findDriveFolderUidAtPath).toHaveBeenCalledWith(['Proton Meet', 'Chat files'], controller.signal);
+        expect(mocks.resolveDriveFolderUid).not.toHaveBeenCalled();
+        expect(mocks.iterateFolderChildrenNodeUids).toHaveBeenCalledWith('folder-1', undefined, controller.signal);
+    });
+
+    it('still trashes the other expired files when reading one file’s link fails', async () => {
+        listFolder(linkedFile('expired-1', 9, -2), linkedFile('unreadable', 9, -2), linkedFile('expired-2', 9, -2));
+        mocks.getSharingInfo.mockImplementation(async (uid: string) => {
+            if (uid === 'unreadable') {
+                throw new TypeError('No address found');
+            }
+            return { urlAccess: { expirationTime: linkExpirations.get(uid) } };
+        });
+
+        await sweep();
+
+        expect(mocks.trashNodes).toHaveBeenCalledWith(['expired-1', 'expired-2'], expect.any(AbortSignal));
+        expect(report).toHaveBeenCalledTimes(1);
+        expect(report).toHaveBeenCalledWith('Failed to trash expired chat attachments', {
+            context: { errorName: 'TypeError', errorCode: undefined },
+        });
+    });
+
+    it('does nothing when there is no chat files folder or nothing has expired', async () => {
+        mocks.findDriveFolderUidAtPath.mockResolvedValueOnce(undefined);
+        await sweep();
+
+        listFolder(linkedFile('live', 9, 1));
+        await sweep();
+
+        expect(mocks.trashNodes).not.toHaveBeenCalled();
+    });
+
+    it('reports an unexpected failure without throwing, and stays silent once aborted', async () => {
+        mocks.findDriveFolderUidAtPath.mockRejectedValueOnce(new TypeError('boom'));
+        await expect(sweep()).resolves.toBeUndefined();
+
+        expect(report).toHaveBeenCalledWith('Failed to trash expired chat attachments', {
+            context: { errorName: 'TypeError', errorCode: undefined },
+        });
+
+        report.mockClear();
+        const controller = new AbortController();
+        controller.abort();
+        mocks.findDriveFolderUidAtPath.mockRejectedValueOnce(new TypeError('aborted'));
+        await sweep(controller.signal);
 
         expect(report).not.toHaveBeenCalled();
     });

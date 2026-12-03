@@ -15,7 +15,7 @@ import {
     selectSideBarState,
     toggleSideBarState,
 } from '@proton/meet/store/slices/uiStateSlice';
-import type { MeetChatMessage } from '@proton/meet/types/types';
+import type { MeetChatAttachment, MeetChatMessage } from '@proton/meet/types/types';
 import { isParticipantMentioned } from '@proton/meet/utils/mentions/mentionToken';
 import placeholder from '@proton/styles/assets/img/meet/chat-empty-state.png';
 import placeholderSearch from '@proton/styles/assets/img/meet/search-empty-state.png';
@@ -95,14 +95,14 @@ export const Chat = () => {
         resetNewMessages();
     };
 
-    const sendRootMessage = (message: string) => {
+    const sendRootMessage = (message: string, attachment?: MeetChatAttachment) => {
         const el = scrollRef.current;
         if (el) {
             el.scrollTop = el.scrollHeight;
         }
         wasAtBottomRef.current = true;
         resetNewMessages();
-        return sendMessage(message);
+        return sendMessage(message, undefined, attachment);
     };
 
     const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
@@ -190,9 +190,12 @@ export const Chat = () => {
         !isSearchOn || !searchExpression
             ? meetingRoomUpdates
             : meetingRoomUpdates.filter((item) => {
-                  const message = (item as MeetChatMessage)?.message;
+                  const { message, attachment } = item as MeetChatMessage;
 
-                  return !!message && toMessagePlainText(message).toLowerCase().includes(lowerCaseSearchExpression);
+                  return (
+                      (!!message || !!attachment) &&
+                      toMessagePlainText(message, attachment).toLowerCase().includes(lowerCaseSearchExpression)
+                  );
               });
 
     // Group thread replies under their root message. A reply carries the thread `topicId` (which

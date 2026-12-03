@@ -22,6 +22,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { PublishableDataTypes } from '../../types';
+import { isShareUrl } from '../../utils/chatAttachments/attachmentLink';
 import { clampChatMessageLength } from '../../utils/clampChatMessageLength';
 import { decryptMessageWithRetry } from '../../utils/decryptMessageWithRetry';
 import { isSingleGrapheme } from '../../utils/isSingleGrapheme';
@@ -110,15 +111,21 @@ export const useChat = () => {
                     return;
                 }
 
-                if (!event.text) {
+                const text = event.text ?? '';
+                if (text && (!isValidMessageString(text) || text.length > 50000)) {
                     return;
                 }
 
-                if (!isValidMessageString(event.text) || event.text.length === 0 || event.text.length > 50000) {
+                const attachment =
+                    event.attachment && isShareUrl(event.attachment.url)
+                        ? { url: event.attachment.url, expires: event.attachment.expires }
+                        : undefined;
+
+                if (!text && !attachment) {
                     return;
                 }
 
-                const sanitizedMessage = escape(clampChatMessageLength(event.text));
+                const sanitizedMessage = escape(clampChatMessageLength(text));
 
                 // A reply carries the thread `topic_id` (which points at the root message id) and is
                 // therefore not a root message of its own thread.
@@ -159,6 +166,7 @@ export const useChat = () => {
                     identity: mlsSenderId,
                     seen,
                     message: sanitizedMessage,
+                    attachment,
                     type: 'message',
                     inReplyToId: event.in_reply_to_id,
                     topicId: event.topic_id,

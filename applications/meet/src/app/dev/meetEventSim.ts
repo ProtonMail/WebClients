@@ -35,6 +35,7 @@ import {
 import { addParticipantRecording, removeParticipantRecording } from '@proton/meet/store/slices/recordingStatusSlice';
 import { selectParticipantCountMismatch, setParticipantCountMismatch } from '@proton/meet/store/slices/uiStateSlice';
 import type { MeetState } from '@proton/meet/store/store';
+import type { MeetChatAttachment } from '@proton/meet/types/types';
 import { ParticipantCapabilityPermission, ParticipantEvent } from '@proton/meet/types/types';
 import { SECOND } from '@proton/shared/lib/constants';
 
@@ -77,8 +78,8 @@ interface MeetEventSim {
     reaction(emoji?: string, name?: string): void;
     recordingStarted(): void;
     recordingStopped(): void;
-    chatMessage(name?: string, message?: string, replyToId?: string): void;
-    sendChatMessage(message?: string): Promise<boolean>;
+    chatMessage(name?: string, message?: string, replyToId?: string, attachment?: MeetChatAttachment): void;
+    sendChatMessage(message?: string, attachment?: MeetChatAttachment): Promise<boolean>;
     setLocalParticipantHost(isHost?: boolean): boolean;
     setWebsocketReconnecting(isReconnecting?: boolean): void;
     setHiddenParticipants(count: number): boolean;
@@ -120,7 +121,7 @@ const getMeetCoreWebSocketState = async (meetCoreClient: MeetCoreClient): Promis
 
 interface MeetEventSimOptions {
     dispatch: Dispatch<UnknownAction>;
-    sendMessage: (content: string) => Promise<boolean>;
+    sendMessage: (content: string, replyOptions?: undefined, attachment?: MeetChatAttachment) => Promise<boolean>;
     getState: () => MeetState;
     subscribe: (listener: () => void) => () => void;
     room: Room;
@@ -243,7 +244,7 @@ export const initMeetEventSim = ({
             dispatch(removeParticipantRecording(SIM_RECORDING_IDENTITY));
         },
 
-        chatMessage(name = 'Simulated User', message = 'Simulated message', replyToId) {
+        chatMessage(name = 'Simulated User', message = 'Simulated message', replyToId, attachment) {
             const identity = nextIdentity();
             dispatch(mergeParticipantDecryptedNameMap({ [identity]: name }));
             dispatch(
@@ -252,6 +253,7 @@ export const initMeetEventSim = ({
                         id: `sim-msg-${identity}`,
                         identity,
                         message,
+                        attachment,
                         timestamp: Date.now(),
                         type: 'message',
                         topicId: replyToId,
@@ -261,8 +263,8 @@ export const initMeetEventSim = ({
             );
         },
 
-        sendChatMessage(message = 'Simulated message') {
-            return sendMessage(message);
+        sendChatMessage(message = 'Simulated message', attachment) {
+            return sendMessage(message, undefined, attachment);
         },
 
         // Only overrides the local entry in the store: the next participant list fetch restores the server value.

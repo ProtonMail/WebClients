@@ -28,6 +28,7 @@ import { useMeetingTelemetry } from '../hooks/telemetry/useMeetingTelemetry';
 import { useConnectionStatus } from '../hooks/useConnectionStatus/useConnectionStatus';
 import { useStableCallback } from '../hooks/useStableCallback';
 import { clearAttachmentStore } from '../utils/chatAttachments/attachmentStore';
+import { clearChatUploads } from '../utils/chatAttachments/uploadStore';
 
 const DebugOverlay = lazy(() =>
     import(/* webpackChunkName: "DebugOverlay" */ '../components/DebugOverlay/DebugOverlay').then(
@@ -112,6 +113,7 @@ export const MeetContainer = ({
         return () => {
             dispatch(resetMeetingState());
             clearAttachmentStore();
+            clearChatUploads();
         };
     }, [dispatch]);
 

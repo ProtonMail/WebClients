@@ -53,6 +53,32 @@ const createChildFolder = async (
     }
 };
 
+const walkFolderPath = async (
+    drive: ProtonDriveClient,
+    path: string[],
+    create: boolean,
+    signal?: AbortSignal
+): Promise<string | undefined> => {
+    const root = await drive.getMyFilesRootFolder();
+    let currentUid = root.uid;
+
+    for (const name of path) {
+        const existing = await findChildFolderUid(drive, currentUid, name, signal);
+
+        if (!existing && !create) {
+            return undefined;
+        }
+
+        currentUid = existing ?? (await createChildFolder(drive, currentUid, name, signal));
+    }
+
+    return currentUid;
+};
+
+/** Only the folder at exactly this path under My files, never one remembered from before a rename or move. */
+export const findDriveFolderUidAtPath = (path: string[], signal?: AbortSignal) =>
+    walkFolderPath(getDrive(), path, false, signal);
+
 interface ResolveParams {
     path: string[];
     storageKey: string;
@@ -93,20 +119,11 @@ export async function resolveDriveFolderUid({
         removeItem(storageKey);
     }
 
-    const root = await drive.getMyFilesRootFolder();
-    let currentUid = root.uid;
+    const folderUid = await walkFolderPath(drive, path, create, signal);
 
-    for (const name of path) {
-        const existing = await findChildFolderUid(drive, currentUid, name, signal);
-
-        if (!existing && !create) {
-            return undefined;
-        }
-
-        currentUid = existing ?? (await createChildFolder(drive, currentUid, name, signal));
+    if (folderUid) {
+        setItem(storageKey, folderUid);
     }
 
-    setItem(storageKey, currentUid);
-
-    return currentUid;
+    return folderUid;
 }

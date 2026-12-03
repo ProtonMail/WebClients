@@ -3878,6 +3878,9 @@ importers:
       '@proton/features':
         specifier: workspace:^
         version: link:../../packages/features
+      '@proton/file-preview':
+        specifier: workspace:^
+        version: link:../../packages/file-preview
       '@proton/hooks':
         specifier: workspace:^
         version: link:../../packages/hooks

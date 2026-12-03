@@ -4,9 +4,11 @@ import { ApiContext } from '@proton/app-context/apiContext';
 
 import { GuestDriveApiContext } from '../../contexts/GuestDriveApiContext';
 import { useInitDrive } from '../../hooks/useInitDrive';
+import { useTrashExpiredChatAttachments } from '../../hooks/useTrashExpiredChatAttachments';
 
 const DriveInitializer = () => {
     useInitDrive();
+    useTrashExpiredChatAttachments();
 
     return null;
 };

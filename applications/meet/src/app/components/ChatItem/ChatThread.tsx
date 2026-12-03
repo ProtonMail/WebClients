@@ -13,7 +13,7 @@ import {
     setChatThreadReplyDraft,
 } from '@proton/meet/store/slices/chatAndReactionsSlice';
 import { selectChatFocusedMessageId } from '@proton/meet/store/slices/uiStateSlice';
-import type { MeetChatMessage } from '@proton/meet/types/types';
+import type { MeetChatAttachment, MeetChatMessage } from '@proton/meet/types/types';
 import { isChatThreadExpanded } from '@proton/meet/utils/isChatThreadExpanded';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { MotionModeSetting } from '@proton/theme/constants';
@@ -108,11 +108,15 @@ export const ChatThread = ({ rootMessage, replies, meetingName, isRootMissing = 
         dispatch(setChatThreadExpanded({ messageId: rootMessage.id, expanded: value }));
     };
 
-    const handleReply = (message: string) =>
-        sendMessage(message, {
-            replyToId: rootMessage.id,
-            topicId,
-        });
+    const handleReply = (message: string, attachment?: MeetChatAttachment) =>
+        sendMessage(
+            message,
+            {
+                replyToId: rootMessage.id,
+                topicId,
+            },
+            attachment
+        );
 
     const handleReplyClick = () => {
         setExpanded(true);

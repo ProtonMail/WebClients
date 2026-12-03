@@ -50,7 +50,7 @@ export const useChatAnnouncements = () => {
                 continue;
             }
 
-            const plainTextMessage = toMessagePlainText(message.message);
+            const plainTextMessage = toMessagePlainText(message.message, message.attachment);
             const senderName = nameMap[message.identity];
 
             announce(

@@ -433,6 +433,75 @@ describe('useChat', () => {
             expect(getMessages(store)).toEqual([]);
         });
 
+        describe('attachments', () => {
+            const attachment = { url: 'https://drive.proton.me/urls/ABC123#pw', expires: 1_800_000_000 };
+
+            const receive = async (fields: Partial<ChatIncomingEventInfoData>) => {
+                const room = createMockRoom();
+                useRoomContextMock.mockReturnValue(room);
+
+                const event = {
+                    kind: ChatEventKind.Message,
+                    id: 'msg-1',
+                    sender_participant_id: SENDER,
+                    received_at_ms: 1_000n,
+                    ...fields,
+                } as ChatIncomingEventInfoData;
+
+                const store = createStore();
+                const client = createMeetCoreClient({ decodeChat: vi.fn().mockResolvedValue(event) });
+
+                renderHook(() => useChat(), { wrapper: createWrapper(store, client) });
+
+                await act(async () => {
+                    await getDataReceivedHandler(room)(encode({ type: 'message' }), participant);
+                });
+
+                return getMessages(store);
+            };
+
+            it('should add a message that carries only an attachment', async () => {
+                expect(await receive({ attachment })).toEqual([
+                    expect.objectContaining({ id: 'msg-1', message: '', attachment }),
+                ]);
+            });
+
+            it('should add a message with both text and an attachment', async () => {
+                expect(await receive({ text: 'Here is the deck', attachment })).toEqual([
+                    expect.objectContaining({ id: 'msg-1', message: 'Here is the deck', attachment }),
+                ]);
+            });
+
+            it('should store a share link built on another host as is', async () => {
+                const testEnvironmentAttachment = {
+                    url: 'https://drive.lawrence.proton.black/urls/ABCDEFGHIJ#abcdefghijkl',
+                    expires: 1_800_000_000,
+                };
+
+                expect(await receive({ attachment: testEnvironmentAttachment })).toEqual([
+                    expect.objectContaining({ attachment: testEnvironmentAttachment }),
+                ]);
+            });
+
+            it('should drop a message whose only content is an attachment that is not a share link', async () => {
+                expect(
+                    await receive({
+                        attachment: { url: 'http://drive.proton.me/urls/ABC123#pw', expires: 1_800_000_000 },
+                    })
+                ).toEqual([]);
+            });
+
+            it('should keep the text and drop an attachment that is not a share link', async () => {
+                const [message] = await receive({
+                    text: 'Hello',
+                    attachment: { url: 'https://drive.proton.me/urls/ABC123', expires: 1_800_000_000 },
+                });
+
+                expect(message).toEqual(expect.objectContaining({ message: 'Hello' }));
+                expect(message.attachment).toBeUndefined();
+            });
+        });
+
         it('should remove a reaction for an unreact event', async () => {
             const room = createMockRoom();
             useRoomContextMock.mockReturnValue(room);

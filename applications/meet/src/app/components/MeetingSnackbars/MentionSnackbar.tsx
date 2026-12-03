@@ -6,7 +6,7 @@ import type { MeetChatMessage } from '@proton/meet/types/types';
 
 import { CloseButton } from '../../atoms/CloseButton/CloseButton';
 import { useParticipantDisplayColors } from '../../hooks/useParticipantDisplayColors';
-import { MessageSegments } from '../MessageSegments/MessageSegments';
+import { ChatMessageSnackbarBody } from './ChatMessageSnackbarBody';
 import { MeetingSnackbarCard } from './MeetingSnackbarCard';
 import { MeetingSnackbarContent } from './MeetingSnackbarContent';
 
@@ -44,7 +44,7 @@ export const MentionSnackbar = ({ message, onClose, onOpen }: Props) => {
                     // translator: full sentence is "<participant name> mentioned you"
                     c('Info').jt`${senderNameNode} mentioned you`
                 }
-                body={<MessageSegments message={message.message} />}
+                body={<ChatMessageSnackbarBody message={message} />}
             />
 
             <CloseButton onClose={onClose} className="ml-auto" />
