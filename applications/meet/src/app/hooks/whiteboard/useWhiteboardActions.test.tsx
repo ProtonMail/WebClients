@@ -97,7 +97,7 @@ const setup = () => {
             <MeetCoreClientContext.Provider value={meetCoreClient}>{children}</MeetCoreClientContext.Provider>
         </Provider>
     );
-    const { result, rerender } = renderHook(
+    const { result, rerender, unmount } = renderHook(
         () => {
             useWhiteboardPresence();
             return useWhiteboardActions();
@@ -114,6 +114,7 @@ const setup = () => {
         syncs,
         publishedAttributeValues,
         rerender,
+        unmount,
         openWhiteboard: result.current.openWhiteboard,
         closeWhiteboard: result.current.closeWhiteboard,
     };
@@ -133,7 +134,7 @@ describe('the MeetWhiteboard flag turning off during the meeting', () => {
     });
 });
 
-describe('a full rejoin while a board is open', () => {
+describe('a full rejoin while the participant holds a board', () => {
     it('presents the new identity as a holder again and asks for the latest scene', async () => {
         const { room, store, syncs, publishedAttributeValues, openWhiteboard } = setup();
         await act(() => openWhiteboard());
@@ -149,7 +150,20 @@ describe('a full rejoin while a board is open', () => {
         expect(store.getState().whiteboard.isOpen).toBe(true);
     });
 
-    it('publishes nothing when no board is open', () => {
+    it('presents the new identity as a holder again while the board is closed but kept', async () => {
+        const { room, syncs, publishedAttributeValues, openWhiteboard, closeWhiteboard } = setup();
+        await act(() => openWhiteboard());
+        act(() => closeWhiteboard());
+        syncs[0].requestSync.mockClear();
+        room.localParticipant.identity = 'local-after-rejoin';
+
+        act(() => room.emit(RoomEvent.Connected));
+
+        expect(publishedAttributeValues()).toEqual([WHITEBOARD_HOLDER_VALUE, WHITEBOARD_HOLDER_VALUE]);
+        expect(syncs[0].requestSync).toHaveBeenCalledTimes(1);
+    });
+
+    it('publishes nothing when the board was never opened', () => {
         const { room, publishedAttributeValues } = setup();
 
         act(() => room.emit(RoomEvent.Connected));
@@ -184,6 +198,57 @@ describe('opening the whiteboard', () => {
         });
 
         expect(syncs).toHaveLength(1);
+    });
+});
+
+describe('closing the whiteboard', () => {
+    it('closes the view and keeps holding the board', async () => {
+        const { store, syncs, publishedAttributeValues, openWhiteboard, closeWhiteboard } = setup();
+        await act(() => openWhiteboard());
+
+        act(() => closeWhiteboard());
+
+        expect(store.getState().whiteboard.isOpen).toBe(false);
+        expect(syncs[0].dispose).not.toHaveBeenCalled();
+        expect(publishedAttributeValues()).toEqual([WHITEBOARD_HOLDER_VALUE]);
+    });
+
+    it('reopens the kept board without starting a new one', async () => {
+        const { store, syncs, openWhiteboard, closeWhiteboard } = setup();
+        await act(() => openWhiteboard());
+        act(() => closeWhiteboard());
+
+        await act(() => openWhiteboard());
+
+        expect(store.getState().whiteboard.isOpen).toBe(true);
+        expect(syncs).toHaveLength(1);
+        expect(syncs[0].requestSync).toHaveBeenCalledTimes(1);
+    });
+
+    it('presents the participant as a holder again on reopen when the first presence failed to publish', async () => {
+        const { room, syncs, publishedAttributeValues, openWhiteboard, closeWhiteboard } = setup();
+        room.localParticipant.setAttributes.mockRejectedValueOnce(
+            new Error('Request to update local metadata timed out')
+        );
+        await act(() => openWhiteboard());
+        act(() => closeWhiteboard());
+
+        await act(() => openWhiteboard());
+
+        expect(publishedAttributeValues()).toEqual([WHITEBOARD_HOLDER_VALUE, WHITEBOARD_HOLDER_VALUE]);
+        expect(syncs).toHaveLength(1);
+        expect(syncs[0].requestSync).toHaveBeenCalledTimes(1);
+    });
+
+    it('ends the kept board when the participant leaves the meeting', async () => {
+        const { syncs, unmount, openWhiteboard, closeWhiteboard } = setup();
+        await act(() => openWhiteboard());
+        act(() => closeWhiteboard());
+        expect(syncs[0].dispose).not.toHaveBeenCalled();
+
+        unmount();
+
+        expect(syncs[0].dispose).toHaveBeenCalledTimes(1);
     });
 });
 

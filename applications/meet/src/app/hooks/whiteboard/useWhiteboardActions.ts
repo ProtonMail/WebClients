@@ -17,12 +17,7 @@ import { getParticipantDisplayColorsByIdentity } from '../../utils/participantDi
 import { resolveParticipantCanvasColor } from '../../utils/participantDisplayColors/resolveParticipantCanvasColor';
 import { createWhiteboardTransport } from './createWhiteboardTransport';
 import { WHITEBOARD_ATTRIBUTE, WHITEBOARD_HOLDER_VALUE, getRemoteWhiteboardHolders } from './whiteboardHolders';
-import {
-    endWhiteboardSession,
-    getWhiteboardSession,
-    loadWhiteboardModule,
-    setWhiteboardSession,
-} from './whiteboardSession';
+import { getWhiteboardSession, loadWhiteboardModule, setWhiteboardSession } from './whiteboardSession';
 
 const REFUSAL_NOTICE_INTERVAL_MS = 5 * SECOND;
 
@@ -34,9 +29,9 @@ export const useWhiteboardActions = () => {
     const { reportMeetError } = useMeetErrorReporting();
     const { createNotification } = useNotifications();
 
-    const publishWhiteboardAttribute = (value: typeof WHITEBOARD_HOLDER_VALUE | '') => {
+    const publishWhiteboardHolder = () => {
         room.localParticipant
-            .setAttributes({ [WHITEBOARD_ATTRIBUTE]: value })
+            .setAttributes({ [WHITEBOARD_ATTRIBUTE]: WHITEBOARD_HOLDER_VALUE })
             .catch((error: unknown) => reportMeetError('Failed to publish the whiteboard presence', error));
     };
 
@@ -75,8 +70,11 @@ export const useWhiteboardActions = () => {
             }
             return null;
         });
-        const isStartedByEarlierOpen = getWhiteboardSession() !== null;
-        if (!whiteboardModule || !isOpen() || isStartedByEarlierOpen) {
+        if (!whiteboardModule || !isOpen()) {
+            return;
+        }
+        if (getWhiteboardSession()) {
+            publishWhiteboardHolder();
             return;
         }
 
@@ -98,22 +96,21 @@ export const useWhiteboardActions = () => {
                 transport.dispose();
             },
         });
-        publishWhiteboardAttribute(WHITEBOARD_HOLDER_VALUE);
+        publishWhiteboardHolder();
         sync.requestSync();
     };
 
     const handleCloseWhiteboard = () => {
-        endWhiteboardSession();
-        publishWhiteboardAttribute('');
         dispatch(closeWhiteboard());
     };
 
     const handleRepublishWhiteboardPresence = () => {
-        if (!selectIsWhiteboardOpen(store.getState())) {
+        const session = getWhiteboardSession();
+        if (!session) {
             return;
         }
-        publishWhiteboardAttribute(WHITEBOARD_HOLDER_VALUE);
-        getWhiteboardSession()?.sync.requestSync();
+        publishWhiteboardHolder();
+        session.sync.requestSync();
     };
 
     const handleShowWhiteboard = () => {
