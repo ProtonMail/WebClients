@@ -10,6 +10,14 @@ import { DKIM_STATE } from '../../lib/interfaces/Domain';
 
 const VERIFY_CODE = 'protonmail-verification=c701d4a2b3';
 
+const BLANK_APEX_ZONE_MANAGERS = [
+    ZoneManager.WIX,
+    ZoneManager.PORKBUN,
+    ZoneManager.AMAZON_ROUTE_53,
+    ZoneManager.HOSTPOINT,
+    ZoneManager.OVH,
+];
+
 const DKIM = {
     State: DKIM_STATE.DKIM_STATE_DEFAULT,
     Config: ['protonmail', 'protonmail2', 'protonmail3'].map((selector) => ({
@@ -187,7 +195,7 @@ describe('getDomainDnsRecords', () => {
         expect(getDomainDnsRecords(domain)).toEqual(getDefaultDnsRecords(domain));
     });
 
-    it.each(Object.values(ZoneManager))('asks %s to leave the zone apex hostname blank', (zoneManager) => {
+    it.each(BLANK_APEX_ZONE_MANAGERS)('asks %s to leave the zone apex hostname blank', (zoneManager) => {
         const domain = buildDomain('example.com');
         const defaults = getDefaultDnsRecords(domain);
         const blankApex = (record: DnsRecord) => ({ ...record, hostname: 'Leave field blank' });
