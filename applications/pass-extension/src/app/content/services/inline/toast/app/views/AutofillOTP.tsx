@@ -3,10 +3,9 @@ import { type FC, useMemo, useRef } from 'react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { CountdownRing, type CountdownRingHandle } from '@proton/charts/CountdownRing';
 import { IcUser } from '@proton/icons/icons/IcUser';
-import { OTPDonut } from '@proton/pass/components/Otp/OTPDonut';
 import { OTPValue } from '@proton/pass/components/Otp/OTPValue';
-import type { IOtpRenderer } from '@proton/pass/components/Otp/types';
 import { useOTPCode } from '@proton/pass/hooks/useOTPCode';
 import { useTelemetryEvent } from '@proton/pass/hooks/useTelemetryEvent';
 import { getItemKey } from '@proton/pass/lib/items/item.utils';
@@ -29,7 +28,7 @@ export const AutofillOTP: FC<Props> = ({ item }) => {
     const controller = useIFrameAppController();
 
     const payload = useMemo((): OtpRequest => ({ type: 'item', item }), [item]);
-    const otpRenderer = useRef<MaybeNull<IOtpRenderer>>(null);
+    const otpRenderer = useRef<MaybeNull<CountdownRingHandle>>(null);
     const otpToken = useOTPCode(payload, otpRenderer);
 
     useTelemetryEvent(TelemetryEventName.TwoFADisplay, {}, {})([visible]);
@@ -64,7 +63,7 @@ export const AutofillOTP: FC<Props> = ({ item }) => {
                     </div>
 
                     <div className="h-custom w-custom" style={{ '--w-custom': '2rem', '--h-custom': '2rem' }}>
-                        <OTPDonut enabled={Boolean(otpToken)} ref={otpRenderer} />
+                        <CountdownRing enabled={Boolean(otpToken)} ref={otpRenderer} />
                     </div>
                 </div>
             </div>
