@@ -48,6 +48,7 @@ describe('useApiUsageSummary', () => {
                 { ...entry, Date: '2026-11-09' },
                 { ...chatEntry, Date: '2026-11-09', CostMicros: 0 },
             ],
+            billedClientTypes: ['api'],
             error: false,
         });
         expect(result.current.dates).toHaveLength(90);
@@ -59,7 +60,7 @@ describe('useApiUsageSummary', () => {
         const { result } = renderHook(() => useApiUsageSummary('self'));
 
         await waitFor(() => expect(result.current.isLoading).toBe(false));
-        expect(result.current).toMatchObject({ rows: [], error: true });
+        expect(result.current).toMatchObject({ rows: [], billedClientTypes: [], error: true });
     });
 
     it('drops the previous scope’s usage while the new scope loads', async () => {

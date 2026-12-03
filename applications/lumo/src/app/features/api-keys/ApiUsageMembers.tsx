@@ -10,6 +10,7 @@ import { Input } from '@proton/atoms/Input/Input';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import Toggle from '@proton/components/components/toggle/Toggle';
 import useLoading from '@proton/hooks/useLoading';
+import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { ApiUsageModelStats } from './ApiUsageModelStats';
@@ -167,10 +168,11 @@ const MemberUsageList = ({
                     <LumoIcon name="Users" size={20} />
                 </span>
                 <h4 className="m-0 lumo-label-small lumo-color-glyph">
-                    {c('collider_2025: Title').t`No member API usage yet`}
+                    {c('collider_2025: Title').t`No member usage yet`}
                 </h4>
                 <p className="m-0 mt-1 lumo-body-small lumo-color-glyph-mid">
-                    {c('collider_2025: Info').t`Usage will appear here after organization members make API requests.`}
+                    {c('collider_2025: Info')
+                        .t`Usage will appear here after organization members use ${LUMO_SHORT_APP_NAME}.`}
                 </p>
             </div>
         );
@@ -196,17 +198,21 @@ export const ApiUsageMembers = ({
     from,
     to,
     periodLabel,
+    billedClientTypes,
+    isUsageSummaryError,
 }: {
     from: string | undefined;
     to: string | undefined;
     periodLabel: string;
+    billedClientTypes: string[];
+    isUsageSummaryError: boolean;
 }) => {
     const [organizationMembers = [], isLoadingMembers] = useMembers();
     const [organization, isLoadingOrganization] = useOrganization();
     const usage = useApiUsageMembers(from, to);
     const membersLumoApi = useMembersLumoApi();
     const [search, setSearch] = useState('');
-    const members = getApiMemberUsage(usage.rows, organizationMembers);
+    const members = getApiMemberUsage(usage.rows, organizationMembers, billedClientTypes);
     const apiAccess = {
         enabledByMemberId: membersLumoApi.enabledByMemberId,
         hint: getApiAccessHint({
@@ -223,7 +229,7 @@ export const ApiUsageMembers = ({
                     <h3 className="m-0 lumo-title-medium lumo-color-glyph">{c('collider_2025: Title')
                         .t`Member usage`}</h3>
                     <p className="m-0 mt-1 lumo-body-small lumo-color-glyph-mid">
-                        {c('collider_2025: Info').t`Review API spending by member for ${periodLabel}.`}
+                        {c('collider_2025: Info').t`Review tokens and balance used by each member for ${periodLabel}.`}
                     </p>
                 </div>
                 <div className="api-usage-members-actions flex flex-wrap md:flex-nowrap items-center gap-2 w-full md:w-auto">
@@ -250,7 +256,7 @@ export const ApiUsageMembers = ({
                 members={members}
                 search={search}
                 isLoading={usage.isLoading || isLoadingMembers || isLoadingOrganization}
-                error={usage.error}
+                error={usage.error || isUsageSummaryError}
                 apiAccess={apiAccess}
             />
         </div>

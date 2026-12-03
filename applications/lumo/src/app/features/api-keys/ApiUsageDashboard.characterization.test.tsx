@@ -40,19 +40,25 @@ vi.mock('./useMembersLumoApi');
 vi.mock('@proton/account/members/hooks');
 vi.mock('@proton/account/organization/hooks');
 
-const memberTotals = (tokensIn: number, costMicros: number) => ({
+const memberTotals = (tokensIn: number) => ({
     TokensIn: tokensIn,
     TokensInCached: 0,
     TokensGenerated: 0,
     ApiCalls: 1,
-    CostMicros: costMicros,
+    CostMicros: 0,
 });
 const organizationMembers = [
     { ID: 'member-alice', Name: 'Alice', Role: MEMBER_ROLE.ORGANIZATION_ADMIN, State: MEMBER_STATE.STATUS_ENABLED },
     { ID: 'member-bob', Name: 'Bob', Role: MEMBER_ROLE.ORGANIZATION_MEMBER, State: MEMBER_STATE.STATUS_ENABLED },
 ];
-const modelUsage = (model: string, inputTokens: number, outputTokens: number, costMicros: number | null) => ({
-    ClientType: 'api',
+const modelUsage = (
+    model: string,
+    inputTokens: number,
+    outputTokens: number,
+    costMicros: number | null,
+    clientType = 'api'
+) => ({
+    ClientType: clientType,
     Model: model,
     InputTokens: inputTokens,
     OutputTokens: outputTokens,
@@ -62,11 +68,11 @@ const modelUsage = (model: string, inputTokens: number, outputTokens: number, co
 const memberUsageRows = [
     {
         MemberID: 'member-alice',
-        Totals: memberTotals(1_000_000, 2_500_000),
+        Totals: memberTotals(1_000_000),
         Usage: [modelUsage('lumo-lite', 600_000, 25_000, 1_000_000), modelUsage('lumo-max', 400_000, 0, null)],
     },
-    { MemberID: 'member-bob', Totals: memberTotals(500_000, 1_250_000), Usage: [] },
-    { MemberID: null, Totals: memberTotals(100_000, 250_000), Usage: [] },
+    { MemberID: 'member-bob', Totals: memberTotals(500_000), Usage: [] },
+    { MemberID: null, Totals: memberTotals(100_000), Usage: [] },
 ];
 
 const setApiAccess = vi.fn();
@@ -111,7 +117,12 @@ const setup = ({
     isOrgMember?: boolean;
     creditResponse?: Promise<unknown>;
     showAutoTopUp?: boolean;
-    usage?: { isLoading?: boolean; error?: boolean; rows?: ReturnType<typeof usageRow>[] };
+    usage?: {
+        isLoading?: boolean;
+        error?: boolean;
+        rows?: ReturnType<typeof usageRow>[];
+        billedClientTypes?: string[];
+    };
     memberUsage?: { isLoading?: boolean; error?: boolean; rows?: typeof memberUsageRows };
     isLoadingMembers?: boolean;
     apiAccess?: { error?: boolean; enabledByMemberId?: Record<string, boolean> };
@@ -136,6 +147,7 @@ const setup = ({
     (useApiUsageSummary as Mock).mockReturnValue({
         dates: usageDates,
         rows: usageRows,
+        billedClientTypes: ['api'],
         isLoading: false,
         error: false,
         ...usage,
@@ -325,7 +337,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(useApiUsageMembers).toHaveBeenLastCalledWith('day-60', 'day-89');
         expect(screen.getByText('Alice').closest('article')).toHaveTextContent('Admin');
         expect(screen.getByText('Alice').closest('article')).toHaveTextContent('1.0M');
-        expect(screen.getByText('Alice').closest('article')).toHaveTextContent('2.5 credits');
+        expect(screen.getByText('Alice').closest('article')).toHaveTextContent('Not priced yet');
         expect(screen.getByText('Bob').closest('article')).toHaveTextContent('Member');
         expect(screen.getByText('Former members')).toBeInTheDocument();
 
@@ -521,7 +533,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         fireEvent.change(screen.getByLabelText('Search members'), { target: { value: 'nobody' } });
 
         expect(screen.getByText('No members match your search.')).toBeInTheDocument();
-        expect(screen.queryByText('No member API usage yet')).not.toBeInTheDocument();
+        expect(screen.queryByText('No member usage yet')).not.toBeInTheDocument();
     });
 
     it('shows that member usage is loading, until the organization members are loaded too', () => {
@@ -529,6 +541,37 @@ describe('ApiUsageDashboard outside the balance amount', () => {
 
         expect(within(getMembersSection()).getByText('Loading usage…')).toBeInTheDocument();
         expect(screen.queryByText('Unknown member')).not.toBeInTheDocument();
+    });
+
+    it.each([
+        { billedClientTypes: ['api', 'frontend'], balanceUsed: '1.25 credits' },
+        { billedClientTypes: ['api'], balanceUsed: '0 credits' },
+    ])(
+        'counts a member’s chat in the balance used only when chat is billed ($billedClientTypes)',
+        ({ billedClientTypes, balanceUsed }) => {
+            setup({
+                isOrgAdmin: true,
+                usage: { billedClientTypes },
+                memberUsage: {
+                    rows: [
+                        {
+                            MemberID: 'member-bob',
+                            Totals: memberTotals(500_000),
+                            Usage: [modelUsage('lumo-max', 500_000, 0, 1_250_000, 'frontend')],
+                        },
+                    ],
+                },
+            });
+
+            expect(screen.getByText('Bob').closest('article')).toHaveTextContent(`Balance used${balanceUsed}`);
+        }
+    );
+
+    it('says the member usage could not be loaded when the usage summary failed', () => {
+        setup({ isOrgAdmin: true, usage: { error: true, rows: [] } });
+
+        expect(within(getMembersSection()).getByText('Could not load usage.')).toBeInTheDocument();
+        expect(screen.queryByText('Alice')).not.toBeInTheDocument();
     });
 
     it('says when the member usage could not be loaded', () => {
@@ -542,13 +585,13 @@ describe('ApiUsageDashboard outside the balance amount', () => {
 
         expect(screen.getByText('Alice').closest('article')).toHaveTextContent('0 credits');
         expect(screen.getByLabelText('Toggle API access for Bob')).toBeEnabled();
-        expect(screen.queryByText('No member API usage yet')).not.toBeInTheDocument();
+        expect(screen.queryByText('No member usage yet')).not.toBeInTheDocument();
     });
 
     it('says when there is no member and no usage', () => {
         setup({ isOrgAdmin: true, memberUsage: { rows: [] }, members: [] });
 
-        expect(screen.getByText('No member API usage yet')).toBeInTheDocument();
+        expect(screen.getByText('No member usage yet')).toBeInTheDocument();
         expect(screen.queryByText('No members match your search.')).not.toBeInTheDocument();
     });
 

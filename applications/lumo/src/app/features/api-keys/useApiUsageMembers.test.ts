@@ -19,7 +19,7 @@ describe('useApiUsageMembers', () => {
         expect(api).toHaveBeenCalledWith({
             url: 'ai/v1/usage/members',
             method: 'get',
-            params: { From: '2026-10-18', To: '2026-11-16', ClientType: 'api' },
+            params: { From: '2026-10-18', To: '2026-11-16' },
             silence: true,
         });
         expect(result.current).toMatchObject({ rows: members, error: false });
