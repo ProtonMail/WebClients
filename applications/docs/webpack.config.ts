@@ -74,6 +74,15 @@ const result = (opts: WebpackEnvArguments): Configuration => {
     extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
   }
 
+  // The @proton-docs packages (@proton-docs/homepage, @proton-docs/realtime-sdk) ship built code with shortened names,
+  // and a source map next to it. Read it, so the app's source maps, and the stack traces Sentry shows, lead back to the
+  // packages' own sources instead of their dist files.
+  config.module?.rules?.push({
+    test: /\.js$/,
+    include: /[\\/]node_modules[\\/]@proton-docs[\\/]/,
+    extractSourceMap: true,
+  })
+
   // @ts-expect-error
   const scssRule = config.module.rules.find((rule) => rule.test.toString().includes('scss'))
   // @ts-expect-error
