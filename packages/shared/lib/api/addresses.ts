@@ -119,7 +119,7 @@ export const renameExternalAddress = (addressID: string, data: RenameExternalAdd
     data,
 });
 
-export const addressType = (addressID: string, data: { Type: number; SignedKeyList: SignedKeyList }) => ({
+export const addressType = (addressID: string, data: { Type: number; SignedKeyList?: SignedKeyList }) => ({
     url: `core/v4/addresses/${addressID}/type`,
     method: 'put',
     data,

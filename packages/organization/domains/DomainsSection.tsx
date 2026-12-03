@@ -47,6 +47,7 @@ import isTruthy from '@proton/utils/isTruthy';
 import useOrganizationModals from '../useOrganizationModals';
 import CatchAllModal from './CatchAllModal';
 import DeleteDomainModal from './DeleteDomainModal';
+import DisableDomainMailModal from './DisableDomainMailModal';
 import DomainDarkWebMonitoringToggle from './DomainDarkWebMonitoringToggle';
 import DomainModal from './DomainModal';
 import DomainName from './DomainName';
@@ -97,6 +98,7 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
     const [editDomainModalProps, setEditDomainModalOpen, renderEditDomain] = useModalState();
     const [deleteDomainModalProps, setDeleteDomainModalOpen, renderDeleteDomain] = useModalState();
     const [catchAllDomainModalProps, setCatchAllDomainModalOpen, renderCatchAllDomain] = useModalState();
+    const [disableMailModalProps, setDisableMailModalOpen, renderDisableMail] = useModalState();
 
     const allModelsArePresent = customDomains && domainsAddressesMap && organization;
 
@@ -118,6 +120,7 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
 
     const reviewText = c('Action').t`Review`;
     const setCatchAllText = c('Action').t`Set catch-all`;
+    const disableMailText = c('Action').t`Use for SSO only`;
     const deleteText = c('Action').t`Delete`;
 
     const isB2bDarkWebMonitoringEnable = useFlag('B2BDarkWebMonitoring');
@@ -149,6 +152,9 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
                     domainAddresses={tmpDomainProps.domainAddresses}
                     {...catchAllDomainModalProps}
                 />
+            )}
+            {renderDisableMail && tmpDomainProps && (
+                <DisableDomainMailModal domain={tmpDomainProps.domain} {...disableMailModalProps} />
             )}
         </>
     );
@@ -203,6 +209,19 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
                                                         setCatchAllDomainModalOpen(true);
                                                     },
                                                     key: 'catch-all',
+                                                } as const),
+                                            isOrgActive &&
+                                                domain.Flags['sso-intent'] &&
+                                                domain.Flags['mail-intent'] &&
+                                                ({
+                                                    text: disableMailText,
+                                                    'aria-label': `${disableMailText} (${domain.DomainName})`,
+                                                    disabled: !canUpdateDomain,
+                                                    onClick: () => {
+                                                        setTmpDomainProps({ domain, domainAddresses });
+                                                        setDisableMailModalOpen(true);
+                                                    },
+                                                    key: 'disable-mail',
                                                 } as const),
                                             {
                                                 text: deleteText,
