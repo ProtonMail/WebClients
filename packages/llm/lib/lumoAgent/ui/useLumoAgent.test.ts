@@ -288,6 +288,68 @@ describe('useLumoAgent', () => {
         expect(result.current.items.find((item) => item.kind === 'servertool')).toMatchObject({ tool: 'web_search' });
     });
 
+    describe('the sources a web search result puts on its chip', () => {
+        const sourcesShownFor = async (results: { url: string; title: string }[]) => {
+            script = async ({ chunk }) => {
+                chunk({ type: 'server_tool_call', call_id: 'c1', name: 'web_search' } as GenerationResponseMessage);
+                chunk({
+                    type: 'server_tool_result',
+                    call_id: 'c1',
+                    content: JSON.stringify({ results }),
+                } as GenerationResponseMessage);
+            };
+
+            const { result } = renderHook(() =>
+                useLumoAgent({ ...config, serverTools: ['web_search' as ServerToolName] })
+            );
+            await act(async () => {
+                await result.current.send('what is the weather');
+            });
+
+            const chip = result.current.items.find((item) => item.kind === 'servertool');
+            return chip?.kind === 'servertool' ? chip.sources : undefined;
+        };
+
+        it.each(['https://example.com/a', 'http://example.com/b'])('shows the web link %s', async (url) => {
+            expect(await sourcesShownFor([{ url, title: 'Result' }])).toEqual([{ url, title: 'Result' }]);
+        });
+
+        it.each([
+            'javascript:alert(1)',
+            'JAVASCRIPT:alert(1)',
+            ' javascript:alert(1)',
+            'java\tscript:alert(1)',
+            '\njavascript:alert(1)',
+            'data:text/html,<b>x</b>',
+            'vbscript:x',
+            'not a url',
+        ])('drops %s, which is not an http or https link', async (url) => {
+            expect(await sourcesShownFor([{ url, title: 'Result' }])).toEqual([]);
+        });
+
+        it('keeps the web links of a mixed result, in order, and drops the rest', async () => {
+            const sources = await sourcesShownFor([
+                { url: 'https://example.com/first', title: 'First' },
+                { url: 'javascript:alert(1)', title: 'Bad' },
+                { url: 'https://example.com/second', title: 'Second' },
+            ]);
+
+            expect(sources).toEqual([
+                { url: 'https://example.com/first', title: 'First' },
+                { url: 'https://example.com/second', title: 'Second' },
+            ]);
+        });
+
+        it('leaves the chip with no sources when every source is dropped', async () => {
+            const sources = await sourcesShownFor([
+                { url: 'javascript:alert(1)', title: 'Bad' },
+                { url: 'data:text/html,<b>x</b>', title: 'Worse' },
+            ]);
+
+            expect(sources).toEqual([]);
+        });
+    });
+
     it('surfaces a mutation as a pending confirm, then applies it with the edited params on confirm', async () => {
         script = async ({ executor, chunk }) => {
             await executor.execute([
