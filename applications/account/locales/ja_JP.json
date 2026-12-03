@@ -173,6 +173,9 @@
       "Add notification": [
         "通知を追加"
       ],
+      "Add payment method": [
+        "お支払い方法を追加"
+      ],
       "Add PayPal": [
         "PayPal を追加"
       ],
@@ -277,6 +280,9 @@
       ],
       "Cancel subscription": [
         "サブスクリプションをキャンセル"
+      ],
+      "Cancel trial": [
+        "試用をキャンセル"
       ],
       "Cancel trial and pay": [
         "トライアルをキャンセルして支払う"
@@ -1196,6 +1202,9 @@
       "No thanks, opt out of the trial": [
         "いいえ、トライアルを利用しません"
       ],
+      "No, it wasn't me": [
+        "いいえ、自分ではありません"
+      ],
       "No, thanks": [
         "いいえ"
       ],
@@ -1435,6 +1444,9 @@
       ],
       "Review recovery options": [
         "復旧オプションを確認"
+      ],
+      "review your active sessions": [
+        "アクティブなセッションを確認"
       ],
       "Revoke": [
         "失効"
@@ -1933,6 +1945,9 @@
       ],
       "Yes": [
         "はい"
+      ],
+      "Yes, it was me": [
+        "はい、自分です"
       ],
       "Yes, undo": [
         "取り消す"
@@ -3389,6 +3404,9 @@
       ],
       "Subtotal for ${ cycle } month": [
         "${ cycle } か月分の小計"
+      ],
+      "Summary": [
+        "集計"
       ],
       "Total": [
         "合計"
@@ -7078,9 +7096,6 @@
       "No contacts found to import": [
         "インポートする連絡先が見つかりません"
       ],
-      "No drive found to import": [
-        "インポートするドライブが見つかりません"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "インポートするメールがありません - アカウントに受信箱がありません"
       ],
@@ -8868,6 +8883,9 @@
       "Actions": [
         "操作"
       ],
+      "App": [
+        "アプリ"
+      ],
       "Best deal": [
         "最高の取引"
       ],
@@ -8958,6 +8976,9 @@
       "Status": [
         "状態"
       ],
+      "Time": [
+        "時刻"
+      ],
       "User": [
         "ユーザー"
       ],
@@ -8980,9 +9001,6 @@
       ],
       "Status": [
         "状態"
-      ],
-      "Username": [
-        "ユーザー名"
       ]
     },
     "Header for domain modal": {
@@ -9076,6 +9094,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }アプリ"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -9672,6 +9693,9 @@
       "${ remainingAddresses.length } more address": [
         "${ remainingAddresses.length } 件のメールアドレス"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } 件の新しいサインインについて、${ BRAND_NAME }アカウントへのアクセスの承認が必要です。"
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } 件の結果が見つかりました"
       ],
@@ -9816,11 +9840,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "名前をつけることで何に使用しているか判別しやすくなり、簡単に失効させたり期限を延長したりできます。"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } アカウントへの新しいサインインについて承認が必要です。"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "電話番号は、1つの ${ BRAND_NAME } アカウントの認証にのみ使用できます。"
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "サービスアカウントは個々のユーザーではなく組織に属するマシンIDです。CLIやAPIを使用して、${ BRAND_NAME }のサービスを自動化できます。サービスアカウントにサインインできる人はおらず、アクセストークンを通じてのみ動作します。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } アカウントへのサインインが、パスワードを使用して試行されました。続行するには、ご本人による操作であることを確認してください。"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "ユーザーとは、1つのユーザー名、メールボックス、人物に関連するアカウントのことです"
@@ -11055,6 +11085,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "データを ${ fromEmail } から ${ toEmail } にインポートしています。"
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail }からデータをインポートしています。"
+      ],
       "Improve your ${ BRAND_NAME } experience by adapting the application to your needs.": [
         "${ BRAND_NAME } での体験を向上させるために、ご希望に合わせてアプリをカスタマイズしてください。"
       ],
@@ -11375,6 +11408,9 @@
       ],
       "No countries enabled": [
         "有効な国がありません"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "このサインインのデバイスや場所の詳細が確認できません。現在サインインしている場合にのみ承認してください。"
       ],
       "No folder selected": [
         "フォルダーが選択されていません"
@@ -11913,11 +11949,17 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "${ MAIL_APP_NAME } にサインインしてアドレスを有効にしてください"
       ],
+      "Sign-in approved": [
+        "サインインを承認しました"
+      ],
       "Sign-in complete": [
         "サインインが完了しました"
       ],
       "Signed up": [
         "サインアップ済み"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "他の人があなたのパスワードを知っている可能性があるため、今すぐパスワードを変更し、${ reviewSessions }して、他の誰にもアクセスできないようにしてください。"
       ],
       "Smart Routed through a different country.": [
         "別の国を経由してスマートルーティングされています。"
@@ -12222,6 +12264,9 @@
       "This service is not available to users signing in with single sign-on.": [
         "このサービスは、シングル サインオンでサインインするユーザーはご利用になれません。"
       ],
+      "This sign-in request is no longer pending": [
+        "このサインインのリクエストは保留中ではなくなりました"
+      ],
       "This token won’t be available after you close this window, and you should not share it with anyone.": [
         "このウィンドウを閉じると、トークンは確認できなくなります。トークンは誰とも共有しないでください。"
       ],
@@ -12375,6 +12420,9 @@
       "To work properly, each filter must contain at least a name and a valid Sieve script. You can ${ link }.": [
         "正常に動作するには、それぞれのフィルターに名前と有効な Sieve スクリプトが必要です。${ link }"
       ],
+      "Today": [
+        "今日"
+      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "新規プランに登録したり、現在のプランを更新するときに使えるクレジットをアカウントにチャージします。 ${ i18nCurrency } ごとに1クレジットを取得できます。"
       ],
@@ -12431,6 +12479,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "ID プロバイダーによって生成される一意の ID。通常は、ID プロバイダーの名前を含む URL の形式になります (例: https://idp.example.com/XXXXX)。"
+      ],
+      "Unknown app": [
+        "不明なアプリ"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "アカウントからサインアウトするか、パスワードを変更しない限り、セッションはアクティブなままです。セッションは非アクティブになってから 60 日後に期限切れになります。"
@@ -12507,6 +12558,9 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "2要素認証を無効にするためには回復手順を使用してください。"
       ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "既存のメールを使用するか、無料の${ protonDomain }アドレスを作成してください。"
+      ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "${ MAIL_APP_NAME } で複数のメールアドレスを使用できます。新しい ${ BRAND_NAME } アドレスを追加するか、別のメールアカウントを接続して、単一の受信トレイからすべてを管理できます。"
       ],
@@ -12557,6 +12611,9 @@
       ],
       "View and manage your groups.": [
         "グループの表示と管理"
+      ],
+      "View request": [
+        "リクエストを表示"
       ],
       "View VPN session details for your organization.": [
         "組織のVPNセッションの詳細を閲覧"
@@ -12635,6 +12692,9 @@
       ],
       "We'll email you once import is complete.": [
         "インポートが完了したらメールでお知らせします。"
+      ],
+      "We'll email you when your import is complete.": [
+        "インポートの完了はメールでお知らせします。"
       ],
       "We'll get back to you shortly.": [
         "すぐにお返事します。"
@@ -14662,11 +14722,17 @@
       "Last name": [
         "姓"
       ],
+      "Let our AI help with this request": [
+        "AIにこのリクエストを手伝ってもらう"
+      ],
       "Level for NetShield blocker filtering": [
         "NetShield ブロッカーのフィルタリング強度"
       ],
       "Link label (optional)": [
         "リンクラベル(オプション)"
+      ],
+      "Load of ${ ip }": [
+        "${ ip }を読み込む"
       ],
       "Lock app after inactivity": [
         "非アクティブ状態が続いた後にアプリをロック"
@@ -17206,6 +17272,9 @@
       "Unlimited folders, labels, and filters": [
         "制限なしのフォルダー、ラベル、フィルター"
       ],
+      "Unlimited items": [
+        "無限のアイテム"
+      ],
       "Unlimited labels": [
         "ラベル制限なし"
       ],
@@ -18178,6 +18247,9 @@
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**それまではいつでもキャンセルできます。** トライアルが終了するまで、無料で ${ planTitle } をご利用いただけます。"
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**試用後に気が変わりましたか？**初回のお支払いから30日以内にキャンセルしていただくと、使用しなかった期間分の料金が返金されます。"
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**正式なサブスクリプションの開始後も…** 30日以内であればキャンセルして日割り計算による返金を受けることができます。"
@@ -19451,6 +19523,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "${ IDEAL_WERO_BRAND_NAME }の確認中に問題が発生しました。"
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "何か問題が発生しました。Google Payの認証に失敗しました。"
       ]
@@ -20945,11 +21020,11 @@
       "Sign in wasn't successfully completed.": [
         "サインインは正しく完了しませんでした。"
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "**${ email }** では SSO でサインインできません。**${ domainName }** の所有権が引き続き確認済みであること、およびご利用のプランに SSO が含まれていることを確認してから、もう一度お試しください。"
+      ],
       "Something went wrong": [
         "何か問題が発生しました"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "メールアドレス**${ email }**は${ BRAND_NAME }ユーザーとしてすでに存在しています。ユーザー情報プロバイダから取得したユーザーのメールアドレスを入力してください。"
       ]
     },
     "saml: Info": {
@@ -20964,6 +21039,9 @@
       ],
       "Test in progress...": [
         "テストが進行中です…"
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "SAML設定をテストするには、ドメイン**${ domainName }**の所有権を確認する必要があります。確認には最大1時間かかる場合があります。"
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "有効なSAMLレスポンスをアイデンティティプロバイダーから受信しました。SSOがあなたの組織で有効になっています。"
@@ -21899,6 +21977,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME } を使ってみる"
+      ],
+      "Summary": [
+        "集計"
       ],
       "Swiss-based": [
         "スイス拠点"
@@ -23319,9 +23400,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションのダウングレードまたは変更をご希望の場合は、請求期間の終了前にご自身で行っていただく必要があります。さらに、手動によるお支払いをお忘れになり、自動支払いがすべての支払方法で無効になっている場合、当社はお客様のアカウントを自動ダウングレードすることがあり、これにより多くの機能が失われます。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションをダウングレードまたは変更したい場合は、請求期間の終了前にご自身で行う必要があります。無料プランのストレージ容量を超過している場合、またはその他の有料機能を使用している場合、ファイル、メール、その他のデータを自動削除できないため、自動ダウングレードはできません。自動支払いを無効にした場合は、アカウントの停止を防ぐために、期日までに次回の請求書を支払うことを忘れないでください。"
       ]
     },
     "Subscription saving": {
@@ -24230,6 +24308,9 @@
       ],
       "Are you sure?": [
         "本当によろしいですか？"
+      ],
+      "Are you trying to sign in?": [
+        "サインインしようとしていますか？"
       ],
       "Ask your emergency contacts for help": [
         "緊急連絡先に助けを求める"
@@ -25524,6 +25605,9 @@
       "Sign out": [
         "サインアウト"
       ],
+      "Sign-in blocked": [
+        "サインインをブロックしました"
+      ],
       "Signed in successfully!": [
         "正常にサインインしました!"
       ],
@@ -26022,6 +26106,12 @@
       "Account is disconnected": [
         "アカウントは切断されました"
       ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、データ回復オプションを追加しましょう。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "パスワードを忘れたときリセットできるよう、回復用メールアドレスまたは回復用電話番号を設定しましょう。"
+      ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "お客様のプランに追加されました: ${ mergedAddonTitles }"
       ],
@@ -26063,6 +26153,9 @@
       ],
       "Copy and paste this URL into the Entity ID field of your identity provider": [
         "このURLをコピーして、アイデンティティプロバイダーのエンティティIDフィールドに貼り付けてください。"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、回復フレーズを生成しておきましょう。"
       ],
       "Customize import to reduce the number of folders": [
         "フォルダー数を減らすためにインポートをカスタマイズします"
@@ -26117,6 +26210,9 @@
       ],
       "For example, **password, qwerty**, etc.": [
         "例：**password、qwerty** など。"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "アカウントをデータの喪失から守るため、回復フレーズを生成しましょう。"
       ],
       "Get productivity and security tips to help you make the most of ${ MAIL_APP_NAME } and beyond.": [
         "${ MAIL_APP_NAME } などを最大限に活用するための生産性とセキュリティのヒントを入手しましょう。"
@@ -26195,6 +26291,9 @@
       ],
       "Signatures produced by this key are treated as invalid and this key cannot be used for encryption": [
         "この鍵でされた署名を無効なものとして扱い、暗号化にも使用できなくします"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "データの一部にアクセスできません。回復オプションを使用して復元しましょう。"
       ],
       "Specify the domain which is allowed to authenticate with SAML SSO": [
         "SAML SSO での認証を許可するドメインを指定する。"
@@ -26312,6 +26411,12 @@
       ],
       "Your organization has reached its limit of ${ maxServiceAccounts } service account.": [
         "組織のサービスアカウント数が上限の${ maxServiceAccounts }件に達しました。"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "回復ファイルの期限が切れました。万が一の場合データを回復できるよう、新しいファイルをダウンロードしましょう。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "回復フレーズの期限が切れました。万が一の場合データを回復できるよう、新しいフレーズを設定しましょう。"
       ]
     },
     "tooltip": {

@@ -1931,6 +1931,9 @@
       "Yes": [
         "Ja"
       ],
+      "Yes, it was me": [
+        "Ja, ik was het"
+      ],
       "Yes, undo": [
         "Ja, ongedaan maken"
       ],
@@ -2061,6 +2064,9 @@
       ],
       "Domains": [
         "Domeinen"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
       ],
       "Servers": [
         "Servers"
@@ -3395,6 +3401,9 @@
       "Subtotal for ${ cycle } month": [
         "Subtotaal voor ${ cycle } maand",
         "Subtotaal voor ${ cycle } maanden"
+      ],
+      "Summary": [
+        "Samenvatting"
       ],
       "Total": [
         "Totaal"
@@ -7119,9 +7128,6 @@
       "No contacts found to import": [
         "Geen contacten gevonden om te importeren"
       ],
-      "No drive found to import": [
-        "Geen drive gevonden om te importeren"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Geen e-mails gevonden om te importeren - het account heeft geen inbox"
       ],
@@ -8882,6 +8888,9 @@
       "Actions": [
         "Acties"
       ],
+      "App": [
+        "App"
+      ],
       "Best deal": [
         "Beste deal"
       ],
@@ -8991,9 +9000,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Gebruikersnaam"
       ]
     },
     "Header for domain modal": {
@@ -9717,6 +9723,10 @@
         "${ remainingAddresses.length } extra adres",
         "${ remainingAddresses.length } extra adressen"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nieuwe aanmelding bij uw ${ BRAND_NAME }-account moet door u worden goedgekeurd.",
+        "${ requestCount } nieuwe aanmeldingen bij uw ${ BRAND_NAME }-account moeten door u worden goedgekeurd."
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } resultaat gevonden",
         "${ resultsCount } resultaten gevonden"
@@ -9798,6 +9808,9 @@
       ],
       "**${ appName }** is not supported.": [
         "**${ appName }** wordt niet ondersteund."
+      ],
+      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
+        "**${ emailAddress }** wordt ook gebruikt om in te loggen op een apart ${ BRAND_NAME }-account, buiten ${ MAIL_APP_NAME } om."
       ],
       "**Enable automatic backups** for peace of mind": [
         "**Automatische back-ups inschakelen** voor gemoedsrust"
@@ -11993,6 +12006,9 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Meld aan bij ${ MAIL_APP_NAME } om uw adres te activeren."
       ],
+      "Sign-in approved": [
+        "Inloggen goedgekeurd"
+      ],
       "Sign-in complete": [
         "Inloggen voltooid"
       ],
@@ -12601,6 +12617,9 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Gebruik een herstelmethode om uw tweestapsverificatiemethodes uit te schakelen."
       ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Gebruik een bestaand e-mailadres of maak een gratis ${ protonDomain }-adres aan."
+      ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "Gebruik meerdere e-mailadressen met ${ MAIL_APP_NAME }. Voeg een nieuw ${ BRAND_NAME } adres toe of koppel een ander e-mailaccount om alles vanuit één inbox te beheren."
       ],
@@ -12663,6 +12682,9 @@
       ],
       "View and manage your groups.": [
         "Bekijk en beheer uw groepen."
+      ],
+      "View request": [
+        "Bekijk aanmelding"
       ],
       "View VPN session details for your organization.": [
         "Bekijk VPN-sessiedetails voor uw organisatie."
@@ -13120,6 +13142,9 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "U wordt dan elke ${ renewCycle } maand voor ${ renewAmountStr } gefactureerd. U kunt op elk moment annuleren.",
         "U wordt dan elke ${ renewCycle } maanden voor ${ renewAmountStr } gefactureerd. U kunt op elk moment annuleren."
+      ],
+      "You'll use it to sign in from then on. That's the only change.": [
+        "Vanaf dat moment gebruikt u deze om in te loggen. Dat is de enige verandering."
       ],
       "You're now signed in on your TV.": [
         "U bent nu aangemeld op uw tv."
@@ -14788,6 +14813,9 @@
       "Last name": [
         "Achternaam"
       ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
+      ],
       "Level for NetShield blocker filtering": [
         "Niveau voor NetShield blokkeerfiltering"
       ],
@@ -15923,6 +15951,9 @@
       "Pay invoice": [
         "Factuur betalen"
       ],
+      "Pay it": [
+        "Betalen"
+      ],
       "Privacy policy": [
         "Privacybeleid"
       ],
@@ -16141,9 +16172,6 @@
     "lumo_2026: feature": {
       "5x Plus usage": [
         "5 × Plus gebruik"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API toegang, met ${ credit } per maand krediet per gebruiker"
       ],
       "Everything in Free, and:": [
         "Alles in het Free Plan, en:"
@@ -18338,6 +18366,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " bezoek ons ${ helpCenterLink } of ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
       ],
       "Add a payment method": [
         "Voeg een betaalmethode toe"
@@ -21030,9 +21061,6 @@
       ],
       "Something went wrong": [
         "Er is iets fout gegaan"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Het e-mailadres **${ email }** bestaat al als een ${ BRAND_NAME } gebruiker. Voer het e-mailadres in van een gebruiker van uw identiteitsprovider."
       ]
     },
     "saml: Info": {
@@ -22019,6 +22047,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Begin met ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "Samenvatting"
       ],
       "Swiss-based": [
         "Gevestigd in Zwitserland"
@@ -23499,9 +23530,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Ons systeem zal u niet langer automatisch aanrekenen met deze betalingsmethode, maar uw abonnement zal nog steeds vernieuwen op het einde van de facturatieperiode. Als u wilt downgraden of uw abonnement wilt wijzigen, moet u dit nog steeds zelf doen vóór het einde van de facturatieperiode. Aanvullend, als u vergeet om een manuele betaling uit te voeren en automatisch betalen uitgeschakeld is voor alle betaalmethodes, wordt uw account mogelijk gedowngraded, wat zal leiden tot het verliezen van veel functies."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Ons systeem zal u niet langer automatisch aanrekenen met deze betalingsmethode, maar uw abonnement zal nog steeds vernieuwen op het einde van de facturatieperiode. Als u wilt downgraden of uw abonnement wilt wijzigen, moet u dit nog steeds zelf doen vóór het einde van de facturatieperiode. We kunnen u niet downgraden, omdat we bestanden, e-mails en andere date niet automatisch kunnen verwijderen indien de gratis opslagruimte wordt overschreden of u gebruik maakt van andere betalende functies. Als u automatische betaling uitschakelt, mag u niet vergeten om uw volgende abonnementsfactuur te betalen voordat de vervaldatum wordt bereikt om te vermijden dat uw account wordt geschorst."
       ]
     },
     "Subscription saving": {
@@ -24420,6 +24448,9 @@
       ],
       "Are you sure?": [
         "Weet u het zeker?"
+      ],
+      "Are you trying to sign in?": [
+        "Probeert u zich in te loggen?"
       ],
       "Ask your emergency contacts for help": [
         "Vraag uw contactpersonen voor noodgevallen om hulp."
@@ -25740,6 +25771,9 @@
       ],
       "Sign out": [
         "Uitloggen"
+      ],
+      "Sign-in blocked": [
+        "Inloggen geblokkeerd"
       ],
       "Signed in successfully!": [
         "Succesvol ingelogd!"

@@ -1036,6 +1036,9 @@
       "Help and resources": [
         "Pomoč in viri"
       ],
+      "Hide": [
+        "Skrij"
+      ],
       "Hide more benefits": [
         "Skrij več prednosti"
       ],
@@ -1878,6 +1881,12 @@
         "${ seats } sedeža ${ LUMO_APP_NAME }",
         "${ seats } sedeži ${ LUMO_APP_NAME }",
         "${ seats } sedežev ${ LUMO_APP_NAME }"
+      ],
+      "${ seats } ${ MEET_APP_NAME } license": [
+        "${ seats } ${ MEET_APP_NAME } licenca",
+        "${ seats } ${ MEET_APP_NAME } licenci",
+        "${ seats } ${ MEET_APP_NAME } licence",
+        "${ seats } ${ MEET_APP_NAME } licenc"
       ],
       "${ seats } writing assistant seat": [
         "${ seats } licenca za pomočnika pri pisanju",
@@ -2779,8 +2788,17 @@
         "Vmesni seštevek za ${ cycle } mesece",
         "Vmesni seštevek za ${ cycle } mesecev"
       ],
+      "Summary": [
+        "Povzetek"
+      ],
       "Total": [
         "Skupaj"
+      ],
+      "Total for ${ cycle } month": [
+        "Skupaj za ${ cycle } mesec",
+        "Skupaj za ${ cycle } meseca",
+        "Skupaj za ${ cycle } mesece",
+        "Skupaj za ${ cycle } mesecev"
       ]
     },
     "Collapsible tooltip": {
@@ -4288,6 +4306,12 @@
       "This may happen if permissions were removed or your password changed.": [
         "To se lahko zgodi, če so bila dovoljenja odstranjena ali se je spremenilo vaše geslo."
       ],
+      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
+        "Da povežete do ${ MAX_SYNC_PAID_USER } Gmail naslov, nadgradite na ${ planName }.",
+        "Da povežete do ${ MAX_SYNC_PAID_USER } Gmail naslova, nadgradite na ${ planName }.",
+        "Da povežete do ${ MAX_SYNC_PAID_USER } Gmail naslove, nadgradite na ${ planName }.",
+        "Da povežete do ${ MAX_SYNC_PAID_USER } Gmail naslovov, nadgradite na ${ planName }."
+      ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Če želite še naprej prejemati in pošiljati sporočila Gmail v ${ BRAND_NAME }, znova povežite svoj račun."
       ],
@@ -5645,9 +5669,6 @@
       ],
       "No contacts found to import": [
         "Nobenih stikov ni bilo najdenih za uvoz."
-      ],
-      "No drive found to import": [
-        "Ni mogoče najti pogona za uvoz"
       ],
       "No emails found to import - the account does not have an inbox": [
         "Ni bilo najdenih e-poštnih sporočil za uvoz – račun nima prejete pošte."
@@ -7220,9 +7241,6 @@
       ],
       "Status": [
         "Stanje"
-      ],
-      "Username": [
-        "Uporabniško ime"
       ]
     },
     "Header for domain modal": {
@@ -8075,6 +8093,12 @@
       ],
       "All your changes will be lost.": [
         "Vse vaše spremembe bodo izgubljene."
+      ],
+      "All your contacts will be imported, up to a limit of ${ maxContact }": [
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }",
+        "Vsi vaši stiki bodo uvoženi, do največ ${ maxContact }"
       ],
       "Allocated": [
         "Dodeljeno"
@@ -9957,6 +9981,9 @@
       "Use a password manager to generate and securely store your passwords, ensuring strong passwords and easier sign-ins.": [
         "Za ustvarjanje in varno shranjevanje gesel uporabite upravitelja gesel, ki zagotavlja močna gesla in lažjo prijavo."
       ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Uporabite obstoječi e-poštni naslov ali ustvarite brezplačen naslov ${ protonDomain }."
+      ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Uporabi najboljši strežnik glede na trenutno obremenitev in položaj: ${ formattedBestServerName }."
       ],
@@ -10307,6 +10334,9 @@
       ],
       "You may now start using the extension": [
         "Zdaj lahko začnete uporabljati razširitev."
+      ],
+      "You must activate your organization private key with the backup organization key password provided to you by your organization administrator.": [
+        "Morate aktivirati zasebni ključ vaše organizacije s geslom za varnostno kopijo organizacijskega ključa, ki vam ga je zagotovil skrbnik vaše organizacije."
       ],
       "You must have a credit card or bank account linked with your PayPal account in order to add it as a payment method.": [
         "Da bi jo dodali kot način plačila, morate imeti plačilno kartico ali bančni račun, ki je povezan z vašim PayPal računom."
@@ -12701,6 +12731,12 @@
       ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } uporabniška mesta"
+      ],
+      "${ seats } ${ MEET_APP_NAME } seat": [
+        "${ seats } ${ MEET_APP_NAME } uporabniško mesto",
+        "${ seats } ${ MEET_APP_NAME } uporabniški mesti",
+        "${ seats } ${ MEET_APP_NAME } uporabniška mesta",
+        "${ seats } ${ MEET_APP_NAME } uporabniških mest"
       ]
     },
     "meet_2025: Feature": {
@@ -12757,9 +12793,21 @@
         "Do ${ n } udeleženca",
         "Do ${ n } udeleženci",
         "Do ${ n } udeležencev"
+      ],
+      "Video meetings, ${ n } participant": [
+        "Video sestanki, ${ n } udeleženec",
+        "Video sestanki, ${ n } udeleženca",
+        "Video sestanki, ${ n } udeleženci",
+        "Video sestanki, ${ n } udeležencev"
       ]
     },
     "meet_2025: Info": {
+      "${ seats } seat included": [
+        "${ seats } uporabniško mesto vključeno",
+        "${ seats } uporabniški mesti vključeni",
+        "${ seats } uporabniška mesta vključena",
+        "${ seats } uporabniških mest vključenih"
+      ],
       "Secure calendar": [
         "Varen koledar"
       ],
@@ -12828,6 +12876,12 @@
       ]
     },
     "Metadata title": {
+      "${ appName }: Sign-in": [
+        "${ appName }: Vpis"
+      ],
+      "${ appName }: Sign-up": [
+        "${ appName }: Registracija"
+      ],
       "${ BRAND_NAME } Account": [
         "Račun ${ BRAND_NAME }"
       ],
@@ -12843,14 +12897,29 @@
       "Create a ${ BRAND_NAME } Account | Take back your privacy": [
         "Ustvari račun ${ BRAND_NAME } | Povrnite si svojo zasebnost"
       ],
+      "Create a new ${ appName } account": [
+        "Ustvarite nov račun ${ appName }"
+      ],
       "Find your ${ BRAND_NAME } Account username": [
         "Poiščite uporabniško ime za svoj račun ${ BRAND_NAME }"
+      ],
+      "Forgot your ${ BRAND_NAME } Account password? Reset it here using a recovery code, email, or SMS and regain access to your ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and more.": [
+        "Ste pozabili geslo za račun ${ BRAND_NAME }? Ponastavite ga tukaj s kodo za obnovitev, e-pošto ali SMS in znova pridobite dostop do svojih ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME } in drugih storitev."
+      ],
+      "Forgot your ${ BRAND_NAME } Account username? Find it using your recovery email or phone number and regain access to your ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and more.": [
+        "Ste pozabili uporabniško ime za račun ${ BRAND_NAME }? Poiščite ga z e-pošto za obnovitev ali telefonsko številko in znova pridobite dostop do svojih ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME } in drugih storitev."
       ],
       "Recover access to the private ${ BRAND_NAME } email address reserved for your child.": [
         "Obnovi dostop do zasebnega e-poštnega naslova ${ BRAND_NAME }, ki je rezerviran za vašega otroka."
       ],
       "Recover your child's ${ BRAND_NAME } account | ${ BRAND_NAME }": [
         "Obnovite račun svojega otroka ${ BRAND_NAME } | ${ BRAND_NAME }"
+      ],
+      "Reset your ${ BRAND_NAME } Account password": [
+        "Ponastavite geslo za račun ${ BRAND_NAME }"
+      ],
+      "Sign in to access your ${ appName } account": [
+        "Vpišite se za dostop do svojega računa ${ appName }"
       ],
       "Sign in to your ${ BRAND_NAME } Account to access all encrypted ${ BRAND_NAME } services such as ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and more. Don't have an account? Create one for FREE.": [
         "Prijavite se v svoj račun ${ BRAND_NAME } in dostopajte do vseh šifriranih storitev ${ BRAND_NAME }, kot so ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME } in še več. Nimate računa? Brezplačno ga ustvarite."
@@ -13675,6 +13744,12 @@
         "Delitev trezorja (z do ${ n } osebama)",
         "Delitev trezorja (z do ${ n } osebami)",
         "Delitev trezorja (z do ${ n } osebami)"
+      ],
+      "Vault sharing with up to ${ n } person": [
+        "Delitev trezorja z do ${ n } osebo",
+        "Delitev trezorja z do ${ n } osebama",
+        "Delitev trezorja z do ${ n } osebami",
+        "Delitev trezorja z do ${ n } osebami"
       ],
       "VPN with ad-blocker and malware protection": [
         "VPN z blokiranjem oglasov in zaščito pred zlonamerno programsko opremo"
@@ -15416,6 +15491,24 @@
       "terms and conditions": [
         "pravili in pogoji"
       ],
+      "The discount is valid for ${ renewalsWithCoupon } renewal.": [
+        "Popust velja za ${ renewalsWithCoupon } podaljšanje.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanji.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanja.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanj."
+      ],
+      "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+        "Posebno znižana cena velja ${ couponRedemptions } mesec. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } meseca. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } mesece. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } mesecev. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli."
+      ],
+      "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
+        "Posebna znižana cena je veljavna prvi ${ subscriptionLength } mesec.",
+        "Posebna znižana cena je veljavna prva ${ subscriptionLength } meseca.",
+        "Posebna znižana cena je veljavna prve ${ subscriptionLength } mesece.",
+        "Posebna znižana cena je veljavna prvih ${ subscriptionLength } mesecev."
+      ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
         "Posebno znižana cena velja prvi mesec. Nato se bo samodejno podaljšala za ${ renewPriceStr } vsak mesec. Prekličete lahko kadarkoli."
       ],
@@ -15535,6 +15628,11 @@
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
         "Cena obnove je odvisna od regije obračuna in DDV številke."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay - kartica, ki se konča s številkami ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -16373,6 +16471,24 @@
         "Za ponastavitev gesla imate ${ timeRemaining.inDays } dneva.",
         "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni.",
         "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni."
+      ],
+      "You have ${ timeRemaining.inHours } hour to reset your password.": [
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } uro.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } uri.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } ure.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } ur."
+      ],
+      "You have ${ timeRemaining.inMinutes } minute to reset your password.": [
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minuto.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minuti.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minute.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minut."
+      ],
+      "You have ${ timeRemaining.inSeconds } second to reset your password.": [
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekundo.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekundi.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekunde.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekund."
       ]
     },
     "session_recovery:available:link": {
@@ -16852,6 +16968,9 @@
       ],
       "Sign up to get everything ${ BRAND_NAME } has to offer": [
         "Registrirajte se in pridobite vse, kar ponuja ${ BRAND_NAME }"
+      ],
+      "Summary": [
+        "Povzetek"
       ],
       "Swiss-based": [
         "S sedežem v Švici"
@@ -18057,9 +18176,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Naš sistem vas ne bo več samodejno bremenil s to vrsto plačila, vendar se bo vaša naročnina še vedno podaljšala na koncu obračunskega cikla. Če želite zmanjšati ali spremeniti svojo naročnino, morate to še vedno storiti sami pred koncem obračunskega obdobja. Poleg tega, če pozabite izvesti ročno plačilo in je samodejno plačevanje onemogočeno, lahko samodejno zmanjšamo vaš račun, kar bo povzročilo izgubo številnih funkcij."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Naš sistem vas ne bo več samodejno obremenjeval s tem načinom plačila, vendar se bo vaša naročnina še vedno podaljšala na koncu obračunskega cikla. Če želite zmanjšati ali spremeniti svojo naročnino, morate to še vedno storiti sami pred koncem obračunskega obdobja. Samodejno ne moremo zmanjšati vaše naročnine, ker če presežete kvoto brezplačnega shranjevanja ali uporabljate druge plačljive funkcije, ne moremo samodejno izbrisati datotek, e-pošte ali drugih podatkov za vas. Če onemogočite samodejno plačilo, ne pozabite plačati naslednjega računa za naročnino pred rokom zapadlosti, da preprečite suspenz računa."
       ]
     },
     "Subscription saving": {

@@ -7576,9 +7576,6 @@
       "No contacts found to import": [
         "आयात के लिए कोई सम्पर्क नहीं मिला"
       ],
-      "No drive found to import": [
-        "आयात करने के लिए कोई ड्राइव नहीं मिली"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "आयात के लिए कोई ईमेल नहीं मिला - खाते में इन्बॉक्स नहीं है।"
       ],
@@ -9523,9 +9520,6 @@
       ],
       "Status": [
         "स्थिति"
-      ],
-      "Username": [
-        "यूज़रनेम"
       ]
     },
     "Header for domain modal": {
@@ -22023,9 +22017,6 @@
       ],
       "Something went wrong": [
         "कोई गड़बड़ हो गई"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "ईमेल पता **${ email }** पहले से ही ${ BRAND_NAME } यूज़र के रूप में मौजूद है। कृपया अपने पहचान प्रदाता से एक यूज़र का ईमेल पता दर्ज करें।"
       ]
     },
     "saml: Info": {
@@ -23052,6 +23043,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME } का उपयोग शुरू करें"
+      ],
+      "Summary": [
+        "सार"
       ],
       "Swiss-based": [
         "स्विस-आधारित"
@@ -24569,9 +24563,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "हमारा सिस्टम अब आपको इस भुगतान तरीके से ऑटो-चार्ज नहीं करेगा, लेकिन आपकी सदस्यता बिल साइकिल के अंत में दुबारा शुरू कर दी जाएगी। अगर डाउनग्रेड करना या सदस्यता बदलनी हो, तो वो आपको अभी भी बिल साइकिल के अंत से पहले करना होगा। साथ-ही-साथ, अगर खुद भुगतान करना भूल जाएं और ऑटो-भुगतान सब भुगतान तरीकों के लिए बंद है, तो हमें आपका खाता ऑटो-डाउनग्रेड करना पड़ सकता है जिससे आपको कई सुविधाओं का नुकसान होगा।"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "हमारा सिस्टम अब इस भुगतान तरीके का उपयोग करके आपको अपने आप चार्ज नहीं करेगा, लेकिन बिल साइकिल के अंत में आपकी सदस्यता फिर भी रिन्यू होती रहेगी। सदस्यता डाउनग्रेड करनी हो या बदलनी हो, तो यह काम बिलिंग अवधि खत्म होने से पहले खुद करना होगा। हम आपको अपने आप डाउनग्रेड नहीं कर सकते, क्योंकि अगर फ्री प्लान के स्टोरेज कोटा से ज़्यादा डेटा है या अन्य भुगतान वाली खासियतें इस्तेमाल हो रही हैं, तो हम आपके लिए फाइलें, ईमेल या अन्य डेटा अपने आप मिटा नहीं सकते। अपने आप भुगतान अक्षम करने पर, खाता सस्पेंड होने से बचाने के लिए नियत तारीख से पहले अपनी अगली सदस्यता इनवॉइस ज़रूर चुकाएं।"
       ]
     },
     "Subscription saving": {

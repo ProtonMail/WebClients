@@ -158,6 +158,9 @@
       "Add notification": [
         "إضافة إشعارات"
       ],
+      "Add options": [
+        "إضافة خيارات"
+      ],
       "Add PayPal": [
         "إضافة حساب PayPal"
       ],
@@ -385,6 +388,9 @@
       ],
       "Continue import": [
         "مواصلة الاستيراد"
+      ],
+      "Continue signing in": [
+        "تابع تسجيل الدخول"
       ],
       "Continue to ${ planOrAppName }": [
         "المتابعة إلى ${ planOrAppName }"
@@ -1028,6 +1034,9 @@
       "Keep editing": [
         "أَكمل تحرير النَّصّ"
       ],
+      "Keep importing": [
+        "مواصلة الاستيراد"
+      ],
       "Keep logo": [
         "الاحتفاظ بالشعار"
       ],
@@ -1163,6 +1172,9 @@
       "No thanks": [
         "لا شكرًا"
       ],
+      "No, it wasn't me": [
+        "لا، لم أكن أنا"
+      ],
       "No, thanks": [
         "لاـ شكراً"
       ],
@@ -1264,6 +1276,9 @@
       ],
       "Recover data": [
         "استعادة البيانات"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "درجة الاسترداد ${ score } من أصل ${ maxScore }، ${ scoreLabel }، عرض التفاصيل"
       ],
       "Refer a friend": [
         "قم بدعوة صديق"
@@ -1373,6 +1388,9 @@
       "Resume": [
         "استئناف"
       ],
+      "Resume anyway": [
+        "استأنف على أي حال"
+      ],
       "Resume membership": [
         "استئناف العضوية"
       ],
@@ -1391,8 +1409,14 @@
       "Review changes": [
         "مراجعة التغييرات"
       ],
+      "Review options": [
+        "مراجعة الخيارات"
+      ],
       "Review recovery options": [
         "مراجعة خيارات الاسترداد"
+      ],
+      "review your active sessions": [
+        "راجع جلساتك النشطة"
       ],
       "Revoke": [
         "حذف"
@@ -1556,6 +1580,9 @@
       "Set up email forwarding": [
         "إعداد إعادة توجيه البريد الإلكتروني"
       ],
+      "Set up recovery": [
+        "إعداد الاسترداد"
+      ],
       "Settings": [
         "الإعدادات"
       ],
@@ -1609,6 +1636,9 @@
       ],
       "Sign out of all accounts": [
         "تسجيل الخروج من جميع الحسابات"
+      ],
+      "Sign out of all other devices": [
+        "تسجيل الخروج من جميع الأجهزة الأخرى"
       ],
       "sign up for free": [
         "اشترك مجاناً"
@@ -1862,6 +1892,9 @@
       "View recovery setup details": [
         "عرض تفاصيل إعداد الاسترداد"
       ],
+      "View request": [
+        "عرض الطلب"
+      ],
       "Void": [
         "باطل"
       ],
@@ -1885,6 +1918,9 @@
       ],
       "Yes": [
         "نعم"
+      ],
+      "Yes, it was me": [
+        "نعم، كنت أنا"
       ],
       "Yes, undo": [
         "نعم، تراجع"
@@ -3454,6 +3490,9 @@
         "المجموع الفرعي لـ ${ cycle } أشهر",
         "المجموع الفرعي لـ ${ cycle } شهراً",
         "المجموع الفرعي لـ ${ cycle } شهر"
+      ],
+      "Summary": [
+        "الملخص"
       ],
       "Total": [
         "الإجمالي"
@@ -5262,6 +5301,9 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "نظرًا لأن حسابك المجاني في ${ MAIL_APP_NAME } يتضمن مساحة تخزين محدودة، فسنستورد فقط أحدث رسائل Gmail لديك."
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "تم إنهاء جلساتك الأخرى. يمكنك الآن متابعة تسجيل الدخول إلى ${ appName }."
       ]
     },
     "description": {
@@ -7046,9 +7088,6 @@
       "No contacts found to import": [
         "لم يتم العثور على جهات اتصال لاستيرادها"
       ],
-      "No drive found to import": [
-        "لم يتم العثور على سحابة تخزين لاستيرادها"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "لم يتم العثور على رسائل بريد إلكتروني لاستيرادها - الحساب لا يحتوي على صندوق وارد"
       ],
@@ -8782,6 +8821,9 @@
       "Actions": [
         "إجراءات"
       ],
+      "App": [
+        "تطبيق"
+      ],
       "Best deal": [
         "أفضل عرض"
       ],
@@ -8872,6 +8914,9 @@
       "Status": [
         "الحالة"
       ],
+      "Time": [
+        "الوقت"
+      ],
       "User": [
         "مستخدم"
       ],
@@ -8894,9 +8939,6 @@
       ],
       "Status": [
         "الحالة"
-      ],
-      "Username": [
-        "اسم المستخدم"
       ]
     },
     "Header for domain modal": {
@@ -8995,6 +9037,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "تطبيقات ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -9901,8 +9946,14 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "اسم لمساعدتك على تحديد مكان استخدامه حتى تتمكن من إبطاله أو تمديده بسهولة في وقت لاحق."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "يحتاج تسجيل دخول جديد إلى حسابك في ${ BRAND_NAME } إلى موافقتك."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "لا يمكن استخدام رقم الهاتف إلا للتحقق من حساب ${ BRAND_NAME } واحد فقط"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "تمت محاولة تسجيل الدخول إلى حسابك على ${ BRAND_NAME } باستخدام كلمة المرور الخاصة بك. يرجى تأكيد أنك الشخص الذي الفعل من (ذلك) للمتابعة."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "المستخدم هو حساب مرتبط باسم مستخدم واحد وصندوق بريد واحد وشخص واحد"
@@ -10094,6 +10145,9 @@
       ],
       "Already allocated": [
         "مخصص بالفعل"
+      ],
+      "Already approved this sign-in?": [
+        "هل سبق أن وافقت على عملية تسجيل الدخول هذه؟"
       ],
       "Already used": [
         "مستخدم بالفعل"
@@ -10370,6 +10424,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "انقر فوق \"طلب رمز جديد\" للحصول على رمز تحقق جديد أرسل إلى ${ strong }. إذا كان رقم الهاتف هذا غير صحيح، انقر فوق \"تعديل\" لتصحيحه."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "انقر على ${ viewRequest }، ثم اتبع التعليمات."
       ],
       "Click **Request password reset** and follow the prompts.": [
         "انقر فوق **طلب إعادة تعيين كلمة المرور** واتبع المطالبات."
@@ -11016,6 +11073,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "يمكن تقديم المفتاح العام للأصدقاء، أو نشره عبر الإنترنت، ليتسنى للجميع إرسال بريد إلكتروني مشفر من طرف إلى طرف!"
       ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "عُد إلى **${ applicationName }** للحصول على رمز جديد وتسجيل الدخول مجددًا."
+      ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "اذهب إلى موفر هويتك واحصل على بيانات تعريف SAML لتطبيق ${ appName } ثم استردها هنا."
       ],
@@ -11042,6 +11102,9 @@
       ],
       "Groups": [
         "المجموعات"
+      ],
+      "Having problems? ${ contactSupport }": [
+        "هل تواجه مشكلات؟ ${ contactSupport }"
       ],
       "here": [
         "هنا"
@@ -11099,6 +11162,9 @@
       ],
       "If the email you entered was used to reserve a child's email address, we'll resend the activation voucher.": [
         "إذا كان البريد الإلكتروني الذي أدخلته مستخدمًا لحجز عنوان بريد إلكتروني للطفل، فسنعيد إرسال قسيمة التنشيط."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "إذا لم تظهر المطالبة، فانتقل إلى إعدادات حسابك في أي من التطبيقات أو متصفحات الويب المذكورة أعلاه."
       ],
       "If the system time zone does not match the current time zone preference, you will be asked to update it (at most once per day).": [
         "إذا كانت المنطقة الزمنية للنظام لا تطابق تفضيل المنطقة الزمنية الحالية، سيُطلب تحديثها (مرة واحدة يوميًا كحد أقصى)."
@@ -11188,6 +11254,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "جارٍ استيراد بياناتك من ${ fromEmail } إلى ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "استيراد بياناتك من ${ fromEmail }."
       ],
       "Imports from ${ accounts } are temporarily delayed due to a bandwidth limit.": [
         "عمليات الاستيراد من ${ accounts } متأخرة مؤقتًا بسبب حد في عرض النطاق الترددي.",
@@ -11505,6 +11574,9 @@
       "No countries enabled": [
         "لا توجد بلدان مفعلة"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "لا تتوفر تفاصيل حول الجهاز أو الموقع لعملية تسجيل الدخول هذه. لا تؤكد العملية إلا إذا كنت أنت من الفعل من (تسجيل) الدخول الآن."
+      ],
       "No folder selected": [
         "لم يتم تحديد أي مجلد"
       ],
@@ -11537,6 +11609,9 @@
       ],
       "Not a valid URL": [
         "عنوان الURL ليس صحيحاً"
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "لم تتم الموافقة بعد. وافِق على عملية تسجيل الدخول من جهازك الآخر، ثم حاول مجددًا."
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "لم يتم اكتشافه بشكل صحيح؟ اختر مقدم الخدمة الخاص بك من القائمة."
@@ -11585,6 +11660,9 @@
       ],
       "Only you can see the label": [
         "يمكنك فقط رؤية التسمية"
+      ],
+      "Open one of your active sessions on your other device:": [
+        "افتح إحدى جلساتك النشطة على جهازك الآخر:"
       ],
       "Open source": [
         "مفتوح المصدر"
@@ -11900,6 +11978,9 @@
       "Restore": [
         "استعِد"
       ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "تؤدي عملية الاستئناف إلى استخدام المساحة المتروكة فارغة لـ ${ MAIL_APP_NAME }. وعندما تمتلئ مساحة التخزين لديك، لن تصل رسائل بريد إلكتروني جديدة."
+      ],
       "Right to Left": [
         "من اليمين إلى اليسار"
       ],
@@ -12043,11 +12124,23 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "سجل الدخول إلى ${ MAIL_APP_NAME } لتفعيل عنوانك"
       ],
+      "Sign-in approved": [
+        "تمت الموافقة على تسجيل الدخول"
+      ],
       "Sign-in complete": [
         "اكتمل تسجيل الدخول"
       ],
       "Signed up": [
         "تم التسجيل"
+      ],
+      "Signing in": [
+        "تسجيل الدخول"
+      ],
+      "Signing out of other devices": [
+        "تسجيل الخروج من الأجهزة الأخرى"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "لما كان شخصاً آخر قد يكون على علم بكلمة مرورك، الفعل من (تغييرها) الآن و${ reviewSessions } للتأكد من عدم وجود أي شخص آخر لديه حق الوصول."
       ],
       "Smart Routed through a different country.": [
         "موجَّه ذكيًا عبر دولة مختلفة."
@@ -12356,11 +12449,23 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "لن تصل هذه الرسالة إلى فريق الدعم، إذا كانت لديك مشكلة في خدمتنا أو كنت بحاجة إلى إجراء إضافي من جانبنا ${ supportLink }."
       ],
+      "This page will continue to the next step.": [
+        "ستنتقل هذه الصفحة إلى الخطوة التالية."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "تُستخدم كلمة المرور هذه لتسجيل الدخول إلى حساب ${ BRAND_NAME }"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "هذه الخدمة غير متاحة للمستخدمين الذين يسجلون الدخول باستخدام تسجيل الدخول الفردي."
+      ],
+      "This sign-in request is no longer pending": [
+        "لم يعد طلب تسجيل الدخول هذا قيد الانتظار"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "لم تتم الموافقة على عملية تسجيل الدخول هذه؛ فقد رُفضت من جلسة أخرى أو انتهت صلاحية الطلب."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "يؤدي هذا إلى إيقاف عملية الاستيراد وحذف كلّما تم استيراده حتى الآن. ويمكنك بدء عملية استيراد جديدة في أي وقت."
       ],
       "This token won’t be available after you close this window, and you should not share it with anyone.": [
         "لن يكون هذا الرمز متاحًا بعد إغلاق هذه النافذة، وينبغي عدم مشاركته مع أي شخص."
@@ -12506,6 +12611,9 @@
       "To proceed, we must verify the request.": [
         "للاستمرار، بتوجب علينا التحقق من الطلب."
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "لحماية حسابك، نحتاج إلى التأكد من هويتك."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "لاستعادة الوصول إلى الحساب والبيانات، يجب إدخال عبارة الاسترداد المكونة من 12 كلمة والمرتبطة بالحساب."
       ],
@@ -12565,6 +12673,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "المعرف الفريد الذي أنشأه موفر هويتك، يكون عادةً في شكل عنوان URL يحتوي على اسم موفر الهوية داخله (على سبيل المثال، https://idp.example.com/XXXXX)."
+      ],
+      "Unknown app": [
+        "تطبيق غير معروف"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "ستظل جلستك نشطة إن لن تقوم بتسجيل الخروج من حسابك أو تغيير كلمة المرورك. تنتهي صلاحية الجلسات بعد 60 يومًا من عدم النشاط."
@@ -12641,6 +12752,9 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "استخدم طريقة استرداد لتعطيل طرق المصادقة الثنائية."
       ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "استخدام بريد إلكتروني موجود أو إنشاء عنوان مجاني على ${ protonDomain }."
+      ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "استخدام عناوين بريد إلكتروني متعددة مع ${ MAIL_APP_NAME }. إضافة عنوان جديد من ${ BRAND_NAME } أو ربط حساب بريد إلكتروني آخر لإدارة كل شيء من صندوق وارد واحد."
       ],
@@ -12698,6 +12812,9 @@
       "View and manage your groups.": [
         "عرض وإدارة مجموعاتك."
       ],
+      "View request": [
+        "عرض الطلب"
+      ],
       "View VPN session details for your organization.": [
         "عرض تفاصيل جلسة VPN لمؤسستك."
       ],
@@ -12712,6 +12829,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN مع خوادم وعناوين IP مخصصة"
+      ],
+      "Waiting for your approval…": [
+        "بانتظار موافقتك…"
       ],
       "Want to learn more?": [
         "هل تريد معرفة المزيد؟"
@@ -14857,11 +14977,17 @@
       "Last name": [
         "الاسم العائلي"
       ],
+      "Let our AI help with this request": [
+        "دع ذكاءنا الاصطناعي يساعدك في هذا الطلب"
+      ],
       "Level for NetShield blocker filtering": [
         "مستوى حجب NetShield"
       ],
       "Link label (optional)": [
         "تسمية الرابط (اختياري)"
+      ],
+      "Load of ${ ip }": [
+        "تحميل ${ ip }"
       ],
       "Lock app after inactivity": [
         "قفل التطبيق بعد عدم النشاط"
@@ -17576,6 +17702,9 @@
       "Unlimited folders, labels, and filters": [
         "مجلدات ، وبطاقات عنونة ، وعوامل تصفية غير محدودة"
       ],
+      "Unlimited items": [
+        "عناصر غير محدودة"
+      ],
       "Unlimited labels": [
         "تسميات غير محدودة"
       ],
@@ -17783,6 +17912,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "خصوصية غير محدودة ومساحة تخزين أكبر لما يصل إلى شخصين."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "أنت تستفيد حالياً من سعر ترويجي على اشتراك واحد على الأقل. إذا قمت بحذف حسابك، فستفقد جميع الأسعار الترويجية، ولن تكون متاحة لك في حال الفعل من (إنشاء) حساب جديد."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "أوقف التشغيل للبحث فقط حسب التاريخ أو الاسم أو عنوان البريد الإلكتروني أو سطر الموضوع. لتعطيل البحث في محتوى الرسائل (وحذف الرسائل التي تم تنزيلها لتفعيل هذه الميزة)، انتقل إلى الإعدادات."
@@ -19827,6 +19959,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "حدث خطأ ما. فشلت عملية التحقق الخاصة بـ ${ IDEAL_WERO_BRAND_NAME }."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "حدث خطأ ما. فشل التحقق من Google Pay."
       ]
@@ -20483,11 +20618,17 @@
       "Check your access to your recovery options": [
         "تأكد من قدرتك على الوصول إلى خيارات الاسترداد الخاصة بك"
       ],
+      "Complete recovery setup": [
+        "إعداد الاسترداد مكتمل"
+      ],
       "Critical": [
         "حرِج"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "تجنّب فقدان الوصول إلى حسابك في ${ BRAND_NAME }"
+      ],
+      "Excellent recovery setup": [
+        "إعداد الاسترداد ممتاز"
       ],
       "How you increased your account protection": [
         "طريقة زيادة حماية الحساب"
@@ -20495,8 +20636,14 @@
       "Inactive recovery options": [
         "خيارات الاسترداد غير النشطة"
       ],
+      "Incomplete recovery setup": [
+        "إعداد الاسترداد غير مكتمل"
+      ],
       "Maximum": [
         "أقصى حد"
+      ],
+      "No recovery options": [
+        "لا توجد خيارات استرداد"
       ],
       "Partial": [
         "جزئي"
@@ -20513,11 +20660,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "النتيجة: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "إعداد الاسترداد جيد"
+      ],
       "Strong": [
         "قوي"
       ],
       "Take precautions to avoid losing access": [
         "اتخذ الاحتياطات اللازمة لتجنب فقدان الوصول"
+      ],
+      "Unsafe recovery setup": [
+        "إعداد استعادة غير آمن"
       ],
       "Weak": [
         "ضعيف"
@@ -21332,11 +21485,11 @@
       "Sign in wasn't successfully completed.": [
         "لم يكتمل تسجيل الدخول بنجاح."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "تسجيل الدخول باستخدام SSO غير متاح لـ **${ email }**. تأكد من أن ملكية **${ domainName }** لا تزال مُثبَّتة وأن خطتك تتضمن ميزة SSO، ثم حاول مجددًا."
+      ],
       "Something went wrong": [
         "حدث خطأ ما"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "عنوان البريد الإلكتروني **${ email }** موجود بالفعل كمستخدم في ${ BRAND_NAME }. يرجى إدخال عنوان بريد إلكتروني لمستخدم من موفر الهوية."
       ]
     },
     "saml: Info": {
@@ -21351,6 +21504,9 @@
       ],
       "Test in progress...": [
         "الاختبار قيد التقدم..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "لاختبار إعدادات SAML الخاصة بك، يجب عليك إثبات ملكية النطاق **${ domainName }**. قد تستغرق عملية التحقق هذه ما يصل إلى ساعة واحدة."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "تلقينا استجابة SAML صالحة من موفر الهوية الخاص بك. تم تمكين SSO لمؤسستك."
@@ -22443,6 +22599,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "ابدأ باستخدام ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "الملخص"
       ],
       "Swiss-based": [
         "شركة سويسرية"
@@ -24072,9 +24231,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "لن يقوم نظامنا بالخصم التلقائي منك باستخدام طريقة الدفع هذه، لكن اشتراكك سيظل يتجدد في نهاية دورة الفوترة. إذا كنت ترغب في تخفيض أو تغيير اشتراكك، فلا يزال يتعين عليك القيام بذلك بنفسك قبل نهاية فترة الفوترة. علاوة على ذلك، إذا نسيت إجراء دفعة يدوية وتم تعطيل الدفع التلقائي لجميع طرق الدفع، فقد نقوم بتخفيض مستوى حسابك تلقائيًا مما سيؤدي إلى فقدان العديد من الميزات."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "لن يقوم نظامنا بالخصم التلقائي منك باستخدام طريقة الدفع هذه، لكن اشتراكك سيظل يتجدد في نهاية دورة الفوترة. إذا كنت ترغب في تخفيض أو تغيير اشتراكك، فلا يزال يتعين عليك القيام بذلك بنفسك قبل نهاية فترة الفوترة. لا يمكننا تخفيض اشتراكك تلقائيًا لأنه إذا تجاوزت حصة التخزين في الخطة المجانية أو كنت تستخدم ميزات مدفوعة أخرى، فلا يمكننا حذف الملفات أو رسائل البريد الإلكتروني أو البيانات الأخرى تلقائيًا. إذا قمت بتعطيل الدفع التلقائي، فتذكر دفع فاتورة اشتراكك التالية قبل تاريخ الاستحقاق لمنع تعليق الحساب."
       ]
     },
     "Subscription saving": {
@@ -25026,6 +25182,9 @@
       "Are you sure?": [
         "هل أنت متأكد؟"
       ],
+      "Are you trying to sign in?": [
+        "هل تحاول تسجيل الدخول؟"
+      ],
       "Ask your emergency contacts for help": [
         "اطلب المساعدة من جهات اتصال الطوارئ الخاصة بك"
       ],
@@ -25073,6 +25232,9 @@
       ],
       "Cancel subscription?": [
         "هل تريد إلغاء الاشتراك؟"
+      ],
+      "Cancel this import?": [
+        "إلغاء عملية الاستيراد هذه؟"
       ],
       "Cannot add more users": [
         "لا يمكن إضافة المزيد من المستخدمين"
@@ -25752,6 +25914,9 @@
       "How did you find out about us?": [
         "كيف تم العثور علينا؟"
       ],
+      "How to approve this session": [
+        "كيفية الموافقة على هذه الجلسة"
+      ],
       "How to choose a good logo": [
         "كيف تختار شعارًا جيدًا"
       ],
@@ -26327,6 +26492,9 @@
       "Sign out": [
         "تسجيل الخروج"
       ],
+      "Sign-in blocked": [
+        "تم حظر تسجيل الدخول"
+      ],
       "Signed in successfully!": [
         "تم تسجيل الدخول بنجاح!"
       ],
@@ -26463,6 +26631,9 @@
       ],
       "This field cannot contain only spaces": [
         "لا يمكن أن يحتوي هذا الحقل على مسافات فقط"
+      ],
+      "This sign-in code is no longer valid": [
+        "رمز تسجيل الدخول هذا لم يعد صالحاً"
       ],
       "Time zone": [
         "المنطقة الزمنية"
@@ -26682,6 +26853,9 @@
       ],
       "Your exposed information": [
         "معلوماتك المكشوفة"
+      ],
+      "Your mailbox may stop receiving email": [
+        "قد يتوقف صندوق بريدك عن تلقي رسائل البريد الإلكتروني"
       ],
       "Your plan": [
         "خطة اشتراكك"
@@ -26986,8 +27160,14 @@
       "Origin IP address and Internet Service Provider (ISP)": [
         "عنوان IP الأصلي ومزود خدمة الإنترنت (ISP)"
       ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "تم الإيقاف المؤقت لتوفير مساحة لرسائل البريد الإلكتروني الجديدة. مساحة التخزين لديك شبه ممتلئة. يمكنك استئناف العمل على أي حال."
+      ],
       "Remove metadata from images to protect your privacy.": [
         "إزالة البيانات الوصفية من الصور لحماية الخصوصية."
+      ],
+      "Resume or cancel your import": [
+        "استئناف عملية الاستيراد أو إلغاؤها"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "حفظ عبارة مكونة من 12 كلمة لإلغاء قفل الحساب والبيانات المشفرة فورًا في حال نسيان كلمة المرور"
@@ -27132,6 +27312,9 @@
       ],
       "When you move an email to spam, you’ll automatically be unsubscribed from the sender’s mailing lists.": [
         "عند نقل بريد إلكتروني إلى البريد المزعج، سيتم إلغاء الاشتراك تلقائيًا من القوائم البريدية الخاصة بالمُرسِل."
+      ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "مساحة التخزين في ${ DRIVE_APP_NAME } ممتلئة. يرجى الترقية لإتمام عملية الاستيراد."
       ],
       "Your ${ MAIL_APP_NAME } inbox is almost full": [
         "صندوق الوارد الخاص بك في ${ MAIL_APP_NAME } ممتلئ تقريبًا"

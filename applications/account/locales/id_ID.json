@@ -3287,6 +3287,9 @@
       ],
       "Total": [
         "Total"
+      ],
+      "Total for ${ cycle } month": [
+        "Total untuk ${ cycle } bulan"
       ]
     },
     "Collapsible tooltip": {
@@ -6791,9 +6794,6 @@
       "No contacts found to import": [
         "Tidak ada kontak yang dapat diimpor"
       ],
-      "No drive found to import": [
-        "Tidak ada drive yang ditemukan untuk diimpor"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Tidak ada email yang ditemukan untuk diimpor - akun ini tidak memiliki kotak masuk"
       ],
@@ -8504,9 +8504,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Nama pengguna"
       ]
     },
     "Header for domain modal": {
@@ -11841,6 +11838,9 @@
       ],
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Gunakan metode pemulihan untuk menonaktifkan metode autentikasi dua faktor Anda."
+      ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Gunakan email yang sudah ada atau buat alamat ${ protonDomain } gratis."
       ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "Gunakan beberapa alamat email dengan ${ MAIL_APP_NAME }. Tambahkan alamat ${ BRAND_NAME } baru atau hubungkan akun email lain untuk mengelola semuanya dari satu kotak masuk."
@@ -19972,9 +19972,6 @@
       ],
       "Something went wrong": [
         "Terdapat suatu kesalahan"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Alamat email **${ email }** telah ada sebagai pengguna ${ BRAND_NAME }. Silakan masukkan alamat email milik pengguna dari penyedia identitas Anda."
       ]
     },
     "saml: Info": {
@@ -20907,6 +20904,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Mulai gunakan ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "Ringkasan"
       ],
       "Swiss-based": [
         "Berbasis di Swiss"
@@ -22336,9 +22336,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Sistem kami tidak akan lagi menagih otomatis menggunakan metode pembayaran ini, tetapi langganan Anda tetap akan diperpanjang di akhir siklus penagihan. Jika Anda ingin menurunkan paket atau mengubah langganan, Anda tetap perlu melakukannya sendiri sebelum periode penagihan berakhir. Selain itu, jika Anda lupa melakukan pembayaran manual dan pembayaran otomatis dinonaktifkan untuk semua metode pembayaran, kami dapat menurunkan akun Anda secara otomatis, yang akan menyebabkan hilangnya banyak fitur."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Sistem kami tidak akan lagi menagih otomatis menggunakan metode pembayaran ini, tetapi langganan Anda tetap akan diperpanjang di akhir siklus tagihan. Jika Anda ingin menurunkan paket atau mengubah langganan, Anda tetap perlu melakukannya sendiri sebelum periode penagihan berakhir. Kami tidak dapat menurunkan paket Anda secara otomatis karena jika Anda melebihi kuota penyimpanan free plan atau menggunakan fitur berbayar lainnya, kami tidak dapat menghapus file, email, atau data lain secara otomatis untuk Anda. Jika Anda menonaktifkan pembayaran otomatis, pastikan untuk membayar tagihan langganan berikutnya sebelum tanggal jatuh tempo agar akun Anda tidak ditangguhkan."
       ]
     },
     "Subscription saving": {

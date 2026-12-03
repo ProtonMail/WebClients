@@ -7533,9 +7533,6 @@
       "No contacts found to import": [
         "درآمد کے لیے کوئی رابطہ نہیں ملا۔"
       ],
-      "No drive found to import": [
-        "درآمد کے لیے کوئی ڈرائیو نہیں ملی۔"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "درآمد کے لیے کوئی ای میل نہیں ملی، اکاؤنٹ میں ان باکس موجود نہیں ہے۔"
       ],
@@ -9455,9 +9452,6 @@
       ],
       "Status": [
         "حالت"
-      ],
-      "Username": [
-        "صارف نام"
       ]
     },
     "Header for domain modal": {
@@ -21871,9 +21865,6 @@
       ],
       "Something went wrong": [
         "کچھ غلط ہو گیا"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "ای میل پتہ **${ email }** پہلے ہی ایک ${ BRAND_NAME } صارف کے طور پر موجود ہے۔ براہِ کرم اپنے شناختی فراہم کنندہ سے کسی صارف کا ای میل پتہ درج کریں۔"
       ]
     },
     "saml: Info": {
@@ -22889,6 +22880,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME } استعمال کرنا شروع کریں"
+      ],
+      "Summary": [
+        "خلاصہ"
       ],
       "Swiss-based": [
         "سوئٹزرلینڈ میں مقیم"
@@ -24415,9 +24409,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "ہمارا سسٹم اب اس ادائیگی کے طریقے کا استعمال کرتے ہوئے آپ سے خودکار طور پر چارج نہیں کرے گا، لیکن آپ کی سبسکرپشن کی تجدید بلنگ سائیکل کے اختتام پر پھر بھی ہوتی رہے گی۔ اگر آپ اپنی سبسکرپشن ڈاؤن گریڈ یا تبدیل کرنا چاہتے ہیں، تو آپ کو بلنگ کی مدت ختم ہونے سے پہلے یہ خود کرنا ہوگا۔ مزید برآں، اگر آپ دستی ادائیگی کرنا بھول جائیں اور تمام ادائیگی کے طریقوں کے لیے آٹو پے غیر فعال ہو، تو ہم آپ کا اکاؤنٹ خودکار طور پر ڈاؤن گریڈ کر سکتے ہیں، جس کے نتیجے میں بہت سی خصوصیات ختم ہو جائیں گی۔"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "ہمارا سسٹم اب اس ادائیگی کے طریقے کا استعمال کرتے ہوئے آپ سے خودکار طور پر چارج نہیں کرے گا، لیکن آپ کی سبسکرپشن کی تجدید بلنگ سائیکل کے اختتام پر پھر بھی ہوتی رہے گی۔ اگر آپ اپنی سبسکرپشن ڈاؤن گریڈ یا تبدیل کرنا چاہتے ہیں، تو آپ کو بلنگ کی مدت ختم ہونے سے پہلے یہ خود کرنا ہوگا۔ ہم آپ کو خودکار طور پر ڈاؤن گریڈ نہیں کر سکتے کیونکہ اگر آپ Free plan کی اسٹوریج کوٹہ سے زیادہ استعمال کر رہے ہیں یا دیگر ادا شدہ خصوصیات استعمال کر رہے ہیں، تو ہم آپ کے لیے فائلیں، ای میلز یا دیگر ڈیٹا خودکار طور پر حذف نہیں کر سکتے۔ اگر آپ خودکار ادائیگی غیر فعال کرتے ہیں، تو اکاؤنٹ کی معطلی سے بچنے کے لیے مقررہ تاریخ سے پہلے اپنی اگلی سبسکرپشن کا انوائس ادا کرنا نہ بھولیں۔"
       ]
     },
     "Subscription saving": {

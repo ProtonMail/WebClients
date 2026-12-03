@@ -479,6 +479,9 @@
       "Add notification": [
         "Legg til varsel"
       ],
+      "Add options": [
+        "Legg til alternativer"
+      ],
       "Add payment method": [
         "Legg til betalingsmåte"
       ],
@@ -582,7 +585,7 @@
         "Si opp ${ planTitle }"
       ],
       "Cancel ${ planTitle } trial": [
-        "Avbestill prøveversjonen av ${ planTitle }"
+        "Avslutt prøveperioden for ${ planTitle }"
       ],
       "Cancel import": [
         "Avbryt import"
@@ -739,6 +742,9 @@
       ],
       "Continue import": [
         "Fortsett importen"
+      ],
+      "Continue signing in": [
+        "Fortsett pålogging"
       ],
       "Continue to ${ planOrAppName }": [
         "Fortsett til ${ planOrAppName }"
@@ -1463,6 +1469,9 @@
       "Keep editing": [
         "Fortsett å redigere"
       ],
+      "Keep importing": [
+        "Fortsett å importere"
+      ],
       "Keep logo": [
         "Behold logo"
       ],
@@ -1619,6 +1628,9 @@
       "No thanks, opt out of the trial": [
         "Nei takk, avslutt prøveperioden"
       ],
+      "No, it wasn't me": [
+        "Nei, det var ikke meg"
+      ],
       "No, thanks": [
         "Nei, takk"
       ],
@@ -1738,6 +1750,9 @@
       ],
       "Recover previous account": [
         "Gjenopprett tidligere konto"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Gjenopprettingspoeng ${ score } av ${ maxScore }, ${ scoreLabel }, vis detaljer"
       ],
       "Refer a friend": [
         "Verv en venn"
@@ -1865,6 +1880,9 @@
       "Resume": [
         "Gjenoppta"
       ],
+      "Resume anyway": [
+        "Gjenoppta uansett"
+      ],
       "Resume membership": [
         "Gjenoppta medlemskap"
       ],
@@ -1883,11 +1901,17 @@
       "Review changes": [
         "Se over endringer"
       ],
+      "Review options": [
+        "Se gjennom alternativer"
+      ],
       "Review policies": [
         "Gjennomgå retningslinjer"
       ],
       "Review recovery options": [
         "Se gjennom gjenopprettingsalternativer"
+      ],
+      "review your active sessions": [
+        "gjennomgå dine aktive økter"
       ],
       "Revoke": [
         "Tilbakekall"
@@ -2054,6 +2078,9 @@
       "Set up email forwarding": [
         "Konfigurer videresending av e-post"
       ],
+      "Set up recovery": [
+        "Sett opp gjenoppretting"
+      ],
       "Set up SSO": [
         "Konfigurer SSO"
       ],
@@ -2122,6 +2149,9 @@
       ],
       "Sign out of all accounts": [
         "Logg av alle kontoer"
+      ],
+      "Sign out of all other devices": [
+        "Logg ut av alle andre enheter"
       ],
       "Sign out on all devices": [
         "Logg ut fra alle enheter"
@@ -2423,6 +2453,9 @@
       "View recovery setup details": [
         "Se detaljer om gjenopprettingsoppsettet"
       ],
+      "View request": [
+        "Vis forespørsel"
+      ],
       "Void": [
         "Ugyldig"
       ],
@@ -2449,6 +2482,9 @@
       ],
       "Yes": [
         "Ja"
+      ],
+      "Yes, it was me": [
+        "Ja, det var meg"
       ],
       "Yes, undo": [
         "Ja, angre"
@@ -5929,6 +5965,9 @@
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Din gratis ${ MAIL_APP_NAME }-konto har begrenset lagringsplass, så vi importerer bare de nyeste Gmail-e-postene dine."
       ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "De andre øktene dine er avsluttet. Du kan nå logge inn på ${ appName }."
+      ],
       "Your other sessions have been ended. You can now sign in on this device.": [
         "De andre øktene dine er avsluttet. Du kan nå logge på denne enheten."
       ],
@@ -7918,9 +7957,6 @@
       "No contacts found to import": [
         "Fant ingen kontakter å importere"
       ],
-      "No drive found to import": [
-        "Ingen disker å importere funnet"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Fant ingen e-poster å importere - kontoen har ikke en innboks"
       ],
@@ -9860,6 +9896,9 @@
       "Actions": [
         "Handlinger"
       ],
+      "App": [
+        "App"
+      ],
       "Best deal": [
         "Beste avtale"
       ],
@@ -9956,6 +9995,9 @@
       "Status": [
         "Status"
       ],
+      "Time": [
+        "Tidspunkt"
+      ],
       "User": [
         "Bruker"
       ],
@@ -9978,9 +10020,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Brukernavn"
       ]
     },
     "Header for domain modal": {
@@ -10081,6 +10120,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apper"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -10764,6 +10806,10 @@
         "${ remainingAddresses.length } adresse til",
         "${ remainingAddresses.length } adresser til"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg.",
+        "${ requestCount } nye pålogginger på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } resultat funnet",
         "${ resultsCount } resultater funnet"
@@ -10850,7 +10896,7 @@
         "**${ applicationName }** har bedt om å logge på fra:"
       ],
       "**${ applicationName }** requested to sign in.": [
-        "**${ applicationName }** ba om å logge inn."
+        "**${ applicationName }** ba om å få logge på."
       ],
       "**${ appName }** is not available for your account.": [
         "**${ appName }** er ikke tilgjengelig for kontoen din."
@@ -10931,11 +10977,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Et navn for å hjelpe med å identifisere hvor du bruker den slik at du lett kan oppheve den eller utvide den senere."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Et telefonnummer kan bare brukes til å bekrefte en ${ BRAND_NAME }-konto"
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "En tjenestekonto er en maskinidentitet som tilhører organisasjonen din i stedet for en enkelt bruker. Bruk den til å automatisere ${ BRAND_NAME }-tjenester gjennom CLI eller API. Ingen kan logge på en tjenestekonto – den fungerer bare gjennom tilgangstokener."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Et påloggingsforsøk på ${ BRAND_NAME }-kontoen ble gjort med passordet ditt. Bekreft at det var deg for å fortsette."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En bruker er en konto assosiert med et enkelt brukernavn, postboks og person"
@@ -11046,7 +11098,7 @@
         "Adresse kopiert til utklippstavlen"
       ],
       "Adds a Meet link to events with at least one participant.": [
-        "Legger til en «Meet»-lenke til hendelser med minst én deltaker."
+        "Legger til en Meet-kobling til hendelser med minst én deltaker."
       ],
       "Admin account allocation": [
         "Adminkonto tildeling"
@@ -11138,6 +11190,9 @@
       ],
       "Already allocated": [
         "Allerede allokert"
+      ],
+      "Already approved this sign-in?": [
+        "Allerede godkjent denne påloggingen?"
       ],
       "Already used": [
         "Allerede brukt"
@@ -11426,7 +11481,7 @@
         "Avslutt når som helst"
       ],
       "Cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
-        "Avbryt innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
+        "Si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
       ],
       "Can’t access your recovery email?": [
         "Får du ikke tilgang til gjenopprettings-e-posten din?"
@@ -11466,6 +11521,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klikk \"be om ny kode\" for å få en ny verifiseringskode sendt til ${ strong }. Hvis dette telefonnummeret er feil, klikker du \"rediger\" for å rette det opp."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Klikk ${ viewRequest }, følg deretter ledetekstene."
       ],
       "Click **Request password reset** and follow the prompts.": [
         "Klikk på **Be om tilbakestilling av passord** og følg veiledningen."
@@ -12205,6 +12263,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Gi din offentlige nøkkel til dine venner, eller publiser den på nettet, slik at alle kan sende deg ende-til-ende-kryptert e-post!"
       ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Gå tilbake til **${ applicationName }** for å få en ny kode og logg på igjen."
+      ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Gå til identitetsleverandøren, hent SAML-metadataene for ${ appName } og importer dem her."
       ],
@@ -12231,6 +12292,9 @@
       ],
       "Groups": [
         "Grupper"
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Møter du på utfordringer? ${ contactSupport }"
       ],
       "Help an organization protect sensitive data from breaches and surveillance": [
         "Hjelp en organisasjon med å beskytte sensitive data mot datainnbrudd og overvåking"
@@ -12300,6 +12364,9 @@
       ],
       "If the email you entered was used to reserve a child's email address, we'll resend the activation voucher.": [
         "Hvis e-posten du anga ble brukt til å reservere en e-postadresse for et barn, sender vi aktiveringskupongen på nytt."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Hvis ledeteksten ikke vises, går du til kontoinnstillingene dine i en av appene eller nettleserne som er oppført ovenfor."
       ],
       "If the system time zone does not match the current time zone preference, you will be asked to update it (at most once per day).": [
         "Hvis systemets tidssone ikke samsvarer med gjeldende tidssoneinnstilling, blir du bedt om å oppdatere den (på det meste én gang per dag)."
@@ -12402,6 +12469,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importerer dine data fra ${ fromEmail } til ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerer dine data fra ${ fromEmail }."
+      ],
       "Improve your ${ BRAND_NAME } experience by adapting the application to your needs.": [
         "Forbedre din ${ BRAND_NAME } opplevelse ved å tilpasse applikasjonen til dine behov."
       ],
@@ -12460,7 +12530,7 @@
         "Ugyldig invitasjonskobling"
       ],
       "Invalid joining link": [
-        "Ugyldig lenke for innmelding"
+        "Ugyldig kobling for innmelding"
       ],
       "Invitation link expired": [
         "Invitasjonskoblingen er utløpt"
@@ -12485,7 +12555,7 @@
         "Invitert"
       ],
       "IP address: ${ IP }": [
-        "IP-addresse: ${ IP }"
+        "IP-adresse: ${ IP }"
       ],
       "It can take up to 24 hours for these changes to propagate.": [
         "Det kan ta opptil 24 timer før disse endringene trer i kraft."
@@ -12772,6 +12842,9 @@
       "No countries enabled": [
         "Ingen land aktivert"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Ingen informasjon om enhet eller sted er tilgjengelig for denne påloggingen. Bekreft bare hvis du logger på akkurat nå."
+      ],
       "No folder selected": [
         "Ingen mappe valgt"
       ],
@@ -12816,6 +12889,9 @@
       ],
       "Not added to ${ BRAND_NAME }": [
         "Ikke lagt til i ${ BRAND_NAME }"
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Ikke godkjent ennå. Godkjenn påloggingen på din andre enhet, og prøv deretter igjen."
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "Ikke funnet riktig? Velg leverandøren fra listen."
@@ -12876,6 +12952,9 @@
       ],
       "Only you can see the label": [
         "Bare du kan se etiketten"
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Åpne en av dine aktive økter på din andre enhet:"
       ],
       "Open source": [
         "Åpen kildekode"
@@ -13208,6 +13287,9 @@
       "Restore": [
         "Gjenopprett"
       ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Gjenopptakelse bruker plassen som holdes ledig for ${ MAIL_APP_NAME }. Når lagringsplassen din er full, kan ikke ny e-post komme frem."
+      ],
       "Review and export the data for reporting or client invoicing.": [
         "Gjennomgå og eksporter dataene for rapportering eller klientfakturering."
       ],
@@ -13380,6 +13462,9 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Logg på ${ MAIL_APP_NAME } for å aktivere din adresse"
       ],
+      "Sign-in approved": [
+        "Pålogging godkjent"
+      ],
       "Sign-in complete": [
         "Pålogging fullført"
       ],
@@ -13389,8 +13474,17 @@
       "Signed up": [
         "Registrert"
       ],
+      "Signing in": [
+        "Logger på"
+      ],
+      "Signing out of other devices": [
+        "Logger ut fra andre enheter"
+      ],
       "Signup link no longer valid": [
         "Registreringskoblingen er ikke lenger gyldig"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Siden noen andre kanskje kjenner passordet ditt, endre det nå og ${ reviewSessions } for å sikre at ingen andre har tilgang."
       ],
       "Smart Routed through a different country.": [
         "Smart-rutet gjennom et annet land."
@@ -13714,7 +13808,7 @@
         "Dette er passordet du brukte før tilbakestillingen av passordet."
       ],
       "This joining link isn't valid. Please contact your administrator for a new one.": [
-        "Denne innmeldingslenken er ugyldig. Ta kontakt med administratoren din for å få en ny."
+        "Denne innmeldingskoblingen er ugyldig. Ta kontakt med administratoren din for å få en ny."
       ],
       "This link leads to a website that might be trying to steal your information, such as passwords and credit card details.": [
         "Denne koblingen fører til et nettsted som kanskje prøver å stjele informasjonen din, for eksempel passord og kredittkortdetaljer."
@@ -13725,14 +13819,26 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Denne meldingen kommer ikke til brukerstøtteteamet, hvis du har et problem med tjenesten vår eller trenger ytterligere tiltak fra vår side ${ supportLink }."
       ],
+      "This page will continue to the next step.": [
+        "Denne siden fortsetter til det neste trinnet."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Dette passordet brukes til å logge inn på ${ BRAND_NAME }-kontoen din"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Denne tjenesten er ikke tilgjengelig for brukere som logger på med enkel pålogging."
       ],
+      "This sign-in request is no longer pending": [
+        "Denne påloggingsforespørselen venter ikke lenger"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Denne påloggingen ble ikke godkjent. Den ble avvist fra en annen økt eller forespørselen utløp."
+      ],
       "This signup link has expired, been revoked or already been used. Please contact your ${ BRAND_NAME } representative for a new one.": [
         "Denne registreringskoblingen har utløpt, blitt tilbakekalt eller allerede blitt brukt. Kontakt ${ BRAND_NAME }-representanten din for å få en ny."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Dette stopper importen og sletter alt importert så langt. Du kan starte en ny import når som helst."
       ],
       "This token won’t be available after you close this window, and you should not share it with anyone.": [
         "Dette tokenet vil ikke være tilgjengelig etter at du lukker dette vinduet, og du bør ikke dele det med noen."
@@ -13923,6 +14029,9 @@
       "To proceed, we must verify the request.": [
         "For å fortsette, må vi verifisere forespørselen."
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "For å beskytte kontoen din, må vi sørge for at det er deg."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "For å få tilbake tilgang til kontoen og dataene dine, skriv inn gjenopprettingsfrasen på 12 ord som er knyttet til kontoen."
       ],
@@ -14000,6 +14109,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Unik ID generert av identitetsleverandøren din, vanligvis i form av en URL som inneholder identitetsleverandørens navn (f.eks. https://idp.example.com/XXXXX)."
+      ],
+      "Unknown app": [
+        "Ukjent app"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Med mindre du logger av kontoen din eller endrer passordet ditt, vil økten din forbli aktiv. Økter utløper etter 60 dager med inaktivitet."
@@ -14163,6 +14275,9 @@
       "View and manage your groups.": [
         "Se og administrer gruppene dine."
       ],
+      "View request": [
+        "Vis forespørsel"
+      ],
       "View VPN session details for your organization.": [
         "Vis VPN-øktdetaljer for organisasjonen din."
       ],
@@ -14177,6 +14292,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN med dedikerte servere og IP-adresser"
+      ],
+      "Waiting for your approval…": [
+        "Venter på din godkjenning…"
       ],
       "Want to learn more?": [
         "Vil du lære mer?"
@@ -16503,6 +16621,9 @@
       "Last name": [
         "Etternavn"
       ],
+      "Let our AI help with this request": [
+        "La vår KI hjelpe med denne forespørselen"
+      ],
       "Level for NetShield blocker filtering": [
         "Nivå på blokkeringsfiltrering for NetShield"
       ],
@@ -16511,6 +16632,9 @@
       ],
       "Link label (optional)": [
         "Etikett for kobling (valgfritt)"
+      ],
+      "Load of ${ ip }": [
+        "Belastning på ${ ip }"
       ],
       "Lock app after inactivity": [
         "Lås appen etter inaktivitet"
@@ -17947,12 +18071,6 @@
       "5x Plus usage": [
         "5x Plus bruk"
       ],
-      "API access, with ${ credit } a month credit": [
-        "API-tilgang med ${ credit } i månedlig kreditt"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API-tilgang med ${ credit } i månedlig kreditt per bruker"
-      ],
       "Everything in Basic, and:": [
         "Alt i Basic, og:"
       ],
@@ -18369,7 +18487,7 @@
         "Godkjenne tilbakestilling av passord?"
       ],
       "Approve password resets?": [
-        "Godkjenne tilbakestilling av passord?"
+        "Godkjenne tilbakestillinger av passord?"
       ],
       "Approve requests?": [
         "Godkjenne forespørsler?"
@@ -19317,6 +19435,9 @@
       "Unlimited folders, labels, and filters": [
         "Ubegrenset antall mapper, etiketter og filtre"
       ],
+      "Unlimited items": [
+        "Ubegrenset antall elementer"
+      ],
       "Unlimited labels": [
         "Ubegrenset antall etiketter"
       ],
@@ -19499,6 +19620,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Ubegrenset privatliv og mer lagringsplass for opptil 2 personer."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Du har en kampanjepris på minst ett av abonnementene dine. Hvis du sletter kontoen din, mister du alle kampanjeprisene, og de vil ikke være tilgjengelige hvis du oppretter en ny konto."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Du får en kampanjepris på det nåværende abonnementet ditt. Hvis du sletter kontoen vil du miste kampanjeprisen og den vil ikke være tilgjengelig hvis du oppretter en ny konto."
@@ -21743,6 +21867,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Noe gikk galt. Verifiseringen med ${ IDEAL_WERO_BRAND_NAME } mislyktes."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Noe gikk galt. Google Pay-verifiseringen mislyktes."
       ]
@@ -22162,7 +22289,7 @@
         "Personvernpakke med premiumtjenester og ${ unlimitedPlanMaxSpace } med kryptert skylagring, alt i én pakke."
       ],
       "Privacy-first AI writing assistant for your business.": [
-        "AI-skriveassistent med personvern i fokus for din bedrift."
+        "KI-skriveassistent med personvern i fokus for din bedrift."
       ],
       "Secure cloud storage and collaboration for teams.": [
         "Sikker skylagring og samarbeid for team."
@@ -22447,11 +22574,17 @@
       "Check your access to your recovery options": [
         "Sjekk tilgangen til gjenopprettingsalternativene dine"
       ],
+      "Complete recovery setup": [
+        "Komplett gjenopprettingsoppsett"
+      ],
       "Critical": [
         "Kritisk"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "Ikke bli utestengt fra ${ BRAND_NAME }-kontoen din"
+      ],
+      "Excellent recovery setup": [
+        "Enestående gjenopprettingsoppsett"
       ],
       "How you increased your account protection": [
         "Hvordan du økte kontobeskyttelsen din"
@@ -22459,8 +22592,14 @@
       "Inactive recovery options": [
         "Inaktive gjenopprettingsalternativer"
       ],
+      "Incomplete recovery setup": [
+        "Ufullstendig gjenopprettingsoppsett"
+      ],
       "Maximum": [
         "Maksimum"
+      ],
+      "No recovery options": [
+        "Ingen gjenopprettingsalternativer"
       ],
       "Partial": [
         "Delvis"
@@ -22477,11 +22616,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Poengsum: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Solid gjenopprettingsoppsett"
+      ],
       "Strong": [
         "Sterk"
       ],
       "Take precautions to avoid losing access": [
         "Ta forholdsregler for å unngå å miste tilgang"
+      ],
+      "Unsafe recovery setup": [
+        "Usikker gjenopprettingsoppsett"
       ],
       "Weak": [
         "Svak"
@@ -23295,11 +23440,11 @@
       "Sign in wasn't successfully completed.": [
         "Påloggingen ble ikke fullført."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Pålogging med SSO er ikke tilgjengelig for **${ email }**. Kontroller at eierskapet til **${ domainName }** fortsatt er verifisert, og at abonnementet ditt inkluderer SSO. Prøv deretter på nytt."
+      ],
       "Something went wrong": [
         "Noe gikk galt"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "E-postadressen **${ email }** finnes allerede som en ${ BRAND_NAME }-bruker. Skriv inn e-postadressen til en bruker fra identitetsleverandøren din."
       ]
     },
     "saml: Info": {
@@ -23314,6 +23459,9 @@
       ],
       "Test in progress...": [
         "Test pågår..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "For å teste SAML-konfigurasjonen din må du verifisere eierskapet til domenet **${ domainName }**. Denne verifiseringen kan ta opptil én time."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Vi mottok et gyldig SAML-svar fra identitetsleverandøren din. SSO er aktivert for organisasjonen din."
@@ -24520,7 +24668,7 @@
         "Kontoen din inkluderer tilgang til gratis funksjoner i ${ MAIL_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } og ${ LUMO_SHORT_APP_NAME }."
       ],
       "your entire business": [
-        "Hele bedriften din"
+        "hele bedriften din"
       ],
       "Your plan": [
         "Planen din"
@@ -25998,9 +26146,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Systemet vårt vil ikke lenger belaste deg automatisk ved hjelp av denne betalingsmåten, men abonnementet ditt vil fortsatt fornyes på slutten av faktureringssyklusen. Hvis du vil nedgradere eller endre abonnementet, må du likevel gjøre det selv før slutten av faktureringsperioden. Videre, hvis du glemmer å foreta en manuell betaling og automatisk betaling er deaktivert for alle betalingsmåter, kan vi automatisk nedgradere kontoen din, noe som vil føre til tap av mange funksjoner."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Systemet vårt vil ikke lenger belaste deg automatisk ved hjelp av denne betalingsmåten, men abonnementet ditt vil fortsatt fornyes på slutten av faktureringssyklusen. Hvis du vil nedgradere eller endre abonnementet, må du likevel gjøre det selv før slutten av faktureringsperioden. Vi kan ikke automatisk nedgradere deg fordi hvis du er over gratis lagringskvote eller bruker andre betalte funksjoner, kan vi ikke automatisk slette filer, e-post eller andre data for deg. Hvis du deaktiverer automatisk betaling, må du huske å betale neste abonnementsfaktura før forfallsdatoen for å forhindre kontosuspensjon."
       ]
     },
     "Subscription saving": {
@@ -26996,6 +27141,9 @@
       "Are you sure?": [
         "Er du sikker?"
       ],
+      "Are you trying to sign in?": [
+        "Prøver du å logge på?"
+      ],
       "Ask your emergency contacts for help": [
         "Be nødkontaktene dine om hjelp"
       ],
@@ -27060,6 +27208,9 @@
       ],
       "Cancel subscription?": [
         "Avbryte abonnement?"
+      ],
+      "Cancel this import?": [
+        "Avbryte denne importen?"
       ],
       "Cannot add more users": [
         "Kan ikke legge til flere brukere"
@@ -27173,7 +27324,7 @@
         "Koble til videokonferanser"
       ],
       "Connect your ${ ACCOUNT_APP_NAME }": [
-        "Koble din ${ ACCOUNT_APP_NAME }"
+        "Koble til din ${ ACCOUNT_APP_NAME }"
       ],
       "Connect your custom domain": [
         "Koble til ditt egendefinerte domene"
@@ -27829,6 +27980,9 @@
       "How it works": [
         "Hvordan det fungerer"
       ],
+      "How to approve this session": [
+        "Hvordan godkjenne denne økten"
+      ],
       "How to choose a good logo": [
         "Hvordan velge en god logo"
       ],
@@ -28221,7 +28375,7 @@
         "QR-kode pålogging"
       ],
       "QR sign-in isn't available for business accounts": [
-        "QR-innlogging er ikke tilgjengelig for bedriftskontoer"
+        "QR-pålogging er ikke tilgjengelig for bedriftskontoer"
       ],
       "Ready, set, forward": [
         "Klar, ferdig, gå"
@@ -28499,6 +28653,9 @@
       "Sign out on all devices?": [
         "Logge ut fra alle enheter?"
       ],
+      "Sign-in blocked": [
+        "Pålogging blokkert"
+      ],
       "Sign-in protection": [
         "Påloggingsbeskyttelse"
       ],
@@ -28658,6 +28815,9 @@
       ],
       "This Gmail is linked to another ${ BRAND_NAME } account": [
         "Denne Gmail-kontoen er koblet til en annen ${ BRAND_NAME }-konto"
+      ],
+      "This sign-in code is no longer valid": [
+        "Denne påloggingskoden er ikke lenger gyldig"
       ],
       "Time zone": [
         "Tidssone"
@@ -28843,7 +29003,7 @@
         "Hva migrerer du?"
       ],
       "What changes if you cancel ${ planDisplayName }": [
-        "Dette endres dersom du avbestiller ${ planDisplayName }"
+        "Dette endres dersom du sier opp ${ planDisplayName }"
       ],
       "What is an alias?": [
         "Hva er et alias?"
@@ -28852,7 +29012,7 @@
         "Hva er det mørke nettet?"
       ],
       "Why recommend ${ BRAND_NAME } for Business?": [
-        "Hvorfor anbefale ${ BRAND_NAME } for Business"
+        "Hvorfor anbefale ${ BRAND_NAME } for Business?"
       ],
       "Windows": [
         "Windows"
@@ -28919,6 +29079,9 @@
       ],
       "Your import is finished!": [
         "Importen er ferdig!"
+      ],
+      "Your mailbox may stop receiving email": [
+        "Det kan hende at postboksen din slutter å motta e-post"
       ],
       "Your plan": [
         "Din plan"
@@ -29253,11 +29416,17 @@
       "Origin IP address and Internet Service Provider (ISP)": [
         "Opprinnelse IP-adresse og Internett-leverandør (ISP)"
       ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Satt på pause for å ha plass til nye e-poster. Lagringsplassen din er nesten full. Du kan likevel gjenoppta den."
+      ],
       "Reauthenticate your ${ providerName } account to start a migration": [
         "Autentiser ${ providerName }-kontoen på nytt for å starte en migrering"
       ],
       "Remove metadata from images to protect your privacy.": [
         "Fjern metadata fra bilder for å beskytte personvernet ditt."
+      ],
+      "Resume or cancel your import": [
+        "Gjenoppta eller avbryt importen"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "Lagre en setning på 12 ord for å låse opp kontoen din og krypterte data umiddelbart hvis du glemmer passordet ditt"
@@ -29412,8 +29581,8 @@
       "When you move an email to spam, you’ll automatically be unsubscribed from the sender’s mailing lists.": [
         "Når du flytter en e-post til søppelpostmappen, blir du automatisk avmeldt fra avsenderens e-postlister."
       ],
-      "Your ${ DRIVE_APP_NAME } storage is almost full": [
-        "Lagringskapasiteten til ${ DRIVE_APP_NAME } er nesten brukt opp"
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "${ DRIVE_APP_NAME }-lagringsplassen din er full. Oppgrader for å fullføre importen."
       ],
       "Your ${ MAIL_APP_NAME } inbox is almost full": [
         "${ MAIL_APP_NAME }-innboksen din er nesten full"

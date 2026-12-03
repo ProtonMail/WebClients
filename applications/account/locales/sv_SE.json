@@ -479,6 +479,9 @@
       "Add notification": [
         "Lägg till avisering"
       ],
+      "Add options": [
+        "Lägg till alternativ"
+      ],
       "Add payment method": [
         "Lägg till betalningsmetod"
       ],
@@ -739,6 +742,9 @@
       ],
       "Continue import": [
         "Fortsätt import"
+      ],
+      "Continue signing in": [
+        "Fortsätt logga in"
       ],
       "Continue to ${ planOrAppName }": [
         "Fortsätt till ${ planOrAppName }"
@@ -1463,6 +1469,9 @@
       "Keep editing": [
         "Fortsätt redigera"
       ],
+      "Keep importing": [
+        "Fortsätt importera"
+      ],
       "Keep logo": [
         "Behåll logga"
       ],
@@ -1619,6 +1628,9 @@
       "No thanks, opt out of the trial": [
         "Nej tack, välj bort provperioden"
       ],
+      "No, it wasn't me": [
+        "Nej, det var inte jag"
+      ],
       "No, thanks": [
         "Nej tack"
       ],
@@ -1738,6 +1750,9 @@
       ],
       "Recover previous account": [
         "Återställ tidigare konto"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Återställningspoäng ${ score } av ${ maxScore }, ${ scoreLabel }, visa detaljer"
       ],
       "Refer a friend": [
         "Hänvisa en vän"
@@ -1865,6 +1880,9 @@
       "Resume": [
         "Återuppta"
       ],
+      "Resume anyway": [
+        "Återuppta ändå"
+      ],
       "Resume membership": [
         "Återuppta medlemskap"
       ],
@@ -1883,11 +1901,17 @@
       "Review changes": [
         "Granska ändringar"
       ],
+      "Review options": [
+        "Granska alternativ"
+      ],
       "Review policies": [
         "Granska policys"
       ],
       "Review recovery options": [
         "Granska återställningsalternativ"
+      ],
+      "review your active sessions": [
+        "granska dina aktiva sessioner"
       ],
       "Revoke": [
         "Återkalla"
@@ -2054,6 +2078,9 @@
       "Set up email forwarding": [
         "Ställ in vidarebefordran av e-post"
       ],
+      "Set up recovery": [
+        "Ställ in återställning"
+      ],
       "Set up SSO": [
         "Ställ in SSO"
       ],
@@ -2122,6 +2149,9 @@
       ],
       "Sign out of all accounts": [
         "Logga ut från alla konton"
+      ],
+      "Sign out of all other devices": [
+        "Logga ut från alla andra enheter"
       ],
       "Sign out on all devices": [
         "Logga ut på alla enheter"
@@ -2423,6 +2453,9 @@
       "View recovery setup details": [
         "Visa konfigurationsdetaljer för återställning"
       ],
+      "View request": [
+        "Visa förfrågan"
+      ],
       "Void": [
         "Annullera"
       ],
@@ -2449,6 +2482,9 @@
       ],
       "Yes": [
         "Ja"
+      ],
+      "Yes, it was me": [
+        "Ja, det var jag"
       ],
       "Yes, undo": [
         "Ja, ångra"
@@ -5929,6 +5965,9 @@
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi kommer bara att importera dina senaste Gmail-e-postmeddelanden."
       ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Dina andra sessioner har avslutats. Du kan nu fortsätta inloggningen till ${ appName }."
+      ],
       "Your other sessions have been ended. You can now sign in on this device.": [
         "Dina andra sessioner har avslutats. Du kan nu igen logga in på den här enheten."
       ],
@@ -7293,7 +7332,7 @@
         "De kommer automatiskt att få åtkomst **idag**, den **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst."
       ],
       "They will receive access automatically in **${ days } day**, on **${ formattedAccessibleAt }**. You can reject their request or give them access immediately at any time.": [
-        "De kommer automatiskt att få åtkomst om  **${ days } dag**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst.",
+        "De kommer automatiskt att få åtkomst om **${ days } dag**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst.",
         "De kommer automatiskt att få åtkomst om **${ days } dagar**, på **${ formattedAccessibleAt }**. Du kan avvisa deras begäran eller ge dem åtkomst omedelbart när som helst."
       ],
       "This will take effect immediately.": [
@@ -7917,9 +7956,6 @@
       ],
       "No contacts found to import": [
         "Inga kontakter hittades att importera"
-      ],
-      "No drive found to import": [
-        "Ingen drive hittades att importera"
       ],
       "No emails found to import - the account does not have an inbox": [
         "Inga e-postmeddelanden hittades att importera - kontot har ingen inkorg"
@@ -9383,6 +9419,9 @@
       "This will delete all security keys linked to your account.": [
         "Detta kommer ta bort alla säkerhetsnycklar länkade till ditt konto."
       ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Använd den här enhetens fingeravtryck, ansikte, PIN-kod eller skärmlås"
       ],
@@ -9690,7 +9729,7 @@
         "Framtvinga identitetsbaserade åtkomstkontroller"
       ],
       "Get real-time connection insights, monitor suspicious activity and export data to SIEM tools for your private gateways": [
-        "\nFå insikter om anslutningar i realtid, övervaka misstänkt aktivitet och exportera data till SIEM-verktyg för dina privata gateways"
+        "Få insikter om anslutningar i realtid, övervaka misstänkt aktivitet och exportera data till SIEM-verktyg för dina privata gateways"
       ],
       "In addition to connection monitoring, private gateways let you grant access by user or group - all running on dedicated servers with static IPs.": [
         "Förutom anslutningsövervakning låter privata gateways dig bevilja åtkomst per användare eller grupp – alla körs på dedikerade servrar med statiska IP-adresser."
@@ -9860,6 +9899,9 @@
       "Actions": [
         "Åtgärder"
       ],
+      "App": [
+        "App"
+      ],
       "Best deal": [
         "Bästa erbjudandet"
       ],
@@ -9956,6 +9998,9 @@
       "Status": [
         "Status"
       ],
+      "Time": [
+        "Tid"
+      ],
       "User": [
         "Användare"
       ],
@@ -9978,9 +10023,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Användarnamn"
       ]
     },
     "Header for domain modal": {
@@ -10081,6 +10123,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -10764,6 +10809,10 @@
         "${ remainingAddresses.length } adress till",
         "${ remainingAddresses.length } adresser till"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande.",
+        "${ requestCount } nya inloggningar till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } resultat hittades",
         "${ resultsCount } resultat hittades"
@@ -10931,11 +10980,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Ett namn som hjälper dig att identifiera var du använder det så att du enkelt kan återkalla det eller förlänga det senare."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ett telefonnummer kan endast användas för att verifiera ett ${ BRAND_NAME }-konto"
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "Ett tjänstekonto är en maskinidentitet som tillhör din organisation snarare än en enskild användare. Använd det för att automatisera ${ BRAND_NAME } tjänster via CLI eller API. Ingen kan logga in på ett tjänstekonto – det agerar enbart genom åtkomstpolletter."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Ett inloggningsförsök till ditt ${ BRAND_NAME }-konto gjordes med ditt lösenord. Bekräfta att det var du för att fortsätta."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En användare är ett konto som är associerat till ett enda användarnamn, brevlåda och person"
@@ -11138,6 +11193,9 @@
       ],
       "Already allocated": [
         "Redan tilldelad"
+      ],
+      "Already approved this sign-in?": [
+        "Har du redan godkänt denna inloggning?"
       ],
       "Already used": [
         "Redan använd"
@@ -11466,6 +11524,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klicka på \"Begär ny kod\" för att få en ny verifieringskod skickad till ${ strong }. Om telefonnumret är felaktigt klickar du på \"Redigera\" för att korrigera det."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Klicka på ${ viewRequest } och följ sedan anvisningarna."
       ],
       "Click **Request password reset** and follow the prompts.": [
         "Klicka på **Begär lösenordsåterställning** och följ anvisningarna."
@@ -12205,6 +12266,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Ge din offentliga nyckel till dina vänner eller publicera den online så att alla kan skicka dig end-to-end-krypterad e-post!"
       ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Gå tillbaka till **${ applicationName }** för att hämta en ny kod och logga in igen."
+      ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Gå till din identitetsleverantör, hämta SAML-metadatan för ${ appName } och importera den här."
       ],
@@ -12231,6 +12295,9 @@
       ],
       "Groups": [
         "Grupper"
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Har du problem? ${ contactSupport }"
       ],
       "Help an organization protect sensitive data from breaches and surveillance": [
         "Hjälp en organisation att skydda känsliga uppgifter från intrång och övervakning"
@@ -12300,6 +12367,9 @@
       ],
       "If the email you entered was used to reserve a child's email address, we'll resend the activation voucher.": [
         "Om e-postadressen du angav användes för att reservera ett barns e-postadress skickar vi aktiveringskupongen igen."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "\nOm uppmaningen inte visas, gå till dina kontoinställningar i någon av apparna eller webbläsarna som anges ovan."
       ],
       "If the system time zone does not match the current time zone preference, you will be asked to update it (at most once per day).": [
         "Om systemets tidszon inte matchar den nuvarande tidszonen kommer du att bli ombedd att uppdatera den (högst en gång per dag)."
@@ -12401,6 +12471,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importerar din data från ${ fromEmail } till ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerar din data från ${ fromEmail }."
       ],
       "Improve your ${ BRAND_NAME } experience by adapting the application to your needs.": [
         "Förbättra din ${ BRAND_NAME }-upplevelse genom att anpassa applikationen efter dina behov."
@@ -12589,6 +12662,9 @@
       "Live chat": [
         "Livechatt"
       ],
+      "Load history is still being collected.": [
+        "Belastningshistorik samlas fortfarande in."
+      ],
       "Loaded content is being protected by our proxy when tracker protection is activated.": [
         "Laddat innehåll skyddas av vår proxy när spårningsskydd är aktiverat."
       ],
@@ -12772,6 +12848,9 @@
       "No countries enabled": [
         "Inga länder aktiverade"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Det finns inga uppgifter om enhet eller plats för denna inloggning. Bekräfta endast om det är du som loggar in just nu."
+      ],
       "No folder selected": [
         "Ingen mapp vald"
       ],
@@ -12816,6 +12895,9 @@
       ],
       "Not added to ${ BRAND_NAME }": [
         "Inte tillagd till ${ BRAND_NAME }"
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Inte godkänd än. Godkänn inloggningen på din andra enhet och försök sedan igen."
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "Inte identifierad korrekt? Välj din leverantör från listan."
@@ -12876,6 +12958,9 @@
       ],
       "Only you can see the label": [
         "Endast du kan se etiketten"
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Öppna en av dina aktiva sessioner på din andra enhet:"
       ],
       "Open source": [
         "Öppen källkod"
@@ -13131,7 +13216,7 @@
         "Offentlig delning av dokument stöds ännu inte."
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
-        "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system.\n"
+        "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system."
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "Kontakta oss för att få hjälp med allt om ${ BRAND_NAME }."
@@ -13207,6 +13292,9 @@
       ],
       "Restore": [
         "Återställ"
+      ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Återupptagning använder det utrymme som hålls fritt för ${ MAIL_APP_NAME }. När lagringsutrymmet är fullt kan inga nya e-postmeddelanden tas emot."
       ],
       "Review and export the data for reporting or client invoicing.": [
         "Granska och exportera datan för rapportering eller klientfakturering."
@@ -13380,6 +13468,9 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Logga in på ${ MAIL_APP_NAME } för att aktivera din adress"
       ],
+      "Sign-in approved": [
+        "Inloggning godkänd"
+      ],
       "Sign-in complete": [
         "Inloggning slutförd"
       ],
@@ -13389,8 +13480,17 @@
       "Signed up": [
         "Registrerade sig"
       ],
+      "Signing in": [
+        "Loggar in"
+      ],
+      "Signing out of other devices": [
+        "Loggar ut från andra enheter"
+      ],
       "Signup link no longer valid": [
         "Inloggningslänk är inte längre giltig"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Eftersom någon annan kan känna till ditt lösenord bör du byta det nu och ${ reviewSessions } för att säkerställa att ingen annan har åtkomst."
       ],
       "Smart Routed through a different country.": [
         "Smart-dirigerad via ett annat land."
@@ -13725,14 +13825,26 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Detta meddelande når inte supportteamet, om du har ett problem med vår tjänst eller behöver ytterligare åtgärder från vår sida ${ supportLink }."
       ],
+      "This page will continue to the next step.": [
+        "Denna sida kommer att fortsätta till nästa steg."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Detta lösenord används för att logga in på ditt ${ BRAND_NAME }-konto"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Denna tjänst är inte tillgänglig för användare som loggar in med enkel inloggning."
       ],
+      "This sign-in request is no longer pending": [
+        "Denna inloggningsförfrågan är inte längre väntande"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Denna inloggning godkändes inte. Den nekades från en annan session, eller så gick begäran ut."
+      ],
       "This signup link has expired, been revoked or already been used. Please contact your ${ BRAND_NAME } representative for a new one.": [
         "Denna registreringslänk har gått ut, återkallats eller redan använts. Kontakta din representant ${ BRAND_NAME } för att få en ny."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Detta avbryter importen och tar bort allt som har importerats hittills. Du kan starta en ny import när som helst."
       ],
       "This token won’t be available after you close this window, and you should not share it with anyone.": [
         "Denna token kommer inte vara tillgänglig efter att du stänger detta fönster och du bör inte dela den med någon."
@@ -13855,7 +13967,7 @@
         "För att dekryptera och visa dina låsta data efter en lösenordsåterställning, välj en återställningsmetod."
       ],
       "To enable Always-on VPN, the configuration profile needs to be installed on every Mac — the ${ VPN_APP_NAME } client enforces the device profile automatically once it is in place.": [
-        "\nFör att aktivera Alltid-På VPN måste konfigurationsprofilen installeras på varje Mac – klienten ${ VPN_APP_NAME } tillämpar enhetsprofilen automatiskt så snart den finns på plats."
+        "För att aktivera Alltid-På VPN måste konfigurationsprofilen installeras på varje Mac – klienten ${ VPN_APP_NAME } tillämpar enhetsprofilen automatiskt så snart den finns på plats."
       ],
       "To enable Always-on VPN, the device profile needs to reach ${ policiesPath } on every device — the ${ VPN_APP_NAME } client detects it there and enforces the profile automatically. ${ learnMore }.": [
         "För att aktivera Alltid-på VPN måste enhetsprofilen nå ${ policiesPath } på varje enhet – klienten ${ VPN_APP_NAME } identifierar den där och tillämpar profilen automatiskt. ${ learnMore }."
@@ -13922,6 +14034,9 @@
       ],
       "To proceed, we must verify the request.": [
         "För att fortsätta måste vi verifiera begäran."
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "För att skydda ditt konto behöver vi säkerställa att det är du."
       ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "För att återfå åtkomst till ditt konto och dina data, ange återställningsfrasen på 12 ord associerad med ditt konto."
@@ -14000,6 +14115,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Unikt ID genererat av din identitetsleverantör, vanligtvis i form av en URL som innehåller identitetsleverantörens namn (t.ex. https://idp.exempel.se/XXXXX)."
+      ],
+      "Unknown app": [
+        "Okänd app"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Om du inte loggar ut från ditt konto eller ändrar ditt lösenord kommer din session att förbli aktiv. Sessioner löper ut efter 60 dagars inaktivitet."
@@ -14163,6 +14281,9 @@
       "View and manage your groups.": [
         "Visa och hantera dina grupper."
       ],
+      "View request": [
+        "Visa förfrågan"
+      ],
       "View VPN session details for your organization.": [
         "Visa VPN-sessionsdetaljer för din organisation."
       ],
@@ -14177,6 +14298,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN med dedikerade servrar och IP-adresser"
+      ],
+      "Waiting for your approval…": [
+        "Väntar på ditt godkännande …"
       ],
       "Want to learn more?": [
         "Vill du lära dig mer?"
@@ -15040,7 +15164,7 @@
     },
     "Invitation message": {
       "We're moving to ${ BRAND_NAME }, the secure email service.\nAnd your ${ BRAND_NAME } account is ready to claim.\nClick the ${ inviteLink }.\nEnter your email address, we'll send a code to your ${ mailAppName }.\nUse it to set your password — and your ${ BRAND_NAME } account is yours.\nFor a little while, both will work side by side. ${ BRAND_NAME } and ${ mailAppName }.\nThen, when everyone has made the move, we will retire ${ mailAppName }. We'll remind you before it does.": [
-        "Vi flyttar till ${ BRAND_NAME } – e-posttjänsten som är säker.\nDitt konto hos ${ BRAND_NAME } väntar på att aktiveras.\nKlicka på ${ inviteLink }.\nAnge din e-postadress, så skickar vi en kod till din ${ mailAppName }.\nAnvänd koden för att skapa ett lösenord – sedan är ditt ${ BRAND_NAME }-konto redo att användas.\nUnder en övergångsperiod kommer båda tjänsterna att fungera parallellt: ${ BRAND_NAME } och ${ mailAppName }.\nNär alla har hunnit flytta över kommer vi att lägga ner ${ mailAppName }. Vi påminner dig innan det sker.\n"
+        "Vi flyttar till ${ BRAND_NAME } – e-posttjänsten som är säker.\nDitt konto hos ${ BRAND_NAME } väntar på att aktiveras.\nKlicka på ${ inviteLink }.\nAnge din e-postadress, så skickar vi en kod till din ${ mailAppName }.\nAnvänd koden för att skapa ett lösenord – sedan är ditt ${ BRAND_NAME }-konto redo att användas.\nUnder en övergångsperiod kommer båda tjänsterna att fungera parallellt: ${ BRAND_NAME } och ${ mailAppName }.\nNär alla har hunnit flytta över kommer vi att lägga ner ${ mailAppName }. Vi påminner dig innan det sker."
       ]
     },
     "invitation status": {
@@ -16085,6 +16209,9 @@
       "Current email": [
         "Nuvarande e-post"
       ],
+      "Current load": [
+        "Nuvarande belastning"
+      ],
       "Custom domain": [
         "Anpassad domän"
       ],
@@ -16503,6 +16630,9 @@
       "Last name": [
         "Efternamn"
       ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
+      ],
       "Level for NetShield blocker filtering": [
         "Nivå på blockeringsfiltrering för NetShield"
       ],
@@ -16511,6 +16641,9 @@
       ],
       "Link label (optional)": [
         "Länketikett (valfritt)"
+      ],
+      "Load of ${ ip }": [
+        "Laddning av ${ ip }"
       ],
       "Lock app after inactivity": [
         "Lås app efter inaktivitet"
@@ -17947,11 +18080,13 @@
       "5x Plus usage": [
         "5x Plus användning"
       ],
-      "API access, with ${ credit } a month credit": [
-        "API tillgång, med ${ credit } en månads kredit"
+      "API access, with ${ credits } credit a month": [
+        "API-åtkomst, med ${ credits } kredit i månaden",
+        "API-åtkomst, med ${ credits } krediter i månaden"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "API tillgång, med ${ credit } en månads kredit per användare"
+      "API access, with ${ credits } credit a month per user": [
+        "API-åtkomst, med ${ credits } krediter per månad och användare",
+        "API-åtkomst, med ${ credits } krediter per månad och användare"
       ],
       "Everything in Basic, and:": [
         "Allt i Gratis, och:"
@@ -19320,6 +19455,9 @@
       "Unlimited folders, labels, and filters": [
         "Obegränsade mappar, etiketter och filter"
       ],
+      "Unlimited items": [
+        "Obegränsade objekt"
+      ],
       "Unlimited labels": [
         "Obegränsade etiketter"
       ],
@@ -19502,6 +19640,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Obegränsad integritet och mer lagringsutrymme för upp till 2 personer."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Du har ett kampanjpris på minst en av dina prenumerationer. Om du tar bort ditt konto förlorar du alla kampanjpriser, och dessa kommer inte att vara tillgängliga om du skapar ett nytt konto."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Du har ett kampanjpris på ditt nuvarande paket. Om du tar bort ditt konto kommer du förlora ditt kampanjpris och det blir inte tillgängligt om du skapar ett nytt konto."
@@ -21752,6 +21893,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Något gick fel. Verifiering av ${ IDEAL_WERO_BRAND_NAME } misslyckandes."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Något gick fel. Google Pay-verifiering misslyckades."
       ]
@@ -22456,11 +22600,17 @@
       "Check your access to your recovery options": [
         "Kontrollera din åtkomst till dina återställningsalternativ"
       ],
+      "Complete recovery setup": [
+        "Slutför återställningskonfigurationen"
+      ],
       "Critical": [
         "Kritiskt"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "Bli inte utelåst från ditt ${ BRAND_NAME }-konto"
+      ],
+      "Excellent recovery setup": [
+        "Utmärkt återställningskonfiguration"
       ],
       "How you increased your account protection": [
         "Hur du ökade ditt kontoskydd"
@@ -22468,8 +22618,14 @@
       "Inactive recovery options": [
         "Inaktiva återställningsalternativ"
       ],
+      "Incomplete recovery setup": [
+        "Ofullständig återställningskonfiguration"
+      ],
       "Maximum": [
         "Maximalt"
+      ],
+      "No recovery options": [
+        "Lägg till återställningsalternativ"
       ],
       "Partial": [
         "Delvis"
@@ -22486,11 +22642,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Poäng: ${ score }/${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Stabil återställningskonfiguration"
+      ],
       "Strong": [
         "Stark"
       ],
       "Take precautions to avoid losing access": [
         "Vidta försiktighetsåtgärder för att undvika förlora åtkomst."
+      ],
+      "Unsafe recovery setup": [
+        "Osäker återställningskonfiguration"
       ],
       "Weak": [
         "Svag"
@@ -23304,11 +23466,11 @@
       "Sign in wasn't successfully completed.": [
         "Inloggning lyckades inte slutföras."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Inloggning med SSO är inte tillgängligt för **${ email }**. Kontrollera att ägarskapet för **${ domainName }** fortfarande är verifierat och att ditt paket inkluderar SSO, och försök sedan igen."
+      ],
       "Something went wrong": [
         "Något gick fel"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "E-postadressen **${ email }** finns redan som en ${ BRAND_NAME }-användare. Ange e-postadressen av en användare från din identitetsleverantör."
       ]
     },
     "saml: Info": {
@@ -23323,6 +23485,9 @@
       ],
       "Test in progress...": [
         "Test pågår …"
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "För att testa din SAML-konfiguration måste du verifiera ägarskapet för domänen **${ domainName }**. Denna verifiering kan ta upp till en timme."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Vi mottog ett giltigt SAML-svar från din identitetsleverantör. SSO är aktiverat för din organisation."
@@ -25624,6 +25789,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "För Apple App Store: logga in på ditt Apple App Store-konto och välj sedan ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "För Google Play: logga in på ditt Play Store-konto och tryck sedan på ${ subscriptions }."
+      ],
       "Got it": [
         "Förstått"
       ],
@@ -25636,6 +25807,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Hantera din prenumeration på ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Hantera dina prenumerationer på Google Play och Apple App Store"
+      ],
       "Subscriptions": [
         "Prenumeration"
       ],
@@ -25644,6 +25818,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Ditt paket köptes med en iOS-app. Så för att göra ändringar i ditt paket eller uppdatera dina betalningsuppgifter måste du gå till Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Dina paket köptes via apparna för Android och iOS. För att göra ändringar i dina paket eller uppdatera dina betalningsuppgifter behöver du därför gå till den butik som användes för respektive paket."
       ]
     },
     "subscription downgrading info": {
@@ -26007,9 +26184,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande förnyas i slutet av faktureringsperioden. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Dessutom, om du glömmer att göra en manuell betalning och automatisk betalning är inaktiverad för alla betalningsmetoder, kan vi automatiskt nedgradera ditt konto vilket kommer att leda till förlust av många funktioner."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande förnyas i slutet av faktureringsperioden. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Vi kan inte automatiskt nedgradera dig eftersom om du överskrider den kostnadsfria lagringskvoten eller använder andra betalda funktioner. Vi kan inte automatiskt ta bort filer, e-postmeddelanden eller annan data åt dig. Om du inaktiverar automatisk betalning, kom ihåg att betala din nästa prenumerationsfaktura före förfallodagen för att förhindra kontoavstängning."
       ]
     },
     "Subscription saving": {
@@ -27008,6 +27182,9 @@
       "Are you sure?": [
         "Är du säker?"
       ],
+      "Are you trying to sign in?": [
+        "Försöker du logga in?"
+      ],
       "Ask your emergency contacts for help": [
         "Be dina nödkontakter om hjälp"
       ],
@@ -27072,6 +27249,9 @@
       ],
       "Cancel subscription?": [
         "Avsluta prenumeration?"
+      ],
+      "Cancel this import?": [
+        "Avbryt denna import?"
       ],
       "Cannot add more users": [
         "Kan inte lägga till fler användare"
@@ -27841,6 +28021,9 @@
       "How it works": [
         "Hur det fungerar"
       ],
+      "How to approve this session": [
+        "Hur man godkänner denna session"
+      ],
       "How to choose a good logo": [
         "Hur man väljer en bra logga"
       ],
@@ -28514,6 +28697,9 @@
       "Sign out on all devices?": [
         "Logga ut på alla enheter?"
       ],
+      "Sign-in blocked": [
+        "Inloggning blockerad"
+      ],
       "Sign-in protection": [
         "Inloggningsskydd"
       ],
@@ -28673,6 +28859,9 @@
       ],
       "This Gmail is linked to another ${ BRAND_NAME } account": [
         "Denna Gmail är länkad med ett annat ${ BRAND_NAME } konto"
+      ],
+      "This sign-in code is no longer valid": [
+        "Denna inloggningskod är inte längre giltig"
       ],
       "Time zone": [
         "Tidszon"
@@ -28937,6 +29126,9 @@
       ],
       "Your import is finished!": [
         "Din import är klar!"
+      ],
+      "Your mailbox may stop receiving email": [
+        "Din brevlåda kan sluta ta emot e-post"
       ],
       "Your plan": [
         "Ditt paket"
@@ -29271,11 +29463,17 @@
       "Origin IP address and Internet Service Provider (ISP)": [
         "Ursprunglig IP-adress och Internetleverantör (ISP)"
       ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Pausad för att ge utrymme åt nya e-postmeddelanden. Ditt lagringsutrymme är nästan fullt. Du kan återuppta det ändå."
+      ],
       "Reauthenticate your ${ providerName } account to start a migration": [
         "Autentisera ditt ${ providerName }-konto igen för att starta en migrering."
       ],
       "Remove metadata from images to protect your privacy.": [
         "Ta bort metadata från bilder för att skydda din integritet."
+      ],
+      "Resume or cancel your import": [
+        "Återuppta eller avbryt din import"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "Spara den 12 ord långa frasen för att låsa upp ditt konto och dina krypterade data omedelbart om du har glömt ditt lösenord"
@@ -29430,8 +29628,8 @@
       "When you move an email to spam, you’ll automatically be unsubscribed from the sender’s mailing lists.": [
         "När du flyttar ett e-postmeddelande till skräppost kommer du automatiskt avsluta prenumeration från avsändarens e-postlistor."
       ],
-      "Your ${ DRIVE_APP_NAME } storage is almost full": [
-        "Din lagring för ${ DRIVE_APP_NAME } är nästan full"
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "Ditt lagringsutrymme i ${ DRIVE_APP_NAME } är fullt. Uppgradera för att slutföra importen."
       ],
       "Your ${ MAIL_APP_NAME } inbox is almost full": [
         "Din inkorg för ${ MAIL_APP_NAME } är nästan full"
