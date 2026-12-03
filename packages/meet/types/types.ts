@@ -39,8 +39,15 @@ export type ChatMessageReactions = Record<string, string[]>;
 
 export type ChatMessageStatus = 'pending' | 'sent' | 'failed';
 
+export interface MeetChatAttachment {
+    url: string;
+    /** Link expiration, unix seconds. */
+    expires: number;
+}
+
 export interface MeetChatMessage extends Pick<ChatMessage, 'id' | 'message' | 'timestamp'> {
     identity: string;
+    attachment?: MeetChatAttachment;
     seen?: boolean;
     type?: 'message';
     reactions?: ChatMessageReactions;

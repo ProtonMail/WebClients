@@ -18,6 +18,7 @@ import { audioQuality, legacyQualityConstants, qualityConstants, screenShareQual
 import { QualityScenarios } from '../../types';
 import { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
 import { createMeetAudioContext } from '../../utils/meet-audio-context';
+import { InitDrive } from './InitDrive';
 import { MeetingAnalyticsProvider } from './MeetingAnalyticsProvider';
 import { ProtonMeetContainer } from './ProtonMeetContainer';
 
@@ -118,6 +119,7 @@ const MeetCallProviders = () => {
 
     return (
         <MeetingAnalyticsProvider sampleRate={meetAudioContext.audioContext.sampleRate}>
+            <InitDrive />
             <RoomContext.Provider value={room}>
                 <SubscriptionManagementProvider>
                     <LiveAnnouncerProvider>

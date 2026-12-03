@@ -76,6 +76,7 @@ import { markPrejoinLoaderUnmount } from '../../telemetry/loadPerformance';
 import { useJoinTelemetryDimensions } from '../../telemetry/useJoinTelemetryDimensions';
 import type { JoinLocationState } from '../../types';
 import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
+import { clearAttachmentStore } from '../../utils/chatAttachments/attachmentStore';
 import { cleanupWasmDependencies } from '../../utils/wasmUtils';
 import { MeetContainer } from '../MeetContainer';
 import { PrejoinContainer } from '../PrejoinContainer/PrejoinContainer';
@@ -308,6 +309,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     useEffect(() => {
         return () => {
             dispatch(resetMeetingState());
+            clearAttachmentStore();
         };
     }, [dispatch]);
 

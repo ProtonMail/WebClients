@@ -36,6 +36,7 @@ vi.mock('../../contexts/ParticipantsProvider/SortedParticipantsProvider', () => 
     SortedParticipantsProvider: Passthrough,
 }));
 vi.mock('./ProtonMeetContainer', () => ({ ProtonMeetContainer: () => <div>Call page</div> }));
+vi.mock('./InitDrive', () => ({ InitDrive: () => null }));
 
 const isE2EESupportedMock = isE2EESupported as unknown as Mock;
 const WorkerMock = vi.fn(function (this: { terminate: () => void }) {

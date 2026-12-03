@@ -3,6 +3,8 @@ export const BACKGROUNDS_DB_VERSION = 1;
 
 export const BACKGROUNDS_FOLDER_PATH = ['Proton Meet', 'Backgrounds'];
 
+export const getBackgroundsFolderUidStorageKey = (namespace: string) => `${namespace}.meetBackgroundsFolderUid`;
+
 export const MAX_BACKGROUND_SIZE_BYTES = 10 * 1024 * 1024;
 
 const ALLOWED_BACKGROUND_MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/webp'];

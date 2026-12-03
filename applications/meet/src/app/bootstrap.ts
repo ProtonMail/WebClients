@@ -658,6 +658,7 @@ export const bootstrapGuestApp = async (
         authentication,
         store,
         unauthenticatedApi,
+        driveApi: api,
         history,
         unleashClient,
         meetCoreClient,

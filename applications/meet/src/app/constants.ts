@@ -38,4 +38,11 @@ export const CAPTIONS_DISABLED_METADATA_KEY = 'captions_disabled';
 
 export const CHAT_MESSAGE_MAX_LENGTH = 2048;
 
+export const CHAT_ATTACHMENT_MAX_SIZE = 100 * 1024 * 1024;
+
+export const CHAT_ATTACHMENT_INLINE_MAX_SIZE = 5 * 1024 * 1024;
+
+/** Downloaded chat files kept in memory, oldest released first; the newest is always kept. */
+export const CHAT_ATTACHMENT_KEPT_MAX_SIZE = 150 * 1024 * 1024;
+
 export const MEETING_CONTROLS_TOOLBAR_ID = 'meeting-controls-toolbar';

@@ -54,7 +54,7 @@ import {
     listCachedBackgrounds,
     putCachedBackground,
 } from '../utils/customBackgrounds/cache/backgroundCache';
-import { resolveBackgroundsFolderUid } from '../utils/customBackgrounds/drive/backgroundsFolder';
+import { BACKGROUNDS_FOLDER_PATH, getBackgroundsFolderUidStorageKey } from '../utils/customBackgrounds/constants';
 import type { DriveBackground, UploadedDriveBackground } from '../utils/customBackgrounds/drive/driveBackgrounds';
 import {
     downloadDriveBackground,
@@ -63,7 +63,6 @@ import {
     trashDriveBackground,
     uploadDriveBackground,
 } from '../utils/customBackgrounds/drive/driveBackgrounds';
-import { isTransientDriveError } from '../utils/customBackgrounds/drive/driveErrors';
 import { getRejectionMessage } from '../utils/customBackgrounds/messages';
 import { createObjectUrlRegistry } from '../utils/customBackgrounds/objectUrlRegistry';
 import { planReconciliation } from '../utils/customBackgrounds/reconcile';
@@ -73,7 +72,8 @@ import {
     sanitizeBackgroundName,
     validateBackgroundFile,
 } from '../utils/customBackgrounds/validateBackground';
-import { useInitDrive } from './useInitDrive';
+import { isTransientDriveError } from '../utils/drive/driveErrors';
+import { resolveDriveFolderUid } from '../utils/drive/driveFolder';
 import { useIsCustomBackgroundsEnabled } from './useIsCustomBackgroundsEnabled';
 import { useStableCallback } from './useStableCallback';
 
@@ -95,8 +95,6 @@ export const useCustomBackgrounds = ({
     const userId = useMeetSelector(selectUserId);
     const userKeys = useMeetSelector((state) => selectUserKeys(state).value);
     const getUserKeys = useGetUserKeys();
-    // Everything Drive is behind `!isGuest`: a guest has no volume to read or write.
-    useInitDrive(isEnabled && !isGuest);
     const store = useMeetStore();
     const dispatch = useMeetDispatch();
     const { createNotification } = useNotifications();
@@ -204,7 +202,12 @@ export const useCustomBackgrounds = ({
         }
 
         try {
-            const folderUid = await resolveBackgroundsFolderUid({ namespace, create: false, signal });
+            const folderUid = await resolveDriveFolderUid({
+                path: BACKGROUNDS_FOLDER_PATH,
+                storageKey: getBackgroundsFolderUidStorageKey(namespace),
+                create: false,
+                signal,
+            });
 
             if (!folderUid) {
                 return [];
@@ -512,7 +515,11 @@ export const useCustomBackgrounds = ({
 
             if (!isGuest) {
                 const folderUid = namespace
-                    ? await resolveBackgroundsFolderUid({ namespace, create: true })
+                    ? await resolveDriveFolderUid({
+                          path: BACKGROUNDS_FOLDER_PATH,
+                          storageKey: getBackgroundsFolderUidStorageKey(namespace),
+                          create: true,
+                      })
                     : undefined;
 
                 if (!folderUid) {

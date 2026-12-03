@@ -17,7 +17,13 @@ export interface CreateJoinRequestResult {
     request_id: string;
 }
 
+interface ChatAttachmentInfoData {
+    url: string;
+    expires: number;
+}
+
 export interface ChatIncomingEventInfoData {
+    attachment?: ChatAttachmentInfoData;
     emoji?: string;
     id: string;
     in_reply_to_id?: string;
@@ -37,6 +43,7 @@ export interface ChatComposeResultData {
 }
 
 export const toChatIncomingEventInfoData = (event: ChatIncomingEventInfo): ChatIncomingEventInfoData => ({
+    attachment: event.attachment && { url: event.attachment.url, expires: event.attachment.expires },
     emoji: event.emoji,
     id: event.id,
     in_reply_to_id: event.in_reply_to_id,
@@ -117,7 +124,14 @@ export interface MeetCoreClient {
     endMeeting(): Promise<void>;
     dispose(): void;
     restart(): Promise<boolean>;
-    composeChatMessage(...args: Parameters<App['composeChatMessage']>): Promise<ChatComposeResultData>;
+    // Plain data only: the worker client posts these args to a Web Worker, and a wasm-bindgen
+    // `ChatAttachmentInfo` cannot be structured-cloned, so implementations build it next to the wasm.
+    composeChatMessage(
+        text: string,
+        replyToId?: string,
+        topicId?: string,
+        attachment?: ChatAttachmentInfoData
+    ): Promise<ChatComposeResultData>;
     composeChatReaction(...args: Parameters<App['composeChatReaction']>): Promise<ChatComposeResultData>;
     composeChatUnreact(...args: Parameters<App['composeChatUnreact']>): Promise<ChatComposeResultData>;
     decodeChat(...args: Parameters<App['decodeChat']>): Promise<ChatIncomingEventInfoData>;

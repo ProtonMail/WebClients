@@ -1,4 +1,4 @@
-import initWasm, { App, MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
+import initWasm, { App, ChatAttachmentInfo, MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
 
 import { createWorkerLogger } from '../utils/workerLogger';
 import { toChatComposeResultData, toChatIncomingEventInfoData } from './MeetCoreClient';
@@ -317,7 +317,13 @@ const handleRpcRequest = async (request: MeetCoreRpcRequestMessage): Promise<Mee
         case 'endMeeting':
             return activeApp.endMeeting();
         case 'composeChatMessage': {
-            const result = await activeApp.composeChatMessage(...request.params);
+            const [text, replyToId, topicId, attachment] = request.params;
+            const result = await activeApp.composeChatMessage(
+                text,
+                replyToId,
+                topicId,
+                attachment && new ChatAttachmentInfo(attachment.url, attachment.expires)
+            );
             return toChatComposeResultData(result);
         }
         case 'composeChatReaction': {
