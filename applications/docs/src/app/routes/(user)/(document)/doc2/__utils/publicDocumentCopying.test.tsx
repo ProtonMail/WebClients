@@ -29,12 +29,12 @@ describe('usePublicDocumentCopying', () => {
     vi.clearAllMocks()
   })
 
-  test('opens /doc2?mode=copy-public under the local id, and answers its ready message with the name and state', async () => {
+  test('opens /doc?mode=copy-public under the local id, and answers its ready message with the name and state', async () => {
     const getState = vi.fn(async () => STATE)
     const createCopy = renderCopying({ getState })
 
     createCopy()
-    expect(open).toHaveBeenCalledWith('http://docs.localhost/u/1/doc2?mode=copy-public', '_blank')
+    expect(open).toHaveBeenCalledWith('http://docs.localhost/u/1/doc?mode=copy-public', '_blank')
     expect(getState).not.toHaveBeenCalled()
 
     await sendFrom(copier, DOCS_ORIGIN, { type: 'public-copier-ready' })

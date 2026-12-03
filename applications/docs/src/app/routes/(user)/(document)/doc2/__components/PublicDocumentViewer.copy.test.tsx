@@ -70,7 +70,7 @@ const NODE = { uid: 'VOLUME~LINK', name: { ok: true, value: 'Plans' } }
 
 describe('PublicDocumentViewer, Create a copy', () => {
   beforeEach(() => {
-    setLocation('https://docs.proton.dev/doc2?mode=open-url&token=TOKEN&linkId=LINK#urlPassword')
+    setLocation('https://docs.proton.dev/doc?mode=open-url&token=TOKEN&linkId=LINK#urlPassword')
   })
 
   afterEach(() => {

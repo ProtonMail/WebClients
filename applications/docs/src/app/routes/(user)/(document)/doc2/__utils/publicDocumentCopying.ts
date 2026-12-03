@@ -7,15 +7,15 @@ import { APPS } from '@proton/shared/lib/constants'
 import { useNotifications } from '@proton/app-context/useNotifications'
 
 import { useApplication } from '~/utils/application-context'
-import { DOCUMENT_V2_PATH } from '~/utils/docs-url-bar'
+import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
 
 // Adapted from `applications/docs/src/app/components/document/public/utils.ts`, its copy handover, which reads
-// docs-core's editor controller and document state: the name and the state come in as functions, and the copy window
-// is `/doc2?mode=copy-public`.
+// docs-core's editor controller and document state: the name and the state come in as functions, and the copy window is
+// `/doc?mode=copy-public`, which opens on the engine its load picks, as any `/doc`.
 
 /**
  * To copy a public document, the public context (the opener) will open a new window (the child/copier) to
- * something like docs.proton.x/doc2?mode=copy-public. Once the child is ready to receive data from the opener, it will
+ * something like docs.proton.x/doc?mode=copy-public. Once the child is ready to receive data from the opener, it will
  * post a CopierReady event. The opener will listen for this event and respond back with DataForCopying.
  *
  * The copier will receive this data and create a new document with this data.
@@ -41,9 +41,9 @@ export function getDocsOrigin(): string {
   return new URL(getAppHref('/', APPS.PROTONDOCS)).origin
 }
 
-/** `/doc2?mode=copy-public`, the copy window, under the visitor's local id */
+/** `/doc?mode=copy-public`, the copy window, under the visitor's local id */
 export function getCopierUrl(localID: number | undefined): string {
-  const url = new URL(getAppHref(DOCUMENT_V2_PATH, APPS.PROTONDOCS, localID))
+  const url = new URL(getAppHref(DOCUMENT_EDITOR_PATH, APPS.PROTONDOCS, localID))
   url.searchParams.set('mode', 'copy-public')
   return url.toString()
 }

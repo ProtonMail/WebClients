@@ -62,7 +62,7 @@ export type ConversionDeps = {
 export type ConversionResult = { kind: 'converted'; document: NodeMeta } | { kind: 'spreadsheet' }
 
 /**
- * `/doc2?mode=convert`: turns the imported file `source` into a new text document, seeded with the editor's import of
+ * `/doc?mode=convert` on v1: turns the imported file `source` into a new text document, seeded with the editor's import of
  * it as its first commit (ADR-0013). Converts before it creates anything, so a file that doesn't convert leaves no
  * document; a seed that fails trashes the one it made, unless the Docs API says it already has a commit. A spreadsheet
  * is left to legacy sheets. Rejects with a `ConversionFailure`, or quietly once `signal` aborts.

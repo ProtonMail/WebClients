@@ -1,12 +1,6 @@
 import { renderHook } from '@testing-library/react'
-import { isDevOrBlack } from '@proton/shared/lib/env'
 import { useFlag } from '@proton/unleash/useFlag'
-import { useBulkMoveEnabled, useBulkTrashEnabled, useRealtimeSdkEnabled } from './flags'
-
-vi.mock('@proton/shared/lib/env', async () => ({
-  ...(await vi.importActual('@proton/shared/lib/env')),
-  isDevOrBlack: vi.fn(() => false),
-}))
+import { useBulkMoveEnabled, useBulkTrashEnabled } from './flags'
 
 describe('useBulkTrashEnabled', () => {
   test.each([
@@ -36,22 +30,6 @@ describe('useBulkMoveEnabled', () => {
     vi.mocked(useFlag).mockImplementation((name) => flags[name])
 
     const { result } = renderHook(() => useBulkMoveEnabled())
-
-    expect(result.current).toBe(expected)
-  })
-})
-
-describe('useRealtimeSdkEnabled', () => {
-  test.each([
-    [{ DocsRealtimeSdkEnabled: true }, false, true],
-    [{ DocsRealtimeSdkEnabled: false }, false, false],
-    [{ DocsRealtimeSdkEnabled: true }, true, true],
-    [{ DocsRealtimeSdkEnabled: false }, true, true],
-  ])('%j, dev or black %s -> %s', (flags: Record<string, boolean>, devOrBlack, expected) => {
-    vi.mocked(useFlag).mockImplementation((name) => flags[name])
-    vi.mocked(isDevOrBlack).mockReturnValue(devOrBlack)
-
-    const { result } = renderHook(() => useRealtimeSdkEnabled())
 
     expect(result.current).toBe(expected)
   })

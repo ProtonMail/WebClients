@@ -25,7 +25,7 @@ const DOCUMENT_LINK = { linkId: 'LINK', isSharedUrlAFolder: false, customPasswor
 
 describe('PublicHeaderOptions', () => {
   beforeEach(() => {
-    setLocation('https://docs.proton.dev/doc2?mode=open-url&token=TOKEN&linkId=LINK#urlPassword')
+    setLocation('https://docs.proton.dev/doc?mode=open-url&token=TOKEN&linkId=LINK#urlPassword')
     mockBookmarks({ isAlreadyBookmarked: false })
   })
 
@@ -154,7 +154,7 @@ describe('PublicHeaderOptions', () => {
 
   describe('back from sign-in, the action in the address', () => {
     test('bookmark: the signed-in visitor saves the link, and the action leaves the address', () => {
-      setLocation('https://docs.proton.dev/doc2?mode=open-url&action=bookmark&token=TOKEN&linkId=LINK#urlPassword')
+      setLocation('https://docs.proton.dev/doc?mode=open-url&action=bookmark&token=TOKEN&linkId=LINK#urlPassword')
 
       renderOptions({ user: USER })
 
@@ -163,7 +163,7 @@ describe('PublicHeaderOptions', () => {
     })
 
     test('make-copy: the signed-in visitor makes the copy, and the action leaves the address', () => {
-      setLocation('https://docs.proton.dev/doc2?mode=open-url&action=make-copy&token=TOKEN&linkId=LINK#urlPassword')
+      setLocation('https://docs.proton.dev/doc?mode=open-url&action=make-copy&token=TOKEN&linkId=LINK#urlPassword')
       const onCreateCopy = vi.fn()
 
       renderOptions({ user: USER, onCreateCopy })
@@ -174,7 +174,7 @@ describe('PublicHeaderOptions', () => {
     })
 
     test('make-copy before the editor shows the document: the copy is made once Create a copy is there', () => {
-      setLocation('https://docs.proton.dev/doc2?mode=open-url&action=make-copy&token=TOKEN&linkId=LINK#urlPassword')
+      setLocation('https://docs.proton.dev/doc?mode=open-url&action=make-copy&token=TOKEN&linkId=LINK#urlPassword')
       const { rerender } = renderOptions({ user: USER })
       expect(mockRemoveActionFromUrl).toHaveBeenCalledTimes(1)
 
@@ -186,7 +186,7 @@ describe('PublicHeaderOptions', () => {
     })
 
     test('make-copy with onResumeCopy: the copy is offered for a click, not made from the effect, which a popup blocker stops', () => {
-      setLocation('https://docs.proton.dev/doc2?mode=open-url&action=make-copy&token=TOKEN&linkId=LINK#urlPassword')
+      setLocation('https://docs.proton.dev/doc?mode=open-url&action=make-copy&token=TOKEN&linkId=LINK#urlPassword')
       const onCreateCopy = vi.fn()
       const onResumeCopy = vi.fn()
 
@@ -197,7 +197,7 @@ describe('PublicHeaderOptions', () => {
     })
 
     test('still anonymous: nothing is done, and the action leaves the address', () => {
-      setLocation('https://docs.proton.dev/doc2?mode=open-url&action=bookmark&token=TOKEN&linkId=LINK#urlPassword')
+      setLocation('https://docs.proton.dev/doc?mode=open-url&action=bookmark&token=TOKEN&linkId=LINK#urlPassword')
 
       renderOptions({ user: undefined })
 
@@ -206,10 +206,10 @@ describe('PublicHeaderOptions', () => {
     })
 
     test('once only: a remount after the action left the address does nothing', () => {
-      setLocation('https://docs.proton.dev/doc2?mode=open-url&action=bookmark&token=TOKEN&linkId=LINK#urlPassword')
+      setLocation('https://docs.proton.dev/doc?mode=open-url&action=bookmark&token=TOKEN&linkId=LINK#urlPassword')
       const first = renderOptions({ user: USER })
       first.unmount()
-      setLocation('https://docs.proton.dev/doc2?mode=open-url&token=TOKEN&linkId=LINK#urlPassword')
+      setLocation('https://docs.proton.dev/doc?mode=open-url&token=TOKEN&linkId=LINK#urlPassword')
 
       renderOptions({ user: USER })
 
@@ -218,7 +218,7 @@ describe('PublicHeaderOptions', () => {
     })
 
     test('bookmark on a link to a folder: nothing is saved, as the button is hidden there, and the action leaves', () => {
-      setLocation('https://docs.proton.dev/doc2?mode=open-url&action=bookmark&token=TOKEN&linkId=LINK#urlPassword')
+      setLocation('https://docs.proton.dev/doc?mode=open-url&action=bookmark&token=TOKEN&linkId=LINK#urlPassword')
 
       renderOptions({ user: USER, linkInfo: { ...DOCUMENT_LINK, isSharedUrlAFolder: true } })
 

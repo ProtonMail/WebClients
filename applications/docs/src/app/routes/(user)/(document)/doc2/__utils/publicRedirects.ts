@@ -14,7 +14,7 @@ import { Actions, countActionWithTelemetry, traceTelemetry } from '~/components/
 
 // Adapted from `applications/docs/src/app/components/document/public/utils.ts`, its account switcher, sign-up and
 // sign-in redirects, without the copy handover, whose file imports docs-core's types. Each returns to the public page's
-// own path, `/doc2` on doc2's public page, through the user app's `open-url-reauth`.
+// own path, `/doc`, through the user app's `open-url-reauth`.
 
 function openUrl(url: string, openInNewTab: boolean) {
   const tab = openInNewTab ? getNewWindow() : getCurrentTab()
@@ -142,8 +142,8 @@ export async function redirectToSignIn({
 }
 
 /**
- * Keeps the page's path, `/doc2` on doc2's public page, so the user app sends the visitor back to doc2. The local id
- * prefix goes, since the user app adds its own.
+ * Keeps the page's path, `/doc`, so the user app sends the visitor back to the public link. The
+ * local id prefix goes, since the user app adds its own.
  */
 function getReturnUrl(searchParams: URLSearchParams) {
   return `${stripLocalBasenameFromPathname(window.location.pathname)}?${searchParams.toString()}`

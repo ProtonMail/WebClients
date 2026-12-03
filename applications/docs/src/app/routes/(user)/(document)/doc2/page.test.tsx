@@ -135,16 +135,16 @@ describe('DocumentPageV2', () => {
     vi.useRealTimers()
   })
 
-  test('a bare /doc2 creates a document', async () => {
-    renderAt('/doc2')
+  test('a bare /doc creates a document', async () => {
+    renderAt('/doc')
 
     expect(screen.getByRole('status')).toHaveTextContent('Creating new document…')
     expect(screen.getByRole('progressbar', { name: 'Loading' })).toBeInTheDocument()
-    await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
+    await waitFor(() => expect(currentUrl()).toBe('/doc?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
   })
 
   test('an unsupported mode shows its error and a way home', async () => {
-    renderAt('/doc2?mode=open-url&token=TOKEN&linkId=LINK')
+    renderAt('/doc?mode=open-url&token=TOKEN&linkId=LINK')
 
     expect(screen.getByTestId('invalid-openaction-error')).toHaveTextContent('This link is not supported on this page.')
     expect(screen.getByText('Error header')).toBeInTheDocument()
@@ -155,13 +155,13 @@ describe('DocumentPageV2', () => {
   })
 
   test('open without a linkId shows the invalid URL message', () => {
-    renderAt('/doc2?mode=open&volumeId=VOLUME')
+    renderAt('/doc?mode=open&volumeId=VOLUME')
 
     expect(screen.getByTestId('invalid-openaction-error')).toHaveTextContent('No document supplied in URL.')
   })
 
   test('a URL truncated by Slack shows the Slack message', () => {
-    renderAt('/doc2?mode=open&volumeId=VOLU[%E2%80%A6]')
+    renderAt('/doc?mode=open&volumeId=VOLU[%E2%80%A6]')
 
     expect(screen.getByTestId('invalid-openaction-error')).toHaveTextContent('copied from Slack incorrectly')
   })
@@ -185,9 +185,9 @@ describe('DocumentPageV2', () => {
         directRole: MemberRole.Inherited,
       },
     ])
-    renderAt('/doc2?mode=convert&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=convert&volumeId=VOLUME&linkId=LINK')
 
-    await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
+    await waitFor(() => expect(currentUrl()).toBe('/doc?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
     expect(createDocumentNode).toHaveBeenCalledWith({ volumeId: 'VOLUME', linkId: 'FOLDER' }, 'Report', 'doc')
     expect(mockClient.seedInitialCommit).toHaveBeenCalledWith({
       nodeMeta: { volumeId: 'MY_VOLUME', linkId: 'NEW_DOC' },
@@ -196,7 +196,7 @@ describe('DocumentPageV2', () => {
   })
 
   test('mode convert converts the file, and a file of no convertible type shows its error with no Try again', async () => {
-    renderAt('/doc2?mode=convert&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=convert&volumeId=VOLUME&linkId=LINK')
 
     expect(screen.getByRole('status')).toHaveTextContent('Converting document…')
     await waitFor(() =>
@@ -208,15 +208,15 @@ describe('DocumentPageV2', () => {
     expect(createDocumentNode).not.toHaveBeenCalled()
   })
 
-  test('open-url-reauth goes back to the public document on /doc2, under the account the user app is on', () => {
-    renderAt('/u/1/doc2?mode=open-url-reauth&token=TOKEN&linkId=LINK', '#urlPassword')
+  test('open-url-reauth goes back to the public document on /doc, under the account the user app is on', () => {
+    renderAt('/u/1/doc?mode=open-url-reauth&token=TOKEN&linkId=LINK', '#urlPassword')
 
     // The boot screen, naming no product: the public link's type is read there
     expect(screen.getByTestId('boot-screen')).toBeInTheDocument()
     expect(screen.queryByText('Proton Docs')).not.toBeInTheDocument()
     const url = new URL(vi.mocked(assignUrl).mock.lastCall![0])
     expect(url.origin).toBe(ORIGIN)
-    expect(url.pathname).toBe('/u/1/doc2')
+    expect(url.pathname).toBe('/u/1/doc')
     expect(url.searchParams.get('mode')).toBe('open-url')
     expect(url.searchParams.get('token')).toBe('TOKEN')
     expect(url.searchParams.get('linkId')).toBe('LINK')
@@ -224,24 +224,24 @@ describe('DocumentPageV2', () => {
   })
 
   test('open-url-reauth keeps the action to resume after the sign-in', () => {
-    renderAt('/u/1/doc2?mode=open-url-reauth&token=TOKEN&linkId=LINK&action=make-copy', '#urlPassword')
+    renderAt('/u/1/doc?mode=open-url-reauth&token=TOKEN&linkId=LINK&action=make-copy', '#urlPassword')
 
     const url = new URL(vi.mocked(assignUrl).mock.lastCall![0])
-    expect(url.pathname).toBe('/u/1/doc2')
+    expect(url.pathname).toBe('/u/1/doc')
     expect(url.searchParams.get('action')).toBe('make-copy')
   })
 
   test('a public link, which only the public app opens, is unsupported here', () => {
-    renderAt('/u/1/doc2?mode=open-url&token=TOKEN&linkId=LINK', '#urlPassword')
+    renderAt('/u/1/doc?mode=open-url&token=TOKEN&linkId=LINK', '#urlPassword')
 
     expect(screen.getByTestId('invalid-openaction-error')).toHaveTextContent('This link is not supported on this page.')
   })
 
   describe('creating a document', () => {
-    test('/new2 creates a document in My files, then opens it on /doc2', async () => {
-      renderAt('/new2')
+    test('/new creates a document in My files, then opens it on /doc', async () => {
+      renderAt('/new')
 
-      await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
+      await waitFor(() => expect(currentUrl()).toBe('/doc?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
       expect(createDocumentNode).toHaveBeenCalledWith(
         { volumeId: 'MY_VOLUME', linkId: 'MY_FILES' },
         expect.stringMatching(/^Untitled document /),
@@ -257,9 +257,9 @@ describe('DocumentPageV2', () => {
     })
 
     test('mode create creates the document in its parent folder', async () => {
-      renderAt('/doc2?mode=create&volumeId=VOLUME&parentLinkId=PARENT')
+      renderAt('/doc?mode=create&volumeId=VOLUME&parentLinkId=PARENT')
 
-      await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
+      await waitFor(() => expect(currentUrl()).toBe('/doc?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
       expect(vi.mocked(getMyFilesNodeMeta)).not.toHaveBeenCalled()
       expect(createDocumentNode).toHaveBeenCalledWith(
         { volumeId: 'VOLUME', linkId: 'PARENT' },
@@ -272,7 +272,7 @@ describe('DocumentPageV2', () => {
       let resolve: (node: { volumeId: string; linkId: string }) => void = () => {}
       const created = new Promise((resolveCreated) => (resolve = resolveCreated))
       createDocumentNode.mockReturnValue(created)
-      renderAt('/new2')
+      renderAt('/new')
       await waitFor(() => expect(createDocumentNode).toHaveBeenCalled())
 
       await userEvent.click(screen.getByRole('link', { name: 'Leave' }))
@@ -288,7 +288,7 @@ describe('DocumentPageV2', () => {
 
     test('a creation failure shows the error page, and retry creates the document', async () => {
       createDocumentNode.mockRejectedValueOnce(new Error('Creation failed'))
-      renderAt('/new2')
+      renderAt('/new')
 
       expect(await screen.findByTestId('invalid-openaction-error')).toHaveTextContent(
         'The document could not be created.',
@@ -296,7 +296,7 @@ describe('DocumentPageV2', () => {
 
       await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
 
-      await waitFor(() => expect(currentUrl()).toBe('/doc2?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
+      await waitFor(() => expect(currentUrl()).toBe('/doc?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
       expect(createDocumentNode).toHaveBeenCalledTimes(2)
     })
   })
@@ -304,7 +304,7 @@ describe('DocumentPageV2', () => {
   describe('opening a document', () => {
     test("mode download, Drive's Download, opens the document, and the address bar opens it from then on", async () => {
       const replaceState = vi.spyOn(window.history, 'replaceState').mockImplementation(() => {})
-      renderAt('/doc2?mode=download&volumeId=VOLUME&linkId=LINK')
+      renderAt('/doc?mode=download&volumeId=VOLUME&linkId=LINK')
 
       await waitFor(() =>
         expect(mockCreateSession).toHaveBeenCalledWith(
@@ -313,13 +313,13 @@ describe('DocumentPageV2', () => {
       )
       expect(screen.queryByTestId('invalid-openaction-error')).not.toBeInTheDocument()
       const addressBar = new URL(replaceState.mock.lastCall![2] as string)
-      expect(addressBar.pathname + addressBar.search).toBe('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+      expect(addressBar.pathname + addressBar.search).toBe('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
       replaceState.mockRestore()
     })
 
     test('a bootstrap failure shows the error page, and retry bootstraps again', async () => {
       mockCreateSession.mockReturnValueOnce(pendingSession(() => Promise.reject(new Error('Bootstrap failed'))))
-      renderAt('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+      renderAt('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
 
       expect(await screen.findByTestId('document-load-error')).toHaveTextContent('Something went wrong')
       expect(screen.getByText('Error header')).toBeInTheDocument()
@@ -342,7 +342,7 @@ describe('DocumentPageV2', () => {
           return { disconnect: vi.fn(async () => {}) }
         },
       })
-      renderAt('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+      renderAt('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
 
       expect(await screen.findByTestId('invalid-openaction-error')).toHaveTextContent(
         "Some of the document's content could not be read.",
@@ -357,7 +357,7 @@ describe('DocumentPageV2', () => {
     test('an editor that never gets ready shows the error page, and retry loads the document again', async () => {
       vi.useFakeTimers({ shouldAdvanceTime: true })
       mockCreateSession.mockReturnValueOnce(createFakeSession().session)
-      renderAt('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+      renderAt('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
       await waitFor(() => expect(mockCreateSession).toHaveBeenCalledTimes(1))
 
       await act(() => vi.advanceTimersByTimeAsync(EDITOR_FRAME_READY_TIMEOUT_MS))
@@ -374,7 +374,7 @@ describe('DocumentPageV2', () => {
       withNodePerformance()
 
       test('marks the route mounted as the page mounts, before the document loads', async () => {
-        renderAt('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+        renderAt('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
 
         await waitFor(() => expect(mockCreateSession).toHaveBeenCalled())
 
@@ -384,7 +384,7 @@ describe('DocumentPageV2', () => {
 
     test('a node that is not a text document shows the unsupported error, with no retry', async () => {
       getNodeHierarchy.mockImplementation(async (uid: string) => [{ uid, mediaType: 'application/pdf' }])
-      renderAt('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+      renderAt('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
 
       expect(await screen.findByTestId('invalid-openaction-error')).toHaveTextContent(
         'This link is not supported on this page.',
@@ -396,7 +396,7 @@ describe('DocumentPageV2', () => {
 
   describe('the email opt-in', () => {
     const openDocument = async () => {
-      renderAt('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+      renderAt('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
       await waitFor(() => expect(mockCreateSession).toHaveBeenCalled())
     }
 
@@ -446,7 +446,7 @@ describe('DocumentPageV2', () => {
 
     test('shows over a document only, as on /doc: not over an error', async () => {
       mockEmailOptInFlag = true
-      renderAt('/doc2?mode=open&volumeId=VOLUME')
+      renderAt('/doc?mode=open&volumeId=VOLUME')
       await waitFor(() => expect(mockApi).toHaveBeenCalledWith(expect.objectContaining({ method: 'get' })))
 
       expect(screen.getByTestId('invalid-openaction-error')).toBeInTheDocument()
@@ -497,15 +497,15 @@ describe('DocumentPageV2', () => {
                     <LocationDisplay />
                     <Link to="/recents">Leave</Link>
                     <Routes>
-                      <Route path="/doc2" element={page} />
-                      <Route path="/new2" element={page} />
-                      <Route path="/u/1/doc2" element={page} />
+                      <Route path="/doc" element={page} />
+                      <Route path="/new" element={page} />
+                      <Route path="/u/1/doc" element={page} />
                       <Route
                         path="/recents"
                         element={
                           <>
                             Recents page
-                            <Link to="/doc2?mode=open-url&token=TOKEN&linkId=LINK">Public link</Link>
+                            <Link to="/doc?mode=open-url&token=TOKEN&linkId=LINK">Public link</Link>
                           </>
                         }
                       />

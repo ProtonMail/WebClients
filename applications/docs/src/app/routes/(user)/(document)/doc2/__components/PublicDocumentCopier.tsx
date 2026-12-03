@@ -23,7 +23,7 @@ import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 export type PublicDocumentCopierProps = { createDocumentNode: CreateDocumentNode }
 
 /**
- * `/doc2?mode=copy-public`, the window a public page opens for Create a copy: it asks its opener for the document, makes
+ * `/doc?mode=copy-public` on v1, the window a public page opens for Create a copy: it asks its opener for the document, makes
  * the copy in My files, seeds it with the document's state (ADR-0013) and opens it in doc2. Adapted from
  * `applications/docs/src/app/routes/(user)/(document)/doc/__components/PublicDocumentCopier.tsx`, which duplicates
  * through docs-core: doc2's copy-and-seed makes the copy, and a window with no opener or a failed copy shows /doc's

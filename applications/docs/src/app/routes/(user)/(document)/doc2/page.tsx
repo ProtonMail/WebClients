@@ -47,7 +47,7 @@ export default function DocumentPageV2() {
   }, [application.logger, resolution])
 
   // Copied from `applications/docs/src/app/routes/(user)/(document)/doc/page.tsx`, its `open-url-reauth` redirect, back to
-  // the public link on /doc2 rather than /doc
+  // the public link
   useEffect(() => {
     if (resolution.kind === 'redirect' && openAction?.mode === 'open-url-reauth') {
       assignUrl(getPublicLinkUrl(openAction, getUrlPassword()))

@@ -13,7 +13,7 @@ import { useGetFlag } from '@proton/unleash/useGetFlag'
 
 import { EditorFrame } from '~/components/document/EditorFrame'
 import { useApplication } from '~/utils/application-context'
-import { DOCUMENT_V2_PATH } from '~/utils/docs-url-bar'
+import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
 
 import { ConversionFailure, convertFile, downloadFile } from '../__utils/convertFile'
 import { convertInFrame } from '../__utils/convertInFrame'
@@ -29,11 +29,11 @@ import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 export type DocumentConverterProps = { source: NodeMeta; createDocumentNode: CreateDocumentNode; onRetry: () => void }
 
 /**
- * `/doc2?mode=convert`: converts the imported file `source` into a new document (`convertFile`), in an editor frame of
- * its own under the Loading Screen, then replaces the URL with the doc2 URL that opens the document. A spreadsheet goes
- * to legacy sheets' conversion. Runs once per mount: unmounting leaves the URL alone. Adapted from
- * `applications/docs/src/app/routes/(user)/(document)/doc/__components/DocumentConverter.tsx`, which shows its steps
- * as text and a raw error.
+ * `/doc?mode=convert` on v1: converts the imported file `source` into a new document (`convertFile`), in an editor
+ * frame of its own under the Loading Screen, then replaces the URL with the `/doc` URL that opens the document. A
+ * spreadsheet goes to legacy sheets' conversion. Runs once per mount: unmounting leaves the URL alone. Adapted from
+ * `applications/docs/src/app/routes/(user)/(document)/doc/__components/DocumentConverter.tsx`, which shows its steps as
+ * text and a raw error.
  */
 export function DocumentConverter({ source, createDocumentNode, onRetry }: DocumentConverterProps) {
   const { logger } = useApplication()
@@ -86,7 +86,7 @@ export function DocumentConverter({ source, createDocumentNode, onRetry }: Docum
         }
         const { volumeId, linkId } = result.document
         const search = new URLSearchParams({ mode: 'open', volumeId, linkId })
-        navigate({ pathname: DOCUMENT_V2_PATH, search: `?${search}` }, { replace: true })
+        navigate({ pathname: DOCUMENT_EDITOR_PATH, search: `?${search}` }, { replace: true })
       },
       (error) => {
         if (signal.aborted) {

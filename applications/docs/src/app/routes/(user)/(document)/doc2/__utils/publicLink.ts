@@ -8,7 +8,7 @@ import type { UserModel } from '@proton/shared/lib/interfaces/User'
 import type { PrivateNodeMeta } from '@proton-docs/realtime-sdk'
 
 import type { ProviderType } from '../../../../../provider-type'
-import { DOCUMENT_V2_PATH } from '~/utils/docs-url-bar'
+import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
 
 import type { DocumentRole } from './getDocumentRole'
 
@@ -70,10 +70,10 @@ export async function hasAccessOfOwn(
 
 /**
  * The document's private URL in doc2, under the visitor's local id. Adapted from
- * `packages/docs-shared/lib/URL/getDocumentActionUrl.ts`, with `/doc2` in place of the type's path.
+ * `packages/docs-shared/lib/URL/getDocumentActionUrl.ts`, always on `/doc`, a text document's page.
  */
 export function getPrivateDocumentUrl({ volumeId, linkId }: PrivateNodeMeta, localID: number | undefined): string {
-  const url = new URL(getAppHref(DOCUMENT_V2_PATH, APPS.PROTONDOCS, localID))
+  const url = new URL(getAppHref(DOCUMENT_EDITOR_PATH, APPS.PROTONDOCS, localID))
   url.searchParams.append('mode', 'open')
   url.searchParams.append('volumeId', volumeId)
   url.searchParams.append('linkId', linkId)
@@ -81,7 +81,7 @@ export function getPrivateDocumentUrl({ volumeId, linkId }: PrivateNodeMeta, loc
 }
 
 /**
- * The public link's URL in doc2, `/u/<n>/doc2?mode=open-url`, for a return from sign-in, sign-up or the account
+ * The public link's URL, `/u/<n>/doc?mode=open-url`, for a return from sign-in, sign-up or the account
  * switcher. Adapted from `applications/docs/src/app/utils/docs-url-bar.tsx`, its `navigateToAction` for a public action,
  * which names `/doc`. Unlike it, the user app's local id stays, so the public app opens the link under the account the
  * visitor just chose, not the one it last opened the link under.
@@ -91,7 +91,7 @@ export function getPublicLinkUrl(
   urlPassword: string,
 ): string {
   const localPrefix = window.location.pathname.match(/^\/u\/\d+/)?.[0] ?? ''
-  const url = new URL(`${localPrefix}${DOCUMENT_V2_PATH}`, window.location.origin)
+  const url = new URL(`${localPrefix}${DOCUMENT_EDITOR_PATH}`, window.location.origin)
   url.searchParams.set('mode', 'open-url')
   url.searchParams.set('type', action.type)
   if (action.linkId) {

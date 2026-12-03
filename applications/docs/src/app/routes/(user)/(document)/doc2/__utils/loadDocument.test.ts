@@ -872,6 +872,17 @@ describe('loadDocument', () => {
   })
 
   describe('outcomes', () => {
+    test('a spreadsheet goes to /sheet, opening no session', async () => {
+      const load = startLoad({
+        readHierarchy: async () => hierarchy('Editor', { mediaType: 'application/vnd.proton.sheet' }),
+      })
+
+      await load.done
+
+      expect(load.latest()).toEqual({ name: 'failed', reason: 'spreadsheet', session: undefined })
+      expect(load.client.createSession).not.toHaveBeenCalled()
+    })
+
     test('a node that is not a text document is unsupported, and opens no session', async () => {
       const load = startLoad({ readHierarchy: async () => hierarchy('Editor', { mediaType: 'application/pdf' }) })
 
@@ -1348,8 +1359,16 @@ describe('loadDocument through a share link', () => {
     expect(invites.find).not.toHaveBeenCalled()
   })
 
-  test('fails a link to anything but a text document as unsupported, opening no session', async () => {
+  test('sends a link to a spreadsheet to /sheet, opening no session', async () => {
     const load = startPublicLoad({ mediaType: 'application/vnd.proton.sheet' })
+    await load.done
+
+    expect(load.latest()).toMatchObject({ name: 'failed', reason: 'spreadsheet' })
+    expect(load.publicLink.client.createSession).not.toHaveBeenCalled()
+  })
+
+  test('fails a link to anything but a text document as unsupported, opening no session', async () => {
+    const load = startPublicLoad({ mediaType: 'application/pdf' })
     await load.done
 
     expect(load.latest()).toMatchObject({ name: 'failed', reason: 'unsupported' })

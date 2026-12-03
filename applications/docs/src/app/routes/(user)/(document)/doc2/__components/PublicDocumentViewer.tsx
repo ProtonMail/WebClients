@@ -64,6 +64,7 @@ import { DocumentShell } from './DocumentShell'
 import { DocumentSizeLimitModal } from './DocumentSizeLimitModal'
 import { IdleActivityCatcher } from './IdleActivityCatcher'
 import { LoadingScreen } from './LoadingScreen'
+import { SheetRedirect } from './SheetRedirect'
 import { OpenActionError } from './OpenActionError'
 import { PublicHeaderOptions } from './PublicHeaderOptions'
 import { useSignupFlowModal } from './SignupFlowModal'
@@ -327,6 +328,9 @@ export function PublicDocumentViewer({
 
   if (status.name === 'failed') {
     const { reason } = status
+    if (reason === 'spreadsheet') {
+      return <SheetRedirect />
+    }
     if (reason === 'unsupported' || reason === 'unreadableUpdate' || reason === 'editorFailed') {
       return <OpenActionError reason={reason} onRetry={reason === 'unsupported' ? undefined : onRetry} isPublic />
     }

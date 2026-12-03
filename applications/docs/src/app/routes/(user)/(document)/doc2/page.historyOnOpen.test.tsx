@@ -148,9 +148,9 @@ describe('DocumentPageV2 with mode history', () => {
       readsAs(role)
       const fake = createFakeSession()
       mockCreateSession.mockReturnValue(fake.session)
-      renderAt('/doc2?mode=history&volumeId=VOLUME&linkId=LINK')
+      renderAt('/doc?mode=history&volumeId=VOLUME&linkId=LINK')
 
-      expect(addressBar()).toBe('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+      expect(addressBar()).toBe('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
       await reveal(fake)
 
       await waitFor(() => expect(screen.getByTestId('history-modal')).toBeInTheDocument())
@@ -167,7 +167,7 @@ describe('DocumentPageV2 with mode history', () => {
     readsAs('Editor')
     const fake = createFakeSession()
     mockCreateSession.mockReturnValue(fake.session)
-    renderAt('/doc2?mode=history&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=history&volumeId=VOLUME&linkId=LINK')
     await waitFor(() => expect(fake.mocks.connect).toHaveBeenCalled())
 
     act(() => fake.setSnapshot({ status: { name: 'connected' }, caughtUp: true }))
@@ -185,7 +185,7 @@ describe('DocumentPageV2 with mode history', () => {
     mockCreateSession
       .mockReturnValueOnce({ on: vi.fn(() => vi.fn()), bootstrap: () => Promise.reject(new Error('Failed')) })
       .mockReturnValue(fake.session)
-    renderAt('/doc2?mode=history&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=history&volumeId=VOLUME&linkId=LINK')
 
     await userEvent.click(await screen.findByRole('button', { name: 'Reload' }))
     await reveal(fake)
@@ -199,7 +199,7 @@ describe('DocumentPageV2 with mode history', () => {
     readsAs('Editor')
     const fake = createFakeSession()
     mockCreateSession.mockReturnValue(fake.session)
-    renderAt('/doc2?mode=open&volumeId=VOLUME&linkId=LINK')
+    renderAt('/doc?mode=open&volumeId=VOLUME&linkId=LINK')
 
     await reveal(fake)
 
@@ -243,7 +243,7 @@ describe('DocumentPageV2 with mode history', () => {
               <CompatRouter>
                 <DocsUrlContextProvider>
                   <Routes>
-                    <Route path="/doc2" element={<DocumentPageV2 />} />
+                    <Route path="/doc" element={<DocumentPageV2 />} />
                   </Routes>
                 </DocsUrlContextProvider>
               </CompatRouter>

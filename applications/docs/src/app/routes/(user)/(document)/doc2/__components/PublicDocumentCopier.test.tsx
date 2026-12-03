@@ -46,14 +46,14 @@ describe('PublicDocumentCopier', () => {
     expect(screen.getByText('Making a copy...')).toBeInTheDocument()
   })
 
-  test("copies the opener's document into My files, seeded with its state, and opens the copy in /doc2", async () => {
+  test("copies the opener's document into My files, seeded with its state, and opens the copy in /doc", async () => {
     renderCopier()
 
     await sendFrom(DOCS_ORIGIN, { type: 'data-for-copying', doc: { name: 'Plans', yjsData: STATE } })
 
     expect(duplicateWithState).toHaveBeenCalledWith(STATE, 'Plans', { createDocumentNode, client: mockClient })
     await waitFor(() =>
-      expect(assignUrl).toHaveBeenCalledWith('http://docs.localhost/u/1/doc2?mode=open&volumeId=VOLUME&linkId=COPY'),
+      expect(assignUrl).toHaveBeenCalledWith('http://docs.localhost/u/1/doc?mode=open&volumeId=VOLUME&linkId=COPY'),
     )
   })
 

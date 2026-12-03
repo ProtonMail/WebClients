@@ -1044,6 +1044,19 @@ describe('DocumentViewerV2', () => {
       await waitFor(() => expect(screen.queryByTestId('loading-screen')).not.toBeInTheDocument())
     })
 
+    test("a /doc link to a spreadsheet goes to /sheet, with the page's /u/<n>, query and hash", async () => {
+      window.history.replaceState(null, '', '/u/3/doc?mode=open&volumeId=VOLUME&linkId=LINK#hash')
+      const replace = vi.spyOn(window.location, 'replace').mockImplementation(() => {})
+      renderViewer(createSession(), {
+        readHierarchy: async () => hierarchy('Editor', { mediaType: 'application/vnd.proton.sheet' }),
+      })
+
+      await waitFor(() => expect(replace).toHaveBeenCalledWith('/u/3/sheet?mode=open&volumeId=VOLUME&linkId=LINK#hash'))
+      expect(screen.getByText('Proton Sheets')).toBeInTheDocument()
+      expect(screen.queryByText(/Open failed/)).not.toBeInTheDocument()
+      replace.mockRestore()
+    })
+
     test('gives way to the error page for an editor that fails', async () => {
       const fake = createSession()
       mockReceiveMessage.mockRejectedValueOnce(new Error('editor gone'))
@@ -2028,7 +2041,7 @@ describe('DocumentViewerV2', () => {
           expect(getNewWindow).toHaveBeenCalledWith()
           await waitFor(() =>
             expect(newWindow.handle.location.assign).toHaveBeenCalledWith(
-              'http://docs.localhost/u/3/doc2?mode=open&volumeId=VOLUME&linkId=COPY',
+              'http://docs.localhost/u/3/doc?mode=open&volumeId=VOLUME&linkId=COPY',
             ),
           )
           // The revision's merged state as the timeline holds it, not a round trip through the view's editor

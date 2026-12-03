@@ -52,13 +52,13 @@ describe('documentFileActions', () => {
 
   test('getNewDocumentHref creates in the sibling folder, without a local ID too', () => {
     expect(getNewDocumentHref({ uid: 'VOLUME~LINK', parentUid: 'VOLUME~PARENT' }, true, undefined)).toBe(
-      'http://docs.localhost/doc2?mode=create&volumeId=VOLUME&parentLinkId=PARENT',
+      'http://docs.localhost/doc?mode=create&volumeId=VOLUME&parentLinkId=PARENT',
     )
   })
 
   test('getNewDocumentHref for a user who may not organize the node is the bare doc2 URL, which creates in My files', () => {
     expect(getNewDocumentHref({ uid: 'VOLUME~LINK', parentUid: 'VOLUME~PARENT' }, false, undefined)).toBe(
-      'http://docs.localhost/doc2',
+      'http://docs.localhost/doc',
     )
   })
 
@@ -97,7 +97,7 @@ describe('documentFileActions', () => {
 
   test('getDocumentHref opens the document in doc2', () => {
     expect(getDocumentHref({ volumeId: 'VOLUME', linkId: 'COPY' }, 3)).toBe(
-      'http://docs.localhost/u/3/doc2?mode=open&volumeId=VOLUME&linkId=COPY',
+      'http://docs.localhost/u/3/doc?mode=open&volumeId=VOLUME&linkId=COPY',
     )
   })
 

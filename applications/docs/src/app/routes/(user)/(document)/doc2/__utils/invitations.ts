@@ -141,7 +141,7 @@ export function markInviteAccepted(nodeMeta: PrivateNodeMeta, documentType: stri
 }
 
 /**
- * The document type the marker names for the document a private `/doc2` URL's `search` opens, leaving it in place:
+ * The document type the marker names for the document a private `/doc` URL's `search` opens, leaving it in place:
  * for the boot screens, which render before the run takes it. As `public/assets/doc2-boot.js` reads it.
  */
 export function peekAcceptedInviteType(search: string): string | undefined {

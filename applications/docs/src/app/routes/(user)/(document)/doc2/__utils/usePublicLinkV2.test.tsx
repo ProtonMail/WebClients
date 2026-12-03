@@ -22,7 +22,7 @@ vi.mock('@proton/drive/public/publicDocsSharing', () => ({ receiveCustomPassword
 
 describe('usePublicLinkV2', () => {
   beforeEach(() => {
-    window.history.replaceState(null, '', '/doc2?mode=open-url&token=TOKEN&linkId=URL_LINK#urlPassword')
+    window.history.replaceState(null, '', '/doc?mode=open-url&token=TOKEN&linkId=URL_LINK#urlPassword')
     getURLAccessInfo.mockResolvedValue({
       isCustomPasswordProtected: false,
       directAccess: undefined,

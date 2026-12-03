@@ -1,9 +1,9 @@
-// Shows app.ejs's doc2 boot curtain on a doc2 page (`/doc2`, `/new2`, under `/u/<n>`), as doc2's isDoc2PagePath reads
-// it, before the first paint: the static copy of its boot screen that the app replaces with its own. A sign-in fork's
-// return lands on the fork's own path, so there it goes by the page the fork goes back to, as the user app's BootLoader
-// reads it. After a public link accepted an invite and redirected here, the marker it left names the document's type,
-// whose static Loading Screen app.ejs shows instead, as invitations.ts's peekAcceptedInviteType reads it. Every other
-// path is as before.
+// Shows app.ejs's doc2 boot curtain on a text document's page (`/doc` and `/new`, under `/u/<n>`), as doc2's
+// isDocumentPagePath reads it, before the first paint: the static copy of its boot screen that the app replaces with its
+// own, whichever engine the load then picks. A sign-in fork's return lands on the fork's own path, so there it goes by
+// the page the fork goes back to, as the user app's BootLoader reads it. After a public
+// link accepted an invite and redirected here, the marker it left names the document's type, whose static Loading
+// Screen app.ejs shows instead, as invitations.ts's peekAcceptedInviteType reads it. Every other path is as before.
 ;(function () {
   var location = window.location
 
@@ -72,7 +72,7 @@
     }
   }
 
-  if (/^(\/u\/\d+)?\/(doc2|new2)\/?$/.test(bootPathname())) {
+  if (/^(\/u\/\d+)?\/(doc|new)\/?$/.test(bootPathname())) {
     document.documentElement.classList.add('doc2-boot')
     window.requestAnimationFrame(syncBarsToClock)
     try {

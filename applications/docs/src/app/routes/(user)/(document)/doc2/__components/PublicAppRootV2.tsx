@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom-v5-compat'
 import { c } from 'ttag'
 
 import { useGetUser } from '@proton/account/user/hooks'
@@ -10,7 +11,6 @@ import { getAppHref } from '@proton/shared/lib/apps/helper'
 import type { ResumedSessionResult } from '@proton/shared/lib/authentication/persistedSessionHelper'
 import { APPS, DRIVE_APP_NAME } from '@proton/shared/lib/constants'
 import type { UserModel } from '@proton/shared/lib/interfaces/User'
-import { useFlagsStatus } from '@unleash/proxy-client-react'
 
 import config from '~/config'
 import { loggerForSDK, sharedLogger } from '~/drive-sdk/logger'
@@ -19,7 +19,7 @@ import { PublicAppRootContainer } from '../../../../(public)/__components/Public
 import { getDocumentTypeFromVendorType } from '../../../../(public)/__utils/useIsPathCorrectForVendorType'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsUrlContextProvider, replaceLastPathSegment, useDocsUrlBar } from '~/utils/docs-url-bar'
-import { useRealtimeSdkEnabled } from '~/utils/flags'
+import { useEngine } from '~/utils/engine'
 import type { ProviderType } from '../../../../../provider-type'
 import { useOpenDocumentHeartbeat } from '../__utils/useOpenDocumentHeartbeat'
 import { LOADER_DOCUMENT_TYPE } from '../__utils/loaderDocumentType'
@@ -33,27 +33,18 @@ const PublicDocumentPageV2 = lazy(() => import(/* webpackChunkName: "PublicDocum
 type SessionProps = { session?: ResumedSessionResult; hasReadySession: boolean }
 
 /**
- * A public link on `/doc2`: doc2's public page while `DocsRealtimeSdkEnabled` is on, read once Unleash is ready, as the
- * public app doesn't wait for it before rendering. Off, the public app takes over, and its path check corrects `/doc2`
- * to `/doc`, as the user app falls through to `/doc`.
+ * A public link to a text document, on `/doc`: on the engine the load picks once Unleash is ready or has failed
+ * (`useEngine`), as the public app doesn't wait for it before rendering. v1 is doc2's public page; on v0 the public app
+ * takes over. Picked once, as the page it picks must never unmount.
  */
 export function PublicAppRootV2(props: SessionProps) {
-  const isRealtimeSdkEnabled = useRealtimeSdkEnabled()
-  const { flagsReady, flagsError } = useFlagsStatus()
-  // Picked once, as the page it picks must never unmount
-  const pickedRef = useRef<'doc2' | 'publicApp'>(undefined)
-  if (flagsReady || flagsError) {
-    pickedRef.current ??= isRealtimeSdkEnabled ? 'doc2' : 'publicApp'
-  }
+  const { search } = useLocation()
+  const choice = useEngine({ search })
 
-  switch (pickedRef.current) {
-    case undefined:
-      return <BootScreen />
-    case 'publicApp':
-      return <PublicAppRootContainer {...props} />
-    case 'doc2':
-      return <PublicDoc2Root {...props} />
+  if (!choice) {
+    return <BootScreen />
   }
+  return choice.engine === 'v1' ? <PublicDoc2Root {...props} /> : <PublicAppRootContainer {...props} />
 }
 
 /**

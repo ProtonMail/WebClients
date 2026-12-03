@@ -3,7 +3,7 @@ import { DocUpdateOrigin } from '@proton/docs-shared/Doc/DocState'
 import { GenerateUUID } from '@proton/docs-shared/GenerateUuid'
 import { type NodeEntity, generateNodeUid, type getDrive, splitNodeUid } from '@proton/drive/sdk'
 import { isDevOrBlack } from '@proton/shared/lib/env'
-import { isProtonDocsDocument } from '@proton/shared/lib/helpers/mimetype'
+import { isProtonDocsDocument, isProtonDocsSpreadsheet } from '@proton/shared/lib/helpers/mimetype'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type {
   PendingPublicSession,
@@ -46,7 +46,12 @@ export type LoaderStep =
   | 'show'
   | 'settle'
 
-export type LoaderFailure = 'unsupported' | 'unreadableUpdate' | 'editorFailed' | BootstrapFailure
+/**
+ * Why a load stopped. `spreadsheet` is no failure of the document: the link names a spreadsheet, which only `/sheet`
+ * opens, so the page goes there, as legacy `/doc` does (a `/doc` link to a spreadsheet: an old bookmark, or one built
+ * with the default type).
+ */
+export type LoaderFailure = 'unsupported' | 'spreadsheet' | 'unreadableUpdate' | 'editorFailed' | BootstrapFailure
 
 /** A member's session, or a visitor's at a share link, which has no squash */
 export type DocumentSession = Session | PublicSession
@@ -126,7 +131,7 @@ export type PublicLinkLoaderDeps = {
   getDocumentName: () => string | undefined
   /** Whether a signed-in visitor can reach the document as a member; always false for an anonymous one */
   hasAccessOfOwn: (node: NodeEntity) => Promise<boolean>
-  /** Leaves for the document's private URL, `/doc2?mode=open`, saying whether the visitor just accepted an invite */
+  /** Leaves for the document's private URL, `/doc?mode=open`, saying whether the visitor just accepted an invite */
   openPrivately: (nodeMeta: PrivateNodeMeta, options?: { inviteAccepted: true }) => void
   /** A signed-in visitor's: the document's private address, and their invitations, a pending one of which they accept */
   signedIn?: { nodeMeta: PrivateNodeMeta; invitations: Invitations }
@@ -254,7 +259,10 @@ class LoaderRun {
       this.deps.logger.info('Document load step done', { step: name, durationMs: measureStep(name, start) })
       return result
     } catch (error) {
-      if (!this.io.signal.aborted) {
+      if (error instanceof LoaderFailureError && error.reason === 'spreadsheet') {
+        // No failure: the page goes to /sheet
+        this.deps.logger.info('Document load step ended on a spreadsheet', { step: name })
+      } else if (!this.io.signal.aborted) {
         this.deps.logger.error(
           'Document load step failed',
           { step: name, durationMs: measureStep(name, start) },
@@ -798,8 +806,12 @@ class LoaderRun {
     session.disconnect().catch((error) => this.deps.logger.warn('Failed to disconnect the document session', error))
   }
 
-  /** Only a text document opens: anything else is `unsupported` */
+  /** Only a text document opens: a spreadsheet goes to `/sheet`, anything else is `unsupported` */
   private requireTextDocument(node: NodeEntity) {
+    if (isProtonDocsSpreadsheet(node.mediaType ?? '')) {
+      this.deps.logger.info('Node is a spreadsheet, which /sheet opens')
+      throw new LoaderFailureError('spreadsheet')
+    }
     if (!isProtonDocsDocument(node.mediaType ?? '')) {
       this.deps.logger.info('Node is not a text document', { mediaType: node.mediaType })
       throw new LoaderFailureError('unsupported')

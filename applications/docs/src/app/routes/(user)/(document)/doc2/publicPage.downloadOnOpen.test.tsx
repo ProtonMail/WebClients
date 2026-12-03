@@ -99,7 +99,7 @@ vi.mock('./__utils/ClientEditorBridge', () => ({
 }))
 
 const ORIGIN = 'https://docs.proton.dev'
-const DOWNLOAD_URL = '/doc2?mode=open-url-download&token=TOKEN&linkId=LINK'
+const DOWNLOAD_URL = '/doc?mode=open-url-download&token=TOKEN&linkId=LINK'
 
 const getPublicNode = vi.fn()
 
@@ -145,7 +145,7 @@ describe("PublicDocumentPageV2 with Drive's Download of a public link", () => {
       expect(mockExportAndDownload).toHaveBeenCalledWith(expect.anything(), 'Plans', 'docx')
       const address = new URL(replaceState.mock.lastCall![2] as string)
       expect(`${address.pathname}${address.search}${address.hash}`).toBe(
-        '/doc2?mode=open-url&token=TOKEN&linkId=LINK#urlPassword',
+        '/doc?mode=open-url&token=TOKEN&linkId=LINK#urlPassword',
       )
     },
   )
@@ -176,7 +176,7 @@ describe("PublicDocumentPageV2 with Drive's Download of a public link", () => {
   })
 
   test('a public link opened without the download saves nothing and keeps the address', async () => {
-    start({ path: '/doc2?mode=open-url&token=TOKEN&linkId=LINK' })
+    start({ path: '/doc?mode=open-url&token=TOKEN&linkId=LINK' })
 
     await waitFor(() => expect(mockClientHandler).toBeDefined())
     await reveal()

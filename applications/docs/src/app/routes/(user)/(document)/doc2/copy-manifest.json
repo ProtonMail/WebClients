@@ -730,7 +730,7 @@
     "sourceSymbol": "initialize",
     "sourceCommit": "a0b37d9d8132278e1da6061b3f1acc35ea0a599b",
     "copiedIn": "88ec5bcd46a5dbf736349f5339111ac05d465e20",
-    "notes": "The redirect for access of one's own, after the node step and before any session opens, to /doc2's private URL rather than getDocumentActionUrl's /doc. The flag read waits for Unleash in the shell instead of reading off."
+    "notes": "The redirect for access of one's own, after the node step and before any session opens, to the private URL, on /doc as getDocumentActionUrl's. The flag read waits for Unleash in the shell instead of reading off."
   },
   {
     "doc2": "__utils/loadDocument.ts",
@@ -749,7 +749,7 @@
     "sourceSymbol": "usePublicDocumentCopying, PublicDocumentPostMessageEvent, PublicDocumentPostMessageDataForCopying",
     "sourceCommit": "b913e72643f5d74196a9b407648fd614117eca16",
     "copiedIn": "9776a3170034877008e797a7d456cd61bfaf7a26",
-    "notes": "The public page's side of the handover, with the name and the editor's state as functions instead of docs-core's document state and editor controller. It opens /doc2?mode=copy-public, answers only the window it opened from the Docs origin, closes it when the state can't be read, and leaves the page alone when the popup is blocked."
+    "notes": "The public page's side of the handover, with the name and the editor's state as functions instead of docs-core's document state and editor controller. It opens /doc?mode=copy-public, answers only the window it opened from the Docs origin, closes it when the state can't be read, and leaves the page alone when the popup is blocked."
   },
   {
     "doc2": "__utils/publicDocumentCopying.ts",
@@ -787,7 +787,7 @@
     "source": "packages/docs-shared/lib/URL/getDocumentActionUrl.ts",
     "sourceCommit": "1eac1e95a822505becee45bb4995eea2210bf670",
     "copiedIn": "88ec5bcd46a5dbf736349f5339111ac05d465e20",
-    "notes": "The open URL under the local id, with /doc2 in place of the type's path."
+    "notes": "The open URL under the local id, always on /doc, a text document's page."
   },
   {
     "doc2": "__utils/publicLink.ts",
@@ -797,7 +797,7 @@
     "sourceSymbol": "navigateToAction",
     "sourceCommit": "5e9e9ddacd3df71ced3bb17a159abd4a0de98fde",
     "copiedIn": "88ec5bcd46a5dbf736349f5339111ac05d465e20",
-    "notes": "navigateToAction's URL for a public action, on /doc2 rather than /doc, returned instead of assigned; the user app's /u/<n> stays, so the link opens under the account just chosen."
+    "notes": "navigateToAction's URL for a public action, on /doc, returned instead of assigned; the user app's /u/<n> stays, so the link opens under the account just chosen."
   },
   {
     "doc2": "__utils/publicLink.ts",
@@ -815,7 +815,7 @@
     "sourceSymbol": "redirectToAccountSwitcher, redirectToSignUp, redirectToSignIn",
     "sourceCommit": "b913e72643f5d74196a9b407648fd614117eca16",
     "copiedIn": "ea8319adfbd07181ac7e1f2b5853115ae20f81ec",
-    "notes": "The account switcher, sign-up and sign-in redirects, unchanged; the return path is the page's own, /doc2. The copy handover, which reads docs-core's types, is left out."
+    "notes": "The account switcher, sign-up and sign-in redirects, unchanged; the return path is the page's own, /doc. The copy handover, which reads docs-core's types, is left out."
   },
   {
     "doc2": "__utils/publicRename.ts",
@@ -991,7 +991,7 @@
     "sourceSymbol": "isRedirectBackToPublicContext",
     "sourceCommit": "d610fdb3fe057349e716722da68a85a20046d935",
     "copiedIn": "497a39eaf01752940e27d51e5b014af17d166e38",
-    "notes": "The open-url-reauth redirect call only, back to the public link on /doc2 rather than /doc."
+    "notes": "The open-url-reauth redirect call only, back to the public link."
   },
   {
     "doc2": "page.tsx",

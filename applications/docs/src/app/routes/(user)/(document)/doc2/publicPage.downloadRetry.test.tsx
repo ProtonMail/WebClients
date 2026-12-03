@@ -46,7 +46,7 @@ test('a retry after the download started does not download again', async () => {
   render(
     <AuthenticationContext.Provider value={{ getLocalID: () => undefined } as any}>
       <ApplicationProvider application={application}>
-        <MemoryRouter initialEntries={['/doc2?mode=open-url-download&token=TOKEN&linkId=LINK']}>
+        <MemoryRouter initialEntries={['/doc?mode=open-url-download&token=TOKEN&linkId=LINK']}>
           <CompatRouter>
             <DocsUrlContextProvider>
               <PublicDocumentPageV2 {...({} as PublicLinkHandoff)} />

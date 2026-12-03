@@ -1,4 +1,4 @@
-// Adapted from `applications/docs/src/app/components/document/public/utils.test.ts`, on /doc2's path
+// Adapted from `applications/docs/src/app/components/document/public/utils.test.ts`
 import { RedirectAction } from '@proton/docs-shared/DocumentAction'
 import { getUrlWithReturnUrl } from '@proton/shared/lib/helpers/url'
 
@@ -37,7 +37,7 @@ describe('public redirect return urls', () => {
   beforeEach(() => vi.mocked(getUrlWithReturnUrl).mockClear())
 
   describe.each(redirects)('$name', ({ redirect }) => {
-    it.each(['/doc2', '/doc'])('returns to %s', async (typePathname) => {
+    it.each(['/doc'])('returns to %s', async (typePathname) => {
       window.history.pushState(null, '', `${typePathname}?mode=open-url&token=TOKEN&linkId=LINK#pw`)
 
       await redirect()
@@ -46,15 +46,15 @@ describe('public redirect return urls', () => {
     })
 
     it('drops the local id prefix, since the private app adds its own', async () => {
-      window.history.pushState(null, '', '/u/1/doc2?mode=open-url&token=TOKEN&linkId=LINK#pw')
+      window.history.pushState(null, '', '/u/1/doc?mode=open-url&token=TOKEN&linkId=LINK#pw')
 
       await redirect()
 
-      expect(getReturnUrl().pathname).toBe('/doc2')
+      expect(getReturnUrl().pathname).toBe('/doc')
     })
 
     it('asks the private app to send the user back to the public link', async () => {
-      window.history.pushState(null, '', '/doc2?mode=open-url&token=TOKEN&linkId=LINK#pw')
+      window.history.pushState(null, '', '/doc?mode=open-url&token=TOKEN&linkId=LINK#pw')
 
       await redirect()
 
@@ -73,7 +73,7 @@ describe('the redirect action', () => {
     { name: 'sign in', redirect: redirectToSignIn },
     { name: 'sign up', redirect: redirectToSignUp },
   ])('$name keeps it in the return url, for the public page to resume', async ({ redirect }) => {
-    window.history.pushState(null, '', '/doc2?mode=open-url&token=TOKEN&linkId=LINK#pw')
+    window.history.pushState(null, '', '/doc?mode=open-url&token=TOKEN&linkId=LINK#pw')
 
     await redirect({ ...params, action: RedirectAction.Bookmark, openInNewTab: false })
 

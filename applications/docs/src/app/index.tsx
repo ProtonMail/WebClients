@@ -4,7 +4,7 @@ import '@proton/polyfill'
 import UserApp from './routes/(user)/page'
 import PublicApp from './routes/(public)/page'
 import PublicAppV2 from './routes/(user)/(document)/doc2/publicApp'
-import { isDoc2Path } from './routes/(user)/(document)/doc2/__utils/isDoc2Path'
+import { isSheetPath } from './routes/(user)/(document)/doc2/__utils/documentPaths'
 
 // Import this before ./style so that style takes precedence
 import './tailwind.scss'
@@ -18,15 +18,16 @@ import './app.scss'
 const { searchParams, pathname } = new URL(window.location.href)
 const mode = searchParams.get('mode') || ''
 const isPublicApp = ['open-url', 'open-url-download'].includes(mode)
-// doc2 takes a public link, and Drive's Download of one, on its own path, and hands over to the public app while it is off
-const isDoc2PublicApp = isPublicApp && isDoc2Path(pathname)
+// A public link to a text document, and Drive's Download of one, goes to doc2's public app, which picks the load's
+// engine and hands over to the public app on v0. A spreadsheet's, on /sheet, stays on the public app.
+const isDoc2PublicApp = isPublicApp && !isSheetPath(pathname)
 
 const container = document.querySelector('.app-root')!
 const root = createRoot(container)
 
-// app.ejs's doc2 boot screens, painted on a doc2 page before any script, the curtain or a document type's Loading
-// Screen: they go as the app first puts something on the page, the screen they copy, in the same place, in the same
-// frame. All of them, as the shown one is any.
+// app.ejs's doc2 boot screens, painted on a text document's page before any script, the curtain or a document type's
+// Loading Screen: they go as the app first puts something on the page, the screen they copy, in the same place, in the
+// same frame. All of them, as the shown one is any.
 const bootScreens = document.querySelectorAll('[id^="doc2-boot-"]')
 if (bootScreens.length > 0) {
   const observer = new MutationObserver(() => {

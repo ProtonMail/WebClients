@@ -36,9 +36,9 @@ const defaultState: {
 }
 
 /**
- * The app for a public link on `/doc2`, which the entry renders in place of the public app. Adapted from
- * `applications/docs/src/app/routes/(public)/page.tsx`: the public app's bootstrap and providers, around doc2's root,
- * which hands over to the public app's own root when doc2 is off.
+ * The app for a public link to a text document, every path but `/sheet`, which the entry renders in place of the public
+ * app. Adapted from `applications/docs/src/app/routes/(public)/page.tsx`: the public app's bootstrap and providers,
+ * around doc2's root, which hands over to the public app's own root when the load picks v0, the legacy engine.
  */
 export default function PublicAppV2() {
   const [state, setState] = useState(defaultState)
