@@ -1,11 +1,15 @@
 export interface UsageEntry {
     ClientType: string;
     Model: string;
+    /** Excludes `CachedInputTokens`. */
     InputTokens: number;
+    CachedInputTokens?: number;
     OutputTokens: number;
     Calls: number;
     CostMicros: number | null;
 }
+
+export const getInputTokens = ({ InputTokens, CachedInputTokens = 0 }: UsageEntry) => InputTokens + CachedInputTokens;
 
 export interface UsageDay {
     Date: string;

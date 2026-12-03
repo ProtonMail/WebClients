@@ -123,13 +123,7 @@ const MemberUsageCard = ({ member, apiAccess }: { member: ApiMemberUsage; apiAcc
             {isExpanded && (
                 <div className="api-usage-models-grid gap-2.5 mt-4">
                     {member.models.map((usage) => (
-                        <ApiUsageModelStats
-                            key={usage.model}
-                            model={usage.model}
-                            inputTokens={usage.inputTokens}
-                            outputTokens={usage.outputTokens}
-                            formattedCost={getCostLabel(usage.cost)}
-                        />
+                        <ApiUsageModelStats key={usage.model} usage={usage} />
                     ))}
                 </div>
             )}
@@ -199,12 +193,14 @@ export const ApiUsageMembers = ({
     to,
     periodLabel,
     billedClientTypes,
+    isUsageSummaryLoading,
     isUsageSummaryError,
 }: {
     from: string | undefined;
     to: string | undefined;
     periodLabel: string;
     billedClientTypes: string[];
+    isUsageSummaryLoading: boolean;
     isUsageSummaryError: boolean;
 }) => {
     const [organizationMembers = [], isLoadingMembers] = useMembers();
@@ -255,7 +251,7 @@ export const ApiUsageMembers = ({
             <MemberUsageList
                 members={members}
                 search={search}
-                isLoading={usage.isLoading || isLoadingMembers || isLoadingOrganization}
+                isLoading={isUsageSummaryLoading || usage.isLoading || isLoadingMembers || isLoadingOrganization}
                 error={usage.error || isUsageSummaryError}
                 apiAccess={apiAccess}
             />

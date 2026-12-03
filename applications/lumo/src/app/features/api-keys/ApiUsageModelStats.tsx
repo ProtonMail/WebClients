@@ -2,9 +2,10 @@ import { c } from 'ttag';
 
 import { formatCredits, getApiModelPricing } from '../api-docs/apiTokenPricing';
 import { formatTokenCount } from './apiKeysHelpers';
+import { type ApiModelUsage, getCostLabel } from './apiUsage';
 
-const RateHint = ({ amount }: { amount: number | undefined }) => {
-    if (amount === undefined) {
+const RateHint = ({ amount }: { amount: number | null | undefined }) => {
+    if (amount == null) {
         return null;
     }
 
@@ -15,56 +16,51 @@ const RateHint = ({ amount }: { amount: number | undefined }) => {
     );
 };
 
-const getRatesNote = (cacheInput: number) => {
-    const formattedCacheInput = formatCredits(cacheInput);
-    return c('collider_2025: Info').t`Cached input ${formattedCacheInput} per 1M tokens.`;
-};
+const TokenFigure = ({ label, tokens, rate }: { label: string; tokens: number; rate: number | null | undefined }) => (
+    <div className="flex flex-column gap-0.5">
+        <span>{label}</span>
+        <strong>{formatTokenCount(tokens)}</strong>
+        <RateHint amount={rate} />
+    </div>
+);
 
 /** Per-model usage stats with the matching price in credits shown under each figure. */
-export const ApiUsageModelStats = ({
-    model,
-    inputTokens,
-    outputTokens,
-    formattedCost,
-}: {
-    model: string;
-    inputTokens: number;
-    outputTokens: number;
-    formattedCost: string;
-}) => {
-    const rates = getApiModelPricing(model);
+export const ApiUsageModelStats = ({ usage }: { usage: ApiModelUsage }) => {
+    const rates = getApiModelPricing(usage.model);
 
     return (
         <div
             // eslint-disable-next-line jsx-a11y/prefer-tag-over-role
             role="group"
-            aria-label={model}
+            aria-label={usage.model}
             className="api-usage-model min-w-0 m-0 border radius-12 lumo-bg-control-fill"
         >
-            <span className={`api-usage-model__name px-2 api-usage-model__name--${model} inline-flex lumo-label-small`}>
-                {model}
+            <span
+                className={`api-usage-model__name px-2 api-usage-model__name--${usage.model} inline-flex lumo-label-small`}
+            >
+                {usage.model}
             </span>
             <div className="api-usage-model__stats gap-2 mt-3">
-                <div className="flex flex-column gap-0.5">
-                    <span>{c('collider_2025: Label').t`Input`}</span>
-                    <strong>{formatTokenCount(inputTokens)}</strong>
-                    <RateHint amount={rates?.input} />
-                </div>
-                <div className="flex flex-column gap-0.5">
-                    <span>{c('collider_2025: Label').t`Output`}</span>
-                    <strong>{formatTokenCount(outputTokens)}</strong>
-                    <RateHint amount={rates?.output} />
-                </div>
+                <TokenFigure
+                    label={c('collider_2025: Label').t`Input`}
+                    tokens={usage.uncachedInputTokens}
+                    rate={rates?.input}
+                />
+                <TokenFigure
+                    label={c('collider_2025: Label').t`Cached input`}
+                    tokens={usage.cachedInputTokens}
+                    rate={rates?.cacheInput}
+                />
+                <TokenFigure
+                    label={c('collider_2025: Label').t`Output`}
+                    tokens={usage.outputTokens}
+                    rate={rates?.output}
+                />
                 <div className="flex flex-column gap-0.5">
                     <span>{c('collider_2025: Label').t`Balance used`}</span>
-                    <strong>{formattedCost}</strong>
+                    <strong>{getCostLabel(usage.cost)}</strong>
                 </div>
             </div>
-            {rates?.cacheInput != null ? (
-                <p className="api-usage-model__rates-note mt-3 mb-0 mx-0 pt-2.5 lumo-label-small lumo-color-glyph-mid">
-                    {getRatesNote(rates.cacheInput)}
-                </p>
-            ) : null}
         </div>
     );
 };
