@@ -12,31 +12,12 @@
 
 .dropdown.more-menu-layout-dropdown {
 	border-radius: 1.75rem;
-
-	.option-button {
-		padding-block: 1rem;
-		font-size: 1rem;
-	}
 }
 
 .more-menu-item--interactive {
 	&:hover,
 	&:focus-visible {
 		background: var(--interaction-weak-minor-1);
-	}
-}
-
-.more-menu-layout-options {
-	.option-button {
-		inline-size: 100%;
-		max-inline-size: none;
-		margin-inline: 0;
-
-		&:hover,
-		&:focus-within,
-		&[aria-selected='true'] {
-			background: var(--interaction-weak-minor-1);
-		}
 	}
 }
 

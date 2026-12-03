@@ -37,7 +37,7 @@ const renderItem = (participant: Participant) => {
 };
 
 // The indicator is aria-hidden, so there is no role or name to query: the bars and the idle dots differ only in markup.
-const getSpeakingIndicatorIcon = (container: HTMLElement) => container.querySelector('.speaking-indicator-body > svg');
+const isShowingSpeakingBars = (container: HTMLElement) => container.querySelector('.sound-wave') !== null;
 
 describe('AllParticipantsItem speaking indicator', () => {
     beforeEach(() => {
@@ -53,7 +53,7 @@ describe('AllParticipantsItem speaking indicator', () => {
         const participant = new Participant('PA_speaker', 'speaker');
         const { container } = renderItem(participant);
 
-        expect(getSpeakingIndicatorIcon(container)).not.toHaveClass('sound-wave');
+        expect(isShowingSpeakingBars(container)).toBe(false);
 
         act(() => {
             participant.setIsSpeaking(true);
@@ -62,7 +62,7 @@ describe('AllParticipantsItem speaking indicator', () => {
             vi.advanceTimersByTime(5000);
         });
 
-        expect(getSpeakingIndicatorIcon(container)).toHaveClass('sound-wave');
+        expect(isShowingSpeakingBars(container)).toBe(true);
     });
 
     it('goes back to idle one second after the participant stops talking', () => {
@@ -79,12 +79,12 @@ describe('AllParticipantsItem speaking indicator', () => {
             vi.advanceTimersByTime(999);
         });
 
-        expect(getSpeakingIndicatorIcon(container)).toHaveClass('sound-wave');
+        expect(isShowingSpeakingBars(container)).toBe(true);
 
         act(() => {
             vi.advanceTimersByTime(1);
         });
 
-        expect(getSpeakingIndicatorIcon(container)).not.toHaveClass('sound-wave');
+        expect(isShowingSpeakingBars(container)).toBe(false);
     });
 });

@@ -1,4 +1,16 @@
 .participants-list {
+	padding-block: var(--participants-list-padding-block-start, 0) 5rem;
+	scrollbar-width: thin;
+
+	&::-webkit-scrollbar {
+		inline-size: 6px;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background-color: var(--background-alpha-strong);
+		border-radius: 3px;
+	}
+
 	.category {
 		color: var(--text-hint);
 		text-transform: uppercase;

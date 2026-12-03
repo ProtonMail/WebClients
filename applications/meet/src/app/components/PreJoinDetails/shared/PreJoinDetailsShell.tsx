@@ -3,6 +3,8 @@ import { c } from 'ttag';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import clsx from '@proton/utils/clsx';
 
+import './PreJoinDetailsShell.scss';
+
 export const PreJoinDetailsShell = ({
     children,
     preHeader,

@@ -1,3 +1,13 @@
+.create-container-dropdown {
+	border-radius: var(--border-radius-xxl) !important;
+	border: 1px solid var(--border-norm) !important;
+	overflow: hidden;
+
+	.dropdown-content {
+		border-radius: var(--border-radius-xl) !important;
+	}
+}
+
 .time-input-active-option {
 	background-color: var(--interaction-norm-minor-2) !important;
 	color: var(--text-norm) !important;

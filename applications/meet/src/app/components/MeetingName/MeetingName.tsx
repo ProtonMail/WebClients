@@ -162,7 +162,7 @@ const CTAContainer = ({ children }: { children: React.ReactNode }) => {
                             </div>
                             <SettingsLink className="w-full" path={upgradeLink} target={'_blank'}>
                                 <Button
-                                    className="create-account-button rounded-full color-invert reload-button py-3 w-full"
+                                    className="create-account-button rounded-full color-invert py-3 w-full"
                                     color="norm"
                                     size="medium"
                                 >

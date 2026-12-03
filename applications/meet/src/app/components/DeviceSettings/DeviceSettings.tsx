@@ -66,8 +66,6 @@ interface DeviceSettingsProps {
     isLoading: boolean;
 }
 
-const circleButtonStyle = { '--circle-button-size': '3rem' };
-
 export const DeviceSettings = ({
     isCameraEnabled,
     isMicrophoneEnabled,
@@ -239,7 +237,7 @@ export const DeviceSettings = ({
             IconComponent={IcImage}
             variant={'transparent'}
             noBorder={false}
-            buttonStyle={circleButtonStyle}
+            overMedia
             ariaLabel={backgroundsButtonLabel}
             ariaPressed={isBackgroundsOpen}
             ariaExpanded={isBackgroundsOpen}
@@ -287,7 +285,7 @@ export const DeviceSettings = ({
                                 IconComponent={IcMeetRotateCamera}
                                 variant={'transparent'}
                                 noBorder={false}
-                                buttonStyle={circleButtonStyle}
+                                overMedia
                                 ariaLabel={c('Alt').t`Rotate camera`}
                             />
                         )}
@@ -319,7 +317,7 @@ export const DeviceSettings = ({
                         indicatorContent={microphoneHasWarning ? '!' : undefined}
                         indicatorStatus={microphoneHasWarning ? 'danger' : 'default'}
                         noBorder={false}
-                        buttonStyle={circleButtonStyle}
+                        overMedia
                         ariaLabel={microphoneButtonAriaLabel}
                         tooltipTitle={microphoneTooltipTitle}
                         tooltipClassName="meet-tooltip--nowrap"
@@ -334,7 +332,7 @@ export const DeviceSettings = ({
                         indicatorContent={cameraHasWarning ? '!' : undefined}
                         indicatorStatus={cameraHasWarning ? 'danger' : 'default'}
                         noBorder={false}
-                        buttonStyle={circleButtonStyle}
+                        overMedia
                         ariaLabel={cameraButtonAriaLabel}
                         tooltipTitle={cameraTooltipTitle}
                         tooltipClassName="meet-tooltip--nowrap"

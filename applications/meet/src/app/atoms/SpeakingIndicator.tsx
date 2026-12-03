@@ -29,11 +29,15 @@ export const SpeakingIndicator = ({
     return (
         <div
             className={clsx(
-                'speaking-indicator-body color-success bg-weak border-weak border-radius-full flex items-center justify-center rounded-full',
+                'color-success border-weak border-radius-full flex items-center justify-center rounded-full',
                 'w-custom h-custom',
                 opacity && 'opacity-80'
             )}
-            style={{ '--w-custom': `${size}px`, '--h-custom': `${size}px` }}
+            style={{
+                '--w-custom': `${size}px`,
+                '--h-custom': `${size}px`,
+                backgroundColor: 'var(--interaction-weak-minor-1)',
+            }}
         >
             {stopped ? (
                 <IcThreeDotsHorizontal size={6} />

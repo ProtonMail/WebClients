@@ -31,6 +31,7 @@ interface CircleButtonProps {
     ariaExpanded?: boolean;
     ariaHasPopup?: React.AriaAttributes['aria-haspopup'];
     noBorder?: boolean;
+    overMedia?: boolean;
     tooltipTitle?: string;
     tooltipDisabled?: boolean;
     tooltipClassName?: string;
@@ -58,6 +59,7 @@ export const CircleButton = ({
     ariaExpanded,
     ariaHasPopup,
     noBorder = true,
+    overMedia = false,
     tooltipTitle,
     tooltipDisabled = false,
     tooltipClassName,
@@ -100,6 +102,7 @@ export const CircleButton = ({
                     `circle-button-${variant}`,
                     'user-select-none color-norm rounded-full gap-2 relative',
                     noBorder && 'border-none',
+                    overMedia && 'circle-button-over-media',
                     className
                 )}
                 onClick={() => {

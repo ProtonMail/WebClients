@@ -15,6 +15,7 @@ import { selectIsGuest } from '@proton/meet/store/slices/userSlice';
 import { useIsRecordingSupported } from '../../hooks/useMeetingRecorder/hooks/useIsRecordingSupported';
 
 import '../CreateMeetingDropdown/CreateMeetingDropdown.scss';
+import './MoreOptionsDropdown.scss';
 
 interface MoreOptionsRow {
     label: string;

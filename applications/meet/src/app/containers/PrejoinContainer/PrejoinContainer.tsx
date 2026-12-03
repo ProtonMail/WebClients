@@ -34,9 +34,9 @@ import noop from '@proton/utils/noop';
 import { DeviceSettings } from '../../components/DeviceSettings/DeviceSettings';
 import { JoiningRoomLoader } from '../../components/JoiningRoomLoader';
 import { OpenDesktopAppBanner } from '../../components/OpenDesktopAppBanner/OpenDesktopAppBanner';
-import { PageHeader } from '../../components/PageHeader/PageHeader';
 import { PreJoinDetails } from '../../components/PreJoinDetails/PreJoinDetails';
 import { WaitingRoomRejectedModal } from '../../components/PreJoinDetails/WaitingRoomAdmission/WaitingRoomRejectedModal';
+import { PrejoinHeader, PrejoinPage } from '../../components/PrejoinPage/PrejoinPage';
 import { useMediaManagementContext } from '../../contexts/MediaManagementProvider/MediaManagementContext';
 import { useIsRecordingSupported } from '../../hooks/useMeetingRecorder/hooks/useIsRecordingSupported';
 import { RECORDING_MAX_AGE_MS, purgeOldRecordings } from '../../hooks/useMeetingRecorder/recordingStorage/purge';
@@ -190,20 +190,11 @@ export const PrejoinContainer = ({
     };
 
     return (
-        <div className="prejoin-page h-full relative flex flex-column flex-nowrap">
-            <div className="prejoin-background" aria-hidden="true">
-                <div className="prejoin-glow prejoin-glow--norm" />
-                <div className="prejoin-glow prejoin-glow--ground" />
-                <div className="prejoin-glow prejoin-glow--deep" />
-                <div className="prejoin-glow prejoin-glow--bot" />
-                <div className="prejoin-glow prejoin-glow--main" />
-            </div>
+        <PrejoinPage>
             <OpenDesktopAppBanner />
             <div className="flex-1 min-h-0 overflow-y-auto relative flex flex-column flex-nowrap">
                 {joiningInProgress && <div className="w-full h-full absolute top-0 left-0 z-up" />}
-                <div className="w-full prejoin-padding-x shrink-0">
-                    <PageHeader showAppSwitcher={false} isInstantJoin={isInstantJoin} />
-                </div>
+                <PrejoinHeader isInstantJoin={isInstantJoin} />
                 <main
                     id="main-content"
                     tabIndex={-1}
@@ -271,6 +262,6 @@ export const PrejoinContainer = ({
 
                 <WaitingRoomRejectedModal />
             </div>
-        </div>
+        </PrejoinPage>
     );
 };

@@ -7,5 +7,9 @@
 		&:focus-visible {
 			background-color: var(--circle-button-transparent);
 		}
+
+		&.close-button-muted {
+			color: color-mix(in srgb, var(--text-norm) 80%, transparent);
+		}
 	}
 }

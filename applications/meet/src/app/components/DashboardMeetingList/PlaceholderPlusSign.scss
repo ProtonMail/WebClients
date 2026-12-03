@@ -1,5 +1,5 @@
 .placeholder-button-icon-container {
-	border-color: var(--border-strong);
+	border: 1px dashed var(--placeholder-plus-sign-border-color, var(--border-norm));
 	border-radius: 1.25rem;
 	background: var(--interaction-norm-minor-3);
 	color: var(--text-weak);

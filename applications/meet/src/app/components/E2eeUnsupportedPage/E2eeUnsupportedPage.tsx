@@ -6,24 +6,13 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import warningImg from '@proton/styles/assets/img/meet/warning-icon.svg';
 
 import { ConfirmationModal } from '../ConfirmationModal/ConfirmationModal';
-import { PageHeader } from '../PageHeader/PageHeader';
-
-import '../../containers/PrejoinContainer/PrejoinContainer.scss';
+import { PrejoinHeader, PrejoinPage } from '../PrejoinPage/PrejoinPage';
 
 export const E2eeUnsupportedPage = () => {
     return (
-        <div className="prejoin-page h-full relative flex flex-column flex-nowrap">
-            <div className="prejoin-background" aria-hidden="true">
-                <div className="prejoin-glow prejoin-glow--norm" />
-                <div className="prejoin-glow prejoin-glow--ground" />
-                <div className="prejoin-glow prejoin-glow--deep" />
-                <div className="prejoin-glow prejoin-glow--bot" />
-                <div className="prejoin-glow prejoin-glow--main" />
-            </div>
+        <PrejoinPage>
             <div className="flex-1 min-h-0 relative flex flex-column flex-nowrap">
-                <div className="w-full prejoin-padding-x shrink-0">
-                    <PageHeader showAppSwitcher={false} />
-                </div>
+                <PrejoinHeader />
                 <main id="main-content" tabIndex={-1} className="flex-1 outline-none" />
             </div>
             <ConfirmationModal
@@ -59,6 +48,6 @@ export const E2eeUnsupportedPage = () => {
                 onPrimaryAction={() => openNewTab(getKnowledgeBaseUrl('/recommended-browsers'))}
                 showCloseButton={false}
             />
-        </div>
+        </PrejoinPage>
     );
 };

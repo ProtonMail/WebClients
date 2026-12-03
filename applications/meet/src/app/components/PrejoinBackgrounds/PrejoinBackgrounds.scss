@@ -12,14 +12,11 @@ im.$media-expressions: $media-expressions;
 }
 
 .prejoin-backgrounds-sheet {
+	--background-tile-aspect-ratio: 9 / 7;
+
 	// Tall option lists scroll inside the sheet rather than running off the top of the screen.
 	max-block-size: 80svh;
 	padding-block-end: var(--space-4);
-
-	// Landscape tiles rather than the squares the other views use.
-	.background-tile {
-		aspect-ratio: 9 / 7;
-	}
 }
 
 .prejoin-backgrounds-options {

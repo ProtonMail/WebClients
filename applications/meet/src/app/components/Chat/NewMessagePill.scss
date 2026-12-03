@@ -1,0 +1,8 @@
+.new-message-pill {
+	color: var(--border-card) !important;
+	padding-inline-end: 0.5rem;
+
+	&:hover {
+		background-color: var(--primary-major-1) !important;
+	}
+}

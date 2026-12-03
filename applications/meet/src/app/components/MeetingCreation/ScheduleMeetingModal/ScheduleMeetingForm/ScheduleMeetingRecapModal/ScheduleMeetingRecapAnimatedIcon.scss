@@ -1,0 +1,17 @@
+.meeting-icon--added .meeting-icon-check {
+	animation: checkAnimation 0.5s cubic-bezier(0.42, 1.15, 0.64, 1) both;
+	animation-delay: 0.25s;
+	transform-origin: center;
+
+	@keyframes checkAnimation {
+		0% {
+			opacity: 0;
+			transform: scale(0);
+		}
+
+		100% {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+}

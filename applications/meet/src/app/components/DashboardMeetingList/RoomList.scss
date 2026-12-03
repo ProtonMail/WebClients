@@ -8,21 +8,17 @@
 
 		&:hover,
 		&:active {
-			background: var(--background-weak);
+			--placeholder-plus-sign-border-color: var(--text-disabled);
 
-			.placeholder-button-icon-container {
-				border-color: var(--text-disabled);
-			}
+			background: var(--background-weak);
 		}
 
 		&:focus-visible {
+			--placeholder-plus-sign-border-color: var(--text-disabled);
+
 			background: var(--background-weak);
 			outline: 1px solid var(--focus-outline);
 			outline-offset: 2px;
-
-			.placeholder-button-icon-container {
-				border-color: var(--text-disabled);
-			}
 		}
 	}
 }

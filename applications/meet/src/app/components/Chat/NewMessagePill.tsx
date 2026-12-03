@@ -4,6 +4,8 @@ import { IcArrowDown } from '@proton/icons/icons/IcArrowDown';
 import { IcAt } from '@proton/icons/icons/IcAt';
 import { IcCross } from '@proton/icons/icons/IcCross';
 
+import './NewMessagePill.scss';
+
 interface NewMessagePillProps {
     newMessageCount: number;
     newMentionCount: number;

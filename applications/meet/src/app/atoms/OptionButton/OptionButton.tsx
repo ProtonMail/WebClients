@@ -11,7 +11,7 @@ import { TruncatedTextWithTooltip } from '../TruncatedTextWithTooltip/TruncatedT
 
 import './OptionButton.scss';
 
-interface OptionButtonProps {
+export interface OptionButtonProps {
     showIcon: boolean;
     label: string;
     description?: string;
@@ -27,6 +27,8 @@ interface OptionButtonProps {
     className?: string;
     disabled?: boolean;
     rightContent?: React.ReactNode;
+    variant?: 'default' | 'menu';
+    size?: 'medium' | 'large';
 }
 
 const CheckComponent = ({
@@ -75,6 +77,8 @@ export const OptionButton = ({
     className,
     disabled = false,
     rightContent,
+    variant = 'default',
+    size = 'medium',
 }: OptionButtonProps) => {
     const labelContent = description ? (
         <LabelAndDescription
@@ -98,6 +102,8 @@ export const OptionButton = ({
         <Button
             className={clsx(
                 'option-button flex items-center justify-start flex-nowrap text-rg meet-font-weight rounded-lg',
+                variant === 'menu' && 'option-button-menu',
+                size === 'large' && 'option-button-large',
                 className
             )}
             onClick={onClick}

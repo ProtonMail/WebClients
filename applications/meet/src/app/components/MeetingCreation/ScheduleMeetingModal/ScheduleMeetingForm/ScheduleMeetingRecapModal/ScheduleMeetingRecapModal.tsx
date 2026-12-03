@@ -241,10 +241,7 @@ export const ScheduleMeetingRecapModal = ({
                 <div className="flex md:items-center justify-center">
                     <h1 className="create-container flex flex-column gap-2 text-rg">
                         <div className="text-center">
-                            <ScheduleMeetingRecapAnimatedIcon
-                                variant={variant}
-                                className={!isEdit ? 'meeting-icon--added' : undefined}
-                            />
+                            <ScheduleMeetingRecapAnimatedIcon variant={variant} added={!isEdit} />
                             <span className="sr-only">
                                 {isEdit ? c('Title').t`Meeting edited` : c('Title').t`Meeting created`}
                             </span>

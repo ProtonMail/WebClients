@@ -16,6 +16,8 @@ import { isImeComposing } from '../../utils/isImeComposing';
 import { isSingleGrapheme } from '../../utils/isSingleGrapheme';
 import { EmojiPicker } from '../EmojiPicker/EmojiPicker';
 
+import './ChatMessageReactionPicker.scss';
+
 const PICKER_OFFSET = 4;
 
 const EMOJI_PER_LINE = 8;

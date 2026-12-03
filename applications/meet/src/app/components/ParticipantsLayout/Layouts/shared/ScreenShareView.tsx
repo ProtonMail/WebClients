@@ -18,6 +18,8 @@ import { useScreenShareLabel } from '../../../../hooks/screenShare/useScreenShar
 import { useScreenShareVideo } from '../../../../hooks/screenShare/useScreenShareVideo';
 import { findScreenShare } from '../../../../utils/findScreenShare';
 
+import './ScreenShareView.scss';
+
 export const ScreenShareView = ({ isCompact = false }: { isCompact?: boolean }) => {
     const showReloadTrackButton = useFlag('MeetShowReloadTrackButton');
 

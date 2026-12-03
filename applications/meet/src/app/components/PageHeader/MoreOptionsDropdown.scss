@@ -1,0 +1,9 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
+.more-options-dropdown {
+	min-inline-size: rem(212);
+
+	.create-meeting-dropdown-menu:hover {
+		color: var(--text-weak);
+	}
+}

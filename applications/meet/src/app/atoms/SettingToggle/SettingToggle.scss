@@ -15,5 +15,5 @@
 }
 
 .setting-container {
-	container-type: inline-size;
+	container-type: var(--setting-container-type, inline-size);
 }
