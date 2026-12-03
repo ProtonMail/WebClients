@@ -9,7 +9,6 @@ import { buildSubscription } from '../../testing/buildSubscription';
 import { ADDON_NAMES, PLANS } from '../constants';
 import type { Subscription } from './interface';
 import {
-    canModifySubscriptions,
     canRunAlongside,
     canSelectB2CLumoPlan,
     getLumoTierUpgrades,
@@ -29,30 +28,10 @@ const webWorkspace = buildSubscription(PLANS.BUNDLE_PRO_2024);
 const webLumoPlus = buildLumoSubscription(PLANS.LUMO, { Currency: 'CHF' });
 const webLumoBasic = buildLumoSubscription(PLANS.LUMO_BASIC);
 const iosLumoPlus = buildLumoSubscription(PLANS.LUMO, ios);
-const iosLumoUltra = buildLumoSubscription(PLANS.LUMO_ULTRA, ios);
 const androidMailPlus = buildSubscription(PLANS.MAIL, android);
 const iosMailPlus = buildSubscription(PLANS.MAIL, ios);
 const webMailPlusWithLumoAddon = buildSubscription({ [PLANS.MAIL]: 1, [ADDON_NAMES.LUMO_MAIL]: 1 });
 const webUnlimitedWithLumoAddon = buildSubscription({ [PLANS.BUNDLE]: 1, [ADDON_NAMES.LUMO_BUNDLE]: 1 });
-
-describe('canModifySubscriptions', () => {
-    it.each([
-        ['no subscription', []],
-        ['a web subscription', [webMailPlus]],
-        ['one store Lumo Plus subscription', [iosLumoPlus]],
-        ['one store Lumo Ultra subscription', [iosLumoUltra]],
-        ['a store Lumo and a web subscription', [iosLumoPlus, webMailPlus]],
-    ])('allows modifications with %s', (_, subscriptions) => {
-        expect(canModifySubscriptions({ subscriptions, entitlementCatalog: multiSubscriptionTestCatalog })).toBe(true);
-    });
-
-    it.each([
-        ['one store Mail Plus subscription', [androidMailPlus]],
-        ['two store subscriptions, one of them Lumo', [iosLumoPlus, androidMailPlus]],
-    ])('forbids modifications with %s', (_, subscriptions) => {
-        expect(canModifySubscriptions({ subscriptions, entitlementCatalog: multiSubscriptionTestCatalog })).toBe(false);
-    });
-});
 
 describe('createMultiSubscriptionContext', () => {
     it('turns the context on with the flag and the catalog', () => {

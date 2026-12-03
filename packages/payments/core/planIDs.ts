@@ -2,7 +2,6 @@ import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { EitherOr } from '@proton/shared/lib/interfaces/utils';
 import { getPlanNameFromIDs, isMultiUserPersonalPlan } from '@proton/shared/lib/payments/plan/helpers';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
-import { hasLumo } from '@proton/shared/lib/payments/subscription/helpers/plan-matching';
 
 import { ALL_ADDON_PREFIXES, getAddonConfigByName, getTransferOrder } from './addon/addons';
 import type { AddonTransferStrategy } from './addon/interfaces';
@@ -11,10 +10,9 @@ import { getDefaultMainCurrency } from './currencies';
 import type { FeatureLimitKey, FreeSubscription, PlanIDs } from './interface';
 import { getSupportedAddons, isAddonType } from './plan/addons';
 import { getPlanFeatureLimit, getPlansLimit } from './plan/feature-limits';
-import { isManagedExternally } from './subscription/helpers/external-management';
 import { getPlanIDs } from './subscription/helpers/plan-ids';
 import type { Subscription } from './subscription/interface';
-import { isLumoAddonExcluded } from './subscription/lumo-purchase-rules';
+import { hasStoreB2CLumoSubscription, isLumoAddonExcluded } from './subscription/lumo-purchase-rules';
 import type { MultiSubscriptionContext } from './subscription/multi-subscription-context';
 import { SelectedPlan } from './subscription/selected-plan';
 import { isValidPlanName } from './type-guards';
@@ -402,20 +400,10 @@ export const switchPlan = (options: SwitchPlanOptions): PlanIDs => {
         return new Set(initialSet);
     })();
 
-    // If user has a mobile lumo subscription and wants to buy any other plan, we don't transfer lumo addons, because
-    // it doesn't make sense to have Lumo Plus mobile on web and, for example, Unlimited with +1 lumo addon on web.
-    // This code isn't exactly scalable in case if we allow more combinations of multi-subs. Perhaps in the future
-    // we can remove addons from the resulting newPlanIDs instead of manipulating the dontTransferAddons set.
-    {
-        const hasExternallyManagedLumo = multiSubscriptionContext.subscriptions.some(
-            (sub) => isManagedExternally(sub) && hasLumo(sub)
-        );
-        if (hasExternallyManagedLumo) {
-            dontTransferAddons.add(ADDON_PREFIXES.LUMO);
-        }
-    }
-
-    if (isLumoAddonExcluded(multiSubscriptionContext, newPlanIDs, currentPlanIDs)) {
+    if (
+        hasStoreB2CLumoSubscription(multiSubscriptionContext) ||
+        isLumoAddonExcluded(multiSubscriptionContext, newPlanIDs, currentPlanIDs)
+    ) {
         dontTransferAddons.add(ADDON_PREFIXES.LUMO);
     }
 

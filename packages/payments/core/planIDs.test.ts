@@ -4,6 +4,7 @@ import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
 import {
+    buildLumoSubscription,
     buildMultiSubscriptionContext,
     buildMultiSubscriptionContextFromSubscription,
 } from '../testing/buildMultiSubscriptionContext';
@@ -535,6 +536,44 @@ describe('switchPlan', () => {
                     organization: MOCK_ORGANIZATION,
                 })
             ).toEqual({ [PLANS.BUNDLE]: 1 });
+        });
+
+        it.each([PLANS.LUMO_BASIC, PLANS.LUMO, PLANS.LUMO_ULTRA])(
+            'should not transfer the lumo addon next to a store %s subscription',
+            (lumoPlan) => {
+                const storeLumo = buildLumoSubscription(lumoPlan, { External: SubscriptionPlatform.iOS });
+
+                expect(
+                    switchPlan({
+                        multiSubscriptionContext: buildMultiSubscriptionContext(
+                            [webMailPlusWithLumo, storeLumo],
+                            false
+                        ),
+                        subscription: webMailPlusWithLumo,
+                        newPlan: PLANS.BUNDLE,
+                        plans: getLongTestPlans(),
+                        organization: MOCK_ORGANIZATION,
+                    })
+                ).toEqual({ [PLANS.BUNDLE]: 1 });
+            }
+        );
+
+        it('should transfer the lumo addon next to a store Lumo Ultra subscription while the catalog is missing', () => {
+            const storeLumoUltra = buildLumoSubscription(PLANS.LUMO_ULTRA, { External: SubscriptionPlatform.iOS });
+
+            expect(
+                switchPlan({
+                    multiSubscriptionContext: {
+                        lumoMultiSubscriptions: false,
+                        subscriptions: [webMailPlusWithLumo, storeLumoUltra],
+                        entitlementCatalog: undefined,
+                    },
+                    subscription: webMailPlusWithLumo,
+                    newPlan: PLANS.BUNDLE,
+                    plans: getLongTestPlans(),
+                    organization: MOCK_ORGANIZATION,
+                })
+            ).toEqual({ [PLANS.BUNDLE]: 1, [ADDON_NAMES.LUMO_BUNDLE]: 1 });
         });
     });
 

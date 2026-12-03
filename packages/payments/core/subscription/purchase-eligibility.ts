@@ -1,6 +1,5 @@
 import { hasFreePlanIDs, isMultiUserPersonalPlan } from '@proton/shared/lib/payments/plan/helpers';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
-import { hasLumo } from '@proton/shared/lib/payments/subscription/helpers/plan-matching';
 
 import type { ADDON_NAMES, CYCLE, PLANS } from '../constants';
 import type { EntitlementCatalog } from '../entitlements/interface';
@@ -12,25 +11,25 @@ import { isSubscriptionUnchanged, toPlanIDs } from './helpers/plan-ids';
 import { getIsVariableCycleOffer, isUpcomingSubscriptionUnpaid } from './helpers/upcoming-term';
 import type { Subscription, SubscriptionCheckForbiddenReason } from './interface';
 import {
-    canModifySubscriptions,
     canRunAlongside,
     canSelectB2CLumoPlan,
+    hasStoreB2CLumoSubscription,
     isB2CLumoPlan,
     isForbiddenForStoreLumoSubscriber,
+    isStoreB2CLumoSubscription,
 } from './lumo-purchase-rules';
 import type { MultiSubscriptionContext } from './multi-subscription-context';
 
-export function canModify(multiSubscriptionContext: MultiSubscriptionContext) {
-    if (multiSubscriptionContext.lumoMultiSubscriptions) {
-        return canModifySubscriptions(multiSubscriptionContext);
+export function canModify({
+    subscriptions,
+    entitlementCatalog,
+}: Pick<MultiSubscriptionContext, 'subscriptions' | 'entitlementCatalog'>): boolean {
+    if (subscriptions.length === 0 || subscriptions.some((subscription) => !isManagedExternally(subscription))) {
+        return true;
     }
 
-    const { subscriptions } = multiSubscriptionContext;
-    return (
-        subscriptions.length === 0 ||
-        subscriptions.some((subscription) => !isManagedExternally(subscription)) ||
-        (subscriptions.length === 1 && hasLumo(subscriptions[0]))
-    );
+    const [onlySubscription, ...otherSubscriptions] = subscriptions;
+    return otherSubscriptions.length === 0 && isStoreB2CLumoSubscription({ entitlementCatalog }, onlySubscription);
 }
 
 export function isCheckoutBlockedByStoreSubscriptions(
@@ -130,6 +129,14 @@ export const getChangedSubscription = (
     return outcome.type === 'replaces' ? outcome.subscription : undefined;
 };
 
+export const getChangedSubscriptionTerm = (
+    context: MultiSubscriptionContext,
+    planIDs: PlanIDs
+): Subscription | undefined => {
+    const changedSubscription = getChangedSubscription(context, planIDs);
+    return changedSubscription?.UpcomingSubscription ?? changedSubscription;
+};
+
 export const getSubscriptionChangedByPlan = (
     context: MultiSubscriptionContext,
     planName: keyof PlanIDs
@@ -149,10 +156,7 @@ export function isForbiddenModification(
         );
     }
 
-    const hasExternallyManagedLumo = multiSubscriptionContext.subscriptions.some(
-        (subscription) => isManagedExternally(subscription) && hasLumo(subscription)
-    );
-    return hasExternallyManagedLumo && isMultiUserPersonalPlan(selectedPlan);
+    return hasStoreB2CLumoSubscription(multiSubscriptionContext) && isMultiUserPersonalPlan(selectedPlan);
 }
 
 type SubscriptionCheckForbiddenEstimationParameters = {

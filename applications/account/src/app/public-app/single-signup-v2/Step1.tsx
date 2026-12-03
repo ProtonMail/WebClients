@@ -35,7 +35,10 @@ import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import type { FullPlansMap, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import { noSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
-import { isSubscriptionCheckForbidden } from '@proton/payments/core/subscription/purchase-eligibility';
+import {
+    getChangedSubscriptionTerm,
+    isSubscriptionCheckForbidden,
+} from '@proton/payments/core/subscription/purchase-eligibility';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';
 import type {
     EstimationChangeAction,
@@ -87,7 +90,6 @@ import { useSignupV2Theme } from './SignupV2ThemeProvider';
 import { Step1OfferBanner } from './components/Step1OfferBanner';
 import {
     getAccessiblePlans,
-    getChangedSubscriptionTerm,
     getCurrencyForNewAudience,
     getFreeSubscriptionData,
     getSubscriptionMapping,
@@ -552,7 +554,6 @@ const Step1 = ({
             checkOptions.planIDs = switchedPlanIds;
 
             const result = getUpdatedPlanIDs({
-                subscription: changedSubscription,
                 organization: model.session.organization,
                 plans: model.plans,
                 toApp: app,
