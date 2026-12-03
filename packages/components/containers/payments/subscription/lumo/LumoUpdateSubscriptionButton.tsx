@@ -13,11 +13,11 @@ import SettingsLink from '../../../../components/link/SettingsLink';
 const LumoUpdateSubscriptionButton = () => {
     const [user] = useUser();
     const [allSubscriptions = []] = useAllSubscriptions();
-    const subscriptionToExtend =
-        getSubscriptionSupportingAddon(allSubscriptions, ADDON_PREFIXES.LUMO) ?? allSubscriptions[0];
+    const subscriptionToExtend = getSubscriptionSupportingAddon(allSubscriptions, ADDON_PREFIXES.LUMO);
     const [canUpdateBilling] = useCanUpdateBilling();
+    const opensPlanSelection = user.isFree;
 
-    if (!canUpdateBilling) {
+    if (!canUpdateBilling || (!subscriptionToExtend && !opensPlanSelection)) {
         return null;
     }
 
