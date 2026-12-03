@@ -1123,6 +1123,9 @@
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Якщо ви не можете знайти лист у вхідних повідомленнях, перевірте свою теку спаму."
       ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Якщо ви втратили доступ до свого застосунку-автентифікатора, можете скористатися одним із 16 резервних кодів відновлення, наданих під час налаштування двофакторної автентифікації. ${ learnMoreLink }"
+      ],
       "Internet connection lost": [
         "Втрачено інтернет-з'єднання"
       ],
@@ -1228,6 +1231,9 @@
     "new_plans: feature": {
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Письмовий асистент Scribe"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } письмовий асистент з розширеним доступом"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } — помічник у написанні текстів з обмеженим доступом"
