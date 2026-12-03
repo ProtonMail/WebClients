@@ -222,7 +222,7 @@ it.each([
             await recovery.save(
                 'conversation',
                 record,
-                record.checkpoint.createdAt + 3_600_000,
+                record.checkpoint.createdAt + 48 * 60 * 60 * 1000,
                 record.checkpoint.jobId
             );
             ({ unmount } = renderHook(() => useGenerationRecovery('conversation', true)));
