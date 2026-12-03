@@ -3,6 +3,18 @@
 	display: none;
 }
 
+// Excalidraw 0.18 has no prop to drop the Help dialog's links to its docs, blog, GitHub and YouTube.
+// Its dialogs are portaled to `document.body`, outside `.meet-whiteboard`.
+.excalidraw.excalidraw-modal-container .HelpDialog__header {
+	display: none;
+}
+
+// Without the links, focus lands on the dialog body, whose outline Excalidraw removes.
+.excalidraw.excalidraw-modal-container .HelpDialog .Modal__content:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: -2px;
+}
+
 // `aiEnabled={false}` leaves the Web embed and Mermaid items (both `toolbar-embeddable`) and the "Generate" heading above Mermaid.
 .meet-whiteboard .App-toolbar__extra-tools-dropdown {
 	[data-testid='toolbar-embeddable'],
