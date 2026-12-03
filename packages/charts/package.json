@@ -17,7 +17,9 @@
         "./ProgressRing": "./src/charts/ProgressRing/ProgressRing.tsx",
         "./Sparkline": "./src/charts/Sparkline/Sparkline.tsx",
         "./TrendChart": "./src/charts/TrendChart/TrendChart.tsx",
-        "./TrendChart.types": "./src/charts/TrendChart/TrendChart.types.ts"
+        "./TrendChart.types": "./src/charts/TrendChart/TrendChart.types.ts",
+        "./VerticalBarChart": "./src/charts/VerticalBarChart/VerticalBarChart.tsx",
+        "./VerticalBarChart.types": "./src/charts/VerticalBarChart/VerticalBarChart.types.ts"
     },
     "scripts": {
         "check:types": "tsc --checkers 1",

@@ -20,7 +20,16 @@ export type OrganizationWidgetId =
     | 'users-without-2fa'
     | 'failed-sign-ins';
 
-export type WidgetId = OrganizationWidgetId;
+/** Served by `GET /console/v1/{product}/widgets/{widget}`, each under the product it belongs to. */
+export interface ProductWidgetIds {
+    mail: 'phishing-blocked' | 'mail-volume';
+    pass: 'users-at-risk';
+    vpn: 'active-vpn-users';
+}
+
+export type ProductWidgetId = ProductWidgetIds[ProductGroup];
+
+export type WidgetId = OrganizationWidgetId | ProductWidgetId;
 
 /** The client-facing query string. The organisation always comes from the session, never from here. */
 export interface WidgetQueryParameters {
