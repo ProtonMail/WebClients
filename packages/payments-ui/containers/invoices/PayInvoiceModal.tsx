@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { useGetPaymentsInit } from '@proton/account/paymentsInit/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
@@ -71,6 +72,7 @@ const PayInvoiceModal = ({ invoice, fetchInvoices, app, ...rest }: Props) => {
     );
     const [user] = useUser();
     const [subscription] = useSubscription();
+    const [paymentStatus] = usePaymentStatus();
 
     const { AmountDue, Amount, Currency, Credit } = result ?? {};
 
@@ -94,6 +96,8 @@ const PayInvoiceModal = ({ invoice, fetchInvoices, app, ...rest }: Props) => {
             });
         },
         flow: 'invoice',
+        paymentStatus,
+        billingAddress: paymentStatus && { CountryCode: paymentStatus.CountryCode, State: paymentStatus.State },
         user,
         product: app,
         telemetryContext: 'other',

@@ -115,6 +115,45 @@ describe('useChargebeeIdeal', () => {
         vi.useRealTimers();
     });
 
+    it('should not send the payment intent before the iframe has finished initializing iDEAL', async () => {
+        vi.useFakeTimers();
+
+        const handles = getMockedIframeHandles();
+        let finishIframeInitialization = () => {};
+        vi.mocked(handles.initializeIdeal).mockReturnValueOnce(
+            new Promise<void>((resolve) => {
+                finishIframeInitialization = resolve;
+            })
+        );
+        const { result } = renderIdealHook({ Amount: 999, Currency: 'EUR' }, handles);
+
+        let initialization: Promise<void> = Promise.resolve();
+        await act(async () => {
+            initialization = result.current.initialize(new AbortController().signal);
+            await vi.advanceTimersByTimeAsync(0);
+        });
+        act(() => result.current.setAccountHolderName('Jan'));
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(1000);
+        });
+        expect(handles.setIdealPaymentIntent).not.toHaveBeenCalled();
+
+        await act(async () => {
+            finishIframeInitialization();
+            await initialization;
+        });
+        await act(async () => {
+            await vi.advanceTimersByTimeAsync(1000);
+        });
+        expect(handles.setIdealPaymentIntent).toHaveBeenCalledTimes(1);
+        expect(handles.setIdealPaymentIntent).toHaveBeenCalledWith(
+            expect.objectContaining({ userName: 'Jan' }),
+            expect.anything()
+        );
+
+        vi.useRealTimers();
+    });
+
     it('should re-arm the iframe button when only the label changes', async () => {
         vi.useFakeTimers();
 

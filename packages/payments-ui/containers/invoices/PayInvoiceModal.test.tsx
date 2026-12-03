@@ -5,10 +5,11 @@ import userEvent from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 
 import { useGetPaymentsInit } from '@proton/account/paymentsInit/hooks';
+import { getModelState } from '@proton/account/testing/getModelState';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
 import { InvoiceState, PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
-import type { Invoice } from '@proton/payments/core/interface';
+import type { Invoice, PaymentStatus } from '@proton/payments/core/interface';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { APPS } from '@proton/shared/lib/constants';
 
@@ -38,12 +39,15 @@ let amountDue: number;
 let amountLoading: boolean;
 /** Wallet processors call onChargeable themselves once the user authorizes in the Apple Pay / Google Pay sheet */
 let authorizeWalletPayment: () => Promise<void>;
+let facadeParams: { billingAddress?: unknown };
 
 const chargebeeCardProcessPaymentToken = vi.fn((onChargeable: OnChargeable) => onChargeable({ payInvoice }));
 const selectedProcessorProcessPaymentToken = vi.fn().mockResolvedValue(undefined);
 
 vi.mock('../../client-extensions/usePaymentFacade', () => ({
-    usePaymentFacade: ({ onChargeable, amount }: { onChargeable: OnChargeable; amount: number }) => {
+    usePaymentFacade: (params: { onChargeable: OnChargeable; amount: number; billingAddress?: unknown }) => {
+        const { onChargeable, amount } = params;
+        facadeParams = params;
         authorizeWalletPayment = () => onChargeable({ payInvoice });
 
         return {
@@ -161,6 +165,22 @@ describe('PayInvoiceModal', () => {
         amountDue = 0;
         amountLoading = false;
         (useGetPaymentsInit as Mock).mockReturnValue(getPaymentsInit);
+    });
+
+    it('should give the payment facade the billing country from the payment status', () => {
+        const paymentStatus = { CountryCode: 'NL', State: null, VendorStates: {} } as unknown as PaymentStatus;
+        const props: Props & Pick<ModalProps, 'open'> = {
+            invoice: baseInvoice,
+            fetchInvoices: vi.fn(),
+            app: APPS.PROTONMAIL,
+            open: true,
+        };
+
+        renderWithProviders(<PayInvoiceModal {...props} />, {
+            preloadedState: { paymentStatus: getModelState(paymentStatus) },
+        });
+
+        expect(facadeParams.billingAddress).toEqual({ CountryCode: 'NL', State: null });
     });
 
     it('should refresh payments init after paying an invoice', async () => {

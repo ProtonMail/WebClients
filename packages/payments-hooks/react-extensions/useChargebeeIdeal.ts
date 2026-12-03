@@ -94,7 +94,7 @@ export const useChargebeeIdeal = (
     const [accountHolderNameTouched, setAccountHolderNameTouched] = useState(false);
     const [buttonLabel, setButtonLabel] = useState<string>();
     const [sentToIframe, setSentToIframe] = useState<SentIdealPaymentIntent | null>(null);
-    const [paymentIntentFetched, setPaymentIntentFetched] = useState(false);
+    const [readyForPaymentIntent, setReadyForPaymentIntent] = useState(false);
 
     const trimmedAccountHolderName = accountHolderName.trim();
     const processingToken = fetchingToken || verifyingToken;
@@ -110,7 +110,7 @@ export const useChargebeeIdeal = (
         paymentIntentRef.current = null;
         removeEventListeners();
         setSentToIframe(null);
-        setPaymentIntentFetched(false);
+        setReadyForPaymentIntent(false);
     };
 
     useEffect(() => {
@@ -131,7 +131,6 @@ export const useChargebeeIdeal = (
                 const { paymentIntent, ...token } = result;
                 paymentIntentRef.current = paymentIntent;
                 fetchedPaymentTokenRef.current = token;
-                setPaymentIntentFetched(true);
             } catch (error) {
                 if (mustIgnoreError(error)) {
                     return;
@@ -162,7 +161,7 @@ export const useChargebeeIdeal = (
         sentToIframe?.userName === trimmedAccountHolderName && sentToIframe?.buttonLabel === buttonLabel;
 
     useEffect(() => {
-        if (!paymentIntentFetched || trimmedAccountHolderName === '' || syncedToIframe) {
+        if (!readyForPaymentIntent || trimmedAccountHolderName === '' || syncedToIframe) {
             return;
         }
 
@@ -184,7 +183,7 @@ export const useChargebeeIdeal = (
             clearTimeout(timeout);
             abortController.abort();
         };
-    }, [trimmedAccountHolderName, buttonLabel, syncedToIframe, paymentIntentFetched]);
+    }, [trimmedAccountHolderName, buttonLabel, syncedToIframe, readyForPaymentIntent]);
 
     const subscribeToIdealEvents = (abortSignal: AbortSignal) => {
         const token = fetchedPaymentTokenRef.current;
@@ -258,6 +257,7 @@ export const useChargebeeIdeal = (
         return withInitializing(async () => {
             await Promise.all([handles.initializeIdeal(), fetchPaymentToken(abortSignal)]);
             subscribeToIdealEvents(abortSignal);
+            setReadyForPaymentIntent(true);
         }).catch(() => {
             if (!abortSignal.aborted) {
                 setInitializationError(true);
