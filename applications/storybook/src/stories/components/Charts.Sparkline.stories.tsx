@@ -10,7 +10,7 @@ const falling = [46.8, 46.1, 46.5, 45.2, 45.6, 44.3, 44.8, 43.5, 42.7, 43.1, 41.
 const usage = [3, 5, 4, 8, 12, 9, 14, 18, 15, 21, 19, 24, 22, 27];
 const withMissedReadings = [12, 14, null, null, 19, 17, 21, null, 24, 22, 26, 25, null, 29];
 
-const FILLS: FillColor[] = ['primary', 'success', 'warning', 'danger', 'info'];
+const FILLS: FillColor[] = ['primary', 'success', 'warning', 'danger', 'info', 'neutral'];
 
 /** The size Wallet gives its price line. A sparkline takes its size from the box around it. */
 const Frame = ({
@@ -38,7 +38,7 @@ const meta: Meta<typeof Sparkline> = {
         docs: {
             description: {
                 component:
-                    'A line read for its shape alone: no axes, no tooltip, nothing to hover. It fills the box it is given, so size the container, and say what the line means with `fill` rather than which colour to paint it.',
+                    'A line read for its shape alone: no axes, and nothing to hover unless a caller writes a tooltip with `renderTooltip`. It fills the box it is given, so size the container, and say what the line means with `fill` rather than which colour to paint it.',
             },
         },
     },
@@ -139,6 +139,31 @@ export const MissedReadings: Story = {
     },
     render: (args) => (
         <Frame width="12rem">
+            <Sparkline {...args} />
+        </Frame>
+    ),
+};
+
+export const Tooltip: Story = {
+    args: {
+        data: usage,
+        area: true,
+        tension: 0.3,
+        renderTooltip: ({ index }) => (
+            <div className="bg-norm border border-weak rounded-lg shadow-norm px-3 py-2 text-sm">
+                Day {index + 1}: <span className="text-semibold">{usage[index]} calls</span>
+            </div>
+        ),
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: '`renderTooltip` makes the line hoverable: it marks the reading under the pointer with a dot, and places the markup the caller writes for it beside the line. Return `null` to show nothing for a reading. Hover the line to see it.',
+            },
+        },
+    },
+    render: (args) => (
+        <Frame height="4rem" width="16rem">
             <Sparkline {...args} />
         </Frame>
     ),

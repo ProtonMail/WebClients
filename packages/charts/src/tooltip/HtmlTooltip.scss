@@ -1,0 +1,13 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
+.chart-html-tooltip {
+	position: absolute;
+	z-index: 1;
+	pointer-events: none;
+	white-space: nowrap;
+	transform: translate(rem(12), -50%);
+
+	&--flip {
+		transform: translate(calc(-100% - #{rem(12)}), -50%);
+	}
+}

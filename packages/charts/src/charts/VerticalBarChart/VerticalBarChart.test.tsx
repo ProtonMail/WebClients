@@ -1,25 +1,43 @@
-import { render, screen } from '@testing-library/react';
-import type { CartesianScaleOptions, ChartData, Scale, TooltipItem, TooltipModel, TooltipOptions } from 'chart.js';
+import { act, render, screen } from '@testing-library/react';
+import type { CartesianScaleOptions, Chart, Scale, TooltipItem, TooltipModel, TooltipOptions } from 'chart.js';
+import { color as parseColor } from 'chart.js/helpers';
 import { vi } from 'vitest';
 
 import type { TrendChartPlaceholderTicksOptions } from '../../plugins/trendChartPlaceholderTicks/trendChartPlaceholderTicks';
 import { TREND_CHART_PLACEHOLDER_TICKS_PLUGIN_ID } from '../../plugins/trendChartPlaceholderTicks/trendChartPlaceholderTicks';
-import type { BarChartOptions } from '../../primitives/BarChart';
+import type { MixedChartData, MixedChartOptions } from '../../primitives/MixedChart';
 import { VerticalBarChart } from './VerticalBarChart';
 import type { ColumnSeries } from './VerticalBarChart.types';
-import { ARRIVAL, COLUMN, SKELETON_LABELS, VALUE_AXIS_WIDTH } from './constants';
+import {
+    ALPHA,
+    ARRIVAL,
+    COLUMN,
+    COLUMNS_SCALE_ID,
+    LINE,
+    SKELETON_LABELS,
+    VALUE_AXIS_WIDTH,
+    VALUE_TICKS,
+} from './constants';
 
 const captured = vi.hoisted(() => ({
-    calls: [] as { data: ChartData<'bar'>; options: BarChartOptions }[],
+    calls: [] as { type: string; data: MixedChartData; options: MixedChartOptions }[],
 }));
 
 vi.mock('react-chartjs-2', () => ({
-    Bar: ({ data, options, ...canvasProps }: { data: ChartData<'bar'>; options: BarChartOptions }) => {
-        captured.calls.push({ data, options });
+    Chart: ({
+        type,
+        data,
+        options,
+        ...canvasProps
+    }: {
+        type: string;
+        data: MixedChartData;
+        options: MixedChartOptions;
+    }) => {
+        captured.calls.push({ type, data, options });
 
-        return <canvas data-testid="bar" {...canvasProps} />;
+        return <canvas data-testid="chart" {...canvasProps} />;
     },
-    Line: () => null,
 }));
 
 const COLOR = {
@@ -50,11 +68,12 @@ const placeholderTicks = () => plugins()[TREND_CHART_PLACEHOLDER_TICKS_PLUGIN_ID
 
 const tooltip = () => plugins().tooltip as TooltipOptions<'bar'>;
 
-const tooltipReading = (label: string, y: number | null) =>
+const tooltipReading = (label: string | undefined, y: number | null, datasetIndex = 0) =>
     tooltip().callbacks.label.call(
         {} as TooltipModel<'bar'>,
         {
             dataset: { label },
+            datasetIndex,
             parsed: { y },
         } as TooltipItem<'bar'>
     );
@@ -97,7 +116,10 @@ describe('VerticalBarChart columns', () => {
     it('rounds only the top of each stack', () => {
         render(<VerticalBarChart labels={labels} series={series} />);
 
-        expect(lastData().datasets.map(({ borderRadius }) => borderRadius)).toEqual([0, COLUMN.radius]);
+        expect(lastData().datasets.map((dataset) => 'borderRadius' in dataset && dataset.borderRadius)).toEqual([
+            0,
+            COLUMN.radius,
+        ]);
     });
 
     it('draws nothing where there is nothing to draw', () => {
@@ -199,10 +221,228 @@ describe('VerticalBarChart accessibility', () => {
     it('hides the canvas from assistive tech unless it is named', () => {
         const { rerender } = render(<VerticalBarChart labels={labels} series={series} />);
 
-        expect(screen.getByTestId('bar')).toHaveAttribute('aria-hidden', 'true');
+        expect(screen.getByTestId('chart')).toHaveAttribute('aria-hidden', 'true');
 
         rerender(<VerticalBarChart labels={labels} series={series} ariaLabel="Mail volume" />);
 
         expect(screen.getByRole('img', { name: 'Mail volume' })).toBeInTheDocument();
+    });
+});
+
+const lineValues = [3, null, 5];
+
+const datasetAt = (index: number) => lastData().datasets[index] as unknown as Record<string, unknown>;
+
+const shade = (value: string, alpha: number) => parseColor(value)?.alpha(alpha)?.rgbString();
+
+describe('VerticalBarChart line', () => {
+    it('draws the line over the columns, against the value axis, broken where it has no reading', () => {
+        render(<VerticalBarChart labels={labels} series={series} line={{ name: 'Average', values: lineValues }} />);
+
+        expect(lastCall().type).toBe('bar');
+        expect(datasetAt(2)).toMatchObject({
+            type: 'line',
+            label: 'Average',
+            data: lineValues,
+            yAxisID: 'y',
+            borderColor: COLOR.primary,
+            borderWidth: LINE.borderWidth,
+            fill: false,
+            spanGaps: false,
+            cubicInterpolationMode: 'default',
+        });
+        expect(datasetAt(2).order).toBeLessThan(datasetAt(0).order as number);
+    });
+
+    it('shades the area beneath the line and curves it when asked', () => {
+        render(
+            <VerticalBarChart labels={labels} line={{ values: lineValues, fill: 'danger', area: true, smooth: true }} />
+        );
+
+        expect(datasetAt(0)).toMatchObject({
+            borderColor: COLOR.danger,
+            backgroundColor: shade(COLOR.danger, ALPHA.area),
+            fill: 'origin',
+            cubicInterpolationMode: 'monotone',
+        });
+    });
+
+    it('marks only the line’s latest reading when asked', () => {
+        const pointRadii = () =>
+            [0, 1, 2].map((dataIndex) =>
+                (datasetAt(2).pointRadius as (context: { dataIndex: number }) => number)({ dataIndex })
+            );
+        const { rerender } = render(<VerticalBarChart labels={labels} series={series} line={{ values: lineValues }} />);
+
+        expect(pointRadii()).toEqual([0, 0, 0]);
+
+        rerender(
+            <VerticalBarChart labels={labels} series={series} line={{ values: lineValues, showLatestPoint: true }} />
+        );
+
+        expect(pointRadii()).toEqual([0, 0, LINE.latestPointRadius]);
+    });
+
+    it('tells the tooltip which kind of series a reading belongs to', () => {
+        render(
+            <VerticalBarChart
+                labels={labels}
+                series={series}
+                line={{ name: 'Average', values: lineValues }}
+                transformTooltipValue={(value, kind) => (kind === 'line' ? value.toFixed(1) : String(value))}
+            />
+        );
+
+        expect(tooltipReading('Sent', 4800, 1)).toBe('Sent: 4800');
+        expect(tooltipReading('Average', 5, 2)).toBe('Average: 5.0');
+        expect(tooltipReading(undefined, 5, 2)).toBe('5.0');
+    });
+
+    it('leaves the line out while loading', () => {
+        render(<VerticalBarChart mode="load" labels={labels} series={series} line={{ values: lineValues }} />);
+
+        expect(lastData().datasets.every(({ type }) => type === 'bar')).toBe(true);
+    });
+});
+
+describe('VerticalBarChart shades', () => {
+    it('draws a light series in a lighter shade of its fill', () => {
+        render(<VerticalBarChart labels={labels} series={[{ ...series[0], light: true }, series[1]]} />);
+
+        expect(datasetColors(0)).toEqual(Array(3).fill(shade(COLOR.info, ALPHA.light)));
+        expect(datasetColors(1)).toEqual(Array(3).fill(COLOR.primary));
+    });
+
+    it('rests the columns in a tint and paints them whole while hovered, when asked', () => {
+        render(<VerticalBarChart labels={labels} series={[series[0]]} highlightOnHover />);
+
+        expect(datasetColors(0)).toEqual(Array(3).fill(shade(COLOR.info, ALPHA.rest)));
+        expect(datasetAt(0).hoverBackgroundColor).toEqual(Array(3).fill(COLOR.info));
+    });
+
+    it('keeps the columns thin unless they are asked to fill their slots', () => {
+        const { rerender } = render(<VerticalBarChart labels={labels} series={series} />);
+
+        expect(datasetAt(0)).toMatchObject({
+            maxBarThickness: COLUMN.maxThickness,
+            barPercentage: COLUMN.barPercentage,
+        });
+
+        rerender(<VerticalBarChart labels={labels} series={series} wideColumns />);
+
+        expect(datasetAt(0).maxBarThickness).toBeUndefined();
+        expect(datasetAt(0).barPercentage).toBe(1);
+    });
+});
+
+describe('VerticalBarChart value axis', () => {
+    it('pins the value axis to the range and ticks it is given', () => {
+        render(
+            <VerticalBarChart
+                labels={labels}
+                series={series}
+                valueRange={{ min: 0, max: 10 }}
+                valueTicks={[0, 5, 10, 15]}
+                wholeValues
+            />
+        );
+
+        expect(valueAxis()).toMatchObject({ min: 0, max: 10, ticks: { precision: 0 } });
+
+        const axis = { min: 0, max: 10, ticks: [] } as unknown as Scale;
+        valueAxis().afterBuildTicks?.(axis);
+
+        expect(axis.ticks).toEqual([{ value: 0 }, { value: 5 }, { value: 10 }]);
+    });
+
+    it('writes every pinned tick, however many, and thins out only the ticks it picks itself', () => {
+        const { rerender } = render(<VerticalBarChart labels={labels} series={series} />);
+
+        expect(valueAxis().ticks).toMatchObject({ maxTicksLimit: VALUE_TICKS + 1 });
+
+        rerender(<VerticalBarChart labels={labels} series={series} valueTicks={[0, 5, 10, 15, 20, 25]} />);
+
+        expect(valueAxis().ticks).toMatchObject({ autoSkip: false });
+        expect(valueAxis().ticks).not.toHaveProperty('maxTicksLimit');
+    });
+
+    it('writes the value axis as a caller transforms it', () => {
+        render(<VerticalBarChart labels={labels} series={series} transformYAxisValue={(value) => `$${value}`} />);
+
+        expect(valueAxis().ticks.callback.call({} as Scale, 20, 0, [])).toBe('$20');
+    });
+
+    it('draws the columns on a hidden scale of their own when given one, leaving the value axis to the line', () => {
+        render(
+            <VerticalBarChart
+                labels={labels}
+                series={[series[0]]}
+                line={{ values: lineValues }}
+                columnsScale={{ max: 50000 }}
+            />
+        );
+
+        expect(datasetAt(0).yAxisID).toBe(COLUMNS_SCALE_ID);
+        expect(valueAxis().stacked).toBe(false);
+        expect(lastOptions().scales?.[COLUMNS_SCALE_ID]).toMatchObject({ display: false, min: 0, max: 50000 });
+    });
+});
+
+describe('VerticalBarChart HTML tooltip', () => {
+    const hover = (index: number, opacity = 1) =>
+        act(() => {
+            tooltip().external.call({} as TooltipModel<'bar'>, {
+                chart: { width: 300 } as Chart,
+                tooltip: {
+                    opacity,
+                    caretX: index * 100,
+                    caretY: 40,
+                    dataPoints: [{ dataIndex: index, label: labels[index] }],
+                } as unknown as TooltipModel<'bar'>,
+            });
+        });
+
+    it('hands the tooltip to the caller and places it at the hovered column', () => {
+        render(
+            <VerticalBarChart
+                labels={labels}
+                series={series}
+                renderTooltip={({ index, label }) => `${label}: ${series[1].values[index]}`}
+            />
+        );
+
+        expect(tooltip().enabled).toBe(false);
+        expect(screen.queryByTestId('chart-html-tooltip')).not.toBeInTheDocument();
+
+        hover(1);
+
+        expect(screen.getByTestId('chart-html-tooltip')).toHaveTextContent('Dec 1: 4800');
+        expect(screen.getByTestId('chart-html-tooltip')).toHaveStyle({ left: '100px', top: '40px' });
+
+        hover(1, 0);
+
+        expect(screen.queryByTestId('chart-html-tooltip')).not.toBeInTheDocument();
+    });
+
+    it('opens the tooltip leftwards past the middle of the chart', () => {
+        render(<VerticalBarChart labels={labels} series={series} renderTooltip={({ label }) => label} />);
+
+        hover(2);
+
+        expect(screen.getByTestId('chart-html-tooltip')).toHaveClass('chart-html-tooltip--flip');
+    });
+
+    it('shows nothing for a label the caller has nothing to say about', () => {
+        render(
+            <VerticalBarChart
+                labels={labels}
+                series={series}
+                renderTooltip={({ index }) => (index === 0 ? null : 'Something')}
+            />
+        );
+
+        hover(0);
+
+        expect(screen.queryByTestId('chart-html-tooltip')).not.toBeInTheDocument();
     });
 });
