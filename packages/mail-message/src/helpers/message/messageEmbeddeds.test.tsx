@@ -357,9 +357,16 @@ describe('messageEmbeddeds', () => {
 </div>`;
             const document = parseDOMStringToBodyElement(string);
 
-            removeEmbeddedHTML(document, attachment);
+            expect(removeEmbeddedHTML(document, attachment)).toBe(true);
 
             expect(document.querySelector('img')).toBeNull();
+        });
+
+        it('should report that the document no longer contains the embedded attachment', () => {
+            const document = parseDOMStringToBodyElement('<div><img src="random"><span>something</span></div>');
+
+            expect(removeEmbeddedHTML(document, attachment)).toBe(false);
+            expect(document.querySelector('img')).not.toBeNull();
         });
     });
 
