@@ -562,6 +562,25 @@ describe('createClientToolExecutor', () => {
             expect(confirm.outcomes).toEqual([ConfirmOutcome.FAILED]);
         });
 
+        // A product check that looks a name up in its own store has to resolve the model's references first.
+        it("hands the check the executor's references, before the card and on the approved params", async () => {
+            const references = createReferenceRegistry();
+            const seen: unknown[] = [];
+            const executor = createClientToolExecutor({
+                definitions: [{ ...checkedMove, checkParams: (_params, context) => seen.push(context.references) }],
+                references,
+                handlers: { move_items: async () => ({}) },
+                confirm: scriptedConfirm({ action: 'apply', params: { target: 'Archive' } }),
+            });
+
+            await executor.execute([call('move_items', { target: 'Inbox' })]);
+
+            expect(seen).toHaveLength(2);
+            seen.forEach((seenReferences) => {
+                expect(seenReferences).toBe(references);
+            });
+        });
+
         it('lets an unexpected error from the check propagate', async () => {
             const confirm = scriptedConfirm({ action: 'apply', params: { target: 'Archive' } });
             const executor = createClientToolExecutor({

@@ -27,18 +27,21 @@ describe('setLocationReadDefinition', () => {
     // Refused before the confirm card, so the user is never asked to approve a scope that cannot run.
     it('refuses a category outside the Inbox in its argument check', () => {
         const check = () =>
-            setLocationReadDefinition.checkParams?.({
-                target: DefaultFolderReference.ARCHIVE,
-                category: 'promotions',
-                read: true,
-            });
+            setLocationReadDefinition.checkParams?.(
+                { target: DefaultFolderReference.ARCHIVE, category: 'promotions', read: true },
+                { references: createReferenceRegistry() }
+            );
 
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/only applies with/);
     });
 
     it('refuses a target that is no folder or label reference in its argument check', () => {
-        const check = () => setLocationReadDefinition.checkParams?.({ target: 'null', category: null, read: true });
+        const check = () =>
+            setLocationReadDefinition.checkParams?.(
+                { target: 'null', category: null, read: true },
+                { references: createReferenceRegistry() }
+            );
 
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/not a folder or label reference/);
@@ -46,7 +49,10 @@ describe('setLocationReadDefinition', () => {
 
     it('accepts a label as a target', () => {
         expect(() =>
-            setLocationReadDefinition.checkParams?.({ target: 'label-m3n4p5', category: null, read: true })
+            setLocationReadDefinition.checkParams?.(
+                { target: 'label-m3n4p5', category: null, read: true },
+                { references: createReferenceRegistry() }
+            )
         ).not.toThrow();
     });
 });

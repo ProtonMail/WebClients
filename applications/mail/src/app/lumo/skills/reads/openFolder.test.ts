@@ -13,14 +13,20 @@ describe('openFolderDefinition', () => {
     // Seen live: "null" here hit the category check instead, and the model repeated the same call nine times.
     it('refuses a target that is no folder or label reference', () => {
         const check = () =>
-            openFolderDefinition.checkParams?.({ target: 'null', category: 'primary', filter: null, sort: 'oldest' });
+            openFolderDefinition.checkParams?.(
+                { target: 'null', category: 'primary', filter: null, sort: 'oldest' },
+                { references: anyReferences }
+            );
 
         expect(check).toThrow(/not a folder or label reference/);
     });
 
     it('accepts a label as a target', () => {
         expect(() =>
-            openFolderDefinition.checkParams?.({ target: 'label-m3n4p5', category: null, filter: null, sort: null })
+            openFolderDefinition.checkParams?.(
+                { target: 'label-m3n4p5', category: null, filter: null, sort: null },
+                { references: anyReferences }
+            )
         ).not.toThrow();
     });
 

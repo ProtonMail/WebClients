@@ -1,5 +1,5 @@
 import type { DraftChangeability } from '../../toolModule';
-import { ADA, CHANGEABLE, checkParamsRejection, composeHarness } from './compose.test.helpers';
+import { ADA, CHANGEABLE, CHECK_CONTEXT, checkParamsRejection, composeHarness } from './compose.test.helpers';
 import type { ReviseDraftParams } from './reviseDraft';
 import { ReviseOutcome, createReviseDraftHandler, reviseDraftDefinition } from './reviseDraft';
 
@@ -174,7 +174,9 @@ describe('revise_draft', () => {
         it.each(reviseDraftDefinition.examples!.map((example) => [example.context, example.call]))(
             'accepts the documented call: %s',
             (_context, call) => {
-                expect(() => reviseDraftDefinition.checkParams!(call as ReviseDraftParams)).not.toThrow();
+                expect(() =>
+                    reviseDraftDefinition.checkParams!(call as ReviseDraftParams, CHECK_CONTEXT)
+                ).not.toThrow();
             }
         );
 
@@ -184,7 +186,7 @@ describe('revise_draft', () => {
 
         it('accepts a call that only readdresses cc', () => {
             expect(() =>
-                reviseDraftDefinition.checkParams!({ draft: 'composer-x1', cc: ['ada@example.com'] })
+                reviseDraftDefinition.checkParams!({ draft: 'composer-x1', cc: ['ada@example.com'] }, CHECK_CONTEXT)
             ).not.toThrow();
         });
 

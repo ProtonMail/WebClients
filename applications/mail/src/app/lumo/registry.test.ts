@@ -82,10 +82,12 @@ describe('the telemetry wrapper around a tool argument check', () => {
         return { telemetry, checkParams };
     };
 
+    const context = { references: createReferenceRegistry() };
+
     it('reports a rejected check as a failed run and still throws to the engine', () => {
         const { telemetry, checkParams } = createDraftCheck();
 
-        expect(() => checkParams({ kind: 'new', to: ['ada@example.com'], body: ' ' })).toThrow(ToolInputError);
+        expect(() => checkParams({ kind: 'new', to: ['ada@example.com'], body: ' ' }, context)).toThrow(ToolInputError);
 
         expect(telemetry.toolFailed).toHaveBeenCalledWith('create_draft', 'mutation');
     });
@@ -93,7 +95,7 @@ describe('the telemetry wrapper around a tool argument check', () => {
     it('reports nothing for a check that passes', () => {
         const { telemetry, checkParams } = createDraftCheck();
 
-        checkParams({ kind: 'new', to: ['ada@example.com'], body: 'Hi Ada' });
+        checkParams({ kind: 'new', to: ['ada@example.com'], body: 'Hi Ada' }, context);
 
         expect(telemetry.toolFailed).not.toHaveBeenCalled();
         expect(telemetry.toolSucceeded).not.toHaveBeenCalled();

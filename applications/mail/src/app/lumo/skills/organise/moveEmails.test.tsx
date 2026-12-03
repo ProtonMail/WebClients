@@ -16,13 +16,14 @@ import { createMoveEmailsHandler, moveEmailsCardRenderer, moveEmailsDefinition }
 import { mixedSelection, moveRulesAnswering, offListState } from './organise.test.helpers';
 
 describe('moveEmailsDefinition', () => {
+    const context = { references: createReferenceRegistry() };
+
     it('refuses a category outside the Inbox before the confirm card', () => {
         const check = () =>
-            moveEmailsDefinition.checkParams?.({
-                ids: ['email-a1b2c3'],
-                folder: DefaultFolderReference.ARCHIVE,
-                category: 'promotions',
-            });
+            moveEmailsDefinition.checkParams?.(
+                { ids: ['email-a1b2c3'], folder: DefaultFolderReference.ARCHIVE, category: 'promotions' },
+                context
+            );
 
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/only applies with/);
@@ -36,7 +37,8 @@ describe('moveEmailsDefinition', () => {
         DefaultFolderReference.SCHEDULED,
         DefaultFolderReference.SNOOZED,
     ])('refuses %s before the confirm card, naming the allowed destinations', (folder) => {
-        const check = () => moveEmailsDefinition.checkParams?.({ ids: ['email-a1b2c3'], folder, category: null });
+        const check = () =>
+            moveEmailsDefinition.checkParams?.({ ids: ['email-a1b2c3'], folder, category: null }, context);
 
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/folder-inbox, folder-archive, folder-spam, folder-trash/);
@@ -45,7 +47,7 @@ describe('moveEmailsDefinition', () => {
     // Without this the card read "Move 50 emails to null" and the move failed only after Confirm.
     it('refuses a folder that is no reference before the confirm card', () => {
         const check = () =>
-            moveEmailsDefinition.checkParams?.({ ids: ['email-a1b2c3'], folder: 'null', category: null });
+            moveEmailsDefinition.checkParams?.({ ids: ['email-a1b2c3'], folder: 'null', category: null }, context);
 
         expect(check).toThrow(ToolInputError);
         expect(check).toThrow(/not a folder reference/);
@@ -59,7 +61,7 @@ describe('moveEmailsDefinition', () => {
         'folder-x7b2q1',
     ])('accepts %s as a destination', (folder) => {
         expect(() =>
-            moveEmailsDefinition.checkParams?.({ ids: ['email-a1b2c3'], folder, category: null })
+            moveEmailsDefinition.checkParams?.({ ids: ['email-a1b2c3'], folder, category: null }, context)
         ).not.toThrow();
     });
 });

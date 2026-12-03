@@ -12,6 +12,7 @@ import TextFieldBody from '@proton/llm/lib/lumoAgent/ui/cardBodies/TextFieldBody
 import type { CardBodyProps, CardRenderer } from '@proton/llm/lib/lumoAgent/ui/types';
 import sentenceValue from '@proton/lumo-ui/shared-components/sentenceValue/sentenceValue';
 
+import { EntityKind, assertNameFree } from '../../helpers/entityNames';
 import { resolveTypedId } from '../../helpers/references';
 import type { MailToolDeps, MailToolModule } from '../../toolModule';
 import { recordedName, referenceName } from './emailSelection';
@@ -42,6 +43,24 @@ export const renameLabelDefinition: ToolDefinition<RenameLabelParams, void> = {
     ],
     serializeForLumo: () => '',
     summarizeChip: () => ({ label: c('Info').t`Rename label` }),
+};
+
+/**
+ * A rename to the label's own name passes here: the handler's "already called" refusal says it better. So
+ * does a label that is gone, or a reference that is not a label: the handler reports those with its own message.
+ */
+const createRenameLabelCheck = (mail: MailToolDeps): NonNullable<ToolDefinition<RenameLabelParams>['checkParams']> => {
+    return ({ label, name }, { references }) => {
+        const id = references.idFor(label);
+        const labels = mail.getLabels();
+        const existing = labels.find((candidate) => {
+            return candidate.ID === id;
+        });
+        if (!existing) {
+            return;
+        }
+        assertNameFree({ kind: EntityKind.LABEL, name, excludeID: existing.ID }, mail.getFolders(), labels, references);
+    };
 };
 
 export const createRenameLabelHandler =
@@ -93,5 +112,6 @@ const renameLabelCardRenderer: CardRenderer = {
 export const renameLabelModule: MailToolModule = {
     definition: renameLabelDefinition,
     createHandler: createRenameLabelHandler,
+    createCheckParams: createRenameLabelCheck,
     cardRenderer: renameLabelCardRenderer,
 };
