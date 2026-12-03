@@ -3972,7 +3972,7 @@
         "Emmagatzematge de ${ maxSpaceTB }"
       ],
       "${ numberOfUsers } user": [
-        "Fins a ${ numberOfUsers } usuari",
+        "${ numberOfUsers } usuari",
         "Fins a ${ numberOfUsers } usuaris"
       ],
       "${ planMaxSpace } email storage": [
@@ -13294,7 +13294,7 @@
         "Restaura"
       ],
       "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
-        "En reprendre-ho, s'utilitzarà l'espai reservat per a ${ MAIL_APP_NAME }. Quan l'emmagatzematge estigui ple, no podran arribar correus electrònics nous."
+        "En reprendre-la, s'utilitzarà l'espai reservat per a ${ MAIL_APP_NAME }. Quan l'emmagatzematge estigui ple, no podran arribar correus electrònics nous."
       ],
       "Review and export the data for reporting or client invoicing.": [
         "Reviseu i exporteu les dades per a informes o facturació de clients."
@@ -14825,7 +14825,7 @@
         "Rebreu la recompensa en crèdit dos mesos després de finalitzar la prova del vostre amic."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
+        "Llavors se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
         "Llavors se us facturarà cada ${ renewCycle } mesos a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "You'll use it to sign in from then on. That's the only change.": [
@@ -17030,7 +17030,7 @@
         "Requereix l'A2F per a tothom"
       ],
       "Require admin approval": [
-        "Requereix aprovació de l'administrador"
+        "Requereix l'aprovació de l'administrador"
       ],
       "Require password check-ins": [
         "Requereix verificacions de contrasenya"
@@ -17844,7 +17844,7 @@
         "Paga la factura"
       ],
       "Pay it": [
-        "Pagueu-ho"
+        "Paga-ho"
       ],
       "Privacy policy": [
         "Política de privacitat"
@@ -18075,10 +18075,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x l'ús del pla Basic"
+        "2 vegades l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x l'ús del pla Plus"
+        "5 vegades l'ús del pla Plus"
       ],
       "API access, with ${ credits } credit a month": [
         "Accés a l'API, amb ${ credits } crèdit al mes",
@@ -18355,7 +18355,7 @@
       ],
       "Up to ${ n } meeting per day": [
         "Fins a ${ n } reunió al dia",
-        "Fins a ${ n } reunions per dia"
+        "Fins a ${ n } reunions al dia"
       ],
       "Up to ${ n } participant": [
         "Fins a ${ n } participant",
@@ -19639,7 +19639,7 @@
         "Privadesa il·limitada i més emmagatzematge per a fins a 2 persones."
       ],
       "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
-        "Actualment gaudiu d'un preu promocional en almenys una de les vostres subscripcions. Si suprimiu el compte, perdreu tots els preus promocionals i no estaran disponibles si en creeu un de nou."
+        "Actualment gaudiu d'un preu promocional en almenys una de les vostres subscripcions. Si elimineu el compte, perdreu tots els preus promocionals i no estaran disponibles si en creeu un de nou."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Esteu gaudint d'un preu promocional al vostre pla actual. Si elimineu el vostre compte, perdreu el preu promocional i no estarà disponible si creeu un compte nou."
@@ -22592,7 +22592,7 @@
         "Comproveu l'accés a les opcions de recuperació"
       ],
       "Complete recovery setup": [
-        "Configuració completa de la recuperació"
+        "La configuració de recuperació està completa"
       ],
       "Critical": [
         "Crític"
@@ -25784,10 +25784,10 @@
     },
     "Subscription change warning": {
       "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+        "A l'App Store d'Apple: inicieu la sessió al vostre compte de l'App Store d'Apple i, a continuació, seleccioneu ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+        "A Google Play: inicieu la sessió al vostre compte de Play Store i, a continuació, premeu ${ subscriptions }."
       ],
       "Got it": [
         "Entesos"
@@ -30239,7 +30239,7 @@
         "10 anys"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris en comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament quan estan disponibles."
+        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament allà on estan disponibles."
       ],
       "Calendars": [
         "Calendaris"

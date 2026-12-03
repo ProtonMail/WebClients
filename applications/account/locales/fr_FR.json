@@ -2485,6 +2485,15 @@
       ],
       "Zoom out": [
         "Zoom arrière"
+      ],
+      "Add options": [
+        "Ajouter des options"
+      ],
+      "Review options": [
+        "Vérifier les options"
+      ],
+      "Set up recovery": [
+        "Configurer la récupération"
       ]
     },
     "action": {
@@ -18037,6 +18046,17 @@
       ],
       "More usage": [
         "Davantage d'utilisation"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
       ]
     },
     "lumo_signup_2025: Info": {
@@ -22546,6 +22566,24 @@
       ],
       "Your recovery setup is solid, with a few gaps left to close. Each option you add makes your safety net stronger.": [
         "Votre configuration de récupération est solide, mais il reste quelques lacunes à combler. Chaque méthode que vous ajoutez renforce votre filet de sécurité."
+      ],
+      "Complete recovery setup": [
+        "La configuration de récupération est complète"
+      ],
+      "Excellent recovery setup": [
+        "La configuration de récupération est excellente"
+      ],
+      "Incomplete recovery setup": [
+        "La configuration de récupération est incomplète"
+      ],
+      "No recovery options": [
+        "Aucune option de récupération"
+      ],
+      "Solid recovery setup": [
+        "La configuration de récupération est solide"
+      ],
+      "Unsafe recovery setup": [
+        "La configuration de récupération n'est pas sécurisée"
       ]
     },
     "Recovery score item": {
@@ -30172,6 +30210,9 @@
       ],
       "Your plan": [
         "Votre abonnement"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nouveaux services ${ BRAND_NAME } sans frais supplémentaires"
       ]
     },
     "VPN B2B cancellation reason": {
