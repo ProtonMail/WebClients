@@ -9,6 +9,7 @@ const meta: Meta<typeof Autocomplete> = {
     args: {
         id: 'autocomplete',
         value: '',
+        placeholder: 'Search',
         onChange: () => {},
         onSelect: () => {},
         options,

@@ -176,12 +176,15 @@ export const useAutocomplete = <T>({
 
     const getOptionID = (index: number) => `${id}-${index}`;
 
+    const isListOpen = options.length > 0 && isOpen;
+    const hasHighlightedOption = isListOpen && highlightedIndex >= 0 && highlightedIndex < options.length;
+
     return {
         onClose,
         getOptionID,
         suggestionProps: {
             id,
-            isOpen: options.length > 0 && isOpen,
+            isOpen: isListOpen,
             onClose,
             highlightedIndex,
         },
@@ -189,7 +192,7 @@ export const useAutocomplete = <T>({
             id,
             autoComplete: 'off',
             'aria-owns': id,
-            'aria-activedescendant': getOptionID(highlightedIndex),
+            'aria-activedescendant': hasHighlightedOption ? getOptionID(highlightedIndex) : undefined,
             'aria-autocomplete': 'list',
             'aria-describedby': `${id}-autocomplete-suggest-text`,
             onFocus: onOpen,
