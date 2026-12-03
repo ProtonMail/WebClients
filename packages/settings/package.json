@@ -60,6 +60,7 @@
         "@proton/calendar": "workspace:^",
         "@proton/calendar-settings": "workspace:^",
         "@proton/calendar-video-conferencing": "workspace:^",
+        "@proton/charts": "workspace:^",
         "@proton/components": "workspace:^",
         "@proton/console": "workspace:^",
         "@proton/delegated-access": "workspace:^",
@@ -92,7 +93,6 @@
         "lodash": "catalog:",
         "papaparse": "catalog:",
         "react-router-dom": "catalog:",
-        "recharts": "catalog:",
         "ttag": "catalog:"
     },
     "devDependencies": {

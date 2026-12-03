@@ -1,20 +1,15 @@
+import type { ColumnDataPoint } from '@proton/charts/ColumnChart';
 import { getFormattedMonths } from '@proton/shared/lib/date/date';
 
 import type { SeatDay } from '../../types';
 
 const MONTH_SHORT = getFormattedMonths('MMM');
 
-interface ChartItem {
-    date: string;
-    seats: number;
-    avg: number | null;
-}
-
 export interface ChartData {
-    chartData: ChartItem[];
-    yDomain: [number, number];
-    yTicks: number[];
-    lastDot: ChartItem | undefined;
+    /** Allocated seats per day as the columns, and the running billed average as the line. */
+    points: ColumnDataPoint[];
+    valueRange: { min: number; max: number };
+    valueTicks: number[];
 }
 
 function formatLabel(dateStr: string): string {
@@ -40,7 +35,7 @@ function niceStep(raw: number): number {
     return 10 * mag;
 }
 
-function computeYAxis(maxVal: number): { domain: [number, number]; ticks: number[] } {
+function computeYAxis(maxVal: number): { max: number; ticks: number[] } {
     const ceiling = maxVal * 1.2;
     const step = niceStep(ceiling / 5);
     const max = Math.ceil(ceiling / step) * step;
@@ -48,7 +43,7 @@ function computeYAxis(maxVal: number): { domain: [number, number]; ticks: number
     for (let v = 0; v <= max; v += step) {
         ticks.push(v);
     }
-    return { domain: [0, max], ticks };
+    return { max, ticks };
 }
 
 export function computeChartData(data: SeatDay[]): ChartData {
@@ -60,21 +55,20 @@ export function computeChartData(data: SeatDay[]): ChartData {
     }
 
     const maxVal = Math.max(...sorted.map((d) => d.seats), 1);
-    const { domain, ticks } = computeYAxis(maxVal);
+    const { max, ticks } = computeYAxis(maxVal);
 
     let sum = 0;
-    const chartData = sorted.map((day, i) => {
+    const points = sorted.map((day, i): ColumnDataPoint => {
         if (i <= lastDataIdx) {
             sum += day.seats;
-            return { date: formatLabel(day.date), seats: day.seats, avg: sum / (i + 1) };
+            return { label: formatLabel(day.date), value: day.seats, line: sum / (i + 1) };
         }
-        return { date: formatLabel(day.date), seats: day.seats, avg: null };
+        return { label: formatLabel(day.date), value: day.seats, line: null };
     });
 
     return {
-        chartData,
-        yDomain: domain,
-        yTicks: ticks,
-        lastDot: chartData[lastDataIdx],
+        points,
+        valueRange: { min: 0, max },
+        valueTicks: ticks,
     };
 }
