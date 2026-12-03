@@ -1,14 +1,13 @@
 import { c } from 'ttag';
 
 import TimeIntl from '@proton/components/components/time/TimeIntl';
+import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
+import { dateComparator, nodeTypeComparator, stringComparator, SortField } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 import { readableTime } from '@proton/shared/lib/helpers/time';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import clsx from '@proton/utils/clsx';
 
-import { dateComparator, nodeTypeComparator, stringComparator } from '../../../modules/sorting/comparators';
-import { SortField } from '../../../modules/sorting/types';
-import type { CellDefinitionConfig } from '../../../statelessComponents/DriveExplorer/types';
 import { dateToLegacyTimestamp } from '../../../utils/sdk/legacyTime';
 
 export interface CreatedCellProps {

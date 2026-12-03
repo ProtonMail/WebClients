@@ -7,13 +7,13 @@ import { useEasySwitchSelector } from '@proton/activation/src/logic/store';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import useAppTitle from '@proton/components/hooks/useAppTitle';
 import { type MoveNodesItemMap, useMoveNodes } from '@proton/drive/modules/moveNodes';
+import { SortField } from '@proton/drive/modules/sorting';
 import { uploadManager } from '@proton/drive/modules/upload';
 import { generateNodeUid, splitNodeUid } from '@proton/drive/sdk';
 import type { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
 import { useUserSettings } from '../../../legacy/store';
 import { useDriveDragMove } from '../../../modules/selection/useDriveDragMove';
-import { SortField } from '../../../modules/sorting/types';
 import { SortField as StoredSortField } from '../../../modules/userSettings/type';
 import { UploadDragDrop } from '../../../statelessComponents/UploadDragDrop/UploadDragDrop';
 import { FolderViewBreadcrumbs } from '../FolderViewBreadcrumbs';

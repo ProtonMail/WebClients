@@ -3,13 +3,13 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
-import { NodeType } from '@proton/drive/sdk';
 import type { MimeIconComponent } from '@proton/file-icons/component';
 import { MimeAlbum } from '@proton/file-icons/icons/MimeAlbum';
 import { MimeFolder } from '@proton/file-icons/icons/MimeFolder';
 import { MimePdf } from '@proton/file-icons/icons/MimePdf';
 import { MimeUnknown } from '@proton/file-icons/icons/MimeUnknown';
 
+import { NodeType } from '../../../../sdk';
 import { GridItemContent } from './GridItemContent';
 
 const defaultProps = {

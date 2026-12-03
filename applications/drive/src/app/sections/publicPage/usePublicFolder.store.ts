@@ -1,12 +1,16 @@
 import { create } from 'zustand';
 
+import {
+    nodeTypeComparator,
+    stringComparator,
+    type SortConfig,
+    SortField,
+    sortItems,
+} from '@proton/drive/modules/sorting';
 import type { NodeType } from '@proton/drive/sdk';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 import { LayoutSetting } from '@proton/shared/lib/interfaces/drive/userSettings';
 
-import { sortItems } from '../../modules/sorting';
-import { nodeTypeComparator, stringComparator } from '../../modules/sorting/comparators';
-import { type SortConfig, SortField } from '../../modules/sorting/types';
 import { getPublicFolderSortValue } from './publicFolder.sorting';
 
 type PublicFolderViewData = {

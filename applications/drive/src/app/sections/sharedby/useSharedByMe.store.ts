@@ -1,10 +1,10 @@
 import { create } from 'zustand';
 
 import { getBusDriver } from '@proton/drive/modules/busDriver';
+import type { SortConfig } from '@proton/drive/modules/sorting';
+import { SortField, sortItems } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import type { SortConfig } from '../../modules/sorting';
-import { SortField, sortItems } from '../../modules/sorting';
 import { defaultSharedByMeSortConfig, getSharedByMeSortValue } from './sharedByMe.sorting';
 import type { SharedByMeItem } from './sharedByMe.types';
 import { subscribeToSharedByMeEvents } from './subscribeToSharedByMeEvents';

@@ -2,13 +2,11 @@ import { c } from 'ttag';
 
 import { Avatar } from '@proton/atoms/Avatar/Avatar';
 import { UserAvatar, UserAvatarSizeEnum } from '@proton/atoms/UserAvatar/UserAvatar';
+import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
+import { stringComparator, SortField } from '@proton/drive/modules/sorting';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 import clsx from '@proton/utils/clsx';
-
-import { stringComparator } from '../../../modules/sorting/comparators';
-import { SortField } from '../../../modules/sorting/types';
-import type { CellDefinitionConfig } from '../../../statelessComponents/DriveExplorer/types';
 
 export interface SharedByCellProps {
     displayName: string;

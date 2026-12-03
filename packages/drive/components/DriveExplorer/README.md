@@ -14,7 +14,7 @@ DriveExplorer is a **stateless, presentation-only** component that:
 ## Quick Example
 
 ```typescript
-import { DriveExplorer } from '@/statelessComponents/DriveExplorer/DriveExplorer';
+import { DriveExplorer } from '@proton/drive/components/DriveExplorer/DriveExplorer';
 
 <DriveExplorer
     itemIds={['item-1', 'item-2', 'item-3']}
@@ -31,7 +31,7 @@ For detailed prop documentation, see JSDoc comments in `DriveExplorer.tsx` and `
 
 ## Complete Usage Example
 
-See **`sections/sharedWith/SharedWithMe.tsx`** for a complete implementation including:
+See **`applications/drive/src/app/sections/sharedWith/SharedWithMe.tsx`** for a complete implementation including:
 
 - Cell definitions with Zustand integration
 - Grid layout configuration
@@ -46,8 +46,8 @@ See **`sections/sharedWith/SharedWithMe.tsx`** for a complete implementation inc
 ```typescript
 // sections/mySection/driveExplorerCells/MyCustomCell.tsx
 import { c } from 'ttag';
-import type { CellDefinition } from '@/statelessComponents/DriveExplorer/types';
-import { SortField } from '@/hooks/util/useSorting';
+import type { CellDefinition } from '@proton/drive/components/DriveExplorer/types';
+import { SortField } from '@proton/drive/modules/sorting';
 
 export interface MyCustomCellProps {
     uid: string;
@@ -111,11 +111,11 @@ export function getMySectionCells(): CellDefinition[] {
 
 ## Built-in Cell Components
 
-- **NameCell** (`sections/commonDriveExplorerCells/NameCell.tsx`) - File/folder name with icon and signature
+- **NameCell** (`applications/drive/src/app/sections/commonDriveExplorerCells/NameCell.tsx`) - File/folder name with icon and signature
 - **CheckboxCell** (`cells/CheckboxCell.tsx`) - Selection checkbox (automatically included)
 - **ContextMenuCell** (`cells/ContextMenuCell.tsx`) - Three-dots menu button
 
-For section-specific examples, see `sections/sharedWith/driveExplorerCells/`:
+For section-specific examples, see `applications/drive/src/app/sections/sharedWith/driveExplorerCells/`:
 
 - `SharedByCell.tsx` - User avatar and name
 - `SharedOnCell.tsx` - Formatted date/time

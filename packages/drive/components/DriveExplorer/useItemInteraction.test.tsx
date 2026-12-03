@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { SelectionState } from '../../legacy/components/FileBrowser/hooks/useSelectionControls';
+import { SelectionState } from './types';
 import type { DriveExplorerConditions, DriveExplorerEvents, DriveExplorerSelection } from './types';
 import { useItemInteraction } from './useItemInteraction';
 

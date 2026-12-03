@@ -7,6 +7,9 @@ import { Badge } from '@proton/components/components/badge/Badge';
 import type { ConfirmActionModalProps } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import type { Breakpoints } from '@proton/components/hooks/useActiveBreakpoint';
+import { GridItemContent } from '@proton/drive/components/DriveExplorer/cells/gridComponents/GridItemContent';
+import { GridItemName } from '@proton/drive/components/DriveExplorer/cells/gridComponents/GridItemName';
+import type { CellDefinition, GridDefinition } from '@proton/drive/components/DriveExplorer/types';
 import { useThumbnail } from '@proton/drive/modules/thumbnails';
 import { MemberRole, NodeType, getDrivePerNodeType } from '@proton/drive/sdk';
 
@@ -15,9 +18,6 @@ import {
     ShareOptionsCell,
     defaultShareOptionsCellConfig,
 } from '../../sections/commonDriveExplorerCells/ShareOptionsCell';
-import { GridItemContent } from '../../statelessComponents/DriveExplorer/cells/gridComponents/GridItemContent';
-import { GridItemName } from '../../statelessComponents/DriveExplorer/cells/gridComponents/GridItemName';
-import type { CellDefinition, GridDefinition } from '../../statelessComponents/DriveExplorer/types';
 import { AcceptRejectCell } from './driveExplorerCells/AcceptRejectCell';
 import { SharedByCell, defaultSharedByCellConfig } from './driveExplorerCells/SharedByCell';
 import { SharedOnCell, defaultSharedOnCellConfig } from './driveExplorerCells/SharedOnCell';

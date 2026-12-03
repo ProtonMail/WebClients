@@ -1,4 +1,5 @@
-import { SelectionState } from './types';
+import { SelectionState } from '@proton/drive/components/DriveExplorer/types';
+
 import { calculateSelectionState, filterValidSelections, getRangeOfItems } from './utils';
 
 describe('calculateSelectionState', () => {

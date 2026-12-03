@@ -1,9 +1,8 @@
 import { c } from 'ttag';
 
+import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
+import { SortField, stringComparator } from '@proton/drive/modules/sorting';
 import clsx from '@proton/utils/clsx';
-
-import { SortField, stringComparator } from '../../modules/sorting';
-import type { CellDefinitionConfig } from '../../statelessComponents/DriveExplorer/types';
 
 export interface LocationCellProps {
     location: string;

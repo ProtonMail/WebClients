@@ -231,7 +231,7 @@ Typical event-to-store mapping:
 
 ## `section.sorting.ts` — Sort Value Extraction
 
-A single function that maps a `SectionItem` + `SortField` to the sortable value. Used by the store's `setSorting` method together with comparators from `modules/sorting`.
+A single function that maps a `SectionItem` + `SortField` to the sortable value. Used by the store's `setSorting` method together with comparators from `@proton/drive/modules/sorting`.
 
 ```typescript
 export function getSectionSortValue(item: SectionItem, field: SortField): unknown {
@@ -250,7 +250,7 @@ export function getSectionSortValue(item: SectionItem, field: SortField): unknow
 
 - One function per section — each section knows which fields its items support.
 - Returns `undefined` for unsupported fields.
-- Pure extraction, no comparison logic — comparators live in `modules/sorting`.
+- Pure extraction, no comparison logic — comparators live in `@proton/drive/modules/sorting`.
 
 The store's `setSorting` applies the sorting strategy to reorder all `sortedItemUids`:
 
@@ -268,7 +268,7 @@ This method:
 2. Applies it immediately to reorder all current items
 3. Updates `sortedItemUids` with the new order (items Map stays untouched)
 
-`sortItems` (from `modules/sorting`) takes the items, sort config (field + comparator pairs), and the section's `getSectionSortValue` to extract comparable values. The result is a new ordered array of uids. If the order hasn't changed, avoid creating a new Set instance to prevent unnecessary re-renders.
+`sortItems` (from `@proton/drive/modules/sorting`) takes the items, sort config (field + comparator pairs), and the section's `getSectionSortValue` to extract comparable values. The result is a new ordered array of uids. If the order hasn't changed, avoid creating a new Set instance to prevent unnecessary re-renders.
 
 ## Common Buttons (`sections/commonButtons/`)
 

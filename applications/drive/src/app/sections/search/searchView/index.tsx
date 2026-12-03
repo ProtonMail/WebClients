@@ -4,16 +4,16 @@ import { c, msgid } from 'ttag';
 import { useShallow } from 'zustand/react/shallow';
 
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
-
-import { useContextMenuStore } from '../../../modules/contextMenu';
-import { useSelectionStore } from '../../../modules/selection';
-import { DriveExplorer } from '../../../statelessComponents/DriveExplorer/DriveExplorer';
+import { DriveExplorer } from '@proton/drive/components/DriveExplorer/DriveExplorer';
 import type {
     DriveExplorerConditions,
     DriveExplorerEvents,
     DriveExplorerSelection,
     DriveExplorerSort,
-} from '../../../statelessComponents/DriveExplorer/types';
+} from '@proton/drive/components/DriveExplorer/types';
+
+import { useContextMenuStore } from '../../../modules/contextMenu';
+import { useSelectionStore } from '../../../modules/selection';
 import { ToolbarRow } from '../../../statelessComponents/ToolbarRow/ToolbarRow';
 import { EnableSearchView } from './EnableSearchView';
 import { NoSearchResultsView } from './NoSearchResultsView';

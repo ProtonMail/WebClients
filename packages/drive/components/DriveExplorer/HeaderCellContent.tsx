@@ -1,7 +1,7 @@
-import { InfoIconTooltip } from '@proton/drive/components/InfoIconTooltip';
 import { getNumAccessesTooltipMessage } from '@proton/shared/lib/drive/translations';
 
-import { SortField } from '../../modules/sorting/types';
+import { SortField } from '../../modules/sorting';
+import { InfoIconTooltip } from '../InfoIconTooltip';
 
 interface HeaderCellContentProps {
     headerText?: string;

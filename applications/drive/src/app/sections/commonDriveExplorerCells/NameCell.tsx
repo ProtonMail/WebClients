@@ -1,17 +1,15 @@
 import { c } from 'ttag';
 
 import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
+import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
+import { SignatureIcon } from '@proton/drive/components/SignatureIcon/SignatureIcon';
+import { nodeTypeComparator, stringComparator, SortField } from '@proton/drive/modules/sorting';
 import { NodeType } from '@proton/drive/sdk';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import { MimeAlbum } from '@proton/file-icons/icons/MimeAlbum';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 import { splitExtension } from '@proton/shared/lib/helpers/file';
 import { rtlSanitize } from '@proton/shared/lib/helpers/string';
-
-import { nodeTypeComparator, stringComparator } from '../../modules/sorting/comparators';
-import { SortField } from '../../modules/sorting/types';
-import type { CellDefinitionConfig } from '../../statelessComponents/DriveExplorer/types';
-import { SignatureIcon } from '../../statelessComponents/SignatureIcon';
 
 export interface NameCellProps {
     uid: string;

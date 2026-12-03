@@ -1,7 +1,6 @@
+import { dateComparator, stringComparator, type SortConfig, SortField } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import { dateComparator, stringComparator } from '../../modules/sorting/comparators';
-import { type SortConfig, SortField } from '../../modules/sorting/types';
 import { ItemType, type SharedWithMeItem } from './types';
 
 export const defaultSharedWithMeSortConfig: SortConfig = [

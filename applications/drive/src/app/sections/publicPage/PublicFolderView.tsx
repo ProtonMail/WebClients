@@ -5,9 +5,17 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { Button } from '@proton/atoms/Button/Button';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
+import { DriveExplorer } from '@proton/drive/components/DriveExplorer/DriveExplorer';
+import type {
+    DriveExplorerConditions,
+    DriveExplorerEvents,
+    DriveExplorerSelection,
+    DriveExplorerSort,
+} from '@proton/drive/components/DriveExplorer/types';
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { getNodeEntity } from '@proton/drive/legacy/sdkUtils/getNodeEntity';
 import { getNodeAncestry, getNodeName } from '@proton/drive/modules/nodes';
+import type { SortConfig, SortField } from '@proton/drive/modules/sorting';
 import { loadThumbnail } from '@proton/drive/modules/thumbnails';
 import { uploadManager } from '@proton/drive/modules/upload';
 import type { NodeEntity, ProtonDrivePublicLinkClient } from '@proton/drive/sdk';
@@ -21,16 +29,8 @@ import { LayoutSetting } from '@proton/shared/lib/interfaces/drive/userSettings'
 import { useUploadInput } from '../../legacy/hooks/drive/useUploadInput';
 import { useContextMenuStore } from '../../modules/contextMenu';
 import { useSelectionStore } from '../../modules/selection';
-import type { SortConfig, SortField } from '../../modules/sorting';
 import { Breadcrumbs } from '../../statelessComponents/Breadcrumbs/Breadcrumbs';
 import type { CrumbDefinition } from '../../statelessComponents/Breadcrumbs/types';
-import { DriveExplorer } from '../../statelessComponents/DriveExplorer/DriveExplorer';
-import type {
-    DriveExplorerConditions,
-    DriveExplorerEvents,
-    DriveExplorerSelection,
-    DriveExplorerSort,
-} from '../../statelessComponents/DriveExplorer/types';
 import { UploadDragDrop } from '../../statelessComponents/UploadDragDrop/UploadDragDrop';
 import { getOpenInDocsInfo } from '../../utils/docs/openInDocs';
 import { getPublicFolderCells, getPublicFolderGrid } from './PublicFolderDriveExplorerCells';

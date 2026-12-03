@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
+import type { CellDefinition, GridDefinition } from '@proton/drive/components/DriveExplorer/types';
 import { IcTv } from '@proton/icons/icons/IcTv';
 
 import { FileName } from '../../legacy/components/FileName';
 import { getDeviceIconText } from '../../legacy/components/sections/FileBrowser/utils';
-import type { CellDefinition, GridDefinition } from '../../statelessComponents/DriveExplorer/types';
 import { useDevicesStore } from './useDevices.store';
 
 export const getDevicesCells = (): CellDefinition[] => [

@@ -2828,9 +2828,6 @@ importers:
       '@sentry/types':
         specifier: 'catalog:'
         version: 7.120.4
-      '@tanstack/react-virtual':
-        specifier: 'catalog:'
-        version: 3.14.13(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@xmldom/xmldom':
         specifier: 'catalog:'
         version: 0.9.12
@@ -7930,6 +7927,9 @@ importers:
       '@sentry/types':
         specifier: 'catalog:'
         version: 7.120.4
+      '@tanstack/react-virtual':
+        specifier: 'catalog:'
+        version: 3.14.13(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11

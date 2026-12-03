@@ -1,10 +1,9 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { CellDefinition } from '@proton/drive/components/DriveExplorer/types';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 import clsx from '@proton/utils/clsx';
-
-import type { CellDefinition } from '../../../statelessComponents/DriveExplorer/types';
 
 export interface DownloadCellProps {
     uid: string;

@@ -2,11 +2,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
 import { useSharingModal } from '@proton/drive/modals/sharingModal';
 import type { ProtonDriveClient, ProtonDrivePhotosClient } from '@proton/drive/sdk';
 import { IcUsers } from '@proton/icons/icons/IcUsers';
-
-import type { CellDefinitionConfig } from '../../statelessComponents/DriveExplorer/types';
 
 export interface ShareOptionsCellProps {
     nodeUid: string;

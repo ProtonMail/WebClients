@@ -283,7 +283,7 @@ interface DriveExplorerProps {
  * />
  * ```
  *
- * For complete usage examples, see sections/sharedWith/SharedWithMe.tsx
+ * For complete usage examples, see applications/drive/src/app/sections/sharedWith/SharedWithMe.tsx
  */
 
 const DriveExplorer = ({

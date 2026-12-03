@@ -1,8 +1,9 @@
 import { c } from 'ttag';
 
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
-import { NodeType } from '@proton/drive/sdk';
 import { IcLockExclamationFilled } from '@proton/icons/icons/IcLockExclamationFilled';
+
+import { NodeType } from '../../sdk';
 
 interface SimpleSignatureIconProps {
     haveSignatureIssues: boolean;

@@ -1,6 +1,6 @@
+import { SortField } from '@proton/drive/modules/sorting';
 import { SORT_DIRECTION } from '@proton/shared/lib/constants';
 
-import { SortField } from '../../../modules/sorting/types';
 import { defaultNameCellConfig } from '../../commonDriveExplorerCells/NameCell';
 import type { SearchResultItemUI } from './store';
 

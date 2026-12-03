@@ -2,13 +2,13 @@ import type { MouseEvent, ReactNode, TouchEvent } from 'react';
 
 import { c } from 'ttag';
 
-import { NodeType } from '@proton/drive/sdk';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import { MimeAlbum } from '@proton/file-icons/icons/MimeAlbum';
 import { isCompatibleCBZ } from '@proton/shared/lib/helpers/mimetype';
 import clsx from '@proton/utils/clsx';
 
-import { getLinkIconText } from '../../../../legacy/components/sections/FileBrowser/utils';
+import { NodeType } from '../../../../sdk';
+import { getLinkIconText } from './getLinkIconText';
 
 export interface GridItemContentProps {
     type: NodeType;

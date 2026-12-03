@@ -1,8 +1,4 @@
-export enum SelectionState {
-    NONE = 0,
-    ALL = 1,
-    SOME = 2,
-}
+import type { SelectionState } from '@proton/drive/components/DriveExplorer/types';
 
 export interface SelectionStore {
     selectedItemIds: Set<string>;

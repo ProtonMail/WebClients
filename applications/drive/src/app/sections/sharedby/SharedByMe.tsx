@@ -4,6 +4,14 @@ import { c } from 'ttag';
 import { useShallow } from 'zustand/react/shallow';
 
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
+import { DriveExplorer } from '@proton/drive/components/DriveExplorer/DriveExplorer';
+import type {
+    DriveExplorerA11y,
+    DriveExplorerEvents,
+    DriveExplorerSelection,
+    DriveExplorerSort,
+} from '@proton/drive/components/DriveExplorer/types';
+import type { SortConfig, SortField } from '@proton/drive/modules/sorting';
 import { loadThumbnail } from '@proton/drive/modules/thumbnails';
 import { NodeType, getDrivePerNodeType } from '@proton/drive/sdk';
 import type { SORT_DIRECTION } from '@proton/shared/lib/constants';
@@ -13,15 +21,7 @@ import useDriveNavigation from '../../legacy/hooks/drive/useNavigate';
 import { useDrivePreviewModal } from '../../modals/preview';
 import { useContextMenuStore } from '../../modules/contextMenu';
 import { useSelectionStore } from '../../modules/selection';
-import type { SortConfig, SortField } from '../../modules/sorting/types';
 import { useUserSettings } from '../../modules/userSettings';
-import { DriveExplorer } from '../../statelessComponents/DriveExplorer/DriveExplorer';
-import type {
-    DriveExplorerA11y,
-    DriveExplorerEvents,
-    DriveExplorerSelection,
-    DriveExplorerSort,
-} from '../../statelessComponents/DriveExplorer/types';
 import { getOpenInDocsInfo, openDocsOrSheetsDocument } from '../../utils/docs/openInDocs';
 import { EmptySharedByMe } from './EmptySharedByMe';
 import { getSharedByMeCells, getSharedByMeGrid } from './SharedByMeDriveExplorerCells';

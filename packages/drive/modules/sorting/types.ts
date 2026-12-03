@@ -1,5 +1,6 @@
-import type { NodeType } from '@proton/drive/sdk';
 import type { SORT_DIRECTION } from '@proton/shared/lib/constants';
+
+import type { NodeType } from '../../sdk';
 
 export enum SortField {
     name = 'name',

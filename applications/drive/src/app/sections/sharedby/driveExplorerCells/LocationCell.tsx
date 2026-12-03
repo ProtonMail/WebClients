@@ -1,9 +1,8 @@
 import { c } from 'ttag';
 
+import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
 import { IcTrash } from '@proton/icons/icons/IcTrash';
 import clsx from '@proton/utils/clsx';
-
-import type { CellDefinitionConfig } from '../../../statelessComponents/DriveExplorer/types';
 
 export interface LocationCellProps {
     location: string;

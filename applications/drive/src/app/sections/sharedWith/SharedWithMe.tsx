@@ -6,16 +6,16 @@ import { useContactEmails } from '@proton/account/contactEmails/hooks';
 import { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
 import ContactEmailsProvider from '@proton/components/containers/contacts/ContactEmailsProvider';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
-
-import { useItemContextMenu } from '../../legacy/components/FileBrowser';
-import { DriveExplorer } from '../../statelessComponents/DriveExplorer/DriveExplorer';
+import { DriveExplorer } from '@proton/drive/components/DriveExplorer/DriveExplorer';
 import type {
     DriveExplorerA11y,
     DriveExplorerConditions,
     DriveExplorerEvents,
     DriveExplorerSelection,
     DriveExplorerSort,
-} from '../../statelessComponents/DriveExplorer/types';
+} from '@proton/drive/components/DriveExplorer/types';
+
+import { useItemContextMenu } from '../../legacy/components/FileBrowser';
 import EmptySharedWithMe from './EmptySharedWithMe';
 import { getSharedWithMeCells, getSharedWithMeGrid } from './SharedWithMeCells';
 import { SharedWithMeContextMenu } from './SharedWithMeItemContextMenu';
