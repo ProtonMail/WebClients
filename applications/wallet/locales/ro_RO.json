@@ -2453,9 +2453,6 @@
       "Not a valid number": [
         "Nu este un număr valid"
       ],
-      "Organization key is not decrypted": [
-        "Cheia organizației nu este decriptată."
-      ],
       "Passwords do not match": [
         "Parolele nu coincid"
       ],
@@ -2788,6 +2785,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2902,6 +2902,9 @@
       ],
       "Balance from your previous subscription": [
         "Balanța de la abonamentul anterior"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Înainte de a solicita un cod nou de verificare, verificați-vă folderul de mesaje nedorite și verificați dacă ${ strong } este adresa corectă."
@@ -3405,6 +3408,9 @@
       "BTC amount": [
         "Suma BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autentificator A2F încorporat"
+      ],
       "Card details": [
         "Detalii card"
       ],
@@ -3503,6 +3509,9 @@
       ],
       "Last name": [
         "Nume de familie"
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
       ],
       "Main": [
         "Principală"
@@ -3734,11 +3743,15 @@
       "5x Plus usage": [
         "Utilizare Plus 5X"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Acces la API, cu ${ credit } credit pe lună"
+      "API access, with ${ credits } credit a month": [
+        "Acces la API, cu ${ credits } credit pe lună",
+        "Acces la API, cu ${ credits } credite pe lună",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acces la API, cu ${ credit } credit pe lună per utilizator"
+      "API access, with ${ credits } credit a month per user": [
+        "Acces la API, cu ${ credits } credit pe lună per utilizator",
+        "Acces la API, cu ${ credits } credite pe lună per utilizator",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
       "Everything in Basic, and:": [
         "Torul din Basic și:"
@@ -4319,6 +4332,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Foldere, etichete și filtre nelimitate"
+      ],
+      "Unlimited items": [
+        "Articole nelimitate"
       ],
       "Unlimited labels": [
         "Etichete nelimitate"
@@ -5088,6 +5104,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ceva nu a mers bine. Verificarea lui ${ IDEAL_WERO_BRAND_NAME } a eșuat."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "A apărut o problemă. Verificarea Google Pay a eșuat."
       ]
@@ -5614,6 +5633,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pentru Apple App Store: conectați-vă la contul Apple App Store, apoi selectați ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pentru Google Play: conectați-vă la contul din Magazin Play, apoi apăsați pe ${ subscriptions }."
+      ],
       "Got it": [
         "Am înțeles"
       ],
@@ -5626,6 +5651,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestionați-vă abonamentul pe ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestionați-vă abonamentele pe Magazin Play și Apple App Store"
+      ],
       "Subscriptions": [
         "Abonamente"
       ],
@@ -5634,6 +5662,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Abonamentul a fost achiziționat din aplicația iOS. Pentru a face modificări la acesta sau a actualiza detaliile de plată, va trebui să o faceți din App Store de la Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonamentele au fost achiziționate folosind aplicațiile Android și iOS. Așadar, pentru a modifica abonamentele sau a actualiza detaliile de plată, va trebui să accesați magazinul pe care l-ați folosit pentru fiecare abonament."
       ]
     },
     "subscription downgrading info": {
@@ -5695,9 +5726,6 @@
         "Păstrare plată automată"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
         "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
       ]
     },

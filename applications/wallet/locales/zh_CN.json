@@ -471,6 +471,9 @@
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME } 写作助手（适用于 ${ quantity } 位用户）"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME } 写作助手席位"
+      ],
       "${ price } per dedicated server": [
         "${ price } 每个专用服务器"
       ],
@@ -491,6 +494,9 @@
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME } 席位"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } 个 ${ LUMO_SHORT_APP_NAME } 写作助手席位"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } 个 ${ MEET_APP_NAME } 许可证"
@@ -2405,9 +2411,6 @@
       "Not a valid number": [
         "无效号码"
       ],
-      "Organization key is not decrypted": [
-        "机构密钥尚未解密"
-      ],
       "Passwords do not match": [
         "密码不匹配"
       ],
@@ -2722,6 +2725,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 应用"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3102,6 +3108,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "为了防止垃圾邮件和滥用行为，请进行人机验证。"
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "为帮助保障账户安全，请先确认确实是您本人再继续。"
+      ],
       "Total email addresses": [
         "邮箱地址总数"
       ],
@@ -3167,6 +3176,9 @@
       ],
       "Writing assistant": [
         "写作助手"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "写作助手席位已停止售卖。"
       ],
       "You already have a free account": [
         "您的账户已经是免费版了"
@@ -3266,6 +3278,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 账户密码"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } 用户名"
       ],
@@ -3313,6 +3328,9 @@
       ],
       "BTC amount": [
         "比特币金额"
+      ],
+      "Built-in 2FA authenticator": [
+        "内置 2FA 验证器"
       ],
       "Card details": [
         "支付卡详情"
@@ -3412,6 +3430,9 @@
       ],
       "Last name": [
         "姓"
+      ],
+      "Let our AI help with this request": [
+        "让我们的 AI 协助处理此请求"
       ],
       "Main": [
         "主要"
@@ -3633,6 +3654,67 @@
         "二级金额"
       ]
     },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2 倍基础版用量"
+      ],
+      "5x Plus usage": [
+        "5 倍 Plus 用量"
+      ],
+      "Everything in Basic, and:": [
+        "包含基础版的所有功能，以及："
+      ],
+      "Everything in Free, and:": [
+        "包含免费版的所有功能，以及："
+      ],
+      "Everything in Plus, and:": [
+        "包含 Plus 的所有功能，以及："
+      ],
+      "Extended image generation": [
+        "扩展图像生成"
+      ],
+      "Includes:": [
+        "包含："
+      ],
+      "Limited image generation": [
+        "有限的图像生成"
+      ],
+      "Limited messages and chat history": [
+        "有限的消息和聊天记录"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "有限的技能、项目和计划任务"
+      ],
+      "Maximum image generation": [
+        "图像生成数量上限最高"
+      ],
+      "Maximum Skills and Projects": [
+        "技能与项目数量上限最高"
+      ],
+      "More image generation": [
+        "更多图像生成"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "更多的技能、项目和计划任务"
+      ],
+      "More usage": [
+        "更多用量"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "适合编程与开发"
+      ],
+      "For everyday chats": [
+        "适合日常聊天"
+      ],
+      "For getting more done": [
+        "助您高效完成更多工作"
+      ]
+    },
     "mail_signup_2024: Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe 写作助手"
@@ -3785,6 +3867,9 @@
       ],
       "${ n } custom email domain": [
         "${ n } 个自有域名"
+      ],
+      "${ n } device": [
+        "${ n } 台设备"
       ],
       "${ n } email address": [
         "${ n } 个邮箱地址"
@@ -4218,6 +4303,9 @@
       "For next-level password management and identity protection.": [
         "体验更高等级的密码管理与身份保护。"
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小团队永久免费，可安全共享账户并管理用户。"
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "仅需一次支付，即可永久保护您的密码和身份。"
       ],
@@ -4261,11 +4349,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }：通过端到端加密确保日程安全。包括支持自定义日历、日历共享等功能。"
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }：创建、编辑端到端加密文档并实时协作。"
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }：使用加密云存储保护您的文件。包括自动同步、加密文件共享等功能。"
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }：采用端到端加密技术守护您的邮件安全。支持自有域名、15 个邮箱地址、无限量的 Hide-my-email 别名等高级功能。"
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }：创建、编辑端到端加密表格并实时协作。"
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }：访问被屏蔽的内容，私密浏览。包括 ${ serversAndCountries }、最快 VPN 速度、访问全球流媒体服务、恶意软件和广告拦截器、快速 BitTorrent 下载等。"
@@ -5420,9 +5514,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "我们的系统将不再使用此付款方式自动扣款，但您的订阅仍会在计费周期结束时自动续订。如果您希望降级或更改订阅，您仍需在当前计费周期结束前手动操作。此外，如果您忘记手动付款且所有付款方式的自动支付均已禁用，我们可能会自动将您的账户降级，这将导致多项功能失效。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "我们的系统将不再使用此支付方式自动扣费，但您的订阅仍会在当前结算周期结束时续订。如果您想降级或更改订阅，仍需在结算周期结束前自行操作。我们无法为您自动降级，因为如果您超出免费套餐的存储配额或正在使用其他付费功能，我们无法自动删除您的文件、邮件或其他数据。如果您关闭自动支付，请记得在到期日前支付下一期的订阅账单，以免账户被暂停使用。"
       ]
     },
     "Subscription saving": {
@@ -5576,6 +5667,9 @@
       "Cancel subscription?": [
         "取消订阅?"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Card verification": [
         "银行卡验证"
       ],
@@ -5699,6 +5793,9 @@
       "Simplify password management": [
         "简化密码管理"
       ],
+      "Special offer": [
+        "特别优惠"
+      ],
       "Summary": [
         "概览"
       ],
@@ -5750,23 +5847,44 @@
         "今天"
       ]
     },
-    "tooltip": {
-      "${ LUMO_APP_NAME }: AI assistant that respects your privacy": [
-        "${ LUMO_APP_NAME }：尊重您隐私的 AI 助手"
-      ],
-      "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME }: 安全登录您的所有设备。包括无限邮箱别名、共享、集成 2FA 等等。"
-      ]
-    },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "添加数据恢复方式，以便在忘记密码时解锁您的数据。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "添加密保邮箱或手机号，以便在忘记密码时重置密码。"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "创建恢复短语，以便在忘记密码时恢复您的数据。"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "生成恢复短语，保护您的账户免遭数据丢失。"
+      ],
       "If you purchased a gift code or received one from our support team, you can enter it here.": [
         "若您已购买或从我们的客服团队处获得了礼品码，可以在此输入。"
       ],
       "Instant AI assistance, human expert on hand!": [
         "获取 AI 和人工专家的即时协助！"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "您的部分数据已锁定，请使用恢复方式解锁。"
+      ],
       "The new subscription cycle starts on ${ formattedTime }": [
         "新的计费周期将从 ${ formattedTime } 开始"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "您的恢复文件已过期。请下载新的恢复文件，以便仍能恢复您的数据。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的恢复短语已过期。请获取新的恢复短语，以便仍能恢复您的数据。"
+      ]
+    },
+    "tooltip": {
+      "${ LUMO_APP_NAME }: AI assistant that respects your privacy": [
+        "${ LUMO_APP_NAME }：尊重您隐私的 AI 助手"
+      ],
+      "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
+        "${ PASS_APP_NAME }: 安全登录您的所有设备。包括无限邮箱别名、共享、集成 2FA 等等。"
       ]
     },
     "Unknown sender": {
@@ -5844,6 +5962,71 @@
       ],
       "Try a shorter username (${ n } character max)": [
         "请缩短用户名（最长 ${ n } 个字符）"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "每位用户 ${ devicesPerUser } 台设备"
+      ],
+      "${ storage } shared": [
+        "共享 ${ storage }"
+      ],
+      "10 years": [
+        "10 年"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "更高容量层级的 ${ VPN_APP_NAME } 服务器：每台服务器的共享人数大幅减少，且使用 ${ BRAND_NAME } 自有的 IP 地址。在可用的情况下，快速连接会自动选择它们。"
+      ],
+      "Calendars": [
+        "日历"
+      ],
+      "Custom email domains": [
+        "自定义邮箱域名"
+      ],
+      "Email addresses": [
+        "邮箱地址"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email 别名"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "新增 ${ BRAND_NAME } 服务，无需额外付费"
+      ],
+      "Password vaults": [
+        "密码保险库"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "高级版 Mail、Calendar、Drive 和 Pass"
+      ],
+      "Previous versions": [
+        "先前版本"
+      ],
+      "Storage": [
+        "存储空间"
+      ],
+      "Subscribers only": [
+        "仅限订阅者"
+      ],
+      "Ultra servers": [
+        "Ultra 服务器"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra 服务器，专为您保留"
+      ],
+      "Unlimited": [
+        "无限制"
+      ],
+      "Up to ${ limit }": [
+        "最多 ${ limit }"
+      ],
+      "Users": [
+        "用户"
+      ],
+      "VPN devices at once": [
+        "同时连接的 VPN 设备数"
       ]
     },
     "VPN B2B cancellation reason": {

@@ -2252,7 +2252,7 @@
         "Examinamos como proteger as suas carteiras e bitcoin, incluindo métodos de recuperação importantes caso esqueça a sua palavra-passe."
       ],
       "We review some important history and features of Bitcoin for newcomers. We also look at how Bitcoin enables financial sovereignty and freedom. Finally, we explore the challenges facing Bitcoin and its future potential.": [
-        "Fazemos um panorama de alguns acontecimentos históricos significativos e das funcionalidades do bitcoin para iniciantes. Também analisámos como o bitcoin possibilita a soberania e a liberdade financeiras. Por fim, explorámos os desafios que o bitcoin enfrenta e o seu potencial futuro."
+        "Nós analisamos alguma da história e das funcionalidades mais importantes do Bitcoin para quem está a começar. Nós vemos também como Bitcoin permite a soberania e a liberdade financeiras. Por fim, nós exploramos os desafios que Bitcoin enfrenta e o seu potencial futuro."
       ],
       "We review the key features and security architecture that make ${ WALLET_APP_NAME } a private and secure wallet that is as easy to use as email.": [
         "Nós revemos as principais funcionalidades e a arquitetura de segurança que tornam o ${ WALLET_APP_NAME } uma carteira privada e segura que é tão fácil de utilizar quanto um ''e-mail''."
@@ -2412,9 +2412,6 @@
       ],
       "Not a valid number": [
         "O número não é válido."
-      ],
-      "Organization key is not decrypted": [
-        "A chave da organização não está encriptada."
       ],
       "Passwords do not match": [
         "As palavras-passe não correspondem."
@@ -2594,18 +2591,27 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
+        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
+        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
       ],
       "Security key": [
         "Chave de segurança"
+      ],
+      "Touch your security key to continue.": [
+        "Toque no seu código de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -2730,6 +2736,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicações de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3324,6 +3333,9 @@
       "BTC amount": [
         "Montante em BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrado"
+      ],
       "Card details": [
         "Detalhes do cartão"
       ],
@@ -3416,6 +3428,9 @@
       ],
       "Last name": [
         "Apelido"
+      ],
+      "Let our AI help with this request": [
+        "Deixe que a nossa AI ajude com este pedido"
       ],
       "Main": [
         "Principal"
@@ -3641,11 +3656,13 @@
       "5x Plus usage": [
         "5x mais utilização Plus"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Acesso à API, com um crédito de ${ credit } por mês"
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API, com ${ credits } crédito por mês",
+        "Acesso à API, com ${ credits } créditos por mês"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acesso à API, com um crédito de ${ credit } por mês por utilizador"
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por utilizador",
+        "Acesso à API, com ${ credits } créditos por mês por utilizador"
       ],
       "Everything in Basic, and:": [
         "Tudo o que está incluído no plano Básico, e:"
@@ -4168,6 +4185,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Pastas, etiquetas e filtros ilimitados"
+      ],
+      "Unlimited items": [
+        "Itens ilimitados"
       ],
       "Unlimited labels": [
         "Etiquetas ilimitadas"
@@ -4914,6 +4934,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ocorreu algo de errado. A verificação de ${ IDEAL_WERO_BRAND_NAME } falhou."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Ocorreu um erro. A verificação do Google Pay falhou."
       ]
@@ -5426,6 +5449,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store, depois selecione ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Para Google Play: inicie a sessão na sua conta da Play Store, depois pressione ${ subscriptions }."
+      ],
       "Got it": [
         "Entendido"
       ],
@@ -5438,6 +5467,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gere a sua subscrição em ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Controle as suas subscrições na Google Play e Apple App Store"
+      ],
       "Subscriptions": [
         "Subscrições"
       ],
@@ -5446,6 +5478,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "O seu plano foi adquirido através de uma aplicação iOS. Por isso, para fazer alterações ao seu plano ou atualizar os seus dados de pagamento, terá de ir à Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Os seus planos foram adquiridos através das aplicações Android e iOS. Por isso, para efetuar alterações aos seus planos ou atualizar os seus dados de pagamento, terá de aceder à loja que utilizou para cada plano."
       ]
     },
     "subscription downgrading info": {
@@ -5506,9 +5541,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, no caso de que se esquece de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos alterar a sua subscrição da sua conta automaticamente, o que implicará a perda de muitas funcionalidades."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Não podemos alterar a sua subscrição automaticamente porque, se tiver ultrapassado a quota de armazenamento do plano gratuito ou se estiver a utilizar outras funcionalidades pagas, não podemos eliminar automaticamente ficheiros, e-mails ou outros dados por si. Se desativar o pagamento automático, lembre-se de pagar a sua próxima fatura de subscrição antes da data de vencimento para evitar a suspensão da conta."
       ]
     },
     "Subscription saving": {
@@ -6222,7 +6254,7 @@
         "Esta carteira precisa de uma frase-passe para ser utilizada."
       ],
       "Upgrade": [
-        "Melhorar"
+        "Atualizar"
       ],
       "View change addresses": [
         "Ver os endereços de troco"
@@ -7074,7 +7106,7 @@
         "Ao continuar, concorda com os nossos ${ termsAndConditionsLink }"
       ],
       "Upgrade to support financial freedom": [
-        "Melhore o seu plano para apoiar a liberdade financeira"
+        "Atualize para apoiar a liberdade financeira"
       ],
       "Upgrade your privacy": [
         "Melhorar a sua privacidade"

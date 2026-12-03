@@ -2435,9 +2435,6 @@
       "Not a valid number": [
         "Keine gültige Zahl"
       ],
-      "Organization key is not decrypted": [
-        "Organisationsschlüssel ist nicht entschlüsselt"
-      ],
       "Passwords do not match": [
         "Die Passwörter stimmen nicht überein"
       ],
@@ -3373,6 +3370,9 @@
       "BTC amount": [
         "Betrag in Bitcoin"
       ],
+      "Built-in 2FA authenticator": [
+        "Integrierter 2FA-Authenticator"
+      ],
       "Card details": [
         "Kartendaten"
       ],
@@ -3471,6 +3471,9 @@
       ],
       "Last name": [
         "Nachname"
+      ],
+      "Let our AI help with this request": [
+        "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
       ],
       "Main": [
         "Hauptebene"
@@ -3690,6 +3693,57 @@
       ],
       "Secondary amount": [
         "Sekundärer Betrag"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2-fache Nutzung von Basic"
+      ],
+      "5x Plus usage": [
+        "5-fache Nutzung von Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-Zugriff mit ${ credits } Credit pro Monat",
+        "API-Zugriff mit ${ credits } Credits pro Monat"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
+        "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
+      ],
+      "Extended image generation": [
+        "Erweiterte Bildgenerierung"
+      ],
+      "Includes:": [
+        "Enthält:"
+      ],
+      "Limited image generation": [
+        "Begrenzte Bildgenerierung"
+      ],
+      "Limited messages and chat history": [
+        "Begrenzte Nachrichten und Chatverlauf"
+      ],
+      "Maximum image generation": [
+        "Maximale Bildgenerierung"
+      ],
+      "More image generation": [
+        "Mehr Bildgenerierung"
+      ],
+      "More usage": [
+        "Mehr Nutzung"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Zum Programmieren und Entwickeln"
+      ],
+      "For everyday chats": [
+        "Für alltägliche Chats"
+      ],
+      "For getting more done": [
+        "Um mehr zu erledigen"
       ]
     },
     "mail_signup_2024: Info": {
@@ -4195,6 +4249,9 @@
       "Unlimited folders, labels, and filters": [
         "Unbegrenzte Anzahl an Ordnern, Kategorien und Filtern."
       ],
+      "Unlimited items": [
+        "Unbegrenzte Anzahl von Einträgen"
+      ],
       "Unlimited labels": [
         "Unbegrenzte Anzahl von Kategorien"
       ],
@@ -4312,6 +4369,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Für die nächste Stufe der Passwortverwaltung und des Identitätsschutzes."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Für immer kostenlos für kleine Teams, um Konten sicher zu teilen und Benutzer zu verwalten."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Einmal bezahlen, Passwörter und Identität für immer sichern."
@@ -5461,6 +5521,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Für den Apple App Store: Melde dich bei deinem Apple App Store-Konto an und wähle dann „${ subscriptions }“."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Für Google Play: Melde dich bei deinem Play Store-Konto an und tippe dann auf ${ subscriptions }."
+      ],
       "Got it": [
         "Verstanden"
       ],
@@ -5473,6 +5539,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Verwalte dein Abonnement mittels ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Verwalte deine Abonnements bei Google Play und im Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnements"
       ],
@@ -5481,6 +5550,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Dein Abonnement wurde über eine iOS App gekauft. Um Änderungen an deinem Abonnement oder deinen Zahlungsdetails durchführen zu können, musst du zum Apple App Store gehen."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Deine Abonnements wurden über die Android- und iOS-Apps erworben. Um Änderungen an deinen Abonnements vorzunehmen oder deine Zahlungsdaten zu aktualisieren, musst du daher den jeweiligen Store aufrufen, über den du das betreffende Abonnement erworben hast."
       ]
     },
     "subscription downgrading info": {
@@ -5541,9 +5613,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Unser System wird dich mit dieser Zahlungsmethode nicht mehr automatisch belasten, aber dein Abonnement wird am Ende des Abrechnungszeitraums immer noch verlängert. Wenn du dein Abonnement downgraden oder ändern möchtest, musst du dies immer noch selbst vor dem Ende des Abrechnungszeitraums tun. Wenn du außerdem vergisst, eine manuelle Zahlung vorzunehmen und die automatische Zahlung für alle Zahlungsmethoden deaktiviert ist, können wir dein Konto automatisch downgraden, was zum Verlust vieler Funktionen führt."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Unser System wird dich mit dieser Zahlungsmethode nicht mehr automatisch belasten, aber dein Abonnement wird am Ende des Abrechnungszeitraums immer noch verlängert. Wenn du dein Abonnement downgraden oder ändern möchtest, musst du dies immer noch selbst vor dem Ende des Abrechnungszeitraums tun. Wir können dich nicht automatisch downgraden, denn wenn du das Speicherkontingent des kostenlosen Plans überschreitest oder andere kostenpflichtige Funktionen nutzt, können wir Dateien, E-Mails oder andere Daten nicht automatisch für dich löschen. Wenn du die automatische Zahlung deaktivierst, denke daran, deine nächste Abonnementrechnung vor dem Fälligkeitsdatum zu bezahlen, um eine Kontosperrung zu vermeiden."
       ]
     },
     "Subscription saving": {
@@ -5696,6 +5765,9 @@
       ],
       "Cancel subscription?": [
         "Abonnement kündigen?"
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Card verification": [
         "Kartenprüfung"
