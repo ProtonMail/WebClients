@@ -2189,8 +2189,8 @@ importers:
         specifier: catalog:docs
         version: 0.45.0
       '@proton-docs/homepage':
-        specifier: 0.1.2
-        version: 0.1.2(@protontech/drive-sdk@0.24.0(@protontech/crypto@2.2.0(@types/node@26.6.6)(@typescript/typescript6@6.0.2)))(@types/react@18.3.31)(immer@11.2.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 1.0.0
+        version: 1.0.0(@protontech/drive-sdk@0.24.0(@protontech/crypto@2.2.0(@types/node@26.6.6)(@typescript/typescript6@6.0.2)))(@types/react@18.3.31)(immer@11.2.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@proton-docs/realtime-sdk':
         specifier: 0.21.7
         version: 0.21.7(@types/node@26.6.6)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
@@ -18379,8 +18379,8 @@ packages:
       y-protocols: ^1.0.6
       yjs: ^13.6.15
 
-  '@proton-docs/homepage@0.1.2':
-    resolution: {integrity: sha256-iliIQbslQbE//MrNmsISXaNqRgW9W/2hE3dSi9GPsCk=}
+  '@proton-docs/homepage@1.0.0':
+    resolution: {integrity: sha256-oqdCfGJ+p1AI1S5XRA801i7/SYx40zrhnYJz4TTCwKQ=}
     peerDependencies:
       '@protontech/drive-sdk': ^0.24.0
       react: ^18.3.1
@@ -36149,7 +36149,7 @@ snapshots:
       - '@types/node'
       - typescript
 
-  '@proton-docs/homepage@0.1.2(@protontech/drive-sdk@0.24.0(@protontech/crypto@2.2.0(@types/node@26.6.6)(@typescript/typescript6@6.0.2)))(@types/react@18.3.31)(immer@11.2.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@proton-docs/homepage@1.0.0(@protontech/drive-sdk@0.24.0(@protontech/crypto@2.2.0(@types/node@26.6.6)(@typescript/typescript6@6.0.2)))(@types/react@18.3.31)(immer@11.2.10)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@ariakit/react': 0.4.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@protontech/drive-sdk': 0.24.0(@protontech/crypto@2.2.0(@types/node@26.6.6)(@typescript/typescript6@6.0.2))
