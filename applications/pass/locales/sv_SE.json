@@ -887,6 +887,12 @@
         "Applikation för stationär dator ${ appName }"
       ]
     },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Om ett objekt flyttas till ett annat valv raderas dess säkra länkar.",
+        "Om flera objekt flyttas till ett annat valv raderas deras säkra länkar."
+      ]
+    },
     "Button": {
       "More info": [
         "Mer info"
@@ -2338,7 +2344,7 @@
         "Flyttar alla objekt från “${ payload.content.name }“"
       ],
       "Moving an item to another vault will erase its secure links.": [
-        "Flyttning av ett objekt till annat valv kommer radera dess säkra länkar."
+        "Om ett objekt flyttas till ett annat valv raderas dess säkra länkar."
       ],
       "Moving items": [
         "Flyttar objekt"
@@ -2398,8 +2404,8 @@
         "Onlineåtkomst till ${ PASS_APP_NAME } kommer kräva en PIN-kod. Du kommer att loggas ut efter 3 misslyckade försök."
       ],
       "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
-        "Bara ${ count } objekt i \"${ folderName }\"  kommer att flyttas. Objekt i undermappar kommer inte att flyttas.",
-        "Bara ${ count } objekt i \"${ folderName }\"  kommer att flyttas. Objekt i undermappar kommer inte att flyttas."
+        "Bara ${ count }objekt i \"${ folderName }\" kommer att flyttas. Objekt i undermappar kommer inte att flyttas.",
+        "Bara ${ count }objekt i \"${ folderName }\" kommer att flyttas. Objekt i undermappar kommer inte att flyttas."
       ],
       "Only ${ count } item will be moved. Items in folders will not be moved.": [
         "Bara ${ count } objekt kommer att flyttas. Objekt i mappar kommer inte att flyttas.",
