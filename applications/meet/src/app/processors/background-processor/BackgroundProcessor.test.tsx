@@ -19,7 +19,7 @@ vi.mock('./createProcessorWrapper', () => ({
     createProcessorWrapper: () => ({ name: 'background-effect', init: vi.fn(), destroy: vi.fn() }),
 }));
 
-const createDeferred = <T>() => {
+const createDeferred = <T,>() => {
     let resolve!: (value: T) => void;
     let reject!: (error: Error) => void;
     const promise = new Promise<T>((done, fail) => {
