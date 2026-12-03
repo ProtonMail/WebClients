@@ -95,7 +95,11 @@ export class InvalidSessionError extends Error {
     }
 }
 
-const maybeConsumeFork = async ({ api, mode }: Pick<Parameters<typeof consumeFork>[0], 'api' | 'mode'>) => {
+const maybeConsumeFork = async ({
+    api,
+    mode,
+    cookiesUrl,
+}: Pick<Parameters<typeof consumeFork>[0], 'api' | 'mode' | 'cookiesUrl'>) => {
     try {
         const hashParams = new URLSearchParams(window.location.hash.slice(1));
         const parameters = getConsumeForkParameters(hashParams);
@@ -106,6 +110,7 @@ const maybeConsumeFork = async ({ api, mode }: Pick<Parameters<typeof consumeFor
             api,
             mode,
             parameters,
+            cookiesUrl,
         });
     } catch (e: any) {
         removeHashParameters();
@@ -201,6 +206,7 @@ export const loadSession = async <IncludeUser extends boolean = false>({
     localID: localIDParam,
     performanceMeasure,
     resumeOptions = { user: false as IncludeUser },
+    cookiesUrl,
 }: {
     pathname: string;
     authentication: AuthenticationStore;
@@ -213,6 +219,7 @@ export const loadSession = async <IncludeUser extends boolean = false>({
         resumeSession: PerformanceMeasure;
     };
     resumeOptions?: Parameters<typeof resumeSession<IncludeUser>>[0]['options'];
+    cookiesUrl?: string;
 }): Promise<SessionPayloadData<IncludeUser>> => {
     if (authentication.ready) {
         api.UID = authentication.UID;
@@ -240,7 +247,7 @@ export const loadSession = async <IncludeUser extends boolean = false>({
         if (localID === undefined) {
             if (pathname.startsWith(FORK_PATH)) {
                 performanceMeasure?.consumeFork.start();
-                const result = await maybeConsumeFork({ api, mode: authentication.mode });
+                const result = await maybeConsumeFork({ api, mode: authentication.mode, cookiesUrl });
                 performanceMeasure?.consumeFork.end();
 
                 if (result) {

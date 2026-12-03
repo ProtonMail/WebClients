@@ -39,6 +39,7 @@ interface ConsumeForkArguments {
     api: Api;
     mode: 'sso' | 'standalone';
     parameters: ConsumeForkParameters;
+    cookiesUrl?: string;
 }
 
 export const requestFork = ({
@@ -144,10 +145,12 @@ export const persistForkedSession = async ({
     user,
     pullForkResponse: { UID, RefreshToken, LocalID },
     payload: { keyPassword, forkedOfflineKey, persistent, trusted, mode, source },
+    cookiesUrl,
 }: {
     api: Api;
     user: User;
     pullForkResponse: PullForkResponse;
+    cookiesUrl?: string;
     payload: {
         persistent: boolean;
         trusted: boolean;
@@ -170,7 +173,7 @@ export const persistForkedSession = async ({
         mode,
         source,
     });
-    await api(setCookies({ UID, RefreshToken, State: getRandomString(24), Persistent: persistent }));
+    await api(setCookies({ UID, RefreshToken, State: getRandomString(24), Persistent: persistent, url: cookiesUrl }));
     return sessionResult;
 };
 
@@ -213,6 +216,7 @@ export const consumeFork = async ({
     mode,
     parameters,
     parameters: { selector, state: stateKey, key, persistent, trusted, payloadVersion, source },
+    cookiesUrl,
 }: ConsumeForkArguments): Promise<{
     session: ResumedSessionResult;
     forkState: ForkState;
@@ -243,6 +247,7 @@ export const consumeFork = async ({
         user,
         pullForkResponse,
         payload: { persistent, trusted, keyPassword, forkedOfflineKey, mode, source },
+        cookiesUrl,
     });
 
     return {

@@ -77,6 +77,7 @@ interface CookiesArgs {
     State: string;
     RedirectURI?: string;
     Persistent?: boolean;
+    url?: string;
 }
 
 export const setCookies = ({
@@ -85,9 +86,10 @@ export const setCookies = ({
     State,
     RedirectURI = 'https://protonmail.com',
     Persistent = false,
+    url = 'core/v4/auth/cookies',
 }: CookiesArgs) => ({
     method: 'post',
-    url: 'core/v4/auth/cookies',
+    url,
     data: {
         UID,
         ResponseType: 'token',
