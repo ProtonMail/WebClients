@@ -8,6 +8,8 @@ import { OpenDesktopAppBanner } from './OpenDesktopAppBanner';
 
 const BANNER_TEXT = /Get the best experience with the/;
 
+const queryExposedBannerTexts = () => screen.queryAllByText(BANNER_TEXT, { ignore: '[aria-hidden="true"] *' });
+
 vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     sendMeetActionsEvent: vi.fn(),
@@ -32,8 +34,8 @@ describe('OpenDesktopAppBanner', () => {
     it('shows the text and a download button in a desktop browser, without an open app button', () => {
         render(<OpenDesktopAppBanner />);
 
-        expect(screen.getByText(BANNER_TEXT)).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /Download app/ })).toBeInTheDocument();
+        expect(queryExposedBannerTexts()).not.toHaveLength(0);
+        expect(screen.getByRole('button', { name: 'Download app (opens in new tab)' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /Open app/ })).not.toBeInTheDocument();
     });
 
