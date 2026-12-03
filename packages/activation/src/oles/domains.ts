@@ -1,3 +1,5 @@
+import { getZoneManagerDetails } from '@proton/shared/lib/domains/zoneManagerDetails';
+import { ZoneManager } from '@proton/shared/lib/domains/zoneManagers';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
 export const DEFAULT_REGISTRAR_ID = 0;
@@ -22,38 +24,35 @@ export const sortMigrationDomainNames = (domainNames: string[], adminDomainName:
     );
 };
 
-export const KNOWN_REGISTRARS = new Map<number, { name: string; url?: string }>([
-    [1068, { name: 'Namecheap', url: getKnowledgeBaseUrl('/custom-domain-namecheap') }],
-    [1910, { name: 'Cloudflare', url: getKnowledgeBaseUrl('/custom-domain-cloudflare') }],
-    [1861, { name: 'Porkbun', url: getKnowledgeBaseUrl('/custom-domain-porkbun') }],
-    [468, { name: 'Amazon', url: getKnowledgeBaseUrl('/custom-domain-aws') }],
-    [4316, { name: 'Amazon', url: getKnowledgeBaseUrl('/custom-domain-aws') }],
-    [1154, { name: 'Bluehost', url: getKnowledgeBaseUrl('/custom-domain-bluehost') }],
-    [81, { name: 'Gandi', url: getKnowledgeBaseUrl('/custom-domain-gandi') }],
-    [1696, { name: 'Hostpoint', url: getKnowledgeBaseUrl('/custom-domain-hostpoint') }],
-    [433, { name: 'OVH', url: getKnowledgeBaseUrl('/custom-domain-ovh') }],
-    [146, { name: 'GoDaddy', url: getKnowledgeBaseUrl('/custom-domain-godaddy') }],
-    [1659, { name: 'GoDaddy', url: getKnowledgeBaseUrl('/custom-domain-godaddy') }],
-    [3786, { name: 'GoDaddy', url: getKnowledgeBaseUrl('/custom-domain-godaddy') }],
-    [895, { name: 'Squarespace', url: getKnowledgeBaseUrl('/custom-domain-squarespace') }],
-    [3827, { name: 'Squarespace', url: getKnowledgeBaseUrl('/custom-domain-squarespace') }],
-    [DEFAULT_REGISTRAR_ID, { name: 'Other', url: getKnowledgeBaseUrl('/mail/custom-email-domain') }],
+export const KNOWN_REGISTRARS = new Map<number, ZoneManager>([
+    [1068, ZoneManager.NAMECHEAP],
+    [1910, ZoneManager.CLOUDFLARE],
+    [1861, ZoneManager.PORKBUN],
+    [468, ZoneManager.AMAZON_ROUTE_53],
+    [4316, ZoneManager.AMAZON_ROUTE_53],
+    [1154, ZoneManager.BLUEHOST],
+    [81, ZoneManager.GANDI],
+    [1696, ZoneManager.HOSTPOINT],
+    [433, ZoneManager.OVH],
+    [146, ZoneManager.GODADDY],
+    [1659, ZoneManager.GODADDY],
+    [3786, ZoneManager.GODADDY],
+    [895, ZoneManager.SQUARESPACE],
+    [3827, ZoneManager.SQUARESPACE],
 ]);
 
-export const DEFAULT_REGISTRAR = KNOWN_REGISTRARS.get(DEFAULT_REGISTRAR_ID)!;
+export const DEFAULT_REGISTRAR = { name: 'Other', url: getKnowledgeBaseUrl('/mail/custom-email-domain') };
 
 export const getRegistrarByIANAId = (id: number | undefined) => {
     if (id === undefined) {
         return undefined;
     }
 
-    const details = KNOWN_REGISTRARS.get(id);
-    if (!details) {
+    const zoneManager = KNOWN_REGISTRARS.get(id);
+    if (!zoneManager) {
         return undefined;
     }
 
-    return {
-        id,
-        ...details,
-    };
+    const { name, knowledgeBaseUrl } = getZoneManagerDetails(zoneManager);
+    return { id, name, url: knowledgeBaseUrl };
 };

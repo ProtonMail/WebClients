@@ -1,4 +1,6 @@
-import { resolveMigrationDomainName, sortMigrationDomainNames } from './domains';
+import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
+
+import { getRegistrarByIANAId, resolveMigrationDomainName, sortMigrationDomainNames } from './domains';
 
 describe('resolveMigrationDomainName', () => {
     const domainNames = ['example.com', 'Other.com', 'third.org'];
@@ -41,5 +43,27 @@ describe('sortMigrationDomainNames', () => {
         const domainNames = ['b.com', 'a.com'];
         sortMigrationDomainNames(domainNames, undefined);
         expect(domainNames).toEqual(['b.com', 'a.com']);
+    });
+});
+
+describe('getRegistrarByIANAId', () => {
+    it.each([468, 4316])('returns the Amazon guide for registrar %p', (id) => {
+        expect(getRegistrarByIANAId(id)).toEqual({
+            id,
+            name: 'Amazon',
+            url: getKnowledgeBaseUrl('/custom-domain-aws'),
+        });
+    });
+
+    it('returns the Gandi guide for registrar 81', () => {
+        expect(getRegistrarByIANAId(81)).toEqual({
+            id: 81,
+            name: 'Gandi',
+            url: getKnowledgeBaseUrl('/custom-domain-gandi'),
+        });
+    });
+
+    it.each([999999, undefined])('returns undefined for registrar %p', (id) => {
+        expect(getRegistrarByIANAId(id)).toBeUndefined();
     });
 });

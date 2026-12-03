@@ -15,10 +15,11 @@ import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
+import { getZoneManagerDetails } from '@proton/shared/lib/domains/zoneManagerDetails';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
-import { DEFAULT_REGISTRAR_ID, KNOWN_REGISTRARS, getRegistrarByIANAId } from '../../domains';
+import { DEFAULT_REGISTRAR, DEFAULT_REGISTRAR_ID, KNOWN_REGISTRARS, getRegistrarByIANAId } from '../../domains';
 import { useProviderDomains } from '../../useProviderDomains';
 import type { StepComponentProps } from './MigrationSetup';
 
@@ -67,12 +68,14 @@ const StepDomain: FC<StepComponentProps> = ({ model, onNext }) => {
     // We pick the first id for each name, but always keep the currently selected id
     // so the value stays valid in the dropdown.
     const registrarOptions = (() => {
-        const byName = new Map<string, [number, { name: string; url?: string }]>();
-        for (const [id, data] of KNOWN_REGISTRARS) {
-            if (!byName.has(data.name) || id === model.domainRegistrarId) {
-                byName.set(data.name, [id, data]);
+        const byName = new Map<string, [number, { name: string }]>();
+        for (const [id, zoneManager] of KNOWN_REGISTRARS) {
+            const { name } = getZoneManagerDetails(zoneManager);
+            if (!byName.has(name) || id === model.domainRegistrarId) {
+                byName.set(name, [id, { name }]);
             }
         }
+        byName.set(DEFAULT_REGISTRAR.name, [DEFAULT_REGISTRAR_ID, DEFAULT_REGISTRAR]);
         return [...byName.values()];
     })();
 
