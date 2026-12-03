@@ -2686,6 +2686,10 @@
       ],
       "Total": [
         "Summa"
+      ],
+      "Total for ${ cycle } month": [
+        "Yhteensä ${ cycle } kuukaudeksi",
+        "Summa ${ cycle } kuukaudelle"
       ]
     },
     "Collapsible tooltip": {
@@ -9130,6 +9134,9 @@
       ],
       "Dismiss": [
         "Hylkää"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Tietojasi tuodaan tililtä ${ fromEmail }."
       ]
     },
     "info": {

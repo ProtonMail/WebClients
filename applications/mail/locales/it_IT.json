@@ -1589,8 +1589,7 @@
         "Considera attendibile"
       ],
       "Trust key": [
-        "Considera la chiave attendibile",
-        "Considera le chiavi affidabili"
+        "chiave attendibile"
       ],
       "Trust public key": [
         "Chiave pubblica attendibile"
@@ -1833,6 +1832,12 @@
       ],
       "Yes, it was me": [
         "Sì, ero io"
+      ],
+      "Go to my mailing lists": [
+        "Vai alle mie mailing list"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Apri in ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "action": {
@@ -10238,6 +10243,25 @@
       ],
       "View request": [
         "Visualizza richiesta"
+      ],
+      "Couldn't save": [
+        "Impossibile salvare"
+      ],
+      "Encrypted": [
+        "Crittografato"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Crittografia e salvataggio di ${ count } file in ${ DRIVE_SHORT_APP_NAME } in corso. L'operazione continuerà anche se lasci quest'email.",
+        "Crittografia e salvataggio di ${ count } file in ${ DRIVE_SHORT_APP_NAME } in corso. L'operazione continuerà anche se lasci quest'email."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Crittografia e salvataggio di ${ DRIVE_SHORT_APP_NAME } file in corso. L'operazione continuerà anche se lasci quest'email."
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Salvato in ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Caricamento di ${ announced.name } in ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "info": {
@@ -12121,6 +12145,14 @@
       ],
       "More usage": [
         "Ulteriori utilizzi"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accesso all'API, con ${ credits } credito al mese",
+        "Accesso all'API, con ${ credits } crediti al mese"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accesso all'API, con ${ credits } credito al mese per utente",
+        "Accesso all'API, con ${ credits } crediti al mese per utente"
       ]
     },
     "lumo_2026: Info": {
@@ -12354,6 +12386,10 @@
       ],
       "How to import emails from Yahoo": [
         "Come importare le email da Yahoo"
+      ],
+      "Re-sign contact": [
+        "Firma nuovamente il contatto",
+        "Firma nuovamente i contatti"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -14361,6 +14397,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Qualcosa è andato storto. La verifica di Google Pay non è riuscita."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Si è verificato un errore. Verifica di ${ IDEAL_WERO_BRAND_NAME } non riuscita."
       ]
     },
     "Payments.iDEAL": {
@@ -15849,6 +15888,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Il piano è stato acquistato dall'app per iOS. Per modificare il piano o aggiornare le informazioni di pagamento devi farlo attraverso l'Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Per l'App Store di Apple: accedi al tuo account App Store di Apple, quindi seleziona ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Per Google Play: accedi al tuo account Play Store, quindi premi ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestisci i tuoi abbonamenti su Google Play e sull'App Store di Apple"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "I tuoi piani sono stati acquistati tramite le app per Android e iOS. Pertanto, per modificare i tuoi piani o aggiornare i dati di pagamento, dovrai accedere allo store che hai utilizzato per ciascun piano."
       ]
     },
     "subscription downgrading info": {
@@ -17900,6 +17951,10 @@
       ],
       "Sign-in blocked": [
         "Accesso bloccato"
+      ],
+      "Insert image": [
+        "Inserisci immagine",
+        "Inserisci immagini"
       ]
     },
     "Title header for keys table": {
@@ -18730,6 +18785,12 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Effettua l'upgrade a ${ passBasicPlanTitle }"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "chiave attendibile",
+        "chiavi attendibili"
       ]
     }
   }

@@ -1760,6 +1760,12 @@
       ],
       "Special Offer": [
         "특별 제안"
+      ],
+      "Go to my mailing lists": [
+        "메일링 리스트로 이동"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME }에서 열기"
       ]
     },
     "action": {
@@ -9676,6 +9682,21 @@
       ],
       "${ currentStep } of ${ steps }": [
         "${ steps }단계 중 ${ currentStep }단계"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "질문에 따라 AI 어시스턴트가 상담원에게 연결하기 전에 추가 정보를 요청하거나 해결 방법을 안내할 수 있습니다. ${ learnMoreLink }"
+      ],
+      "Couldn't save": [
+        "저장하지 못했습니다"
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "${ DRIVE_SHORT_APP_NAME }에 암호화하여 저장하는 중입니다. 이 이메일을 나가도 계속됩니다."
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME }에 저장했습니다"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ announced.name } 파일을 ${ DRIVE_SHORT_APP_NAME }에 업로드하고 있습니다"
       ]
     },
     "info": {

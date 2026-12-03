@@ -1832,6 +1832,12 @@
       ],
       "Yes, it was me": [
         "Ναι, ήμουν εγώ"
+      ],
+      "Go to my mailing lists": [
+        "Μετάβαση στις λίστες αλληλογραφίας μου"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Άνοιγμα σε ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "action": {
@@ -10237,6 +10243,28 @@
       ],
       "Importing your data from ${ fromEmail }.": [
         "Γίνεται εισαγωγή δεδομένων από ${ fromEmail }."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Με βάση το ερώτημά σας, ένας βοηθός Τεχνητής Νοημοσύνης μπορεί να σας ζητήσει περισσότερες πληροφορίες ή να σας παράσχει μια λύση πριν σας μεταφέρει σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
+      "Couldn't save": [
+        "Αδυναμία αποθήκευσης"
+      ],
+      "Encrypted": [
+        "Κρυπτογραφημένο"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Κρυπτογράφηση και αποθήκευση ${ count } αρχείου στο ${ DRIVE_SHORT_APP_NAME }. Η διαδικασία θα συνεχιστεί ακόμα κι αν αποχωρήσετε από αυτό το ηλεκτρονικό μήνυμα.",
+        "Κρυπτογράφηση και αποθήκευση ${ count } αρχείων στο ${ DRIVE_SHORT_APP_NAME }. Η διαδικασία θα συνεχιστεί ακόμα κι αν αποχωρήσετε από αυτό το ηλεκτρονικό μήνυμα."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Κρυπτογράφηση και αποθήκευση στο ${ DRIVE_SHORT_APP_NAME }. Η διαδικασία θα συνεχιστεί ακόμα κι αν αποχωρήσετε από αυτό το ηλεκτρονικό μήνυμα."
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Αποθηκεύτηκε στο ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Μεταφόρτωση του ${ announced.name } στο ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "info": {
@@ -12120,6 +12148,14 @@
       ],
       "More usage": [
         "Περισσότερη χρήση"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις τον μήνα"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση ανά χρήστη τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις ανά χρήστη τον μήνα"
       ]
     },
     "lumo_2026: Info": {
@@ -12353,6 +12389,10 @@
       ],
       "How to import emails from Yahoo": [
         "Πώς να εισάγετε email από το Yahoo"
+      ],
+      "Re-sign contact": [
+        "Επανυπογραφή επαφής",
+        "Επανυπογραφή επαφών"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12997,6 +13037,9 @@
       "${ n } device": [
         "${ n } συσκευή",
         "${ n } συσκευές"
+      ],
+      "Unlimited items": [
+        "Απεριόριστα στοιχεία"
       ]
     },
     "new_plans: feature highlight": {
@@ -14357,6 +14400,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Κάτι πήγε στραβά. Η επαλήθευση του Google Pay απέτυχε."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Κάτι πήγε στραβά. Η επαλήθευση του ${ IDEAL_WERO_BRAND_NAME } απέτυχε."
       ]
     },
     "Payments.iDEAL": {
@@ -15845,6 +15891,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Το πλάνο σας αγοράστηκε χρησιμοποιώντας μια εφαρμογή iOS. Επομένως, για να κάνετε αλλαγές στο πλάνο σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Για το Apple App Store: συνδεθείτε στον λογαριασμό σας στο Apple App Store και, στη συνέχεια, επιλέξτε ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Για το Google Play: συνδεθείτε στον λογαριασμό σας στο Play Store και, στη συνέχεια, πατήστε ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Διαχειριστείτε τις συνδρομές σας στο Google Play και στο Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Τα πλάνα σας αγοράστηκαν μέσω των εφαρμογών για Android και iOS. Επομένως, για να κάνετε αλλαγές στα πλάνα σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο κατάστημα που χρησιμοποιήσατε για το κάθε πλάνο."
       ]
     },
     "subscription downgrading info": {
@@ -17896,6 +17954,10 @@
       ],
       "Sign-in blocked": [
         "Η σύνδεση αποκλείστηκε"
+      ],
+      "Insert image": [
+        "Εισαγωγή εικόνας",
+        "Εισαγωγή εικόνων"
       ]
     },
     "Title header for keys table": {
@@ -18726,6 +18788,12 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Υποβάθμιση σε ${ passBasicPlanTitle }"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Κλειδί Εμπιστοσύνης",
+        "Κλειδιά Εμπιστοσύνης"
       ]
     }
   }

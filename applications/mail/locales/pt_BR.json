@@ -1589,8 +1589,7 @@
         "Confiar"
       ],
       "Trust key": [
-        "Chave de confiança",
-        "Chaves de confiança"
+        "Chave de confiança"
       ],
       "Trust public key": [
         "Confiar na chave pública"
@@ -1833,6 +1832,12 @@
       ],
       "Yes, it was me": [
         "Sim, era eu"
+      ],
+      "Go to my mailing lists": [
+        "Ir para minhas listas de e-mails"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Abrir no ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "action": {
@@ -4441,7 +4446,7 @@
         "Faça upgrade para obter ${ activatePmUser } para um endereço de e-mail mais curto e fácil de lembrar, além do seu atual."
       ],
       "Use ${ MAIL_APP_NAME } to sign in to online services since, unlike other email providers, we will never track your data and share it with third parties.": [
-        "Use ${ MAIL_APP_NAME } para fazer login em serviços on-line, pois, diferentemente de outros provedores de e-mail, nunca rastrearemos seus dados e nem os compartilharemos com terceiros."
+        "Use ${ MAIL_APP_NAME } para início de sessão em serviços on-line, pois, diferentemente de outros provedores de e-mail, nunca rastrearemos seus dados e nem os compartilharemos com terceiros."
       ],
       "Use Drag and Drop to rank merging priority between contacts. Uncheck the contacts you do not want to merge.": [
         "Arraste e solte para classificar a prioridade de mesclagem dos contatos. Desmarque os contatos que você não deseja mesclar."
@@ -9597,13 +9602,13 @@
         "Faça upgrade para ${ plan } para desbloquear"
       ],
       "Upgrade to add more addresses to your account.": [
-        "Atualize para adicionar mais endereços à sua conta."
+        "Faça upgrade para adicionar mais endereços à sua conta."
       ],
       "Upgrade to automatically delete messages that have been in Trash or Spam for more than 30 days.": [
         "Faça upgrade para excluir automaticamente mensagens que estão na Lixeira ou no Spam por mais de 30 dias."
       ],
       "Upgrade to create more folders, filters, and addresses.": [
-        "Atualize para criar mais pastas, filtros e endereços."
+        "Faça upgrade para criar mais pastas, filtros e endereços."
       ],
       "Upgrade to keep your ${ planTitle } benefits.": [
         "Faça upgrade para manter seus benefícios ${ planTitle }."
@@ -9621,13 +9626,13 @@
         "Faça upgrade para enviar e-mails para grupos de contato com facilidade."
       ],
       "Upgrade to support a privacy-first internet.": [
-        "Atualize para oferecer suporte a uma Internet que prioriza a privacidade."
+        "Faça upgrade para oferecer suporte a uma internet que prioriza a privacidade."
       ],
       "Upgrade to support our mission of privacy for all.": [
         "Faça upgrade para apoiar nossa missão de privacidade para todos."
       ],
       "Upgrade to support privacy and get more features.": [
-        "Atualize para oferecer suporte à privacidade e obter mais recursos."
+        "Faça upgrade para oferecer suporte à privacidade e obter mais recursos."
       ],
       "Upgrade to unlock premium features.": [
         "Faça upgrade para desbloquear recursos premium."
@@ -10207,10 +10212,10 @@
         "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
       ],
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
-        "Um novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação."
+        "Um novo início de sessão na sua conta da ${ BRAND_NAME } precisa da sua aprovação."
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
-        "Uma tentativa de login na sua conta ${ BRAND_NAME } foi feita usando sua senha. Confirme que foi você para continuar."
+        "Uma tentativa de início de sessão na sua conta da ${ BRAND_NAME } foi feita usando sua senha. Confirme que foi você para continuar."
       ],
       "Changed your mind? Find it under ${ unsubscribedLink }.": [
         "Mudou de ideia? Encontre em ${ unsubscribedLink }."
@@ -10219,25 +10224,44 @@
         "Importando seus dados de ${ fromEmail }."
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Não há detalhes de dispositivo ou localização disponíveis para este login. Só confirme se você estiver fazendo login agora."
+        "Não há detalhes de dispositivo ou localização disponíveis para este início de sessão. Só confirme se você estiver iniciado a sessão agora."
       ],
       "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
         "Nosso assistente de IA pode coletar informações suas e oferecer soluções rápidas, quando possível, antes de encaminhar sua solicitação a um atendente humano. ${ learnMoreLink }"
       ],
       "Sign-in approved": [
-        "Login aprovado"
+        "Início de sessão aprovado"
       ],
       "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
         "Como outra pessoa pode saber sua senha, altere-a agora e ${ reviewSessions } para garantir que ninguém mais tenha acesso."
       ],
       "This sign-in request is no longer pending": [
-        "Esta solicitação de login não está mais pendente"
+        "Esta solicitação de início de sessão não está mais pendente"
       ],
       "Unknown app": [
         "Aplicativo desconhecido"
       ],
       "View request": [
         "Ver solicitação"
+      ],
+      "Couldn't save": [
+        "Não foi possível salvar"
+      ],
+      "Encrypted": [
+        "Criptografado"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Criptografando e salvando ${ count } arquivo no ${ DRIVE_SHORT_APP_NAME }. Isso continuará mesmo que você saia deste e-mail.",
+        "Criptografando e salvando ${ count } arquivos no ${ DRIVE_SHORT_APP_NAME }. Isso continuará mesmo que você saia deste e-mail."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Criptografando e salvando no ${ DRIVE_SHORT_APP_NAME }. Isso continuará mesmo que você saia deste e-mail."
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Salvado no ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Enviando ${ announced.name } para o ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "info": {
@@ -12072,10 +12096,10 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2x o uso Basic"
+        "2x o uso do plano Basic"
       ],
       "5x Plus usage": [
-        "5x uso do Plus"
+        "5x o uso do plano Plus"
       ],
       "Everything in Basic, and:": [
         "Tudo do plano básico e e:"
@@ -12354,6 +12378,10 @@
       ],
       "How to import emails from Yahoo": [
         "Como importar e-mails do Yahoo"
+      ],
+      "Re-sign contact": [
+        "Assinar contato novamente",
+        "Assinar contatos novamente"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -14367,6 +14395,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Ocorreu um erro. A verificação do Google Pay falhou."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Algo deu errado. A verificação pelo ${ IDEAL_WERO_BRAND_NAME } falhou."
       ]
     },
     "Payments.iDEAL": {
@@ -15855,6 +15886,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Seu plano foi adquirido usando um aplicativo para iOS. Portanto, para fazer alterações em seu plano ou atualizar seus detalhes de pagamento, você precisará acessar a Apple App Store."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Para Google Play: basta iniciar sessão na sua conta da Play Store e pressionar ${ subscriptions }."
       ]
     },
     "subscription downgrading info": {
@@ -17902,10 +17936,14 @@
         "Sua caixa de entrada ficou mais leve"
       ],
       "Are you trying to sign in?": [
-        "Você está tentando fazer login?"
+        "Você está tentando iniciar sessão?"
       ],
       "Sign-in blocked": [
-        "Login bloqueado"
+        "Início de sessão bloqueado"
+      ],
+      "Insert image": [
+        "Inserir imagem",
+        "Inserir imagens"
       ]
     },
     "Title header for keys table": {
@@ -18736,6 +18774,12 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Fazer o downgrade para o ${ passBasicPlanTitle }"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Chave de confiança",
+        "Chaves de confiança"
       ]
     }
   }
