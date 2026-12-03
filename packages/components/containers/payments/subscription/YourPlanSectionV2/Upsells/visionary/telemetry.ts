@@ -10,7 +10,9 @@ export type VisionaryUpsellCta =
     | 'discover_visionary'
     | 'discover_unlimited_card'
     | 'compare_plans_visionary_window'
-    | 'compare_plans_unlimited_window';
+    | 'compare_plans_unlimited_window'
+    | 'upgrade_visionary_window'
+    | 'upgrade_unlimited_window';
 
 export const sendVisionaryUpsellCtaClick = ({
     api,
