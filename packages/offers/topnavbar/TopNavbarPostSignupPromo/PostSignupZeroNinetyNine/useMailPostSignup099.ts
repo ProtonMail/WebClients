@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { FeatureCode } from '@proton/features/interface';
@@ -18,7 +18,7 @@ import { shouldOpenZeroNinetyNineOffer } from './zeroNinetyNineOfferState';
 export const useMailPostSignup099 = (): OfferHookReturnValue => {
     const protonConfig = useConfig();
     const [user, userLoading] = useUser();
-    const [subscription, subscriptionLoading] = useSubscription();
+    const [subscriptions = [], subscriptionsLoading] = useAllSubscriptions();
 
     // The offer should not be opened if the user has selected a conversation / message.
     // Only when in the root of a folder, regardless of the folder
@@ -47,12 +47,12 @@ export const useMailPostSignup099 = (): OfferHookReturnValue => {
             !hideOffer?.Value &&
             getIsUserEligibleForZeroNinetyNine({
                 user,
-                subscription,
+                subscriptions,
                 protonConfig,
                 parentApp,
                 offerStartDateTimeStamp: offerState?.Value?.offerStartDate ?? 0,
             }),
-        isLoading: !!(userLoading || subscriptionLoading || offerStateLoading || hideOfferLoading),
+        isLoading: !!(userLoading || subscriptionsLoading || offerStateLoading || hideOfferLoading),
         openSpotlight: isNotInFolder && shouldOpenZeroNinetyNineOffer(offerState?.Value) && !isDomBusy,
     };
 };

@@ -1,8 +1,8 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import useFeature from '@proton/features/useFeature';
-import { isPaidSubscription } from '@proton/payments/core/type-guards';
 import { domIsBusy } from '@proton/shared/lib/busy/busy';
 
+import { findSubscriptionWithPlan } from '../../common/helpers/eligibilityChecks';
 import type { OfferHookReturnValue } from '../../common/helpers/interface';
 import type { SupportedPlans } from '../helpers/interface';
 import { shouldOpenReminder } from '../helpers/paidUserNudgeHelper';
@@ -14,7 +14,8 @@ interface Props {
 }
 
 export const usePaidUsersNudge = ({ plan }: Props): OfferHookReturnValue => {
-    const [subscription, subscriptionLoading] = useSubscription();
+    const [subscriptions = [], subscriptionsLoading] = useAllSubscriptions();
+    const subscription = findSubscriptionWithPlan([paidConfig[plan].currentPlan], subscriptions);
 
     const { feature } = useFeature<number>(paidConfig[plan].offerTimestampFlag);
 
@@ -33,13 +34,12 @@ export const usePaidUsersNudge = ({ plan }: Props): OfferHookReturnValue => {
         };
     }
 
-    const shouldShowReminder =
-        isPaidSubscription(subscription) && shouldOpenReminder(subscription.CreateTime, feature?.Value ?? 0);
+    const shouldShowReminder = shouldOpenReminder(subscription.CreateTime, feature?.Value ?? 0);
     const isDomBusy = domIsBusy();
 
     return {
         isEligible,
-        isLoading: subscriptionLoading,
+        isLoading: subscriptionsLoading,
         openSpotlight: !isDomBusy && shouldShowReminder,
     };
 };

@@ -1,7 +1,7 @@
 import { subDays } from 'date-fns';
 import type { Mock } from 'vitest';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import useFeature from '@proton/features/useFeature';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
@@ -14,18 +14,9 @@ import { HIDE_OFFER } from '../helpers/interface';
 import { paidConfig } from '../monthlyPaidUserNudgeConfig';
 import { useMonthlyUpsellEligibility } from './useMonthlyUpsellEligibility';
 
-vi.mock('@proton/account/subscription/hooks');
-vi.mock('@proton/payments-hooks/react-extensions/useMultiSubscriptionContext', async () => {
-    const { buildMultiSubscriptionContextFromSubscription } = await vi.importActual<any>(
-        '@proton/payments/testing/buildMultiSubscriptionContext'
-    );
-    const subscriptionHooks = await import('@proton/account/subscription/hooks');
-    return {
-        useMultiSubscriptionContext: () =>
-            buildMultiSubscriptionContextFromSubscription((subscriptionHooks.useSubscription as Mock)()[0]),
-    };
-});
-const mockUseSubscription = useSubscription as Mock;
+vi.mock('@proton/account/allSubscriptions/hooks');
+const mockUseAllSubscriptions = useAllSubscriptions as Mock;
+const mockSubscriptions = (subscriptions: object[]) => mockUseAllSubscriptions.mockReturnValue([subscriptions, false]);
 
 vi.mock('@proton/features/useFeature');
 const mockUseFeature = useFeature as Mock;
@@ -67,7 +58,7 @@ describe('Mail Paid user nudge', () => {
     });
 
     afterEach(() => {
-        mockUseSubscription.mockClear();
+        mockUseAllSubscriptions.mockClear();
         mockUseFeature.mockClear();
         mockUseConfig.mockClear();
         mockUseFlag.mockClear();
@@ -75,7 +66,7 @@ describe('Mail Paid user nudge', () => {
 
     describe('Short return tests', () => {
         it('Should return false if the user hid the offer', () => {
-            mockUseSubscription.mockReturnValue([defaultSubscription]);
+            mockSubscriptions([defaultSubscription]);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
             mockUseFeature.mockReturnValue(featureHidden);
@@ -91,7 +82,7 @@ describe('Mail Paid user nudge', () => {
         });
 
         it('Should return false since the kill switch is enabled', () => {
-            mockUseSubscription.mockReturnValue([defaultSubscription]);
+            mockSubscriptions([defaultSubscription]);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(true);
             mockUseFeature.mockReturnValue(featureEnabled);
@@ -107,7 +98,7 @@ describe('Mail Paid user nudge', () => {
         });
 
         it('Should return false since the subscription is empty', () => {
-            mockUseSubscription.mockReturnValue([null]);
+            mockSubscriptions([]);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
             mockUseFeature.mockReturnValue(featureEnabled);
@@ -123,7 +114,7 @@ describe('Mail Paid user nudge', () => {
         });
 
         it('Should return false if the app is not in allow list', () => {
-            mockUseSubscription.mockReturnValue([null]);
+            mockSubscriptions([]);
             mockUseConfig.mockReturnValue({
                 APP_NAME: APPS.PROTONDRIVE,
             });
@@ -143,7 +134,7 @@ describe('Mail Paid user nudge', () => {
 
     describe('Valid app tests', () => {
         it('Should return false because the app is not valid', () => {
-            mockUseSubscription.mockReturnValue([defaultSubscription]);
+            mockSubscriptions([defaultSubscription]);
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseFlag.mockReturnValue(false);
             mockUseConfig.mockReturnValue({
@@ -161,7 +152,7 @@ describe('Mail Paid user nudge', () => {
         });
 
         it('Should return true because the app is valid', () => {
-            mockUseSubscription.mockReturnValue([defaultSubscription]);
+            mockSubscriptions([defaultSubscription]);
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseFlag.mockReturnValue(false);
             mockUseConfig.mockReturnValue({
@@ -184,7 +175,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
-            mockUseSubscription.mockReturnValue([
+            mockSubscriptions([
                 {
                     CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.YEARLY,
@@ -206,7 +197,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
-            mockUseSubscription.mockReturnValue([
+            mockSubscriptions([
                 {
                     CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
@@ -229,7 +220,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
-            mockUseSubscription.mockReturnValue([
+            mockSubscriptions([
                 {
                     CreateTime: subDays(today.getTime(), 2).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
@@ -252,7 +243,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
-            mockUseSubscription.mockReturnValue([
+            mockSubscriptions([
                 {
                     CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
@@ -276,7 +267,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
-            mockUseSubscription.mockReturnValue([
+            mockSubscriptions([
                 {
                     CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
@@ -299,7 +290,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
-            mockUseSubscription.mockReturnValue([
+            mockSubscriptions([
                 {
                     CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
@@ -322,7 +313,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
-            mockUseSubscription.mockReturnValue([
+            mockSubscriptions([
                 {
                     CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
@@ -353,7 +344,7 @@ describe('Mail Paid user nudge', () => {
                 mockUseFeature.mockReturnValue(featureEnabled);
                 mockUseConfig.mockReturnValue(defaultConfigMail);
                 mockUseFlag.mockReturnValue(false);
-                mockUseSubscription.mockReturnValue([
+                mockSubscriptions([
                     {
                         CreateTime: createTime,
                         PeriodStart: periodStart,
@@ -388,7 +379,7 @@ describe('Mail Paid user nudge', () => {
             mockUseFeature.mockReturnValue(featureEnabled);
             mockUseConfig.mockReturnValue(defaultConfigMail);
             mockUseFlag.mockReturnValue(false);
-            mockUseSubscription.mockReturnValue([
+            mockSubscriptions([
                 {
                     CreateTime: subDays(today.getTime(), 6).getTime() / 1000,
                     Cycle: CYCLE.MONTHLY,
@@ -405,6 +396,53 @@ describe('Mail Paid user nudge', () => {
                     eligiblePlan: paidConfig[PLANS.MAIL].currentPlan,
                 })
             ).toBe(true);
+        });
+    });
+
+    describe('Several subscriptions', () => {
+        const mailProps = {
+            allowedApps: paidConfig[PLANS.MAIL].allowedApps,
+            offerTimestampFlag: paidConfig[PLANS.MAIL].offerTimestampFlag,
+            offerDisabledFlag: paidConfig[PLANS.MAIL].offerDisabledFlag,
+            eligiblePlan: paidConfig[PLANS.MAIL].currentPlan,
+        };
+
+        const monthlySubscription = (
+            plan: PLANS,
+            daysAgo: number,
+            External = SubscriptionPlatform.Default
+        ): Partial<Subscription> => ({
+            CreateTime: subDays(today.getTime(), daysAgo).getTime() / 1000,
+            Cycle: CYCLE.MONTHLY,
+            Plans: [{ Name: plan }] as Subscription['Plans'],
+            External,
+        });
+
+        beforeEach(() => {
+            mockUseFeature.mockReturnValue(featureEnabled);
+            mockUseConfig.mockReturnValue(defaultConfigMail);
+            mockUseFlag.mockReturnValue(false);
+        });
+
+        it('Should read the Mail Plus subscription when Lumo Plus is listed first', () => {
+            mockSubscriptions([monthlySubscription(PLANS.LUMO, 20), monthlySubscription(PLANS.MAIL, 6)]);
+
+            expect(useMonthlyUpsellEligibility(mailProps)).toBe(true);
+        });
+
+        it('Should take the window from the Mail Plus subscription, not from Lumo Plus', () => {
+            mockSubscriptions([monthlySubscription(PLANS.LUMO, 6), monthlySubscription(PLANS.MAIL, 20)]);
+
+            expect(useMonthlyUpsellEligibility(mailProps)).toBe(false);
+        });
+
+        it('Should return false for an iOS Mail Plus subscription next to a web Lumo Plus subscription', () => {
+            mockSubscriptions([
+                monthlySubscription(PLANS.MAIL, 6, SubscriptionPlatform.iOS),
+                monthlySubscription(PLANS.LUMO, 6),
+            ]);
+
+            expect(useMonthlyUpsellEligibility(mailProps)).toBe(false);
         });
     });
 });

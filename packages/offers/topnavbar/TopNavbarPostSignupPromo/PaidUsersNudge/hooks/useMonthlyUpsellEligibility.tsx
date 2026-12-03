@@ -1,17 +1,15 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import type { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
-import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { CYCLE, type PLANS } from '@proton/payments/core/constants';
-import { hasMigrationDiscount } from '@proton/payments/core/subscription/helpers';
-import { canModify } from '@proton/payments/core/subscription/purchase-eligibility';
-import { isPaidSubscription } from '@proton/payments/core/type-guards';
+import { hasMigrationDiscount, isManagedExternally } from '@proton/payments/core/subscription/helpers';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
 import { APPS } from '@proton/shared/lib/constants';
 import type { FeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { findSubscriptionWithPlan } from '../../common/helpers/eligibilityChecks';
 import { HIDE_OFFER } from '../helpers/interface';
 import { getSubscriptionAge, isInWindow } from '../helpers/paidUserNudgeHelper';
 
@@ -29,8 +27,8 @@ export const useMonthlyUpsellEligibility = ({
     offerTimestampFlag,
 }: Props): boolean => {
     const config = useConfig();
-    const [subscription] = useSubscription();
-    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const [subscriptions = []] = useAllSubscriptions();
+    const subscription = findSubscriptionWithPlan([eligiblePlan], subscriptions);
     const isNudgeDisabled = useFlag(offerDisabledFlag);
 
     const { feature } = useFeature<number>(offerTimestampFlag);
@@ -45,21 +43,19 @@ export const useMonthlyUpsellEligibility = ({
         allowedApps.has(config?.APP_NAME) ||
         (config?.APP_NAME === APPS.PROTONACCOUNT && allowedApps.has(parentApp ?? ''));
 
-    const isMonthlyBilled = subscription?.Cycle === CYCLE.MONTHLY;
+    const isMonthlyBilled = subscription.Cycle === CYCLE.MONTHLY;
     const isNextSubscriptionYearly = subscription.UpcomingSubscription?.Cycle === CYCLE.YEARLY;
 
-    const isEligiblePlan = !!subscription.Plans?.some(({ Name }) => Name === eligiblePlan);
     const isMigratedUser = hasMigrationDiscount(subscription);
 
-    const canModifySubscription = canModify(multiSubscriptionContext);
-    const isInEligbilityWindow = isPaidSubscription(subscription) && isInWindow(getSubscriptionAge(subscription));
+    const isWebSubscription = !isManagedExternally(subscription);
+    const isInEligbilityWindow = isInWindow(getSubscriptionAge(subscription));
 
     return (
         isValidApp &&
         isMonthlyBilled &&
-        isEligiblePlan &&
         isInEligbilityWindow &&
-        canModifySubscription &&
+        isWebSubscription &&
         !isMigratedUser &&
         !isNextSubscriptionYearly
     );

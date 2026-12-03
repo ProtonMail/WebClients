@@ -1,8 +1,7 @@
 import { addDays, differenceInDays, differenceInHours, fromUnixTime } from 'date-fns';
 import { startOfDay } from 'date-fns/startOfDay';
 
-import type { MaybeFreeSubscription } from '@proton/payments/core/subscription/helpers';
-import { isPaidSubscription } from '@proton/payments/core/type-guards';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 
 import { HIDE_OFFER, OfferDuration, ReminderCoupons, ReminderDates, ReminderMaxHours } from './interface';
 
@@ -91,8 +90,8 @@ export const getWindowEndDate = (subscriptionAge: number) => {
  * Days since the subscription was created. It is based on `CreateTime` and not `PeriodStart`, since the latter is
  * reset at every renewal and a monthly subscription would never reach the later windows.
  */
-export const getSubscriptionAge = (subscription: MaybeFreeSubscription) => {
-    return differenceInDays(Date.now(), fromUnixTime(isPaidSubscription(subscription) ? subscription.CreateTime : 0));
+export const getSubscriptionAge = (subscription: Subscription) => {
+    return differenceInDays(Date.now(), fromUnixTime(subscription.CreateTime));
 };
 
 /**
