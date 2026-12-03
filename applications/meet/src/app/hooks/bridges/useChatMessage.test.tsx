@@ -528,6 +528,35 @@ describe('useChatMessage', () => {
         );
     });
 
+    describe('chat file sharing off', () => {
+        beforeEach(() => {
+            useFlagMock.mockImplementation((name: string) => name !== 'MeetChatFileSharing');
+        });
+
+        it('should refuse an attachment and still send a caption-only message', async () => {
+            const room = createMockRoom();
+            useRoomContextMock.mockReturnValue(room);
+
+            const store = createStore();
+            const composeChatMessage = vi.fn().mockResolvedValue(composeResult({ text: 'Hello' }));
+            const client = createMeetCoreClient({ composeChatMessage });
+
+            const { result } = renderHook(() => useChatMessage(), { wrapper: createWrapper(store, client) });
+
+            let withAttachment: boolean | undefined;
+            let captionOnly: boolean | undefined;
+            await act(async () => {
+                withAttachment = await result.current.sendMessage('Here is the deck', undefined, ATTACHMENT);
+                captionOnly = await result.current.sendMessage('Hello');
+            });
+
+            expect(withAttachment).toBe(false);
+            expect(captionOnly).toBe(true);
+            expect(composeChatMessage).toHaveBeenCalledTimes(1);
+            expect(composeChatMessage).toHaveBeenCalledWith('Hello', undefined, undefined, undefined);
+        });
+    });
+
     describe('discardMessage', () => {
         beforeEach(() => {
             useFlagMock.mockReturnValue(true);

@@ -21,6 +21,7 @@ import {
     setSortedParticipantIdentities,
     sortedParticipantsReducer,
 } from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
+import { meetUserReducer } from '@proton/meet/store/slices/userSlice';
 import { getMentionToken } from '@proton/meet/utils/mentions/mentionToken';
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
 
@@ -83,6 +84,7 @@ const createMockStore = () => {
             ...chatAndReactionsReducer,
             ...participantsReducer,
             ...sortedParticipantsReducer,
+            ...meetUserReducer,
         },
     });
 
@@ -108,6 +110,7 @@ const createLargeMeetingStore = (participantCount: number) => {
             ...chatAndReactionsReducer,
             ...participantsReducer,
             ...sortedParticipantsReducer,
+            ...meetUserReducer,
         },
     });
 
@@ -244,7 +247,7 @@ describe('ChatMessage', () => {
         await type('Test message');
         await user.click(screen.getByRole('button', { name: 'Send an encrypted message' }));
 
-        expect(onMessageSend).toHaveBeenCalledWith('Test message');
+        expect(onMessageSend).toHaveBeenCalledWith('Test message', undefined);
     });
 
     it('clears message after sending via button click', async () => {
@@ -279,7 +282,7 @@ describe('ChatMessage', () => {
         await type('Test message');
         await user.keyboard('{Enter}');
 
-        expect(onMessageSend).toHaveBeenCalledWith('Test message');
+        expect(onMessageSend).toHaveBeenCalledWith('Test message', undefined);
         expect(getValue()).toBe('');
     });
 
@@ -307,7 +310,7 @@ describe('ChatMessage', () => {
 
         await user.click(screen.getByRole('button', { name: 'Send an encrypted message' }));
 
-        expect(onMessageSend).toHaveBeenCalledWith('Line 1\nLine 2');
+        expect(onMessageSend).toHaveBeenCalledWith('Line 1\nLine 2', undefined);
     });
 
     it('maintains focus on the composer after sending message via Enter', async () => {
@@ -335,7 +338,7 @@ describe('ChatMessage', () => {
         await type('First');
         await user.keyboard('{Enter}');
 
-        expect(onMessageSend).toHaveBeenCalledWith('First');
+        expect(onMessageSend).toHaveBeenCalledWith('First', undefined);
 
         expect(getValue()).toBe('');
 
@@ -358,7 +361,7 @@ describe('ChatMessage', () => {
 
         await act(async () => {});
 
-        expect(onMessageSend).toHaveBeenCalledWith('Test message');
+        expect(onMessageSend).toHaveBeenCalledWith('Test message', undefined);
         expect(getValue()).toBe('Test message');
     });
 
@@ -627,7 +630,7 @@ describe('ChatMessage', () => {
             await type('there');
             await user.keyboard('{Enter}');
 
-            expect(onMessageSend).toHaveBeenCalledWith(`hey ${ALICE_TOKEN} there`);
+            expect(onMessageSend).toHaveBeenCalledWith(`hey ${ALICE_TOKEN} there`, undefined);
         });
 
         it('does not send the message when Enter accepts a suggestion', async () => {
@@ -641,7 +644,7 @@ describe('ChatMessage', () => {
 
             await user.keyboard('{Enter}');
 
-            expect(onMessageSend).toHaveBeenCalledWith(`hey ${ALICE_TOKEN} `);
+            expect(onMessageSend).toHaveBeenCalledWith(`hey ${ALICE_TOKEN} `, undefined);
         });
 
         it('moves the highlight with the arrow keys', async () => {
@@ -864,7 +867,7 @@ describe('ChatMessage', () => {
 
             await act(async () => {});
 
-            expect(onMessageSend).toHaveBeenCalledWith('[lumo_emoji:rocket]');
+            expect(onMessageSend).toHaveBeenCalledWith('[lumo_emoji:rocket]', undefined);
             expect(within(getComposer()).getByRole('img', { name: 'Rocket' })).toBeInTheDocument();
             expect(getValue()).toBe('[lumo_emoji:rocket]');
         });

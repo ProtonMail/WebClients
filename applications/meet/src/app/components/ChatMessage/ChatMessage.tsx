@@ -1,3 +1,4 @@
+import type { ChangeEvent, ClipboardEvent, DragEvent, SyntheticEvent } from 'react';
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
@@ -9,12 +10,15 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Popper } from '@proton/atoms/Popper/Popper';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
 import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
+import { useAnnounce } from '@proton/components/components/liveAnnouncer/useAnnounce';
 import { getCharacterCountText } from '@proton/components/helpers/getCharacterCountText';
+import { getDrive } from '@proton/drive/sdk';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcEmoji } from '@proton/icons/icons/IcEmoji';
 import { IcMeetSend } from '@proton/icons/icons/IcMeetSend';
+import { IcPaperClip } from '@proton/icons/icons/IcPaperClip';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import {
     selectChatThreadReplyDraft,
@@ -26,12 +30,16 @@ import {
     selectLocalParticipantIdentity,
     selectParticipantName,
 } from '@proton/meet/store/slices/participants/participantsSlice';
+import { selectIsGuest } from '@proton/meet/store/slices/userSlice';
 import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import type { MeetChatAttachment } from '@proton/meet/types/types';
 import { splitMessageIntoMentionSegments } from '@proton/meet/utils/mentions/mentionToken';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
+import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
 import { CHAT_MESSAGE_MAX_LENGTH } from '../../constants';
+import { useChatAttachmentUpload } from '../../hooks/useChatAttachmentUpload';
 import { useParticipantDisplayColors } from '../../hooks/useParticipantDisplayColors';
 import { useStableCallback } from '../../hooks/useStableCallback';
 import { getParticipantInitials } from '../../utils/getParticipantInitials';
@@ -39,6 +47,7 @@ import { trimMessage } from '../../utils/trim-message';
 import { EmojiPicker } from '../EmojiPicker/EmojiPicker';
 import type { MentionInputHandle } from '../MentionInput/MentionInput';
 import { MentionInput } from '../MentionInput/MentionInput';
+import { ComposerAttachment } from './ComposerAttachment';
 import { useMobileEmojiPickerStyle } from './useMobileEmojiPickerPosition';
 
 import './ChatMessage.scss';
@@ -67,7 +76,7 @@ const LocalParticipantAvatar = () => {
 type ChatMessageVariant = 'default' | 'thread';
 
 interface ChatMessageProps {
-    onMessageSend: (message: string) => Promise<boolean>;
+    onMessageSend: (message: string, attachment?: MeetChatAttachment) => Promise<boolean>;
     /**
      * 'default' renders the full-width chat composer (with persisted draft).
      * 'thread' renders a compact reply field meant to be nested inside a thread.
@@ -135,6 +144,19 @@ export const ChatMessage = ({
 
     const dispatch = useMeetDispatch();
     const { createNotification } = useNotifications();
+
+    const isGuest = useMeetSelector(selectIsGuest);
+    const isNewChatHandling = useFlag('MeetNewChatHandling');
+    const isChatFileSharingEnabled = useFlag('MeetChatFileSharing');
+    const canAttach = isNewChatHandling && isChatFileSharingEnabled && !isGuest && !!getDrive();
+    const attachmentUpload = useChatAttachmentUpload(isThread ? `thread:${rootMessageId}` : 'main');
+    const attachmentState = attachmentUpload.state;
+    const announce = useAnnounce();
+    const attachmentToSend =
+        canAttach && attachmentState.status === 'uploaded' ? attachmentState.attachment : undefined;
+    const isAttachmentPending =
+        canAttach && (attachmentState.status === 'uploading' || attachmentState.status === 'failed');
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     const isMobileDevice = isMobile();
 
@@ -207,13 +229,18 @@ export const ChatMessage = ({
         };
     }, [dispatch, isThread]);
 
+    const canSend = (text: string) => !isAttachmentPending && (!!trimMessage(text) || !!attachmentToSend);
+
     const handleChatMessageSubmit = useStableCallback(async () => {
         const messageToSend = currentMessage.current;
-
-        // Flush the field before the send resolves so continued typing never joins the sent text.
+        const attachment = attachmentToSend && attachmentUpload.startSending();
         composerRef.current?.setValue('');
 
-        const result = await onMessageSend(messageToSend);
+        const result = await onMessageSend(messageToSend, attachment);
+
+        if (attachment) {
+            attachmentUpload.finishSending(result);
+        }
 
         if (result && splitMessageIntoMentionSegments(messageToSend).some(({ type }) => type === 'mention')) {
             sendMeetActionsEvent(TelemetryMeetActionsEvents.chat_mention_used);
@@ -227,7 +254,7 @@ export const ChatMessage = ({
     });
 
     const handleSubmit = useStableCallback(() => {
-        if (chatMessageLoading || !trimMessage(currentMessage.current)) {
+        if (chatMessageLoading || !canSend(currentMessage.current)) {
             return;
         }
 
@@ -253,6 +280,53 @@ export const ChatMessage = ({
         flushSync(() => setEmojiPickerOpen(false));
         composerRef.current?.focus();
     });
+
+    const attachFile = (file: File) => {
+        if (attachmentUpload.attach(file)) {
+            announce(c('Accessibility announcement').t`${file.name} attached`);
+        }
+    };
+
+    const handleAttachmentRemove = () => {
+        attachmentUpload.remove();
+        composerRef.current?.focus();
+    };
+
+    const handleAttachmentRetry = () => {
+        attachmentUpload.retry();
+        composerRef.current?.focus();
+    };
+
+    const handleFileInputChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        // Cleared so picking the same file again after removing it still fires a change.
+        event.target.value = '';
+
+        if (file) {
+            attachFile(file);
+        }
+    };
+
+    const attachDataTransferFile = (event: SyntheticEvent, files: FileList) => {
+        const file = files[0];
+
+        if (canAttach && file) {
+            event.preventDefault();
+            attachFile(file);
+        }
+    };
+
+    const handleComposerDragOver = (event: DragEvent<HTMLDivElement>) => {
+        if (canAttach && event.dataTransfer.types.includes('Files')) {
+            event.preventDefault();
+        }
+    };
+
+    const composerRowAttachmentProps = {
+        onPaste: (event: ClipboardEvent<HTMLDivElement>) => attachDataTransferFile(event, event.clipboardData.files),
+        onDragOver: handleComposerDragOver,
+        onDrop: (event: DragEvent<HTMLDivElement>) => attachDataTransferFile(event, event.dataTransfer.files),
+    };
 
     useEffect(() => {
         if (!emojiPickerOpen) {
@@ -330,6 +404,34 @@ export const ChatMessage = ({
         </Button>
     );
 
+    const attachButton = canAttach && (
+        <>
+            <Button
+                className="emoji-picker-button rounded-full w-custom h-custom p-0 flex items-center justify-center color-weak shrink-0 border"
+                onClick={() => fileInputRef.current?.click()}
+                style={{
+                    '--w-custom': buttonSize,
+                    '--h-custom': buttonSize,
+                }}
+                aria-label={c('Action').t`Attach a file`}
+                disabled={attachmentState.status !== 'idle' && attachmentState.status !== 'failed'}
+            >
+                <IcPaperClip size={isThread ? 4 : 5} className="block" />
+            </Button>
+            <input
+                ref={fileInputRef}
+                type="file"
+                hidden
+                data-testid="chat-attachment-input"
+                onChange={handleFileInputChange}
+            />
+        </>
+    );
+
+    const attachmentChip = canAttach && attachmentState.status !== 'idle' && attachmentState.status !== 'sending' && (
+        <ComposerAttachment state={attachmentState} onRemove={handleAttachmentRemove} onRetry={handleAttachmentRetry} />
+    );
+
     const sendButton = (
         <Button
             className="send-message-button rounded-full border-none w-custom h-custom p-0 flex items-center justify-center color-norm shrink-0"
@@ -340,7 +442,7 @@ export const ChatMessage = ({
             }}
             aria-label={isThread ? c('Action').t`Send reply` : c('Action').t`Send an encrypted message`}
             aria-busy={chatMessageLoading}
-            disabled={!trimMessage(message)}
+            disabled={!canSend(message)}
         >
             {chatMessageLoading ? (
                 <CircleLoader aria-hidden="true" className="color-norm w-4 h-4" />
@@ -396,13 +498,16 @@ export const ChatMessage = ({
                     </Button>
                 )}
                 <div className="flex flex-column gap-1 flex-1 min-w-0">
+                    {attachmentChip}
                     <div
                         ref={setComposerRowEl}
                         className="chat-message-thread-pill flex flex-nowrap items-center gap-2 min-w-0 rounded-full pl-2 pr-1"
+                        {...composerRowAttachmentProps}
                     >
                         <LocalParticipantAvatar />
                         {composer}
                         <div className="flex flex-nowrap items-center gap-1 shrink-0">
+                            {attachButton}
                             {emojiButton}
                             {sendButton}
                         </div>
@@ -422,9 +527,15 @@ export const ChatMessage = ({
                 style={{ '--left-custom': '0', '--w-custom': 'calc(100% + 2rem)' }}
             />
             <div className="flex flex-column gap-1 w-full px-1 pt-4">
-                <div ref={setComposerRowEl} className="flex flex-nowrap items-start gap-4 w-full">
+                {attachmentChip}
+                <div
+                    ref={setComposerRowEl}
+                    className="flex flex-nowrap items-start gap-4 w-full"
+                    {...composerRowAttachmentProps}
+                >
                     {composer}
                     <div className="flex flex-nowrap items-start gap-1 shrink-0 ml-1">
+                        {attachButton}
                         {emojiButton}
                         {sendButton}
                     </div>

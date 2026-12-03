@@ -6,7 +6,7 @@ import type { MeetChatAttachment } from '@proton/meet/types/types';
 import { DAY } from '@proton/shared/lib/constants';
 
 import { reportUnexpectedDriveError } from '../drive/driveErrors';
-import { resolveDriveFolderUid } from '../drive/driveFolder';
+import { findDriveFolderUidAtPath, resolveDriveFolderUid } from '../drive/driveFolder';
 import { toSendableShareUrl } from './attachmentLink';
 import { getChatFilesFolderUidStorageKey } from './chatFilesFolderStorageKey';
 
@@ -46,6 +46,88 @@ export const trashChatAttachment = async (nodeUid: string, report: ReportMeetErr
         }
     } catch (error) {
         reportUnexpectedDriveError(report, TRASH_ERROR_LABEL, error);
+    }
+};
+
+const TRASH_EXPIRED_ERROR_LABEL = 'Failed to trash expired chat attachments';
+
+/**
+ * Trashes the chat files whose share link has expired, so no message can still open them: unsent files a
+ * closed tab could not trash, and sent ones. A file without an expired link is the user's, not Meet's, and
+ * the folder is looked up by its path, so one the user renamed or moved is left alone.
+ */
+export const trashExpiredChatAttachments = async ({
+    signal,
+    report,
+}: {
+    signal: AbortSignal;
+    report: ReportMeetError;
+}) => {
+    try {
+        const drive = getDrive();
+        const folderUid = await findDriveFolderUidAtPath(CHAT_FILES_FOLDER_PATH, signal);
+
+        if (!folderUid) {
+            return;
+        }
+
+        const childUids: string[] = [];
+
+        for await (const uid of drive.iterateFolderChildrenNodeUids(folderUid, undefined, signal)) {
+            childUids.push(uid);
+        }
+
+        if (!childUids.length) {
+            return;
+        }
+
+        const linkedBefore = Date.now() - SHARE_LINK_LIFETIME_MS;
+        const linkedUids: string[] = [];
+
+        for await (const node of drive.iterateNodes(childUids, signal)) {
+            if (
+                !('missingUid' in node) &&
+                node.type === NodeType.File &&
+                !node.trashTime &&
+                node.isSharedByUrl &&
+                node.creationTime.getTime() < linkedBefore
+            ) {
+                linkedUids.push(node.uid);
+            }
+        }
+
+        const expiredUids: string[] = [];
+
+        for (const uid of linkedUids) {
+            signal.throwIfAborted();
+
+            try {
+                const expirationTime = (await drive.getSharingInfo(uid))?.urlAccess?.expirationTime;
+
+                if (expirationTime && expirationTime.getTime() < Date.now()) {
+                    expiredUids.push(uid);
+                }
+            } catch (error) {
+                if (signal.aborted) {
+                    throw error;
+                }
+                reportUnexpectedDriveError(report, TRASH_EXPIRED_ERROR_LABEL, error);
+            }
+        }
+
+        if (!expiredUids.length) {
+            return;
+        }
+
+        for await (const result of drive.trashNodes(expiredUids, signal)) {
+            if (!result.ok) {
+                reportUnexpectedDriveError(report, TRASH_EXPIRED_ERROR_LABEL, result.error);
+            }
+        }
+    } catch (error) {
+        if (!signal.aborted) {
+            reportUnexpectedDriveError(report, TRASH_EXPIRED_ERROR_LABEL, error);
+        }
     }
 };
 

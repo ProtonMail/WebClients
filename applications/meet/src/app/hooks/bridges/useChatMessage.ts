@@ -42,7 +42,10 @@ export const useChatMessage = () => {
 
     const isNewChatHandling = useFlag('MeetNewChatHandling');
 
-    const canSendAttachment = (attachment?: MeetChatAttachment) => !attachment || isNewChatHandling;
+    const isChatFileSharingEnabled = useFlag('MeetChatFileSharing');
+
+    const canSendAttachment = (attachment?: MeetChatAttachment) =>
+        !attachment || (isNewChatHandling && isChatFileSharingEnabled);
 
     const getErrorDetails = (error: unknown): Record<string, unknown> => {
         if (error instanceof Error) {

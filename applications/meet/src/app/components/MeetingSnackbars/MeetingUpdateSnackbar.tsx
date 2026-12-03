@@ -15,7 +15,7 @@ import {
 
 import { CloseButton } from '../../atoms/CloseButton/CloseButton';
 import { getAgentDisplayInfo } from '../../utils/getAgentDisplayInfo';
-import { MessageSegments } from '../MessageSegments/MessageSegments';
+import { ChatMessageSnackbarBody } from './ChatMessageSnackbarBody';
 import { MeetingSnackbarCard } from './MeetingSnackbarCard';
 import { MeetingSnackbarContent } from './MeetingSnackbarContent';
 
@@ -47,7 +47,7 @@ export const MeetingUpdateSnackbar = ({ update, onClose, onOpen }: Props) => {
 
     const getBody = () => {
         if (isChatMessage(update)) {
-            return <MessageSegments message={update.message} />;
+            return <ChatMessageSnackbarBody message={update} />;
         }
 
         if (isParticipantEventRecord(update) && update.eventType === ParticipantEvent.Join) {

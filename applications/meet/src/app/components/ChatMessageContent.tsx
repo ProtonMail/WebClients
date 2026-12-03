@@ -4,9 +4,11 @@ import { c } from 'ttag';
 
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { getHostname } from '@proton/components/helpers/url';
+import type { MeetChatAttachment } from '@proton/meet/types/types';
 import { PROTON_DOMAINS } from '@proton/shared/lib/constants';
 import { isSubDomain } from '@proton/shared/lib/helpers/url';
 
+import { ChatAttachment } from './ChatAttachment/ChatAttachment';
 import { MessageSegments } from './MessageSegments/MessageSegments';
 import { OpenLinkModal } from './OpenLinkModal/OpenLinkModal';
 
@@ -84,9 +86,10 @@ const LinkifiedText = ({ text, onLinkClick }: LinkifiedTextProps) => {
 
 interface ChatMessageContentProps {
     message: string;
+    attachment?: MeetChatAttachment;
 }
 
-export const ChatMessageContent = ({ message }: ChatMessageContentProps) => {
+export const ChatMessageContent = ({ message, attachment }: ChatMessageContentProps) => {
     const [currentLink, setCurrentLink] = useState<string | null>(null);
 
     return (
@@ -95,6 +98,7 @@ export const ChatMessageContent = ({ message }: ChatMessageContentProps) => {
                 message={message}
                 renderText={(text) => <LinkifiedText text={text} onLinkClick={setCurrentLink} />}
             />
+            {attachment && <ChatAttachment url={attachment.url} />}
             {!!currentLink && <OpenLinkModal link={currentLink} onClose={() => setCurrentLink(null)} />}
         </>
     );

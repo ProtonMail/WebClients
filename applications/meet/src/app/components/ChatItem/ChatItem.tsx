@@ -161,9 +161,12 @@ export const ChatItem = ({
             return;
         }
 
-        announce(announcementMessages.chatMessageContent(toMessagePlainText(item.message), participantName), {
-            dedupeKey: `chat-focus-${item.id}`,
-        });
+        announce(
+            announcementMessages.chatMessageContent(toMessagePlainText(item.message, item.attachment), participantName),
+            {
+                dedupeKey: `chat-focus-${item.id}`,
+            }
+        );
     };
 
     const handleRowClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -240,7 +243,7 @@ export const ChatItem = ({
                                 isPending || isFailed ? 'color-disabled' : 'color-weak'
                             )}
                         >
-                            <ChatMessageContent message={item.message} />
+                            <ChatMessageContent message={item.message} attachment={item.attachment} />
                         </div>
                         {isFailed && (
                             <div className="flex flex-column items-start gap-2 mt-2">

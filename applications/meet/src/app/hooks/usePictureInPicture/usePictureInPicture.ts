@@ -236,7 +236,10 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
             if (!lastMessage.isMissingRoot) {
                 addChatMessage(
                     participantDecryptedNameMapRef.current[lastMessage.identity],
-                    toMessagePlainTextRef.current(addSpecialCharactersForMessageDisplay(lastMessage.message))
+                    toMessagePlainTextRef.current(
+                        addSpecialCharactersForMessageDisplay(lastMessage.message),
+                        lastMessage.attachment
+                    )
                 );
             }
         }
