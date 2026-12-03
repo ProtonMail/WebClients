@@ -21,9 +21,10 @@ interface SelectButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'value
     fullWidth?: boolean;
     prefixIcon?: ReactNode;
     /**
-     * Text of the selected value. It names the button unless `aria-label` or `aria-labelledby` is passed, in which case
-     * the value describes it instead. Label a select with one of those (or `InputFieldTwo` / `SettingsSelectRow`,
-     * which pass `aria-labelledby`), not only with `<label htmlFor>`, which the value would override.
+     * Text of the selected value. It names the button when no `aria-label` or `aria-labelledby` is passed. With
+     * `aria-labelledby` (passed by `InputFieldTwo` and `SettingsSelectRow`), the name is the label followed by the
+     * displayed value; with `aria-label`, the displayed value describes the button. Don't label a select only with
+     * `<label htmlFor>`, which the value would override.
      */
     valueLabel?: string;
 }
@@ -53,8 +54,10 @@ const SelectButton = forwardRef<HTMLButtonElement, SelectButtonProps>(
     ) => {
         const valueId = useInstance(() => generateUID('select-value'));
         const isNamedByValue = !ariaLabel && !ariaLabelledBy;
+        const labelledBy = ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined;
         const describedBy =
-            [isNamedByValue ? undefined : valueId, ariaDescribedBy].filter(Boolean).join(' ') || undefined;
+            [ariaLabel && !ariaLabelledBy ? valueId : undefined, ariaDescribedBy].filter(Boolean).join(' ') ||
+            undefined;
 
         const handleAnchorKeydown = (e: KeyboardEvent<HTMLButtonElement>) => {
             switch (e.key) {
@@ -78,7 +81,7 @@ const SelectButton = forwardRef<HTMLButtonElement, SelectButtonProps>(
                 // eslint-disable-next-line jsx-a11y/role-supports-aria-props -- the error state is exposed on the button
                 aria-invalid={Boolean(error)}
                 aria-label={isNamedByValue ? valueLabel || undefined : ariaLabel}
-                aria-labelledby={ariaLabelledBy}
+                aria-labelledby={labelledBy}
                 aria-describedby={describedBy}
                 className={clsx([
                     !unstyled && 'select field',

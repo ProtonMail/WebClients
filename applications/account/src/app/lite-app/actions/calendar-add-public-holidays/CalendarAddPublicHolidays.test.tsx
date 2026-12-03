@@ -115,7 +115,7 @@ const renderPage = async ({ calendars = [ownedCalendar] }: { calendars?: unknown
 };
 
 const selectCountry = async (country: string) => {
-    await userEvent.click(screen.getByRole('button', { name: 'Country' }));
+    await userEvent.click(screen.getByRole('button', { name: /^Country/ }));
     await userEvent.click(await screen.findByRole('button', { name: country }));
 };
 
@@ -146,7 +146,7 @@ describe('CalendarAddPublicHolidays', () => {
         await renderPage();
 
         expect(screen.getByText("Get a country's official public holidays calendar.")).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Country' })).toHaveTextContent('France');
+        expect(screen.getByRole('button', { name: /^Country/ })).toHaveTextContent('France');
         expect(screen.getByText('Based on your time zone')).toBeInTheDocument();
         expect(getAddButton()).toBeEnabled();
     });
@@ -160,7 +160,7 @@ describe('CalendarAddPublicHolidays', () => {
     it('does not preselect a suggested calendar the user already added', async () => {
         await renderPage({ calendars: [ownedCalendar, getJoinedHolidaysCalendar(frCalendar)] });
 
-        expect(screen.getByRole('button', { name: 'Country' }).textContent).toBe('Select');
+        expect(screen.getByRole('button', { name: /^Country/ }).textContent).toBe('Select');
         expect(screen.queryByText('Based on your time zone')).not.toBeInTheDocument();
         expect(getAddButton()).toBeDisabled();
     });
@@ -181,11 +181,11 @@ describe('CalendarAddPublicHolidays', () => {
 
     it('shows the language row only for multi-language countries', async () => {
         await renderPage();
-        expect(screen.queryByRole('button', { name: 'Language' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /^Language/ })).not.toBeInTheDocument();
 
         await selectCountry('Switzerland');
 
-        expect(screen.getByRole('button', { name: 'Language' })).toHaveTextContent('English');
+        expect(screen.getByRole('button', { name: /^Language/ })).toHaveTextContent('English');
     });
 
     it('sends SUCCESS after joining', async () => {
@@ -264,7 +264,7 @@ describe('CalendarAddPublicHolidays', () => {
         expect(
             screen.getByText(/You've reached the maximum number of calendars available in your plan/)
         ).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: 'Country' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /^Country/ })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Add' })).not.toBeInTheDocument();
 
         await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
