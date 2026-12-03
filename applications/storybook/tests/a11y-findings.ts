@@ -32,6 +32,8 @@ export interface Summary {
     commit: string | null;
     /** Entries scanned. */
     scanned: number;
+    /** Every entry the scan tried, loaded or not, so an entry the MR deletes or renames isn't counted as fixed. */
+    entries: string[];
     /** Entries that failed to load, so their violations are unknown. */
     notScanned: string[];
     /** Sorted by story, then rule, so two scans of the same code give the same file. */
