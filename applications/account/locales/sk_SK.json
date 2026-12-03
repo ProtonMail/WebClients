@@ -740,6 +740,9 @@
       "Continue import": [
         "Pokračovať v importe"
       ],
+      "Continue signing in": [
+        "Pokračovať v prihlasovaní"
+      ],
       "Continue to ${ planOrAppName }": [
         "Pokračovať do ${ planOrAppName }"
       ],
@@ -1463,6 +1466,9 @@
       "Keep editing": [
         "Pokračovať v úpravách"
       ],
+      "Keep importing": [
+        "Pokračovať v importe"
+      ],
       "Keep logo": [
         "Ponechať logo"
       ],
@@ -1618,6 +1624,9 @@
       ],
       "No thanks, opt out of the trial": [
         "Nie, ďakujem, odhlásiť sa zo skúšobného obdobia"
+      ],
+      "No, it wasn't me": [
+        "Nie, nie som to ja"
       ],
       "No, thanks": [
         "Nie, ďakujem"
@@ -1865,6 +1874,9 @@
       "Resume": [
         "Pokračovať"
       ],
+      "Resume anyway": [
+        "Napriek tomu pokračovať"
+      ],
       "Resume membership": [
         "Pokračovať v členstve"
       ],
@@ -1888,6 +1900,9 @@
       ],
       "Review recovery options": [
         "Skontrolovať možnosti obnovy"
+      ],
+      "review your active sessions": [
+        "skontrolujte svoje aktívne relácie"
       ],
       "Revoke": [
         "Zrušiť"
@@ -2122,6 +2137,9 @@
       ],
       "Sign out of all accounts": [
         "Odhlásiť zo všetkých účtov"
+      ],
+      "Sign out of all other devices": [
+        "Odhlásiť sa zo všetkých ostatných zariadení"
       ],
       "Sign out on all devices": [
         "Odhlásiť sa zo všetkých zariadení"
@@ -2423,6 +2441,9 @@
       "View recovery setup details": [
         "Zobraziť podrobnosti o nastavení obnovy"
       ],
+      "View request": [
+        "Zobraziť žiadosť"
+      ],
       "Void": [
         "Neplatné"
       ],
@@ -2449,6 +2470,9 @@
       ],
       "Yes": [
         "Áno"
+      ],
+      "Yes, it was me": [
+        "Áno, som to ja"
       ],
       "Yes, undo": [
         "Áno, zrušiť"
@@ -6003,6 +6027,9 @@
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Váš bezplatný ${ MAIL_APP_NAME } účet má obmedzenú kapacitu úložiska, preto naimportujeme len vašich najnovších emailov z Gmailu."
       ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "Vaše ostatné relácie boli ukončené. Teraz môžete pokračovať v prihlasovaní do ${ appName }."
+      ],
       "Your other sessions have been ended. You can now sign in on this device.": [
         "Vaše ostatné relácie boli ukončené. Teraz sa môžete prihlásiť na tomto zariadení."
       ],
@@ -8020,9 +8047,6 @@
       "No contacts found to import": [
         "Neboli nájdené žiadne kontakty na import"
       ],
-      "No drive found to import": [
-        "Nenašiel sa žiadny disk na import"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Neboli nájdené žiadne emaily na import - účet nemá priečinok Doručená pošta"
       ],
@@ -10008,6 +10032,9 @@
       "Actions": [
         "Akcie"
       ],
+      "App": [
+        "Aplikácia"
+      ],
       "Best deal": [
         "Najlepšia ponuka"
       ],
@@ -10104,6 +10131,9 @@
       "Status": [
         "Stav"
       ],
+      "Time": [
+        "Čas"
+      ],
       "User": [
         "Používateľ"
       ],
@@ -10126,9 +10156,6 @@
       ],
       "Status": [
         "Stav"
-      ],
-      "Username": [
-        "Používateľské meno"
       ]
     },
     "Header for domain modal": {
@@ -10231,6 +10258,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -10980,6 +11010,12 @@
         "${ remainingAddresses.length } ďalších adries",
         "${ remainingAddresses.length } ďalších adries"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nové prihlásenia do vášho účtu ${ BRAND_NAME } vyžadujú vaše schválenie.",
+        "${ requestCount } nového prihlásenia do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nových prihlásení do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } nájdený výsledok",
         "${ resultsCount } nájdené výsledky",
@@ -11163,11 +11199,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Názov, ktorý vám pomôže identifikovať, kde ho používate, aby ste ho mohli neskôr jednoducho odvolať alebo predĺžiť."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Telefónne číslo možno použiť iba na overenie jedného účtu ${ BRAND_NAME }"
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "Servisný účet je strojová identita, ktorá patrí vašej organizácii, nie jednému používateľovi. Pomocou neho môžete automatizovať služby ${ BRAND_NAME } cez CLI alebo API. Do servisného účtu sa nemôže nikto prihlásiť – koná výlučne prostredníctvom prístupových tokenov."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Niekto sa pokúsil prihlásiť do vášho účtu ${ BRAND_NAME } pomocou vášho hesla. Ak chcete pokračovať, potvrďte, že ste to boli vy."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Používateľ je účet spojený s jedným používateľským menom, poštovou schránkou a osobou"
@@ -11384,6 +11426,9 @@
       ],
       "Already allocated": [
         "Už pridelené"
+      ],
+      "Already approved this sign-in?": [
+        "Už ste toto prihlásenie schválili?"
       ],
       "Already used": [
         "Už využité"
@@ -11715,6 +11760,9 @@
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Kliknite na \"Požiadať o nový kód\" pre zaslanie nového overovacieho kódu na ${ strong }. Ak je toto telefónne číslo nesprávne, kliknite na tlačidlo \"Upraviť\" pre jeho opravu."
       ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Kliknite na ${ viewRequest } a potom postupujte podľa pokynov."
+      ],
       "Click **Request password reset** and follow the prompts.": [
         "Kliknite na **Požiadať o obnovenie hesla** a postupujte podľa pokynov."
       ],
@@ -11953,7 +12001,7 @@
         "V závislosti od vašich nastavení môžu získať prístup okamžite alebo po uplynutí určenej **čakacej lehoty**."
       ],
       "Deploy ${ regoArtifact } directly via your MDM file deployment": [
-        "Nasaďte ${ regoArtifact } priamo prostredníctvom nasadenia súboru MDM"
+        "Nasaďte ${ regoArtifact } priamo pomocou nasadzovania súborov vo vašom MDM"
       ],
       "Deploy across all your managed devices": [
         "Nasadiť na všetkých vašich spravovaných zariadeniach"
@@ -12465,6 +12513,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Dajte váš verejný kľúč svojim priateľom, alebo ho publikujte online, aby vám každý mohol poslať end-to-end šifrovaný e-mail!"
       ],
+      "Go back to **${ applicationName }** to get a new code and sign in again.": [
+        "Vráťte sa do **${ applicationName }**, získajte nový kód a prihláste sa znova."
+      ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Prejdite k vášmu poskytovateľovi identity, stiahnite metadáta SAML pre ${ appName } a importujte ich sem."
       ],
@@ -12491,6 +12542,9 @@
       ],
       "Groups": [
         "Skupiny"
+      ],
+      "Having problems? ${ contactSupport }": [
+        "Máte problémy? ${ contactSupport }"
       ],
       "Help an organization protect sensitive data from breaches and surveillance": [
         "Pomôžte organizácii chrániť citlivé údaje pred únikmi a sledovaním"
@@ -12560,6 +12614,9 @@
       ],
       "If the email you entered was used to reserve a child's email address, we'll resend the activation voucher.": [
         "Ak bola zadaná emailová adresa použitá na rezerváciu emailovej adresy dieťaťa, zašleme aktivačný kód znovu."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Ak sa výzva nezobrazí, prejdite do nastavení účtu v ktorejkoľvek z aplikácií alebo webových prehliadačov uvedených vyššie."
       ],
       "If the system time zone does not match the current time zone preference, you will be asked to update it (at most once per day).": [
         "Ak sa časové pásmo systému nezhoduje s aktuálnym nastavením časového pásma, budete požiadaný o jeho aktualizáciu (najviac raz denne)."
@@ -12665,6 +12722,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importujú sa vaše údaje z ${ fromEmail } do ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importujú sa vaše údaje z ${ fromEmail }."
       ],
       "Improve your ${ BRAND_NAME } experience by adapting the application to your needs.": [
         "Zlepšite svoje skúsenosti so službou ${ BRAND_NAME } prispôsobením aplikácie svojim potrebám."
@@ -13038,6 +13098,9 @@
       "No countries enabled": [
         "Nie sú povolené žiadne krajiny"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Pre toto prihlásenie nie sú k dispozícii žiadne podrobnosti o zariadení ani lokalite. Potvrďte ho, iba ak sa práve teraz prihlasujete."
+      ],
       "No folder selected": [
         "Nie je vybraný žiadny priečinok"
       ],
@@ -13082,6 +13145,9 @@
       ],
       "Not added to ${ BRAND_NAME }": [
         "Nepridané do ${ BRAND_NAME }"
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Zatiaľ neschválené. Schváľte prihlásenie na svojom druhom zariadení a potom to skúste znova."
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "Nenašlo sa to správne? Vyberte si svojho poskytovateľa zo zoznamu."
@@ -13142,6 +13208,9 @@
       ],
       "Only you can see the label": [
         "Štítky môžete vidieť len vy"
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Otvorte jednu zo svojich aktívnych relácií na inom zariadení:"
       ],
       "Open source": [
         "Open source"
@@ -13482,6 +13551,9 @@
       "Restore": [
         "Obnoviť"
       ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "Pokračovaním sa využije miesto vyhradené pre ${ MAIL_APP_NAME }. Keď bude úložisko plné, nové emaily nebudú môcť prichádzať."
+      ],
       "Review and export the data for reporting or client invoicing.": [
         "Prezerajte a exportujte údaje na účely vykazovania alebo fakturácie klientom."
       ],
@@ -13656,6 +13728,9 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Prihláste sa do ${ MAIL_APP_NAME } pre aktivovanie vašej adresy"
       ],
+      "Sign-in approved": [
+        "Prihlásenie bolo schválené"
+      ],
       "Sign-in complete": [
         "Prihlásenie dokončené"
       ],
@@ -13665,8 +13740,17 @@
       "Signed up": [
         "Prihlásený"
       ],
+      "Signing in": [
+        "Prihlasovanie"
+      ],
+      "Signing out of other devices": [
+        "Odhlasovanie z ostatných zariadení"
+      ],
       "Signup link no longer valid": [
         "Odkaz na registráciu už nie je platný"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Keďže vaše heslo môže poznať niekto iný, ihneď ho zmeňte a ${ reviewSessions }, aby ste mali istotu, že k účtu nemá prístup nikto iný."
       ],
       "Smart Routed through a different country.": [
         "Inteligentné smerovanie cez inú krajinu."
@@ -14013,14 +14097,26 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Táto správa sa nedostane k tímu podpory, ak máte problém s našou službou alebo potrebujete ďalšie kroky z našej strany ${ supportLink }."
       ],
+      "This page will continue to the next step.": [
+        "Táto stránka bude pokračovať ďalším krokom."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Toto heslo sa používa na prihlásenie do vášho účtu ${ BRAND_NAME }"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Táto služba nie je k dispozícii pre používateľov, ktorí sa prihlasujú pomocou jednotného prihlásenia."
       ],
+      "This sign-in request is no longer pending": [
+        "Táto žiadosť o prihlásenie už nečaká na vybavenie"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Toto prihlásenie nebolo schválené. Bolo zamietnuté z inej relácie alebo platnosť žiadosti vypršala."
+      ],
       "This signup link has expired, been revoked or already been used. Please contact your ${ BRAND_NAME } representative for a new one.": [
         "Platnosť tohto registračného odkazu vypršala, bol zrušený alebo už bol použitý. Ak potrebujete nový odkaz, obráťte sa na zástupcu ${ BRAND_NAME }."
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "Týmto sa import zastaví a vymaže sa všetko, čo sa doteraz importovalo. Nový import môžete spustiť kedykoľvek."
       ],
       "This token won’t be available after you close this window, and you should not share it with anyone.": [
         "Tento token nebude po zatvorení tohto okna dostupný a nemali by ste ho s nikým zdieľať."
@@ -14211,6 +14307,9 @@
       "To proceed, we must verify the request.": [
         "Pre pokračovanie musíme overiť vašu žiadosť"
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "V záujme ochrany vášho účtu potrebujeme overiť vašu totožnosť."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "Na obnovenie prístupu k vášmu účtu a údajom zadajte 12-slovnú obnovovaciu frázu priradenú k vášmu účtu."
       ],
@@ -14288,6 +14387,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Jedinečné ID vygenerované poskytovateľom identity, zvyčajne vo forme URL adresy, ktorá obsahuje názov poskytovateľa identity (napr. https://idp.example.com/XXXXX)."
+      ],
+      "Unknown app": [
+        "Neznáma aplikácia"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Kým sa neodhlásite z vášho účtu alebo nezmeníte heslo, vaša relácia zostane aktívna. Relácia vyprší po 60 dňoch nečinnosti."
@@ -14451,6 +14553,9 @@
       "View and manage your groups.": [
         "Zobrazenie a správa vašich skupín."
       ],
+      "View request": [
+        "Zobraziť žiadosť"
+      ],
       "View VPN session details for your organization.": [
         "Zobraziť podrobnosti o VPN relácii pre vašu organizáciu."
       ],
@@ -14465,6 +14570,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN s vyhradenými servermi a IP adresami"
+      ],
+      "Waiting for your approval…": [
+        "Čaká sa na vaše schválenie…"
       ],
       "Want to learn more?": [
         "Chcete sa dozvedieť viac?"
@@ -15589,7 +15697,7 @@
         "Prejsť do zložky Spam"
       ],
       "Go to Starred": [
-        "Prejsť do zložky Obľúbené"
+        "Prejsť do priečinka S hviezdičkou"
       ],
       "Go to Trash": [
         "Prejsť do zložky Kôš"
@@ -16833,6 +16941,9 @@
       "Last name": [
         "Priezvisko"
       ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
+      ],
       "Level for NetShield blocker filtering": [
         "Úroveň pre filtrovanie blokovania NetShield"
       ],
@@ -16841,6 +16952,9 @@
       ],
       "Link label (optional)": [
         "Štítok odkazu (voliteľné)"
+      ],
+      "Load of ${ ip }": [
+        "Zaťaženie ${ ip }"
       ],
       "Lock app after inactivity": [
         "Uzamknúť aplikáciu pri neaktivite"
@@ -18282,12 +18396,6 @@
       ],
       "5x Plus usage": [
         "5-násobné využitie Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Prístup k API s kreditom ${ credit } na mesiac"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Prístup k API s kreditom ${ credit } na mesiac na používateľa"
       ],
       "Everything in Basic, and:": [
         "Všetko z plánu Basic a navyše:"
@@ -19733,6 +19841,9 @@
       "Unlimited folders, labels, and filters": [
         "Neobmedzené množstvo priečinkov, štítkov a filtrov"
       ],
+      "Unlimited items": [
+        "Neobmedzený počet položiek"
+      ],
       "Unlimited labels": [
         "Neobmedzený počet štítkov"
       ],
@@ -19929,6 +20040,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Neobmedzené súkromie a viac úložného priestoru až pre 2 používateľov."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Aspoň pri jednom z vašich predplatných využívate akciovú cenu. Ak svoj účet vymažete, prídete o všetky akciové ceny a pri vytvorení nového účtu už nebudú k dispozícii."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Využívate propagačnú cenu vášho aktuálneho plánu. Ak svoj účet odstránite, prídete o propagačnú cenu a tá už nebude k dispozícii po opätovnom vytvorení nového účtu."
@@ -23803,11 +23917,11 @@
       "Sign in wasn't successfully completed.": [
         "Registrácia nebola úspešne dokončená."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Prihlásenie cez SSO nie je pre **${ email }** k dispozícii. Uistite sa, že vlastníctvo domény **${ domainName }** je stále overené a váš plán obsahuje SSO, a potom to skúste znova."
+      ],
       "Something went wrong": [
         "Niečo sa pokazilo"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Emailová adresa **${ email }** už existuje ako používateľ ${ BRAND_NAME }. Zadajte emailovú adresu používateľa od vášho poskytovateľa identity, prosím."
       ]
     },
     "saml: Info": {
@@ -23822,6 +23936,9 @@
       ],
       "Test in progress...": [
         "Prebieha testovanie..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Ak chcete otestovať konfiguráciu SAML, musíte overiť vlastníctvo domény **${ domainName }**. Overenie môže trvať až hodinu."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Od vášho poskytovateľa identity sme dostali platnú odpoveď SAML. SSO je pre vašu organizáciu povolené."
@@ -26656,9 +26773,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Náš systém vám už nebude automaticky účtovať poplatky pomocou tohto spôsobu platby, ale vaše predplatné sa na konci fakturačného cyklu aj tak obnoví. Ak chcete prejsť na nižšiu verziu alebo zmeniť svoje predplatné, musíte to urobiť sami pred koncom fakturačného obdobia. Okrem toho, ak zabudnete uskutočniť manuálnu platbu a automatické platby sú deaktivované pre všetky spôsoby platby, môže vám byť automaticky ponížená verzia vášho účtu, čo povedie k strate mnohých funkcií."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Náš systém vám už nebude automaticky účtovať poplatky pomocou tohto spôsobu platby, ale vaše predplatné sa na konci fakturačného cyklu stále obnoví. Ak chcete zmeniť svoje predplatné alebo prejsť na nižší plán, musíte to urobiť sami pred koncom fakturačného obdobia. Nemôžeme vás automaticky presunúť na nižší plán, pretože ak ste prekročili kvótu úložiska bezplatného plánu alebo používate iné platené funkcie, nemôžeme za vás automaticky vymazať súbory, emaily alebo iné údaje. Ak zakážate automatické platby, nezabudnite uhradiť ďalšiu faktúru za predplatné pred dátumom splatnosti, aby ste predišli pozastaveniu účtu."
       ]
     },
     "Subscription saving": {
@@ -27682,6 +27796,9 @@
       "Are you sure?": [
         "Ste si istí?"
       ],
+      "Are you trying to sign in?": [
+        "Pokúšate sa prihlásiť?"
+      ],
       "Ask your emergency contacts for help": [
         "Požiadajte o pomoc osoby uvedené vo vašom zozname kontaktov pre núdzové situácie"
       ],
@@ -27750,6 +27867,9 @@
       ],
       "Cancel subscription?": [
         "Zrušiť predplatné?"
+      ],
+      "Cancel this import?": [
+        "Zrušiť tento import?"
       ],
       "Cannot add more users": [
         "Nie je možné pridať ďalších používateľov"
@@ -28525,6 +28645,9 @@
       "How it works": [
         "Ako to funguje"
       ],
+      "How to approve this session": [
+        "Ako schváliť túto reláciu"
+      ],
       "How to choose a good logo": [
         "Ako vybrať dobré logo"
       ],
@@ -29197,6 +29320,9 @@
       "Sign out on all devices?": [
         "Odhlásiť sa zo všetkých zariadení?"
       ],
+      "Sign-in blocked": [
+        "Prihlásenie bolo zablokované"
+      ],
       "Sign-in protection": [
         "Ochrana prihlasovania"
       ],
@@ -29358,6 +29484,9 @@
       ],
       "This Gmail is linked to another ${ BRAND_NAME } account": [
         "Tento Gmail účet je prepojený s iným ${ BRAND_NAME } účtom"
+      ],
+      "This sign-in code is no longer valid": [
+        "Tento prihlasovací kód už nie je platný"
       ],
       "Time zone": [
         "Časové pásmo"
@@ -29619,6 +29748,9 @@
       ],
       "Your import is finished!": [
         "Váš import bol dokončený!"
+      ],
+      "Your mailbox may stop receiving email": [
+        "Vaša poštová schránka môže prestať prijímať emaily"
       ],
       "Your plan": [
         "Váš plán"
@@ -29953,11 +30085,17 @@
       "Origin IP address and Internet Service Provider (ISP)": [
         "Zdrojová IP adresa a poskytovateľ internetových služieb (ISP)"
       ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "Pozastavené, aby zostalo miesto pre nové emaily. Vaše úložisko je takmer plné. Napriek tomu môžete pokračovať."
+      ],
       "Reauthenticate your ${ providerName } account to start a migration": [
         "Znovu sa prihláste do svojho účtu ${ providerName }, aby ste mohli začať s migráciou"
       ],
       "Remove metadata from images to protect your privacy.": [
         "Odstránenie metadát z obrázkov na ochranu vášho súkromia."
+      ],
+      "Resume or cancel your import": [
+        "Pokračujte v importe alebo ho zrušte"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "Uložte si 12-slovnú frázu, aby ste mohli okamžite odomknúť svoj účet a šifrované údaje, ak zabudnete heslo"
@@ -30112,8 +30250,8 @@
       "When you move an email to spam, you’ll automatically be unsubscribed from the sender’s mailing lists.": [
         "Keď presuniete email do spamu, automaticky sa odhlásite z mailingových zoznamov odosielateľa."
       ],
-      "Your ${ DRIVE_APP_NAME } storage is almost full": [
-        "Vaša ${ DRIVE_APP_NAME } úložisko je takmer plné"
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "Vaše úložisko ${ DRIVE_APP_NAME } je plné. Ak chcete import dokončiť, zvýšte úroveň plánu."
       ],
       "Your ${ MAIL_APP_NAME } inbox is almost full": [
         "Vaša schránka ${ MAIL_APP_NAME } je takmer plná"

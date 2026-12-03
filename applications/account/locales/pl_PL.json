@@ -3296,6 +3296,9 @@
         "${ users } użytkowników",
         "${ users } użytkowników"
       ],
+      "Amount due": [
+        "Kwota do zapłaty"
+      ],
       "Amount due after trial": [
         "Kwota należna po zakończeniu okresu próbnego"
       ],
@@ -3320,8 +3323,17 @@
         "Suma częściowa za ${ cycle } miesięcy",
         "Suma częściowa za ${ cycle } miesięcy"
       ],
+      "Summary": [
+        "Podsumowanie"
+      ],
       "Total": [
         "Razem"
+      ],
+      "Total for ${ cycle } month": [
+        "Łącznie za ${ cycle } miesiąc",
+        "Łącznie za ${ cycle } miesiące",
+        "Łącznie za ${ cycle } miesięcy",
+        "Łącznie za ${ cycle } miesiąca"
       ]
     },
     "Collapsible tooltip": {
@@ -4981,6 +4993,9 @@
       ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Większość problemów można rozwiązać w kilka minut dzięki naszym instrukcjom krok po kroku."
+      ],
+      "No ads. No trackers": [
+        "Bez reklam. Bez elementów śledzących"
       ],
       "No one in your organization can connect to shared servers.": [
         "Nikt z Twojej organizacji nie może łączyć się z udostępnionymi serwerami."
@@ -6664,6 +6679,9 @@
       "Contact your administrator to start a migration.": [
         "Aby rozpocząć migrację, skontaktuj się z administratorem."
       ],
+      "Could not grant access to the organization key": [
+        "Nie udało się przyznać dostępu do klucza organizacji"
+      ],
       "Could not open created vault": [
         "Nie można otworzyć utworzonego sejfu"
       ],
@@ -6897,9 +6915,6 @@
       ],
       "No contacts found to import": [
         "Brak kontaktów do zaimportowania"
-      ],
-      "No drive found to import": [
-        "Nie znaleziono dysku do zaimportowania"
       ],
       "No emails found to import - the account does not have an inbox": [
         "Brak wiadomości do zaimportowania. Konto nie posiada skrzynki odbiorczej"
@@ -8680,9 +8695,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Nazwa użytkownika"
       ]
     },
     "Header for domain modal": {
@@ -10269,6 +10281,9 @@
       "Discount": [
         "Rabat"
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Zniżki są ustalane na podstawie standardowych cen za miesiąc. Po zakończeniu cyklu rozliczeniowego subskrypcja zostanie odnowiona z uwzględnieniem standardowej ceny za rok."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Poznaj nowe funkcje i zacznij z nich korzystać!"
       ],
@@ -10770,6 +10785,9 @@
       "If you lose your two-factor-enabled device, these codes can be used instead of the 6-digit two-factor authentication code to sign in to your account. Each code can only be used once.": [
         "Jeśli zgubisz urządzenie z przypisanym uwierzytelnianiem dwustopniowym, możesz użyć poniższych kodów zapasowych, zamiast 6-cyfrowego kodu uwierzytelniającego, aby zalogować się na swoje konto. Każdy kod może zostać użyty tylko jeden raz."
       ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
+      ],
       "If you purchased a gift code or received one from our support team, you can enter it here.": [
         "Jeśli masz kupiony kod podarunkowy lub otrzymany od naszego działu wsparcia, możesz go wpisać tutaj."
       ],
@@ -11165,6 +11183,9 @@
       ],
       "Not a valid URL": [
         "To nie jest prawidłowy adres URL"
+      ],
+      "Nothing changes in your other ${ BRAND_NAME } account.": [
+        "Na Twoim innym koncie w ${ BRAND_NAME } nic się nie zmienia."
       ],
       "Number of dedicated servers in the organization": [
         "Liczba dedykowanych serwerów organizacji"
@@ -12222,6 +12243,9 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Użyj metody odzyskiwania, aby wyłączyć uwierzytelnianie dwustopniowe."
       ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Użyj istniejącego adresu e-mail lub utwórz bezpłatny adres ${ protonDomain }."
+      ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "Używaj wielu adresów e-mail w ${ MAIL_APP_NAME }. Dodaj nowy adres ${ BRAND_NAME } lub połącz inne konto e-mail, aby zarządzać wszystkim z jednej skrzynki odbiorczej."
       ],
@@ -12719,6 +12743,9 @@
       ],
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "Odzyskiwanie zablokowanych danych za pomocą pobranych plików odzyskiwania nie będzie możliwe. Spowoduje to również wyłączenie odzyskiwania za pomocą zaufanego urządzenia."
+      ],
+      "You'll choose a new username": [
+        "Wybierzesz nową nazwę użytkownika"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Środki otrzymasz 1 miesiąc po zasubskrybowaniu przez Twojego znajomego planu rocznego lub 2 miesiące po zasubskrybowaniu planu miesięcznego."
@@ -16528,6 +16555,9 @@
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
+      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
       ],
@@ -17995,6 +18025,9 @@
       "Once your full subscription starts...": [
         "Po rozpoczęciu subskrypcji..."
       ],
+      "to keep using all of the features after your trial ends.": [
+        "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
+      ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Możesz anulować subskrypcję w ciągu 30 dni i otrzymać proporcjonalny zwrot kosztów."
       ],
@@ -19034,6 +19067,9 @@
       "Payment method required for the subscription to be activated after the trial ends.": [
         "Metoda płatności jest wymagana, aby aktywować subskrypcję po zakończeniu wersji próbnej."
       ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Zmiana planu jest niemożliwa z następujących powodów:"
+      ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "Reaktywuj subskrypcję, aby zmniejszyć liczbę dodatków."
       ],
@@ -19159,6 +19195,9 @@
       "Invalid security code": [
         "Kod zabezpieczający jest nieprawidłowy"
       ],
+      "Please enter the account holder name": [
+        "Podaj nazwę właściciela konta"
+      ],
       "Something went wrong. Please try again later.": [
         "Coś poszło nie tak. Spróbuj ponownie później."
       ],
@@ -19185,6 +19224,11 @@
       ],
       "Credits will be added to your balance": [
         "Środki zostaną dodane do Twojego salda"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Zmiana adresu rozliczeniowego może wpłynąć na wysokość podatków naliczanych na przyszłych fakturach."
       ]
     },
     "Payments.Lifetime Subscription": {
@@ -20645,9 +20689,6 @@
       ],
       "Something went wrong": [
         "Coś poszło nie tak"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Adres e-mail **${ email }** już istnieje jako użytkownik ${ BRAND_NAME }. Wpisz adres e-mail użytkownika od dostawcy tożsamości."
       ]
     },
     "saml: Info": {
@@ -21682,6 +21723,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Zacznij korzystać z ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "Podsumowanie"
       ],
       "Swiss-based": [
         "Z siedzibą w Szwajcarii"
@@ -23208,9 +23252,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Nasz system nie będzie automatycznie obciążał Cię za pomocą tej metody płatności, ale Twoja subskrypcja będzie odnawiana do końca cyklu rozliczeniowego. Jeśli chcesz obniżyć lub zmienić subskrypcję, musisz zrobić to samodzielnie przed końcem okresu rozliczeniowego. Dodatkowo, jeśli zapomnisz dokonać ręcznej płatności, a automatyczna płatność jest wyłączona dla wszystkich metod płatności, możemy automatycznie obniżyć Twój plan, co spowoduje utratę wielu funkcji."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Nasz system nie będzie automatycznie obciążał Cię za pomocą tej metody płatności, ale Twoja subskrypcja będzie odnawiana do końca cyklu rozliczeniowego. Jeśli chcesz obniżyć lub zmienić subskrypcję, musisz zrobić to samodzielnie przed końcem okresu rozliczeniowego. Nie możemy automatycznie obniżyć Twojego planu, jeśli przekroczono darmowy limit przestrzeni dyskowej lub korzystasz z innych płatnych funkcji. Nie możemy automatycznie usunąć plików, wiadomości i innych danych. Jeśli wyłączysz automatyczną płatność, pamiętaj o opłaceniu następnej faktury przed terminem płatności, aby zapobiec zawieszeniu konta."
       ]
     },
     "Subscription saving": {
@@ -25882,6 +25923,9 @@
       "Account is disconnected": [
         "Konto zostało odłączone"
       ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Dodaj metodę odzyskiwania danych, aby odblokować dostęp do danych w przypadku zapomnienia hasła."
+      ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Dodaj pomocniczy adres e-mail lub numer telefonu, aby móc zresetować hasło jeśli je zapomnisz."
       ],
@@ -25926,6 +25970,9 @@
       ],
       "Copy and paste this URL into the Entity ID field of your identity provider": [
         "Kopiuj i wklej adres URL do pola identyfikatora jednostki u swojego dostawcy tożsamości"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Utwórz hasło odzyskiwania, aby móc odzyskać dane jeśli zapomnisz hasła."
       ],
       "Customize import to reduce the number of folders": [
         "Dostosuj proces importowania, aby zmniejszyć liczbę folderów"
@@ -26061,6 +26108,9 @@
       ],
       "Signatures produced by this key are treated as invalid and this key cannot be used for encryption": [
         "Podpisy wygenerowane przez ten klucz są traktowane jako nieprawidłowe i ten klucz nie może być używany do szyfrowania"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Niektóre dane są zablokowane. Aby je odblokować, skorzystaj z metody odzyskiwania."
       ],
       "Specify the domain which is allowed to authenticate with SAML SSO": [
         "Wybierz dozwoloną domenę dla logowania SSO (SAML)."

@@ -76,12 +76,6 @@
       "Change sort order": [
         "Змінити порядок сортування"
       ],
-      "characters": [
-        "символів"
-      ],
-      "characters out of": [
-        "символів з"
-      ],
       "Chat with us": [
         "Чат з нами"
       ],
@@ -333,6 +327,9 @@
       ],
       "No, thanks": [
         "Ні, дякую"
+      ],
+      "Not now": [
+        "Не зараз"
       ],
       "OK": [
         "Застосувати"
@@ -633,12 +630,6 @@
       ],
       "Word count": [
         "Кількість слів"
-      ],
-      "words": [
-        "слів"
-      ],
-      "words out of": [
-        "слів з"
       ]
     },
     "Addon": {
@@ -728,6 +719,12 @@
       ],
       "Domains": [
         "Домени"
+      ],
+      "Managed Service Provider": [
+        "Постачальник керованих сервісів"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Організації з додатком Managed Service Provider можуть створювати дочірні організації та керувати ними."
       ],
       "Servers": [
         "Сервери"
@@ -2353,6 +2350,9 @@
       "Could not find an available name": [
         "Не вдалося знайти вільне ім’я"
       ],
+      "Could not grant access to the organization key": [
+        "Не вдалося надати доступ до ключа організації"
+      ],
       "Could not load sharing details": [
         "Не вдалося завантажити дані про спільний доступ"
       ],
@@ -2518,9 +2518,6 @@
       "No file data was received. Please try again.": [
         "Дані файлу не отримано. Будь ласка, спробуйте ще раз."
       ],
-      "No valid address found": [
-        "Не знайдено дійсної адреси"
-      ],
       "Not a valid number": [
         "Номер недійсний"
       ],
@@ -2532,9 +2529,6 @@
       ],
       "Operation failed, try again later": [
         "Операція не вдалася, спробуйте пізніше"
-      ],
-      "Organization key is not decrypted": [
-        "Ключ організації не розшифровано"
       ],
       "Passwords do not match": [
         "Паролі відрізняються"
@@ -3156,6 +3150,9 @@
       "Display word count": [
         "Показувати кількість слів"
       ],
+      "Do you remember your password?": [
+        "Ви пам’ятаєте свій пароль?"
+      ],
       "Document is in trash": [
         "Документ знаходиться у смітнику"
       ],
@@ -3225,12 +3222,6 @@
       "Failing signatures will be re-signed by you": [
         "Невдалі підписи будуть підписані вами повторно"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Файл \"${ name }\" було видалено під час завантаження"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Теку \"${ link.name }\" було видалено під час завантаження"
-      ],
       "Forgot password?": [
         "Забули пароль?"
       ],
@@ -3270,6 +3261,9 @@
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Якщо ви не можете знайти лист у вхідних повідомленнях, перевірте свою теку спаму."
       ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Якщо ви втратили доступ до свого застосунку-автентифікатора, можете скористатися одним із 16 резервних кодів відновлення, наданих під час налаштування двофакторної автентифікації. ${ learnMoreLink }"
+      ],
       "If you remove yourself, you’ll lose access to \"${ fileName }\" and won’t be able to open it again unless the owner shares it with you.": [
         "Якщо ви вилучите себе, ви втратите доступ до «${ fileName }» і не зможете відкрити його знову, якщо тільки власник не поділиться ним з вами."
       ],
@@ -3281,6 +3275,9 @@
       ],
       "In restrictive countries": [
         "У країнах із обмеженнями"
+      ],
+      "Initializing…": [
+        "Ініціалізація…"
       ],
       "Internet connection lost": [
         "Втрачено інтернет-з'єднання"
@@ -3866,6 +3863,9 @@
       "Browser version": [
         "Версія браузера"
       ],
+      "Built-in 2FA authenticator": [
+        "Вбудований автентифікатор 2FA"
+      ],
       "can edit": [
         "може змінити"
       ],
@@ -4135,6 +4135,9 @@
       "Pay invoice": [
         "Сплатити рахунок"
       ],
+      "Pay it": [
+        "Оплатити це"
+      ],
       "Reactivate now": [
         "Повторно активувати"
       ],
@@ -4205,12 +4208,6 @@
       ],
       "5x Plus usage": [
         "Використання 5x Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Доступ до API з щомісячним лімітом у розмірі ${ credit }"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Доступ до API з ${ credit } кредиту на місяць на кожного користувача"
       ],
       "Everything in Basic, and:": [
         "Усе, що в Basic, а також:"
@@ -4410,6 +4407,9 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } та ${ PROTON_SENTINEL_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } письмовий асистент з розширеним доступом"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } — помічник у написанні текстів з обмеженим доступом"
@@ -5278,6 +5278,11 @@
         "Підтримка ${ n } власних доменів електронної пошти"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Тепер ви маєте доступ до нового ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Notification": {
       "\"${ ellipsedName }\" created successfully": [
         "«${ ellipsedName }» успішно створено"
@@ -5290,12 +5295,6 @@
       ],
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }\" успішно перейменовано"
-      ],
-      "${ count } item failed to be decrypted": [
-        "Не вдалося розшифрувати ${ count } елемент",
-        "Не вдалося розшифрувати ${ count } елементи",
-        "Не вдалося розшифрувати ${ count } елементів",
-        "Не вдалося розшифрувати ${ count } елемента"
       ],
       "${ numberOfItems } item moved": [
         "Переміщено ${ numberOfItems } елемент",
@@ -5326,9 +5325,6 @@
       ],
       "Access updated": [
         "Доступ оновлено"
-      ],
-      "Cannot load next page": [
-        "Не вдалося завантажити наступну сторінку"
       ],
       "Document moved to trash": [
         "Документ переміщено до Смітника"
@@ -5420,6 +5416,9 @@
       ],
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Остання можливість отримати знижку 80% на перший місяць ${ plan }."
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Остання можливість отримати перший місяць ${ plan } за цією ціною."
       ],
       "Last day to save": [
         "Останній день для заощадження"
@@ -5517,6 +5516,12 @@
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " відвідайте наш ${ helpCenterLink } або ${ contactSupportLink }."
       ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Додати спосіб оплати**, щоб і далі користуватися всіма функціями після завершення пробного періоду."
+      ],
+      "Add a payment method": [
+        "Додати спосіб оплати"
+      ],
       "Cancel anytime before ${ cancelDate }.": [
         "Скасуйте будь-коли до ${ cancelDate }."
       ],
@@ -5537,6 +5542,9 @@
       ],
       "Once your full subscription starts...": [
         "Коли почнеться дія повної передплати..."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "Ви можете скасувати протягом 30 днів і отримати пропорційне відшкодування."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Ви все одно можете скасувати передплату протягом 30 днів і отримати пропорційне відшкодування."
@@ -5648,6 +5656,9 @@
       ],
       "Amount due after trial on ${ formattedDate }": [
         "Сума до сплати після закінчення пробного періоду ${ formattedDate }"
+      ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Переходячи, ви погоджуєтеся з нашими ${ termsLink }."
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
         "Вартість подовження може змінюватися відповідно до ${ termsAndConditionsLink }."
@@ -7110,6 +7121,9 @@
       ]
     },
     "Tooltip": {
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Додайте резервну електронну адресу або телефон, щоб ви могли скинути пароль, якщо забудете його."
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "Додайте цей спільний файл до вашого ${ DRIVE_APP_NAME } для легкого доступу пізніше."
       ],

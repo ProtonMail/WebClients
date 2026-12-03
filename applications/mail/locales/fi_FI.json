@@ -2692,6 +2692,10 @@
       ],
       "Total": [
         "Summa"
+      ],
+      "Total for ${ cycle } month": [
+        "Yhteensä ${ cycle } kuukaudeksi",
+        "Summa ${ cycle } kuukaudelle"
       ]
     },
     "Collapsible tooltip": {
@@ -4688,6 +4692,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Summa on vähimmäismäärää pienempi (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "Tapahtui virhe"
+      ],
       "An error occurred while loading alias options": [
         "Virhe ladattaessa aliasvalintoja"
       ],
@@ -4953,9 +4960,6 @@
       "No contacts found to import": [
         "Tuotavia yhteystietoja ei löytynyt"
       ],
-      "No drive found to import": [
-        "Tuotavaa asemaa ei löytynyt"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Tuotavia viestejä ei löytynyt - tilillä ei ole saapuneet-kansiota"
       ],
@@ -4975,9 +4979,6 @@
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "Yksi ryhmistä ei sisällä yhteystietoja: ${ noContactGroupList }",
         "Osa ryhmistä ei sisällä yhteystietoja: ${ noContactGroupList }"
-      ],
-      "Organization key is not decrypted": [
-        "Organisaatioavaimen salausta ei ole purettu"
       ],
       "Password is required": [
         "Salasana vaaditaan"
@@ -6931,6 +6932,9 @@
         "Kaikki yhteystiedot tuodaan ${ maxContact } yhteystiedon rajoitukseen saakka",
         "Kaikki yhteystiedot tuodaan ${ maxContact } yhteystiedon rajoitukseen saakka"
       ],
+      "Almost done": [
+        "Melkein valmista"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey -logo"
       ],
@@ -7256,6 +7260,9 @@
       ],
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy -logo"
+      ],
+      "Dismiss": [
+        "Hylkää"
       ],
       "Do you want to download this attachment anyway?": [
         "Haluatko silti ladata liitteen?",
@@ -7583,6 +7590,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Tietojasi tuodaan tililtä ${ fromEmail } tilille ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Tietojasi tuodaan tililtä ${ fromEmail }."
       ],
       "In restrictive countries": [
         "Rajoittavissa maissa"
@@ -9567,6 +9577,9 @@
       "BTC amount": [
         "BTC-summa"
       ],
+      "Built-in 2FA authenticator": [
+        "Sisäänrakennettu kaksivaiheinen todentaja"
+      ],
       "Calendar": [
         "Kalenterin"
       ],
@@ -9620,6 +9633,9 @@
       ],
       "Colors": [
         "Värit"
+      ],
+      "Column": [
+        "Sarake"
       ],
       "Comfortable": [
         "Mukava"
@@ -9701,6 +9717,9 @@
       ],
       "Display name": [
         "Näyttönimi"
+      ],
+      "Document ID": [
+        "Dokumentin ID"
       ],
       "Don't ask again": [
         "Älä kysy uudelleen"
@@ -9968,6 +9987,9 @@
       ],
       "Message:": [
         "Viesti:"
+      ],
+      "Model": [
+        "Malli"
       ],
       "Move ${ sidebarElementName }": [
         "Siirrä ${ sidebarElementName }"
@@ -14659,9 +14681,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Jos unohdat suorittaa maksun itse ja automaattiveloitus on estetty kaikilta maksutavoilta, voidaan tilauksesi alentaa automaattisesti, jolloin menetät useita ominaisuuksia."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Tilaustasi ei voida alentaa automaattisesti, koska emme voi poistaa tiedostoja, viestejä tai muita tietoja puolestasi, jos olet ylittänyt ilmaistilauksen tallennustilakiintiön tai käytät muita maksullisia ominaisuuksia. Jos poistat automaattiveloituksen käytöstä, muista maksaa seuraava tilauslaskusi ennen eräpäivää estääksesi tilin jäädyttämisen."
       ]
     },
     "Subscription saving": {
@@ -15336,6 +15355,9 @@
       ],
       "Cannot create more Booking pages": [
         "Varaussivuja ei voida luoda enempää."
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Carbon Copy": [
         "Kopio"
@@ -16500,6 +16522,14 @@
       ],
       "Replay video": [
         "Toista video uudelleen"
+      ]
+    },
+    "Visionary upsell": {
+      "Calendars": [
+        "Kalenterit"
+      ],
+      "Storage": [
+        "Tallennustila"
       ]
     },
     "VPN B2B cancellation reason": {

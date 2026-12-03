@@ -56,6 +56,12 @@
       "Center align": [
         "Keskitä"
       ],
+      "characters": [
+        "merkkiä"
+      ],
+      "characters out of": [
+        "merkkiä /"
+      ],
       "Check List": [
         "Tarkistuslista"
       ],
@@ -121,6 +127,9 @@
       ],
       "Fit table to page width": [
         "Sovita taulukko sivun leveyteen"
+      ],
+      "Got it": [
+        "Selvä"
       ],
       "Header column": [
         "Otsikkosarake"
@@ -244,6 +253,12 @@
       ],
       "Undo": [
         "Kumoa"
+      ],
+      "words": [
+        "sanaa"
+      ],
+      "words out of": [
+        "sanaa /"
       ]
     },
     "color": {
@@ -744,6 +759,9 @@
       "Custom": [
         "Mukautettu"
       ],
+      "Date": [
+        "Päivämäärä"
+      ],
       "Date formats display date and time serial numbers as date values.": [
         "Päivämäärä-muotoilut näyttävät päivämäärän ja ajan numerot päivämääräarvoina."
       ],
@@ -776,6 +794,9 @@
       ],
       "Scientific": [
         "Tieteellinen"
+      ],
+      "Text": [
+        "Teksti"
       ],
       "Time": [
         "Aika"
@@ -923,6 +944,9 @@
       ],
       "Not equal to": [
         "Ei yhtä suuri kuin"
+      ],
+      "November": [
+        "Marraskuu"
       ],
       "October": [
         "Lokakuu"
@@ -1346,6 +1370,11 @@
         "Laitteen näyttö on liian pieni laskentataulukon muokkaamiseen. Tiedostoa voi vain tarkastella. Muokkaa tiedostoa isommalla näytöllä tai suurentamalla selainikkunaa."
       ]
     },
+    "sheets_2025:Spreadsheet editingDisabledButton": {
+      "Edit": [
+        "Muokkaa"
+      ]
+    },
     "sheets_2025:Spreadsheet editor": {
       "Cannot delete all columns": [
         "Kaikkia sarakkeita ei voi poistaa"
@@ -1538,9 +1567,6 @@
       ],
       "Strikethrough": [
         "Yliviivaa"
-      ],
-      "Table formatting": [
-        "Taulukon muotoilu"
       ],
       "Text": [
         "Teksti"
@@ -2058,6 +2084,12 @@
       "Average": [
         "Keskiarvo"
       ],
+      "Copy": [
+        "Kopioi"
+      ],
+      "Copy value": [
+        "Kopioi arvo"
+      ],
       "Count": [
         "Määrä"
       ],
@@ -2069,6 +2101,9 @@
       ],
       "Sum": [
         "Summa"
+      ],
+      "Summary": [
+        "Yhteenveto"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2206,6 +2241,9 @@
       "Horizontal axis title": [
         "Vaaka-akselin otsikko"
       ],
+      "Labels": [
+        "Tunnisteet"
+      ],
       "Name": [
         "Nimi"
       ],
@@ -2223,6 +2261,9 @@
       ],
       "Show data in hidden rows and columns": [
         "Ei reunaviivoja"
+      ],
+      "Size": [
+        "Koko"
       ],
       "Value": [
         "Arvo"
@@ -2361,14 +2402,8 @@
       ]
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
-      "Add another named range": [
-        "Lisää toinen väli"
-      ],
       "Add another range": [
         "Lisää toinen väli"
-      ],
-      "Add named range": [
-        "Katkoviiva"
       ],
       "Allow blanks": [
         "Salli tyhjät"

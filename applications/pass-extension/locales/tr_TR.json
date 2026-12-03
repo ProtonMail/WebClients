@@ -685,6 +685,9 @@
       "Save": [
         "Kaydet"
       ],
+      "Save as new": [
+        "Yeni olarak kaydet"
+      ],
       "Save passkey": [
         "Geçiş anahtarını kaydet"
       ],
@@ -909,6 +912,12 @@
     "Browser": {
       "${ appName } Desktop application": [
         "${ appName } bilgisayar uygulaması"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Bir öğeyi başka bir kasaya taşıdığınızda güvenli bağlantıları silinir.",
+        "Öğeleri başka bir kasaya taşımak güvenli bağlantılarını siler."
       ]
     },
     "Button": {
@@ -2083,6 +2092,9 @@
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Mobil uygulamamız ile hareket halindeyken parolalarınıza erişin."
+      ],
+      "Add ${ domain }?": [
+        "${ domain } eklensin mi?"
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Deneme süreniz sona erdiğinde aboneliğinizin sürmesi için bir ödeme yöntemi ekleyin."

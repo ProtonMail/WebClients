@@ -644,6 +644,9 @@
       "Next": [
         "Weiter"
       ],
+      "Next contact": [
+        "Nächster Kontakt"
+      ],
       "Next day": [
         "Nächster Tag"
       ],
@@ -697,6 +700,9 @@
       ],
       "Previous": [
         "Zurück"
+      ],
+      "Previous contact": [
+        "Vorheriger Kontakt"
       ],
       "Previous day": [
         "Vorheriger Tag"
@@ -1045,6 +1051,9 @@
       ],
       "Yes, I'll attend": [
         "Ja, ich nehme teil"
+      ],
+      "Yes, it was me": [
+        "Ja, das war ich"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Du kannst nur vCard-Dateien versenden, die höchstens ${ maxAttachments } Kontakte enthalten.",
@@ -3851,9 +3860,6 @@
       "No contacts found to import": [
         "Keine Kontakte zum Importieren vorhanden"
       ],
-      "No drive found to import": [
-        "Es wurde kein Drive zum Importieren gefunden"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Keine E-Mails zum Importieren vorhanden — das Konto verfügt über keinen Posteingang"
       ],
@@ -3879,9 +3885,6 @@
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "Eine der Gruppen enthält keine Kontakte: ${ noContactGroupList }",
         "Einige Gruppen enthalten keine Kontakte: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "Organisationsschlüssel ist nicht entschlüsselt"
       ],
       "Password is required": [
         "Passwort ist erforderlich"
@@ -4702,6 +4705,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Contacts": [
         "Kontakte"
       ],
@@ -4725,6 +4731,9 @@
       ],
       "Security Center": [
         "Sicherheitszentrum"
+      ],
+      "Time": [
+        "Zeit"
       ],
       "Username": [
         "Benutzername"
@@ -5705,6 +5714,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Deine Daten werden von ${ fromEmail } nach ${ toEmail } importiert."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Daten von ${ fromEmail } werden importiert."
+      ],
       "In restrictive countries": [
         "In restriktiven Ländern"
       ],
@@ -6082,6 +6094,9 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "Teile diese Seite, damit andere Termine in deinem Kalender buchen können. Du findest und bearbeitest sie in der Seitenleiste unter Buchungsseiten."
       ],
+      "Sign-in approved": [
+        "Anmeldung genehmigt"
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Einige Regierungen blockieren oder beschränken den Zugang zu bestimmten Websites. Ein VPN hilft, die Zensur zu umgehen und gleichzeitig deine Aktivitäten und deine Identität geheim zu halten."
       ],
@@ -6298,6 +6313,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Versionsnummer erfolgreich in die Zwischenablage kopiert"
+      ],
+      "View request": [
+        "Anfrage ansehen"
       ],
       "Visa Secure logo": [
         "Visa Secure Logo"
@@ -6919,6 +6937,9 @@
       "BTC amount": [
         "Betrag in Bitcoin"
       ],
+      "Built-in 2FA authenticator": [
+        "Integrierter 2FA-Authenticator"
+      ],
       "Calendar": [
         "Kalender"
       ],
@@ -7146,6 +7167,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "Lass andere wissen, ob du verhindert bist, dich verspätest oder nicht auf den Termin warten kannst."
+      ],
+      "Let our AI help with this request": [
+        "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
       ],
       "Location": [
         "Ort"
@@ -7657,6 +7681,57 @@
     "Log preference": {
       "Enable ${ reason }": [
         "${ reason } aktivieren"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2-fache Nutzung von Basic"
+      ],
+      "5x Plus usage": [
+        "5-fache Nutzung von Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-Zugriff mit ${ credits } Credit pro Monat",
+        "API-Zugriff mit ${ credits } Credits pro Monat"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
+        "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
+      ],
+      "Extended image generation": [
+        "Erweiterte Bildgenerierung"
+      ],
+      "Includes:": [
+        "Enthält:"
+      ],
+      "Limited image generation": [
+        "Begrenzte Bildgenerierung"
+      ],
+      "Limited messages and chat history": [
+        "Begrenzte Nachrichten und Chatverlauf"
+      ],
+      "Maximum image generation": [
+        "Maximale Bildgenerierung"
+      ],
+      "More image generation": [
+        "Mehr Bildgenerierung"
+      ],
+      "More usage": [
+        "Mehr Nutzung"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Zum Programmieren und Entwickeln"
+      ],
+      "For everyday chats": [
+        "Für alltägliche Chats"
+      ],
+      "For getting more done": [
+        "Um mehr zu erledigen"
       ]
     },
     "Mail import summary": {
@@ -8447,6 +8522,9 @@
       "Unlimited folders, labels, and filters": [
         "Unbegrenzte Anzahl an Ordnern, Kategorien und Filtern."
       ],
+      "Unlimited items": [
+        "Unbegrenzte Anzahl von Einträgen"
+      ],
       "Unlimited labels": [
         "Unbegrenzte Anzahl von Kategorien"
       ],
@@ -8575,6 +8653,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Für die nächste Stufe der Passwortverwaltung und des Identitätsschutzes."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Für immer kostenlos für kleine Teams, um Konten sicher zu teilen und Benutzer zu verwalten."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Einmal bezahlen, Passwörter und Identität für immer sichern."
@@ -10922,6 +11003,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Für den Apple App Store: Melde dich bei deinem Apple App Store-Konto an und wähle dann „${ subscriptions }“."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Für Google Play: Melde dich bei deinem Play Store-Konto an und tippe dann auf ${ subscriptions }."
+      ],
       "Got it": [
         "Verstanden"
       ],
@@ -10934,6 +11021,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Verwalte dein Abonnement mittels ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Verwalte deine Abonnements bei Google Play und im Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnements"
       ],
@@ -10942,6 +11032,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Dein Abonnement wurde über eine iOS App gekauft. Um Änderungen an deinem Abonnement oder deinen Zahlungsdetails durchführen zu können, musst du zum Apple App Store gehen."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Deine Abonnements wurden über die Android- und iOS-Apps erworben. Um Änderungen an deinen Abonnements vorzunehmen oder deine Zahlungsdaten zu aktualisieren, musst du daher den jeweiligen Store aufrufen, über den du das betreffende Abonnement erworben hast."
       ]
     },
     "subscription downgrading info": {
@@ -11275,9 +11368,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Unser System wird dich mit dieser Zahlungsmethode nicht mehr automatisch belasten, aber dein Abonnement wird am Ende des Abrechnungszeitraums immer noch verlängert. Wenn du dein Abonnement downgraden oder ändern möchtest, musst du dies immer noch selbst vor dem Ende des Abrechnungszeitraums tun. Wenn du außerdem vergisst, eine manuelle Zahlung vorzunehmen und die automatische Zahlung für alle Zahlungsmethoden deaktiviert ist, können wir dein Konto automatisch downgraden, was zum Verlust vieler Funktionen führt."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Unser System wird dich mit dieser Zahlungsmethode nicht mehr automatisch belasten, aber dein Abonnement wird am Ende des Abrechnungszeitraums immer noch verlängert. Wenn du dein Abonnement downgraden oder ändern möchtest, musst du dies immer noch selbst vor dem Ende des Abrechnungszeitraums tun. Wir können dich nicht automatisch downgraden, denn wenn du das Speicherkontingent des kostenlosen Plans überschreitest oder andere kostenpflichtige Funktionen nutzt, können wir Dateien, E-Mails oder andere Daten nicht automatisch für dich löschen. Wenn du die automatische Zahlung deaktivierst, denke daran, deine nächste Abonnementrechnung vor dem Fälligkeitsdatum zu bezahlen, um eine Kontosperrung zu vermeiden."
       ]
     },
     "Subscription saving": {
@@ -11717,6 +11807,9 @@
       "Are you sure?": [
         "Bist du sicher?"
       ],
+      "Are you trying to sign in?": [
+        "Versuchen Sie, sich anzumelden?"
+      ],
       "Auto-deletion is active": [
         "Automatisches Löschen ist aktiv"
       ],
@@ -11746,6 +11839,9 @@
       ],
       "Cannot create more Booking pages": [
         "Du kannst keine weiteren Buchungsseiten erstellen."
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Card verification": [
         "Kartenprüfung"
@@ -12244,6 +12340,9 @@
       ],
       "Sign out": [
         "Abmelden"
+      ],
+      "Sign-in blocked": [
+        "Anmeldung blockiert"
       ],
       "Simplify email distribution": [
         "E-Mail-Verteilung vereinfachen"

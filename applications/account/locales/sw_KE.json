@@ -7537,9 +7537,6 @@
       "No contacts found to import": [
         "Hakuna mawasiliano yaliyopatikana ya kuleta."
       ],
-      "No drive found to import": [
-        "Hifadhi ya kuleta haikupatikana."
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Hakuna barua pepe zilizopatikana za kuleta, akaunti haina kikasha."
       ],
@@ -9463,9 +9460,6 @@
       ],
       "Status": [
         "Hali"
-      ],
-      "Username": [
-        "Jina la mtumiaji"
       ]
     },
     "Header for domain modal": {
@@ -21881,9 +21875,6 @@
       ],
       "Something went wrong": [
         "Hitilafu fulani imetokea."
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Anwani ya barua pepe **${ email }** tayari ipo kama mtumiaji wa ${ BRAND_NAME }. Tafadhali weka anwani ya barua pepe ya mtumiaji kutoka kwa mtoa huduma wako wa utambulisho."
       ]
     },
     "saml: Info": {
@@ -22899,6 +22890,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Anza kutumia ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "Muhtasari"
       ],
       "Swiss-based": [
         "Makao yake Uswisi"
@@ -24429,9 +24423,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Mfumo wetu hautakutozia tena malipo kiotomatiki kwa kutumia njia hii ya malipo, lakini usajili wako utaendelea kuonyeshwa upya mwisho wa mzunguko wa malipo. Ikiwa unataka kushusha daraja au kubadilisha usajili wako, bado utalazimika kufanya hivyo mwenyewe kabla ya kipindi cha malipo kuisha. Aidha, ikiwa utasahau kulipa mwenyewe na malipo ya kiotomatiki yamezimwa kwa njia zote za malipo, tunaweza kukushusha daraja la akaunti yako kiotomatiki, jambo litakalopelekea kupoteza vipengele vingi."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Mfumo wetu hautakutozia tena malipo kiotomatiki kwa kutumia njia hii ya malipo, lakini usajili wako utaendelea kuonyeshwa upya mwisho wa mzunguko wa malipo. Ikiwa unataka kushusha daraja au kubadilisha usajili wako, bado utalazimika kufanya hivyo mwenyewe kabla ya kipindi cha malipo kuisha. Hatuwezi kukushusha daraja kiotomatiki kwa sababu ikiwa umevuka kiasi cha hifadhi cha Free plan au unatumia vipengele vingine vinavyolipishwa, hatuwezi kufuta faili, barua pepe, au data nyingine kwa niaba yako kiotomatiki. Ukizima malipo ya kiotomatiki, kumbuka kulipa ankara yako ijayo ya usajili kabla ya tarehe ya mwisho ili kuepuka kusimamishwa kwa akaunti."
       ]
     },
     "Subscription saving": {

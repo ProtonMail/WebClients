@@ -198,12 +198,6 @@
       "Continue": [
         "Kontynuuj"
       ],
-      "Continue without camera": [
-        "Kontynuuj bez kamery"
-      ],
-      "Continue without microphone": [
-        "Kontynuuj bez mikrofonu"
-      ],
       "Copy address": [
         "Kopiuj adres"
       ],
@@ -647,6 +641,9 @@
       ],
       "Verify account": [
         "Zweryfikuj konto"
+      ],
+      "View": [
+        "Podgląd"
       ],
       "View invoice": [
         "Pokaż fakturę"
@@ -1790,9 +1787,6 @@
       "Not a valid number": [
         "Numer telefonu nie jest prawidłowy"
       ],
-      "Organization key is not decrypted": [
-        "Klucz organizacji nie został odszyfrowany"
-      ],
       "Passwords do not match": [
         "Hasła nie pasują do siebie"
       ],
@@ -2126,12 +2120,6 @@
       "Chat with everyone": [
         "Czatuj ze wszystkimi"
       ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Sprawdź ustawienia systemu, aby się upewnić, że kamera jest dostępna."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Sprawdź ustawienia systemu, aby się upewnić, że mikrofon jest dostępny."
-      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Kliknij przycisk \"Poproś o nowy kod\", aby otrzymać nowy kod weryfikacyjny na numer telefonu ${ strong }. Jeśli numer jest nieprawidłowy, kliknij przycisk \"Edytuj\", aby go poprawić."
       ],
@@ -2176,6 +2164,9 @@
       ],
       "Delete room": [
         "Usuń pokój"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Zniżki są ustalane na podstawie standardowych cen za miesiąc. Po zakończeniu cyklu rozliczeniowego subskrypcja zostanie odnowiona z uwzględnieniem standardowej ceny za rok."
       ],
       "Download current logs": [
         "Pobierz logi"
@@ -2254,6 +2245,9 @@
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Jeśli nie widzisz wiadomości w skrzynce odbiorczej, sprawdź folder spam."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
       ],
       "Internet connection lost": [
         "Połączenie z Internetem zostało utracone"
@@ -2398,9 +2392,6 @@
       ],
       "Only meetings you created appear here": [
         "Pojawiają się tu tylko utworzone przez Ciebie spotkania"
-      ],
-      "Open external link": [
-        "Otwórz link zewnętrzny"
       ],
       "Other accounts": [
         "Inne konta"
@@ -2624,9 +2615,6 @@
       "You can now return to the application to continue": [
         "Możesz wrócić do aplikacji, aby kontynuować"
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Nadal możesz wyłączyć mikrofon i kamerę w dowolnym momencie podczas spotkania"
-      ],
       "You left the meeting": [
         "Opuszczono spotkanie"
       ],
@@ -2656,9 +2644,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Numer telefonu zostanie użyty tylko do jednorazowej weryfikacji."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Za chwilę otworzysz link w nowej karcie. Zanim przejdziesz dalej, upewnij się, że to zaufana strona internetowa."
       ]
     },
     "Label": {
@@ -3017,14 +3002,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Służbowi użytkownicy mogą uzyskać uprawnienia administratora po skonfigurowaniu kluczy"
+      ],
       "Organization key does not exist.": [
         "Klucz organizacji nie istnieje."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Musisz aktywować klucz organizacji, aby przyznać uprawnienia administratora"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Odmowa dostępu. Uprawnienia administratora zostały ograniczone."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Prywatni użytkownicy mogą uzyskać uprawnienia administratora po pierwszym zalogowaniu się."
+      ],
       "The organization key must be activated first.": [
         "Najpierw musisz aktywować klucz organizacji."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Przed wygenerowaniem nowego klucza organizacji musisz usunąć wszystkie grupy"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Musisz zmienić służbowych użytkowników na prywatnych przed wygenerowaniem nowego klucza organizacji"
       ],
       "You need access to the organization key to perform this operation.": [
         "Potrzebujesz dostępu do klucza organizacji, aby wykonać to działanie."
@@ -3454,6 +3454,19 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Możesz wygenerować nowy link do spotkania raz dziennie."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Administratorzy nie mają dostępu do danych prywatnych użytkowników i nie mogą zresetować ich haseł."
+      ]
+    },
+    "user_modal": {
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nie możesz samodzielnie zmieniać swoich ról. Poproś innego administratora o ich zmianę."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."
       ]
     },
     "Validation": {

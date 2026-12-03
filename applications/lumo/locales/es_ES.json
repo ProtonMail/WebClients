@@ -1193,9 +1193,6 @@
       "Manage subscription": [
         "Gestionar suscripción"
       ],
-      "Mixed tools example": [
-        "Ejemplo de herramientas combinadas"
-      ],
       "New chat": [
         "Nuevo chat"
       ],
@@ -1234,9 +1231,6 @@
       ],
       "Send message": [
         "Enviar mensaje"
-      ],
-      "Server-side tools example": [
-        "Ejemplo de herramientas del lado del servidor"
       ],
       "Set up a connector": [
         "Configurar un conector"
@@ -1322,9 +1316,6 @@
       ],
       "Use Apertus": [
         "Usar Apertus"
-      ],
-      "View all models": [
-        "Ver todos los modelos"
       ],
       "View authentication": [
         "Ver autenticación"
@@ -1790,9 +1781,6 @@
       "Automatic top-up could not be saved. Please try again.": [
         "No se ha podido guardar la recarga automática. Inténtalo de nuevo."
       ],
-      "Available models could not be loaded.": [
-        "No se han podido cargar los modelos disponibles."
-      ],
       "Could not download this file.": [
         "No se ha podido descargar este archivo."
       ],
@@ -2219,9 +2207,6 @@
       " files are hidden (unsupported file types)": [
         " archivos están ocultos (tipos de archivo no compatibles)"
       ],
-      " header. Keys are scoped to your account and can be revoked from ": [
-        " de encabezado. Las claves están vinculadas a tu cuenta y se pueden revocar desde "
-      ],
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "\"${ fileName }\" tiene varias hojas. Selecciona las hojas que incluir en el contexto de la conversación."
       ],
@@ -2325,17 +2310,11 @@
       "Add to active": [
         "Añadir a activos"
       ],
-      "Add your key to the authorization header and call a model.": [
-        "Añade tu clave al encabezado de autorización y llama a un modelo."
-      ],
       "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
         "Agregando ${ formattedAmount } cuando su balance alcance ${ formattedThreshold }"
       ],
       "Advanced account and network security in one plan": [
         "Seguridad avanzada para cuentas y redes en un solo plan"
-      ],
-      "All API requests must include your API key in the ": [
-        "Todas las solicitudes de API deben incluir tu clave de API en el "
       ],
       "All files in this chat": [
         "Todos los archivos de este chat"
@@ -2367,9 +2346,6 @@
       "Attached Files": [
         "Archivos adjuntos"
       ],
-      "Authenticates the request. Never expose this in client-side code.": [
-        "Autentica la solicitud. Nunca expongas esto en el código del lado del cliente."
-      ],
       "Auto-matched": [
         "Asociado automáticamente"
       ],
@@ -2385,14 +2361,8 @@
       "Bought on ${ storeName }. Manage or cancel it there.": [
         "Comprado en ${ storeName }. Gestiónelo o cancélelo allá."
       ],
-      "Build privacy-first assistants with streaming and persistent context.": [
-        "Crea asistentes que priorizan la privacidad con streaming y contexto persistente."
-      ],
       "Cached input ${ formattedCacheInput } per 1M tokens.": [
         "Entrada ${ formattedCacheInput } almacenada temporalmente por 1M de tokens."
-      ],
-      "Chain tool calls to orchestrate multi-step pipelines end-to-end.": [
-        "Encadena llamadas a herramientas para orquestar procesos de varios pasos de extremo a extremo."
       ],
       "characters not shown": [
         "caracteres no mostrados"
@@ -2409,9 +2379,6 @@
       "Check this is the site you expect to visit": [
         "Comprueba que este es el sitio que esperas visitar"
       ],
-      "Check your organization access and create credentials before making your first API request.": [
-        "Comprueba el acceso de tu organización y crea credenciales antes de hacer tu primera solicitud a la API."
-      ],
       "Context estimate unavailable.": [
         "La estimación del contexto no está disponible."
       ],
@@ -2426,9 +2393,6 @@
       ],
       "Couldn't open the rich text editor, so you're editing the Markdown source.": [
         "No se ha podido abrir el editor de texto enriquecido, así que estás editando el código fuente de Markdown."
-      ],
-      "Create a key and store it securely. It is only shown once.": [
-        "Crea una clave y guárdala de forma segura. Solo se muestra una vez."
       ],
       "Created by ${ LUMO_SHORT_APP_NAME } in this conversation.": [
         "Creado por ${ LUMO_SHORT_APP_NAME } en esta conversación."
@@ -2489,9 +2453,6 @@
       ],
       "Expires tomorrow": [
         "Caduca mañana"
-      ],
-      "Extract, analyze, and summarise documents, PDFs, and images.": [
-        "Extrae, analiza y resume documentos, PDF e imágenes."
       ],
       "Feedback about Apertus may also be shared with the Apertus team.": [
         "Los comentarios sobre Apertus también pueden compartirse con el equipo de Apertus."
@@ -2604,9 +2565,6 @@
       "Manage files": [
         "Administrar archivos"
       ],
-      "Manage keys after you sign in": [
-        "Administra las claves después de iniciar sesión"
-      ],
       "Managed by your organization": [
         "Gestionado por su organización"
       ],
@@ -2642,9 +2600,6 @@
       ],
       "Need more usage? Add API credits.": [
         "¿Requiere más utilización? Agregue créditos API."
-      ],
-      "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
-        "Nunca incrustes claves de API en paquetes del lado del cliente. Usa variables de entorno y un proxy del lado del servidor en producción."
       ],
       "No API models are currently available.": [
         "Actualmente no hay modelos de API disponibles."
@@ -2703,17 +2658,11 @@
       "Partial content": [
         "Contenido parcial"
       ],
-      "Pass a model ID in your request. Prices are in credits per million tokens (MTok).": [
-        "Envíe un ID modelo en su solicitud. Los precios son en créditos por millón de tokens (MTok)."
-      ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Suspender las recargas automáticas hasta el mes que viene una vez que alcancen esta cantidad."
       ],
       "Pay only for the tokens you use. Prices in credits per 1M tokens.": [
         "Pague solo los tokens que utilice. Precios en créditos por 1M de tokens."
-      ],
-      "Pay per token. Prices in credits per 1 million tokens (MTok).": [
-        "Pague por token. Precios en créditos por 1 millón de tokens (MTok)."
       ],
       "PDF": [
         "PDF"
@@ -2744,9 +2693,6 @@
       ],
       "Preparing ${ formatLabel }… (${ current } of ${ total })": [
         "Preparando ${ formatLabel }… (${ current } de ${ total })"
-      ],
-      "Pricing not yet listed": [
-        "Precio aún no disponible"
       ],
       "Private video calls for the conversations that matter.": [
         "Videollamadas privadas para las conversaciones que importan."
@@ -2808,9 +2754,6 @@
       "Send images as ${ imageUrlPart } content parts holding a base64 data URL (PNG, JPEG, GIF or WebP); remote URLs are not supported. Every image gets an ID, which the image tools take. To choose it, put one ${ imageMarker } marker per image in the text of the same message: markers are matched to images by position. Images without a marker get a generated ID. To keep working on an image ${ LUMO_SHORT_APP_NAME } generated, send it back in the assistant message that produced it, with the id from its ${ imageDataEvent } event. Keep to 10 images or fewer per request.": [
         "Envíe imágenes como partes de contenido ${ imageUrlPart } que conserven información URL base 64 (PNG, JPEG, GIF o WebP); URLs remotas no están soportadas. Cada imagen adquiere un ID, que es el que toma la herramienta de imágenes. Para seleccionarla, coloque un marcador ${ imageMarker } por imagen en el texto del mismo mensaje: los marcadores se adjuntan a las imágenes por posición. Las imágenes sin marcador generan un ID. Para seguir trabajando en una imagen ${ LUMO_SHORT_APP_NAME } generada, envíela de regreso al mensaje del asistente que la produjo, con el id de su evento ${ imageDataEvent }. Utilice 10 imágenes o menos por petición."
       ],
-      "Set up billing and authentication before making your first API request.": [
-        "Configura la facturación y la autenticación antes de hacer tu primera solicitud a la API."
-      ],
       "Shared by ${ file.sharedBy }": [
         "Compartido por ${ file.sharedBy }"
       ],
@@ -2870,9 +2813,6 @@
       ],
       "The ${ LUMO_SHORT_APP_NAME } API gives you programmatic access to language models with ${ BRAND_NAME }'s privacy architecture built in. No data training on your requests. No tracking.": [
         "La API de ${ LUMO_SHORT_APP_NAME } te ofrece acceso programático a modelos de lenguaje con la arquitectura de privacidad de ${ BRAND_NAME } integrada. Sin entrenamiento de datos con tus solicitudes. Sin rastreo."
-      ],
-      "The ${ LUMO_SHORT_APP_NAME } API is a RESTful interface that follows the OpenAI API schema — drop in your existing client with a one-line change.": [
-        "La API de ${ LUMO_SHORT_APP_NAME } es una interfaz RESTful que sigue el esquema de la API de OpenAI: integra tu cliente existente con un cambio de una sola línea."
       ],
       "There was an error processing this file.": [
         "Se produjo un error al procesar este archivo."
@@ -2943,14 +2883,8 @@
       "Tools": [
         "Herramientas"
       ],
-      "Tools let the model look things up, fetch live data, or act in your application. List them in the tools field of a chat completion. Server-side tools are run by ${ LUMO_SHORT_APP_NAME } and enabled by name, e.g. ${ nameOnlyTool }. Custom tools are functions in your own code, described with the OpenAI function format ${ functionTool }. Both kinds can be mixed in one request.": [
-        "Las herramientas permiten al modelo buscar cosas, encontrar datos en tiempo real, o tomar acciones en su aplicación. Las herramientas del lado del servidor y son ejecutadas por ${ LUMO_SHORT_APP_NAME } y habilitadas por nombre, por ejemplo ${ nameOnlyTool }. Las herramientas personalizadas son funciones en su propio código, descritas con el formato de función de OpenAI ${ functionTool }. Ambas se pueden combinar en una solicitud."
-      ],
       "Top up from your default payment method when your balance runs low.": [
         "Recarga desde tu método de pago predeterminado cuando tu saldo sea bajo."
-      ],
-      "Top up your API balance so requests can run without interruption.": [
-        "Recarga tu saldo de API para que las solicitudes se ejecuten sin interrupciones."
       ],
       "Treat tool arguments as untrusted input. Validate them before acting, and ask the user to confirm anything destructive or costly.": [
         "Maneje las herramientas de argumentos como entradas no confiables. Valídelas antes de tomar acciones, y pida al usuario que confirme cualquier cosa destructiva o costosa."
@@ -3006,9 +2940,6 @@
       "We can help you get started with using the ${ LUMO_SHORT_APP_NAME } API. Describe what you want to automate. ${ LUMO_SHORT_APP_NAME } returns a workflow graph and sample code that calls the ${ LUMO_SHORT_APP_NAME } API.": [
         "Podemos ayudarte a dar tus primeros pasos con la API de ${ LUMO_SHORT_APP_NAME }. Describe lo que quieres automatizar. ${ LUMO_SHORT_APP_NAME } devolverá un gráfico del flujo de trabajo y un código de ejemplo que llama a la API de ${ LUMO_SHORT_APP_NAME }."
       ],
-      "When the model calls a server-side tool, ${ LUMO_SHORT_APP_NAME } runs it and the model carries on with its answer within the same request. You implement nothing. Each entry in tools must be an object: a bare string is rejected.": [
-        "Cuando el modelo llama a una herramienta del lado del servidor, ${ LUMO_SHORT_APP_NAME } lo ejecuta y el modelo continúa con su respuesta dentro de la misma petición. Usted no implementa nada. Cada entrada en las herramientas debe ser un objeto: una cadena sola se rechaza."
-      ],
       "When you submit feedback, your prompt and this response are sent to ${ BRAND_NAME } for analysis and improvement.": [
         "Cuando envíes tus comentarios, tu solicitud y esta respuesta se enviarán a ${ BRAND_NAME } para su análisis y mejora."
       ],
@@ -3032,9 +2963,6 @@
       ],
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Has llegado al límite de imágenes de este periodo. Mejora tu plan para seguir creando imágenes."
-      ],
-      "Your administrator manages the shared API balance for your organization.": [
-        "Tu administrador gestiona el saldo compartido de la API de tu organización."
       ],
       "Your memories are already up to date.": [
         "Tus recuerdos ya están actualizados."
@@ -3170,14 +3098,8 @@
       "Conditional": [
         "Condicional"
       ],
-      "Context": [
-        "Contexto"
-      ],
       "Custom tools": [
         "Herramientas personalizadas"
-      ],
-      "Default: ": [
-        "Por defecto: "
       ],
       "Description": [
         "Descripción"
@@ -3236,9 +3158,6 @@
       "Method": [
         "Método"
       ],
-      "Model": [
-        "Modelo"
-      ],
       "Model and response mode": [
         "Modelo y modo de respuesta"
       ],
@@ -3266,9 +3185,6 @@
       "Notifications on": [
         "Notificaciones activadas"
       ],
-      "optional": [
-        "opcional"
-      ],
       "Organization API balance": [
         "Saldo de la API de la organización"
       ],
@@ -3284,9 +3200,6 @@
       "Path": [
         "Ruta"
       ],
-      "per 1M tokens": [
-        "por 1 M de tokens"
-      ],
       "Prompt": [
         "Prompt"
       ],
@@ -3298,9 +3211,6 @@
       ],
       "Removed": [
         "Eliminado"
-      ],
-      "required": [
-        "obligatorio"
       ],
       "Research brief": [
         "Informe de investigación"
@@ -3404,9 +3314,6 @@
       "create a free account.": [
         "crear una cuenta gratuita."
       ],
-      "Manage keys": [
-        "Administrar claves"
-      ],
       "New chat": [
         "Nuevo chat"
       ],
@@ -3443,9 +3350,6 @@
       ],
       "Overview": [
         "Información general"
-      ],
-      "Tools": [
-        "Herramientas"
       ]
     },
     "collider_2025: Notification": {
@@ -3734,9 +3638,6 @@
       ]
     },
     "collider_2025: Title": {
-      "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }": [
-        "API de ${ LUMO_SHORT_APP_NAME } · ${ spec.versionLabel }"
-      ],
       "${ LUMO_SHORT_APP_NAME } Business": [
         "${ LUMO_SHORT_APP_NAME } Negocios"
       ],
@@ -3803,9 +3704,6 @@
       "Balance settings": [
         "Ajustes de saldo"
       ],
-      "Build intelligent apps.": [
-        "Crea aplicaciones inteligentes."
-      ],
       "Chat": [
         "Chat"
       ],
@@ -3833,20 +3731,11 @@
       "Connectors": [
         "Conectores"
       ],
-      "Conversational AI": [
-        "IA conversacional"
-      ],
       "Create new API key": [
         "Crear nueva clave de API"
       ],
       "Creations": [
         "Creaciones"
-      ],
-      "Custom tools": [
-        "Herramientas personalizadas"
-      ],
-      "Data tools": [
-        "Herramientas de datos"
       ],
       "Data visualizations": [
         "Visualizaciones de datos"
@@ -3857,17 +3746,11 @@
       "Dictation language": [
         "Idioma del dictado"
       ],
-      "Document intelligence": [
-        "Inteligencia de documentos"
-      ],
       "Don't lose the thread": [
         "No pierdas el hilo"
       ],
       "Export all chats": [
         "Exportar todos los chats"
-      ],
-      "Generate an API key": [
-        "Generar una clave de API"
       ],
       "Generated code": [
         "Código generado"
@@ -3889,9 +3772,6 @@
       ],
       "Help improve open-source AI": [
         "Ayuda a mejorar la IA de código abierto"
-      ],
-      "Image tools": [
-        "Herramientas de imagen"
       ],
       "Included in your plan": [
         "Incluido en su plan"
@@ -3956,12 +3836,6 @@
       "Personalizes general chats": [
         "Personaliza los chats generales"
       ],
-      "Pricing": [
-        "Precios"
-      ],
-      "Privacy included by default.": [
-        "Privacidad incluida por defecto."
-      ],
       "Project chats in Recent": [
         "Chats de proyectos en Recientes"
       ],
@@ -3995,20 +3869,11 @@
       "Search index": [
         "Índice de búsqueda"
       ],
-      "Security note:": [
-        "Nota de seguridad:"
-      ],
-      "Server-side tools": [
-        "Herramientas del lado del servidor"
-      ],
       "Set tasks to repeat": [
         "Establecer tareas que se repiten"
       ],
       "Skills": [
         "Habilidades"
-      ],
-      "Streaming events": [
-        "Flujo de eventos"
       ],
       "Subscription": [
         "Suscripción"
@@ -4027,9 +3892,6 @@
       ],
       "Tools": [
         "Herramientas"
-      ],
-      "Top up balance": [
-        "Recargar saldo"
       ],
       "Turn off memory?": [
         "¿Desactivar la memoria?"
@@ -4054,12 +3916,6 @@
       ],
       "What can ${ LUMO_SHORT_APP_NAME } see?": [
         "¿Qué puede ver ${ LUMO_SHORT_APP_NAME }?"
-      ],
-      "What you can build": [
-        "Qué puedes crear"
-      ],
-      "Workflow automation": [
-        "Automatización de flujos de trabajo"
       ],
       "Workflow Builder": [
         "Creador de flujos de trabajo"
@@ -10799,9 +10655,6 @@
       "Operation failed, try again later": [
         "Error en la operación. Inténtalo más tarde."
       ],
-      "Organization key is not decrypted": [
-        "La clave de la organización no está descifrada."
-      ],
       "Part of the file appears to be corrupted": [
         "Parte del archivo parece estar dañada"
       ],
@@ -11180,6 +11033,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } aplicaciones"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -11302,6 +11158,9 @@
       ],
       "Balance from your previous subscription": [
         "Saldo de tu suscripción anterior"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Con base en su consulta, un asistente IA podría pedirle más información u ofrecerle una solución antes de transferirlo a un asesor humano. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Antes de solicitar un nuevo código de verificación, verifica tu carpeta de spam y verifica que ${ strong } la dirección es correcta."
@@ -11933,6 +11792,9 @@
       "BTC amount": [
         "Importe en BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador de 2FA integrado"
+      ],
       "Card details": [
         "Detalles de la tarjeta"
       ],
@@ -12046,6 +11908,9 @@
       ],
       "Last name": [
         "Apellido"
+      ],
+      "Let our AI help with this request": [
+        "Deja que nuestra AI ayude con esta solicitud"
       ],
       "Main reason for cancelling": [
         "Motivo principal de la cancelación"
@@ -12654,12 +12519,6 @@
       ],
       "5x Plus usage": [
         "Uso de 5x Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Acceso con API, con ${ credit } de crédito mensual"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acceso API, con un crédito mensual de ${ credit } por usuario."
       ],
       "Everything in Basic, and:": [
         "Todo en Básico, y:"
@@ -14019,6 +13878,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Algo salió mal. ${ IDEAL_WERO_BRAND_NAME } falló verificación."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Se ha producido un error. Falló la verificación de Google Pay."
       ]
@@ -14680,9 +14542,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Nuestro sistema ya no te cobrará automáticamente con este método de pago, pero tu suscripción aún se renovará al final del ciclo de facturación. Si quieres pasar a una versión con menos funciones o cambiar tu suscripción, debes hacerlo ti mismo antes del final del periodo de facturación. Además, si olvidas realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que pasemos a una versión con menos funciones automáticamente para tu cuenta, lo que provocará la pérdida de muchas funciones."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Nuestro sistema ya no te cobrará automáticamente con este método de pago, pero tu suscripción aún se renovará al final del ciclo de facturación. Si quieres pasar a una versión con menos funciones o cambiar tu suscripción, debes hacerlo tú mismo antes de finalizar el periodo de facturación. No podemos pasarte a una versión con menos funciones automáticamente porque si superas la cuota de almacenamiento del plan gratuito o si utilizas otras funciones de pago, no podemos eliminar automáticamente archivos, correos electrónicos u otros datos por ti. Si desactivas el pago automático, recuerda pagar tu próxima factura de suscripción antes de la fecha de vencimiento para evitar la suspensión de la cuenta."
       ]
     },
     "Subscription saving": {

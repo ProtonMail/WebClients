@@ -1733,6 +1733,10 @@
       ],
       "Total": [
         "Summa"
+      ],
+      "Total for ${ cycle } month": [
+        "Yhteensä ${ cycle } kuukaudeksi",
+        "Summa ${ cycle } kuukaudelle"
       ]
     },
     "Collapsible tooltip": {
@@ -3447,9 +3451,6 @@
       "No contacts found to import": [
         "Tuotavia yhteystietoja ei löytynyt"
       ],
-      "No drive found to import": [
-        "Tuotavaa asemaa ei löytynyt"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Tuotavia viestejä ei löytynyt - tilillä ei ole saapuneet-kansiota"
       ],
@@ -3469,9 +3470,6 @@
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "Yksi ryhmistä ei sisällä yhteystietoja: ${ noContactGroupList }",
         "Osa ryhmistä ei sisällä yhteystietoja: ${ noContactGroupList }"
-      ],
-      "Organization key is not decrypted": [
-        "Organisaatioavaimen salausta ei ole purettu"
       ],
       "Password is required": [
         "Salasana vaaditaan"
@@ -5178,6 +5176,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Tietojasi tuodaan tililtä ${ fromEmail } tilille ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Tietojasi tuodaan tililtä ${ fromEmail }."
+      ],
       "In progress": [
         "Käynnissä"
       ],
@@ -5522,6 +5523,9 @@
       ],
       "Private browsing (or “incognito” mode) is only useful for keeping your activity hidden on your device. It stops your browser from saving history and cookies, but it doesn’t make you invisible. Your ISP, network administrator, and the websites you visit can still see what you do online.": [
         "Yksityinen selaus (tai \"incognito\"-tila) on hyödyllinen pitämään toimintasi piilotettuna vain laitteellasi. Se estää selainta tallentamasta selaushistoriaa ja evästeitä, mutta se ei tee sinusta näkymätöntä. Internet-palveluntarjoajasi, verkon ylläpitäjäsi ja vierailemasi verkkosivustot näkevät edelleen, mitä teet verkossa."
+      ],
+      "Public link": [
+        "Julkinen linkki"
       ],
       "Public sharing of documents is not yet supported.": [
         "Dokumenttien julkista jakamista ei vielä tueta."
@@ -6340,6 +6344,9 @@
       "BTC amount": [
         "BTC-summa"
       ],
+      "Built-in 2FA authenticator": [
+        "Sisäänrakennettu kaksivaiheinen todentaja"
+      ],
       "Calendar": [
         "Kalenterin"
       ],
@@ -6447,6 +6454,9 @@
       ],
       "Device": [
         "Laite"
+      ],
+      "Device name": [
+        "Laitteen nimi"
       ],
       "Disable this link on a specific date": [
         "Poista tämä linkki käytöstä tiettynä päivänä"
@@ -8629,6 +8639,9 @@
       "Maybe Later": [
         "Ehkä myöhemmin"
       ],
+      "Maybe later": [
+        "Ehkä myöhemmin"
+      ],
       "Select theme": [
         "Valitse teema"
       ],
@@ -8637,6 +8650,9 @@
       ],
       "Skip for now": [
         "Ohita toistaiseksi"
+      ],
+      "Try the app": [
+        "Kokeile sovellusta"
       ],
       "Upload file": [
         "Lähetä tiedosto"
@@ -10416,9 +10432,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Jos unohdat suorittaa maksun itse ja automaattiveloitus on estetty kaikilta maksutavoilta, voidaan tilauksesi alentaa automaattisesti, jolloin menetät useita ominaisuuksia."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Tilaustasi ei voida alentaa automaattisesti, koska emme voi poistaa tiedostoja, viestejä tai muita tietoja puolestasi, jos olet ylittänyt ilmaistilauksen tallennustilakiintiön tai käytät muita maksullisia ominaisuuksia. Jos poistat automaattiveloituksen käytöstä, muista maksaa seuraava tilauslaskusi ennen eräpäivää estääksesi tilin jäädyttämisen."
       ]
     },
     "Subscription saving": {
@@ -10784,6 +10797,9 @@
       "Cannot add more addresses": [
         "Enempää osoitteita ei voida lisätä"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Card verification": [
         "Kortin vahvistus"
       ],
@@ -11125,6 +11141,9 @@
       "Logs": [
         "Lokit"
       ],
+      "Make a copy": [
+        "Luo kopio"
+      ],
       "Make a secure connection your default": [
         "Aseta suojattu yhteys oletukseksesi"
       ],
@@ -11136,6 +11155,9 @@
       ],
       "Merging contacts": [
         "Yhdistetään yhteystietoja"
+      ],
+      "Message": [
+        "Viesti"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Siirtäkää organisaationne palveluun ${ BRAND_NAME }"
@@ -11831,6 +11853,14 @@
       ],
       "Replay video": [
         "Toista video uudelleen"
+      ]
+    },
+    "Visionary upsell": {
+      "Calendars": [
+        "Kalenterit"
+      ],
+      "Storage": [
+        "Tallennustila"
       ]
     },
     "VPN B2B cancellation reason": {

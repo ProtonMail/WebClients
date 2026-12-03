@@ -451,9 +451,6 @@
       "Choose my own password": [
         "Vælg min egen adgangskode"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Få ${ BRAND_NAME }-adresse"
-      ],
       "Claim it": [
         "Gør krav på den"
       ],
@@ -502,14 +499,8 @@
       "Connect apps and devices": [
         "Forbind apps og enheder"
       ],
-      "Connect Gmail address": [
-        "Forbind Gmail-adresse"
-      ],
       "Connect to video conferencing": [
         "Forbind til videokonferencer"
-      ],
-      "Connect your email": [
-        "Forbind din e-mail"
       ],
       "Connected": [
         "Forbundet"
@@ -859,9 +850,6 @@
       "Get more": [
         "Få mere"
       ],
-      "Get more addresses": [
-        "Få flere adresser"
-      ],
       "Get more licenses": [
         "Få flere licenser"
       ],
@@ -903,9 +891,6 @@
       ],
       "Got it": [
         "Forstået"
-      ],
-      "Got it, connect my Gmail": [
-        "Forstået, forbind min Gmail"
       ],
       "Group owner": [
         "Gruppeejer"
@@ -987,9 +972,6 @@
       ],
       "Learn about recovery options": [
         "Lær mere om muligheder for gendannelse"
-      ],
-      "Learn how this works": [
-        "Forstå hvordan det fungerer"
       ],
       "Learn more": [
         "Få mere at vide"
@@ -1098,12 +1080,6 @@
       ],
       "Or": [
         "Eller"
-      ],
-      "Or remove forwarding address": [
-        "Eller fjern videresendelsesadresse"
-      ],
-      "Or use a different Gmail address": [
-        "Eller brug en anden Gmail-adresse"
       ],
       "Organization": [
         "Organisation"
@@ -1387,9 +1363,6 @@
       "Set up account recovery": [
         "Indstil kontogendannelse"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Konfigurer automatisk videresendelse fra Gmail"
-      ],
       "Set up email forwarding": [
         "Indstil videresendelse af e-mail"
       ],
@@ -1440,9 +1413,6 @@
       ],
       "Signing in": [
         "Logger ind"
-      ],
-      "Skip": [
-        "Spring over"
       ],
       "Skip to main content": [
         "Spring til hovedindholdet"
@@ -1609,9 +1579,6 @@
       "Use recovery code": [
         "Brug gendannelseskode"
       ],
-      "Use this Gmail address": [
-        "Brug denne Gmail-adresse"
-      ],
       "Use your current email instead": [
         "Brug din nuværende e-mail i stedet"
       ],
@@ -1653,9 +1620,6 @@
       ],
       "View all reports": [
         "Se alle rapporter"
-      ],
-      "View guide": [
-        "Vis guide"
       ],
       "View invoice": [
         "Vis faktura"
@@ -1991,26 +1955,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Dette vil afbryde forbindelsen til alle routere og klienter, der bruger dette certifikat."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Indbakke for ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "5 trackere fjernet"
-      ],
-      "Auto forwarded": [
-        "Automatisk videresendt"
-      ],
-      "Email received": [
-        "E-mail modtaget"
-      ],
-      "Encrypted": [
-        "Krypteret"
-      ],
-      "New email": [
-        "Ny e-mail"
       ]
     },
     "Assistant toggle": {
@@ -2581,11 +2525,6 @@
       ],
       "Take a tour": [
         "Tag en tour"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Dine nyeste e-mails bliver importeret først. E-mails, du allerede har importeret, kopieres ikke igen."
       ]
     },
     "Cancellation upsell": {
@@ -3964,9 +3903,6 @@
       "Available storage: ${ storageText }": [
         "Tilgængelig lagerplads: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Blokér Google fra at profilere dig. Gmail kan ikke se hvad du laver i ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Overfør din e-mail, kalenderbegivenheder og kontakter fra en anden udbyder."
       ],
@@ -4057,9 +3993,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Det ser ud til at kontaktlisten du importerer indeholder nogle grupper. Gennemgå hvordan disse grupper skal importeres."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Hold forskellige dele af dit liv adskilt, og hold din indbakke organiseret med yderligere adresser."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Hold dit team sikkert på farten med vores apps til web, iOS, Android, Windows, Mac og Linux."
       ],
@@ -4072,9 +4005,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "De fleste problemer kan løses på nogle få minutter med vores trinvise vejledninger."
       ],
-      "No ads. No trackers": [
-        "Ingen reklamer. Ingen trackere"
-      ],
       "No one in your organization can connect to shared servers.": [
         "Ingen i din organisation kan forbinde til delte servere."
       ],
@@ -4086,9 +4016,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Du vil ikke længere kunne sende eller modtage e-mails som ${ address.Email } i ${ BRAND_NAME } når den er afbrudt. E-mails sendt til denne adresse vil stadig ankomme i Gmail, men ikke i ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Læs, svar og hold styr på Gmail direkte fra ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Konfigurer konti for alle brugere, og inviter dem til at tilmelde sig ${ BRAND_NAME }."
@@ -4104,13 +4031,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Dette kan ske hvis nogle tilladelser blev fjernet, eller din adgangskode blev ændret."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "For at forbinde en anden Gmail-adresse skal du fjerne ekstra Gmail-adresser, der videresender til ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "For at forbinde op til ${ MAX_SYNC_PAID_USER } Gmail-adresse skal du opgradere til ${ planName }.",
-        "For at forbinde op til ${ MAX_SYNC_PAID_USER } Gmail-adresser skal du opgradere til ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "For at fortsætte med at modtage og sende Gmail-beskeder i ${ BRAND_NAME } skal du genoprette forbindelsen til din konto."
@@ -4145,20 +4065,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Vi sætter importer på pause ved 80% lagerplads for at reservere plads til nye beskeder."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Vi importerer dine gamle e-mails og synkroniserer fremover nye beskeder fra Gmail"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Vi er begyndt at importere din e-mails fra Gmail. Vi giver dig besked når det er færdigt."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Vi er kede af at du forlader os. Hvis du har et øjeblik, så ville vi sætte stor pris på at høre hvorfor du annullerer. Din feedback hjælper os med at gøre ${ BRAND_NAME } bedre for alle."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Du har allerede en Gmail-adresse, der videresender til ${ MAIL_APP_NAME }. Forbind til den nedenfor for at sende og modtage e-mails direkte fra ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Du har allerede Gmail-adresser der videresender til ${ MAIL_APP_NAME }. Forbind til en nedenfor for at sende og modtage e-mails direkte fra ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Du kan importere begivenheder i iCal format (ICS-fil). Denne fil skal have en maksimal størrelse på ${ MAX_IMPORT_FILE_SIZE_STRING } og have op til ${ MAX_IMPORT_EVENTS_STRING } begivenheder. Hvis din fil er større, skal du opdele den i mindre filer."
@@ -4175,10 +4086,6 @@
       "You can reconnect this address at any time.": [
         "Du kan til enhver tid tilslutte denne adresse igen."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Du videresender ${ numAddressesOrSync } Gmail-adresse til ${ MAIL_APP_NAME }.",
-        "Du videresender ${ numAddressesOrSync } Gmail-adresser til ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Du har forbundet ${ MAX_SYNC_PAID_USER } Gmail-adresse. For at tilføje en anden skal du først deaktivere en af dine tilsluttede konti.",
         "Du har forbundet ${ MAX_SYNC_PAID_USER } Gmail-adresser. For at tilføje en ny skal du først deaktivere en af dine tilsluttede konti."
@@ -4191,14 +4098,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Din gratis ${ MAIL_APP_NAME }-konto har begrænset lagerplads, så vi importerer kun dine seneste Gmail-beskeder."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Dit abonnement understøtter ${ MAX_SYNC_FREE_USER } Gmail-adresse.",
-        "Dit abonnement understøtter ${ MAX_SYNC_FREE_USER } Gmail-adresser."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Dit abonnement understøtter i alt ${ MAX_SYNC_PAID_USER } Gmail-adresse",
-        "Dit abonnement understøtter i alt ${ MAX_SYNC_PAID_USER } Gmail-adresser"
       ]
     },
     "description": {
@@ -5118,9 +5017,6 @@
       "Address could not be added.": [
         "Adressen kunne ikke tilføjes."
       ],
-      "Address is already added to your account": [
-        "Adressen er allerede tilføjet til din konto"
-      ],
       "Address primary private key not found": [
         "Adresses primære private nøgle ikke fundet"
       ],
@@ -5325,9 +5221,6 @@
       "No contacts found to import": [
         "Ingen kontakter fundet til import"
       ],
-      "No drive found to import": [
-        "Der blev ikke fundet noget drev til import"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Ingen e-mails fundet til import - kontoen har ikke en indbakke"
       ],
@@ -5372,9 +5265,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Betaling er pt. ikke mulig, forsøg igen senere"
-      ],
-      "Permissions request failed.": [
-        "Tilladelsesanmodning mislykkedes."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Tilføj en betalingsmetode før du genaktiverer dit abonnement"
@@ -5508,12 +5398,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Nogle af dine etikettenavne overskrider ${ MAIL_APP_NAME }'s maksimale tegngrænse. Tilpas venligst importen for at ændre disse navne."
-      ],
-      "Something went wrong while converting the address": [
-        "Noget gik galt under konverteringen af adressen"
-      ],
-      "Something went wrong while creating the address": [
-        "Noget gik galt under oprettelsen af adressen"
       ],
       "Something went wrong while fetching available domains": [
         "Noget gik galt under hentning af tilgængelige domæner"
@@ -6576,17 +6460,6 @@
         "Mange problemer kan løses hurtigt med vores hjælpe-vejledninger. Hvis du har brug for mere support, står vores team klar til at hjælpe."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Videresend automatisk"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail-beskeder til din indbakke"
-      ],
-      "Sign in with Google": [
-        "Log ind med Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Har du allerede en konto? ${ signIn }"
@@ -6667,9 +6540,6 @@
       "Event": [
         "Begivenhed"
       ],
-      "Good to know before you connect": [
-        "Nyttigt at vide før du forbinder"
-      ],
       "IP address": [
         "IP-adresse"
       ],
@@ -6740,9 +6610,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Brugernavn"
       ]
     },
     "Header for domain modal": {
@@ -7373,9 +7240,6 @@
       ],
       "(formerly Twitter)": [
         "(tidligere Twitter)"
-      ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** bruges også til at logge ind på en separat ${ BRAND_NAME }-konto, udenfor ${ MAIL_APP_NAME }."
       ],
       "**Enable automatic backups** for peace of mind": [
         "**Aktivér automatiske sikkerhedskopier** for at få ro i sjælen"
@@ -8303,9 +8167,6 @@
       "here": [
         "her"
       ],
-      "Here's what happens when you continue:": [
-        "Dette sker når du fortsætter:"
-      ],
       "High Priority": [
         "Høj prioritet"
       ],
@@ -8638,12 +8499,6 @@
       "Next billing date": [
         "Næste faktureringsdato"
       ],
-      "Next time you sign in to your other account": [
-        "Næste gang du logger ind på din anden konto"
-      ],
-      "No addresses exist": [
-        "Ingen adresser findes"
-      ],
       "No countries enabled": [
         "Ingen lande aktiveret"
       ],
@@ -8667,9 +8522,6 @@
       ],
       "No single sign-on": [
         "Ingen single sign-on"
-      ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Intet ændrer sig i din anden ${ BRAND_NAME }-konto."
       ],
       "Number of dedicated servers in the organization": [
         "Antal dedikerede servere i organisationen"
@@ -9257,9 +9109,6 @@
       "This file is too large to preview": [
         "Denne fil er for stor til forhåndsvisning"
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Denne Gmail-adresse er registreret med en anden ${ BRAND_NAME }-konto (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, og andre). Vi arbejder på at forbedre forbindelsen, men på nuværende tidspunkt skal du gennem nogle trin."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Dette er en 12-ords sætning, som du blev bedt om at indstille."
       ],
@@ -9422,9 +9271,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "For at sikre din internetforbindelse, skal du downloade og installere ${ VPN_APP_NAME }-applikationen til din enhed og oprette forbindelse til en server."
       ],
-      "Today": [
-        "I dag"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Genopfyld din konto med kredit, som du kan benytte på et nyt abonnement eller fornyelse af dit nuværende. Du får én kredit pr. brugte ${ i18nCurrency }."
       ],
@@ -9535,9 +9381,6 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Brug en eksisterende e-mail eller opret en gratis ${ protonDomain }-adresse."
-      ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Brug flere e-mailadresser med ${ MAIL_APP_NAME }. Tilføj en ny ${ BRAND_NAME }-adresse eller forbind en anden e-mail-konto for at administrere alt fra én indbakke."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Brug den bedste server i henhold til den aktuelle belastning og placering: ${ formattedBestServerName }"
@@ -9956,9 +9799,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "Det er ikke muligt at gendanne låste data ved hjælp af dine downloadede gendannelsesfiler. Dette deaktiverer også enhedsbaseret gendannelse."
       ],
-      "You'll choose a new username": [
-        "Du vælger et nyt brugernavn"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Du vil modtage kreditten 1 måned efter at din ven abonnerer på et årligt abonnement, og 2 måneder efter de abonnerer på et månedligt abonnement."
       ],
@@ -9971,9 +9811,6 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Du vil derefter blive faktureret hver ${ renewCycle } måned med ${ renewAmountStr }. Du kan til enhver tid annullere.",
         "Du vil derefter blive faktureret hver ${ renewCycle } måned til ${ renewAmountStr }. Du kan annullere når som helst."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "Du vil bruge den til, at logge ind fremover. Det er den eneste ændring."
       ],
       "You're now signed in on your TV.": [
         "Du er nu logget ind på dit TV."
@@ -10038,9 +9875,6 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "Din gratis prøveperiode inkluderer 1 dedikeret server."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Din Gmail forbindes til denne ${ MAIL_APP_NAME }-adresse"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Din information er sikker hos os. Vi kontakter dig kun når det er nødvendigt for at levere vores tjenester."
@@ -10333,12 +10167,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Midlertidigt utilgængelig. Tjek igen senere.)"
       ],
-      "0 of 1 email address available": [
-        "0 af 1 e-mailadresser tilgængelig"
-      ],
-      "1 of 1 email address available": [
-        "1 af 1 e-mailadresser tilgængelig"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Få sikker adgang til ${ PASS_APP_NAME } fra terminalen, ideelt til scripting, automatisering og udviklingsarbejdsgange."
       ],
@@ -10476,6 +10304,9 @@
       ],
       "BTC amount": [
         "BTC-beløb"
+      ],
+      "Built-in 2FA authenticator": [
+        "Indbygget tofaktorgodkendelse"
       ],
       "Calendar": [
         "Kalender"
@@ -10792,9 +10623,6 @@
       ],
       "Import to:": [
         "Importer til:"
-      ],
-      "Import your emails": [
-        "Importer dine e-mails"
       ],
       "Include application logs in bug report": [
         "Inkluder applikationslogfiler i fejlrapporten"
@@ -11120,9 +10948,6 @@
       "Select an identity provider to start": [
         "Vælg en identitetsudbyder for at begynde"
       ],
-      "Select which Gmail address to connect": [
-        "Vælg hvilken Gmail-adresse der skal forbindes"
-      ],
       "Send crash reports": [
         "Send rapporter om nedbrud"
       ],
@@ -11354,12 +11179,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Til"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } af ${ maxBYOEAddresses } e-mailadresser tilgængelig",
-        "${ byoeAddressesAvailableCount } af ${ maxBYOEAddresses } e-mailadresser tilgængelige"
       ]
     },
     "Label for adding a new custom domain": {
@@ -11802,12 +11621,6 @@
       ],
       "5x Plus usage": [
         "5x Plus forbrug"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "API-adgang med ${ credit } i kredit om måneden"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API-adgang med ${ credit } i kredit om måneden per bruger"
       ],
       "Everything in Basic, and:": [
         "Alt i Basic, og:"
@@ -15665,9 +15478,6 @@
       ],
       "Something went wrong": [
         "Et eller andet gik galt"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "E-mailadressen **${ email }** eksisterer allerede som en ${ BRAND_NAME }-bruger. Indtast e-mailadressen til en bruger fra din identitetsudbyder."
       ]
     },
     "saml: Info": {
@@ -17506,9 +17316,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Vores system vil ikke længere automatisk opkræve dig ved hjælp af denne betalingsmetode, men dit abonnement vil stadig blive fornyet ved slutningen af faktureringsperioden. Hvis du ønsker at nedgradere eller ændre dit abonnement, skal du stadig selv gøre det inden udgangen af faktureringsperioden. Hvis du glemmer at foretage en manuel betaling, og automatisk betaling er deaktiveret for alle betalingsmetoder, kan vi desuden automatisk nedgradere din konto, hvilket vil føre til tabet af mange funktioner."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Vores system vil ikke længere automatisk opkræve dig ved hjælp af denne betalingsmetode, men dit abonnement vil stadig blive fornyet ved slutningen af faktureringsperioden. Hvis du ønsker at nedgradere eller ændre dit abonnement, skal du stadig selv gøre det inden slutningen af faktureringsperioden. Vi kan ikke automatisk nedgradere dig, for hvis du har overskredet lagerpladsen for det gratis abonnement eller bruger andre betalte funktioner, kan vi ikke automatisk slette filer, e-mails eller andre data for dig. Hvis du deaktiverer automatisk betaling, skal du huske at betale din næste abonnementsfaktura inden forfaldsdatoen for at forhindre suspendering af kontoen."
       ]
     },
     "Subscription saving": {
@@ -18193,9 +18000,6 @@
       "Amount due": [
         "Forfaldent beløb"
       ],
-      "An address for each role": [
-        "En adresse for hver rolle"
-      ],
       "App": [
         "App"
       ],
@@ -18243,9 +18047,6 @@
       ],
       "Bring ${ BRAND_NAME } to Work. Earn credits.": [
         "Flyt ${ BRAND_NAME } til din arbejdsplads. Optjen kredit."
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Flyt din Gmail ind i ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Kan du tilgå din session i browseren?"
@@ -18318,9 +18119,6 @@
       ],
       "Confirm": [
         "Bekræft"
-      ],
-      "Connect a Gmail address": [
-        "Forbind en Gmail-adresse"
       ],
       "Connect apps and devices": [
         "Forbind apps og enheder"
@@ -18715,9 +18513,6 @@
       "Groups": [
         "Grupper"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Bemærk: Denne Gmail er forbundet en anden ${ BRAND_NAME }-konto"
-      ],
       "Help and feedback": [
         "Hjælp og feedback"
       ],
@@ -18989,9 +18784,6 @@
       "Remove email": [
         "Fjern e-mail"
       ],
-      "Remove forwarding address": [
-        "Fjern videresendelsesadresse"
-      ],
       "Remove recovery phone number": [
         "Fjern telefonnummer til gendannelse"
       ],
@@ -19072,9 +18864,6 @@
       ],
       "Select contact group": [
         "Vælg kontaktgruppe"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Send og modtag fra Gmail med ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Send e-mailpåmindelser?"

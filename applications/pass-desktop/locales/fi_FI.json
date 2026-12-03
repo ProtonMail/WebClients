@@ -2660,6 +2660,9 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Tämä ominaisuus on tällä hetkellä kokeiluvaiheessa Linuxissa. Varmista, että järjestelmäsi on ajan tasalla."
       ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Tämä toiminto ei sisälly tilaukseesi. Päivittämällä tilauksesi saat sen käyttöösi organisaatiollesi."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Tämä ominaisuus edellyttää, että ${ PASS_APP_NAME } -työpöytäsovellus on asennettu ja käynnissä asennuksen aikana."
       ],
@@ -3422,6 +3425,9 @@
       ],
       "Folder": [
         "Kansio"
+      ],
+      "Folders": [
+        "Kansiot"
       ],
       "For a one-off sharing": [
         "Kertaluonteista jakamista varten"
@@ -4212,6 +4218,9 @@
       "WiFi network": [
         "Wi-Fi-verkko"
       ],
+      "Windows": [
+        "Windows"
+      ],
       "Work details": [
         "Työtiedot"
       ],
@@ -4301,6 +4310,9 @@
     "new_plans: feature": {
       "Advanced account protection": [
         "Edistynyt tilin suojaus"
+      ],
+      "SSH agent": [
+        "SSH-agentti"
       ]
     },
     "Notification": {
@@ -4524,6 +4536,9 @@
       ],
       "Enter username": [
         "Syötä käyttäjätunnus"
+      ],
+      "Folder name": [
+        "Kansion nimi"
       ],
       "Full Name": [
         "Koko nimi"
@@ -5073,6 +5088,9 @@
       "No shared secure links": [
         "Jaettuja suojattuja linkkejä ei ole"
       ],
+      "Not included in your plan": [
+        "Ei sisälly tilaukseesi"
+      ],
       "Open pagination": [
         "Avaa sivunavigaatio"
       ],
@@ -5242,6 +5260,9 @@
       ],
       "Update available": [
         "Päivitys saatavilla"
+      ],
+      "Upgrade your plan": [
+        "Päivitä tilauksesi"
       ],
       "URL matching": [
         "URL-vastaavuus"

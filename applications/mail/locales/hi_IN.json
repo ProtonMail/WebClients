@@ -4800,6 +4800,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "न्यूनतम से कम राशि (${ minimumAmount })।"
       ],
+      "An error occurred": [
+        "एक गड़बड़ी हुई"
+      ],
       "An error occurred while loading alias options": [
         "छद्म विकल्प लोड करते समय एक गड़बड़ी आई"
       ],
@@ -5181,9 +5184,6 @@
       "No contacts found to import": [
         "आयात के लिए कोई सम्पर्क नहीं मिला"
       ],
-      "No drive found to import": [
-        "आयात करने के लिए कोई ड्राइव नहीं मिली"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "आयात के लिए कोई ईमेल नहीं मिला - खाते में इन्बॉक्स नहीं है।"
       ],
@@ -5215,9 +5215,6 @@
       ],
       "Operation failed, try again later": [
         "कार्रवाई असफल हुई, बाद में वापिस कोशिश करें।"
-      ],
-      "Organization key is not decrypted": [
-        "संगठन कुंजी को डिक्रिप्ट नहीं किया गया है"
       ],
       "Part of the file appears to be corrupted": [
         "फाइल का कुछ हिस्सा दूषित लग रहा है।"
@@ -5421,9 +5418,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "उपलब्ध डोमेन लाते समय कुछ गलत हो गया"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "कुछ गड़बड़ हो गई है, मोडल बंद करें और वापिस कोशिश करें।"
       ],
       "Something went wrong. Please try again.": [
         "कुछ गलती हो गई। कृपया पुनः प्रयास करें।"
@@ -7004,10 +6998,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } मार्क"
       ],
-      "${ issues.length } issue during import:": [
-        "आयात के दौरान ${ issues.length } समस्या:",
-        "आयात के दौरान ${ issues.length } समस्याएं:"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } में ${ BRAND_NAME } Scribe राइटिंग असिस्टेंट शामिल है"
       ],
@@ -7102,9 +7092,6 @@
       "${ receivedMessagesCount } email last month": [
         "पिछले महीने ${ receivedMessagesCount } ईमेल",
         "पिछले महीने ${ receivedMessagesCount } ईमेल"
-      ],
-      "${ remainingMinutes } minutes remaining…": [
-        "${ remainingMinutes } मिनट शेष…"
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ providerCalendars.length } में से ${ selectedCalendarsTotal } कैलेंडर",
@@ -7969,10 +7956,6 @@
         "${ count } संपर्क मिला",
         "${ count } संपर्क मिले"
       ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "मौजूदा एन्क्रिप्ट किए गए खोज इंडेक्स में ${ oldIndexSize } संदेश मिला।",
-        "मौजूदा एन्क्रिप्ट किए गए खोज इंडेक्स में ${ oldIndexSize } संदेश मिले।"
-      ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "${ ASSISTANT_TRIAL_TIME_DAYS } दिन के लिए मुफ़्त ट्रायल",
         "${ ASSISTANT_TRIAL_TIME_DAYS } दिनों के लिए मुफ़्त ट्रायल"
@@ -8086,9 +8069,6 @@
       ],
       "Import in progress": [
         "आयात चल रहा है"
-      ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "आयात चल रहा है, इसके चलते रहने के दौरान आप ये डायलॉग बंद कर सकते हैं और बाद में वापिस आ सकते हैं। हालांकि, टैब बंद न करें।"
       ],
       "Import mailbox": [
         "मेलबॉक्स आयात करें"
@@ -8440,9 +8420,6 @@
       ],
       "Not connected": [
         "कनेक्ट नहीं है"
-      ],
-      "Not found in the encrypted search index.": [
-        "एन्क्रिप्ट किए गए खोज इंडेक्स में नहीं मिला।"
       ],
       "Not found in the foundation-search index.": [
         "foundation-search इंडेक्स में नहीं मिला।"
@@ -8959,9 +8936,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "क्षमा करें, यह संदेश मौजूद नहीं है या पहले ही समाप्त हो चुका है |"
-      ],
-      "Source document in encrypted search index": [
-        "एन्क्रिप्ट किए गए खोज इंडेक्स में स्रोत दस्तावेज़"
       ],
       "Star ${ emails }": [
         "${ emails } पर तारा लगाएं"
@@ -9635,9 +9609,6 @@
       ],
       "You can either update your search query or clear it": [
         "अपनी खोज क्वेरी को अपडेट करें या उसे साफ़ करें"
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "डेवलपमेंट के लिए आप इसे नए foundation-search इंडेक्स के रूप में आयात कर सकते हैं।"
       ],
       "You can now return to the application to continue": [
         "जारी रखने के लिए एप्लीकेशन पे लौटे"
@@ -10372,6 +10343,9 @@
       ],
       "BTC amount": [
         "BTC राशि"
+      ],
+      "Built-in 2FA authenticator": [
+        "इन-बिल्ट 2FA ऑथेंटिकेटर"
       ],
       "Burst write": [
         "बर्स्ट राइट"
@@ -15604,9 +15578,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "हमारा सिस्टम अब आपको इस भुगतान तरीके से ऑटो-चार्ज नहीं करेगा, लेकिन आपकी सदस्यता बिल साइकिल के अंत में दुबारा शुरू कर दी जाएगी। अगर डाउनग्रेड करना या सदस्यता बदलनी हो, तो वो आपको अभी भी बिल साइकिल के अंत से पहले करना होगा। साथ-ही-साथ, अगर खुद भुगतान करना भूल जाएं और ऑटो-भुगतान सब भुगतान तरीकों के लिए बंद है, तो हमें आपका खाता ऑटो-डाउनग्रेड करना पड़ सकता है जिससे आपको कई सुविधाओं का नुकसान होगा।"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "हमारा सिस्टम अब इस भुगतान तरीके का उपयोग करके आपको स्वतः चार्ज नहीं करेगा, लेकिन आपकी सदस्यता बिल साइकिल के अंत में अभी भी नवीनीकृत होगी। यदि अपनी सदस्यता को डाउनग्रेड करना या बदलना हो, तो आपको बिलिंग अवधि समाप्त होने से पहले खुद ऐसा करना होगा। हम आपको स्वचालित रूप से डाउनग्रेड नहीं कर सकते क्योंकि यदि आपका स्टोरेज Free plan की सीमा से अधिक है या अन्य भुगतान की गई सुविधाओं का उपयोग हो रहा है, तो हम आपके लिए फाइलें, ईमेल या अन्य डेटा स्वचालित रूप से हटा नहीं सकते। स्वचालित भुगतान अक्षम करने पर, खाते को निलंबित होने से रोकने के लिए नियत तारीख से पहले अपनी अगली सदस्यता इनवॉइस का भुगतान करना याद रखें।"
       ]
     },
     "Subscription saving": {

@@ -668,6 +668,9 @@
       "No, I won't attend": [
         "Nu, nu voi participa"
       ],
+      "No, it wasn't me": [
+        "Nu, nu am fost eu"
+      ],
       "No, thanks": [
         "Nu, mulțumesc"
       ],
@@ -790,6 +793,9 @@
       ],
       "Resume indexing": [
         "Reluare indexare"
+      ],
+      "review your active sessions": [
+        "revizuiți-vă sesiunile active"
       ],
       "Save": [
         "Salvare"
@@ -1054,6 +1060,9 @@
       ],
       "Yes, I'll attend": [
         "Da, voi participa"
+      ],
+      "Yes, it was me": [
+        "Da, eu am fost"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Număr maxim de contacte la care puteți trimite fișiere vCard: ${ maxAttachments }",
@@ -3895,9 +3904,6 @@
       "No contacts found to import": [
         "Nu s-au găsit contacte de importat."
       ],
-      "No drive found to import": [
-        "Nu s-a găsit nici o unitate de importat."
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nu s-au găsit mesaje de importat - contul nu are căsuță poștală."
       ],
@@ -3925,9 +3931,6 @@
         "Unul dintre grupuri nu are contacte: ${ noContactGroupList }",
         "Câteva grupuri nu au contacte: ${ noContactGroupList }",
         "Câteva grupuri nu au contacte: ${ noContactGroupList }"
-      ],
-      "Organization key is not decrypted": [
-        "Cheia organizației nu este decriptată."
       ],
       "Password is required": [
         "Parola este obligatorie"
@@ -4761,6 +4764,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicație"
+      ],
       "Contacts": [
         "Contacte"
       ],
@@ -4785,6 +4791,9 @@
       "Security Center": [
         "Centru de securitate"
       ],
+      "Time": [
+        "Ora"
+      ],
       "Username": [
         "Nume de utilizator"
       ]
@@ -4800,6 +4809,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5242,6 +5254,11 @@
         "Etichete găsite în Gmail: ${ providerFoldersNumLocalized }",
         "Etichete găsite în Gmail: ${ providerFoldersNumLocalized }"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }"
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } din ${ providerCalendars.length } calendar",
         "${ selectedCalendarsTotal } din ${ providerCalendars.length } calendare",
@@ -5323,11 +5340,17 @@
       "A cancellation email will be sent to the event participants. Would you like to delete this event?": [
         "Un e-mail de anulare va fi trimis participanților la eveniment. Doriți să ștergeți acest eveniment?"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "O nouă autentificare în contul ${ BRAND_NAME } vă necesită aprobarea."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un număr de telefon poate fi folosit doar pentru verificarea unui cont ${ BRAND_NAME }."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "O conexiune securizată este esențială atunci când lucrați la distanță. Un VPN protejează datele companiei de amenințările cibernetice și vă menține activitatea privată."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Cineva a încercat să vă acceseze contul ${ BRAND_NAME } folosind parola. Confirmați-vă pentru a continua."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utilizator este un cont asociat cu un singur nume de utilizator, căsuță poștală și persoană."
@@ -5448,6 +5471,9 @@
       ],
       "Balance from your previous subscription": [
         "Balanța de la abonamentul anterior"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
       ],
       "Based on your time zone": [
         "Pe baza fusului orar"
@@ -5798,6 +5824,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Se importă datele de la ${ fromEmail } la ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Se importă datele de la ${ fromEmail }."
+      ],
       "In restrictive countries": [
         "În țările restrictive"
       ],
@@ -5941,6 +5970,9 @@
       ],
       "No contacts added yet": [
         "Încă nu s-au adăugat contacte"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Nu sunt disponibile detalii despre dispozitiv sau loc pentru această autentificare. Confirmați doar dacă vă autentificați chiar acum."
       ],
       "No email address": [
         "Lipsă adresă de e-mail"
@@ -6177,6 +6209,12 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "Partajați această pagină pentru a le permite altora să-și rezerve timp în calendarul dvs. O puteți găsi și edita în bara laterală în „Pagini de rezervare”."
       ],
+      "Sign-in approved": [
+        "Autentificare aprobată"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Întrucât este posibil ca și altcineva să vă cunoască parola, schimbați-o acum și ${ reviewSessions } pentru a vă asigura că nimeni altcineva nu are acces."
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Unele guverne blochează sau restricționează accesul la anumite site-uri web. Un VPN vă ajută să ocoliți cenzura, păstrându-vă în același timp activitatea și identitatea privată."
       ],
@@ -6305,6 +6343,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "Aceasta înseamnă că ISP-ul și site-urile web pe care le vizitați nu vă pot corela informațiile personale cu activitatea dvs. online."
       ],
+      "This sign-in request is no longer pending": [
+        "Această solicitare de autentificare nu mai este în așteptare."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Acest cod unic poate fi folosit de către site-uri web și ISP (furnizorii de servicii de internet) pentru a vă corela locul și istoricul de navigare cu dispozitivul utilizat."
       ],
@@ -6368,6 +6409,9 @@
       "UnionPay logo": [
         "Logo UnionPay"
       ],
+      "Unknown app": [
+        "Aplicație necunoscută"
+      ],
       "Upgrade anytime to bring over the rest": [
         "Modificați oricând abonamentul pentru a obține și restul"
       ],
@@ -6394,6 +6438,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Numărul versiunii a fost copiat în memorie."
+      ],
+      "View request": [
+        "Vizualizare solicitare"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -7024,6 +7071,9 @@
       "BTC amount": [
         "Suma BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autentificator A2F încorporat"
+      ],
       "Calendar": [
         "Calendar"
       ],
@@ -7251,6 +7301,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "Permiteți-le altora să știe dacă nu puteți participa, veți întârzia sau abia așteptați evenimentul."
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
       ],
       "Location": [
         "Loc"
@@ -7776,11 +7829,15 @@
       "5x Plus usage": [
         "Utilizare Plus 5X"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Acces la API, cu ${ credit } credit pe lună"
+      "API access, with ${ credits } credit a month": [
+        "Acces la API, cu ${ credits } credit pe lună",
+        "Acces la API, cu ${ credits } credite pe lună",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acces la API, cu ${ credit } credit pe lună per utilizator"
+      "API access, with ${ credits } credit a month per user": [
+        "Acces la API, cu ${ credits } credit pe lună per utilizator",
+        "Acces la API, cu ${ credits } credite pe lună per utilizator",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
       "Everything in Basic, and:": [
         "Torul din Basic și:"
@@ -8653,6 +8710,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Foldere, etichete și filtre nelimitate"
+      ],
+      "Unlimited items": [
+        "Articole nelimitate"
       ],
       "Unlimited labels": [
         "Etichete nelimitate"
@@ -10014,6 +10074,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ceva nu a mers bine. Verificarea lui ${ IDEAL_WERO_BRAND_NAME } a eșuat."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "A apărut o problemă. Verificarea Google Pay a eșuat."
       ]
@@ -11207,6 +11270,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pentru Apple App Store: conectați-vă la contul Apple App Store, apoi selectați ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pentru Google Play: conectați-vă la contul din Magazin Play, apoi apăsați pe ${ subscriptions }."
+      ],
       "Got it": [
         "Am înțeles"
       ],
@@ -11219,6 +11288,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestionați-vă abonamentul pe ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestionați-vă abonamentele pe Magazin Play și Apple App Store"
+      ],
       "Subscriptions": [
         "Abonamente"
       ],
@@ -11227,6 +11299,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Abonamentul a fost achiziționat din aplicația iOS. Pentru a face modificări la acesta sau a actualiza detaliile de plată, va trebui să o faceți din App Store de la Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonamentele au fost achiziționate folosind aplicațiile Android și iOS. Așadar, pentru a modifica abonamentele sau a actualiza detaliile de plată, va trebui să accesați magazinul pe care l-ați folosit pentru fiecare abonament."
       ]
     },
     "subscription downgrading info": {
@@ -11565,9 +11640,6 @@
         "Păstrare plată automată"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
         "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
       ]
     },
@@ -12022,6 +12094,9 @@
       ],
       "Are you sure?": [
         "Confirmați?"
+      ],
+      "Are you trying to sign in?": [
+        "Încercați să vă autentificați?"
       ],
       "Auto-deletion is active": [
         "Ștergerea automată este activă"
@@ -12556,6 +12631,9 @@
       ],
       "Sign out": [
         "Deconectare"
+      ],
+      "Sign-in blocked": [
+        "Autentificare blocată"
       ],
       "Simplify email distribution": [
         "Simplificați distribuirea mesajelor"

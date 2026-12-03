@@ -87,14 +87,23 @@
       "Add note": [
         "メモを追加"
       ],
+      "Add payment method": [
+        "お支払い方法を追加"
+      ],
       "Add people or groups to share": [
         "共有する人またはグループを追加"
       ],
       "Add phone number": [
         "電話番号を追加"
       ],
+      "Add photos": [
+        "写真を追加"
+      ],
       "Add storage": [
         "ストレージを追加"
+      ],
+      "Add to album": [
+        "アルバムに追加"
       ],
       "Add to group": [
         "グループに追加"
@@ -143,6 +152,9 @@
       ],
       "Cancel transfers": [
         "転送をキャンセル"
+      ],
+      "Cancel trial": [
+        "試用をキャンセル"
       ],
       "Cancel trial and pay": [
         "トライアルをキャンセルして支払う"
@@ -276,6 +288,9 @@
       "Create a new contact group": [
         "新規連絡先グループを作成"
       ],
+      "Create album": [
+        "アルバムを作成"
+      ],
       "Create folder": [
         "フォルダを作成"
       ],
@@ -305,6 +320,9 @@
       ],
       "Delete ${ selectedCount } contact group": [
         "${ selectedCount } 件の連絡先グループを削除"
+      ],
+      "Delete album": [
+        "アルバムを削除"
       ],
       "Delete contact": [
         "連絡先を削除"
@@ -642,6 +660,9 @@
       "No sensitive data": [
         "機密データなし"
       ],
+      "No, it wasn't me": [
+        "いいえ、自分ではありません"
+      ],
       "Not now": [
         "後で"
       ],
@@ -738,6 +759,9 @@
       "Report a problem": [
         "問題を報告"
       ],
+      "Report abuse": [
+        "通報"
+      ],
       "Report an issue": [
         "問題を報告"
       ],
@@ -768,11 +792,17 @@
       "Restore this version": [
         "このバージョンを復元"
       ],
+      "Resume import": [
+        "インポートを再開する"
+      ],
       "Retry": [
         "再試行"
       ],
       "Retry failed items": [
         "失敗したアイテムを再試行する"
+      ],
+      "review your active sessions": [
+        "アクティブなセッションを確認"
       ],
       "Save": [
         "保存"
@@ -1064,6 +1094,12 @@
       ],
       "What do I get?": [
         "何が入手できますか？"
+      ],
+      "Windows 11/10 (x64)": [
+        "Windows 11/10 (x64)"
+      ],
+      "Yes, it was me": [
+        "はい、自分です"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "${ maxAttachments }件を超える連絡先のvCardファイルを送信できません。"
@@ -3190,6 +3226,9 @@
       "Calendar limit reached": [
         "カレンダーの制限に達しました"
       ],
+      "Can't retrieve device name": [
+        "デバイス名を取得できません"
+      ],
       "Cannot add photo to album without a valid name": [
         "有効な名前がないアルバムに写真を追加することはできません"
       ],
@@ -3234,6 +3273,9 @@
       ],
       "Copying item to a non-folder is not allowed": [
         "フォルダではない場所へのアイテムのコピーはできません"
+      ],
+      "Could not add to favorites": [
+        "お気に入りに追加できませんでした"
       ],
       "Could not find an available name": [
         "利用可能な名前が見つかりませんでした"
@@ -3300,6 +3342,9 @@
       ],
       "Error decrypting a computer": [
         "コンピュータの復号化エラー"
+      ],
+      "Error reading file": [
+        "ファイルの読み込みエラー"
       ],
       "Expiration date cannot be in the past": [
         "有効期限に過去の日付を指定することはできません"
@@ -3502,9 +3547,6 @@
       "No contacts found to import": [
         "インポートする連絡先が見つかりません"
       ],
-      "No drive found to import": [
-        "インポートするドライブが見つかりません"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "インポートするメールがありません - アカウントに受信箱がありません"
       ],
@@ -3520,6 +3562,9 @@
       "Not a valid number": [
         "無効な番号です"
       ],
+      "Not enough browser storage": [
+        "ブラウザの容量不足"
+      ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "一部の連絡先にメールアドレスがありません: ${ noEmailsContactNamesList } "
       ],
@@ -3534,9 +3579,6 @@
       ],
       "Operation failed, try again later": [
         "操作に失敗しました。しばらくしてからもう一度お試しください"
-      ],
-      "Organization key is not decrypted": [
-        "組織の鍵が復号されていません"
       ],
       "Part of the file appears to be corrupted": [
         "ファイルの一部が破損しているようです"
@@ -3631,6 +3673,9 @@
       "Reverse charge scheme is not supported for this plan": [
         "このプランではリバースチャージ制度はサポートされていません"
       ],
+      "Search failed": [
+        "検索失敗"
+      ],
       "Signature is missing": [
         "署名がありません"
       ],
@@ -3687,6 +3732,9 @@
       ],
       "Something went wrong while fetching available domains": [
         "利用可能なドメインのフェッチ中にエラーが発生しました"
+      ],
+      "Something went wrong, please try again later": [
+        "問題が発生しました。後ほど再度お試しください。"
       ],
       "Something went wrong. Please try again.": [
         "何か問題が発生しました。もう一度お試しください。"
@@ -3828,6 +3876,9 @@
       ],
       "Verification keys for ${ signatureType } are not available": [
         "${ signatureType } の検証鍵を利用できません"
+      ],
+      "We cannot retrieve this item": [
+        "このアイテムを取得できませんでした"
       ],
       "We couldn’t send a verification code using this method.": [
         "この方法を使用して認証コードを送信することはできません。"
@@ -4329,6 +4380,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "アプリ"
+      ],
       "Contacts": [
         "連絡先"
       ],
@@ -4341,8 +4395,14 @@
       "Password ends with": [
         "パスワードの末尾"
       ],
+      "Rename album": [
+        "アルバム名を変更"
+      ],
       "Security Center": [
         "セキュリティセンター"
+      ],
+      "Time": [
+        "時刻"
       ],
       "Username": [
         "ユーザー名"
@@ -4357,6 +4417,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }アプリ"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -4722,6 +4785,9 @@
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
         "${ DOCS_APP_NAME }および${ SHEETS_APP_NAME }のファイルは直接ダウンロードできず、このダウンロードには含まれません。「ダウンロードを続行」をクリックして、他のファイルをダウンロードできます。"
       ],
+      "${ DRIVE_APP_NAME } on Play Store": [
+        "Play Store の ${ DRIVE_APP_NAME }"
+      ],
       "${ fileName }: full-size image": [
         "${ fileName }: 元サイズの画像"
       ],
@@ -4779,6 +4845,9 @@
       "${ providerFoldersNumLocalized } label found in Gmail": [
         "${ providerFoldersNumLocalized } ラベルが Gmail に見つかりました"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } 件の新しいサインインについて、${ BRAND_NAME }アカウントへのアクセスの承認が必要です。"
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ providerCalendars.length } のうち ${ selectedCalendarsTotal } のカレンダー"
       ],
@@ -4793,6 +4862,9 @@
       ],
       "${ selectedFoldersCountLocalized } label selected": [
         "${ selectedFoldersCountLocalized } 件のラベルを選択"
+      ],
+      "${ state.result.entries.length } entries": [
+        "${ state.result.entries.length }件"
       ],
       "${ storage } storage": [
         "${ storage } ストレージ"
@@ -4845,6 +4917,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30日間の返金保証：ご購入から30日以内にキャンセルし、${ customerSupportLink } までご連絡いただければ、返金いたします。"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } アカウントへの新しいサインインについて承認が必要です。"
+      ],
       "A number will be added to the filename": [
         "ファイル名に番号が付加されます"
       ],
@@ -4856,6 +4931,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "リモートワークには、安全な接続が欠かせません。VPNは、企業のデータをサイバーの脅威から保護し、業務内容を秘匿いたします。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } アカウントへのサインインが、パスワードを使用して試行されました。続行するには、ご本人による操作であることを確認してください。"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "ユーザーとは、1つのユーザー名、メールボックス、人物に関連するアカウントのことです"
@@ -4917,6 +4995,9 @@
       "Already upgraded? ${ resumeSettingsLink }": [
         "すでにアップグレード済みですか？ ${ resumeSettingsLink }"
       ],
+      "Also try looking in Trash.": [
+        "ごみ箱もご確認ください。"
+      ],
       "American Express SafeKey logo": [
         "American Express SafeKey ロゴ"
       ],
@@ -4941,6 +5022,9 @@
       "Are you sure you want to empty trash and permanently delete all the items?": [
         "すべてのアイテムを完全に削除し、ごみ箱を空にしてよろしいですか？"
       ],
+      "Are you sure you want to permanently delete": [
+        "バージョン履歴から"
+      ],
       "Are you sure you want to permanently delete \"${ itemName }\" from trash?": [
         "「${ itemName }」をごみ箱から完全に削除してよろしいですか？"
       ],
@@ -4955,6 +5039,9 @@
       ],
       "Attention required": [
         "注意が必要です"
+      ],
+      "Aug": [
+        "8月"
       ],
       "Author is not provided on public link": [
         "公開リンクに作成者情報が指定されていません"
@@ -5069,6 +5156,9 @@
       ],
       "Custom email domains": [
         "独自メールドメイン"
+      ],
+      "Dec": [
+        "12月"
       ],
       "Decrypting files": [
         "ファイルを復号中"
@@ -5199,6 +5289,9 @@
       "Expired": [
         "有効期限切れ"
       ],
+      "Feb": [
+        "2月"
+      ],
       "File could not be scanned": [
         "ファイルをスキャンできませんでした"
       ],
@@ -5292,6 +5385,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "データを ${ fromEmail } から ${ toEmail } にインポートしています。"
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail }からデータをインポートしています。"
+      ],
       "In progress": [
         "進行中"
       ],
@@ -5328,8 +5424,14 @@
       "It’s best to use a VPN at all times. But here’s when cybersecurity threats can be the highest:": [
         "基本的にVPNを使用することをお勧めしますが、もしサイバーセキュリティの脅威が迫っている場合では、以下の通りです："
       ],
+      "It’s easy and secure": [
+        "簡単で安全です"
+      ],
       "JCB logo": [
         "JCB ロゴ"
+      ],
+      "Jun": [
+        "6月"
       ],
       "Just confirm your selection and we'll do the rest.": [
         "あとは、選択を確認するだけです。"
@@ -5348,6 +5450,9 @@
       ],
       "Large imports can take several days.": [
         "膨大なインポートには数日かかる場合があります。"
+      ],
+      "Last week": [
+        "先週"
       ],
       "Learn more": [
         "詳細"
@@ -5409,6 +5514,9 @@
       "Messages to all your email addresses will go to your inbox.": [
         "すべてのメールアドレスへのメッセージは受信トレイに移動します。"
       ],
+      "More": [
+        "さらに表示"
+      ],
       "More storage needed": [
         "追加のストレージが必要です"
       ],
@@ -5426,6 +5534,9 @@
       ],
       "No contacts added yet": [
         "まだ連絡先が追加されていません"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "このサインインのデバイスや場所の詳細が確認できません。現在サインインしている場合にのみ承認してください。"
       ],
       "No email address": [
         "メールアドレスなし"
@@ -5628,6 +5739,9 @@
       "Restored files ${ formattedDate }": [
         "復元されたファイル ${ formattedDate }"
       ],
+      "Resume or cancel your import": [
+        "インポートを再開またはキャンセルする"
+      ],
       "Runs in the background": [
         "バックグラウンドで実行"
       ],
@@ -5636,6 +5750,12 @@
       ],
       "Scan the QR code with your mobile device": [
         "携帯デバイスでQRコードを読み込んでください。"
+      ],
+      "Search data is corrupted": [
+        "検索データが破損しています"
+      ],
+      "Search error": [
+        "検索エラー"
       ],
       "Select a destination folder": [
         "移動先のフォルダを選択"
@@ -5673,8 +5793,14 @@
       "Shared link not found": [
         "共有リンクが見つかりません"
       ],
+      "Sign-in approved": [
+        "サインインを承認しました"
+      ],
       "Signature check will be ignored": [
         "署名確認は無視されます。"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "他の人があなたのパスワードを知っている可能性があるため、今すぐパスワードを変更し、${ reviewSessions }して、他の誰にもアクセスできないようにしてください。"
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "一部の政府は、特定のウェブサイトへの利用をブロックまたは制限します。VPNは、お客様の活動と個人情報を秘匿し、検閲を回避するのに役立ちます。"
@@ -5685,11 +5811,17 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "一部のウェブサイトや配信サービスは、地域毎にコンテンツをブロックします。VPNを通じると、制限を乗り越え、自由にインターネットを利用できるようになります。"
       ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "問題が発生したためインポートが停止しました。もう一度やり直してみてください。"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "連絡先と共有し、オンラインサービスでご利用ください。"
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "こちらのVPNの設定を有効にすることで、簡単に接続を維持します。"
+      ],
+      "Storage almost full": [
+        "ストレージがほぼいっぱいです"
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "以下のアドレスを使用するか、QRコードをスキャンして入金してください。確認後、デポジットはアカウントに反映されます。"
@@ -5745,6 +5877,9 @@
       "There are files that still need to be transferred. Closing the transfer manager will end all operations.": [
         "まだ転送されていないファイルがあります。転送マネージャーを閉じるとすべての転送が中止されます。"
       ],
+      "There is nothing to see here": [
+        "ここには何もありません"
+      ],
       "They'll be in a new folder in My files.": [
         "マイファイル内の新しいフォルダーに保存されます。"
       ],
@@ -5759,6 +5894,9 @@
       ],
       "This browser does not support previewing PDF documents. Please download the file.": [
         "このブラウザーは PDF ドキュメントのプレビューに対応していません。ファイルをダウンロードしてください。"
+      ],
+      "This can NOT be undone. Please enter the device name to confirm removal.": [
+        "元に戻すことは不可能になります。削除を確認するにはデバイス名を入力してください。"
       ],
       "This file appears to be empty:": [
         "このファイルは空のようです:"
@@ -5786,6 +5924,12 @@
       ],
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "これは、お客様のISPと利用したウェブサイトが、お客様のオンライン上の活動と個人情報を紐づけられないことを意味します。"
+      ],
+      "This month": [
+        "今月"
+      ],
+      "This sign-in request is no longer pending": [
+        "このサインインのリクエストは保留中ではなくなりました"
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "この固有のコードは、ウェブサイトやプロバイダ(ISP)が、位置情報や閲覧履歴をお客様のデバイスと紐づけるのに利用します。"
@@ -5844,6 +5988,9 @@
       "To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.": [
         "アドレスの検証を利用するには、送信で使う鍵を含む 1 つ以上の公開鍵を信頼する必要があります。これにより、暗号鍵の偽装を防ぐことができます。"
       ],
+      "Today": [
+        "今日"
+      ],
       "Total email addresses": [
         "総メールアドレス数"
       ],
@@ -5862,6 +6009,9 @@
       "Trash": [
         "ごみ箱"
       ],
+      "Trash is empty": [
+        "ゴミ箱は空です"
+      ],
       "Trust the \"${ activeSignerText }\" key to verify new messages from this contact.": [
         "「${ activeSignerText }」キーを信頼して、この連絡先からの新規メッセージを検証します。"
       ],
@@ -5876,6 +6026,9 @@
       ],
       "UnionPay logo": [
         "UnionPayのロゴ"
+      ],
+      "Unknown app": [
+        "不明なアプリ"
       ],
       "Unsaved changes": [
         "未保存の変更"
@@ -5931,6 +6084,9 @@
       "Version number successfully copied to clipboard": [
         "バージョン番号がクリップボードにコピーされました"
       ],
+      "View request": [
+        "リクエストを表示"
+      ],
       "Visa Secure logo": [
         "Visa Secure ロゴ"
       ],
@@ -5966,6 +6122,9 @@
       ],
       "We'll email you once import is complete.": [
         "インポートが完了したらメールでお知らせします。"
+      ],
+      "We'll email you when your import is complete.": [
+        "インポートの完了はメールでお知らせします。"
       ],
       "We'll get back to you shortly.": [
         "すぐにお返事します。"
@@ -6290,6 +6449,9 @@
       ]
     },
     "Label": {
+      "${ albumProgress.added } of ${ albumProgress.total }": [
+        "${ albumProgress.added } / ${ albumProgress.total }"
+      ],
       "${ BRAND_NAME } Account password": [
         "${ BRAND_NAME }アカウントパスワード"
       ],
@@ -6307,6 +6469,9 @@
       ],
       "${ nbYear } year": [
         "${ nbYear } 年"
+      ],
+      "(Expired)": [
+        "(期限切れ)"
       ],
       "(Temporarily unavailable. Please check back later.)": [
         "(一時的に利用できません。あとでお試しください。)"
@@ -6397,6 +6562,9 @@
       ],
       "BTC amount": [
         "Bitcoin 金額"
+      ],
+      "Built-in 2FA authenticator": [
+        "2要素認証システム内蔵"
       ],
       "Calendar": [
         "カレンダー"
@@ -6500,6 +6668,9 @@
       "Delete recovery-related information.": [
         "回復に関する情報を削除"
       ],
+      "Deleted ${ deleted }": [
+        "${ deleted }を削除しました"
+      ],
       "Device": [
         "デバイス"
       ],
@@ -6551,8 +6722,14 @@
       "Encrypt emails": [
         "メールを暗号化"
       ],
+      "Enter device name": [
+        "デバイス名を入力"
+      ],
       "Expires": [
         "有効期限"
+      ],
+      "Expires ${ formatted }": [
+        "${ formatted }に期限切れ"
       ],
       "Expiry": [
         "有効期限"
@@ -6646,6 +6823,9 @@
       ],
       "Last name": [
         "姓"
+      ],
+      "Let our AI help with this request": [
+        "AIにこのリクエストを手伝ってもらう"
       ],
       "Location": [
         "場所"
@@ -6854,6 +7034,9 @@
       "Upload picture": [
         "写真をアップロード"
       ],
+      "Upload your first file": [
+        "最初のファイルをアップロード"
+      ],
       "Uploaded by": [
         "アップロード元"
       ],
@@ -6970,6 +7153,9 @@
     "Link": {
       "Add a gift code": [
         "ギフトコードを追加"
+      ],
+      "Albums": [
+        "アルバム"
       ],
       "Cancel your import in settings": [
         "設定でインポートをキャンセルできます"
@@ -7912,6 +8098,9 @@
       "Unlimited folders, labels, and filters": [
         "制限なしのフォルダー、ラベル、フィルター"
       ],
+      "Unlimited items": [
+        "無限のアイテム"
+      ],
       "Unlimited labels": [
         "ラベル制限なし"
       ],
@@ -8359,6 +8548,9 @@
       ]
     },
     "Notification": {
+      "\"${ ellipsedName }\" copied": [
+        "「${ ellipsedName }」をコピーしました"
+      ],
       "\"${ ellipsedName }\" created successfully": [
         "「${ ellipsedName }」を作成しました"
       ],
@@ -8442,6 +8634,9 @@
       ],
       "Failed to reject share invitation": [
         "共有への招待の拒否に失敗しました"
+      ],
+      "Failed to rename device": [
+        "端末名を変更できませんでした"
       ],
       "Invitation's email was sent again": [
         "招待メールが再度送信されました"
@@ -8646,6 +8841,31 @@
         "${ appName } へようこそ"
       ]
     },
+    "Onboarding Action": {
+      "Continue": [
+        "続行"
+      ],
+      "Install later": [
+        "また今度インストール"
+      ],
+      "Maybe Later": [
+        "また今度"
+      ],
+      "Maybe later": [
+        "また今度"
+      ],
+      "Skip": [
+        "スキップ"
+      ],
+      "Upload file": [
+        "ファイルをアップロード"
+      ]
+    },
+    "Onboarding Info": {
+      "Manage access": [
+        "アクセスを管理"
+      ]
+    },
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " ${ helpCenterLink }をご覧いただくか、${ contactSupportLink }をご利用ください。"
@@ -8655,6 +8875,9 @@
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**それまではいつでもキャンセルできます。** トライアルが終了するまで、無料で ${ planTitle } をご利用いただけます。"
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**試用後に気が変わりましたか？**初回のお支払いから30日以内にキャンセルしていただくと、使用しなかった期間分の料金が返金されます。"
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**正式なサブスクリプションの開始後も…** 30日以内であればキャンセルして日割り計算による返金を受けることができます。"
@@ -8720,6 +8943,12 @@
       ],
       "No parent folder": [
         "親フォルダーなし"
+      ],
+      "Select JSON file": [
+        "JSON ファイルを選択"
+      ],
+      "Verify thumbnails": [
+        "サムネイルを確認"
       ]
     },
     "Option group label": {
@@ -9064,6 +9293,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "${ IDEAL_WERO_BRAND_NAME }の確認中に問題が発生しました。"
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "何か問題が発生しました。Google Payの認証に失敗しました。"
       ]
@@ -9240,8 +9472,14 @@
       "Enter a name": [
         "名前を入力"
       ],
+      "Enter a new file name": [
+        "新しいファイル名を入力"
+      ],
       "Enter a new folder name": [
         "新しいフォルダ名を入力してください"
+      ],
+      "Enter device name": [
+        "デバイス名を入力"
       ],
       "Enter your email address": [
         "メールアドレスを入力"
@@ -10466,9 +10704,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションのダウングレードまたは変更をご希望の場合は、請求期間の終了前にご自身で行っていただく必要があります。さらに、手動によるお支払いをお忘れになり、自動支払いがすべての支払方法で無効になっている場合、当社はお客様のアカウントを自動ダウングレードすることがあり、これにより多くの機能が失われます。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションをダウングレードまたは変更したい場合は、請求期間の終了前にご自身で行う必要があります。無料プランのストレージ容量を超過している場合、またはその他の有料機能を使用している場合、ファイル、メール、その他のデータを自動削除できないため、自動ダウングレードはできません。自動支払いを無効にした場合は、アカウントの停止を防ぐために、期日までに次回の請求書を支払うことを忘れないでください。"
       ]
     },
     "Subscription saving": {
@@ -10479,6 +10714,15 @@
     "Subtitle": {
       "Shared by ${ sharedBy }": [
         "${ sharedBy }が共有"
+      ],
+      "Your favorited photos will appear here": [
+        "お気に入りの写真はここに表示されます"
+      ],
+      "Your Live Photos will appear here": [
+        "ライブ写真はここに表示されます"
+      ],
+      "Your RAW photos will appear here": [
+        "RAWはここに表示されます"
       ]
     },
     "Success": {
@@ -10657,6 +10901,17 @@
         "vCard フィールド"
       ]
     },
+    "Tag": {
+      "Panoramas": [
+        "パノラマ"
+      ],
+      "Portraits": [
+        "ポートレート"
+      ],
+      "Screenshots": [
+        "スクリーンショット"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays }日"
@@ -10729,6 +10984,9 @@
       "Album details": [
         "アルバムの詳細"
       ],
+      "Albums": [
+        "アルバム"
+      ],
       "All settings": [
         "すべての設定"
       ],
@@ -10749,6 +11007,9 @@
       ],
       "Are you sure?": [
         "本当によろしいですか？"
+      ],
+      "Are you trying to sign in?": [
+        "サインインしようとしていますか？"
       ],
       "Auto-deletion is active": [
         "自動削除が有効です"
@@ -10807,6 +11068,9 @@
       "Computers": [
         "コンピューター"
       ],
+      "Confirmation required": [
+        "確認が必要です"
+      ],
       "Connect apps and devices": [
         "アプリとデバイスを接続"
       ],
@@ -10836,6 +11100,9 @@
       ],
       "Coupon": [
         "クーポン"
+      ],
+      "Create a new file": [
+        "新規ファイル作成"
       ],
       "Create a new folder": [
         "新規フォルダーの作成"
@@ -11014,6 +11281,9 @@
       "Folder details": [
         "フォルダーの詳細"
       ],
+      "Get ${ DRIVE_SHORT_APP_NAME } on your phone": [
+        "携帯に ${ DRIVE_SHORT_APP_NAME } をインストールしましょう"
+      ],
       "Get **${ referralInfo.uiData.refereeRewardAmount }** in credits with ${ planTitle }": [
         "**${ referralInfo.uiData.refereeRewardAmount }**分のクレジットを${ planTitle }で獲得"
       ],
@@ -11092,6 +11362,9 @@
       "Location": [
         "場所"
       ],
+      "Logs": [
+        "ログ"
+      ],
       "Make a secure connection your default": [
         "安全な接続を標準設定にする"
       ],
@@ -11137,8 +11410,14 @@
       "No breaches detected": [
         "侵害は検出されませんでした"
       ],
+      "No photos": [
+        "写真はありません"
+      ],
       "No results found": [
         "該当する結果が見つかりませんでした"
+      ],
+      "No videos": [
+        "動画はありません"
       ],
       "Notes": [
         "メモ"
@@ -11148,6 +11427,9 @@
       ],
       "Number of downloads": [
         "ダウンロード数"
+      ],
+      "Number of items": [
+        "アイテム数"
       ],
       "One email, many recipients": [
         "一つのメールで、複数の宛先"
@@ -11260,6 +11542,9 @@
       "Save it for later in ${ DRIVE_APP_NAME }": [
         "${ DRIVE_APP_NAME }にあとで保存"
       ],
+      "Searching…": [
+        "検索中…"
+      ],
       "Security center": [
         "セキュリティセンター"
       ],
@@ -11316,6 +11601,9 @@
       ],
       "Sign out": [
         "サインアウト"
+      ],
+      "Sign-in blocked": [
+        "サインインをブロックしました"
       ],
       "Simplify email distribution": [
         "メール配信を簡単に"
@@ -11382,6 +11670,9 @@
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "このスプレッドシートを表示するには、 ${ SHEETS_APP_NAME } で開くか、ダウンロードしてください。"
+      ],
+      "Total size": [
+        "サイズの合計"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } をオンにする"
@@ -11494,6 +11785,9 @@
       "Welcome to ${ BRAND_NAME } for Business": [
         "${ BRAND_NAME } for Businessへようこそ"
       ],
+      "Welcome to ${ DRIVE_APP_NAME }": [
+        "${ DRIVE_APP_NAME } へようこそ"
+      ],
       "What can a VPN protect you from?": [
         "VPNは何からお客様を保護できるのでしょうか？"
       ],
@@ -11529,6 +11823,9 @@
       ],
       "Your import is in progress": [
         "インポートを実行中です"
+      ],
+      "Your import is paused to save space": [
+        "容量を節約するためインポートを一時停止しています"
       ],
       "Your import was interrupted": [
         "インポートが中断されました"
@@ -11566,6 +11863,12 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、データ回復オプションを追加しましょう。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "パスワードを忘れたときリセットできるよう、回復用メールアドレスまたは回復用電話番号を設定しましょう。"
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "この共有ファイルを${ DRIVE_APP_NAME }に追加して、後で簡単にアクセスできるようにしましょう。"
       ],
@@ -11577,6 +11880,9 @@
       ],
       "Change shared item settings": [
         "共有済みアイテムの設定を変更"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、回復フレーズを生成しておきましょう。"
       ],
       "Customize import to reduce the number of folders": [
         "フォルダー数を減らすためにインポートをカスタマイズします"
@@ -11604,6 +11910,9 @@
       ],
       "Encrypted data with verified digital signature": [
         "検証済みデジタル署名付きの暗号化データ"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "アカウントをデータの喪失から守るため、回復フレーズを生成しましょう。"
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmailは「ソーシャル」や「プロモーション」など、自動的にメールを種類分けしているものがあります。各種類のメールをどこにインポートするかを選択できます。"
@@ -11635,6 +11944,9 @@
       "Show side panel": [
         "サイドパネルを表示"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "データの一部にアクセスできません。回復オプションを使用して復元しましょう。"
+      ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "システムのサブフォルダーは ${ MAIL_APP_NAME } のそれぞれのフォルダーとして表示されます"
       ],
@@ -11661,6 +11973,12 @@
       ],
       "We have sent them an invite to access the item.": [
         "アイテムにアクセスするための招待を送りました。"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "回復ファイルの期限が切れました。万が一の場合データを回復できるよう、新しいファイルをダウンロードしましょう。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "回復フレーズの期限が切れました。万が一の場合データを回復できるよう、新しいフレーズを設定しましょう。"
       ]
     },
     "tooltip": {

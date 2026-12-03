@@ -76,12 +76,6 @@
       "Change sort order": [
         "變更排序順序"
       ],
-      "characters": [
-        "個字元"
-      ],
-      "characters out of": [
-        "個字元，總計"
-      ],
       "Chat with us": [
         "與我們往來對話"
       ],
@@ -327,6 +321,9 @@
       ],
       "No, thanks": [
         "不用了，謝謝"
+      ],
+      "Not now": [
+        "現在不要"
       ],
       "OK": [
         "好"
@@ -621,12 +618,6 @@
       ],
       "Word count": [
         "字數"
-      ],
-      "words": [
-        "文字"
-      ],
-      "words out of": [
-        "字，總計"
       ]
     },
     "Addon": {
@@ -2408,9 +2399,6 @@
       "Name must not be empty": [
         "名稱不得留空"
       ],
-      "No valid address found": [
-        "未能找到有效位址"
-      ],
       "Not a valid number": [
         "號碼無效"
       ],
@@ -2419,9 +2407,6 @@
       ],
       "Operation failed, try again later": [
         "作業失敗。稍後再試。"
-      ],
-      "Organization key is not decrypted": [
-        "組織金鑰未解密"
       ],
       "Passwords do not match": [
         "密碼不一致"
@@ -2758,6 +2743,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "應用程式"
+      ],
       "Domain": [
         "網域"
       ],
@@ -2766,6 +2754,9 @@
       ],
       "Password ends with": [
         "密碼結尾是"
+      ],
+      "Time": [
+        "時間"
       ],
       "Username": [
         "使用者名稱"
@@ -2874,6 +2865,9 @@
       ],
       "Accept/decline": [
         "接受/拒絕"
+      ],
+      "Accepting invitation…": [
+        "接受邀請…"
       ],
       "Ad targeting": [
         "廣告目標鎖定"
@@ -3049,12 +3043,6 @@
       "Failing signatures will be re-signed by you": [
         "驗證失敗的簽名將由您重新簽名"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "檔案 \"${ name }\" 在下載過程中被刪除"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "資料夾 \"${ link.name }\" 在下載過程中被刪除"
-      ],
       "Forgot password?": [
         "忘記密碼?"
       ],
@@ -3102,6 +3090,9 @@
       ],
       "In restrictive countries": [
         "在受限制的國家"
+      ],
+      "Initializing…": [
+        "正在初始化 ..."
       ],
       "Internet connection lost": [
         "網際網路連線中斷"
@@ -3418,6 +3409,9 @@
       "Undo successful": [
         "復原成功"
       ],
+      "Unknown app": [
+        "不明的應用程式"
+      ],
       "Update recent documents": [
         "更新最近的文件"
       ],
@@ -3659,6 +3653,9 @@
       ],
       "Browser version": [
         "瀏覽器版本"
+      ],
+      "Built-in 2FA authenticator": [
+        "內建雙重驗證驗證器"
       ],
       "can edit": [
         "可以編輯"
@@ -4953,9 +4950,6 @@
       ],
       "Access updated": [
         "權限已更新"
-      ],
-      "Cannot load next page": [
-        "無法載入下一頁"
       ],
       "Document moved to trash": [
         "文件已移至垃圾桶"

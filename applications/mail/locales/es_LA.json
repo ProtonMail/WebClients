@@ -687,9 +687,6 @@
       "Go to label": [
         "Ir a la etiqueta"
       ],
-      "Go to my inbox": [
-        "Ir a mi bandeja de entrada"
-      ],
       "Go to next page": [
         "Ir a la página siguiente"
       ],
@@ -1084,6 +1081,9 @@
       "No, I won't attend": [
         "No, no asistiré"
       ],
+      "No, it wasn't me": [
+        "No, no fui yo."
+      ],
       "Not now": [
         "Ahora no"
       ],
@@ -1296,6 +1296,9 @@
       ],
       "Revert to original display": [
         "Revertir a la vista original"
+      ],
+      "review your active sessions": [
+        "revise sus sesiones activas"
       ],
       "Run on ${ BRAND_NAME } servers": [
         "Ejecutar en los servidores de ${ BRAND_NAME }"
@@ -1792,6 +1795,9 @@
       ],
       "Yes, I'll attend": [
         "Sí, asistiré"
+      ],
+      "Yes, it was me": [
+        "Sí, fui yo."
       ],
       "Yes, organize it": [
         "Sí, organícelo"
@@ -4870,6 +4876,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Cantidad inferior al mínimo (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "Ocurrió un error"
+      ],
       "An error occurred while loading alias options": [
         "Ocurrió un error al cargar las opciones del alias"
       ],
@@ -5277,9 +5286,6 @@
       "No contacts found to import": [
         "No se encontraron contactos para importar"
       ],
-      "No drive found to import": [
-        "No se encontró ninguna unidad para importar"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "No se encontraron correos para importar, la cuenta no tiene un buzón"
       ],
@@ -5317,9 +5323,6 @@
       ],
       "Operation failed, try again later": [
         "Operación fallida, intente de nuevo más tarde"
-      ],
-      "Organization key is not decrypted": [
-        "La clave de la organización no está descifrada"
       ],
       "Part of the file appears to be corrupted": [
         "Parte del archivo parece estar corrupto"
@@ -5529,9 +5532,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "Ocurrió un error al obtener los dominios disponibles"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "Algo salió mal, cierre la ventana e intente de nuevo."
       ],
       "Something went wrong. Please try again.": [
         "Hubo un problema. Intente de nuevo."
@@ -6577,6 +6577,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicación"
+      ],
       "Before ${ MAIL_APP_NAME }, which email did you use most?": [
         "Antes de ${ MAIL_APP_NAME }, ¿cuál correo electrónico usaba más?"
       ],
@@ -6619,6 +6622,9 @@
       "Tell us more": [
         "Cuéntenos más"
       ],
+      "Time": [
+        "Hora"
+      ],
       "Username": [
         "Nombre de usuario"
       ],
@@ -6636,6 +6642,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicaciones de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7134,10 +7143,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "Marca de ${ IDEAL_WERO_BRAND_NAME }"
       ],
-      "${ issues.length } issue during import:": [
-        "${ issues.length } problema durante la importación:",
-        "${ issues.length } problemas durante la importación:"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } incluye el asistente de escritura ${ BRAND_NAME } Scribe"
       ],
@@ -7233,8 +7238,9 @@
         "${ receivedMessagesCount } correo el mes pasado",
         "${ receivedMessagesCount } correos el mes pasado"
       ],
-      "${ remainingMinutes } minutes remaining…": [
-        "${ remainingMinutes } minutos restantes…"
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inicio de sesión nuevo en su cuenta de ${ BRAND_NAME } necesita su aprobación.",
+        "${ requestCount } inicios de sesión nuevos en su cuenta de ${ BRAND_NAME } necesitan su aprobación."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } de ${ providerCalendars.length } calendario",
@@ -7346,6 +7352,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Garantía de reembolso de 30 días: cancela durante los 30 días posteriores a tu compra y comunícate con nuestro ${ customerSupportLink } para obtener un reembolso."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inicio de sesión nuevo en su cuenta de ${ BRAND_NAME } necesita su aprobación."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un número telefónico solo puede usarse para verificar una cuenta de ${ BRAND_NAME }"
       ],
@@ -7357,6 +7366,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Una conexión segura es esencial al trabajar remotamente. Una VPN protege los datos de la compañía de amenazas cibernéticas y mantiene su trabajo privado."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Hubo un intento de inicio de sesión en su cuenta de ${ BRAND_NAME } usando su contraseña. Confirme que es usted para continuar."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un usuario es una cuenta asociada con un único nombre de usuario, buzón y persona"
@@ -8014,6 +8026,9 @@
       "Encrypt message": [
         "Cifrar mensaje"
       ],
+      "Encrypted": [
+        "Cifrado"
+      ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Disfrute de una experiencia de correo electrónico más rápida y centrada con la aplicación de escritorio."
       ],
@@ -8123,10 +8138,6 @@
       "Found ${ count } contact": [
         "Encontrado ${ count } contacto",
         "Encontrados ${ count } contactos"
-      ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "Se encontró una búsqueda de indexación cifrada actual con ${ oldIndexSize } mensaje.",
-        "Se encontró una búsqueda de indexación cifrada actual con ${ oldIndexSize } mensajes."
       ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "Gratis para probar durante ${ ASSISTANT_TRIAL_TIME_DAYS } día",
@@ -8241,9 +8252,6 @@
       ],
       "Import in progress": [
         "Importación en curso"
-      ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "Importación en curso. Puede cerrar este ventana mientras se ejecuta y volver a ella más tarde. No cierre la pestaña."
       ],
       "Import mailbox": [
         "Importar buzón"
@@ -8539,6 +8547,9 @@
       "No conversation to read": [
         "No hay conversaciones que leer"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hay información sobre el dispositivo o ubicación disponible para este inicio de sesión. Confirme solo si está iniciando sesión ahora mismo."
+      ],
       "No draft open": [
         "No hay un borrador abierto"
       ],
@@ -8604,9 +8615,6 @@
       ],
       "Not connected": [
         "No conectado"
-      ],
-      "Not found in the encrypted search index.": [
-        "No se encontró en el índice de búsqueda cifrado."
       ],
       "Not found in the foundation-search index.": [
         "No se encontró en el índice de búsqueda de la fundación."
@@ -9100,6 +9108,12 @@
       "Show original message": [
         "Mostrar mensaje original"
       ],
+      "Sign-in approved": [
+        "Inicio de sesión aprobado"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Debido a que alguien puede conocer su contraseña, cámbiela ahora y ${ reviewSessions } para asegurarse de que nadie más tiene acceso."
+      ],
       "Snooze emails": [
         "Pausar correos electrónicos"
       ],
@@ -9126,9 +9140,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Lo sentimos, este mensaje no existe o ya expiró."
-      ],
-      "Source document in encrypted search index": [
-        "Documento fuente en índice de búsqueda cifrado"
       ],
       "Star ${ emails }": [
         "Destacar ${ emails }"
@@ -9417,6 +9428,9 @@
       "This sender's public key has not been trusted yet.": [
         "La clave pública de este remitente aún no ha sido confiada."
       ],
+      "This sign-in request is no longer pending": [
+        "Ya no está pendiente esta solicitud de inicio de sesión"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Este código único puede ser usado por sitios web e ISP (proveedores de servicios de Internet) para vincular su ubicación y su historial de navegación a su dispositivo."
       ],
@@ -9533,6 +9547,9 @@
       ],
       "UnionPay logo": [
         "logo de UnionPay"
+      ],
+      "Unknown app": [
+        "Aplicación desconocida"
       ],
       "Unlock message": [
         "Desbloquear mensaje"
@@ -9653,6 +9670,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "El número de versión fue copiado en el portapapeles."
+      ],
+      "View request": [
+        "Ver la solicitud"
       ],
       "Visa Secure logo": [
         "Logo de Visa Secure"
@@ -9825,9 +9845,6 @@
       ],
       "You can either update your search query or clear it": [
         "Puede actualizar la consulta de búsqueda o borrarla"
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "Puede importarlo como un nuevo índice de búsqueda de la base de datos con fines de desarrollo."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Puede tener hasta ${ MAX_CALENDARS_FREE } calendario. Elimine enlaces de calendario compartido y cualquier usuario de ${ BRAND_NAME } con quien haya compartido los calendarios antes de cancelar la suscripción de ${ MAIL_SHORT_APP_NAME }.",
@@ -10608,6 +10625,9 @@
       "BTC amount": [
         "Importe en BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador de 2FA integrado"
+      ],
       "Burst write": [
         "Escritura en ráfaga"
       ],
@@ -11018,6 +11038,9 @@
       ],
       "Layout": [
         "Diseño"
+      ],
+      "Let our AI help with this request": [
+        "Permita a nuestra IA ayudar con esta solicitud"
       ],
       "Location": [
         "Ubicación"
@@ -11959,12 +11982,6 @@
       ],
       "5x Plus usage": [
         "Uso 5 veces superior al plan Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Acceso a la API, con un crédito de ${ credit } al mes"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acceso a la API, con un crédito de ${ credit } al mes por usuario"
       ],
       "Everything in Basic, and:": [
         "Todo en Basic y:"
@@ -16112,9 +16129,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si quiere pasar a un plan inferior o cambiar la suscripción, debe hacerlo usted mismo antes del final del periodo de facturación. Además, si olvida realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que pasaremos automáticamente la cuenta a un plan inferior, lo que provocará la pérdida de muchas funciones."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Nuestro sistema ya no le cobrará automáticamente con este método de pago, pero la suscripción aún se renovará al final del ciclo de facturación. Si quiere pasar a un plan inferior o cambiar la suscripción, debe hacerlo usted mismo antes del final del periodo de facturación. No podemos pasar automáticamente la cuenta a un plan inferior porque si supera la cuota de almacenamiento del plan gratuito o si usa otras funciones de pago, no podemos eliminar automáticamente archivos, correos electrónicos u otros datos por usted. Si desactiva el pago automático, recuerde pagar su próxima factura de suscripción antes de la fecha de vencimiento para evitar la suspensión de la cuenta."
       ]
     },
     "Subscription saving": {
@@ -16762,6 +16776,9 @@
       ],
       "Are you sure?": [
         "¿Está seguro?"
+      ],
+      "Are you trying to sign in?": [
+        "¿Está intentando iniciar sesión?"
       ],
       "Attachments": [
         "Adjuntos"
@@ -17582,6 +17599,9 @@
       ],
       "Sign out": [
         "Cerrar sesión"
+      ],
+      "Sign-in blocked": [
+        "Inicio de sesión bloqueado"
       ],
       "Simplify email distribution": [
         "Simplifique la distribución de correos electrónicos"

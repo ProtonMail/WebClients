@@ -3279,8 +3279,16 @@
         "Međuzbroj za ${ cycle } mjeseca",
         "Međuzbroj za ${ cycle } mjeseci"
       ],
+      "Summary": [
+        "Sažetak"
+      ],
       "Total": [
         "Ukupno"
+      ],
+      "Total for ${ cycle } month": [
+        "Ukupno za ${ cycle } mjesec",
+        "Ukupno za ${ cycle } mjeseca",
+        "Ukupno za ${ cycle } mjeseci"
       ]
     },
     "Collapsible tooltip": {
@@ -6827,9 +6835,6 @@
       "No contacts found to import": [
         "Nisu pronađeni kontakti za uvoz"
       ],
-      "No drive found to import": [
-        "Nije pronađen disk za uvoz"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nije pronađena e-pošta za uvoz - korisnički račun nema pristiglu poštu"
       ],
@@ -8582,9 +8587,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Korisničko ime"
       ]
     },
     "Header for domain modal": {
@@ -12037,6 +12039,9 @@
       ],
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Koristite metodu oporavka za onemogućavanje Vaših metoda dvofaktorske autentikacije."
+      ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Upotrijebite postojeću adresu e-pošte ili stvorite besplatnu adresu ${ protonDomain }."
       ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "Upotrijebite više adresa e-pošte s aplikacijom ${ MAIL_APP_NAME }. Dodajte novu ${ BRAND_NAME } adresu ili povežite drugi račun e-pošte kako biste svime upravljali iz jedne pristigle pošte."
@@ -20296,9 +20301,6 @@
       ],
       "Something went wrong": [
         "Nešto je pošlo po zlu"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Adresa e-pošte **${ email }** već postoji kao ${ BRAND_NAME } korisnik. Unesite adresu e-pošte korisnika od svog davatelja identiteta."
       ]
     },
     "saml: Info": {
@@ -21299,6 +21301,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Počnite koristiti ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "Sažetak"
       ],
       "Swiss-based": [
         "Bazirano u Švicarskoj"
@@ -22788,9 +22793,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite unazaditi ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Štoviše, ako zaboravite izvršiti ručno plaćanje, a automatsko plaćanje je onemogućeno za sve načine plaćanja, možemo automatski unazaditi Vaš korisnički račun što će dovesti do gubitka mnogih značajki."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite unazaditi ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Ne možemo Vas automatski unazaditi jer ako prekoračite kvotu prostora za pohranu na besplatnom planu ili koristite druge plaćene značajke, ne možemo automatski izbrisati datoteke, e-poštu ili druge podatke za Vas. Ako onemogućite automatsko plaćanje, sjetite se platiti sljedeću fakturu pretplate prije roka kako biste spriječili suspenziju korisničkog računa."
       ]
     },
     "Subscription saving": {

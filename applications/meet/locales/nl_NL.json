@@ -252,15 +252,6 @@
       "Continue": [
         "Doorgaan"
       ],
-      "Continue without camera": [
-        "Doorgaan zonder camera"
-      ],
-      "Continue without camera and microphone": [
-        "Ga verder zonder camera en microfoon"
-      ],
-      "Continue without microphone": [
-        "Doorgaan zonder microfoon"
-      ],
       "Copy address": [
         "Adres kopiëren"
       ],
@@ -781,6 +772,9 @@
       ],
       "Verify account": [
         "Verifieer account"
+      ],
+      "View": [
+        "Bekijken"
       ],
       "View invoice": [
         "Factuur bekijken"
@@ -2198,9 +2192,6 @@
       "Operation failed, try again later": [
         "Bewerking mislukt. Probeer het later opnieuw"
       ],
-      "Organization key is not decrypted": [
-        "Organisatiesleutel is niet ontsleuteld"
-      ],
       "Part of the file appears to be corrupted": [
         "Een deel van het bestand lijkt beschadigd te zijn"
       ],
@@ -2740,12 +2731,6 @@
       "Chat with everyone": [
         "Chat met iedereen"
       ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Controleer uw systeeminstellingen om ervoor te zorgen dat een camera beschikbaar is."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Controleer uw systeeminstellingen om ervoor te zorgen dat een microfoon beschikbaar is."
-      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klik op \"Vraag nieuwe code aan\" om een nieuwe verificatiecode te sturen naar ${ strong }. Als dit telefoonnummer onjuist is, klik op \"Bewerken\" om het te corrigeren."
       ],
@@ -2793,12 +2778,6 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Kortingen zijn gebaseerd op de standaard maandelijkse prijzen. Uw abonnement wordt verlengd tegen het standaard jaartarief wanneer de factureringscyclus eindigt."
-      ],
-      "Do you want people to hear you in the meeting?": [
-        "Wilt u dat mensen u horen in de vergadering?"
-      ],
-      "Do you want people to see you in the meeting?": [
-        "Wilt u dat mensen u zien in de vergadering?"
       ],
       "Download current logs": [
         "Huidige logboeken downloaden"
@@ -3084,9 +3063,6 @@
       ],
       "Only meetings you created appear here": [
         "Alleen vergaderingen die u hebt aangemaakt, worden hier weergegeven"
-      ],
-      "Open external link": [
-        "Externe link openen"
       ],
       "Open the window you want to share, then try again.": [
         "Open het venster dat je wil delen, probeer dan opnieuw."
@@ -3403,9 +3379,6 @@
       "You can save up to ${ max } of your own backgrounds.": [
         "Je kan tot ${ max } van je eigen achtergronden opslaan."
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "U kunt uw microfoon en camera op elk moment tijdens de vergadering uitschakelen"
-      ],
       "You have too many meetings in progress": [
         "Je hebt te veel actieve vergaderingen"
       ],
@@ -3450,9 +3423,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Uw telefoonnummer wordt alleen gebruikt voor deze eenmalige verificatie."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "U staat op het punt om een link in een nieuwe tab te openen. Zorg ervoor dat u de website vertrouwt voordat u doorgaat."
       ]
     },
     "Label": {
@@ -3612,6 +3582,9 @@
       ],
       "Leave meeting options": [
         "Opties voor verlaten vergadering"
+      ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
       ],
       "Library background": [
         "Bibliotheekachtergrond"
@@ -3982,14 +3955,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Niet-privé gebruikers kunnen worden gepromoveerd tot admin wanneer ze de configuratiesleutels hebben"
+      ],
       "Organization key does not exist.": [
         "Organisatiesleutel bestaat niet."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "De organisatiesleutel moet geactiveerd worden om admin rechten te geven"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Toegang geweigerd, beheerdersbevoegdheden zijn beperkt."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Privégebruikers kunnen worden gepromoveerd tot admin wanneer ze voor de eerste keer zijn ingelogd"
+      ],
       "The organization key must be activated first.": [
         "De organisatiesleutel moet eerst geactiveerd worden."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "U moet alle groepen verwijderen voordat u een nieuwe organisatiesleutel kunt genereren"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "U moet eerst alle gebruikers privatiseren voordat u een nieuwe organisatiesleutel genereert"
       ],
       "You need access to the organization key to perform this operation.": [
         "U heeft toegang nodig tot de organisatiesleutel om deze bewerking uit te voeren."
@@ -4491,6 +4479,25 @@
       ],
       "You can generate a new meeting link once per day.": [
         "U kunt één keer per dag een nieuwe vergaderlink genereren."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Beheerders hebben geen toegang tot de gegevens van privégebruikers en kunnen hun wachtwoord niet resetten."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Deze gebruiker krijgt beheerdersrechten bij de volgende aanmelding."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Upgrade naar een ondersteund abonnement om beheerdersrollen te gebruiken."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "U kunt uw eigen rollen niet veranderen. Vraag een andere beheerder om deze te wijzigen."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "U kunt functies toewijzen zodra de gebruiker de uitnodiging heeft geaccepteerd."
       ]
     },
     "Validation": {

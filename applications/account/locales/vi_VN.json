@@ -3271,8 +3271,14 @@
       "Subtotal for ${ cycle } month": [
         "Tổng phụ cho ${ cycle } tháng"
       ],
+      "Summary": [
+        "Tóm tắt"
+      ],
       "Total": [
         "Tổng"
+      ],
+      "Total for ${ cycle } month": [
+        "Tổng cộng cho ${ cycle } tháng"
       ]
     },
     "Collapsible tooltip": {
@@ -6777,9 +6783,6 @@
       "No contacts found to import": [
         "Không tìm thấy liên hệ nào để nhập"
       ],
-      "No drive found to import": [
-        "Không tìm thấy ổ đĩa nào để nhập"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Không tìm thấy email nào để nhập. Tài khoản không có hộp thư đến."
       ],
@@ -8496,9 +8499,6 @@
       ],
       "Status": [
         "Trạng thái"
-      ],
-      "Username": [
-        "Tên người dùng"
       ]
     },
     "Header for domain modal": {
@@ -11842,6 +11842,9 @@
       ],
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Sử dụng phương thức khôi phục để vô hiệu hóa các phương thức xác thực hai yếu tố."
+      ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Dùng email hiện có hoặc tạo địa chỉ ${ protonDomain } miễn phí."
       ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "Sử dụng nhiều địa chỉ email với ${ MAIL_APP_NAME }. Thêm địa chỉ ${ BRAND_NAME } mới hoặc kết nối tài khoản email khác để quản lý mọi thứ từ một hộp thư đến."
@@ -15252,12 +15255,6 @@
       ],
       "5x Plus usage": [
         "5x Mức sử dụng Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Quyền truy cập API, kèm theo hạn mức ${ credit } mỗi tháng"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Quyền truy cập API, với hạn mức ${ credit } mỗi tháng cho mỗi người dùng"
       ],
       "Everything in Basic, and:": [
         "Tất cả trong gói Cơ bản, và:"
@@ -19976,9 +19973,6 @@
       ],
       "Something went wrong": [
         "Đã xảy ra sự cố"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Địa chỉ email **${ email }** đã tồn tại dưới dạng người dùng ${ BRAND_NAME }. Vui lòng nhập địa chỉ email của người dùng từ nhà cung cấp danh tính."
       ]
     },
     "saml: Info": {
@@ -20911,6 +20905,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Bắt đầu sử dụng ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "Tóm tắt"
       ],
       "Swiss-based": [
         "Có trụ sở tại Thụy Sĩ"
@@ -22326,9 +22323,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Hệ thống sẽ không còn tự động tính phí bằng phương thức thanh toán này nữa, nhưng gói đăng ký vẫn sẽ gia hạn vào cuối chu kỳ thanh toán. Nếu muốn hạ cấp hoặc thay đổi gói đăng ký, vẫn cần tự thực hiện trước khi kết thúc kỳ thanh toán. Hơn nữa, nếu quên thanh toán thủ công và tính năng tự động thanh toán bị vô hiệu hóa cho mọi phương thức, chúng tôi có thể tự động hạ cấp tài khoản, dẫn đến việc mất nhiều tính năng."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Hệ thống sẽ không còn tự động tính phí bằng phương thức thanh toán này nữa, nhưng gói đăng ký vẫn sẽ gia hạn vào cuối chu kỳ thanh toán. Nếu muốn hạ cấp hoặc thay đổi gói đăng ký, vẫn cần tự thực hiện trước khi kết thúc kỳ thanh toán. Không thể tự động hạ cấp vì nếu vượt quá hạn mức lưu trữ của miễn phí plan hoặc đang sử dụng các tính năng trả phí khác, chúng tôi không thể tự động xóa tệp, email hoặc dữ liệu khác. Nếu vô hiệu hóa thanh toán tự động, hãy nhớ thanh toán hóa đơn đăng ký tiếp theo trước ngày đáo hạn để tránh bị tạm ngưng tài khoản."
       ]
     },
     "Subscription saving": {

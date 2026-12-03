@@ -88,12 +88,6 @@
       "Change sort order": [
         "Sıralamayı değiştir"
       ],
-      "characters": [
-        "karakter"
-      ],
-      "characters out of": [
-        "karakter toplam"
-      ],
       "Chat with us": [
         "Bizimle canlı görüşün"
       ],
@@ -355,8 +349,14 @@
       "Next month": [
         "Sonraki ay"
       ],
+      "No, it wasn't me": [
+        "Hayır, ben değildim"
+      ],
       "No, thanks": [
         "Hayır, teşekkürler"
+      ],
+      "Not now": [
+        "Şimdi değil"
       ],
       "OK": [
         "Tamam"
@@ -462,6 +462,9 @@
       ],
       "Restoring...": [
         "Geri yükleniyor..."
+      ],
+      "review your active sessions": [
+        "aktif oturumlarınızı gözden geçirin"
       ],
       "Save": [
         "Kaydet"
@@ -665,11 +668,8 @@
       "Word count": [
         "Sözcük sayısı"
       ],
-      "words": [
-        "sözcük"
-      ],
-      "words out of": [
-        "sözcük toplam"
+      "Yes, it was me": [
+        "Evet, bendim"
       ]
     },
     "Addon": {
@@ -2477,6 +2477,9 @@
       "Failed to get inviter keys": [
         "Davet edilenin anahtarları alınamadı"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Dosya biçimi desteklenmediğinden belge içe aktarılamadı."
+      ],
       "Failed to load 'My files' folder": [
         "'Dosyalarım' klasörü yüklenemedi"
       ],
@@ -2580,9 +2583,6 @@
       "No file data was received. Please try again.": [
         "Herhangi bir dosya verisi alınmadı. Lütfen yeniden deneyin."
       ],
-      "No valid address found": [
-        "Geçerli bir adres bulunamadı"
-      ],
       "Not a valid number": [
         "Numara geçerli değil"
       ],
@@ -2594,9 +2594,6 @@
       ],
       "Operation failed, try again later": [
         "İşlem tamamlanamadı. Bir süre sonra yeniden deneyin"
-      ],
-      "Organization key is not decrypted": [
-        "Kuruluş anahtarının şifresi çözülmedi"
       ],
       "Part of the file appears to be corrupted": [
         "Dosyanın bir bölümü bozulmuş gibi görünüyor"
@@ -3057,6 +3054,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Uygulama"
+      ],
       "Domain": [
         "Etki alanı"
       ],
@@ -3065,6 +3065,9 @@
       ],
       "Password ends with": [
         "Parola şununla bitiyor"
+      ],
+      "Time": [
+        "Zaman"
       ],
       "Username": [
         "Kullanıcı adı"
@@ -3080,6 +3083,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
+      ],
       "CAPTCHA": [
         "Güvenlik kodu"
       ],
@@ -3138,6 +3144,10 @@
       "${ planName } expires today.": [
         "${ planName } bugün sona eriyor."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
+      ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } seçilmiş",
         "${ selection.selectedIds.length } seçilmiş"
@@ -3170,11 +3180,23 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "Abone olan her arkadaşınız için **${ referrerRewardAmount } tutarında kredi kazanırsınız**."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılacak yeni bir oturum açma işlemi için onayınız gerekiyor."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "${ DOCS_APP_NAME } için yeni sürümü yayınlandı."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "${ DOCS_APP_NAME } için yeni bir sürüm yayınlandı. Belgeyi açmak için sayfayı yenileyin."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Uzaktan çalışırken güvenli bir bağlantı kullanmak şarttır. VPN, şirket verilerini siber tehditlerden korur ve işinizin güvende kalmasını sağlar."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. Devam etmek için bu işlemin sizin tarafınızdan yapıldığını onaylayın."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Bir kullanıcı, tek bir kullanıcı adı, e-posta kutusu ya da kişi ile ilişkili olan bir hesaptır"
@@ -3190,6 +3212,9 @@
       ],
       "Accept/decline": [
         "Kabul et/reddet"
+      ],
+      "Accepting invitation…": [
+        "Daveti kabul ediliyor…"
       ],
       "Ad targeting": [
         "Hedeflenmiş reklam"
@@ -3254,14 +3279,14 @@
       "characters without spaces": [
         "boşluksuz karakter"
       ],
+      "Checking invitations…": [
+        "Davetiyeler kontrol ediliyor…"
+      ],
       "Choose a plan that works best for you.": [
         "Size en uygun tarifeyi seçin."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Yeni bir doğrulama kodunun ${ strong } numarasına gönderilmesi için \"Yeni kod iste\" üzerine tıklayın. Bu telefon numarası yanlışsa düzeltmek için \"Düzenle\" üzerine tıklayın."
-      ],
-      "Comments are not available yet": [
-        "Yorumlar henüz kullanılamıyor"
       ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Gizliliğinizi koruyarak gezinmek için ${ VPN_APP_NAME } bağlantısı kurun"
@@ -3271,6 +3296,9 @@
       ],
       "Converting document...": [
         "Belge dönüştürülüyor..."
+      ],
+      "Converting document…": [
+        "Belge dönüştürülüyor…"
       ],
       "Copied to clipboard": [
         "Panoya kopyalandı"
@@ -3405,12 +3433,6 @@
       "Failing signatures will be re-signed by you": [
         "İmzalanmamış değişiklikler sizin tarafınızdan yeniden imzalanacak"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "\"${ name }\" dosyası indirme sırasında silindi"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "\"${ link.name }\" klasörü indirme sırasında silindi"
-      ],
       "Forgot password?": [
         "Parolamı unuttum"
       ],
@@ -3470,6 +3492,9 @@
       ],
       "In restrictive countries": [
         "Kısıtlama uygulayan ülkelerde"
+      ],
+      "Initializing…": [
+        "Hazırlanıyor…"
       ],
       "Internet connection lost": [
         "İnternet bağlantısı kesildi"
@@ -3558,6 +3583,9 @@
       ],
       "New": [
         "Yeni"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Bu oturum açma işlemi için herhangi bir aygıt veya konum bilgisi mevcut değil. Yalnızca şu anda oturum açıyorsanız bunu onaylayın."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Adreste bir belge belirtilmemiş. ${ DRIVE_APP_NAME } uygulamasına dönün ve bir belge seçin."
@@ -3712,6 +3740,12 @@
       "Show table of contents": [
         "İçindekiler tablosunu görüntüle"
       ],
+      "Sign-in approved": [
+        "Oturum açma onaylandı"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve ${ reviewSessions } bölümünü kontrol ederek başka kimsenin erişimi olmadığından emin olun."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Bazı değişikliklerin eşitlenmesi beklendiğinden uzun sürüyor."
       ],
@@ -3779,6 +3813,9 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Bilgiler üçüncü taraf bir hizmetten sızdırılmış. ${ BRAND_NAME } hesap bilgileriniz güvende ve şifrelenmiş olarak kalır. ${ learnMoreLink }"
       ],
+      "The file could not be loaded.": [
+        "Dosya yüklenemedi."
+      ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
         "Yazdığınız adres Slack üzerinden yanlış kopyalanmış gibi görünüyor. Slack üzerinden uzun bağlantıları kopyalarken, bağlantıya sağ tıklayın, ardından budanmış adres metnini doğrudan kopyalamak yerine \"Bağlantıyı kopyala\" seçeneğini kullanın."
       ],
@@ -3830,6 +3867,9 @@
       "This message will be presented again later": [
         "Bu ileti daha sonra yeniden görüntülenecek"
       ],
+      "This sign-in request is no longer pending": [
+        "Bu oturum açma isteği artık beklemede değil"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Bu benzersiz kod, siteler ve internet hizmeti sağlayıcıları tarafından konumunuzu ve tarama geçmişinizi aygıtınızla ilişkilendirmek için kullanılabilir."
       ],
@@ -3860,6 +3900,9 @@
       "Undo successful": [
         "Geri alındı"
       ],
+      "Unknown app": [
+        "Bilinmeyen uygulama"
+      ],
       "Update recent documents": [
         "Son kullanılan belgeleri güncelle"
       ],
@@ -3880,6 +3923,9 @@
       ],
       "View only": [
         "Yalnızca görüntüleme"
+      ],
+      "View request": [
+        "İsteği görüntüle"
       ],
       "VPN IP": [
         "VPN IP adresi"
@@ -4140,6 +4186,9 @@
       "Browser version": [
         "Tarayıcı sürümü"
       ],
+      "Built-in 2FA authenticator": [
+        "Hazır iki adımlı kimlik doğrulayıcı"
+      ],
       "can edit": [
         "düzenleyebilir"
       ],
@@ -4235,6 +4284,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Bütünleşik iki adımlı kimlik doğrulayıcı"
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
       ],
       "Loading": [
         "Yükleniyor"
@@ -4522,11 +4574,13 @@
       "5x Plus usage": [
         "5 kat Plus kullanım"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month": [
+        "Ayda ${ credits } kredi ile API erişimi",
+        "Ayda ${ credits } kredi ile API erişimi"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Kullanıcı başına aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month per user": [
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi",
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi"
       ],
       "Everything in Basic, and:": [
         "Basic tarifesindeki her şey ve:"
@@ -5121,6 +5175,9 @@
       "Unlimited folders, labels, and filters": [
         "Sınırsız sayıda klasör, etiket ve süzgeç"
       ],
+      "Unlimited items": [
+        "Sınırsız öğe"
+      ],
       "Unlimited labels": [
         "Sınırsız sayıda etiket"
       ],
@@ -5578,10 +5635,6 @@
         "${ count } öge çöpe atılamadı",
         "${ count } öge çöpe atılamadı"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } ögenin şifresi çözülemedi",
-        "${ count } ögenin şifresi çözülemedi"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } öge taşındı",
         "${ numberOfItems } öge taşındı"
@@ -5608,9 +5661,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Bu belge paylaşımlı bir klasörde bulunduğundan yalnızca klasör sahibi onu geri yükleyebilir"
-      ],
-      "Cannot load next page": [
-        "Sonraki sayfa yüklenemedi"
       ],
       "Document deleted permanently": [
         "Belge kalıcı olarak silindi"
@@ -6913,6 +6963,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store için: Apple App Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğini seçin."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play için: Play Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğine basın."
+      ],
       "Got it": [
         "Anladım"
       ],
@@ -6925,6 +6981,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Aboneliğinizi ${ subscriptionManager } üzerinden yönetin"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Google Play ve Apple App Store üzerindeki aboneliklerinizi yönetin"
+      ],
       "Subscriptions": [
         "Abonelikler"
       ],
@@ -6933,6 +6992,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Tarifeniz bir iOS uygulaması kullanılarak satın alınmış. Bu nedenle, tarifenizde değişiklik yapmak ya da ödeme bilgilerinizi güncellemek için Apple App Store uygulamasını kullanmalısınız."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Tarifelerinizi Android ve iOS uygulamaları üzerinden satın almışsınız. Dolayısıyla tarifelerinizde değişiklik yapmak veya ödeme bilgilerinizi güncellemek için her bir tarife için kullandığınız mağazaya gitmeniz gerekecek."
       ]
     },
     "subscription downgrading info": {
@@ -7087,6 +7149,9 @@
       ],
       "Are you sure?": [
         "Emin misiniz?"
+      ],
+      "Are you trying to sign in?": [
+        "Oturum açmaya mı çalışıyorsunuz?"
       ],
       "Cancel subscription?": [
         "Abonelik iptal edilsin mi?"
@@ -7348,6 +7413,9 @@
       ],
       "Sign out": [
         "Oturumu kapat"
+      ],
+      "Sign-in blocked": [
+        "Oturum açma engellendi"
       ],
       "Simplify email distribution": [
         "E-posta dağıtımını kolaylaştırın"

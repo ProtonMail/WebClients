@@ -82,12 +82,6 @@
       "Change sort order": [
         "Wijzig sorteervolgorde"
       ],
-      "characters": [
-        "tekens"
-      ],
-      "characters out of": [
-        "tekens uit"
-      ],
       "Chat with us": [
         "Chat met ons"
       ],
@@ -342,6 +336,9 @@
       ],
       "No, thanks": [
         "Nee, bedankt"
+      ],
+      "Not now": [
+        "Niet nu"
       ],
       "OK": [
         "OK"
@@ -641,11 +638,8 @@
       "Word count": [
         "Aantal woorden"
       ],
-      "words": [
-        "woorden"
-      ],
-      "words out of": [
-        "woorden uit"
+      "Yes, it was me": [
+        "Ja, ik was het"
       ]
     },
     "Addon": {
@@ -719,6 +713,9 @@
       ],
       "Domains": [
         "Domeinen"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
       ],
       "Servers": [
         "Servers"
@@ -2429,6 +2426,9 @@
       "Failed to get inviter keys": [
         "Kan uitnodigingssleutels niet ophalen"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Kan het document niet importeren vanwege een niet-ondersteunde bestandsindeling."
+      ],
       "Failed to load 'My files' folder": [
         "Kan de map 'Mijn bestanden' niet laden"
       ],
@@ -2523,9 +2523,6 @@
       "No file data was received. Please try again.": [
         "Geen bestandsgegevens ontvangen. Probeer het opnieuw."
       ],
-      "No valid address found": [
-        "Geen geldig adres gevonden"
-      ],
       "Not a valid number": [
         "Geen geldig getal"
       ],
@@ -2537,9 +2534,6 @@
       ],
       "Operation failed, try again later": [
         "Bewerking mislukt. Probeer het later opnieuw"
-      ],
-      "Organization key is not decrypted": [
-        "Organisatiesleutel is niet ontsleuteld"
       ],
       "Part of the file appears to be corrupted": [
         "Een deel van het bestand lijkt beschadigd te zijn"
@@ -2922,6 +2916,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Domain": [
         "Domein"
       ],
@@ -2998,6 +2995,10 @@
       ],
       "${ planName } expires today.": [
         "${ planName } verloopt vandaag."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nieuwe aanmelding bij uw ${ BRAND_NAME }-account moet door u worden goedgekeurd.",
+        "${ requestCount } nieuwe aanmeldingen bij uw ${ BRAND_NAME }-account moeten door u worden goedgekeurd."
       ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } geselecteerd",
@@ -3245,12 +3246,6 @@
       "Failing signatures will be re-signed by you": [
         "Mislukte handtekeningen zullen opnieuw worden ondertekend door u."
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Bestand \"${ name }\" werd verwijderd tijdens downloaden"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Map \"${ link.name }\" werd verwijderd tijdens downloaden"
-      ],
       "Forgot password?": [
         "Wachtwoord vergeten?"
       ],
@@ -3310,6 +3305,9 @@
       ],
       "In restrictive countries": [
         "In restrictieve landen"
+      ],
+      "Initializing…": [
+        "Initialiseren..."
       ],
       "Internet connection lost": [
         "Internetverbinding verbroken"
@@ -3543,6 +3541,9 @@
       "Show table of contents": [
         "Inhoudsopgave tonen"
       ],
+      "Sign-in approved": [
+        "Inloggen goedgekeurd"
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Sommige bewerkingen duren langer om te synchroniseren dan verwacht."
       ],
@@ -3687,6 +3688,9 @@
       ],
       "View only": [
         "Alleen weergeven"
+      ],
+      "View request": [
+        "Bekijk aanmelding"
       ],
       "VPN IP": [
         "VPN IP-adres"
@@ -3920,6 +3924,9 @@
       "Browser version": [
         "Browserversie"
       ],
+      "Built-in 2FA authenticator": [
+        "Ingebouwde 2FA-authenticator"
+      ],
       "can edit": [
         "kan bewerken"
       ],
@@ -4009,6 +4016,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Geïntegreerde tweestapsverificatie"
+      ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
       ],
       "Loading": [
         "Laden"
@@ -4222,6 +4232,9 @@
       "Pay invoice": [
         "Factuur betalen"
       ],
+      "Pay it": [
+        "Betalen"
+      ],
       "Reactivate now": [
         "Heractiveren"
       ],
@@ -4286,9 +4299,6 @@
     "lumo_2026: feature": {
       "5x Plus usage": [
         "5 × Plus gebruik"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API toegang, met ${ credit } per maand krediet per gebruiker"
       ],
       "Everything in Free, and:": [
         "Alles in het Free Plan, en:"
@@ -5292,10 +5302,6 @@
         "${ count } item kon niet naar de prullenbak worden verplaatst",
         "${ count } items konden niet naar de prullenbak worden verplaatst"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } item kon niet worden ontsleuteld",
-        "${ count } items konden niet worden ontsleuteld"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } item verplaatst",
         "${ numberOfItems } items verplaatst"
@@ -5322,9 +5328,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Omdat dit document in een gedeelde map stond, kan enkel de eigenaar van de map het herstellen."
-      ],
-      "Cannot load next page": [
-        "Kan volgende pagina niet laden"
       ],
       "Document moved to trash": [
         "Document verplaatst naar prullenbak"
@@ -5530,6 +5533,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " bezoek ons ${ helpCenterLink } of ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
       ],
       "Add a payment method": [
         "Voeg een betaalmethode toe"
@@ -6717,6 +6723,9 @@
       "Are you sure?": [
         "Weet u het zeker?"
       ],
+      "Are you trying to sign in?": [
+        "Probeert u zich in te loggen?"
+      ],
       "Cancel subscription?": [
         "Abonnement opzeggen?"
       ],
@@ -6974,6 +6983,9 @@
       ],
       "Sign out": [
         "Uitloggen"
+      ],
+      "Sign-in blocked": [
+        "Inloggen geblokkeerd"
       ],
       "Simplify email distribution": [
         "Vereenvoudig de e-maildistributie"

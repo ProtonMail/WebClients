@@ -436,9 +436,6 @@
       "Choose my own password": [
         "मेरा खुद का पासवर्ड चुनें"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "${ BRAND_NAME } पता प्राप्त करें"
-      ],
       "Claim it": [
         "इस्तेमाल करें"
       ],
@@ -487,14 +484,8 @@
       "Connect apps and devices": [
         "ऐप्स और डिवाइस कनेक्ट करें"
       ],
-      "Connect Gmail address": [
-        "Gmail पता कनेक्ट करें"
-      ],
       "Connect to video conferencing": [
         "वीडियो कॉन्फ्रेंसिंग से कनेक्ट करें"
-      ],
-      "Connect your email": [
-        "अपना ईमेल कनेक्ट करें"
       ],
       "Connected": [
         "कनेक्ट है"
@@ -823,9 +814,6 @@
       "Get more": [
         "और अधिक पाएं"
       ],
-      "Get more addresses": [
-        "अधिक ईमेल पते प्राप्त करें"
-      ],
       "Get more licenses": [
         "और लाइसेंस प्राप्त करें"
       ],
@@ -864,9 +852,6 @@
       ],
       "Got it": [
         "समझ गया"
-      ],
-      "Got it, connect my Gmail": [
-        "ठीक है, मेरा Gmail कनेक्ट करें"
       ],
       "Group owner": [
         "ग्रुप मालिक"
@@ -948,9 +933,6 @@
       ],
       "Learn about recovery options": [
         "रिकवरी विकल्पों के बारे में जानें"
-      ],
-      "Learn how this works": [
-        "जानें यह कैसे काम करता है"
       ],
       "Learn more": [
         "और जानें"
@@ -1056,12 +1038,6 @@
       ],
       "Or": [
         "या"
-      ],
-      "Or remove forwarding address": [
-        "या फॉरवर्ड करने वाले पते को हटाएं"
-      ],
-      "Or use a different Gmail address": [
-        "या किसी अन्य Gmail पते का उपयोग करें"
       ],
       "Organization": [
         "संगठन"
@@ -1330,9 +1306,6 @@
       "Set up account recovery": [
         "खाता रिकवरी सेटअप करें"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Gmail से ऑटो-फॉरवर्डिंग सेटअप करें"
-      ],
       "Set up email forwarding": [
         "ईमेल फॉरवर्डिंग सेटअप करें"
       ],
@@ -1383,9 +1356,6 @@
       ],
       "Signing in": [
         "साइन इन हो रहा है"
-      ],
-      "Skip": [
-        "स्किप करें"
       ],
       "Skip to main content": [
         "मुख्य सामग्री पर जाएं"
@@ -1549,9 +1519,6 @@
       "Use recovery code": [
         "रिकवर कोड इस्तेमाल करें"
       ],
-      "Use this Gmail address": [
-        "इस Gmail पते का उपयोग करें"
-      ],
       "Use your current email instead": [
         "इसके जगह चालू ईमेल पते इस्तेमाल करें"
       ],
@@ -1593,9 +1560,6 @@
       ],
       "View all reports": [
         "सभी रिपोर्ट देखें"
-      ],
-      "View guide": [
-        "गाइड देखें"
       ],
       "View invoice": [
         "चालान देखें"
@@ -1916,26 +1880,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "ये इस प्रमाणपत्र का इस्तेमाल करने वाले सारे राऊटर और क्लाइंट को डिस्कनेक्ट कर देगा।"
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "${ nameToDisplay } का इन्बॉक्स"
-      ],
-      "5 trackers removed": [
-        "5 ट्रैकर हटाए गए"
-      ],
-      "Auto forwarded": [
-        "अपनेआप फॉरवर्ड किया गया"
-      ],
-      "Email received": [
-        "ईमेल मिला"
-      ],
-      "Encrypted": [
-        "एन्क्रिप्ट किया हुआ"
-      ],
-      "New email": [
-        "नया ईमेल"
       ]
     },
     "Assistant toggle": {
@@ -2492,11 +2436,6 @@
       ],
       "Take a tour": [
         "एक टूर लें"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "आपके सबसे नए ईमेल पहले आयात किए जाएंगे। जो ईमेल पहले ही आयात हो चुके हैं, वे दोबारा कॉपी नहीं होंगे।"
       ]
     },
     "Cancellation upsell": {
@@ -3827,9 +3766,6 @@
       "Available storage: ${ storageText }": [
         "उपलब्ध स्टोरेज: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Google की आपको प्रोफाइल करने की क्षमता को ब्लॉक करें। Gmail ${ MAIL_APP_NAME } में आपकी गतिविधि नहीं देख सकता"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "किसी अन्य प्रदाता से अपने ईमेल, कैलेंडर ईवेंट और संपर्क लाएं।"
       ],
@@ -3917,9 +3853,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "ऐसा लगता है कि आयात की जा रही संपर्क सूची में कुछ समूह हैं। कृपया समीक्षा करें कि इन समूहों को कैसे आयात किया जाना चाहिए।"
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "अतिरिक्त पतों के साथ अपने जीवन के विभिन्न हिस्सों को अलग रखें और अपने इन्बॉक्स को व्यवस्थित रखें।"
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "वेब, iOS, Android, Windows, Mac और Linux के लिए हमारे ऐप के साथ चलते-फिरते अपनी टीम को सुरक्षित रखें।"
       ],
@@ -3932,9 +3865,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "हमारी चरण-दर-चरण गाइडों की मदद से अधिकांश समस्याओं को कुछ ही मिनटों में हल किया जा सकता है।"
       ],
-      "No ads. No trackers": [
-        "कोई विज्ञापन नहीं। कोई ट्रैकर नहीं"
-      ],
       "No one in your organization can connect to shared servers.": [
         "आपके संगठन में कोई भी साझा सर्वर से कनेक्ट नहीं कर सकता।"
       ],
@@ -3946,9 +3876,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "एक बार डिस्कनेक्ट होने के बाद, ${ BRAND_NAME } में ${ address.Email } के रूप में ईमेल भेजना या प्राप्त करना संभव नहीं होगा। इस पते पर भेजे गए ईमेल अभी भी Gmail में आएंगे, लेकिन ${ MAIL_APP_NAME } में नहीं।"
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME } के भीतर से ही Gmail पढ़ें, जवाब दें और हर गतिविधि पर नज़र रखें"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "सभी यूज़र्स के लिए खाते सेटअप करें और उन्हें ${ BRAND_NAME } में शामिल होने के लिए आमंत्रित करें।"
@@ -3964,13 +3891,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "ऐसा तब हो सकता है यदि अनुमतियाँ हटा दी गई हों या आपका पासवर्ड बदल गया हो।"
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "एक अलग Gmail पता कनेक्ट करने के लिए, ${ BRAND_NAME } पर फॉरवर्ड होने वाले अतिरिक्त Gmail पतों को हटाएं।"
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "अधिकतम ${ MAX_SYNC_PAID_USER } Gmail पता कनेक्ट करने के लिए, ${ planName } पर अपग्रेड करें।",
-        "अधिकतम ${ MAX_SYNC_PAID_USER } Gmail पतों को कनेक्ट करने के लिए, ${ planName } पर अपग्रेड करें।"
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "${ BRAND_NAME } में Gmail संदेश प्राप्त करना और भेजना जारी रखने के लिए, कृपया अपना खाता फिर से कनेक्ट करें।"
@@ -4005,20 +3925,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "नए संदेशों के लिए जगह आरक्षित रखने के लिए हम 80% स्टोरेज पर आयात को ठहरा देंगे।"
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "हम आपके पुराने ईमेल आयात करेंगे और आगे बढ़ते हुए Gmail से नए संदेश सिंक करेंगे"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "हमने Gmail से आपके ईमेल आयात करना शुरू कर दिया है। पूरा होने पर हम आपको सूचित करेंगे।"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "हमें आपको जाते हुए देखकर खेद है। यदि आपके पास समय है, तो रद्द करने की वजह ज़रूर बताएं, इससे हमें बहुत मदद मिलेगी। आपका सुझाव हमें हर किसी के लिए ${ BRAND_NAME } को बेहतर बनाने में मदद करता है।"
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "आपके पास पहले से ही ${ MAIL_APP_NAME } पर फॉरवर्ड होने वाला एक Gmail पता है। ${ MAIL_APP_NAME } से सीधे ईमेल भेजने और प्राप्त करने के लिए इसे नीचे कनेक्ट करें।"
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "आपके पास पहले से ही ${ MAIL_APP_NAME } पर फॉरवर्ड होने वाले Gmail पते हैं। ${ MAIL_APP_NAME } से सीधे ईमेल भेजने और प्राप्त करने के लिए नीचे किसी एक को कनेक्ट करें।"
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "iCal फॉर्मैट (ICS फाइल) में ईवेंट आयात किए जा सकते हैं। फाइल का ज़्यादा-से-ज़्यादा ${ MAX_IMPORT_FILE_SIZE_STRING } साइज़ होना चाहिए और उसमें ज़्यादा-से-ज़्यादा ${ MAX_IMPORT_EVENTS_STRING } ईवेंट हो सकते हैं। अगर आपकी फाइल ज़्यादा बड़ी है, तो उसे छोटी फाइलों में तोड़ें।"
@@ -4035,10 +3946,6 @@
       "You can reconnect this address at any time.": [
         "इस पते को किसी भी समय फिर से कनेक्ट किया जा सकता है।"
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "${ numAddressesOrSync } Gmail पता ${ MAIL_APP_NAME } पर फॉरवर्ड किया जा रहा है।",
-        "${ numAddressesOrSync } Gmail पते ${ MAIL_APP_NAME } पर फॉरवर्ड किए जा रहे हैं।"
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "आपने ${ MAX_SYNC_PAID_USER } Gmail पता कनेक्ट किया है। दूसरा जोड़ने के लिए, पहले अपने कनेक्ट किए गए खातों में से एक को अक्षम करें।",
         "आपने ${ MAX_SYNC_PAID_USER } Gmail पते कनेक्ट किए हैं। दूसरा जोड़ने के लिए, पहले अपने कनेक्ट किए गए खातों में से एक को अक्षम करें।"
@@ -4051,10 +3958,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "आपका मुफ़्त ${ MAIL_APP_NAME } खाता सीमित स्टोरेज के साथ आता है इसलिए हम केवल आपके सबसे हाल के Gmail ईमेल ही आयात करेंगे।"
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "आपका प्लान कुल ${ MAX_SYNC_FREE_USER } Gmail पता का समर्थन करता है।",
-        "आपका प्लान कुल ${ MAX_SYNC_FREE_USER } Gmail पतों का समर्थन करता है।"
       ]
     },
     "description": {
@@ -4959,9 +4862,6 @@
       "Address could not be added.": [
         "पता जोड़ा नहीं जा सका।"
       ],
-      "Address is already added to your account": [
-        "पता आपके खाते में पहले से ही जोड़ा गया है"
-      ],
       "Address primary private key not found": [
         "पते की मुख्य प्राइवेट चाबी नहीं मिली।"
       ],
@@ -5158,9 +5058,6 @@
       "No contacts found to import": [
         "आयात के लिए कोई सम्पर्क नहीं मिला"
       ],
-      "No drive found to import": [
-        "आयात करने के लिए कोई ड्राइव नहीं मिली"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "आयात के लिए कोई ईमेल नहीं मिला - खाते में इन्बॉक्स नहीं है।"
       ],
@@ -5205,9 +5102,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "भुगतान वर्तमान में उपलब्ध नहीं हैं, कृपया बाद में पुनः प्रयास करें"
-      ],
-      "Permissions request failed.": [
-        "अनुमतियों का अनुरोध असफल रहा।"
       ],
       "Please add a payment method before reactivating your subscription": [
         "अपनी सदस्यता को पुनः सक्रिय करने से पहले कृपया एक भुगतान तरीका जोड़ें"
@@ -5341,12 +5235,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "आपके कुछ लेबल नाम ${ MAIL_APP_NAME } की अधिकतम वर्ण सीमा से अधिक हैं। कृपया इन नामों को संपादित करने के लिए आयात को अनुकूलित करें।"
-      ],
-      "Something went wrong while converting the address": [
-        "पता बदलते समय कुछ गलत हो गया"
-      ],
-      "Something went wrong while creating the address": [
-        "पता बनाते समय कुछ गलत हो गया।"
       ],
       "Something went wrong while fetching available domains": [
         "उपलब्ध डोमेन लाते समय कुछ गलत हो गया"
@@ -6391,17 +6279,6 @@
         "हमारी सहायता गाइडों की मदद से कई समस्याओं का शीघ्र समाधान किया जा सकता है। यदि आपको अधिक सहायता की आवश्यकता है, तो हमारी टीम मदद के लिए यहाँ है।"
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "अपनेआप फॉरवर्ड करें"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail संदेश आपके इन्बॉक्स में"
-      ],
-      "Sign in with Google": [
-        "Google से साइन-इन करें"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "पहले से खाता है? ${ signIn }"
@@ -6482,9 +6359,6 @@
       "Event": [
         "ईवेंट"
       ],
-      "Good to know before you connect": [
-        "कनेक्ट करने से पहले ये जानें"
-      ],
       "IP address": [
         "IP पता"
       ],
@@ -6555,9 +6429,6 @@
       ],
       "Status": [
         "स्थिति"
-      ],
-      "Username": [
-        "यूज़रनेम"
       ]
     },
     "Header for domain modal": {
@@ -7176,9 +7047,6 @@
       ],
       "(formerly Twitter)": [
         "(पूर्व में Twitter)"
-      ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** का इस्तेमाल ${ MAIL_APP_NAME } के बाहर एक अलग ${ BRAND_NAME } खाते में साइन-इन करने के लिए भी किया जाता है।"
       ],
       "**Enable automatic backups** for peace of mind": [
         "मन की शांति के लिए **स्वचालित बैकअप सक्षम करें**"
@@ -8082,9 +7950,6 @@
       "here": [
         "यहां"
       ],
-      "Here's what happens when you continue:": [
-        "जारी रखने पर ये होगा:"
-      ],
       "High Priority": [
         "उच्च प्राथमिकता"
       ],
@@ -8414,12 +8279,6 @@
       "Next billing date": [
         "अगली बिलिंग तारीख"
       ],
-      "Next time you sign in to your other account": [
-        "अगली बार अपने अन्य खाते में साइन-इन करने पर"
-      ],
-      "No addresses exist": [
-        "कोई पता मौजूद नहीं है"
-      ],
       "No countries enabled": [
         "कोई भी देश सक्षम नहीं किया गया"
       ],
@@ -8443,9 +8302,6 @@
       ],
       "No single sign-on": [
         "कोई सिंगल साइन-ऑन नहीं"
-      ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "आपके अन्य ${ BRAND_NAME } खाते में कुछ नहीं बदलेगा।"
       ],
       "Number of dedicated servers in the organization": [
         "संगठन में विशेष सर्वरों की संख्या"
@@ -9030,9 +8886,6 @@
       "This file is too large to preview": [
         "यह फाइल प्रीव्यू करने के लिए बहुत बड़ी है"
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "ये Gmail पता किसी दूसरे ${ BRAND_NAME } खाते (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI और अन्य) के साथ रजिस्टर्ड है। हम इस कनेक्शन को सहज बनाने पे काम कर रहे हैं, लेकिन फिलहाल आपको कुछ कदम उठाने होंगे।"
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "यह एक 12-शब्द वाक्यांश है जिसे आपको सेट करने के लिए कहा गया था।"
       ],
@@ -9192,9 +9045,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "अपना इंटरनेट कनेक्शन सुरक्षित करने के लिए, अपने डिवाइस के लिए ${ VPN_APP_NAME } एप्लीकेशन डाउनलोड और इंस्टॉल करें और किसी सर्वर से कनेक्ट करें।"
       ],
-      "Today": [
-        "आज"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "अपने खाते को क्रेडिट के साथ टॉप अप करें, जिसका उपयोग एक नए प्लान की सदस्यता लेने या अपने वर्तमान प्लान को नवीनीकृत करने के लिए किया जा सकता है। खर्च किए गए प्रत्येक ${ i18nCurrency } के लिए आपको एक क्रेडिट मिलता है।"
       ],
@@ -9302,9 +9152,6 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "कोई मौजूदा ईमेल इस्तेमाल करें या मुफ्त ${ protonDomain } पता बनाएं।"
-      ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "${ MAIL_APP_NAME } के साथ मल्टीपल ईमेल पतों का उपयोग करें। एक नया ${ BRAND_NAME } पता जोड़ें या एक ही इन्बॉक्स से सब कुछ मैनेज करने के लिए दूसरा ईमेल अकाउंट कनेक्ट करें।"
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "वर्तमान लोड और स्थिति के अनुसार सर्वश्रेष्ठ सर्वर का उपयोग करें: ${ formattedBestServerName }"
@@ -9681,9 +9528,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "डाउनलोड की गई रिकवरी फाइलों का उपयोग करके लॉक किए गए डेटा को रिकवर नहीं किया जा सकेगा। इससे डिवाइस-आधारित पुनर्प्राप्ति भी अक्षम हो जाएगी।"
       ],
-      "You'll choose a new username": [
-        "नया यूज़रनेम आपको चुनना होगा"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "आपके मित्र द्वारा वार्षिक प्लान को सब्सक्राइब करने के 1 महीने बाद, और उनके द्वारा मासिक प्लान को सब्सक्राइब करने के 2 महीने बाद आपको क्रेडिट पुरस्कार प्राप्त होगा।"
       ],
@@ -9692,9 +9536,6 @@
       ],
       "You'll receive the credit reward 2 months after your friend's trial ended.": [
         "आपके मित्र का ट्रायल समाप्त होने के 2 महीने बाद आपको क्रेडिट पुरस्कार प्राप्त होगा।"
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "आगे से इसे ही साइन-इन के लिए इस्तेमाल करना होगा। बदलाव बस यही है।"
       ],
       "You're now signed in on your TV.": [
         "अब आप अपने TV पर साइनइन कर चुके हैं।"
@@ -9752,9 +9593,6 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "आपके मुफ्त ट्रायल में 1 समर्पित सर्वर शामिल है।"
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "आपका Gmail इस ${ MAIL_APP_NAME } पते से कनेक्ट होता है"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "आपकी जानकारी हमारे साथ सुरक्षित है। हम आपसे केवल तब संपर्क करेंगे जब हमारी सेवाएं प्रदान करने के लिए आवश्यक हो।"
@@ -10036,12 +9874,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(अस्थाई रूप से अनुपलब्ध। कृपया फिर से बाद में जाँच करें।)"
       ],
-      "0 of 1 email address available": [
-        "1 ईमेल पते में से 0 उपलब्ध"
-      ],
-      "1 of 1 email address available": [
-        "1 ईमेल पते में से 1 उपलब्ध"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "टर्मिनल से सुरक्षित रूप से ${ PASS_APP_NAME } तक एक्सेस करें, जो स्क्रिप्टिंग, स्वचालन और विकास वर्कफ़्लो के लिए आदर्श है।"
       ],
@@ -10176,6 +10008,9 @@
       ],
       "BTC amount": [
         "BTC राशि"
+      ],
+      "Built-in 2FA authenticator": [
+        "इन-बिल्ट 2FA ऑथेंटिकेटर"
       ],
       "Calendar": [
         "कैलेंडर"
@@ -10489,9 +10324,6 @@
       ],
       "Import to:": [
         "इधर आयात करें:"
-      ],
-      "Import your emails": [
-        "अपने ईमेल आयात करें"
       ],
       "Include application logs in bug report": [
         "बग रिपोर्ट में एप्लीकेशन लॉग शामिल करें"
@@ -10811,9 +10643,6 @@
       "Select an identity provider to start": [
         "शुरू करने के लिए एक पहचान प्रदाता चुनें"
       ],
-      "Select which Gmail address to connect": [
-        "कनेक्ट करने के लिए Gmail पता चुनें"
-      ],
       "Send crash reports": [
         "क्रैश रिपोर्ट भेजें"
       ],
@@ -11036,12 +10865,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "को"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ maxBYOEAddresses } में से ${ byoeAddressesAvailableCount } ईमेल पता उपलब्ध है",
-        "${ maxBYOEAddresses } में से ${ byoeAddressesAvailableCount } ईमेल पते उपलब्ध हैं"
       ]
     },
     "Label for adding a new custom domain": {
@@ -15208,9 +15031,6 @@
       ],
       "Something went wrong": [
         "कोई गड़बड़ हो गई"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "ईमेल पता **${ email }** पहले से ही ${ BRAND_NAME } यूज़र के रूप में मौजूद है। कृपया अपने पहचान प्रदाता से एक यूज़र का ईमेल पता दर्ज करें।"
       ]
     },
     "saml: Info": {
@@ -16985,9 +16805,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "हमारा सिस्टम अब आपको इस भुगतान तरीके से ऑटो-चार्ज नहीं करेगा, लेकिन आपकी सदस्यता बिल साइकिल के अंत में दुबारा शुरू कर दी जाएगी। अगर डाउनग्रेड करना या सदस्यता बदलनी हो, तो वो आपको अभी भी बिल साइकिल के अंत से पहले करना होगा। साथ-ही-साथ, अगर खुद भुगतान करना भूल जाएं और ऑटो-भुगतान सब भुगतान तरीकों के लिए बंद है, तो हमें आपका खाता ऑटो-डाउनग्रेड करना पड़ सकता है जिससे आपको कई सुविधाओं का नुकसान होगा।"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "हमारा सिस्टम अब इस भुगतान तरीके का उपयोग करके आपको अपने आप चार्ज नहीं करेगा, लेकिन बिल साइकिल के अंत में आपकी सदस्यता फिर भी रिन्यू होती रहेगी। सदस्यता डाउनग्रेड करनी हो या बदलनी हो, तो यह काम बिलिंग अवधि खत्म होने से पहले खुद करना होगा। हम आपको अपने आप डाउनग्रेड नहीं कर सकते, क्योंकि अगर फ्री प्लान के स्टोरेज कोटा से ज़्यादा डेटा है या अन्य भुगतान वाली खासियतें इस्तेमाल हो रही हैं, तो हम आपके लिए फाइलें, ईमेल या अन्य डेटा अपने आप मिटा नहीं सकते। अपने आप भुगतान अक्षम करने पर, खाता सस्पेंड होने से बचाने के लिए नियत तारीख से पहले अपनी अगली सदस्यता इनवॉइस ज़रूर चुकाएं।"
       ]
     },
     "Subscription saving": {
@@ -17663,9 +17480,6 @@
       "Amount due": [
         "देय राशि"
       ],
-      "An address for each role": [
-        "प्रत्येक भूमिका के लिए एक पता"
-      ],
       "App": [
         "ऐप"
       ],
@@ -17710,9 +17524,6 @@
       ],
       "Block trackers and malware": [
         "ट्रैकर्स और मालवेयर को ब्लॉक करें"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "अपने Gmail को ${ MAIL_APP_NAME } में लाएं"
       ],
       "Can you access your session in the browser?": [
         "क्या ब्राउज़र में अपने सत्र तक एक्सेस संभव है?"
@@ -17785,9 +17596,6 @@
       ],
       "Confirm": [
         "पुष्टि करें"
-      ],
-      "Connect a Gmail address": [
-        "एक Gmail पता कनेक्ट करें"
       ],
       "Connect apps and devices": [
         "ऐप्स और डिवाइस कनेक्ट करें"
@@ -18178,9 +17986,6 @@
       "Groups": [
         "ग्रुप"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "ध्यान दें: ये Gmail किसी दूसरे ${ BRAND_NAME } खाते से लिंक है"
-      ],
       "Help and feedback": [
         "सहायता और सुझाव"
       ],
@@ -18442,9 +18247,6 @@
       "Remove email": [
         "ईमेल हटाएं"
       ],
-      "Remove forwarding address": [
-        "फ़ॉरवर्डिंग पता हटाएं"
-      ],
       "Remove recovery phone number": [
         "रिकवरी फोन नंबर हटाएं"
       ],
@@ -18522,9 +18324,6 @@
       ],
       "Select contact group": [
         "संपर्क ग्रुप चुनें"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME } का उपयोग करके Gmail भेजें और प्राप्त करें"
       ],
       "Send email reminders?": [
         "ईमेल अनुस्मारक भेजें?"

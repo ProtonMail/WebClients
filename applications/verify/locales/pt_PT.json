@@ -943,18 +943,27 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
+        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
+        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
       ],
       "Security key": [
         "Chave de segurança"
+      ],
+      "Touch your security key to continue.": [
+        "Toque no seu código de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -1028,6 +1037,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicações de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -1341,7 +1353,7 @@
         "Encriptação de ponta a ponta"
       ],
       "Generate emails with a prompt": [
-        "Gere e-mails com um prompt"
+        "Gerar ''e-mails'' com uma instrução"
       ],
       "HTML signatures": [
         "Assinaturas HTML"

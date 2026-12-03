@@ -97,6 +97,9 @@
       "Add external address": [
         "إضافة عنوان خارجي"
       ],
+      "Add options": [
+        "إضافة خيارات"
+      ],
       "Add PayPal": [
         "إضافة حساب PayPal"
       ],
@@ -193,9 +196,6 @@
       "Choose my own password": [
         "اختيار كلمة مرور خاصة بي"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "المطالبة بعنوان ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "المطالبة به"
       ],
@@ -241,14 +241,8 @@
       "Connect apps and devices": [
         "ربط التطبيقات والأجهزة"
       ],
-      "Connect Gmail address": [
-        "ربط عنوان Gmail"
-      ],
       "Connect to video conferencing": [
         "الاتصال بمؤتمرات الفيديو"
-      ],
-      "Connect your email": [
-        "قم بربط بريدك الإلكتروني"
       ],
       "Connected": [
         "مُتصل"
@@ -568,9 +562,6 @@
       "Get more": [
         "الحصول على المزيد"
       ],
-      "Get more addresses": [
-        "الحصول على المزيد من العناوين"
-      ],
       "Get more licenses": [
         "الحصول على المزيد من التراخيص"
       ],
@@ -609,9 +600,6 @@
       ],
       "Got it": [
         "حصلت عليها"
-      ],
-      "Got it, connect my Gmail": [
-        "فهمت، قم بربط حساب Gmail الخاص بي."
       ],
       "Group owner": [
         "مالك المجموعة"
@@ -687,9 +675,6 @@
       ],
       "Learn about recovery options": [
         "التعرف على خيارات الاسترداد"
-      ],
-      "Learn how this works": [
-        "تعرّف على كيفية عمل ذلك"
       ],
       "Learn more": [
         "أعرف المزيد"
@@ -769,6 +754,9 @@
       "No": [
         "لا"
       ],
+      "No, it wasn't me": [
+        "لا، لم أكن أنا"
+      ],
       "No, thanks": [
         "لاـ شكراً"
       ],
@@ -792,12 +780,6 @@
       ],
       "Or": [
         "أو"
-      ],
-      "Or remove forwarding address": [
-        "أو قم بإزالة عنوان إعادة التوجيه"
-      ],
-      "Or use a different Gmail address": [
-        "أو استخدم عنوان Gmail مختلفًا"
       ],
       "Organization": [
         "المؤسسة"
@@ -840,6 +822,9 @@
       ],
       "Recover data": [
         "استعادة البيانات"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "درجة الاسترداد ${ score } من أصل ${ maxScore }، ${ scoreLabel }، عرض التفاصيل"
       ],
       "Refer a friend": [
         "قم بدعوة صديق"
@@ -943,8 +928,14 @@
       "Review changes": [
         "مراجعة التغييرات"
       ],
+      "Review options": [
+        "مراجعة الخيارات"
+      ],
       "Review recovery options": [
         "مراجعة خيارات الاسترداد"
+      ],
+      "review your active sessions": [
+        "راجع جلساتك النشطة"
       ],
       "Revoke": [
         "حذف"
@@ -1057,11 +1048,11 @@
       "Set up account recovery": [
         "إعداد استرداد الحساب"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "إعداد إعادة التوجيه التلقائي من Gmail"
-      ],
       "Set up email forwarding": [
         "إعداد إعادة توجيه البريد الإلكتروني"
+      ],
+      "Set up recovery": [
+        "إعداد الاسترداد"
       ],
       "Settings": [
         "الإعدادات"
@@ -1110,9 +1101,6 @@
       ],
       "Signing in": [
         "جار تسجيل الدخول"
-      ],
-      "Skip": [
-        "تخطي"
       ],
       "Skip to main content": [
         "التخطي إلى المحتوى الرئيسي"
@@ -1267,9 +1255,6 @@
       "Use recovery code": [
         "استخدام رمز الاسترداد"
       ],
-      "Use this Gmail address": [
-        "استخدم عنوان Gmail المذكور"
-      ],
       "Use your current email instead": [
         "استخدم بريدك الإلكتروني الحالي بدلا من ذلك"
       ],
@@ -1309,9 +1294,6 @@
       "View all reports": [
         "عرض كل التقارير"
       ],
-      "View guide": [
-        "عرض الدليل"
-      ],
       "View invoice": [
         "عرض الفاتورة"
       ],
@@ -1320,6 +1302,9 @@
       ],
       "View recovery setup details": [
         "عرض تفاصيل إعداد الاسترداد"
+      ],
+      "View request": [
+        "عرض الطلب"
       ],
       "Void": [
         "باطل"
@@ -1341,6 +1326,9 @@
       ],
       "Yes": [
         "نعم"
+      ],
+      "Yes, it was me": [
+        "نعم، كنت أنا"
       ],
       "Your server will be provisioned in the next days": [
         "سيتم توفير خادمك في الأيام القادمة"
@@ -1673,26 +1661,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "سيؤدي هذا إلى قطع اتصال جميع أجهزة التوجيه والعملاء باستخدام هذه الشهادة."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "صندوق الوارد الخاص بـ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "تمت إزالة 5 متتبعات"
-      ],
-      "Auto forwarded": [
-        "تمت إعادة التوجيه تلقائيًا"
-      ],
-      "Email received": [
-        "تم استلام البريد الإلكتروني"
-      ],
-      "Encrypted": [
-        "مشفر"
-      ],
-      "New email": [
-        "بريد إلكتروني جديد"
       ]
     },
     "Assistant toggle": {
@@ -2225,11 +2193,6 @@
         "جولة تعريفية"
       ]
     },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "سيتم استيراد أحدث رسائل البريد الإلكتروني أولاً، ولن يتم نسخ الرسائل التي سبق استيرادها مرة أخرى."
-      ]
-    },
     "Cancellation upsell": {
       "${ maxSpaceTB } storage": [
         "تخزين ${ maxSpaceTB }"
@@ -2313,6 +2276,9 @@
         "المجموع الفرعي لـ ${ cycle } أشهر",
         "المجموع الفرعي لـ ${ cycle } شهراً",
         "المجموع الفرعي لـ ${ cycle } شهر"
+      ],
+      "Summary": [
+        "الملخص"
       ],
       "Total": [
         "الإجمالي"
@@ -3566,9 +3532,6 @@
       "Available storage: ${ storageText }": [
         "التخزين المتاح: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "امنع Google من تتبّع نشاطك وإنشاء ملف تعريفي عنك. لا يستطيع Gmail الاطلاع على ما تفعله داخل ${ MAIL_APP_NAME }."
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "نقل البريد الإلكتروني، وأحداث التقويم، وجهات الاتصال من موفر آخر."
       ],
@@ -3656,9 +3619,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "يبدو أن قائمة جهات الاتصال التي تستوردها تحتوي على بعض المجموعات. يرجى مراجعة كيفية استيراد هذه المجموعات."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "افصل بين أجزاء حياتك المختلفة وحافظ على تنظيم صندوق الوارد الخاص بك باستخدام عناوين إضافية."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "الحفاظ على أمان الفريق أثناء التنقل باستخدام التطبيقات الخاصة بالويب، وiOS، وAndroid، وWindows، وMac، وLinux."
       ],
@@ -3683,9 +3643,6 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "بعد إلغاء ربط هذا العنوان، لن تتمكن بعد الآن من إرسال رسائل البريد الإلكتروني أو استلامها باستخدام ${ address.Email } في ${ BRAND_NAME }. وستظل الرسائل المرسلة إلى هذا العنوان تصل إلى Gmail، لكنها لن تصل إلى ${ MAIL_APP_NAME }."
       ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "اقرأ وأجب وابق على قمة Gmail من داخل ${ MAIL_APP_NAME }"
-      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "أعد حسابات لجميع المستخدمين وادعهم للانضمام إلى ${ BRAND_NAME }."
       ],
@@ -3700,17 +3657,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "قد يحدث هذا في حال إزالة الأذونات أو تغيير كلمة مرورك."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "لربط عنوان Gmail آخر، أزل عناوين Gmail الإضافية التي تقوم بإعادة توجيه الرسائل إلى ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail addresses, upgrade to ${ planName }.": [
-        "لربط ما يصل إلى ${ MAX_SYNC_PAID_USER } من عناوين Gmail، قم بالترقية إلى ${ planName }.",
-        "لربط ما يصل إلى ${ MAX_SYNC_PAID_USER } من عناوين Gmail، قم بالترقية إلى ${ planName }.",
-        "لربط ما يصل إلى ${ MAX_SYNC_PAID_USER } من عناوين Gmail، قم بالترقية إلى ${ planName }.",
-        "لربط ما يصل إلى ${ MAX_SYNC_PAID_USER } من عناوين Gmail، قم بالترقية إلى ${ planName }.",
-        "لربط ما يصل إلى ${ MAX_SYNC_PAID_USER } من عناوين Gmail، قم بالترقية إلى ${ planName }.",
-        "لربط ما يصل إلى ${ MAX_SYNC_PAID_USER } من عناوين Gmail، قم بالترقية إلى ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "لمواصلة استلام رسائل Gmail وإرسالها في ${ BRAND_NAME }، يرجى إعادة توصيل حسابك."
@@ -3745,20 +3691,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "سنقوم بإيقاف الواردات مؤقتا عند 80٪ من التخزين لحجز مساحة للرسائل الجديدة."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "سيتم استيراد رسائل البريد الإلكتروني القديمة ومزامنة الرسائل الجديدة من Gmail مستقبلاً"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "بدأ استيراد رسائل بريدك الإلكتروني من Gmail. وسيتم إعلامك بمجرد الانتهاء."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "نأسف لرؤيتك تغادر. إذا كان لديك بعض الوقت، سنكون ممتنين لمعرفة سبب رغبتك في الإلغاء. تساعدنا ملاحظاتك على جعل ${ BRAND_NAME } أفضل للجميع."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "يتوفر لديك بالفعل عنوان Gmail يعيد التوجيه إلى ${ MAIL_APP_NAME }. يرجى توصيله أدناه لإرسال رسائل البريد الإلكتروني واستلامها مباشرة من ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "يتوفر لديك بالفعل عناوين Gmail تعيد التوجيه إلى ${ MAIL_APP_NAME }. يرجى توصيل أحدها أدناه لإرسال رسائل البريد الإلكتروني واستلامها مباشرة من ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "يمكنك استيراد الأحداث بتنسيق iCal (ملف ICS). يجب أن يكون حجم الملف الأقصى ${ MAX_IMPORT_FILE_SIZE_STRING } ويحتوي على ما يصل إلى ${ MAX_IMPORT_EVENTS_STRING } حدثًا. إذا كان ملفك أكبر، فيرجى تقسيمه إلى ملفات أصغر."
@@ -3774,14 +3711,6 @@
       ],
       "You can reconnect this address at any time.": [
         "يمكنك إعادة ربط هذا العنوان في أي وقت."
-      ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "تتم إعادة توجيه ${ numAddressesOrSync } من عناوين Gmail إلى ${ MAIL_APP_NAME }.",
-        "تتم إعادة توجيه عنوان Gmail (${ numAddressesOrSync }) إلى ${ MAIL_APP_NAME }.",
-        "أنت تقوم بإعادة توجيه ${ numAddressesOrSync } عنوانين من Gmail إلى ${ MAIL_APP_NAME }.",
-        "أنت تقوم بإعادة توجيه ${ numAddressesOrSync } من عناوين Gmail إلى ${ MAIL_APP_NAME }.",
-        "أنت تقوم بإعادة توجيه ${ numAddressesOrSync } عنواناً من Gmail إلى ${ MAIL_APP_NAME }.",
-        "أنت تقوم بإعادة توجيه ${ numAddressesOrSync } من عناوين Gmail إلى ${ MAIL_APP_NAME }."
       ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail addresses. To add another, first disable one of your connected accounts.": [
         "لقد قمت باتصال ${ MAX_SYNC_PAID_USER } من عناوين Gmail. لإضافة عنوان آخر، قم أولًا بتعطيل أحد حساباتك المرتبطة",
@@ -3799,22 +3728,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "نظرًا لأن حسابك المجاني في ${ MAIL_APP_NAME } يتضمن مساحة تخزين محدودة، فسنستورد فقط أحدث رسائل Gmail لديك."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail addresses.": [
-        "تدعم الخطة ${ MAX_SYNC_FREE_USER } من عناوين Gmail.",
-        "تدعم خطتك ${ MAX_SYNC_FREE_USER } عنوان Gmail.",
-        "تدعم خطتك ${ MAX_SYNC_FREE_USER } عنوان من عناوين Gmail.",
-        "تدعم خطتك ${ MAX_SYNC_FREE_USER } من عناوين Gmail.",
-        "تدعم خطتك ${ MAX_SYNC_FREE_USER } عنواناً من عناوين Gmail.",
-        "تدعم خطتك ${ MAX_SYNC_FREE_USER } من عناوين Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail addresses": [
-        "تدعم الخطة إجمالي ${ MAX_SYNC_PAID_USER } من عناوين Gmail",
-        "تدعم خطتك إجمالي ${ MAX_SYNC_PAID_USER } عنوان من عناوين Gmail",
-        "تدعم خطتك إجمالي ${ MAX_SYNC_PAID_USER } من عناوين Gmail",
-        "تدعم خطتك إجمالي ${ MAX_SYNC_PAID_USER } من عناوين Gmail",
-        "تدعم خطتك إجمالي ${ MAX_SYNC_PAID_USER } من عناوين Gmail",
-        "تدعم خطتك إجمالي ${ MAX_SYNC_PAID_USER } من عناوين Gmail."
       ]
     },
     "description": {
@@ -4734,9 +4647,6 @@
       "Address could not be added.": [
         "تعذر إضافة العنوان."
       ],
-      "Address is already added to your account": [
-        "العنوان مضاف بالفعل إلى حسابك"
-      ],
       "Address primary private key not found": [
         "لم يتم العثور على المفتاح الخاص الرئيسي للعنوان"
       ],
@@ -4950,9 +4860,6 @@
       "No contacts found to import": [
         "لم يتم العثور على جهات اتصال لاستيرادها"
       ],
-      "No drive found to import": [
-        "لم يتم العثور على سحابة تخزين لاستيرادها"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "لم يتم العثور على رسائل بريد إلكتروني لاستيرادها - الحساب لا يحتوي على صندوق وارد"
       ],
@@ -4997,9 +4904,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "المدفوعات غير متاحة حالياً، يرجى المحاولة مرة أخرى لاحقاً"
-      ],
-      "Permissions request failed.": [
-        "فشل طلب الأذونات."
       ],
       "Please add a payment method before reactivating your subscription": [
         "يرجى إضافة طريقة دفع قبل إعادة تفعيل اشتراكك."
@@ -5130,12 +5034,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "تتجاوز بعض أسماء التسميات الخاصة بك الحد الأقصى لعدد الأحرف في ${ MAIL_APP_NAME }. يرجى تخصيص الاستيراد لتعديل هذه الأسماء."
-      ],
-      "Something went wrong while converting the address": [
-        "حدث خطأ ما أثناء تحويل العنوان"
-      ],
-      "Something went wrong while creating the address": [
-        "حدث خطأ ما أثناء إنشاء العنوان"
       ],
       "Something went wrong while fetching available domains": [
         "حدث خطأ ما أثناء جلب النطاقات المتاحة"
@@ -6193,17 +6091,6 @@
         "يمكن حل العديد من المشكلات بسرعة باستخدام أدلة المساعدة. وفي حال الحاجة إلى مزيد من الدعم، فإن الفريق متواجد للمساعدة."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "إعادة التوجيه تلقائيًا"
-      ],
-      "Gmail messages to your inbox": [
-        "رسائل Gmail إلى صندوق الوارد الخاص بك"
-      ],
-      "Sign in with Google": [
-        "تسجيل الدخول باستخدام Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "لديك حساب بالفعل؟ ${ signIn }"
@@ -6267,6 +6154,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "تطبيق"
+      ],
       "Best deal": [
         "أفضل عرض"
       ],
@@ -6287,9 +6177,6 @@
       ],
       "Event": [
         "الحدث"
-      ],
-      "Good to know before you connect": [
-        "معلومات مفيدة قبل الاتصال"
       ],
       "IP address": [
         "عنوان IP"
@@ -6339,6 +6226,9 @@
       "Status": [
         "الحالة"
       ],
+      "Time": [
+        "الوقت"
+      ],
       "User": [
         "مستخدم"
       ],
@@ -6361,9 +6251,6 @@
       ],
       "Status": [
         "الحالة"
-      ],
-      "Username": [
-        "اسم المستخدم"
       ]
     },
     "Header for domain modal": {
@@ -6423,6 +6310,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "تطبيقات ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7125,9 +7015,6 @@
       "(formerly Twitter)": [
         "(Twitter سابقًا)"
       ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "يُستخدم **${ emailAddress }** أيضاً لتسجيل الدخول إلى حساب ${ BRAND_NAME } منفصل، خارج نطاق ${ MAIL_APP_NAME }."
-      ],
       "**Enable automatic backups** for peace of mind": [
         "**تفعيل النسخ الاحتياطي التلقائي** لراحة البال"
       ],
@@ -7181,8 +7068,14 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "اسم لمساعدتك على تحديد مكان استخدامه حتى تتمكن من إبطاله أو تمديده بسهولة في وقت لاحق."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "يحتاج تسجيل دخول جديد إلى حسابك في ${ BRAND_NAME } إلى موافقتك."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "لا يمكن استخدام رقم الهاتف إلا للتحقق من حساب ${ BRAND_NAME } واحد فقط"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "تمت محاولة تسجيل الدخول إلى حسابك على ${ BRAND_NAME } باستخدام كلمة المرور الخاصة بك. يرجى تأكيد أنك الشخص الذي الفعل من (ذلك) للمتابعة."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "المستخدم هو حساب مرتبط باسم مستخدم واحد وصندوق بريد واحد وشخص واحد"
@@ -7339,6 +7232,9 @@
       "Already allocated": [
         "مخصص بالفعل"
       ],
+      "Already approved this sign-in?": [
+        "هل سبق أن وافقت على عملية تسجيل الدخول هذه؟"
+      ],
       "Already used": [
         "مستخدم بالفعل"
       ],
@@ -7491,6 +7387,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "انقر فوق \"طلب رمز جديد\" للحصول على رمز تحقق جديد أرسل إلى ${ strong }. إذا كان رقم الهاتف هذا غير صحيح، انقر فوق \"تعديل\" لتصحيحه."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "انقر على ${ viewRequest }، ثم اتبع التعليمات."
       ],
       "Click **Request password reset** and follow the prompts.": [
         "انقر فوق **طلب إعادة تعيين كلمة المرور** واتبع المطالبات."
@@ -7996,11 +7895,11 @@
       "Groups": [
         "المجموعات"
       ],
+      "Having problems? ${ contactSupport }": [
+        "هل تواجه مشكلات؟ ${ contactSupport }"
+      ],
       "here": [
         "هنا"
-      ],
-      "Here's what happens when you continue:": [
-        "إليك ما سيحدث عند المتابعة:"
       ],
       "High Priority": [
         "أولوية عالية"
@@ -8025,6 +7924,9 @@
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "عند تسجيل الدخول، يفضل استخدام جهاز أو متصفح تم تسجيل الدخول منه سابقًا إن أمكن."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "إذا لم تظهر المطالبة، فانتقل إلى إعدادات حسابك في أي من التطبيقات أو متصفحات الويب المذكورة أعلاه."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "إذا كنت تواجه مشكلة في إنشاء الحساب الخاص بك، يرجى طلب دعوة وسوف نستجيب في غضون يوم عمل واحد."
@@ -8096,6 +7998,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "جارٍ استيراد بياناتك من ${ fromEmail } إلى ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "استيراد بياناتك من ${ fromEmail }."
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "في الخطوة التالية، ستتمكن من إرسال إيداع باستخدام عنوان Bitcoin."
@@ -8321,14 +8226,11 @@
       "Next billing date": [
         "التاريخ التالي لاحتساب الفاتورة"
       ],
-      "Next time you sign in to your other account": [
-        "في المرة القادمة التي تسجّل فيها الدخول إلى حسابك الآخر"
-      ],
-      "No addresses exist": [
-        "لا توجد عناوين"
-      ],
       "No countries enabled": [
         "لا توجد بلدان مفعلة"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "لا تتوفر تفاصيل حول الجهاز أو الموقع لعملية تسجيل الدخول هذه. لا تؤكد العملية إلا إذا كنت أنت من الفعل من (تسجيل) الدخول الآن."
       ],
       "No gateways": [
         "لا توجد بوابات"
@@ -8351,8 +8253,8 @@
       "No single sign-on": [
         "لا يوجد تسجيل دخول فردي"
       ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "لا يتغير شيء في حسابك الآخر على ${ BRAND_NAME }."
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "لم تتم الموافقة بعد. وافِق على عملية تسجيل الدخول من جهازك الآخر، ثم حاول مجددًا."
       ],
       "Number of dedicated servers in the organization": [
         "عدد الخوادم المخصصة في المؤسسة"
@@ -8380,6 +8282,9 @@
       ],
       "Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.": [
         "يمكن تغيير حالة الأحرف وعلامات الترقيم (النقاط، والواصلات، والشرطات السفلية) فقط هنا. لاستخدام عنوان مختلف، يجب إضافة عنوان جديد."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "افتح إحدى جلساتك النشطة على جهازك الآخر:"
       ],
       "Open source": [
         "مفتوح المصدر"
@@ -8742,11 +8647,17 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "سجل الدخول إلى ${ MAIL_APP_NAME } لتفعيل عنوانك"
       ],
+      "Sign-in approved": [
+        "تمت الموافقة على تسجيل الدخول"
+      ],
       "Sign-in complete": [
         "اكتمل تسجيل الدخول"
       ],
       "Signed up": [
         "تم التسجيل"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "لما كان شخصاً آخر قد يكون على علم بكلمة مرورك، الفعل من (تغييرها) الآن و${ reviewSessions } للتأكد من عدم وجود أي شخص آخر لديه حق الوصول."
       ],
       "Smart Routed through a different country.": [
         "موجَّه ذكيًا عبر دولة مختلفة."
@@ -8963,11 +8874,20 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "لن تصل هذه الرسالة إلى فريق الدعم، إذا كانت لديك مشكلة في خدمتنا أو كنت بحاجة إلى إجراء إضافي من جانبنا ${ supportLink }."
       ],
+      "This page will continue to the next step.": [
+        "ستنتقل هذه الصفحة إلى الخطوة التالية."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "تُستخدم كلمة المرور هذه لتسجيل الدخول إلى حساب ${ BRAND_NAME }"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "هذه الخدمة غير متاحة للمستخدمين الذين يسجلون الدخول باستخدام تسجيل الدخول الفردي."
+      ],
+      "This sign-in request is no longer pending": [
+        "لم يعد طلب تسجيل الدخول هذا قيد الانتظار"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "لم تتم الموافقة على عملية تسجيل الدخول هذه؛ فقد رُفضت من جلسة أخرى أو انتهت صلاحية الطلب."
       ],
       "This user is currently responsible for payments for your organization. By demoting this member, you will become responsible for payments for your organization.": [
         "هذا المستخدم مسؤول حالياً عن مدفوعات مؤسستك. بتخفيض صلاحيات هذا العضو، ستصبح أنت المسؤول عن مدفوعات مؤسستك."
@@ -9083,6 +9003,9 @@
       "To proceed, we must verify the request.": [
         "للاستمرار، بتوجب علينا التحقق من الطلب."
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "لحماية حسابك، نحتاج إلى التأكد من هويتك."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "لاستعادة الوصول إلى الحساب والبيانات، يجب إدخال عبارة الاسترداد المكونة من 12 كلمة والمرتبطة بالحساب."
       ],
@@ -9133,6 +9056,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "المعرف الفريد الذي أنشأه موفر هويتك، يكون عادةً في شكل عنوان URL يحتوي على اسم موفر الهوية داخله (على سبيل المثال، https://idp.example.com/XXXXX)."
+      ],
+      "Unknown app": [
+        "تطبيق غير معروف"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "ستظل جلستك نشطة إن لن تقوم بتسجيل الخروج من حسابك أو تغيير كلمة المرورك. تنتهي صلاحية الجلسات بعد 60 يومًا من عدم النشاط."
@@ -9188,8 +9114,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "استخدم طريقة استرداد لتعطيل طرق المصادقة الثنائية."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "استخدام عناوين بريد إلكتروني متعددة مع ${ MAIL_APP_NAME }. إضافة عنوان جديد من ${ BRAND_NAME } أو ربط حساب بريد إلكتروني آخر لإدارة كل شيء من صندوق وارد واحد."
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "استخدام بريد إلكتروني موجود أو إنشاء عنوان مجاني على ${ protonDomain }."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "استخدم أفضل خادم وفقًا للحمل الحالي والموقع الحالي: ${ formattedBestServerName }"
@@ -9230,6 +9156,9 @@
       "Version number successfully copied to clipboard": [
         "تم نسخ رقم الإصدار إلى الحافظة بنجاح"
       ],
+      "View request": [
+        "عرض الطلب"
+      ],
       "View VPN session details for your organization.": [
         "عرض تفاصيل جلسة VPN لمؤسستك."
       ],
@@ -9241,6 +9170,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN مع خوادم وعناوين IP مخصصة"
+      ],
+      "Waiting for your approval…": [
+        "بانتظار موافقتك…"
       ],
       "Want to learn more?": [
         "هل تريد معرفة المزيد؟"
@@ -9593,9 +9525,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "لن تتمكن من استرداد البيانات المقفلة باستخدام ملفات الاسترداد التي نزّلتها. سيؤدي هذا أيضًا إلى تعطيل الاسترداد بالأجهزة."
       ],
-      "You'll choose a new username": [
-        "ستختار اسم مستخدم جديداً."
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "ستتلقى مكافأة الائتمان بعد شهر واحد من اشتراك صديقك في خطة سنوية، وبعد شهرين من اشتراكه في خطة شهرية."
       ],
@@ -9612,9 +9541,6 @@
         "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } أشهر بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
         "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهرًا بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت.",
         "سيتم بعد ذلك تحصيل الرسوم منك كل ${ renewCycle } شهر بقيمة ${ renewAmountStr }. يمكنك الإلغاء في أي وقت."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "ستستخدمه لتسجيل الدخول من ذلك الحين فصاعداً. هذا هو التغيير الوحيد."
       ],
       "You're now signed in on your TV.": [
         "تم تسجيل الدخول الآن على التلفاز."
@@ -9674,9 +9600,6 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "تتضمن فترتك التجريبية المجانية خادما مخصصا واحدا."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "يتصل حساب Gmail الخاص بك بهذا العنوان في ${ MAIL_APP_NAME }"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "معلوماتك بأمان معنا. سنتواصل معك فقط عندما يكون ذلك مطلوباً لتقديم خدماتنا"
@@ -9996,12 +9919,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(غير متاح مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا.)"
       ],
-      "0 of 1 email address available": [
-        "0 من 1 عنوان بريد إلكتروني متاح"
-      ],
-      "1 of 1 email address available": [
-        "1 من 1 عنوان بريد إلكتروني متاح"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "يمكنك الوصول إلى ${ PASS_APP_NAME } بأمان من خلال الطرفية، وهو مثالي لعمليات البرمجة النصية والأتمتة وتدفقات عمل التطوير."
       ],
@@ -10124,6 +10041,9 @@
       ],
       "BTC amount": [
         "مبلغ BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "أداة مصادقة ثنائية (2FA) مدمجة"
       ],
       "Calendar": [
         "التقويم"
@@ -10433,9 +10353,6 @@
       "Import to:": [
         "استيراد إلى:"
       ],
-      "Import your emails": [
-        "استيراد البريد الإلكتروني"
-      ],
       "Include application logs in bug report": [
         "تضمين سجلات التطبيق في تقرير الخلل"
       ],
@@ -10478,8 +10395,14 @@
       "Last name": [
         "الاسم العائلي"
       ],
+      "Let our AI help with this request": [
+        "دع ذكاءنا الاصطناعي يساعدك في هذا الطلب"
+      ],
       "Level for NetShield blocker filtering": [
         "مستوى حجب NetShield"
+      ],
+      "Load of ${ ip }": [
+        "تحميل ${ ip }"
       ],
       "Logo": [
         "الشعار"
@@ -10742,9 +10665,6 @@
       "Select an identity provider to start": [
         "حدد مزود هوية للبدء"
       ],
-      "Select which Gmail address to connect": [
-        "حدد عنوان Gmail للاتصال"
-      ],
       "Send crash reports": [
         "إرسال تقارير الأعطال"
       ],
@@ -10954,16 +10874,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "إلي"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email addresses available": [
-        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
-        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
-        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنواني بريد إلكتروني متاحين",
-        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عناوين بريد إلكتروني متاحة",
-        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح",
-        "${ byoeAddressesAvailableCount } من ${ maxBYOEAddresses } عنوان بريد إلكتروني متاح"
       ]
     },
     "Label for adding a new custom domain": {
@@ -12388,6 +12298,9 @@
       "Unlimited folders, labels, and filters": [
         "مجلدات ، وبطاقات عنونة ، وعوامل تصفية غير محدودة"
       ],
+      "Unlimited items": [
+        "عناصر غير محدودة"
+      ],
       "Unlimited labels": [
         "تسميات غير محدودة"
       ],
@@ -12592,6 +12505,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "خصوصية غير محدودة ومساحة تخزين أكبر لما يصل إلى شخصين."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "أنت تستفيد حالياً من سعر ترويجي على اشتراك واحد على الأقل. إذا قمت بحذف حسابك، فستفقد جميع الأسعار الترويجية، ولن تكون متاحة لك في حال الفعل من (إنشاء) حساب جديد."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "أوقف التشغيل للبحث فقط حسب التاريخ أو الاسم أو عنوان البريد الإلكتروني أو سطر الموضوع. لتعطيل البحث في محتوى الرسائل (وحذف الرسائل التي تم تنزيلها لتفعيل هذه الميزة)، انتقل إلى الإعدادات."
@@ -13969,6 +13885,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "حدث خطأ ما. فشلت عملية التحقق الخاصة بـ ${ IDEAL_WERO_BRAND_NAME }."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "حدث خطأ ما. فشل التحقق من Google Pay."
       ]
@@ -14445,11 +14364,17 @@
       "Check your access to your recovery options": [
         "تأكد من قدرتك على الوصول إلى خيارات الاسترداد الخاصة بك"
       ],
+      "Complete recovery setup": [
+        "إعداد الاسترداد مكتمل"
+      ],
       "Critical": [
         "حرِج"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "تجنّب فقدان الوصول إلى حسابك في ${ BRAND_NAME }"
+      ],
+      "Excellent recovery setup": [
+        "إعداد الاسترداد ممتاز"
       ],
       "How you increased your account protection": [
         "طريقة زيادة حماية الحساب"
@@ -14457,8 +14382,14 @@
       "Inactive recovery options": [
         "خيارات الاسترداد غير النشطة"
       ],
+      "Incomplete recovery setup": [
+        "إعداد الاسترداد غير مكتمل"
+      ],
       "Maximum": [
         "أقصى حد"
+      ],
+      "No recovery options": [
+        "لا توجد خيارات استرداد"
       ],
       "Partial": [
         "جزئي"
@@ -14475,11 +14406,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "النتيجة: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "إعداد الاسترداد جيد"
+      ],
       "Strong": [
         "قوي"
       ],
       "Take precautions to avoid losing access": [
         "اتخذ الاحتياطات اللازمة لتجنب فقدان الوصول"
+      ],
+      "Unsafe recovery setup": [
+        "إعداد استعادة غير آمن"
       ],
       "Weak": [
         "ضعيف"
@@ -15239,11 +15176,11 @@
       "Sign in wasn't successfully completed.": [
         "لم يكتمل تسجيل الدخول بنجاح."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "تسجيل الدخول باستخدام SSO غير متاح لـ **${ email }**. تأكد من أن ملكية **${ domainName }** لا تزال مُثبَّتة وأن خطتك تتضمن ميزة SSO، ثم حاول مجددًا."
+      ],
       "Something went wrong": [
         "حدث خطأ ما"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "عنوان البريد الإلكتروني **${ email }** موجود بالفعل كمستخدم في ${ BRAND_NAME }. يرجى إدخال عنوان بريد إلكتروني لمستخدم من موفر الهوية."
       ]
     },
     "saml: Info": {
@@ -15258,6 +15195,9 @@
       ],
       "Test in progress...": [
         "الاختبار قيد التقدم..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "لاختبار إعدادات SAML الخاصة بك، يجب عليك إثبات ملكية النطاق **${ domainName }**. قد تستغرق عملية التحقق هذه ما يصل إلى ساعة واحدة."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "تلقينا استجابة SAML صالحة من موفر الهوية الخاص بك. تم تمكين SSO لمؤسستك."
@@ -17234,9 +17174,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "لن يقوم نظامنا بالخصم التلقائي منك باستخدام طريقة الدفع هذه، لكن اشتراكك سيظل يتجدد في نهاية دورة الفوترة. إذا كنت ترغب في تخفيض أو تغيير اشتراكك، فلا يزال يتعين عليك القيام بذلك بنفسك قبل نهاية فترة الفوترة. علاوة على ذلك، إذا نسيت إجراء دفعة يدوية وتم تعطيل الدفع التلقائي لجميع طرق الدفع، فقد نقوم بتخفيض مستوى حسابك تلقائيًا مما سيؤدي إلى فقدان العديد من الميزات."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "لن يقوم نظامنا بالخصم التلقائي منك باستخدام طريقة الدفع هذه، لكن اشتراكك سيظل يتجدد في نهاية دورة الفوترة. إذا كنت ترغب في تخفيض أو تغيير اشتراكك، فلا يزال يتعين عليك القيام بذلك بنفسك قبل نهاية فترة الفوترة. لا يمكننا تخفيض اشتراكك تلقائيًا لأنه إذا تجاوزت حصة التخزين في الخطة المجانية أو كنت تستخدم ميزات مدفوعة أخرى، فلا يمكننا حذف الملفات أو رسائل البريد الإلكتروني أو البيانات الأخرى تلقائيًا. إذا قمت بتعطيل الدفع التلقائي، فتذكر دفع فاتورة اشتراكك التالية قبل تاريخ الاستحقاق لمنع تعليق الحساب."
       ]
     },
     "Subscription saving": {
@@ -17911,9 +17848,6 @@
       "Amount due": [
         "المبلغ المستحق"
       ],
-      "An address for each role": [
-        "عنوان لكل دور"
-      ],
       "App": [
         "التطبيق"
       ],
@@ -17944,6 +17878,9 @@
       "Are you sure?": [
         "هل أنت متأكد؟"
       ],
+      "Are you trying to sign in?": [
+        "هل تحاول تسجيل الدخول؟"
+      ],
       "Ask your emergency contacts for help": [
         "اطلب المساعدة من جهات اتصال الطوارئ الخاصة بك"
       ],
@@ -17958,9 +17895,6 @@
       ],
       "Block trackers and malware": [
         "حظر المتتبعات والبرامج الضارة"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "اجلب بريد Gmail الخاص بك إلى ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "هل يمكنك الوصول إلى جلستك في المتصفح؟"
@@ -18024,9 +17958,6 @@
       ],
       "Confirm": [
         "تأكيد"
-      ],
-      "Connect a Gmail address": [
-        "ربط عنوان Gmail"
       ],
       "Connect apps and devices": [
         "ربط التطبيقات والأجهزة"
@@ -18418,9 +18349,6 @@
       "Groups": [
         "المجموعات"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "تنبيه: حساب Gmail هذا مرتبط بحساب آخر لدى ${ BRAND_NAME }."
-      ],
       "Help and feedback": [
         "المساعدة والملاحظات"
       ],
@@ -18441,6 +18369,9 @@
       ],
       "How did you find out about us?": [
         "كيف تم العثور علينا؟"
+      ],
+      "How to approve this session": [
+        "كيفية الموافقة على هذه الجلسة"
       ],
       "How to choose a good logo": [
         "كيف تختار شعارًا جيدًا"
@@ -18681,9 +18612,6 @@
       "Remove email": [
         "إزالة البريد الإلكتروني"
       ],
-      "Remove forwarding address": [
-        "إزالة عنوان إعادة التوجيه"
-      ],
       "Remove recovery phone number": [
         "إزالة رقم هاتف الاسترداد"
       ],
@@ -18756,9 +18684,6 @@
       "Select contact group": [
         "اختيار مجموعة جهات الاتصال"
       ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "أرسل واستقبل بريد Gmail من خلال ${ MAIL_APP_NAME }"
-      ],
       "Send email reminders?": [
         "هل تريد إرسال تذكيرات بالبريد الإلكتروني؟"
       ],
@@ -18815,6 +18740,9 @@
       ],
       "Sign out": [
         "تسجيل الخروج"
+      ],
+      "Sign-in blocked": [
+        "تم حظر تسجيل الدخول"
       ],
       "Signed in to another account": [
         "تم تسجيل الدخول إلى حساب آخر"

@@ -198,12 +198,6 @@
       "Continue": [
         "Pokračovat"
       ],
-      "Continue without camera": [
-        "Pokračovat bez fotoaparátu"
-      ],
-      "Continue without microphone": [
-        "Pokračovat bez mikrofonu"
-      ],
       "Copy address": [
         "Kopírovat adresu"
       ],
@@ -641,6 +635,9 @@
       ],
       "Verify account": [
         "Ověřit účet"
+      ],
+      "View": [
+        "Zobrazit"
       ],
       "View invoice": [
         "Zobrazit fakturu"
@@ -1783,9 +1780,6 @@
       "Not a valid number": [
         "Neplatné číslo"
       ],
-      "Organization key is not decrypted": [
-        "Klíč organizace není dešifrován"
-      ],
       "Passwords do not match": [
         "Hesla se neshodují"
       ],
@@ -2116,12 +2110,6 @@
       "Chat with everyone": [
         "Chatujte se všemi"
       ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Zkontrolujte nastavení systému a ujistěte se, že je fotoaparát dostupný."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Zkontrolujte nastavení systému a ujistěte se, že je mikrofon dostupný."
-      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Klikněte na \"Požádat o nový kód\" pro zaslání nového ověřovacího kódu na ${ strong }. Pokud je toto telefonní číslo nesprávné, klepněte na tlačítko \"Upravit\" pro jeho opravu."
       ],
@@ -2389,9 +2377,6 @@
       "Only meetings you created appear here": [
         "Zde se zobrazí pouze schůzky, které jste vytvořili"
       ],
-      "Open external link": [
-        "Otevřít externí odkaz"
-      ],
       "Other accounts": [
         "Další účty"
       ],
@@ -2617,9 +2602,6 @@
       "You can now return to the application to continue": [
         "Nyní se můžete vrátit do aplikace a pokračovat"
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Svůj mikrofon a fotoaparát můžete během schůzky kdykoli vypnout."
-      ],
       "You left the meeting": [
         "Opustili jste schůzku"
       ],
@@ -2649,9 +2631,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Vaše telefonní číslo bude použito pouze pro toto jednorázové ověření."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Chystáte se otevřít odkaz na nové záložce. Než budete pokračovat, ujistěte se, že dané webové stránce důvěřujete."
       ]
     },
     "Label": {
@@ -3007,14 +2986,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Nesoukromí uživatelé se mohou stát správci po tom, co si nastaví klíče"
+      ],
       "Organization key does not exist.": [
         "Klíč organizace neexistuje."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Pro nastavení oprávnění správce musí být aktivován klíč organizace"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Přístup odepřen, oprávnění správce byla omezena."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Soukromí uživatelé se mohou stát správci po tom, co se poprvé přihlásí"
+      ],
       "The organization key must be activated first.": [
         "Nejprve musí být aktivován klíč organizace."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Než vytvoříte nový klíč organizace, musíte smazat všechny skupiny"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Než vytvoříte nový klíč organizace, musíte privatizovat všechny uživatele"
       ],
       "You need access to the organization key to perform this operation.": [
         "Pro provedení této operace potřebujete přístup ke klíči organizace."
@@ -3438,6 +3432,16 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Nový odkaz na schůzku si můžete vygenerovat jednou denně."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Správci nemají přístup k datům soukromých uživatelů a nemohou resetovat jejich heslo."
+      ]
+    },
+    "user_modal": {
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Jakmile uživatel přijme pozvánku, budete mu moci přiřadit role."
       ]
     },
     "Validation": {

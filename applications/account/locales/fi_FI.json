@@ -55,8 +55,14 @@
       ]
     },
     "account_search_index": {
+      "Add address": [
+        "Lisää osoite"
+      ],
       "AI assistant": [
         "Tekoälyavustaja"
+      ],
+      "Cancel plan": [
+        "Peru tilaus"
       ],
       "Close account": [
         "Sulje tili"
@@ -66,6 +72,9 @@
       ],
       "Custom domain": [
         "Oma verkkotunnus"
+      ],
+      "Dark mode": [
+        "Tumma tila"
       ],
       "Download apps": [
         "Lataa sovellukset"
@@ -96,6 +105,9 @@
       ],
       "iOS and Android apps": [
         "iOS- ja Android-sovellukset"
+      ],
+      "Leave group": [
+        "Poistu ryhmästä"
       ],
       "Light mode": [
         "Vaalea tila"
@@ -325,6 +337,9 @@
       ],
       "Change password": [
         "Vaihda salasana"
+      ],
+      "Change plan": [
+        "Muuta tilausta"
       ],
       "Change second password": [
         "Vaihda toinen salasana"
@@ -716,6 +731,9 @@
       "Download updated file": [
         "Lataa päivitetty tiedosto"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Muokkaa"
       ],
@@ -1049,6 +1067,9 @@
       "Insert link": [
         "Lisää linkki"
       ],
+      "Install app": [
+        "Asenna sovellus"
+      ],
       "Instructions": [
         "Ohjeet"
       ],
@@ -1222,6 +1243,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Avaa"
@@ -3372,8 +3396,15 @@
         "Välisumma ${ cycle } kuukaudelle",
         "Välisumma ${ cycle } kuukaudelle"
       ],
+      "Summary": [
+        "Yhteenveto"
+      ],
       "Total": [
         "Summa"
+      ],
+      "Total for ${ cycle } month": [
+        "Yhteensä ${ cycle } kuukaudeksi",
+        "Summa ${ cycle } kuukaudelle"
       ]
     },
     "Collapsible tooltip": {
@@ -5885,6 +5916,9 @@
       "Delete this condition": [
         "Poista ehto"
       ],
+      "Edit": [
+        "Muokkaa"
+      ],
       "Got it": [
         "Selvä"
       ],
@@ -6231,6 +6265,9 @@
       ],
       "Add 1 more": [
         "Lisää vielä 1"
+      ],
+      "Add contact": [
+        "Lisää yhteystieto"
       ],
       "Add emergency contact": [
         "Lisää hätäyhteyshenkilö"
@@ -6919,9 +6956,6 @@
       ],
       "No contacts found to import": [
         "Tuotavia yhteystietoja ei löytynyt"
-      ],
-      "No drive found to import": [
-        "Tuotavaa asemaa ei löytynyt"
       ],
       "No emails found to import - the account does not have an inbox": [
         "Tuotavia viestejä ei löytynyt - tilillä ei ole saapuneet-kansiota"
@@ -8237,6 +8271,9 @@
     "Filter": {
       "All": [
         "Kaikki"
+      ],
+      "In progress": [
+        "Käynnissä"
       ]
     },
     "Filter Actions": {
@@ -8688,9 +8725,6 @@
       ],
       "Status": [
         "Tila"
-      ],
-      "Username": [
-        "Käyttäjätunnus"
       ]
     },
     "Header for domain modal": {
@@ -9970,6 +10004,9 @@
       "Choose an Entity ID to continue.": [
         "Valitse entiteetti-ID jatkaaksesi."
       ],
+      "Choose one:": [
+        "Valitse yksi:"
+      ],
       "Choose your service to connect with": [
         "Valitse palvelu, johon haluat yhdistää"
       ],
@@ -10751,6 +10788,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Tietojasi tuodaan tililtä ${ fromEmail } tilille ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Tietojasi tuodaan tililtä ${ fromEmail }."
       ],
       "Improve your ${ BRAND_NAME } experience by adapting the application to your needs.": [
         "Paranna ${ BRAND_NAME }-kokemustasi mukauttamalla sovellus tarpeisiisi."
@@ -12044,6 +12084,9 @@
       "Try recovering your account from a **device or browser where you have signed in before**, as it may be possible from there:": [
         "Yritä palauttaa tilisi **laitteella tai selaimella, jolla olet kirjautunut sisään aiemmin**, sillä se saattaa onnistua sieltä:"
       ],
+      "Turn on SSO": [
+        "Ota SSO käyttöön"
+      ],
       "Two-factor authentication": [
         "Kaksivaiheinen tunnistautuminen"
       ],
@@ -12148,6 +12191,9 @@
       ],
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Poista kaksivaiheinen tunnistautuminen käytöstä palautustapaa käyttämällä."
+      ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Käytä olemassa olevaa sähköpostia tai luo ilmainen ${ protonDomain } -osoite."
       ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "Käytä useita sähköpostiosoitteita ${ MAIL_APP_NAME }in kautta. Lisää uusi ${ BRAND_NAME }-osoite tai yhdistä toinen sähköpostitili hallinnoidaksesi kaikkea yhdestä postilaatikosta."
@@ -14204,6 +14250,9 @@
       "Import your emails": [
         "Tuo sähköpostisi"
       ],
+      "In progress": [
+        "Käynnissä"
+      ],
       "Inbox": [
         "Saapuneet"
       ],
@@ -14290,6 +14339,9 @@
       ],
       "Logo": [
         "Logo"
+      ],
+      "Mail": [
+        "Mail"
       ],
       "Mail Server (IMAP)": [
         "Sähköpostipalvelin (IMAP)"
@@ -15386,6 +15438,9 @@
       ],
       "Import/export": [
         "Tuonti/vienti"
+      ],
+      "invite link": [
+        "kutsulinkki"
       ],
       "Learn how": [
         "Lue miten"
@@ -18171,6 +18226,9 @@
       ]
     },
     "organization key reset": {
+      "Reset key": [
+        "Nollaa avain"
+      ],
       "See ${ n } user": [
         "Näytä ${ n } käyttäjä",
         "Näytä ${ n } käyttäjää"
@@ -18750,6 +18808,11 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Sinulla on oltava oikeus käyttää organisaatioavainta suorittaaksesi tämä toiminnon."
+      ]
+    },
+    "Payment method": {
+      "Credit card": [
+        "Maksukortti"
       ]
     },
     "Payment Method": {
@@ -20438,9 +20501,6 @@
       ],
       "Something went wrong": [
         "Jotain meni pieleen"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Sähköpostiosoite **${ email }** on jo olemassa ${ BRAND_NAME }-käyttäjänä. Syötä käyttäjän sähköpostiosoite identiteetintarjoajaltasi."
       ]
     },
     "saml: Info": {
@@ -20710,6 +20770,11 @@
       ],
       "to be deleted": [
         "poistettava"
+      ]
+    },
+    "Service account status": {
+      "Disabled": [
+        "Pois käytöstä"
       ]
     },
     "Service provider": {
@@ -21415,6 +21480,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Aloita palvelun ${ PASS_APP_NAME } käyttö"
+      ],
+      "Summary": [
+        "Yhteenveto"
       ],
       "Swiss-based": [
         "Sveitsiläinen"
@@ -22166,6 +22234,9 @@
     "State": {
       "Canceling your subscription, please wait": [
         "Tilaustasi perutaan. Odota."
+      ],
+      "Disabled": [
+        "Pois käytöstä"
       ]
     },
     "Status": {
@@ -22881,9 +22952,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Jos unohdat suorittaa maksun itse ja automaattiveloitus on estetty kaikilta maksutavoilta, voidaan tilauksesi alentaa automaattisesti, jolloin menetät useita ominaisuuksia."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Järjestelmämme ei enää veloita tätä maksutapaa automaattisesti, mutta tilauksesi uudistuu silti laskutusjakson lopussa. Jos haluat alentaa tai muuttaa tilaustasi, sinun on tehtävä se itse ennen laskutuskauden päättymistä. Tilaustasi ei voida alentaa automaattisesti, koska emme voi poistaa tiedostoja, viestejä tai muita tietoja puolestasi, jos olet ylittänyt ilmaistilauksen tallennustilakiintiön tai käytät muita maksullisia ominaisuuksia. Jos poistat automaattiveloituksen käytöstä, muista maksaa seuraava tilauslaskusi ennen eräpäivää estääksesi tilin jäädyttämisen."
       ]
     },
     "Subscription saving": {
@@ -23292,6 +23360,9 @@
       ],
       "/user per month": [
         "kuukaudessa/käyttäjä"
+      ],
+      "/user/month": [
+        "/käyttäjä/kuukausi"
       ],
       "/year": [
         "/vuosi"
@@ -23842,6 +23913,9 @@
       ],
       "Cannot add more users": [
         "Käyttäjiä ei voi lisätä enempää"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Card verification": [
         "Kortin vahvistus"
@@ -26423,6 +26497,17 @@
       ],
       "Replay video": [
         "Toista video uudelleen"
+      ]
+    },
+    "Visionary upsell": {
+      "Calendars": [
+        "Kalenterit"
+      ],
+      "Group plans": [
+        "Ryhmätilaukset"
+      ],
+      "Storage": [
+        "Tallennustila"
       ]
     },
     "VPN B2B cancellation reason": {

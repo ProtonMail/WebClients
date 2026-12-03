@@ -1197,9 +1197,6 @@
       "Manage subscription": [
         "Abonelik yönetimi"
       ],
-      "Mixed tools example": [
-        "Karışık araçlar örneği"
-      ],
       "New chat": [
         "Yeni sohbet"
       ],
@@ -1221,6 +1218,9 @@
       "Refresh folder contents": [
         "Klasör içeriklerini yenile"
       ],
+      "Replay": [
+        "Tekrar"
+      ],
       "Report an issue": [
         "Sorun bildireceğim"
       ],
@@ -1238,9 +1238,6 @@
       ],
       "Send message": [
         "İletiyi gönder"
-      ],
-      "Server-side tools example": [
-        "Sunucu tarafı araçlar örneği"
       ],
       "Set up a connector": [
         "Bir bağlayıcı ayarlayın"
@@ -1327,14 +1324,14 @@
       "Use Apertus": [
         "Apertus kullanın"
       ],
-      "View all models": [
-        "Tüm modelleri görüntüle"
-      ],
       "View authentication": [
         "Kimlik doğrulamayı görüntüle"
       ],
       "View my usage": [
         "Kullanımımı görüntüle"
+      ],
+      "Visit the ${ LUMO_CODE_NAME } website": [
+        "${ LUMO_CODE_NAME } sitesini ziyaret edin"
       ],
       "Web search": [
         "İnternet araması"
@@ -1794,9 +1791,6 @@
       "Automatic top-up could not be saved. Please try again.": [
         "Hesaba otomatik ekleme kaydedilemedi. Lütfen yeniden deneyin."
       ],
-      "Available models could not be loaded.": [
-        "Kullanılabilecek modeller yüklenemedi."
-      ],
       "Could not download this file.": [
         "Bu dosya indirilemedi."
       ],
@@ -2223,9 +2217,6 @@
       " files are hidden (unsupported file types)": [
         " dosya gizlenmiş (dosya türü desteklenmiyor)"
       ],
-      " header. Keys are scoped to your account and can be revoked from ": [
-        " üst bilgisi. Anahtarlar hesabınıza özeldir ve şuradan geçersiz kılınabilir "
-      ],
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "“${ fileName }” dosyasında birden fazla çalışma sayfası var. Sohbet bağlamına eklenecek çalışma sayfalarını seçin."
       ],
@@ -2270,6 +2261,9 @@
       "${ LUMO_APP_NAME } is a privacy-first AI that helps you get more done while keeping your data secure. Unlock its full potential and enjoy early access to new features as they’re introduced.": [
         "${ LUMO_APP_NAME } verilerinizin güvenliğini sağlarken, daha fazla iş yapmanıza yardımcı olan gizliliğe öncelik veren bir yapay zekadır. Tam potansiyelini açığa çıkarın ve yeni özellikler tanıtıldıkça erken erişimin keyfini çıkarın."
       ],
+      "${ LUMO_CODE_NAME } reads your project, makes changes, runs commands and tests, and explains what it did. It asks before it acts, and your prompts are encrypted to ${ LUMO_SHORT_APP_NAME }. Sign in with a plan that includes the ${ LUMO_SHORT_APP_NAME } API.": [
+        "${ LUMO_CODE_NAME } projenizi okur, değişiklikler yapar, komutları ve testleri çalıştırır ve ne yaptığını açıklar. Harekete geçmeden önce sizden onay ister ve girdiğiniz komutlar ${ LUMO_SHORT_APP_NAME } için şifrelenir. ${ LUMO_SHORT_APP_NAME } API içeren bir tarifeyle oturum açın."
+      ],
       "${ LUMO_SHORT_APP_NAME } can process a limited amount of information per conversation. This shows what's currently using that space. When it fills up, older messages are summarized — not deleted — so you can keep chatting. Your full chat history stays in the conversation.": [
         "${ LUMO_SHORT_APP_NAME } her sohbet için sınırlı miktarda bilgiyi işleyebilir. Burada bu alanın şu anda ne tarafından kullanıldığı görüntülenir. Alan dolduğunda sohbetinizi sürdürebilmeniz için eski iletiler silinmez, yalnızca özetlenir. Sohbet geçmişinizin tümü sohbetin içinde kalır."
       ],
@@ -2279,6 +2273,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } never runs your functions. When the model wants one, the response ends with ${ toolCallsReason } and lists the calls with their JSON-encoded arguments. Run them, then repeat the request with the assistant message you received and one ${ toolRole } message per call, matched by ${ toolCallId }. Send the same tools again, and loop until the model stops asking.": [
         "${ LUMO_SHORT_APP_NAME } işlevlerinizi asla yürütmez. Model bir işlev istediğinde yanıt ${ toolCallsReason } ile biter ve çağrıları JSON biçimli argümanlarıyla birlikte listeler. Bunları yürütün ardından aldığınız yardımcı iletisi ve her çağrı için ${ toolCallId } ile eşleşen bir ${ toolRole } iletisini ekleyerek isteği yineleyin. Aynı araçları yeniden gönderin ve model istemeyi bırakana kadar bu işlemi yineleyin."
+      ],
+      "${ LUMO_SHORT_APP_NAME } runs these tools and the model carries on with its answer in the same request, so you implement nothing. Enable each one by name in tools, as an object such as ${ nameOnlyTool }: a bare string is rejected.": [
+        "${ LUMO_SHORT_APP_NAME } bu araçları çalıştırır ve model aynı istekte yanıtını sürdürür böylece hiçbir şey uygulamazsınız. ${ nameOnlyTool } gibi bir nesne olarak araçlarda her birini ada göre etkinleştirin: çıplak dize reddedilir."
       ],
       "${ onDemandCount } large file is read on demand: ${ LUMO_SHORT_APP_NAME } looks up the parts it needs instead of loading it all.": [
         "${ onDemandCount } büyük dosya istek üzerine okundu: ${ LUMO_SHORT_APP_NAME } tümünü yüklemek yerine gerek duyduğu parçaları arar.",
@@ -2305,6 +2302,9 @@
       "${ used } / ${ maximum } tokens (${ percentageUsed }%)": [
         "${ used } / ${ maximum } belirteç (%${ percentageUsed })"
       ],
+      "A coding agent for your terminal, by ${ BRAND_NAME } ${ LUMO_SHORT_APP_NAME }": [
+        "${ BRAND_NAME } tarafından terminalinizde çalışan ${ LUMO_SHORT_APP_NAME } kodlama ajanı"
+      ],
       "A workflow that uploads a folder of PDFs, extracts text, asks ${ LUMO_SHORT_APP_NAME } to summarize each file, and writes one Markdown summary per document.": [
         "PDF dosyalarından oluşan bir klasörü yükleyen, yazıları ayıklayan, ${ LUMO_SHORT_APP_NAME } ile her dosyanın özetlenmesini isteyen ve belge başına bir Markdown özeti yazan bir iş akışı."
       ],
@@ -2320,6 +2320,12 @@
       "Add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } for your organization.": [
         "Kuruluşunuza ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] } ekleyin."
       ],
+      "Add credits and create a key before your first API request.": [
+        "İlk API isteğinizi göndermeden önce kredi ekleyin ve bir anahtar oluşturun."
+      ],
+      "Add credits so your requests keep running.": [
+        "İsteklerinizin çalışmaya devam etmesi için kredi ekleyin."
+      ],
       "Add from ${ DRIVE_SHORT_APP_NAME }": [
         "${ DRIVE_SHORT_APP_NAME } üzerinden ekle"
       ],
@@ -2329,17 +2335,14 @@
       "Add to active": [
         "Etkin olana ekle"
       ],
-      "Add your key to the authorization header and call a model.": [
-        "Anahtarınızı yetkilendirme üst bilgisine ekleyin ve bir modeli çağırın."
+      "Add your key to the Authorization header and call a model.": [
+        "Anahtarınızı Authorization üst bilgisine ekleyin ve bir modeli çağırın."
       ],
       "Adding ${ formattedAmount } when your balance reaches ${ formattedThreshold }": [
         "Hesap tutarınız ${ formattedThreshold } olduğunda ${ formattedAmount } eklenecek"
       ],
       "Advanced account and network security in one plan": [
         "Gelişmiş hesap ve ağ güvenliği tek bir tarifede"
-      ],
-      "All API requests must include your API key in the ": [
-        "Tüm API isteklerinde şuradaki API anahtarınız bulunmalıdır: "
       ],
       "All files in this chat": [
         "Bu sohbetteki tüm dosyalar"
@@ -2371,8 +2374,8 @@
       "Attached Files": [
         "Eklenmiş dosyalar"
       ],
-      "Authenticates the request. Never expose this in client-side code.": [
-        "İsteğin kimliğini doğrular. Bunu asla istemci tarafı koduna eklemeyin."
+      "Authenticates the request. Never put it in client-side code.": [
+        "İsteği doğrular. Asla istemci tarafı koduna eklemeyin."
       ],
       "Auto-matched": [
         "Otomatik olarak eşleştirildi"
@@ -2389,14 +2392,8 @@
       "Bought on ${ storeName }. Manage or cancel it there.": [
         "${ storeName } üzerinden satın alınmış. Siparişinizi oradan yönetebilir veya iptal edebilirsiniz."
       ],
-      "Build privacy-first assistants with streaming and persistent context.": [
-        "Yayın akışı ve kalıcı bağlam özellikleriyle gizlilik odaklı yardımcılar oluşturun."
-      ],
       "Cached input ${ formattedCacheInput } per 1M tokens.": [
         "1 milyon belirteç başına ön belleğe alınmış girdi ${ formattedCacheInput }."
-      ],
-      "Chain tool calls to orchestrate multi-step pipelines end-to-end.": [
-        "Zincir araç çağrıları, uçtan uca çok adımlı işlem hatlarını düzenlemek için."
       ],
       "characters not shown": [
         "görüntülenmeyen karakterler"
@@ -2413,8 +2410,11 @@
       "Check this is the site you expect to visit": [
         "Bunun ziyaret etmeyi beklediğiniz site olduğundan emin olun"
       ],
-      "Check your organization access and create credentials before making your first API request.": [
-        "İlk API isteğinizi yapmadan önce kuruluş erişiminizi denetleyin ve kimlik doğrulama bilgilerini oluşturun."
+      "Check your access and create a key before your first API request.": [
+        "İlk API isteğinizi göndermeden önce erişiminizi kontrol edin ve bir anahtar oluşturun."
+      ],
+      "Check your connection and try again. The rest of the docs still works.": [
+        "Bağlantınızı kontrol edin ve tekrar deneyin. Belgelerin geri kalanı hâlâ çalışıyor."
       ],
       "Context estimate unavailable.": [
         "Bağlam öngörüsü kullanılamıyor."
@@ -2431,14 +2431,17 @@
       "Couldn't open the rich text editor, so you're editing the Markdown source.": [
         "Zengin yazı düzenleyici açılamadı. Bu nedenle Markdown kaynağını düzenliyorsunuz."
       ],
-      "Create a key and store it securely. It is only shown once.": [
-        "Bir anahtar oluşturun ve güvenli bir yerde saklayın. Bu anahtar yalnızca bir kez görüntülenir."
+      "Create a key and store it safely. You see it only once.": [
+        "Anahtar oluşturun ve güvenli bir şekilde saklayın. Bu anahtarı yalnızca bir kez göreceksiniz."
       ],
       "Created by ${ LUMO_SHORT_APP_NAME } in this conversation.": [
         "Bu yazışmada ${ LUMO_SHORT_APP_NAME } tarafından oluşturuldu."
       ],
       "creations": [
         "yapıt"
+      ],
+      "Custom tools are functions in your own code, described in the OpenAI function format ${ functionTool }. You can mix them with server-side tools in one request.": [
+        "Özel araçlar kendi kodunuzdaki işlevlerdir ve OpenAI işlev biçimi olan ${ functionTool } ile tanımlanırlar. Bunları tek bir istek içinde sunucu tarafı araçlarla bir arada kullanabilirsiniz."
       ],
       "Daily usage by token type": [
         "Belirteç türüne göre günlük kullanım"
@@ -2476,6 +2479,15 @@
       "Estimated spend": [
         "Öngörülen harcama"
       ],
+      "Every endpoint works with OpenAI client libraries.": [
+        "Her uç nokta OpenAI istemci kütüphaneleriyle uyumludur."
+      ],
+      "Every request needs your API key in the Authorization header. Keys belong to your account. Delete them in ${ apiKeysLink }.": [
+        "Her isteğin Authorization süt bilgisinde API anahtarınızın bulunması gerekir. Anahtarlar hesabınıza aittir. Bunları ${ apiKeysLink } adresinden silebilirsiniz."
+      ],
+      "Every request needs your API key in the Authorization header. Keys belong to your account. Manage keys after you sign in.": [
+        "Her isteğin Authorization üst bilgisinde API anahtarınızın bulunması gerekir. Anahtarlar hesabınıza aittir. Oturum açtıktan sonra anahtarlarınızı yönetebilirsiniz."
+      ],
       "Exceeds ${ maxSize } limit": [
         "${ maxSize } sınırını aşıyor"
       ],
@@ -2493,9 +2505,6 @@
       ],
       "Expires tomorrow": [
         "Geçerlilik süresi yarın doluyor"
-      ],
-      "Extract, analyze, and summarise documents, PDFs, and images.": [
-        "Belgeleri, PDF dosyalarını ve görselleri ayıklayın, inceleyein ve özetleyin."
       ],
       "Feedback about Apertus may also be shared with the Apertus team.": [
         "Apertus ile ilgili geri bildirimler Apertus ekibiyle de paylaşılabilir."
@@ -2605,11 +2614,11 @@
       "Looks like your ${ DRIVE_APP_NAME } hasn't been set up yet.": [
         "${ DRIVE_APP_NAME } uygulamanız henüz ayarlanmamış gibi görünüyor."
       ],
+      "macOS, Linux or Windows.": [
+        "macOS, Linux ya da Windows."
+      ],
       "Manage files": [
         "Dosyaları yönet"
-      ],
-      "Manage keys after you sign in": [
-        "Oturum açtıktan sonra anahtarları yönetin"
       ],
       "Managed by your organization": [
         "Kuruluşunuz tarafından yönetiliyor"
@@ -2646,9 +2655,6 @@
       ],
       "Need more usage? Add API credits.": [
         "Daha fazla kullanmaya mı gerek duyuyorsunuz? API kredisi ekleyin."
-      ],
-      "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
-        "API anahtarlarını asla istemci tarafındaki paketlere eklemeyin. Üretim ortamında ortam değişkenlerini ve sunucu tarafındaki bir vekil sunucunu kullanın."
       ],
       "No API models are currently available.": [
         "Şu anda kullanılabilecek bir API modeli yok."
@@ -2689,6 +2695,9 @@
       "No usage yet": [
         "Henüz kullanılmamış"
       ],
+      "Not listed yet": [
+        "Henüz listelenmemiş"
+      ],
       "Not priced yet": [
         "Henüz fiyatı belirlenmemiş"
       ],
@@ -2707,17 +2716,17 @@
       "Partial content": [
         "İçeriği bir bölümü"
       ],
-      "Pass a model ID in your request. Prices are in credits per million tokens (MTok).": [
-        "İsteğinizde bir model kimliği belirtin. Fiyatlar milyon belirteç (MTok) başına kredi olarak verilmiştir."
+      "Pass a model ID in your request. Prices in credits per 1M tokens.": [
+        "İsteğinize bir model kimliği iletin. 1 milyon token başına kredi cinsinden ücretlendirilir."
+      ],
+      "Pass a model ID in your request. You pay only for the tokens you use.": [
+        "İsteğinizde model kimliği belirtin. Yalnızca kullandığınız tokenlar için ödeme yaparsınız."
       ],
       "Pause automatic top-ups until next month once they reach this amount.": [
         "Bu tutara ulaşıldığında sonraki aya kadar hesaba otomatik ekleme duraklatılır."
       ],
       "Pay only for the tokens you use. Prices in credits per 1M tokens.": [
         "Yalnızca kullandığınız belirteçleri ödeyin. Fiyatlar 1 milyon belirteç başına kredi olarak verilmiştir."
-      ],
-      "Pay per token. Prices in credits per 1 million tokens (MTok).": [
-        "Belirteç başına ödeme. Fiyatlar 1 milyon belirteç (MTok) başına kredi olarak belirtilmiştir."
       ],
       "PDF": [
         "PDF"
@@ -2748,9 +2757,6 @@
       ],
       "Preparing ${ formatLabel }… (${ current } of ${ total })": [
         "${ formatLabel } hazırlanıyor… (${ current } / ${ total })"
-      ],
-      "Pricing not yet listed": [
-        "Fiyatlar henüz listelenmemiş"
       ],
       "Private video calls for the conversations that matter.": [
         "Önemli görüşmeler için gizliliği koruyan görüntülü çağrılar."
@@ -2800,6 +2806,9 @@
       "Review token usage and balance deductions over time.": [
         "Belirteç kullanımını ve zaman içinde hesap tutarının azalmasını gözden geçirin."
       ],
+      "Run ${ LUMO_CODE_COMMAND } in a folder and ask in plain words.": [
+        "Bir klasörde ${ LUMO_CODE_COMMAND } komutunu çalıştırın ve sorunuzu basit bir dille ifade edin."
+      ],
       "Safety information": [
         "Güvenlik bilgileri"
       ],
@@ -2809,11 +2818,11 @@
       "Secure connection (encrypted)": [
         "Güvenli bağlantı (şifrelenmiş)"
       ],
+      "Security note: never put API keys in client-side code. Use environment variables and a server-side proxy in production.": [
+        "Güvenlik notu: API anahtarlarını asla istemci tarafındaki kodlara eklemeyin. Üretim ortamında ortam değişkenlerini ve sunucu tarafındaki bir proxy’yi kullanın."
+      ],
       "Send images as ${ imageUrlPart } content parts holding a base64 data URL (PNG, JPEG, GIF or WebP); remote URLs are not supported. Every image gets an ID, which the image tools take. To choose it, put one ${ imageMarker } marker per image in the text of the same message: markers are matched to images by position. Images without a marker get a generated ID. To keep working on an image ${ LUMO_SHORT_APP_NAME } generated, send it back in the assistant message that produced it, with the id from its ${ imageDataEvent } event. Keep to 10 images or fewer per request.": [
         "Görselleri, base64 veri bağlantısı (PNG, JPEG, GIF veya WebP) içeren ${ imageUrlPart } içerik parçaları olarak gönderin. Uzak bağlantılar desteklenmez. Her görsele, görsel araçlarının kullandığı bir kimlik atanır. Bu kimliği seçmek için aynı iletinin yazısına görsel başına bir tane ${ imageMarker } işareti ekleyin: İşaretler konumlarına göre görseller ile eşleştirilir. İşareti olmayan görsellere otomatik olarak bir kimlik atanır. ${ LUMO_SHORT_APP_NAME } tarafından oluşturulan bir görsel üzerinde çalışmayı sürdürmek için onu oluşturan yardımcı iletisinde ${ imageDataEvent } olayındaki kimliği ile birlikte geri gönderin. Bir istek için en fazla 10 görsel gönderin."
-      ],
-      "Set up billing and authentication before making your first API request.": [
-        "İlk API isteğinizi yapmadan önce faturalama ve kimlik doğrulamayı ayarlayın."
       ],
       "Shared by ${ file.sharedBy }": [
         "${ file.sharedBy } tarafından paylaşıldı"
@@ -2874,9 +2883,6 @@
       ],
       "The ${ LUMO_SHORT_APP_NAME } API gives you programmatic access to language models with ${ BRAND_NAME }'s privacy architecture built in. No data training on your requests. No tracking.": [
         "${ LUMO_SHORT_APP_NAME } API, gizlilik mimarisi ${ BRAND_NAME } tarafından hazır gelen dil modellerine programlama ile erişim sağlar. İstekleriniz ile veriler eğitilmez. İzleme yoktur."
-      ],
-      "The ${ LUMO_SHORT_APP_NAME } API is a RESTful interface that follows the OpenAI API schema — drop in your existing client with a one-line change.": [
-        "${ LUMO_SHORT_APP_NAME } API, OpenAI API şemasına uygun bir RESTful arayüzüdür. Tek satırlık bir değişiklik ile kolayca kullandığınız istemci ile bütünleştirebilirsiniz."
       ],
       "There was an error processing this file.": [
         "Bu dosya işlenirken bir sorun çıktı."
@@ -2947,14 +2953,8 @@
       "Tools": [
         "Araçlar"
       ],
-      "Tools let the model look things up, fetch live data, or act in your application. List them in the tools field of a chat completion. Server-side tools are run by ${ LUMO_SHORT_APP_NAME } and enabled by name, e.g. ${ nameOnlyTool }. Custom tools are functions in your own code, described with the OpenAI function format ${ functionTool }. Both kinds can be mixed in one request.": [
-        "Araçlar modelin bilgileri aramasını, gerçek zamanlı verileri almasını veya uygulamanızda işlemler yapmasını sağlar. Bunları sohbet tamamlama işleminin araçlar alanında listeleyin. Sunucu tarafı araçlar ${ LUMO_SHORT_APP_NAME } tarafından yürütülür ve adlarıyla etkinleştirilir. Örneğin, ${ nameOnlyTool }. Özel araçlar ise kendi kodunuzdaki işlevlerdir ve OpenAI işlev biçimi olan ${ functionTool } ile tanımlanır. Her iki tür de tek bir istekte bir arada kullanılabilir."
-      ],
       "Top up from your default payment method when your balance runs low.": [
         "Belirteçleriniz azaldığında varsayılan ödeme yönteminiz ile hesap tutarına ekleme yapın."
-      ],
-      "Top up your API balance so requests can run without interruption.": [
-        "API hesabınızdaki tutara ekleme yapın. Böylece istekler kesintisiz olarak işlenebilir."
       ],
       "Treat tool arguments as untrusted input. Validate them before acting, and ask the user to confirm anything destructive or costly.": [
         "Araç argümanlarını güvenilir olmayan giriş olarak değerlendirin. İşlem yapmadan önce bunları doğrulayın ve kullanıcıdan zararlı veya maliyetli herhangi bir işlemi onaylamasını isteyin."
@@ -3001,6 +3001,9 @@
       "Usage will appear here after organization members make API requests.": [
         "Kuruluş üyelerinin gönderdiği API isteklerinin kullanım bilgileri burada görüntülenir."
       ],
+      "Use the ${ LUMO_SHORT_APP_NAME } API from your terminal with ${ LUMO_CODE_NAME }, ${ BRAND_NAME }'s coding agent.": [
+        "Terminalinizden ${ LUMO_CODE_NAME } ile ${ LUMO_SHORT_APP_NAME } API’sini kullanın. ${ BRAND_NAME } kodlama ajanı."
+      ],
       "used": [
         "kullanılmış"
       ],
@@ -3010,11 +3013,11 @@
       "We can help you get started with using the ${ LUMO_SHORT_APP_NAME } API. Describe what you want to automate. ${ LUMO_SHORT_APP_NAME } returns a workflow graph and sample code that calls the ${ LUMO_SHORT_APP_NAME } API.": [
         "${ LUMO_SHORT_APP_NAME } API uygulamasını kullanmaya başlamanıza yardımcı olabiliriz. Otomatikleştirmek istediğiniz şeyi açıklayın. ${ LUMO_SHORT_APP_NAME }, bir iş akışı çizelgesi ve ${ LUMO_SHORT_APP_NAME } API uygulamasını çağıran bir örnek kod döndürür."
       ],
-      "When the model calls a server-side tool, ${ LUMO_SHORT_APP_NAME } runs it and the model carries on with its answer within the same request. You implement nothing. Each entry in tools must be an object: a bare string is rejected.": [
-        "Model, sunucu tarafındaki bir aracı çağırdığında ${ LUMO_SHORT_APP_NAME } bu aracı yürütür ve aynı istek kapsamında yanıt vermeyi sürdürür. Sizin herhangi bir şey yapmanız gerekmez. Araçların içindeki her bir giriş bir nesne olmalıdır: Salt dizge kabul edilmez."
-      ],
       "When you submit feedback, your prompt and this response are sent to ${ BRAND_NAME } for analysis and improvement.": [
         "Geri bildirim gönderdiğinizde, isteminiz ve bu yanıt inceleme ve iyileştirme için ${ BRAND_NAME } üzerine gönderilir."
+      ],
+      "With ${ BRAND_NAME }, the first time you run ${ LUMO_CODE_COMMAND }.": [
+        "${ BRAND_NAME } ile ${ LUMO_CODE_COMMAND } ilk kez çalıştırıyorsunuz."
       ],
       "You are about to visit an external website:": [
         "Bir dış siteyi ziyaret etmek üzeresiniz:"
@@ -3037,8 +3040,8 @@
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Bu dönem için görsel oluşturma sınırınıza ulaştınız. Görsel oluşturmayı sürdürmek için tarfienizi yükseltin."
       ],
-      "Your administrator manages the shared API balance for your organization.": [
-        "Kuruluşunuzun paylaşılan API hesabındaki tutarı yöneticiniz düzenler."
+      "Your administrator manages the API credits for your organization.": [
+        "Kuruluşunuzun API kredilerini yöneticiniz yönetir."
       ],
       "Your memories are already up to date.": [
         "Bellekleriniz zaten güncel."
@@ -3101,6 +3104,9 @@
     "collider_2025: Label": {
       "${ billingCycle } · ${ storeName }": [
         "${ billingCycle } · ${ storeName }"
+      ],
+      "${ contextLength } context": [
+        "${ contextLength } bağlam"
       ],
       "${ formattedAmount } per 1M tokens": [
         "1 milyon belirteç başına ${ formattedAmount }"
@@ -3174,14 +3180,11 @@
       "Conditional": [
         "Koşullu"
       ],
-      "Context": [
-        "Bağlam"
-      ],
       "Custom tools": [
         "Özel araçlar"
       ],
-      "Default: ": [
-        "Varsayılan: "
+      "Default: ${ row.defaultValue }": [
+        "Varsayılan: ${ row.defaultValue }"
       ],
       "Description": [
         "Açıklama"
@@ -3194,6 +3197,9 @@
       ],
       "Entity extraction": [
         "Varlık ayıklama"
+      ],
+      "Example": [
+        "Örnek"
       ],
       "Example ideas": [
         "Örnek fikirler"
@@ -3222,11 +3228,17 @@
       "Input tokens": [
         "Giriş belirteçleri"
       ],
+      "Language": [
+        "Dil"
+      ],
       "Limit": [
         "Sınır"
       ],
       "Loop": [
         "Döngü"
+      ],
+      "macOS · Linux": [
+        "macOS · Linux"
       ],
       "Member": [
         "Üye"
@@ -3239,9 +3251,6 @@
       ],
       "Method": [
         "Yöntem"
-      ],
-      "Model": [
-        "Model"
       ],
       "Model and response mode": [
         "Model ve yanıt kipi"
@@ -3270,8 +3279,8 @@
       "Notifications on": [
         "Bildirimler açık"
       ],
-      "optional": [
-        "i̇steğe bağlı"
+      "Optional": [
+        "İsteğe bağlı"
       ],
       "Organization API balance": [
         "Kuruluş API hesabındaki tutar"
@@ -3288,8 +3297,8 @@
       "Path": [
         "Yol"
       ],
-      "per 1M tokens": [
-        "1 milyon belirteç başına"
+      "Price per 1M tokens": [
+        "1 milyon token başına ücret"
       ],
       "Prompt": [
         "İstem"
@@ -3303,8 +3312,8 @@
       "Removed": [
         "Kaldırıldı"
       ],
-      "required": [
-        "zorunlu"
+      "Required": [
+        "Zorunlu"
       ],
       "Research brief": [
         "Araştırma özeti"
@@ -3402,14 +3411,14 @@
       "Apertus Charter": [
         "Apertus yasası"
       ],
+      "API keys": [
+        "API anahtarları"
+      ],
       "Create a free account": [
         "Ücretsiz bir hesap açın"
       ],
       "create a free account.": [
         "ücretsiz bir hesap açın."
-      ],
-      "Manage keys": [
-        "Anahtar yönetimi"
       ],
       "New chat": [
         "Yeni sohbet"
@@ -3436,8 +3445,14 @@
       ]
     },
     "collider_2025: Nav": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
       "Authentication": [
         "Kimlik doğrulama"
+      ],
+      "Built on the API": [
+        "API üzerine inşa edilmiştir"
       ],
       "Endpoints": [
         "Uç noktalar"
@@ -3447,9 +3462,6 @@
       ],
       "Overview": [
         "Özet"
-      ],
-      "Tools": [
-        "Araçlar"
       ]
     },
     "collider_2025: Notification": {
@@ -3738,9 +3750,6 @@
       ]
     },
     "collider_2025: Title": {
-      "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }": [
-        "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }"
-      ],
       "${ LUMO_SHORT_APP_NAME } Business": [
         "${ LUMO_SHORT_APP_NAME } Business"
       ],
@@ -3761,6 +3770,9 @@
       ],
       "About ${ LUMO_SHORT_APP_NAME }": [
         "${ LUMO_SHORT_APP_NAME } hakkında"
+      ],
+      "Add credits": [
+        "Kredi ekle"
       ],
       "Add your own memory": [
         "Kendi belleğinizi ekleyin"
@@ -3786,6 +3798,9 @@
       "API usage dashboard": [
         "API kullanımı panosu"
       ],
+      "Ask in your project": [
+        "Projenizde sorun"
+      ],
       "Authentication": [
         "Kimlik doğrulama"
       ],
@@ -3807,8 +3822,11 @@
       "Balance settings": [
         "Hesaptaki tutar ayarları"
       ],
-      "Build intelligent apps.": [
-        "Akıllı uygulamalar oluşturun."
+      "Build intelligent apps, privately.": [
+        "Gizlilik içinde akıllı uygulamalar geliştirin."
+      ],
+      "Built on the API": [
+        "API üzerine inşa edilmiştir"
       ],
       "Chat": [
         "Sohbet"
@@ -3837,20 +3855,14 @@
       "Connectors": [
         "Bağlayıcılar"
       ],
-      "Conversational AI": [
-        "Yazışılan yapay zeka"
+      "Create an API key": [
+        "API anahtarı oluştur"
       ],
       "Create new API key": [
         "Yeni API anahtarı oluştur"
       ],
       "Creations": [
         "Yapıtlar"
-      ],
-      "Custom tools": [
-        "Özel araçlar"
-      ],
-      "Data tools": [
-        "Veri araçları"
       ],
       "Data visualizations": [
         "Veri görselleştirmeleri"
@@ -3861,17 +3873,11 @@
       "Dictation language": [
         "Yazıya dönüştürme dili"
       ],
-      "Document intelligence": [
-        "Belge zekası"
-      ],
       "Don't lose the thread": [
         "Konudan uzaklaşmayın"
       ],
       "Export all chats": [
         "Tüm sohbetleri dışa aktar"
-      ],
-      "Generate an API key": [
-        "API anahtarı oluştur"
       ],
       "Generated code": [
         "Oluşturulan kod"
@@ -3894,11 +3900,11 @@
       "Help improve open-source AI": [
         "Açık kaynaklı yapay zekanın geliştirilmesine yardımcı olun"
       ],
-      "Image tools": [
-        "Görsel araçları"
-      ],
       "Included in your plan": [
         "Tarifenizde bulunanlar"
+      ],
+      "Install": [
+        "Kur"
       ],
       "Invalid Link": [
         "Bağlantı geçersiz"
@@ -3923,6 +3929,9 @@
       ],
       "Models & pricing": [
         "Modeller ve ücretler"
+      ],
+      "Models could not load": [
+        "Modeller yüklenemedi"
       ],
       "Never used inside projects": [
         "Projelerde asla kullanılmaz"
@@ -3960,12 +3969,6 @@
       "Personalizes general chats": [
         "Genel sohbetleri kişiselleştirir"
       ],
-      "Pricing": [
-        "Ücretler"
-      ],
-      "Privacy included by default.": [
-        "Varsayılan olarak gizlilik odaklıdır."
-      ],
       "Project chats in Recent": [
         "Son kullanılan proje sohbetleri"
       ],
@@ -3999,20 +4002,17 @@
       "Search index": [
         "Arama dizini"
       ],
-      "Security note:": [
-        "Güvenlik notu:"
-      ],
-      "Server-side tools": [
-        "Sunucu tarafı araçlar"
-      ],
       "Set tasks to repeat": [
         "Yinelenecek görevleri ayarlayın"
+      ],
+      "Sign in": [
+        "Oturum aç"
       ],
       "Skills": [
         "Yetenekler"
       ],
-      "Streaming events": [
-        "Yayın akışı etkinlikleri"
+      "Streaming tool events": [
+        "Yayın akışı aracı etkinlikleri"
       ],
       "Subscription": [
         "Abonelik"
@@ -4031,9 +4031,6 @@
       ],
       "Tools": [
         "Araçlar"
-      ],
-      "Top up balance": [
-        "Hesap tutarına ekleme yap"
       ],
       "Turn off memory?": [
         "Bellek kapatılsın mı?"
@@ -4059,12 +4056,6 @@
       "What can ${ LUMO_SHORT_APP_NAME } see?": [
         "${ LUMO_SHORT_APP_NAME } neyi görebilir?"
       ],
-      "What you can build": [
-        "Neler oluşturabilirsiniz"
-      ],
-      "Workflow automation": [
-        "İş akışı otomasyonu"
-      ],
       "Workflow Builder": [
         "İş akışı oluşturucu"
       ],
@@ -4073,6 +4064,9 @@
       ],
       "Workflow output": [
         "İş akışı çıktısı"
+      ],
+      "Working with images": [
+        "Resimlerle çalışma"
       ],
       "You stay in control": [
         "Kontrol sizde kalır"
@@ -4891,6 +4885,9 @@
       "Schedule task: ${ taskName }": [
         "Görevi zamanla: ${ taskName }"
       ],
+      "See all plans": [
+        "Tüm tarifeleri gör"
+      ],
       "See how": [
         "Nasıl yapıldığını görün"
       ],
@@ -5018,6 +5015,9 @@
       "Upgrade to Plus": [
         "Plus tarifesine yükselt"
       ],
+      "Upgrade to Ultra": [
+        "Ultra tarifesine yükselt"
+      ],
       "Upload a skill": [
         "Bir yetenek yükle"
       ],
@@ -5109,6 +5109,11 @@
     "collider_2025:Alert": {
       "Please fix the form errors and try again.": [
         "Lütfen form hatalarını düzeltip yeniden deneyin."
+      ]
+    },
+    "collider_2025:Alt text": {
+      "Get ${ PLAN_NAMES[plan] }": [
+        "${ PLAN_NAMES[plan] } tarifesini edin"
       ]
     },
     "collider_2025:Badge": {
@@ -5608,6 +5613,21 @@
       "Advanced AI models": [
         "Gelişmiş yapay zeka modelleri"
       ],
+      "Maximum Schedules": [
+        "Maksimum Planlama"
+      ],
+      "Maximum Skills and Projects": [
+        "Maksimum Yetenek ve Projeler"
+      ],
+      "More Projects": [
+        "Daha Fazla Proje"
+      ],
+      "More Schedules": [
+        "Daha Fazla Planlama"
+      ],
+      "More Skills": [
+        "Daha Fazla Yetenek"
+      ],
       "Priority access & faster responses": [
         "Öncelikli erişim ve daha hızlı yanıt"
       ],
@@ -5616,6 +5636,18 @@
       ],
       "Unlimited projects": [
         "Sınırsız sayıda proje"
+      ],
+      "Up to ${ limit } Project": [
+        "${ limit } adede kadar proje",
+        "${ limit } adede kadar proje"
+      ],
+      "Up to ${ limit } Schedule": [
+        "${ limit } adede kadar Planlama",
+        "${ limit } adede kadar Planlama"
+      ],
+      "Up to ${ limit } Skill": [
+        "${ limit } adede kadar Yetenek",
+        "${ limit } adede kadar Yetenek"
       ],
       "Up to ${ plusLimit } scheduled tasks": [
         "${ plusLimit } zamanlanmış göreve kadar"
@@ -5732,6 +5764,18 @@
       ],
       "${ name } completed.": [
         "%${ name } tamamlandı."
+      ],
+      "${ planName } includes up to ${ limit } Project.": [
+        "${ planName } en fazla ${ limit } Proje içerir.",
+        "${ planName } en fazla ${ limit } Proje içerir."
+      ],
+      "${ planName } includes up to ${ limit } Schedule.": [
+        "${ planName } en fazla ${ limit } adet Planlama içerir.",
+        "${ planName } en fazla ${ limit } adet Planlama içerir."
+      ],
+      "${ planName } includes up to ${ limit } Skill.": [
+        "${ planName } en fazla ${ limit } Yetenek içerir.",
+        "${ planName } en fazla ${ limit } Yetenek içerir."
       ],
       "${ pluginCount } skill set": [
         "${ pluginCount } yetenek grubu",
@@ -5876,6 +5920,9 @@
       ],
       "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to add skill sets.": [
         "Yetenek grupları eklemek için kuruluşunuzun yöneticisinden bir ${ LUMO_SHORT_APP_NAME } koltuğu isteyin."
+      ],
+      "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to create more projects.": [
+        "Daha fazla proje oluşturmak için kuruluşunuzun yöneticisinden ${ LUMO_SHORT_APP_NAME } koltuğu isteyin."
       ],
       "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to create more scheduled tasks.": [
         "Daha fazla zamanlanmış görev oluşturmak için kuruluşunuzun yöneticisinden bir ${ LUMO_SHORT_APP_NAME } koltuğu isteyin."
@@ -6056,6 +6103,9 @@
       ],
       "data points": [
         "veri noktası"
+      ],
+      "Delete a project to create another.": [
+        "Başka bir proje oluşturmak için bir projeyi silin."
       ],
       "Describe a task and ${ LUMO_SHORT_APP_NAME } drafts the skill for you": [
         "Bir görevi açıklayın ${ LUMO_SHORT_APP_NAME } sizin için yetenek taslağını hazırlasın"
@@ -6690,6 +6740,87 @@
       "Upgrade to ${ PLAN_NAMES[PLANS.LUMO] } to create unlimited projects, unlock advanced AI models, and more.": [
         "Sınırsız proje oluşturmak, gelişmiş yapay zeka modellerine erişmek ve diğer şeyler için ${ PLAN_NAMES[PLANS.LUMO] } tarifesine yükseltin."
       ],
+      "Upgrade to ${ plus } for maximum Schedules, 2x Basic usage and extended image generation.": [
+        "Maksimum sayıda Planlama, 2 kat daha fazla Temel kullanım ve genişletilmiş görüntü oluşturma özelliği için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for maximum Schedules, more usage and extended image generation.": [
+        "Maksimum sayıda Planlama, daha fazla kullanım ve genişletilmiş görüntü oluşturma özelliklerinden yararlanmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for maximum Skills and Projects, 2x Basic usage and extended image generation.": [
+        "Maksimum Yetenek ve Proje, 2 kat Temel kullanım hakkına ve genişletilmiş görüntü oluşturma özelliğine sahip olmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for maximum Skills and Projects, more usage and extended image generation.": [
+        "Maksimum Yetenek ve Proje, daha fazla kullanım hakkına ve genişletilmiş görüntü oluşturma özelliğine sahip olmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for more Projects, 2x Basic usage and extended image generation.": [
+        "Daha fazla Proje, 2 kat daha fazla Temel kullanım ve genişletilmiş görüntü oluşturma özellikleri için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for more Projects, more usage and extended image generation.": [
+        "Daha fazla Proje, daha fazla kullanım ve genişletilmiş görüntü oluşturma özellikleri için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for more Schedules, 2x Basic usage and extended image generation.": [
+        "Daha fazla Planlama, 2 kat daha fazla Temel kullanım ve genişletilmiş görüntü oluşturma özelliği için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for more Schedules, more usage and extended image generation.": [
+        "Daha fazla Planlama, daha fazla kullanım ve genişletilmiş görüntü oluşturma özelliklerinden yararlanmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for more Skills, 2x Basic usage and extended image generation.": [
+        "Daha fazla Yetenek, 2 kat Temel kullanım ve genişletilmiş görüntü oluşturma özelliği için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for more Skills, more usage and extended image generation.": [
+        "Daha fazla Yetenek, daha fazla kullanım ve genişletilmiş görüntü oluşturma özelliği için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Project, 2x Basic usage and extended image generation.": [
+        "${ limit } projeye kadar, 2 kat daha fazla Temel kullanım ve genişletilmiş görüntü oluşturma imkanından yararlanmak için ${ plus } tarifesine yükseltin.",
+        "${ limit } projeye kadar, 2 kat daha fazla Temel kullanım ve genişletilmiş görüntü oluşturma imkanından yararlanmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Project, more usage and extended image generation.": [
+        "${ limit } adede kadar Proje, daha fazla kullanım hakkı ve genişletilmiş görüntü oluşturma özelliğinden yararlanmak için ${ plus } tarifesine yükseltin.",
+        "${ limit } adede kadar Proje, daha fazla kullanım hakkı ve genişletilmiş görüntü oluşturma özelliğinden yararlanmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Schedule, 2x Basic usage and extended image generation.": [
+        "${ limit } adede kadar planlama, 2 kat Temel kullanım ve genişletilmiş görüntü oluşturma imkanlarından yararlanmak için ${ plus } tarifesine yükseltin.",
+        "${ limit } adede kadar planlama, 2 kat Temel kullanım ve genişletilmiş görüntü oluşturma imkanlarından yararlanmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Schedule, more usage and extended image generation.": [
+        "${ limit } adede kadar Planlama, daha fazla kullanım hakkı ve genişletilmiş görüntü oluşturma özelliğinden yararlanmak için ${ plus } tarifesine yükseltin.",
+        "${ limit } adede kadar Planlama, daha fazla kullanım hakkı ve genişletilmiş görüntü oluşturma özelliğinden yararlanmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Skill, 2x Basic usage and extended image generation.": [
+        "${ limit } adede kadar Yetenek, 2 kat Temel kullanım ve genişletilmiş görüntü oluşturma imkanlarından yararlanmak için ${ plus } tarifesine yükseltin.",
+        "${ limit } adede kadar Yetenek, 2 kat Temel kullanım ve genişletilmiş görüntü oluşturma imkanlarından yararlanmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ plus } for up to ${ limit } Skill, more usage and extended image generation.": [
+        "${ limit } adede kadar Yetenek, daha fazla kullanım hakkı ve genişletilmiş görüntü oluşturma özelliğinden yararlanmak için ${ plus } tarifesine yükseltin.",
+        "${ limit } adede kadar Yetenek, daha fazla kullanım hakkı ve genişletilmiş görüntü oluşturma özelliğinden yararlanmak için ${ plus } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ ultra } for maximum Schedules, 5x Plus usage, maximum image generation and API access.": [
+        "Maksimum sayıda Planlama, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ ultra } for maximum Skills and Projects, 5x Plus usage, maximum image generation and API access.": [
+        "Maksimum Yetenek ve Proje, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ ultra } for more Projects, 5x Plus usage, maximum image generation and API access.": [
+        "Daha fazla Proje, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ ultra } for more Schedules, 5x Plus usage, maximum image generation and API access.": [
+        "Daha fazla Planlama, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ ultra } for more Skills, 5x Plus usage, maximum image generation and API access.": [
+        "Daha fazla Yetenek, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ ultra } for up to ${ limit } Project, 5x Plus usage, maximum image generation and API access.": [
+        "${ limit } projeye kadar 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine geçin.",
+        "${ limit } projeye kadar 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine geçin."
+      ],
+      "Upgrade to ${ ultra } for up to ${ limit } Schedule, 5x Plus usage, maximum image generation and API access.": [
+        "${ limit } adede kadar planlama, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi elde etmek için ${ ultra } tarifesine yükseltin.",
+        "${ limit } adede kadar planlama, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi elde etmek için ${ ultra } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ ultra } for up to ${ limit } Skill, 5x Plus usage, maximum image generation and API access.": [
+        "${ limit } adede kadar Yetenek, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi elde etmek için ${ ultra } tarifesine yükseltin.",
+        "${ limit } adede kadar Yetenek, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi elde etmek için ${ ultra } tarifesine yükseltin."
+      ],
       "Use / to put it in a folder.": [
         "Bir klasöre koymak için / karakterini kullanın."
       ],
@@ -6783,6 +6914,10 @@
       "Your current plan includes up to ${ maxActiveSkills } skill turned on at once.": [
         "Geçerli tarifenizde aynı anda en fazla ${ maxActiveSkills } yetenek açılabilir.",
         "Geçerli tarifenizde aynı anda en fazla ${ maxActiveSkills } yetenek açılabilir."
+      ],
+      "Your current plan includes up to ${ maxProjects } project.": [
+        "Mevcut tarifeniz en fazla ${ maxProjects } projeyi kapsamaktadır.",
+        "Mevcut tarifeniz en fazla ${ maxProjects } projeyi kapsamaktadır."
       ],
       "Your current plan includes up to ${ scheduleLimit } scheduled task.": [
         "Geçerli tarifenizde en çok ${ scheduleLimit } zamanlanmış görev olabilir.",
@@ -8944,6 +9079,15 @@
       "About search": [
         "Arama hakkında"
       ],
+      "Add more Projects with ${ planName }": [
+        "${ planName } ile daha fazla Proje ekleyin"
+      ],
+      "Add more Schedules with ${ planName }": [
+        "${ planName } ile daha fazla Planama ekleyin"
+      ],
+      "Add more Skills with ${ planName }": [
+        "${ planName } ile daha fazla Yetenek ekle"
+      ],
       "All chats": [
         "Tüm sohbetler"
       ],
@@ -9420,6 +9564,9 @@
       ],
       "You saw the profile? Now protect the person behind it.": [
         "Profili gördünüz mü? Şimdi de o profilin arkasındaki kişiyi koruyun."
+      ],
+      "You've reached your project limit": [
+        "Proje sınırınıza ulaştınız"
       ],
       "You've reached your scheduled task limit": [
         "Zamanlanmış görev sayısı sınırınıza ulaştınız"
@@ -10803,9 +10950,6 @@
       "Operation failed, try again later": [
         "İşlem tamamlanamadı. Bir süre sonra yeniden deneyin"
       ],
-      "Organization key is not decrypted": [
-        "Kuruluş anahtarının şifresi çözülmedi"
-      ],
       "Part of the file appears to be corrupted": [
         "Dosyanın bir bölümü bozulmuş gibi görünüyor"
       ],
@@ -11184,6 +11328,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
+      ],
       "CAPTCHA": [
         "Güvenlik kodu"
       ],
@@ -11937,6 +12084,9 @@
       "BTC amount": [
         "BTC tutarı"
       ],
+      "Built-in 2FA authenticator": [
+        "Hazır iki adımlı kimlik doğrulayıcı"
+      ],
       "Card details": [
         "Kart bilgileri"
       ],
@@ -12050,6 +12200,9 @@
       ],
       "Last name": [
         "Soyad"
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
       ],
       "Main reason for cancelling": [
         "Temel iptal etme nedeni"
@@ -12659,11 +12812,13 @@
       "5x Plus usage": [
         "5 kat Plus kullanım"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month": [
+        "Ayda ${ credits } kredi ile API erişimi",
+        "Ayda ${ credits } kredi ile API erişimi"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Kullanıcı başına aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month per user": [
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi",
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi"
       ],
       "Everything in Basic, and:": [
         "Basic tarifesindeki her şey ve:"
@@ -13218,6 +13373,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Sınırsız sayıda klasör, etiket ve süzgeç"
+      ],
+      "Unlimited items": [
+        "Sınırsız öğe"
       ],
       "Unlimited labels": [
         "Sınırsız sayıda etiket"
@@ -14023,6 +14181,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Bir hata oluştu. ${ IDEAL_WERO_BRAND_NAME } doğrulaması başarısız oldu."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Bir sorun çıktı. Google Pay doğrulaması tamamlanamadı."
       ]
@@ -14604,6 +14765,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store için: Apple App Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğini seçin."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play için: Play Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğine basın."
+      ],
       "Got it": [
         "Anladım"
       ],
@@ -14616,6 +14783,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Aboneliğinizi ${ subscriptionManager } üzerinden yönetin"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Google Play ve Apple App Store üzerindeki aboneliklerinizi yönetin"
+      ],
       "Subscriptions": [
         "Abonelikler"
       ],
@@ -14624,6 +14794,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Tarifeniz bir iOS uygulaması kullanılarak satın alınmış. Bu nedenle, tarifenizde değişiklik yapmak ya da ödeme bilgilerinizi güncellemek için Apple App Store uygulamasını kullanmalısınız."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Tarifelerinizi Android ve iOS uygulamaları üzerinden satın almışsınız. Dolayısıyla tarifelerinizde değişiklik yapmak veya ödeme bilgilerinizi güncellemek için her bir tarife için kullandığınız mağazaya gitmeniz gerekecek."
       ]
     },
     "subscription downgrading info": {
@@ -14684,9 +14857,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Sistemimiz artık bu ödeme yöntemini kullanarak sizden otomatik olarak ücret almayacak. Ancak aboneliğiniz fatura döneminin sonunda yine de yenilenecek. Abonelik tarifenizi düşürmek ya da değiştirmek istiyorsanız, fatura dönemi sona ermeden önce bunu sizin yapmanız gerekir. Ayrıca, el ile ödeme yapmayı unutursanız ve tüm ödeme yöntemleri için otomatik ödeme kapatılmışsa, hesabınızın tarifesini otomatik olarak düşürebiliriz ve bu da birçok özelliği kaybetmenize neden olur."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Sistemimiz artık bu ödeme yöntemini kullanarak sizden otomatik olarak ücret almayacak. Ancak aboneliğiniz fatura döneminin sonunda yine de yenilenecek. Abonelik tarifenizi düşürmek ya da değiştirmek istiyorsanız, fatura dönemi sona ermeden önce bunu sizin yapmanız gerekir. Free tarifesinin depolama kotasını aşarsanız ya da diğer ücretli özellikleri kullanıyorsanız dosyaları, e-postaları veya diğer verileri sizin için otomatik olarak silemeyeceğimizden otomatik olarak tarifenizi düşüremeyiz. Otomatik ödemeyi kapatırsanız, hesabın askıya alınmasını önlemek için bir sonraki faturanızı son ödeme tarihinden önce el ile ödemeyi unutmayın."
       ]
     },
     "Subscription saving": {

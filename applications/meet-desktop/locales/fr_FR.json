@@ -104,6 +104,9 @@
     "Clear application data prompt": {
       "Cancel": [
         "Annuler"
+      ],
+      "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
+        "Cette action retire toutes les données associées à cette application. L'application va se fermer et vous devrez vous reconnecter pour l'utiliser."
       ]
     },
     "Download warning": {
@@ -164,6 +167,9 @@
     "Screen share permission": {
       "Cancel": [
         "Annuler"
+      ],
+      "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
+        "Pour partager votre écran, autorisez Proton Meet dans Réglages Système > Confidentialité et sécurité > Enregistrement de l'écran et audio du système."
       ]
     },
     "Screen share picker": {
@@ -176,11 +182,17 @@
       "Close": [
         "Fermer"
       ],
+      "Entire screen": [
+        "Écran entier"
+      ],
       "External": [
         "Externe"
       ],
       "Hide advanced options": [
         "Masquer les options avancées"
+      ],
+      "Just one app": [
+        "Une seule application"
       ],
       "Share": [
         "Partager"
@@ -190,6 +202,9 @@
       ],
       "Show advanced options": [
         "Afficher les options avancées"
+      ],
+      "Viewers see your entire screen, including apps and notifications.": [
+        "Les participants voient tout votre écran, y compris les applications et les notifications."
       ]
     },
     "Unload warning": {
@@ -209,6 +224,9 @@
     "Update prompt": {
       "${ MEET_APP_NAME } update": [
         "Mettre à jour ${ MEET_APP_NAME }"
+      ],
+      "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
+        "Une nouvelle version de ${ MEET_APP_NAME } a été téléchargée. Redémarrez l'application pour appliquer les mises à jour."
       ],
       "Later": [
         "Plus tard"

@@ -88,12 +88,6 @@
       "Change sort order": [
         "Modificare ordine de sortare"
       ],
-      "characters": [
-        "caractere"
-      ],
-      "characters out of": [
-        "caractere din"
-      ],
       "Chat with us": [
         "Conversați cu noi"
       ],
@@ -355,8 +349,14 @@
       "Next month": [
         "Luna viitoare"
       ],
+      "No, it wasn't me": [
+        "Nu, nu am fost eu"
+      ],
       "No, thanks": [
         "Nu, mulțumesc"
+      ],
+      "Not now": [
+        "Nu acum"
       ],
       "OK": [
         "OK"
@@ -462,6 +462,9 @@
       ],
       "Restoring...": [
         "Restaurare..."
+      ],
+      "review your active sessions": [
+        "revizuiți-vă sesiunile active"
       ],
       "Save": [
         "Salvare"
@@ -666,11 +669,8 @@
       "Word count": [
         "Total cuvinte"
       ],
-      "words": [
-        "cuvinte"
-      ],
-      "words out of": [
-        "cuvinte din"
+      "Yes, it was me": [
+        "Da, eu am fost"
       ]
     },
     "Addon": {
@@ -2494,6 +2494,9 @@
       "Failed to get inviter keys": [
         "Eșuare obținere cheie a celui care a invitat."
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Importarea documentului a eșuat din cauza unui format de fișier neacceptat."
+      ],
       "Failed to load 'My files' folder": [
         "Nu s-a putut încărca folderul „Fișierele mele”"
       ],
@@ -2598,9 +2601,6 @@
       "No file data was received. Please try again.": [
         "Nu s-au primit date despre fișier. Reîncercați."
       ],
-      "No valid address found": [
-        "Nu s-a găsit o adresă de e-mail validă."
-      ],
       "Not a valid number": [
         "Nu este un număr valid"
       ],
@@ -2612,9 +2612,6 @@
       ],
       "Operation failed, try again later": [
         "Operația a eșuat. Reîncercați."
-      ],
-      "Organization key is not decrypted": [
-        "Cheia organizației nu este decriptată."
       ],
       "Part of the file appears to be corrupted": [
         "O parte a fișierului pare a fi coruptă."
@@ -3082,6 +3079,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicație"
+      ],
       "Domain": [
         "Domeniu"
       ],
@@ -3090,6 +3090,9 @@
       ],
       "Password ends with": [
         "Parola se termină cu"
+      ],
+      "Time": [
+        "Ora"
       ],
       "Username": [
         "Nume de utilizator"
@@ -3106,6 +3109,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3166,6 +3172,11 @@
       "${ planName } expires today.": [
         "${ planName } expiră astăzi."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }"
+      ],
       "${ selection.selectedIds.length } selected": [
         "Selectate: ${ selection.selectedIds.length }",
         "Selectate: ${ selection.selectedIds.length }",
@@ -3200,11 +3211,23 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Primiți ${ referrerRewardAmount }** în credite pentru fiecare persoană care se abonează."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "O nouă autentificare în contul ${ BRAND_NAME } vă necesită aprobarea."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Este disponibilă o versiune nouă a ${ DOCS_APP_NAME }."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Este disponibilă o versiune nouă a ${ DOCS_APP_NAME }. Împrospătați pagina pentru a deschide documentul."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un număr de telefon poate fi folosit doar pentru verificarea unui cont ${ BRAND_NAME }."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "O conexiune securizată este esențială atunci când lucrați la distanță. Un VPN protejează datele companiei de amenințările cibernetice și vă menține activitatea privată."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Cineva a încercat să vă acceseze contul ${ BRAND_NAME } folosind parola. Confirmați-vă pentru a continua."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utilizator este un cont asociat cu un singur nume de utilizator, căsuță poștală și persoană."
@@ -3220,6 +3243,9 @@
       ],
       "Accept/decline": [
         "Acceptare/Refuzare"
+      ],
+      "Accepting invitation…": [
+        "Se acceptă invitația…"
       ],
       "Ad targeting": [
         "Publicitate țintită"
@@ -3247,6 +3273,9 @@
       ],
       "Author is not provided on public link": [
         "Autorul nu este furnizat în legătura web publică."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Înainte de a solicita un cod nou de verificare, verificați-vă folderul de mesaje nedorite și verificați dacă ${ strong } este adresa corectă."
@@ -3284,14 +3313,14 @@
       "characters without spaces": [
         "caractere fără spații"
       ],
+      "Checking invitations…": [
+        "Se verifică invitațiile…"
+      ],
       "Choose a plan that works best for you.": [
         "Alegeți un plan care vi se potrivește cel mai bine."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Faceți clic pe «Solicitare cod nou» pentru a primi un cod nou de verificare trimis la ${ strong }. Dacă această acest număr de telefon nu este corect, apăsați pe «Editare» pentru a-l corecta."
-      ],
-      "Comments are not available yet": [
-        "Comentariile încă nu sunt disponibile."
       ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Conectați-vă la ${ VPN_APP_NAME } pentru a naviga privat"
@@ -3301,6 +3330,9 @@
       ],
       "Converting document...": [
         "Se convertește documentul..."
+      ],
+      "Converting document…": [
+        "Se convertește documentul…"
       ],
       "Copied to clipboard": [
         "Copiat în memorie."
@@ -3436,12 +3468,6 @@
       "Failing signatures will be re-signed by you": [
         "Semnăturile nereușite vor fi resemnate de către dvs."
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Fișierul „${ name }” a fost șters în timpul descărcării."
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Folderul „${ link.name }” a fost șters în timpul descărcării."
-      ],
       "Forgot password?": [
         "Ați uitat parola?"
       ],
@@ -3501,6 +3527,9 @@
       ],
       "In restrictive countries": [
         "În țările restrictive"
+      ],
+      "Initializing…": [
+        "Se inițializează…"
       ],
       "Internet connection lost": [
         "Conexiunea la internet s-a întrerupt"
@@ -3590,6 +3619,9 @@
       ],
       "New": [
         "Nou"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Nu sunt disponibile detalii despre dispozitiv sau loc pentru această autentificare. Confirmați doar dacă vă autentificați chiar acum."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Nu s-a furnizat un document la URL. Reveniți în ${ DRIVE_APP_NAME } și selectați un document."
@@ -3744,6 +3776,12 @@
       "Show table of contents": [
         "Afișare cuprins"
       ],
+      "Sign-in approved": [
+        "Autentificare aprobată"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Întrucât este posibil ca și altcineva să vă cunoască parola, schimbați-o acum și ${ reviewSessions } pentru a vă asigura că nimeni altcineva nu are acces."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Sincronizarea unor modificări durează mai mult decât ar trebui."
       ],
@@ -3812,6 +3850,9 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Informațiile expuse au fost divulgate de la un serviciu terță parte. Informațiile contului ${ BRAND_NAME } rămân securizate și criptate. ${ learnMoreLink }"
       ],
+      "The file could not be loaded.": [
+        "Fișierul nu a putut fi încărcat."
+      ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
         "Adresa URL introdusă pare să fi fost copiată incorect din Slack. Când copiați legături web lungi din Slack, faceți clic dreapta pe legătura web, apoi alegeți „Copiere legătură” în loc să copiați direct textul trunchiat al adresei URL."
       ],
@@ -3863,6 +3904,9 @@
       "This message will be presented again later": [
         "Acest mesaj va mai fi afișat mai târziu"
       ],
+      "This sign-in request is no longer pending": [
+        "Această solicitare de autentificare nu mai este în așteptare."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Acest cod unic poate fi folosit de către site-uri web și ISP (furnizorii de servicii de internet) pentru a vă corela locul și istoricul de navigare cu dispozitivul utilizat."
       ],
@@ -3893,6 +3937,9 @@
       "Undo successful": [
         "Anulare reușită"
       ],
+      "Unknown app": [
+        "Aplicație necunoscută"
+      ],
       "Update recent documents": [
         "Actualizare documente recente"
       ],
@@ -3913,6 +3960,9 @@
       ],
       "View only": [
         "Doar vizualizare"
+      ],
+      "View request": [
+        "Vizualizare solicitare"
       ],
       "VPN IP": [
         "IP VPN"
@@ -4175,6 +4225,9 @@
       "Browser version": [
         "Versiune navigator"
       ],
+      "Built-in 2FA authenticator": [
+        "Autentificator A2F încorporat"
+      ],
       "can edit": [
         "poate edita"
       ],
@@ -4270,6 +4323,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Autentificator A2F integrat"
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
       ],
       "Loading": [
         "Se încarcă"
@@ -4557,11 +4613,15 @@
       "5x Plus usage": [
         "Utilizare Plus 5X"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Acces la API, cu ${ credit } credit pe lună"
+      "API access, with ${ credits } credit a month": [
+        "Acces la API, cu ${ credits } credit pe lună",
+        "Acces la API, cu ${ credits } credite pe lună",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acces la API, cu ${ credit } credit pe lună per utilizator"
+      "API access, with ${ credits } credit a month per user": [
+        "Acces la API, cu ${ credits } credit pe lună per utilizator",
+        "Acces la API, cu ${ credits } credite pe lună per utilizator",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
       "Everything in Basic, and:": [
         "Torul din Basic și:"
@@ -5181,6 +5241,9 @@
       "Unlimited folders, labels, and filters": [
         "Foldere, etichete și filtre nelimitate"
       ],
+      "Unlimited items": [
+        "Articole nelimitate"
+      ],
       "Unlimited labels": [
         "Etichete nelimitate"
       ],
@@ -5649,11 +5712,6 @@
         "Articole care nu s-au putut muta: ${ count }",
         "Articole care nu s-au putut muta: ${ count }"
       ],
-      "${ count } item failed to be decrypted": [
-        "Nu s-a putut decripta un articol.",
-        "Nu s-au putut decripta ${ count } articole.",
-        "Nu s-au putut decripta ${ count } de articole."
-      ],
       "${ numberOfItems } item moved": [
         "Articole mutate: ${ numberOfItems }",
         "Articole mutate: ${ numberOfItems }",
@@ -5683,9 +5741,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Deoarece acest document se afla într-un folder partajat, numai proprietarul folderului îl poate restaura."
-      ],
-      "Cannot load next page": [
-        "Nu s-a putut încărca pagina următoare."
       ],
       "Document deleted permanently": [
         "Documentul a fost șters permanent."
@@ -7026,6 +7081,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pentru Apple App Store: conectați-vă la contul Apple App Store, apoi selectați ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pentru Google Play: conectați-vă la contul din Magazin Play, apoi apăsați pe ${ subscriptions }."
+      ],
       "Got it": [
         "Am înțeles"
       ],
@@ -7038,6 +7099,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestionați-vă abonamentul pe ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestionați-vă abonamentele pe Magazin Play și Apple App Store"
+      ],
       "Subscriptions": [
         "Abonamente"
       ],
@@ -7046,6 +7110,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Abonamentul a fost achiziționat din aplicația iOS. Pentru a face modificări la acesta sau a actualiza detaliile de plată, va trebui să o faceți din App Store de la Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonamentele au fost achiziționate folosind aplicațiile Android și iOS. Așadar, pentru a modifica abonamentele sau a actualiza detaliile de plată, va trebui să accesați magazinul pe care l-ați folosit pentru fiecare abonament."
       ]
     },
     "subscription downgrading info": {
@@ -7206,6 +7273,9 @@
       ],
       "Are you sure?": [
         "Confirmați?"
+      ],
+      "Are you trying to sign in?": [
+        "Încercați să vă autentificați?"
       ],
       "Cancel subscription?": [
         "Anulare abonament?"
@@ -7467,6 +7537,9 @@
       ],
       "Sign out": [
         "Deconectare"
+      ],
+      "Sign-in blocked": [
+        "Autentificare blocată"
       ],
       "Simplify email distribution": [
         "Simplificați distribuirea mesajelor"

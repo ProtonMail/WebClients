@@ -690,8 +690,8 @@
       "Go to label": [
         "Accesare etichetă"
       ],
-      "Go to my inbox": [
-        "Accesare Primite"
+      "Go to my mailing lists": [
+        "Accesare listă de mesaje"
       ],
       "Go to next page": [
         "Pagina următoare"
@@ -1088,6 +1088,9 @@
       "No, I won't attend": [
         "Nu, nu voi participa"
       ],
+      "No, it wasn't me": [
+        "Nu, nu am fost eu"
+      ],
       "Not now": [
         "Nu acum"
       ],
@@ -1108,6 +1111,9 @@
       ],
       "Open debug menu": [
         "Deschidere meniu de depanare"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Deschidere în ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Deschidere liste de corespondență"
@@ -1300,6 +1306,9 @@
       ],
       "Revert to original display": [
         "Revenire la afișarea inițială"
+      ],
+      "review your active sessions": [
+        "revizuiți-vă sesiunile active"
       ],
       "Run on ${ BRAND_NAME } servers": [
         "Rulare pe serverele ${ BRAND_NAME }"
@@ -1801,6 +1810,9 @@
       "Yes, I'll attend": [
         "Da, voi participa"
       ],
+      "Yes, it was me": [
+        "Da, eu am fost"
+      ],
       "Yes, organize it": [
         "Da, vreau organizare"
       ],
@@ -1831,6 +1843,13 @@
     "action": {
       "Search messages": [
         "Căutare mesaje"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Cheie de încredere",
+        "Chei de încredere",
+        "Chei de încredere"
       ]
     },
     "Action: rename folder": {
@@ -4911,6 +4930,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Suma este sub minimul acceptat (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "A apărut o eroare."
+      ],
       "An error occurred while loading alias options": [
         "A apărut o eroare în timpul încărcării opțiunilor aliasurilor."
       ],
@@ -5323,9 +5345,6 @@
       "No contacts found to import": [
         "Nu s-au găsit contacte de importat."
       ],
-      "No drive found to import": [
-        "Nu s-a găsit nici o unitate de importat."
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nu s-au găsit mesaje de importat - contul nu are căsuță poștală."
       ],
@@ -5365,9 +5384,6 @@
       ],
       "Operation failed, try again later": [
         "Operația a eșuat. Reîncercați."
-      ],
-      "Organization key is not decrypted": [
-        "Cheia organizației nu este decriptată."
       ],
       "Part of the file appears to be corrupted": [
         "O parte a fișierului pare a fi coruptă."
@@ -5579,9 +5595,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "Ceva nu a funcționat corect la preluarea domeniilor disponibile."
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "Ceva nu a funcționat bine. Închideți panoul modal și reîncercați."
       ],
       "Something went wrong. Please try again.": [
         "Ceva nu a funcționat bine. Mai încercați."
@@ -6641,6 +6654,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicație"
+      ],
       "Before ${ MAIL_APP_NAME }, which email did you use most?": [
         "Înainte de ${ MAIL_APP_NAME }, ce fel de furnizor de e-mail ați folosit?"
       ],
@@ -6683,6 +6699,9 @@
       "Tell us more": [
         "Spuneți-ne mai multe"
       ],
+      "Time": [
+        "Ora"
+      ],
       "Username": [
         "Nume de utilizator"
       ],
@@ -6701,6 +6720,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7233,11 +7255,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "Marca ${ IDEAL_WERO_BRAND_NAME }"
       ],
-      "${ issues.length } issue during import:": [
-        "Probleme pe durata importului: ${ issues.length }",
-        "Probleme pe durata importului: ${ issues.length }",
-        "Probleme pe durata importului: ${ issues.length }"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } include asistentul de scriere ${ BRAND_NAME } Scribe"
       ],
@@ -7344,8 +7361,10 @@
         "Mesaje în ultima lună: ${ receivedMessagesCount }",
         "Mesaje în ultima lună: ${ receivedMessagesCount }"
       ],
-      "${ remainingMinutes } minutes remaining…": [
-        "Minute rămase: ${ remainingMinutes }"
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }"
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } din ${ providerCalendars.length } calendar",
@@ -7471,6 +7490,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Garanție de restituire a banilor în 30 de zile: anulați în termen de 30 de zile de la achiziție și contactați ${ customerSupportLink } pentru a obține o rambursare."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "O nouă autentificare în contul ${ BRAND_NAME } vă necesită aprobarea."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un număr de telefon poate fi folosit doar pentru verificarea unui cont ${ BRAND_NAME }."
       ],
@@ -7482,6 +7504,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "O conexiune securizată este esențială atunci când lucrați la distanță. Un VPN protejează datele companiei de amenințările cibernetice și vă menține activitatea privată."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Cineva a încercat să vă acceseze contul ${ BRAND_NAME } folosind parola. Confirmați-vă pentru a continua."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utilizator este un cont asociat cu un singur nume de utilizator, căsuță poștală și persoană."
@@ -7728,6 +7753,9 @@
       "Balance from your previous subscription": [
         "Balanța de la abonamentul anterior"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
+      ],
       "Based only on which emails you've opened.": [
         "Doar pe baza mesajelor pe care le-ați deschis."
       ],
@@ -7871,6 +7899,9 @@
       ],
       "Copy your referral link": [
         "Copiere legătură web de recomandare"
+      ],
+      "Couldn't save": [
+        "Nu s-a putut salva"
       ],
       "Country code": [
         "Cod țară"
@@ -8150,6 +8181,17 @@
       "Encrypt message": [
         "Criptare mesaj"
       ],
+      "Encrypted": [
+        "Criptat"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Se criptează și se salvează ${ count } fișier în ${ DRIVE_SHORT_APP_NAME }. Aceasta va continua chiar dacă părăsiți acest e-mail.",
+        "Se criptează și se salvează ${ count } fișiere în ${ DRIVE_SHORT_APP_NAME }. Aceasta va continua chiar dacă părăsiți acest e-mail.",
+        "Se criptează și se salvează ${ count } de fișiere în ${ DRIVE_SHORT_APP_NAME }. Aceasta va continua chiar dacă părăsiți acest e-mail."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Se criptează și se salvează în ${ DRIVE_SHORT_APP_NAME }. Aceasta va continua chiar dacă părăsiți acest e-mail."
+      ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Bucurați-vă de o experiență de e-mail mai rapidă și fără distrageri cu aplicația pentru desktop."
       ],
@@ -8264,11 +8306,6 @@
         "Contacte găsite: ${ count }",
         "Contacte găsite: ${ count }",
         "Contacte găsite: ${ count }"
-      ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "S-a găsit un index de căutare criptat curent cu ${ oldIndexSize } mesaj.",
-        "S-a găsit un index de căutare criptat curent cu ${ oldIndexSize } mesaje.",
-        "S-a găsit un index de căutare criptat curent cu ${ oldIndexSize } de mesaje."
       ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "Evaluare gratuită pentru ${ ASSISTANT_TRIAL_TIME_DAYS } zi",
@@ -8387,9 +8424,6 @@
       "Import in progress": [
         "Importare în derulare"
       ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "Importarea este în desfășurare. Puteți închide această casetă de dialog în timp ce rulează și reveni la ea mai târziu. Nu închideți fila însă."
-      ],
       "Import mailbox": [
         "Importare mesaje"
       ],
@@ -8398,6 +8432,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Se importă datele de la ${ fromEmail } la ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Se importă datele de la ${ fromEmail }."
       ],
       "In restrictive countries": [
         "În țările restrictive"
@@ -8684,6 +8721,9 @@
       "No conversation to read": [
         "Nu există conversații de citit."
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Nu sunt disponibile detalii despre dispozitiv sau loc pentru această autentificare. Confirmați doar dacă vă autentificați chiar acum."
+      ],
       "No draft open": [
         "Nu există ciornă deschisă"
       ],
@@ -8749,9 +8789,6 @@
       ],
       "Not connected": [
         "Neconectat"
-      ],
-      "Not found in the encrypted search index.": [
-        "Nu a fost găsit în indexul de căutare criptat."
       ],
       "Not found in the foundation-search index.": [
         "Nu a fost găsit în indexul de căutare al fundației."
@@ -9120,6 +9157,9 @@
       "Saved at ${ dateString }": [
         "Salvat la ${ dateString }"
       ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Salvat în ${ DRIVE_SHORT_APP_NAME }"
+      ],
       "Saved yesterday": [
         "Salvat ieri"
       ],
@@ -9254,6 +9294,12 @@
       "Show original message": [
         "Afișare mesaj original"
       ],
+      "Sign-in approved": [
+        "Autentificare aprobată"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Întrucât este posibil ca și altcineva să vă cunoască parola, schimbați-o acum și ${ reviewSessions } pentru a vă asigura că nimeni altcineva nu are acces."
+      ],
       "Snooze emails": [
         "Amânare mesaje"
       ],
@@ -9280,9 +9326,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Ne pare rău, acest mesaj nu există sau a expirat deja."
-      ],
-      "Source document in encrypted search index": [
-        "Document sursă în indexul de căutare criptat."
       ],
       "Star ${ emails }": [
         "Aplică stea la ${ emails }"
@@ -9576,6 +9619,9 @@
       "This sender's public key has not been trusted yet.": [
         "Cheia publică a acestui destinatar nu a fost încă aprobată."
       ],
+      "This sign-in request is no longer pending": [
+        "Această solicitare de autentificare nu mai este în așteptare."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Acest cod unic poate fi folosit de către site-uri web și ISP (furnizorii de servicii de internet) pentru a vă corela locul și istoricul de navigare cu dispozitivul utilizat."
       ],
@@ -9693,6 +9739,9 @@
       "UnionPay logo": [
         "Logo UnionPay"
       ],
+      "Unknown app": [
+        "Aplicație necunoscută"
+      ],
       "Unlock message": [
         "Deblocare mesaj"
       ],
@@ -9783,6 +9832,9 @@
       "Upload picture": [
         "Încărcare imagine"
       ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Se încarcă „${ announced.name }” în ${ DRIVE_SHORT_APP_NAME }"
+      ],
       "Uppercase and lowercase letters": [
         "Litere mari și mici"
       ],
@@ -9812,6 +9864,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Numărul versiunii a fost copiat în memorie."
+      ],
+      "View request": [
+        "Vizualizare solicitare"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -9985,9 +10040,6 @@
       ],
       "You can either update your search query or clear it": [
         "Puteți actualiza interogarea de căutare sau să o goliți."
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "Îl puteți importa ca un nou index de căutare de bază în scopuri de dezvoltare."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Puteți avea maxim ${ MAX_CALENDARS_FREE } calendar. Eliminați legăturile web a calendarelor partajate și orice utilizator ${ BRAND_NAME } cu care ați partajat calendarele înainte de a vă anula abonarea la ${ MAIL_SHORT_APP_NAME }.",
@@ -10801,6 +10853,9 @@
       "BTC amount": [
         "Suma BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autentificator A2F încorporat"
+      ],
       "Burst write": [
         "Scriere în rafală"
       ],
@@ -11211,6 +11266,9 @@
       ],
       "Layout": [
         "Aranjare"
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
       ],
       "Location": [
         "Loc"
@@ -12154,11 +12212,15 @@
       "5x Plus usage": [
         "Utilizare Plus 5X"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Acces la API, cu ${ credit } credit pe lună"
+      "API access, with ${ credits } credit a month": [
+        "Acces la API, cu ${ credits } credit pe lună",
+        "Acces la API, cu ${ credits } credite pe lună",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acces la API, cu ${ credit } credit pe lună per utilizator"
+      "API access, with ${ credits } credit a month per user": [
+        "Acces la API, cu ${ credits } credit pe lună per utilizator",
+        "Acces la API, cu ${ credits } credite pe lună per utilizator",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
       "Everything in Basic, and:": [
         "Torul din Basic și:"
@@ -12443,6 +12505,11 @@
       ],
       "How to import emails from Yahoo": [
         "Cum se importă e-mailurile din Yahoo"
+      ],
+      "Re-sign contact": [
+        "Reînregistrare contact",
+        "Reînregistrare contacte",
+        "Reînregistrare contacte"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -13046,6 +13113,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Foldere, etichete și filtre nelimitate"
+      ],
+      "Unlimited items": [
+        "Articole nelimitate"
       ],
       "Unlimited labels": [
         "Etichete nelimitate"
@@ -14519,6 +14589,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ceva nu a mers bine. Verificarea lui ${ IDEAL_WERO_BRAND_NAME } a eșuat."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "A apărut o problemă. Verificarea Google Pay a eșuat."
       ]
@@ -16045,6 +16118,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pentru Apple App Store: conectați-vă la contul Apple App Store, apoi selectați ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pentru Google Play: conectați-vă la contul din Magazin Play, apoi apăsați pe ${ subscriptions }."
+      ],
       "Got it": [
         "Am înțeles"
       ],
@@ -16057,6 +16136,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestionați-vă abonamentul pe ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestionați-vă abonamentele pe Magazin Play și Apple App Store"
+      ],
       "Subscriptions": [
         "Abonamente"
       ],
@@ -16065,6 +16147,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Abonamentul a fost achiziționat din aplicația iOS. Pentru a face modificări la acesta sau a actualiza detaliile de plată, va trebui să o faceți din App Store de la Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonamentele au fost achiziționate folosind aplicațiile Android și iOS. Așadar, pentru a modifica abonamentele sau a actualiza detaliile de plată, va trebui să accesați magazinul pe care l-ați folosit pentru fiecare abonament."
       ]
     },
     "subscription downgrading info": {
@@ -16403,9 +16488,6 @@
         "Păstrare plată automată"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
         "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
       ]
     },
@@ -17097,6 +17179,9 @@
       "Are you sure?": [
         "Confirmați?"
       ],
+      "Are you trying to sign in?": [
+        "Încercați să vă autentificați?"
+      ],
       "Attachments": [
         "Atașamente"
       ],
@@ -17501,6 +17586,11 @@
       ],
       "Insert contacts": [
         "Inserare contacte"
+      ],
+      "Insert image": [
+        "Inserare imagine",
+        "Inserare imagini",
+        "Inserare imagini"
       ],
       "Invalid verification code": [
         "Cod de verificare nevalid"
@@ -17923,6 +18013,9 @@
       ],
       "Sign out": [
         "Deconectare"
+      ],
+      "Sign-in blocked": [
+        "Autentificare blocată"
       ],
       "Simplify email distribution": [
         "Simplificați distribuirea mesajelor"

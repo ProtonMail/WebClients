@@ -2431,9 +2431,6 @@
       "Not a valid number": [
         "No es un número válido."
       ],
-      "Organization key is not decrypted": [
-        "La clave de la organización no está descifrada."
-      ],
       "Passwords do not match": [
         "Las contraseñas no coinciden."
       ],
@@ -2760,6 +2757,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } aplicaciones"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2873,6 +2873,9 @@
       ],
       "Balance from your previous subscription": [
         "Saldo de tu suscripción anterior"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Con base en su consulta, un asistente IA podría pedirle más información u ofrecerle una solución antes de transferirlo a un asesor humano. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Antes de solicitar un nuevo código de verificación, verifica tu carpeta de spam y verifica que ${ strong } la dirección es correcta."
@@ -3369,6 +3372,9 @@
       "BTC amount": [
         "Importe en BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador de 2FA integrado"
+      ],
       "Card details": [
         "Detalles de la tarjeta"
       ],
@@ -3467,6 +3473,9 @@
       ],
       "Last name": [
         "Apellido"
+      ],
+      "Let our AI help with this request": [
+        "Deja que nuestra AI ayude con esta solicitud"
       ],
       "Main": [
         "Principal"
@@ -3697,12 +3706,6 @@
       ],
       "5x Plus usage": [
         "Uso de 5x Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Acceso con API, con ${ credit } de crédito mensual"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acceso API, con un crédito mensual de ${ credit } por usuario."
       ],
       "Everything in Basic, and:": [
         "Todo en Básico, y:"
@@ -5009,6 +5012,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Algo salió mal. ${ IDEAL_WERO_BRAND_NAME } falló verificación."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Se ha producido un error. Falló la verificación de Google Pay."
       ]
@@ -5607,9 +5613,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Nuestro sistema ya no te cobrará automáticamente con este método de pago, pero tu suscripción aún se renovará al final del ciclo de facturación. Si quieres pasar a una versión con menos funciones o cambiar tu suscripción, debes hacerlo ti mismo antes del final del periodo de facturación. Además, si olvidas realizar un pago manual y el pago automático está desactivado para todos los métodos de pago, es posible que pasemos a una versión con menos funciones automáticamente para tu cuenta, lo que provocará la pérdida de muchas funciones."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Nuestro sistema ya no te cobrará automáticamente con este método de pago, pero tu suscripción aún se renovará al final del ciclo de facturación. Si quieres pasar a una versión con menos funciones o cambiar tu suscripción, debes hacerlo tú mismo antes de finalizar el periodo de facturación. No podemos pasarte a una versión con menos funciones automáticamente porque si superas la cuota de almacenamiento del plan gratuito o si utilizas otras funciones de pago, no podemos eliminar automáticamente archivos, correos electrónicos u otros datos por ti. Si desactivas el pago automático, recuerda pagar tu próxima factura de suscripción antes de la fecha de vencimiento para evitar la suspensión de la cuenta."
       ]
     },
     "Subscription saving": {

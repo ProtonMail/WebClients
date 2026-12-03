@@ -1868,6 +1868,9 @@
       "Yes": [
         "Да"
       ],
+      "Yes, it was me": [
+        "Да, это я"
+      ],
       "Yes, undo": [
         "Да, отменить"
       ],
@@ -3333,8 +3336,17 @@
         "Промежуточный итог за ${ cycle } месяцев",
         "Промежуточный итог за ${ cycle } месяца"
       ],
+      "Summary": [
+        "Сводка"
+      ],
       "Total": [
         "Итого"
+      ],
+      "Total for ${ cycle } month": [
+        "Итого за ${ cycle } месяц",
+        "Итого за ${ cycle } месяца",
+        "Итого за ${ cycle } месяцев",
+        "Итого за ${ cycle } месяца"
       ]
     },
     "claimed address": {
@@ -6907,9 +6919,6 @@
       "No contacts found to import": [
         "Не найдено контактов для импорта"
       ],
-      "No drive found to import": [
-        "Не найдено хранилище для импорта"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Не найдено писем для импорта, у аккаунта нет папки Входящие"
       ],
@@ -8661,6 +8670,9 @@
       "Status": [
         "Состояние"
       ],
+      "Time": [
+        "Время"
+      ],
       "User": [
         "Пользователь"
       ],
@@ -8683,9 +8695,6 @@
       ],
       "Status": [
         "Состояние"
-      ],
-      "Username": [
-        "Имя пользователя"
       ]
     },
     "Header for domain modal": {
@@ -10287,6 +10296,9 @@
       "Do NOT forget this password. If you forget it, you will not be able to manage your organization.": [
         "НЕ забудьте этот пароль. Если вы его забудете, то не сможете управлять настройками своей организациии."
       ],
+      "Do you remember your password?": [
+        "Вы помните свой пароль?"
+      ],
       "Do you want to revoke all other sessions than the current one?": [
         "Вы хотите прервать все остальные сессии, кроме текущей?"
       ],
@@ -11640,6 +11652,9 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Войдите в ${ MAIL_APP_NAME }, чтобы активировать свой адрес"
       ],
+      "Sign-in approved": [
+        "Вход подтверждён"
+      ],
       "Sign-in complete": [
         "Вход выполнен"
       ],
@@ -12206,6 +12221,9 @@
       ],
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Воспользуйтесь одним из способов восстановления, чтобы отключить двухфакторную аутентификацию."
+      ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Используйте существующий адрес электронной почты или создайте бесплатный адрес ${ protonDomain }."
       ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "Используйте несколько адресов электронной почты с ${ MAIL_APP_NAME }. Добавьте новый адрес ${ BRAND_NAME } или подключите другой аккаунт электронной почты, чтобы управлять всем из одного почтового ящика."
@@ -16951,6 +16969,9 @@
       "Unlimited folders, labels, and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
       ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
+      ],
       "Unlimited labels": [
         "Неограниченное количество ярлыков"
       ],
@@ -19160,6 +19181,11 @@
         "Цена продления зависит от региона выставления счета и номера НДС."
       ]
     },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay — карта, заканчивающаяся на ${ Last4 }"
+      ]
+    },
     "Payments.Sepa": {
       "By confirming this payment, you authorize ${ BRAND_NAME } and Stripe, our payment service provider, to instruct your bank to debit your account accordingly. You can get a refund within 8 weeks from the debit date, under the conditions of your agreement with your bank.": [
         "Подтверждая этот платеж, вы уполномочиваете ${ BRAND_NAME } и Stripe, нашего поставщика платежных услуг, дать указание вашему банку списать средства с вашего счета. Вы можете получить деньги обратно в течение 8 недель с момента списания, в соответствии с условиями вашего договора с банком."
@@ -20572,9 +20598,6 @@
       ],
       "Something went wrong": [
         "Что-то пошло не так"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Адрес электронной почты **${ email }** уже существует как пользователь ${ BRAND_NAME }. Введите адрес электронной почты пользователя от вашего поставщика личных данных."
       ]
     },
     "saml: Info": {
@@ -21609,6 +21632,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Начать использование ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "Сводка"
       ],
       "Swiss-based": [
         "Находится в Швейцарии"
@@ -23135,9 +23161,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Кроме того, если вы забудете произвести платёж вручную, и автоматический платёж будет отключен для всех способов оплаты, мы можем перевести ваш аккаунт на более дешёвую подписку, что приведёт к потере многих функций."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Мы не можем автоматически понизить ваш уровень подписки, так как если вы превшаете лимит бесплатного хранилища или используете платные функции, мы не можем автоматически удалить файлы, электронные письма или другие данные. Если вы отключите автоматический платёж, не забудьте оплатить следующий счёт по подписке до даты окончания, чтобы избежать блокировки аккаунта."
       ]
     },
     "Subscription saving": {
@@ -25334,6 +25357,9 @@
       "Sign out": [
         "Выйти"
       ],
+      "Sign-in blocked": [
+        "Вход заблокирован"
+      ],
       "Signed in successfully!": [
         "Успешный вход в аккаунт!"
       ],
@@ -25816,6 +25842,9 @@
       ],
       "Account is disconnected": [
         "Учётная запись отсоединена"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Добавьте резервный адрес электронной почты или номер телефона, чтобы иметь возможность сбросить пароль, если забудете его."
       ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "Добавлено к вашему тарифу: ${ mergedAddonTitles }"

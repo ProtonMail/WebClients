@@ -651,6 +651,9 @@
       "Go to label": [
         "跳至標籤"
       ],
+      "Go to my mailing lists": [
+        "前往我的郵寄清單"
+      ],
       "Go to next page": [
         "前往下一頁"
       ],
@@ -2711,6 +2714,9 @@
       ],
       "Total": [
         "總共"
+      ],
+      "Total for ${ cycle } month": [
+        "${ cycle } 個月總計"
       ]
     },
     "Collapsible tooltip": {
@@ -4703,6 +4709,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "金額不得低於 (${ minimumAmount })。"
       ],
+      "An error occurred": [
+        "發生錯誤"
+      ],
       "An error occurred while loading alias options": [
         "載入別名選項時發生錯誤"
       ],
@@ -5021,9 +5030,6 @@
       "No contacts found to import": [
         "沒有找到聯絡人可以匯入"
       ],
-      "No drive found to import": [
-        "找不到可匯入的雲端硬碟"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "沒有找到電子郵件可以匯入 - 該帳號沒有收件匣"
       ],
@@ -5047,9 +5053,6 @@
       ],
       "Operation failed, try again later": [
         "作業失敗。稍後再試。"
-      ],
-      "Organization key is not decrypted": [
-        "組織金鑰未解密"
       ],
       "Password is required": [
         "密碼為必填"
@@ -6237,6 +6240,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "應用程式"
+      ],
       "Contacts": [
         "聯絡人"
       ],
@@ -6272,6 +6278,9 @@
       ],
       "Tell us more": [
         "請詳細說明"
+      ],
+      "Time": [
+        "時間"
       ],
       "Username": [
         "使用者名稱"
@@ -6819,9 +6828,6 @@
       "${ receivedMessagesCount } email last month": [
         "上個月收到 ${ receivedMessagesCount } 封電子郵件"
       ],
-      "${ remainingMinutes } minutes remaining…": [
-        "${ remainingMinutes } 分鐘剩餘…"
-      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } 個，共 ${ providerCalendars.length } 個行事曆"
       ],
@@ -7241,6 +7247,9 @@
       ],
       "Copy your referral link": [
         "複製您的推介連結"
+      ],
+      "Couldn't save": [
+        "儲存失敗"
       ],
       "Country code": [
         "國家代碼"
@@ -7683,6 +7692,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "正在把你的資料從 ${ fromEmail } 匯入至 ${ toEmail }。"
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "自 ${ fromEmail } 匯入您的資料。"
+      ],
       "In restrictive countries": [
         "在受限制的國家"
       ],
@@ -8000,9 +8012,6 @@
       ],
       "Not connected": [
         "未連線"
-      ],
-      "Not found in the encrypted search index.": [
-        "未於加密檢索搜尋發現。"
       ],
       "Not found in the foundation-search index.": [
         "未於基礎檢索搜尋發現。"
@@ -8810,6 +8819,9 @@
       ],
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "無法於此瀏覽器存取儲存功能，我們需要此權限以啟用訊息內文搜尋。"
+      ],
+      "Unknown app": [
+        "不明的應用程式"
       ],
       "Unlock message": [
         "解鎖郵件"
@@ -9763,6 +9775,9 @@
       ],
       "BTC amount": [
         "比特幣金額"
+      ],
+      "Built-in 2FA authenticator": [
+        "內建雙重驗證驗證器"
       ],
       "Calendar": [
         "行事曆"
@@ -11244,6 +11259,9 @@
       ],
       "How to import emails from Yahoo": [
         "如何從 Yahoo 匯入電郵"
+      ],
+      "Re-sign contact": [
+        "重新簽署聯絡人"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -14869,9 +14887,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "我們的系統將不再以此付款方法自動向您收費，惟您的訂購授權仍會在繳款單週期屆滿時續約。若您想降級或更改您的訂購授權，您仍需於繳款單週期完結前自行辦妥。再者，若您忘記手動進行付款，且所有付款方法的自動付款都已停用，我們可能會降級您的帳號，將導致失去許多功能。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "我們的系統將不再以此付款方法自動向您收費，惟您的訂購授權仍會在繳款單週期屆滿時續約。若您想降級或更改您的訂購授權，您仍需於繳款單週期完結前自行辦妥。我們無法自動為您降級，因為若您已超過免費方案的儲存空間配額，或是在使用其它付款功能，我們無法為您自動刪除檔案、電子郵件或其它資料。若您停用自動付款，請記得在到期日之前繳付您下一張訂購授權帳單，以免帳號被暫停。"
       ]
     },
     "Subscription saving": {
@@ -15849,6 +15864,9 @@
       ],
       "Insert contacts": [
         "插入聯絡人"
+      ],
+      "Insert image": [
+        "插入圖像"
       ],
       "Invalid verification code": [
         "驗證碼無效"

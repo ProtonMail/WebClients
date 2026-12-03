@@ -352,6 +352,9 @@
       "Add external address": [
         "Προσθήκη εξωτερικής διεύθυνσης ηλεκτρονικού ταχυδρομείου"
       ],
+      "Add options": [
+        "Προσθήκη επιλογών"
+      ],
       "Add payment method": [
         "Προσθέστε μέθοδο πληρωμής"
       ],
@@ -469,9 +472,6 @@
       "Choose my own password": [
         "Επιλέγω τον δικό μου κωδικό πρόσβασης"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Διεκδικήστε τη διεύθυνση ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Διεκδικήστε το"
       ],
@@ -520,14 +520,8 @@
       "Connect apps and devices": [
         "Σύνδεση εφαρμογών και συσκευών"
       ],
-      "Connect Gmail address": [
-        "Σύνδεση διεύθυνσης Gmail"
-      ],
       "Connect to video conferencing": [
         "Σύνδεση σε τηλεδιάσκεψη"
-      ],
-      "Connect your email": [
-        "Συνδέστε τη διεύθυνση email σας"
       ],
       "Connected": [
         "Συνδεδεμένο"
@@ -880,9 +874,6 @@
       "Get more": [
         "Λήψη περισσότερων"
       ],
-      "Get more addresses": [
-        "Απόκτηση περισσότερων διευθύνσεων"
-      ],
       "Get more licenses": [
         "Απόκτηση περισσότερων αδειών χρήσης"
       ],
@@ -924,9 +915,6 @@
       ],
       "Got it": [
         "Το κατάλαβα"
-      ],
-      "Got it, connect my Gmail": [
-        "Κατάλαβα, συνέδεσε το Gmail μου"
       ],
       "Group owner": [
         "Κάτοχος ομάδας"
@@ -1012,9 +1000,6 @@
       "Learn about recovery options": [
         "Μάθετε για τις επιλογές ανάκτησης"
       ],
-      "Learn how this works": [
-        "Μάθετε πώς λειτουργεί"
-      ],
       "Learn more": [
         "Μάθετε περισσότερα"
       ],
@@ -1099,6 +1084,9 @@
       "No": [
         "Όχι"
       ],
+      "No, it wasn't me": [
+        "Όχι, δεν ήμουν εγώ"
+      ],
       "No, thanks": [
         "Όχι, ευχαριστώ"
       ],
@@ -1122,12 +1110,6 @@
       ],
       "Or": [
         "Ή"
-      ],
-      "Or remove forwarding address": [
-        "Ή καταργήστε τη διεύθυνση προώθησης"
-      ],
-      "Or use a different Gmail address": [
-        "Ή χρησιμοποιήστε μια διαφορετική διεύθυνση Gmail"
       ],
       "Organization": [
         "Οργανισμός"
@@ -1179,6 +1161,9 @@
       ],
       "Recover previous account": [
         "Ανάκτηση προηγούμενου λογαριασμού"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Βαθμολογία αποκατάστασης ${ score } από ${ maxScore }, ${ scoreLabel }, προβολή λεπτομερειών"
       ],
       "Refer a friend": [
         "Συστήστε ένα φίλο"
@@ -1294,8 +1279,14 @@
       "Review changes": [
         "Επισκόπιση αλλαγών"
       ],
+      "Review options": [
+        "Επιλογές αναθεώρησης"
+      ],
       "Review recovery options": [
         "Εξέταση επιλογών ανάκτησης"
+      ],
+      "review your active sessions": [
+        "ελέγξτε τις ενεργές συνεδρίες σας"
       ],
       "Revoke": [
         "Ανάκληση"
@@ -1411,11 +1402,11 @@
       "Set up account recovery": [
         "Ρύθμιση ανάκτησης λογαριασμού"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Ρυθμίστε την αυτόματη προώθηση από το Gmail"
-      ],
       "Set up email forwarding": [
         "Ρύθμιση προώθησης μηνυμάτων ηλεκτρονικού ταχυδρομείου"
+      ],
+      "Set up recovery": [
+        "Ρύθμιση ανάκτησης"
       ],
       "Settings": [
         "Ρυθμίσεις"
@@ -1467,9 +1458,6 @@
       ],
       "Signing in": [
         "Γίνεται είσοδος"
-      ],
-      "Skip": [
-        "Παράλειψη"
       ],
       "Skip to main content": [
         "Μετάβαση στο κύριο περιεχόμενο"
@@ -1642,9 +1630,6 @@
       "Use recovery code": [
         "Χρήση κωδικού ανάκτησης"
       ],
-      "Use this Gmail address": [
-        "Χρησιμοποιήστε αυτήν τη διεύθυνση Gmail"
-      ],
       "Use your current email instead": [
         "Χρησιμοποιήστε την τρέχουσα διεύθυνση email σας"
       ],
@@ -1687,9 +1672,6 @@
       "View all reports": [
         "Προβολή όλων των αναφορών"
       ],
-      "View guide": [
-        "Προβολή οδηγού"
-      ],
       "View invoice": [
         "Προβολή τιμολογίου"
       ],
@@ -1698,6 +1680,9 @@
       ],
       "View recovery setup details": [
         "Προβολή λεπτομερειών ρύθμισης ανάκτησης"
+      ],
+      "View request": [
+        "Προβολή αίτησης"
       ],
       "Void": [
         "Κενό"
@@ -1719,6 +1704,9 @@
       ],
       "Yes": [
         "Ναι"
+      ],
+      "Yes, it was me": [
+        "Ναι, ήμουν εγώ"
       ],
       "Your server will be provisioned in the next days": [
         "Ο διακομιστής σας θα παρασχεθεί τις επόμενες ημέρες"
@@ -2031,26 +2019,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Αυτό θα αποσυνδέσει όλους τους δρομολογητές και πελάτες που χρησιμοποιούν αυτό το πιστοποιητικό."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Εισερχόμενα του ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "Αφαιρέθηκαν 5 ιχνηλάτες"
-      ],
-      "Auto forwarded": [
-        "Αυτόματη προώθηση"
-      ],
-      "Email received": [
-        "Ελήφθη email"
-      ],
-      "Encrypted": [
-        "Κρυπτογραφημένα"
-      ],
-      "New email": [
-        "Νέα διεύθυνση ηλεκτρονικού ταχυδρομείου"
       ]
     },
     "Assistant toggle": {
@@ -2621,11 +2589,6 @@
       ],
       "Take a tour": [
         "Κάντε μια περιήγηση"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Τα πιο πρόσφατα ηλεκτρονικά μηνύματά σας θα εισαχθούν πρώτα. Τα ηλεκτρονικά μηνύματα που έχετε ήδη εισαγάγει δε θα αντιγραφούν ξανά."
       ]
     },
     "Cancellation upsell": {
@@ -4012,9 +3975,6 @@
       "Available storage: ${ storageText }": [
         "Διαθέσιμος χώρος αποθήκευσης: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Αποκλείστε την ικανότητα της Google να δημιουργήσει το προφίλ σας. Το Gmail δεν μπορεί να δει τι κάνετε στο ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Μεταφέρετε τα μηνύματα, τις εκδηλώσεις ημερολογίου και τις επαφές σας από έναν άλλο πάροχο."
       ],
@@ -4105,9 +4065,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Φαίνεται ότι η λίστα επαφών που εισάγετε περιέχει κάποιες ομάδες. Παρακαλούμε εξετάστε τον τρόπο εισαγωγής αυτών των ομάδων."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Κρατήστε διαφορετικά μέρη της ζωής σας ξεχωριστά και τα εισερχόμενά σας οργανωμένα με πρόσθετες διευθύνσεις."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Διατηρήστε την ομάδα σας ασφαλή εν κινήσει με τις εφαρμογές μας για web, iOS, Android, Windows, Mac και Linux."
       ],
@@ -4120,9 +4077,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Τα περισσότερα προβλήματα μπορούν να λυθούν σε λίγα λεπτά με τους αναλυτικούς οδηγούς μας."
       ],
-      "No ads. No trackers": [
-        "Χωρίς διαφημίσεις. Χωρίς ιχνηλάτες"
-      ],
       "No one in your organization can connect to shared servers.": [
         "Κανείς στον οργανισμό σας δεν μπορεί να συνδεθεί σε κοινόχρηστους διακομιστές."
       ],
@@ -4134,9 +4088,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Μόλις αποσυνδεθείτε, δε θα μπορείτε πλέον να στέλνετε ή να λαμβάνετε μηνύματα ως ${ address.Email } στο ${ BRAND_NAME }. Τα μηνύματα που αποστέλλονται σε αυτήν τη διεύθυνση θα εξακολουθούν να φτάνουν στο Gmail, αλλά όχι στο ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Διαβάστε, απαντήστε και μείνετε ενημερωμένοι στο Gmail μέσα από το ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Ρυθμίστε λογαριασμούς για όλους τους χρήστες και προσκαλέστε τους να συμμετάσχουν στο ${ BRAND_NAME }."
@@ -4152,13 +4103,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Αυτό μπορεί να συμβεί εάν τα δικαιώματα αφαιρέθηκαν ή αν άλλαξε ο κωδικός σας."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Για να συνδεθείτε με διαφορετική διεύθυνση Gmail, καταργήστε τις επιπλέον διευθύνσεις Gmail που προωθούνται στο ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Για να συνδέσετε έως ${ MAX_SYNC_PAID_USER } διεύθυνση Gmail, αναβαθμίστε στο ${ planName }.",
-        "Για να συνδέσετε έως ${ MAX_SYNC_PAID_USER } διευθύνσεις Gmail, αναβαθμίστε στο ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Για να συνεχίσετε να λαμβάνετε και να στέλνετε μηνύματα Gmail στο ${ BRAND_NAME }, παρακαλούμε επανασυνδέστε τον λογαριασμό σας."
@@ -4193,20 +4137,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Θα σταματήσουμε τις εισαγωγές στο 80% του αποθηκευτικού χώρου για να κρατήσουμε χώρο για νέα μηνύματα."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Θα εισαγάγουμε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και θα συγχρονίσουμε τα νέα μηνύματα από το Gmail στο εξής"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Ξεκινήσαμε την εισαγωγή των ηλεκτρονικών μηνυμάτων σας από το Gmail. Θα σας ενημερώσουμε όταν ολοκληρωθεί."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Λυπόμαστε που φεύγετε. Αν έχετε λίγο χρόνο, θα εκτιμούσαμε πραγματικά να μας πείτε γιατί θέλετε να ακυρώσετε. Τα σχόλιά σας μας βοηθούν να κάνουμε το ${ BRAND_NAME } καλύτερο για όλους."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Έχετε ήδη μια διεύθυνση Gmail που προωθείται στο ${ MAIL_APP_NAME }. Συνδέστε τη παρακάτω για να στείλετε και να λάβετε μηνύματα ηλεκτρονικού ταχυδρομείου απευθείας από το ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Έχετε ήδη διευθύνσεις Gmail που προωθούνται στο ${ MAIL_APP_NAME }. Συνδέστε μία παρακάτω για να στείλετε και να λάβετε μηνύματα ηλεκτρονικού ταχυδρομείου απευθείας από το ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Μπορείτε να εισάγετε εκδηλώσεις σε μορφή iCal (ICS αρχείο).\nΤο αρχείο θα πρέπει να έχει μέγιστο μέγεθος ${ MAX_IMPORT_FILE_SIZE_STRING } και να έχει μέχρι και ${ MAX_IMPORT_EVENTS_STRING } εκδηλώσεις.\nΑν το αρχείο σας είναι μεγαλύτερο, παρακαλούμε να το χωρίσετε σε μικρότερα αρχεία."
@@ -4223,10 +4158,6 @@
       "You can reconnect this address at any time.": [
         "Μπορείτε να επανασυνδέσετε αυτήν τη διεύθυνση ανά πάσα στιγμή."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Προωθείτε ${ numAddressesOrSync } διεύθυνση Gmail προς ${ MAIL_APP_NAME }.",
-        "Προωθείτε ${ numAddressesOrSync } διευθύνσεις Gmail προς ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Έχετε συνδέσει ${ MAX_SYNC_PAID_USER } διεύθυνση Gmail. Για να προσθέσετε άλλη, απενεργοποιήστε πρώτα έναν από τους συνδεδεμένους λογαριασμούς σας.",
         "Έχετε συνδέσει ${ MAX_SYNC_PAID_USER } διευθύνσεις Gmail. Για να προσθέσετε άλλη μία, απενεργοποιήστε πρώτα έναν από τους συνδεδεμένους λογαριασμούς σας."
@@ -4239,14 +4170,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ο δωρεάν λογαριασμός σας ${ MAIL_APP_NAME } διαθέτει περιορισμένο αποθηκευτικό χώρο, επομένως θα εισάγουμε μόνο τα πιο πρόσφατα email σας στο Gmail."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Το πλάνο σας υποστηρίζει ${ MAX_SYNC_FREE_USER } διεύθυνση Gmail.",
-        "Το πλάνο σας υποστηρίζει ${ MAX_SYNC_FREE_USER } διευθύνσεις Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Το πλάνο σας υποστηρίζει συνολικά ${ MAX_SYNC_PAID_USER } διεύθυνση Gmail",
-        "Το πλάνο σας υποστηρίζει συνολικά ${ MAX_SYNC_PAID_USER } διευθύνσεις Gmail"
       ]
     },
     "description": {
@@ -5169,9 +5092,6 @@
       "Address could not be added.": [
         "Η διεύθυνση δεν μπόρεσε να προστεθεί."
       ],
-      "Address is already added to your account": [
-        "Η διεύθυνση έχει ήδη προστεθεί στον λογαριασμό σας"
-      ],
       "Address primary private key not found": [
         "Δεν βρέθηκε πρωτεύον ιδιωτικό κλειδί διεύθυνσης"
       ],
@@ -5382,9 +5302,6 @@
       "No contacts found to import": [
         "Δεν βρέθηκαν επαφές προς εισαγωγή"
       ],
-      "No drive found to import": [
-        "Δε βρέθηκε drive για εισαγωγή"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Δεν βρέθηκαν μηνύματα προς εισαγωγή - ο λογαριασμός δεν διαθέτει εισερχόμενα"
       ],
@@ -5435,9 +5352,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Οι πληρωμές δεν είναι διαθέσιμες προς το παρόν, παρακαλώ δοκιμάστε ξανά αργότερα"
-      ],
-      "Permissions request failed.": [
-        "Το αίτημα αδειών απέτυχε."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Παρακαλούμε προσθέστε μια μέθοδο πληρωμής πριν ενεργοποιήσετε ξανά τη συνδρομή σας"
@@ -5580,12 +5494,6 @@
       ],
       "Some service account keys could not be decrypted.": [
         "Ορισμένα κλειδιά λογαριασμών υπηρεσίας δεν ήταν δυνατό να αποκρυπτογραφηθούν."
-      ],
-      "Something went wrong while converting the address": [
-        "Κάτι πήγε στραβά κατά τη μετατροπή της διεύθυνσης"
-      ],
-      "Something went wrong while creating the address": [
-        "Κάτι πήγε στραβά κατά τη δημιουργία της διεύθυνσης"
       ],
       "Something went wrong while fetching available domains": [
         "Κάτι πήγε στραβά κατά την ανάκτηση των διαθέσιμων τομέων"
@@ -6690,17 +6598,6 @@
         "Πολλά προβλήματα μπορούν να επιλυθούν γρήγορα με τους οδηγούς βοήθειάς μας. Εάν χρειάζεστε περισσότερη υποστήριξη, η ομάδα μας είναι εδώ για να σας βοηθήσει."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Αυτόματη προώθηση"
-      ],
-      "Gmail messages to your inbox": [
-        "μηνυμάτων Gmail στα εισερχόμενά σας"
-      ],
-      "Sign in with Google": [
-        "Σύνδεση μέσω Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Έχετε ήδη λογαριασμό; ${ signIn }"
@@ -6760,6 +6657,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Εφαρμογή"
+      ],
       "Best deal": [
         "Η καλύτερη προσφορά"
       ],
@@ -6780,9 +6680,6 @@
       ],
       "Event": [
         "Γεγονός"
-      ],
-      "Good to know before you connect": [
-        "Χρήσιμες πληροφορίες πριν τη σύνδεση"
       ],
       "IP address": [
         "Διεύθυνση IP"
@@ -6832,6 +6729,9 @@
       "Status": [
         "Κατάσταση"
       ],
+      "Time": [
+        "Ώρα"
+      ],
       "User": [
         "Χρήστης"
       ],
@@ -6854,9 +6754,6 @@
       ],
       "Status": [
         "Κατάσταση"
-      ],
-      "Username": [
-        "Όνομα χρήστη"
       ]
     },
     "Header for domain modal": {
@@ -6915,6 +6812,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7438,6 +7338,10 @@
         "${ remainingAddresses.length } επιπλέον διεύθυνση",
         "${ remainingAddresses.length } επιπλέον διευθύνσεις"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας.",
+        "${ requestCount } νέες συνδέσεις στον ${ BRAND_NAME } λογαριασμό σας χρειάζονται την έγκρισή σας."
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } αποτέλεσμα βρέθηκε",
         "${ resultsCount } αποτελέσματα βρέθηκαν"
@@ -7508,9 +7412,6 @@
       "**${ email }** won't be able to reset their password with this request. Are you sure?": [
         "Το **${ email }** δε θα μπορέσει να επαναφέρει τον κωδικό πρόσβασής του με αυτό το αίτημα. Είστε σίγουροι;"
       ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "Η διεύθυνση **${ emailAddress }** χρησιμοποιείται επίσης για τη σύνδεση σε έναν ξεχωριστό λογαριασμό ${ BRAND_NAME }, εκτός της εφαρμογής ${ MAIL_APP_NAME }."
-      ],
       "**Enable automatic backups** for peace of mind": [
         "**Ενεργοποιήστε αυτόματη δημιουργία αντιγράφων ασφαλείας** για να έχετε το κεφάλι σας ήσυχο"
       ],
@@ -7566,11 +7467,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Ένα όνομα που σας βοηθά να αναγνωρίζετε πού το χρησιμοποιείτε, ώστε αργότερα να μπορείτε εύκολα να το ανακαλέσετε ή επεκτείνετε."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Μία νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ένας αριθμός τηλεφώνου μπορεί να χρησιμοποιηθεί μόνο για την επαλήθευση ενός λογαριασμού ${ BRAND_NAME }"
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "Ένας λογαριασμός υπηρεσίας είναι μια ταυτότητα που ανήκει στον οργανισμό σας και όχι σε έναν μεμονωμένο χρήστη. Χρησιμοποιήστε τον για να αυτοματοποιήσετε τις υπηρεσίες του ${ BRAND_NAME } μέσω CLI ή API. Κανείς δεν μπορεί να συνδεθεί σε έναν λογαριασμό υπηρεσίας — αυτός λειτουργεί αποκλειστικά μέσω διακριτικών πρόσβασης."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Έγινε μια προσπάθεια σύνδεσης στον λογαριασμό σας ${ BRAND_NAME } χρησιμοποιώντας τον κωδικό πρόσβασής σας. Επιβεβαιώστε ότι ήσασταν εσείς για να συνεχίσετε."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Χρήστης νοείται ένας λογαριασμός συσχετισμένος με μοναδικό όνομα χρήστη, θυρίδα και πρόσωπο"
@@ -7723,6 +7630,9 @@
       "Already allocated": [
         "Ήδη κατανεμημένος"
       ],
+      "Already approved this sign-in?": [
+        "Έχετε ήδη εγκρίνει αυτή τη σύνδεση;"
+      ],
       "Already used": [
         "Ήδη σε χρήση"
       ],
@@ -7809,6 +7719,9 @@
       ],
       "Balance from your previous subscription": [
         "Υπόλοιπο από την προηγούμενη συνδρομή σας"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Με βάση το ερώτημά σας, ένας βοηθός Τεχνητής Νοημοσύνης μπορεί να σας ζητήσει περισσότερες πληροφορίες ή να σας παράσχει μια λύση πριν σας μεταφέρει σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
       ],
       "Basic, Plus or Visionary subscription required": [
         "Απαιτείται συνδρομή Basic, Plus ή Visionary"
@@ -7908,6 +7821,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Κάντε κλικ στην επιλογή \"Αίτηση νέου κωδικού\" για να σταλεί ένας νέος κωδικός επαλήθευσης στο ${ strong }. Εάν αυτός ο αριθμός τηλεφώνου είναι εσφαλμένος, κάντε κλικ στο \"Επεξεργασία\" για να τον διορθώσετε."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Κάντε κλικ στο ${ viewRequest } και, στη συνέχεια, ακολουθήστε τις προτροπές."
       ],
       "Click **Request password reset** and follow the prompts.": [
         "Κάντε κλικ στο **Αίτηση επαναφοράς κωδικού** και ακολουθήστε τις οδηγίες."
@@ -8455,11 +8371,11 @@
       "Groups": [
         "Ομάδες"
       ],
+      "Having problems? ${ contactSupport }": [
+        "Αντιμετωπίζετε προβλήματα; ${ contactSupport }"
+      ],
       "here": [
         "εδώ"
-      ],
-      "Here's what happens when you continue:": [
-        "Ορίστε τι συμβαίνει όταν συνεχίζετε:"
       ],
       "High Priority": [
         "Υψηλή προτεραιότητα"
@@ -8487,6 +8403,9 @@
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "Εάν είναι δυνατόν, κατά τη σύνδεση, χρησιμοποιήστε μια συσκευή ή ένα πρόγραμμα περιήγησης στο οποίο έχετε συνδεθεί στο παρελθόν."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Αν δεν εμφανιστεί η προτροπή, μεταβείτε στις ρυθμίσεις του λογαριασμού σας σε οποιαδήποτε από τις εφαρμογές ή τα προγράμματα περιήγησης που αναφέρονται παραπάνω."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Αν αντιμετωπίζετε προβλήματα με τη δημιουργία του λογαριασμού σας, ζητήστε μια πρόσκληση και θα απαντήσουμε εντός μίας εργάσιμης ημέρας."
@@ -8557,6 +8476,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Γίνεται εισαγωγή δεδομένων από ${ fromEmail } προς ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Γίνεται εισαγωγή δεδομένων από ${ fromEmail }."
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "Στο επόμενο βήμα, θα μπορείτε να υποβάλετε μια κατάθεση χρησιμοποιώντας μια διεύθυνση Bitcoin."
@@ -8675,6 +8597,9 @@
       ],
       "Live chat": [
         "Ζωντανή συνομιλία"
+      ],
+      "Load history is still being collected.": [
+        "Το ιστορικό φορτίου εξακολουθεί να συλλέγεται."
       ],
       "Loading": [
         "Φόρτωση"
@@ -8799,14 +8724,11 @@
       "Next billing date": [
         "Επόμενη ημερομηνία χρέωσης"
       ],
-      "Next time you sign in to your other account": [
-        "Την επόμενη φορά που θα συνδεθείτε στον άλλο λογαριασμό σας"
-      ],
-      "No addresses exist": [
-        "Δεν υπάρχουν διευθύνσεις"
-      ],
       "No countries enabled": [
         "Δεν υπάρχουν ενεργοποιημένες χώρες"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
       ],
       "No gateways": [
         "Δεν υπάρχουν πύλες"
@@ -8835,8 +8757,8 @@
       "No single sign-on": [
         "Χωρίς καθολική σύνδεση"
       ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Δεν αλλάζει τίποτα στον άλλον ${ BRAND_NAME } λογαριασμό σας."
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Δεν έχει εγκριθεί ακόμα. Εγκρίνετε τη σύνδεση στην άλλη συσκευή σας και, στη συνέχεια, δοκιμάστε ξανά."
       ],
       "Number of dedicated servers in the organization": [
         "Αριθμός αποκλειστικών διακομιστών στον οργανισμό"
@@ -8867,6 +8789,9 @@
       ],
       "Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.": [
         "Μόνο η χρήση κεφαλαίων και η στίξη (τελικές στιγμές, παύλες και υπογράμμιση) μπορούν να αλλάξουν εδώ. Για να χρησιμοποιήσετε διαφορετική διεύθυνση, προσθέστε μια νέα."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Ανοίξτε μία από τις ενεργές συνεδρίες σας στην άλλη συσκευή σας:"
       ],
       "Open source": [
         "Ανοιχτού κώδικα"
@@ -9227,11 +9152,17 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Για ενεργοποίηση της διεύθυνσής σας, συνδεθείτε στο ${ MAIL_APP_NAME }"
       ],
+      "Sign-in approved": [
+        "Η σύνδεση εγκρίθηκε"
+      ],
       "Sign-in complete": [
         "Η σύνδεση ολοκληρώθηκε"
       ],
       "Signed up": [
         "Εγγράφηκε"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Επειδή κάποιος άλλος μπορεί να γνωρίζει τον κωδικό πρόσβασής σας, αλλάξτε τον τώρα και ${ reviewSessions } για να βεβαιωθείτε ότι κανένας άλλος δεν έχει πρόσβαση."
       ],
       "Smart Routed through a different country.": [
         "Έξυπνη δρομολόγηση μέσω διαφορετικής χώρας."
@@ -9433,9 +9364,6 @@
       "This file is too large to preview": [
         "Αυτό το αρχείο είναι πολύ μεγάλο για προεπισκόπηση"
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Αυτή η διεύθυνση Gmail είναι καταχωρημένη σε έναν άλλο λογαριασμό ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } ΤΝ και άλλους). Προσπαθούμε να κάνουμε αυτήν τη σύνδεση απρόσκοπτη, αλλά προς το παρόν θα πρέπει να κάνετε μερικά βήματα."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Αυτή είναι μια 12-λεκτη φράση που σας είχε ζητηθεί να ορίσετε."
       ],
@@ -9457,11 +9385,20 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Αυτό το μήνυμα δε θα φτάσει στην ομάδα υποστήριξης, εάν έχετε κάποιο πρόβλημα με την υπηρεσία μας ή χρειάζεστε περαιτέρω ενέργειες από την πλευρά μας ${ supportLink }."
       ],
+      "This page will continue to the next step.": [
+        "Αυτή η σελίδα θα προχωρήσει στο επόμενο βήμα."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Αυτός ο κωδικός πρόσβασης χρησιμοποιείται για τη σύνδεση στον λογαριασμό σας ${ BRAND_NAME }"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Αυτή η υπηρεσία δεν είναι διαθέσιμη στους χρήστες που συνδέονται με καθολική σύνδεση."
+      ],
+      "This sign-in request is no longer pending": [
+        "Αυτό το αίτημα σύνδεσης δε βρίσκεται πλέον σε εκκρεμότητα"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Αυτή η σύνδεση δεν εγκρίθηκε. Απορρίφθηκε από άλλη συνεδρία ή το αίτημα έληξε."
       ],
       "This user is currently responsible for payments for your organization. By demoting this member, you will become responsible for payments for your organization.": [
         "Αυτός ο χρήστης είναι προς το παρόν υπεύθυνος για τις πληρωμές του οργανισμού σας. Με την υποβάθμιση αυτού του μέλους, θα είστε εσείς υπεύθυνοι για τις πληρωμές του οργανισμού σας."
@@ -9592,6 +9529,9 @@
       "To proceed, we must verify the request.": [
         "Για να προχωρήσουμε, πρέπει να επαληθεύσουμε το αίτημα."
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "Για την προστασία του λογαριασμού σας, πρέπει να βεβαιωθούμε ότι είστε εσείς."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "Για να ανακτήσετε την πρόσβαση στον λογαριασμό και τα δεδομένα σας, εισαγάγετε τη φράση ανάκτησης 12 λέξεων που σχετίζεται με τον λογαριασμό σας."
       ],
@@ -9600,9 +9540,6 @@
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Για διασφάλιση της σύνδεσής σας στο διαδίκτυο, κατεβάστε και εγκαταστήστε την εφαρμογή ${ VPN_APP_NAME } για τη συσκευή σας, και συνδεθείτε σε έναν διακομιστή."
-      ],
-      "Today": [
-        "Σήμερα"
       ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Προσθέστε στο λογαριασμό πιστωτικές μονάδες, τις οποίες μπορείτε να χρησιμοποιήσετε για να έχετε μια νέα συνδρομή πακέτου/πλάνου ή να ανανεώσετε το τρέχον πακέτο σας. Λαμβάνετε μία πιστωτική μονάδα για κάθε ${ i18nCurrency } που ξοδεύτηκε."
@@ -9651,6 +9588,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Μοναδικό αναγνωριστικό που δημιουργείται από τον πάροχο ταυτότητάς σας, συνήθως με τη μορφή διεύθυνσης URL που περιέχει το όνομα του παρόχου ταυτότητας (π.χ. https://idp.example.com/XXXXX)."
+      ],
+      "Unknown app": [
+        "Άγνωστη εφαρμογή"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Εφόσον δεν εξέλθετε του λογαριασμού σας, ούτε αλλάξετε τον κωδικό πρόσβασής σας, η συνεδρία σας θα παραμείνει ενεργή. Οι συνεδρίες λήγουν μετά από 60 ημέρες αδράνειας."
@@ -9718,9 +9658,6 @@
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Χρησιμοποιήστε μια υπάρχουσα διεύθυνση ηλεκτρονικού ταχυδρομείου ή δημιουργήστε μια δωρεάν ${ protonDomain } διεύθυνση."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Χρησιμοποιήστε πολλούς λογαριασμούς ηλεκτρονικού ταχυδρομείου με το ${ MAIL_APP_NAME }. Προσθέστε μια νέα διεύθυνση ${ BRAND_NAME } ή συνδέστε έναν άλλο λογαριασμό ηλεκτρονικού ταχυδρομείου για να διαχειρίζεστε τα πάντα από ένα εισερχόμενο φάκελο."
-      ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Χρησιμοποιείστε τον βέλτιστο διακομιστή για το τρέχον φορτίο και θέση: ${ formattedBestServerName }"
       ],
@@ -9772,6 +9709,9 @@
       "Version number successfully copied to clipboard": [
         "Ο αριθμός έκδοσης αντιγράφηκε με επιτυχία στο πρόχειρο"
       ],
+      "View request": [
+        "Προβολή αίτησης"
+      ],
       "View VPN session details for your organization.": [
         "Δείτε τις λεπτομέρειες της περιόδου λειτουργίας VPN για τον οργανισμό σας."
       ],
@@ -9783,6 +9723,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN με αποκλειστικούς διακομιστές και διευθύνσεις IP"
+      ],
+      "Waiting for your approval…": [
+        "Αναμονή για την έγκρισή σας…"
       ],
       "Want to learn more?": [
         "Θέλετε να μάθετε περισσότερα;"
@@ -10138,9 +10081,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "Δεν θα μπορείτε να ανακτήσετε κλειδωμένα δεδομένα χρησιμοποιώντας τα αρχεία ανάκτησης που λάβατε. Αυτό θα απενεργοποιήσει επίσης την ανάκτηση βάσει συσκευής."
       ],
-      "You'll choose a new username": [
-        "Θα επιλέξετε ένα νέο όνομα χρήστη."
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Θα λάβετε την ανταμοιβή πίστωσης 1 μήνα αφότου ο φίλος σας εγγραφεί σε ετήσιο πλάνο και 2 μήνες αφότου εγγραφεί σε μηνιαίο πλάνο."
       ],
@@ -10153,9 +10093,6 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Στη συνέχεια, θα χρεώνεστε κάθε ${ renewCycle } μήνα στα ${ renewAmountStr }. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή.",
         "Στη συνέχεια, θα χρεώνεστε κάθε ${ renewCycle } μήνες στα ${ renewAmountStr }. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "Θα το χρησιμοποιήσετε για σύνδεση από εκεί και πέρα. Αυτή είναι η μόνη αλλαγή."
       ],
       "You're now signed in on your TV.": [
         "Έχετε συνδεθεί στην τηλεόρασή σας."
@@ -10226,9 +10163,6 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Η δωρεάν δοκιμή σας λήγει σε ${ daysRemainingText }. Κάντε εγγραφή μέσω του ${ subscribeLink } πριν από τις ${ trialEndsOnFormatted }, ώστε να διατηρήσετε τα προνόμια του ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Το Gmail σας συνδέεται με αυτή τη ${ MAIL_APP_NAME } διεύθυνση"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Οι πληροφορίες σας είναι ασφαλείς μαζί μας. Θα επικοινωνήσουμε μαζί σας μόνο όταν απαιτείται για την παροχή των υπηρεσιών μας."
@@ -10534,12 +10468,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Προσωρινά μη διαθέσιμο. Παρακαλούμε ελέγξτε ξανά αργότερα.)"
       ],
-      "0 of 1 email address available": [
-        "0 από 1 ηλεκτρονική διεύθυνση διαθέσιμη"
-      ],
-      "1 of 1 email address available": [
-        "1 από 1 ηλεκτρονική διεύθυνση διαθέσιμη"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Αποκτήστε ασφαλή πρόσβαση στο ${ PASS_APP_NAME } από το τερματικό, ιδανικό για scripting, αυτοματοποίηση και ροές εργασιών ανάπτυξης."
       ],
@@ -10678,6 +10606,9 @@
       "BTC amount": [
         "Ποσό BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Ενσωματωμένη εφαρμογή ταυτοποίησης 2FA"
+      ],
       "Calendar": [
         "Ημερολόγιο"
       ],
@@ -10791,6 +10722,9 @@
       ],
       "Current email": [
         "Τρέχουσα διεύθυνση ηλεκτρονικού ταχυδρομείου"
+      ],
+      "Current load": [
+        "Τρχων φορτίο"
       ],
       "Custom domain": [
         "Προσαρμοσμένος τομέας"
@@ -10994,9 +10928,6 @@
       "Import to:": [
         "Εισαγωγή σε:"
       ],
-      "Import your emails": [
-        "Εισαγωγή των ηλεκτρονικών μηνυμάτων σας"
-      ],
       "Include application logs in bug report": [
         "Περιλάβετε τα αρχεία καταγραφής εφαρμογής στην αναφορά σφάλματος"
       ],
@@ -11042,8 +10973,14 @@
       "Last name": [
         "Επώνυμο"
       ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
+      ],
       "Level for NetShield blocker filtering": [
         "Επίπεδο φίλτρου φραγής NetShield"
+      ],
+      "Load of ${ ip }": [
+        "Φορτίο του ${ ip }"
       ],
       "Login restrictions": [
         "Περιορισμοί σύνδεσης"
@@ -11333,9 +11270,6 @@
       "Select an identity provider to start": [
         "Επιλέξτε μια υπηρεσία ταυτοποίησης για να ξεκινήσετε"
       ],
-      "Select which Gmail address to connect": [
-        "Επιλέξτε ποια διεύθυνση Gmail να συνδεθεί"
-      ],
       "Send crash reports": [
         "Αποστολή αναφορών σφαλμάτων"
       ],
@@ -11570,12 +11504,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Έως"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } από ${ maxBYOEAddresses } διαθέσιμη διεύθυνση ηλεκτρονικού ταχυδρομείου",
-        "${ byoeAddressesAvailableCount } από ${ maxBYOEAddresses } διαθέσιμες διευθύνσεις ηλεκτρονικού ταχυδρομείου"
       ]
     },
     "Label for adding a new custom domain": {
@@ -12019,11 +11947,13 @@
       "5x Plus usage": [
         "5 φορές περισσότερη χρήση"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Πρόσβαση σε API, με πίστωση ${ credit } ανά μήνα"
+      "API access, with ${ credits } credit a month": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις τον μήνα"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Πρόσβαση σε API, με πίστωση ${ credit } ανά μήνα για κάθε χρήστη"
+      "API access, with ${ credits } credit a month per user": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση ανά χρήστη τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις ανά χρήστη τον μήνα"
       ],
       "Everything in Basic, and:": [
         "Τα πάντα στο Basic, και:"
@@ -13038,6 +12968,9 @@
       "Unlimited folders, labels, and filters": [
         "Απεριόριστοι φάκελοι, ετικέτες και φίλτρα"
       ],
+      "Unlimited items": [
+        "Απεριόριστα στοιχεία"
+      ],
       "Unlimited labels": [
         "Απεριόριστες ετικέτες"
       ],
@@ -13217,6 +13150,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Απεριόριστο απόρρητο και περισσότερο χώρο αποθήκευσης για έως και 2 άτομα."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Απολαμβάνετε μια προνομιακή τιμή σε τουλάχιστον μία από τις συνδρομές σας. Εάν διαγράψετε τον λογαριασμό σας, θα χάσετε όλες τις προνομιακές τιμές, οι οποίες δε θα είναι διαθέσιμες εάν δημιουργήσετε νέο λογαριασμό."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Απολαμβάνετε μια τιμή προσφοράς στο τρέχον πλάνο σας. Αν διαγράψετε τον λογαριασμό σας, θα χάσετε την τιμή προσφοράς και δε θα είναι διαθέσιμη αν δημιουργήσετε νέο λογαριασμό."
@@ -14780,6 +14716,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Κάτι πήγε στραβά. Η επαλήθευση του ${ IDEAL_WERO_BRAND_NAME } απέτυχε."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Κάτι πήγε στραβά. Η επαλήθευση του Google Pay απέτυχε."
       ]
@@ -15263,11 +15202,17 @@
       "Check your access to your recovery options": [
         "Ελέγξτε την πρόσβασή σας στις επιλογές ανάκτησης"
       ],
+      "Complete recovery setup": [
+        "Ολοκλήρωση της ρύθμισης αποκατάστασης"
+      ],
       "Critical": [
         "Κρίσιμο"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "Μην κλειδωθείτε έξω από τον ${ BRAND_NAME } Λογαριασμό σας"
+      ],
+      "Excellent recovery setup": [
+        "Εξαιρετική διάταξη ανάκτησης"
       ],
       "How you increased your account protection": [
         "Πώς αυξήσατε την προστασία του λογαριασμού σας"
@@ -15275,8 +15220,14 @@
       "Inactive recovery options": [
         "Ανενεργές επιλογές ανάκτησης"
       ],
+      "Incomplete recovery setup": [
+        "Ελλιπής ρύθμιση αποκατάστασης"
+      ],
       "Maximum": [
         "Μέγιστο"
+      ],
+      "No recovery options": [
+        "Δεν υπάρχουν επιλογές ανάκτησης"
       ],
       "Partial": [
         "Μερική"
@@ -15293,11 +15244,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Βαθμολογία: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Στέρεη διάταξη αποκατάστασης"
+      ],
       "Strong": [
         "Ισχυρό"
       ],
       "Take precautions to avoid losing access": [
         "Λάβετε προφυλάξεις για να μη χάσετε την πρόσβαση"
+      ],
+      "Unsafe recovery setup": [
+        "Μη ασφαλής διάταξη ανάκτησης"
       ],
       "Weak": [
         "Ασθενής"
@@ -16039,11 +15996,11 @@
       "Sign in wasn't successfully completed.": [
         "Η είσοδος δεν ολοκληρώθηκε με επιτυχία."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Η σύνδεση μέσω SSO δεν είναι διαθέσιμη για το **${ email }**. Βεβαιωθείτε ότι η κυριότητα του **${ domainName }** παραμένει επαληθευμένη και ότι το πλάνο σας περιλαμβάνει SSO, και στη συνέχεια δοκιμάστε ξανά."
+      ],
       "Something went wrong": [
         "Κάτι πήγε στραβά"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Η διεύθυνση **${ email }** υπάρχει ήδη ως χρήστης ${ BRAND_NAME }. Παρακαλούμε εισάγετε μια διεύθυνση ηλεκτρονικού ταχυδρομείου χρήστη από την υπηρεσία ταυτοποίησής σας."
       ]
     },
     "saml: Info": {
@@ -16058,6 +16015,9 @@
       ],
       "Test in progress...": [
         "Δοκιμή σε εξέλιξη..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Για να ελέγξετε τη διαμόρφωση SAML, πρέπει να επαληθεύσετε την κυριότητα του τομέα **${ domainName }**. Αυτή η επαλήθευση ενδέχεται να διαρκέσει έως και μία ώρα."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Λάβαμε μια έγκυρη απάντηση SAML από τον πάροχο ταυτότητάς σας. Η SSO είναι ενεργοποιημένη για τον οργανισμό σας."
@@ -17516,6 +17476,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Για το Apple App Store: συνδεθείτε στον λογαριασμό σας στο Apple App Store και, στη συνέχεια, επιλέξτε ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Για το Google Play: συνδεθείτε στον λογαριασμό σας στο Play Store και, στη συνέχεια, πατήστε ${ subscriptions }."
+      ],
       "Got it": [
         "Το κατάλαβα"
       ],
@@ -17528,6 +17494,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Διαχείριση της συνδρομής σας στο ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Διαχειριστείτε τις συνδρομές σας στο Google Play και στο Apple App Store"
+      ],
       "Subscriptions": [
         "Συνδρομές"
       ],
@@ -17536,6 +17505,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Το πλάνο σας αγοράστηκε χρησιμοποιώντας μια εφαρμογή iOS. Επομένως, για να κάνετε αλλαγές στο πλάνο σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Τα πλάνα σας αγοράστηκαν μέσω των εφαρμογών για Android και iOS. Επομένως, για να κάνετε αλλαγές στα πλάνα σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο κατάστημα που χρησιμοποιήσατε για το κάθε πλάνο."
       ]
     },
     "subscription downgrading info": {
@@ -17899,9 +17871,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Το σύστημά μας δεν θα σας χρεώνει πλέον αυτόματα χρησιμοποιώντας αυτόν τον τρόπο πληρωμής, αλλά η συνδρομή σας θα εξακολουθεί να ανανεώνεται στο τέλος του κύκλου χρέωσης. Εάν θέλετε να υποβαθμίσετε ή να αλλάξετε τη συνδρομή σας, πρέπει να το κάνετε μόνοι σας πριν από το τέλος της περιόδου χρέωσης. Επιπλέον, εάν ξεχάσετε να πραγματοποιήσετε μια μη αυτόματη πληρωμή και η αυτόματη πληρωμή είναι απενεργοποιημένη για όλους τους τρόπους πληρωμής, ενδέχεται να υποβαθμίσουμε αυτόματα τον λογαριασμό σας, γεγονός που θα οδηγήσει στην απώλεια πολλών δυνατοτήτων."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Το σύστημά μας δεν θα σας χρεώνει πλέον αυτόματα χρησιμοποιώντας αυτόν τον τρόπο πληρωμής, αλλά η συνδρομή σας θα εξακολουθεί να ανανεώνεται στο τέλος του κύκλου χρέωσης. Εάν θέλετε να υποβαθμίσετε ή να αλλάξετε τη συνδρομή σας, πρέπει να το κάνετε μόνοι σας πριν από το τέλος της περιόδου χρέωσης. Δεν μπορούμε να σας υποβαθμίσουμε αυτόματα, επειδή εάν υπερβαίνετε το όριο χώρου αποθήκευσης δωρεάν πλάνου ή χρησιμοποιείτε άλλες δυνατότητες επί πληρωμή, δεν μπορούμε να διαγράψουμε αυτόματα αρχεία, email ή άλλα δεδομένα για εσάς. Εάν απενεργοποιήσετε την αυτόματη πληρωμή, θυμηθείτε να πληρώσετε το επόμενο τιμολόγιο συνδρομής πριν από την ημερομηνία λήξης, για να αποτρέψετε την αναστολή λογαριασμού."
       ]
     },
     "Subscription saving": {
@@ -18607,9 +18576,6 @@
       "Amount due": [
         "Οφειλόμενο ποσό"
       ],
-      "An address for each role": [
-        "Μια διεύθυνση για κάθε ρόλο"
-      ],
       "App": [
         "Εφαρμογή"
       ],
@@ -18640,6 +18606,9 @@
       "Are you sure?": [
         "Είστε σίγουρος/η;"
       ],
+      "Are you trying to sign in?": [
+        "Προσπαθείτε να συνδεθείτε;"
+      ],
       "Ask your emergency contacts for help": [
         "Ζητήστε βοήθεια από τις επαφές έκτακτης ανάγκης που έχετε στη διάθεσή σας."
       ],
@@ -18657,9 +18626,6 @@
       ],
       "Bring ${ BRAND_NAME } to Work. Earn credits.": [
         "Φέρτε το ${ BRAND_NAME } στη δουλειά σας. Κερδίστε πόντους."
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Φέρτε το Gmail σας στο ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Έχετε πρόσβαση στη συνεδρία σας μέσω του προγράμματος περιήγησης;"
@@ -18735,9 +18701,6 @@
       ],
       "Confirm": [
         "Επιβεβαίωση"
-      ],
-      "Connect a Gmail address": [
-        "Συνδέστε μια διεύθυνση Gmail"
       ],
       "Connect apps and devices": [
         "Σύνδεση εφαρμογών και συσκευών"
@@ -19150,9 +19113,6 @@
       "Groups": [
         "Ομάδες"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Προσοχή: Αυτό το Gmail είναι συνδεδεμένο με έναν άλλο λογαριασμό ${ BRAND_NAME }"
-      ],
       "Help and feedback": [
         "Βοήθεια και σχόλια"
       ],
@@ -19173,6 +19133,9 @@
       ],
       "How did you find out about us?": [
         "Πώς μάθατε για εμάς;"
+      ],
+      "How to approve this session": [
+        "Πώς να εγκρίνετε αυτή τη συνεδρία"
       ],
       "How to choose a good logo": [
         "Πώς να επιλέξετε ένα καλό λογότυπο"
@@ -19424,9 +19387,6 @@
       "Remove email": [
         "Αφαίρεση email"
       ],
-      "Remove forwarding address": [
-        "Κατάργηση διεύθυνσης προώθησης"
-      ],
       "Remove recovery phone number": [
         "Κατάργηση αριθμού τηλεφώνου ανάκτησης"
       ],
@@ -19508,9 +19468,6 @@
       "Select contact group": [
         "Επιλογή ομάδας επαφών"
       ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Αποστολή και λήψη Gmail χρησιμοποιώντας ${ MAIL_APP_NAME }"
-      ],
       "Send email reminders?": [
         "Αποστολή υπενθυμίσεων μέσω email;"
       ],
@@ -19573,6 +19530,9 @@
       ],
       "Sign out": [
         "Αποσύνδεση"
+      ],
+      "Sign-in blocked": [
+        "Η σύνδεση αποκλείστηκε"
       ],
       "Sign-in protection": [
         "Προστασία σύνδεσης"

@@ -196,12 +196,6 @@
       "Continue": [
         "გაგრძელება"
       ],
-      "Continue without camera": [
-        "გაგრძელება კამერის გარეშე"
-      ],
-      "Continue without microphone": [
-        "გაგრძელება მიკროფონის გარეშე"
-      ],
       "Copy address": [
         "მისამართის კოპირება"
       ],
@@ -635,6 +629,9 @@
       ],
       "Verify account": [
         "ანგარიშის გადამოწმება"
+      ],
+      "View": [
+        "ნახვა"
       ],
       "View invoice": [
         "ინვოისის ნახვა"
@@ -1772,9 +1769,6 @@
       "Not a valid number": [
         "არასწორი ნომერი"
       ],
-      "Organization key is not decrypted": [
-        "ორგანიზაციის გასაღები გაშიფრული არაა"
-      ],
       "Passwords do not match": [
         "პაროლები არ ემთხვევა"
       ],
@@ -2089,12 +2083,6 @@
       "Chat with everyone": [
         "დაელალაპარაკეთ ყველას"
       ],
-      "Check your system settings to make sure that a camera is available.": [
-        "შეამოწმეთ თქვენი სისტემური პარამეტრები, რომ დარწმუნდეთ, რომ კამერა ხელმისაწვდომია."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "შეამოწმეთ თქვენი სისტემური პარამეტრები, რომ დარწმუნდეთ, რომ მიკროფონი ხელმისაწვდომია."
-      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "დააწკაპუნეთ \"ახალი კოდის გამოთხოვნაზე\" და თქვენ ${ strong }-ზე ახალი კოდი გამოგეგზავნებათ. თუ ტელეფონის ეს ნომერი არასწორია, ჩაასწორეთ ის."
       ],
@@ -2362,9 +2350,6 @@
       "Only meetings you created appear here": [
         "აქ გამოჩნდება, მხოლოდ, ის შეხვედრები, რომლებიც თქვენ შექმენით"
       ],
-      "Open external link": [
-        "გარე ბმულის გახსნა"
-      ],
       "Other accounts": [
         "სხვა ანგარიშები"
       ],
@@ -2587,9 +2572,6 @@
       "You can now return to the application to continue": [
         "ახლა გასაგრძელებლად შეგიძლიათ, აპლიკაციაზე დაბრუნდეთ"
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "თქვენ ჯერ კიდევ შეგიზლიათ, გამორთოთ მიკროფონი და კამერა ნებისმიერ დროს შეხვედრის მიმდინარეობისას"
-      ],
       "You left the meeting": [
         "თქვენ დატოვეთ შეხვედრა"
       ],
@@ -2619,9 +2601,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "თქვენი ტელეფონის ნომერი, მხოლოდ, ერთხელ, შესამოწმებლად იქნება გამოყენებული."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "თქვენ აპირებთ ბმულის გახსნას ახალ ჩანართში. გაგრძელებამდე დარწმუნდით, რომ ენდობით ვებსაიტს."
       ]
     },
     "Label": {
@@ -2975,14 +2954,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "არა-კონფიდენციალური მომხმარებლები შეიძლება, ადმინისტრატორამდე ასწიოთ, თუ მათ გასაღებები მორგებული აქვთ"
+      ],
       "Organization key does not exist.": [
         "ორგანიზაციის გასაღები არ არსებობს."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "ადმინისტრატორის უფლებების მისაცემად, ორგანიზაციის გასაღები აუცილებლად გააქტივებული უნდა იყოს"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "წვდომა აკრძალულია. ადმინისტრატორის პრივილეგიები შეზღუდულია."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "კონფიდენციალურ მომხმარებლებს შეგიძლიათ, ადმინისტრატორის უფლებები მიანიჭოთ, როცა სისტემაში პირველად შევლენ"
+      ],
       "The organization key must be activated first.": [
         "ჯერ საჭიროა ორგანიზაციის გასაღების აქტივაცია."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "ახალი ორგანიზაციის გასაღების გენერაციამდე ყველა ჯგუფი უნდა წაშალოთ"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "ორგანიზაციის ახალი გასაღების გენერაციამდე საჭიროა ყველა მომხმარებლის პრივატიაზაცია"
       ],
       "You need access to the organization key to perform this operation.": [
         "ოპერაციის შესასრულებლად ორგანიზაციის გასაღებთან წვდომა გჭირდებათ."
@@ -3402,6 +3396,16 @@
       ],
       "You can generate a new meeting link once per day.": [
         "ახალი შეხვედრის ბმულის გენერირება დღეში მხოლოდ ერთხელ შეგიძლიათ."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "ადმინებს კონფიდენციალური მომხმარებლების მონაცემებთაან წვდომა არ აქვთ და ვერც მათ პაროლს ჩამოყრიან."
+      ]
+    },
+    "user_modal": {
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "თქვენ შეძლებთ როლების მინიჭებას მას შემდეგ, რაც მომხმარებელი მიიღებს მოწვევას."
       ]
     },
     "Validation": {

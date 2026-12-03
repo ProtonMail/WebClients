@@ -967,6 +967,9 @@
       "Move": [
         "Verplaatsen"
       ],
+      "Move ${ LUMO_SHORT_APP_NAME } to the left": [
+        "Verplaats ${ LUMO_SHORT_APP_NAME } naar links"
+      ],
       "Move all to archive": [
         "Alles naar het Archief verplaatsen"
       ],
@@ -1071,6 +1074,9 @@
       ],
       "Open debug menu": [
         "Open het foutopsporingsmenu"
+      ],
+      "Open Mailing lists": [
+        "Open Mailinglijsten"
       ],
       "Open navigation": [
         "Navigatie openen"
@@ -1266,6 +1272,9 @@
       ],
       "Save": [
         "Opslaan"
+      ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "Sla ${ name } op in ${ DRIVE_APP_NAME }"
       ],
       "Saving${ ellipsis }": [
         "Opslaan${ ellipsis }"
@@ -1603,6 +1612,10 @@
       "Unsubscribe": [
         "Afmelden"
       ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Afmelden van ${ selectedCount }",
+        "Afmelden van ${ selectedCount }"
+      ],
       "Unsubscribed": [
         "Afgemeld"
       ],
@@ -1734,6 +1747,9 @@
       ],
       "Yes, I'll attend": [
         "Ja, ik zal deelnemen"
+      ],
+      "Yes, it was me": [
+        "Ja, ik was het"
       ],
       "Yes, organize it": [
         "Ja, organiseer het"
@@ -1897,6 +1913,9 @@
       ],
       "Domains": [
         "Domeinen"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
       ],
       "Servers": [
         "Servers"
@@ -4232,11 +4251,17 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Het lijkt erop dat de contactenlijst die u importeert enkele groepen bevat. Bekijk hoe deze groepen moeten worden geïmporteerd."
       ],
+      "Let people book time with you directly from your emails, without the back and forth.": [
+        "Zorg ervoor dat mensen rechtstreeks vanuit uw e-mails een afspraak met u kunnen maken, zonder het heen-en-weer sturen."
+      ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Hiermee kunt u direct vergader koppelingen toevoegen aan uw afspraak uitnodigingen."
       ],
       "Merging contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "Contactpersonen samenvoegen... Dit kan enkele minuten duren. Wanneer het proces is voltooid, kunt u dit venster sluiten."
+      ],
+      "Move emails to the right category to improve categorization.": [
+        "Verplaats e-mails naar de juiste categorie om de indeling te verbeteren."
       ],
       "New emails from ${ senderEmailAddress } and ${ otherSendersCount } other won't be delivered and will be permanently deleted.": [
         "Nieuwe e-mails van ${ senderEmailAddress } en ${ otherSendersCount } andere worden niet meer afgeleverd en zullen permanent verwijderd worden.",
@@ -4766,6 +4791,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Bedrag onder minimum (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "Er is een fout opgetreden"
+      ],
       "An error occurred while loading alias options": [
         "Er is een fout opgetreden tijdens het laden van de alias opties"
       ],
@@ -5152,9 +5180,6 @@
       "No contacts found to import": [
         "Geen contacten gevonden om te importeren"
       ],
-      "No drive found to import": [
-        "Geen drive gevonden om te importeren"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Geen e-mails gevonden om te importeren - het account heeft geen inbox"
       ],
@@ -5169,6 +5194,9 @@
       ],
       "Not a valid number": [
         "Geen geldig getal"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Er is onvoldoende opslagruimte in ${ DRIVE_SHORT_APP_NAME } om deze bijlage op te slaan. Maak ruimte vrij in ${ DRIVE_SHORT_APP_NAME } of neem contact op met uw beheerder om meer opslagruimte te krijgen."
       ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "Een van de contacten heeft geen e-mailadres: ${ noEmailsContactNamesList }",
@@ -5186,9 +5214,6 @@
       ],
       "Operation failed, try again later": [
         "Bewerking mislukt. Probeer het later opnieuw"
-      ],
-      "Organization key is not decrypted": [
-        "Organisatiesleutel is niet ontsleuteld"
       ],
       "Part of the file appears to be corrupted": [
         "Een deel van het bestand lijkt beschadigd te zijn"
@@ -5395,9 +5420,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "Er is een fout opgetreden bij het ophalen van beschikbare domeinnamen"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "Er is iets misgegaan. Sluit het venster en probeer opnieuw."
       ],
       "Something went wrong. Please try again.": [
         "Er is iets fout gegaan. Probeer het later nog eens."
@@ -6431,6 +6453,12 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
+      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
+        "Welke e-maildienst gebruikte u het meest vóór ${ MAIL_APP_NAME }?"
+      ],
       "Contacts": [
         "Contacten"
       ],
@@ -6978,10 +7006,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME }-markering"
       ],
-      "${ issues.length } issue during import:": [
-        "${ issues.length } probleem tijdens importeren:",
-        "${ issues.length } problemen tijdens importeren:"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } bevat ${ BRAND_NAME } Scribe schrijfassistent"
       ],
@@ -7077,8 +7101,9 @@
         "${ receivedMessagesCount } e-mail afgelopen maand",
         "${ receivedMessagesCount } e-mails afgelopen maand"
       ],
-      "${ remainingMinutes } minutes remaining…": [
-        "${ remainingMinutes } minuten resterend…"
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nieuwe aanmelding bij uw ${ BRAND_NAME }-account moet door u worden goedgekeurd.",
+        "${ requestCount } nieuwe aanmeldingen bij uw ${ BRAND_NAME }-account moeten door u worden goedgekeurd."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } van ${ providerCalendars.length } agenda",
@@ -7153,6 +7178,9 @@
       "(No Recipient)": [
         "(Geen Ontvanger)"
       ],
+      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
+        "**${ emailAddress }** wordt ook gebruikt om in te loggen op een apart ${ BRAND_NAME }-account, buiten ${ MAIL_APP_NAME } om."
+      ],
       "**${ total }** result found in ${ labelName }": [
         "**${ total }** resultaat gevonden in ${ labelName }",
         "**${ total }** resultaten gevonden in ${ labelName }"
@@ -7204,6 +7232,10 @@
       ],
       "Account successfully updated": [
         "Account succesvol bijgewerkt"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Activeer ${ MAIL_APP_NAME } om e-mails te ontvangen op ${ count } van uw domeinen.",
+        "Activeer ${ MAIL_APP_NAME } om e-mails te ontvangen op ${ count } van uw domeinen."
       ],
       "Activation in progress": [
         "Activatie in voortgang"
@@ -7408,6 +7440,9 @@
       ],
       "Balance from your previous subscription": [
         "Balans van uw vorige abonnement"
+      ],
+      "Based only on which emails you've opened.": [
+        "Alleen op basis van de e-mails die u heeft geopend."
       ],
       "Basic navigation and actions remain available regardless of keyboard shortcuts being active or not in the settings.": [
         "Basisnavigatie en -acties blijven beschikbaar, ongeacht de sneltoetsen die actief zijn of niet in de instellingen."
@@ -7632,6 +7667,9 @@
       ],
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy logo"
+      ],
+      "Dismiss": [
+        "Negeren"
       ],
       "Do you remember your password?": [
         "Weet u uw wachtwoord nog?"
@@ -7880,10 +7918,6 @@
         "${ count } contact gevonden",
         "${ count } contacten gevonden"
       ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "Er is een actieve gecodeerde zoekindex gevonden met ${ oldIndexSize } bericht.",
-        "Er is een actieve gecodeerde zoekindex gevonden met ${ oldIndexSize } berichten."
-      ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "Gratis te proberen voor ${ ASSISTANT_TRIAL_TIME_DAYS } dag",
         "Gratis te proberen voor ${ ASSISTANT_TRIAL_TIME_DAYS } dagen"
@@ -7922,6 +7956,9 @@
       "Here is my availability:": [
         "Hier is mijn beschikbaarheid:"
       ],
+      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hé Lumo, kijk eens wat ik het meest in mijn inbox krijg, en naar de mappen en filters die ik al heb, en doe dan een voorstel om het overzichtelijk te houden: wat er veranderd moet worden aan de huidige mappen en filters, en of er iets nieuws is dat de moeite waard is om toe te voegen. Leg me eerst het plan uit, en verander niets voordat ik ja zeg."
+      ],
       "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
         "Hey Lumo, ik ga weg en wil een afwezigheidsbericht instellen. Vraag me naar de data en wat er op moet staan, en laat me dan het bericht zien voordat u het aanzet."
       ],
@@ -7936,6 +7973,9 @@
       ],
       "How hide-my-email aliases works": [
         "Hoe Hide-my-email-aliassen werken"
+      ],
+      "I'll look at what you get most of and the folders and filters you already have, then suggest what to improve and what's missing. Nothing moves until you say so.": [
+        "Ik bekijk wat u het meest ontvangt en welke mappen en filters u al heeft, en doe vervolgens suggesties voor verbeteringen en wat er nog ontbreekt. Er gebeurt niets totdat u daar toestemming voor geeft."
       ],
       "I'm sending this message to a non-${ MAIL_APP_NAME } user.": [
         "Ik verzend dit bericht naar een niet-${ MAIL_APP_NAME }-gebruiker."
@@ -7982,9 +8022,6 @@
       ],
       "Import in progress": [
         "Bezig met importeren"
-      ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "Importeren wordt uitgevoerd. U kunt dit dialoogvenster sluiten terwijl het actief is en er later op terugkomen. Sluit het tabblad echter niet."
       ],
       "Import mailbox": [
         "Mailbox importeren"
@@ -8214,6 +8251,9 @@
       "Move here": [
         "Hierheen verplaatsen"
       ],
+      "Move their past emails to Archive. You can still search them.": [
+        "Verplaats hun eerdere e-mails naar het archief. U kunt ze nog steeds doorzoeken."
+      ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
         "Benoem uw nieuwe map en selecteer de bovenliggende map waarin u deze wilt plaatsen. Als u geen bovenliggende map selecteert, wordt deze als hoofdmap gemaakt."
       ],
@@ -8228,6 +8268,9 @@
       ],
       "No action selected": [
         "Geen actie geselecteerd"
+      ],
+      "No booking pages yet": [
+        "Nog geen boekingspagina's"
       ],
       "No change will be made to the selected emails": [
         "Er zal geen wijziging worden aangebracht aan de geselecteerde e-mails."
@@ -8297,9 +8340,6 @@
       ],
       "Not connected": [
         "Niet verbonden"
-      ],
-      "Not found in the encrypted search index.": [
-        "Niet gevonden in de gecodeerde zoekindex."
       ],
       "Not found in the foundation-search index.": [
         "Niet gevonden in de basis zoekindex."
@@ -8457,6 +8497,9 @@
       ],
       "Preferences updated": [
         "Voorkeuren bijgewerkt"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Druk op ${ shortcut } om ${ MAIL_APP_NAME } binnen één klik beschikbaar te hebben."
       ],
       "Preview failed to be loaded": [
         "Voorvertoning kon niet worden geladen"
@@ -8736,6 +8779,9 @@
       "Show original message": [
         "Toon origineel bericht"
       ],
+      "Sign-in approved": [
+        "Inloggen goedgekeurd"
+      ],
       "Snooze emails": [
         "E-mails snoozen"
       ],
@@ -8762,9 +8808,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Sorry, dit bericht bestaat niet of is al verlopen."
-      ],
-      "Source document in encrypted search index": [
-        "Brondocument in gecodeerde zoekindex"
       ],
       "Star emails": [
         "E-mail favoriet maken"
@@ -8815,6 +8858,9 @@
       "Surveillance": [
         "Surveillance"
       ],
+      "Survey answers are not end-to-end encrypted, please do not share any sensitive information.": [
+        "De antwoorden op de enquête zijn niet end-to-end versleuteld, deel daarom geen gevoelige informatie."
+      ],
       "Symbols (#$&)": [
         "Symbolen (#$&)"
       ],
@@ -8841,6 +8887,10 @@
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "Bedankt voor uw abonnement. Veilig browsen begint nu."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Dat zijn ongeveer ${ emailCount } e-mail minder per maand, en eerdere e-mails blijven hier staan.",
+        "Dat zijn ongeveer ${ emailCount } e-mails minder per maand, en eerdere e-mails blijven hier staan."
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "Het opgestelde concept gaat verloren als u de pagina verlaat."
@@ -9268,6 +9318,9 @@
       "Version number successfully copied to clipboard": [
         "Versienummer succesvol gekopieerd naar klembord"
       ],
+      "View request": [
+        "Bekijk aanmelding"
+      ],
       "Visa Secure logo": [
         "Visa Secure logo"
       ],
@@ -9282,6 +9335,10 @@
       ],
       "We blocked the following advertisers and organizations from seeing when you open this email, what device you’re using, and where you’re located.": [
         "We hebben de volgende adverteerders en organisaties geblokkeerd zodat ze niet kunnen zien dat u deze e-mail hebt geopend, welk apparaat u gebruikt en waar u bent."
+      ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "We hebben ${ count } nieuwsbrief geïmporteerd en deze per afzender gegroepeerd. Bekijk hoe vaak elke afzender u e-mails stuurt en beslis vervolgens met één klik of u de nieuwsbrief wilt behouden, verplaatsen of u wilt afmelden.",
+        "We hebben ${ count } nieuwsbrieven geïmporteerd en deze per afzender gegroepeerd. Bekijk hoe vaak elke afzender u e-mails stuurt en beslis vervolgens met één klik of u de nieuwsbrief wilt behouden, verplaatsen of u wilt afmelden."
       ],
       "We cannot enable message content search in this browser.": [
         "We kunnen het zoeken naar berichteninhoud niet inschakelen in deze browser."
@@ -9327,6 +9384,9 @@
       ],
       "We'll send a new verification code to ${ strong }": [
         "We verzenden een nieuwe verificatiecode naar ${ strong }"
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "We hebben de nieuwsbrieven uit uw Gmail-import toegevoegd aan ‘Mailinglijsten’, gegroepeerd per afzender. Hier kunt u ze op één plek bekijken, bewaren of uitschrijven."
       ],
       "Web URL": [
         "Website (URL)"
@@ -9420,9 +9480,6 @@
       ],
       "You can either update your search query or clear it": [
         "U kunt uw zoekopdracht bewerken of wissen"
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "U kunt het importeren als een nieuwe basis zoekindex voor ontwikkelingsdoeleinden."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "U kan tot ${ MAX_CALENDARS_FREE } agenda behouden. Verwijder koppelingen naar gedeelde agenda's en ${ BRAND_NAME }-gebruikers met wie u eerder agenda's heeft gedeeld voordat u uw ${ MAIL_SHORT_APP_NAME }-abonnement annuleert.",
@@ -9547,6 +9604,10 @@
       "You won't be charged if you cancel before ${ trialEndsOnFormatted }.": [
         "U wordt niets in rekening gebracht als u annuleert voor ${ trialEndsOnFormatted }."
       ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "U ontvangt geen e-mails op ${ count } van uw domeinen totdat u ${ MAIL_APP_NAME } activeert. U kunt dit op elk moment doen via Instellingen > Domeinnamen.",
+        "U ontvangt geen e-mails op ${ count } van uw domeinen totdat u ${ MAIL_APP_NAME } activeert. U kunt dit op elk moment doen via Instellingen > Domeinnamen."
+      ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "U schreef \"${ attachmentsFoundKeyword }\", maar er is geen bijlage toegevoegd. Wilt u uw bericht toch verzenden?"
       ],
@@ -9560,6 +9621,9 @@
         "U wordt dan elke ${ renewCycle } maand voor ${ renewAmountStr } gefactureerd. U kunt op elk moment annuleren.",
         "U wordt dan elke ${ renewCycle } maanden voor ${ renewAmountStr } gefactureerd. U kunt op elk moment annuleren."
       ],
+      "You'll use it to sign in from then on. That's the only change.": [
+        "Vanaf dat moment gebruikt u deze om in te loggen. Dat is de enige verandering."
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "U heeft doorsturen ingeschakeld op ${ MAX_SYNC_PAID_USER } Gmail adres. Om een ander toe te voegen, schakel eerst een van deze uit.",
         "U heeft doorsturen ingeschakeld op ${ MAX_SYNC_PAID_USER } Gmail adressen. Schakel een van deze eerst uit om een ander adres toe te voegen."
@@ -9572,6 +9636,14 @@
       ],
       "You've reached the maximum number of booking pages available in your plan.": [
         "U heeft het maximale aantal beschikbare boekingspagina's voor uw abonnement bereikt."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "U heeft zich afgemeld van ${ unsubscribedCount } mailinglijst, eerdere e-mails blijven hier staan.",
+        "U heeft zich afgemeld van ${ unsubscribedCount } mailinglijsten, eerdere e-mails blijven hier staan."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "U heeft zich afgemeld van ${ unsubscribedCount } mailinglijst.",
+        "U heeft zich afgemeld van ${ unsubscribedCount } mailinglijsten."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Uw ${ BRAND_NAME } account is momenteel opgeschort. Na 28 dagen zullen e-mails niet meer afgeleverd worden in uw postvak-in, de deelkoppelingen van uw Drive zullen worden geblokkeerd, en u zal geen nieuwe bestanden meer kunnen opladen. Om normale diensten te hervatten dient u alle achterstallige facturen te betalen."
@@ -9611,6 +9683,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Uw Gmail verbind met dit ${ MAIL_APP_NAME } adres"
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Uw Gmail-nieuwsbrieven worden nu per afzender gegroepeerd, apart van uw persoonlijke e-mail. U kunt ze op één plek lezen, bewaren of uitschrijven."
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "Uw hardware biedt geen ondersteuning voor het uitvoeren van de schrijfassistent. Probeer het uit te voeren op servers."
@@ -10140,6 +10215,9 @@
       "BTC amount": [
         "BTC-bedrag"
       ],
+      "Built-in 2FA authenticator": [
+        "Ingebouwde 2FA-authenticator"
+      ],
       "Burst write": [
         "Burst schrijven"
       ],
@@ -10538,6 +10616,9 @@
       ],
       "Layout": [
         "Lay-out"
+      ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
       ],
       "Location": [
         "Locatie"
@@ -11272,6 +11353,9 @@
       "Pay invoice": [
         "Factuur betalen"
       ],
+      "Pay it": [
+        "Betalen"
+      ],
       "Privacy policy": [
         "Privacybeleid"
       ],
@@ -11437,9 +11521,6 @@
     "lumo_2026: feature": {
       "5x Plus usage": [
         "5 × Plus gebruik"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API toegang, met ${ credit } per maand krediet per gebruiker"
       ],
       "Everything in Free, and:": [
         "Alles in het Free Plan, en:"
@@ -12695,6 +12776,20 @@
         "Ondersteuning voor ${ n } aangepaste e-maildomeinen"
       ]
     },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } e-mail in de afgelopen 30 dagen. Niet geopend.",
+        "${ count } e-mails in de afgelopen 30 dagen. Niet geopend."
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "${ count } e-mail in de afgelopen 30 dagen. Vaak geopend.",
+        "${ count } e-mails in de afgelopen 30 dagen. Vaak geopend."
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "${ count } e-mail in de afgelopen 30 dagen. Soms geopend.",
+        "${ count } e-mails in de afgelopen 30 dagen. Soms geopend."
+      ]
+    },
     "ngc_access_banner: info": {
       "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
         "U heeft nu toegang tot de nieuwe ${ CALENDAR_APP_NAME }. ${ link }"
@@ -13013,6 +13108,15 @@
       "Next": [
         "Volgende"
       ],
+      "None, this is my first email": [
+        "Geen, dit is mijn eerste e-mail"
+      ],
+      "Others (tell us)": [
+        "Overige (laat het ons weten)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook of Hotmail"
+      ],
       "Protection from trackers": [
         "Bescherming van trackers"
       ],
@@ -13039,6 +13143,9 @@
       ],
       "You are all set!": [
         "U bent helemaal klaar!"
+      ],
+      "You can change this anytime in settings.": [
+        "U kunt dit op elk moment in de instellingen wijzigen."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Uw domein ${ domain } en ${ subscriptionName } abonnement zijn klaar voor gebruik."
@@ -13079,6 +13186,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " bezoek ons ${ helpCenterLink } of ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
       ],
       "Add a payment method": [
         "Voeg een betaalmethode toe"
@@ -14611,6 +14721,9 @@
       ],
       "Snooze ${ emails }": [
         "${ emails } snoozen"
+      ],
+      "Snooze ${ emails } until ${ wakeTime }": [
+        "Snooze ${ emails } tot ${ wakeTime }"
       ]
     },
     "Snooze message": {
@@ -14829,6 +14942,9 @@
       ],
       "Email tracking protection": [
         "Bescherming tegen e-mailtracking"
+      ],
+      "Keep your inbox this tidy": [
+        "Houd uw inbox zo overzichtelijk"
       ],
       "Schedule send": [
         "Gepland versturen"
@@ -15382,9 +15498,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Ons systeem zal u niet langer automatisch aanrekenen met deze betalingsmethode, maar uw abonnement zal nog steeds vernieuwen op het einde van de facturatieperiode. Als u wilt downgraden of uw abonnement wilt wijzigen, moet u dit nog steeds zelf doen vóór het einde van de facturatieperiode. Aanvullend, als u vergeet om een manuele betaling uit te voeren en automatisch betalen uitgeschakeld is voor alle betaalmethodes, wordt uw account mogelijk gedowngraded, wat zal leiden tot het verliezen van veel functies."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Ons systeem zal u niet langer automatisch aanrekenen met deze betalingsmethode, maar uw abonnement zal nog steeds vernieuwen op het einde van de facturatieperiode. Als u wilt downgraden of uw abonnement wilt wijzigen, moet u dit nog steeds zelf doen vóór het einde van de facturatieperiode. We kunnen u niet downgraden, omdat we bestanden, e-mails en andere date niet automatisch kunnen verwijderen indien de gratis opslagruimte wordt overschreden of u gebruik maakt van andere betalende functies. Als u automatische betaling uitschakelt, mag u niet vergeten om uw volgende abonnementsfactuur te betalen voordat de vervaldatum wordt bereikt om te vermijden dat uw account wordt geschorst."
       ]
     },
     "Subscription saving": {
@@ -16017,6 +16130,9 @@
       ],
       "Are you sure?": [
         "Weet u het zeker?"
+      ],
+      "Are you trying to sign in?": [
+        "Probeert u zich in te loggen?"
       ],
       "Attachments": [
         "Bijlagen"
@@ -16802,6 +16918,9 @@
       "Settings": [
         "Instellingen"
       ],
+      "Share your availability": [
+        "Deel uw beschikbaarheid"
+      ],
       "Share your calendar with your team": [
         "Deel uw agenda met uw team"
       ],
@@ -16813,6 +16932,9 @@
       ],
       "Sign out": [
         "Uitloggen"
+      ],
+      "Sign-in blocked": [
+        "Inloggen geblokkeerd"
       ],
       "Simplify email distribution": [
         "Vereenvoudig de e-maildistributie"
@@ -17410,6 +17532,9 @@
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
         "Verificatie van de bijlage is mislukt.\nU kunt deze bijlage nog steeds downloaden, maar het kan zijn veranderd.",
         "Sommige handtekeningen van de bijlagen zijn niet geverifieerd.\nU kunt deze bijlagen nog steeds downloaden, maar ze kunnen eventueel zijn gewijzigd."
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "De handtekening van de bijlage is niet geverifieerd. U kunt het bestand nog steeds opslaan in ${ DRIVE_APP_NAME }, maar het is mogelijk dat ermee is geknoeid."
       ],
       "The contact data is corrupted and cannot be displayed.": [
         "De gegevens van de contactpersoon zijn beschadigd en kunnen niet worden weergegeven."

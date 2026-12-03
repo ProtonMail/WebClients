@@ -430,9 +430,6 @@
       "Choose my own password": [
         "나만의 비밀번호 선택"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "${ BRAND_NAME }주소 얻기"
-      ],
       "Claim it": [
         "수령하기"
       ],
@@ -481,14 +478,8 @@
       "Connect apps and devices": [
         "앱 및 장치 연결하기"
       ],
-      "Connect Gmail address": [
-        "Gmail 주소 연결"
-      ],
       "Connect to video conferencing": [
         "화상 회의에 연결하기"
-      ],
-      "Connect your email": [
-        "이메일 연결하기"
       ],
       "Connected": [
         "연결됨"
@@ -820,9 +811,6 @@
       "Get more": [
         "더 많이 얻기"
       ],
-      "Get more addresses": [
-        "더 많은 주소 얻기"
-      ],
       "Get more licenses": [
         "추가 라이선스 구매"
       ],
@@ -1044,12 +1032,6 @@
       ],
       "Or": [
         "또는"
-      ],
-      "Or remove forwarding address": [
-        "혹은 포워딩 주소 삭제"
-      ],
-      "Or use a different Gmail address": [
-        "또는 다른 Gmail 주소를 사용하기"
       ],
       "Organization": [
         "조직"
@@ -1321,9 +1303,6 @@
       "Set up account recovery": [
         "계정 복구 설정"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Gmail에서 자동 가져오기 설정"
-      ],
       "Set up email forwarding": [
         "이메일 가져오기 설정"
       ],
@@ -1374,9 +1353,6 @@
       ],
       "Signing in": [
         "로그인 중"
-      ],
-      "Skip": [
-        "건너뛰기"
       ],
       "Skip to main content": [
         "본문으로 건너뛰기"
@@ -1534,9 +1510,6 @@
       "Use recovery code": [
         "복구 코드 사용"
       ],
-      "Use this Gmail address": [
-        "이 Gmail 주소 사용"
-      ],
       "Use your current email instead": [
         "대신 현재 이메일 주소 사용하기"
       ],
@@ -1578,9 +1551,6 @@
       ],
       "View all reports": [
         "모든 보고서 확인하기"
-      ],
-      "View guide": [
-        "가이드 보기"
       ],
       "View invoice": [
         "청구서 보기"
@@ -1887,26 +1857,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "이 인증서를 사용하는 모든 라우터와 클라이언트의 연결이 끊어집니다."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "${ nameToDisplay }님의 받은 편지함"
-      ],
-      "5 trackers removed": [
-        "5개 트래커 삭제됨"
-      ],
-      "Auto forwarded": [
-        "자동 포워딩"
-      ],
-      "Email received": [
-        "이메일 수신됨"
-      ],
-      "Encrypted": [
-        "암호화됨"
-      ],
-      "New email": [
-        "새로운 이메일"
       ]
     },
     "Assistant toggle": {
@@ -3765,9 +3715,6 @@
       "Available storage: ${ storageText }": [
         "사용 가능한 저장공간: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Google의 염탐 가능성을 차단하세요. Gmail은 사용자가 ${ MAIL_APP_NAME }에서 무엇을 하는지 볼 수 없습니다."
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "다른 서비스 제공자로부터 회원님의 이매일, 캘린더 이벤트 및 연락처를 가져올 수 있습니다."
       ],
@@ -3858,9 +3805,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "불러올 연락처가 그룹을 포함하는 것 같습니다. 이 그룹들을 어떻게 불러올지 확인해 주세요."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "내 삶의 다른 부분을 분리하고 받은 편지함을 추가 주소로 정리하세요."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "웹, iOS, 안드로이드, Windows, Mac 및 Linux 전용 앱으로 회원님의 팀을 언제 어디서나 안전하게 유지하세요."
       ],
@@ -3873,9 +3817,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "대부분의 문제는 단계별 가이드를 통해 몇 분 안에 해결할 수 있습니다."
       ],
-      "No ads. No trackers": [
-        "광고 없음. 트래커 없음"
-      ],
       "No one in your organization can connect to shared servers.": [
         "조직 내에 공유된 서버에 연결할 수 있는 구성원이 없습니다."
       ],
@@ -3887,9 +3828,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "연결이 해제되면 더 이상 ${ BRAND_NAME }에서 ${ address.Email }으로 이메일을 보내거나 받을 수 없습니다. 이 주소로 전송된 이메일은 계속 Gmail로 전달되지만, ${ MAIL_APP_NAME }에는 오지 않습니다"
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME } 안에서 Gmail을 읽고, 답장하고 관리하세요."
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "모든 사용자의 계정을 설정하며 ${ BRAND_NAME }에 가입하도록 초대합니다."
@@ -3905,12 +3843,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "권한이 사라졌거나 비밀번호가 바뀌었을 때 일어날 수 있습니다."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "새로운 Gmail 주소를 연결하려면, ${ BRAND_NAME }로 전달되는 기존 Gmail 주소를 삭제하세요."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "최대 ${ MAX_SYNC_PAID_USER }개의 Gmail 주소를 연결하려면 ${ planName }로 업그레이드하세요."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "${ BRAND_NAME }에서 Gmail 메시지를 계속 송수신 하려면, 계정을 다시 연결해주세요."
@@ -3945,20 +3877,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "새 메시지를 위한 공간을 확보하기 위해 저장공간의 80%를 사용하면 불러오기가 일시정지됩니다."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Gmail로부터 기존 이메일을 불러오고 새로운 메시지는 전달 받아 동기화할 수 있습니다."
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Gmail에서 회원님의 이메일을 불러오기 시작했습니다. 완료되면 알려드리겠습니다."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "떠나시는 모습을 보니 아쉽네요. 잠시 시간을 내어주셔서 취소하시려는 이유에 대해 알려주시면 정말 감사하겠습니다. 회원님의 소중한 의견은 ${ BRAND_NAME }을 모든 사용자에게 더 나은 서비스로 만드는 데 있어서 큰 도움이 됩니다."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "이미 ${ MAIL_APP_NAME }에 전달되는 Gmail 주소가 있습니다. 아래에서 주소를 연결 하고 ${ MAIL_APP_NAME }에서 직접 이메일을 주고 받을 수 있습니다."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "이미 ${ MAIL_APP_NAME }에 전달되는 Gmail 주소가 있습니다. 아래에서 주소를 연결 하고 ${ MAIL_APP_NAME }에서 직접 이메일을 주고 받을 수 있습니다."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "iCal 포맷(ICS 파일)으로 이벤트를 불러올 수 있습니다. 파일 크기가 최대 ${ MAX_IMPORT_FILE_SIZE_STRING } 및 최대 ${ MAX_IMPORT_EVENTS_STRING }개의 이벤트를 포함하고 있어야 합니다. 만약 파일이 너무 크다면, 작은 파일들로 분할해 주세요."
@@ -3975,9 +3898,6 @@
       "You can reconnect this address at any time.": [
         "언제든지 이 주소를 다시 연결할 수 있습니다."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Gmail 주소 ${ numAddressesOrSync }을(를) ${ MAIL_APP_NAME }로 가져오는 중입니다."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "${ MAX_SYNC_PAID_USER }개의 Gmail 주소가 이미 연결되어 있습니다. 다른 주소를 추가하려면, 연결된 주소 중 하나를 비활성화하십시오."
       ],
@@ -3989,12 +3909,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "${ MAIL_APP_NAME } 무료 계정에 저장공간이 제한되어 있으므로 가장 최근의 Gmail 이메일만 불러옵니다."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "현재 플랜에서 ${ MAX_SYNC_FREE_USER }개의 Gmail 주소를 지원합니다."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "회원님의 플랜은 총 ${ MAX_SYNC_PAID_USER }개의 Gmail 주소를 지원합니다"
       ]
     },
     "description": {
@@ -4888,9 +4802,6 @@
       "Address could not be added.": [
         "주소를 추가할 수 없습니다."
       ],
-      "Address is already added to your account": [
-        "이미 추가된 주소입니다."
-      ],
       "Address primary private key not found": [
         "기본 주소 키 찾을 수 없음"
       ],
@@ -5095,9 +5006,6 @@
       "No contacts found to import": [
         "불러올 연락처를 찾을 수 없음"
       ],
-      "No drive found to import": [
-        "불러올 드라이브가 없습니다"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "불러올 이메일을 찾을 수 없음 - 계정에 받은 편지가 없습니다"
       ],
@@ -5142,9 +5050,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "현재 결제를 사용할 수 없습니다. 나중에 다시 시도해주세요"
-      ],
-      "Permissions request failed.": [
-        "권한 요청을 실패했습니다."
       ],
       "Please add a payment method before reactivating your subscription": [
         "구독을 다시 활성화하기 전 결제 수단을 추가해 주세요."
@@ -5274,12 +5179,6 @@
       ],
       "Some service account keys could not be decrypted.": [
         "일부 서비스 계정 키를 복호화할 수 없습니다."
-      ],
-      "Something went wrong while converting the address": [
-        "주소를 변환하는 중 오류가 발생했습니다."
-      ],
-      "Something went wrong while creating the address": [
-        "주소를 생성하는 동안 문제가 발생했습니다."
       ],
       "Something went wrong while fetching available domains": [
         "사용가능한 도메인을 가져오는 동안 문제가 발생했습니다."
@@ -6312,17 +6211,6 @@
         "대다수 문제는 지원 가이드를 통해 빠르게 해결할 수 있습니다. 추가적인 지원이 필요한 경우, 지원 팀에 언제든 문의해 주세요."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "자동으로 Gmail에서 당신의 받은 편지함으로"
-      ],
-      "Gmail messages to your inbox": [
-        "메시지를 가져오세요"
-      ],
-      "Sign in with Google": [
-        "Google로 로그인"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "이미 계정이 있으신가요? ${ signIn }"
@@ -6472,9 +6360,6 @@
       ],
       "Status": [
         "상태"
-      ],
-      "Username": [
-        "사용자 이름"
       ]
     },
     "Header for domain modal": {
@@ -7069,9 +6954,6 @@
       ],
       "(formerly Twitter)": [
         "(구 Twitter)"
-      ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }**이 또한 ${ MAIL_APP_NAME } 밖의 다른 ${ BRAND_NAME } 계정 로그인에 사용됩니다."
       ],
       "**Enable automatic backups** for peace of mind": [
         "**자동 백업을 활성화하여** 안심할 수 있어요"
@@ -8291,9 +8173,6 @@
       "Next billing date": [
         "다음 청구일"
       ],
-      "No addresses exist": [
-        "주소 없음"
-      ],
       "No countries enabled": [
         "활성화된 국가 없음"
       ],
@@ -8891,9 +8770,6 @@
       "This file is too large to preview": [
         "용량이 너무 커 미리보기를 사용할 수 없는 파일입니다."
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "해당 Gmail 주소는 다른 ${ BRAND_NAME } 계정 (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI 등)과 연결되어 있습니다. 다른 주소와의 연결성을 향상시키기 위해 노력 중에 있지만, 아직까지는 회원님께서 수행해야 할 조치가 있습니다."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "설정하라는 메시지가 표시된 12단어 키 입니다."
       ],
@@ -9035,9 +8911,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "인터넷 연결을 안전하게 보호하기 위해, 기기에 맞는 ${ VPN_APP_NAME } 애플리케이션을 다운로드 및 설치하여 서버에 접속하세요."
       ],
-      "Today": [
-        "오늘"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "유료 플랜을 결제하거나 현재 플랜을 갱신하는 데 사용할 수 있는 크레딧으로 계정을 충전하세요. 사용한 ${ i18nCurrency } 당 한개의 크레딧을 받습니다."
       ],
@@ -9145,9 +9018,6 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "이미 가지고 계신 이메일을 사용하거나 무료 ${ protonDomain } 주소를 생성하세요."
-      ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "${ MAIL_APP_NAME }로 여러 이메일 주소를 사용하세요. 기존 받은 편지함 하나에서 모든 것을 관리하려면 ${ BRAND_NAME } 주소를 추가하거나 다른 이메일 계정과 연결하세요."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "현재 로드 및 위치에 따라 최상의 서버 사용: ${ formattedBestServerName }"
@@ -9524,9 +9394,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "다운로드한 복구 파일을 사용하여 잠긴 데이터를 복구할 수 없게 됩니다. 또한 장치 기반 복구도 비활성화됩니다."
       ],
-      "You'll choose a new username": [
-        "새로운 사용자 이름을 선택할 수 있습니다."
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "친구가 연간 플랜을 구독하고 1개월 후, 월간 플랜 구독 2개월 후에 크레딧 보상을 받게 됩니다."
       ],
@@ -9598,9 +9465,6 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "무료 체험에는 1개의 전용 서버가 포함됩니다."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Gmail이 이 ${ MAIL_APP_NAME } 주소에 연결됩니다"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "회원님의 정보는 Proton에서 안전하게 보호되고 있습니다. 서비스 제공에 필요한 상황에만 연락해 드립니다."
@@ -9883,12 +9747,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(일시적으로 사용할 수 없습니다. 나중에 다시 확인해 주세요.)"
       ],
-      "0 of 1 email address available": [
-        "1개 중 0개 이메일 주소 사용 가능"
-      ],
-      "1 of 1 email address available": [
-        "1개 중 1개 이메일 주소 사용 가능"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "스크립팅, 자동화 및 개발 워크플로우에 이상적인 터미널에서 ${ PASS_APP_NAME }에 안전하게 접근하세요."
       ],
@@ -10023,6 +9881,9 @@
       ],
       "BTC amount": [
         "BTC 금액"
+      ],
+      "Built-in 2FA authenticator": [
+        "내장형 2단계 인증기"
       ],
       "Calendar": [
         "캘린더"
@@ -10336,9 +10197,6 @@
       "Import to:": [
         "가져오기:"
       ],
-      "Import your emails": [
-        "내 이메일 불러오기"
-      ],
       "Include application logs in bug report": [
         "버그 신고에 애플리케이션 로그 포함"
       ],
@@ -10651,9 +10509,6 @@
       "Select an identity provider to start": [
         "시작하려면 신원 제공자를 선택하세요"
       ],
-      "Select which Gmail address to connect": [
-        "연결할 Gmail 주소를 선택하세요"
-      ],
       "Send crash reports": [
         "오류 보고서 전송"
       ],
@@ -10875,11 +10730,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "수신"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "이메일 주소 ${ maxBYOEAddresses }개 중 ${ byoeAddressesAvailableCount }개 사용 가능"
       ]
     },
     "Label for adding a new custom domain": {
@@ -15036,9 +14886,6 @@
       ],
       "Something went wrong": [
         "문제가 발생했습니다"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "이메일 주소 **${ email }**이(가) 이미 ${ BRAND_NAME } 사용자로서 존재합니다. 신원 제공자로부터 사용자의 이메일 주소를 입력해 주세요."
       ]
     },
     "saml: Info": {
@@ -16778,9 +16625,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "시스템이 더 이상 이 결제 수단으로 자동 결제할 수 없습니다, 다만 고객님의 구독이 청구 주기가 끝날 때까지 갱신될 것입니다. 구독을 다운그레이드하거나 변경하려면, 청구 기간이 끝나기 전에 수동으로 해야합니다. 또한, 수동 결제를 하는 것을 잊어버리고 모든 결제 수단에 자동 결제가 비활성화된 경우, 고객님의 계정이 자동 다운그레이드되어 많은 기능이 손실될 수 있습니다."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "당사 시스템이 더 이상 이 결제 수단을 사용하여 자동 갱신할 수 없으나, 구독은 여전히 마지막 결제일에 갱신됩니다. 만약 플랜을 다운그레이드 또는 변경하시려면, 결제일이 다가오기 직전에 수행해야 합니다. 만약 무료 플랜의 제공 저장 공간을 초과하여 사용하시거나 다른 유료 계정을 사용시 시스템이 파일, 이메일 및 기타 데이터를 자동으로 삭제할 수 없기 때문에 플랜이 자동으로 다운그레이드되지 않습니다. 자동 결제를 비활성화 하실 때, 계정 정지를 방지하기 위해 마감일 전에 다음 구독 청구서를 지불하는 것을 잊지 말아주세요."
       ]
     },
     "Subscription saving": {
@@ -17441,9 +17285,6 @@
       "Amount due": [
         "지불할 금액"
       ],
-      "An address for each role": [
-        "각 역할에 따른 주소"
-      ],
       "App": [
         "앱"
       ],
@@ -17488,9 +17329,6 @@
       ],
       "Block trackers and malware": [
         "트래커와 멀웨어를 차단하기"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "당신의 Gmail을 ${ MAIL_APP_NAME }로 가져오세요."
       ],
       "Can you access your session in the browser?": [
         "브라우저에 사용자 계정의 활성화된 세션에 접근할 수 있나요?"
@@ -17563,9 +17401,6 @@
       ],
       "Confirm": [
         "확인"
-      ],
-      "Connect a Gmail address": [
-        "Gmail 주소 연결"
       ],
       "Connect apps and devices": [
         "앱 및 장치 연결하기"
@@ -17957,9 +17792,6 @@
       "Groups": [
         "그룹"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "알림: 해당 Gmail 계정이 다른 ${ BRAND_NAME } 계정과 연결되어 있습니다"
-      ],
       "Help and feedback": [
         "도움말 및 의견"
       ],
@@ -18224,9 +18056,6 @@
       "Remove email": [
         "이메일 삭제"
       ],
-      "Remove forwarding address": [
-        "포워딩 주소 삭제"
-      ],
       "Remove recovery phone number": [
         "복구 휴대폰 번호 삭제"
       ],
@@ -18304,9 +18133,6 @@
       ],
       "Select contact group": [
         "연락처 그룹"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME }로 Gmail을 주고 받기"
       ],
       "Send email reminders?": [
         "이메일 알리미를 전송할까요?"

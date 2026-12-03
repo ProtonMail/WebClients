@@ -38,6 +38,9 @@
       "microphone on": [
         "mikrofón zapnutý"
       ],
+      "Participants": [
+        "Účastníci"
+      ],
       "speaking": [
         "hovorí"
       ]
@@ -294,17 +297,17 @@
       "Close this banner": [
         "Zatvoriť tento banner"
       ],
+      "Close whiteboard": [
+        "Zatvoriť tabuľu"
+      ],
       "Continue": [
         "Pokračovať"
       ],
-      "Continue without camera": [
-        "Pokračovať bez kamery"
+      "Continue without it": [
+        "Pokračovať aj tak"
       ],
-      "Continue without camera and microphone": [
-        "Pokračovať bez kamery a mikrofónu"
-      ],
-      "Continue without microphone": [
-        "Pokračovať bez mikrofónu"
+      "Continue without them": [
+        "Pokračovať bez nich"
       ],
       "Copy address": [
         "Kopírovať adresu"
@@ -579,6 +582,9 @@
       "Open mention from ${ senderName } in chat": [
         "Otvoriť zmienku od ${ senderName } v chate"
       ],
+      "Open whiteboard": [
+        "Otvoriť tabuľu"
+      ],
       "Participants": [
         "Účastníci"
       ],
@@ -735,6 +741,12 @@
       "Share screen": [
         "Zdieľať obrazovku"
       ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Zobraziť ${ hiddenReplyCount } staršiu odpoveď",
+        "Zobraziť ${ hiddenReplyCount } staršie odpovede",
+        "Zobraziť ${ hiddenReplyCount } staršej odpovede",
+        "Zobraziť ${ hiddenReplyCount } starších odpovedí"
+      ],
       "Show captions": [
         "Zobraziť titulky"
       ],
@@ -746,6 +758,9 @@
       ],
       "Show timezones": [
         "Zobraziť časové pásma"
+      ],
+      "Show whiteboard": [
+        "Zobraziť tabuľu"
       ],
       "Sign in": [
         "Prihlásiť sa"
@@ -791,6 +806,9 @@
       ],
       "Start Recording Track Stats": [
         "Spustiť zaznamenávanie štatistík nahrávok"
+      ],
+      "Start whiteboard": [
+        "Spustiť tabuľu"
       ],
       "Start your own meeting": [
         "Začnite vlastnú schôdzu"
@@ -882,6 +900,9 @@
       "Verify account": [
         "Overiť účet"
       ],
+      "View": [
+        "Zobraziť"
+      ],
       "View invoice": [
         "Zobraziť faktúru"
       ],
@@ -899,6 +920,19 @@
       ],
       "Waiting room enabled": [
         "Čakáreň je zapnutá"
+      ],
+      "Whiteboard": [
+        "Tabuľa"
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Pokračovať bez nej"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Pokračovať bez neho"
       ]
     },
     "Alt": {
@@ -2389,6 +2423,12 @@
       "No microphone detected": [
         "Mikrofón nebol zistený"
       ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Potlačenie šumu sa pri teste mikrofónu nepodarilo načítať, takže nahrávka sa prehrá bez neho."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Potlačenie šumu prestalo fungovať a bolo vypnuté. Znova ho zapnete v nastaveniach zvuku."
+      ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
         "Funkcia potlačenia hluku je vypnutá, pretože vaše zariadenie pracuje pomaly. Zapnite ju opäť v nastaveniach zvuku."
       ],
@@ -2413,9 +2453,6 @@
       "Operation failed, try again later": [
         "Operácia sa nepodarila, skúste to neskôr"
       ],
-      "Organization key is not decrypted": [
-        "Kľúč organizácie nie je dešifrovaný"
-      ],
       "Part of the file appears to be corrupted": [
         "Zdá sa, že časť súboru je poškodená"
       ],
@@ -2425,8 +2462,8 @@
       "Paste the full meeting link": [
         "Vložte úplný odkaz na schôdzu"
       ],
-      "Personal meeting not created. Refresh the page to try again.": [
-        "Osobnú schôdzu sa nepodarilo vytvoriť. Ak to chcete skúsiť znova, obnovte stránku."
+      "Personal meeting not created.": [
+        "Osobná schôdza nebola vytvorená."
       ],
       "Photo is already in the target album": [
         "Fotografia sa už v cieľovom albume nachádza"
@@ -2530,6 +2567,9 @@
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
         "Odkaz môže byť neúplný alebo jeho platnosť už vypršala. Skontrolujte ho alebo začnite novú schôdzu."
       ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Schôdzu sa nepodarilo ukončiť. Skontrolujte pripojenie a skúste to znova."
+      ],
       "The selected microphone is no longer available.": [
         "Vybraný mikrofón už nie je k dispozícii."
       ],
@@ -2625,6 +2665,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Touto metódou sa nám nepodarilo odoslať overovací kód."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Tabuľu sa nepodarilo otvoriť. Skúste to znova."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Zlá obnovovacia fráza. Skúste to znovu, alebo použite inú metódu obnovenia."
@@ -2840,6 +2883,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2974,6 +3020,12 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Telefónne číslo možno použiť iba na overenie jedného účtu ${ BRAND_NAME }"
       ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Často to spôsobuje VPN, rozšírenie prehliadača alebo pracovná či školská sieť."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Môže ho blokovať VPN, firewall alebo vaša sieť, prípadne môže byť naša služba preťažená."
+      ],
       "Adding ${ name }": [
         "Pridáva sa: ${ name }"
       ],
@@ -3061,17 +3113,17 @@
       "Check that you copied the full meeting link and try again.": [
         "Skontrolujte, či ste skopírovali celý odkaz na schôdzu. Potom to skúste znova."
       ],
-      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
-        "Skontrolujte pripojenie k internetu a skúste to znova. Ak to nepomôže, vyskúšajte iný prehliadač."
-      ],
-      "Check your system settings to make sure that a camera is available.": [
-        "V nastaveniach systému skontrolujte, či je kamera dostupná."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "V nastaveniach systému skontrolujte, či je mikrofón dostupný."
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Skontrolujte Wi-Fi alebo mobilné dáta a skúste to znova."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Kliknite na \"Požiadať o nový kód\" pre zaslanie nového overovacieho kódu na ${ strong }. Ak je toto telefónne číslo nesprávne, kliknite na tlačidlo \"Upraviť\" pre jeho opravu."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Pripojte kameru alebo skontrolujte nastavenia systému."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Pripojte mikrofón alebo skontrolujte nastavenia systému."
       ],
       "Connection lost": [
         "Pripojenie sa stratilo"
@@ -3123,12 +3175,6 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Zľavy sa vzťahujú na štandardné mesačné ceny. Vaše predplatné sa po skončení fakturačného cyklu obnoví za štandardnú ročnú sadzbu."
-      ],
-      "Do you want people to hear you in the meeting?": [
-        "Chcete, aby vás ľudia na schôdzi počuli?"
-      ],
-      "Do you want people to see you in the meeting?": [
-        "Chcete, aby vás ľudia na schôdzi videli?"
       ],
       "Download current logs": [
         "Stiahnuť aktuálne záznamy"
@@ -3436,17 +3482,23 @@
       "Now using ${ first }.": [
         "Teraz používate ${ first }."
       ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "V pracovnej alebo školskej sieti požiadajte IT oddelenie, aby povolilo hovory ${ MEET_APP_NAME }"
+      ],
       "Only meetings you created appear here": [
         "Tu sa zobrazia len vami vytvorené schôdzky"
-      ],
-      "Open external link": [
-        "Otvoriť externý odkaz"
       ],
       "Open the window you want to share, then try again.": [
         "Otvorte okno, ktoré chcete zdieľať, a potom to skúste znova."
       ],
       "Other accounts": [
         "Ďalšie účty"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Ostatní vás budú počuť. Kedykoľvek ho môžete vypnúť."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Ostatní vás budú vidieť. Kedykoľvek ju môžete vypnúť."
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "Naše schôdze s end-to-end šifrovaním chránia súkromie a umožňujú skutočne slobodné vyjadrovanie."
@@ -3655,6 +3707,9 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Organizátor momentálne nie je v schôdzi. Počty účastníkov sa opäť zhodnú, keď sa organizátor pripojí."
       ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Tabuľa je plná. Ak chcete pridať nové tvary, niektoré vymažte."
+      ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Tento prehliadač nepodporuje end-to-end šifrovanie, ktoré aplikácia ${ MEET_APP_NAME } používa na ochranu každej schôdze."
       ],
@@ -3663,6 +3718,9 @@
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Toto je end-to-end šifrovaný chat s dočasnými správami, ktoré zmiznú po ukončení hovoru."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Tento odkaz sa otvorí na novej karte. Pokračujte, iba ak tejto stránke dôverujete."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
         "Táto schôdzka má časové obmedzenie. Hovor sa čoskoro ukončí."
@@ -3721,6 +3779,18 @@
       "Tomorrow — ${ absoluteDate }": [
         "Zajtra — ${ absoluteDate }"
       ],
+      "Try another network, like your phone’s hotspot": [
+        "Skúste inú sieť, napríklad hotspot z telefónu"
+      ],
+      "Try these:": [
+        "Vyskúšajte toto:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Vypnite VPN alebo proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Vypnite rozšírenia prehliadača, napríklad blokovače reklám"
+      ],
       "Turn off camera": [
         "Vypnúť kameru"
       ],
@@ -3753,6 +3823,9 @@
       ],
       "Virtual background initializing": [
         "Inicializácia virtuálneho pozadia"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Ak je problém na našej strane, počkajte niekoľko minút"
       ],
       "Waiting for speech…": [
         "Čaká sa na reč…"
@@ -3796,14 +3869,14 @@
       "You are almost there": [
         "Už ste takmer tam"
       ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Schôdzu pre všetkých môžete ukončiť, keď sa znova pripojíte."
+      ],
       "You can now return to the application to continue": [
         "Teraz sa môžete vrátiť do aplikácie a pokračovať"
       ],
       "You can save up to ${ max } of your own backgrounds.": [
         "Môžete uložiť až ${ max } vlastných pozadí."
-      ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Mikrofón a kameru môžete kedykoľvek počas stretnutia vypnúť."
       ],
       "You have too many meetings in progress": [
         "Máte príliš veľa prebiehajúcich schôdzí"
@@ -3852,9 +3925,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Vaše telefónne číslo bude použité iba pre toto jednorazové overenie."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Chystáte sa otvoriť odkaz v novej karte. Pred pokračovaním sa uistite, že danej webovej stránke dôverujete."
       ]
     },
     "Label": {
@@ -4035,6 +4105,9 @@
       "Leave meeting options": [
         "Možnosti opustenia schôdze"
       ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
+      ],
       "Library background": [
         "Pozadie z knižnice"
       ],
@@ -4184,6 +4257,9 @@
       ],
       "What happened?": [
         "Čo sa stalo?"
+      ],
+      "Whiteboard": [
+        "Tabuľa"
       ],
       "Your password (admin)": [
         "Vaše heslo (správca)"
@@ -4435,6 +4511,12 @@
       "Link copied to clipboard": [
         "Odkaz bol skopírovaný do schránky"
       ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Odkaz sa nepodarilo skopírovať. Skopírujte ho z Mojich miestností."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Miestnosť bola vytvorená, ale odkaz sa nepodarilo skopírovať. Skopírujte ho z Mojich miestností."
+      ],
       "Room name updated": [
         "Názov miestnosti aktualizovaný"
       ],
@@ -4480,14 +4562,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Nesúkromní používatelia môžu byť povýšení na správcu, ak majú inštalačné kľúče"
+      ],
       "Organization key does not exist.": [
         "Kľúč organizácie neexistuje."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Na udelenie oprávnení správcu musí byť aktivovaný organizačný kľúč"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Prístup zamietnutý, oprávnenia správcu boli obmedzené."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Súkromní používatelia môžu byť po prvom prihlásení povýšení na správcu"
+      ],
       "The organization key must be activated first.": [
         "Najprv musí byť aktivovaný kľúč organizácie."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Pred vytvorením nového kľúča organizácie musíte odstrániť všetky skupiny."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Pred vygenerovaním nového kľúča organizácie musíte všetkých používateľov nastaviť ako súkromných"
       ],
       "You need access to the organization key to perform this operation.": [
         "Na vykonanie tejto operácie potrebujete prístup ku kľúču organizácie."
@@ -4738,6 +4835,9 @@
       "Assign a new host": [
         "Priradiť nového organizátora"
       ],
+      "Audio and video are blocked": [
+        "Zvuk a video sú blokované"
+      ],
       "Audio Output Testing": [
         "Testovanie zvukového výstupu"
       ],
@@ -4771,6 +4871,9 @@
       "Camera is blocked": [
         "Kamera je zablokovaná"
       ],
+      "Can’t connect to the call": [
+        "Nedá sa pripojiť k hovoru"
+      ],
       "Can’t join from this browser": [
         "Z tohto prehliadača sa nedá pripojiť"
       ],
@@ -4779,9 +4882,6 @@
       ],
       "Chat": [
         "Chat"
-      ],
-      "Connection failed": [
-        "Pripojenie zlyhalo"
       ],
       "Constants": [
         "Konštanty"
@@ -4906,6 +5006,12 @@
       "MLS members": [
         "MLS členovia"
       ],
+      "No camera detected": [
+        "Nebola zistená žiadna kamera"
+      ],
+      "No microphone detected": [
+        "Nebol zistený žiadny mikrofón"
+      ],
       "No one is waiting": [
         "Nikto nečaká"
       ],
@@ -4914,6 +5020,9 @@
       ],
       "No screen or window found": [
         "Nenašla sa žiadna obrazovka ani okno"
+      ],
+      "Open external link": [
+        "Otvoriť externý odkaz"
       ],
       "Participant counts don’t match": [
         "Počty účastníkov sa nezhodujú"
@@ -5005,6 +5114,12 @@
       "Two-factor authentication": [
         "Dvojstupňové overenie"
       ],
+      "Use your camera?": [
+        "Použiť kameru?"
+      ],
+      "Use your microphone?": [
+        "Použiť mikrofón?"
+      ],
       "Verify it’s you": [
         "Overiť, že ste to vy"
       ],
@@ -5025,6 +5140,9 @@
       ],
       "Your recording is ready": [
         "Vaša nahrávka je pripravená."
+      ],
+      "You’re offline": [
+        "Ste offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5053,6 +5171,25 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Nový odkaz na schôdzu môžete vygenerovať raz za deň."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Správcovia nemajú prístup k dátam súkromných používateľov a nemôžu resetovať ich heslo."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Tento používateľ získa práva správcu pri najbližšom prihlásení."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Navýšte úroveň na podporovaný plán, aby ste mohli využívať pozície správcov."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Svoje vlastné role nemôžete zmeniť. Požiadajte iného správcu, aby ich zmenil."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Akonáhle používateľ prijme pozvánku, budete môcť priradiť pozície."
       ]
     },
     "Validation": {

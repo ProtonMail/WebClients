@@ -444,6 +444,9 @@
       "Dismiss": [
         "Elvetés"
       ],
+      "Dismiss notification": [
+        "Értesítés elvetése"
+      ],
       "Display navigation bar": [
         "Navigációs sáv megnyitása"
       ],
@@ -665,6 +668,9 @@
       ],
       "Help and resources": [
         "Súgó és források"
+      ],
+      "Hide": [
+        "Elrejtés"
       ],
       "Hide advanced PGP settings": [
         "Haladó PGP beállítások elrejtése"
@@ -4769,9 +4775,6 @@
       "No contacts found to import": [
         "Nincs importálandó névjegy"
       ],
-      "No drive found to import": [
-        "Nem található meghajtó az importáláshoz"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nincs importálandó e-mail - a fiókban nincsenek beérkezett levelek"
       ],
@@ -4791,9 +4794,6 @@
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "Az egyik csoportban nincsenek névjegyek: ${ noContactGroupList }",
         "Néhány csoportban nincsenek névjegyek: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "A szervezeti kulcs nincs visszafejtve"
       ],
       "Part of the file appears to be corrupted": [
         "A fájl egy része sérült"
@@ -6408,10 +6408,6 @@
         "${ groupCounts } csoport található",
         "${ groupCounts } csoport található"
       ],
-      "${ issues.length } issue during import:": [
-        "${ issues.length } probléma importálás közben:",
-        "${ issues.length } probléma importálás közben:"
-      ],
       "${ MAIL_APP_NAME } can protect your business as well.": [
         "A ${ MAIL_APP_NAME } képes megvédeni üzletét is."
       ],
@@ -7202,10 +7198,6 @@
         "${ count } névjegy illeszkedik",
         "${ count } névjegy illeszkedik"
       ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "Egy aktuális, titkosított, keresőindex felfedezve, ${ oldIndexSize } üzenettel.",
-        "Egy aktuális, titkosított, keresőindex felfedezve, ${ oldIndexSize } üzenettel."
-      ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "${ ASSISTANT_TRIAL_TIME_DAYS } napig ingyenesen kipróbálható",
         "${ ASSISTANT_TRIAL_TIME_DAYS } napig ingyenesen kipróbálható"
@@ -7298,9 +7290,6 @@
       ],
       "Import in progress": [
         "Importálás folyamatban"
-      ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "Az importálás folyamatban. Ezt a dialógusablakot bezárhatja, amíg a folyamat tart, de ne zárja be a böngészőlapot."
       ],
       "Import mailbox": [
         "E-mail fiók importálása"
@@ -12855,6 +12844,18 @@
       "You have ${ timeRemaining.inDays } day to reset your password.": [
         "${ timeRemaining.inDays } nap áll rendelkezésére, hogy visszaállítsa jelszavát.",
         "${ timeRemaining.inDays } nap áll rendelkezésére, hogy visszaállítsa jelszavát."
+      ],
+      "You have ${ timeRemaining.inHours } hour to reset your password.": [
+        "${ timeRemaining.inHours } óra áll rendelkezésére, hogy visszaállítsa jelszavát.",
+        "${ timeRemaining.inHours } óra áll rendelkezésére, hogy visszaállítsa jelszavát."
+      ],
+      "You have ${ timeRemaining.inMinutes } minute to reset your password.": [
+        "${ timeRemaining.inMinutes } perc áll rendelkezésére, hogy visszaállítsa jelszavát.",
+        "${ timeRemaining.inMinutes } perc áll rendelkezésére, hogy visszaállítsa jelszavát."
+      ],
+      "You have ${ timeRemaining.inSeconds } second to reset your password.": [
+        "${ timeRemaining.inSeconds } másodperc áll rendelkezésére, hogy visszaállítsa jelszavát.",
+        "${ timeRemaining.inSeconds } másodperc áll rendelkezésére, hogy visszaállítsa jelszavát."
       ]
     },
     "session_recovery:available:link": {
@@ -13800,9 +13801,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Rendszerünk többé nem terhel automatikusan ezzel a fizetési móddal, de az előfizetése továbbra is megújul a számlázási ciklus végén. Ha kisebb csomagra szeretne váltani vagy módosítani szeretné az előfizetését, azt továbbra is magának kell megtennie a számlázási időszak vége előtt. Továbbá, ha elfelejt manuálisan fizetni, és az automatikus fizetés le van tiltva minden fizetési módnál, akkor automatikusan kisebb csomagra válthatjuk a fiókját, ami sok funkció elvesztéséhez vezet."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Rendszerünk nem tud automatikusan levonni ezzel a fizetési móddal, de az előfizetése továbbra is megújul a számlázási ciklus végén. Ha kisebb csomagra szeretne váltani vagy módosítani szeretné előfizetését, azt továbbra is magának kell megtennie a számlázási időszak vége előtt. Ez nem lehetséges automatikusan, mert ha túllépte az ingyenes csomagban elérhető tárhelyet, vagy más fizetős funkciókat használ, nem törölhetünk automatikusan fájlokat, e-maileket vagy más adatokat ön helyett. Ha letiltja az automatikus fizetést, ne felejtse el a következő számlát az esedékesség napja előtt befizetni, hogy elkerülje a fiók felfüggesztését."
       ]
     },
     "Subscription saving": {

@@ -778,6 +778,9 @@
       "No sensitive data": [
         "Fără date confidențiale"
       ],
+      "No, it wasn't me": [
+        "Nu, nu am fost eu"
+      ],
       "Not now": [
         "Nu acum"
       ],
@@ -940,11 +943,20 @@
       "Restore version": [
         "Restaurare versiune"
       ],
+      "Resume import": [
+        "Reluare importare"
+      ],
+      "Resume in settings": [
+        "Reluare în setări"
+      ],
       "Retry": [
         "Reîncercare"
       ],
       "Retry failed items": [
         "Reluare articole eșuate"
+      ],
+      "review your active sessions": [
+        "revizuiți-vă sesiunile active"
       ],
       "Run diagnostics": [
         "Rulare diagnosticări"
@@ -1296,6 +1308,9 @@
       ],
       "Windows 11/10 (x64)": [
         "Windows 11/10 (x64)"
+      ],
+      "Yes, it was me": [
+        "Da, eu am fost"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Număr maxim de contacte la care puteți trimite fișiere vCard: ${ maxAttachments }",
@@ -3847,9 +3862,6 @@
       "No contacts found to import": [
         "Nu s-au găsit contacte de importat."
       ],
-      "No drive found to import": [
-        "Nu s-a găsit nici o unitate de importat."
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nu s-au găsit mesaje de importat - contul nu are căsuță poștală."
       ],
@@ -3886,9 +3898,6 @@
       ],
       "Operation failed, try again later": [
         "Operația a eșuat. Reîncercați."
-      ],
-      "Organization key is not decrypted": [
-        "Cheia organizației nu este decriptată."
       ],
       "Part of the file appears to be corrupted": [
         "O parte a fișierului pare a fi coruptă."
@@ -4767,6 +4776,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicație"
+      ],
       "Contacts": [
         "Contacte"
       ],
@@ -4790,6 +4802,9 @@
       ],
       "Security Center": [
         "Centru de securitate"
+      ],
+      "Time": [
+        "Ora"
       ],
       "Username": [
         "Nume de utilizator"
@@ -4827,6 +4842,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5344,6 +5362,11 @@
         "Etichete găsite în Gmail: ${ providerFoldersNumLocalized }",
         "Etichete găsite în Gmail: ${ providerFoldersNumLocalized }"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }",
+        "Autentificări noi în contul ${ BRAND_NAME } care vă necesită aprobarea: ${ requestCount }"
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } din ${ providerCalendars.length } calendar",
         "${ selectedCalendarsTotal } din ${ providerCalendars.length } calendare",
@@ -5427,6 +5450,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Garanție de restituire a banilor în 30 de zile: anulați în termen de 30 de zile de la achiziție și contactați ${ customerSupportLink } pentru a obține o rambursare."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "O nouă autentificare în contul ${ BRAND_NAME } vă necesită aprobarea."
+      ],
       "A new version of ${ DRIVE_APP_NAME } is available. Please reload to continue using search.": [
         "Este disponibilă o nouă versiune ${ DRIVE_APP_NAME }. Reîncărcați pentru a continua căutarea."
       ],
@@ -5441,6 +5467,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "O conexiune securizată este esențială atunci când lucrați la distanță. Un VPN protejează datele companiei de amenințările cibernetice și vă menține activitatea privată."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Cineva a încercat să vă acceseze contul ${ BRAND_NAME } folosind parola. Confirmați-vă pentru a continua."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utilizator este un cont asociat cu un singur nume de utilizator, căsuță poștală și persoană."
@@ -5582,6 +5611,9 @@
       ],
       "Balance from your previous subscription": [
         "Balanța de la abonamentul anterior"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
       ],
       "Because ${ DRIVE_APP_NAME } is end-to-end encrypted, we cannot access or decrypt your files for you. To unlock your drive after a password reset, you must have one of the following:": [
         "Deoarece ${ DRIVE_APP_NAME } este criptat bilateral, nu se pot accesa sau decripta fișierele. Pentru a vă debloca unitatea după o resetare a parolei, trebuie să aveți una dintre următoarele:"
@@ -6016,6 +6048,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Se importă datele de la ${ fromEmail } la ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Se importă datele de la ${ fromEmail }."
+      ],
       "In progress": [
         "În derulare"
       ],
@@ -6254,6 +6289,9 @@
       ],
       "No contacts added yet": [
         "Încă nu s-au adăugat contacte"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Nu sunt disponibile detalii despre dispozitiv sau loc pentru această autentificare. Confirmați doar dacă vă autentificați chiar acum."
       ],
       "No email address": [
         "Lipsă adresă de e-mail"
@@ -6550,6 +6588,9 @@
       "Restoring Photos... Please keep the tab open": [
         "Se restaurează fotografiile... Păstrați fila deschisă."
       ],
+      "Resume or cancel your import": [
+        "Reluați sau anulați importarea."
+      ],
       "Running diagnostics...": [
         "Se execută diagnosticarea..."
       ],
@@ -6664,8 +6705,14 @@
       "Shared with you": [
         "Partajate cu mine"
       ],
+      "Sign-in approved": [
+        "Autentificare aprobată"
+      ],
       "Signature check will be ignored": [
         "Verificarea semnăturii va fi ignorată"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Întrucât este posibil ca și altcineva să vă cunoască parola, schimbați-o acum și ${ reviewSessions } pentru a vă asigura că nimeni altcineva nu are acces."
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Unele guverne blochează sau restricționează accesul la anumite site-uri web. Un VPN vă ajută să ocoliți cenzura, păstrându-vă în același timp activitatea și identitatea privată."
@@ -6685,11 +6732,17 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Unele site-uri web și servicii de redare în flux blochează conținutul în funcție de regiune. Un VPN vă permite să ocoliți aceste restricții și să accesați internetul în mod liber."
       ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Ceva nu a mers bine, iar importarea s-a oprit. Puteți reîncerca."
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Începeți să o partajați contactelor personale și folosiți-l pentru serviciile online."
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Păstrați-vă conexiunea fără efort, activând următoarele setări VPN:"
+      ],
+      "Storage almost full": [
+        "Spațiu de stocare aproape plin."
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Faceți o depunere folosind adresa următoare sau scanați codul QR. Depunerea va apărea în cont după confirmare."
@@ -6811,6 +6864,9 @@
       "This month": [
         "Luna curentă"
       ],
+      "This sign-in request is no longer pending": [
+        "Această solicitare de autentificare nu mai este în așteptare."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Acest cod unic poate fi folosit de către site-uri web și ISP (furnizorii de servicii de internet) pentru a vă corela locul și istoricul de navigare cu dispozitivul utilizat."
       ],
@@ -6922,6 +6978,9 @@
       "UnionPay logo": [
         "Logo UnionPay"
       ],
+      "Unknown app": [
+        "Aplicație necunoscută"
+      ],
       "Unknown date": [
         "Dată necunoscută"
       ],
@@ -6993,6 +7052,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Numărul versiunii a fost copiat în memorie."
+      ],
+      "View request": [
+        "Vizualizare solicitare"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -7381,6 +7443,9 @@
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Planul planificat începe ${ renewalTime } și se va reînnoi automat lunar."
       ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Spațiul de stocare este aproape plin, astfel că importarea s-a întrerupt pentru a face loc unor mesaje noi. O puteți relua oricând din setări sau puteți modifica planul pentru a obține mai mult spațiu de stocare."
+      ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Abonamentu se va reînnoi automat la ${ renewalTime }."
       ],
@@ -7602,6 +7667,9 @@
       ],
       "BTC amount": [
         "Suma BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autentificator A2F încorporat"
       ],
       "Calendar": [
         "Calendar"
@@ -7895,6 +7963,9 @@
       ],
       "Last name": [
         "Nume de familie"
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
       ],
       "Location": [
         "Loc"
@@ -8475,11 +8546,15 @@
       "5x Plus usage": [
         "Utilizare Plus 5X"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Acces la API, cu ${ credit } credit pe lună"
+      "API access, with ${ credits } credit a month": [
+        "Acces la API, cu ${ credits } credit pe lună",
+        "Acces la API, cu ${ credits } credite pe lună",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acces la API, cu ${ credit } credit pe lună per utilizator"
+      "API access, with ${ credits } credit a month per user": [
+        "Acces la API, cu ${ credits } credit pe lună per utilizator",
+        "Acces la API, cu ${ credits } credite pe lună per utilizator",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ],
       "Everything in Basic, and:": [
         "Torul din Basic și:"
@@ -9361,6 +9436,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Foldere, etichete și filtre nelimitate"
+      ],
+      "Unlimited items": [
+        "Articole nelimitate"
       ],
       "Unlimited labels": [
         "Etichete nelimitate"
@@ -10857,6 +10935,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ceva nu a mers bine. Verificarea lui ${ IDEAL_WERO_BRAND_NAME } a eșuat."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "A apărut o problemă. Verificarea Google Pay a eșuat."
       ]
@@ -11976,6 +12057,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pentru Apple App Store: conectați-vă la contul Apple App Store, apoi selectați ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pentru Google Play: conectați-vă la contul din Magazin Play, apoi apăsați pe ${ subscriptions }."
+      ],
       "Got it": [
         "Am înțeles"
       ],
@@ -11988,6 +12075,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestionați-vă abonamentul pe ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestionați-vă abonamentele pe Magazin Play și Apple App Store"
+      ],
       "Subscriptions": [
         "Abonamente"
       ],
@@ -11996,6 +12086,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Abonamentul a fost achiziționat din aplicația iOS. Pentru a face modificări la acesta sau a actualiza detaliile de plată, va trebui să o faceți din App Store de la Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonamentele au fost achiziționate folosind aplicațiile Android și iOS. Așadar, pentru a modifica abonamentele sau a actualiza detaliile de plată, va trebui să accesați magazinul pe care l-ați folosit pentru fiecare abonament."
       ]
     },
     "subscription downgrading info": {
@@ -12334,9 +12427,6 @@
         "Păstrare plată automată"
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
-        "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
         "Sistemul nu vă va mai taxa automat folosind această metodă de plată, dar abonamentul încă va fi reînnoit la sfârșitul ciclului de facturare. Dacă doriți să retrogradați contul sau să vă modificați abonamentul, va trebui să o faceți înainte de sfârșitul perioadei de facturare. În plus, dacă uitați să efectuați manual plata și plata automată este dezactivată pentru toate metodele de plată, s-ar putea să vă fie retrogradat contul ceea ce ar putea duce la pierderea multor funcții."
       ]
     },
@@ -12720,6 +12810,9 @@
       ],
       "Are you sure?": [
         "Confirmați?"
+      ],
+      "Are you trying to sign in?": [
+        "Încercați să vă autentificați?"
       ],
       "Auto-deletion is active": [
         "Ștergerea automată este activă"
@@ -13435,6 +13528,9 @@
       "Sign out": [
         "Deconectare"
       ],
+      "Sign-in blocked": [
+        "Autentificare blocată"
+      ],
       "Simplify email distribution": [
         "Simplificați distribuirea mesajelor"
       ],
@@ -13671,6 +13767,12 @@
       ],
       "Your import is in progress": [
         "Importarea este în desfășurare."
+      ],
+      "Your import is paused": [
+        "Importarea este suspendată"
+      ],
+      "Your import is paused to save space": [
+        "Importarea s-a suspendat pentru a salva spațiul"
       ],
       "Your import was interrupted": [
         "Importarea a fost întreruptă"

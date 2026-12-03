@@ -773,6 +773,9 @@
       "No sensitive data": [
         "Ingen sensitive data"
       ],
+      "No, it wasn't me": [
+        "Nei, det var ikke meg"
+      ],
       "Not now": [
         "Ikke nå"
       ],
@@ -935,11 +938,20 @@
       "Restore version": [
         "Gjenopprett versjon"
       ],
+      "Resume import": [
+        "Gjenoppta import"
+      ],
+      "Resume in settings": [
+        "Gjenoppta i innstillinger"
+      ],
       "Retry": [
         "Prøv på nytt"
       ],
       "Retry failed items": [
         "Prøv mislykkede elementer på nytt"
+      ],
+      "review your active sessions": [
+        "gjennomgå dine aktive økter"
       ],
       "Run diagnostics": [
         "Kjør diagnostikk"
@@ -1291,6 +1303,9 @@
       ],
       "Windows 11/10 (x64)": [
         "Windows 11/10 (x64)"
+      ],
+      "Yes, it was me": [
+        "Ja, det var meg"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Du kan ikke sende vCard-filer med mer enn ${ maxAttachments } kontakt.",
@@ -3817,9 +3832,6 @@
       "No contacts found to import": [
         "Fant ingen kontakter å importere"
       ],
-      "No drive found to import": [
-        "Ingen disker å importere funnet"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Fant ingen e-poster å importere - kontoen har ikke en innboks"
       ],
@@ -3854,9 +3866,6 @@
       ],
       "Operation failed, try again later": [
         "Operasjon mislyktes, prøv igjen senere"
-      ],
-      "Organization key is not decrypted": [
-        "Organisasjonsnøkkel er ikke dekryptert"
       ],
       "Part of the file appears to be corrupted": [
         "En del av filen ser ut til å være ødelagt"
@@ -4723,6 +4732,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Contacts": [
         "Kontakter"
       ],
@@ -4746,6 +4758,9 @@
       ],
       "Security Center": [
         "Sikkerhetssenter"
+      ],
+      "Time": [
+        "Tidspunkt"
       ],
       "Username": [
         "Brukernavn"
@@ -4780,6 +4795,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apper"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5272,6 +5290,10 @@
         "${ providerFoldersNumLocalized } etikett funnet i Gmail",
         "${ providerFoldersNumLocalized } etiketter funnet i Gmail"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg.",
+        "${ requestCount } nye pålogginger på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } av ${ providerCalendars.length } kalender",
         "${ selectedCalendarsTotal } av ${ providerCalendars.length } kalendere"
@@ -5348,6 +5370,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30 dagers pengene-tilbake-garanti: si opp innen 30 dager etter kjøpet og kontakt vår ${ customerSupportLink } for å få refusjon."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny pålogging på ${ BRAND_NAME }-kontoen din må godkjennes av deg."
+      ],
       "A new version of ${ DRIVE_APP_NAME } is available. Please reload to continue using search.": [
         "En ny versjon av ${ DRIVE_APP_NAME } er tilgjengelig. Last inn på nytt for å fortsette å søke."
       ],
@@ -5362,6 +5387,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "En sikker tilkobling er avgjørende når du jobber eksternt. Et VPN beskytter bedriftsdata mot cybertrusler og holder arbeidet ditt privat."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Et påloggingsforsøk på ${ BRAND_NAME }-kontoen ble gjort med passordet ditt. Bekreft at det var deg for å fortsette."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En bruker er en konto assosiert med et enkelt brukernavn, postboks og person"
@@ -5929,6 +5957,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importerer dine data fra ${ fromEmail } til ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerer dine data fra ${ fromEmail }."
+      ],
       "In progress": [
         "Pågår"
       ],
@@ -6163,6 +6194,9 @@
       ],
       "No contacts added yet": [
         "Ingen kontakter er lagt til enda"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Ingen informasjon om enhet eller sted er tilgjengelig for denne påloggingen. Bekreft bare hvis du logger på akkurat nå."
       ],
       "No email address": [
         "Ingen e-postadresse"
@@ -6457,6 +6491,9 @@
       "Restoring Photos... Please keep the tab open": [
         "Gjenoppretter bilder...Hold fanen åpen"
       ],
+      "Resume or cancel your import": [
+        "Gjenoppta eller avbryt importen"
+      ],
       "Running diagnostics...": [
         "Kjører diagnostikk ..."
       ],
@@ -6571,8 +6608,14 @@
       "Shared with you": [
         "Delt med deg"
       ],
+      "Sign-in approved": [
+        "Pålogging godkjent"
+      ],
       "Signature check will be ignored": [
         "Signaturkontrollen ignoreres"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Siden noen andre kanskje kjenner passordet ditt, endre det nå og ${ reviewSessions } for å sikre at ingen andre har tilgang."
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Noen myndigheter blokkerer eller begrenser tilgangen til visse nettsteder. Et VPN hjelper til med å omgå sensur samtidig som aktiviteten og identiteten din holdes privat."
@@ -6592,11 +6635,17 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Noen nettsteder og strømmetjenester blokkerer innhold etter region. Et VPN lar deg omgå disse begrensningene og gir fri tilgang til internett."
       ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Noe gikk galt og importen din stoppet. Du kan prøve å gjenoppta den."
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Begynn å dele det med kontakter og bruk det til nettjenester."
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Hold deg tilkoblet uten problemer ved å aktivere følgende VPN-innstillinger:"
+      ],
+      "Storage almost full": [
+        "Lagringsplassen er nesten full"
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Send inn et innskudd ved å bruke følgende adresse eller skann QR-koden. Innskuddet ditt vil gjenspeiles i kontoen din etter bekreftelse."
@@ -6715,6 +6764,9 @@
       "This month": [
         "Denne måneden"
       ],
+      "This sign-in request is no longer pending": [
+        "Denne påloggingsforespørselen venter ikke lenger"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Denne unike koden kan brukes av nettsteder og Internett-leverandører for å koble posisjonen og nettleserloggen din til enheten din."
       ],
@@ -6826,6 +6878,9 @@
       "UnionPay logo": [
         "UnionPay-logo"
       ],
+      "Unknown app": [
+        "Ukjent app"
+      ],
       "Unknown date": [
         "Ukjent dato"
       ],
@@ -6897,6 +6952,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Versjonsnummeret ble kopiert til utklippstavlen"
+      ],
+      "View request": [
+        "Vis forespørsel"
       ],
       "Visa Secure logo": [
         "Visa Secure logo"
@@ -7276,6 +7334,9 @@
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Den planlagte planen starter på ${ renewalTime } og fornyes automatisk hver måned."
       ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Lagringsplassen din er nesten full, så vi har satt importen din på pause for å ha plass til nye e-poster. Du kan likevel gjenoppta den i innstillingene, eller oppgradere for å få mer lagringsplass."
+      ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Abonnementet ditt fornyes automatisk ${ renewalTime }."
       ],
@@ -7492,6 +7553,9 @@
       ],
       "BTC amount": [
         "BTC-beløp"
+      ],
+      "Built-in 2FA authenticator": [
+        "Innebygget 2FA-autentisering"
       ],
       "Calendar": [
         "Kalender"
@@ -7784,6 +7848,9 @@
       ],
       "Last name": [
         "Etternavn"
+      ],
+      "Let our AI help with this request": [
+        "La vår KI hjelpe med denne forespørselen"
       ],
       "Location": [
         "Plassering"
@@ -8362,12 +8429,6 @@
       ],
       "5x Plus usage": [
         "5x Plus bruk"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "API-tilgang med ${ credit } i månedlig kreditt"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API-tilgang med ${ credit } i månedlig kreditt per bruker"
       ],
       "Everything in Basic, and:": [
         "Alt i Basic, og:"
@@ -9276,6 +9337,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Ubegrenset antall mapper, etiketter og filtre"
+      ],
+      "Unlimited items": [
+        "Ubegrenset antall elementer"
       ],
       "Unlimited labels": [
         "Ubegrenset antall etiketter"
@@ -10732,6 +10796,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Noe gikk galt. Verifiseringen med ${ IDEAL_WERO_BRAND_NAME } mislyktes."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Noe gikk galt. Google Pay-verifiseringen mislyktes."
       ]
@@ -12175,9 +12242,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Systemet vårt vil ikke lenger belaste deg automatisk ved hjelp av denne betalingsmåten, men abonnementet ditt vil fortsatt fornyes på slutten av faktureringssyklusen. Hvis du vil nedgradere eller endre abonnementet, må du likevel gjøre det selv før slutten av faktureringsperioden. Videre, hvis du glemmer å foreta en manuell betaling og automatisk betaling er deaktivert for alle betalingsmåter, kan vi automatisk nedgradere kontoen din, noe som vil føre til tap av mange funksjoner."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Systemet vårt vil ikke lenger belaste deg automatisk ved hjelp av denne betalingsmåten, men abonnementet ditt vil fortsatt fornyes på slutten av faktureringssyklusen. Hvis du vil nedgradere eller endre abonnementet, må du likevel gjøre det selv før slutten av faktureringsperioden. Vi kan ikke automatisk nedgradere deg fordi hvis du er over gratis lagringskvote eller bruker andre betalte funksjoner, kan vi ikke automatisk slette filer, e-post eller andre data for deg. Hvis du deaktiverer automatisk betaling, må du huske å betale neste abonnementsfaktura før forfallsdatoen for å forhindre kontosuspensjon."
       ]
     },
     "Subscription saving": {
@@ -12549,6 +12613,9 @@
       ],
       "Are you sure?": [
         "Er du sikker?"
+      ],
+      "Are you trying to sign in?": [
+        "Prøver du å logge på?"
       ],
       "Auto-deletion is active": [
         "Auto-sletting er aktiv"
@@ -13258,6 +13325,9 @@
       "Sign out": [
         "Logg av"
       ],
+      "Sign-in blocked": [
+        "Pålogging blokkert"
+      ],
       "Simplify email distribution": [
         "Forenkle distribusjon av e-post"
       ],
@@ -13494,6 +13564,12 @@
       ],
       "Your import is in progress": [
         "Importen pågår"
+      ],
+      "Your import is paused": [
+        "Importen er satt på vent"
+      ],
+      "Your import is paused to save space": [
+        "Importen din er satt på vent for å spare plass"
       ],
       "Your import was interrupted": [
         "Importen ble avbrutt"

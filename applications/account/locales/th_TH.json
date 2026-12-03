@@ -3239,8 +3239,14 @@
       "Subtotal for ${ cycle } month": [
         "ยอดรวมย่อยสำหรับ ${ cycle } เดือน"
       ],
+      "Summary": [
+        "สรุป"
+      ],
       "Total": [
         "รวม"
+      ],
+      "Total for ${ cycle } month": [
+        "ยอดรวมทั้งสิ้นสำหรับ ${ cycle } เดือน"
       ]
     },
     "Collapsible tooltip": {
@@ -6745,9 +6751,6 @@
       "No contacts found to import": [
         "ไม่พบผู้ติดต่อที่จะนำเข้า"
       ],
-      "No drive found to import": [
-        "ไม่พบไดรฟ์ที่จะนำเข้า"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "ไม่พบอีเมลที่จะนำเข้า - บัญชีไม่มีกล่องจดหมายเข้า"
       ],
@@ -8458,9 +8461,6 @@
       ],
       "Status": [
         "สถานะ"
-      ],
-      "Username": [
-        "ชื่อผู้ใช้งาน"
       ]
     },
     "Header for domain modal": {
@@ -11789,6 +11789,9 @@
       ],
       "Use a recovery method to disable your two-factor authentication methods.": [
         "ใช้วิธีการกู้คืนเพื่อปิดใช้งานวิธีการยืนยันตัวตนผ่านสองขั้นตอนของคุณ"
+      ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "ใช้อีเมลที่มีอยู่หรือสร้างที่อยู่ ${ protonDomain } ฟรี"
       ],
       "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
         "ใช้ที่อยู่อีเมลหลายรายการด้วย ${ MAIL_APP_NAME } เพิ่มที่อยู่ ${ BRAND_NAME } ใหม่หรือเชื่อมต่อบัญชีอีเมลอื่นเพื่อจัดการทุกอย่างจากกล่องขาเข้าเดียว"
@@ -19864,9 +19867,6 @@
       ],
       "Something went wrong": [
         "มีบางอย่างผิดพลาด"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "ที่อยู่อีเมล **${ email }** มีอยู่แล้วในฐานะผู้ใช้ ${ BRAND_NAME } โปรดป้อนที่อยู่อีเมลของผู้ใช้จากผู้ให้บริการข้อมูลระบุตัวตน"
       ]
     },
     "saml: Info": {
@@ -20799,6 +20799,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "เริ่มใช้งาน ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "สรุป"
       ],
       "Swiss-based": [
         "ตั้งอยู่ในสวิตเซอร์แลนด์"
@@ -22214,9 +22217,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "ระบบจะไม่หักค่าบริการอัตโนมัติด้วยวิธีการชำระเงินนี้อีกต่อไป แต่การสมัครสมาชิกจะยังคงต่ออายุเมื่อสิ้นสุดรอบการชำระเงิน หากต้องการดาวน์เกรดหรือเปลี่ยนการสมัครสมาชิก จะต้องดำเนินการด้วยตนเองก่อนสิ้นสุดรอบบิล นอกจากนี้ หากลืมชำระเงินด้วยตนเองและปิดใช้งานการชำระเงินอัตโนมัติสำหรับทุกวิธีการชำระเงิน เราอาจดาวน์เกรดบัญชีอัตโนมัติ ซึ่งจะทำให้สูญเสียคุณสมบัติหลายประการ"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "ระบบจะไม่หักค่าบริการอัตโนมัติด้วยวิธีการชำระเงินนี้อีกต่อไป แต่การสมัครสมาชิกจะยังคงต่ออายุเมื่อสิ้นสุดรอบการชำระเงิน หากต้องการดาวน์เกรดหรือเปลี่ยนการสมัครสมาชิก จะต้องดำเนินการด้วยตนเองก่อนสิ้นสุดรอบบิล เราไม่สามารถดาวน์เกรดให้โดยอัตโนมัติได้ เนื่องจากหากใช้พื้นที่จัดเก็บเกินโควตาของ Free plan หรือใช้คุณสมบัติที่ต้องชำระเงินอื่นๆ เราไม่สามารถลบไฟล์ อีเมล หรือข้อมูลอื่นๆ แทนได้ หากปิดใช้งานการชำระเงินอัตโนมัติ โปรดจำไว้ว่าต้องชำระใบแจ้งหนี้การสมัครสมาชิกถัดไปก่อนวันครบกำหนดเพื่อป้องกันการระงับบัญชี"
       ]
     },
     "Subscription saving": {

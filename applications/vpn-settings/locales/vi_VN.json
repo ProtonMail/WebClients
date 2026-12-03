@@ -191,9 +191,6 @@
       "Choose my own password": [
         "Tự chọn mật khẩu"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Nhận địa chỉ ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Nhận"
       ],
@@ -239,14 +236,8 @@
       "Connect apps and devices": [
         "Kết nối ứng dụng và thiết bị"
       ],
-      "Connect Gmail address": [
-        "Kết nối địa chỉ Gmail"
-      ],
       "Connect to video conferencing": [
         "Kết nối với hội nghị truyền hình"
-      ],
-      "Connect your email": [
-        "Kết nối email"
       ],
       "Connected": [
         "Đã kết nối"
@@ -566,9 +557,6 @@
       "Get more": [
         "Nhận thêm"
       ],
-      "Get more addresses": [
-        "Nhận thêm địa chỉ"
-      ],
       "Get more licenses": [
         "Nhận thêm giấy phép"
       ],
@@ -790,12 +778,6 @@
       ],
       "Or": [
         "Hoặc"
-      ],
-      "Or remove forwarding address": [
-        "Hoặc xóa địa chỉ chuyển tiếp"
-      ],
-      "Or use a different Gmail address": [
-        "Hoặc sử dụng địa chỉ Gmail khác"
       ],
       "Organization": [
         "Tổ chức"
@@ -1061,9 +1043,6 @@
       "Set up account recovery": [
         "Thiết lập khôi phục tài khoản"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Thiết lập tự động chuyển tiếp từ Gmail"
-      ],
       "Set up email forwarding": [
         "Thiết lập chuyển tiếp email"
       ],
@@ -1114,9 +1093,6 @@
       ],
       "Signing in": [
         "Đang đăng nhập"
-      ],
-      "Skip": [
-        "Bỏ qua"
       ],
       "Skip to main content": [
         "Chuyển đến nội dung chính"
@@ -1258,9 +1234,6 @@
       ],
       "Use recovery code": [
         "Sử dụng mã khôi phục"
-      ],
-      "Use this Gmail address": [
-        "Sử dụng địa chỉ Gmail này"
       ],
       "Use your current email instead": [
         "Sử dụng địa chỉ email hiện có"
@@ -1603,26 +1576,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Thao tác này sẽ ngắt kết nối tất cả bộ định tuyến và máy khách đang sử dụng chứng chỉ này."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Hộp thư đến của ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "Đã xóa 5 trình theo dõi"
-      ],
-      "Auto forwarded": [
-        "Tự động chuyển tiếp"
-      ],
-      "Email received": [
-        "Đã nhận email"
-      ],
-      "Encrypted": [
-        "Đã mã hóa"
-      ],
-      "New email": [
-        "Email mới"
       ]
     },
     "Assistant toggle": {
@@ -2197,8 +2150,14 @@
       "Subtotal for ${ cycle } month": [
         "Tổng phụ cho ${ cycle } tháng"
       ],
+      "Summary": [
+        "Tóm tắt"
+      ],
       "Total": [
         "Tổng"
+      ],
+      "Total for ${ cycle } month": [
+        "Tổng cộng cho ${ cycle } tháng"
       ]
     },
     "Collapsible tooltip": {
@@ -3431,9 +3390,6 @@
       "Available storage: ${ storageText }": [
         "Dung lượng lưu trữ khả dụng: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Chặn khả năng lập hồ sơ của Google. Gmail không thể xem hoạt động trên ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Chuyển email, sự kiện lịch và liên hệ từ nhà cung cấp khác sang."
       ],
@@ -3521,9 +3477,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Có vẻ như danh sách liên hệ đang nhập có chứa một số nhóm. Vui lòng xem xét cách nhập các nhóm này."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Giữ các phần khác nhau của cuộc sống tách biệt và hộp thư đến ngăn nắp với các địa chỉ bổ sung."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Giữ an toàn cho nhóm khi di chuyển với các ứng dụng cho web, iOS, Android, Windows, Mac và Linux."
       ],
@@ -3548,9 +3501,6 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Sau khi ngắt kết nối, sẽ không còn có thể gửi hoặc nhận email dưới dạng ${ address.Email } trong ${ BRAND_NAME }. Email gửi đến địa chỉ này vẫn sẽ đến Gmail, nhưng không đến ${ MAIL_APP_NAME }."
       ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Đọc, trả lời và quản lý Gmail ngay trong ${ MAIL_APP_NAME }"
-      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Thiết lập tài khoản cho tất cả người dùng và mời họ tham gia ${ BRAND_NAME }."
       ],
@@ -3565,12 +3515,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Điều này có thể xảy ra nếu quyền truy cập bị xóa hoặc mật khẩu bị thay đổi."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Để kết nối một địa chỉ Gmail khác, hãy xóa các địa chỉ Gmail chuyển tiếp đến ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Để kết nối tối đa ${ MAX_SYNC_PAID_USER } địa chỉ Gmail, hãy nâng cấp lên ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Để tiếp tục nhận và gửi thư Gmail trong ${ BRAND_NAME }, vui lòng kết nối lại tài khoản."
@@ -3605,20 +3549,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Quá trình nhập sẽ tạm dừng ở mức 80% dung lượng lưu trữ để dành không gian cho thư mới."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Chúng tôi sẽ nhập các email cũ và đồng bộ hóa các thư mới từ Gmail trong tương lai"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Đã bắt đầu nhập email từ Gmail. Hệ thống sẽ thông báo khi hoàn tất."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Rất tiếc khi thấy rời đi. Nếu có thời gian, vui lòng chia sẻ lý do muốn hủy. Phản hồi của đóng góp giúp cải thiện ${ BRAND_NAME } tốt hơn cho mọi người."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Đã có địa chỉ Gmail chuyển tiếp đến ${ MAIL_APP_NAME }. Hãy kết nối bên dưới để gửi và nhận email trực tiếp từ ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Đã có các địa chỉ Gmail chuyển tiếp đến ${ MAIL_APP_NAME }. Hãy kết nối một địa chỉ bên dưới để gửi và nhận email trực tiếp từ ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Có thể nhập sự kiện ở định dạng iCal (tệp ICS). Tệp nên có kích thước tối đa là ${ MAX_IMPORT_FILE_SIZE_STRING } và có tối đa ${ MAX_IMPORT_EVENTS_STRING } sự kiện. Nếu tệp lớn hơn, vui lòng chia nhỏ thành các tệp nhỏ hơn."
@@ -3635,9 +3570,6 @@
       "You can reconnect this address at any time.": [
         "Có thể kết nối lại địa chỉ này bất cứ lúc nào."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Đang chuyển tiếp ${ numAddressesOrSync } địa chỉ Gmail tới ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Bạn đã kết nối ${ MAX_SYNC_PAID_USER } địa chỉ Gmail. Để thêm một địa chỉ khác, trước tiên hãy vô hiệu hóa một trong các tài khoản đã kết nối của bạn."
       ],
@@ -3649,12 +3581,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Tài khoản ${ MAIL_APP_NAME } miễn phí có dung lượng lưu trữ giới hạn, vì vậy hệ thống sẽ chỉ nhập các email Gmail gần đây nhất."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Gói của bạn hỗ trợ ${ MAX_SYNC_FREE_USER } địa chỉ Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Gói hỗ trợ tổng cộng ${ MAX_SYNC_PAID_USER } địa chỉ Gmail"
       ]
     },
     "description": {
@@ -4539,9 +4465,6 @@
       "Address could not be added.": [
         "Không thể thêm địa chỉ."
       ],
-      "Address is already added to your account": [
-        "Địa chỉ đã được thêm vào tài khoản"
-      ],
       "Address primary private key not found": [
         "Không tìm thấy địa chỉ khóa riêng tư chính"
       ],
@@ -4737,9 +4660,6 @@
       "No contacts found to import": [
         "Không tìm thấy liên hệ nào để nhập"
       ],
-      "No drive found to import": [
-        "Không tìm thấy ổ đĩa nào để nhập"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Không tìm thấy email nào để nhập. Tài khoản không có hộp thư đến."
       ],
@@ -4784,9 +4704,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Thanh toán hiện không khả dụng, vui lòng thử lại sau"
-      ],
-      "Permissions request failed.": [
-        "Yêu cầu quyền thất bại."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Vui lòng thêm phương thức thanh toán trước khi kích hoạt lại gói đăng ký"
@@ -4907,12 +4824,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Một số tên nhãn vượt quá giới hạn ký tự tối đa của ${ MAIL_APP_NAME }. Vui lòng tùy chỉnh nhập khẩu để chỉnh sửa các tên này."
-      ],
-      "Something went wrong while converting the address": [
-        "Đã xảy ra lỗi khi chuyển đổi địa chỉ"
-      ],
-      "Something went wrong while creating the address": [
-        "Đã xảy ra lỗi khi tạo địa chỉ"
       ],
       "Something went wrong while fetching available domains": [
         "Đã xảy ra lỗi khi tìm nạp các miền khả dụng"
@@ -5886,17 +5797,6 @@
         "Nhiều sự cố có thể được giải quyết nhanh chóng bằng các hướng dẫn trợ giúp. Nếu cần hỗ trợ thêm, đội ngũ luôn sẵn sàng trợ giúp."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Tự động chuyển tiếp"
-      ],
-      "Gmail messages to your inbox": [
-        "Thư Gmail đến hộp thư đến"
-      ],
-      "Sign in with Google": [
-        "Đăng nhập bằng Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Đã có tài khoản? ${ signIn }"
@@ -6046,9 +5946,6 @@
       ],
       "Status": [
         "Trạng thái"
-      ],
-      "Username": [
-        "Tên người dùng"
       ]
     },
     "Header for domain modal": {
@@ -7724,9 +7621,6 @@
       "Next billing date": [
         "Ngày thanh toán tiếp theo"
       ],
-      "No addresses exist": [
-        "Không tồn tại địa chỉ nào"
-      ],
       "No countries enabled": [
         "Không có quốc gia nào được kích hoạt"
       ],
@@ -8522,8 +8416,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Sử dụng phương thức khôi phục để vô hiệu hóa các phương thức xác thực hai yếu tố."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Sử dụng nhiều địa chỉ email với ${ MAIL_APP_NAME }. Thêm địa chỉ ${ BRAND_NAME } mới hoặc kết nối tài khoản email khác để quản lý mọi thứ từ một hộp thư đến."
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Dùng email hiện có hoặc tạo địa chỉ ${ protonDomain } miễn phí."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Sử dụng máy chủ tốt nhất theo tải và vị trí hiện tại: ${ formattedBestServerName }"
@@ -9228,12 +9122,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Tạm thời không khả dụng. Vui lòng kiểm tra lại sau.)"
       ],
-      "0 of 1 email address available": [
-        "0 trong số 1 địa chỉ email có sẵn"
-      ],
-      "1 of 1 email address available": [
-        "1 trong số 1 địa chỉ email có sẵn"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Truy cập ${ PASS_APP_NAME } an toàn từ thiết bị đầu cuối, phù hợp cho các quy trình công việc tạo tập lệnh, tự động hóa và phát triển."
       ],
@@ -9356,6 +9244,9 @@
       ],
       "BTC amount": [
         "Số BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Trình xác thực 2FA tích hợp"
       ],
       "Calendar": [
         "Lịch"
@@ -9663,9 +9554,6 @@
       "Import to:": [
         "Nhập vào:"
       ],
-      "Import your emails": [
-        "Nhập email"
-      ],
       "Include application logs in bug report": [
         "Bao gồm nhật ký ứng dụng trong báo cáo lỗi"
       ],
@@ -9972,9 +9860,6 @@
       "Select an identity provider to start": [
         "Chọn một nhà cung cấp danh tính để bắt đầu"
       ],
-      "Select which Gmail address to connect": [
-        "Chọn địa chỉ Gmail muốn kết nối"
-      ],
       "Send crash reports": [
         "Gửi báo cáo sự cố"
       ],
@@ -10179,11 +10064,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Đến"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } trong số ${ maxBYOEAddresses } địa chỉ email có sẵn"
       ]
     },
     "Label for adding a new custom domain": {
@@ -10619,12 +10499,6 @@
       ],
       "5x Plus usage": [
         "5x Mức sử dụng Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Quyền truy cập API, kèm theo hạn mức ${ credit } mỗi tháng"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Quyền truy cập API, với hạn mức ${ credit } mỗi tháng cho mỗi người dùng"
       ],
       "Everything in Basic, and:": [
         "Tất cả trong gói Cơ bản, và:"
@@ -14127,9 +14001,6 @@
       ],
       "Something went wrong": [
         "Đã xảy ra sự cố"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Địa chỉ email **${ email }** đã tồn tại dưới dạng người dùng ${ BRAND_NAME }. Vui lòng nhập địa chỉ email của người dùng từ nhà cung cấp danh tính."
       ]
     },
     "saml: Info": {
@@ -15825,9 +15696,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Hệ thống sẽ không còn tự động tính phí bằng phương thức thanh toán này nữa, nhưng gói đăng ký vẫn sẽ gia hạn vào cuối chu kỳ thanh toán. Nếu muốn hạ cấp hoặc thay đổi gói đăng ký, vẫn cần tự thực hiện trước khi kết thúc kỳ thanh toán. Hơn nữa, nếu quên thanh toán thủ công và tính năng tự động thanh toán bị vô hiệu hóa cho mọi phương thức, chúng tôi có thể tự động hạ cấp tài khoản, dẫn đến việc mất nhiều tính năng."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Hệ thống sẽ không còn tự động tính phí bằng phương thức thanh toán này nữa, nhưng gói đăng ký vẫn sẽ gia hạn vào cuối chu kỳ thanh toán. Nếu muốn hạ cấp hoặc thay đổi gói đăng ký, vẫn cần tự thực hiện trước khi kết thúc kỳ thanh toán. Không thể tự động hạ cấp vì nếu vượt quá hạn mức lưu trữ của miễn phí plan hoặc đang sử dụng các tính năng trả phí khác, chúng tôi không thể tự động xóa tệp, email hoặc dữ liệu khác. Nếu vô hiệu hóa thanh toán tự động, hãy nhớ thanh toán hóa đơn đăng ký tiếp theo trước ngày đáo hạn để tránh bị tạm ngưng tài khoản."
       ]
     },
     "Subscription saving": {
@@ -16467,9 +16335,6 @@
       "Amount due": [
         "Số tiền phải trả"
       ],
-      "An address for each role": [
-        "Một địa chỉ cho mỗi vai trò"
-      ],
       "App": [
         "Ứng dụng"
       ],
@@ -16514,9 +16379,6 @@
       ],
       "Block trackers and malware": [
         "Chặn trình theo dõi và phần mềm độc hại"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Đưa Gmail vào ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Có thể truy cập phiên hoạt động trong trình duyệt không?"
@@ -16580,9 +16442,6 @@
       ],
       "Confirm": [
         "Xác nhận"
-      ],
-      "Connect a Gmail address": [
-        "Kết nối địa chỉ Gmail"
       ],
       "Connect apps and devices": [
         "Kết nối ứng dụng và thiết bị"
@@ -17211,9 +17070,6 @@
       "Remove email": [
         "Xóa email"
       ],
-      "Remove forwarding address": [
-        "Xóa địa chỉ chuyển tiếp"
-      ],
       "Remove recovery phone number": [
         "Xóa số điện thoại khôi phục"
       ],
@@ -17285,9 +17141,6 @@
       ],
       "Select contact group": [
         "Chọn nhóm liên hệ"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Gửi và nhận Gmail bằng ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Gửi lời nhắc qua email?"

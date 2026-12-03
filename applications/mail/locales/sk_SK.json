@@ -693,9 +693,6 @@
       "Go to label": [
         "Prejsť na štítok"
       ],
-      "Go to my inbox": [
-        "Prejsť do doručenej pošty"
-      ],
       "Go to next page": [
         "Ísť na ďalšiu stránku"
       ],
@@ -1092,6 +1089,9 @@
       "No, I won't attend": [
         "Nie, nebudem sa zúčastňovať"
       ],
+      "No, it wasn't me": [
+        "Nie, nie som to ja"
+      ],
       "Not now": [
         "Teraz nie"
       ],
@@ -1304,6 +1304,9 @@
       ],
       "Revert to original display": [
         "Návrat na pôvodné zobrazenie"
+      ],
+      "review your active sessions": [
+        "skontrolujte svoje aktívne relácie"
       ],
       "Run on ${ BRAND_NAME } servers": [
         "Spustiť na ${ BRAND_NAME } serveroch"
@@ -1617,9 +1620,6 @@
       "Trust": [
         "Dôverovať"
       ],
-      "Trust key": [
-        "Dôverovať kľúču"
-      ],
       "Trust public key": [
         "Dôverovať verejnému kľúču"
       ],
@@ -1805,6 +1805,9 @@
       ],
       "Yes, I'll attend": [
         "Áno, budem sa zúčastňovať"
+      ],
+      "Yes, it was me": [
+        "Áno, som to ja"
       ],
       "Yes, organize it": [
         "Áno, organizovať"
@@ -2649,7 +2652,7 @@
         "${ participantName } už v minulosti odmietol/odmietla vašu pozvánku."
       ],
       "${ participantName } had previously tentatively accepted your invitation to one occurrence of the event.": [
-        "${ participantName } predtým predbežne prijal vaše pozvanie jedného výskytu tejto udalosti."
+        "Od ${ participantName } ste už predtým dostali predbežné prijatie pozvánky na jeden výskyt tejto udalosti."
       ],
       "${ participantName } had previously tentatively accepted your invitation.": [
         "${ participantName } už predtým predbežne prijal vaše pozvanie."
@@ -2679,7 +2682,7 @@
         "${ participantName } predbežne prijal(a) pozvanie a navrhol/navrhla nový čas pre túto udalosť. Odpoveď a návrh sú neaktuálne."
       ],
       "${ participantName } had tentatively accepted an invitation to one occurrence of the event.": [
-        "${ participantName } predbežne prijal pozvanie jedného výskytu tejto udalosti."
+        "Od ${ participantName } prišlo predbežné prijatie pozvánky na jeden výskyt tejto udalosti."
       ],
       "${ participantName } had tentatively accepted an invitation to this event.": [
         "${ participantName } predbežne prijal pozvanie na túto udalosť."
@@ -2706,7 +2709,7 @@
         "${ participantName } predbežne prijal pozvanie a navrhol nový čas pre túto udalosť."
       ],
       "${ participantName } tentatively accepted an invitation to one occurrence of the event.": [
-        "${ participantName } predbežne prijal pozvanie jedného výskytu tejto udalosti."
+        "${ participantName } predbežne prijíma pozvánku na jeden výskyt tejto udalosti."
       ],
       "${ participantName } tentatively accepted an invitation to this event.": [
         "${ participantName } predbežne prijal pozvanie na túto udalosť."
@@ -2718,7 +2721,7 @@
         "${ participantName } predbežne prijal vaše pozvanie a navrhol nový čas pre túto udalosť."
       ],
       "${ participantName } tentatively accepted your invitation to one occurrence of the event.": [
-        "${ participantName } predbežne prijal vaše pozvanie jedného výskytu tejto udalosti."
+        "${ participantName } predbežne prijíma vašu pozvánku na jeden výskyt tejto udalosti."
       ],
       "${ participantName } tentatively accepted your invitation.": [
         "${ participantName } predbežne prijal vaše pozvanie."
@@ -3166,7 +3169,7 @@
         "Prejsť do zložky Spam"
       ],
       "Go to Starred": [
-        "Prejsť do zložky Obľúbené"
+        "Prejsť do priečinka S hviezdičkou"
       ],
       "Go to Trash": [
         "Prejsť do zložky Kôš"
@@ -4949,6 +4952,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Suma nižšia ako minimum (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "Došlo k chybe"
+      ],
       "An error occurred while loading alias options": [
         "Došlo k chybe pri načítaní možností aliasu"
       ],
@@ -5366,9 +5372,6 @@
       "No contacts found to import": [
         "Neboli nájdené žiadne kontakty na import"
       ],
-      "No drive found to import": [
-        "Nenašiel sa žiadny disk na import"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Neboli nájdené žiadne emaily na import - účet nemá priečinok Doručená pošta"
       ],
@@ -5410,9 +5413,6 @@
       ],
       "Operation failed, try again later": [
         "Operácia sa nepodarila, skúste to neskôr"
-      ],
-      "Organization key is not decrypted": [
-        "Kľúč organizácie nie je dešifrovaný"
       ],
       "Part of the file appears to be corrupted": [
         "Zdá sa, že časť súboru je poškodená"
@@ -5626,9 +5626,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "Pri načítavaní dostupných domén sa vyskytla chyba"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "Niečo sa nepodarilo, zatvorte modálne okno a skúste to znova."
       ],
       "Something went wrong. Please try again.": [
         "Niečo sa pokazilo. Skúste to znova, prosím."
@@ -6702,6 +6699,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplikácia"
+      ],
       "Before ${ MAIL_APP_NAME }, which email did you use most?": [
         "Ktorý email ste používali najčastejšie predtým, než ste začali používať ${ MAIL_APP_NAME }?"
       ],
@@ -6744,6 +6744,9 @@
       "Tell us more": [
         "Povedzte nám viac"
       ],
+      "Time": [
+        "Čas"
+      ],
       "Username": [
         "Používateľské meno"
       ],
@@ -6763,6 +6766,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7329,12 +7335,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } značka"
       ],
-      "${ issues.length } issue during import:": [
-        "${ issues.length } problém pri importe:",
-        "${ issues.length } problémy pri importe:",
-        "${ issues.length } problémov pri importe:",
-        "${ issues.length } problémov pri importe:"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } obsahuje ${ BRAND_NAME } asistenta písania Scribe"
       ],
@@ -7452,8 +7452,11 @@
         "${ receivedMessagesCount } emailov za posledný mesiac",
         "${ receivedMessagesCount } emailov za posledný mesiac"
       ],
-      "${ remainingMinutes } minutes remaining…": [
-        "zostáva ${ remainingMinutes } minút…"
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nové prihlásenia do vášho účtu ${ BRAND_NAME } vyžadujú vaše schválenie.",
+        "${ requestCount } nového prihlásenia do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nových prihlásení do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } z ${ providerCalendars.length } kalendára",
@@ -7593,6 +7596,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30-dňová záruka vrátenia peňazí: ak chcete zrušiť objednávku do 30 dní od nákupu, kontaktujte našu zákaznícku podporu ${ customerSupportLink } a požiadajte o vrátenie peňazí."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Telefónne číslo možno použiť iba na overenie jedného účtu ${ BRAND_NAME }"
       ],
@@ -7604,6 +7610,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Bezpečné pripojenie je pri práci na diaľku nevyhnutné. VPN chráni firemné údaje pred kybernetickými hrozbami a udržiava vašu prácu v súkromí."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Niekto sa pokúsil prihlásiť do vášho účtu ${ BRAND_NAME } pomocou vášho hesla. Ak chcete pokračovať, potvrďte, že ste to boli vy."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Používateľ je účet spojený s jedným používateľským menom, poštovou schránkou a osobou"
@@ -8283,6 +8292,9 @@
       "Encrypt message": [
         "Šifrovať správu"
       ],
+      "Encrypted": [
+        "Šifrované"
+      ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Vychutnajte si rýchlejšie a cielené odosielanie emailov pomocou aplikácie pre počítače."
       ],
@@ -8402,12 +8414,6 @@
         "Nájdené ${ count } kontakty",
         "Nájdených ${ count } kontaktov",
         "Nájdených ${ count } kontaktov"
-      ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "Našiel sa aktuálny šifrovaný vyhľadávací index s ${ oldIndexSize } správou.",
-        "Našiel sa aktuálny šifrovaný vyhľadávací index s ${ oldIndexSize } správami.",
-        "Našiel sa aktuálny šifrovaný vyhľadávací index s ${ oldIndexSize } správami.",
-        "Našiel sa aktuálny šifrovaný vyhľadávací index s ${ oldIndexSize } správami."
       ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "${ ASSISTANT_TRIAL_TIME_DAYS } deň na vyskúšanie zadarmo",
@@ -8529,9 +8535,6 @@
       "Import in progress": [
         "Import prebieha"
       ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "Import prebieha. Toto dialógové okno môžete počas jeho vykonávania zatvoriť a vrátiť sa k nemu neskôr. Kartu však nezatvárajte."
-      ],
       "Import mailbox": [
         "Importovať poštovú schránku"
       ],
@@ -8540,6 +8543,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importujú sa vaše údaje z ${ fromEmail } do ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importujú sa vaše údaje z ${ fromEmail }."
       ],
       "In restrictive countries": [
         "V krajinách s reštriktívnym režimom"
@@ -8826,6 +8832,9 @@
       "No conversation to read": [
         "Nie je tu žiadna konverzácia na prečítanie"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Pre toto prihlásenie nie sú k dispozícii žiadne podrobnosti o zariadení ani lokalite. Potvrďte ho, iba ak sa práve teraz prihlasujete."
+      ],
       "No draft open": [
         "Žiadny otvorený koncept"
       ],
@@ -8891,9 +8900,6 @@
       ],
       "Not connected": [
         "Nepripojené"
-      ],
-      "Not found in the encrypted search index.": [
-        "Nenašlo sa v šifrovanom vyhľadávacom indexe."
       ],
       "Not found in the foundation-search index.": [
         "Nenašlo sa v základnom vyhľadávacom indexe."
@@ -9405,6 +9411,12 @@
       "Show original message": [
         "Zobraziť pôvodnú správu"
       ],
+      "Sign-in approved": [
+        "Prihlásenie bolo schválené"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Keďže vaše heslo môže poznať niekto iný, ihneď ho zmeňte a ${ reviewSessions }, aby ste mali istotu, že k účtu nemá prístup nikto iný."
+      ],
       "Snooze emails": [
         "Odložiť emaily"
       ],
@@ -9431,9 +9443,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Je nám ľúto, táto správa neexistuje, alebo jej už vypršala platnosť."
-      ],
-      "Source document in encrypted search index": [
-        "Zdrojový dokument v šifrovanom vyhľadávacom indexe"
       ],
       "Star ${ emails }": [
         "Hviezdičku na ${ emails }"
@@ -9732,6 +9741,9 @@
       "This sender's public key has not been trusted yet.": [
         "Verejný kľúč tohto odosielateľa nebol doposiaľ overený."
       ],
+      "This sign-in request is no longer pending": [
+        "Táto žiadosť o prihlásenie už nečaká na vybavenie"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Tento jedinečný kód môžu webové stránky a poskytovatelia internetových služieb (ISP) použiť na prepojenie vašej polohy a histórie prehliadania s vaším zariadením"
       ],
@@ -9848,6 +9860,9 @@
       ],
       "UnionPay logo": [
         "Logo UnionPay"
+      ],
+      "Unknown app": [
+        "Neznáma aplikácia"
       ],
       "Unlock message": [
         "Odomknúť správu"
@@ -9968,6 +9983,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Číslo verzie bolo úspešne skopírované do schránky"
+      ],
+      "View request": [
+        "Zobraziť žiadosť"
       ],
       "Visa Secure logo": [
         "Visa Secure logo"
@@ -10142,9 +10160,6 @@
       ],
       "You can either update your search query or clear it": [
         "Vyhľadávanú frázu môžete buď zmeniť alebo vymazať"
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "Môžete ho importovať ako nový index foundation-search na vývojové účely."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Môžete mať až ${ MAX_CALENDARS_FREE } kalendár. Pred zrušením odberu ${ MAIL_SHORT_APP_NAME } odstráňte odkazy zdieľaného kalendára a všetkých používateľov služby ${ BRAND_NAME }, s ktorými ste zdieľali svoje kalendáre.",
@@ -10660,7 +10675,7 @@
         "Prejsť do zložky Spam"
       ],
       "Go to Starred": [
-        "Prejsť do zložky Obľúbené"
+        "Prejsť do priečinka S hviezdičkou"
       ],
       "Go to Trash": [
         "Prejsť do zložky Kôš"
@@ -10990,6 +11005,9 @@
       ],
       "BTC amount": [
         "Suma BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Zabudovaný 2FA autentifikátor"
       ],
       "Burst write": [
         "Hromadný zápis"
@@ -11401,6 +11419,9 @@
       ],
       "Layout": [
         "Rozloženie"
+      ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
       ],
       "Location": [
         "Poloha"
@@ -12345,12 +12366,6 @@
       "5x Plus usage": [
         "5-násobné využitie Plus"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Prístup k API s kreditom ${ credit } na mesiac"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Prístup k API s kreditom ${ credit } na mesiac na používateľa"
-      ],
       "Everything in Basic, and:": [
         "Všetko z plánu Basic a navyše:"
       ],
@@ -13270,6 +13285,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Neobmedzené množstvo priečinkov, štítkov a filtrov"
+      ],
+      "Unlimited items": [
+        "Neobmedzený počet položiek"
       ],
       "Unlimited labels": [
         "Neobmedzený počet štítkov"
@@ -16693,9 +16711,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Náš systém vám už nebude automaticky účtovať poplatky pomocou tohto spôsobu platby, ale vaše predplatné sa na konci fakturačného cyklu aj tak obnoví. Ak chcete prejsť na nižšiu verziu alebo zmeniť svoje predplatné, musíte to urobiť sami pred koncom fakturačného obdobia. Okrem toho, ak zabudnete uskutočniť manuálnu platbu a automatické platby sú deaktivované pre všetky spôsoby platby, môže vám byť automaticky ponížená verzia vášho účtu, čo povedie k strate mnohých funkcií."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Náš systém vám už nebude automaticky účtovať poplatky pomocou tohto spôsobu platby, ale vaše predplatné sa na konci fakturačného cyklu stále obnoví. Ak chcete zmeniť svoje predplatné alebo prejsť na nižší plán, musíte to urobiť sami pred koncom fakturačného obdobia. Nemôžeme vás automaticky presunúť na nižší plán, pretože ak ste prekročili kvótu úložiska bezplatného plánu alebo používate iné platené funkcie, nemôžeme za vás automaticky vymazať súbory, emaily alebo iné údaje. Ak zakážate automatické platby, nezabudnite uhradiť ďalšiu faktúru za predplatné pred dátumom splatnosti, aby ste predišli pozastaveniu účtu."
       ]
     },
     "Subscription saving": {
@@ -17427,6 +17442,9 @@
       ],
       "Are you sure?": [
         "Ste si istí?"
+      ],
+      "Are you trying to sign in?": [
+        "Pokúšate sa prihlásiť?"
       ],
       "Attachments": [
         "Prílohy"
@@ -18261,6 +18279,9 @@
       ],
       "Sign out": [
         "Odhlásiť sa"
+      ],
+      "Sign-in blocked": [
+        "Prihlásenie bolo zablokované"
       ],
       "Simplify email distribution": [
         "Zjednodušte distribúciu emailov"

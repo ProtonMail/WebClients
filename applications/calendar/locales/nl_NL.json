@@ -1031,6 +1031,9 @@
       "Yes, I'll attend": [
         "Ja, ik zal deelnemen"
       ],
+      "Yes, it was me": [
+        "Ja, ik was het"
+      ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "U kunt geen vCard-bestand met meer dan ${ maxAttachments } contacten verzenden",
         "U kunt geen vCard-bestand met meer dan ${ maxAttachments } contacten verzenden"
@@ -1154,6 +1157,9 @@
       ],
       "Domains": [
         "Domeinen"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
       ],
       "Servers": [
         "Servers"
@@ -3812,9 +3818,6 @@
       "No contacts found to import": [
         "Geen contacten gevonden om te importeren"
       ],
-      "No drive found to import": [
-        "Geen drive gevonden om te importeren"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Geen e-mails gevonden om te importeren - het account heeft geen inbox"
       ],
@@ -3840,9 +3843,6 @@
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "Eén van de groepen heeft geen contacten: ${ noContactGroupList }",
         "Sommige groepen hebben geen contacten: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "Organisatiesleutel is niet ontsleuteld"
       ],
       "Password is required": [
         "Wachtwoord is vereist"
@@ -4651,6 +4651,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Contacts": [
         "Contacten"
       ],
@@ -5107,6 +5110,10 @@
       "${ providerFoldersNumLocalized } label found in Gmail": [
         "${ providerFoldersNumLocalized } label gevonden in Gmail",
         "${ providerFoldersNumLocalized } labels gevonden in Gmail"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nieuwe aanmelding bij uw ${ BRAND_NAME }-account moet door u worden goedgekeurd.",
+        "${ requestCount } nieuwe aanmeldingen bij uw ${ BRAND_NAME }-account moeten door u worden goedgekeurd."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } van ${ providerCalendars.length } agenda",
@@ -6012,6 +6019,9 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "Deel deze pagina zodat anderen tijd in uw agenda kunnen boeken. U kunt deze vinden en bewerken in de zijbalk onder Boekingspagina's."
       ],
+      "Sign-in approved": [
+        "Inloggen goedgekeurd"
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Sommige regeringen blokkeren of beperken de toegang tot bepaalde websites. Een VPN helpt censuur te omzeilen en uw activiteit en identiteit privé te houden."
       ],
@@ -6225,6 +6235,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Versienummer succesvol gekopieerd naar klembord"
+      ],
+      "View request": [
+        "Bekijk aanmelding"
       ],
       "Visa Secure logo": [
         "Visa Secure logo"
@@ -6825,6 +6838,9 @@
       "BTC amount": [
         "BTC-bedrag"
       ],
+      "Built-in 2FA authenticator": [
+        "Ingebouwde 2FA-authenticator"
+      ],
       "Calendar": [
         "Agenda"
       ],
@@ -7052,6 +7068,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "Laat anderen weten of u een conflict hebt, te laat zult zijn of niet op de afspraak kunt wachten."
+      ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
       ],
       "Location": [
         "Locatie"
@@ -7464,6 +7483,9 @@
       "Pay invoice": [
         "Factuur betalen"
       ],
+      "Pay it": [
+        "Betalen"
+      ],
       "Reactivate now": [
         "Heractiveren"
       ],
@@ -7565,9 +7587,6 @@
     "lumo_2026: feature": {
       "5x Plus usage": [
         "5 × Plus gebruik"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API toegang, met ${ credit } per maand krediet per gebruiker"
       ],
       "Everything in Free, and:": [
         "Alles in het Free Plan, en:"
@@ -9174,6 +9193,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " bezoek ons ${ helpCenterLink } of ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
       ],
       "Add a payment method": [
         "Voeg een betaalmethode toe"
@@ -11096,9 +11118,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Ons systeem zal u niet langer automatisch aanrekenen met deze betalingsmethode, maar uw abonnement zal nog steeds vernieuwen op het einde van de facturatieperiode. Als u wilt downgraden of uw abonnement wilt wijzigen, moet u dit nog steeds zelf doen vóór het einde van de facturatieperiode. Aanvullend, als u vergeet om een manuele betaling uit te voeren en automatisch betalen uitgeschakeld is voor alle betaalmethodes, wordt uw account mogelijk gedowngraded, wat zal leiden tot het verliezen van veel functies."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Ons systeem zal u niet langer automatisch aanrekenen met deze betalingsmethode, maar uw abonnement zal nog steeds vernieuwen op het einde van de facturatieperiode. Als u wilt downgraden of uw abonnement wilt wijzigen, moet u dit nog steeds zelf doen vóór het einde van de facturatieperiode. We kunnen u niet downgraden, omdat we bestanden, e-mails en andere date niet automatisch kunnen verwijderen indien de gratis opslagruimte wordt overschreden of u gebruik maakt van andere betalende functies. Als u automatische betaling uitschakelt, mag u niet vergeten om uw volgende abonnementsfactuur te betalen voordat de vervaldatum wordt bereikt om te vermijden dat uw account wordt geschorst."
       ]
     },
     "Subscription saving": {
@@ -11537,6 +11556,9 @@
       ],
       "Are you sure?": [
         "Weet u het zeker?"
+      ],
+      "Are you trying to sign in?": [
+        "Probeert u zich in te loggen?"
       ],
       "Auto-deletion is active": [
         "Automatisch verwijderen is actief"
@@ -12065,6 +12087,9 @@
       ],
       "Sign out": [
         "Uitloggen"
+      ],
+      "Sign-in blocked": [
+        "Inloggen geblokkeerd"
       ],
       "Simplify email distribution": [
         "Vereenvoudig de e-maildistributie"

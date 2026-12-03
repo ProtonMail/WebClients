@@ -542,6 +542,9 @@
       "Back": [
         "上一步"
       ],
+      "Back to menu": [
+        "返回菜单"
+      ],
       "Back to sign in": [
         "返回登录"
       ],
@@ -970,6 +973,9 @@
       ],
       "Done": [
         "完成"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "降级至 ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "下载"
@@ -1565,6 +1571,9 @@
       "No thanks": [
         "不了，谢谢"
       ],
+      "No, it wasn't me": [
+        "不是我本人"
+      ],
       "No, thanks": [
         "不，谢谢"
       ],
@@ -1831,6 +1840,9 @@
       ],
       "Review recovery options": [
         "检查恢复选项"
+      ],
+      "review your active sessions": [
+        "查看您的活跃会话"
       ],
       "Revoke": [
         "吊销"
@@ -2129,6 +2141,9 @@
       "Support": [
         "帮助"
       ],
+      "Switch": [
+        "切换"
+      ],
       "Switch account": [
         "切换账户"
       ],
@@ -2375,6 +2390,9 @@
       "Yes": [
         "是"
       ],
+      "Yes, it was me": [
+        "是我本人"
+      ],
       "Yes, undo": [
         "是的，撤消"
       ],
@@ -2459,6 +2477,9 @@
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME } 写作助手（适用于 ${ quantity } 位用户）"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME } 写作助手席位"
+      ],
       "${ price } per dedicated server": [
         "${ price } 每个专用服务器"
       ],
@@ -2479,6 +2500,9 @@
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME } 席位"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } 个 ${ LUMO_SHORT_APP_NAME } 写作助手席位"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } 个 ${ MEET_APP_NAME } 许可证"
@@ -5263,6 +5287,9 @@
       "It looks like your file is missing the '${ options.fieldName }' header.": [
         "您的文件似乎缺少 ${ options.fieldName } 字段。"
       ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "您套餐中的用户只能通过电子邮件邀请。请移除“密码”列后重试。"
+      ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "导入时检测到多行错误，请检查您的 csv 文件。"
       ]
@@ -7731,9 +7758,6 @@
       "No contacts found to import": [
         "未找到可导入的联系人"
       ],
-      "No drive found to import": [
-        "未找到要导入的云端硬盘"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "未找到可导入的邮件——账户无收件箱"
       ],
@@ -9584,6 +9608,9 @@
       "Actions": [
         "操作"
       ],
+      "App": [
+        "应用"
+      ],
       "Best deal": [
         "超值特惠"
       ],
@@ -9680,6 +9707,9 @@
       "Status": [
         "状态"
       ],
+      "Time": [
+        "时间"
+      ],
       "User": [
         "用户"
       ],
@@ -9702,9 +9732,6 @@
       ],
       "Status": [
         "状态"
-      ],
-      "Username": [
-        "用户名"
       ]
     },
     "Header for domain modal": {
@@ -9801,6 +9828,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 应用"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -10271,6 +10301,9 @@
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }，但可通过 ${ RecoveryContactsLink } 恢复："
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 天"
+      ],
       "${ discountPercent }% discount": [
         "${ discountPercent }% 折扣"
       ],
@@ -10333,6 +10366,9 @@
       ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } 席位"
+      ],
+      "${ membersWithoutRecovery } member has not set up a recovery method.": [
+        "${ membersWithoutRecovery } 位成员尚未设置恢复方式。"
       ],
       "${ n } address": [
         "${ n } 个地址"
@@ -10432,6 +10468,9 @@
       ],
       "${ remainingAddresses.length } more address": [
         "另有 ${ remainingAddresses.length } 个地址"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有 ${ requestCount } 次新的登录需要您批准。"
       ],
       "${ resultsCount } result found": [
         "已找到 ${ resultsCount } 个结果"
@@ -10586,8 +10625,14 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "名称中可注明证书用途，便于今后续期或吊销。"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有新的登录需要您批准。"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "每个手机号只能用于验证一个 ${ BRAND_NAME } 账户"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "有人使用您的密码尝试登录您的 ${ BRAND_NAME } 账户。请确认是您本人以继续。"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "一个用户即一个关联了单一用户名、邮箱和自然人的账户"
@@ -11885,6 +11930,9 @@
       "If disabled, organization members won't be able to save passkeys in ${ PASS_APP_NAME } or sign in with them. Nothing is deleted.": [
         "如果禁用，组织成员将无法在 ${ PASS_APP_NAME } 中保存通行密钥或使用其登录。这不会删除任何内容。"
       ],
+      "If enabled, members can't reset their password without an administrator's approval.": [
+        "启用后，成员未经管理员批准将无法重置密码。"
+      ],
       "If enabled, organization members will be able to share individual items in addition to vaults.": [
         "如果启用，组织成员将能够共享除保险库之外的单个项目。"
       ],
@@ -11995,6 +12043,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "将您的数据从 ${ fromEmail } 导入至 ${ toEmail }。"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "正在从 ${ fromEmail } 导入您的数据。"
       ],
       "Improve your ${ BRAND_NAME } experience by adapting the application to your needs.": [
         "按需定制 ${ BRAND_NAME }，提升您的使用体验。"
@@ -12215,6 +12266,9 @@
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "请务必${ addARecoveryMethod }，否则如果不慎忘记密码将无法找回账户。"
       ],
+      "Manage account recovery settings for your organization members.": [
+        "管理组织成员的账户恢复设置。"
+      ],
       "Manage groups in your identity provider": [
         "在您的身份提供商中管理群组"
       ],
@@ -12349,6 +12403,9 @@
       ],
       "No countries enabled": [
         "未启用的国家/地区"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "此登录没有可用的设备或位置详情。仅当您此刻正在登录时才确认。"
       ],
       "No folder selected": [
         "未选择文件夹"
@@ -12923,6 +12980,9 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "登录 ${ MAIL_APP_NAME } 以激活您的地址"
       ],
+      "Sign-in approved": [
+        "登录已批准"
+      ],
       "Sign-in complete": [
         "登录完成"
       ],
@@ -12934,6 +12994,9 @@
       ],
       "Signup link no longer valid": [
         "注册链接已失效"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "由于其他人可能知道您的密码，请立即更改密码，并 ${ reviewSessions }，以确保他人无法访问。"
       ],
       "Smart Routed through a different country.": [
         "通过其他国家/地区进行智能路由。"
@@ -13193,6 +13256,9 @@
       "This feature delays sending your emails, giving you the opportunity to undo send during the selected time frame.": [
         "此功能会延迟发送邮件，让您有机会在选定的时间范围内撤消发送。"
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "您的套餐不支持此功能，请联系管理员以获取访问权限。"
+      ],
       "This file is too large to preview": [
         "此文件太大，无法预览"
       ],
@@ -13249,6 +13315,9 @@
       ],
       "This service is not available to users signing in with single sign-on.": [
         "使用单点登录的用户无法使用此服务。"
+      ],
+      "This sign-in request is no longer pending": [
+        "此登录请求已不再等待处理"
       ],
       "This signup link has expired, been revoked or already been used. Please contact your ${ BRAND_NAME } representative for a new one.": [
         "此注册链接已过期、被撤销或已被使用。请联系您的 ${ BRAND_NAME } 代表获取新的链接。"
@@ -13400,6 +13469,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "为了防止垃圾邮件和滥用行为，请进行人机验证。"
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "为帮助保障账户安全，请先确认确实是您本人再继续。"
+      ],
       "To help keep your account safe, we want to make sure it’s really you trying to sign in.": [
         "为保障您的账户安全，我们需要确认确实是您本人在尝试登录！"
       ],
@@ -13510,6 +13582,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "由身份供应商生成的唯一 ID，通常采用 URL 的形式，其中包含身份供应商的名称（如 https://idp.example.com/XXXXX）。"
+      ],
+      "Unknown app": [
+        "未知应用"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "除非您手动登出账户或更改密码，账户将保持登录状态，直到 60 天无操作后自动登出。"
@@ -13669,6 +13744,9 @@
       ],
       "View and manage your groups.": [
         "查看并管理您的群组。"
+      ],
+      "View request": [
+        "查看请求"
       ],
       "View VPN session details for your organization.": [
         "查看您组织的 VPN 会话详情"
@@ -13912,6 +13990,9 @@
       ],
       "Writing assistant": [
         "写作助手"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "写作助手席位已停止售卖。"
       ],
       "X": [
         "X"
@@ -14222,6 +14303,9 @@
       "Your ${ VPN_APP_NAME } and ${ MAIL_APP_NAME } accounts are linked. To delete them both, please sign in at ${ loginLink } and delete your account there.": [
         "您的 ${ VPN_APP_NAME } 和 ${ MAIL_APP_NAME } 账户已关联。要删除它们，请登录 ${ loginLink } 并在那里删除您的账户。"
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "您的访问权限即将受到限制。${ subscribeLink } 以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益，或 ${ downgradeLink }。"
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "您的账户有逾期未支付的账单，很快将被限制使用。${ payInvoiceLink }"
       ],
@@ -14290,6 +14374,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "您的免费试用已成功转换为月度订阅。您的续订日期是 ${ nextBillingDate }。"
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "您的免费试用将在 ${ daysRemainingText } 后结束。请在 ${ trialEndsOnFormatted } 前 ${ subscribeLink }，以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益。"
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "您的 Gmail 关联到此 ${ MAIL_APP_NAME } 地址"
@@ -14408,6 +14495,9 @@
     "Info (Scribe)": {
       "Helps write, reply to, and proofread emails. If disabled only administrators will have access. Manage for individual users in ${ userAndAddresses } or ${ addMoreSeats }": [
         "协助撰写、回复和校阅电子邮件。如果禁用，则只有管理员可以访问。可在 ${ userAndAddresses } 或 ${ addMoreSeats } 中为单个用户管理此功能"
+      ],
+      "Helps write, reply to, and proofread emails. If disabled only administrators will have access. Manage for individual users in ${ userAndAddresses }.": [
+        "帮助撰写、回复和校对邮件。若关闭，仅管理员可以访问。可在 ${ userAndAddresses } 中为各个用户单独管理。"
       ]
     },
     "Info (sub-heading)": {
@@ -14968,6 +15058,9 @@
       ],
       "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } desktop app": [
         "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 桌面应用"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 账户密码"
       ],
       "${ BRAND_NAME } Easy Switch": [
         "${ BRAND_NAME } Easy Switch"
@@ -15941,6 +16034,9 @@
       "Last name": [
         "姓"
       ],
+      "Let our AI help with this request": [
+        "让我们的 AI 协助处理此请求"
+      ],
       "Level for NetShield blocker filtering": [
         "NetShield 过滤级别"
       ],
@@ -15949,6 +16045,9 @@
       ],
       "Link label (optional)": [
         "链接标签（可选）"
+      ],
+      "Load of ${ ip }": [
+        "${ ip } 的负载"
       ],
       "Lock app after inactivity": [
         "应用闲置后锁定"
@@ -16324,6 +16423,9 @@
       ],
       "Require 2FA for everyone": [
         "要求所有人启用 2FA"
+      ],
+      "Require admin approval": [
+        "需要管理员批准"
       ],
       "Require password check-ins": [
         "要求密码检查"
@@ -17354,6 +17456,67 @@
         "启用详细活动"
       ]
     },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2 倍基础版用量"
+      ],
+      "5x Plus usage": [
+        "5 倍 Plus 用量"
+      ],
+      "Everything in Basic, and:": [
+        "包含基础版的所有功能，以及："
+      ],
+      "Everything in Free, and:": [
+        "包含免费版的所有功能，以及："
+      ],
+      "Everything in Plus, and:": [
+        "包含 Plus 的所有功能，以及："
+      ],
+      "Extended image generation": [
+        "扩展图像生成"
+      ],
+      "Includes:": [
+        "包含："
+      ],
+      "Limited image generation": [
+        "有限的图像生成"
+      ],
+      "Limited messages and chat history": [
+        "有限的消息和聊天记录"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "有限的技能、项目和计划任务"
+      ],
+      "Maximum image generation": [
+        "图像生成数量上限最高"
+      ],
+      "Maximum Skills and Projects": [
+        "技能与项目数量上限最高"
+      ],
+      "More image generation": [
+        "更多图像生成"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "更多的技能、项目和计划任务"
+      ],
+      "More usage": [
+        "更多用量"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "适合编程与开发"
+      ],
+      "For everyday chats": [
+        "适合日常聊天"
+      ],
+      "For getting more done": [
+        "助您高效完成更多工作"
+      ]
+    },
     "lumo_signup_2025: Info": {
       "Protect your entire business. Get ${ LUMO_SHORT_APP_NAME } Professional with all ${ BRAND_NAME } for Business apps and premium features.": [
         "保护您的整个业务。获取包含所有 ${ BRAND_NAME } for Business 应用和高级功能的 ${ LUMO_SHORT_APP_NAME } 专业版。"
@@ -18172,6 +18335,9 @@
       "${ n } custom email domain": [
         "${ n } 个自有域名"
       ],
+      "${ n } device": [
+        "${ n } 台设备"
+      ],
       "${ n } email address": [
         "${ n } 个邮箱地址"
       ],
@@ -18705,6 +18871,9 @@
       "For next-level password management and identity protection.": [
         "体验更高等级的密码管理与身份保护。"
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小团队永久免费，可安全共享账户并管理用户。"
+      ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "删除您的账户后，您将失去所有${ visionary } 套餐福利，如果您创建新账户，则无法享受这些福利。"
       ],
@@ -18844,11 +19013,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }：通过端到端加密确保日程安全。包括支持自定义日历、日历共享等功能。"
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }：创建、编辑端到端加密文档并实时协作。"
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }：使用加密云存储保护您的文件。包括自动同步、加密文件共享等功能。"
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }：采用端到端加密技术守护您的邮件安全。支持自有域名、15 个邮箱地址、无限量的 Hide-my-email 别名等高级功能。"
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }：创建、编辑端到端加密表格并实时协作。"
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }：访问被屏蔽的内容，私密浏览。包括 ${ serversAndCountries }、最快 VPN 速度、访问全球流媒体服务、恶意软件和广告拦截器、快速 BitTorrent 下载等。"
@@ -19237,6 +19412,9 @@
       "Link copied to clipboard": [
         "链接已复制到剪贴板"
       ],
+      "Members can now reset their password with their recovery phrase": [
+        "成员现在可以使用恢复短语重置密码"
+      ],
       "Monitoring disabled": [
         "监测已禁用"
       ],
@@ -19254,6 +19432,9 @@
       ],
       "Password check-ins are now required for all members": [
         "现在所有成员都必须进行密码检查"
+      ],
+      "Password resets now require administrator approval": [
+        "密码重置现在需要管理员批准"
       ],
       "Reminder has been sent": [
         "提醒已发送"
@@ -20456,9 +20637,35 @@
         "面向个人"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "确认降级"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "继续使用 ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } 个用户账户"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } 台设备"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "每位用户 ${ PASS_BASIC_DEVICES } 台设备"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最多 ${ PASS_BASIC_MAX_USERS } 个席位"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } 个保险库"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "每位用户 ${ PASS_BASIC_VAULTS } 个保险库"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } 免费。您的账户保持活跃。您的密码、通行密钥和笔记都安全保存在保险库中，随时可自动填充。"
       ],
       "Activity log": [
         "活动日志"
@@ -20472,14 +20679,55 @@
       "Advanced alias features (powered by SimpleLogin)": [
         "高级别名功能（由 SimpleLogin 提供）"
       ],
+      "Detailed activity logs": [
+        "详细活动日志"
+      ],
+      "Enterprise policies": [
+        "企业策略"
+      ],
       "File attachments (up to 10GB)": [
         "文件附件 (最大 10 GB)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "无 ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "无策略管理"
+      ],
+      "No reporting": [
+        "没有报告"
       ],
       "One-time payment, lifetime deal": [
         "一次性付款，终身有效"
       ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "或者继续使用 ${ PLAN_NAMES[PLANS.PASS_BASIC] }，永久免费：${ devices }，${ vaults }。${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO 和 SCIM"
+      ],
       "Team policies": [
         "团队政策"
+      ],
+      "Unlimited devices": [
+        "无限设备"
+      ],
+      "Unlimited seats": [
+        "无限席位"
+      ],
+      "Unlimited vaults": [
+        "无限保险库"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "保存至 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "您将失去以下内容的访问权限："
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "降级至 ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -22371,11 +22619,11 @@
       "Sign in wasn't successfully completed.": [
         "登录未成功。"
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "**${ email }** 无法使用 SSO 登录。请确认 **${ domainName }** 的所有权仍处于已验证状态，且您的套餐包含 SSO，然后重试。"
+      ],
       "Something went wrong": [
         "出了些问题"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "邮箱地址 **${ email }** 已作为 ${ BRAND_NAME } 用户存在，请输入身份供应商提供的用户邮箱地址。"
       ]
     },
     "saml: Info": {
@@ -22390,6 +22638,9 @@
       ],
       "Test in progress...": [
         "正在测试..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "要测试您的 SAML 配置，您必须验证域名 **${ domainName }** 的所有权。此验证最长可能需要一小时。"
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "我们从您的身份提供商处收到了有效的 SAML 响应。贵组织已启用 SSO。"
@@ -24977,9 +25228,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "我们的系统将不再使用此付款方式自动扣款，但您的订阅仍会在计费周期结束时自动续订。如果您希望降级或更改订阅，您仍需在当前计费周期结束前手动操作。此外，如果您忘记手动付款且所有付款方式的自动支付均已禁用，我们可能会自动将您的账户降级，这将导致多项功能失效。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "我们的系统将不再使用此支付方式自动扣费，但您的订阅仍会在当前结算周期结束时续订。如果您想降级或更改订阅，仍需在结算周期结束前自行操作。我们无法为您自动降级，因为如果您超出免费套餐的存储配额或正在使用其他付费功能，我们无法自动删除您的文件、邮件或其他数据。如果您关闭自动支付，请记得在到期日前支付下一期的订阅账单，以免账户被暂停使用。"
       ]
     },
     "Subscription saving": {
@@ -25937,6 +26185,9 @@
       "Are you sure?": [
         "是否确定？"
       ],
+      "Are you trying to sign in?": [
+        "您正在尝试登录吗？"
+      ],
       "Ask your emergency contacts for help": [
         "向您的紧急联系人寻求帮助"
       ],
@@ -25993,6 +26244,9 @@
       ],
       "Cannot add more users": [
         "无法添加更多用户"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Card verification": [
         "银行卡验证"
@@ -27371,6 +27625,9 @@
       "Sign out on all devices?": [
         "登出所有设备？"
       ],
+      "Sign-in blocked": [
+        "登录已被阻止"
+      ],
       "Sign-in protection": [
         "登录保护"
       ],
@@ -27427,6 +27684,9 @@
       ],
       "Spam, block, and allow lists": [
         "垃圾邮件与黑白名单"
+      ],
+      "Special offer": [
+        "特别优惠"
       ],
       "Special Offer": [
         "特别优惠"
@@ -27944,6 +28204,12 @@
       "Account is disconnected": [
         "账户已断开连接"
       ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "添加数据恢复方式，以便在忘记密码时解锁您的数据。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "添加密保邮箱或手机号，以便在忘记密码时重置密码。"
+      ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "已添加到您的套餐：${ mergedAddonTitles }"
       ],
@@ -27991,6 +28257,9 @@
       ],
       "Copy and paste this URL into the Entity ID field of your identity provider": [
         "将此 URL 复制并粘贴到身份供应商的实体 ID 字段中"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "创建恢复短语，以便在忘记密码时恢复您的数据。"
       ],
       "Customize import to reduce the number of folders": [
         "自定义导入，减少文件夹数量。"
@@ -28051,6 +28320,9 @@
       ],
       "For example, **password, qwerty**, etc.": [
         "例如，**password、qwerty** 等。"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "生成恢复短语，保护您的账户免遭数据丢失。"
       ],
       "Get productivity and security tips to help you make the most of ${ MAIL_APP_NAME } and beyond.": [
         "获取生产力与安全技巧，帮助您充分利用 ${ MAIL_APP_NAME } 及其他功能。"
@@ -28144,6 +28416,9 @@
       ],
       "Signatures produced by this key are treated as invalid and this key cannot be used for encryption": [
         "此密钥生成的签名将被视为无效，且此密钥无法用于加密"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "您的部分数据已锁定，请使用恢复方式解锁。"
       ],
       "Specify the domain which is allowed to authenticate with SAML SSO": [
         "指定允许使用 SAML SSO 进行身份验证的域"
@@ -28259,9 +28534,6 @@
       "When you move an email to spam, you’ll automatically be unsubscribed from the sender’s mailing lists.": [
         "标为垃圾邮件时自动退订来自对方的同类邮件。"
       ],
-      "Your ${ DRIVE_APP_NAME } storage is almost full": [
-        "您的 ${ DRIVE_APP_NAME } 存储空间即将用满"
-      ],
       "Your ${ MAIL_APP_NAME } inbox is almost full": [
         "您的 ${ MAIL_APP_NAME } 邮箱空间不足"
       ],
@@ -28270,6 +28542,12 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "您的第三方账户可能已超过 24 小时内的带宽上限，${ BRAND_NAME } 将尽快继续导入过程。"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "您的恢复文件已过期。请下载新的恢复文件，以便仍能恢复您的数据。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的恢复短语已过期。请获取新的恢复短语，以便仍能恢复您的数据。"
       ]
     },
     "tooltip": {
@@ -28847,6 +29125,71 @@
       ],
       "Replay video": [
         "回放视频"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "每位用户 ${ devicesPerUser } 台设备"
+      ],
+      "${ storage } shared": [
+        "共享 ${ storage }"
+      ],
+      "10 years": [
+        "10 年"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "更高容量层级的 ${ VPN_APP_NAME } 服务器：每台服务器的共享人数大幅减少，且使用 ${ BRAND_NAME } 自有的 IP 地址。在可用的情况下，快速连接会自动选择它们。"
+      ],
+      "Calendars": [
+        "日历"
+      ],
+      "Custom email domains": [
+        "自定义邮箱域名"
+      ],
+      "Email addresses": [
+        "邮箱地址"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email 别名"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "新增 ${ BRAND_NAME } 服务，无需额外付费"
+      ],
+      "Password vaults": [
+        "密码保险库"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "高级版 Mail、Calendar、Drive 和 Pass"
+      ],
+      "Previous versions": [
+        "先前版本"
+      ],
+      "Storage": [
+        "存储空间"
+      ],
+      "Subscribers only": [
+        "仅限订阅者"
+      ],
+      "Ultra servers": [
+        "Ultra 服务器"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra 服务器，专为您保留"
+      ],
+      "Unlimited": [
+        "无限制"
+      ],
+      "Up to ${ limit }": [
+        "最多 ${ limit }"
+      ],
+      "Users": [
+        "用户"
+      ],
+      "VPN devices at once": [
+        "同时连接的 VPN 设备数"
       ]
     },
     "VPN B2B cancellation reason": {

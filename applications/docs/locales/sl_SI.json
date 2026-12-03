@@ -73,12 +73,6 @@
       "Change sort order": [
         "Spremeni vrstni red"
       ],
-      "characters": [
-        "znakov"
-      ],
-      "characters out of": [
-        "znakov od"
-      ],
       "Chat with us": [
         "Klepetajte z nami"
       ],
@@ -238,6 +232,9 @@
       "Help and resources": [
         "Pomoč in viri"
       ],
+      "Hide": [
+        "Skrij"
+      ],
       "Hide more benefits": [
         "Skrij več prednosti"
       ],
@@ -315,6 +312,9 @@
       ],
       "No, thanks": [
         "Ne, hvala"
+      ],
+      "Not now": [
+        "Ne zdaj"
       ],
       "OK": [
         "V redu"
@@ -597,12 +597,6 @@
       ],
       "Word count": [
         "Število besed"
-      ],
-      "words": [
-        "besed"
-      ],
-      "words out of": [
-        "besed od"
       ]
     },
     "Addon": {
@@ -653,6 +647,12 @@
         "${ seats } sedeža ${ LUMO_APP_NAME }",
         "${ seats } sedeži ${ LUMO_APP_NAME }",
         "${ seats } sedežev ${ LUMO_APP_NAME }"
+      ],
+      "${ seats } ${ MEET_APP_NAME } license": [
+        "${ seats } ${ MEET_APP_NAME } licenca",
+        "${ seats } ${ MEET_APP_NAME } licenci",
+        "${ seats } ${ MEET_APP_NAME } licence",
+        "${ seats } ${ MEET_APP_NAME } licenc"
       ],
       "${ seats } writing assistant seat": [
         "${ seats } licenca za pomočnika pri pisanju",
@@ -2290,6 +2290,9 @@
       "Failed to expand folder": [
         "Ni uspelo razširiti mape"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Dokument ni bilo mogoče uvoziti, nepodprta oblika datoteke."
+      ],
       "Failed to load 'My files' folder": [
         "Ni bilo mogoče naložiti mape \"Moje datoteke\""
       ],
@@ -2356,17 +2359,11 @@
       "Name must not be empty": [
         "Ime ne sme biti prazno"
       ],
-      "No valid address found": [
-        "Nobenega veljavnega naslova ni bilo mogoče najti."
-      ],
       "Not a valid number": [
         "Ni veljavna številka"
       ],
       "Only admins can convert external invitations": [
         "Zunanja povabila lahko pretvorijo samo skrbniki"
-      ],
-      "Organization key is not decrypted": [
-        "Ključ organizacije ni dešifriran."
       ],
       "Part of the file appears to be corrupted": [
         "Del datoteke se zdi poškodovan"
@@ -2973,12 +2970,6 @@
       "Failing signatures will be re-signed by you": [
         "Neuspešni podpisi bodo znova podpisani z vašim podpisom."
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Datoteka \"${ name }\" je bila med prenosom izbrisana"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Mapa »${ link.name }« je bila med prenosom izbrisana"
-      ],
       "Forgot password?": [
         "Pozabljeno geslo?"
       ],
@@ -3029,6 +3020,9 @@
       ],
       "In restrictive countries": [
         "V državah z omejitvami"
+      ],
+      "Initializing…": [
+        "Zagon …"
       ],
       "Internet connection lost": [
         "Internetna povezava je prekinjena"
@@ -3931,6 +3925,12 @@
       ],
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } uporabniška mesta"
+      ],
+      "${ seats } ${ MEET_APP_NAME } seat": [
+        "${ seats } ${ MEET_APP_NAME } uporabniško mesto",
+        "${ seats } ${ MEET_APP_NAME } uporabniški mesti",
+        "${ seats } ${ MEET_APP_NAME } uporabniška mesta",
+        "${ seats } ${ MEET_APP_NAME } uporabniških mest"
       ]
     },
     "meet_2025: Feature": {
@@ -3987,6 +3987,12 @@
         "Do ${ n } udeleženca",
         "Do ${ n } udeleženci",
         "Do ${ n } udeležencev"
+      ],
+      "Video meetings, ${ n } participant": [
+        "Video sestanki, ${ n } udeleženec",
+        "Video sestanki, ${ n } udeleženca",
+        "Video sestanki, ${ n } udeleženci",
+        "Video sestanki, ${ n } udeležencev"
       ]
     },
     "meet_2025: Info": {
@@ -4524,6 +4530,12 @@
         "Delitev trezorja (z do ${ n } osebami)",
         "Delitev trezorja (z do ${ n } osebami)"
       ],
+      "Vault sharing with up to ${ n } person": [
+        "Delitev trezorja z do ${ n } osebo",
+        "Delitev trezorja z do ${ n } osebama",
+        "Delitev trezorja z do ${ n } osebami",
+        "Delitev trezorja z do ${ n } osebami"
+      ],
       "VPN with ad-blocker and malware protection": [
         "VPN z blokiranjem oglasov in zaščito pred zlonamerno programsko opremo"
       ],
@@ -4900,12 +4912,6 @@
       "\"${ newName }\" renamed successfully": [
         "»${ newName }« je bilo uspešno preimenovano"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } predmeta ni bilo mogoče dešifrirati",
-        "${ count } predmeta ni bilo mogoče dešifrirati",
-        "${ count } predmetov ni bilo mogoče dešifrirati",
-        "${ count } predmetov ni bilo mogoče dešifrirati"
-      ],
       "${ numberOfItems } item moved to trash": [
         "${ numberOfItems } predmet premaknjen v smetnjak",
         "${ numberOfItems } predmeta premaknjena v smetnjak",
@@ -4932,9 +4938,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Ker je bil ta dokument shranjen v mapi v skupni rabi, ga lahko obnovi le lastnik mape"
-      ],
-      "Cannot load next page": [
-        "Naslednje strani ni mogoče naložiti"
       ],
       "Document moved to trash": [
         "Dokument premaknjen v smetnjak"
@@ -5255,6 +5258,24 @@
       "terms and conditions": [
         "pravili in pogoji"
       ],
+      "The discount is valid for ${ renewalsWithCoupon } renewal.": [
+        "Popust velja za ${ renewalsWithCoupon } podaljšanje.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanji.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanja.",
+        "Popust velja za ${ renewalsWithCoupon } podaljšanj."
+      ],
+      "The specially discounted price is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+        "Posebno znižana cena velja ${ couponRedemptions } mesec. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } meseca. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } mesece. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli.",
+        "Posebno znižana cena velja ${ couponRedemptions } mesecev. Nato se bo samodejno podaljšala za ${ renewPriceStr } za 1 mesec. Prekličete lahko kadarkoli."
+      ],
+      "The specially discounted price is valid for the first ${ subscriptionLength } month.": [
+        "Posebna znižana cena je veljavna prvi ${ subscriptionLength } mesec.",
+        "Posebna znižana cena je veljavna prva ${ subscriptionLength } meseca.",
+        "Posebna znižana cena je veljavna prve ${ subscriptionLength } mesece.",
+        "Posebna znižana cena je veljavna prvih ${ subscriptionLength } mesecev."
+      ],
       "The specially discounted price is valid for the first month. Then it will automatically be renewed at ${ renewPriceStr } every month. You can cancel at any time.": [
         "Posebno znižana cena velja prvi mesec. Nato se bo samodejno podaljšala za ${ renewPriceStr } vsak mesec. Prekličete lahko kadarkoli."
       ],
@@ -5516,6 +5537,24 @@
         "Za ponastavitev gesla imate ${ timeRemaining.inDays } dneva.",
         "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni.",
         "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni."
+      ],
+      "You have ${ timeRemaining.inHours } hour to reset your password.": [
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } uro.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } uri.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } ure.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inHours } ur."
+      ],
+      "You have ${ timeRemaining.inMinutes } minute to reset your password.": [
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minuto.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minuti.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minute.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inMinutes } minut."
+      ],
+      "You have ${ timeRemaining.inSeconds } second to reset your password.": [
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekundo.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekundi.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekunde.",
+        "Za ponastavitev gesla imate ${ timeRemaining.inSeconds } sekund."
       ]
     },
     "session_recovery:available:link": {

@@ -469,9 +469,6 @@
       "Choose my own password": [
         "Kendi parolamı seçeceğim"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "${ BRAND_NAME } adresini al"
-      ],
       "Claim it": [
         "İstek yapın"
       ],
@@ -520,14 +517,8 @@
       "Connect apps and devices": [
         "Uygulamaları ve aygıtları bağlayın"
       ],
-      "Connect Gmail address": [
-        "Gmail adresini bağlayın"
-      ],
       "Connect to video conferencing": [
         "Görüntülü görüşmeye bağlanın"
-      ],
-      "Connect your email": [
-        "E-postanızı bağlayın"
       ],
       "Connected": [
         "Bağlı"
@@ -880,9 +871,6 @@
       "Get more": [
         "Daha fazlasını edinin"
       ],
-      "Get more addresses": [
-        "Daha fazla adres edinin"
-      ],
       "Get more licenses": [
         "Daha fazla lisans edinin"
       ],
@@ -924,9 +912,6 @@
       ],
       "Got it": [
         "Anladım"
-      ],
-      "Got it, connect my Gmail": [
-        "Anladım, Gmail hesabımı bağla"
       ],
       "Group owner": [
         "Grup sahibi"
@@ -1012,9 +997,6 @@
       "Learn about recovery options": [
         "Kurtarma seçenekleri ile ilgili bilgi alın"
       ],
-      "Learn how this works": [
-        "Nasıl çalıştığını öğrenin"
-      ],
       "Learn more": [
         "Ayrıntılı bilgi alın"
       ],
@@ -1099,6 +1081,9 @@
       "No": [
         "Hayır"
       ],
+      "No, it wasn't me": [
+        "Hayır, ben değildim"
+      ],
       "No, thanks": [
         "Hayır, teşekkürler"
       ],
@@ -1122,12 +1107,6 @@
       ],
       "Or": [
         "Ya da"
-      ],
-      "Or remove forwarding address": [
-        "Ya da iletme adresini kaldırın"
-      ],
-      "Or use a different Gmail address": [
-        "Ya da farklı bir Gmail adresi kullanın"
       ],
       "Organization": [
         "Kuruluş"
@@ -1297,6 +1276,9 @@
       "Review recovery options": [
         "Kurtarma seçeneklerini gözden geçir"
       ],
+      "review your active sessions": [
+        "aktif oturumlarınızı gözden geçirin"
+      ],
       "Revoke": [
         "Geçersiz kıl"
       ],
@@ -1411,9 +1393,6 @@
       "Set up account recovery": [
         "Hesap kurtarma kurulumunu yap"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Gmail üzerinden otomatik iletmeyi ayarlama"
-      ],
       "Set up email forwarding": [
         "E-posta iletmeyi ayarlayın"
       ],
@@ -1467,9 +1446,6 @@
       ],
       "Signing in": [
         "Oturum açılıyor"
-      ],
-      "Skip": [
-        "Atla"
       ],
       "Skip to main content": [
         "Ana içeriğe git"
@@ -1642,9 +1618,6 @@
       "Use recovery code": [
         "Kurtarma kodunu kullanın"
       ],
-      "Use this Gmail address": [
-        "Bu Gmail adresini kullan"
-      ],
       "Use your current email instead": [
         "Bunun yerine var olan e-posta adresinizi kullanın"
       ],
@@ -1687,9 +1660,6 @@
       "View all reports": [
         "Tüm raporları görüntüle"
       ],
-      "View guide": [
-        "Rehberi görüntüle"
-      ],
       "View invoice": [
         "Faturayı görüntüle"
       ],
@@ -1698,6 +1668,9 @@
       ],
       "View recovery setup details": [
         "Kurtarma kurulumunun ayrıntılarını görüntüle"
+      ],
+      "View request": [
+        "Talebi görüntüle"
       ],
       "Void": [
         "Geçersiz"
@@ -1719,6 +1692,9 @@
       ],
       "Yes": [
         "Evet"
+      ],
+      "Yes, it was me": [
+        "Evet, bendim"
       ],
       "Your server will be provisioned in the next days": [
         "Sunucunuz bir kaç gün içinde hazırlanacak"
@@ -2031,26 +2007,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Bu işlem bu sertifikayı kullanan tüm yönlendirici ve istemcilerin bağlantısını kesecek."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "${ nameToDisplay } gelen kutusu"
-      ],
-      "5 trackers removed": [
-        "5 izleyici kaldırıldı"
-      ],
-      "Auto forwarded": [
-        "Otomatik olarak iletildi"
-      ],
-      "Email received": [
-        "E-posta alındı"
-      ],
-      "Encrypted": [
-        "Şifrelenmiş"
-      ],
-      "New email": [
-        "Yeni e-posta"
       ]
     },
     "Assistant toggle": {
@@ -2621,11 +2577,6 @@
       ],
       "Take a tour": [
         "Keşfedin"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Önce en yeni e-postalarınız içe aktarılır. Daha önce içe aktardığınız e-postalar yeniden kopyalanmaz."
       ]
     },
     "Cancellation upsell": {
@@ -4012,9 +3963,6 @@
       "Available storage: ${ storageText }": [
         "Kullanılabilecek depolama alanı: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Google tarafından profilinizin çıkarılmasını engelleyin. Gmail ${ MAIL_APP_NAME } üzerinde yaptıklarınızı göremez"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Başka bir hizmet sağlayıcıdaki e-postalarınızı, takvim etkinliklerinizi ve kişilerinizi aktarın."
       ],
@@ -4105,9 +4053,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "İçe aktardığınız kişi listesinde bazı gruplar var gibi görünüyor. Lütfen bu grupların nasıl içe aktarılması gerektiğini gözden geçirin."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Hayatınızın farklı bölümlerini ayrı tutun ve ek adreslerle gelen kutunuza düzen getirin."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "İnternet, iOS, Android, Windows, Mac ve Linux için geliştirdiğimiz uygulamalarla ekibinizi hareket ederken güvende tutun."
       ],
@@ -4120,9 +4065,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Adım adım rehberlerimiz ile çoğu sorun birkaç dakika içinde çözülebilir."
       ],
-      "No ads. No trackers": [
-        "Reklam yok. Etkinlik izleyici yok"
-      ],
       "No one in your organization can connect to shared servers.": [
         "Kuruluşunuzdaki hiç kimse paylaşılan sunuculara bağlanamaz."
       ],
@@ -4134,9 +4076,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Bağlantı kesildiğinde ${ BRAND_NAME } üzerinden ${ address.Email } adresiyle artık e-posta gönderip alamayacaksınız. Bu adrese gönderilen e-postalar Gmail üzerine ulaşacak ancak ${ MAIL_APP_NAME } üzerine ulaşmayacak."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME } üzerinden Gmail e-postalarını okuyun, yanıtlayın ve güncel kalın"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Tüm kullanıcı hesaplarını ayarlayın ve onları ${ BRAND_NAME } kullanmaya davet edin."
@@ -4152,13 +4091,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Bu durum izinler kaldırılmışsa veya parolanız değiştirilmişse ortaya çıkabilir."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Başka bir Gmail adresi bağlamak için ${ BRAND_NAME } adresine iletilen diğer Gmail adreslerini kaldırın."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "${ MAX_SYNC_PAID_USER } taneye kadar Gmail adresini bağlamak için ${ planName } tarifesine yükseltin.",
-        "${ MAX_SYNC_PAID_USER } taneye kadar Gmail adresini bağlamak için ${ planName } tarifesine yükseltin."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "${ BRAND_NAME } üzerinden Gmail iletilerini almayı ve göndermeyi sürdürmek için lütfen hesabınızı yeniden bağlayın."
@@ -4193,20 +4125,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Yeni iletilere yer açmak için depolama alanı %80 doluluğa ulaştığında içe aktarma işlemini duraklatacağız."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Eski e-postalarınız içe aktarılacak ve bundan sonra Gmail üzerine gelen yeni iletiler eşitlenecek"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Gmail üzerindeki e-postalarınızı içe aktarmaya başladık. Tamamlandığında sizi bilgilendireceğiz."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Aramızdan ayrıldığınız için üzgünüz. Vakit ayırıp iptal etme nedeninizi paylaşırsanız çok seviniriz. Geri bildiriminiz ${ BRAND_NAME } hizmetlerini herkes için daha iyi yapmamıza yardımcı olur."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "${ MAIL_APP_NAME } üzerine iletilen bir Gmail adresiniz zaten var. E-postaları doğrudan ${ MAIL_APP_NAME } üzerinden göndermek ve almak için aşağıdan bağlantı kurun."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "${ MAIL_APP_NAME } üzerine iletilen Gmail adresleriniz zaten var. Aşağıdakilerden birini bağlayarak e-postalarınızı doğrudan ${ MAIL_APP_NAME } üzerinden gönderip alabilirsiniz."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Etkinlikleri iCal biçiminde içe aktarabilirsiniz (ICS dosyası).\nDosya en fazla ${ MAX_IMPORT_FILE_SIZE_STRING } boyutunda olmalı ve en fazla ${ MAX_IMPORT_EVENTS_STRING } etkinlik kaydı içermelidir.\nDosyanız daha büyükse, daha küçük dosyalara bölün."
@@ -4223,10 +4146,6 @@
       "You can reconnect this address at any time.": [
         "Bu adresi istediğiniz zaman yeniden bağlayabilirsiniz."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "${ numAddressesOrSync } Gmail adresini ${ MAIL_APP_NAME } üzerine iletiyorsunuz.",
-        "${ numAddressesOrSync } Gmail adresini ${ MAIL_APP_NAME } üzerine iletiyorsunuz."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "${ MAX_SYNC_PAID_USER } Gmail adresi bağladınız. Başka bir adres eklemek için önce bağlı hesaplarınızdan birini kullanımdan kaldırın.",
         "${ MAX_SYNC_PAID_USER } Gmail adresi bağladınız. Başka bir adres eklemek için önce bağlı hesaplarınızdan birini kullanımdan kaldırın."
@@ -4239,14 +4158,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğu için yalnızca son Gmail e-postalarınız içe aktarılacak."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Tarifenizde ${ MAX_SYNC_FREE_USER } Gmail adresi destekleniyor.",
-        "Tarifenizde ${ MAX_SYNC_FREE_USER } Gmail adresi destekleniyor."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor",
-        "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor"
       ]
     },
     "description": {
@@ -5169,9 +5080,6 @@
       "Address could not be added.": [
         "Adres eklenemedi."
       ],
-      "Address is already added to your account": [
-        "Adres hesabınıza zaten eklenmiş"
-      ],
       "Address primary private key not found": [
         "Adresin birincil kişisel anahtarı bulunamadı"
       ],
@@ -5382,9 +5290,6 @@
       "No contacts found to import": [
         "İçe aktarılabilecek bir kişi kaydı bulunamadı"
       ],
-      "No drive found to import": [
-        "İçe aktarılacak bir sürücü bulunamadı"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "İçe aktarılabilecek bir e-posta bulunamadı. Bu hesabın bir Gelen kutusu yok"
       ],
@@ -5435,9 +5340,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Ödemeler şu anda kullanılamıyor. Lütfen daha sonra yeniden deneyin"
-      ],
-      "Permissions request failed.": [
-        "Erişim izni isteği yapılamadı."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Aboneliğinizi yeniden kullanıma almadan önce bir ödeme yöntemi ekleyin"
@@ -5580,12 +5482,6 @@
       ],
       "Some service account keys could not be decrypted.": [
         "Bazı hizmet hesabı anahtarlarının şifresi çözülemedi."
-      ],
-      "Something went wrong while converting the address": [
-        "Adres dönüştürülürken bir sorun çıktı"
-      ],
-      "Something went wrong while creating the address": [
-        "Adres oluşturulurken bir sorun çıktı"
       ],
       "Something went wrong while fetching available domains": [
         "Kullanılabilecek etki alanları alınırken bir sorun çıktı"
@@ -6690,17 +6586,6 @@
         "Yardım rehberlerimiz ile birçok sorunu hızlı bir şekilde çözebilirsiniz. Daha fazla destek gerekirse ekibimiz size seve seve yardımcı olur."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Otomatik olarak"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail iletilerini gelen kutunuza iletin"
-      ],
-      "Sign in with Google": [
-        "Google ile oturum aç"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Zaten bir hesabınız var mı? ${ signIn }"
@@ -6760,6 +6645,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Uygulama"
+      ],
       "Best deal": [
         "En iyi teklif"
       ],
@@ -6780,9 +6668,6 @@
       ],
       "Event": [
         "Etkinlik"
-      ],
-      "Good to know before you connect": [
-        "Bağlantı kurmadan önce bilmek iyi oldu"
       ],
       "IP address": [
         "IP adresi"
@@ -6832,6 +6717,9 @@
       "Status": [
         "Durum"
       ],
+      "Time": [
+        "Zaman"
+      ],
       "User": [
         "Kullanıcı"
       ],
@@ -6854,9 +6742,6 @@
       ],
       "Status": [
         "Durum"
-      ],
-      "Username": [
-        "Kullanıcı adı"
       ]
     },
     "Header for domain modal": {
@@ -6915,6 +6800,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
+      ],
       "CAPTCHA": [
         "Güvenlik kodu"
       ],
@@ -7438,6 +7326,10 @@
         "${ remainingAddresses.length } diğer adres",
         "${ remainingAddresses.length } diğer adres"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } sonuç bulundu",
         "${ resultsCount } sonuç bulundu"
@@ -7508,9 +7400,6 @@
       "**${ email }** won't be able to reset their password with this request. Are you sure?": [
         "**${ email }** bu istek ile parolasını sıfırlayamayacak. Emin misiniz?"
       ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }**, ${ MAIL_APP_NAME } dışında ayrı bir ${ BRAND_NAME } hesabında oturum açmak için de kullanılır."
-      ],
       "**Enable automatic backups** for peace of mind": [
         "Rahat etmek için **otomatik yedeklemeyi açın**"
       ],
@@ -7566,11 +7455,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Daha sonra sertifikayı kolayca geçersiz kılmaya ya da uzatmaya yardımcı olacak bir ad."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılacak yeni bir oturum açma işlemi için onayınız gerekiyor."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "Hizmet hesabı tek bir kullanıcı yerine kuruluşunuza ait bir makine kimliğidir. CLI veya API ile ${ BRAND_NAME } hizmetlerini otomatikleştirmek için kullanabilirsiniz. Hizmet hesabı ile hiç kimse oturum açamaz. İşlemler yalnızca erişim kodları ile yapılır."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. Devam etmek için bu işlemin sizin tarafınızdan yapıldığını onaylayın."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Bir kullanıcı, tek bir kullanıcı adı, e-posta kutusu ya da kişi ile ilişkili olan bir hesaptır"
@@ -7722,6 +7617,9 @@
       ],
       "Already allocated": [
         "Zaten ayrılmış"
+      ],
+      "Already approved this sign-in?": [
+        "Bu oturum açma işlemini zaten onayladınız mı?"
       ],
       "Already used": [
         "Zaten kullanılmış"
@@ -7908,6 +7806,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Yeni bir doğrulama kodunun ${ strong } numarasına gönderilmesi için \"Yeni kod iste\" üzerine tıklayın. Bu telefon numarası yanlışsa düzeltmek için \"Düzenle\" üzerine tıklayın."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "${ viewRequest } öğesine tıklayın ardından ekrandaki talimatları izleyin."
       ],
       "Click **Request password reset** and follow the prompts.": [
         "**Parola sıfırlama isteği** üzerine tıklayın ve yönergeleri izleyin."
@@ -8455,11 +8356,11 @@
       "Groups": [
         "Gruplar"
       ],
+      "Having problems? ${ contactSupport }": [
+        "Sorun mu yaşıyorsunuz? ${ contactSupport }"
+      ],
       "here": [
         "buraya"
-      ],
-      "Here's what happens when you continue:": [
-        "İlerlediğinizde şunlar olacak:"
       ],
       "High Priority": [
         "Yüksek öncelik"
@@ -8487,6 +8388,9 @@
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "Yapabiliyorsanız, oturum açarken daha önce oturum açtığınız bir aygıtı veya tarayıcıyı kullanın."
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "Eğer uyarı penceresi görünmüyorsa yukarıda listelenen uygulamalardan veya web tarayıcılarından herhangi birinde hesap ayarlarınıza gidin."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Hesap açmakta sorun yaşıyorsanız, lütfen bir davet isteyin. Bir iş günü içinde size yanıt vereceğiz."
@@ -8557,6 +8461,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "${ fromEmail } verileriniz ${ toEmail } içine aktarılıyor."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail } üzerindeki verileriniz içe aktarılıyor."
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "Bir sonraki adımda, bir Bitcoin adresi kullanarak ön ödemenizi yapabilirsiniz."
@@ -8675,6 +8582,9 @@
       ],
       "Live chat": [
         "Canlı sohbet"
+      ],
+      "Load history is still being collected.": [
+        "Yükleme geçmişi hala toplanıyor."
       ],
       "Loading": [
         "Yükleniyor"
@@ -8799,14 +8709,11 @@
       "Next billing date": [
         "Sonraki fatura tarihi"
       ],
-      "Next time you sign in to your other account": [
-        "Bir dahaki sefere diğer hesabınızda oturum açtığınızda"
-      ],
-      "No addresses exist": [
-        "Herhangi bir adres yok"
-      ],
       "No countries enabled": [
         "Herhangi bir ülke kullanıma alınmamış"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Bu oturum açma işlemi için herhangi bir aygıt veya konum bilgisi mevcut değil. Yalnızca şu anda oturum açıyorsanız bunu onaylayın."
       ],
       "No gateways": [
         "Henüz bir ağ geçidi yok"
@@ -8835,8 +8742,8 @@
       "No single sign-on": [
         "Tek oturum açma kullanılmıyor"
       ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Diğer ${ BRAND_NAME } hesabınızda hiçbir şey değişmez."
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "Henüz onaylanmadı. Diğer aygıtınızdan oturum açma işlemini onaylayın ardından tekrar deneyin."
       ],
       "Number of dedicated servers in the organization": [
         "Kuruluşunuza ayrılmış sunucu sayısı"
@@ -8867,6 +8774,9 @@
       ],
       "Only capitalization and punctuation (periods, hyphens, and underscores) can be changed here. To use a different address, add a new one.": [
         "Burada yalnızca büyük harf ve noktalama işaretleri (nokta, tire ve alt çizgi) değişimi yapılabilir. Farklı bir adres kullanmak istiyorsanız yeni bir adres ekleyin."
+      ],
+      "Open one of your active sessions on your other device:": [
+        "Diğer aygtınızda aktif oturumlarınızdan birini açın:"
       ],
       "Open source": [
         "Açık kaynaklı"
@@ -9227,11 +9137,17 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Adresinizi kullanıma almak için ${ MAIL_APP_NAME } adresinde oturum açın"
       ],
+      "Sign-in approved": [
+        "Oturum açma onaylandı"
+      ],
       "Sign-in complete": [
         "Oturum açıldı"
       ],
       "Signed up": [
         "Hesap açtı"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve ${ reviewSessions } bölümünü kontrol ederek başka kimsenin erişimi olmadığından emin olun."
       ],
       "Smart Routed through a different country.": [
         "Başka bir ülke üzerinden akıllı yönlendirme yapıldı."
@@ -9433,9 +9349,6 @@
       "This file is too large to preview": [
         "Bu dosya ön izleme için çok büyük"
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Bu Gmail adresi başka bir ${ BRAND_NAME } hesabında kayıtlı (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI ve diğerleri). Bu bağlantıyı birleştirmeye çalışıyoruz, ancak şimdilik birkaç adım atmanız gerekecek."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Ayarlanmanız istenen bu ifade 12 sözcükten oluşur."
       ],
@@ -9457,11 +9370,20 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Hizmetimizle ilgili bir sorun yaşıyorsanız ya da tarafımızdan ek bir işlem yapılmasını istiyorsanız, bu ileti destek ekibimize ulaşmayacak ${ supportLink }."
       ],
+      "This page will continue to the next step.": [
+        "Bu sayfa bir sonraki adıma geçecek."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Bu parola ${ BRAND_NAME } hesabınızda oturum açmak için kullanılır"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Bu hizmet, tek oturum açma ile oturum açan kullanıcılar tarafından kullanılamaz."
+      ],
+      "This sign-in request is no longer pending": [
+        "Bu oturum açma isteği artık beklemede değil"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "Bu oturum açma işlemi onaylanmadı. Başka bir oturumdan reddedildi ya da isteğin süresi doldu."
       ],
       "This user is currently responsible for payments for your organization. By demoting this member, you will become responsible for payments for your organization.": [
         "Şu anda kuruluşunuzun ödemelerinden bu kullanıcı sorumludur. Bu kullanıcının yetki düzeyini düşürürseniz kuruluşunuzun ödemelerinden siz sorumlu olacaksınız."
@@ -9592,6 +9514,9 @@
       "To proceed, we must verify the request.": [
         "İlerlemek için isteğinizi doğrulamalıyız."
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "Hesabınızı korumak için sahibinin siz olduğunuzdan emin olmamız gerekiyor."
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "Hesabınıza ve verilerinize yeniden erişmek için hesabınızın 12 sözcükten oluşan kurtarma ifadesini yazın."
       ],
@@ -9600,9 +9525,6 @@
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "İnternet bağlantınızı güvenli kılmak için aygıtınıza ${ VPN_APP_NAME } uygulamasını indirip kurun ve bir sunucuya bağlanın."
-      ],
-      "Today": [
-        "Bugün"
       ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Hesabınıza yeni bir tarifeye abone olmak ya da geçerli tarifenizi yenilemek için kullanabileceğiniz bir miktar kredi ekleyin. Bir kredi için ${ i18nCurrency } ödersiniz."
@@ -9651,6 +9573,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Kimlik hizmeti sağlayıcınız tarafından oluşturulan, genellikle kimlik hizmeti sağlayıcının adının bulunduğu bir adres biçimindeki benzersiz kimlik (örnek: https://idp.ornek.com/XXXXX)."
+      ],
+      "Unknown app": [
+        "Bilinmeyen uygulama"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Hesap oturumunuzu kapatmadığınız ya da parolanızı değiştirmediğiniz sürece oturumunuz açık kalır. 60 gün boyunca herhangi bir etkinlik görülmeyen oturumlar kapatılır."
@@ -9718,9 +9643,6 @@
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Var olan bir e-posta adresini kullanın ya da ücretsiz ${ protonDomain } adresi açın."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "${ MAIL_APP_NAME } ile birden fazla e-posta adresi kullanın. Yeni bir ${ BRAND_NAME } adresi ekleyin veya başka bir e-posta hesabını bağlayarak her şeyi tek bir gelen kutusundan yönetin."
-      ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Güncel yük ve konuma göre en iyi sunucuyu kullanın: ${ formattedBestServerName }"
       ],
@@ -9772,6 +9694,9 @@
       "Version number successfully copied to clipboard": [
         "Sürüm numarası kopyalandı"
       ],
+      "View request": [
+        "İsteği görüntüle"
+      ],
       "View VPN session details for your organization.": [
         "Kuruluşunuzun VPN oturumu ayrıntılarını görüntüleyin."
       ],
@@ -9783,6 +9708,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "Size ayrılmış sunucular ve IP adresleri ile VPN"
+      ],
+      "Waiting for your approval…": [
+        "Onayınız bekleniyor…"
       ],
       "Want to learn more?": [
         "Ayrıntılı bilgi almak ister misiniz?"
@@ -10138,9 +10066,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "İndirdiğiniz kurtarma dosyalarını kullanarak kilitlenmiş verileri kurtaramazsınız. Ayrıca bu işlem aygıt ile kurtarmayı da kullanımdan kaldırır."
       ],
-      "You'll choose a new username": [
-        "Yeni bir kullanıcı adı seçeceksiniz"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Arkadaşınızın yıllık bir tarifeye abone olmasından 1 ay sonra, aylık bir tarifeye abone oldmasından 2 ay sonra kredi ödülünü alacaksınız."
       ],
@@ -10153,9 +10078,6 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Ardından her ${ renewCycle } ayda bir ${ renewAmountStr } ödeyeceksiniz. İstediğiniz zaman iptal edebilirsiniz.",
         "Ardından her ${ renewCycle } ayda bir ${ renewAmountStr } ödeyeceksiniz. İstediğiniz zaman iptal edebilirsiniz."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "O andan sonra oturum açmak için kullanacaksınız. Tek değişiklik bu."
       ],
       "You're now signed in on your TV.": [
         "Televizyonunuzda oturum açtınız."
@@ -10226,9 +10148,6 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Ücretsiz deneme süreniz ${ daysRemainingText } sonra bitecek. ${ trialEndsOnFormatted } önce ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } özelliklerinizi korumak için ${ subscribeLink }."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Gmail hesabınız bu ${ MAIL_APP_NAME } adresine bağlanır"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Bilgileriniz bizimle güvende olur. Sizinle yalnızca hizmetlerimizi sağlamak için gerekli olduğunda iletişim kuracağız."
@@ -10534,12 +10453,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Geçici olarak kullanılamıyor. Lütfen bir süre sonra yeniden bakın.)"
       ],
-      "0 of 1 email address available": [
-        "0 / 1 e-posta adresi kullanılabilir"
-      ],
-      "1 of 1 email address available": [
-        "1/1 e-posta adresi kullanılabilir"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "${ PASS_APP_NAME } uygulamasına uç birimden güvenli olarak erişebilirsiniz. Betik kullanımı, otomasyon ve geliştirme iş akışları için idealdir."
       ],
@@ -10678,6 +10591,9 @@
       "BTC amount": [
         "BTC tutarı"
       ],
+      "Built-in 2FA authenticator": [
+        "Hazır iki adımlı kimlik doğrulayıcı"
+      ],
       "Calendar": [
         "Takvim"
       ],
@@ -10791,6 +10707,9 @@
       ],
       "Current email": [
         "Geçerli e-posta"
+      ],
+      "Current load": [
+        "Mevcut yük"
       ],
       "Custom domain": [
         "Özel etki alanı"
@@ -10994,9 +10913,6 @@
       "Import to:": [
         "Şunun içine aktar:"
       ],
-      "Import your emails": [
-        "E-postalarınızı içe aktarın"
-      ],
       "Include application logs in bug report": [
         "Uygulama günlükleri sorun bildirimine eklensin"
       ],
@@ -11042,8 +10958,14 @@
       "Last name": [
         "Soyad"
       ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
+      ],
       "Level for NetShield blocker filtering": [
         "NetShield engelleme süzgeci düzeyi"
+      ],
+      "Load of ${ ip }": [
+        "${ ip } adresini yükle"
       ],
       "Login restrictions": [
         "Oturum açma kısıtlamaları"
@@ -11333,9 +11255,6 @@
       "Select an identity provider to start": [
         "Başlamak için bir kimlik hizmeti sağlayıcısı seçin"
       ],
-      "Select which Gmail address to connect": [
-        "Hangi Gmail adresine bağlanılacağını seçin"
-      ],
       "Send crash reports": [
         "Çökme bildirimleri gönderilsin"
       ],
@@ -11570,12 +11489,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Bitiş"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } / ${ maxBYOEAddresses } e-posta adresi kullanılabilir",
-        "${ byoeAddressesAvailableCount } / ${ maxBYOEAddresses } e-posta adresi kullanılabilir"
       ]
     },
     "Label for adding a new custom domain": {
@@ -12019,11 +11932,13 @@
       "5x Plus usage": [
         "5 kat Plus kullanım"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month": [
+        "Ayda ${ credits } kredi ile API erişimi",
+        "Ayda ${ credits } kredi ile API erişimi"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Kullanıcı başına aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month per user": [
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi",
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi"
       ],
       "Everything in Basic, and:": [
         "Basic tarifesindeki her şey ve:"
@@ -13038,6 +12953,9 @@
       "Unlimited folders, labels, and filters": [
         "Sınırsız sayıda klasör, etiket ve süzgeç"
       ],
+      "Unlimited items": [
+        "Sınırsız öğe"
+      ],
       "Unlimited labels": [
         "Sınırsız sayıda etiket"
       ],
@@ -13217,6 +13135,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "2 kişi için sınırsız gizlilik ve daha fazla depolama alanı."
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "Aboneliklerinizin en az birinde promosyon fiyatından yararlanıyorsunuz. Hesabınızı silerseniz tüm promosyon fiyatlarını kaybedersiniz ve yeni hesap açsanız bile bu fiyatlardan yararlanamazsınız."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Geçerli tarifenizde bir fırsat ücretinden yararlanıyorsunuz. Hesabınızı silerseniz, fırsat ücretinizi kaybedersiniz ve yeni bir hesap açtığınızda bu ücreti kullanamazsınız."
@@ -14780,6 +14701,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Bir hata oluştu. ${ IDEAL_WERO_BRAND_NAME } doğrulaması başarısız oldu."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Bir sorun çıktı. Google Pay doğrulaması tamamlanamadı."
       ]
@@ -16039,11 +15963,11 @@
       "Sign in wasn't successfully completed.": [
         "Oturum açılamadı."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "**${ email }** için SSO ile oturum açma özelliği kullanılamıyor. **${ domainName }** sahipliğinin hâlâ doğrulanmış olduğundan ve tarifenizin SSO'yu içerdiğinden emin olun ardından tekrar deneyin."
+      ],
       "Something went wrong": [
         "Bir sorun çıktı"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "**${ email }** e-posta adresi zaten bir ${ BRAND_NAME } kullanıcısı olarak var. Lütfen kimlik hizmeti sağlayıcınızda bulunan bir kullanıcının e-posta adresini yazın."
       ]
     },
     "saml: Info": {
@@ -16058,6 +15982,9 @@
       ],
       "Test in progress...": [
         "Sınama sürüyor..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "SAML yapılandırmanızı test etmek için **${ domainName }** etki alanının sahipliğini doğrulamanız gerekiyor. Bu doğrulama işlemi bir saat kadar sürebilir."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Kimlik hizmeti sağlayıcınızdan geçerli bir SAML yanıtı aldık. Kuruluşunuz için tek oturum açma kullanıma alındı."
@@ -17516,6 +17443,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store için: Apple App Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğini seçin."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play için: Play Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğine basın."
+      ],
       "Got it": [
         "Anladım"
       ],
@@ -17528,6 +17461,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Aboneliğinizi ${ subscriptionManager } üzerinden yönetin"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Google Play ve Apple App Store üzerindeki aboneliklerinizi yönetin"
+      ],
       "Subscriptions": [
         "Abonelikler"
       ],
@@ -17536,6 +17472,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Tarifeniz bir iOS uygulaması kullanılarak satın alınmış. Bu nedenle, tarifenizde değişiklik yapmak ya da ödeme bilgilerinizi güncellemek için Apple App Store uygulamasını kullanmalısınız."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Tarifelerinizi Android ve iOS uygulamaları üzerinden satın almışsınız. Dolayısıyla tarifelerinizde değişiklik yapmak veya ödeme bilgilerinizi güncellemek için her bir tarife için kullandığınız mağazaya gitmeniz gerekecek."
       ]
     },
     "subscription downgrading info": {
@@ -17899,9 +17838,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Sistemimiz artık bu ödeme yöntemini kullanarak sizden otomatik olarak ücret almayacak. Ancak aboneliğiniz fatura döneminin sonunda yine de yenilenecek. Abonelik tarifenizi düşürmek ya da değiştirmek istiyorsanız, fatura dönemi sona ermeden önce bunu sizin yapmanız gerekir. Ayrıca, el ile ödeme yapmayı unutursanız ve tüm ödeme yöntemleri için otomatik ödeme kapatılmışsa, hesabınızın tarifesini otomatik olarak düşürebiliriz ve bu da birçok özelliği kaybetmenize neden olur."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Sistemimiz artık bu ödeme yöntemini kullanarak sizden otomatik olarak ücret almayacak. Ancak aboneliğiniz fatura döneminin sonunda yine de yenilenecek. Abonelik tarifenizi düşürmek ya da değiştirmek istiyorsanız, fatura dönemi sona ermeden önce bunu sizin yapmanız gerekir. Free tarifesinin depolama kotasını aşarsanız ya da diğer ücretli özellikleri kullanıyorsanız dosyaları, e-postaları veya diğer verileri sizin için otomatik olarak silemeyeceğimizden otomatik olarak tarifenizi düşüremeyiz. Otomatik ödemeyi kapatırsanız, hesabın askıya alınmasını önlemek için bir sonraki faturanızı son ödeme tarihinden önce el ile ödemeyi unutmayın."
       ]
     },
     "Subscription saving": {
@@ -18607,9 +18543,6 @@
       "Amount due": [
         "Ödenecek tutar"
       ],
-      "An address for each role": [
-        "Her rol için ayrı adres"
-      ],
       "App": [
         "Uygulama"
       ],
@@ -18640,6 +18573,9 @@
       "Are you sure?": [
         "Emin misiniz?"
       ],
+      "Are you trying to sign in?": [
+        "Oturum açmaya mı çalışıyorsunuz?"
+      ],
       "Ask your emergency contacts for help": [
         "Acil durum kişilerinizden yardım isteyin"
       ],
@@ -18657,9 +18593,6 @@
       ],
       "Bring ${ BRAND_NAME } to Work. Earn credits.": [
         "İiş yerinize ${ BRAND_NAME } getirin. Kredi kazanın."
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Gmail e-postalarınızı ${ MAIL_APP_NAME } üzerine taşıyın"
       ],
       "Can you access your session in the browser?": [
         "Tarayıcıdan oturumunuza erişebiliyor musunuz?"
@@ -18735,9 +18668,6 @@
       ],
       "Confirm": [
         "Onayla"
-      ],
-      "Connect a Gmail address": [
-        "Bir Gmail adresi bağlayın"
       ],
       "Connect apps and devices": [
         "Uygulamaları ve aygıtları bağlayın"
@@ -19150,9 +19080,6 @@
       "Groups": [
         "Gruplar"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Dikkat: Bu Gmail adresi başka bir ${ BRAND_NAME } hesabına bağlı"
-      ],
       "Help and feedback": [
         "Yardım ve geri bildirim"
       ],
@@ -19173,6 +19100,9 @@
       ],
       "How did you find out about us?": [
         "Bizi nereden duydunuz?"
+      ],
+      "How to approve this session": [
+        "Bu oturum nasıl onaylanabilir"
       ],
       "How to choose a good logo": [
         "İyi bir logo nasıl seçilir"
@@ -19424,9 +19354,6 @@
       "Remove email": [
         "E-postayı kaldırın"
       ],
-      "Remove forwarding address": [
-        "İletme adresini kaldır"
-      ],
       "Remove recovery phone number": [
         "Kurtarma telefon numarasını kaldır"
       ],
@@ -19508,9 +19435,6 @@
       "Select contact group": [
         "Kişi grubunu seç"
       ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME } ile Gmail gönderin ve alın"
-      ],
       "Send email reminders?": [
         "E-posta anımsatıcıları gönderilsin mi?"
       ],
@@ -19573,6 +19497,9 @@
       ],
       "Sign out": [
         "Oturumu kapat"
+      ],
+      "Sign-in blocked": [
+        "Oturum açma engellendi"
       ],
       "Sign-in protection": [
         "Oturum açma koruması"

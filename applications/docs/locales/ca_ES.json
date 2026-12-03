@@ -88,12 +88,6 @@
       "Change sort order": [
         "Canvia l'ordenació"
       ],
-      "characters": [
-        "caràcters"
-      ],
-      "characters out of": [
-        "caràcters de"
-      ],
       "Chat with us": [
         "Xategeu amb nosaltres"
       ],
@@ -263,7 +257,7 @@
         "Ves a ${ planOrAppName }"
       ],
       "Go to today": [
-        "Va a avui"
+        "Ves a avui"
       ],
       "Got it": [
         "D'acord"
@@ -358,8 +352,14 @@
       "Next month": [
         "Mes següent"
       ],
+      "No, it wasn't me": [
+        "No, no he estat jo"
+      ],
       "No, thanks": [
         "No, gràcies"
+      ],
+      "Not now": [
+        "Ara no"
       ],
       "OK": [
         "D'acord"
@@ -465,6 +465,9 @@
       ],
       "Restoring...": [
         "S'està restaurant..."
+      ],
+      "review your active sessions": [
+        "reviseu les vostres sessions actives"
       ],
       "Save": [
         "Desa"
@@ -647,7 +650,7 @@
         "Verifiqueu el compte"
       ],
       "Verify now": [
-        "Verifiqueu-ho ara"
+        "Verifica-ho ara"
       ],
       "View ${ pendingCount } invitation": [
         "Mostra ${ pendingCount } invitació",
@@ -668,11 +671,8 @@
       "Word count": [
         "Nombre de paraules"
       ],
-      "words": [
-        "paraules"
-      ],
-      "words out of": [
-        "paraules de"
+      "Yes, it was me": [
+        "Sí, he estat jo"
       ]
     },
     "Addon": {
@@ -2480,6 +2480,9 @@
       "Failed to get inviter keys": [
         "No s'han pogut obtenir les claus de qui convida"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "No s'ha pogut importar el document perquè el format del fitxer no és compatible."
+      ],
       "Failed to load 'My files' folder": [
         "No s'ha pogut carregar la carpeta «Els meus fitxers»"
       ],
@@ -2583,9 +2586,6 @@
       "No file data was received. Please try again.": [
         "No s'han rebut dades del fitxer. Torneu-ho a provar."
       ],
-      "No valid address found": [
-        "No s’ha trobat una adreça vàlida"
-      ],
       "Not a valid number": [
         "Número no vàlid"
       ],
@@ -2597,9 +2597,6 @@
       ],
       "Operation failed, try again later": [
         "Ha fallat l'operació. Torneu-ho a provar més tard"
-      ],
-      "Organization key is not decrypted": [
-        "La clau de l'organització no està desxifrada"
       ],
       "Part of the file appears to be corrupted": [
         "Sembla que una part del fitxer està malmesa"
@@ -3060,6 +3057,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplicació"
+      ],
       "Domain": [
         "Domini"
       ],
@@ -3068,6 +3068,9 @@
       ],
       "Password ends with": [
         "La contrasenya acaba amb"
+      ],
+      "Time": [
+        "Hora"
       ],
       "Username": [
         "Nom d'usuari"
@@ -3083,6 +3086,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicacions de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3141,6 +3147,10 @@
       "${ planName } expires today.": [
         "${ planName } caduca avui."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació.",
+        "${ requestCount } inicis de sessió nous al vostre compte de ${ BRAND_NAME } necessiten la vostra aprovació."
+      ],
       "${ selection.selectedIds.length } selected": [
         "Se n'ha seleccionat ${ selection.selectedIds.length }",
         "Se n'han seleccionat ${ selection.selectedIds.length }"
@@ -3173,11 +3183,23 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Rebreu ${ referrerRewardAmount }** en crèdits per cada amistat que se subscrigui."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un inici de sessió nou al vostre compte de ${ BRAND_NAME } necessita la vostra aprovació."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Hi ha disponible una nova versió de ${ DOCS_APP_NAME }."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Hi ha una versió nova de ${ DOCS_APP_NAME } disponible. Actualitzeu la pàgina per obrir el document."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un número de telèfon només es pot utilitzar per verificar un sol compte de ${ BRAND_NAME }."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Una connexió segura és essencial quan es treballa a distància. Una VPN protegeix les dades de l'empresa de les amenaces cibernètiques i manté la feina privada."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "S'ha fet un intent d'inici de sessió al vostre compte de ${ BRAND_NAME } amb la vostra contrasenya. Confirmeu que ha estat vostre per a continuar."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un usuari és un compte associat amb un sol nom d'usuari, una bústia de correu i una persona"
@@ -3193,6 +3215,9 @@
       ],
       "Accept/decline": [
         "Accepta/rebutja"
+      ],
+      "Accepting invitation…": [
+        "S'està acceptant la invitació…"
       ],
       "Ad targeting": [
         "Orientació d'anuncis"
@@ -3220,6 +3245,9 @@
       ],
       "Author is not provided on public link": [
         "No s'ha proporcionat l'autor a l'enllaç públic"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Segons la vostra consulta, un assistent d'IA podria demanar-vos més informació o oferir-vos una solució abans de transferir-vos a un assessor humà. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Abans de sol·licitar un nou codi de verificació, reviseu la carpeta de correu brossa i si ${ strong } és l'adreça correcta."
@@ -3257,23 +3285,26 @@
       "characters without spaces": [
         "caràcters sense espais"
       ],
+      "Checking invitations…": [
+        "S'estan comprovant les invitacions…"
+      ],
       "Choose a plan that works best for you.": [
         "Trieu el pla que se us adapti millor."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Feu clic a \"Sol·licitar un nou codi\" per rebre un codi de verificació nou a ${ strong }. Si aquest número de telèfon és incorrecte, feu clic a \"Editar\" per corregir-lo."
       ],
-      "Comments are not available yet": [
-        "Els comentaris encara no estan disponibles"
-      ],
       "Connect to ${ VPN_APP_NAME } to browse privately": [
         "Connecteu-vos a ${ VPN_APP_NAME } per navegar en privat."
       ],
       "Continue": [
-        "Continueu"
+        "Continua"
       ],
       "Converting document...": [
         "S’està convertint el document..."
+      ],
+      "Converting document…": [
+        "S'està convertint el document…"
       ],
       "Copied to clipboard": [
         "S'ha copiat al porta-retalls."
@@ -3325,7 +3356,7 @@
         "Mostra el nombre de paraules"
       ],
       "Do you remember your password?": [
-        "Recordeu la vostra contrasenya?"
+        "Recordeu la contrasenya?"
       ],
       "Document is in trash": [
         "El document és a la paperera."
@@ -3408,12 +3439,6 @@
       "Failing signatures will be re-signed by you": [
         "Tornareu a signar les signatures amb errors."
       ],
-      "File \"${ name }\" was deleted during download": [
-        "El fitxer «${ name }» s'ha eliminat durant la descarregada"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "La carpeta «${ link.name }» s'ha eliminat durant la descarregada"
-      ],
       "Forgot password?": [
         "Heu oblidat la contrasenya?"
       ],
@@ -3473,6 +3498,9 @@
       ],
       "In restrictive countries": [
         "En països amb restriccions"
+      ],
+      "Initializing…": [
+        "S'està inicialitzant…"
       ],
       "Internet connection lost": [
         "S'ha perdut la connexió a Internet"
@@ -3561,6 +3589,9 @@
       ],
       "New": [
         "Nova"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "No hi ha cap detall disponible sobre el dispositiu ni la ubicació d'aquest inici de sessió. Confirmeu-lo només si esteu iniciant la sessió ara mateix."
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "No s'ha proporcionat cap document a l'URL. Torneu a ${ DRIVE_APP_NAME } i seleccioneu-ne un."
@@ -3715,6 +3746,12 @@
       "Show table of contents": [
         "Mostra la taula de continguts"
       ],
+      "Sign-in approved": [
+        "S'ha aprovat l'inici de sessió"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Com que algú altre pot conèixer la vostra contrasenya, canvieu-la ara i ${ reviewSessions } per a assegurar-vos que ningú més hi tingui accés."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Algunes edicions triguen més del previst a sincronitzar-se."
       ],
@@ -3782,6 +3819,9 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "La informació exposada es va filtrar d'un servei de tercers. La informació del vostre compte de ${ BRAND_NAME } continua sent segura i xifrada. ${ learnMoreLink }"
       ],
+      "The file could not be loaded.": [
+        "No s'ha pogut carregar el fitxer."
+      ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
         "Sembla que l'URL que heu introduït s'ha copiat incorrectament d'Slack. Quan copieu enllaços llargs d'Slack, feu clic amb el botó dret a l'enllaç i trieu \"Copia l'enllaç\", en lloc de copiar directament el text truncat de l'URL."
       ],
@@ -3833,6 +3873,9 @@
       "This message will be presented again later": [
         "Aquest missatge es tornarà a presentar més tard"
       ],
+      "This sign-in request is no longer pending": [
+        "Aquesta sol·licitud d'inici de sessió ja no està pendent"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Els llocs web i els ISP (proveïdors de serveis d'internet) poden utilitzar aquest codi únic per a enllaçar la ubicació i l'historial de navegació al dispositiu."
       ],
@@ -3863,6 +3906,9 @@
       "Undo successful": [
         "S'ha desfet l'acció."
       ],
+      "Unknown app": [
+        "Aplicació desconeguda"
+      ],
       "Update recent documents": [
         "Actualitza els documents recents"
       ],
@@ -3883,6 +3929,9 @@
       ],
       "View only": [
         "Només lectura"
+      ],
+      "View request": [
+        "Mostra la sol·licitud"
       ],
       "VPN IP": [
         "IP de VPN"
@@ -3942,7 +3991,7 @@
         "Assistent d'escriptura"
       ],
       "Writing assistant seats are no longer sold.": [
-        "Les llicències d'assistent d'escriptura ja no es venen."
+        "Les llicències de l'assistent d'escriptura ja no es venen."
       ],
       "you": [
         "vós"
@@ -4143,6 +4192,9 @@
       "Browser version": [
         "Versió del navegador"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrat"
+      ],
       "can edit": [
         "es pot editar"
       ],
@@ -4238,6 +4290,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Autenticador de doble factor (2FA) integrat"
+      ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
       ],
       "Loading": [
         "S'està carregant"
@@ -4520,31 +4575,33 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x ús bàsic"
+        "2x l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x d'ús Plus"
+        "5x l'ús del pla Plus"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Accés a l'API, amb ${ credit } de crèdit al mes"
+      "API access, with ${ credits } credit a month": [
+        "Accés a l'API, amb ${ credits } crèdit al mes",
+        "Accés a l'API, amb ${ credits } crèdits al mes"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Accés a l'API, amb ${ credit } de crèdit al mes per usuari"
+      "API access, with ${ credits } credit a month per user": [
+        "Accés a l'API, amb ${ credits } crèdit al mes per usuari",
+        "Accés a l'API, amb ${ credits } crèdits al mes per usuari"
       ],
       "Everything in Basic, and:": [
-        "Tot el de pla Basic, i a més:"
+        "Tot el del pla Basic, i a més:"
       ],
       "Everything in Free, and:": [
-        "Tot el del Free, i:"
+        "Tot el del pla Free, i:"
       ],
       "Everything in Plus, and:": [
-        "Tot el de Plus, i a més:"
+        "Tot el del pla Plus, i:"
       ],
       "Extended image generation": [
         "Generació d'imatges ampliada"
       ],
       "Includes:": [
-        "Inclou"
+        "Inclou:"
       ],
       "Limited image generation": [
         "Generació d'imatges limitada"
@@ -4556,16 +4613,16 @@
         "Habilitats, projectes i tasques programades limitats"
       ],
       "Maximum image generation": [
-        "Generació màxima d'imatges"
+        "Màxim de generació d'imatges"
       ],
       "Maximum Skills and Projects": [
-        "Màxim d'Habilitats i Projectes"
+        "Màxim d'habilitats i projectes"
       ],
       "More image generation": [
         "Més generació d'imatges"
       ],
       "More Skills, Projects, and scheduled tasks": [
-        "Més Habilitats, Projectes i tasques programades"
+        "Més habilitats, projectes i tasques programades"
       ],
       "More usage": [
         "Més ús"
@@ -5124,6 +5181,9 @@
       "Unlimited folders, labels, and filters": [
         "Carpetes, etiquetes i filtres il·limitats"
       ],
+      "Unlimited items": [
+        "Elements il·limitats"
+      ],
       "Unlimited labels": [
         "Etiquetes il·limitades"
       ],
@@ -5581,10 +5641,6 @@
         "No s'ha pogut moure ${ count } element a la paperera",
         "No s'han pogut moure ${ count } elements a la paperera"
       ],
-      "${ count } item failed to be decrypted": [
-        "No s'ha pogut desxifrar ${ count } element.",
-        "No s'han pogut desxifrar ${ count } elements."
-      ],
       "${ numberOfItems } item moved": [
         "S'ha mogut ${ numberOfItems } element",
         "S'han mogut ${ numberOfItems } elements"
@@ -5611,9 +5667,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Com que aquest document es trobava en una carpeta compartida, només el propietari de la carpeta el pot restaurar"
-      ],
-      "Cannot load next page": [
-        "No s'ha pogut carregar la pàgina següent"
       ],
       "Document deleted permanently": [
         "S'ha eliminat el document permanentment"
@@ -5731,7 +5784,7 @@
         "Última oportunitat d'aconseguir un 80% de descompte el primer mes de ${ plan }."
       ],
       "Last chance to get your first month of ${ plan } at this price.": [
-        "Última oportunitat per obtenir el primer mes de ${ plan } a aquest preu."
+        "Última oportunitat per a obtenir el primer mes de ${ plan } a aquest preu."
       ],
       "Last day to save": [
         "Últim dia per a estalviar"
@@ -5935,7 +5988,7 @@
         "${ PASS_BASIC_VAULTS } caixes fortes per usuari"
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
-        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les vostres contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per emplenar-se automàticament."
+        "${ passBasicPlanTitle } és gratuït. El vostre compte es manté actiu. Les contrasenyes, claus d'accés i notes estan segures a la vostra caixa forta, a punt per a emplenar-se automàticament."
       ],
       "Activity log": [
         "Registre d'activitats"
@@ -6916,6 +6969,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+      ],
       "Got it": [
         "Entesos"
       ],
@@ -6928,6 +6987,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestioneu la vostra subscripció en ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestioneu les vostres subscripcions a Google Play i a l'App Store d'Apple"
+      ],
       "Subscriptions": [
         "Subscripcions"
       ],
@@ -6936,6 +6998,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -7090,6 +7155,9 @@
       ],
       "Are you sure?": [
         "N'esteu segur?"
+      ],
+      "Are you trying to sign in?": [
+        "Esteu intentant iniciar la sessió?"
       ],
       "Cancel subscription?": [
         "Voleu cancel·lar la subscripció?"
@@ -7352,6 +7420,9 @@
       "Sign out": [
         "Tanca la sessió"
       ],
+      "Sign-in blocked": [
+        "S'ha bloquejat l'inici de sessió"
+      ],
       "Simplify email distribution": [
         "Simplifiqueu la distribució de correu electrònic"
       ],
@@ -7459,7 +7530,7 @@
         "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
-        "Genereu una frase de recuperació per protegir el compte davant la pèrdua de dades."
+        "Genereu una frase de recuperació per a protegir el compte davant la pèrdua de dades."
       ],
       "Instant AI assistance, human expert on hand!": [
         "Assistència d'IA instantània, amb una persona experta a la vostra disposició!"

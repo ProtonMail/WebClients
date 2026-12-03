@@ -3795,9 +3795,6 @@
       "No contacts found to import": [
         "Ingen kontakter fundet til import"
       ],
-      "No drive found to import": [
-        "Der blev ikke fundet noget drev til import"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Ingen e-mails fundet til import - kontoen har ikke en indbakke"
       ],
@@ -3832,9 +3829,6 @@
       ],
       "Operation failed, try again later": [
         "Handlingen mislykkedes, prøv igen sere"
-      ],
-      "Organization key is not decrypted": [
-        "Organisationsnøgle er ikke dekrypteret"
       ],
       "Part of the file appears to be corrupted": [
         "En del af filen er tilsyneladende beskadiget"
@@ -7413,6 +7407,9 @@
       "BTC amount": [
         "BTC-beløb"
       ],
+      "Built-in 2FA authenticator": [
+        "Indbygget tofaktorgodkendelse"
+      ],
       "Calendar": [
         "Kalender"
       ],
@@ -8276,12 +8273,6 @@
       ],
       "5x Plus usage": [
         "5x Plus forbrug"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "API-adgang med ${ credit } i kredit om måneden"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "API-adgang med ${ credit } i kredit om måneden per bruger"
       ],
       "Everything in Basic, and:": [
         "Alt i Basic, og:"
@@ -11966,9 +11957,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Vores system vil ikke længere automatisk opkræve dig ved hjælp af denne betalingsmetode, men dit abonnement vil stadig blive fornyet ved slutningen af faktureringsperioden. Hvis du ønsker at nedgradere eller ændre dit abonnement, skal du stadig selv gøre det inden udgangen af faktureringsperioden. Hvis du glemmer at foretage en manuel betaling, og automatisk betaling er deaktiveret for alle betalingsmetoder, kan vi desuden automatisk nedgradere din konto, hvilket vil føre til tabet af mange funktioner."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Vores system vil ikke længere automatisk opkræve dig ved hjælp af denne betalingsmetode, men dit abonnement vil stadig blive fornyet ved slutningen af faktureringsperioden. Hvis du ønsker at nedgradere eller ændre dit abonnement, skal du stadig selv gøre det inden slutningen af faktureringsperioden. Vi kan ikke automatisk nedgradere dig, for hvis du har overskredet lagerpladsen for det gratis abonnement eller bruger andre betalte funktioner, kan vi ikke automatisk slette filer, e-mails eller andre data for dig. Hvis du deaktiverer automatisk betaling, skal du huske at betale din næste abonnementsfaktura inden forfaldsdatoen for at forhindre suspendering af kontoen."
       ]
     },
     "Subscription saving": {

@@ -112,6 +112,9 @@
       "Add external address": [
         "他のアドレスを追加"
       ],
+      "Add payment method": [
+        "お支払い方法を追加"
+      ],
       "Add PayPal": [
         "PayPal を追加"
       ],
@@ -187,6 +190,9 @@
       "Cancel subscription": [
         "サブスクリプションをキャンセル"
       ],
+      "Cancel trial": [
+        "試用をキャンセル"
+      ],
       "Cancel trial and pay": [
         "トライアルをキャンセルして支払う"
       ],
@@ -219,9 +225,6 @@
       ],
       "Choose my own password": [
         "自分のパスワードを選択"
-      ],
-      "Claim ${ BRAND_NAME } address": [
-        "${ BRAND_NAME }アドレスを取得"
       ],
       "Claim it": [
         "請求する"
@@ -268,14 +271,8 @@
       "Connect apps and devices": [
         "アプリとデバイスを接続"
       ],
-      "Connect Gmail address": [
-        "Gmail アドレスを接続する"
-      ],
       "Connect to video conferencing": [
         "ビデオ会議に接続"
-      ],
-      "Connect your email": [
-        "メールを接続する"
       ],
       "Connected": [
         "接続済み"
@@ -601,9 +598,6 @@
       "Get more": [
         "もっと見る"
       ],
-      "Get more addresses": [
-        "さらにメールアドレスを取得"
-      ],
       "Get more licenses": [
         "より多くのライセンスを取得する"
       ],
@@ -642,9 +636,6 @@
       ],
       "Got it": [
         "はい"
-      ],
-      "Got it, connect my Gmail": [
-        "了解しました。Gmail を連携します"
       ],
       "Group owner": [
         "グループオーナー"
@@ -720,9 +711,6 @@
       ],
       "Learn about recovery options": [
         "回復オプションについて詳しく見る"
-      ],
-      "Learn how this works": [
-        "仕組みについて詳しく見る"
       ],
       "Learn more": [
         "詳細"
@@ -802,6 +790,9 @@
       "No": [
         "いいえ"
       ],
+      "No, it wasn't me": [
+        "いいえ、自分ではありません"
+      ],
       "No, thanks": [
         "いいえ"
       ],
@@ -825,12 +816,6 @@
       ],
       "Or": [
         "または"
-      ],
-      "Or remove forwarding address": [
-        "または転送先アドレスを削除する"
-      ],
-      "Or use a different Gmail address": [
-        "別のGmailアドレスを使用する"
       ],
       "Organization": [
         "組織"
@@ -985,6 +970,9 @@
       "Review recovery options": [
         "復旧オプションを確認"
       ],
+      "review your active sessions": [
+        "アクティブなセッションを確認"
+      ],
       "Revoke": [
         "失効"
       ],
@@ -1096,9 +1084,6 @@
       "Set up account recovery": [
         "アカウントの復旧をセットアップ"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Gmail からの自動転送の設定"
-      ],
       "Set up email forwarding": [
         "メール転送の設定"
       ],
@@ -1149,9 +1134,6 @@
       ],
       "Signing in": [
         "サインイン中"
-      ],
-      "Skip": [
-        "スキップ"
       ],
       "Skip to main content": [
         "メインコンテンツへスキップ"
@@ -1309,9 +1291,6 @@
       "Use recovery code": [
         "回復用コードを使用"
       ],
-      "Use this Gmail address": [
-        "このGmailアドレスを使用してください"
-      ],
       "Use your current email instead": [
         "代わりに現在のメールアドレスを使用"
       ],
@@ -1351,9 +1330,6 @@
       "View all reports": [
         "すべてのレポートを表示"
       ],
-      "View guide": [
-        "ガイドを見る"
-      ],
       "View invoice": [
         "請求書を確認"
       ],
@@ -1383,6 +1359,9 @@
       ],
       "Yes": [
         "はい"
+      ],
+      "Yes, it was me": [
+        "はい、自分です"
       ],
       "Your server will be provisioned in the next days": [
         "サーバーは数日以内にプロビジョニングされます"
@@ -1656,26 +1635,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "この認証情報を使用しているすべてのルーターやクライアントが切断されます。"
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "${ nameToDisplay } の受信トレイ"
-      ],
-      "5 trackers removed": [
-        "5 件のトラッカーを削除"
-      ],
-      "Auto forwarded": [
-        "自動転送"
-      ],
-      "Email received": [
-        "メールを受信"
-      ],
-      "Encrypted": [
-        "暗号化済み"
-      ],
-      "New email": [
-        "新しいメール"
       ]
     },
     "Assistant toggle": {
@@ -2204,11 +2163,6 @@
         "ツアーを開始"
       ]
     },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "最新のメールから順にインポートされます。すでにインポート済みのメールが再度コピーされることはありません。"
-      ]
-    },
     "Cancellation upsell": {
       "${ maxSpaceTB } storage": [
         "${ maxSpaceTB } ストレージ"
@@ -2277,6 +2231,9 @@
       ],
       "Subtotal for ${ cycle } month": [
         "${ cycle } か月分の小計"
+      ],
+      "Summary": [
+        "集計"
       ],
       "Total": [
         "合計"
@@ -3529,9 +3486,6 @@
       "Available storage: ${ storageText }": [
         "利用可能なストレージ: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Google によるあなたのプロファイリングをブロックします。 ${ MAIL_APP_NAME } でのお客様の行動は Gmail からは閲覧できません"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "別のプロバイダーからメール、カレンダーの予定、連絡先を移行します。"
       ],
@@ -3619,9 +3573,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "インポートしようとしている連絡先リストにはいくつかのグループが含まれています。どのようにグループのインポートするか確認してください。"
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "追加のアドレスを使用して、生活の異なる部分を分け、受信箱を整理しましょう。"
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Web、iOS、Android、Windows、Mac、Linux 用のアプリを使用して、外出先でもチームの安全を確保します。"
       ],
@@ -3634,9 +3585,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "ほとんどの問題は、ステップバイステップのガイドに従うことで、数分で解決できます。"
       ],
-      "No ads. No trackers": [
-        "広告もトラッカーも一切ありません"
-      ],
       "No one in your organization can connect to shared servers.": [
         "組織内の誰も共有サーバーに接続することはできません。"
       ],
@@ -3648,9 +3596,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "接続を解除すると、${ BRAND_NAME }で${ address.Email }としてメールを送受信できなくなります。このアドレスに送信されたメールは引き続きGmailには届きますが、${ MAIL_APP_NAME }には届きません。"
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME }内からGmailの閲覧、返信、最新情報の確認が行えます"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "すべてのユーザーに対してアカウントを設定し、${ BRAND_NAME }に参加するよう招待してください。"
@@ -3666,12 +3611,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "これは、権限が削除されたか、お客様のパスワードが変更された場合に発生する可能性があります。"
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "別のGmailアドレスに接続するには、${ BRAND_NAME }に転送されている余分なGmailアドレスを削除してください。"
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "最大${ MAX_SYNC_PAID_USER }件のGmailアドレスに接続するには、${ planName }にアップグレードしてください。"
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "${ BRAND_NAME }でGmailのメッセージの送受信を継続するには、アカウントを再接続してください。"
@@ -3706,20 +3645,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "新規メッセージ用の容量を確保するため、ストレージ容量が80%に達した時点でインポートを一時停止します。"
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "古いメールをインポートし、今後はGmailからの新しいメッセージを同期します"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Gmailからのメールのインポートを開始しました。完了次第お知らせいたします。"
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "ご利用をおやめになるのは残念です。よろしければ、取消の理由をお聞かせいただけますでしょうか。お客様のご感想は、${ BRAND_NAME } を改善するのに役立ちます。"
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "すでにGmailアドレスが${ MAIL_APP_NAME }に転送される設定になっています。以下から接続してお客様の${ MAIL_APP_NAME }で直接メールを送受信できるようにしましょう。"
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "すでに${ MAIL_APP_NAME }に転送されているGmailアドレスがあります。以下でアドレスを接続すると、${ MAIL_APP_NAME }から直接メールを送受信できるようになります。"
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "iCal形式(ICSファイル)でイベントをインポートできます。ファイルの最大サイズは${ MAX_IMPORT_FILE_SIZE_STRING }で、最大${ MAX_IMPORT_EVENTS_STRING }件のイベントを含むことができます。ファイルがそれより大きい場合は、小さいファイルに分割してください。"
@@ -3736,9 +3666,6 @@
       "You can reconnect this address at any time.": [
         "このアドレスはいつでも再接続できます。"
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "${ numAddressesOrSync } 件のGmailアドレスを${ MAIL_APP_NAME }に転送しています。"
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "${ MAX_SYNC_PAID_USER }件のGmailアドレスを接続しています。他にも追加するには、まず接続済みのアカウントの内1つを無効にしてください。"
       ],
@@ -3750,12 +3677,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "お客様の無料の${ MAIL_APP_NAME }アカウントはストレージ容量が限られているため、直近のGmailメールのみがインポートされます。"
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "あなたのプランでは${ MAX_SYNC_FREE_USER }件のGmailアドレスがサポートされています。"
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "あなたのプランでは、合計${ MAX_SYNC_PAID_USER }件のGmailアドレスをサポートしています。"
       ]
     },
     "description": {
@@ -4646,9 +4567,6 @@
       "Address could not be added.": [
         "アドレスを追加できませんでした。"
       ],
-      "Address is already added to your account": [
-        "アドレスはすでにアカウントに追加されています"
-      ],
       "Address primary private key not found": [
         "メールアドレスのプライマリー秘密鍵が見つかりません"
       ],
@@ -4853,9 +4771,6 @@
       "No contacts found to import": [
         "インポートする連絡先が見つかりません"
       ],
-      "No drive found to import": [
-        "インポートするドライブが見つかりません"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "インポートするメールがありません - アカウントに受信箱がありません"
       ],
@@ -4906,9 +4821,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "お支払いは現在ご利用になれません。後ほど再度お試しください。"
-      ],
-      "Permissions request failed.": [
-        "権限リクエストに失敗しました。"
       ],
       "Please add a payment method before reactivating your subscription": [
         "サブスクリプションを再有効化する前に、支払い方法を追加してください"
@@ -5038,12 +4950,6 @@
       ],
       "Some service account keys could not be decrypted.": [
         "一部のサービスアカウントキーを解読できませんでした。"
-      ],
-      "Something went wrong while converting the address": [
-        "アドレスの変換中にエラーが発生しました"
-      ],
-      "Something went wrong while creating the address": [
-        "アドレスの作成中にエラーが発生しました"
       ],
       "Something went wrong while fetching available domains": [
         "利用可能なドメインのフェッチ中にエラーが発生しました"
@@ -6077,17 +5983,6 @@
         "多くの問題は、ヘルプガイドを参照することで迅速に解決できます。さらなるサポートが必要な場合は、当社のチームが対応いたします。"
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "自動転送"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail のメッセージを、あなたの受信トレイに転送します。"
-      ],
-      "Sign in with Google": [
-        "Google でサインイン"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "すでにアカウントをお持ちですか？ ${ signIn }"
@@ -6146,6 +6041,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "アプリ"
+      ],
       "Best deal": [
         "最高の取引"
       ],
@@ -6166,9 +6064,6 @@
       ],
       "Event": [
         "イベント"
-      ],
-      "Good to know before you connect": [
-        "連携前の確認事項"
       ],
       "IP address": [
         "IPアドレス"
@@ -6218,6 +6113,9 @@
       "Status": [
         "状態"
       ],
+      "Time": [
+        "時刻"
+      ],
       "User": [
         "ユーザー"
       ],
@@ -6240,9 +6138,6 @@
       ],
       "Status": [
         "状態"
-      ],
-      "Username": [
-        "ユーザー名"
       ]
     },
     "Header for domain modal": {
@@ -6297,6 +6192,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }アプリ"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -6775,6 +6673,9 @@
       "${ remainingAddresses.length } more address": [
         "${ remainingAddresses.length } 件のメールアドレス"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } 件の新しいサインインについて、${ BRAND_NAME }アカウントへのアクセスの承認が必要です。"
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } 件の結果が見つかりました"
       ],
@@ -6835,9 +6736,6 @@
       "(formerly Twitter)": [
         "(旧 Twitter)"
       ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** は、${ MAIL_APP_NAME } 以外の別の ${ BRAND_NAME } アカウントへのサインインにも使用されています。"
-      ],
       "**Enable automatic backups** for peace of mind": [
         "安心してご利用いただくために**自動バックアップを有効にする**"
       ],
@@ -6892,11 +6790,17 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "名前をつけることで何に使用しているか判別しやすくなり、簡単に失効させたり期限を延長したりできます。"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } アカウントへの新しいサインインについて承認が必要です。"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "電話番号は、1つの ${ BRAND_NAME } アカウントの認証にのみ使用できます。"
       ],
       "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
         "サービスアカウントは個々のユーザーではなく組織に属するマシンIDです。CLIやAPIを使用して、${ BRAND_NAME }のサービスを自動化できます。サービスアカウントにサインインできる人はおらず、アクセストークンを通じてのみ動作します。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } アカウントへのサインインが、パスワードを使用して試行されました。続行するには、ご本人による操作であることを確認してください。"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "ユーザーとは、1つのユーザー名、メールボックス、人物に関連するアカウントのことです"
@@ -7666,9 +7570,6 @@
       "here": [
         "こちら"
       ],
-      "Here's what happens when you continue:": [
-        "続行すると、次の処理が行われます:"
-      ],
       "High Priority": [
         "優先度：高"
       ],
@@ -7761,6 +7662,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "データを ${ fromEmail } から ${ toEmail } にインポートしています。"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail }からデータをインポートしています。"
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "次のステップでは、Bitcoin アドレスを使用してデポジットを送信することができます。"
@@ -7987,14 +7891,11 @@
       "Next billing date": [
         "次回請求日"
       ],
-      "Next time you sign in to your other account": [
-        "次回、別のアカウントにサインインするとき"
-      ],
-      "No addresses exist": [
-        "アドレスが存在しません"
-      ],
       "No countries enabled": [
         "有効な国がありません"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "このサインインのデバイスや場所の詳細が確認できません。現在サインインしている場合にのみ承認してください。"
       ],
       "No gateways": [
         "ゲートウェイなし"
@@ -8022,9 +7923,6 @@
       ],
       "No single sign-on": [
         "シングルサインオンなし"
-      ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "お使いの別の ${ BRAND_NAME } アカウントに変更はありません。"
       ],
       "Number of dedicated servers in the organization": [
         "組織内の専用サーバー数"
@@ -8386,11 +8284,17 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "${ MAIL_APP_NAME } にサインインしてアドレスを有効にしてください"
       ],
+      "Sign-in approved": [
+        "サインインを承認しました"
+      ],
       "Sign-in complete": [
         "サインインが完了しました"
       ],
       "Signed up": [
         "サインアップ済み"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "他の人があなたのパスワードを知っている可能性があるため、今すぐパスワードを変更し、${ reviewSessions }して、他の誰にもアクセスできないようにしてください。"
       ],
       "Smart Routed through a different country.": [
         "別の国を経由してスマートルーティングされています。"
@@ -8569,9 +8473,6 @@
       "This file is too large to preview": [
         "このファイルは、非常に大きいためプレビューできません"
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "この Gmail アドレスは、別の ${ BRAND_NAME } アカウント（${ VPN_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ WALLET_SHORT_APP_NAME }、${ LUMO_SHORT_APP_NAME } AI など）に登録されています。現在、シームレスに連携できるよう改善を進めておりますが、現時点ではいくつかの手順を実行していただく必要があります。"
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "これは設定するように促された 12 語の語句です。"
       ],
@@ -8598,6 +8499,9 @@
       ],
       "This service is not available to users signing in with single sign-on.": [
         "このサービスは、シングル サインオンでサインインするユーザーはご利用になれません。"
+      ],
+      "This sign-in request is no longer pending": [
+        "このサインインのリクエストは保留中ではなくなりました"
       ],
       "This user is currently responsible for payments for your organization. By demoting this member, you will become responsible for payments for your organization.": [
         "このユーザーは組織の経理責任を負っています。このユーザーを降格させた場合、あなたが経理責任を負います。"
@@ -8770,6 +8674,9 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "ID プロバイダーによって生成される一意の ID。通常は、ID プロバイダーの名前を含む URL の形式になります (例: https://idp.example.com/XXXXX)。"
       ],
+      "Unknown app": [
+        "不明なアプリ"
+      ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "アカウントからサインアウトするか、パスワードを変更しない限り、セッションはアクティブなままです。セッションは非アクティブになってから 60 日後に期限切れになります。"
       ],
@@ -8827,8 +8734,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "2要素認証を無効にするためには回復手順を使用してください。"
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "${ MAIL_APP_NAME } で複数のメールアドレスを使用できます。新しい ${ BRAND_NAME } アドレスを追加するか、別のメールアカウントを接続して、単一の受信トレイからすべてを管理できます。"
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "既存のメールを使用するか、無料の${ protonDomain }アドレスを作成してください。"
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "負荷や所在地を考慮した最適なサーバーを使用: ${ formattedBestServerName }"
@@ -8868,6 +8775,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "バージョン番号がクリップボードにコピーされました"
+      ],
+      "View request": [
+        "リクエストを表示"
       ],
       "View VPN session details for your organization.": [
         "組織のVPNセッションの詳細を閲覧"
@@ -9196,9 +9106,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "ダウンロードした回復ファイルを使って、ロックされたデータを復元することができません。デバイスベースの回復も無効です。"
       ],
-      "You'll choose a new username": [
-        "新しいユーザー名を選択します"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "クレジット報酬は、ご友人が年額プランにご登録いただいてから1か月後、月額プランにご加入いただいてから2か月後に受け取れます。"
       ],
@@ -9210,9 +9117,6 @@
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "その後、${ renewCycle }ヶ月ごとに${ renewAmountStr }で請求されます。いつでもキャンセルできます。"
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "以降はそれを使ってサインインすることになります。変更されるのはそれだけです。"
       ],
       "You're now signed in on your TV.": [
         "TV でのサインインが完了しました。"
@@ -9276,9 +9180,6 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "無料トライアルはあと ${ daysRemainingText } で終了します。${ trialEndsOnFormatted } までに ${ subscribeLink } すると、${ PLAN_NAMES[PLANS.PASS_BUSINESS] } の特典を維持できます。"
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "お使いの Gmail はこの ${ MAIL_APP_NAME } アドレスと連携します"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "あなたの情報は安全です。 サービスの提供に必要な場合にのみ、お客様に連絡します。"
@@ -9575,12 +9476,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(一時的に利用できません。あとでお試しください。)"
       ],
-      "0 of 1 email address available": [
-        "1個のメールアドレスのうち0個が利用可能です"
-      ],
-      "1 of 1 email address available": [
-        "1個のメールアドレスのうち1個が利用可能です"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "スクリプト、自動化、開発ワークフローに最適なターミナルから、${ PASS_APP_NAME } に安全にアクセスできます。"
       ],
@@ -9706,6 +9601,9 @@
       ],
       "BTC amount": [
         "Bitcoin 金額"
+      ],
+      "Built-in 2FA authenticator": [
+        "2要素認証システム内蔵"
       ],
       "Calendar": [
         "カレンダー"
@@ -10019,9 +9917,6 @@
       "Import to:": [
         "インポート先："
       ],
-      "Import your emails": [
-        "メールをインポートする"
-      ],
       "Include application logs in bug report": [
         "バグレポートにアプリのログを含める"
       ],
@@ -10064,8 +9959,14 @@
       "Last name": [
         "姓"
       ],
+      "Let our AI help with this request": [
+        "AIにこのリクエストを手伝ってもらう"
+      ],
       "Level for NetShield blocker filtering": [
         "NetShield ブロッカーのフィルタリング強度"
+      ],
+      "Load of ${ ip }": [
+        "${ ip }を読み込む"
       ],
       "Logo": [
         "ロゴ"
@@ -10340,9 +10241,6 @@
       "Select an identity provider to start": [
         "開始するにはアイデンティティプロバイダを選択してください"
       ],
-      "Select which Gmail address to connect": [
-        "接続するGmailアドレスを選択してください"
-      ],
       "Send crash reports": [
         "クラッシュレポートを送信"
       ],
@@ -10550,11 +10448,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "終了日"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "利用可能なメールアドレスは ${ maxBYOEAddresses } 件中 ${ byoeAddressesAvailableCount } 件です"
       ]
     },
     "Label for adding a new custom domain": {
@@ -11833,6 +11726,9 @@
       "Unlimited folders, labels, and filters": [
         "制限なしのフォルダー、ラベル、フィルター"
       ],
+      "Unlimited items": [
+        "無限のアイテム"
+      ],
       "Unlimited labels": [
         "ラベル制限なし"
       ],
@@ -12685,6 +12581,9 @@
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**それまではいつでもキャンセルできます。** トライアルが終了するまで、無料で ${ planTitle } をご利用いただけます。"
       ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**試用後に気が変わりましたか？**初回のお支払いから30日以内にキャンセルしていただくと、使用しなかった期間分の料金が返金されます。"
+      ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**正式なサブスクリプションの開始後も…** 30日以内であればキャンセルして日割り計算による返金を受けることができます。"
       ],
@@ -13420,6 +13319,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "${ IDEAL_WERO_BRAND_NAME }の確認中に問題が発生しました。"
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "何か問題が発生しました。Google Payの認証に失敗しました。"
       ]
@@ -14659,11 +14561,11 @@
       "Sign in wasn't successfully completed.": [
         "サインインは正しく完了しませんでした。"
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "**${ email }** では SSO でサインインできません。**${ domainName }** の所有権が引き続き確認済みであること、およびご利用のプランに SSO が含まれていることを確認してから、もう一度お試しください。"
+      ],
       "Something went wrong": [
         "何か問題が発生しました"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "メールアドレス**${ email }**は${ BRAND_NAME }ユーザーとしてすでに存在しています。ユーザー情報プロバイダから取得したユーザーのメールアドレスを入力してください。"
       ]
     },
     "saml: Info": {
@@ -14678,6 +14580,9 @@
       ],
       "Test in progress...": [
         "テストが進行中です…"
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "SAML設定をテストするには、ドメイン**${ domainName }**の所有権を確認する必要があります。確認には最大1時間かかる場合があります。"
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "有効なSAMLレスポンスをアイデンティティプロバイダーから受信しました。SSOがあなたの組織で有効になっています。"
@@ -16376,9 +16281,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションのダウングレードまたは変更をご希望の場合は、請求期間の終了前にご自身で行っていただく必要があります。さらに、手動によるお支払いをお忘れになり、自動支払いがすべての支払方法で無効になっている場合、当社はお客様のアカウントを自動ダウングレードすることがあり、これにより多くの機能が失われます。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションをダウングレードまたは変更したい場合は、請求期間の終了前にご自身で行う必要があります。無料プランのストレージ容量を超過している場合、またはその他の有料機能を使用している場合、ファイル、メール、その他のデータを自動削除できないため、自動ダウングレードはできません。自動支払いを無効にした場合は、アカウントの停止を防ぐために、期日までに次回の請求書を支払うことを忘れないでください。"
       ]
     },
     "Subscription saving": {
@@ -17044,9 +16946,6 @@
       "Amount due": [
         "支払い総額"
       ],
-      "An address for each role": [
-        "それぞれの役割のアドレス"
-      ],
       "App": [
         "アプリ"
       ],
@@ -17077,6 +16976,9 @@
       "Are you sure?": [
         "本当によろしいですか？"
       ],
+      "Are you trying to sign in?": [
+        "サインインしようとしていますか？"
+      ],
       "Ask your emergency contacts for help": [
         "緊急連絡先に助けを求める"
       ],
@@ -17091,9 +16993,6 @@
       ],
       "Block trackers and malware": [
         "トラッカーとマルウェアをブロックする"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Gmailを${ MAIL_APP_NAME }に取り込む"
       ],
       "Can you access your session in the browser?": [
         "ブラウザのセッションにアクセスすることは可能ですか？"
@@ -17157,9 +17056,6 @@
       ],
       "Confirm": [
         "確認"
-      ],
-      "Connect a Gmail address": [
-        "Gmail アドレスを接続する"
       ],
       "Connect apps and devices": [
         "アプリとデバイスを接続"
@@ -17548,9 +17444,6 @@
       "Groups": [
         "グループ"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "ご注意: この Gmail は別の ${ BRAND_NAME } アカウントにリンクされています"
-      ],
       "Help and feedback": [
         "ヘルプとフィードバック"
       ],
@@ -17803,9 +17696,6 @@
       "Remove email": [
         "メールアドレスを削除"
       ],
-      "Remove forwarding address": [
-        "転送先アドレスを削除する"
-      ],
       "Remove recovery phone number": [
         "回復用電話番号を削除"
       ],
@@ -17878,9 +17768,6 @@
       "Select contact group": [
         "連絡先グループの選択"
       ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Gmail を ${ MAIL_APP_NAME } で送受信"
-      ],
       "Send email reminders?": [
         "メールでのリマインダーを送信しますか？"
       ],
@@ -17940,6 +17827,9 @@
       ],
       "Sign out": [
         "サインアウト"
+      ],
+      "Sign-in blocked": [
+        "サインインをブロックしました"
       ],
       "Signed in to another account": [
         "他のアカウントでサインイン"
@@ -18302,6 +18192,12 @@
       "A change on the Gmail side is blocking ${ BRAND_NAME } from connecting. Grant permission to reestablish email functionality": [
         "Gmail側の変更により、${ BRAND_NAME }の接続がブロックされています。メール機能を再確立するには、許可を付与してください。"
       ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、データ回復オプションを追加しましょう。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "パスワードを忘れたときリセットできるよう、回復用メールアドレスまたは回復用電話番号を設定しましょう。"
+      ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "お客様のプランに追加されました: ${ mergedAddonTitles }"
       ],
@@ -18337,6 +18233,9 @@
       ],
       "Copy and paste this URL into the Entity ID field of your identity provider": [
         "このURLをコピーして、アイデンティティプロバイダーのエンティティIDフィールドに貼り付けてください。"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、回復フレーズを生成しておきましょう。"
       ],
       "Customize import to reduce the number of folders": [
         "フォルダー数を減らすためにインポートをカスタマイズします"
@@ -18379,6 +18278,9 @@
       ],
       "For example, **password, qwerty**, etc.": [
         "例：**password、qwerty** など。"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "アカウントをデータの喪失から守るため、回復フレーズを生成しましょう。"
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmailは「ソーシャル」や「プロモーション」など、自動的にメールを種類分けしているものがあります。各種類のメールをどこにインポートするかを選択できます。"
@@ -18427,6 +18329,9 @@
       ],
       "Shared server policies can be applied to individual users or groups": [
         "共有サーバーポリシーは、個々のユーザーまたはグループに適用できます"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "データの一部にアクセスできません。回復オプションを使用して復元しましょう。"
       ],
       "Specify the domain which is allowed to authenticate with SAML SSO": [
         "SAML SSO での認証を許可するドメインを指定する。"
@@ -18484,6 +18389,12 @@
       ],
       "Your organization has reached its limit of ${ maxServiceAccounts } service account.": [
         "組織のサービスアカウント数が上限の${ maxServiceAccounts }件に達しました。"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "回復ファイルの期限が切れました。万が一の場合データを回復できるよう、新しいファイルをダウンロードしましょう。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "回復フレーズの期限が切れました。万が一の場合データを回復できるよう、新しいフレーズを設定しましょう。"
       ]
     },
     "tooltip": {

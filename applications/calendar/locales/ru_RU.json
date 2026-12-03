@@ -1016,6 +1016,9 @@
       "Yes, I'll attend": [
         "Да, я участвую"
       ],
+      "Yes, it was me": [
+        "Да, это я"
+      ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Вы не можете отправлять файлы vCard, содержащие больше ${ maxAttachments } контактов",
         "Вы не можете отправлять файлы vCard, содержащие больше ${ maxAttachments } контактов",
@@ -1879,6 +1882,12 @@
       ],
       "Total": [
         "Итого"
+      ],
+      "Total for ${ cycle } month": [
+        "Итого за ${ cycle } месяц",
+        "Итого за ${ cycle } месяца",
+        "Итого за ${ cycle } месяцев",
+        "Итого за ${ cycle } месяца"
       ]
     },
     "Collapsible tooltip": {
@@ -3832,9 +3841,6 @@
       "No contacts found to import": [
         "Не найдено контактов для импорта"
       ],
-      "No drive found to import": [
-        "Не найдено хранилище для импорта"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Не найдено писем для импорта, у аккаунта нет папки Входящие"
       ],
@@ -3864,9 +3870,6 @@
         "В ${ noContactGroupList } группах нет контактов ",
         "В ${ noContactGroupList } группах нет контактов ",
         "В ${ noContactGroupList } группы нет контактов "
-      ],
-      "Organization key is not decrypted": [
-        "Ключ организации не расшифрован"
       ],
       "Password is required": [
         "Нужно ввести пароль"
@@ -4711,6 +4714,9 @@
       "Security Center": [
         "Центр безопасности"
       ],
+      "Time": [
+        "Время"
+      ],
       "Username": [
         "Имя пользователя"
       ]
@@ -5542,6 +5548,9 @@
       "Display events for calendar ${ Name }": [
         "Отображать события для календаря ${ Name }"
       ],
+      "Do you remember your password?": [
+        "Вы помните свой пароль?"
+      ],
       "Don’t see anything? Remember to turn off pop-up blockers.": [
         "Ничего не видно? Не забудьте отключить блокировку всплывающих окон."
       ],
@@ -6087,6 +6096,9 @@
       ],
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "Поделитесь этой страницей, чтобы другие могли бронировать время в вашем календаре. Найти и изменить её можно на боковой панели в разделе «Страницы бронирования»."
+      ],
+      "Sign-in approved": [
+        "Вход подтверждён"
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Некоторые правительства блокируют или ограничивают доступ к определенным веб-сайтам. VPN помогает обойти цензуру, при этом сохраняя ваши действия и личные данные конфиденциальными."
@@ -6905,6 +6917,9 @@
       ],
       "BTC amount": [
         "Сумма BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Встроенная двухфакторная аутентификация"
       ],
       "Calendar": [
         "Календарь"
@@ -8468,6 +8483,9 @@
       "Unlimited folders, labels, and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
       ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
+      ],
       "Unlimited labels": [
         "Неограниченное количество ярлыков"
       ],
@@ -9789,6 +9807,11 @@
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
         "Цена продления зависит от региона выставления счета и номера НДС (VAT)."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay — карта, заканчивающаяся на ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -11307,9 +11330,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Кроме того, если вы забудете произвести платёж вручную, и автоматический платёж будет отключен для всех способов оплаты, мы можем перевести ваш аккаунт на более дешёвую подписку, что приведёт к потере многих функций."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Мы не можем автоматически понизить ваш уровень подписки, так как если вы превшаете лимит бесплатного хранилища или используете платные функции, мы не можем автоматически удалить файлы, электронные письма или другие данные. Если вы отключите автоматический платёж, не забудьте оплатить следующий счёт по подписке до даты окончания, чтобы избежать блокировки аккаунта."
       ]
     },
     "Subscription saving": {
@@ -12313,6 +12333,9 @@
       "Sign out": [
         "Выйти"
       ],
+      "Sign-in blocked": [
+        "Вход заблокирован"
+      ],
       "Simplify email distribution": [
         "Упрощение рассылки электронной почты"
       ],
@@ -12508,6 +12531,9 @@
       ]
     },
     "Tooltip": {
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Добавьте резервный адрес электронной почты или номер телефона, чтобы иметь возможность сбросить пароль, если забудете его."
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "Значение \"Автоматический\" обозначает формат содержимого редактора, применяемый при отправке этому пользователю. \"Простой текст\" означает, что при отправке сообщение всегда будет преобразовываться в простой текст."
       ],

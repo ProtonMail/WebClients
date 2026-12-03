@@ -38,6 +38,9 @@
       "microphone on": [
         "micròfon activat"
       ],
+      "Participants": [
+        "Participants"
+      ],
       "speaking": [
         "està parlant"
       ]
@@ -288,17 +291,17 @@
       "Close this banner": [
         "Tanca aquest bàner"
       ],
+      "Close whiteboard": [
+        "Tanca la pissarra"
+      ],
       "Continue": [
         "Continua"
       ],
-      "Continue without camera": [
-        "Continua sense càmera"
+      "Continue without it": [
+        "Continua sense aquest dispositiu"
       ],
-      "Continue without camera and microphone": [
-        "Continuar sense càmera ni micròfon"
-      ],
-      "Continue without microphone": [
-        "Continua sense micròfon"
+      "Continue without them": [
+        "Continua sense aquests dispositius"
       ],
       "Copy address": [
         "Copia l'adreça"
@@ -448,7 +451,7 @@
         "S'està preparant..."
       ],
       "Go to today": [
-        "Va a avui"
+        "Ves a avui"
       ],
       "Help and feedback": [
         "Ajuda i comentaris"
@@ -532,7 +535,7 @@
         "Minimitza la previsualització"
       ],
       "Mirror self view": [
-        "Emmiralla la vista pròpia"
+        "Mostra la vista pròpia en espill"
       ],
       "More info": [
         "Més informació"
@@ -572,6 +575,9 @@
       ],
       "Open mention from ${ senderName } in chat": [
         "Obre la menció de ${ senderName } al xat"
+      ],
+      "Open whiteboard": [
+        "Obre la pissarra"
       ],
       "Participants": [
         "Participants"
@@ -725,6 +731,10 @@
       "Share screen": [
         "Comparteix la pantalla"
       ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Mostra ${ hiddenReplyCount } resposta anterior",
+        "Mostra ${ hiddenReplyCount } respostes anteriors"
+      ],
       "Show captions": [
         "Mostra els subtítols"
       ],
@@ -736,6 +746,9 @@
       ],
       "Show timezones": [
         "Mostra els fusos horaris"
+      ],
+      "Show whiteboard": [
+        "Mostra la pissarra"
       ],
       "Sign in": [
         "Inicia la sessió"
@@ -781,6 +794,9 @@
       ],
       "Start Recording Track Stats": [
         "Inicia l'enregistrament de les estadístiques de pista"
+      ],
+      "Start whiteboard": [
+        "Inicia la pissarra"
       ],
       "Start your own meeting": [
         "Comenceu la vostra pròpia reunió"
@@ -872,6 +888,9 @@
       "Verify account": [
         "Verifiqueu el compte"
       ],
+      "View": [
+        "Mostra"
+      ],
       "View invoice": [
         "Mostra la factura"
       ],
@@ -889,6 +908,19 @@
       ],
       "Waiting room enabled": [
         "S'ha habilitat la sala d'espera"
+      ],
+      "Whiteboard": [
+        "Pissarra"
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continua sense càmera"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continua sense micròfon"
       ]
     },
     "Alt": {
@@ -941,7 +973,7 @@
         "Temporitzador de la reunió"
       ],
       "Mirror self view": [
-        "Emmiralla la vista pròpia"
+        "Mostra la vista pròpia en espill"
       ],
       "More options": [
         "Més opcions"
@@ -2089,10 +2121,10 @@
         "No s'ha canviat l'idioma dels subtítols. Torneu-ho a provar."
       ],
       "Character limit reached. Remove some text to add a mention.": [
-        "S'ha arribat al límit de caràcters. Elimineu text per a afegir una menció."
+        "S'ha arribat al límit de caràcters. Esborreu text per a afegir una menció."
       ],
       "Character limit reached. Remove some text to add an emoji.": [
-        "S'ha arribat al límit de caràcters. Elimineu text per a afegir un emoji."
+        "S'ha arribat al límit de caràcters. Esborreu text per a afegir un emoji."
       ],
       "Chat unavailable. Refresh the page to use it again.": [
         "El xat no està disponible. Actualitzeu la pàgina per a tornar-lo a utilitzar."
@@ -2164,7 +2196,7 @@
         "El domini no està disponible, torneu-ho a provar més tard"
       ],
       "Download failed. Try again.": [
-        "No s'ha pogut descarregar. Torneu-ho a provar."
+        "La descàrrega ha fallat. Torneu-ho a provar."
       ],
       "Email is not valid": [
         "El correu electrònic no és vàlid"
@@ -2287,7 +2319,7 @@
         "L'enllaç públic antic no es pot actualitzar. Torneu-ne a crear un de nou."
       ],
       "Link removed": [
-        "S'ha eliminat l'enllaç"
+        "S'ha esborrat l'enllaç"
       ],
       "Live captions didn’t start. Turn them on to try again.": [
         "No s'han pogut iniciar els subtítols en directe. Activeu-los per a tornar-ho a provar."
@@ -2329,13 +2361,13 @@
         "No s'ha pogut enviar el missatge. Comproveu la connexió i torneu-ho a provar."
       ],
       "Message too long. Remove some text and try again.": [
-        "El missatge és massa llarg. Elimineu text i torneu-ho a provar."
+        "El missatge és massa llarg. Esborreu text i torneu-ho a provar."
       ],
       "Microphone blocked": [
         "El micròfon està bloquejat"
       ],
       "Microphone blocked. Allow it in your browser settings.": [
-        "El micròfon està bloquejat. Permeteu-ho a les preferències del navegador."
+        "El micròfon està bloquejat. Permeteu-lo a les preferències del navegador."
       ],
       "Microphone didn’t start. Try turning it on again.": [
         "El micròfon no s'ha iniciat. Torneu a activar-lo."
@@ -2377,6 +2409,12 @@
       "No microphone detected": [
         "No s'ha detectat cap micròfon"
       ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "No s'ha pogut carregar la cancel·lació de soroll per a la prova del micròfon, per la qual cosa la gravació es reprodueix sense aquesta funció."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "La cancel·lació del soroll ha deixat de funcionar i s'ha desactivat. Torneu-la a activar a les preferències d'àudio."
+      ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
         "S'ha desactivat la cancel·lació de soroll perquè el dispositiu va lent. Torneu a activar-la a les preferències d'àudio."
       ],
@@ -2401,9 +2439,6 @@
       "Operation failed, try again later": [
         "Ha fallat l'operació. Torneu-ho a provar més tard"
       ],
-      "Organization key is not decrypted": [
-        "La clau de l'organització no està desxifrada"
-      ],
       "Part of the file appears to be corrupted": [
         "Sembla que una part del fitxer està malmesa"
       ],
@@ -2413,8 +2448,8 @@
       "Paste the full meeting link": [
         "Enganxeu l'enllaç complet de la reunió"
       ],
-      "Personal meeting not created. Refresh the page to try again.": [
-        "No s'ha creat la reunió personal. Actualitzeu la pàgina per tornar-ho a provar."
+      "Personal meeting not created.": [
+        "No s'ha creat la reunió personal."
       ],
       "Photo is already in the target album": [
         "La foto ja és a l'àlbum de destí"
@@ -2435,13 +2470,13 @@
         "No s'ha pogut iniciar la gravació. Torneu-ho a provar."
       ],
       "Recording not deleted. Try again.": [
-        "No s'ha pogut eliminar la gravació. Torneu-ho a provar."
+        "No s'ha pogut eliminar l'enregistrament. Torneu-ho a provar."
       ],
       "Recording stopped because it could not be saved. We kept it up to this point.": [
         "La gravació s'ha aturat perquè no es podia desar. L'hem mantinguda fins a aquest punt."
       ],
       "Recording stopped unexpectedly. Start a new recording to continue.": [
-        "La gravació s'ha aturat de manera inesperada. Inicieu-ne una nova per a continuar."
+        "L'enregistrament s'ha aturat de manera inesperada. Inicieu-ne un de nou per a continuar."
       ],
       "Renaming root item is not allowed": [
         "No es permet canviar el nom de l'element arrel"
@@ -2498,7 +2533,7 @@
         "S'ha produït un error."
       ],
       "Something went wrong while saving it.": [
-        "S'ha produït un error en desar-ho. Torneu-ho a provar."
+        "Alguna cosa ha anat malament en desar-lo."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
         "S'ha produït un error, ${ refresh } per continuar. Si continueu veient aquest missatge d'error, poseu-vos en contacte amb el nostre ${ supportTeam }."
@@ -2517,6 +2552,9 @@
       ],
       "The link may be incomplete or expired. Check it, or start a new meeting.": [
         "L'enllaç pot estar incomplet o caducat. Comproveu-lo o inicieu una reunió nova."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "No s'ha pogut finalitzar la reunió. Reviseu la connexió i torneu-ho a provar."
       ],
       "The selected microphone is no longer available.": [
         "El micròfon seleccionat ja no està disponible."
@@ -2613,6 +2651,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "No hem pogut enviar cap codi de verificació mitjançant aquest mètode."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "No s'ha pogut obrir la pissarra. Torneu-ho a provar."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Frase de recuperació incorrecta. Torneu-ho a provar o utilitzeu un altre mètode de recuperació."
@@ -2816,6 +2857,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicacions de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2865,7 +2909,7 @@
         "${ MEET_APP_NAME } necessita WebAssembly, que està desactivat o no està disponible en aquest navegador. Activeu-lo o utilitzeu un altre navegador."
       ],
       "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
-        "${ MEET_APP_NAME } necessita WebRTC, que està desactivat o bloquejat en aquest navegador. Activeu-lo i desactiveu les extensions que el bloquegin o utilitzeu un altre navegador."
+        "${ MEET_APP_NAME } necessita WebRTC, que està desactivat o bloquejat en aquest navegador. Activeu-lo, desactiveu les extensions que el bloquegin o utilitzeu un altre navegador."
       ],
       "${ meetingName } has ended": [
         "${ meetingName } ha finalitzat"
@@ -2938,6 +2982,12 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un número de telèfon només es pot utilitzar per verificar un sol compte de ${ BRAND_NAME }."
       ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Sovint ho causa una VPN, una extensió del navegador o una xarxa de la feina o de l'escola."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Una VPN, un tallafoc o la vostra xarxa poden estar bloquejant-ho, o bé el nostre servei pot estar ocupat."
+      ],
       "Adding ${ name }": [
         "S'està afegint ${ name }"
       ],
@@ -2995,6 +3045,9 @@
       "Background blur initializing": [
         "S'està inicialitzant la difuminació del fons"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Segons la vostra consulta, un assistent d'IA podria demanar-vos més informació o oferir-vos una solució abans de transferir-vos a un assessor humà. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Abans de sol·licitar un nou codi de verificació, reviseu la carpeta de correu brossa i si ${ strong } és l'adreça correcta."
       ],
@@ -3025,17 +3078,17 @@
       "Check that you copied the full meeting link and try again.": [
         "Comproveu que heu copiat l'enllaç complet de la reunió i torneu-ho a provar."
       ],
-      "Check your internet connection and try again. If that doesn’t work, try another browser.": [
-        "Comproveu la connexió a internet i torneu-ho a provar. Si no funciona, proveu amb un altre navegador."
-      ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Comproveu les preferències del sistema per a assegurar-vos que hi ha una càmera disponible."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Comproveu les preferències del sistema per assegurar-vos que hi ha un micròfon disponible."
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Reviseu la connexió Wi-Fi o les dades mòbils i torneu-ho a provar."
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Feu clic a \"Sol·licitar un nou codi\" per rebre un codi de verificació nou a ${ strong }. Si aquest número de telèfon és incorrecte, feu clic a \"Editar\" per corregir-lo."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Connecteu una càmera o reviseu les preferències del sistema."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Connecteu un micròfon o reviseu les preferències del sistema."
       ],
       "Connection lost": [
         "S'ha perdut la connexió"
@@ -3087,12 +3140,6 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "Els descomptes es basen en el preu mensual estàndard. La vostra subscripció es renovarà a la tarifa anual estàndard quan finalitzi el cicle de facturació."
-      ],
-      "Do you want people to hear you in the meeting?": [
-        "Voleu que els altres us sentin a la reunió?"
-      ],
-      "Do you want people to see you in the meeting?": [
-        "Voleu que els altres us vegin a la reunió?"
       ],
       "Download current logs": [
         "Descarrega els registres actuals"
@@ -3400,17 +3447,23 @@
       "Now using ${ first }.": [
         "Ara s'està utilitzant ${ first }."
       ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "En una xarxa de la feina o de l'escola, demaneu a l'equip informàtic que permeti les trucades de ${ MEET_APP_NAME }"
+      ],
       "Only meetings you created appear here": [
         "Només les reunions que heu creat apareixen aquí"
-      ],
-      "Open external link": [
-        "Obre un enllaç extern"
       ],
       "Open the window you want to share, then try again.": [
         "Obriu la finestra que voleu compartir i torneu-ho a provar."
       ],
       "Other accounts": [
         "Altres comptes"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "La resta us sentiran. Ho podeu desactivar en qualsevol moment."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "La resta us veuran. Ho podeu desactivar en qualsevol moment."
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "Les nostres reunions xifrades d'extrem a extrem protegeixen la privacitat i fomenten una expressió realment lliure."
@@ -3470,7 +3523,7 @@
         "Reconnectat"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
-        "Si tornar-vos a connectar no ha funcionat, comproveu la connexió a internet i uniu-vos-hi de nou."
+        "La reconnexió no ha funcionat. Comproveu la connexió a internet i uniu-vos-hi de nou."
       ],
       "Reconnecting…": [
         "S'està tornant a connectar…"
@@ -3599,7 +3652,7 @@
         "equip de suport"
       ],
       "System Settings → Privacy & Security → Screen Recording": [
-        "Preferències del sistema → Privacitat i seguretat → Gravació de pantalla"
+        "Preferències del sistema → Privacitat i seguretat → Enregistrament de pantalla"
       ],
       "Thank you for hosting a premium meeting.": [
         "Gràcies per organitzar una reunió prèmium."
@@ -3619,6 +3672,9 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "L'amfitrió no és a la reunió en aquest moment. El recompte de participants tornarà a coincidir quan l'amfitrió s'hi uneixi."
       ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "La pissarra està plena. Elimineu algunes formes per a afegir-ne de noves."
+      ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Aquest navegador no admet el xifratge d'extrem a extrem que utilitza ${ MEET_APP_NAME } per a protegir totes les reunions."
       ],
@@ -3627,6 +3683,9 @@
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Aquest és un xat xifrat d'extrem a extrem amb missatges efímers, que desapareixen al final de la trucada."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Aquest enllaç s'obre en una pestanya nova. Continueu només si confieu en el lloc web."
       ],
       "This meeting has a time limit. This call will disconnect soon.": [
         "Aquesta reunió té un límit de temps. La trucada es desconnectarà aviat."
@@ -3647,7 +3706,7 @@
         "Aquest enregistrament s'eliminarà permanentment del dispositiu. Aquesta acció no es podrà desfer."
       ],
       "This usually means a lost connection. It should clear on its own.": [
-        "Això normalment vol dir una connexió perduda. S'hauria de resoldre per si sola."
+        "Normalment això indica que s'ha perdut la connexió. S'hauria de resoldre tot sol."
       ],
       "This will end the meeting for all participants and stop your screen sharing.": [
         "Això finalitzarà la reunió per a tots els participants i deixareu de compartir la vostra pantalla."
@@ -3685,6 +3744,18 @@
       "Tomorrow — ${ absoluteDate }": [
         "Demà — ${ absoluteDate }"
       ],
+      "Try another network, like your phone’s hotspot": [
+        "Proveu una altra xarxa, com ara el punt d'accés del telèfon"
+      ],
+      "Try these:": [
+        "Proveu aquestes opcions:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Desactiveu qualsevol VPN o servidor intermediari"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Desactiveu les extensions del navegador, com ara els bloquejadors d'anuncis"
+      ],
       "Turn off camera": [
         "Desactiva la càmera"
       ],
@@ -3717,6 +3788,9 @@
       ],
       "Virtual background initializing": [
         "S'està inicialitzant el fons virtual"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Espereu uns minuts per si el problema és nostre"
       ],
       "Waiting for speech…": [
         "S'està esperant la veu…"
@@ -3760,14 +3834,14 @@
       "You are almost there": [
         "Ja gairebé ho teniu"
       ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Podreu finalitzar la reunió per a tothom un cop us hàgiu tornat a connectar"
+      ],
       "You can now return to the application to continue": [
         "Ara podeu tornar a l'aplicació per continuar."
       ],
       "You can save up to ${ max } of your own backgrounds.": [
         "Podeu desar fins a ${ max } fons propis."
-      ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Podeu desactivar el micròfon i la càmera en qualsevol moment durant la reunió"
       ],
       "You have too many meetings in progress": [
         "Teniu massa reunions en curs"
@@ -3816,9 +3890,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "El vostre número de telèfon només s’utilitzarà per a aquesta única verificació."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Esteu a punt d'obrir un enllaç en una pestanya nova. Assegureu-vos que confieu en el lloc web abans de continuar."
       ]
     },
     "Label": {
@@ -3997,6 +4068,9 @@
       "Leave meeting options": [
         "Opcions per a abandonar la reunió"
       ],
+      "Let our AI help with this request": [
+        "Deixeu que la nostra IA us ajudi amb aquesta sol·licitud"
+      ],
       "Library background": [
         "Fons de biblioteca"
       ],
@@ -4146,6 +4220,9 @@
       ],
       "What happened?": [
         "Què ha passat?"
+      ],
+      "Whiteboard": [
+        "Pissarra"
       ],
       "Your password (admin)": [
         "La vostra contrasenya (administrador)"
@@ -4387,6 +4464,12 @@
       "Link copied to clipboard": [
         "S'ha copiat l'enllaç al porta-retalls."
       ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "No s'ha pogut copiar l'enllaç. Copieu-lo des de Les meves sales."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "S'ha creat la sala, però no s'ha pogut copiar l'enllaç. Copieu-lo des de Les meves sales."
+      ],
       "Room name updated": [
         "S'ha actualitzat el nom de la sala"
       ],
@@ -4432,14 +4515,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Els usuaris no privats es poden promocionar a administrador quan tenen claus de configuració"
+      ],
       "Organization key does not exist.": [
         "La clau de l'organització no existeix."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "S'ha d'activar la clau de l'organització per a donar privilegis d'administrador"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "S'ha denegat el permís. S'han restringit els privilegis d'administrador."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Els usuaris privats poden ascendir a administradors quan inicien sessió per primera vegada"
+      ],
       "The organization key must be activated first.": [
         "S'ha d'activar primer la clau de l'organització."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Heu d'eliminar tots els grups abans de generar una clau d'organització nova."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Heu de privatitzar tots els usuaris abans de generar una clau d'organització nova"
       ],
       "You need access to the organization key to perform this operation.": [
         "Necessiteu accés a la clau de l'organització per a realitzar aquesta operació."
@@ -4688,6 +4786,9 @@
       "Assign a new host": [
         "Assigna un nou amfitrió"
       ],
+      "Audio and video are blocked": [
+        "L'àudio i el vídeo estan bloquejats"
+      ],
       "Audio Output Testing": [
         "Test de la sortida d'àudio"
       ],
@@ -4721,6 +4822,9 @@
       "Camera is blocked": [
         "La càmera està bloquejada"
       ],
+      "Can’t connect to the call": [
+        "No es pot connectar a la trucada"
+      ],
       "Can’t join from this browser": [
         "No us hi podeu unir des d'aquest navegador."
       ],
@@ -4729,9 +4833,6 @@
       ],
       "Chat": [
         "Xat"
-      ],
-      "Connection failed": [
-        "Ha fallat la connexió"
       ],
       "Constants": [
         "Constants"
@@ -4854,6 +4955,12 @@
       "MLS members": [
         "Membres d'MLS"
       ],
+      "No camera detected": [
+        "No s'ha detectat cap càmera"
+      ],
+      "No microphone detected": [
+        "No s'ha detectat cap micròfon"
+      ],
       "No one is waiting": [
         "No hi ha ningú en espera"
       ],
@@ -4862,6 +4969,9 @@
       ],
       "No screen or window found": [
         "No s'ha trobat cap pantalla ni finestra"
+      ],
+      "Open external link": [
+        "Obre un enllaç extern"
       ],
       "Participant counts don’t match": [
         "El nombre de participants no coincideix"
@@ -4912,7 +5022,7 @@
         "Programa una reunió"
       ],
       "Screen share failed": [
-        "Ha fallat la compartició de pantalla"
+        "La compartició de pantalla ha fallat"
       ],
       "Screen share is blocked": [
         "La compartició de pantalla està bloquejada"
@@ -4953,6 +5063,12 @@
       "Two-factor authentication": [
         "Autenticació de doble factor"
       ],
+      "Use your camera?": [
+        "Voleu utilitzar la càmera?"
+      ],
+      "Use your microphone?": [
+        "Voleu utilitzar el micròfon?"
+      ],
       "Verify it’s you": [
         "Verifiqueu que sou vós"
       ],
@@ -4973,6 +5089,9 @@
       ],
       "Your recording is ready": [
         "L'enregistrament està a punt"
+      ],
+      "You’re offline": [
+        "Esteu fora de línia"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5001,6 +5120,25 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Podeu generar un enllaç de reunió nou un cop al dia."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Els administradors no poden accedir a les dades dels usuaris privats i no poden restablir la seva contrasenya."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Podreu assignar rols un cop l'usuari hagi acceptat la invitació."
       ]
     },
     "Validation": {

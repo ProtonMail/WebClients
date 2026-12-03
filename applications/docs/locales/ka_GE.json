@@ -76,12 +76,6 @@
       "Change sort order": [
         "დალაგების მიმდევრობის შეცვლა"
       ],
-      "characters": [
-        "სიმბოლო"
-      ],
-      "characters out of": [
-        "სიმბოლო"
-      ],
       "Chat with us": [
         "დაგველაპარაკეთ"
       ],
@@ -327,6 +321,9 @@
       ],
       "No, thanks": [
         "არა, მადლობა"
+      ],
+      "Not now": [
+        "არა ახლა"
       ],
       "OK": [
         "დიახ"
@@ -622,12 +619,6 @@
       ],
       "Word count": [
         "სიტყვების რაოდენობა"
-      ],
-      "words": [
-        "სიტყვა"
-      ],
-      "words out of": [
-        "სიტყვა"
       ]
     },
     "Addon": {
@@ -2351,14 +2342,8 @@
       "Missing signature": [
         "ხელმოწერა აკლია"
       ],
-      "No valid address found": [
-        "სწორი მისამართები ნაპოვნი არაა"
-      ],
       "Not a valid number": [
         "არასწორი ნომერი"
-      ],
-      "Organization key is not decrypted": [
-        "ორგანიზაციის გასაღები გაშიფრული არაა"
       ],
       "Passwords do not match": [
         "პაროლები არ ემთხვევა"
@@ -2928,12 +2913,6 @@
       "Failing signatures will be re-signed by you": [
         "ჩავარდნილი ხელმოწერები თავიდან იქნება ხელმოწერილი თქვენს მიერ"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "ფაილი \"${ name }\" წაიშალა გადმოწერის დროს"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "საქაღალდე \"${ link.name }\" წაიშალა გადმოწერის დროს"
-      ],
       "Forgot password?": [
         "პაროლი დამავიწყდა?"
       ],
@@ -2981,6 +2960,9 @@
       ],
       "In restrictive countries": [
         "აკრძალვების მქონე ქვეყნებში"
+      ],
+      "Initializing…": [
+        "ინიციალიზაცია…"
       ],
       "Internet connection lost": [
         "ინტერნეტკავშირი დაკარგულია"
@@ -3542,6 +3524,9 @@
       ],
       "Browser version": [
         "ბრაუზერის ვერსია"
+      ],
+      "Built-in 2FA authenticator": [
+        "ჩაშენებული 2FA ავთენტიკატორი"
       ],
       "can edit": [
         "შეუძლია, ჩაასწოროს"
@@ -4827,10 +4812,6 @@
       "\"${ newName }\" renamed successfully": [
         "\"${ newName }-ს სახელი წარმატებით გადაერქვა"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } ელემენტის გაშიფვრის შეცდომა",
-        "${ count } ელემენტის გაშიფვრის შეცდომა"
-      ],
       "${ numberOfItems } item moved": [
         "გადატანილია ${ numberOfItems } ელემენტი",
         "გადატანილია ${ numberOfItems } ელემენტი"
@@ -4854,9 +4835,6 @@
       ],
       "Access updated": [
         "წვდომა განახლდა"
-      ],
-      "Cannot load next page": [
-        "შემდეგი გვერდის ჩატვირთვის შეცდომა"
       ],
       "Document moved to trash": [
         "დოკუმენტი გადატანილია ნაგავში"

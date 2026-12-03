@@ -2435,9 +2435,6 @@
       "Not a valid number": [
         "Inte ett giltigt nummer"
       ],
-      "Organization key is not decrypted": [
-        "Organisationsnyckel är inte dekrypterad"
-      ],
       "Passwords do not match": [
         "Lösenorden matchar inte"
       ],
@@ -2637,6 +2634,9 @@
       ],
       "Still waiting?": [
         "Väntar du fortfarande?"
+      ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -2761,6 +2761,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3370,6 +3373,9 @@
       "BTC amount": [
         "BTC-belopp"
       ],
+      "Built-in 2FA authenticator": [
+        "Inbyggd 2FA-autentiserare"
+      ],
       "Card details": [
         "Kortdetaljer"
       ],
@@ -3468,6 +3474,9 @@
       ],
       "Last name": [
         "Efternamn"
+      ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
       ],
       "Main": [
         "Huvud"
@@ -3699,11 +3708,13 @@
       "5x Plus usage": [
         "5x Plus användning"
       ],
-      "API access, with ${ credit } a month credit": [
-        "API tillgång, med ${ credit } en månads kredit"
+      "API access, with ${ credits } credit a month": [
+        "API-åtkomst, med ${ credits } kredit i månaden",
+        "API-åtkomst, med ${ credits } krediter i månaden"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "API tillgång, med ${ credit } en månads kredit per användare"
+      "API access, with ${ credits } credit a month per user": [
+        "API-åtkomst, med ${ credits } krediter per månad och användare",
+        "API-åtkomst, med ${ credits } krediter per månad och användare"
       ],
       "Everything in Basic, and:": [
         "Allt i Gratis, och:"
@@ -4258,6 +4269,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Obegränsade mappar, etiketter och filter"
+      ],
+      "Unlimited items": [
+        "Obegränsade objekt"
       ],
       "Unlimited labels": [
         "Obegränsade etiketter"
@@ -5016,6 +5030,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Något gick fel. Verifiering av ${ IDEAL_WERO_BRAND_NAME } misslyckandes."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Något gick fel. Google Pay-verifiering misslyckades."
       ]
@@ -5534,6 +5551,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "För Apple App Store: logga in på ditt Apple App Store-konto och välj sedan ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "För Google Play: logga in på ditt Play Store-konto och tryck sedan på ${ subscriptions }."
+      ],
       "Got it": [
         "Förstått"
       ],
@@ -5546,6 +5569,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Hantera din prenumeration på ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Hantera dina prenumerationer på Google Play och Apple App Store"
+      ],
       "Subscriptions": [
         "Prenumeration"
       ],
@@ -5554,6 +5580,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Ditt paket köptes med en iOS-app. Så för att göra ändringar i ditt paket eller uppdatera dina betalningsuppgifter måste du gå till Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Dina paket köptes via apparna för Android och iOS. För att göra ändringar i dina paket eller uppdatera dina betalningsuppgifter behöver du därför gå till den butik som användes för respektive paket."
       ]
     },
     "subscription downgrading info": {
@@ -5614,9 +5643,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande förnyas i slutet av faktureringsperioden. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Dessutom, om du glömmer att göra en manuell betalning och automatisk betalning är inaktiverad för alla betalningsmetoder, kan vi automatiskt nedgradera ditt konto vilket kommer att leda till förlust av många funktioner."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande förnyas i slutet av faktureringsperioden. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Vi kan inte automatiskt nedgradera dig eftersom om du överskrider den kostnadsfria lagringskvoten eller använder andra betalda funktioner. Vi kan inte automatiskt ta bort filer, e-postmeddelanden eller annan data åt dig. Om du inaktiverar automatisk betalning, kom ihåg att betala din nästa prenumerationsfaktura före förfallodagen för att förhindra kontoavstängning."
       ]
     },
     "Subscription saving": {

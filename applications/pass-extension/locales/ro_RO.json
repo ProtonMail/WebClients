@@ -685,6 +685,9 @@
       "Save": [
         "Salvare"
       ],
+      "Save as new": [
+        "Salvare ca nou"
+      ],
       "Save passkey": [
         "Salvare cheie de acces"
       ],
@@ -912,6 +915,13 @@
     "Browser": {
       "${ appName } Desktop application": [
         "Aplicația desktop ${ appName }"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Mutarea unui articol într-un alt seif va șterge legăturile sale securizate.",
+        "Mutarea articolelor într-un alt seif va șterge legăturile lor securizate.",
+        "Mutarea articolelor într-un alt seif va șterge legăturile lor securizate."
       ]
     },
     "Button": {
@@ -2110,6 +2120,9 @@
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Accesați parolele din mers cu aplicațiile mobile."
+      ],
+      "Add ${ domain }?": [
+        "Adăugați ${ domain }?"
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Adăugați o metodă de plată pentru ca abonamentul să continue după expirarea perioadei de probare."

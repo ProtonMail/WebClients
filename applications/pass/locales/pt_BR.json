@@ -887,6 +887,12 @@
         "Aplicativo para computador do ${ appName }"
       ]
     },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Mover um item para outro cofre apagará os links seguros dele.",
+        "Mover itens para outro cofre apagará os links seguros deles."
+      ]
+    },
     "Button": {
       "More info": [
         "Mais informações"
@@ -1008,7 +1014,7 @@
         "A senha deste login foi encontrada em um vazamento de dados. Acesse o serviço e altere a senha."
       ],
       "This login uses the same password as another item.": [
-        "Este login usa a mesma senha que outro item."
+        "Este início de sessão usa a mesma senha que outro item."
       ],
       "This service offers 2FA. Enable it for added account security.": [
         "Este serviço oferece autenticação de dois fatores (2FA). Ative-a para maior segurança da sua conta."
@@ -1697,6 +1703,9 @@
         "${ forwardedEmailsCount } encaminhado",
         "${ forwardedEmailsCount } encaminhados"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } selecionado"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Isso não impede que os visualizadores obtenham as senhas por outros meios."
       ],
@@ -1716,6 +1725,9 @@
       "${ n } item": [
         "${ n } item",
         "${ n } itens"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } deseja desbloquear a extensão do navegador"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } sempre será acessível."
@@ -1945,6 +1957,9 @@
       ],
       "Choose how you want to sign in": [
         "Escolha como deseja iniciar sessão"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Escolha os cofres para \"${ token.Name }\" e defina Visualizador ou Editor para cada um. O acesso de gerente (se houver) é exibido como somente leitura."
       ],
       "Confirm your extra password to proceed with its removal.": [
         "Confirme sua senha adicional para prosseguir com a remoção."
@@ -2329,7 +2344,7 @@
         "Movendo todos os itens de \"${ payload.content.name }\""
       ],
       "Moving an item to another vault will erase its secure links.": [
-        "Movendo um item para outra pasta apagará seus links seguros."
+        "Mover um item para outro cofre apagará os links seguros dele."
       ],
       "Moving items": [
         "Movendo itens"
@@ -2409,7 +2424,7 @@
         "Somente identidades são exibidas"
       ],
       "Only logins are shown": [
-        "Somente logins são exibidos"
+        "Somente inícios de sessão são exibidos"
       ],
       "Only notes are shown": [
         "Somente notas são exibidas"
@@ -2419,6 +2434,9 @@
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Abra suas configurações do Safari para a extensão e verifique se as permissões do site estão ativadas para os domínios ${ BRAND_NAME }"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opcional. Escolha os cofres e defina uma função para cada um: Visualizador é somente leitura; Editor pode criar, editar e excluir itens, mas não pode compartilhar cofres nem gerenciar membros. Você pode alterar isso depois."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Nossos alertas priorizam a segurança. Se você não reconhecer nenhuma das informações violadas, você pode ignorar este relatório com segurança."
@@ -4952,6 +4970,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access tokens are not included in your plan": [
+        "Tokens de acesso não estão incluídos no seu plano"
+      ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Os tokens de acesso exigem o ${ PASS_APP_NAME } Plus"
       ],
@@ -5656,6 +5677,9 @@
       ],
       "A description of the problem is required": [
         "Uma descrição do problema é necessária"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Token de acesso criado, mas não foi possível aplicar algumas permissões de cofre. Use Gerenciar acesso ao cofre para tentar novamente."
       ],
       "Addresses already invited.": [
         "Os endereços já foram convidados."

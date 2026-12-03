@@ -150,9 +150,6 @@
       "Choose my own password": [
         "Saját jelszó választása"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "${ BRAND_NAME } cím igénylése"
-      ],
       "Claim it": [
         "Szerezze meg"
       ],
@@ -194,9 +191,6 @@
       ],
       "Connect to video conferencing": [
         "Kapcsolódás videokonferenciához"
-      ],
-      "Connect your email": [
-        "Csatlakoztassa az e-mail-címét"
       ],
       "Connected": [
         "Csatlakoztatva"
@@ -303,6 +297,9 @@
       "Delete your account": [
         "Fiók törlése"
       ],
+      "Deny": [
+        "Elutasít"
+      ],
       "Deny access": [
         "Hozzáférés megtagadása"
       ],
@@ -338,6 +335,9 @@
       ],
       "Dismiss": [
         "Elvetés"
+      ],
+      "Dismiss notification": [
+        "Értesítés elvetése"
       ],
       "Don't show again": [
         "Ne jelenjen meg újra"
@@ -471,9 +471,6 @@
       "Get more": [
         "Továbbiak beszerzése"
       ],
-      "Get more addresses": [
-        "Több cím megszerzése"
-      ],
       "Get more licenses": [
         "Több licenc beszerzése"
       ],
@@ -516,6 +513,9 @@
       "Help and resources": [
         "Súgó és források"
       ],
+      "Hide": [
+        "Elrejtés"
+      ],
       "Hide more benefits": [
         "Több előny elrejtése"
       ],
@@ -557,9 +557,6 @@
       ],
       "Later": [
         "Később"
-      ],
-      "Learn how this works": [
-        "Hogyan működik?"
       ],
       "Learn more": [
         "További információk"
@@ -662,9 +659,6 @@
       ],
       "Or": [
         "Vagy"
-      ],
-      "Or use a different Gmail address": [
-        "Vagy egy másik Gmail-cím használata"
       ],
       "Organization": [
         "Szervezet"
@@ -891,9 +885,6 @@
       "Set up a custom domain": [
         "Saját domain név beállítása"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Állítson be automatikus továbbítást Gmailről"
-      ],
       "Set up email forwarding": [
         "E-mail továbbítás beállítása"
       ],
@@ -944,9 +935,6 @@
       ],
       "Signing in": [
         "Bejelentkezés"
-      ],
-      "Skip": [
-        "Kihagyás"
       ],
       "Skip verification": [
         "Ellenőrzés átugrása"
@@ -1070,9 +1058,6 @@
       ],
       "Use recovery code": [
         "Helyreállító kód használata"
-      ],
-      "Use this Gmail address": [
-        "Ezen Gmail-cím használata"
       ],
       "Use your current email instead": [
         "Inkább a jelenlegi e-mail cím használata"
@@ -1312,26 +1297,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Ez le fogja választani az összes routert és klienst, ami ezt a tanúsítvány használja."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "${ nameToDisplay } fiókja"
-      ],
-      "5 trackers removed": [
-        "5 követő eltávolítva"
-      ],
-      "Auto forwarded": [
-        "Automatikusan továbbítva"
-      ],
-      "Email received": [
-        "Üzenet érkezett"
-      ],
-      "Encrypted": [
-        "Titkosított"
-      ],
-      "New email": [
-        "Új e-mail"
       ]
     },
     "Assistant toggle": {
@@ -1858,6 +1823,9 @@
       "Subtotal for ${ cycle } month": [
         "Összesen, ${ cycle } hónapra",
         "Összesen, ${ cycle } hónapra"
+      ],
+      "Summary": [
+        "Összefoglaló"
       ],
       "Total": [
         "Összesen"
@@ -3030,9 +2998,6 @@
       "Available storage: ${ storageText }": [
         "Elérhető tárhely: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Akadályozza meg, hogy a Google profilt készítsen Önről. A Gmail nem láthatja, mit tesz a ${ MAIL_APP_NAME } alkalmazásban."
-      ],
       "Configure this first to activate your organization and customize your email address.": [
         "Konfigurálja először ezt, hogy aktiválja a szervezetét és testre szabja az Ön e-mail címét."
       ],
@@ -3099,17 +3064,11 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Az importálás alatt álló fájl csoportokat is tartalmaz. Határozza meg, hogyan kerüljenek importálásra a csoportok."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Tartsa elkülönítve élete különböző részeit, és a további címek segítségével tartsa rendezetten a beérkezett üzenetek mappáját."
-      ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Azonnal hozzáadhat találkozó hivatkozásokat az esemény meghívásaihoz."
       ],
       "No one in your organization can connect to shared servers.": [
         "A szervezeten belül senki sem csatlakozhat a megosztott szerverhez."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Olvassa, válaszolja meg és tartsa kézben Gmail-üzeneteit a ${ MAIL_APP_NAME } alkalmazáson belül"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Állítson be fiókokat minden felhasználó számára, és hívja meg őket, hogy csatlakozzanak a(z) ${ BRAND_NAME }-hoz/höz."
@@ -3119,10 +3078,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Ez olyankor fordulhat elő, ha az engedélyeket eltávolították, vagy megváltozott a jelszava."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "${ MAX_SYNC_PAID_USER } Gmail címmel való összekapcsolásához, váltson ${ planName } csomagra.",
-        "Akár ${ MAX_SYNC_PAID_USER } Gmail címmel való összekapcsolásához, váltson ${ planName } csomagra."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Ahhoz, hogy továbbra is fogadhasson és küldhessen Gmail-üzeneteket a ${ BRAND_NAME } szolgáltatásban, kérjük, csatlakoztassa újra a fiókját."
@@ -3154,21 +3109,11 @@
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Elindítottuk az e-mailjei importálását a Gmailből. Értesíteni fogjuk, ha befejeződött."
       ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Már van egy Gmail-címe, amely továbbítja a leveleket a ${ MAIL_APP_NAME } alkalmazásba. Csatlakoztassa alább, hogy közvetlenül a ${ MAIL_APP_NAME } alkalmazásból küldhessen és fogadhasson e-maileket."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Már vannak olyan Gmail-címei, amelyek továbbítják a leveleket a ${ MAIL_APP_NAME } alkalmazásba. Csatlakoztasson egyet alább, hogy közvetlenül a ${ MAIL_APP_NAME } alkalmazásból küldhessen és fogadhasson e-maileket."
-      ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Eseményeket iCal formátumból (ICS fájl) tud importálni.\nA fájl maximális mérete ${ MAX_IMPORT_FILE_SIZE_STRING } lehet és maximum ${ MAX_IMPORT_EVENTS_STRING } eseményt tartalmazhat. Nagyobb fájl importálásához, kisebb darabokra kell vágnia."
       ],
       "You can now send emails from ${ BRAND_NAME } using this address.": [
         "Mostantól küldhet e-maileket a ${ BRAND_NAME } szolgáltatásból erről a címről."
-      ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Jelenleg ${ numAddressesOrSync } Gmail címet továbbít a ${ MAIL_APP_NAME } fiókjába.",
-        "Jelenleg ${ numAddressesOrSync } Gmail címet továbbít a ${ MAIL_APP_NAME } fiókjába."
       ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Jelenleg ${ MAX_SYNC_PAID_USER } Gmail cím van összekapcsolva. Újabb hozzáadásához, először kapcsolja ki az egyik meglévőt.",
@@ -3179,14 +3124,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Az ingyenes ${ MAIL_APP_NAME }-fiókja korlátozott tárhellyel rendelkezik, ezért csak a legutóbbi Gmail e-mailjeit importáljuk."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "A csomagja ${ MAX_SYNC_FREE_USER } Gmail címet támogat.",
-        "A csomagja összesen ${ MAX_SYNC_FREE_USER } Gmail címet támogat."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "A csomagja ${ MAX_SYNC_PAID_USER } Gmail címet támogat",
-        "A csomagja összesen ${ MAX_SYNC_PAID_USER } Gmail címet támogat"
       ]
     },
     "description": {
@@ -3681,9 +3618,6 @@
       "Address could not be added.": [
         "A cím hozzáadása nem sikerült."
       ],
-      "Address is already added to your account": [
-        "A cím már hozzá van adva a fiókjához"
-      ],
       "Address primary private key not found": [
         "A cím elsődleges privát kulcsa nem található"
       ],
@@ -3849,9 +3783,6 @@
       "No contacts found to import": [
         "Nincs importálandó névjegy"
       ],
-      "No drive found to import": [
-        "Nem található meghajtó az importáláshoz"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nincs importálandó e-mail - a fiókban nincsenek beérkezett levelek"
       ],
@@ -3984,12 +3915,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Bizonyos címkék neve túl hosszú a ${ MAIL_APP_NAME }be importáláshoz. Módosítsa az importálás beállításait, hogy ezek kerüljenek átnevezésre."
-      ],
-      "Something went wrong while converting the address": [
-        "Hiba történt a cím átalakítása közben"
-      ],
-      "Something went wrong while creating the address": [
-        "Hiba történt a cím létrehozása közben"
       ],
       "Something went wrong while fetching available domains": [
         "Hiba történt az elérhető domainnevek lekérése közben"
@@ -4859,17 +4784,6 @@
         "${ BRAND_NAME }. Adatvédelem az első."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Továbbítsa automatikusan a"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail üzeneteit a fiókjába"
-      ],
-      "Sign in with Google": [
-        "Bejelentkezés Google-fiókkal"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Van már fiókja? ${ signIn }"
@@ -4989,9 +4903,6 @@
       ],
       "Status": [
         "Állapot"
-      ],
-      "Username": [
-        "Felhasználónév"
       ]
     },
     "Header for domain modal": {
@@ -6352,9 +6263,6 @@
       "Next billing date": [
         "Következő számlázási dátum"
       ],
-      "No addresses exist": [
-        "Nincsenek címek"
-      ],
       "No countries enabled": [
         "Nincs ország engedélyezve"
       ],
@@ -7032,6 +6940,9 @@
       ],
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Tiltsa le a kétlépcsős hitelesítést az egyik helyreállítási módszerével."
+      ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Használjon meglévő e-mail-címet, vagy hozzon létre egy ingyenes ${ protonDomain } címet."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Használja a legjobb szervert, jelenlegi terhelés és pozíció szerint: ${ formattedBestServerName }"
@@ -8195,9 +8106,6 @@
       "Second password": [
         "Második jelszó"
       ],
-      "Select which Gmail address to connect": [
-        "Válassza ki a csatlakoztatni kívánt Gmail-címet"
-      ],
       "Send crash reports": [
         "Hibajelentések küldése"
       ],
@@ -8352,12 +8260,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Címzett"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } / ${ maxBYOEAddresses } elérhető e-mail-cím",
-        "${ byoeAddressesAvailableCount } / ${ maxBYOEAddresses } elérhető e-mail-cím"
       ]
     },
     "Label for adding a new custom domain": {
@@ -8889,8 +8791,29 @@
       ]
     },
     "Metadata title": {
+      "${ appName }: Sign-in": [
+        "${ appName }: Bejelentkezés"
+      ],
+      "${ appName }: Sign-up": [
+        "${ appName }: Regisztráció"
+      ],
+      "Create a new ${ appName } account": [
+        "${ appName } új fiók létrehozása"
+      ],
       "Find your ${ BRAND_NAME } Account username": [
         "A ${ BRAND_NAME } fiók felhasználónevének megkeresése"
+      ],
+      "Forgot your ${ BRAND_NAME } Account password? Reset it here using a recovery code, email, or SMS and regain access to your ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and more.": [
+        "Elfelejtette a ${ BRAND_NAME } fiók jelszavát? Állítsa vissza helyreállítási kód, e-mail vagy SMS segítségével, és szerezze vissza a hozzáférést a ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME } alkalmazásokhoz és minden máshoz."
+      ],
+      "Forgot your ${ BRAND_NAME } Account username? Find it using your recovery email or phone number and regain access to your ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME }, and more.": [
+        "Elfelejtette a ${ BRAND_NAME } fiókja felhasználónevét? Keresse meg a helyreállítási e-mail címe vagy telefonszáma segítségével, és szerezze vissza a hozzáférést a(z) ${ MAIL_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ CALENDAR_SHORT_APP_NAME } és más alkalmazásokhoz."
+      ],
+      "Reset your ${ BRAND_NAME } Account password": [
+        "Állítsa vissza a ${ BRAND_NAME } fiók jelszavát"
+      ],
+      "Sign in to access your ${ appName } account": [
+        "Bejelentkezés a ${ appName } fiókhoz"
       ]
     },
     "Modal title": {
@@ -11254,9 +11177,6 @@
       ],
       "Something went wrong": [
         "Valami hiba történt"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "A(z) **${ email }** e-mail cím már létezik ${ BRAND_NAME } felhasználóként. Kérjük, adja meg az identitásszolgáltatója egyik felhasználójának e-mail címét."
       ]
     },
     "saml: Info": {
@@ -11532,6 +11452,18 @@
       "You have ${ timeRemaining.inDays } day to reset your password.": [
         "${ timeRemaining.inDays } nap áll rendelkezésére, hogy visszaállítsa jelszavát.",
         "${ timeRemaining.inDays } nap áll rendelkezésére, hogy visszaállítsa jelszavát."
+      ],
+      "You have ${ timeRemaining.inHours } hour to reset your password.": [
+        "${ timeRemaining.inHours } óra áll rendelkezésére, hogy visszaállítsa jelszavát.",
+        "${ timeRemaining.inHours } óra áll rendelkezésére, hogy visszaállítsa jelszavát."
+      ],
+      "You have ${ timeRemaining.inMinutes } minute to reset your password.": [
+        "${ timeRemaining.inMinutes } perc áll rendelkezésére, hogy visszaállítsa jelszavát.",
+        "${ timeRemaining.inMinutes } perc áll rendelkezésére, hogy visszaállítsa jelszavát."
+      ],
+      "You have ${ timeRemaining.inSeconds } second to reset your password.": [
+        "${ timeRemaining.inSeconds } másodperc áll rendelkezésére, hogy visszaállítsa jelszavát.",
+        "${ timeRemaining.inSeconds } másodperc áll rendelkezésére, hogy visszaállítsa jelszavát."
       ]
     },
     "session_recovery:available:link": {
@@ -12813,9 +12745,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Rendszerünk többé nem terhel automatikusan ezzel a fizetési móddal, de az előfizetése továbbra is megújul a számlázási ciklus végén. Ha kisebb csomagra szeretne váltani vagy módosítani szeretné az előfizetését, azt továbbra is magának kell megtennie a számlázási időszak vége előtt. Továbbá, ha elfelejt manuálisan fizetni, és az automatikus fizetés le van tiltva minden fizetési módnál, akkor automatikusan kisebb csomagra válthatjuk a fiókját, ami sok funkció elvesztéséhez vezet."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Rendszerünk nem tud automatikusan levonni ezzel a fizetési móddal, de az előfizetése továbbra is megújul a számlázási ciklus végén. Ha kisebb csomagra szeretne váltani vagy módosítani szeretné előfizetését, azt továbbra is magának kell megtennie a számlázási időszak vége előtt. Ez nem lehetséges automatikusan, mert ha túllépte az ingyenes csomagban elérhető tárhelyet, vagy más fizetős funkciókat használ, nem törölhetünk automatikusan fájlokat, e-maileket vagy más adatokat ön helyett. Ha letiltja az automatikus fizetést, ne felejtse el a következő számlát az esedékesség napja előtt befizetni, hogy elkerülje a fiók felfüggesztését."
       ]
     },
     "Subscription saving": {
@@ -13350,9 +13279,6 @@
       "Amount due": [
         "Esedékes összeg"
       ],
-      "An address for each role": [
-        "Minden szerepkörhöz egy cím"
-      ],
       "App": [
         "Alkalmazás"
       ],
@@ -13382,9 +13308,6 @@
       ],
       "Block trackers and malware": [
         "Követők és kártevők blokkolása"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Hozza át a Gmailjét a ${ MAIL_APP_NAME } alkalmazásba"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "${ MAIL_SHORT_APP_NAME } előfizetés lemondása"
@@ -13737,9 +13660,6 @@
       "Groups": [
         "Csoportok"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Figyelem: Ez a Gmail fiók egy másik ${ BRAND_NAME } fiókhoz van kapcsolva"
-      ],
       "Help and feedback": [
         "Súgó és visszajelzés"
       ],
@@ -13989,9 +13909,6 @@
       ],
       "Select contact group": [
         "Névjegy csoport kiválasztása"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Gmail-üzenetek küldése és fogadása a ${ MAIL_APP_NAME } alkalmazással"
       ],
       "Send email reminders?": [
         "Szeretne e-mail emlékeztetőket?"

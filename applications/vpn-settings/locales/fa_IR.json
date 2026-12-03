@@ -362,9 +362,6 @@
       "Or": [
         "یا"
       ],
-      "Or use a different Gmail address": [
-        "یا استفاده از یک نشانی Gmail دیگر"
-      ],
       "Organization": [
         "سازمان"
       ],
@@ -545,9 +542,6 @@
       "Signing in": [
         "در حال ورود به حساب"
       ],
-      "Skip": [
-        "جهش"
-      ],
       "Spam": [
         "هرزنامه"
       ],
@@ -631,9 +625,6 @@
       ],
       "Use recovery code": [
         "از کد بازیابی استفاده کنید"
-      ],
-      "Use this Gmail address": [
-        "استفاده از این نشانی Gmail"
       ],
       "Use your current email instead": [
         "در عوض از ایمیل فعلی خود استفاده کنید"
@@ -757,11 +748,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "این کار ارتباط تمام روتر ها و سرویس گیرندگانی که از این گواهی استفاده میکنند را قطع میکند."
-      ]
-    },
-    "Animation": {
-      "Encrypted": [
-        "رمزگذاری شده"
       ]
     },
     "Attached ics file error": {
@@ -1064,8 +1050,19 @@
         "${ users } کاربر",
         "${ users } کاربر"
       ],
+      "Subtotal for ${ cycle } month": [
+        "جمع جزء برای ${ cycle } ماه",
+        "جمع جزء برای ${ cycle } ماه"
+      ],
+      "Summary": [
+        "خلاصه"
+      ],
       "Total": [
         "جمع کل"
+      ],
+      "Total for ${ cycle } month": [
+        "جمعا برای ${ cycle } ماه",
+        "جمعا برای ${ cycle } ماه"
       ]
     },
     "Collapsible tooltip": {
@@ -2938,9 +2935,6 @@
       ],
       "Status": [
         "وضعیت"
-      ],
-      "Username": [
-        "نام کاربری"
       ]
     },
     "Header for domain modal": {
@@ -3616,9 +3610,6 @@
       "New": [
         "جدید"
       ],
-      "No addresses exist": [
-        "نشانی‌ای وجود ندارد"
-      ],
       "No logs yet.": [
         "هنوز گزارشی نیست"
       ],
@@ -3875,6 +3866,9 @@
       ],
       "Uploaded file is not a valid private key. Please verify and try again.": [
         "فایلی که بارگذاری کردید یک کلید خصوصی صحیح نیست. لطفا پس از راستی‌آزمایی، دوباره امتحان کنید."
+      ],
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "از یک ایمیل موجود استفاده کنید یا یک نشانی رایگان ${ protonDomain } بسازید."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "بهترین سرور را براساس میزان بار و مکان استفاده کنید: ${ formattedBestServerName }"
@@ -4632,12 +4626,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "به"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } از ${ maxBYOEAddresses } نشانی ایمیل در دسترس است",
-        "${ byoeAddressesAvailableCount } از ${ maxBYOEAddresses } نشانی ایمیل در دسترس است"
       ]
     },
     "Label for adding a new custom domain": {
@@ -7018,6 +7006,9 @@
       ],
       "Subscription": [
         "اشتراک"
+      ],
+      "Summary": [
+        "خلاصه"
       ],
       "Switch to one-password mode": [
         "گذر به حالت تک‌گذرواژه"

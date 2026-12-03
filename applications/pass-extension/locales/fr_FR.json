@@ -418,6 +418,9 @@
       "Get Started": [
         "Commencer"
       ],
+      "Go to today": [
+        "Aller à aujourd'hui"
+      ],
       "Got it": [
         "J'ai compris"
       ],
@@ -514,6 +517,9 @@
       "Maximum views": [
         "Nombre maximal d'affichages "
       ],
+      "More details about how to export": [
+        "Plus d'informations sur la procédure d'exportation"
+      ],
       "More info": [
         "Plus d'informations"
       ],
@@ -561,6 +567,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Open item": [
+        "Ouvrir l'élément"
       ],
       "Open navigation": [
         "Ouvrir la navigation"
@@ -625,6 +634,9 @@
       "Remove member": [
         "Retirer le membre"
       ],
+      "Remove passkey": [
+        "Retirer la clé d'accès"
+      ],
       "Rename": [
         "Renommer"
       ],
@@ -669,6 +681,9 @@
       ],
       "Save": [
         "Enregistrer"
+      ],
+      "Save as new": [
+        "Enregistrer comme nouveau"
       ],
       "Save passkey": [
         "Enregistrer la clé d'accès"
@@ -757,6 +772,9 @@
       "Submitting report...": [
         "Envoyer le rapport"
       ],
+      "Switch vault": [
+        "Changer de coffre-fort"
+      ],
       "Sync alias": [
         "Synchroniser l'alias",
         "Synchroniser les alias"
@@ -766,6 +784,9 @@
       ],
       "To mailbox": [
         "Vers la messagerie"
+      ],
+      "Toggle section": [
+        "Activer/Désactiver la section"
       ],
       "Transfer aliases": [
         "Transférer les alias"
@@ -890,6 +911,12 @@
         "Application de bureau ${ appName }"
       ]
     },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Déplacer un élément vers un autre coffre-fort effacera ses liens sécurisés.",
+        "Déplacer des éléments vers un autre coffre-fort effacera leurs liens sécurisés."
+      ]
+    },
     "Button": {
       "More info": [
         "Plus d'informations"
@@ -912,6 +939,9 @@
       "${ count } more": [
         "${ count } de plus",
         "${ count } de plus"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } est disponible avec l'abonnement ${ unlimited }. Changez d'abonnement pour un accès instantané."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } est disponible avec un abonnement payant. Changez d'abonnement pour y accéder immédiatement."
@@ -943,6 +973,9 @@
       ],
       "Change your passwords": [
         "Modifiez vos mots de passe"
+      ],
+      "Check if you're reusing passwords": [
+        "Vérifiez si vous réutilisez des mots de passe"
       ],
       "Check if your passwords have been exposed": [
         "Vérifiez si vos mots de passe ont été compromis"
@@ -1707,23 +1740,62 @@
       ]
     },
     "Import Tutorial": {
+      "${ name } saves your passwords in the ${ passwords } app. Open it and go to ${ file } → ${ exportAll }.": [
+        "${ name } enregistre vos mots de passe dans l'application ${ passwords }. Ouvrez-la et allez sur ${ file } → ${ exportAll }."
+      ],
+      "Account & Data": [
+        "Compte et données"
+      ],
       "Advanced Options": [
         "Options avancées"
+      ],
+      "As a security measure, LastPass will email you to confirm the request. Open the email and click ${ continueExport }.": [
+        "Par mesure de sécurité, LastPass vous enverra un e-mail pour confirmer votre demande. Ouvrez cet e-mail et cliquez sur ${ continueExport }."
+      ],
+      "At the confirmation screen, log back into your ${ name } Vault and to ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel } again.": [
+        "Sur l'écran de confirmation, reconnectez-vous à votre coffre-fort ${ name } puis accédez à nouveau à ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }."
+      ],
+      "Autofill and passwords": [
+        "Remplissage et mots de passe"
+      ],
+      "Choose ${ formatJson } as the file format, click ${ exportLabel } and confirm with your master password.": [
+        "Sélectionnez ${ formatJson } comme format de fichier, cliquez sur ${ exportLabel } puis confirmez en saisissant votre mot de passe principal."
+      ],
+      "Choose JSON downloads": [
+        "Choisir les téléchargements JSON"
+      ],
+      "Choose the file format → Select ${ exportLabel }.": [
+        "Choisir le format de fichier → Sélectionnez ${ exportLabel }."
       ],
       "Click ${ exportLabel }.": [
         "Cliquez sur ${ exportLabel }."
       ],
+      "Continue export": [
+        "Continuer l'export"
+      ],
       "CSV...": [
         "CSV..."
       ],
+      "Download file": [
+        "Télécharger le fichier"
+      ],
+      "Enter your 1Password master password, ensure ${ format1pux } is selected, and click ${ exportData }.": [
+        "Saisissez votre mot de passe principal 1Password, assurez-vous que l'option ${ format1pux } est sélectionnée, puis cliquez sur ${ exportData }."
+      ],
       "Export": [
         "Exporter"
+      ],
+      "Export All Passwords to File": [
+        "Exporter tous les mots de passe vers un fichier"
       ],
       "Export Data": [
         "Exporter les données"
       ],
       "Export data": [
         "Exporter les données"
+      ],
+      "Export file format: 1PUX": [
+        "Format de fichier d'export : 1PUX"
       ],
       "Export items": [
         "Exporter les éléments"
@@ -1740,14 +1812,44 @@
       "File": [
         "Fichier"
       ],
+      "Go to ${ exportPasswords } and select ${ downloadFile }.": [
+        "Aller à ${ exportPasswords } et sélectionner ${ downloadFile }."
+      ],
       "Go to ${ passwords }.": [
         "Accéder à ${ passwords }."
+      ],
+      "Go to the settings to locate the export action.": [
+        "Aller aux paramètres pour trouver l'action d'exportation."
+      ],
+      "Go to ☰ → ⚙ ${ settings } → Click ${ downloadFile }.": [
+        "Aller à ☰ → ⚙ ${ settings } → Cliquer sur ${ downloadFile }."
+      ],
+      "Google Password Manager": [
+        "Gestionnaire de mots de passe Google"
+      ],
+      "Identify your password manager.": [
+        "Identifiez votre gestionnaire de mot de passe."
+      ],
+      "Manage your vault": [
+        "Gérez votre coffre-fort"
       ],
       "Microsoft password manager": [
         "Gestionnaire de mots de passe Microsoft"
       ],
       "More actions": [
         "Actions supplémentaires"
+      ],
+      "Navigate to ${ settings } tab.": [
+        "Accédez à l'onglet ${ settings }."
+      ],
+      "Open ${ name } and go to ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }.": [
+        "Ouvrez ${ name } et accédez à ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel }."
+      ],
+      "Open ${ name } and go to ${ file } → ${ exportLabel } → your 1Password username.": [
+        "Ouvrez ${ name } et accédez à ${ file } → ${ exportLabel } → votre nom d'utilisateur 1Password."
+      ],
+      "Open ${ name } and go to ${ menu } → ${ option }.": [
+        "Ouvrir ${ name } et accéder à ${ menu } → ${ option }."
       ],
       "Open ${ name } and go to ⋮ → ${ passwordsAndAutofill } → ${ googlePasswordManager }.": [
         "Ouvrez ${ name } et accédez à ⋮ → ${ passwordsAndAutofill } → ${ googlePasswordManager }."
@@ -1761,6 +1863,9 @@
       "Open ${ name } and select ${ menu } → ${ option }.": [
         "Ouvrez ${ name } et sélectionnez ${ menu } → ${ option }."
       ],
+      "Open ${ name } and select ${ settings }.": [
+        "Ouvrez ${ name } et sélectionnez ${ settings }."
+      ],
       "Open ${ name } and select ⋯.": [
         "Ouvrez ${ name } et sélectionnez ⋯."
       ],
@@ -1770,17 +1875,35 @@
       "Passwords": [
         "Mots de passe"
       ],
+      "Passwords and Autofill": [
+        "Mots de passe et remplissage automatique"
+      ],
+      "Passwords and autofill": [
+        "Mots de passe et remplissage"
+      ],
+      "Select ${ exportLabel } → ${ chooseJson } → ${ exportAgain }.": [
+        "Sélectionner ${ exportLabel } → ${ chooseJson } → ${ exportAgain }."
+      ],
       "Select ${ menu } → ${ option }.": [
         "Sélectionnez ${ menu } → ${ option }."
       ],
       "Select ${ option }.": [
         "Sélectionnez ${ option }."
       ],
+      "Select the export format CSV.": [
+        "Sélectionnez le format d'export CSV."
+      ],
       "Select ⋯ → ${ exportPasswords }.": [
         "Sélectionnez ⋯ → ${ exportPasswords }."
       ],
       "Settings": [
         "Paramètres"
+      ],
+      "Submit": [
+        "Envoyer"
+      ],
+      "This time, you’ll be asked to re-confirm your ${ name } username and password. Click ${ submit }.": [
+        "Cette fois-ci, il vous sera demandé de confirmer à nouveau votre nom d'utilisateur ${ name } et votre mot de passe. Cliquez sur ${ submit }."
       ],
       "Vault": [
         "Coffre-fort"
@@ -1821,6 +1944,12 @@
       ],
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } sélectionné"
+      ],
+      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
+        "${ importantBold } Cela n'empêche pas les lecteurs de récupérer des mots de passe par d'autres moyens."
+      ],
+      "${ imported } of ${ total } (${ percentage }%)": [
+        "${ imported } sur ${ total } (${ percentage } %)"
       ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } souhaite partager un élément avec un groupe que vous administrez."
@@ -1955,8 +2084,14 @@
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Les jetons d'accès peuvent être utilisés grâce à ${ passCliLink } afin d'automatiser votre CI/CD ou de donner des accès limités à votre agent IA."
       ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Accédez à vos données ${ PASS_SHORT_APP_NAME } en cas de perte de connexion Internet ou si les serveurs de ${ BRAND_NAME } sont inaccessibles."
+      ],
       "Access your passwords on the go with our mobile apps.": [
         "Accédez à vos mots de passe lors de vos déplacements grâce à nos applications mobiles."
+      ],
+      "Add ${ domain }?": [
+        "Ajouter ${ domain } ?"
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Ajoutez un moyen de paiement afin que votre abonnement se poursuive à la fin de votre version d'essai."
@@ -2114,6 +2249,9 @@
       "Choose a saved passkey to sign-in to ${ domain }": [
         "Choisir une clé d'accès enregistrée pour la connexion à ${ domain }"
       ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Sélectionnez les coffres-forts pour « ${ token.Name } » et attribuez à chacun le rôle de « Lecteur » ou « Éditeur ». L'accès « Gestionnaire » (le cas échéant) est indiqué comme étant en lecture seule."
+      ],
       "Close this window in order to use a security key or another passkey.": [
         "Fermez cette fenêtre pour utiliser une clé de sécurité ou un autre clé d'accès."
       ],
@@ -2203,6 +2341,9 @@
       ],
       "Domain: ${ domainPath } or @": [
         "Domaine : ${ domainPath } ou @"
+      ],
+      "Don’t close this tab": [
+        "Veuillez garder cet onglet ouvert"
       ],
       "Download pass-cli from ${ passCliLink }.": [
         "Téléchargez pass-cli depuis ${ passCliLink }."
@@ -2362,6 +2503,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Obtenez un nombre illimité d'alias, profitez de fonctionnalités exceptionnelles et soutenez-nous en vous abonnant à Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Bénéficiez d'un nombre illimité d'alias, profitez de fonctionnalités exclusives et débloquez tous les services premium de ${ BRAND_NAME } en passant à l'abonnement ${ unlimited }."
+      ],
       "Here you will find all the necessary information to get you started.": [
         "Vous trouverez ici toutes les informations nécessaires pour bien démarrer."
       ],
@@ -2511,6 +2655,9 @@
       "Moving all items from \"${ payload.content.name }\"": [
         "Déplacement de tous les éléments depuis « ${ payload.content.name } »"
       ],
+      "Moving an item to another vault will erase its secure links.": [
+        "Le déplacement d'un élément vers un autre coffre-fort entraînera la suppression de ses liens sécurisés."
+      ],
       "Moving items": [
         "Déplacement des éléments"
       ],
@@ -2547,8 +2694,14 @@
       "No login found": [
         "Aucun identifiant n'a été trouvé."
       ],
+      "No matching service. Try a different name.": [
+        "Aucun service ne correspond. Essayez un autre nom."
+      ],
       "No network connection": [
         "Aucune connexion réseau"
+      ],
+      "No vault access": [
+        "Aucun accès au coffre-fort"
       ],
       "No vaults available.": [
         "Aucun coffre-fort n'est disponible."
@@ -2594,8 +2747,17 @@
       "Open the ${ PASS_APP_NAME } popup": [
         "Ouvrir le popup ${ PASS_APP_NAME }"
       ],
+      "Open the extension here.": [
+        "Ouvrir l'extension ici."
+      ],
+      "Open the extension to unlock it": [
+        "Ouvrez l'extension pour la déverrouiller"
+      ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Ouvrez les paramètres Safari, recherchez ${ PASS_APP_NAME }, allez à « Autorisations » et activez les autorisations de site."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Facultatif. Choisissez des coffres-forts et attribuez un rôle à chacun : Lecture est en lecture seule ; Éditeur peut créer, modifier et supprimer des éléments mais ne peut pas partager les coffres-forts ou gérer les membres. Vous pouvez modifier cela ultérieurement."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Nos alertes privilégient la sécurité. Si vous ne reconnaissez pas les informations compromises, vous pouvez ignorer ce rapport."
@@ -2907,6 +3069,18 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Utilisez simplement ${ emailBold } la prochaine fois que vous aurez besoin d'un alias : il sera ${ automaticallyBold } créé la première fois qu'il recevra un e-mail. Pour un contrôle plus précis, vous pouvez également définir ${ rulesHyperLink }."
       ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "Pour démarrer ${ PASS_APP_NAME } hors ligne, vous devrez saisir votre mot de passe ${ BRAND_NAME }."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "Pour démarrer ${ PASS_APP_NAME } hors ligne, vous devrez saisir votre mot de passe de secours."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "Démarrer ${ PASS_APP_NAME } hors-ligne demandera votre mot de passe supplémentaire."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "Démarrer ${ PASS_APP_NAME } hors-ligne demandera votre deuxième mot de passe."
+      ],
       "Successfully exported all your items": [
         "Tous vos éléments ont été exportés."
       ],
@@ -3058,6 +3232,9 @@
       "Unconfigured": [
         "Non configuré"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Alias illimités, double authentification, surveillance du dark web"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Nombre illimité d'alias ​​hide-my-emaill et gestion avancée des alias"
       ],
@@ -3118,6 +3295,9 @@
       "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
         "Changez votre abonnement afin de créer des jetons d'accès et d'utiliser ${ PASS_APP_NAME } programmatiquement."
       ],
+      "Use biometrics to unlock": [
+        "Utiliser les données biométriques pour déverrouiller"
+      ],
       "User's access removed": [
         "L'accès de l'utilisateur a été retiré."
       ],
@@ -3154,6 +3334,12 @@
       ],
       "Viewer": [
         "Lecteur"
+      ],
+      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
+        "Les utilisateurs peuvent toujours remplir automatiquement leurs mots de passe, mais ceux-ci n'apparaîtront pas dans ${ PASS_APP_NAME }. Cela dissuade la consultation informelle et réduit le risque de divulgation accidentelle."
+      ],
+      "Viewers can still autofill. Editors and admins always see passwords.": [
+        "Les lecteurs peuvent utiliser le remplissage. Les éditeurs et administrateurs peuvent toujours voir les mots de passe."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Nous avons des difficultés à synchroniser les données sur votre espace de stockage local. Assurez-vous que vous disposez de suffisamment d'espace disque pour que ${ PASS_SHORT_APP_NAME } fonctionne correctement."
@@ -3197,6 +3383,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Vous pouvez maintenant utiliser votre second mot de passe pour accéder à ${ PASS_SHORT_APP_NAME } hors ligne"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Vous pouvez désactiver le mode hors-ligne à tout moment dans les paramètres ${ BRAND_NAME } Pass."
       ],
       "You cannot change the mailboxes for this alias.": [
         "Vous ne pouvez pas modifier la véritable adresse e-mail associée à cet alias."
@@ -4605,11 +4794,20 @@
       "Command line interface (CLI)": [
         "Interface de ligne de commande (CLI)"
       ],
+      "Detailed activity logs": [
+        "Journaux d'activité détaillés"
+      ],
       "Enterprise policies": [
         "Politiques de l'entreprise"
       ],
       "File attachment": [
         "Fichier joint"
+      ],
+      "Folders and subfolders": [
+        "Dossiers et sous-dossiers"
+      ],
+      "Group sharing": [
+        "Partage en groupe"
       ],
       "SIEM integration": [
         "Intégration SIEM"
@@ -4832,6 +5030,9 @@
       ],
       "E.g., ": [
         "Par exemple, "
+      ],
+      "E.g.: Google": [
+        "Ex. Google"
       ],
       "Email address": [
         "Adresse e-mail"
@@ -5139,6 +5340,9 @@
       "Add mailbox": [
         "Ajouter une messagerie"
       ],
+      "Add one account": [
+        "Ajouter un compte"
+      ],
       "Adjust autofill behaviors to change where logins are suggested.": [
         "Modifiez les paramètres de remplissage automatique pour déterminer les emplacements où les identifiants de connexion sont suggérés."
       ],
@@ -5225,6 +5429,9 @@
       ],
       "Create subfolder in \"${ folderName }\"": [
         "Créer un sous-dossier dans \"${ folderName }\""
+      ],
+      "Create your first login": [
+        "Créez votre premier identifiant"
       ],
       "Created": [
         "Création"
@@ -5326,6 +5533,9 @@
       "Export": [
         "Exporter"
       ],
+      "Export from ${ provider.title }": [
+        "Exporter depuis ${ provider.title }"
+      ],
       "Fill & copy password": [
         "Remplir et copier le mot de passe"
       ],
@@ -5340,6 +5550,9 @@
       ],
       "Folder options": [
         "Options de dossier"
+      ],
+      "For security purposes, delete your exported file.": [
+        "Pour des raisons de sécurité, supprimez votre fichier exporté."
       ],
       "Get mobile and desktop apps": [
         "Obtenir les applications mobile et de bureau"
@@ -5361,6 +5574,9 @@
       ],
       "Hide my email": [
         "Masquer mon e-mail"
+      ],
+      "Hide passwords from viewers?": [
+        "Masquer les mots de passe pour les lecteurs ?"
       ],
       "Hide-my-email aliases": [
         "Alias « hide-my-email »"
@@ -5386,8 +5602,17 @@
       "Import to vault(s)": [
         "Importer dans les coffres-forts"
       ],
+      "Import your passwords in less than a minute": [
+        "Importez vos mots de passe en moins d'une minute"
+      ],
+      "Important: Once your data has been imported, delete the exported file.": [
+        "Important : une fois vos données importées, supprimez le fichier exporté."
+      ],
       "Imported from:": [
         "Importé depuis :"
+      ],
+      "Imported items:": [
+        "Éléments importés :"
       ],
       "Importing your data": [
         "Importation de vos données"
@@ -5469,6 +5694,9 @@
       "Move all items?": [
         "Déplacer tous les éléments ?"
       ],
+      "Move everything at once": [
+        "Déplacer tout d'une traite"
+      ],
       "Move item to \"${ target }\"": [
         "Déplacer l'élément vers \"${ target }\""
       ],
@@ -5504,6 +5732,9 @@
       ],
       "No shared secure links": [
         "Aucun lien sécurisé partagé"
+      ],
+      "None of your items could be imported. See the details below.": [
+        "Aucun de vos éléments n'a pu être importé. Consultez les détails ci-dessous."
       ],
       "Not included in your plan": [
         "Non inclus dans votre abonnement"
@@ -5636,8 +5867,14 @@
       "Shared via": [
         "Partagé via"
       ],
+      "Some of your items could not be imported. See the details below.": [
+        "Certains des éléments n'ont pas pu être importés. Retrouvez plus d'informations ci-dessous."
+      ],
       "SPF (Optional)": [
         "SPF (facultatif)"
+      ],
+      "Starting the extension": [
+        "Démarrage de l'extension en cours"
       ],
       "Status": [
         "État"
@@ -5674,6 +5911,9 @@
       ],
       "Unlock ${ brandNameJSX }": [
         "Débloquer ${ brandNameJSX }"
+      ],
+      "Unlock Pass Plus": [
+        "Obtenir Pass Plus"
       ],
       "Unverified": [
         "Non vérifié"
@@ -5720,6 +5960,9 @@
       "Want to learn more?": [
         "Vous voulez en savoir plus ?"
       ],
+      "We'll guide you through the process. First choose where you currently store your passwords.": [
+        "Nous allons vous guider tout au long de la procédure. Commencez par choisir l'endroit où vous stockez actuellement vos mots de passe."
+      ],
       "Weak password": [
         "Mot de passe faible"
       ],
@@ -5737,6 +5980,12 @@
       ],
       "What is the difference between ${ PASS_SHORT_APP_NAME } note and SimpleLogin note?": [
         "Quelle est la différence entre une note ${ PASS_SHORT_APP_NAME } et une note SimpleLogin ?"
+      ],
+      "Which service do you want to create the login for?": [
+        "Pour quel service voulez-vous créer l'identifiant ?"
+      ],
+      "You are ready to get the most out of ${ PASS_APP_NAME }.": [
+        "Vous êtes prêt à tirer le meilleur parti de ${ PASS_APP_NAME }."
       ],
       "You don't have any vaults": [
         "Vous n'avez aucun coffre-fort."
@@ -5758,6 +6007,9 @@
       ],
       "Your welcome gift": [
         "Votre cadeau de bienvenue"
+      ],
+      "You’re a step away from autofill magic!": [
+        "Plus qu'un pas avant la magie du remplissage !"
       ],
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Vous êtes sur le point de supprimer définitivement ${ aliasCount } alias.",
@@ -5823,6 +6075,9 @@
       ]
     },
     "Warning": {
+      "${ BRAND_NAME } does not recommend saving your ${ BRAND_NAME } password only in ${ PASS_APP_NAME }. If you forget it, you won't be able to sign in to ${ PASS_APP_NAME }.": [
+        "${ BRAND_NAME } vous déconseille d'enregistrer votre mot de passe ${ BRAND_NAME } uniquement dans ${ PASS_APP_NAME }. Si vous l'oubliez, vous ne pourrez plus vous connecter à ${ PASS_APP_NAME }."
+      ],
       "${ BRAND_NAME } password is required": [
         "Le mot de passe de ${ BRAND_NAME } est nécessaire."
       ],
@@ -5853,6 +6108,9 @@
       ],
       "A description of the problem is required": [
         "Une description du problème est nécessaire."
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Le jeton d'accès a été créé, mais certaines permissions de coffre-fort n'ont pas pu être appliquées. Utilisez Gérer l'accès au coffre-fort pour réessayer."
       ],
       "Addresses already invited.": [
         "Les adresses ont déjà été invitées."

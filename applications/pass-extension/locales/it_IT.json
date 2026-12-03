@@ -685,6 +685,9 @@
       "Save": [
         "Salva"
       ],
+      "Save as new": [
+        "Salva come nuovo"
+      ],
       "Save passkey": [
         "Salva la passkey"
       ],
@@ -909,6 +912,12 @@
     "Browser": {
       "${ appName } Desktop application": [
         "${ appName } Applicazione desktop"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Spostare un elemento in un'altra cassaforte comporterà l'eliminazione dei link sicuri.",
+        "Lo spostamento degli elementi in un altro archivio ne cancellerà i collegamenti protetti."
       ]
     },
     "Button": {
@@ -2083,6 +2092,9 @@
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Accedi alle tue password in movimento grazie alle nostre applicazioni mobili."
+      ],
+      "Add ${ domain }?": [
+        "Aggiungere ${ domain }?"
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Aggiungi un metodo di pagamento in modo che l'abbonamento continui al termine del periodo di prova."

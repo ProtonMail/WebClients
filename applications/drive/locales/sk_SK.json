@@ -783,6 +783,9 @@
       "No sensitive data": [
         "Žiadne citlivé údaje"
       ],
+      "No, it wasn't me": [
+        "Nie, nie som to ja"
+      ],
       "Not now": [
         "Teraz nie"
       ],
@@ -945,11 +948,20 @@
       "Restore version": [
         "Obnoviť verziu"
       ],
+      "Resume import": [
+        "Pokračovať v importe"
+      ],
+      "Resume in settings": [
+        "Pokračovať v nastaveniach"
+      ],
       "Retry": [
         "Opakovať"
       ],
       "Retry failed items": [
         "Opakovať neúspešné položky"
+      ],
+      "review your active sessions": [
+        "skontrolujte svoje aktívne relácie"
       ],
       "Run diagnostics": [
         "Spustiť diagnostiku"
@@ -1301,6 +1313,9 @@
       ],
       "Windows 11/10 (x64)": [
         "Windows 11/10 (x64)"
+      ],
+      "Yes, it was me": [
+        "Áno, som to ja"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Nemôžete odoslať vCard súbory viac ako ${ maxAttachments } kontaktu",
@@ -3877,9 +3892,6 @@
       "No contacts found to import": [
         "Neboli nájdené žiadne kontakty na import"
       ],
-      "No drive found to import": [
-        "Nenašiel sa žiadny disk na import"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Neboli nájdené žiadne emaily na import - účet nemá priečinok Doručená pošta"
       ],
@@ -3918,9 +3930,6 @@
       ],
       "Operation failed, try again later": [
         "Operácia sa nepodarila, skúste to neskôr"
-      ],
-      "Organization key is not decrypted": [
-        "Kľúč organizácie nie je dešifrovaný"
       ],
       "Part of the file appears to be corrupted": [
         "Zdá sa, že časť súboru je poškodená"
@@ -4811,6 +4820,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplikácia"
+      ],
       "Contacts": [
         "Kontakty"
       ],
@@ -4834,6 +4846,9 @@
       ],
       "Security Center": [
         "Centrum zabezpečenia"
+      ],
+      "Time": [
+        "Čas"
       ],
       "Username": [
         "Používateľské meno"
@@ -4874,6 +4889,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5416,6 +5434,12 @@
         "${ providerFoldersNumLocalized } nájdených štítkov v G maile",
         "${ providerFoldersNumLocalized } nájdených štítkov v G maile"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nové prihlásenia do vášho účtu ${ BRAND_NAME } vyžadujú vaše schválenie.",
+        "${ requestCount } nového prihlásenia do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie.",
+        "${ requestCount } nových prihlásení do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } z ${ providerCalendars.length } kalendára",
         "${ selectedCalendarsTotal } z ${ providerCalendars.length } kalendárov",
@@ -5506,6 +5530,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30-dňová záruka vrátenia peňazí: ak chcete zrušiť objednávku do 30 dní od nákupu, kontaktujte našu zákaznícku podporu ${ customerSupportLink } a požiadajte o vrátenie peňazí."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Nové prihlásenie do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
+      ],
       "A new version of ${ DRIVE_APP_NAME } is available. Please reload to continue using search.": [
         "K dispozícii je nová verzia aplikácie ${ DRIVE_APP_NAME }. Pre pokračovanie vo vyhľadávaní obnovte stránku, prosím."
       ],
@@ -5520,6 +5547,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Bezpečné pripojenie je pri práci na diaľku nevyhnutné. VPN chráni firemné údaje pred kybernetickými hrozbami a udržiava vašu prácu v súkromí."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Niekto sa pokúsil prihlásiť do vášho účtu ${ BRAND_NAME } pomocou vášho hesla. Ak chcete pokračovať, potvrďte, že ste to boli vy."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Používateľ je účet spojený s jedným používateľským menom, poštovou schránkou a osobou"
@@ -6103,6 +6133,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importujú sa vaše údaje z ${ fromEmail } do ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importujú sa vaše údaje z ${ fromEmail }."
+      ],
       "In progress": [
         "Prebieha"
       ],
@@ -6345,6 +6378,9 @@
       ],
       "No contacts added yet": [
         "Zatiaľ neboli pridané žiadne kontakty"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Pre toto prihlásenie nie sú k dispozícii žiadne podrobnosti o zariadení ani lokalite. Potvrďte ho, iba ak sa práve teraz prihlasujete."
       ],
       "No email address": [
         "Žiadna emailová adresa"
@@ -6643,6 +6679,9 @@
       "Restoring Photos... Please keep the tab open": [
         "Obnovovanie fotografií... Ponechajte kartu otvorenú, prosím"
       ],
+      "Resume or cancel your import": [
+        "Pokračujte v importe alebo ho zrušte"
+      ],
       "Running diagnostics...": [
         "Prebieha diagnostika..."
       ],
@@ -6757,8 +6796,14 @@
       "Shared with you": [
         "Zdieľané s vami"
       ],
+      "Sign-in approved": [
+        "Prihlásenie bolo schválené"
+      ],
       "Signature check will be ignored": [
         "Kontrola podpisu sa nebude brať do úvahy"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Keďže vaše heslo môže poznať niekto iný, ihneď ho zmeňte a ${ reviewSessions }, aby ste mali istotu, že k účtu nemá prístup nikto iný."
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Niektoré vlády blokujú alebo obmedzujú prístup na určité webové stránky. VPN pomáha obísť cenzúru a zároveň zachováva súkromie vašich aktivít a identity."
@@ -6778,11 +6823,17 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Niektoré webové lokality a stravovacie služby blokujú obsah podľa regiónov. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
       ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Niečo sa pokazilo a import sa zastavil. Môžete skúsiť v ňom pokračovať."
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Začnite ju zdieľať s kontaktmi a používajte ju na online služby."
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Zostaňte ľahko pripojení povolením nasledujúcich nastavení VPN:"
+      ],
+      "Storage almost full": [
+        "Úložisko je takmer plné"
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Odošlite zálohu pomocou nasledujúcej adresy, alebo naskenujte QR kód. Váš vklad sa po potvrdení prejaví na vašom účte."
@@ -6907,6 +6958,9 @@
       "This month": [
         "Tento mesiac"
       ],
+      "This sign-in request is no longer pending": [
+        "Táto žiadosť o prihlásenie už nečaká na vybavenie"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Tento jedinečný kód môžu webové stránky a poskytovatelia internetových služieb (ISP) použiť na prepojenie vašej polohy a histórie prehliadania s vaším zariadením"
       ],
@@ -7018,6 +7072,9 @@
       "UnionPay logo": [
         "Logo UnionPay"
       ],
+      "Unknown app": [
+        "Neznáma aplikácia"
+      ],
       "Unknown date": [
         "Neznámy dátum"
       ],
@@ -7089,6 +7146,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Číslo verzie bolo úspešne skopírované do schránky"
+      ],
+      "View request": [
+        "Zobraziť žiadosť"
       ],
       "Visa Secure logo": [
         "Visa Secure logo"
@@ -7486,6 +7546,9 @@
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Vaše naplánované predplatné sa začína ${ renewalTime } a bude automaticky obnovené každý mesiac."
       ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Vaše úložisko je takmer plné, preto sme import pozastavili, aby zostalo miesto pre nové emaily. Napriek tomu v ňom môžete pokračovať v nastaveniach alebo zvýšiť úroveň plánu a získať viac úložiska."
+      ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Vaše predplatné sa automaticky obnoví dňa ${ renewalTime }."
       ],
@@ -7712,6 +7775,9 @@
       ],
       "BTC amount": [
         "Suma BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Zabudovaný 2FA autentifikátor"
       ],
       "Calendar": [
         "Kalendár"
@@ -8006,6 +8072,9 @@
       ],
       "Last name": [
         "Priezvisko"
+      ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
       ],
       "Location": [
         "Poloha"
@@ -8586,12 +8655,6 @@
       ],
       "5x Plus usage": [
         "5-násobné využitie Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Prístup k API s kreditom ${ credit } na mesiac"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Prístup k API s kreditom ${ credit } na mesiac na používateľa"
       ],
       "Everything in Basic, and:": [
         "Všetko z plánu Basic a navyše:"
@@ -9503,6 +9566,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Neobmedzené množstvo priečinkov, štítkov a filtrov"
+      ],
+      "Unlimited items": [
+        "Neobmedzený počet položiek"
       ],
       "Unlimited labels": [
         "Neobmedzený počet štítkov"
@@ -12552,9 +12618,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Náš systém vám už nebude automaticky účtovať poplatky pomocou tohto spôsobu platby, ale vaše predplatné sa na konci fakturačného cyklu aj tak obnoví. Ak chcete prejsť na nižšiu verziu alebo zmeniť svoje predplatné, musíte to urobiť sami pred koncom fakturačného obdobia. Okrem toho, ak zabudnete uskutočniť manuálnu platbu a automatické platby sú deaktivované pre všetky spôsoby platby, môže vám byť automaticky ponížená verzia vášho účtu, čo povedie k strate mnohých funkcií."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Náš systém vám už nebude automaticky účtovať poplatky pomocou tohto spôsobu platby, ale vaše predplatné sa na konci fakturačného cyklu stále obnoví. Ak chcete zmeniť svoje predplatné alebo prejsť na nižší plán, musíte to urobiť sami pred koncom fakturačného obdobia. Nemôžeme vás automaticky presunúť na nižší plán, pretože ak ste prekročili kvótu úložiska bezplatného plánu alebo používate iné platené funkcie, nemôžeme za vás automaticky vymazať súbory, emaily alebo iné údaje. Ak zakážate automatické platby, nezabudnite uhradiť ďalšiu faktúru za predplatné pred dátumom splatnosti, aby ste predišli pozastaveniu účtu."
       ]
     },
     "Subscription saving": {
@@ -12948,6 +13011,9 @@
       ],
       "Are you sure?": [
         "Ste si istí?"
+      ],
+      "Are you trying to sign in?": [
+        "Pokúšate sa prihlásiť?"
       ],
       "Auto-deletion is active": [
         "Automatické mazanie je aktívne"
@@ -13669,6 +13735,9 @@
       "Sign out": [
         "Odhlásiť sa"
       ],
+      "Sign-in blocked": [
+        "Prihlásenie bolo zablokované"
+      ],
       "Simplify email distribution": [
         "Zjednodušte distribúciu emailov"
       ],
@@ -13905,6 +13974,12 @@
       ],
       "Your import is in progress": [
         "Váš import práve prebieha"
+      ],
+      "Your import is paused": [
+        "Import je pozastavený"
+      ],
+      "Your import is paused to save space": [
+        "Import je pozastavený, aby sa ušetrilo miesto"
       ],
       "Your import was interrupted": [
         "Váš import bol prerušený"

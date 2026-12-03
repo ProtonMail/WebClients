@@ -7494,9 +7494,6 @@
       "No contacts found to import": [
         "Tiada kenalan ditemui untuk diimport"
       ],
-      "No drive found to import": [
-        "Tiada pemacu ditemui untuk diimport"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Tiada e-mel ditemui untuk diimport kerana akaun tidak mempunyai peti masuk"
       ],
@@ -9397,9 +9394,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Nama pengguna"
       ]
     },
     "Header for domain modal": {
@@ -21676,9 +21670,6 @@
       ],
       "Something went wrong": [
         "Sesuatu tidak kena"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Alamat e-mel **${ email }** sudah wujud sebagai pengguna ${ BRAND_NAME }. Sila masukkan alamat e-mel seorang pengguna daripada pembekal identiti anda."
       ]
     },
     "saml: Info": {
@@ -22660,6 +22651,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "Mula gunakan ${ PASS_APP_NAME }"
+      ],
+      "Summary": [
+        "Ringkasan"
       ],
       "Swiss-based": [
         "Berpangkalan di Switzerland"
@@ -24152,9 +24146,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Sistem kami tidak lagi mengebil anda secara automatik menggunakan kaedah pembayaran ini, tetapi langganan anda masih akan diperbaharui pada penghujung kitaran pengebilan. Jika anda mahu turun taraf atau menukar langganan anda, anda masih perlu melakukannya sendiri sebelum penghujung tempoh pengebilan. Selain itu, jika anda lupa membuat pembayaran manual dan bayaran automatik dilumpuhkan untuk semua kaedah pembayaran, kami mungkin menurunkan taraf akaun anda secara automatik, yang akan mengakibatkan hilangnya banyak ciri."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Sistem kami tidak lagi mengebil anda secara automatik menggunakan kaedah pembayaran ini, tetapi langganan anda masih akan diperbaharui pada penghujung kitaran pengebilan. Jika anda mahu turun taraf atau menukar langganan anda, anda masih perlu melakukannya sendiri sebelum penghujung tempoh pengebilan. Kami tidak boleh menurunkan taraf akaun anda secara automatik kerana jika anda melebihi kuota storan Free plan atau menggunakan ciri berbayar yang lain, kami tidak boleh memadamkan fail, e-mel atau data lain untuk anda secara automatik. Jika anda melumpuhkan bayaran automatik, ingat untuk membayar invois langganan seterusnya sebelum tarikh akhir bagi mengelakkan akaun anda digantung."
       ]
     },
     "Subscription saving": {

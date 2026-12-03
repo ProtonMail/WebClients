@@ -685,6 +685,9 @@
       "Save": [
         "Lagre"
       ],
+      "Save as new": [
+        "Lagre som ny"
+      ],
       "Save passkey": [
         "Lagre tilgangsnøkkel"
       ],
@@ -911,6 +914,12 @@
         "${ appName }-skrivebordsapplikasjon"
       ]
     },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Hvis du flytter et element til et annet hvelv, slettes de sikre koblingene.",
+        "Hvis du flytter elementer til et annet hvelv, slettes de sikre koblingene."
+      ]
+    },
     "Button": {
       "More info": [
         "Mer informasjon"
@@ -935,7 +944,7 @@
         "${ count } til"
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
-        "${ DARK_WEB_MONITORING_NAME } er tilgjengelige med ${ unlimited }. Oppgrader for umiddelbar tilgang."
+        "${ DARK_WEB_MONITORING_NAME } er tilgjengelig med ${ unlimited }. Oppgrader for umiddelbar tilgang."
       ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } er tilgjengelige med en betalt plan. Oppgrader for umiddelbar tilgang."
@@ -2084,6 +2093,9 @@
       "Access your passwords on the go with our mobile apps.": [
         "Få tilgang til passordene dine mens du er på farten med mobilappene våre."
       ],
+      "Add ${ domain }?": [
+        "Legge til ${ domain }?"
+      ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Legg til en betalingsmåte, slik at abonnementet ditt fortsetter når prøveperioden er over."
       ],
@@ -2727,7 +2739,7 @@
       ],
       "Only ${ count } item will be moved. Items in folders will not be moved.": [
         "Bare ${ count } element vil bli flyttet. Elementer i mapper vil ikke bli flyttet.",
-        "Bare ${ count } elementer i «» vil bli flyttet. Elementer i undermapper vil ikke bli flyttet."
+        "Bare ${ count } elementer vil bli flyttet. Elementer i mapper vil ikke bli flyttet."
       ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "Bare tokener som har utløpt i løpet av de siste 30 dagene vises. Eldre tokener slettes automatisk."
@@ -3064,7 +3076,7 @@
         "For å starte ${ PASS_APP_NAME } i frakoblet modus må du oppgi ${ BRAND_NAME }-passordet ditt."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
-        "Hvis du starter ${ PASS_APP_NAME } i frakoblet modus, må du oppgi backup-passordet ditt."
+        "Hvis du starter ${ PASS_APP_NAME } i frakoblet modus, må du oppgi reservepassordet ditt."
       ],
       "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
         "For å starte ${ PASS_APP_NAME } i frakoblet modus må du oppgi det ekstra passordet ditt."
@@ -3330,7 +3342,7 @@
         "Lesere kan fortsatt fylle ut passord automatisk, men ser dem ikke i ${ PASS_APP_NAME }. Dette motvirker tilfeldig innsyn og reduserer risikoen for at de avsløres ved et uhell."
       ],
       "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Brukere kan fortsatt benytte seg av autofyll. Redaktører og administratorer ser alltid passordene."
+        "Brukere kan fortsatt benytte seg av autofyll. Redigererer og administratorer ser alltid passordene."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Vi har problemer med å synkronisere data til din lokale lagring. Forsikre deg om at du har nok diskplass til at ${ PASS_SHORT_APP_NAME } kan fungere problemfritt."
@@ -3477,7 +3489,7 @@
         "Organisasjonen din tillater ikke bruk av 2FA-koder som er lagret i ${ PASS_APP_NAME }"
       ],
       "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
-        "Organisasjonen din tillater ikke bruk av passnøkler som er lagret i ${ PASS_APP_NAME }"
+        "Organisasjonen din tillater ikke bruk av tilgangsnøkler som er lagret i ${ PASS_APP_NAME }"
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Organisasjonen krever at du sikrer tilgangen til ${ PASS_APP_NAME }"
@@ -5459,7 +5471,7 @@
         "Slett domene"
       ],
       "Delete folder \"${ name }\"?": [
-        "Slett mappe “${ name }\"?"
+        "Slette mappe “${ name }\"?"
       ],
       "Delete mailbox": [
         "Slett postboks"
@@ -5468,7 +5480,7 @@
         "Slette dette elementet?"
       ],
       "Delete vault \"${ name }\"?": [
-        "Slett hvelv \"${ name }\"?"
+        "Slette hvelv \"${ name }\"?"
       ],
       "Did you know?": [
         "Visste du at?"
@@ -5567,7 +5579,7 @@
         "Skjul e-postadressen min"
       ],
       "Hide passwords from viewers?": [
-        "Skjule passord for lesere?"
+        "Skjule passord fra lesere?"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email-aliaser"
@@ -5680,10 +5692,10 @@
         "Flytte ${ trashedItemsCount } elementer til papirkurven?"
       ],
       "Move all items to \"${ target }\"?": [
-        "Flytt alle elementer til \"${ target }\"?"
+        "Flytte alle elementer til \"${ target }\"?"
       ],
       "Move all items?": [
-        "Flytt alle elementer?"
+        "Flytte alle elementer?"
       ],
       "Move everything at once": [
         "Flytt alt på en gang"
@@ -6199,7 +6211,7 @@
         "Kunne ikke laste inn brudd."
       ],
       "Folder name is required": [
-        "Mappe navn kreves"
+        "Mappenavn kreves"
       ],
       "Grant clipboard access to enable automatic clearing of copied passwords and data.": [
         "Gi tilgang til utklippstavlen for å aktivere automatisk fjerning av kopierte passord og data."
@@ -6341,7 +6353,7 @@
         "Bekreftelseskode er påkrevd"
       ],
       "You can't move a folder into itself or its subfolders": [
-        "Du kan ikke flytte en mappe inn i seg selv eller inn i undermappene sine"
+        "Du kan ikke flytte en mappe inn i seg selv eller undermappene dens"
       ],
       "You have reached the limit of members who can access this item.": [
         "Du har nådd grensen for medlemmer som kan ha tilgang til dette elementet."
@@ -6374,10 +6386,10 @@
         "Du har nådd det maksimale nøstingsnivået for mapper"
       ],
       "You've reached the maximum number of folders at this level": [
-        "Du har nådd maksimalt antall mapper på dette nivået"
+        "Du har nådd maksimalt antall mapper i dette nivået"
       ],
       "You've reached the maximum number of folders for this vault": [
-        "Du har nådd maksimalt antall mapper på dette hvelvet"
+        "Du har nådd maksimalt antall mapper i dette hvelvet"
       ],
       "Your administrator needs to create a vault for you before you can create items": [
         "Administratoren må opprette et hvelv for deg før du kan opprette elementer"

@@ -773,6 +773,9 @@
       "No sensitive data": [
         "Nessun dato sensibile"
       ],
+      "No, it wasn't me": [
+        "No, non ero io"
+      ],
       "Not now": [
         "Non ora"
       ],
@@ -935,11 +938,20 @@
       "Restore version": [
         "Ripristina versione"
       ],
+      "Resume import": [
+        "Riprendi l'importazione"
+      ],
+      "Resume in settings": [
+        "Riprendi nelle impostazioni"
+      ],
       "Retry": [
         "Riprova"
       ],
       "Retry failed items": [
         "Riprova gli elementi falliti"
+      ],
+      "review your active sessions": [
+        "esamina le tue sessioni attive"
       ],
       "Run diagnostics": [
         "Esegui diagnostica"
@@ -1291,6 +1303,9 @@
       ],
       "Windows 11/10 (x64)": [
         "Windows 11/10 (x64)"
+      ],
+      "Yes, it was me": [
+        "Sì, ero io"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Non puoi inviare file vCard contenenti più di ${ maxAttachments } contatti",
@@ -3817,9 +3832,6 @@
       "No contacts found to import": [
         "Nessun contatto trovato da importare"
       ],
-      "No drive found to import": [
-        "Nessun drive trovato da importare"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nessuna email trovata da importare - l'account non ha una cartella di posta ricevuta"
       ],
@@ -3854,9 +3866,6 @@
       ],
       "Operation failed, try again later": [
         "Operazione non riuscita. Riprova più tardi."
-      ],
-      "Organization key is not decrypted": [
-        "La chiave dell'organizzazione non è decriptata"
       ],
       "Part of the file appears to be corrupted": [
         "Parte del file sembra essere danneggiata"
@@ -4723,6 +4732,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Contacts": [
         "Contatti"
       ],
@@ -4746,6 +4758,9 @@
       ],
       "Security Center": [
         "Centro sicurezza"
+      ],
+      "Time": [
+        "Ora"
       ],
       "Username": [
         "Utente"
@@ -4780,6 +4795,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "App ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5272,6 +5290,10 @@
         "${ providerFoldersNumLocalized } etichetta trovata in Gmail",
         "${ providerFoldersNumLocalized } etichette trovate in Gmail"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione.",
+        "${ requestCount } nuovi accessi al tuo account ${ BRAND_NAME } necessitano della tua approvazione."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } di ${ providerCalendars.length } calendario",
         "${ selectedCalendarsTotal } di ${ providerCalendars.length } calendari"
@@ -5348,6 +5370,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Garanzia di rimborso entro 30 giorni: annulla l'ordine entro 30 giorni dall'acquisto e contatta il nostro servizio clienti ${ customerSupportLink } per ottenere un rimborso."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un nuovo accesso al tuo account ${ BRAND_NAME } necessita della tua approvazione."
+      ],
       "A new version of ${ DRIVE_APP_NAME } is available. Please reload to continue using search.": [
         "È disponibile una nuova versione di ${ DRIVE_APP_NAME }. Ricarica per continuare a usare la ricerca."
       ],
@@ -5362,6 +5387,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Una connessione sicura è essenziale quando si lavora da remoto. Una VPN protegge i dati aziendali dalle minacce informatiche e mantiene il tuo lavoro privato."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "È stato effettuato un tentativo di accesso al tuo account ${ BRAND_NAME } utilizzando la tua password. Conferma di essere tu per continuare."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utente è un account associato a un unico nome utente, una sola casella di posta e una sola persona"
@@ -5929,6 +5957,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importazione dei tuoi dati da ${ fromEmail } a ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importazione dei tuoi dati da ${ fromEmail }."
+      ],
       "In progress": [
         "In corso"
       ],
@@ -6163,6 +6194,9 @@
       ],
       "No contacts added yet": [
         "Non sono ancora stati aggiunti contatti"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Per questo accesso non sono disponibili informazioni sul dispositivo o sulla posizione. Conferma solo se stai effettuando l'accesso ora."
       ],
       "No email address": [
         "Nessun indirizzo email"
@@ -6457,6 +6491,9 @@
       "Restoring Photos... Please keep the tab open": [
         "Ripristino delle foto in corso... Mantieni aperta questa scheda"
       ],
+      "Resume or cancel your import": [
+        "Riprendi o annulla l'importazione"
+      ],
       "Running diagnostics...": [
         "Esecuzione della diagnostica in corso..."
       ],
@@ -6571,8 +6608,14 @@
       "Shared with you": [
         "Condiviso con te"
       ],
+      "Sign-in approved": [
+        "Accesso approvato"
+      ],
       "Signature check will be ignored": [
         "Il controllo della firma verrà ignorato"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Poiché qualcun altro potrebbe conoscere la tua password, cambiala ora e ${ reviewSessions } per assicurarti che nessun altro abbia accesso."
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Alcuni governi bloccano o limitano l'accesso a determinati siti web. Una VPN aiuta a bypassare la censura mantenendo private la tua attività e la tua identità."
@@ -6592,11 +6635,17 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Alcuni siti web e servizi di streaming bloccano i contenuti in base alla regione. Una VPN ti consente di aggirare queste restrizioni e accedere a Internet liberamente."
       ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Si è verificato un errore e l'importazione si è interrotta. Puoi provare a riprenderla."
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Inizia a condividerlo con i contatti e utilizzalo per i servizi online."
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Rimani connesso senza sforzo abilitando le seguenti impostazioni VPN:"
+      ],
+      "Storage almost full": [
+        "Spazio di archiviazione quasi pieno"
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Invia un deposito utilizzando il seguente indirizzo, oppure scansionando il codice QR fornito. Il tuo deposito verrà correttamente accreditato una volta confermato."
@@ -6715,6 +6764,9 @@
       "This month": [
         "Questo mese"
       ],
+      "This sign-in request is no longer pending": [
+        "Questa richiesta di accesso non è più in sospeso"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Questo codice univoco può essere utilizzato dai siti Web e dagli ISP (fornitori di servizi Internet) per collegare la tua posizione e la cronologia di navigazione al tuo dispositivo"
       ],
@@ -6826,6 +6878,9 @@
       "UnionPay logo": [
         "Logo UnionPay"
       ],
+      "Unknown app": [
+        "App sconosciuta"
+      ],
       "Unknown date": [
         "Data sconosciuta"
       ],
@@ -6897,6 +6952,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Numero di versione copiato con successo negli appunti"
+      ],
+      "View request": [
+        "Visualizza richiesta"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -7276,6 +7334,9 @@
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Il tuo piano programmato inizia il ${ renewalTime } e si rinnoverà automaticamente ogni mese."
       ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Lo spazio di archiviazione è quasi pieno, quindi l'importazione è stata messa in pausa per fare spazio alle nuove email. Puoi comunque riprenderla nelle impostazioni oppure effettuare l'upgrade per ottenere più spazio di archiviazione."
+      ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Il tuo abbonamento si rinnoverà automaticamente il ${ renewalTime }."
       ],
@@ -7492,6 +7553,9 @@
       ],
       "BTC amount": [
         "Importo BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Autenticazione 2FA integrata"
       ],
       "Calendar": [
         "Calendario"
@@ -7784,6 +7848,9 @@
       ],
       "Last name": [
         "Cognome"
+      ],
+      "Let our AI help with this request": [
+        "Lascia che la nostra IA ti aiuti con questa richiesta"
       ],
       "Location": [
         "Posizione"
@@ -8266,7 +8333,7 @@
         "Riprendi ora"
       ],
       "Resume or cancel your import in settings": [
-        "Riprendi o annulla l'importazione nelle impostazioni."
+        "Riprendi o annulla l'importazione nelle impostazioni"
       ],
       "settings": [
         "impostazioni"
@@ -8363,11 +8430,13 @@
       "5x Plus usage": [
         "Utilizzo 5x Plus"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Accesso all'API, con un credito di ${ credit } al mese"
+      "API access, with ${ credits } credit a month": [
+        "Accesso all'API, con ${ credits } credito al mese",
+        "Accesso all'API, con ${ credits } crediti al mese"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Accesso all'API, con un credito di ${ credit } al mese per utente"
+      "API access, with ${ credits } credit a month per user": [
+        "Accesso all'API, con ${ credits } credito al mese per utente",
+        "Accesso all'API, con ${ credits } crediti al mese per utente"
       ],
       "Everything in Basic, and:": [
         "Tutte le funzionalità del piano base, più:"
@@ -9267,6 +9336,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Cartelle, etichette e filtri illimitati"
+      ],
+      "Unlimited items": [
+        "Elementi illimitati"
       ],
       "Unlimited labels": [
         "Etichette illimitate"
@@ -10723,6 +10795,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Si è verificato un errore. Verifica di ${ IDEAL_WERO_BRAND_NAME } non riuscita."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Qualcosa è andato storto. La verifica di Google Pay non è riuscita."
       ]
@@ -11813,6 +11888,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Per l'App Store di Apple: accedi al tuo account App Store di Apple, quindi seleziona ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Per Google Play: accedi al tuo account Play Store, quindi premi ${ subscriptions }."
+      ],
       "Got it": [
         "Ho capito"
       ],
@@ -11825,6 +11906,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestisci il tuo abbonamento su ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestisci i tuoi abbonamenti su Google Play e sull'App Store di Apple"
+      ],
       "Subscriptions": [
         "Abbonamenti"
       ],
@@ -11833,6 +11917,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Il piano è stato acquistato dall'app per iOS. Per modificare il piano o aggiornare le informazioni di pagamento devi farlo attraverso l'Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "I tuoi piani sono stati acquistati tramite le app per Android e iOS. Pertanto, per modificare i tuoi piani o aggiornare i dati di pagamento, dovrai accedere allo store che hai utilizzato per ciascun piano."
       ]
     },
     "subscription downgrading info": {
@@ -12166,9 +12253,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Il nostro sistema non ti addebiterà più nulla in automatico su questo metodo di pagamento, ma il tuo abbonamento verrà comunque rinnovato alla fine del ciclo di fatturazione. Se desideri eseguire il downgrade o modificare l'abbonamento, devi comunque farlo tu stesso prima della fine del periodo di fatturazione. Inoltre, se dimentichi di effettuare un pagamento manuale e il pagamento automatico è disabilitato per tutti i metodi di pagamento, potremmo eseguire il downgrade automatico del tuo account, con conseguente perdita di molte funzionalità."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Il nostro sistema non ti addebiterà più nulla in automatico utilizzando questo metodo di pagamento, ma il tuo abbonamento verrà comunque rinnovato alla fine del ciclo di fatturazione. Se desideri eseguire il downgrade o modificare l'abbonamento, devi comunque farlo tu stesso prima della fine del periodo di fatturazione. Non possiamo eseguire il downgrade automatico perché se superi la quota di archiviazione del piano gratuito o utilizzi altre funzionalità a pagamento, non possiamo eliminare automaticamente file, email o altri dati per te. Se disattivi il pagamento automatico, ricordati di pagare la tua prossima fattura di abbonamento prima della data di scadenza per evitare la sospensione dell'account."
       ]
     },
     "Subscription saving": {
@@ -12540,6 +12624,9 @@
       ],
       "Are you sure?": [
         "Sei sicuro?"
+      ],
+      "Are you trying to sign in?": [
+        "Stai cercando di accedere?"
       ],
       "Auto-deletion is active": [
         "L'eliminazione automatica é attiva."
@@ -13249,6 +13336,9 @@
       "Sign out": [
         "Esci dall'account"
       ],
+      "Sign-in blocked": [
+        "Accesso bloccato"
+      ],
       "Simplify email distribution": [
         "Semplifica la distribuzione di email"
       ],
@@ -13485,6 +13575,12 @@
       ],
       "Your import is in progress": [
         "L'importazione è in corso"
+      ],
+      "Your import is paused": [
+        "L'importazione è in pausa"
+      ],
+      "Your import is paused to save space": [
+        "L'importazione è in pausa per risparmiare spazio"
       ],
       "Your import was interrupted": [
         "L'importazione è stata interrotta"

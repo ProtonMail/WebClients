@@ -56,6 +56,12 @@
       "Center align": [
         "Justera centrerat"
       ],
+      "characters": [
+        "tecken"
+      ],
+      "characters out of": [
+        "tecken av"
+      ],
       "Check List": [
         "Checklista"
       ],
@@ -124,6 +130,9 @@
       ],
       "Fit table to page width": [
         "Passa tabell till sidbredd"
+      ],
+      "Got it": [
+        "Förstått"
       ],
       "Header column": [
         "Rubrikkolumn"
@@ -247,6 +256,12 @@
       ],
       "Undo": [
         "Ångra"
+      ],
+      "words": [
+        "ord"
+      ],
+      "words out of": [
+        "ord av"
       ]
     },
     "color": {
@@ -447,6 +462,9 @@
       "New": [
         "Ny"
       ],
+      "New in Docs": [
+        "Nytt i Docs"
+      ],
       "No comments": [
         "Inga kommentarer"
       ],
@@ -482,6 +500,9 @@
       ],
       "Viewing": [
         "Visar"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Skriv x² och H₂O, eller påbörja en ny sida var som helst. Du hittar dem under ⋮ i verktygsfältet."
       ],
       "You cannot undo this action.": [
         "Du kan inte ångra denna åtgärd."
@@ -826,7 +847,7 @@
         "Nummer"
       ],
       "Number is used for general display of numbers.": [
-        "\nNummer används för allmän visning av tal."
+        "Nummer används för allmän visning av tal."
       ],
       "Overflow": [
         "Överflöde"
@@ -1720,6 +1741,9 @@
       "Conditional formatting": [
         "Villkorlig formatering"
       ],
+      "Convert to table": [
+        "Konvertera till tabell"
+      ],
       "Font size": [
         "Textstorlek"
       ],
@@ -1731,9 +1755,6 @@
       ],
       "Strikethrough": [
         "Linje igenom"
-      ],
-      "Table formatting": [
-        "Tabellformatering"
       ],
       "Text": [
         "Text"
@@ -2488,7 +2509,7 @@
         "Serier ${ seriesNumber } Namn"
       ],
       "Series ${ seriesNumber } Range": [
-        "\nSerie ${ seriesNumber } Intervall"
+        "Serie ${ seriesNumber } Intervall"
       ],
       "Show data in hidden rows and columns": [
         "Visa data i dolda rader och kolumner"
@@ -2636,14 +2657,14 @@
       ]
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
-      "Add another named range": [
-        "Lägg till ett annat namngivet intervall"
-      ],
       "Add another range": [
         "Lägg till ett annat intervall"
       ],
-      "Add named range": [
-        "Lägg till namngivet intervall"
+      "Add another rule": [
+        "Lägg till en annan regel"
+      ],
+      "Add rule": [
+        "Lägg till regel"
       ],
       "Allow blanks": [
         "Tillåt tomma"
@@ -2760,6 +2781,28 @@
         "Tabellrubrik"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Tabellstil"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Blå"
+      ],
+      "Green": [
+        "Grön"
+      ],
+      "Grey": [
+        "Grå"
+      ],
+      "Orange": [
+        "Orange"
+      ],
+      "Plain": [
+        "Oformaterad"
+      ]
+    },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
         "1 kolumn"
@@ -2792,6 +2835,9 @@
       ],
       "Outline": [
         "Disposition"
+      ],
+      "Superscript, subscript and page breaks": [
+        "Upphöjd text, nedsänkt text och sidbrytningar"
       ]
     },
     "Warning": {

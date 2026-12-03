@@ -1038,6 +1038,9 @@
       "What do I get?": [
         "Что я получу?"
       ],
+      "Yes, it was me": [
+        "Да, это я"
+      ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Вы не можете отправлять файлы vCard, содержащие больше ${ maxAttachments } контактов",
         "Вы не можете отправлять файлы vCard, содержащие больше ${ maxAttachments } контактов",
@@ -1649,6 +1652,12 @@
       ],
       "Total": [
         "Итого"
+      ],
+      "Total for ${ cycle } month": [
+        "Итого за ${ cycle } месяц",
+        "Итого за ${ cycle } месяца",
+        "Итого за ${ cycle } месяцев",
+        "Итого за ${ cycle } месяца"
       ]
     },
     "Collapsible tooltip": {
@@ -3359,9 +3368,6 @@
       "No contacts found to import": [
         "Не найдено контактов для импорта"
       ],
-      "No drive found to import": [
-        "Не найдено хранилище для импорта"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Не найдено писем для импорта, у аккаунта нет папки Входящие"
       ],
@@ -3385,9 +3391,6 @@
         "В ${ noContactGroupList } группах нет контактов ",
         "В ${ noContactGroupList } группах нет контактов ",
         "В ${ noContactGroupList } группы нет контактов "
-      ],
-      "Organization key is not decrypted": [
-        "Ключ организации не расшифрован"
       ],
       "Password is required": [
         "Нужно ввести пароль"
@@ -4116,6 +4119,9 @@
       ],
       "Security Center": [
         "Центр безопасности"
+      ],
+      "Time": [
+        "Время"
       ],
       "Username": [
         "Имя пользователя"
@@ -4921,6 +4927,9 @@
       "Discover ProtectBuy logo": [
         "Логотип Discover ProtectBuy"
       ],
+      "Do you remember your password?": [
+        "Вы помните свой пароль?"
+      ],
       "Do you still want to upload it?": [
         "Вы все еще хотите загрузить его?",
         "Вы все еще хотите загрузить их?",
@@ -5475,6 +5484,9 @@
       ],
       "Shared link not found": [
         "Ссылка общего доступа не найдена"
+      ],
+      "Sign-in approved": [
+        "Вход подтверждён"
       ],
       "Signature check will be ignored": [
         "Проверка подписи будет проигнорирована"
@@ -6179,6 +6191,9 @@
       ],
       "BTC amount": [
         "Сумма BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Встроенная двухфакторная аутентификация"
       ],
       "Calendar": [
         "Календарь"
@@ -7739,6 +7754,9 @@
       "Unlimited folders, labels, and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
       ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
+      ],
       "Unlimited labels": [
         "Неограниченное количество ярлыков"
       ],
@@ -8908,6 +8926,11 @@
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
         "Цена продления зависит от региона выставления счета и номера НДС."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay — карта, заканчивающаяся на ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -10322,9 +10345,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Кроме того, если вы забудете произвести платёж вручную, и автоматический платёж будет отключен для всех способов оплаты, мы можем перевести ваш аккаунт на более дешёвую подписку, что приведёт к потере многих функций."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Мы не можем автоматически понизить ваш уровень подписки, так как если вы превшаете лимит бесплатного хранилища или используете платные функции, мы не можем автоматически удалить файлы, электронные письма или другие данные. Если вы отключите автоматический платёж, не забудьте оплатить следующий счёт по подписке до даты окончания, чтобы избежать блокировки аккаунта."
       ]
     },
     "Subscription saving": {
@@ -11209,6 +11229,9 @@
       "Sign out": [
         "Выйти"
       ],
+      "Sign-in blocked": [
+        "Вход заблокирован"
+      ],
       "Simplify email distribution": [
         "Упрощение рассылки электронной почты"
       ],
@@ -11446,6 +11469,9 @@
       ]
     },
     "Tooltip": {
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Добавьте резервный адрес электронной почты или номер телефона, чтобы иметь возможность сбросить пароль, если забудете его."
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "Добавьте этот общий файл к вашему ${ DRIVE_APP_NAME } для легкого доступа к нему в дальнейшем."
       ],

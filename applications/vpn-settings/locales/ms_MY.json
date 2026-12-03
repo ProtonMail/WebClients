@@ -427,9 +427,6 @@
       "Choose my own password": [
         "Pilih kata laluan saya sendiri"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Tuntut alamat ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Tuntut alamat ini"
       ],
@@ -478,14 +475,8 @@
       "Connect apps and devices": [
         "Sambung aplikasi dan peranti"
       ],
-      "Connect Gmail address": [
-        "Sambung alamat Gmail"
-      ],
       "Connect to video conferencing": [
         "Sambung ke persidangan video"
-      ],
-      "Connect your email": [
-        "Sambungkan e-mel anda"
       ],
       "Connected": [
         "Disambungkan"
@@ -814,9 +805,6 @@
       "Get more": [
         "Dapatkan lagi"
       ],
-      "Get more addresses": [
-        "Dapatkan lebih banyak alamat"
-      ],
       "Get more licenses": [
         "Dapatkan lebih banyak lesen"
       ],
@@ -855,9 +843,6 @@
       ],
       "Got it": [
         "Faham"
-      ],
-      "Got it, connect my Gmail": [
-        "Faham, sambungkan Gmail saya"
       ],
       "Group owner": [
         "Pemilik kumpulan"
@@ -939,9 +924,6 @@
       ],
       "Learn about recovery options": [
         "Ketahui lebih lanjut tentang pilihan pemulihan"
-      ],
-      "Learn how this works": [
-        "Ketahui cara ini berfungsi"
       ],
       "Learn more": [
         "Ketahui lebih lanjut"
@@ -1044,12 +1026,6 @@
       ],
       "Or": [
         "Atau"
-      ],
-      "Or remove forwarding address": [
-        "Atau alih keluar alamat pemajuan"
-      ],
-      "Or use a different Gmail address": [
-        "Atau gunakan alamat Gmail yang lain"
       ],
       "Organization": [
         "Organisasi"
@@ -1318,9 +1294,6 @@
       "Set up account recovery": [
         "Sediakan pemulihan akaun"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Sediakan pemajuan automatik dari Gmail"
-      ],
       "Set up email forwarding": [
         "Sediakan pemajuan e-mel"
       ],
@@ -1371,9 +1344,6 @@
       ],
       "Signing in": [
         "Sedang log masuk"
-      ],
-      "Skip": [
-        "Langkau"
       ],
       "Skip to main content": [
         "Langkau ke kandungan utama"
@@ -1537,9 +1507,6 @@
       "Use recovery code": [
         "Guna kod pemulihan"
       ],
-      "Use this Gmail address": [
-        "Gunakan alamat Gmail ini"
-      ],
       "Use your current email instead": [
         "Guna e-mel semasa anda sebagai ganti"
       ],
@@ -1581,9 +1548,6 @@
       ],
       "View all reports": [
         "Lihat semua laporan"
-      ],
-      "View guide": [
-        "Lihat panduan"
       ],
       "View invoice": [
         "Lihat invois"
@@ -1902,26 +1866,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Tindakan ini akan memutuskan sambungan semua penghala dan klien yang menggunakan sijil ini."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Peti masuk ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "5 penjejak telah dialih keluar"
-      ],
-      "Auto forwarded": [
-        "Dimajukan secara automatik"
-      ],
-      "Email received": [
-        "E-mel diterima"
-      ],
-      "Encrypted": [
-        "Tersulit"
-      ],
-      "New email": [
-        "E-mel baharu"
       ]
     },
     "Assistant toggle": {
@@ -2475,11 +2419,6 @@
       ],
       "Take a tour": [
         "Lihat tur"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "E-mel terbaharu anda akan diimport dahulu. E-mel yang telah anda import tidak akan disalin lagi."
       ]
     },
     "Cancellation upsell": {
@@ -3799,9 +3738,6 @@
       "Available storage: ${ storageText }": [
         "Storan tersedia: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Sekat kebolehan Google untuk memprofilkan anda. Gmail tidak dapat melihat apa yang anda lakukan dalam ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Bawa e-mel, acara kalendar dan kenalan anda daripada pembekal lain."
       ],
@@ -3889,9 +3825,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Senarai kenalan yang sedang anda import mengandungi beberapa kumpulan. Sila semak cara kumpulan ini perlu diimport."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Asingkan bahagian kehidupan yang berbeza dan pastikan peti masuk anda teratur dengan alamat tambahan."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Pastikan pasukan anda sentiasa selamat semasa dalam perjalanan dengan apl kami untuk web, iOS, Android, Windows, Mac dan Linux."
       ],
@@ -3904,9 +3837,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Kebanyakan masalah boleh diselesaikan dalam beberapa minit dengan panduan langkah demi langkah kami."
       ],
-      "No ads. No trackers": [
-        "Tiada iklan. Tiada penjejak"
-      ],
       "No one in your organization can connect to shared servers.": [
         "Tiada sesiapa dalam organisasi anda boleh menyambung ke pelayan kongsi."
       ],
@@ -3918,9 +3848,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Selepas sambungan diputuskan, anda tidak lagi dapat menghantar atau menerima e-mel sebagai ${ address.Email } dalam ${ BRAND_NAME }. E-mel yang dihantar ke alamat ini masih akan tiba di Gmail, tetapi tidak dalam ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Baca, balas, dan pantau Gmail terus dari dalam ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Sediakan akaun untuk semua pengguna dan jemput mereka menyertai ${ BRAND_NAME }."
@@ -3936,12 +3863,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Ini mungkin berlaku jika kebenaran telah dialih keluar atau kata laluan anda telah ditukar."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Untuk menyambungkan alamat Gmail yang lain, alih keluar alamat Gmail tambahan yang memajukan e-mel ke ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Untuk menyambungkan sehingga ${ MAX_SYNC_PAID_USER } alamat Gmail, naik taraf kepada ${ planName }.​"
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Untuk terus menerima dan menghantar mesej Gmail dalam ${ BRAND_NAME }, sila sambungkan semula akaun anda."
@@ -3976,20 +3897,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Kami akan menjeda import pada 80% storan untuk menyediakan ruang bagi mesej baharu."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Kami akan mengimport e-mel lama anda dan menyegerakkan mesej baharu daripada Gmail mulai sekarang"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Kami telah mula mengimport e-mel anda daripada Gmail. Kami akan memberitahu anda apabila import selesai."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Kami sedih melihat anda pergi. Jika anda ada kelapangan, kami amat menghargai jika anda dapat berkongsi sebab anda ingin membatalkan. Maklum balas anda membantu kami menjadikan ${ BRAND_NAME } lebih baik untuk semua orang."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Anda sudah mempunyai alamat Gmail yang memajukan e-mel ke ${ MAIL_APP_NAME }. Sambungkan alamat di bawah untuk menghantar dan menerima e-mel terus daripada ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Anda sudah mempunyai alamat Gmail yang memajukan e-mel ke ${ MAIL_APP_NAME }. Sambungkan satu alamat di bawah untuk menghantar dan menerima e-mel terus daripada ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Anda boleh mengimport acara dalam format iCal (fail ICS). Saiz fail hendaklah tidak melebihi ${ MAX_IMPORT_FILE_SIZE_STRING } dan mengandungi sehingga ${ MAX_IMPORT_EVENTS_STRING } acara. Jika fail anda lebih besar, sila bahagikannya kepada fail yang lebih kecil."
@@ -4006,9 +3918,6 @@
       "You can reconnect this address at any time.": [
         "Anda boleh menyambung semula alamat ini pada bila-bila masa."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Anda sedang memajukan ${ numAddressesOrSync } alamat Gmail ke ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Anda telah menyambungkan ${ MAX_SYNC_PAID_USER } alamat Gmail. Untuk menambah alamat lain, lumpuhkan salah satu akaun tersambung anda terlebih dahulu."
       ],
@@ -4020,12 +3929,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Akaun ${ MAIL_APP_NAME } percuma anda mempunyai storan terhad, jadi kami hanya akan mengimport e-mel Gmail terbaharu anda."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Pelan anda menyokong ${ MAX_SYNC_FREE_USER } alamat Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Pelan anda menyokong sejumlah ${ MAX_SYNC_PAID_USER } alamat Gmail"
       ]
     },
     "description": {
@@ -4919,9 +4822,6 @@
       "Address could not be added.": [
         "Alamat tidak dapat ditambah."
       ],
-      "Address is already added to your account": [
-        "Alamat telah ditambah ke akaun anda"
-      ],
       "Address primary private key not found": [
         "Kunci peribadi utama alamat tidak ditemui"
       ],
@@ -5123,9 +5023,6 @@
       "No contacts found to import": [
         "Tiada kenalan ditemui untuk diimport"
       ],
-      "No drive found to import": [
-        "Tiada pemacu ditemui untuk diimport"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Tiada e-mel ditemui untuk diimport kerana akaun tidak mempunyai peti masuk"
       ],
@@ -5170,9 +5067,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Pembayaran tidak tersedia buat masa ini, sila cuba lagi kemudian"
-      ],
-      "Permissions request failed.": [
-        "Permintaan kebenaran tidak berjaya."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Sila tambah kaedah pembayaran sebelum mengaktifkan semula langganan anda"
@@ -5302,12 +5196,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Sesetengah nama label anda melebihi had aksara maksimum ${ MAIL_APP_NAME }. Sila sesuaikan import untuk menyunting nama-nama ini."
-      ],
-      "Something went wrong while converting the address": [
-        "Ralat berlaku semasa menukar alamat"
-      ],
-      "Something went wrong while creating the address": [
-        "Ralat berlaku semasa mencipta alamat"
       ],
       "Something went wrong while fetching available domains": [
         "Ralat berlaku semasa mengambil domain yang tersedia"
@@ -6337,17 +6225,6 @@
         "Banyak masalah boleh diselesaikan dengan pantas menggunakan panduan bantuan kami. Jika anda memerlukan sokongan lanjut, pasukan kami sedia membantu."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Majukan secara automatik"
-      ],
-      "Gmail messages to your inbox": [
-        "Mesej Gmail ke peti masuk anda"
-      ],
-      "Sign in with Google": [
-        "Log masuk dengan Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Sudah ada akaun? ${ signIn }"
@@ -6427,9 +6304,6 @@
       "Event": [
         "Acara"
       ],
-      "Good to know before you connect": [
-        "Perlu diketahui sebelum anda menyambung"
-      ],
       "IP address": [
         "Alamat IP"
       ],
@@ -6500,9 +6374,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Nama pengguna"
       ]
     },
     "Header for domain modal": {
@@ -7097,9 +6968,6 @@
       ],
       "(formerly Twitter)": [
         "(dahulunya Twitter)"
-      ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** juga digunakan untuk log masuk ke akaun ${ BRAND_NAME } yang berasingan, di luar ${ MAIL_APP_NAME }."
       ],
       "**Enable automatic backups** for peace of mind": [
         "**Dayakan sandaran automatik** untuk ketenangan minda"
@@ -7989,9 +7857,6 @@
       "here": [
         "di sini"
       ],
-      "Here's what happens when you continue:": [
-        "Inilah yang akan berlaku apabila anda teruskan:"
-      ],
       "High Priority": [
         "Keutamaan Tinggi"
       ],
@@ -8319,12 +8184,6 @@
       "Next billing date": [
         "Tarikh bil seterusnya"
       ],
-      "Next time you sign in to your other account": [
-        "Lain kali anda log masuk ke akaun anda yang lain"
-      ],
-      "No addresses exist": [
-        "Tiada alamat wujud"
-      ],
       "No countries enabled": [
         "Tiada negara didayakan"
       ],
@@ -8348,9 +8207,6 @@
       ],
       "No single sign-on": [
         "Tiada log masuk tunggal"
-      ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Tiada apa-apa berubah pada akaun ${ BRAND_NAME } anda yang lain."
       ],
       "Number of dedicated servers in the organization": [
         "Bilangan pelayan khusus dalam organisasi"
@@ -8925,9 +8781,6 @@
       "This file is too large to preview": [
         "Fail ini terlalu besar untuk dipratonton"
       ],
-      "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Alamat Gmail ini didaftarkan dengan akaun ${ BRAND_NAME } yang lain (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, dan lain-lain). Kami sedang berusaha menjadikan sambungan ini lancar, tetapi buat masa ini anda perlu mengambil beberapa langkah."
-      ],
       "This is a 12-word phrase that you were prompted to set.": [
         "Ini ialah frasa 12 perkataan yang anda telah diminta untuk menetapkan."
       ],
@@ -9075,9 +8928,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Untuk melindungi sambungan internet anda, muat turun dan pasang aplikasi ${ VPN_APP_NAME } untuk peranti anda, kemudian sambung ke pelayan."
       ],
-      "Today": [
-        "Hari ini"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Tambah nilai akaun anda dengan kredit yang boleh digunakan untuk melanggan pelan baharu atau memperbaharui pelan semasa anda. Anda akan mendapat satu kredit bagi setiap ${ i18nCurrency } yang dibelanjakan."
       ],
@@ -9185,9 +9035,6 @@
       ],
       "Use an existing email or create a free ${ protonDomain } address.": [
         "Guna e-mel sedia ada atau cipta alamat ${ protonDomain } secara percuma."
-      ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Gunakan berbilang alamat e-mel dengan ${ MAIL_APP_NAME }. Tambah alamat ${ BRAND_NAME } baharu atau sambungkan akaun e-mel lain untuk menguruskan semuanya daripada satu peti masuk."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Guna pelayan terbaik mengikut beban dan kedudukan semasa: ${ formattedBestServerName }"
@@ -9567,9 +9414,6 @@
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "Anda tidak akan dapat memulihkan data yang dikunci menggunakan fail pemulihan yang telah dimuat turun. Tindakan ini juga akan melumpuhkan pemulihan berasaskan peranti."
       ],
-      "You'll choose a new username": [
-        "Anda akan memilih nama pengguna baharu"
-      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Anda akan menerima ganjaran kredit 1 bulan selepas rakan anda melanggan pelan tahunan, dan 2 bulan selepas mereka melanggan pelan bulanan."
       ],
@@ -9581,9 +9425,6 @@
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "Anda kemudian akan dibilkan setiap ${ renewCycle } bulan sebanyak ${ renewAmountStr }. Anda boleh membatalkan langganan pada bila-bila masa."
-      ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "Anda akan menggunakannya untuk log masuk selepas itu. Itulah satu-satunya perubahan."
       ],
       "You're now signed in on your TV.": [
         "Anda kini telah log masuk pada TV anda."
@@ -9644,9 +9485,6 @@
       ],
       "Your free trial includes 1 dedicated server.": [
         "Percubaan percuma anda termasuk 1 pelayan khusus."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "Gmail anda bersambung ke alamat ${ MAIL_APP_NAME } ini"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Maklumat anda selamat bersama kami. Kami hanya akan menghubungi anda apabila diperlukan untuk menyediakan perkhidmatan kami."
@@ -9929,12 +9767,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Tidak tersedia buat sementara waktu. Sila cuba lagi kemudian.)"
       ],
-      "0 of 1 email address available": [
-        "0 daripada 1 alamat e-mel tersedia"
-      ],
-      "1 of 1 email address available": [
-        "1 daripada 1 alamat e-mel tersedia"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Akses ${ PASS_APP_NAME } dengan selamat dari terminal, sesuai untuk skrip, automasi dan aliran kerja pembangunan."
       ],
@@ -10069,6 +9901,9 @@
       ],
       "BTC amount": [
         "Jumlah BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Pengesah 2FA terbina dalam"
       ],
       "Calendar": [
         "Kalendar"
@@ -10382,9 +10217,6 @@
       "Import to:": [
         "Import ke:"
       ],
-      "Import your emails": [
-        "Import e-mel anda"
-      ],
       "Include application logs in bug report": [
         "Sertakan log aplikasi dalam laporan pepijat"
       ],
@@ -10697,9 +10529,6 @@
       "Select an identity provider to start": [
         "Pilih pembekal identiti untuk bermula"
       ],
-      "Select which Gmail address to connect": [
-        "Pilih alamat Gmail yang hendak disambungkan"
-      ],
       "Send crash reports": [
         "Hantar laporan ranap"
       ],
@@ -10921,11 +10750,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Kepada"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } daripada ${ maxBYOEAddresses } alamat e-mel tersedia"
       ]
     },
     "Label for adding a new custom domain": {
@@ -15068,9 +14892,6 @@
       ],
       "Something went wrong": [
         "Sesuatu tidak kena"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Alamat e-mel **${ email }** sudah wujud sebagai pengguna ${ BRAND_NAME }. Sila masukkan alamat e-mel seorang pengguna daripada pembekal identiti anda."
       ]
     },
     "saml: Info": {
@@ -16813,9 +16634,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Sistem kami tidak lagi mengebil anda secara automatik menggunakan kaedah pembayaran ini, tetapi langganan anda masih akan diperbaharui pada penghujung kitaran pengebilan. Jika anda mahu turun taraf atau menukar langganan anda, anda masih perlu melakukannya sendiri sebelum penghujung tempoh pengebilan. Selain itu, jika anda lupa membuat pembayaran manual dan bayaran automatik dilumpuhkan untuk semua kaedah pembayaran, kami mungkin menurunkan taraf akaun anda secara automatik, yang akan mengakibatkan hilangnya banyak ciri."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Sistem kami tidak lagi mengebil anda secara automatik menggunakan kaedah pembayaran ini, tetapi langganan anda masih akan diperbaharui pada penghujung kitaran pengebilan. Jika anda mahu turun taraf atau menukar langganan anda, anda masih perlu melakukannya sendiri sebelum penghujung tempoh pengebilan. Kami tidak boleh menurunkan taraf akaun anda secara automatik kerana jika anda melebihi kuota storan Free plan atau menggunakan ciri berbayar yang lain, kami tidak boleh memadamkan fail, e-mel atau data lain untuk anda secara automatik. Jika anda melumpuhkan bayaran automatik, ingat untuk membayar invois langganan seterusnya sebelum tarikh akhir bagi mengelakkan akaun anda digantung."
       ]
     },
     "Subscription saving": {
@@ -17479,9 +17297,6 @@
       "Amount due": [
         "Jumlah perlu dibayar"
       ],
-      "An address for each role": [
-        "Satu alamat untuk setiap jawatan"
-      ],
       "App": [
         "Apl"
       ],
@@ -17526,9 +17341,6 @@
       ],
       "Block trackers and malware": [
         "Sekat penjejak dan perisian hasad"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Bawa Gmail anda ke dalam ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Bolehkah anda mengakses sesi anda dalam pelayar?"
@@ -17601,9 +17413,6 @@
       ],
       "Confirm": [
         "Sahkan"
-      ],
-      "Connect a Gmail address": [
-        "Sambungkan alamat Gmail"
       ],
       "Connect apps and devices": [
         "Sambung aplikasi dan peranti"
@@ -17995,9 +17804,6 @@
       "Groups": [
         "Kumpulan"
       ],
-      "Heads up: This Gmail is linked to another ${ BRAND_NAME } account": [
-        "Perhatian: Gmail ini dipautkan dengan akaun ${ BRAND_NAME } yang lain"
-      ],
       "Help and feedback": [
         "Bantuan dan maklum balas"
       ],
@@ -18262,9 +18068,6 @@
       "Remove email": [
         "Alih keluar e-mel"
       ],
-      "Remove forwarding address": [
-        "Alih keluar alamat pemajuan"
-      ],
       "Remove recovery phone number": [
         "Alih keluar nombor telefon pemulihan"
       ],
@@ -18342,9 +18145,6 @@
       ],
       "Select contact group": [
         "Pilih kumpulan kenalan"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Hantar dan terima Gmail menggunakan ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Hantar peringatan e-mel?"

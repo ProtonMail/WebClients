@@ -198,12 +198,6 @@
       "Continue": [
         "Продолжить"
       ],
-      "Continue without camera": [
-        "Продолжить без камеры"
-      ],
-      "Continue without microphone": [
-        "Продолжить без микрофона"
-      ],
       "Copy address": [
         "Копировать адрес"
       ],
@@ -641,6 +635,9 @@
       ],
       "Verify account": [
         "Подтвердить аккаунт"
+      ],
+      "View": [
+        "Посмотреть"
       ],
       "View invoice": [
         "Посмотреть счет"
@@ -1783,9 +1780,6 @@
       "Not a valid number": [
         "Номер недействителен"
       ],
-      "Organization key is not decrypted": [
-        "Ключ организации не расшифрован"
-      ],
       "Passwords do not match": [
         "Пароли не совпадают"
       ],
@@ -2116,12 +2110,6 @@
       "Chat with everyone": [
         "Чат со всеми"
       ],
-      "Check your system settings to make sure that a camera is available.": [
-        "Проверьте системные настройки, чтобы убедиться, что камера доступна."
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "Проверьте системные настройки, чтобы убедиться, что микрофон доступен."
-      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Нажмите «Запросить новый код», и мы отправим новый проверочный код на ${ strong }. Если этот номер телефона неверный, выберите «Изменить» для обновления."
       ],
@@ -2389,9 +2377,6 @@
       "Only meetings you created appear here": [
         "Здесь отображаются только созданные вами встречи"
       ],
-      "Open external link": [
-        "Открыть внешнюю ссылку"
-      ],
       "Other accounts": [
         "Другие аккаунты"
       ],
@@ -2614,9 +2599,6 @@
       "You can now return to the application to continue": [
         "Теперь вы можете вернуться в приложение, чтобы продолжить"
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "Вы по-прежнему можете выключить микрофон и камеру в любой момент во время встречи"
-      ],
       "You left the meeting": [
         "Вы покинули встречу"
       ],
@@ -2646,9 +2628,6 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ваш номер телефона будет использоваться только для этой разовой проверки."
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "Вы собираетесь открыть ссылку в новой вкладке. Убедитесь, что веб-сайт доверенный, прежде чем продолжить."
       ]
     },
     "Label": {
@@ -3004,14 +2983,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Нечастные пользователи могут быть переведены в разряд администраторов, если у них есть ключи настройки"
+      ],
       "Organization key does not exist.": [
         "Ключ организации не существует."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Для предоставления прав администратора ключ организации должен быть активирован"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "Отказано в доступе, права администратора ограничены."
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Рядовые пользователи могут быть повышены до администратора при первом входе в систему"
+      ],
       "The organization key must be activated first.": [
         "Сначала должен быть активирован ключ организации."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Вы должны удалить все группы перед созданием нового ключа организации"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Вы должны приватизировать всех пользователей перед генерированием нового ключа организации"
       ],
       "You need access to the organization key to perform this operation.": [
         "Для выполнения этой операции вам необходим доступ к ключу организации."
@@ -3435,6 +3429,19 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Вы можете создавать новую ссылку на встречу один раз в день."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Администраторы не могут получить доступ к данным частных пользователей и не могут сбросить их пароль."
+      ]
+    },
+    "user_modal": {
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Нельзя изменить собственную роль. Попросите другого администратора изменить её за вас."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Вы сможете назначать должности, как только пользователь примет приглашение."
       ]
     },
     "Validation": {

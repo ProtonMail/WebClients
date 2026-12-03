@@ -185,9 +185,6 @@
       "Choose my own password": [
         "Zvolit si vlastní heslo"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Získat adresu ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Získat ji"
       ],
@@ -233,14 +230,8 @@
       "Connect apps and devices": [
         "Připojit aplikace a zařízení"
       ],
-      "Connect Gmail address": [
-        "Připojte Gmail adresu"
-      ],
       "Connect to video conferencing": [
         "Připojit se k videokonferenci"
-      ],
-      "Connect your email": [
-        "Připojte svůj e-mail"
       ],
       "Connected": [
         "Připojeno"
@@ -560,9 +551,6 @@
       "Get more": [
         "Získat více"
       ],
-      "Get more addresses": [
-        "Získat více adres"
-      ],
       "Get more licenses": [
         "Získat více licencí"
       ],
@@ -778,12 +766,6 @@
       ],
       "Or": [
         "nebo se"
-      ],
-      "Or remove forwarding address": [
-        "Nebo odeberte adresu přeposílání"
-      ],
-      "Or use a different Gmail address": [
-        "Nebo použijte jinou Gmail adresu"
       ],
       "Organization": [
         "Organizace"
@@ -1043,9 +1025,6 @@
       "Set up account recovery": [
         "Nastavit obnovení účtu"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Nastavit automatické přeposílání z Gmailu"
-      ],
       "Set up email forwarding": [
         "Nastavit přeposílání e-mailů"
       ],
@@ -1096,9 +1075,6 @@
       ],
       "Signing in": [
         "Přihlašování"
-      ],
-      "Skip": [
-        "Přeskočit"
       ],
       "Skip to main content": [
         "Přeskočit na hlavní obsah"
@@ -1240,9 +1216,6 @@
       ],
       "Use recovery code": [
         "Použít kód pro obnovení"
-      ],
-      "Use this Gmail address": [
-        "Použít tuto Gmail adresu"
       ],
       "Use your current email instead": [
         "Použít stávající e-mailovou adresu"
@@ -1606,26 +1579,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Tím se odpojí všechny routery a klienti, kteří používají tento certifikát."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "${ nameToDisplay } doručená pošta"
-      ],
-      "5 trackers removed": [
-        "5 sledovacích prvků odstraněno"
-      ],
-      "Auto forwarded": [
-        "Automaticky přeposláno"
-      ],
-      "Email received": [
-        "E-mail přijat"
-      ],
-      "Encrypted": [
-        "Šifrováno"
-      ],
-      "New email": [
-        "Nový e-mail"
       ]
     },
     "Assistant toggle": {
@@ -2220,6 +2173,9 @@
         "Mezisoučet za ${ cycle } měsíce",
         "Mezisoučet za ${ cycle } měsíců",
         "Mezisoučet za ${ cycle } měsíců"
+      ],
+      "Summary": [
+        "Shrnutí"
       ],
       "Total": [
         "Celkem"
@@ -3467,9 +3423,6 @@
       "Available storage: ${ storageText }": [
         "Dostupné úložiště: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Blokujte možnosti Googlu sledovat vaše aktivity. Gmail nemůže vidět, do děláte v ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Přeneste si své e-maily, události v kalendáři a kontakty od jiného poskytovatele."
       ],
@@ -3557,9 +3510,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Zdá se, že seznam kontaktů který importujete, zahrnuje nějaké skupiny. Prosím, zkontrolujte jak by tyto skupiny měly být importovány."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Oddělte různé části svého života a uspořádejte si doručenou poštu s dalšími adresami."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Zabezpečte svůj tým na cestách pomocí našich aplikací pro web, iOS, Android, Windows, Mac a Linux."
       ],
@@ -3584,9 +3534,6 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Po odpojení již nebudete moci ve službě ${ BRAND_NAME } odesílat ani přijímat e-maily jako ${ address.Email }. E-maily odeslané na tuto adresu budou stále doručovány do Gmailu, ale nikoli do aplikace ${ MAIL_APP_NAME }."
       ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Čtěte, odpovídejte a mějte přehled o Gmailu přímo z aplikace ${ MAIL_APP_NAME }"
-      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Nastavte účty pro všechny uživatele a pozvěte je, aby se připojili k ${ BRAND_NAME }."
       ],
@@ -3601,15 +3548,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "K tomu může dojít, pokud byla oprávnění odebrána nebo pokud jste změnili heslo."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Pro připojení jiné adresy Gmail, odeberte nadbytečné adresy Gmail přeposílající na ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Chcete-li připojit ${ MAX_SYNC_PAID_USER } adresu Gmail, navyšte na ${ planName }.",
-        "Chcete-li připojit až ${ MAX_SYNC_PAID_USER } adresy Gmail, navyšte na ${ planName }.",
-        "Chcete-li připojit až ${ MAX_SYNC_PAID_USER } adres Gmail, navyšte na ${ planName }.",
-        "Chcete-li připojit až ${ MAX_SYNC_PAID_USER } adres Gmail, navyšte na ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Chcete-li i nadále přijímat a odesílat zprávy Gmailu v aplikaci ${ BRAND_NAME }, znovu prosím propojte svůj účet."
@@ -3644,20 +3582,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Při zaplnění úložiště na 80 % importy pozastavíme, abychom vyhradili místo pro nové zprávy."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Importujeme vaše staré e-maily a budeme nadále synchronizovat nové zprávy ze služby Gmail"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Zahájili jsme import vašich e-mailů z Gmailu. Jakmile bude dokončen, dáme vám vědět."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Je nám líto, že odcházíte. Pokud máte chvilku, oceníme, pokud nám sdělíte důvod zrušení. Vaše zpětná vazba pomáhá vylepšovat ${ BRAND_NAME } pro všechny."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Již máte adresu Gmail, která přeposílá na ${ MAIL_APP_NAME }. Připojte ji níže a posílejte a přijímejte e-maily přímo z ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Již máte nastavené přesměrování adres Gmailu do ${ MAIL_APP_NAME }. Připojte níže uvedenou adresu, abyste mohli odesílat a přijímat e-maily přímo z ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Můžete importovat události ve formátu iCal (ICS soubor). Tento soubor by měl mít maximální velikost ${ MAX_IMPORT_FILE_SIZE_STRING } a maximálně ${ MAX_IMPORT_EVENTS_STRING } událostí. Pokud je váš soubor větší, prosím rozdělte ho na menší soubory."
@@ -3674,12 +3603,6 @@
       "You can reconnect this address at any time.": [
         "Tuto adresu můžete kdykoli znovu připojit."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Přeposíláte ${ numAddressesOrSync } adresu Gmail na ${ MAIL_APP_NAME }.",
-        "Přeposíláte ${ numAddressesOrSync } adresy Gmail na ${ MAIL_APP_NAME }.",
-        "Přeposíláte ${ numAddressesOrSync } adres Gmail na ${ MAIL_APP_NAME }.",
-        "Přeposíláte ${ numAddressesOrSync } adres Gmail na ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Připojili jste ${ MAX_SYNC_PAID_USER } adresu Gmail. Chcete-li přidat další, nejprve odpojte jeden ze svých připojených účtů.",
         "Připojili jste ${ MAX_SYNC_PAID_USER } adresy Gmail. Chcete-li přidat další, nejprve odpojte jeden ze svých připojených účtů.",
@@ -3694,18 +3617,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Váš bezplatný účet ${ MAIL_APP_NAME } má omezené úložiště, takže naimportujeme pouze vaše nejnovější e-maily z Gmailu."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Váš tarif podporuje ${ MAX_SYNC_FREE_USER } adresu Gmail.",
-        "Váš tarif podporuje ${ MAX_SYNC_FREE_USER } adresy Gmail.",
-        "Váš tarif podporuje ${ MAX_SYNC_FREE_USER } adres Gmail.",
-        "Váš tarif podporuje ${ MAX_SYNC_FREE_USER } adres Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Váš tarif podporuje celkem ${ MAX_SYNC_PAID_USER } adresu Gmail",
-        "Váš tarif podporuje celkem ${ MAX_SYNC_PAID_USER } adresy Gmail",
-        "Váš tarif podporuje celkem ${ MAX_SYNC_PAID_USER } adres Gmail",
-        "Váš tarif podporuje celkem ${ MAX_SYNC_PAID_USER } adres Gmail"
       ]
     },
     "description": {
@@ -4611,9 +4522,6 @@
       "Address could not be added.": [
         "Adresa nemohla být přidána."
       ],
-      "Address is already added to your account": [
-        "Adresa je již přidána k vašemu účtu"
-      ],
       "Address primary private key not found": [
         "Primární soukromý klíč adresy nenalezen"
       ],
@@ -4818,9 +4726,6 @@
       "No contacts found to import": [
         "Nebyly nalezeny žádné kontakty k importu"
       ],
-      "No drive found to import": [
-        "Nebyl nalezen žádný disk k importu"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nebyly nalezeny žádné e-maily k importu - účet nemá složku Doručená pošta"
       ],
@@ -4865,9 +4770,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Provádět platby není momentálně dostupné, zkuste to prosím později"
-      ],
-      "Permissions request failed.": [
-        "Požadavek o oprávnění selhal."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Před opětovnou aktivací předplatného přidejte platební metodu"
@@ -4994,12 +4896,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Některé z vašich názvů štítků překračují maximální limit znaků v aplikaci ${ MAIL_APP_NAME }. Přizpůsobte prosím import a upravte tyto názvy."
-      ],
-      "Something went wrong while converting the address": [
-        "Při převodu adresy došlo k chybě"
-      ],
-      "Something went wrong while creating the address": [
-        "Při vytváření adresy se něco pokazilo"
       ],
       "Something went wrong while fetching available domains": [
         "Při vyhledávání volných domén došlo k chybě"
@@ -6012,17 +5908,6 @@
         "Mnoho problémů lze rychle vyřešit pomocí našich návodů. Pokud potřebujete další pomoc, náš tým je vám k dispozici."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Automaticky přeposlat"
-      ],
-      "Gmail messages to your inbox": [
-        "Gmail zprávy do složky Doručená pošta"
-      ],
-      "Sign in with Google": [
-        "Přihlásit se pomocí Googlu"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Máte již účet? ${ signIn }"
@@ -6175,9 +6060,6 @@
       ],
       "Status": [
         "Stav"
-      ],
-      "Username": [
-        "Uživatelské jméno"
       ]
     },
     "Header for domain modal": {
@@ -8000,9 +7882,6 @@
       "Next billing date": [
         "Datum další fakturace"
       ],
-      "No addresses exist": [
-        "Neexistují žádné adresy"
-      ],
       "No countries enabled": [
         "Žádné povolené země"
       ],
@@ -8822,8 +8701,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "K deaktivaci vašich metod dvoufázového ověřování použijte metodu obnovení."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "V aplikaci ${ MAIL_APP_NAME } můžete používat více e-mailových adres. Přidejte novou adresu ${ BRAND_NAME } nebo připojte další e-mailový účet a spravujte vše z jedné doručené pošty."
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Použijte stávající e-mail nebo si vytvořte bezplatnou adresu ${ protonDomain }."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Použijte nejlepší server podle aktuálního zatížení a polohy: ${ formattedBestServerName }"
@@ -9576,12 +9455,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Dočasně nedostupné. Zkontrolujte to prosím později.)"
       ],
-      "0 of 1 email address available": [
-        "0 z 1 e-mailové adresy k dispozici"
-      ],
-      "1 of 1 email address available": [
-        "1 z 1 e-mailové adresy k dispozici"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Přistupujte k aplikaci ${ PASS_APP_NAME } bezpečně z terminálu, což je ideální pro skriptování, automatizaci a vývojářské pracovní postupy."
       ],
@@ -9704,6 +9577,9 @@
       ],
       "BTC amount": [
         "Částka BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Vestavěné 2FA ověřování"
       ],
       "Calendar": [
         "Kalendář"
@@ -10011,9 +9887,6 @@
       "Import to:": [
         "Importovat do:"
       ],
-      "Import your emails": [
-        "Importovat e-maily"
-      ],
       "Include application logs in bug report": [
         "Zahrnout logy aplikace do chybového hlášení"
       ],
@@ -10320,9 +10193,6 @@
       "Select an identity provider to start": [
         "Začněte výběrem poskytovatele identity"
       ],
-      "Select which Gmail address to connect": [
-        "Vyberte adresu Gmail, kterou chcete připojit"
-      ],
       "Send crash reports": [
         "Odesílat hlášení pádů"
       ],
@@ -10530,14 +10400,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Do"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } z ${ maxBYOEAddresses } e-mailové adresy k dispozici",
-        "${ byoeAddressesAvailableCount } ze ${ maxBYOEAddresses } e-mailových adres k dispozici",
-        "${ byoeAddressesAvailableCount } z ${ maxBYOEAddresses } e-mailových adres k dispozici",
-        "${ byoeAddressesAvailableCount } z ${ maxBYOEAddresses } e-mailových adres k dispozici"
       ]
     },
     "Label for adding a new custom domain": {
@@ -14625,9 +14487,6 @@
       ],
       "Something went wrong": [
         "Něco se pokazilo"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "E-mailová adresa **${ email }** již existuje jako uživatel ${ BRAND_NAME }. Zadejte prosím e-mailovou adresu uživatele od vašeho poskytovatele identit."
       ]
     },
     "saml: Info": {
@@ -16491,9 +16350,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Náš systém vám již nebude automaticky strhávat peníze pomocí této platební metody, ale i tak bude vaše přeplatné na konci zúčtovacího období obnovováno. Pokud chcete předplatné snížit nebo změnit, musíte tak učinit sami před koncem zúčtovacího období. Pokud navíc zapomenete provést platbu ručně a automatická platba je pro všechny platební metody zakázána, můžeme váš účet automaticky snížit, což povede ke ztrátě mnoha funkcí."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Náš systém vám již nebude automaticky strhávat peníze pomocí této platební metody, ale i tak bude vaše přeplatné na konci zúčtovacího období obnovováno. Pokud chcete předplatné snížit nebo změnit, musíte tak učinit sami před koncem zúčtovacího období. Nemůžeme vám tarif automaticky snížit, protože pokud překročíte kvótu úložiště bezplatného tarifu nebo používáte jiné placené funkce, nemůžeme za vás automaticky mazat soubory, e-maily nebo jiná data. Pokud zakážete automatickou platbu, nezapomeňte zaplatit příští fakturu za předplatné před datem splatnosti, abyste zabránili pozastavení účtu."
       ]
     },
     "Subscription saving": {
@@ -17154,9 +17010,6 @@
       "Amount due": [
         "Částka k zaplacení"
       ],
-      "An address for each role": [
-        "Adresa pro každou roli"
-      ],
       "App": [
         "Aplikace"
       ],
@@ -17201,9 +17054,6 @@
       ],
       "Block trackers and malware": [
         "Blokování sledovacích prvků a malware"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Připojte svůj Gmail k ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Máte v prohlížeči přístup ke své relaci?"
@@ -17267,9 +17117,6 @@
       ],
       "Confirm": [
         "Potvrdit"
-      ],
-      "Connect a Gmail address": [
-        "Připojte svou Gmail adresu"
       ],
       "Connect apps and devices": [
         "Připojit aplikace a zařízení"
@@ -17910,9 +17757,6 @@
       "Remove email": [
         "Odebrat e-mail"
       ],
-      "Remove forwarding address": [
-        "Odebrat adresu přeposílání"
-      ],
       "Remove recovery phone number": [
         "Odebrat telefonní číslo pro obnovení"
       ],
@@ -17984,9 +17828,6 @@
       ],
       "Select contact group": [
         "Vybrat skupinu kontaktů"
-      ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Odesílejte a přijímejte Gmail pomocí ${ MAIL_APP_NAME }"
       ],
       "Send email reminders?": [
         "Poslat připomenutí e-mailem?"

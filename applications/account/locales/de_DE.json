@@ -1592,6 +1592,9 @@
       "Next": [
         "Weiter"
       ],
+      "Next contact": [
+        "Nächster Kontakt"
+      ],
       "Next month": [
         "Nächster Monat"
       ],
@@ -1685,6 +1688,9 @@
       "Previous": [
         "Zurück"
       ],
+      "Previous contact": [
+        "Vorheriger Kontakt"
+      ],
       "Previous month": [
         "Vorheriger Monat"
       ],
@@ -1777,6 +1783,9 @@
       ],
       "Remove gift code": [
         "Geschenkgutschein entfernen"
+      ],
+      "Remove logo": [
+        "Logo entfernen"
       ],
       "Remove manager": [
         "Manager entfernen"
@@ -2425,6 +2434,9 @@
       ],
       "Yes": [
         "Ja"
+      ],
+      "Yes, it was me": [
+        "Ja, das war ich"
       ],
       "Yes, undo": [
         "Ja, widerrufen"
@@ -7885,9 +7897,6 @@
       "No contacts found to import": [
         "Keine Kontakte zum Importieren vorhanden"
       ],
-      "No drive found to import": [
-        "Es wurde kein Drive zum Importieren gefunden"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Keine E-Mails zum Importieren vorhanden — das Konto verfügt über keinen Posteingang"
       ],
@@ -9791,6 +9800,9 @@
       "Actions": [
         "Aktionen"
       ],
+      "App": [
+        "App"
+      ],
       "Best deal": [
         "Bestes Angebot"
       ],
@@ -9887,6 +9899,9 @@
       "Status": [
         "Status"
       ],
+      "Time": [
+        "Zeit"
+      ],
       "User": [
         "Benutzer"
       ],
@@ -9909,9 +9924,6 @@
       ],
       "Status": [
         "Status"
-      ],
-      "Username": [
-        "Benutzername"
       ]
     },
     "Header for domain modal": {
@@ -12306,6 +12318,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Deine Daten werden von ${ fromEmail } nach ${ toEmail } importiert."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Daten von ${ fromEmail } werden importiert."
+      ],
       "Improve your ${ BRAND_NAME } experience by adapting the application to your needs.": [
         "Verbessere dein ${ BRAND_NAME }-Erlebnis, indem du die Anwendung an deine Bedürfnisse anpasst."
       ],
@@ -12486,6 +12501,9 @@
       ],
       "Live chat": [
         "Live-Chat"
+      ],
+      "Load history is still being collected.": [
+        "Der Auslastungsverlauf wird noch erfasst."
       ],
       "Loaded content is being protected by our proxy when tracker protection is activated.": [
         "Geladene Inhalte werden durch unseren Proxy geschützt, wenn der Tracker-Schutz aktiviert ist."
@@ -13250,6 +13268,9 @@
       ],
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Melde dich bei ${ MAIL_APP_NAME } an, um deine Adresse zu aktivieren"
+      ],
+      "Sign-in approved": [
+        "Anmeldung genehmigt"
       ],
       "Sign-in complete": [
         "Anmeldung abgeschlossen"
@@ -14024,6 +14045,9 @@
       ],
       "View and manage your groups.": [
         "Anzeigen und Verwalten deiner Gruppen."
+      ],
+      "View request": [
+        "Anfrage ansehen"
       ],
       "View VPN session details for your organization.": [
         "Zeig die Details der VPN-Sitzung für deine Organisation an."
@@ -15929,6 +15953,9 @@
       "Current email": [
         "Aktuelle E-Mail-Adresse"
       ],
+      "Current load": [
+        "Aktuelle Auslastung"
+      ],
       "Custom domain": [
         "Eigene Domain"
       ],
@@ -16347,6 +16374,9 @@
       "Last name": [
         "Nachname"
       ],
+      "Let our AI help with this request": [
+        "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
+      ],
       "Level for NetShield blocker filtering": [
         "Stufe für NetShield-Blocker-Filterung"
       ],
@@ -16355,6 +16385,9 @@
       ],
       "Link label (optional)": [
         "Link-Beschreibung (optional)"
+      ],
+      "Load of ${ ip }": [
+        "Auslastung von ${ ip }"
       ],
       "Lock app after inactivity": [
         "App nach Inaktivität sperren"
@@ -17772,6 +17805,57 @@
         "Detaillierte Ereignisse aktivieren"
       ]
     },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2-fache Nutzung von Basic"
+      ],
+      "5x Plus usage": [
+        "5-fache Nutzung von Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-Zugriff mit ${ credits } Credit pro Monat",
+        "API-Zugriff mit ${ credits } Credits pro Monat"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
+        "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
+      ],
+      "Extended image generation": [
+        "Erweiterte Bildgenerierung"
+      ],
+      "Includes:": [
+        "Enthält:"
+      ],
+      "Limited image generation": [
+        "Begrenzte Bildgenerierung"
+      ],
+      "Limited messages and chat history": [
+        "Begrenzte Nachrichten und Chatverlauf"
+      ],
+      "Maximum image generation": [
+        "Maximale Bildgenerierung"
+      ],
+      "More image generation": [
+        "Mehr Bildgenerierung"
+      ],
+      "More usage": [
+        "Mehr Nutzung"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Zum Programmieren und Entwickeln"
+      ],
+      "For everyday chats": [
+        "Für alltägliche Chats"
+      ],
+      "For getting more done": [
+        "Um mehr zu erledigen"
+      ]
+    },
     "lumo_signup_2025: Info": {
       "Protect your entire business. Get ${ LUMO_SHORT_APP_NAME } Professional with all ${ BRAND_NAME } for Business apps and premium features.": [
         "Schütze dein gesamtes Unternehmen. Hol dir ${ LUMO_SHORT_APP_NAME } Professional mit allen ${ BRAND_NAME } for Business-Apps und Premium-Funktionen."
@@ -19085,6 +19169,9 @@
       "Unlimited folders, labels, and filters": [
         "Unbegrenzte Anzahl an Ordnern, Kategorien und Filtern."
       ],
+      "Unlimited items": [
+        "Unbegrenzte Anzahl von Einträgen"
+      ],
       "Unlimited labels": [
         "Unbegrenzte Anzahl von Kategorien"
       ],
@@ -19219,6 +19306,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Für die nächste Stufe der Passwortverwaltung und des Identitätsschutzes."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Für immer kostenlos für kleine Teams, um Konten sicher zu teilen und Benutzer zu verwalten."
       ],
       "If you delete your account, you lose all ${ visionary } plan benefits and it won’t be available if you create a new account.": [
         "Wenn du dein Konto löschst, verlierst du alle Vorteile des ${ visionary }-Abonnements und es wird für dich nicht verfügbar sein, wenn du ein neues Konto erstellst."
@@ -23048,11 +23138,11 @@
       "Sign in wasn't successfully completed.": [
         "Die Anmeldung wurde nicht erfolgreich abgeschlossen."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "Die Anmeldung per SSO ist für **${ email }** nicht verfügbar. Vergewissere dich, dass die Inhaberschaft von **${ domainName }** weiterhin verifiziert ist und dein Abonnement SSO umfasst, und versuche es anschließend erneut."
+      ],
       "Something went wrong": [
         "Etwas ist schiefgelaufen."
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Die E-Mail-Adresse **${ email }** existiert bereits als Benutzer ${ BRAND_NAME }. Bitte gib die E-Mail-Adresse eines Benutzers von deinem Identitätsanbieter ein."
       ]
     },
     "saml: Info": {
@@ -23067,6 +23157,9 @@
       ],
       "Test in progress...": [
         "Test läift..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Um deine SAML-Konfiguration zu testen, musst du die Inhaberschaft der Domain **${ domainName }** verifizieren. Diese Verifizierung kann bis zu einer Stunde dauern."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Wir haben eine gültige SAML-Antwort von deinem Identitätsanbieter erhalten. SSO ist für deine Organisation aktiviert."
@@ -25359,6 +25452,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Für den Apple App Store: Melde dich bei deinem Apple App Store-Konto an und wähle dann „${ subscriptions }“."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Für Google Play: Melde dich bei deinem Play Store-Konto an und tippe dann auf ${ subscriptions }."
+      ],
       "Got it": [
         "Verstanden"
       ],
@@ -25371,6 +25470,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Verwalte dein Abonnement mittels ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Verwalte deine Abonnements bei Google Play und im Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnements"
       ],
@@ -25379,6 +25481,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Dein Abonnement wurde über eine iOS App gekauft. Um Änderungen an deinem Abonnement oder deinen Zahlungsdetails durchführen zu können, musst du zum Apple App Store gehen."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Deine Abonnements wurden über die Android- und iOS-Apps erworben. Um Änderungen an deinen Abonnements vorzunehmen oder deine Zahlungsdaten zu aktualisieren, musst du daher den jeweiligen Store aufrufen, über den du das betreffende Abonnement erworben hast."
       ]
     },
     "subscription downgrading info": {
@@ -25742,9 +25847,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Unser System wird dich mit dieser Zahlungsmethode nicht mehr automatisch belasten, aber dein Abonnement wird am Ende des Abrechnungszeitraums immer noch verlängert. Wenn du dein Abonnement downgraden oder ändern möchtest, musst du dies immer noch selbst vor dem Ende des Abrechnungszeitraums tun. Wenn du außerdem vergisst, eine manuelle Zahlung vorzunehmen und die automatische Zahlung für alle Zahlungsmethoden deaktiviert ist, können wir dein Konto automatisch downgraden, was zum Verlust vieler Funktionen führt."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Unser System wird dich mit dieser Zahlungsmethode nicht mehr automatisch belasten, aber dein Abonnement wird am Ende des Abrechnungszeitraums immer noch verlängert. Wenn du dein Abonnement downgraden oder ändern möchtest, musst du dies immer noch selbst vor dem Ende des Abrechnungszeitraums tun. Wir können dich nicht automatisch downgraden, denn wenn du das Speicherkontingent des kostenlosen Plans überschreitest oder andere kostenpflichtige Funktionen nutzt, können wir Dateien, E-Mails oder andere Daten nicht automatisch für dich löschen. Wenn du die automatische Zahlung deaktivierst, denke daran, deine nächste Abonnementrechnung vor dem Fälligkeitsdatum zu bezahlen, um eine Kontosperrung zu vermeiden."
       ]
     },
     "Subscription saving": {
@@ -26725,6 +26827,9 @@
       "Are you sure?": [
         "Bist du sicher?"
       ],
+      "Are you trying to sign in?": [
+        "Versuchen Sie, sich anzumelden?"
+      ],
       "Ask your emergency contacts for help": [
         "Bitte deine Notfallkontakte um Hilfe"
       ],
@@ -26792,6 +26897,9 @@
       ],
       "Cannot add more users": [
         "Weitere Benutzer können nicht hinzugefügt werden"
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Card verification": [
         "Kartenprüfung"
@@ -28201,6 +28309,9 @@
       "Sign out on all devices?": [
         "Auf allen Geräten abmelden?"
       ],
+      "Sign-in blocked": [
+        "Anmeldung blockiert"
+      ],
       "Sign-in protection": [
         "Anmeldeschutz"
       ],
@@ -29113,9 +29224,6 @@
       ],
       "When you move an email to spam, you’ll automatically be unsubscribed from the sender’s mailing lists.": [
         "Wenn du eine E-Mail in den Spam-Ordner verschiebst, wirst du automatisch von den Verteilerlisten des Absenders abgemeldet."
-      ],
-      "Your ${ DRIVE_APP_NAME } storage is almost full": [
-        "Dein Speicherplatz unter ${ DRIVE_APP_NAME } ist fast aufgebraucht"
       ],
       "Your ${ MAIL_APP_NAME } inbox is almost full": [
         "Dein ${ MAIL_APP_NAME }-Posteingang ist fast voll."

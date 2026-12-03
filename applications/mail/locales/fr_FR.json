@@ -684,9 +684,6 @@
       "Go to label": [
         "Afficher le label"
       ],
-      "Go to my inbox": [
-        "Aller à ma boîte de réception"
-      ],
       "Go to next page": [
         "Aller à la page suivante"
       ],
@@ -701,6 +698,9 @@
       ],
       "Go to settings": [
         "Accéder aux paramètres"
+      ],
+      "Go to today": [
+        "Aller à aujourd'hui"
       ],
       "Google": [
         "Google"
@@ -1054,6 +1054,9 @@
       "Next": [
         "Suivant"
       ],
+      "Next contact": [
+        "Contact suivant"
+      ],
       "Next conversation": [
         "Conversation suivante"
       ],
@@ -1075,6 +1078,9 @@
       "No, I won't attend": [
         "Non, je ne participerai pas"
       ],
+      "No, it wasn't me": [
+        "Non, ce n'était pas moi."
+      ],
       "Not now": [
         "Plus tard"
       ],
@@ -1095,6 +1101,9 @@
       ],
       "Open debug menu": [
         "Ouvrir le menu de debug"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Ouvrir dans ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Ouvrir les listes de diffusion"
@@ -1132,8 +1141,14 @@
       "Preview contact": [
         "Aperçu du contact"
       ],
+      "Preview logs": [
+        "Aperçu des journaux"
+      ],
       "Previous": [
         "Précédent"
+      ],
+      "Previous contact": [
+        "Contact précédent"
       ],
       "Previous conversation": [
         "Conversation précédente"
@@ -1282,6 +1297,9 @@
       "Revert to original display": [
         "Revenir à l'affichage d'origine"
       ],
+      "review your active sessions": [
+        "passez en revue vos sessions actives"
+      ],
       "Run on ${ BRAND_NAME } servers": [
         "Exécuter sur les serveurs ${ BRAND_NAME }"
       ],
@@ -1349,7 +1367,7 @@
         "Sélectionner la date et l'heure"
       ],
       "Select rating ${ n } out of ${ to }": [
-        "Choisir une note entre ${ n } et ${ to }"
+        "Sélectionnez une note entre ${ n } et ${ to }"
       ],
       "Self-destruct in 7 days": [
         "Autodétruire dans 7 jours"
@@ -1781,6 +1799,9 @@
       "Yes, I'll attend": [
         "Oui, je participerai"
       ],
+      "Yes, it was me": [
+        "Oui, c'était moi."
+      ],
       "Yes, organize it": [
         "Oui, je souhaite que ce soit organisé"
       ],
@@ -1810,6 +1831,12 @@
     "action": {
       "Search messages": [
         "Rechercher des messages."
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Faire confiance à la clé",
+        "Faire confiance aux clés"
       ]
     },
     "Action: rename folder": {
@@ -2162,6 +2189,11 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Gestionnaire de mots de passe version premium"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Satisfait ou remboursé, pendant 30 jours : annulez dans les 30 jours suivant votre achat et contactez notre ${ customerSupportLink } pour obtenir un remboursement."
       ]
     },
     "bf2023: Title": {
@@ -4853,6 +4885,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Le montant est inférieur au minimum (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "Une erreur s’est produite."
+      ],
       "An error occurred while loading alias options": [
         "Une erreur s’est produite lors du chargement des options de l'alias."
       ],
@@ -5248,9 +5283,6 @@
       "No contacts found to import": [
         "Aucun contact n'a été trouvé pour l'importation."
       ],
-      "No drive found to import": [
-        "Aucun disque à importer n'a été détecté."
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Aucun message n'a été trouvé pour l'importation, le compte n'a pas de boite de réception."
       ],
@@ -5288,9 +5320,6 @@
       ],
       "Operation failed, try again later": [
         "L'opération n'a pas abouti. Réessayez plus tard"
-      ],
-      "Organization key is not decrypted": [
-        "La clé de l'organisation n'est pas déchiffrée."
       ],
       "Part of the file appears to be corrupted": [
         "Une partie du fichier semble corrompue."
@@ -5497,9 +5526,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "Quelque chose s'est mal passé lors de la récupération des domaines disponibles"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "Une erreur s'est produite. Fermez la fenêtre contextuelle et réessayez."
       ],
       "Something went wrong. Please try again.": [
         "Une erreur s'est produite. Nous vous invitons à réessayer."
@@ -6151,6 +6177,9 @@
       ],
       "Security key": [
         "Clé de sécurité"
+      ],
+      "Still waiting?": [
+        "Vous attendez toujours ?"
       ]
     },
     "fido2: Label": {
@@ -6539,6 +6568,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Application"
+      ],
       "Before ${ MAIL_APP_NAME }, which email did you use most?": [
         "Avant ${ MAIL_APP_NAME }, quel e-mail utilisiez-vous le plus ?"
       ],
@@ -6581,6 +6613,9 @@
       "Tell us more": [
         "Dites-nous-en plus"
       ],
+      "Time": [
+        "Heure"
+      ],
       "Username": [
         "Nom d'utilisateur"
       ],
@@ -6598,6 +6633,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Applications ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7040,8 +7078,8 @@
         "${ daysRemaining } jours"
       ],
       "${ elementsCount } conversation will be labelled as:": [
-        "${ elementsCount } conversation sera labellisée",
-        "${ elementsCount } conversations seront labellisées"
+        "${ elementsCount } conversation sera labellisée :",
+        "${ elementsCount } conversations seront labellisées :"
       ],
       "${ elementsCount } conversation will be marked as read.": [
         "${ elementsCount } conversation sera marquée comme lue.",
@@ -7095,10 +7133,6 @@
       ],
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "marque ${ IDEAL_WERO_BRAND_NAME }"
-      ],
-      "${ issues.length } issue during import:": [
-        "${ issues.length } problème lors de l'importation :",
-        "${ issues.length } problèmes lors de l'importation :"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } inclut l'assistant d'écriture ${ BRAND_NAME } Scribe."
@@ -7195,8 +7229,9 @@
         "${ receivedMessagesCount } message le mois dernier",
         "${ receivedMessagesCount } messages le mois dernier"
       ],
-      "${ remainingMinutes } minutes remaining…": [
-        "${ remainingMinutes } minutes restantes…"
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord.",
+        "${ requestCount } nouvelles connexions à votre compte ${ BRAND_NAME } nécessitent votre accord."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } calendrier sur ${ providerCalendars.length }",
@@ -7305,6 +7340,12 @@
       "1 vault per user": [
         "1 coffre-fort par utilisateur"
       ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "Satisfait ou remboursé, pendant 30 jours : annulez dans les 30 jours suivant votre achat et contactez notre ${ customerSupportLink } pour obtenir un remboursement."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Une nouvelle connexion à votre compte ${ BRAND_NAME } nécessite votre accord."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un numéro de téléphone ne peut être utilisé que pour vérifier un seul compte ${ BRAND_NAME }."
       ],
@@ -7316,6 +7357,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Une connexion sécurisée est essentielle en télétravail. Un VPN protège les données de l'entreprise des cybermenaces et préserve la confidentialité de votre travail."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Une tentative de connexion à votre compte ${ BRAND_NAME } a été réalisée avec votre mot de passe. Confirmez qu'il s'agissait bien de vous pour continuer."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Un utilisateur est un compte associé à un seul nom d'utilisateur, une seule boite aux lettres et une seule personne."
@@ -7555,6 +7599,9 @@
       "Balance from your previous subscription": [
         "Crédit de votre précédent abonnement"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "En fonction de votre demande, un assistant IA pourra vous demander des précisions ou vous proposer une solution avant de vous transférer à un conseiller. ${ learnMoreLink }"
+      ],
       "Based only on which emails you've opened.": [
         "Basé seulement sur les messages que vous avez ouverts"
       ],
@@ -7698,6 +7745,9 @@
       ],
       "Copy your referral link": [
         "Copiez votre lien de parrainage."
+      ],
+      "Couldn't save": [
+        "La sauvegarde n'a pas abouti"
       ],
       "Country code": [
         "Indicatif du pays"
@@ -7973,6 +8023,16 @@
       "Encrypt message": [
         "Chiffrer le message"
       ],
+      "Encrypted": [
+        "Chiffré"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Chiffrement et enregistrement de ${ count } fichiers dans ${ DRIVE_SHORT_APP_NAME } en cours. Cela se poursuivra même si vous fermez cet e-mail.",
+        "Chiffrement et enregistrement de ${ count } fichiers dans ${ DRIVE_SHORT_APP_NAME } en cours. Cela se poursuivra même si vous fermez cet e-mail."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Chiffrement et enregistrement dans ${ DRIVE_SHORT_APP_NAME } en cours. Cela se poursuivra même si vous quittez cet e-mail."
+      ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Profitez d'une expérience de messagerie plus rapide et focalisée grâce à l'application de bureau."
       ],
@@ -8082,10 +8142,6 @@
       "Found ${ count } contact": [
         "${ count } contact trouvé",
         "${ count } contacts trouvés"
-      ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "Un index de recherche chiffré actuel a été détecté avec ${ oldIndexSize } message.",
-        "Un index de recherche chiffré actuel a été détecté avec ${ oldIndexSize } messages."
       ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "Essai gratuit pendant ${ ASSISTANT_TRIAL_TIME_DAYS } jour",
@@ -8201,9 +8257,6 @@
       "Import in progress": [
         "L'importation est en cours."
       ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "L'import est en cours. Vous pouvez fermer cette boîte de dialogue pendant l'opération et y revenir plus tard. Ne fermez toutefois pas l'onglet."
-      ],
       "Import mailbox": [
         "Importer une messagerie"
       ],
@@ -8212,6 +8265,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Vos données sont en cours d'importation depuis ${ fromEmail } vers ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Vos données sont en cours d'importation depuis ${ fromEmail }."
       ],
       "In restrictive countries": [
         "Dans les pays avec des restrictions"
@@ -8332,6 +8388,9 @@
       ],
       "Loading...": [
         "Chargement en cours"
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Les journaux nous aident à comprendre ce qui s'est passé avant que le problème ne survienne. Ils incluent les actions de l'application et les messages d'erreur, mais pas le contenu des messages."
       ],
       "Lookup of document ${ lookup.result.docId }": [
         "Recherche du document ${ lookup.result.docId }"
@@ -8460,7 +8519,7 @@
         "Déplacer les codes à usage unique reçus par e-mail vers la corbeille après les avoir copiés."
       ],
       "Move their past emails to Archive. You can still search them.": [
-        "Les anciens messages ont été déplacés dans l'Archive. Vous pouvez toujours y faire des recherches."
+        "Les anciens messages ont été déplacés dans Archive. Vous pouvez toujours y faire des recherches."
       ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
         "Nommez votre nouveau dossier et sélectionnez éventuellement un dossier dans lequel vous voulez en faire un sous-dossier. Si vous ne sélectionnez aucun dossier, votre nouveau dossier sera créé comme un dossier de premier niveau."
@@ -8494,6 +8553,9 @@
       ],
       "No conversation to read": [
         "Aucune conversation à lire"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Aucun appareil ou informations de localisation n'est disponible pour cette connexion. Confirmez uniquement si vous tentez actuellement de vous connecter."
       ],
       "No draft open": [
         "Pas de brouillon ouvert."
@@ -8560,9 +8622,6 @@
       ],
       "Not connected": [
         "Non connecté"
-      ],
-      "Not found in the encrypted search index.": [
-        "Introuvable dans l'index de recherche chiffré."
       ],
       "Not found in the foundation-search index.": [
         "Introuvable dans l'index de recherche fondation."
@@ -8737,7 +8796,7 @@
         "Les préférences ont été mises à jour."
       ],
       "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
-        "Appuyez sur ${ shortcut } pour ouvrir ${ MAIL_APP_NAME } en un clic"
+        "Appuyez sur ${ shortcut } pour ouvrir ${ MAIL_APP_NAME } en un clic."
       ],
       "Preview failed to be loaded": [
         "L'aperçu n'a pas pu être chargé."
@@ -8923,6 +8982,9 @@
       "Saved at ${ dateString }": [
         "Enregistré à ${ dateString }"
       ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Enregistré dans ${ DRIVE_SHORT_APP_NAME }"
+      ],
       "Saved yesterday": [
         "Enregistré hier"
       ],
@@ -9056,6 +9118,12 @@
       "Show original message": [
         "Afficher le message d'origine"
       ],
+      "Sign-in approved": [
+        "Connexion approuvée"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Une autre personne pourrait connaître votre mot de passe. Changez-le maintenant et ${ reviewSessions } pour vous assurer que personne d'autre n'a accès."
+      ],
       "Snooze emails": [
         "Mettre en attente les e-mails"
       ],
@@ -9082,9 +9150,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Désolé, ce message n'existe pas ou a déjà expiré."
-      ],
-      "Source document in encrypted search index": [
-        "Document source dans l'index de recherche chiffré"
       ],
       "Star ${ emails }": [
         "Marquer ${ emails } d'une étoile"
@@ -9215,8 +9280,8 @@
         "L'expéditeur a demandé une confirmation de lecture."
       ],
       "The verification of ${ contactNames } has failed: the contact is not signed correctly.\nThis may be the result of a password reset.\nYou must re-sign the contact in order to send a message to ${ contactAddresses } or edit the contact.": [
-        "La vérification de ${ contactNames } a échoué : le contact n'est pas correctement signé.\nCeci pourrait résulter d'une réinitialisation du mot de passe.\nVous devez modifier ce contact ou le signer à nouveau afin de pouvoir envoyer un message à ${ contactAddresses }.",
-        "La vérification de ${ contactNames } a échoué : les contacts ne sont pas correctement signés.\nCeci pourrait résulter d'une réinitialisation du mot de passe.\nVous devez modifier ces contacts ou les signer à nouveau afin de pouvoir envoyer un message à ${ contactAddresses }."
+        "${ contactNames } n'a pas pu être vérifié : le contact n'est pas correctement signé.\nCela peut être dû à une réinitialisation du mot de passe.\nVous devez à nouveau signer le contact pour pouvoir envoyer un message à ${ contactAddresses } ou le modifier.",
+        "${ contactNames } n'a pas pu être vérifié : les contacts ne sont pas correctement signés.\nCela peut être dû à une réinitialisation du mot de passe.\nVous devez à nouveau signer les contacts pour pouvoir envoyer un message à ${ contactAddresses } ou les modifier."
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
         "Le processus de vérification ouvrira un nouvel onglet du navigateur. Désactivez tout bloqueur de fenêtres pop-up actif."
@@ -9261,8 +9326,8 @@
         "Cette conversation comporte des messages qui sont dans le dossier Corbeille."
       ],
       "This conversation will be marked as spam. Would you also like to unsubscribe from future emails?": [
-        "Cette conversation sera considérée indésirable. Voulez-vous également vous désabonner des futurs messages ?",
-        "Ces conversations seront considérées indésirables. Voulez-vous également vous désabonner des futurs messages ?"
+        "Cette conversation sera considérée comme un indésirables/spam. Voulez-vous également vous désabonner des futurs messages ?",
+        "Ces conversations seront signalées comme des indésirables/spam. Voulez-vous également vous désabonner des prochains messages ?"
       ],
       "This email has failed its domain's authentication requirements. It may be spoofed or improperly forwarded.": [
         "Cette adresse e-mail ne répond pas aux exigences d'authentification de son domaine. Elle a peut-être été falsifiée ou transférée de manière incorrecte."
@@ -9322,8 +9387,8 @@
         "Ce message sera automatiquement supprimé le ${ value }."
       ],
       "This message will be marked as spam. Would you also like to unsubscribe from future emails?": [
-        "Ce message sera marqué comme indésirable/spam. Souhaitez-vous également vous désabonner afin de ne plus recevoir de messages ?",
-        "Ces messages seront marqués comme indésirables/spams. Souhaitez-vous également vous désabonner afin de ne plus recevoir de messages ?"
+        "Ce message sera marqué comme indésirable/spam. Voulez-vous aussi vous désabonner pour les prochains messages ?",
+        "Ces messages seront marqués comme indésirables/spam. Voulez-vous aussi vous désabonner pour les prochains messages ?"
       ],
       "This message will be moved to Drafts so you can edit it. You'll need to reschedule when it will be sent.": [
         "Ce message sera déplacé dans le dossier Brouillons pour que vous puissiez le modifier. Vous devrez reprogrammer la date et l'heure d'envoi."
@@ -9372,6 +9437,9 @@
       ],
       "This sender's public key has not been trusted yet.": [
         "La clé publique de cet expéditeur n'a pas encore été approuvée."
+      ],
+      "This sign-in request is no longer pending": [
+        "Cette demande de connexion n'est plus en attente"
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Ce code unique peut être utilisé par les sites web et les FAI (Fournisseurs d'accès internet) pour lier votre emplacement et votre historique de navigation à votre appareil."
@@ -9487,6 +9555,9 @@
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "L'accès aux capacités de stockage dans ce navigateur n'est pas possible. Nous avons besoin de cet accès pour activer la recherche de contenu dans les messages."
       ],
+      "Unknown app": [
+        "Application inconnue"
+      ],
       "Unlock message": [
         "Débloquer le message"
       ],
@@ -9577,6 +9648,9 @@
       "Upload picture": [
         "Importer une image"
       ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Importation de ${ announced.name } vers ${ DRIVE_SHORT_APP_NAME } en cours"
+      ],
       "Uppercase and lowercase letters": [
         "Lettres majuscules et minuscules"
       ],
@@ -9606,6 +9680,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Le numéro de version a été copié dans le presse-papiers."
+      ],
+      "View request": [
+        "Afficher la demande"
       ],
       "Visa Secure logo": [
         "Logo Visa Secure"
@@ -9672,7 +9749,7 @@
         "Nous enverrons un nouveau code de vérification à ${ strong }."
       ],
       "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
-        "Nous avons ajouté les newsletters de votre importation Gmail dans les listes de diffusion, regroupées par émetteur. Lisez-les, gardez-les ou stoppez-les depuis un seul endroit"
+        "Nous avons ajouté les newsletters de votre import Gmail dans les listes de diffusion, regroupées par expéditeur. Lisez-les, gardez-les ou arrêtez-les depuis un seul endroit."
       ],
       "Web URL": [
         "URL web"
@@ -9775,9 +9852,6 @@
       ],
       "You can either update your search query or clear it": [
         "Vous pouvez mettre à jour votre recherche ou l'effacer."
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "Vous pouvez l'importer en tant que nouvel index de recherche de base à des fins de développement."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Vous pouvez conserver jusqu'à ${ MAX_CALENDARS_FREE } calendrier. Nous vous invitons à retirer les liens du calendrier partagé et tous les utilisateurs de ${ BRAND_NAME } avec lesquels vous avez partagé votre calendrier avant de résilier votre abonnement à ${ MAIL_SHORT_APP_NAME }.",
@@ -9964,6 +10038,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Votre abonnement ${ plan } sera remplacé par l'abonnement ${ PASS_SHORT_APP_NAME } Lifetime. Le solde restant sera ajouté à votre compte. L'abonnement ${ PASS_SHORT_APP_NAME } Lifetime n'a pas de prix de renouvellement : il s'agit d'un paiement unique pour un accès à vie à ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Votre accès sera bientôt limité. ${ subscribeLink } pour conserver les avantages de l'abonnement ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } ou ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Votre compte a au moins une facture en retard. Votre accès sera bientôt restreint. ${ payInvoiceLink }"
       ],
@@ -9996,6 +10073,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Votre période d'essai a été convertie en abonnement mensuel. Votre date de renouvellement est le ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Votre essai gratuit se terminera dans ${ daysRemainingText }. ${ subscribeLink } avant le ${ trialEndsOnFormatted } pour conserver les avantages de l'abonnement ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Votre Gmail se connecte à cette adresse ${ MAIL_APP_NAME }"
@@ -10552,6 +10632,9 @@
       "BTC amount": [
         "Montant BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Authentificateur A2F intégré"
+      ],
       "Burst write": [
         "Écriture rafale"
       ],
@@ -10962,6 +11045,9 @@
       ],
       "Layout": [
         "Disposition"
+      ],
+      "Let our AI help with this request": [
+        "Permettez à notre IA vous aider sur cette demande"
       ],
       "Location": [
         "Lieu"
@@ -11609,6 +11695,9 @@
       "Create a new calendar to manage your invitations": [
         "Créez un nouveau calendrier pour gérer vos invitations."
       ],
+      "Customer Support": [
+        "Service client"
+      ],
       "Deleted": [
         "Supprimé"
       ],
@@ -11862,7 +11951,7 @@
         "En savoir plus"
       ],
       "To continue using ${ BRAND_NAME }, please make sure your premium features are no longer in use or upgrade your plan.": [
-        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer d'abonnement."
+        "Pour continuer à utiliser ${ BRAND_NAME }, veuillez vous assurer de ne plus utiliser vos fonctionnalités premium ou changer votre abonnement."
       ],
       "upgrade for more storage": [
         "changer d'abonnement pour augmenter votre espace de stockage"
@@ -11889,6 +11978,17 @@
     "Log preference": {
       "Enable ${ reason }": [
         "Activer ${ reason }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "2x Basic usage": [
+        "2x Utilisation basique"
+      ],
+      "Includes:": [
+        "Inclut :"
+      ],
+      "More usage": [
+        "Davantage d'utilisation"
       ]
     },
     "Mail import summary": {
@@ -12111,6 +12211,10 @@
       ],
       "How to import emails from Yahoo": [
         "Comment importer des messages depuis Yahoo"
+      ],
+      "Re-sign contact": [
+        "Signer à nouveau le contact",
+        "Signer à nouveau les contacts"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12694,6 +12798,9 @@
       "Unlimited folders, labels, and filters": [
         "Nombre illimité de dossiers, de labels et de filtres"
       ],
+      "Unlimited items": [
+        "Éléments illimités"
+      ],
       "Unlimited labels": [
         "Nombre illimité de labels"
       ],
@@ -12822,6 +12929,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Passez au niveau supérieur pour gérer vos mots de passe et protéger votre identité."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratuit à vie pour les petites équipes afin de partager des comptes en toute sécurité et de gérer les utilisateurs."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Payez une fois et sécurisez vos mots de passe et votre identité pour toujours."
@@ -13827,6 +13937,9 @@
         "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
         "${ PASS_BASIC_VAULTS } coffres-forts par utilisateur"
       ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } est gratuit. Votre compte reste actif. Vos mots de passe, clés d'accès et notes sont en sécurité dans votre coffre-fort, prêts pour le remplissage."
+      ],
       "Activity log": [
         "Journal d'activités"
       ],
@@ -14124,6 +14237,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Une erreur s'est produite. La vérification ${ IDEAL_WERO_BRAND_NAME } n'a pas abouti."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Une erreur s'est produite. La vérification Google Pay n'a pas abouti."
       ]
@@ -15614,6 +15730,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pour l'Apple App Store : connectez-vous à votre compte Apple App Store, puis sélectionnez ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pour Google Play : connectez-vous à votre compte Play Store, puis appuyez sur ${ subscriptions }."
+      ],
       "Got it": [
         "J'ai compris"
       ],
@@ -15626,6 +15748,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gérez votre abonnement sur ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gérez vos abonnements sur Google Play et l'App Store d'Apple"
+      ],
       "Subscriptions": [
         "Abonnements"
       ],
@@ -15634,6 +15759,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Votre abonnement a été acheté avec une application iOS. Pour apporter des modifications à votre abonnement ou mettre à jour vos données de paiement, vous devez donc vous rendre sur l'App Store d'Apple."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vos abonnements ont été achetés avec les applications Android et iOS. Pour les modifier ou mettre à jour vos informations de paiement, vous devez donc vous rendre sur la boutique utilisée pour chaque abonnement."
       ]
     },
     "subscription downgrading info": {
@@ -15967,9 +16095,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Notre système ne vous facturera plus de manière automatique en utilisant ce moyen de paiement, mais votre abonnement sera toujours renouvelé à la fin du cycle de facturation. Si vous voulez modifier votre abonnement, vous devez toujours le faire vous-même avant la fin de la période de facturation. De plus, si vous oubliez de faire un paiement manuel et que le paiement automatique est désactivé pour tous les moyens de paiement, nous pourrions passer votre compte à un abonnement inférieur de manière automatique, ce qui entraînera la perte de nombreuses fonctionnalités."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Notre système n'utilisera plus ce moyen de paiement pour effectuer des prélèvements automatiques, mais votre abonnement sera toujours renouvelé à la fin de la période de facturation. Si vous voulez modifier votre abonnement, vous devez toujours le faire vous-même avant la fin de la période de facturation. Vous ne pouvez pas passer automatiquement à un abonnement inférieur car si vous avez dépassé le quota d'espace de stockage de l'abonnement gratuit ou si vous utilisez d'autres fonctions payantes, nous ne pouvons pas supprimer automatiquement des fichiers, des messages ou d'autres données à votre place. Si vous désactivez le paiement automatique, n'oubliez pas de payer la prochaine facture de votre abonnement avant la date d'échéance pour éviter la suspension de votre compte."
       ]
     },
     "Subscription saving": {
@@ -16022,8 +16147,8 @@
         "${ elementsCount } conversations ont été déplacées vers ${ labelName }."
       ],
       "${ elementsCount } conversation moved to spam and sender added to your spam list.": [
-        "${ elementsCount } conversation a été déplacée dans le dossier indésirables et l'expéditeur a été ajouté à votre liste d'e-mails indésirables.",
-        "${ elementsCount } conversations ont été déplacées dans le dossier indésirables et les expéditeurs ont été ajoutés à votre liste d'e-mails indésirables."
+        "${ elementsCount } conversation a été déplacée dans le dossier Indésirables/spam et l'expéditeur a été ajouté à votre liste d'indésirables/spam.",
+        "${ elementsCount } conversations ont été déplacées dans le dossier Indésirables/spam et les expéditeurs ont été ajoutés à votre liste d'indésirables/spam."
       ],
       "${ elementsCount } conversation removed from ${ labelName }.": [
         "${ elementsCount } conversation a été retirée de ${ labelName }.",
@@ -16618,6 +16743,9 @@
       "Are you sure?": [
         "Êtes-vous sûr ?"
       ],
+      "Are you trying to sign in?": [
+        "Tentez-vous de vous connecter ?"
+      ],
       "Attachments": [
         "Pièces jointes"
       ],
@@ -17016,6 +17144,10 @@
       ],
       "Insert contacts": [
         "Insérer des contacts"
+      ],
+      "Insert image": [
+        "Insérer l'image",
+        "Insérer les images"
       ],
       "Invalid verification code": [
         "Le code de vérification n'est pas valide."
@@ -17437,6 +17569,9 @@
       ],
       "Sign out": [
         "Se déconnecter"
+      ],
+      "Sign-in blocked": [
+        "Connexion bloquée"
       ],
       "Simplify email distribution": [
         "Simplifiez la distribution des messages"
@@ -17875,6 +18010,9 @@
       ]
     },
     "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Cet utilisateur obtiendra les droits d'administrateur à sa prochaine connexion."
+      ],
       "Upgrade to a supported plan to use admin roles.": [
         "Passez à une formule prise en charge pour pouvoir utiliser les rôles d'administrateur."
       ],
@@ -17907,6 +18045,9 @@
       "10 years": [
         "10 ans"
       ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Une gamme de serveurs ${ VPN_APP_NAME } à plus grande capacité : chacun est partagé par beaucoup moins de personnes, et tous utilisent des adresses IP appartenant à ${ BRAND_NAME }. Connexion rapide les sélectionne automatiquement lorsqu'ils sont disponibles."
+      ],
       "Calendars": [
         "Calendriers"
       ],
@@ -17919,6 +18060,9 @@
       "Hide-my-email aliases": [
         "Alias hide-my-email"
       ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Son nom rend hommage aux personnes dont le financement participatif (crowdfunding) a rendu possible ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } en 2014. Tous les services premium de ${ BRAND_NAME } réunis en un seul abonnement."
+      ],
       "Password vaults": [
         "Coffre-fort de mot de passe"
       ],
@@ -17930,6 +18074,9 @@
       ],
       "Storage": [
         "Espace de stockage"
+      ],
+      "Subscribers only": [
+        "Abonnés uniquement"
       ],
       "Unlimited": [
         "Unlimited"

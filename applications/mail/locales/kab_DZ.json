@@ -1955,8 +1955,16 @@
         "${ users } n useqdac",
         "${ users } n yiseqdacen"
       ],
+      "Subtotal for ${ cycle } month": [
+        "Asemday amẓerreg i ${ cycle } wayyur",
+        "Asemday amẓerreg i ${ cycle } wayyuren"
+      ],
       "Total": [
         "Asemday"
+      ],
+      "Total for ${ cycle } month": [
+        "Asemday i ${ cycle } wayyur",
+        "Asemday i ${ cycle } wayyuren"
       ]
     },
     "Collapsible tooltip": {
@@ -3524,9 +3532,6 @@
         "Yiwen seg yigrawen ulac ɣur-s inermisen: ${ noContactGroupList }",
         "Kra n yigrawen ulac ɣur-s inermisen: ${ noContactGroupList } "
       ],
-      "Organization key is not decrypted": [
-        "Tasarut n tuddsa ur s-yekkis ara uwgelhen"
-      ],
       "Password is required": [
         "Awal uffir yettwasra"
       ],
@@ -4687,10 +4692,6 @@
         "${ groupCounts } n ugraw yettwafen",
         "${ groupCounts } n yigrawen yettwafen"
       ],
-      "${ issues.length } issue during import:": [
-        "${ issues.length } n wugur deg tektert:",
-        "${ issues.length } n wuguren deg tektert:"
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Amalal n tira ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -5159,10 +5160,6 @@
         "Yettwaf-d ${ count } n unermis",
         "Ttwafen-d ${ count } n yinermisen"
       ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "Yettwaf-d umatar amiran n unadi awgelhan s ${ oldIndexSize } n yizen.",
-        "Yettwaf-d umatar amiran n unadi awgelhan s ${ oldIndexSize } n yinzan."
-      ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "Aɛraḍ baṭel i ${ ASSISTANT_TRIAL_TIME_DAYS } n wass",
         "Aɛraḍ baṭel i ${ ASSISTANT_TRIAL_TIME_DAYS } n wussan"
@@ -5571,9 +5568,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Suref-aɣ, izen-agi ur yezgi yella neɣ ahat yemmut."
-      ],
-      "Source document in encrypted search index": [
-        "Asemli aɣbalu deg umatar n unadi awgelhan"
       ],
       "Star emails": [
         "Zmel imaylen s yitri"

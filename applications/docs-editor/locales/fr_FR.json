@@ -56,6 +56,12 @@
       "Center align": [
         "Centrer"
       ],
+      "characters": [
+        "caractères"
+      ],
+      "characters out of": [
+        "caractères sur"
+      ],
       "Check List": [
         "Liste de contrôle"
       ],
@@ -121,6 +127,15 @@
       ],
       "Fit table to page width": [
         "Ajuster le tableau à la largeur de la page"
+      ],
+      "Got it": [
+        "J'ai compris"
+      ],
+      "Header column": [
+        "Colonne d'en-têtes"
+      ],
+      "Header row": [
+        "Ligne d'en-tête"
       ],
       "Indent": [
         "Augmenter le retrait"
@@ -238,6 +253,12 @@
       ],
       "Undo": [
         "Annuler"
+      ],
+      "words": [
+        "mots"
+      ],
+      "words out of": [
+        "mots sur"
       ]
     },
     "color": {
@@ -438,6 +459,9 @@
       "New": [
         "Nouveau"
       ],
+      "New in Docs": [
+        "Nouveautés dans Docs"
+      ],
       "No comments": [
         "Aucun commentaire"
       ],
@@ -473,6 +497,9 @@
       ],
       "Viewing": [
         "Affichage"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Écrivez x² et H₂O, ou commencez une nouvelle page où vous le souhaitez. Vous les trouverez sous ⋮ dans la barre d'outils."
       ],
       "You cannot undo this action.": [
         "Vous ne pouvez pas annuler cette action."
@@ -698,6 +725,15 @@
     "sheets_2025:Sheet tab rename": {
       "A sheet with this name already exists": [
         "Une feuille portant ce nom existe déjà."
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "« History » est un nom réservé et ne peut pas être utilisé pour une feuille."
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "Les noms de feuilles ne doivent pas comporter plus de 31 caractères."
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "Les noms de feuilles ne peuvent pas commencer ni se terminer par une apostrophe"
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -1699,6 +1735,9 @@
       "Conditional formatting": [
         "Mise en forme conditionnelle"
       ],
+      "Convert to table": [
+        "Convertir en tableau"
+      ],
       "Font size": [
         "Taille de la police"
       ],
@@ -1710,9 +1749,6 @@
       ],
       "Strikethrough": [
         "Barré"
-      ],
-      "Table formatting": [
-        "Format des tableaux"
       ],
       "Text": [
         "Texte"
@@ -2246,14 +2282,32 @@
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Afficher dans la barre d'état"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, non applicable"
+      ],
       "Average": [
         "Moyenne"
       ],
       "Copy": [
         "Copie"
       ],
+      "Copy formula": [
+        "Copier la formule"
+      ],
+      "Copy value": [
+        "Copier la valeur"
+      ],
       "Count": [
         "Compte"
+      ],
+      "Count numbers": [
+        "Nombre de valeurs numériques"
+      ],
+      "Detach from selection": [
+        "Désélectionner"
       ],
       "Max": [
         "Max"
@@ -2261,11 +2315,20 @@
       "Min": [
         "Min"
       ],
+      "Pin by the selection": [
+        "Épingler la sélection"
+      ],
+      "Selection summary": [
+        "Résumé de la sélection"
+      ],
       "Sum": [
         "Somme"
       ],
       "Summary": [
         "Résumé"
+      ],
+      "Unpin from selection": [
+        "Désélectionner"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2588,14 +2651,14 @@
       ]
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
-      "Add another named range": [
-        "Ajouter une autre plage nommée"
-      ],
       "Add another range": [
         "Ajouter une autre plage"
       ],
-      "Add named range": [
-        "Ajouter une plage nommée"
+      "Add another rule": [
+        "Ajouter une autre règle"
+      ],
+      "Add rule": [
+        "Ajouter une règle"
       ],
       "Allow blanks": [
         "Autoriser les cellules vides"
@@ -2712,6 +2775,28 @@
         "Titre du tableau"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Style de tableau"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Bleu"
+      ],
+      "Green": [
+        "Vert"
+      ],
+      "Grey": [
+        "Gris"
+      ],
+      "Orange": [
+        "Orange"
+      ],
+      "Plain": [
+        "Simple"
+      ]
+    },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
         "1 colonne"
@@ -2744,6 +2829,9 @@
       ],
       "Outline": [
         "Structure"
+      ],
+      "Superscript, subscript and page breaks": [
+        "Exposants, indices et sauts de page"
       ]
     },
     "Warning": {

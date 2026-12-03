@@ -87,6 +87,9 @@
       "Download apps": [
         "Transferir aplicações"
       ],
+      "Group plan invitation": [
+        "Convite de plano de grupo"
+      ],
       "High-security mode": [
         "Modo de alta segurança"
       ],
@@ -113,6 +116,12 @@
       ],
       "Mnemonic": [
         "Mnemonic"
+      ],
+      "Onboarding checklist": [
+        "Lista de verificação de integração"
+      ],
+      "One-time code": [
+        "Código de utilização única"
       ],
       "Password reminder": [
         "Lembrete da palavra-passe"
@@ -247,6 +256,9 @@
       "Add external address": [
         "Adicionar um endereço externo"
       ],
+      "Add options": [
+        "Adicionar opções"
+      ],
       "Add payment method": [
         "Adicionar método de pagamento"
       ],
@@ -361,9 +373,6 @@
       "Choose my own password": [
         "Escolher a sua palavra-passe"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Pedir o endereço ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Revindicar"
       ],
@@ -409,14 +418,8 @@
       "Connect apps and devices": [
         "Conetar aplicações e dispositivos"
       ],
-      "Connect Gmail address": [
-        "Ligar endereço do Gmail"
-      ],
       "Connect to video conferencing": [
         "Ligar à videoconferência"
-      ],
-      "Connect your email": [
-        "Ligue o seu email"
       ],
       "Connected": [
         "Ligado"
@@ -542,7 +545,7 @@
         "Eliminar a política"
       ],
       "Delete security key ${ keyName }": [
-        "Eliminar a chave de segurança ${ keyName }"
+        "Eliminar o código de segurança ${ keyName }"
       ],
       "Delete user": [
         "Eliminar utilizador"
@@ -673,6 +676,9 @@
       "Edit phone number": [
         "Editar o número de telefone"
       ],
+      "Edit security key ${ keyName }": [
+        "Edite o código de segurança ${ keyName }"
+      ],
       "Edit servers": [
         "Editar servidores"
       ],
@@ -757,9 +763,6 @@
       "Get more": [
         "Obter mais"
       ],
-      "Get more addresses": [
-        "Obter mais endereços"
-      ],
       "Get more licenses": [
         "Obter mais licenças"
       ],
@@ -798,9 +801,6 @@
       ],
       "Got it": [
         "Entendido"
-      ],
-      "Got it, connect my Gmail": [
-        "Entendido, conetar o meu Gmail"
       ],
       "Group owner": [
         "Proprietário do grupo"
@@ -886,9 +886,6 @@
       "Learn about recovery options": [
         "Saiba mais sobre as opções de recuperação"
       ],
-      "Learn how this works": [
-        "Saiba como isto funciona"
-      ],
       "Learn more": [
         "Saber mais"
       ],
@@ -973,6 +970,9 @@
       "No": [
         "Não"
       ],
+      "No, it wasn't me": [
+        "Não, não fui eu"
+      ],
       "No, thanks": [
         "Não, obrigado"
       ],
@@ -996,12 +996,6 @@
       ],
       "Or": [
         "Ou"
-      ],
-      "Or remove forwarding address": [
-        "Ou remover o endereço de encaminhamento"
-      ],
-      "Or use a different Gmail address": [
-        "Ou utilizar um endereço do Gmail diferente"
       ],
       "Organization": [
         "Organização"
@@ -1050,6 +1044,9 @@
       ],
       "Recover previous account": [
         "Recuperar conta anterior"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Pontuação de recuperação ${ score } de ${ maxScore }, ${ scoreLabel }, ver detalhes"
       ],
       "Refer a friend": [
         "Referencie um amigo"
@@ -1156,8 +1153,14 @@
       "Review changes": [
         "Rever alterações"
       ],
+      "Review options": [
+        "Opções de revisão"
+      ],
       "Review recovery options": [
         "Rever opções de recuperação"
+      ],
+      "review your active sessions": [
+        "reveja as suas sessões ativas"
       ],
       "Revoke": [
         "Revogar"
@@ -1273,11 +1276,11 @@
       "Set up account recovery": [
         "Configurar a recuperação de conta"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Configure o encaminhamento automático do Gmail"
-      ],
       "Set up email forwarding": [
         "Configurar o encaminhamento de e-mail"
+      ],
+      "Set up recovery": [
+        "Configurar recuperação"
       ],
       "Settings": [
         "Definições"
@@ -1329,9 +1332,6 @@
       ],
       "Signing in": [
         "A iniciar sessão"
-      ],
-      "Skip": [
-        "Ignorar"
       ],
       "Skip to main content": [
         "Ignorar para o conteúdo principal"
@@ -1501,9 +1501,6 @@
       "Use recovery code": [
         "Utilizar um código de recuperação"
       ],
-      "Use this Gmail address": [
-        "Utilizar este endereço do Gmail"
-      ],
       "Use your current email instead": [
         "Utilizar o seu e-mail atual"
       ],
@@ -1546,9 +1543,6 @@
       "View all reports": [
         "Ver todos os relatórios"
       ],
-      "View guide": [
-        "Ver guia"
-      ],
       "View invoice": [
         "Ver fatura"
       ],
@@ -1557,6 +1551,9 @@
       ],
       "View recovery setup details": [
         "Ver detalhes da configuração de recuperação"
+      ],
+      "View request": [
+        "Ver pedido"
       ],
       "Void": [
         "Anulada"
@@ -1578,6 +1575,9 @@
       ],
       "Yes": [
         "Sim"
+      ],
+      "Yes, it was me": [
+        "Sim, fui eu"
       ],
       "Your server will be provisioned in the next days": [
         "O seu servidor vai ser provisionado nos próximos dias"
@@ -1871,26 +1871,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Isto desligará todos os routers e clientes que utilizam este certificado."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "Inbox de ${ nameToDisplay }"
-      ],
-      "5 trackers removed": [
-        "5 rastreadores removidos"
-      ],
-      "Auto forwarded": [
-        "Reencaminhada automaticamente"
-      ],
-      "Email received": [
-        "E-mail recebido"
-      ],
-      "Encrypted": [
-        "Encriptado"
-      ],
-      "New email": [
-        "Novo e-mail"
       ]
     },
     "Assistant toggle": {
@@ -2443,11 +2423,6 @@
       ],
       "Take a tour": [
         "Visita guiada"
-      ]
-    },
-    "BYOE": {
-      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "As suas mensagens mais recentes serão importadas primeiro. As mensagens que já importou não serão copiadas novamente."
       ]
     },
     "Cancellation upsell": {
@@ -3807,9 +3782,6 @@
       "Available storage: ${ storageText }": [
         "Armazenamento disponível: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Impeça a Google de criar um perfil sobre si. O Gmail não consegue ver o que faz no ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Traga o seu e-mail, eventos do calendário e contactos de outro fornecedor."
       ],
@@ -3897,9 +3869,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Parece que a lista de contactos que está a importar já contém grupos. Reveja como esses grupos devem ser importados."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Separe as diferentes facetas da sua vida e organize a sua caixa de entrada com endereços adicionais."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Mantenha a sua equipa segura em qualquer lugar com as nossas aplicações para web, iOS, Android, Windows, Mac e Linux."
       ],
@@ -3912,9 +3881,6 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "A maior parte dos problemas pode ser resolvida em poucos minutos com os nossos guias passo a passo."
       ],
-      "No ads. No trackers": [
-        "Sem anúncios. Sem rastreadores"
-      ],
       "No one in your organization can connect to shared servers.": [
         "Ninguém na sua organização pode conectar-se a servidores partilhados."
       ],
@@ -3926,9 +3892,6 @@
       ],
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Assim que estiver desligado, já não poderá enviar ou receber e-mails como ${ address.Email } no ${ BRAND_NAME }. Os e-mails enviados para este endereço continuarão a chegar ao Gmail, mas não ao ${ MAIL_APP_NAME }."
-      ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Leia, responda e mantenha-se a par do Gmail a partir do ${ MAIL_APP_NAME }"
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Configure contas para todos os utilizadores e convide-os a aderir à ${ BRAND_NAME }."
@@ -3944,13 +3907,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Isto pode acontecer se as permissões tiverem sido removidas ou se a sua palavra-passe tiver sido alterada."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Para ligar um endereço Gmail diferente, remova os endereços Gmail adicionais que reencaminham para ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Para ligar até ${ MAX_SYNC_PAID_USER } endereço Gmail, atualize para o plano ${ planName }.",
-        "Para ligar até ${ MAX_SYNC_PAID_USER } endereços Gmail, atualize para o plano ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Para continuar a receber e a enviar mensagens do Gmail no ${ BRAND_NAME }, volte a ligar a sua conta."
@@ -3985,20 +3941,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Iremos colocar as importações em pausa aos 80% de armazenamento para reservar espaço para novas mensagens."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "Iremos importar os seus e-mails antigos e sincronizar novas mensagens do Gmail a partir de agora"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Começámos a importar os seus e-mails do Gmail. Avisá-lo-emos quando estiver concluído."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Lamentamos vê-lo partir. Se tiver um momento, gostaríamos muito de saber por que motivo pretende cancelar. O seu feedback ajuda-nos a tornar o ${ BRAND_NAME } melhor para todos."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Já tem um endereço Gmail encaminhado para o ${ MAIL_APP_NAME }. Ligue-o abaixo para enviar e receber mensagens diretamente no ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Já tem endereços do Gmail a encaminhar para o ${ MAIL_APP_NAME }. Ligue um em baixo para enviar e receber mensagens diretamente a partir do ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Pode importar eventos em formato iCal (ficheiro ICS). O ficheiro deve ter um tamanho máximo de ${ MAX_IMPORT_FILE_SIZE_STRING } e ter até ${ MAX_IMPORT_EVENTS_STRING } eventos. Se o seu ficheiro for maior, divida-o."
@@ -4015,10 +3962,6 @@
       "You can reconnect this address at any time.": [
         "Pode voltar a ligar este endereço a qualquer momento."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Está a reencaminhar ${ numAddressesOrSync } endereço Gmail para o ${ MAIL_APP_NAME }.",
-        "Está a encaminhar ${ numAddressesOrSync } endereços Gmail para o ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Ligou ${ MAX_SYNC_PAID_USER } endereço Gmail. Para adicionar outro, desative primeiro uma das contas ligadas.",
         "Ligou ${ MAX_SYNC_PAID_USER } endereços Gmail. Para adicionar outro, desative primeiro uma das contas ligadas."
@@ -4031,14 +3974,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "A sua conta gratuita do ${ MAIL_APP_NAME } tem armazenamento limitado, pelo que apenas iremos importar os seus e-mails mais recentes do Gmail."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "O seu plano suporta ${ MAX_SYNC_FREE_USER } endereço Gmail.",
-        "O seu plano suporta ${ MAX_SYNC_FREE_USER } endereços Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "O seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço Gmail",
-        "O seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços Gmail"
       ]
     },
     "description": {
@@ -4936,9 +4871,6 @@
       "Address could not be added.": [
         "O endereço não pôde ser adicionado."
       ],
-      "Address is already added to your account": [
-        "Endereço já adicionado à sua conta"
-      ],
       "Address primary private key not found": [
         "Chave privada primária do endereço não encontrada"
       ],
@@ -5146,9 +5078,6 @@
       "No contacts found to import": [
         "Não foi encontrado nenhum contacto para importação."
       ],
-      "No drive found to import": [
-        "Nenhuma unidade encontrada para importar"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Não foram encontrados e-mails para importar - a conta não tem uma caixa de entrada"
       ],
@@ -5193,9 +5122,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Os pagamentos não estão atualmente disponíveis. Tente novamente mais tarde."
-      ],
-      "Permissions request failed.": [
-        "Erro no pedido de permissões"
       ],
       "Please add a payment method before reactivating your subscription": [
         "Adicione um método de pagamento antes de reativar a sua subscrição"
@@ -5329,12 +5255,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Alguns dos nomes das suas etiquetas excedem o limite máximo de carateres do ${ MAIL_APP_NAME }. Personalize a importação para editar esses nomes."
-      ],
-      "Something went wrong while converting the address": [
-        "Ocorreu um erro ao converter o endereço"
-      ],
-      "Something went wrong while creating the address": [
-        "Ocorreu um erro ao criar o endereço"
       ],
       "Something went wrong while fetching available domains": [
         "Ocorreu um erro ao obter os domínios disponíveis"
@@ -5899,7 +5819,7 @@
         "Crie e gira os membros da família e atribua-lhes espaço de armazenamento partilhado entre ${ DRIVE_APP_NAME } e ${ MAIL_APP_NAME }."
       ],
       "Create and manage family members.": [
-        "Crie e gerencie os membros da família."
+        "Crie e administre os membros da família."
       ],
       "If the user already has a ${ MAIL_APP_NAME } address, enter it here. Otherwise they need to create an account first.": [
         "Se o utilizador já tiver um endereço ${ MAIL_APP_NAME }, introduza-o aqui. Caso contrário, é necessário criar uma conta primeiro."
@@ -6144,13 +6064,25 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
+        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
       ],
       "Something went wrong registering your security key. Please try again.": [
         "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
+      ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+      ],
+      "This security key is already registered to your account.": [
+        "Este código de segurança já está registado para a sua conta."
+      ],
+      "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
+        "O seu dispositivo não conseguiu concluir o pedido do código de segurança. Tente novamente, ou registe o código a partir de outro dispositivo."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
@@ -6167,13 +6099,16 @@
         "Tem a certeza que deseja eliminar a chave de segurança ${ name }?"
       ],
       "Enter your PIN each time you use your security key with ${ BRAND_NAME }, when the key supports it. This only applies to keys that have a PIN set up.": [
-        "Insira o seu CÓDIGO de cada vez que utiliza a sua chave de segurança com o ${ BRAND_NAME }, quando a chave o suportar. Isto aplica-se apenas às chaves que têm um CÓDIGO configurado."
+        "Insira o seu CÓDIGO de cada vez que utiliza o seu código de segurança com o ${ BRAND_NAME }, quando o código o suportar. Isto aplica-se apenas aos códigos que têm um CÓDIGO configurado."
       ],
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
+        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
       ],
       "Insert your security key into your device.": [
         "Insira a sua chave de segurança no seu dispositivo."
+      ],
+      "PIN requirement for security keys disabled": [
+        "Requisito de CÓDIGO para os códigos de segurança desativado"
       ],
       "PIN requirement for security keys enabled": [
         "CÓDIGO necessário para os códigos de segurança ativado"
@@ -6193,12 +6128,18 @@
       "This will delete all security keys linked to your account.": [
         "Esta ação elimina todas as chaves de segurança associadas à sua conta."
       ],
+      "Touch your security key to continue.": [
+        "Toque no seu código de segurança para continuar."
+      ],
+      "Use this device's fingerprint, face, PIN or screen lock": [
+        "Utilize a impressão digital, o rosto, o CÓDIGO ou o bloqueio de ecrã deste dispositivo"
+      ],
       "Verify your identity with a physical U2F or FIDO2 security key": [
         "Verifique a sua identidade com uma chave de segurança física U2F ou FIDO2."
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
-        "Atingiu o máximo de ${ maxSecurityKeyLength } chave de segurança.",
-        "Atingiu o máximo de ${ maxSecurityKeyLength } chaves de segurança."
+        "Atingiu o máximo de ${ maxSecurityKeyLength } código de segurança.",
+        "Atingiu o máximo de ${ maxSecurityKeyLength } códigos de segurança."
       ],
       "Your two-factor authentication key is ready to use.": [
         "A sua chave de autenticação de dois fatores está pronta para a sua utilização."
@@ -6364,17 +6305,6 @@
         "Muitos problemas podem ser resolvidos rapidamente com os nossos guias de ajuda. Se precisar de mais apoio ao cliente, a nossa equipa está aqui para ajudar."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Encaminhe automaticamente"
-      ],
-      "Gmail messages to your inbox": [
-        "mensagens do Gmail para a sua caixa de entrada"
-      ],
-      "Sign in with Google": [
-        "Iniciar sessão com o Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "Já tem uma conta? ${ signIn }"
@@ -6427,13 +6357,16 @@
         "Gerir utilizadores e grupos, atribuir cargos e alocar licenças aos membros."
       ],
       "Manages security settings and can view all event logs and user details.": [
-        "Gere as definições de segurança e pode ver todos os registos de eventos e detalhes dos utilizadores."
+        "Gira as definições de segurança e pode ver todos os registos de eventos e detalhes do utilizador."
       ],
       "Roles and permissions": [
         "Cargos e permissões"
       ]
     },
     "Header": {
+      "App": [
+        "Aplicação"
+      ],
       "Best deal": [
         "Melhor oferta"
       ],
@@ -6454,9 +6387,6 @@
       ],
       "Event": [
         "Evento"
-      ],
-      "Good to know before you connect": [
-        "É bom saber antes de você ligar"
       ],
       "IP address": [
         "Endereço IP"
@@ -6506,6 +6436,9 @@
       "Status": [
         "Estado"
       ],
+      "Time": [
+        "Hora"
+      ],
       "User": [
         "Utilizador"
       ],
@@ -6528,9 +6461,6 @@
       ],
       "Status": [
         "Estado"
-      ],
-      "Username": [
-        "Utilizador"
       ]
     },
     "Header for domain modal": {
@@ -6586,6 +6516,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Aplicações de ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -7179,9 +7112,6 @@
       "**${ email }** won't be able to reset their password with this request. Are you sure?": [
         "**${ email }** não poderá redefinir a sua palavra-passe com este pedido. Tem a certeza?"
       ],
-      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
-        "**${ emailAddress }** também é utilizado para iniciar a sessão numa conta separada ${ BRAND_NAME }, fora do ${ MAIL_APP_NAME }."
-      ],
       "**Enable automatic backups** for peace of mind": [
         "**Ativar cópias de segurança automáticas** para maior tranquilidade"
       ],
@@ -7371,7 +7301,7 @@
         "Permitir o início de sessão por código QR permitir-lhe-á iniciar sessão digitalizando um código QR se se esquecer da sua palavra-passe. Tudo o que precisa é de ter a sessão iniciada num serviço da ${ BRAND_NAME } noutro dispositivo."
       ],
       "Allowing the password reset from the settings lets you to change your password if you’ve lost it, but are still signed in to ${ BRAND_NAME }.": [
-        "Permitir a reposição da palavra-passe a partir das definições permite-lhe alterar a sua palavra-passe se a perder, mas ainda tiver sessão iniciada na ${ BRAND_NAME }."
+        "Permitir a reposição da palavra-passe a partir das definições permite-lhe alterar a sua palavra-passe se a perdeu, mas ainda está autenticado(a) na ${ BRAND_NAME }."
       ],
       "Already allocated": [
         "Já foi alocado"
@@ -8033,9 +7963,6 @@
       "here": [
         "aqui"
       ],
-      "Here's what happens when you continue:": [
-        "Eis o que acontece quando continuar:"
-      ],
       "High Priority": [
         "Prioridade alta"
       ],
@@ -8126,6 +8053,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importando os seus dados de ${ fromEmail } para ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "A importar os seus dados de ${ fromEmail }."
       ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "No passo seguinte, poderá efetuar um depósito utilizando um endereço Bitcoin."
@@ -8242,6 +8172,9 @@
       "Live chat": [
         "Chat ao vivo"
       ],
+      "Load history is still being collected.": [
+        "O histórico de carga ainda está a ser obtido."
+      ],
       "Loading": [
         "A carregar"
       ],
@@ -8266,6 +8199,9 @@
       "Low Priority": [
         "Prioridade baixa"
       ],
+      "macOS": [
+        "macOS"
+      ],
       "Major email services may reject or filter your emails to spam if SPF/DKIM/DMARC are missing or not set up properly.": [
         "Os principais serviços de e-mail podem rejeitar ou filtrar os seus e-mails e considerá-los como spam, se os registos SPF/DKIM/DMARC estiverem ausentes ou não estiverem configurados corretamente."
       ],
@@ -8282,7 +8218,7 @@
         "Gerir grupos no seu fornecedor de identidade"
       ],
       "Manage which ${ BRAND_NAME } applications the members of your organization can access. If disabled, only administrators will have access.": [
-        "Gere quais aplicações da ${ BRAND_NAME } os membros da sua organização podem aceder. Se desativado, apenas os administradores terão acesso."
+        "Gira quais as aplicações ${ BRAND_NAME } a que os membros da sua organização podem aceder. Se estiver desativado, apenas os administradores terão acesso."
       ],
       "Manage which features the members of your organization can access.": [
         "Gerir a quais funcionalidades os membros da sua organização podem aceder."
@@ -8353,9 +8289,6 @@
       "Next billing date": [
         "Próxima data de faturação"
       ],
-      "No addresses exist": [
-        "Não existem endereços"
-      ],
       "No countries enabled": [
         "Nenhum país ativado"
       ],
@@ -8379,9 +8312,6 @@
       ],
       "No single sign-on": [
         "Sem autenticação única (SSO)"
-      ],
-      "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Nada muda na sua outra conta ${ BRAND_NAME }."
       ],
       "Number of dedicated servers in the organization": [
         "Número de servidores dedicados na organização"
@@ -8751,6 +8681,9 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Inicie sessão no ${ MAIL_APP_NAME } para ativar o seu endereço."
       ],
+      "Sign-in approved": [
+        "Autenticação aprovada"
+      ],
       "Sign-in complete": [
         "Início de sessão concluído"
       ],
@@ -8764,7 +8697,7 @@
         "Encaminhado de forma inteligente através de: ${ joinedCountries }."
       ],
       "Some ${ BRAND_NAME } apps may not support security keys yet. If you turn off authenticator app 2FA, you may not be able to sign in to those apps.": [
-        "Algumas aplicações da ${ BRAND_NAME } podem ainda não suportar chaves de segurança. Se desativar a 2FA por aplicação de autenticação, poderá não conseguir iniciar sessão nessas aplicações."
+        "Algumas aplicações da ${ BRAND_NAME } podem ainda não suportar as chaves de segurança. Se desativar a aplicação de autenticação 2FA, poderá não conseguir iniciar a sessão nessas aplicações."
       ],
       "Some keys successfully reactivated": [
         "Algumas chaves foram reativadas."
@@ -8985,7 +8918,7 @@
         "Isto recusará o acesso a **${ email }**. Tem a certeza de que quer continuar?"
       ],
       "This will disable two-factor authentication, including both the authenticator app and security key methods.": [
-        "Isto desativará a autenticação de dois fatores, incluindo os métodos de autenticação e as chaves de segurança."
+        "Isto desativará a autenticação de dois fatores, incluindo os métodos de autenticação e os códigos de segurança."
       ],
       "This will disable your current recovery phrase. You won't be able to use it to access your account or decrypt your data.": [
         "Isto irá desativar a sua frase de recuperação atual. Não será possível utilizá-la para aceder à sua conta ou desencriptar os seus dados."
@@ -9086,9 +9019,6 @@
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Para proteger a sua conexão de internet, Transfere e instale a aplicação ${ VPN_APP_NAME } no seu dispositivo e ligar-se a um servidor."
       ],
-      "Today": [
-        "Hoje"
-      ],
       "Top up your account with credits that you can use to subscribe to a new plan or renew your current plan. You get one credit for every ${ i18nCurrency } spent.": [
         "Recarregue a sua conta com créditos que poderá utilizar para subscrever um novo plano ou renovar o plano atual. Recebe um crédito por cada ${ i18nCurrency } gasto."
       ],
@@ -9136,6 +9066,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "ID único gerado pelo seu fornecedor de identidade, geralmente na forma de um URL que contém o nome do fornecedor de identidade (por exemplo, https://idp.exemplo.pt/XXXXX)."
+      ],
+      "Unknown app": [
+        "Aplicação desconhecida"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "A não ser que termine a sessão ou altere a palavra-passe da conta, a sessão permanecerá ativa. As sessões expiram após 60 dias de inatividade."
@@ -9194,8 +9127,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Utilize um método de recuperação para desativar os seus métodos de autenticação de dois fatores."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Utilize vários endereços de e-mail com o ${ MAIL_APP_NAME }. Adicione um novo endereço da ${ BRAND_NAME } ou ligue outra conta de e-mail para gerir tudo a partir de uma caixa de entrada."
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Use um e-mail existente ou crie um endereço ${ protonDomain } gratuito."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Utilize o melhor servidor de acordo com a carga atual e a posição: ${ formattedBestServerName }"
@@ -9238,6 +9171,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "O número da versão foi copiado para a área de transferência."
+      ],
+      "View request": [
+        "Ver pedido"
       ],
       "View VPN session details for your organization.": [
         "Consultar detalhes da sessão VPN da sua organização."
@@ -9430,7 +9366,7 @@
         "Também pode combinar calendários importados com calendários existentes de ${ BRAND_NAME }."
       ],
       "You can change storage allocation at **Users and addresses**": [
-        "Pode alterar a atribuição de armazenamento em **Utilizadores e endereços**"
+        "Pode alterar a alocação de armazenamento em **Utilizadores e endereços**"
       ],
       "You can change this anytime in ${ settingsLink }.": [
         "Pode alterar isto a qualquer momento em ${ settingsLink }."
@@ -9558,7 +9494,7 @@
         "Precisará de um endereço da ${ BRAND_NAME } para utilizar o ${ MAIL_APP_NAME } e ${ CALENDAR_APP_NAME }"
       ],
       "You will not be asked for a one-time code or a security key.": [
-        "Não lhe será pedido um código único ou uma chave de segurança."
+        "Não lhe será pedido um código único ou um código de segurança."
       ],
       "You will regain complete or partial access to your encrypted data.": [
         "Irá recuperar o acesso completo ou parcial aos seus dados encriptados."
@@ -9574,9 +9510,6 @@
       ],
       "You won’t be able to recover locked data using your downloaded recovery files. This will also disable device-based recovery.": [
         "Não será possível recuperar dados bloqueados utilizando os seus ficheiros de recuperação transferidos. Isto também irá desativar a recuperação a partir de dispositivos fiáveis."
-      ],
-      "You'll choose a new username": [
-        "Irá escolher um novo nome de utilizador"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Receberá o crédito de recompensa 1 mês após o seu amigo subscrever um plano anual e 2 meses após subscrever um plano mensal."
@@ -9657,9 +9590,6 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "O seu período de testes gratuito termina em ${ daysRemainingText }. ${ subscribeLink } antes de ${ trialEndsOnFormatted } para manter os seus benefícios do ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
-      ],
-      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
-        "O seu Gmail liga a este endereço ${ MAIL_APP_NAME }"
       ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "As suas informações estão seguras connosco. Só entraremos em contacto quando tal for necessário para fornecer os nossos serviços."
@@ -9953,12 +9883,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Temporariamente indisponível. Tente mais tarde.)"
       ],
-      "0 of 1 email address available": [
-        "0 de 1 endereço de e-mail disponível"
-      ],
-      "1 of 1 email address available": [
-        "1 de 1 endereço de e-mail disponível"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Aceda ao ${ PASS_APP_NAME } de forma segura a partir do terminal, ideal para scripting, automação e fluxos de trabalho de desenvolvimento."
       ],
@@ -10094,6 +10018,9 @@
       "BTC amount": [
         "Montante em BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Autenticador 2FA integrado"
+      ],
       "Calendar": [
         "Calendário"
       ],
@@ -10198,6 +10125,9 @@
       ],
       "Current email": [
         "E-mail atual"
+      ],
+      "Current load": [
+        "Carga atual"
       ],
       "Custom domain": [
         "Domínio personalizado"
@@ -10401,9 +10331,6 @@
       "Import to:": [
         "Importar para:"
       ],
-      "Import your emails": [
-        "Importar os seus e-mails"
-      ],
       "Include application logs in bug report": [
         "Incluir os registos de aplicação no relatório de erro"
       ],
@@ -10449,8 +10376,14 @@
       "Last name": [
         "Apelido"
       ],
+      "Let our AI help with this request": [
+        "Deixe que a nossa AI ajude com este pedido"
+      ],
       "Level for NetShield blocker filtering": [
         "Nível de filtragem do bloqueador NetShield"
+      ],
+      "Load of ${ ip }": [
+        "Carga de ${ ip }"
       ],
       "Login restrictions": [
         "Restrições de autenticação"
@@ -10731,9 +10664,6 @@
       "Select an identity provider to start": [
         "Selecione um fornecedor de identidade para começar"
       ],
-      "Select which Gmail address to connect": [
-        "Selecione o endereço do Gmail que deseja ligar"
-      ],
       "Send crash reports": [
         "Enviar relatórios de erro fatal"
       ],
@@ -10953,12 +10883,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Para"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "${ byoeAddressesAvailableCount } de ${ maxBYOEAddresses } endereço de e-mail disponível",
-        "${ byoeAddressesAvailableCount } de ${ maxBYOEAddresses } endereços de e-mail disponíveis"
       ]
     },
     "Label for adding a new custom domain": {
@@ -11339,7 +11263,7 @@
         "Segundo fator ativado (aplicação de autenticação)"
       ],
       "Second factor enabled (security key)": [
-        "Segundo fator ativado (chave de segurança)"
+        "Segundo fator ativado (código de segurança)"
       ],
       "Sign in blocked (due to abuse)": [
         "Início de sessão bloqueado (devido a abuso)"
@@ -11396,11 +11320,13 @@
       "5x Plus usage": [
         "5x mais utilização Plus"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Acesso à API, com um crédito de ${ credit } por mês"
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API, com ${ credits } crédito por mês",
+        "Acesso à API, com ${ credits } créditos por mês"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Acesso à API, com um crédito de ${ credit } por mês por utilizador"
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por utilizador",
+        "Acesso à API, com ${ credits } créditos por mês por utilizador"
       ],
       "Everything in Basic, and:": [
         "Tudo o que está incluído no plano Básico, e:"
@@ -12185,7 +12111,7 @@
         "Acordo de tratamento de dados do RGPD"
       ],
       "Generate emails with a prompt": [
-        "Gere e-mails com um prompt"
+        "Gerar ''e-mails'' com uma instrução"
       ],
       "Group management (coming soon)": [
         "Gestão de grupos (em breve)"
@@ -12346,6 +12272,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Pastas, etiquetas e filtros ilimitados"
+      ],
+      "Unlimited items": [
+        "Itens ilimitados"
       ],
       "Unlimited labels": [
         "Etiquetas ilimitadas"
@@ -13995,6 +13924,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ocorreu algo de errado. A verificação de ${ IDEAL_WERO_BRAND_NAME } falhou."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Ocorreu um erro. A verificação do Google Pay falhou."
       ]
@@ -14466,11 +14398,17 @@
       "Check your access to your recovery options": [
         "Verifique o seu acesso às suas opções de recuperação"
       ],
+      "Complete recovery setup": [
+        "Configuração de recuperação completa"
+      ],
       "Critical": [
         "Crítico"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "Não perca o acesso à sua conta do ${ BRAND_NAME }"
+      ],
+      "Excellent recovery setup": [
+        "Configuração de recuperação excelente"
       ],
       "How you increased your account protection": [
         "Como aumentou a proteção da sua conta"
@@ -14478,8 +14416,14 @@
       "Inactive recovery options": [
         "Opções de recuperação inativas"
       ],
+      "Incomplete recovery setup": [
+        "Configuração de recuperação incompleta"
+      ],
       "Maximum": [
         "Máximo"
+      ],
+      "No recovery options": [
+        "Sem opções de recuperação"
       ],
       "Partial": [
         "Parcial"
@@ -14496,11 +14440,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Pontuação: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Configuração de recuperação sólida"
+      ],
       "Strong": [
         "Forte"
       ],
       "Take precautions to avoid losing access": [
         "Tome precauções para evitar perder o acesso"
+      ],
+      "Unsafe recovery setup": [
+        "Configuração de recuperação insegura"
       ],
       "Weak": [
         "Fraca"
@@ -15238,9 +15188,6 @@
       ],
       "Something went wrong": [
         "Ocorreu um erro"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "O endereço de e-mail **${ email }** já existe como utilizador do ${ BRAND_NAME } . Introduza o endereço de e-mail de um utilizador do seu fornecedor de identidade."
       ]
     },
     "saml: Info": {
@@ -15862,7 +15809,7 @@
         "24 meses"
       ],
       "Free": [
-        "Free"
+        "Gratuito"
       ]
     },
     "Signup label": {
@@ -16651,6 +16598,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store, depois selecione ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Para Google Play: inicie a sessão na sua conta da Play Store, depois pressione ${ subscriptions }."
+      ],
       "Got it": [
         "Entendido"
       ],
@@ -16663,6 +16616,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gere a sua subscrição em ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Controle as suas subscrições na Google Play e Apple App Store"
+      ],
       "Subscriptions": [
         "Subscrições"
       ],
@@ -16671,6 +16627,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "O seu plano foi adquirido através de uma aplicação iOS. Por isso, para fazer alterações ao seu plano ou atualizar os seus dados de pagamento, terá de ir à Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Os seus planos foram adquiridos através das aplicações Android e iOS. Por isso, para efetuar alterações aos seus planos ou atualizar os seus dados de pagamento, terá de aceder à loja que utilizou para cada plano."
       ]
     },
     "subscription downgrading info": {
@@ -17034,9 +16993,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Além disso, no caso de que se esquece de efetuar um pagamento manual e o pagamento automático estiver desativado para todos os métodos de pagamento, poderemos alterar a sua subscrição da sua conta automaticamente, o que implicará a perda de muitas funcionalidades."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "O nosso sistema deixará de lhe cobrar automaticamente através deste método de pagamento, mas a sua subscrição continuará a ser renovada no final do ciclo de faturação. Se pretender alterar a sua subscrição, terá de o fazer antes do final do período de faturação. Não podemos alterar a sua subscrição automaticamente porque, se tiver ultrapassado a quota de armazenamento do plano gratuito ou se estiver a utilizar outras funcionalidades pagas, não podemos eliminar automaticamente ficheiros, e-mails ou outros dados por si. Se desativar o pagamento automático, lembre-se de pagar a sua próxima fatura de subscrição antes da data de vencimento para evitar a suspensão da conta."
       ]
     },
     "Subscription saving": {
@@ -17709,9 +17665,6 @@
       "Amount due": [
         "Quantia devida"
       ],
-      "An address for each role": [
-        "Um endereço para cada função"
-      ],
       "App": [
         "Aplicação"
       ],
@@ -17742,6 +17695,9 @@
       "Are you sure?": [
         "Tem a certeza?"
       ],
+      "Are you trying to sign in?": [
+        "Está a tentar registar-se"
+      ],
       "Ask your emergency contacts for help": [
         "Peça ajuda aos seus contactos de emergência"
       ],
@@ -17756,9 +17712,6 @@
       ],
       "Block trackers and malware": [
         "Bloqueie rastreadores e malware"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Traga o seu Gmail para o ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Consegue aceder à sua sessão no navegador?"
@@ -17828,9 +17781,6 @@
       ],
       "Confirm": [
         "Confirmar"
-      ],
-      "Connect a Gmail address": [
-        "Ligar um endereço do Gmail"
       ],
       "Connect apps and devices": [
         "Conetar aplicações e dispositivos"
@@ -18008,6 +17958,9 @@
       "Deny password reset?": [
         "Negar redefinição da palavra-passe?"
       ],
+      "Deploy via PowerShell": [
+        "Implementar vis PowerShell"
+      ],
       "Description": [
         "Descrição"
       ],
@@ -18100,6 +18053,9 @@
       ],
       "Edit servers": [
         "Editar servidores"
+      ],
+      "Edit service account": [
+        "Editar conta de serviço"
       ],
       "Edit the list of servers of the gateway": [
         "Editar a lista de servidores da porta de entrada"
@@ -18224,6 +18180,9 @@
       ],
       "Help center": [
         "Centro de ajuda"
+      ],
+      "Help shape ${ BRAND_NAME }'s admin experience": [
+        "Ajude a moldar a experiência de administração de ${ BRAND_NAME }"
       ],
       "Helping activists in Hong Kong": [
         "Ajudar ativistas em Hong Kong"
@@ -18478,9 +18437,6 @@
       "Remove email": [
         "Remover e-mail"
       ],
-      "Remove forwarding address": [
-        "Remover endereço de encaminhamento"
-      ],
       "Remove recovery phone number": [
         "Remover número de telefone de recuperação"
       ],
@@ -18492,6 +18448,9 @@
       ],
       "Remove user?": [
         "Remover utilizador?"
+      ],
+      "Remove via MDM": [
+        "Remover via MDM"
       ],
       "Rename the gateway": [
         "Renomear a porta de entrada"
@@ -18556,9 +18515,6 @@
       "Select contact group": [
         "Seleccionar grupo de contactos"
       ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Enviar e receber emails Gmail usando o ${ MAIL_APP_NAME }"
-      ],
       "Send email reminders?": [
         "Enviar lembretes por e-mail?"
       ],
@@ -18618,6 +18574,9 @@
       ],
       "Sign out": [
         "Terminar sessão"
+      ],
+      "Sign-in blocked": [
+        "Autenticação bloqueada"
       ],
       "Sign-in protection": [
         "Proteção de autenticação"
@@ -19578,7 +19537,7 @@
         "Gerir utilizadores e grupos, atribuir cargos e alocar licenças aos membros."
       ],
       "Manages security settings and can view all event logs and user details.": [
-        "Gere as definições de segurança e pode ver todos os registos de eventos e detalhes dos utilizadores."
+        "Gira as definições de segurança e pode ver todos os registos de eventos e detalhes do utilizador."
       ],
       "Name": [
         "Nome"
@@ -19646,7 +19605,7 @@
         "Utilizador SSO do seu fornecedor de identidade"
       ],
       "User has enabled two-factor authentication with a security key.": [
-        "O utilizador ativou a autenticação de dois fatores com uma chave de segurança."
+        "O utilizador ativou a autenticação de dois fatores com um código de segurança."
       ],
       "User has enabled two-factor authentication with an authenticator app and a security key.": [
         "O utilizador ativou a autenticação de dois fatores com uma aplicação de autenticação e uma chave de segurança."

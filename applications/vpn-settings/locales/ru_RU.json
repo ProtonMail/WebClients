@@ -199,9 +199,6 @@
       "Choose my own password": [
         "Задать собственный пароль"
       ],
-      "Claim ${ BRAND_NAME } address": [
-        "Получить адрес ${ BRAND_NAME }"
-      ],
       "Claim it": [
         "Получить его"
       ],
@@ -247,14 +244,8 @@
       "Connect apps and devices": [
         "Подключить приложения и устройства"
       ],
-      "Connect Gmail address": [
-        "Подключить адрес Gmail"
-      ],
       "Connect to video conferencing": [
         "Подключайтесь к видеоконференциям"
-      ],
-      "Connect your email": [
-        "Подключить электронную почту"
       ],
       "Connected": [
         "Подключено"
@@ -574,9 +565,6 @@
       "Get more": [
         "Получить ещё"
       ],
-      "Get more addresses": [
-        "Получить больше адресов"
-      ],
       "Get more licenses": [
         "Получите больше лицензий"
       ],
@@ -795,12 +783,6 @@
       ],
       "Or": [
         "Или"
-      ],
-      "Or remove forwarding address": [
-        "Или удалите адрес пересылки"
-      ],
-      "Or use a different Gmail address": [
-        "Или использовать другой адрес Gmail"
       ],
       "Organization": [
         "Организация"
@@ -1060,9 +1042,6 @@
       "Set up account recovery": [
         "Настроить восстановление аккаунта"
       ],
-      "Set up auto-forwarding from Gmail": [
-        "Настройте автоматическую переадресацию из Gmail"
-      ],
       "Set up email forwarding": [
         "Настройка пересылки писем"
       ],
@@ -1113,9 +1092,6 @@
       ],
       "Signing in": [
         "Выполняется вход"
-      ],
-      "Skip": [
-        "Пропустить"
       ],
       "Skip to main content": [
         "Перейти к основному содержимому"
@@ -1258,9 +1234,6 @@
       "Use recovery code": [
         "Использовать код восстановлени"
       ],
-      "Use this Gmail address": [
-        "Использовать этот адрес Gmail"
-      ],
       "Use your current email instead": [
         "Вместо этого используйте свой текущий адрес электронной почты"
       ],
@@ -1329,6 +1302,9 @@
       ],
       "Yes": [
         "Да"
+      ],
+      "Yes, it was me": [
+        "Да, это я"
       ],
       "Your server will be provisioned in the next days": [
         "Ваш сервер будет предоставлен в ближайшие дни"
@@ -1626,26 +1602,6 @@
     "Alter": {
       "This will disconnect all the routers and clients using this certificate.": [
         "Это приведет к отключению всех маршрутизаторов и клиентов, использующих данный сертификат."
-      ]
-    },
-    "Animation": {
-      "${ nameToDisplay }'s inbox": [
-        "${ nameToDisplay } - входящие"
-      ],
-      "5 trackers removed": [
-        "Удалено 5 трекеров"
-      ],
-      "Auto forwarded": [
-        "Автоматически переслано"
-      ],
-      "Email received": [
-        "Получено письмо"
-      ],
-      "Encrypted": [
-        "Зашифровано"
-      ],
-      "New email": [
-        "Новое письмо"
       ]
     },
     "Assistant toggle": {
@@ -2238,8 +2194,17 @@
         "Промежуточный итог за ${ cycle } месяцев",
         "Промежуточный итог за ${ cycle } месяца"
       ],
+      "Summary": [
+        "Сводка"
+      ],
       "Total": [
         "Итого"
+      ],
+      "Total for ${ cycle } month": [
+        "Итого за ${ cycle } месяц",
+        "Итого за ${ cycle } месяца",
+        "Итого за ${ cycle } месяцев",
+        "Итого за ${ cycle } месяца"
       ]
     },
     "claimed address": {
@@ -3483,9 +3448,6 @@
       "Available storage: ${ storageText }": [
         "Доступный объем хранилища: ${ storageText }"
       ],
-      "Block Google's ability to profile you. Gmail can't see what you do in ${ MAIL_APP_NAME }": [
-        "Заблокируйте возможность Google составлять ваш профиль. Gmail не увидит, что вы делаете в ${ MAIL_APP_NAME }"
-      ],
       "Bring over your email, calendar events, and contacts from another provider.": [
         "Перенесите свои электронные письма, события календаря и контакты от другого провайдера."
       ],
@@ -3573,9 +3535,6 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Похоже, что список контактов, который вы импортируете, содержит группы. Пожалуйста, уточните, как их нужно импортировать."
       ],
-      "Keep different parts of your life separate and your inbox organized with additional addresses.": [
-        "Разделите разные части своей жизни и упорядочьте свой почтовый ящик с помощью дополнительных адресов."
-      ],
       "Keep your team secure on the go with our apps for web, iOS, Android, Windows, Mac, and Linux.": [
         "Обеспечьте безопасность вашей команды в пути с помощью наших приложений для веб-интерфейса, iOS, Android, Windows, Mac и Linux."
       ],
@@ -3600,9 +3559,6 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "После отключения вы больше не сможете отправлять или получать электронные письма с адреса ${ address.Email } в ${ BRAND_NAME }. Электронные письма, отправленные на этот адрес, по-прежнему будут приходить в Gmail, но не в ${ MAIL_APP_NAME }."
       ],
-      "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
-        "Читайте, отвечайте и управляйте почтой Gmail прямо из ${ MAIL_APP_NAME }"
-      ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
         "Настроить аккаунты для всех пользователей и пригласить их присоединиться к ${ BRAND_NAME }."
       ],
@@ -3617,15 +3573,6 @@
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Это могло произойти, если были отозваны разрешения или изменился ваш пароль."
-      ],
-      "To connect a different Gmail address, remove extra Gmail addresses forwarding to ${ BRAND_NAME }.": [
-        "Чтобы подключить другой адрес Gmail, удалите дополнительные адреса Gmail, выполняющие пересылку на ${ BRAND_NAME }."
-      ],
-      "To connect up to ${ MAX_SYNC_PAID_USER } Gmail address, upgrade to ${ planName }.": [
-        "Чтобы подключить до ${ MAX_SYNC_PAID_USER } адреса Gmail, улучшите тариф до ${ planName }.",
-        "Чтобы подключить до ${ MAX_SYNC_PAID_USER } адресов Gmail, улучшите тариф до ${ planName }.",
-        "Чтобы подключить до ${ MAX_SYNC_PAID_USER } адресов Gmail, улучшите тариф до ${ planName }.",
-        "Чтобы подключить до ${ MAX_SYNC_PAID_USER } адресов Gmail, улучшите тариф до ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
         "Чтобы продолжить получать и отправлять сообщения Gmail в ${ BRAND_NAME }, пожалуйста, переподключите свой аккаунт."
@@ -3660,20 +3607,11 @@
       "We will pause imports at 80% storage to reserve space for new messages.": [
         "Мы приостановим импорт при заполнении хранилища на 80%, чтобы зарезервировать место для новых сообщений."
       ],
-      "We'll import your old emails and sync new messages from Gmail going forward": [
-        "В дальнейшем мы импортируем ваши старые электронные письма и синхронизируем новые сообщения из Gmail"
-      ],
       "We've started importing your emails from Gmail. We'll let you know when it's done.": [
         "Мы начали импорт ваших писем из Gmail. Мы сообщим вам, когда он завершится."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Нам жаль, что вы уходите. Если у вас есть минутка, мы были бы очень признательны, если бы вы рассказали, почему хотите отменить подписку. Ваша обратная связь помогает нам сделать ${ BRAND_NAME } лучше для всех."
-      ],
-      "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "У вас уже настроена пересылка с адреса Gmail в ${ MAIL_APP_NAME }. Подключите его ниже, чтобы отправлять и получать электронные письма непосредственно из ${ MAIL_APP_NAME }."
-      ],
-      "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "У вас уже настроена пересылка с адресов Gmail в ${ MAIL_APP_NAME }. Подключите один из них ниже, чтобы отправлять и получать электронные письма непосредственно из ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Вы можете импортировать события в формате iCal (ICS файл). Размер файла не должен быть более ${ MAX_IMPORT_FILE_SIZE_STRING } и иметь не более ${ MAX_IMPORT_EVENTS_STRING } событий. Если ваш файл больше, разделите его на меньшие файлы."
@@ -3690,12 +3628,6 @@
       "You can reconnect this address at any time.": [
         "Вы можете повторно подключить этот адрес в любое время."
       ],
-      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
-        "Вы пересылаете ${ numAddressesOrSync } адрес Gmail в ${ MAIL_APP_NAME }.",
-        "Вы пересылаете ${ numAddressesOrSync } адреса Gmail в ${ MAIL_APP_NAME }.",
-        "Вы пересылаете ${ numAddressesOrSync } адресов Gmail в ${ MAIL_APP_NAME }.",
-        "Вы пересылаете ${ numAddressesOrSync } адресов Gmail в ${ MAIL_APP_NAME }."
-      ],
       "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
         "Вы подключили ${ MAX_SYNC_PAID_USER } адрес Gmail. Чтобы добавить еще один, сначала отключите один из ваших подключенных аккаунтов.",
         "Вы подключили ${ MAX_SYNC_PAID_USER } адреса Gmail. Чтобы добавить еще один, сначала отключите один из ваших подключенных аккаунтов.",
@@ -3710,18 +3642,6 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ваш бесплатный аккаунт ${ MAIL_APP_NAME } имеет ограниченный объем хранилища, поэтому мы импортируем только ваши самые последние письма из Gmail."
-      ],
-      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
-        "Ваш тариф поддерживает ${ MAX_SYNC_FREE_USER } адрес Gmail.",
-        "Ваш тариф поддерживает ${ MAX_SYNC_FREE_USER } адреса Gmail.",
-        "Ваш тариф поддерживает ${ MAX_SYNC_FREE_USER } адресов Gmail.",
-        "Ваш тариф поддерживает ${ MAX_SYNC_FREE_USER } адресов Gmail."
-      ],
-      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
-        "Ваш тариф поддерживает в общей сложности ${ MAX_SYNC_PAID_USER } адрес Gmail",
-        "Ваш тариф поддерживает в общей сложности ${ MAX_SYNC_PAID_USER } адреса Gmail",
-        "Ваш тариф поддерживает в общей сложности ${ MAX_SYNC_PAID_USER } адресов Gmail",
-        "Ваш тариф поддерживает в общей сложности ${ MAX_SYNC_PAID_USER } адресов Gmail"
       ]
     },
     "description": {
@@ -4627,9 +4547,6 @@
       "Address could not be added.": [
         "Не удалось добавить адрес."
       ],
-      "Address is already added to your account": [
-        "Адрес уже добавлен в ваш аккаунт"
-      ],
       "Address primary private key not found": [
         "Основной закрытый ключ для адреса не найден"
       ],
@@ -4834,9 +4751,6 @@
       "No contacts found to import": [
         "Не найдено контактов для импорта"
       ],
-      "No drive found to import": [
-        "Не найдено хранилище для импорта"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Не найдено писем для импорта, у аккаунта нет папки Входящие"
       ],
@@ -4881,9 +4795,6 @@
       ],
       "Payments are currently not available, please try again later": [
         "Платежи в настоящее время недоступны, пожалуйста, повторите попытку позже"
-      ],
-      "Permissions request failed.": [
-        "Не удалось запросить разрешения."
       ],
       "Please add a payment method before reactivating your subscription": [
         "Пожалуйста, добавьте способ оплаты перед повторной активацией вашей подписки"
@@ -5010,12 +4921,6 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Некоторые из ваших имен ярлыков превышают максимальный лимит символов ${ MAIL_APP_NAME }. Пожалуйста, настройте импорт для изменения этих имен."
-      ],
-      "Something went wrong while converting the address": [
-        "Что-то пошло не так при конвертации адреса"
-      ],
-      "Something went wrong while creating the address": [
-        "Что-то пошло не так при создании адреса"
       ],
       "Something went wrong while fetching available domains": [
         "Что-то пошло не так при получении доступных доменов"
@@ -6028,17 +5933,6 @@
         "Многие проблемы можно быстро решить с помощью наших справочных руководств. Если вам нужна дополнительная поддержка, наша команда всегда готова помочь."
       ]
     },
-    "Gmail forwarding": {
-      "Automatically forward": [
-        "Автоматическая пересылка"
-      ],
-      "Gmail messages to your inbox": [
-        "сообщений из Gmail в ваши входящие"
-      ],
-      "Sign in with Google": [
-        "Войти с Google"
-      ]
-    },
     "Go to sign in": {
       "Already have an account? ${ signIn }": [
         "У вас уже есть аккаунт? ${ signIn }"
@@ -6169,6 +6063,9 @@
       "Status": [
         "Состояние"
       ],
+      "Time": [
+        "Время"
+      ],
       "User": [
         "Пользователь"
       ],
@@ -6191,9 +6088,6 @@
       ],
       "Status": [
         "Состояние"
-      ],
-      "Username": [
-        "Имя пользователя"
       ]
     },
     "Header for domain modal": {
@@ -7413,6 +7307,9 @@
       "Do NOT forget this password. If you forget it, you will not be able to manage your organization.": [
         "НЕ забудьте этот пароль. Если вы его забудете, то не сможете управлять настройками своей организациии."
       ],
+      "Do you remember your password?": [
+        "Вы помните свой пароль?"
+      ],
       "Do you want to revoke all other sessions than the current one?": [
         "Вы хотите прервать все остальные сессии, кроме текущей?"
       ],
@@ -8019,9 +7916,6 @@
       "Next billing date": [
         "Следующая дата выставления счета"
       ],
-      "No addresses exist": [
-        "Нет адресов"
-      ],
       "No countries enabled": [
         "Не включено ни одного страны"
       ],
@@ -8414,6 +8308,9 @@
       ],
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Войдите в ${ MAIL_APP_NAME }, чтобы активировать свой адрес"
+      ],
+      "Sign-in approved": [
+        "Вход подтверждён"
       ],
       "Sign-in complete": [
         "Вход выполнен"
@@ -8841,8 +8738,8 @@
       "Use a recovery method to disable your two-factor authentication methods.": [
         "Воспользуйтесь одним из способов восстановления, чтобы отключить двухфакторную аутентификацию."
       ],
-      "Use multiple email addresses with ${ MAIL_APP_NAME }. Add a new ${ BRAND_NAME } address or connect another email account to manage everything from one inbox.": [
-        "Используйте несколько адресов электронной почты с ${ MAIL_APP_NAME }. Добавьте новый адрес ${ BRAND_NAME } или подключите другой аккаунт электронной почты, чтобы управлять всем из одного почтового ящика."
+      "Use an existing email or create a free ${ protonDomain } address.": [
+        "Используйте существующий адрес электронной почты или создайте бесплатный адрес ${ protonDomain }."
       ],
       "Use the best server according to current load and position: ${ formattedBestServerName }": [
         "Использовать лучший сервер в соответствии с текущей нагрузкой и местоположением: ${ formattedBestServerName }"
@@ -9234,9 +9131,6 @@
         "Затем каждые ${ renewCycle } месяцев вам будет выставляться счет на ${ renewAmountStr }. Вы можете отменить подписку в любое время.",
         "Затем каждые ${ renewCycle } месяца вам будет выставляться счет на ${ renewAmountStr }. Вы можете отменить подписку в любое время."
       ],
-      "You'll use it to sign in from then on. That's the only change.": [
-        "С этого момента для входа вы будете использовать его. Это единственное изменение."
-      ],
       "You're now signed in on your TV.": [
         "Теперь вы вошли в систему на своем ТВ."
       ],
@@ -9598,12 +9492,6 @@
       "(Temporarily unavailable. Please check back later.)": [
         "(Временно недоступно. Проверьте позже.)"
       ],
-      "0 of 1 email address available": [
-        "Доступно адресов электронной почты: 0 из 1"
-      ],
-      "1 of 1 email address available": [
-        "Доступно адресов электронной почты: 1 из 1"
-      ],
       "Access ${ PASS_APP_NAME } securely from the terminal, ideal for scripting, automation, and development workflows.": [
         "Безопасный доступ к ${ PASS_APP_NAME } из терминала, что идеально подходит для создания скриптов, автоматизации и рабочих процессов разработки."
       ],
@@ -9726,6 +9614,9 @@
       ],
       "BTC amount": [
         "Сумма BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Встроенная двухфакторная аутентификация"
       ],
       "Calendar": [
         "Календарь"
@@ -10033,9 +9924,6 @@
       "Import to:": [
         "Импортировать в:"
       ],
-      "Import your emails": [
-        "Импортировать ваши электронные письма"
-      ],
       "Include application logs in bug report": [
         "Включить журналы приложения в отчет об ошибке"
       ],
@@ -10342,9 +10230,6 @@
       "Select an identity provider to start": [
         "Выберите провайдера личных данных, чтобы начать"
       ],
-      "Select which Gmail address to connect": [
-        "Выберите адрес Gmail для подключения"
-      ],
       "Send crash reports": [
         "Отправлять отчеты об ошибках"
       ],
@@ -10552,14 +10437,6 @@
     "Label (end date/advanced search)": {
       "To": [
         "Получатель"
-      ]
-    },
-    "Label BYOE": {
-      "${ byoeAddressesAvailableCount } of ${ maxBYOEAddresses } email address available": [
-        "Доступен ${ byoeAddressesAvailableCount } из ${ maxBYOEAddresses } адресов электронной почты",
-        "Доступно ${ byoeAddressesAvailableCount } из ${ maxBYOEAddresses } адресов электронной почты",
-        "Доступно ${ byoeAddressesAvailableCount } из ${ maxBYOEAddresses } адресов электронной почты",
-        "Доступно ${ byoeAddressesAvailableCount } из ${ maxBYOEAddresses } адресов электронной почты"
       ]
     },
     "Label for adding a new custom domain": {
@@ -11900,6 +11777,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
+      ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
       ],
       "Unlimited labels": [
         "Неограниченное количество ярлыков"
@@ -13452,6 +13332,11 @@
         "Цена продления зависит от региона выставления счета и номера НДС."
       ]
     },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay — карта, заканчивающаяся на ${ Last4 }"
+      ]
+    },
     "Payments.Sepa": {
       "By confirming this payment, you authorize ${ BRAND_NAME } and Stripe, our payment service provider, to instruct your bank to debit your account accordingly. You can get a refund within 8 weeks from the debit date, under the conditions of your agreement with your bank.": [
         "Подтверждая этот платеж, вы уполномочиваете ${ BRAND_NAME } и Stripe, нашего поставщика платежных услуг, дать указание вашему банку списать средства с вашего счета. Вы можете получить деньги обратно в течение 8 недель с момента списания, в соответствии с условиями вашего договора с банком."
@@ -14631,9 +14516,6 @@
       ],
       "Something went wrong": [
         "Что-то пошло не так"
-      ],
-      "The email address **${ email }** already exists as a ${ BRAND_NAME } user. Please enter the email address of a user from your identity provider.": [
-        "Адрес электронной почты **${ email }** уже существует как пользователь ${ BRAND_NAME }. Введите адрес электронной почты пользователя от вашего поставщика личных данных."
       ]
     },
     "saml: Info": {
@@ -16497,9 +16379,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Кроме того, если вы забудете произвести платёж вручную, и автоматический платёж будет отключен для всех способов оплаты, мы можем перевести ваш аккаунт на более дешёвую подписку, что приведёт к потере многих функций."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Мы не можем автоматически понизить ваш уровень подписки, так как если вы превшаете лимит бесплатного хранилища или используете платные функции, мы не можем автоматически удалить файлы, электронные письма или другие данные. Если вы отключите автоматический платёж, не забудьте оплатить следующий счёт по подписке до даты окончания, чтобы избежать блокировки аккаунта."
       ]
     },
     "Subscription saving": {
@@ -17165,9 +17044,6 @@
       "Amount due": [
         "К оплате"
       ],
-      "An address for each role": [
-        "Адрес для каждой должности"
-      ],
       "App": [
         "Приложение"
       ],
@@ -17212,9 +17088,6 @@
       ],
       "Block trackers and malware": [
         "Блокируйте трекеры и вредоносные программы"
-      ],
-      "Bring your Gmail into ${ MAIL_APP_NAME }": [
-        "Перенесите Gmail в ${ MAIL_APP_NAME }"
       ],
       "Can you access your session in the browser?": [
         "Можете ли вы войти в свой сеанс в браузере?"
@@ -17278,9 +17151,6 @@
       ],
       "Confirm": [
         "Подтвердить"
-      ],
-      "Connect a Gmail address": [
-        "Подключить адрес Gmail"
       ],
       "Connect apps and devices": [
         "Подключить приложения и устройства"
@@ -17921,9 +17791,6 @@
       "Remove email": [
         "Удалить адрес эл. почты"
       ],
-      "Remove forwarding address": [
-        "Удалить адрес для пересылки"
-      ],
       "Remove recovery phone number": [
         "Удалить резервный номер телефона"
       ],
@@ -17996,9 +17863,6 @@
       "Select contact group": [
         "Выбор группы контактов"
       ],
-      "Send and receive Gmail using ${ MAIL_APP_NAME }": [
-        "Отправляйте и получайте почту Gmail в ${ MAIL_APP_NAME }"
-      ],
       "Send email reminders?": [
         "Отправить напоминания по почте?"
       ],
@@ -18055,6 +17919,9 @@
       ],
       "Sign out": [
         "Выйти"
+      ],
+      "Sign-in blocked": [
+        "Вход заблокирован"
       ],
       "Signed in to another account": [
         "Выполнен вход в другой аккаунт"
@@ -18407,6 +18274,9 @@
     "Tooltip": {
       "A change on the Gmail side is blocking ${ BRAND_NAME } from connecting. Grant permission to reestablish email functionality": [
         "Изменение на стороне Gmail блокирует подключение к ${ BRAND_NAME }. Предоставьте разрешение, чтобы восстановить работу почты"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Добавьте резервный адрес электронной почты или номер телефона, чтобы иметь возможность сбросить пароль, если забудете его."
       ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "Добавлено к вашему тарифу: ${ mergedAddonTitles }"

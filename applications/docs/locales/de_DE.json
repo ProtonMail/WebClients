@@ -88,12 +88,6 @@
       "Change sort order": [
         "Sortierreihenfolge ändern"
       ],
-      "characters": [
-        "Zeichen"
-      ],
-      "characters out of": [
-        "Zeichen von"
-      ],
       "Chat with us": [
         "Chatte mit uns"
       ],
@@ -357,6 +351,9 @@
       ],
       "No, thanks": [
         "Nein, danke"
+      ],
+      "Not now": [
+        "Nicht jetzt"
       ],
       "OK": [
         "OK"
@@ -665,11 +662,8 @@
       "Word count": [
         "Anzahl Wörter"
       ],
-      "words": [
-        "Wörter"
-      ],
-      "words out of": [
-        "Wörter von"
+      "Yes, it was me": [
+        "Ja, das war ich"
       ]
     },
     "Addon": {
@@ -2477,6 +2471,9 @@
       "Failed to get inviter keys": [
         "Schlüssel des Einladers konnten nicht abgerufen werden"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "Das Dokument konnte aufgrund eines nicht unterstützten Dateiformats nicht importiert werden."
+      ],
       "Failed to load 'My files' folder": [
         "Ordner „Meine Dateien“ konnte nicht geladen werden"
       ],
@@ -2580,9 +2577,6 @@
       "No file data was received. Please try again.": [
         "Es wurden keine Dateidaten empfangen. Bitte versuche es erneut."
       ],
-      "No valid address found": [
-        "Keine gültige E-Mail-Adresse gefunden"
-      ],
       "Not a valid number": [
         "Keine gültige Zahl"
       ],
@@ -2594,9 +2588,6 @@
       ],
       "Operation failed, try again later": [
         "Vorgang fehlgeschlagen, versuche es später erneut"
-      ],
-      "Organization key is not decrypted": [
-        "Organisationsschlüssel ist nicht entschlüsselt"
       ],
       "Part of the file appears to be corrupted": [
         "Ein Teil der Datei scheint beschädigt zu sein"
@@ -3003,6 +2994,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Domain": [
         "Domain"
       ],
@@ -3011,6 +3005,9 @@
       ],
       "Password ends with": [
         "Passwort endet mit"
+      ],
+      "Time": [
+        "Zeit"
       ],
       "Username": [
         "Benutzername"
@@ -3330,12 +3327,6 @@
       "Failing signatures will be re-signed by you": [
         "Fehlerhafte Signaturen werden von dir Resigniert"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "Die Datei „${ name }“ wurde während des Downloads gelöscht."
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "Der Ordner „${ link.name }“ wurde während des Downloads gelöscht."
-      ],
       "Forgot password?": [
         "Passwort vergessen?"
       ],
@@ -3395,6 +3386,9 @@
       ],
       "In restrictive countries": [
         "In restriktiven Ländern"
+      ],
+      "Initializing…": [
+        "Wird initialisiert…"
       ],
       "Internet connection lost": [
         "Internetverbindung unterbrochen"
@@ -3628,6 +3622,9 @@
       "Show table of contents": [
         "Inhaltsverzeichnis anzeigen"
       ],
+      "Sign-in approved": [
+        "Anmeldung genehmigt"
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Für einige Änderungen dauert die Synchronisierung länger als erwartet."
       ],
@@ -3793,6 +3790,9 @@
       ],
       "View only": [
         "Nur anzeigen"
+      ],
+      "View request": [
+        "Anfrage ansehen"
       ],
       "VPN IP": [
         "VPN-IP"
@@ -4050,6 +4050,9 @@
       "Browser version": [
         "Browserversion"
       ],
+      "Built-in 2FA authenticator": [
+        "Integrierter 2FA-Authenticator"
+      ],
       "can edit": [
         "Kann bearbeiten"
       ],
@@ -4145,6 +4148,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Integrierter 2FA-Authentifikator"
+      ],
+      "Let our AI help with this request": [
+        "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
       ],
       "Location ${ locationLabel }": [
         "Standort: ${ locationLabel }"
@@ -4417,6 +4423,57 @@
     "Log preference": {
       "Enable ${ reason }": [
         "${ reason } aktivieren"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2-fache Nutzung von Basic"
+      ],
+      "5x Plus usage": [
+        "5-fache Nutzung von Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-Zugriff mit ${ credits } Credit pro Monat",
+        "API-Zugriff mit ${ credits } Credits pro Monat"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
+        "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
+      ],
+      "Extended image generation": [
+        "Erweiterte Bildgenerierung"
+      ],
+      "Includes:": [
+        "Enthält:"
+      ],
+      "Limited image generation": [
+        "Begrenzte Bildgenerierung"
+      ],
+      "Limited messages and chat history": [
+        "Begrenzte Nachrichten und Chatverlauf"
+      ],
+      "Maximum image generation": [
+        "Maximale Bildgenerierung"
+      ],
+      "More image generation": [
+        "Mehr Bildgenerierung"
+      ],
+      "More usage": [
+        "Mehr Nutzung"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Zum Programmieren und Entwickeln"
+      ],
+      "For everyday chats": [
+        "Für alltägliche Chats"
+      ],
+      "For getting more done": [
+        "Um mehr zu erledigen"
       ]
     },
     "mail_signup_2024: Info": {
@@ -4961,6 +5018,9 @@
       "Unlimited folders, labels, and filters": [
         "Unbegrenzte Anzahl an Ordnern, Kategorien und Filtern."
       ],
+      "Unlimited items": [
+        "Unbegrenzte Anzahl von Einträgen"
+      ],
       "Unlimited labels": [
         "Unbegrenzte Anzahl von Kategorien"
       ],
@@ -5086,6 +5146,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Für die nächste Stufe der Passwortverwaltung und des Identitätsschutzes."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Für immer kostenlos für kleine Teams, um Konten sicher zu teilen und Benutzer zu verwalten."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Einmal bezahlen, Passwörter und Identität für immer sichern."
@@ -5415,10 +5478,6 @@
         "${ count } Element konnte nicht in den Papierkorb verschoben werden",
         "${ count } Elemente konnten nicht in den Papierkorb verschoben werden"
       ],
-      "${ count } item failed to be decrypted": [
-        "${ count } Element konnte nicht entschlüsselt werden",
-        "${ count } Elemente konnten nicht entschlüsselt werden"
-      ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } Eintrag verschoben",
         "${ numberOfItems } Einträge verschoben"
@@ -5445,9 +5504,6 @@
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Da sich dieses Dokument in einem freigegebenen Ordner befand, kann es nur der Ordnerbesitzer wiederherstellen."
-      ],
-      "Cannot load next page": [
-        "Nächste Seite kann nicht geladen werden"
       ],
       "Document deleted permanently": [
         "Dokument dauerhaft gelöscht"
@@ -6750,6 +6806,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Für den Apple App Store: Melde dich bei deinem Apple App Store-Konto an und wähle dann „${ subscriptions }“."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Für Google Play: Melde dich bei deinem Play Store-Konto an und tippe dann auf ${ subscriptions }."
+      ],
       "Got it": [
         "Verstanden"
       ],
@@ -6762,6 +6824,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Verwalte dein Abonnement mittels ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Verwalte deine Abonnements bei Google Play und im Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnements"
       ],
@@ -6770,6 +6835,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Dein Abonnement wurde über eine iOS App gekauft. Um Änderungen an deinem Abonnement oder deinen Zahlungsdetails durchführen zu können, musst du zum Apple App Store gehen."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Deine Abonnements wurden über die Android- und iOS-Apps erworben. Um Änderungen an deinen Abonnements vorzunehmen oder deine Zahlungsdaten zu aktualisieren, musst du daher den jeweiligen Store aufrufen, über den du das betreffende Abonnement erworben hast."
       ]
     },
     "subscription downgrading info": {
@@ -6925,8 +6993,14 @@
       "Are you sure?": [
         "Bist du sicher?"
       ],
+      "Are you trying to sign in?": [
+        "Versuchen Sie, sich anzumelden?"
+      ],
       "Cancel subscription?": [
         "Abonnement kündigen?"
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Change access to viewer?": [
         "Zugriff auf Betrachter ändern?"
@@ -7182,6 +7256,9 @@
       ],
       "Sign out": [
         "Abmelden"
+      ],
+      "Sign-in blocked": [
+        "Anmeldung blockiert"
       ],
       "Simplify email distribution": [
         "E-Mail-Verteilung vereinfachen"

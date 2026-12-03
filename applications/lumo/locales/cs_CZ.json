@@ -1660,9 +1660,6 @@
       " files are hidden (unsupported file types)": [
         " soubory jsou skryté (nepodporované typy souborů)"
       ],
-      " header. Keys are scoped to your account and can be revoked from ": [
-        " hlavička. Klíče platí pouze pro váš účet a lze je zrušit na "
-      ],
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "„${ fileName }“ obsahuje více listů. Vyberte listy, které chcete zahrnout do kontextu konverzace."
       ],
@@ -1717,9 +1714,6 @@
       "Advanced account and network security in one plan": [
         "Pokročilé zabezpečení účtu a sítě v jednom tarifu"
       ],
-      "All API requests must include your API key in the ": [
-        "Všechny požadavky na API musí obsahovat váš API klíč v "
-      ],
       "All files in this chat": [
         "Všechny soubory v tomto chatu"
       ],
@@ -1738,20 +1732,11 @@
       "Attached Files": [
         "Připojené soubory"
       ],
-      "Authenticates the request. Never expose this in client-side code.": [
-        "Ověřuje požadavek. Nikdy to nezveřejňujte v kódu na straně klienta."
-      ],
       "Auto-matched": [
         "Automaticky shodné"
       ],
       "Be cautious of unfamiliar domains or excessive subdomains": [
         "Dávejte si pozor na neznámé domény nebo nezvykle dlouhé subdomény"
-      ],
-      "Build privacy-first assistants with streaming and persistent context.": [
-        "Vytvářejte asistenty, u nichž je na prvním místě ochrana soukromí, s využitím streamování a trvalého kontextu."
-      ],
-      "Chain tool calls to orchestrate multi-step pipelines end-to-end.": [
-        "Nástroj řetězců slouží ke koordinaci vícestupňových procesů od začátku do konce."
       ],
       "characters not shown": [
         "znaků se nezobrazuje"
@@ -1875,12 +1860,6 @@
       ],
       "Manage files": [
         "Spravovat soubory"
-      ],
-      "Manage keys after you sign in": [
-        "Správa klíčů po přihlášení"
-      ],
-      "Never embed API keys in client-side bundles. Use environment variables and a server-side proxy in production.": [
-        "Nikdy nevkládávejte klíče API do balíčků na straně klienta. V produkčním prostředí používejte proměnné prostředí a proxy na straně serveru."
       ],
       "No content available.": [
         "Obsah není k dispozici."
@@ -2124,12 +2103,6 @@
       "Conditional": [
         "Podmíněný"
       ],
-      "Context": [
-        "Kontext"
-      ],
-      "Default: ": [
-        "Výchozí: "
-      ],
       "Description": [
         "Popis"
       ],
@@ -2169,9 +2142,6 @@
       "Not factually correct": [
         "Není to fakticky správně"
       ],
-      "optional": [
-        "volitelné"
-      ],
       "Other": [
         "Ostatní"
       ],
@@ -2186,9 +2156,6 @@
       ],
       "Python": [
         "Python"
-      ],
-      "required": [
-        "vyžadováno"
       ],
       "Research brief": [
         "Stručný přehled výzkumu"
@@ -2252,9 +2219,6 @@
       ],
       "create a free account.": [
         "vytvořit bezplatný účet."
-      ],
-      "Manage keys": [
-        "Spravovat klíče"
       ],
       "New chat": [
         "Nová konverzace"
@@ -2466,9 +2430,6 @@
       ]
     },
     "collider_2025: Title": {
-      "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }": [
-        "${ LUMO_SHORT_APP_NAME } API · ${ spec.versionLabel }"
-      ],
       "${ LUMO_SHORT_APP_NAME } Business": [
         "${ LUMO_SHORT_APP_NAME } Business"
       ],
@@ -2496,9 +2457,6 @@
       "Auto update memory": [
         "Automaticky aktualizovat paměť"
       ],
-      "Build intelligent apps.": [
-        "Vytvářejte inteligentní aplikace."
-      ],
       "Chat": [
         "Chat"
       ],
@@ -2508,14 +2466,8 @@
       "Clear chat-based memories?": [
         "Smazat vzpomínky z chatu?"
       ],
-      "Conversational AI": [
-        "Konverzační AI"
-      ],
       "Create new API key": [
         "Vytvořit nový API klíč"
-      ],
-      "Document intelligence": [
-        "Data k dokumentu"
       ],
       "Don't lose the thread": [
         "Neztrácejte nit"
@@ -2553,9 +2505,6 @@
       "Personalizes general chats": [
         "Personalizuje obecné chaty"
       ],
-      "Privacy included by default.": [
-        "Ochrana soukromí ve výchozím stavu."
-      ],
       "Raw response": [
         "Neupravená odpověď"
       ],
@@ -2571,9 +2520,6 @@
       "Saved memories": [
         "Uložené vzpomínky"
       ],
-      "Security note:": [
-        "Bezpečnostní poznámka:"
-      ],
       "Theme": [
         "Motiv"
       ],
@@ -2588,12 +2534,6 @@
       ],
       "Visionary": [
         "Visionary"
-      ],
-      "What you can build": [
-        "Co můžete vytvořit"
-      ],
-      "Workflow automation": [
-        "Automatizace pracovního postupu"
       ],
       "Workflow Builder": [
         "Nástroj pro tvorbu pracovních postupů"
@@ -5192,9 +5132,6 @@
       "Not a valid number": [
         "Neplatné číslo"
       ],
-      "Organization key is not decrypted": [
-        "Klíč organizace není dešifrován"
-      ],
       "Passwords do not match": [
         "Hesla se neshodují"
       ],
@@ -6119,6 +6056,9 @@
       ],
       "BTC amount": [
         "Částka BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Vestavěné 2FA ověřování"
       ],
       "Card details": [
         "Podrobnosti karty"
@@ -8639,9 +8579,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Náš systém vám již nebude automaticky strhávat peníze pomocí této platební metody, ale i tak bude vaše přeplatné na konci zúčtovacího období obnovováno. Pokud chcete předplatné snížit nebo změnit, musíte tak učinit sami před koncem zúčtovacího období. Pokud navíc zapomenete provést platbu ručně a automatická platba je pro všechny platební metody zakázána, můžeme váš účet automaticky snížit, což povede ke ztrátě mnoha funkcí."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Náš systém vám již nebude automaticky strhávat peníze pomocí této platební metody, ale i tak bude vaše přeplatné na konci zúčtovacího období obnovováno. Pokud chcete předplatné snížit nebo změnit, musíte tak učinit sami před koncem zúčtovacího období. Nemůžeme vám tarif automaticky snížit, protože pokud překročíte kvótu úložiště bezplatného tarifu nebo používáte jiné placené funkce, nemůžeme za vás automaticky mazat soubory, e-maily nebo jiná data. Pokud zakážete automatickou platbu, nezapomeňte zaplatit příští fakturu za předplatné před datem splatnosti, abyste zabránili pozastavení účtu."
       ]
     },
     "Subscription saving": {

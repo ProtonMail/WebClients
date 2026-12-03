@@ -249,12 +249,6 @@
       "Continue": [
         "继续"
       ],
-      "Continue without camera": [
-        "不使用摄像头，继续参会"
-      ],
-      "Continue without microphone": [
-        "不使用麦克风，继续参会"
-      ],
       "Copy address": [
         "复制邮箱地址"
       ],
@@ -755,6 +749,9 @@
       ],
       "Verify account": [
         "验证账户"
+      ],
+      "View": [
+        "查看"
       ],
       "View invoice": [
         "查看账单"
@@ -2086,9 +2083,6 @@
       "Operation failed, try again later": [
         "操作失败，请稍后重试"
       ],
-      "Organization key is not decrypted": [
-        "机构密钥尚未解密"
-      ],
       "Part of the file appears to be corrupted": [
         "文件部分内容似乎已损坏"
       ],
@@ -2411,6 +2405,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 应用"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2553,12 +2550,6 @@
       ],
       "Chat with everyone": [
         "与所有人聊天"
-      ],
-      "Check your system settings to make sure that a camera is available.": [
-        "请检查您的系统设置，确保摄像头已启用。"
-      ],
-      "Check your system settings to make sure that a microphone is available.": [
-        "请检查您的系统设置，确保麦克风可用。"
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "点击“请求新验证码”将发送到 ${ strong }。如果此电话号码不正确，请点击“编辑”。"
@@ -2866,9 +2857,6 @@
       "Only meetings you created appear here": [
         "此处仅显示您创建的会议"
       ],
-      "Open external link": [
-        "打开外部链接"
-      ],
       "Other accounts": [
         "其他账户"
       ],
@@ -3043,6 +3031,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "为了防止垃圾邮件和滥用行为，请进行人机验证。"
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "为帮助保障账户安全，请先确认确实是您本人再继续。"
+      ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "要安排活动，您需要**一个免费的 ${ BRAND_NAME } 账户**，以便我们保存该活动。这仅需几秒钟。"
       ],
@@ -3130,9 +3121,6 @@
       "You can save up to ${ max } of your own backgrounds.": [
         "您最多可保存 ${ max } 个自定义背景。"
       ],
-      "You can still turn off your microphone and camera anytime in the meeting": [
-        "您仍可以在会议中随时关闭麦克风和摄像头"
-      ],
       "You left the meeting": [
         "您已离开会议"
       ],
@@ -3162,12 +3150,12 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "您的电话号码将只会用于此一次性验证。"
-      ],
-      "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
-        "您即将在新标签页中打开一个链接。请确保您信任该网站，然后再继续。"
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 账户密码"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } 用户名"
       ],
@@ -3329,6 +3317,9 @@
       ],
       "Leave meeting options": [
         "离开会议选项"
+      ],
+      "Let our AI help with this request": [
+        "让我们的 AI 协助处理此请求"
       ],
       "Library background": [
         "图库背景"
@@ -3580,14 +3571,29 @@
       ]
     },
     "passwordless": {
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "非私人用户拥有设置密钥后可晋升为管理员"
+      ],
       "Organization key does not exist.": [
         "组织密钥不存在."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "必须激活组织密钥才能赋予管理员权限"
       ],
       "Permission denied, administrator privileges have been restricted.": [
         "权限被拒绝, 管理员权限受到限制。"
       ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "私人用户首次登录时可晋升为管理员"
+      ],
       "The organization key must be activated first.": [
         "必须先激活机构密钥。"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "在生成新的组织密钥前，您必须删除所有群组"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "在生成新的组织密钥之前，您必须先将所有用户私有化"
       ],
       "You need access to the organization key to perform this operation.": [
         "您需要访问组织密钥才能执行此操作。"
@@ -3856,6 +3862,9 @@
       "Camera is blocked": [
         "相机已被阻止"
       ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
       "Chat": [
         "聊天"
       ],
@@ -4015,6 +4024,9 @@
       "Sign out": [
         "登出"
       ],
+      "Special offer": [
+        "特别优惠"
+      ],
       "Starting meeting as the first participant…": [
         "正在以首位参与者身份启动会议…"
       ],
@@ -4078,6 +4090,25 @@
       ],
       "You can generate a new meeting link once per day.": [
         "您每天可以生成一个新的会议链接！"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "管理员无法访问私人用户的数据，也无法重置他们的密码。"
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "该用户下次登录时将获得管理员权限。"
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "升级至受支持的套餐以使用管理员角色。"
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "您无法更改自己的角色，请联系其他管理员进行更改。"
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "用户接受邀请后，您即可为其分配角色。"
       ]
     },
     "Validation": {

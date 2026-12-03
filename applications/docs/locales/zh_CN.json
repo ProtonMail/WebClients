@@ -88,12 +88,6 @@
       "Change sort order": [
         "更改排序"
       ],
-      "characters": [
-        "个字符"
-      ],
-      "characters out of": [
-        "字符中有"
-      ],
       "Chat with us": [
         "与我们实时对话"
       ],
@@ -171,6 +165,9 @@
       ],
       "Dismiss": [
         "忽略"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "降级至 ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "下载"
@@ -337,8 +334,14 @@
       "Next month": [
         "下个月"
       ],
+      "No, it wasn't me": [
+        "不是我本人"
+      ],
       "No, thanks": [
         "不，谢谢"
+      ],
+      "Not now": [
+        "以后再说"
       ],
       "OK": [
         "确定"
@@ -441,6 +444,9 @@
       ],
       "Restoring...": [
         "正在恢复..."
+      ],
+      "review your active sessions": [
+        "查看您的活跃会话"
       ],
       "Save": [
         "保存"
@@ -640,11 +646,8 @@
       "Word count": [
         "字数统计"
       ],
-      "words": [
-        "个字"
-      ],
-      "words out of": [
-        "词中有"
+      "Yes, it was me": [
+        "是我本人"
       ]
     },
     "Addon": {
@@ -672,6 +675,9 @@
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME } 写作助手（适用于 ${ quantity } 位用户）"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME } 写作助手席位"
+      ],
       "${ price } per dedicated server": [
         "${ price } 每个专用服务器"
       ],
@@ -692,6 +698,9 @@
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME } 席位"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } 个 ${ LUMO_SHORT_APP_NAME } 写作助手席位"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } 个 ${ MEET_APP_NAME } 许可证"
@@ -2427,6 +2436,9 @@
       "Failed to get inviter keys": [
         "获取邀请人密钥失败"
       ],
+      "Failed to import document due to unsupported file format.": [
+        "由于文件格式不受支持，导入文档失败。"
+      ],
       "Failed to load 'My files' folder": [
         "加载“我的文件”文件夹失败"
       ],
@@ -2520,9 +2532,6 @@
       "No file data was received. Please try again.": [
         "未收到任何文件数据，请重试！"
       ],
-      "No valid address found": [
-        "未找到有效地址"
-      ],
       "Not a valid number": [
         "无效号码"
       ],
@@ -2534,9 +2543,6 @@
       ],
       "Operation failed, try again later": [
         "操作失败，请稍后重试"
-      ],
-      "Organization key is not decrypted": [
-        "机构密钥尚未解密"
       ],
       "Part of the file appears to be corrupted": [
         "文件部分内容似乎已损坏"
@@ -2909,6 +2915,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "应用"
+      ],
       "Domain": [
         "域名"
       ],
@@ -2917,6 +2926,9 @@
       ],
       "Password ends with": [
         "密码结尾是"
+      ],
+      "Time": [
+        "时间"
       ],
       "Username": [
         "用户名"
@@ -2931,6 +2943,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 应用"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2963,6 +2978,9 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME } 的前沿加密技术意味着没有人能够窃取您的密码，包括我们自己。"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 天"
+      ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } 可让您实时协作，并采用端到端加密，确保完全隐私。创建副本以开始编辑，或向所有者请求编辑权限。"
       ],
@@ -2983,6 +3001,9 @@
       ],
       "${ planName } expires today.": [
         "${ planName } 今天到期。"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有 ${ requestCount } 次新的登录需要您批准。"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "试用期剩余 ${ timeRemaining }。${ addPaymentMethodLink } 以避免失去访问权限。${ learnMoreLink }"
@@ -3011,11 +3032,17 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "每位好友订阅后，您可获得 **${ referrerRewardAmount }** 积分！"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有新的登录需要您批准。"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "每个手机号只能用于验证一个 ${ BRAND_NAME } 账户"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "远程办公时，安全连接是必不可少的第一道防线。VPN 不仅能帮助企业数据抵御网络威胁，更能为您的日常工作构筑隐私屏障，让敏感信息始终处于加密保护之中。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "有人使用您的密码尝试登录您的 ${ BRAND_NAME } 账户。请确认是您本人以继续。"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "一个用户即一个关联了单一用户名、邮箱和自然人的账户"
@@ -3221,12 +3248,6 @@
       "Failing signatures will be re-signed by you": [
         "未通过的签名将由您重新签署"
       ],
-      "File \"${ name }\" was deleted during download": [
-        "文件“${ name }”在下载过程中被删除"
-      ],
-      "Folder \"${ link.name }\" was deleted during download": [
-        "文件夹“${ link.name }”在下载过程中被删除"
-      ],
       "Forgot password?": [
         "忘记密码？"
       ],
@@ -3286,6 +3307,9 @@
       ],
       "In restrictive countries": [
         "在网络受限的国家"
+      ],
+      "Initializing…": [
+        "初始化中…"
       ],
       "Internet connection lost": [
         "网络连接已断开"
@@ -3370,6 +3394,9 @@
       ],
       "New": [
         "新"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "此登录没有可用的设备或位置详情。仅当您此刻正在登录时才确认。"
       ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "链接中未提供文档，请返回 ${ DRIVE_APP_NAME } 并选择一个文档。"
@@ -3506,6 +3533,12 @@
       "Show table of contents": [
         "显示目录"
       ],
+      "Sign-in approved": [
+        "登录已批准"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "由于其他人可能知道您的密码，请立即更改密码，并 ${ reviewSessions }，以确保他人无法访问。"
+      ],
       "Some edits are taking longer to sync than expected.": [
         "某些编辑的同步时间比预期的要长。"
       ],
@@ -3590,6 +3623,9 @@
       "This message will be presented again later": [
         "此消息稍后将再次显示"
       ],
+      "This sign-in request is no longer pending": [
+        "此登录请求已不再等待处理"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "这段独特的识别码可能会被网站和互联网服务提供商（ISP）利用，将您的地理位置和浏览历史记录与您的设备相关联，从而导致您的隐私信息被追踪。"
       ],
@@ -3598,6 +3634,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "为了防止垃圾邮件和滥用行为，请进行人机验证。"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "为帮助保障账户安全，请先确认确实是您本人再继续。"
       ],
       "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
         "为了帮助排查问题，调试信息将上传至您的 Drive 并与 ${ BRAND_NAME } 支持团队安全共享，其中可能包含文件内容。您可以随时停止共享，审查完成后共享数据将被删除。"
@@ -3616,6 +3655,9 @@
       ],
       "Undo successful": [
         "撤销成功"
+      ],
+      "Unknown app": [
+        "未知应用"
       ],
       "Update recent documents": [
         "更新最近文档"
@@ -3637,6 +3679,9 @@
       ],
       "View only": [
         "仅查看"
+      ],
+      "View request": [
+        "查看请求"
       ],
       "VPN IP": [
         "VPN IP 地址"
@@ -3691,6 +3736,9 @@
       ],
       "Writing assistant": [
         "写作助手"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "写作助手席位已停止售卖。"
       ],
       "you": [
         "您"
@@ -3755,6 +3803,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "您的 ${ plan } 订阅将被替换为 ${ PASS_SHORT_APP_NAME } Lifetime。订阅的差价将计入您的账户。${ PASS_SHORT_APP_NAME } 终身优惠没有续订价格，只需一次性付款即可终身访问 ${ PASS_SHORT_APP_NAME }。"
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "您的访问权限即将受到限制。${ subscribeLink } 以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益，或 ${ downgradeLink }。"
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "您的账户有逾期未支付的账单，很快将被限制使用。${ payInvoiceLink }"
       ],
@@ -3778,6 +3829,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "您的邮箱将只会用于此一次性验证。"
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "您的免费试用将在 ${ daysRemainingText } 后结束。请在 ${ trialEndsOnFormatted } 前 ${ subscribeLink }，以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益。"
       ],
       "Your information was found on ${ displayedDate }": [
         "您的信息在 ${ displayedDate } 找到"
@@ -3832,6 +3886,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 账户密码"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } 用户名"
       ],
@@ -3876,6 +3933,9 @@
       ],
       "Browser version": [
         "浏览器版本"
+      ],
+      "Built-in 2FA authenticator": [
+        "内置 2FA 验证器"
       ],
       "can edit": [
         "可以编辑"
@@ -3966,6 +4026,9 @@
       ],
       "Integrated 2FA authenticator": [
         "内置 2FA 验证器"
+      ],
+      "Let our AI help with this request": [
+        "让我们的 AI 协助处理此请求"
       ],
       "Log in or sign up ": [
         "登录或注册 "
@@ -4228,6 +4291,67 @@
         "启用 ${ reason }"
       ]
     },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2 倍基础版用量"
+      ],
+      "5x Plus usage": [
+        "5 倍 Plus 用量"
+      ],
+      "Everything in Basic, and:": [
+        "包含基础版的所有功能，以及："
+      ],
+      "Everything in Free, and:": [
+        "包含免费版的所有功能，以及："
+      ],
+      "Everything in Plus, and:": [
+        "包含 Plus 的所有功能，以及："
+      ],
+      "Extended image generation": [
+        "扩展图像生成"
+      ],
+      "Includes:": [
+        "包含："
+      ],
+      "Limited image generation": [
+        "有限的图像生成"
+      ],
+      "Limited messages and chat history": [
+        "有限的消息和聊天记录"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "有限的技能、项目和计划任务"
+      ],
+      "Maximum image generation": [
+        "图像生成数量上限最高"
+      ],
+      "Maximum Skills and Projects": [
+        "技能与项目数量上限最高"
+      ],
+      "More image generation": [
+        "更多图像生成"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "更多的技能、项目和计划任务"
+      ],
+      "More usage": [
+        "更多用量"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "适合编程与开发"
+      ],
+      "For everyday chats": [
+        "适合日常聊天"
+      ],
+      "For getting more done": [
+        "助您高效完成更多工作"
+      ]
+    },
     "mail_signup_2024: Info": {
       "${ BRAND_NAME } Scribe writing assistant": [
         "${ BRAND_NAME } Scribe 写作助手"
@@ -4378,6 +4502,9 @@
       ],
       "${ n } custom email domain": [
         "${ n } 个自有域名"
+      ],
+      "${ n } device": [
+        "${ n } 台设备"
       ],
       "${ n } email address": [
         "${ n } 个邮箱地址"
@@ -4861,6 +4988,9 @@
       "For next-level password management and identity protection.": [
         "体验更高等级的密码管理与身份保护。"
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小团队永久免费，可安全共享账户并管理用户。"
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "仅需一次支付，即可永久保护您的密码和身份。"
       ],
@@ -4907,11 +5037,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }：通过端到端加密确保日程安全。包括支持自定义日历、日历共享等功能。"
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }：创建、编辑端到端加密文档并实时协作。"
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }：使用加密云存储保护您的文件。包括自动同步、加密文件共享等功能。"
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }：采用端到端加密技术守护您的邮件安全。支持自有域名、15 个邮箱地址、无限量的 Hide-my-email 别名等高级功能。"
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }：创建、编辑端到端加密表格并实时协作。"
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }：访问被屏蔽的内容，私密浏览。包括 ${ serversAndCountries }、最快 VPN 速度、访问全球流媒体服务、恶意软件和广告拦截器、快速 BitTorrent 下载等。"
@@ -5200,9 +5336,6 @@
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "由于此文档位于共享文件夹中，只有文件夹所有者可以恢复它"
       ],
-      "Cannot load next page": [
-        "无法加载下一页"
-      ],
       "Document moved to trash": [
         "文档已移入回收站"
       ],
@@ -5485,9 +5618,29 @@
         "安全保险库、项目和链接共享"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "确认降级"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "继续使用 ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } 个用户账户"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "每位用户 ${ PASS_BASIC_DEVICES } 台设备"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最多 ${ PASS_BASIC_MAX_USERS } 个席位"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "每位用户 ${ PASS_BASIC_VAULTS } 个保险库"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } 免费。您的账户保持活跃。您的密码、通行密钥和笔记都安全保存在保险库中，随时可自动填充。"
       ],
       "Activity log": [
         "活动日志"
@@ -5501,8 +5654,34 @@
       "File attachments (up to 10GB)": [
         "文件附件 (最大 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "无 ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "无策略管理"
+      ],
+      "No reporting": [
+        "没有报告"
+      ],
       "Team policies": [
         "团队政策"
+      ],
+      "Unlimited devices": [
+        "无限设备"
+      ],
+      "Unlimited seats": [
+        "无限席位"
+      ],
+      "Unlimited vaults": [
+        "无限保险库"
+      ],
+      "You'll lose access to:": [
+        "您将失去以下内容的访问权限："
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "降级至 ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -6580,8 +6759,14 @@
       "Are you sure?": [
         "是否确定？"
       ],
+      "Are you trying to sign in?": [
+        "您正在尝试登录吗？"
+      ],
       "Cancel subscription?": [
         "取消订阅?"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Change access to viewer?": [
         "将访问权限更改为查看者？"
@@ -6835,6 +7020,9 @@
       "Sign out": [
         "登出"
       ],
+      "Sign-in blocked": [
+        "登录已被阻止"
+      ],
       "Simplify email distribution": [
         "简化电子邮件分发"
       ],
@@ -6923,6 +7111,12 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "添加数据恢复方式，以便在忘记密码时解锁您的数据。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "添加密保邮箱或手机号，以便在忘记密码时重置密码。"
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "将此共享文件添加到您的 ${ DRIVE_APP_NAME } 中，方便以后访问。"
       ],
@@ -6931,6 +7125,12 @@
       ],
       "Change shared item settings": [
         "更改共享项目设置"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "创建恢复短语，以便在忘记密码时恢复您的数据。"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "生成恢复短语，保护您的账户免遭数据丢失。"
       ],
       "Instant AI assistance, human expert on hand!": [
         "获取 AI 和人工专家的即时协助！"
@@ -6944,6 +7144,9 @@
       "Shared with end-to-end encryption": [
         "通过端到端加密共享"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "您的部分数据已锁定，请使用恢复方式解锁。"
+      ],
       "This link has expired. Please extend expiration date": [
         "此链接已过期，请延长有效期"
       ],
@@ -6952,6 +7155,12 @@
       ],
       "We have sent them an invite to access the item.": [
         "我们已向他们发送了访问该项目的邀请。"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "您的恢复文件已过期。请下载新的恢复文件，以便仍能恢复您的数据。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的恢复短语已过期。请获取新的恢复短语，以便仍能恢复您的数据。"
       ]
     },
     "tooltip": {

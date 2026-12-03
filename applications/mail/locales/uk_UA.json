@@ -636,6 +636,9 @@
       "Get a free ${ BRAND_NAME } address": [
         "Отримати безплатну адресу ${ BRAND_NAME }"
       ],
+      "Get index size on disk": [
+        "Отримати розмір індексу на диску"
+      ],
       "Get started": [
         "Розпочнімо"
       ],
@@ -686,6 +689,9 @@
       ],
       "Google": [
         "Google"
+      ],
+      "Google Drive": [
+        "Google Диск"
       ],
       "Got it": [
         "Зрозуміло"
@@ -963,6 +969,9 @@
       "Move": [
         "Перемістити"
       ],
+      "Move ${ LUMO_SHORT_APP_NAME } to the right": [
+        "Перемістити ${ LUMO_SHORT_APP_NAME } праворуч"
+      ],
       "Move all to archive": [
         "Перемістити все в архів"
       ],
@@ -1014,6 +1023,9 @@
       "Never show": [
         "Ніколи не показувати"
       ],
+      "New chat": [
+        "Новий чат"
+      ],
       "New message": [
         "Нове повідомлення"
       ],
@@ -1064,6 +1076,9 @@
       ],
       "Open debug menu": [
         "Відкрити меню налагодження"
+      ],
+      "Open Mailing lists": [
+        "Відкрити списки розсилки"
       ],
       "Open navigation": [
         "Відкрити панель навігації"
@@ -1518,6 +1533,9 @@
       "To search your emails securely, we need to download a copy of your messages to your browser. The initial download may take a moment.": [
         "Для безпечного пошуку листів потрібно завантажити копію повідомлень у ваш браузер. Початкове завантаження може тривати певний час."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Перемкнути ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Toggle Calendar app": [
         "Відкрити календар"
       ],
@@ -1589,6 +1607,12 @@
       ],
       "Unsubscribe": [
         "Відписатися"
+      ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Скасувати підписку на ${ selectedCount }",
+        "Скасувати підписки на ${ selectedCount }",
+        "Скасувати підписки на ${ selectedCount }",
+        "Скасувати підписки на ${ selectedCount }"
       ],
       "Unsubscribed": [
         "Підписку скасовано"
@@ -1755,6 +1779,11 @@
         "Пошук повідомлень"
       ]
     },
+    "Action: rename folder": {
+      "Rename ${ folder } to…": [
+        "Перейменувати ${ folder } на…"
+      ]
+    },
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
         "Відкрити в ${ SHEETS_APP_NAME }"
@@ -1897,6 +1926,12 @@
       ],
       "Domains": [
         "Домени"
+      ],
+      "Managed Service Provider": [
+        "Постачальник керованих сервісів"
+      ],
+      "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
+        "Організації з додатком Managed Service Provider можуть створювати дочірні організації та керувати ними."
       ],
       "Servers": [
         "Сервери"
@@ -2743,6 +2778,9 @@
         "${ users } користувачів",
         "${ users } користувача"
       ],
+      "Amount due": [
+        "Сума до сплати"
+      ],
       "Subtotal": [
         "Проміжний підсумок"
       ],
@@ -2754,6 +2792,12 @@
       ],
       "Total": [
         "Усього"
+      ],
+      "Total for ${ cycle } month": [
+        "Разом за ${ cycle } місяць",
+        "Разом за ${ cycle } місяці",
+        "Разом за ${ cycle } місяців",
+        "Разом за ${ cycle } місяців"
       ]
     },
     "Collapsible tooltip": {
@@ -4239,6 +4283,9 @@
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Схоже, що список контактів, який ви імпортуєте, містить групи. Перегляньте, як ці групи повинні бути імпортовані."
       ],
+      "Let people book time with you directly from your emails, without the back and forth.": [
+        "Дозвольте людям бронювати час із вами безпосередньо з ваших листів, без зайвого листування туди й назад."
+      ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Дає змогу миттєво додавати посилання на зустрічі до ваших запрошень на події."
       ],
@@ -4741,6 +4788,9 @@
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } – ваше ім'я користувача. Щоб створити ${ emailAddress }, відкрийте Налаштування > Особистість й адреси > Короткий домен (pm.me)"
       ],
+      "A contact with this email address already exists": [
+        "Контакт із цією адресою електронної пошти вже існує"
+      ],
       "A group with this name already exists": [
         "Група з такою назвою вже існує"
       ],
@@ -4782,6 +4832,9 @@
       ],
       "Amount below minimum (${ minimumAmount }).": [
         "Сума нижче допустимої (${ minimumAmount })."
+      ],
+      "An error occurred": [
+        "Сталася помилка"
       ],
       "An error occurred while loading alias options": [
         "Під час завантаження параметрів псевдоніма сталася помилка"
@@ -4879,6 +4932,9 @@
       "Could not find an available name": [
         "Не вдалося знайти вільне ім’я"
       ],
+      "Could not grant access to the organization key": [
+        "Не вдалося надати доступ до ключа організації"
+      ],
       "Could not load sharing details": [
         "Не вдалося завантажити дані про спільний доступ"
       ],
@@ -4899,6 +4955,9 @@
       ],
       "Could not unlock this item": [
         "Не вдалося розблокувати цей елемент"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Не вдалося зберегти вкладення в ${ DRIVE_APP_NAME }. Спробуйте ще раз."
       ],
       "Creating documents in non-folders is not allowed": [
         "Створення документів поза теками заборонено"
@@ -5161,9 +5220,6 @@
       "No contacts found to import": [
         "Не знайдено контактів для імпортування"
       ],
-      "No drive found to import": [
-        "Не знайдено диска для імпортування"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Не знайдено електронних листів для імпортування - обліковий запис не має вхідних"
       ],
@@ -5199,9 +5255,6 @@
       ],
       "Operation failed, try again later": [
         "Операція не вдалася, спробуйте пізніше"
-      ],
-      "Organization key is not decrypted": [
-        "Ключ організації не розшифровано"
       ],
       "Password is required": [
         "Пароль обов'язковий"
@@ -5400,9 +5453,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "Під час отримання доступних доменів сталася помилка"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "Сталася помилка. Закрийте модальне вікно та спробуйте ще раз."
       ],
       "Something went wrong. Please try again.": [
         "Сталася помилка. Повторіть спробу пізніше."
@@ -6464,6 +6514,9 @@
       ]
     },
     "Header": {
+      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
+        "Перед ${ MAIL_APP_NAME }, якою електронною поштою ви користувалися найчастіше?"
+      ],
       "Contacts": [
         "Контакти"
       ],
@@ -6502,6 +6555,9 @@
       ],
       "Username": [
         "Ім'я користувача"
+      ],
+      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
+        "Яка головна причина, через яку ви приєдналися до ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -6965,6 +7021,12 @@
         "${ currentProgress } з ${ totalProgress }",
         "${ currentProgress } з ${ totalProgress }"
       ],
+      "${ currentStep } of ${ steps }": [
+        "${ currentStep } з ${ steps }"
+      ],
+      "${ dateString } at ${ formattedTime }": [
+        "${ dateString } о ${ formattedTime }"
+      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } розмову буде позначено міткою:",
         "${ elementsCount } розмови будуть позначені міткою:",
@@ -7247,6 +7309,9 @@
       "(No Recipient)": [
         "(Немає отримувача)"
       ],
+      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
+        "**${ emailAddress }** також використовується для входу в окремий обліковий запис ${ BRAND_NAME } поза межами ${ MAIL_APP_NAME }."
+      ],
       "**${ total }** result found in ${ labelName }": [
         "**${ total }** результат знайдено в ${ labelName }",
         "**${ total }** результати знайдено в ${ labelName }",
@@ -7267,6 +7332,9 @@
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Ви отримуєте ${ referrerRewardAmount }** як кредит за кожного запрошеного друга, який підпишеться."
+      ],
+      "1 vault per user": [
+        "1 сховище на користувача"
       ],
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Гарантія повернення коштів протягом 30 днів. Ви можете скасувати покупку протягом 30 днів і звернутися до ${ customerSupportLink } для повернення коштів."
@@ -7310,8 +7378,17 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Додати ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
+      "Add ${ contact } to your contacts": [
+        "Додати ${ contact } до ваших контактів"
+      ],
       "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
         "Додати ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
+      ],
+      "Add a contact": [
+        "Додати контакт"
+      ],
+      "Add contact": [
+        "Додати контакт"
       ],
       "Add image URL": [
         "Введіть URL-адресу зображення"
@@ -7399,6 +7476,9 @@
       ],
       "Any subfolders will also be deleted. However, emails stored in the folder ${ nameDeleted } will not be deleted and can be found in All Mail folder.": [
         "Усі підтеки також будуть видалені. Однак листи, що зберігаються в теці ${ nameDeleted }, не видалятимуться, їх можна знайти в теці \"Уся пошта\"."
+      ],
+      "Apply labels": [
+        "Застосувати мітки"
       ],
       "Apply to future messages": [
         "Застосувати до майбутніх повідомлень"
@@ -7502,6 +7582,9 @@
       "Balance from your previous subscription": [
         "Баланс після вашої попередньої передплати"
       ],
+      "Based only on which emails you've opened.": [
+        "Лише на основі того, які листи ви відкривали."
+      ],
       "Basic navigation and actions remain available regardless of keyboard shortcuts being active or not in the settings.": [
         "Основні функції навігації та дії залишаються доступними, незалежно від того, активовані комбінації клавіш в налаштуваннях чи ні."
       ],
@@ -7544,8 +7627,20 @@
       "Center": [
         "По центру"
       ],
+      "Change display setting": [
+        "Змінити налаштування зображення"
+      ],
+      "Change your mailbox layout": [
+        "Змініть розкладку вашої поштової скриньки"
+      ],
+      "Change your theme": [
+        "Змініть свою тему"
+      ],
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Спілкуйтеся з ${ LUMO_SHORT_APP_NAME }, щоб шукати, читати, упорядковувати та створювати чернетки своїх електронних листів."
+      ],
+      "Checked Proton support": [
+        "Перевірено службою підтримки Proton"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Перевірка контактів ${ progress } з ${ max }..."
@@ -7622,8 +7717,14 @@
         "Створити ${ calendarsToBeCreatedCount } нових календарів",
         "Створити ${ calendarsToBeCreatedCount } нових календарів"
       ],
+      "Create a folder": [
+        "Створити теку"
+      ],
       "Create a folder such as “${ suggestedFolderName }“ to keep all your online receipts in one place.": [
         "Створіть теку, як-от \"${ suggestedFolderName }\", щоб зберігати всі свої чеки в одному місці."
+      ],
+      "Create a label": [
+        "Створити мітку"
       ],
       "Create a label for the imported messages, a time range for this import, and the folders you would like to import.": [
         "Створіть мітки для імпортованих повідомлень, часовий проміжок для цього імпорту, а також теки, які ви бажаєте імпортувати."
@@ -7639,6 +7740,9 @@
         "Створіть захищену хмару для ${ memberCount } учасників",
         "Створіть захищену хмару для ${ memberCount } учасників",
         "Створіть захищену хмару для ${ memberCount } учасників"
+      ],
+      "Create folder": [
+        "Створити теку"
       ],
       "Create in": [
         "Створити у"
@@ -7697,6 +7801,9 @@
       "Did you know? We've reserved a shorter email address just for you. It's your username followed by “@${ PM_DOMAIN }”.": [
         "Чи відомо вам, що ми зарезервували для вас коротку адресу електронної пошти? Це ваше ім'я користувача за яким слідує \"@${ PM_DOMAIN }\"."
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Знижки базуються на стандартній місячній ціні. Вашу підписку буде продовжено за стандартною річною ціною після завершення платіжного циклу."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Відкрийте для себе нові функції, які стали доступними, та почніть користуватися ними просто зараз!"
       ],
@@ -7705,6 +7812,9 @@
       ],
       "Discover ProtectBuy logo": [
         "Логотип Discover ProtectBuy"
+      ],
+      "Do you remember your password?": [
+        "Ви пам’ятаєте свій пароль?"
       ],
       "Do you want to download this attachment anyway?": [
         "Все одно хочете завантажити це вкладення?",
@@ -7754,6 +7864,9 @@
       "Draft": [
         "Чернетка"
       ],
+      "Draft an ${ kind }": [
+        "Створити чернетку ${ kind }"
+      ],
       "Draft discarded": [
         "Чернетку відхилено"
       ],
@@ -7780,6 +7893,12 @@
       ],
       "Easily manage and unsubscribe from newsletters and mailing lists.": [
         "Легко керуйте розсилками та списками розсилки й відписуйтеся від них."
+      ],
+      "Edit a contact": [
+        "Редагувати контакт"
+      ],
+      "Edit contact": [
+        "Редагувати контакт"
       ],
       "Edit email address": [
         "Змінити адресу електронної пошти"
@@ -7979,6 +8098,15 @@
       "here": [
         "тут"
       ],
+      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Привіт, Lumo, перегляньте, чого найбільше надходить до моєї поштової скриньки, а також які в мене вже є теки й фільтри, а потім запропонуйте, як підтримувати порядок: що змінити в наявних і що нового варто додати. Спочатку розкажіть мені план і нічого не переміщуйте, доки я не скажу «так»."
+      ],
+      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Привіт, Lumo, я від’їжджаю і хочу налаштувати автовідповідь «поза офісом». Запитай мене про дати та про те, що в ній має бути сказано, а потім покажи мені повідомлення, перш ніж ти її ввімкнеш."
+      ],
+      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Привіт, Lumo, проведи мене через те, як ти можеш допомогти мені з моєю поштовою скринькою. Які види речей я можу попросити тебе зробити та з чим ти не можеш допомогти?"
+      ],
       "Hide original message": [
         "Приховати оригінальне повідомлення"
       ],
@@ -7987,6 +8115,12 @@
       ],
       "How hide-my-email aliases works": [
         "Як працюють псевдоніми Hide-my-email"
+      ],
+      "I'll go through last week's mail and pull out what actually needs a reply, so you can deal with it in one go.": [
+        "Я перегляну пошту за минулий тиждень і виберу те, що справді потребує відповіді, щоб ви могли розібратися з цим за один раз."
+      ],
+      "I'll look at what you get most of and the folders and filters you already have, then suggest what to improve and what's missing. Nothing moves until you say so.": [
+        "Я перегляну, що ви отримуєте найчастіше, а також ваші наявні теки й фільтри, а потім запропоную, що покращити та чого бракує. Нічого не буде переміщено, доки ви не скажете."
       ],
       "I'm sending this message to a non-${ MAIL_APP_NAME } user.": [
         "Я надсилаю повідомлення користувачу поза ${ MAIL_APP_NAME }."
@@ -8005,6 +8139,9 @@
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Якщо ви не можете знайти лист у вхідних повідомленнях, перевірте свою теку спаму."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "Якщо ви втратили доступ до свого застосунку-автентифікатора, можете скористатися одним із 16 резервних кодів відновлення, наданих під час налаштування двофакторної автентифікації. ${ learnMoreLink }"
       ],
       "If your alias is sold, leaked, or abused, simply disable it to stop receiving spam.": [
         "Якщо ваша псевдоадреса продана, її виявлено в якомусь витоку даних або її використали в неналежному місці, просто вимкніть її, щоб припинити отримання спаму."
@@ -8032,9 +8169,6 @@
       ],
       "Import in progress": [
         "Виконується імпортування"
-      ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "Імпорт триває. Ви можете закрити це діалогове вікно під час його виконання та повернутися до нього пізніше. Однак не закривайте вкладку."
       ],
       "Import mailbox": [
         "Імпортувати поштову скриньку"
@@ -8168,6 +8302,9 @@
       "Manage your labels": [
         "Керувати мітками"
       ],
+      "Mark ${ emails } as unread": [
+        "Позначити ${ emails } як непрочитані"
+      ],
       "Mark all as read": [
         "Позначити всі як прочитані"
       ],
@@ -8261,6 +8398,9 @@
       "No action selected": [
         "Жодної дії не вибрано"
       ],
+      "No booking pages yet": [
+        "Сторінок бронювання ще немає"
+      ],
       "No change will be made to the selected emails": [
         "Жодних змін для вибраних електронних листів не буде внесено"
       ],
@@ -8269,6 +8409,9 @@
       ],
       "No conversation to read": [
         "Немає тексту розмови для прочитання"
+      ],
+      "No draft open": [
+        "Немає відкритих чернеток"
       ],
       "No email address": [
         "Немає адреси е-пошти"
@@ -8324,6 +8467,12 @@
       "Not connected": [
         "Не під’єднано"
       ],
+      "Not found in the foundation-search index.": [
+        "Не знайдено в індексі foundation-search."
+      ],
+      "Nothing changes in your other ${ BRAND_NAME } account.": [
+        "Нічого не змінюється у вашому іншому ${ BRAND_NAME } обліковому записі."
+      ],
       "Number of dedicated servers in the organization": [
         "Кількість виділених серверів у організації"
       ],
@@ -8347,6 +8496,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Відкрийте посібник, щоб переглянути рекомендовані дії та корисні посилання."
+      ],
+      "Opened ${ location }": [
+        "Відкрито ${ location }"
       ],
       "Optional": [
         "Необов'язково"
@@ -8471,6 +8623,9 @@
       "Preferences updated": [
         "Налаштування оновлено"
       ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Натисніть ${ shortcut }, щоб ${ MAIL_APP_NAME } був за одне клацання."
+      ],
       "Preview failed to be loaded": [
         "Не вдалося завантажити попередній перегляд"
       ],
@@ -8516,6 +8671,15 @@
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "Звертайтеся до нас по допомогу з будь-яких питань щодо ${ BRAND_NAME }."
       ],
+      "Read your auto-reply": [
+        "Прочитайте свою автовідповідь"
+      ],
+      "Read your display settings": [
+        "Прочитайте свої налаштування відображення"
+      ],
+      "Readdressed": [
+        "Переадресовано"
+      ],
       "Recipient: ": [
         "Отримувач: "
       ],
@@ -8537,8 +8701,26 @@
       "Remember to update this in your password manager or wherever you keep your account and login information.": [
         "Не забудьте оновити його у своєму менеджері паролів або в іншому місці, де ви зберігаєте свій обліковий запис та інформацію для входу."
       ],
+      "Remove signature": [
+        "Видалити підпис"
+      ],
+      "Remove the star from ${ emails }": [
+        "Зняти зірочку з ${ emails }"
+      ],
       "Removes all data associated with this app (including downloaded messages, …)": [
         "Видалення всіх даних, пов'язаних із цією програмою (зокрема завантажені повідомлення, …)"
+      ],
+      "Rename folder": [
+        "Перейменувати теку"
+      ],
+      "Rename label": [
+        "Перейменувати мітку"
+      ],
+      "Rename this folder": [
+        "Перейменувати цю теку"
+      ],
+      "reply all": [
+        "Відповісти всім"
       ],
       "Reporting a message as a phishing attempt will send the message to us, so we can analyze it and improve our filters. This means that we will be able to see the contents of the message in full.": [
         "Звітуючи про спробу шахрайства, ви надішлете це повідомлення нам, щоб ми змогли його проаналізувати та вдосконалити наші фільтри. Це означає, що ми матимемо змогу переглянути весь вміст цього повідомлення."
@@ -8548,6 +8730,12 @@
       ],
       "Restore": [
         "Відновити"
+      ],
+      "Revise the ${ draft }": [
+        "Доопрацювати ${ draft }"
+      ],
+      "Rewrote and readdressed the draft": [
+        "Переписано чернетку та змінено її адресата"
       ],
       "Right to Left": [
         "Справа наліво"
@@ -8587,6 +8775,15 @@
       ],
       "Search taking too long? ${ dropdownButton } or ${ toggleOffButton } from this search session.": [
         "Пошук триває надто довго? ${ dropdownButton } або ${ toggleOffButton } з цього пошукового сеансу."
+      ],
+      "Searched ${ targetName }": [
+        "Здійснено пошук ${ targetName }"
+      ],
+      "Searched for mail from ${ sender }": [
+        "Здійснено пошук пошти від ${ sender }"
+      ],
+      "Searched for “${ keyword }”": [
+        "Здійснено пошук за «${ keyword }»"
       ],
       "Searched the web": [
         "Пошук в Інтернеті"
@@ -8654,6 +8851,9 @@
       "Set up your organization": [
         "Налаштуйте свою організацію"
       ],
+      "Set your signature": [
+        "Установіть свій підпис"
+      ],
       "Setting up ${ feature }…": [
         "Налаштування функції ${ feature }…"
       ],
@@ -8671,6 +8871,9 @@
       ],
       "Show original message": [
         "Показати оригінальне повідомлення"
+      ],
+      "Snooze emails": [
+        "Відкласти листи"
       ],
       "Snooze messages for later so they are top of your inbox when you want": [
         "Відкладайте повідомлення на потім, щоб вони з'являлися вгорі вхідних, коли вам зручно"
@@ -8746,6 +8949,9 @@
       ],
       "Surveillance": [
         "Стеження"
+      ],
+      "Survey answers are not end-to-end encrypted, please do not share any sensitive information.": [
+        "Відповіді на опитування не мають наскрізного шифрування, будь ласка, не діліться жодною конфіденційною інформацією."
       ],
       "Symbols (#$&)": [
         "Символи (#$&)"
@@ -9068,6 +9274,12 @@
       "Try new ${ BRAND_NAME } features, updates and products before they are released to the public. This will reload the application": [
         "Спробуйте нові функції, оновлення та продукти ${ BRAND_NAME } до того, як вони будуть випущені для широкого загалу. Це призведе до перезапуску програми"
       ],
+      "Turn off auto-reply": [
+        "Вимкнути автовідповідь"
+      ],
+      "Turn on your away message": [
+        "Увімкніть своє повідомлення про відсутність"
+      ],
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "Неможливо отримати доступ до можливостей зберігання в цьому браузері, але нам потрібен цей доступ, щоб увімкнути пошук вмісту повідомлень."
       ],
@@ -9091,6 +9303,9 @@
       ],
       "Unsupported file": [
         "Непідтримуваний файл"
+      ],
+      "Update this filter": [
+        "Оновити цей фільтр"
       ],
       "Updating message content search...": [
         "Оновлення пошуку вмісту повідомлень..."
@@ -9221,6 +9436,9 @@
       "We use 3-D Secure to protect your payments": [
         "Ми використовуємо 3-D Secure для захисту ваших платежів"
       ],
+      "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
+        "Ми перенаправимо вас до ${ IDEAL_WERO_BRAND_NAME } у новій вкладці браузера, щоб завершити цю транзакцію. Якщо ви використовуєте блокувальники спливних вікон, будь ласка, вимкніть їх, щоб продовжити."
+      ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Ми перенаправимо вас на PayPal на новій вкладці браузера для завершення цієї транзакції. Якщо ви користуєтесь блокувальниками вмісту, вимкніть їх перед продовженням."
       ],
@@ -9239,11 +9457,17 @@
       "We'll send a new verification code to ${ strong }": [
         "Ми надішлемо новий код підтвердження на ${ strong }"
       ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Ми додали розсилки з вашого імпорту з Gmail до «Списків розсилки», згрупувавши їх за відправником. Читайте, залишайте або припиняйте їх в одному місці."
+      ],
       "Web URL": [
         "URL-адреса"
       ],
       "Week": [
         "Тиждень"
+      ],
+      "What needs handling?": [
+        "Що потребує обробки?"
       ],
       "When do you want your message to be automatically deleted from the recipient's inbox and your sent folder?": [
         "Час бажаного автоматичного видалення повідомлення з поштової скриньки отримувача і вашої теки надісланих."
@@ -9331,9 +9555,6 @@
       ],
       "You can either update your search query or clear it": [
         "Ви можете оновити пошуковий запит або очистити його"
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "Ви можете імпортувати його як новий індекс foundation-search для цілей розробки."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Ви можете мати максимум ${ MAX_CALENDARS_FREE } календар. Перш ніж скасувати свою передплату ${ MAIL_SHORT_APP_NAME }, вилучіть посилання на спільні календарі та будь-яких користувачів ${ BRAND_NAME }, з якими ви поділилися своїми календарями.",
@@ -9497,6 +9718,9 @@
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "Ви вказали “${ attachmentsFoundKeyword }”, але вкладення не було додано. Ви все одно хочете надіслати повідомлення?"
       ],
+      "You'll choose a new username": [
+        "Ви оберете нове ім’я користувача"
+      ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Ви отримаєте кредитну винагороду через 1 місяць після того, як ваш друг підпишеться на річний план, і через 2 місяці після того, як він підпишеться на місячний план."
       ],
@@ -9520,6 +9744,12 @@
       ],
       "You've reached the maximum number of booking pages available in your plan.": [
         "Ви досягли максимальної кількості сторінок бронювання, доступних у вашому тарифному плані."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Ви відписалися від ${ name }, а попередні листи залишаються тут."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Ви відписалися від ${ name }."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "Ваш обліковий запис ${ BRAND_NAME } наразі призупинено. За 28 днів електронні листи перестануть надходити до вашої поштової скриньки, посилання на спільний доступ до Drive будуть заблоковані, і ви не зможете завантажувати нові файли. Щоб відновити звичайну роботу, будь ласка, сплатіть несплачені рахунки."
@@ -9551,11 +9781,20 @@
       "Your files will be encrypted and then saved": [
         "Ваші файли буде зашифровано, а потім збережено"
       ],
+      "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
+        "Ваш безоплатний пробний період закінчився. Оформіть підписку зараз, щоб доступ вашої команди не переривався, а облікові записи залишалися захищеними."
+      ],
       "Your free trial was successfully converted to a ${ cycle }-month subscription. Your renewal date is ${ nextBillingDate }.": [
         "Ваш безплатний пробний період успішно переведено на передплату на ${ cycle } міс. Дата наступного поновлення — ${ nextBillingDate }."
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Ваш безплатний пробний період успішно переведено на місячну передплату. Дата наступного поновлення — ${ nextBillingDate }."
+      ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "Ваш Gmail підключається до цієї адреси ${ MAIL_APP_NAME }"
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Ваші розсилки Gmail тепер згруповано за відправником і відокремлено від особистої пошти. Читайте їх, зберігайте або припиняйте в одному місці."
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "Ваше обладнання не підтримує локальний запуск помічника з написання. Спробуйте запустити його на серверах."
@@ -9754,6 +9993,9 @@
       ],
       "Cancel / close": [
         "Скасувати / закрити"
+      ],
+      "Close ${ LUMO_SHORT_APP_NAME }": [
+        "Закрити ${ LUMO_SHORT_APP_NAME }"
       ],
       "Close draft": [
         "Закрити чернетку"
@@ -10069,6 +10311,9 @@
       "Automated confirmations and alerts": [
         "Автоматичні підтвердження та сповіщення"
       ],
+      "Away message": [
+        "Повідомлення про відсутність"
+      ],
       "BCC": [
         "Прихована копія"
       ],
@@ -10095,6 +10340,12 @@
       ],
       "BTC amount": [
         "Сума в BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Вбудований автентифікатор 2FA"
+      ],
+      "Burst write": [
+        "Пакетний запис"
       ],
       "Calendar": [
         "Календар"
@@ -10141,8 +10392,17 @@
       "Colors": [
         "Кольори"
       ],
+      "Column": [
+        "Стовпець"
+      ],
+      "Comfortable": [
+        "Комфортний"
+      ],
       "Command line interface (CLI)": [
         "Інтерфейс командного рядка (CLI)"
+      ],
+      "Compact": [
+        "Стислий"
       ],
       "Company": [
         "Компанія"
@@ -10302,6 +10562,9 @@
       ],
       "Expires": [
         "Термін дії"
+      ],
+      "Export size": [
+        "Розмір експорту"
       ],
       "Extended address": [
         "Додаткова адреса"
@@ -10525,6 +10788,9 @@
       "Never fill on this exact URL": [
         "Ніколи не заповнювати на цій точній URL-адресі"
       ],
+      "New name": [
+        "Нове ім'я"
+      ],
       "New password": [
         "Новий пароль"
       ],
@@ -10705,6 +10971,9 @@
       "Signature": [
         "Підпис"
       ],
+      "Single messages": [
+        "Окремі повідомлення"
+      ],
       "Size:": [
         "Розмір:"
       ],
@@ -10825,6 +11094,9 @@
       "Username": [
         "Ім'я користувача"
       ],
+      "v1": [
+        "v1"
+      ],
       "Verification code": [
         "Код підтвердження"
       ],
@@ -10857,6 +11129,9 @@
       ],
       "Without attachment": [
         "Без вкладення"
+      ],
+      "Write": [
+        "Написати"
       ],
       "Writing assistant": [
         "Помічник з написання"
@@ -11009,6 +11284,9 @@
       "Add a gift code": [
         "Додати подарунковий код"
       ],
+      "Add formatting, links or images": [
+        "Додайте форматування, посилання або зображення"
+      ],
       "All mail": [
         "Уся пошта"
       ],
@@ -11149,6 +11427,9 @@
       ],
       "Pay invoice": [
         "Сплатити рахунок"
+      ],
+      "Pay it": [
+        "Оплатити це"
       ],
       "Privacy policy": [
         "Політика приватності"
@@ -11323,12 +11604,6 @@
       ],
       "5x Plus usage": [
         "Використання 5x Plus"
-      ],
-      "API access, with ${ credit } a month credit": [
-        "Доступ до API з щомісячним лімітом у розмірі ${ credit }"
-      ],
-      "API access, with ${ credit } a month credit per user": [
-        "Доступ до API з ${ credit } кредиту на місяць на кожного користувача"
       ],
       "Everything in Basic, and:": [
         "Усе, що в Basic, а також:"
@@ -11802,6 +12077,9 @@
       ],
       "${ DARK_WEB_MONITORING_NAME } and ${ PROTON_SENTINEL_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } та ${ PROTON_SENTINEL_NAME }"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } письмовий асистент з розширеним доступом"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } — помічник у написанні текстів з обмеженим доступом"
@@ -12683,6 +12961,11 @@
         "Підтримка ${ n } власних доменів електронної пошти"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Тепер ви маєте доступ до нового ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Notification": {
       "${ Filter.Name } created": [
         "${ Filter.Name } створено"
@@ -12783,6 +13066,9 @@
       ],
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Остання можливість отримати знижку 80% на перший місяць ${ plan }."
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Остання можливість отримати перший місяць ${ plan } за цією ціною."
       ],
       "Last day to save": [
         "Останній день для заощадження"
@@ -12936,6 +13222,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "Інший приватний поштовий сервіс (наприклад, Tuta)"
+      ],
       "Anytime, anywhere access": [
         "Доступ у будь-який час і з будь-якого місця"
       ],
@@ -12972,6 +13261,12 @@
       "Get notified if your password is compromised.": [
         "Отримувати сповіщення якщо ваш пароль буде скомпрометовано."
       ],
+      "I don't want to use Big Tech anymore": [
+        "Я більше не хочу користуватися Big Tech"
+      ],
+      "I want an inbox without ads or spam": [
+        "Я хочу поштову скриньку без реклами та спаму"
+      ],
       "Industry-leading spam protection": [
         "Найкращий у галузі захист від спаму"
       ],
@@ -12990,6 +13285,12 @@
       "Next": [
         "Далі"
       ],
+      "None, this is my first email": [
+        "Жодної, це мій перший електронний лист"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook або Hotmail"
+      ],
       "Protection from trackers": [
         "Захист від стеження"
       ],
@@ -13005,6 +13306,9 @@
       "Start using the shorter, catchier version of your email address.": [
         "Почніть використовувати коротшу версію своєї адреси електронної пошти."
       ],
+      "Tell us in a few words": [
+        "Розкажіть нам кількома словами"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Щоб розпочати роботу, вкажіть ім'я. Його бачитимуть люди, яким ви надсилаєте лист, запрошуєте на подію, чи ділитесь файлом."
       ],
@@ -13016,6 +13320,9 @@
       ],
       "You are all set!": [
         "Усе готово!"
+      ],
+      "You can change this anytime in settings.": [
+        "Ви можете змінити це будь-коли в налаштуваннях."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Ваш домен ${ domain } і передплата ${ subscriptionName } готові до використання."
@@ -13057,6 +13364,12 @@
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " відвідайте наш ${ helpCenterLink } або ${ contactSupportLink }."
       ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Додати спосіб оплати**, щоб і далі користуватися всіма функціями після завершення пробного періоду."
+      ],
+      "Add a payment method": [
+        "Додати спосіб оплати"
+      ],
       "Cancel anytime before ${ cancelDate }.": [
         "Скасуйте будь-коли до ${ cancelDate }."
       ],
@@ -13077,6 +13390,9 @@
       ],
       "Once your full subscription starts...": [
         "Коли почнеться дія повної передплати..."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "Ви можете скасувати протягом 30 днів і отримати пропорційне відшкодування."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Ви все одно можете скасувати передплату протягом 30 днів і отримати пропорційне відшкодування."
@@ -13369,6 +13685,9 @@
       "Billing Country": [
         "Країна платника"
       ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Переходячи, ви погоджуєтеся з нашими ${ termsLink }."
+      ],
       "Card number": [
         "Номер картки"
       ],
@@ -13410,6 +13729,9 @@
       ],
       "Payment method required for the subscription to be activated after the trial ends.": [
         "Спосіб оплати потрібен для активації передплати після закінчення пробного періоду."
+      ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Перехід на інший план неможливий з таких причин:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "Будь ласка, спочатку активуйте свою підписку, щоб зменшити кількість доповнень."
@@ -13518,6 +13840,9 @@
       "Invalid security code": [
         "Неправильний код безпеки"
       ],
+      "Please enter the account holder name": [
+        "Будь ласка, введіть ім’я власника облікового запису"
+      ],
       "Something went wrong. Please try again later.": [
         "Щось пішло не так. Будь ласка, спробуйте ще раз пізніше."
       ],
@@ -13533,12 +13858,22 @@
         "Щось пішло не так. Перевірка Google Pay не вдалася."
       ]
     },
+    "Payments.iDEAL": {
+      "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
+        "Підтверджуючи, ви уповноважуєте ${ BRAND_NAME } та Stripe, нашого постачальника платіжних послуг, стягувати майбутні платежі за вашу підписку з цього банківського рахунку за допомогою прямого дебетування SEPA, а ваш банк - списувати ці платежі. Ваш перший платіж здійснюється зараз через ${ IDEAL_WERO_BRAND_NAME }. Ваш план автоматично поновлюється, доки ви його не скасуєте; ми повідомлятимемо вас перед кожним стягненням. Щодо стягнень за прямим дебетуванням, ви можете вимагати повернення коштів від свого банку протягом 8 тижнів з дати списання, відповідно до умов вашої угоди з банком. Це не стосується платежу через ${ IDEAL_WERO_BRAND_NAME }, який ви здійснюєте зараз."
+      ]
+    },
     "Payments.info": {
       "Credit for the unused portion of your previous plan subscription": [
         "Кредит за невикористану частину передплати вашого попереднього тарифного плану"
       ],
       "Credits will be added to your balance": [
         "Кредити будуть додані до вашого балансу"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Зміна платіжної адреси може вплинути на податки в майбутніх рахунках-фактурах."
       ]
     },
     "Payments.ModificationWarning": {
@@ -13575,6 +13910,11 @@
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
         "Ціна поновлення залежить від платіжного регіону та податкового номера ПДВ."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay – картка, що закінчується на ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -14609,6 +14949,14 @@
         "Приватний, швидкий і організований"
       ]
     },
+    "Snooze info": {
+      "Snooze ${ emails }": [
+        "Відкласти ${ emails }"
+      ],
+      "Snooze ${ emails } until ${ wakeTime }": [
+        "Відкласти ${ emails } до ${ wakeTime }"
+      ]
+    },
     "Snooze message": {
       "Snooze Message": [
         "Відкласти повідомлення"
@@ -14838,6 +15186,9 @@
       ],
       "Schedule send": [
         "Запланувати надсилання"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Підписуйтеся на розсилки за допомогою псевдоніма замість своєї справжньої адреси. Якщо листів назбирається забагато, вимкніть псевдонім."
       ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "Тепер це ваша адреса за замовчуванням. Відкрийте випадаючий список, щоб відправити з іншої адреси. "
@@ -15412,9 +15763,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша система більше не стягуватиме плату з використанням цього способу оплати, але ваша передплата все одно поновиться в кінці платіжного періоду. Якщо ви хочете перейти на тарифний план нижчого рівня чи змінити передплату, вам доведеться зробити це власноруч до завершення платіжного періоду. Крім того, якщо ви забудете виконати платіж вручну, а автоматична оплата буде вимкнена для всіх способів оплати, ми можемо автоматично перевести вас на тарифний план нижчого рівня, що призведе до втрати доступу до багатьох функцій."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша система більше не стягуватиме плату з використанням цього способу оплати, але вашу передплату все одно потрібно поновити в кінці платіжного періоду. Якщо ви хочете перейти на тарифний план нижчого рівня чи змінити передплату, вам доведеться зробити це власноруч до завершення платіжного періоду. Ми не можемо автоматично перевести вас на тарифний план нижчого рівня, оскільки ви перевищили обмеження безплатного сховища або використовуєте інші платні функції, і ми не можемо автоматично видаляти ваші файли, електронні листи та інші дані. Якщо ви вимкнете автоматичний платіж, обов'язково сплатіть достатню суму для продовження передплати до завершення платіжного періоду, щоб уникнути вимкнення облікового запису."
       ]
     },
     "Subscription saving": {
@@ -15423,6 +15771,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "”${ name }” збережено в ${ DRIVE_APP_NAME }"
+      ],
       "${ count } conversation deleted": [
         "${ count } розмову видалено",
         "${ count } розмови видалено",
@@ -16171,6 +16522,9 @@
       "Block sender": [
         "Заблокувати відправника"
       ],
+      "Bookmark your shortcut to privacy": [
+        "Додайте свій ярлик до приватності в закладки"
+      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Перенесіть свій Gmail до ${ MAIL_APP_NAME }"
       ],
@@ -16438,6 +16792,9 @@
       "Filter name cannot contain only spaces": [
         "Назва фільтра не може містити лише пробіли"
       ],
+      "Filter on": [
+        "Фільтр увімкнено"
+      ],
       "Filter on...": [
         "Фільтрувати..."
       ],
@@ -16542,6 +16899,9 @@
       ],
       "Invalid verification code": [
         "Недійсний код підтвердження"
+      ],
+      "Keep this banner hidden?": [
+        "Залишити цей банер прихованим?"
       ],
       "Label as": [
         "Позначити як"
@@ -16728,6 +17088,9 @@
       ],
       "No-reply address detected": [
         "Виявлено адресу, що не очікує на відповіді"
+      ],
+      "Not opened in a while": [
+        "Давно не відкривалося"
       ],
       "Notes": [
         "Нотатки"
@@ -16963,6 +17326,9 @@
       "Snooze:": [
         "Відкласти:"
       ],
+      "Special offer": [
+        "Спеціальна пропозиція"
+      ],
       "Start a new import": [
         "Почати новий імпорт"
       ],
@@ -17113,6 +17479,9 @@
       "You can now create unlimited folders and labels": [
         "Тепер ви можете створювати необмежену кількість папок і міток"
       ],
+      "You read these often": [
+        "Ви часто це читаєте"
+      ],
       "You're in control": [
         "Усе під вашим контролем"
       ],
@@ -17173,6 +17542,9 @@
       ]
     },
     "Tooltip": {
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Додайте резервну електронну адресу або телефон, щоб ви могли скинути пароль, якщо забудете його."
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "Автоматично означає, що для надсилання цьому користувачу використовується формат редактора. Звичайний текст означає, що повідомлення завжди перетворюватиметься у звичайний текст під час надсилання."
       ],

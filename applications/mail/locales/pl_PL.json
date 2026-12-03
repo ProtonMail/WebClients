@@ -465,6 +465,9 @@
       "Display navigation bar": [
         "Pokaż pasek nawigacji"
       ],
+      "Dock to side panel": [
+        "Przymocuj do panelu bocznego"
+      ],
       "Don't show this again": [
         "Nie pokazuj tego ponownie"
       ],
@@ -626,6 +629,9 @@
       ],
       "Get a free ${ BRAND_NAME } address": [
         "Uzyskaj darmowy adres ${ BRAND_NAME }"
+      ],
+      "Get index size on disk": [
+        "Sprawdź rozmiar indeksu na dysku"
       ],
       "Get started": [
         "Rozpocznij"
@@ -954,6 +960,9 @@
       "Move": [
         "Przenieś"
       ],
+      "Move ${ LUMO_SHORT_APP_NAME } to the right": [
+        "Przesuń ${ LUMO_SHORT_APP_NAME } na prawo"
+      ],
       "Move all to archive": [
         "Przenieś wszystko do archiwum"
       ],
@@ -1052,6 +1061,9 @@
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Otwórz ustawienia ${ CALENDAR_APP_NAME }"
+      ],
+      "Open debug menu": [
+        "Otwórz menu informacji diagnostycznych"
       ],
       "Open navigation": [
         "Otwórz nawigację"
@@ -1587,6 +1599,12 @@
       "Unsubscribe": [
         "Anuluj subskrypcję"
       ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Anuluj ${ selectedCount } subskrypcję",
+        "Anuluj ${ selectedCount } subskrypcje",
+        "Anuluj ${ selectedCount } subskrypcji",
+        "Anuluj subskrypcje (${ selectedCount })"
+      ],
       "Unsubscribed": [
         "Anulowane"
       ],
@@ -1715,6 +1733,9 @@
       ],
       "Yes, I'll attend": [
         "Tak, będę uczestniczyć"
+      ],
+      "Yes, organize it": [
+        "Tak, zrób porządek"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Nie możesz wysyłać plików vCard zawierających więcej niż ${ maxAttachments } kontakt",
@@ -2742,6 +2763,9 @@
         "${ users } użytkowników",
         "${ users } użytkowników"
       ],
+      "Amount due": [
+        "Kwota do zapłaty"
+      ],
       "Amount due after trial": [
         "Kwota należna po zakończeniu okresu próbnego"
       ],
@@ -2759,6 +2783,12 @@
       ],
       "Total": [
         "Razem"
+      ],
+      "Total for ${ cycle } month": [
+        "Łącznie za ${ cycle } miesiąc",
+        "Łącznie za ${ cycle } miesiące",
+        "Łącznie za ${ cycle } miesięcy",
+        "Łącznie za ${ cycle } miesiąca"
       ]
     },
     "Collapsible tooltip": {
@@ -4262,6 +4292,9 @@
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "Nowe wiadomości z adresu ${ senderEmailAddress } nie zostaną dostarczone i zostaną trwale usunięte."
       ],
+      "No ads. No trackers": [
+        "Bez reklam. Bez elementów śledzących"
+      ],
       "No folders": [
         "Brak folderów"
       ],
@@ -4336,6 +4369,9 @@
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
         "Aby korzystać z ${ LUMO_SHORT_APP_NAME } w aplikacji ${ MAIL_APP_NAME }, dodaj go do swojej subskrypcji."
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
+        "Aby używać ${ LUMO_SHORT_APP_NAME } w aplikacji ${ MAIL_APP_NAME }, poproś administratora o przyznanie uprawnień."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Włącz ochronę przed śledzeniem wiadomości, aby uniemożliwić reklamodawcom i innym firmom śledzenie Twojej lokalizacji i aktywności online."
@@ -4751,6 +4787,9 @@
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "Twoja nazwa użytkownika to ${ user.Name }. Aby utworzyć adres ${ emailAddress }, przejdź do: Ustawienia > Tożsamość i adresy > Krótka domena (pm.me)"
       ],
+      "A contact with this email address already exists": [
+        "Istnieje już kontakt o tym adresie e-mail"
+      ],
       "A group with this name already exists": [
         "Grupa o tej nazwie już istnieje"
       ],
@@ -4789,6 +4828,9 @@
       ],
       "Amount below minimum (${ minimumAmount }).": [
         "Kwota poniżej minimum (${ minimumAmount })."
+      ],
+      "An error occurred": [
+        "Wystąpił błąd"
       ],
       "An error occurred while loading alias options": [
         "Wystąpił błąd podczas ładowania opcji aliasu"
@@ -4858,6 +4900,9 @@
       ],
       "Content search cannot be enabled. Please restart the application or clear data.": [
         "Wyszukiwanie zawartości nie może zostać włączone. Uruchom ponownie aplikację lub wyczyść zapytanie."
+      ],
+      "Could not grant access to the organization key": [
+        "Nie udało się przyznać dostępu do klucza organizacji"
       ],
       "Could not open created vault": [
         "Nie można otworzyć utworzonego sejfu"
@@ -5066,9 +5111,6 @@
       "No contacts found to import": [
         "Brak kontaktów do zaimportowania"
       ],
-      "No drive found to import": [
-        "Nie znaleziono dysku do zaimportowania"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Brak wiadomości do zaimportowania. Konto nie posiada skrzynki odbiorczej"
       ],
@@ -5098,9 +5140,6 @@
         "Niektóre grupy nie posiadają kontaktów: ${ noContactGroupList } ",
         "Niektóre grupy nie posiadają kontaktów: ${ noContactGroupList } ",
         "Niektóre grupy nie posiadają kontaktów: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "Klucz organizacji nie został odszyfrowany"
       ],
       "Password is required": [
         "Hasło jest wymagane"
@@ -6317,6 +6356,9 @@
       ],
       "Username": [
         "Nazwa użytkownika"
+      ],
+      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
+        "Jaki jest główny powód dołączenia do ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -6885,12 +6927,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "Oznacz ${ IDEAL_WERO_BRAND_NAME }"
       ],
-      "${ issues.length } issue during import:": [
-        "W trakcie procesu importowania wystąpił ${ issues.length } błąd.",
-        "W trakcie procesu importowania wystąpiły ${ issues.length } błędy.",
-        "W trakcie procesu importowania wystąpiło ${ issues.length } błędów.",
-        "W trakcie procesu importowania wystąpił/y ${ issues.length } błąd/błędy."
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } zawiera asystenta pisania ${ BRAND_NAME } Scribe"
       ],
@@ -7128,6 +7164,9 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Numer telefonu może zostać użyty do weryfikacji tylko jednego konta ${ BRAND_NAME }"
       ],
+      "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
+        "Krótkie omówienie tego, w jakich sprawach mogę pomóc w zakresie obsługi Twojej skrzynki pocztowej – od znajdowania starych wiadomości po przygotowywanie odpowiedzi – oraz tego, czego zrobić nie mogę."
+      ],
       "A request to unsubscribe from this mailing list will be sent to the sender of the newsletter and automatically processed.": [
         "Prośba o anulowanie subskrypcji tej listy mailingowej zostanie wysłana do nadawcy wiadomości i będzie automatycznie przetworzona."
       ],
@@ -7152,6 +7191,12 @@
       "Account successfully updated": [
         "Konto zostało zaktualizowane"
       ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć odbierać wiadomości e-mail na ${ count } swojej domenach.",
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć odbierać wiadomości e-mail na ${ count } swoich domenach.",
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć odbierać wiadomości e-mail na ${ count } swoich domenach.",
+        "Aktywuj ${ MAIL_APP_NAME }, aby zacząć odbierać wiadomości e-mail na swoich domenach (${ count })."
+      ],
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
         "Aktywuj ${ MAIL_APP_NAME }, aby zacząć otrzymywać wiadomości e-mail z adresu ${ domainName }. ${ activateLink }"
       ],
@@ -7166,6 +7211,9 @@
       ],
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Dodaj ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
+      ],
+      "Add ${ contact } to your contacts": [
+        "Dodaj ${ contact } do kontaktów"
       ],
       "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
         "Dodaj ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
@@ -7404,8 +7452,17 @@
       "Center": [
         "Wyśrodkuj"
       ],
+      "Change display setting": [
+        "Zmień nazwę widoku"
+      ],
+      "Change your mailbox layout": [
+        "Zmień widok skrzynki pocztowej"
+      ],
       "Change your theme": [
         "Zmień motyw"
+      ],
+      "Checked Proton support": [
+        "Sprawdzono wsparcie Proton"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Sprawdzanie kontaktów... (${ progress } z ${ max })"
@@ -7572,6 +7629,9 @@
       "Did you know? We've reserved a shorter email address just for you. It's your username followed by “@${ PM_DOMAIN }”.": [
         "Czy wiesz, że zarezerwowaliśmy dla Ciebie krótszy adres e-mail? To jest nazwa użytkownika, po której następuje “@${ PM_DOMAIN }”."
       ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Zniżki są ustalane na podstawie standardowych cen za miesiąc. Po zakończeniu cyklu rozliczeniowego subskrypcja zostanie odnowiona z uwzględnieniem standardowej ceny za rok."
+      ],
       "Discover new features unlocked and start using them right away!": [
         "Poznaj nowe funkcje i zacznij z nich korzystać!"
       ],
@@ -7635,6 +7695,9 @@
       "Draft": [
         "Szkic"
       ],
+      "Draft an ${ kind }": [
+        "Utwórz szkic: ${ kind }"
+      ],
       "Draft an ${ kind } to ${ recipient }": [
         "Sporządź ${ kind } do ${ recipient }"
       ],
@@ -7643,6 +7706,9 @@
       ],
       "Draft saved.": [
         "Szkic został zapisany."
+      ],
+      "Drafted a ${ kind }": [
+        "Sporządzono szkic ${ kind }"
       ],
       "Drop file here to upload": [
         "Upuść, aby przesłać"
@@ -7842,12 +7908,6 @@
         "Znaleziono ${ count } kontaktów",
         "Znaleziono ${ count } kontaktów"
       ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "Znaleziono obecny zaszyfrowany indeks wyszukiwania z ${ oldIndexSize } wiadomością.",
-        "Znaleziono obecny zaszyfrowany indeks wyszukiwania z ${ oldIndexSize } wiadomościami.",
-        "Znaleziono obecny zaszyfrowany indeks wyszukiwania z ${ oldIndexSize } wiadomościami.",
-        "Znaleziono obecny zaszyfrowany indeks wyszukiwania z ${ oldIndexSize } wiadomościami."
-      ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "Za darmo do wypróbowania przez ${ ASSISTANT_TRIAL_TIME_DAYS } dzień",
         "Za darmo do wypróbowania przez ${ ASSISTANT_TRIAL_TIME_DAYS } dni",
@@ -7887,6 +7947,9 @@
       "here": [
         "tutaj"
       ],
+      "Here is my availability:": [
+        "Oto moja dostępność:"
+      ],
       "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
         "Cześć, Lumo, wyjeżdżam i chcę ustawić wiadomość o nieobecności. Zapytaj mnie o daty i treść wiadomości, a potem przed włączeniem jej pokaż mi ją."
       ],
@@ -7904,6 +7967,9 @@
       ],
       "How hide-my-email aliases works": [
         "Jak działają aliasy hide-my-email"
+      ],
+      "I'll go through last week's mail and pull out what actually needs a reply, so you can deal with it in one go.": [
+        "Przejrzę pocztę z zeszłego tygodnia i wyłowię te wiadomości, na które faktycznie trzeba odpowiedzieć, dzięki czemu będziesz mógł zająć się nimi za jednego zamachem."
       ],
       "I'll look at what you get most of and the folders and filters you already have, then suggest what to improve and what's missing. Nothing moves until you say so.": [
         "Sprawdzę, jakie treści otrzymujesz najczęściej oraz jakie foldery i filtry są już utworzone, a następnie zaproponuję, co warto poprawić i czego brakuje. Nic nie zostanie zmienione, dopóki nie wyrazisz na to zgody."
@@ -7925,6 +7991,9 @@
       ],
       "If you don't find the email in your inbox, please check your spam folder.": [
         "Jeśli nie widzisz wiadomości w skrzynce odbiorczej, sprawdź folder spam."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
       ],
       "If your alias is sold, leaked, or abused, simply disable it to stop receiving spam.": [
         "Jeśli alias został sprzedany, ujawniony lub nadużyty, wyłącz go, aby zatrzymać otrzymywanie spamu."
@@ -8097,6 +8166,9 @@
       "Mark as read": [
         "Oznacz jako przeczytane"
       ],
+      "Mark the whole of ${ place } as read": [
+        "Oznacz całość ${ place } jako przeczytane"
+      ],
       "Mastercard SecureCode logo": [
         "Logo Mastercard SecureCode"
       ],
@@ -8175,6 +8247,9 @@
       "Move emails": [
         "Przenieś wiadomości"
       ],
+      "Move one-time code emails to Trash on copy": [
+        "Po skopiowaniu przenoś jednorazowe kody z wiadomości e-mail do Kosza"
+      ],
       "Move their past emails to Archive. You can still search them.": [
         "Przenieś ich poprzednie wiadomości do archiwum. Nadal będzie można je przeszukiwać."
       ],
@@ -8204,6 +8279,9 @@
       ],
       "No contacts found": [
         "Nie znaleziono żadnych kontaktów"
+      ],
+      "No conversation to read": [
+        "Brak wątków do przeczytania"
       ],
       "No draft open": [
         "Brak otwartych szkiców"
@@ -8262,11 +8340,11 @@
       "Not connected": [
         "Nie połączono"
       ],
-      "Not found in the encrypted search index.": [
-        "Nie znaleziono w zaszyfrowanym indeksie wyszukiwania."
-      ],
       "Not found in the foundation-search index.": [
         "Nie znaleziono w indeksie wyszukiwania fundacji."
+      ],
+      "Nothing changes in your other ${ BRAND_NAME } account.": [
+        "Na Twoim innym koncie w ${ BRAND_NAME } nic się nie zmienia."
       ],
       "Number of dedicated servers in the organization": [
         "Liczba dedykowanych serwerów organizacji"
@@ -8291,6 +8369,9 @@
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Otwórz przewodnik, aby sprawdzić zalecane działania i przydatne linki."
+      ],
+      "Opened ${ location }": [
+        "Otworzono ${ location }"
       ],
       "Optional": [
         "Opcjonalne"
@@ -8469,11 +8550,26 @@
         "Odczytaj ${ count } e-maili na ekranie",
         "Odczytaj e-maile (${ count }) na ekranie"
       ],
+      "Read the open draft": [
+        "Otwórz otwarty szkic"
+      ],
       "Read your ${ count } filter": [
         "Sprawdź swój ${ count } filtr",
         "Sprawdź swoje ${ count } filtry",
         "Sprawdź swoich ${ count } filtrów",
         "Sprawdź swoich ${ count } filtrów"
+      ],
+      "Read your ${ count } folder": [
+        "Sprawdź swój ${ count } folder",
+        "Sprawdź swoje ${ count } foldery",
+        "Sprawdź swoich ${ count } folderów",
+        "Sprawdź foldery (${ count })"
+      ],
+      "Read your display settings": [
+        "przeczytane"
+      ],
+      "Readdressed": [
+        "Zmieniono adres"
       ],
       "Recipient: ": [
         "Odbiorca: "
@@ -8498,6 +8594,9 @@
       ],
       "Remove signature": [
         "Usuń podpis"
+      ],
+      "Remove the star from ${ emails }": [
+        "Usuń gwiazdkę z wiadomości (${ emails })"
       ],
       "Removes all data associated with this app (including downloaded messages, …)": [
         "Usuwa wszystkie dane powiązane z aplikacją (w tym pobrane wiadomości, …)"
@@ -8570,6 +8669,12 @@
       ],
       "Search taking too long? ${ dropdownButton } or ${ toggleOffButton } from this search session.": [
         "Wyszukiwanie trwa zbyt długo? ${ dropdownButton } lub ${ toggleOffButton }."
+      ],
+      "Searched ${ targetName }": [
+        "Wyszukano: ${ targetName }"
+      ],
+      "Searched for mail from ${ sender }": [
+        "Szukano wiadomości od ${ sender }"
       ],
       "Searched for mail to ${ recipient }": [
         "Wyszukiwanie wiadomości adresowanych do ${ recipient }"
@@ -8664,6 +8769,9 @@
       "Show original message": [
         "Pokaż oryginalną wiadomość"
       ],
+      "Snooze emails": [
+        "Odłóż wiadomości na później"
+      ],
       "Snooze messages for later so they are top of your inbox when you want": [
         "Odłóż wiadomości na później, aby znalazły się na górze skrzynki odbiorczej wtedy, kiedy chcesz"
       ],
@@ -8687,9 +8795,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Wiadomość nie istnieje lub już wygasła."
-      ],
-      "Source document in encrypted search index": [
-        "Dokument źródłowy w zaszyfrowanym indeksie wyszukiwania"
       ],
       "Star emails": [
         "Oznacz wiadomości gwiazdką"
@@ -9198,6 +9303,12 @@
       "We blocked the following advertisers and organizations from seeing when you open this email, what device you’re using, and where you’re located.": [
         "Zablokowaliśmy następującym reklamodawcom i firmom możliwość sprawdzania, kiedy otwierasz tę wiadomość, z jakiego urządzenia i z jakiej lokalizacji."
       ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "Przenieśliśmy ponad ${ count } biuletyn i pogrupowaliśmy go według nadawców. Sprawdź, jak często każdy z nich wysyła Ci wiadomości e-mail, a następnie jednym kliknięciem możesz je zachować, przenieść lub zrezygnować z subskrypcji.",
+        "Przenieśliśmy ponad ${ count } biuletyny i pogrupowaliśmy je według nadawców. Sprawdź, jak często każdy z nich wysyła Ci wiadomości e-mail, a następnie jednym kliknięciem możesz je zachować, przenieść lub zrezygnować z subskrypcji.",
+        "Przenieśliśmy ponad ${ count } biuletynów i pogrupowaliśmy je według nadawców. Sprawdź, jak często każdy z nich wysyła Ci wiadomości e-mail, a następnie jednym kliknięciem możesz je zachować, przenieść lub zrezygnować z subskrypcji.",
+        "Przenieśliśmy ponad ${ count } biuletynów i pogrupowaliśmy je według nadawców. Sprawdź, jak często każdy z nich wysyła Ci wiadomości e-mail, a następnie jednym kliknięciem możesz je zachować, przenieść lub zrezygnować z subskrypcji."
+      ],
       "We cannot enable message content search in this browser.": [
         "Nie możemy włączyć wyszukiwania zawartości wiadomości w tej przeglądarce."
       ],
@@ -9506,6 +9617,9 @@
       ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "Wiadomość zawiera wyrażenie \"${ attachmentsFoundKeyword }\", ale załącznik nie został dodany. Czy chcesz wysłać wiadomość mimo to?"
+      ],
+      "You'll choose a new username": [
+        "Wybierzesz nową nazwę użytkownika"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "Środki otrzymasz 1 miesiąc po zasubskrybowaniu przez Twojego znajomego planu rocznego lub 2 miesiące po zasubskrybowaniu planu miesięcznego."
@@ -10124,6 +10238,9 @@
       "BTC amount": [
         "Kwota BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Wbudowany moduł uwierzytelniania dwustopniowego (2FA)"
+      ],
       "Calendar": [
         "Kalendarz"
       ],
@@ -10168,6 +10285,12 @@
       ],
       "Colors": [
         "Kolory"
+      ],
+      "Column": [
+        "Kolumna"
+      ],
+      "Comfortable": [
+        "Wygoda"
       ],
       "Command line interface (CLI)": [
         "Interfejs wiersza poleceń (CLI)"
@@ -10601,6 +10724,9 @@
       "Notifications are disabled, to enable them change the browser settings.": [
         "Powiadomienia są wyłączone. Zmień ustawienia przeglądarki, aby je włączyć."
       ],
+      "One-time codes": [
+        "Kody jednorazowe"
+      ],
       "Operating system": [
         "System operacyjny"
       ],
@@ -10691,6 +10817,9 @@
       "Read": [
         "Przeczytane"
       ],
+      "Read / export": [
+        "Otwórz / eksportuj"
+      ],
       "Recipient": [
         "Odbiorca"
       ],
@@ -10714,6 +10843,9 @@
       ],
       "Remove Zoom video conference": [
         "Usuń wideokonferencję Zoom"
+      ],
+      "Return on": [
+        "Zwrot z"
       ],
       "Reveal password": [
         "Pokaż hasło"
@@ -11069,6 +11201,9 @@
       ],
       "Add a gift code": [
         "Dodaj kod podarunkowy"
+      ],
+      "Add formatting, links or images": [
+        "Dodaj formatowanie, linki lub obrazy"
       ],
       "All mail": [
         "Wszystkie wiadomości"
@@ -11805,6 +11940,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
+        "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania z ograniczonym dostępem"
@@ -12948,6 +13086,9 @@
       "browser": [
         "przeglądarka"
       ],
+      "Choose your inbox layout": [
+        "Wybierz układ skrzynki odbiorczej"
+      ],
       "Clear out deleted and spam emails after 30 days.": [
         "Usuwaj wiadomości z kosza i spamu po 30 dniach."
       ],
@@ -13016,6 +13157,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Używaj krótszej i bardziej chwytliwej wersji swojego adresu e-mail."
+      ],
+      "Tell us in a few words": [
+        "Opisz to w kilku słowach"
       ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Aby rozpocząć, wybierz nazwę wyświetlaną. To właśnie tę nazwę będą widzieć użytkownicy, gdy wyślesz do nich wiadomość, zaprosisz na wydarzenie lub udostępnisz plik."
@@ -13101,6 +13245,9 @@
       ],
       "Once your full subscription starts...": [
         "Po rozpoczęciu subskrypcji..."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Możesz anulować subskrypcję w ciągu 30 dni i otrzymać proporcjonalny zwrot kosztów."
@@ -13438,6 +13585,9 @@
       "Payment method required for the subscription to be activated after the trial ends.": [
         "Metoda płatności jest wymagana, aby aktywować subskrypcję po zakończeniu wersji próbnej."
       ],
+      "Plan switch is incompatible for the following reasons:": [
+        "Zmiana planu jest niemożliwa z następujących powodów:"
+      ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
         "Reaktywuj subskrypcję, aby zmniejszyć liczbę dodatków."
       ],
@@ -13551,6 +13701,9 @@
       "Invalid security code": [
         "Kod zabezpieczający jest nieprawidłowy"
       ],
+      "Please enter the account holder name": [
+        "Podaj nazwę właściciela konta"
+      ],
       "Something went wrong. Please try again later.": [
         "Coś poszło nie tak. Spróbuj ponownie później."
       ],
@@ -13577,6 +13730,11 @@
       ],
       "Credits will be added to your balance": [
         "Środki zostaną dodane do Twojego salda"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Zmiana adresu rozliczeniowego może wpłynąć na wysokość podatków naliczanych na przyszłych fakturach."
       ]
     },
     "Payments.ModificationWarning": {
@@ -14632,6 +14790,11 @@
         "Prywatna, szybka i zorganizowana"
       ]
     },
+    "Snooze info": {
+      "Snooze ${ emails }": [
+        "Odłóż na później ${ emails }"
+      ]
+    },
     "Snooze message": {
       "Snooze Message": [
         "Odłóż wiadomość"
@@ -15441,9 +15604,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Nasz system nie będzie automatycznie obciążał Cię za pomocą tej metody płatności, ale Twoja subskrypcja będzie odnawiana do końca cyklu rozliczeniowego. Jeśli chcesz obniżyć lub zmienić subskrypcję, musisz zrobić to samodzielnie przed końcem okresu rozliczeniowego. Dodatkowo, jeśli zapomnisz dokonać ręcznej płatności, a automatyczna płatność jest wyłączona dla wszystkich metod płatności, możemy automatycznie obniżyć Twój plan, co spowoduje utratę wielu funkcji."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Nasz system nie będzie automatycznie obciążał Cię za pomocą tej metody płatności, ale Twoja subskrypcja będzie odnawiana do końca cyklu rozliczeniowego. Jeśli chcesz obniżyć lub zmienić subskrypcję, musisz zrobić to samodzielnie przed końcem okresu rozliczeniowego. Nie możemy automatycznie obniżyć Twojego planu, jeśli przekroczono darmowy limit przestrzeni dyskowej lub korzystasz z innych płatnych funkcji. Nie możemy automatycznie usunąć plików, wiadomości i innych danych. Jeśli wyłączysz automatyczną płatność, pamiętaj o opłaceniu następnej faktury przed terminem płatności, aby zapobiec zawieszeniu konta."
       ]
     },
     "Subscription saving": {
@@ -15595,6 +15755,9 @@
         "${ elementsCount } wiadomości zostały usunięte z wyróżnionych.",
         "${ elementsCount } wiadomości zostało usuniętych z wyróżnionych.",
         "${ elementsCount } wiadomości zostało usuniętych z wyróżnionych."
+      ],
+      "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
+        "Włączono asystenta AI ${ LUMO_SHORT_APP_NAME }"
       ],
       "Address copied to clipboard": [
         "Adres został skopiowany do schowka"
@@ -16194,6 +16357,9 @@
       "Block sender": [
         "Zablokuj nadawcę"
       ],
+      "Bookmark your shortcut to privacy": [
+        "Dodaj do zakładek skrót do strony poświęconej prywatności"
+      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Przenieś swój Gmail do ${ MAIL_APP_NAME }"
       ],
@@ -16758,6 +16924,9 @@
       "No-reply address detected": [
         "Wykryto adres typu no-reply"
       ],
+      "Not opened in a while": [
+        "Od dłuższego czasu nie otwierano"
+      ],
       "Notes": [
         "Notatki"
       ],
@@ -17223,6 +17392,9 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Dodaj metodę odzyskiwania danych, aby odblokować dostęp do danych w przypadku zapomnienia hasła."
+      ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Dodaj pomocniczy adres e-mail lub numer telefonu, aby móc zresetować hasło jeśli je zapomnisz."
       ],
@@ -17231,6 +17403,9 @@
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "Przełączaj się między motywami na dzień i noc, synchronizując je z systemowymi trybami dziennymi i nocnymi"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Utwórz hasło odzyskiwania, aby móc odzyskać dane jeśli zapomnisz hasła."
       ],
       "Customize import to reduce the number of folders": [
         "Dostosuj proces importowania, aby zmniejszyć liczbę folderów"
@@ -17285,6 +17460,9 @@
       ],
       "Show side panel": [
         "Pokaż panel boczny"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Niektóre dane są zablokowane. Aby je odblokować, skorzystaj z metody odzyskiwania."
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Podfoldery systemowe będą widoczne jako oddzielne foldery w poczcie ${ MAIL_APP_NAME }"
