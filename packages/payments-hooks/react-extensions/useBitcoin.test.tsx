@@ -379,3 +379,133 @@ describe('', () => {
         expect(result.current.awaitingBitcoinPayment).toBe(false);
     });
 });
+
+const PRESET_AMOUNT = 5000;
+const CHOSEN_AMOUNT = 10000;
+
+const tokenFor = (amount: number) => ({
+    Code: 1000,
+    Token: `token-${amount}`,
+    Status: 0,
+    Data: { CoinAddress: `address-${amount}`, CoinAmount: amount / 1000000 },
+});
+
+const deferBitcoinTokenRequests = () => {
+    const pending = new Map<number, { resolve: (value: unknown) => void; reject: (error: unknown) => void }>();
+    addApiMock('payments/v5/tokens', ({ data }) => {
+        return new Promise((resolve, reject) => pending.set(data.Amount, { resolve, reject }));
+    });
+    return {
+        resolve: async (amount: number) => {
+            await act(async () => pending.get(amount)?.resolve(tokenFor(amount)));
+        },
+        reject: async (amount: number) => {
+            await act(async () => pending.get(amount)?.reject(new Error('Payment processor temporarily unavailable')));
+        },
+    };
+};
+
+const getRequestedTokenAmounts = () =>
+    apiMock.mock.calls
+        .map(([request]) => request)
+        .filter((request) => request.url === 'payments/v5/tokens')
+        .map((request) => request.data.Amount);
+
+const renderBitcoin = () =>
+    renderHook(
+        ({ Amount }) =>
+            useBitcoin({
+                api: apiMock,
+                onTokenValidated: vi.fn(),
+                enablePolling: false,
+                Amount,
+                Currency: 'CHF',
+            }),
+        { initialProps: { Amount: PRESET_AMOUNT } }
+    );
+
+const requestPresetThenChosenAmount = async (rendered: ReturnType<typeof renderBitcoin>) => {
+    act(() => {
+        void rendered.result.current.request();
+    });
+    rendered.rerender({ Amount: CHOSEN_AMOUNT });
+    act(() => {
+        void rendered.result.current.request();
+    });
+};
+
+describe('token requests while the amount changes', () => {
+    it('shows the address of the latest amount when the token of an earlier amount answers last', async () => {
+        const tokens = deferBitcoinTokenRequests();
+        const rendered = renderBitcoin();
+
+        await requestPresetThenChosenAmount(rendered);
+
+        expect(getRequestedTokenAmounts()).toEqual([PRESET_AMOUNT, CHOSEN_AMOUNT]);
+
+        await tokens.resolve(CHOSEN_AMOUNT);
+        await tokens.resolve(PRESET_AMOUNT);
+
+        expect(rendered.result.current.model).toMatchObject({
+            amount: CHOSEN_AMOUNT,
+            token: `token-${CHOSEN_AMOUNT}`,
+            address: `address-${CHOSEN_AMOUNT}`,
+        });
+        expect(rendered.result.current.error).toBe(false);
+    });
+
+    it('ignores the failure of a token request for an amount that changed since', async () => {
+        const tokens = deferBitcoinTokenRequests();
+        const rendered = renderBitcoin();
+
+        await requestPresetThenChosenAmount(rendered);
+        await tokens.resolve(CHOSEN_AMOUNT);
+        await tokens.reject(PRESET_AMOUNT);
+
+        expect(rendered.result.current.model).toMatchObject({
+            amount: CHOSEN_AMOUNT,
+            address: `address-${CHOSEN_AMOUNT}`,
+        });
+        expect(rendered.result.current.error).toBe(false);
+    });
+
+    it('keeps the loaded token when the amount changes back before the token of the other amount answers', async () => {
+        const tokens = deferBitcoinTokenRequests();
+        const rendered = renderBitcoin();
+
+        act(() => {
+            void rendered.result.current.request();
+        });
+        await tokens.resolve(PRESET_AMOUNT);
+        rendered.rerender({ Amount: CHOSEN_AMOUNT });
+        act(() => {
+            void rendered.result.current.request();
+        });
+        rendered.rerender({ Amount: PRESET_AMOUNT });
+        act(() => {
+            void rendered.result.current.request();
+        });
+        await tokens.resolve(CHOSEN_AMOUNT);
+
+        expect(getRequestedTokenAmounts()).toEqual([PRESET_AMOUNT, CHOSEN_AMOUNT]);
+        expect(rendered.result.current.model).toMatchObject({
+            amount: PRESET_AMOUNT,
+            token: `token-${PRESET_AMOUNT}`,
+            address: `address-${PRESET_AMOUNT}`,
+        });
+        expect(rendered.result.current.loading).toBe(false);
+    });
+
+    it('shows the error when the token request of the current amount fails', async () => {
+        const tokens = deferBitcoinTokenRequests();
+        const rendered = renderBitcoin();
+
+        act(() => {
+            void rendered.result.current.request();
+        });
+        await tokens.reject(PRESET_AMOUNT);
+
+        expect(rendered.result.current.error).toBe(true);
+        expect(rendered.result.current.model.token).toBeNull();
+    });
+});

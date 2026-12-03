@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import useLoading from '@proton/hooks/useLoading';
 import { getMaxBitcoinAmount, getMinBitcoinAmount } from '@proton/payments/core/amount-limits';
@@ -160,6 +160,9 @@ const useBitcoin = ({
     const [processingBitcoinToken, withProcessingBitcoinToken] = useLoading();
 
     const [awaitingBitcoinPayment, setAwaitingBitcoinPayment] = useState(false);
+    const latestTokenRequestRef = useRef(0);
+
+    const isLatestTokenRequest = (requestId: number) => requestId === latestTokenRequestRef.current;
 
     const checkStatus = useCheckStatus({
         api: silentApi,
@@ -191,7 +194,7 @@ const useBitcoin = ({
         setAwaitingBitcoinPayment(awaitingPayment);
     }, [checkStatus.awaitingPayment, loading]);
 
-    const fetchAsToken = async () => {
+    const fetchAsToken = async (requestId: number) => {
         try {
             const data: CreateBitcoinTokenData = {
                 Amount,
@@ -205,6 +208,9 @@ const useBitcoin = ({
             };
 
             const { Token, Data } = await silentApi<any>(createToken(data));
+            if (!isLatestTokenRequest(requestId)) {
+                return;
+            }
 
             setModel({
                 amountBitcoin: Data.CoinAmount,
@@ -217,6 +223,9 @@ const useBitcoin = ({
                 zipCode,
             });
         } catch (error) {
+            if (!isLatestTokenRequest(requestId)) {
+                return;
+            }
             setModel(INITIAL_STATE);
             throw error;
         }
@@ -233,13 +242,16 @@ const useBitcoin = ({
             model.zipCode === zipCode &&
             !!model.token;
 
+        latestTokenRequestRef.current += 1;
+        const requestId = latestTokenRequestRef.current;
+
         if (!isCorrectAmount || alreadyHasToken) {
             return;
         }
 
         setError(false);
         try {
-            await withLoading(fetchAsToken());
+            await withLoading(fetchAsToken(requestId));
         } catch {
             setError(true);
         }
