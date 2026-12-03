@@ -12,6 +12,7 @@
     --background-weak: #2e2f42;
     --background-alpha-weak: rgb(255 255 255 / 0.04);
     --background-alpha-norm: rgb(255 255 255 / 0.08);
+    --background-alpha-strong: rgb(255 255 255 / 0.2);
     --bg-overlay: rgb(0 0 0 / 0.3);
     --background-tab: #393c59;
     --border-norm: #393b51;
@@ -133,6 +134,14 @@
     --ui-red-interaction-norm-minor-1: #4b2424;
     --ui-red-interaction-norm-minor-2: #3d2a3d;
     --shadow-default-color: 255 255 255;
+    --shadow-sm: 0 4px 20px 0 rgb(0 0 0 / 0.25);
+    --shadow-md: 0 8px 40px 0 rgb(0 0 0 / 0.16);
+    --shadow-lg: 0 0 48px 0 rgb(0 0 0 / 0.4);
+    --gradient-banner-start: #5b4f96;
+    --gradient-banner-end: #34296b;
+    --gradient-upgrade-start: #ffb477;
+    --gradient-upgrade-middle: #ff8cfc;
+    --gradient-upgrade-end: #afafff;
     --stacked-field-border-color: var(--border-norm);
     --focus-outline: #6976d9;
     --focus-ring: #e4e5ff;
