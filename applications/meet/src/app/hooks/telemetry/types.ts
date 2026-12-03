@@ -16,6 +16,9 @@ export interface ParticipantQualityStats extends Record<string, unknown> {
 
     websocketUrl?: string;
 
+    codecMimeType?: string;
+    codecSdpFmtpLine?: string;
+
     packetsReceived?: number;
     packetsLost?: number;
     packetsDiscarded?: number;

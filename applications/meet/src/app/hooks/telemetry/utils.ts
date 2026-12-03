@@ -49,7 +49,9 @@ export const getWebRTCStats = async (
         const rtcStats = await pub.track.getRTCStatsReport();
         if (rtcStats) {
             const candidatesById = new Map<string, any>();
+            const codecsById = new Map<string, any>();
             let activeCandidatePair: any = null;
+            let codecId: string | undefined;
 
             let packetsSent: number | undefined;
             let retransmittedPacketsSent: number | undefined;
@@ -83,6 +85,7 @@ export const getWebRTCStats = async (
                     stats.totalAudioEnergy = report.totalAudioEnergy;
                     stats.jitterBufferDelay = report.jitterBufferDelay;
                     stats.jitterBufferEmittedCount = report.jitterBufferEmittedCount;
+                    codecId = report.codecId ?? codecId;
                 }
 
                 if (report.type === 'outbound-rtp' && isLocal) {
@@ -95,6 +98,11 @@ export const getWebRTCStats = async (
                     retransmittedPacketsSent = sumStat(retransmittedPacketsSent, report.retransmittedPacketsSent);
                     framesEncoded = sumStat(framesEncoded, report.framesEncoded);
                     targetBitrate = sumStat(targetBitrate, report.targetBitrate);
+                    codecId = report.codecId ?? codecId;
+                }
+
+                if (report.type === 'codec') {
+                    codecsById.set(report.id, report);
                 }
 
                 // The SFU's own RTCP receiver report — the only measurement of the user -> SFU leg
@@ -135,6 +143,10 @@ export const getWebRTCStats = async (
             assignIfDefined(stats, 'remoteFractionLost', remoteFractionLost);
             assignIfDefined(stats, 'remoteJitter', remoteJitter);
             assignIfDefined(stats, 'remoteRoundTripTime', remoteRoundTripTime);
+
+            const codec = codecId ? codecsById.get(codecId) : undefined;
+            assignIfDefined(stats, 'codecMimeType', codec?.mimeType);
+            assignIfDefined(stats, 'codecSdpFmtpLine', codec?.sdpFmtpLine);
 
             if (activeCandidatePair) {
                 // Candidate types and protocol only — never addresses, ports or URLs
