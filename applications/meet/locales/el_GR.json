@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "μιλάει"
+      ],
+      "Participants": [
+        "Συμμετέχοντες"
       ]
     },
     "Accessibility announcement": {
@@ -3916,6 +3919,9 @@
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
         "Μπορείτε να τερματίσετε τη σύσκεψη για όλους μόλις επανασυνδεθείτε."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Με βάση το ερώτημά σας, ένας βοηθός Τεχνητής Νοημοσύνης μπορεί να σας ζητήσει περισσότερες πληροφορίες ή να σας παράσχει μια λύση πριν σας μεταφέρει σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
       ]
     },
     "Label": {
@@ -4552,6 +4558,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Χρειάζεστε πρόσβαση στο κλειδί οργανισμού για να εκτελέσετε αυτήν τη λειτουργία."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Οι μη ιδιωτικοί χρήστες μπορούν να προβιβαστούν σε διαχειριστή όταν έχουν κλειδιά εγκατάστασης"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Το κλειδί οργανισμού πρέπει να ενεργοποιηθεί για να εκχωρήσει δικαιώματα διαχειριστή"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Οι ιδιώτες χρήστες μπορούν να προβιβαστούν σε διαχειριστή όταν συνδεθούν για πρώτη φορά"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Πρέπει να διαγράψετε όλες τις ομάδες πριν τη δημιουργία νέου κλειδιού οργανισμού"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Πρέπει να ιδιωτικοποιήσετε όλους τους χρήστες πριν δημιουργήσετε ένα νέο κλειδί οργανισμού"
       ]
     },
     "Placeholder": {
@@ -5173,6 +5194,25 @@
     "Action for microphone": {
       "Continue without it": [
         "Συνέχιση χωρίς αυτό"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Οι διαχειριστές δεν μπορούν να έχουν πρόσβαση στα δεδομένα των ιδιωτών χρηστών και δεν μπορούν να επαναφέρουν τον κωδικό πρόσβασής τους."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Αυτός ο χρήστης αποκτά δικαιώματα διαχειριστή την επόμενη φορά που θα συνδεθεί."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Αναβαθμίστε σε ένα υποστηριζόμενο πρόγραμμα για να χρησιμοποιήσετε ρόλους διαχειριστή."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Δεν μπορείς να αλλάξεις τους δικούς σου ρόλους. Ζήτησε από έναν άλλον διαχειριστή να τους αλλάξει."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Θα μπορείτε να αναθέσετε ρόλους μόλις ο χρήστης αποδεχτεί την πρόσκληση."
       ]
     }
   }

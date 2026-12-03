@@ -183,6 +183,9 @@
       ],
       "Live captions allowed for this meeting": [
         "Undertexter i realtid tillåtna för det här mötet"
+      ],
+      "Live captions turned on": [
+        "Textning i realtid på"
       ]
     },
     "Action": {
@@ -883,6 +886,12 @@
       ],
       "Whiteboard": [
         "Whiteboard"
+      ],
+      "Desync audio output": [
+        "Ljudutmatning ur synk"
+      ],
+      "Simulate output device loss": [
+        "Simulera förlust av utdataenhet"
       ]
     },
     "Alt": {
@@ -3806,6 +3815,27 @@
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
         "Du kan avsluta mötet för alla när du har anslutit igen."
+      ],
+      "${ MEET_APP_NAME } needs screen recording access so you can share your screen during the call. After you allow it, macOS will ask you to reopen the app.": [
+        "${ MEET_APP_NAME } behöver åtkomst till skärminspelning för att du ska kunna dela din skärm under samtalet. När du har gett tillåtelse kommer macOS att be dig öppna appen på nytt."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "En VPN, en brandvägg eller ditt nätverk kan blockera det, eller så kan vår tjänst vara upptagen."
+      ],
+      "Captions on": [
+        "Undertexter i realtid på"
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Om du befinner dig på ett arbets- eller skolnätverk, be IT-avdelningen att tillåta samtal via ${ MEET_APP_NAME }"
+      ],
+      "Participants can turn live captions on. Turn on your own under Display.": [
+        "Deltagare kan aktivera undertexter i realtid. Slå på dina egna under Display."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Prova ett annat nätverk, till exempel din telefons hotspot"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Vänta några minuter, utifall att det ligger hos oss"
       ]
     },
     "Label": {
@@ -4413,6 +4443,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Du behöver åtkomst till organisationsnyckeln för att utföra denna åtgärd."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Icke-privata användare kan befordras till admin när de har inställningsnycklar"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Organisationsnyckel måste aktiveras för att ge administratörsrättigheter"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Privata användare kan befordras till admin när de har loggat in för första gången"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Du måste ta bort alla grupper innan du genererar en ny organisationsnyckel"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Du måste privatisera alla användare innan du genererar en ny organisationsnyckel"
       ]
     },
     "Placeholder": {
@@ -5039,6 +5084,25 @@
     "Subtitle": {
       "This system agent creates live captions. It is not a participant and cannot send messages.": [
         "Det här systemet skapar undertexter i realtid. Det är inte en deltagare och kan inte skicka meddelanden."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Administratörer kan inte komma åt privata användares data och kan inte återställa deras lösenord."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Uppgradera till en stödd version för att använda administratörroller."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Du kan inte ändra dina egna roller. Be en annan administratör att ändra dem."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Du kommer att kunna tilldela roller när användaren har accepterat inbjudan."
       ]
     }
   }

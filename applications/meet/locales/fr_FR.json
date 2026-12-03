@@ -2332,6 +2332,63 @@
       ],
       "Meeting full": [
         "La réunion est complète"
+      ],
+      "Background not removed. Check your connection and try again.": [
+        "L'arrière-plan n'a pas été retiré. Vérifiez votre connexion et réessayez."
+      ],
+      "Camera and microphone didn’t start. Try turning them on again.": [
+        "La caméra et le microphone ne se sont pas allumés. Essayez de les réactiver."
+      ],
+      "Character limit reached. Remove some text to add a mention.": [
+        "La limite de caractères est atteinte. Retirez du texte pour ajouter une mention."
+      ],
+      "Connection lost. Captions will start again when you’re reconnected.": [
+        "Connexion perdue. Les sous-titres reprendront une fois la connexion rétablie."
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "La suppression du bruit n'a pas pu être chargée pour le test du microphone. L'enregistrement est donc lu sans elle."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "La réduction de bruit a cessé de fonctionner et a été désactivée. Réactivez-la dans les paramètres audio."
+      ],
+      "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
+        "La réduction de bruit a été désactivée, car votre appareil fonctionne lentement. Réactivez-la dans les paramètres audio."
+      ],
+      "Recording stopped unexpectedly. Start a new recording to continue.": [
+        "L'enregistrement s'est arrêté de manière inattendue. Lancez un nouvel enregistrement pour continuer."
+      ],
+      "The host didn’t admit you in time. Send a new request to join.": [
+        "L'hôte n'a pas accepté votre demande à temps. Envoyez une nouvelle demande pour participer."
+      ],
+      "The link may be incomplete or expired. Check it, or start a new meeting.": [
+        "Il se peut que le lien soit incomplet ou qu'il ait expiré. Vérifiez-le ou démarrez une nouvelle réunion."
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "La réunion n'a pas pu être terminée. Vérifiez votre connexion et réessayez."
+      ],
+      "This file is too large. Pick one under ${ maxMegabytes } MB.": [
+        "Ce fichier est trop volumineux. Choisissez-en un de moins de ${ maxMegabytes } Mo."
+      ],
+      "This file name is too long. Rename the image and try again.": [
+        "Ce nom de fichier est trop long. Renommez l'image et réessayez."
+      ],
+      "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
+        "Cette image est trop grande. Choisissez-en une d'au maximum ${ maxEdge } pixels de largeur et de hauteur."
+      ],
+      "To share your screen, allow it in your browser settings, then rejoin the call.": [
+        "Pour partager votre écran, autorisez le partage dans les paramètres de votre navigateur, puis revenez dans l'appel."
+      ],
+      "To use them, allow them in your browser settings, then rejoin the call.": [
+        "Pour les utiliser, autorisez-les dans les paramètres de votre navigateur, puis revenez dans l'appel."
+      ],
+      "To use your camera, allow it in your browser settings, then rejoin the call.": [
+        "Pour utiliser votre caméra, autorisez-la dans les paramètres de votre navigateur, puis revenez dans l'appel."
+      ],
+      "To use your microphone, allow it in your browser settings, then rejoin the call.": [
+        "Pour utiliser le microphone, autorisez-le dans les paramètres de votre navigateur, puis revenez dans l'appel."
+      ],
+      "Your microphone is busy. Close other apps or tabs using it, then try again.": [
+        "Le microphone est déjà en cours d'utilisation. Fermez les autres applications ou onglets qui l'utilisent, puis réessayez."
       ]
     },
     "Error message": {
@@ -3411,6 +3468,76 @@
       ],
       "Try these:": [
         "Essayez ceux-ci :"
+      ],
+      "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
+        "${ MEET_APP_NAME } a besoin de WebAssembly, qui est désactivé ou indisponible dans ce navigateur. Activez-le ou utilisez un autre navigateur."
+      ],
+      "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
+        "${ MEET_APP_NAME } a besoin de WebRTC, qui est désactivé ou bloqué dans ce navigateur. Activez-le, désactivez les extensions qui le bloquent ou utilisez un autre navigateur."
+      ],
+      "${ participantCount } participant is connected, while the secure group has ${ mlsMemberCountText }. This may happen temporarily after someone joins or leaves.": [
+        "${ participantCount } participant est connecté, alors que le groupe sécurisé compte ${ mlsMemberCountText }. Cela peut se produire temporairement après l'arrivée ou le départ d'une personne.",
+        "${ participantCount } participants sont connectés, alors que le groupe sécurisé compte ${ mlsMemberCountText }. Cela peut se produire temporairement après l'arrivée ou le départ d'une personne."
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Un VPN, une extension de navigateur ou un réseau professionnel ou scolaire en est souvent la cause."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Il est possible qu'un VPN, un pare-feu ou votre réseau bloque la connexion, ou que notre service soit saturé."
+      ],
+      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
+        "Demandez à l'hôte de mettre fin à la réunion, d'actualiser ${ MEET_APP_NAME } et de la redémarrer."
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "L'audio a cessé de fonctionner. Vous ne pouvez pas entendre les autres et ils ne peuvent pas vous entendre."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "En fonction de votre demande, un assistant IA pourra vous demander des précisions ou vous proposer une solution avant de vous transférer à un conseiller. ${ learnMoreLink }"
+      ],
+      "Event deleted": [
+        "Événement supprimé"
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "Dans Firefox, ouvrez ${ configPage } et réglez ${ preference } sur ${ value }."
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Les journaux nous aident à comprendre ce qui s'est passé avant que le problème ne survienne. Ils incluent les actions de l'application et les messages d'erreur, mais pas le contenu des messages."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Sur un réseau professionnel ou scolaire, demandez au service informatique d'autoriser les appels ${ MEET_APP_NAME }"
+      ],
+      "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
+        "Participants montre les personnes actuellement connectées. Membres MLS montre les personnes incluses dans le groupe de sécurité de la réunion. Ces nombres peuvent différer brièvement, mais cet écart dure depuis plus longtemps que prévu."
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "La reconnexion n'a pas fonctionné. Vérifiez votre connexion internet, puis rejoignez à nouveau la réunion."
+      ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Activez la mise à jour automatique de la date et de l'heure sur votre appareil, puis réessayez."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Le tableau blanc est plein. Supprimez des formes pour en ajouter de nouvelles."
+      ],
+      "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
+        "Ce navigateur ne prend pas en charge le chiffrement de bout en bout que ${ MEET_APP_NAME } utilise pour protéger chaque réunion."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Ce lien s'ouvre dans un nouvel onglet. Ne continuez que si vous faites confiance au site."
+      ],
+      "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
+        "Pour participer, utilisez un autre navigateur ou appareil, ou l'application ${ MEET_APP_NAME } sur votre téléphone."
+      ],
+      "Turn on Firefox in ${ settingsPath }. Then restart Firefox and rejoin the call.": [
+        "Activez Firefox dans ${ settingsPath }. Redémarrez ensuite Firefox et revenez dans l'appel."
+      ],
+      "Waiting for the host to admit you. The host has been notified that you're waiting.": [
+        "En attente de l'autorisation de l'hôte pour vous laisser entrer. L'hôte a été prévenu que vous attendez."
+      ],
+      "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
+        "En attente du démarrage par l'hôte. Vous rejoindrez la réunion quand l'hôte l'aura démarrée et vous aura admis."
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Vous pourrez mettre fin à la réunion pour tout le monde une fois votre connexion rétablie."
       ]
     },
     "Label": {
@@ -3966,6 +4093,9 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Merci ! Votre commentaire a été envoyé."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "La salle a bien été créée, mais le lien n'a pas pu être copié. Copiez-le depuis Mes salles."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4014,6 +4144,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Vous devez accéder à la clé de l'organisation pour réaliser cette opération."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Les utilisateurs non privés peuvent être promus administrateur lorsqu'ils disposent de clés de configuration."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "La clé de l'organisation doit être activée pour accorder des droits administrateur."
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Les utilisateurs privés peuvent être promus administrateurs lorsqu'ils se connectent pour la première fois."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Vous devez supprimer tous les groupes avant de créer une nouvelle clé d'organisation."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Vous devez rendre tous les utilisateurs privés avant de créer une nouvelle clé d'organisation."
       ]
     },
     "Placeholder": {
@@ -4563,6 +4708,30 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Nous ne sommes malheureusement pas en ligne pour le moment. Nous vous invitons à remplir le formulaire ci-dessous pour décrire votre problème. Nous l'examinerons et vous contacterons dès que nous serons de nouveau en ligne."
+      ]
+    },
+    "Subtitle": {
+      "This system agent creates live captions. It is not a participant and cannot send messages.": [
+        "Cet agent système crée des sous-titres en direct. Il ne s'agit pas d'un participant et il ne peut pas envoyer de messages."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Les administrateurs ne peuvent pas accéder aux données des utilisateurs privés et ne peuvent pas réinitialiser leur mot de passe."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Cet utilisateur obtiendra les droits d'administrateur à sa prochaine connexion."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Passez à une formule prise en charge pour pouvoir utiliser les rôles d'administrateur."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Vous ne pouvez pas modifier vos propres rôles. Demandez à un autre administrateur de les modifier."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Vous pourrez attribuer des rôles une fois l'invitation acceptée par l'utilisateur."
       ]
     }
   }

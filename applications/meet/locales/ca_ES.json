@@ -897,7 +897,7 @@
         "Tanca la pissarra"
       ],
       "Continue without it": [
-        "Continua sense aquesta funció"
+        "Continua sense aquest dispositiu"
       ],
       "Continue without them": [
         "Continua sense aquests dispositius"
@@ -2878,7 +2878,7 @@
         "SMS"
       ],
       "${ BRAND_NAME } apps": [
-        "Applicacions de ${ BRAND_NAME }"
+        "Aplicacions de ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -3919,6 +3919,9 @@
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
         "Podreu finalitzar la reunió per a tothom un cop us hàgiu tornat a connectar"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Segons la vostra consulta, un assistent d'IA podria demanar-vos més informació o oferir-vos una solució abans de transferir-vos a un assessor humà. ${ learnMoreLink }"
       ]
     },
     "Label": {
@@ -4555,6 +4558,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Necessiteu accés a la clau de l'organització per a realitzar aquesta operació."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Els usuaris no privats es poden promocionar a administrador quan tenen claus de configuració"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "S'ha d'activar la clau de l'organització per a donar privilegis d'administrador"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Els usuaris privats poden ascendir a administradors quan inicien sessió per primera vegada"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Heu d'eliminar tots els grups abans de generar una clau d'organització nova."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Heu de privatitzar tots els usuaris abans de generar una clau d'organització nova"
       ]
     },
     "Placeholder": {
@@ -5176,6 +5194,25 @@
     "Action for microphone": {
       "Continue without it": [
         "Continua sense micròfon"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Els administradors no poden accedir a les dades dels usuaris privats i no poden restablir la seva contrasenya."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Podreu assignar rols un cop l'usuari hagi acceptat la invitació."
       ]
     }
   }

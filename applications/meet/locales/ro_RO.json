@@ -3938,6 +3938,9 @@
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
         "Puteți încheia conferința pentru toată lumea după ce v-ați reconectat."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
       ]
     },
     "Label": {
@@ -4580,6 +4583,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Aveți nevoie de accesul la cheia organizației pentru a efectua această operație."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Utilizatorii neprivați pot fi promovați la funcția de administrator atunci când au chei de configurare."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Cheia organizației trebuie activată pentru a acorda drepturi administrative."
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Utilizatorii privați pot fi promovați la funcția de administrator atunci când s-au conectat pentru prima dată."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Trebuie să ștergeți toate grupurile înainte de a genera o cheie nouă pentru organizație."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Trebuie să faceți privați toți utilizatorii înainte de a genera o cheie nouă pentru organizație."
       ]
     },
     "Placeholder": {
@@ -5205,6 +5223,25 @@
     "Action for microphone": {
       "Continue without it": [
         "Continuare fără el"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Administratorii nu pot accesa datele utilizatorilor privați și nu le pot reseta parola."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Acest utilizator primește drepturi de administrator la următoarea autentificare."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Treceți la un plan care suportă roluri de administrator."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nu vă puteți modifica propriile roluri. Rugați un alt administrator să le modifice."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Vei putea atribui roluri după ce utilizatorul a acceptat invitația."
       ]
     }
   }
