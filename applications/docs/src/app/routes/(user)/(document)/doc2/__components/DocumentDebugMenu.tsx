@@ -11,6 +11,7 @@ import downloadFile from '@proton/shared/lib/helpers/downloadFile'
 import { SquashError, version } from '@proton-docs/realtime-sdk'
 import type { Session, SessionSnapshot } from '@proton-docs/realtime-sdk'
 
+import { EngineSetting } from '~/components/document/EngineSetting'
 import { useApplication } from '~/utils/application-context'
 
 import type { EditorInvoker } from '../__utils/EditorInvoker'
@@ -116,6 +117,7 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
           </button>
         </div>
         <div className="mb-1 flex max-h-[min(42rem,calc(100vh-2rem))] flex-col flex-nowrap gap-2 overflow-y-auto px-1 *:flex-shrink-0">
+          <EngineSetting />
           <div className="flex flex-col gap-0.5 px-1" data-testid="debug-diagnostics">
             <div className="font-semibold">Diagnostics</div>
             <div className="color-weak text-sm">

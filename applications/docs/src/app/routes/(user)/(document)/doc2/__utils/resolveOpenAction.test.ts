@@ -59,20 +59,6 @@ describe('resolveOpenAction', () => {
     expect(resolveUrl(path)).toEqual({ kind: 'create' })
   })
 
-  test.each(['/doc?engine=v1', '/new?engine=v1', '/u/0/doc?engine=v1'])(
-    "%s, bare but for the QA override's engine, resolves to creating in the root",
-    (path) => {
-      expect(resolveUrl(path)).toEqual({ kind: 'create' })
-    },
-  )
-
-  test("the QA override's engine leaves the action as the other parameters name it", () => {
-    expect(resolveUrl('/doc?mode=open&volumeId=VOLUME&linkId=LINK&engine=v1')).toEqual({
-      kind: 'open',
-      nodeMeta: { volumeId: 'VOLUME', linkId: 'LINK' },
-    })
-  })
-
   test('mode open-url-reauth redirects back to the public context', () => {
     expect(resolveUrl('/doc?mode=open-url-reauth&token=TOKEN&linkId=LINK')).toEqual({
       kind: 'redirect',

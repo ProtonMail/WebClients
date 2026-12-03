@@ -7,7 +7,17 @@ import { useFlag } from '@proton/unleash/useFlag'
 
 import config from '~/config'
 
-import { type EngineInputs, chooseEngine, getPickedEngine, resetPickedEngineForTests, useEngine } from './engine'
+import {
+  type EngineInputs,
+  changeEngineSetting,
+  chooseEngine,
+  getPickedEngine,
+  getPickedDefaultEngine,
+  isEngineOverrideHonoured,
+  readEngineSetting,
+  resetPickedEngineForTests,
+  useEngine,
+} from './engine'
 import { FALLBACK_STORAGE_KEY, type FallbackPin } from './engineFallback'
 
 let mockFlagsStatus = { flagsReady: true, flagsError: null as unknown }
@@ -56,57 +66,40 @@ describe('chooseEngine', () => {
     expect(chooseEngine({ ...USER, ...inputs })).toEqual(expected)
   })
 
-  describe('the ?engine= override', () => {
+  describe("the browser's docs-engine override", () => {
     test.each([
       ['dev or black', { isDevOrBlack: true }],
       ['the alpha release channel', { isAlphaChannel: true }],
     ])('%s: forces the engine it names', (_, allowed) => {
-      expect(chooseEngine({ ...USER, ...allowed, search: `${USER.search}&engine=v1` })).toEqual({
-        engine: 'v1',
-        reason: 'override',
-      })
-      expect(
-        chooseEngine({ ...USER, ...allowed, isRealtimeSdkEnabled: true, search: `${USER.search}&engine=v0` }),
-      ).toEqual({ engine: 'v0', reason: 'override' })
-    })
-
-    test.each([
-      ['dev or black', { isDevOrBlack: true }],
-      ['the alpha release channel', { isAlphaChannel: true }],
-    ])("%s: the browser's docs-engine forces it too, and ?engine= wins over it", (_, allowed) => {
+      expect(chooseEngine({ ...USER, ...allowed, storedOverride: 'v1' })).toEqual({ engine: 'v1', reason: 'override' })
       expect(chooseEngine({ ...USER, ...allowed, isRealtimeSdkEnabled: true, storedOverride: 'v0' })).toEqual({
         engine: 'v0',
         reason: 'override',
       })
-      expect(chooseEngine({ ...USER, ...allowed, storedOverride: 'v0', search: '?engine=v1' })).toEqual({
-        engine: 'v1',
-        reason: 'override',
-      })
-      expect(chooseEngine({ ...USER, ...allowed, isRealtimeSdkEnabled: true, storedOverride: 'legacy' })).toEqual({
-        engine: 'v1',
-        reason: 'flag',
-      })
     })
 
-    test("beta and live: the browser's docs-engine is ignored too", () => {
+    test('beta, live and anyone else: ignored, so the rollout share stays exact', () => {
+      expect(chooseEngine({ ...USER, storedOverride: 'v1' })).toEqual({ engine: 'v0', reason: 'flag' })
       expect(chooseEngine({ ...USER, isRealtimeSdkEnabled: true, storedOverride: 'v0' })).toEqual({
         engine: 'v1',
         reason: 'flag',
       })
     })
 
-    test('beta, live and anyone else: ignored, so the rollout share stays exact', () => {
-      expect(chooseEngine({ ...USER, search: `${USER.search}&engine=v1` })).toEqual({ engine: 'v0', reason: 'flag' })
-      expect(chooseEngine({ ...USER, isRealtimeSdkEnabled: true, search: `${USER.search}&engine=v0` })).toEqual({
-        engine: 'v1',
+    test.each(['legacy', 'doc2', 'V1', '1', ''])('%j names no engine: ignored', (value) => {
+      expect(chooseEngine({ ...USER, isAlphaChannel: true, storedOverride: value })).toEqual({
+        engine: 'v0',
         reason: 'flag',
       })
     })
 
-    test.each(['legacy', 'doc2', 'V1', '1', ''])('engine=%s names no engine: ignored', (value) => {
-      expect(chooseEngine({ ...USER, isAlphaChannel: true, search: `?engine=${value}` })).toEqual({
+    test('?engine= in the URL is no override any more, on alpha or anywhere', () => {
+      expect(
+        chooseEngine({ ...USER, isAlphaChannel: true, isDevOrBlack: true, search: `${USER.search}&engine=v1` }),
+      ).toEqual({ engine: 'v0', reason: 'flag' })
+      expect(chooseEngine({ ...USER, isAlphaChannel: true, storedOverride: 'v0', search: '?engine=v1' })).toEqual({
         engine: 'v0',
-        reason: 'flag',
+        reason: 'override',
       })
     })
   })
@@ -120,20 +113,21 @@ describe('chooseEngine', () => {
     })
 
     test('the override wins over it, so QA still reaches v1', () => {
-      expect(chooseEngine({ ...USER, isDevOrBlack: true, isFallbackPinned: true, search: '?engine=v1' })).toEqual({
+      expect(chooseEngine({ ...USER, isDevOrBlack: true, isFallbackPinned: true, storedOverride: 'v1' })).toEqual({
         engine: 'v1',
         reason: 'override',
       })
     })
   })
 
-  test.each(['?type=spreadsheet', '?type=sheet&engine=v1', '?mode=open&volumeId=V&linkId=L&type=sheet'])(
+  test.each(['?type=spreadsheet', '?type=sheet', '?mode=open&volumeId=V&linkId=L&type=sheet'])(
     '%s: a spreadsheet, always v0, whatever the flag or the override',
     (search) => {
       expect(
         chooseEngine({
           ...USER,
           search,
+          storedOverride: 'v1',
           isRealtimeSdkEnabled: true,
           isDevOrBlack: true,
           isAlphaChannel: true,
@@ -203,12 +197,15 @@ describe('useEngine', () => {
     ['alpha', { engine: 'v1', reason: 'override' }],
     ['beta', { engine: 'v0', reason: 'flag' }],
     [undefined, { engine: 'v0', reason: 'flag' }],
-  ])('with the early-access Tag cookie %s at load, ?engine= gives %j', (tag, expected) => {
+  ])("with the early-access Tag cookie %s at load, the browser's docs-engine gives %j", (tag, expected) => {
     mockVersionCookie = tag
     flags = { DocsRealtimeSdkEnabled: false }
-    const { result } = renderHook(() => useEngine({ search: '?engine=v1' }))
-
-    expect(result.current).toEqual(expected)
+    localStorage.setItem('docs-engine', 'v1')
+    try {
+      expect(render().result.current).toEqual(expected)
+    } finally {
+      localStorage.removeItem('docs-engine')
+    }
   })
 
   test("reads the browser's docs-engine, where the override is honoured", () => {
@@ -216,6 +213,17 @@ describe('useEngine', () => {
     localStorage.setItem('docs-engine', 'v0')
     try {
       expect(render().result.current).toEqual({ engine: 'v0', reason: 'override' })
+    } finally {
+      localStorage.removeItem('docs-engine')
+    }
+  })
+
+  test("keeps the engine Default gives, the flag's, for the load too, when the override decided it", () => {
+    mockVersionCookie = 'alpha'
+    localStorage.setItem('docs-engine', 'v0')
+    try {
+      expect(render().result.current).toEqual({ engine: 'v0', reason: 'override' })
+      expect(getPickedDefaultEngine()).toBe('v1')
     } finally {
       localStorage.removeItem('docs-engine')
     }
@@ -272,10 +280,92 @@ describe('useEngine', () => {
       expect(captureInitiativeMessage).not.toHaveBeenCalled()
     })
 
+    test('with the override on v1, Default gives the pinned v0', () => {
+      storePin()
+      mockVersionCookie = 'alpha'
+      localStorage.setItem('docs-engine', 'v1')
+      try {
+        expect(render().result.current).toEqual({ engine: 'v1', reason: 'override' })
+        expect(getPickedDefaultEngine()).toBe('v0')
+      } finally {
+        localStorage.removeItem('docs-engine')
+      }
+    })
+
     test('a pin that reads as none: the flag', () => {
       localStorage.setItem(FALLBACK_STORAGE_KEY, '{"at":"soon"}')
 
       expect(render().result.current).toEqual({ engine: 'v1', reason: 'flag' })
     })
+  })
+})
+
+describe('isEngineOverrideHonoured', () => {
+  test.each([
+    [true, undefined, true],
+    [false, 'alpha', true],
+    [false, 'beta', false],
+    [false, undefined, false],
+  ])('dev or black %s, Tag cookie %s at load: %s', (devOrBlack, tag, expected) => {
+    vi.mocked(isDevOrBlack).mockReturnValue(devOrBlack)
+    mockVersionCookie = tag
+
+    expect(isEngineOverrideHonoured()).toBe(expected)
+  })
+})
+
+describe('the Engine setting', () => {
+  const reload = vi.fn()
+
+  beforeEach(() => {
+    localStorage.removeItem('docs-engine')
+    reload.mockClear()
+    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload })
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    localStorage.removeItem('docs-engine')
+  })
+
+  test.each([
+    [null, 'default'],
+    ['v0', 'v0'],
+    ['v1', 'v1'],
+    ['legacy', 'default'],
+  ])('docs-engine %j reads as %s', (stored, expected) => {
+    if (stored) {
+      localStorage.setItem('docs-engine', stored)
+    }
+
+    expect(readEngineSetting()).toBe(expected)
+  })
+
+  test.each(['v0', 'v1'] as const)('%s stores the override, then reloads the page', (engine) => {
+    expect(changeEngineSetting(engine)).toBe(true)
+
+    expect(localStorage.getItem('docs-engine')).toBe(engine)
+    expect(reload).toHaveBeenCalledTimes(1)
+  })
+
+  test('storage that refuses it: nothing stored, no reload, and false', () => {
+    const setItem = vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+      throw new Error('QuotaExceededError')
+    })
+    try {
+      expect(changeEngineSetting('v1')).toBe(false)
+      expect(reload).not.toHaveBeenCalled()
+    } finally {
+      setItem.mockRestore()
+    }
+  })
+
+  test('Default clears the override, so the flag decides, then reloads the page', () => {
+    localStorage.setItem('docs-engine', 'v0')
+
+    changeEngineSetting('default')
+
+    expect(localStorage.getItem('docs-engine')).toBeNull()
+    expect(reload).toHaveBeenCalledTimes(1)
   })
 })

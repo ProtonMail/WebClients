@@ -187,19 +187,30 @@ describe('AppRoutes: one URL, the engine picked once per load', () => {
     expect(await screen.findByTestId('page')).toHaveTextContent('v0')
   })
 
-  describe('the ?engine= override', () => {
+  describe("the browser's docs-engine override", () => {
+    afterEach(() => localStorage.removeItem('docs-engine'))
+
     test.each([
       ['dev or black', () => (mockDevOrBlack = true)],
       ['the alpha release channel', () => (mockVersionCookie = 'alpha')],
-    ])('%s: forces the engine it names', async (_, allow) => {
+    ])('%s: forces the engine it names, on the same URL', async (_, allow) => {
       allow()
-      renderAt('/doc?mode=open&volumeId=V&linkId=L&engine=v0')
+      localStorage.setItem('docs-engine', 'v0')
+      renderAt('/doc?mode=open&volumeId=V&linkId=L')
 
-      expect(await screen.findByTestId('page')).toHaveTextContent('v0')
+      expect(await screen.findByTestId('page')).toHaveTextContent('v0 /doc?mode=open&volumeId=V&linkId=L')
     })
 
     test.each(['beta', undefined])('Tag cookie %s, beta or live: ignored', async (tag) => {
       mockVersionCookie = tag
+      localStorage.setItem('docs-engine', 'v0')
+      renderAt('/doc?mode=open&volumeId=V&linkId=L')
+
+      expect(await screen.findByTestId('page')).toHaveTextContent('v1')
+    })
+
+    test('?engine= in the URL forces nothing, even on alpha', async () => {
+      mockVersionCookie = 'alpha'
       renderAt('/doc?mode=open&volumeId=V&linkId=L&engine=v0')
 
       expect(await screen.findByTestId('page')).toHaveTextContent('v1')

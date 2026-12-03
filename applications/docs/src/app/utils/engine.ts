@@ -12,26 +12,25 @@ import { isPinActive, readFallbackPin, reportPinnedFallbackOnce } from './engine
 
 /**
  * The engine a page load opens a text document on: `v0` the legacy one (docs-core), `v1` doc2 (the realtime SDK). These
- * are the names people see, in Sentry, in traces and in the `?engine=` override, never "legacy" or "doc2".
+ * are the names people see, in Sentry, in traces and in the `docs-engine` override, never "legacy" or "doc2".
  */
-type Engine = 'v0' | 'v1'
+export type Engine = 'v0' | 'v1'
 
 /**
  * Why the load got its engine:
  * - `sheet`: a spreadsheet, which only v0 opens;
- * - `override`: `?engine=v0` or `?engine=v1`, or the browser's `docs-engine` (`ENGINE_STORAGE_KEY`), honoured only in
- *   dev, on black and on the alpha release channel;
+ * - `override`: the browser's `docs-engine` (`ENGINE_STORAGE_KEY`), `v0` or `v1`, honoured only in dev, on black and on
+ *   the alpha release channel (`isEngineOverrideHonoured`);
  * - `fallback`: v1 crashed in this browser, which pinned v0 (`engineFallback.ts`);
  * - `flag`: `DocsRealtimeSdkEnabled`, on for v1, off (or failed) for v0.
  */
 export type EngineChoice = { engine: Engine; reason: 'sheet' | 'override' | 'fallback' | 'flag' }
 
-export const ENGINE_PARAM = 'engine'
-
 /**
- * The browser's own override, `v0` or `v1` in localStorage, for every load in that browser where `?engine=` is honoured:
- * the Docs e2e suite sets `v0`, so its tests, which open documents from the homepage, Drive and public links too, run on
- * legacy whatever the flag says. `?engine=` wins over it.
+ * The browser's own override, `v0` or `v1` in localStorage, for every load in that browser where it is honoured: the
+ * debug menu's Engine setting (`EngineSetting`) stores it, and the Docs e2e suite sets `v0`, so its tests, which open
+ * documents from the homepage, Drive and public links too, run on legacy whatever the flag says. Never in the URL, so
+ * links people share never carry an engine.
  */
 const ENGINE_STORAGE_KEY = 'docs-engine'
 
@@ -67,37 +66,69 @@ export function chooseEngine({
   if (type === 'sheet' || type === 'spreadsheet') {
     return { engine: 'v0', reason: 'sheet' }
   }
-  if (isDevOrBlack || isAlphaChannel) {
-    for (const override of [params.get(ENGINE_PARAM), storedOverride]) {
-      if (override === 'v0' || override === 'v1') {
-        return { engine: override, reason: 'override' }
-      }
-    }
+  if (honoursOverride({ isDevOrBlack, isAlphaChannel }) && isEngine(storedOverride)) {
+    return { engine: storedOverride, reason: 'override' }
   }
   // After the override, so QA still reaches v1 in a browser that fell back
   if (isFallbackPinned) {
     return { engine: 'v0', reason: 'fallback' }
   }
-  return { engine: isRealtimeSdkEnabled ? 'v1' : 'v0', reason: 'flag' }
+  return { engine: flagEngine(isRealtimeSdkEnabled), reason: 'flag' }
+}
+
+function honoursOverride({ isDevOrBlack, isAlphaChannel }: Pick<EngineInputs, 'isDevOrBlack' | 'isAlphaChannel'>) {
+  return isDevOrBlack || isAlphaChannel
+}
+
+function isEngine(value: string | null): value is Engine {
+  return value === 'v0' || value === 'v1'
+}
+
+function flagEngine(isRealtimeSdkEnabled: boolean): Engine {
+  return isRealtimeSdkEnabled ? 'v1' : 'v0'
+}
+
+/** What decides whether this load honours the override, as useEngine reads it */
+function readOverrideGate() {
+  return { isDevOrBlack: isDevOrBlack(), isAlphaChannel: versionCookieAtLoad === 'alpha' }
+}
+
+/** Whether this load honours the browser's `docs-engine`: in dev, on black and on the alpha release channel */
+export function isEngineOverrideHonoured(): boolean {
+  return honoursOverride(readOverrideGate())
 }
 
 // Per page load: once picked, the engine stays, whatever the flags do later, and across the app's own navigations,
 // which may remount the page that picked it.
 let picked: EngineChoice | undefined
+// The engine this load would have without the override, for the debug menu's Default
+let pickedDefaultEngine: Engine | undefined
 
 /** The load's engine, once picked */
 export function getPickedEngine(): EngineChoice | undefined {
   return picked
 }
 
+/**
+ * The engine this load would be on without the override, once picked: the flag's, or v0 after a fallback. What the
+ * debug menu's Default gives, even when the override decided the load.
+ */
+export function getPickedDefaultEngine(): Engine | undefined {
+  return pickedDefaultEngine
+}
+
 /** Only for tests: a new page load */
 export function resetPickedEngineForTests() {
   picked = undefined
+  pickedDefaultEngine = undefined
   tagged = undefined
 }
 
-function pickEngine(choice: EngineChoice): EngineChoice {
-  picked ??= choice
+function pickEngine(inputs: EngineInputs): EngineChoice {
+  if (!picked) {
+    picked = chooseEngine(inputs)
+    pickedDefaultEngine = chooseEngine({ ...inputs, storedOverride: null }).engine
+  }
   return picked
 }
 
@@ -113,16 +144,13 @@ export function useEngine({ search }: { search: string }): EngineChoice | undefi
   const choice =
     picked ??
     (flagsReady || flagsError
-      ? pickEngine(
-          chooseEngine({
-            search,
-            storedOverride: readStoredOverride(),
-            isRealtimeSdkEnabled,
-            isDevOrBlack: isDevOrBlack(),
-            isAlphaChannel: versionCookieAtLoad === 'alpha',
-            isFallbackPinned: isPinActive(readFallbackPin(), { now: Date.now(), appVersion: config.APP_VERSION }),
-          }),
-        )
+      ? pickEngine({
+          search,
+          storedOverride: readStoredOverride(),
+          isRealtimeSdkEnabled,
+          ...readOverrideGate(),
+          isFallbackPinned: isPinActive(readFallbackPin(), { now: Date.now(), appVersion: config.APP_VERSION }),
+        })
       : undefined)
 
   useEffect(() => {
@@ -140,6 +168,34 @@ function readStoredOverride(): string | null {
   } catch {
     return null
   }
+}
+
+/** The debug menu's Engine setting: `default` follows `DocsRealtimeSdkEnabled`, an engine is the browser's override */
+export type EngineSetting = 'default' | Engine
+
+/** The browser's Engine setting, as stored: `default` when it stores no engine */
+export function readEngineSetting(): EngineSetting {
+  const stored = readStoredOverride()
+  return isEngine(stored) ? stored : 'default'
+}
+
+/**
+ * Stores the browser's Engine setting, for every later load where the override is honoured, then reloads the page, so
+ * the open document opens on it. The URL stays as it is, a public link's `#` password included. False, with nothing
+ * stored or reloaded, when the browser's storage refuses it.
+ */
+export function changeEngineSetting(setting: EngineSetting): boolean {
+  try {
+    if (setting === 'default') {
+      localStorage.removeItem(ENGINE_STORAGE_KEY)
+    } else {
+      localStorage.setItem(ENGINE_STORAGE_KEY, setting)
+    }
+  } catch {
+    return false
+  }
+  window.location.reload()
+  return true
 }
 
 let tagged: Engine | undefined

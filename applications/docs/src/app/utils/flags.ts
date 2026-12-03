@@ -5,8 +5,9 @@ import { isDevOrBlack } from '@proton/shared/lib/env'
 /*
 SDK switch flags, read once per page load by useEngine (engine.ts), never live:
 - DocsRealtimeSdkEnabled - on, every text document the load opens (/doc, /new, public links) runs on v1, doc2; off, on
-  v0, legacy. /sheet always runs v0. ?engine=v0 or ?engine=v1 forces the load's engine, only in dev, on black and on the
-  alpha release channel (engine.ts), never on beta or live.
+  v0, legacy. /sheet always runs v0. The browser's docs-engine in localStorage, v0 or v1, which the debug menu's Engine
+  setting stores, forces the load's engine, only in dev, on black and on the alpha release channel (engine.ts), never on
+  beta or live.
 
 Other flags:
 - DocsHomepageBulkTrash - no dependencies

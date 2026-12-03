@@ -12,7 +12,6 @@ import type { ProtonDocumentType } from '@proton/shared/lib/helpers/mimetype'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom-v5-compat'
 import { useIsSheetsEnabled } from './flags'
-import { ENGINE_PARAM } from './engine'
 
 const DocsUrlContext = createContext<{
   searchParams: URLSearchParams
@@ -188,10 +187,7 @@ const DOCUMENT_NEW_PATH = '/new'
 export const DOCUMENT_ENGINE_PATHS = [DOCUMENT_EDITOR_PATH, DOCUMENT_NEW_PATH]
 const DOCUMENT_CREATION_PATHS = [SHEET_EDITOR_PATH, ...DOCUMENT_ENGINE_PATHS]
 
-export function parseOpenAction(urlSearchParams: URLSearchParams, pathname: string): DocumentAction | null {
-  // The QA override names the engine, not the action
-  const searchParams = new URLSearchParams(urlSearchParams)
-  searchParams.delete(ENGINE_PARAM)
+export function parseOpenAction(searchParams: URLSearchParams, pathname: string): DocumentAction | null {
   let type = stripLocalBasenameFromPathname(pathname).slice(1) as DocumentAction['type']
   const mode = (searchParams.get('mode') ?? 'open') as DocumentAction['mode']
   const action = searchParams.get('action') as RedirectAction | undefined
