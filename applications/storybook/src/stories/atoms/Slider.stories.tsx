@@ -8,6 +8,7 @@ const sortedColors = Object.values(ThemeColor).sort();
 const meta: Meta<typeof Slider> = {
     title: 'Atoms/Slider',
     args: {
+        'aria-label': 'slider-label',
         color: ThemeColor.Norm,
         marks: false,
         max: 100,

@@ -69,18 +69,20 @@ const Knob = ({ label, children }: { label: string; children: ReactNode }) => (
 );
 
 const Scrubber = ({
+    label,
     value,
     min,
     max,
     onChange,
 }: {
+    label: string;
     value: number;
     min: number;
     max: number;
     onChange: (value: number) => void;
 }) => (
     <div className="flex flex-nowrap items-center gap-3 w-custom" style={{ '--w-custom': '12rem' }}>
-        <Slider min={min} max={max} step={1} color="norm" value={value} onInput={onChange} />
+        <Slider aria-label={label} min={min} max={max} step={1} color="norm" value={value} onInput={onChange} />
         <span className="text-sm color-norm tabular-nums w-custom text-right" style={{ '--w-custom': '1.5rem' }}>
             {value}
         </span>
@@ -152,7 +154,7 @@ const PlaygroundChart = (args: HorizontalBarChartProps) => {
         <div className="flex flex-column flex-nowrap gap-4 h-full">
             <div className="shrink-0" style={PANEL}>
                 <Knob label="Rows">
-                    <Scrubber min={1} max={POOL.length} value={rows} onChange={setRows} />
+                    <Scrubber label="Rows" min={1} max={POOL.length} value={rows} onChange={setRows} />
                 </Knob>
                 <Knob label="Colour">
                     <Choice
@@ -165,7 +167,7 @@ const PlaygroundChart = (args: HorizontalBarChartProps) => {
                     />
                 </Knob>
                 <Knob label="Gridlines">
-                    <Scrubber min={0} max={11} value={gridLines} onChange={setGridLines} />
+                    <Scrubber label="Gridlines" min={0} max={11} value={gridLines} onChange={setGridLines} />
                 </Knob>
                 <Knob label="Tooltip">
                     <Choice
