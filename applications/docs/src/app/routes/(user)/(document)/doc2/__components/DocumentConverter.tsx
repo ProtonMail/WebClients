@@ -19,7 +19,7 @@ import { ConversionFailure, convertFile, downloadFile } from '../__utils/convert
 import { convertInFrame } from '../__utils/convertInFrame'
 import { createDocumentNextTo, trashNode } from '../__utils/documentFileActions'
 import { createFramePromise } from '../__utils/useDocumentLoader'
-import { useIsEditorDarkMode } from '../__utils/useEditorBasics'
+import { useEditorThemeFor } from '~/utils/editorTheme'
 import { useRealtimeClient } from '../__utils/useRealtimeClient'
 import { DocumentShell } from './DocumentShell'
 import { LoadingScreen } from './LoadingScreen'
@@ -43,7 +43,7 @@ export function DocumentConverter({ source, createDocumentNode, onRetry }: Docum
   const isFlagEnabled = useGetFlag()
   const { getLocalID } = useAuthentication()
   const navigate = useNavigate()
-  const isDarkMode = useIsEditorDarkMode()
+  const theme = useEditorThemeFor('docs')
   const [frame] = useState(createFramePromise)
   const [failure, setFailure] = useState<ConversionFailure>()
 
@@ -116,12 +116,7 @@ export function DocumentConverter({ source, createDocumentNode, onRetry }: Docum
 
   return (
     <DocumentShell header={null} loadingScreen={<LoadingScreen status="converting" documentType="doc" />}>
-      <EditorFrame
-        onFrameReady={frame.resolve}
-        systemMode={EditorSystemMode.Edit}
-        logger={logger}
-        isDarkMode={isDarkMode}
-      />
+      <EditorFrame onFrameReady={frame.resolve} systemMode={EditorSystemMode.Edit} logger={logger} theme={theme} />
     </DocumentShell>
   )
 }

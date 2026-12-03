@@ -4,7 +4,6 @@ import { useConfig } from '@proton/app-context/useConfig'
 import { Button } from '@proton/atoms/Button/Button'
 import { MimeProtonDoc } from '@proton/file-icons/icons/MimeProtonDoc'
 import { MimeProtonSheet } from '@proton/file-icons/icons/MimeProtonSheet'
-import { useTheme } from '@proton/theme/ThemeProvider'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import type {
   DocsClientSquashVerificationObjectionMadePayload,
@@ -58,6 +57,7 @@ import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
 import { useDocsUrlBar } from '~/utils/docs-url-bar'
 import { getLogsAsJSON } from '~/utils/downloadLogs'
+import { useDocumentTheme } from '~/utils/editorTheme'
 import {
   useIsDarkThemeEnabled,
   useIsGatePrivateInviteAccessEnabled,
@@ -80,6 +80,7 @@ import { getPrivateLoadErrorCode } from './privateLoadErrorCode'
 import { getReportMeta } from './reportMeta'
 import { useSignatureCheckFailedModal } from './SignatureCheckFailedModal'
 import { useSheetsDebugArtifacts } from './useSheetsDebugArtifacts'
+import { useSheetsThemeChoicePicks } from './useSheetsThemeChoicePicks'
 
 function useSuggestionsFeatureFlag() {
   const isDisabled = useFlag('DocsSuggestionsDisabled')
@@ -138,15 +139,19 @@ export function DocumentViewer({
   const getMemberAddressKeys = useGetMemberAddressKeys(useApi())
   const getDefaultShareAddressKeys = useGetDefaultShareAddressKeys()
   const isOpenTracerEnabled = useIsOpenTracerEnabled()
+  const themedEditor = tmpConvertNewDocTypeToOld(documentType) === 'sheet' ? 'sheets' : 'docs'
+  const editorTheme = useDocumentTheme(themedEditor)
   const isDarkThemeEnabled = useIsDarkThemeEnabled()
-  const { information: themeInformation } = useTheme()
-  const isDarkMode = isDarkThemeEnabled && themeInformation.dark
+  useSheetsThemeChoicePicks({
+    eventBus: application.eventBus,
+    enabled: themedEditor === 'sheets' && isDarkThemeEnabled,
+  })
 
   useEffect(() => {
     if (bridge) {
-      void bridge.editorInvoker.setDarkMode(isDarkMode)
+      void bridge.editorInvoker.setTheme(editorTheme)
     }
-  }, [bridge, isDarkMode])
+  }, [bridge, editorTheme])
 
   const isPrivateNode = isPrivateNodeMeta(nodeMeta)
   const nodeUid = isPrivateNode ? generateNodeUid(nodeMeta.volumeId, nodeMeta.linkId) : null
@@ -840,7 +845,7 @@ export function DocumentViewer({
             systemMode={isPublicViewer ? EditorSystemMode.PublicView : EditorSystemMode.Edit}
             logger={application.logger}
             documentType={tmpConvertNewDocTypeToOld(openAction.type)}
-            isDarkMode={isDarkMode}
+            theme={editorTheme}
           />
           {isOpenTracerEnabled && <TracerAlert documentType={tmpConvertNewDocTypeToOld(openAction.type)} />}
         </>

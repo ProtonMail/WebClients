@@ -12,6 +12,7 @@ import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { SheetsPatchesType } from '@proton/docs-shared/SheetsPatchesType'
 import type { SheetsActionType } from '@proton/docs-shared/SheetsActionType'
 import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
 export interface EditorOrchestratorInterface {
   userAddress: string
@@ -61,4 +62,5 @@ export interface EditorOrchestratorInterface {
 
   reportSheetsYjsDriftDetected(reason: 'local-differs-from-yjs' | 'local-change-not-observed-by-yjs' | 'both'): void
   showYjsDriftDetectedErrorModal(driftLogDetails: Record<string, unknown>): void
+  setSheetsThemeChoice(choice: ThemeChoice): void
 }

@@ -284,6 +284,7 @@ export function createClientHandler({
     hasBasePatchesStored: async () => false,
     reportSheetsYjsDriftDetected: () => {},
     showYjsDriftDetectedErrorModal: () => {},
+    setSheetsThemeChoice: () => {},
   }
 }
 

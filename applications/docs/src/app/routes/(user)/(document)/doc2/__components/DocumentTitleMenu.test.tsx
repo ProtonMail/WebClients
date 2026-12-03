@@ -14,10 +14,12 @@ import { useWordCountState } from './WordCount'
 let mockIsSheetsEnabled = true
 let mockIsDownloadLogsAllowed = true
 let mockIsODTEnabled = true
+let mockIsDarkThemeEnabled = true
 vi.mock('~/utils/flags', () => ({
   useIsSheetsEnabled: () => mockIsSheetsEnabled,
   useIsDownloadLogsAllowed: () => mockIsDownloadLogsAllowed,
   useIsODTEnabled: () => mockIsODTEnabled,
+  useIsDarkThemeEnabled: () => mockIsDarkThemeEnabled,
 }))
 const mockTextToClipboard = vi.fn()
 vi.mock('@proton/shared/lib/helpers/browser', async () => ({
@@ -65,6 +67,7 @@ describe('DocumentTitleMenu', () => {
     mockIsSheetsEnabled = true
     mockIsDownloadLogsAllowed = true
     mockIsODTEnabled = true
+    mockIsDarkThemeEnabled = true
     mockIsWordCountSupported = true
     vi.mocked(getDrive).mockReturnValue({ getAvailableName, renameNode } as unknown as ReturnType<typeof getDrive>)
     getAvailableName.mockImplementation(async (_parentUid: string, name: string) => name)
@@ -99,6 +102,7 @@ describe('DocumentTitleMenu', () => {
       'Print',
       'Download',
       'Copy as markdown',
+      'ThemeLight',
       'Help',
       'Open Proton Drive',
       'Download logs',
@@ -143,12 +147,47 @@ describe('DocumentTitleMenu', () => {
         'Print',
         'Download',
         'Copy as markdown',
+        'ThemeLight',
         'Help',
         'Open Proton Drive',
         'Download logs',
       ])
     },
   )
+
+  describe('Theme', () => {
+    afterEach(() => {
+      window.localStorage.clear()
+    })
+
+    test('shows the Theme item, with Light picked by default', async () => {
+      await openMenu('Viewer')
+
+      expect(within(menu()).getByTestId('dropdown-theme')).toHaveTextContent('ThemeLight')
+    })
+
+    test('picks a theme from its submenu', async () => {
+      await openMenu('Viewer')
+
+      await userEvent.click(within(menu()).getByTestId('dropdown-theme'))
+      await userEvent.click(await screen.findByTestId('dropdown-theme-dark'))
+
+      expect(window.localStorage.getItem('docs-theme-choice')).toBe('dark')
+    })
+
+    test('has no Theme row while DocsDarkTheme is off', async () => {
+      mockIsDarkThemeEnabled = false
+      await openMenu('Viewer')
+
+      expect(within(menu()).queryByTestId('dropdown-theme')).not.toBeInTheDocument()
+    })
+
+    test('shows the Theme item to a public visitor too', async () => {
+      await openMenu('Viewer', { isPublic: true })
+
+      expect(within(menu()).getByTestId('dropdown-theme')).toHaveTextContent('ThemeLight')
+    })
+  })
 
   describe("a public visitor's Rename", () => {
     test('shows while the share link allows it, asked each time the menu opens, and renames through it', async () => {
@@ -163,6 +202,7 @@ describe('DocumentTitleMenu', () => {
         'Print',
         'Download',
         'Copy as markdown',
+        'ThemeLight',
         'Help',
         'Open Proton Drive',
         'Download logs',

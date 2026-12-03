@@ -293,8 +293,8 @@ export function App({ documentType, systemMode, bridgeState }: AppProps) {
         void application.syncedState.emitEvent(event)
       },
 
-      async setDarkMode(isDarkMode) {
-        setTheme(isDarkMode ? 'dark' : 'light')
+      async setTheme(theme) {
+        setTheme(theme)
       },
 
       async receiveMessage(message: RtsMessagePayload) {

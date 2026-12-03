@@ -86,7 +86,7 @@ vi.mock('./__utils/ClientEditorBridge', () => ({
         receiveMessage: answer,
         showEditor: answer,
         changeLockedState: answer,
-        setDarkMode: answer,
+        setTheme: answer,
         loadUserSettings: answer,
         syncProperty: answer,
         setTableOfContentsVisible: answer,

@@ -10,7 +10,6 @@ import { useMemo } from 'react'
 import { useSyncedState } from '../../../Hooks/useSyncedState'
 import { reportErrorToSentry } from '../../../Utils/errorMessage'
 import { useApplication } from '../../ApplicationProvider'
-import { useEditorTheme } from '../../../Theme/EditorThemeProvider'
 import type {
   SheetsPatchCategory,
   SheetsDependencies,
@@ -27,6 +26,7 @@ import { createSheetsFileMenuActions } from './utils/create-sheets-file-menu-act
 import { toCollaboratorCursorNavigationDestination } from './utils/collaborator-cursor-navigation-adapter'
 import { toStoredSheetsActionType } from './utils/sheets-action-adapter'
 import { useSheetsFeatureFlags } from './utils/use-sheets-feature-flags'
+import { useSheetsTheme } from './utils/useSheetsTheme'
 import type { SheetsEditorSource } from './sheets-editor-source'
 import { showHostBackdrop } from '../../../Bridge/HostBackdrop'
 
@@ -54,7 +54,7 @@ export function SheetsAdapter({ children, clientInvoker, sheetsEditor }: SheetsA
   const { messages, localization } = useSheetsLocalization(resolveDefaultWorkbookLocale)
   const { createNotification } = useNotifications()
   const { application } = useApplication()
-  const { theme } = useEditorTheme()
+  const { theme, setThemeSetting } = useSheetsTheme(clientInvoker)
   const appPlatform = useResolvedAppPlatform(clientInvoker)
   const featureFlags = useSheetsFeatureFlags(clientInvoker)
 
@@ -124,8 +124,9 @@ export function SheetsAdapter({ children, clientInvoker, sheetsEditor }: SheetsA
       showYjsDriftDetectedErrorModal: (driftLogDetails) => {
         void clientInvoker.showYjsDriftDetectedErrorModal(driftLogDetails)
       },
+      setThemeSetting,
     }),
-    [clientInvoker, createNotification],
+    [clientInvoker, createNotification, setThemeSetting],
   )
 
   const session = useMemo<SheetsSession>(

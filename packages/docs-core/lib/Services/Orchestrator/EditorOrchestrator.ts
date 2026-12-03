@@ -26,6 +26,7 @@ import metrics from '@proton/metrics/metricsInstance'
 import type { SheetsActionType } from '@proton/docs-shared/SheetsActionType'
 import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import type { MetricService } from '../Metrics/MetricService'
+import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
 /**
  * Exposes a unified interface for interacting with a document to the editor bridge,
@@ -71,6 +72,10 @@ export class EditorOrchestrator implements EditorOrchestratorInterface {
       payload: driftLogDetails,
     })
     this.documentState.setProperty('editorHasRenderingIssue', true)
+  }
+
+  setSheetsThemeChoice(choice: ThemeChoice): void {
+    this.eventBus.publish({ type: ApplicationEvent.SheetsThemeChoicePicked, payload: choice })
   }
 
   async editorRequestsPropagationOfUpdate(message: RtsMessagePayload, updateSource: BroadcastSource): Promise<void> {

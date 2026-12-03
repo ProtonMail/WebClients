@@ -33,7 +33,7 @@ it("dims the client's page while the editor's modal is open, and stops as soon a
       onFrameReady={() => {}}
       systemMode={EditorSystemMode.Edit}
       logger={{} as LoggerInterface}
-      isDarkMode={false}
+      theme="light"
     />,
   )
 

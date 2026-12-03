@@ -17,6 +17,7 @@ import { useState } from 'react'
 import { Router } from 'react-router-dom'
 import { CompatRouter } from 'react-router-dom-v5-compat'
 
+import { PublicThemeProvider } from '~/components/PublicThemeProvider'
 import config from '~/config'
 import { useSheetsFavicon } from '../../../../hooks/useSheetsFavicon'
 import type { DocsStore } from '~/redux-store/store'
@@ -57,7 +58,7 @@ export default function PublicAppV2() {
   })
 
   return (
-    <ProtonApp config={config}>
+    <ProtonApp config={config} ThemeProvider={PublicThemeProvider}>
       {(() => {
         if (state.error) {
           return <StandardLoadErrorPage errorMessage={state.error.message} />

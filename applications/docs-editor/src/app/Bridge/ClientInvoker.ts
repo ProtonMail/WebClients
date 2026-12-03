@@ -24,6 +24,7 @@ import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { SheetsPatchesType } from '@proton/docs-shared/SheetsPatchesType'
 import type { SheetsActionType } from '@proton/docs-shared/SheetsActionType'
 import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
 /** Allows the editor to invoke methods on the client */
 export class ClientInvoker implements EditorRequiresClientMethods {
@@ -230,6 +231,10 @@ export class ClientInvoker implements EditorRequiresClientMethods {
 
   async showYjsDriftDetectedErrorModal(driftLogDetails: Record<string, unknown>): Promise<void> {
     return this.invokeClientMethod('showYjsDriftDetectedErrorModal', [driftLogDetails])
+  }
+
+  async setSheetsThemeChoice(choice: ThemeChoice): Promise<void> {
+    return this.invokeClientMethod('setSheetsThemeChoice', [choice])
   }
 
   async storeSpreadsheetAction(type: SheetsActionType, content: unknown): Promise<void> {

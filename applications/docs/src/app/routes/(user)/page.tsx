@@ -38,6 +38,7 @@ import { extraThunkArguments } from '~/redux-store/thunk'
 import { useSheetsFavicon } from '../../hooks/useSheetsFavicon'
 import TracerLoader from '../../tracer/TracerLoader'
 import { useIsDarkThemeEnabled } from '../../utils/flags'
+import { AccountDocumentThemeBase } from '../../utils/documentThemeBase'
 import { bootstrapApp } from './__utils/bootstrap'
 import { BootLoader } from './__components/BootLoader'
 
@@ -184,7 +185,9 @@ function RouterDependentContainer({
         <DrawerProvider defaultShowDrawerSidebar={showDrawerSidebar}>
           <ErrorBoundary big component={<StandardErrorPage big />}>
             <DocsThemeInjector />
-            <StandardPrivateApp noThemeInjector>{children}</StandardPrivateApp>
+            <AccountDocumentThemeBase>
+              <StandardPrivateApp noThemeInjector>{children}</StandardPrivateApp>
+            </AccountDocumentThemeBase>
           </ErrorBoundary>
         </DrawerProvider>
       </ApiProvider>

@@ -41,9 +41,10 @@ import { c } from 'ttag'
 import { AutoGrowingInput } from '~/components/document/DocumentLayout/DocumentHeader/DocumentTitleDropdown/AutoGrowingInput'
 import { useExportToPDFModal } from '~/components/document/DocumentLayout/DocumentHeader/DocumentTitleDropdown/ExportToPDFModal'
 import { BetaFeatureBadge } from '~/components/document/DocumentLayout/DocumentHeader/BetaFeatureBadge'
+import { ThemeMenuRow } from '~/components/document/DocumentLayout/DocumentHeader/DocumentTitleDropdown/ThemeMenuRow'
 import { WordCountIcon } from '~/components/document/DocumentLayout/DocumentHeader/icons'
 import { useApplication } from '~/utils/application-context'
-import { useIsDownloadLogsAllowed, useIsODTEnabled, useIsSheetsEnabled } from '~/utils/flags'
+import { useIsDarkThemeEnabled, useIsDownloadLogsAllowed, useIsODTEnabled, useIsSheetsEnabled } from '~/utils/flags'
 import { validateDocumentName } from '~/utils/validateDocumentName'
 import type { EditorInvoker } from '../__utils/EditorInvoker'
 import { downloadLogs } from '../__utils/debugDownloads'
@@ -106,6 +107,7 @@ export function DocumentTitleMenu({
   const isSheetsEnabled = useIsSheetsEnabled()
   const isDownloadLogsAllowed = useIsDownloadLogsAllowed()
   const isODTEnabled = useIsODTEnabled()
+  const isDarkThemeEnabled = useIsDarkThemeEnabled()
   const [pdfModal, openPdfModal] = useExportToPDFModal()
   const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>()
 
@@ -438,6 +440,8 @@ export function DocumentTitleMenu({
           </DropdownMenuButton>
 
           <hr className="my-1 min-h-px" />
+
+          {isDarkThemeEnabled && <ThemeMenuRow />}
 
           <DropdownMenuButton
             className="flex items-center text-left"

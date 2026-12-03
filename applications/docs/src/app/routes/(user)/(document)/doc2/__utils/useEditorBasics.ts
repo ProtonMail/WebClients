@@ -1,21 +1,13 @@
 import { useEffect } from 'react'
 
 import { useUser } from '@proton/account/user/hooks'
-import { useTheme } from '@proton/theme/ThemeProvider'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { UserModel } from '@proton/shared/lib/interfaces/User'
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
 
 import { useApplication } from '~/utils/application-context'
-import { useIsDarkThemeEnabled } from '~/utils/flags'
+import type { ThemeChoice } from '~/utils/editorTheme'
 import type { EditorInvoker } from './EditorInvoker'
-
-/** Whether the editor shows in dark mode: when the app theme is dark and `DocsDarkTheme` allows it, as in /doc. */
-export function useIsEditorDarkMode() {
-  const isDarkThemeEnabled = useIsDarkThemeEnabled()
-  const { information } = useTheme()
-  return isDarkThemeEnabled && information.dark
-}
 
 /**
  * The name the editor's presence carries. Adapted from
@@ -31,7 +23,7 @@ export function getUserName(user: Pick<UserModel, 'DisplayName' | 'Name' | 'Emai
 }
 
 export type EditorBasics = {
-  isDarkMode: boolean
+  theme: ThemeChoice
   userName: string
   /** Whether the editor offers Suggesting: on with `useSuggestionsAllowed` (`flags.ts`) and the session's comments */
   suggestionsEnabled: boolean
@@ -39,23 +31,23 @@ export type EditorBasics = {
   getUserSettings?: () => Promise<UserSettings>
 }
 
-type BasicsEditor = Pick<EditorInvoker, 'setDarkMode' | 'loadUserSettings' | 'syncProperty'>
+type BasicsEditor = Pick<EditorInvoker, 'setTheme' | 'loadUserSettings' | 'syncProperty'>
 
 /**
- * Gives the editor what /doc gives it before it is initialized: dark mode, the user's settings, whether it offers
+ * Gives the editor what /doc gives it before it is initialized: its theme, the user's settings, whether it offers
  * Suggesting, and the user's name, which its presence carries. Sent, not awaited: the bridge delivers them before a later
  * `initializeEditor`. A failure is only logged. Adapted from
  * `applications/docs/src/app/components/document/DocumentViewer/DocumentViewer.tsx`.
  */
 export function sendEditorBasics(
   editorInvoker: BasicsEditor,
-  { isDarkMode, userName, suggestionsEnabled, getUserSettings }: EditorBasics,
+  { theme, userName, suggestionsEnabled, getUserSettings }: EditorBasics,
   logger: LoggerInterface,
 ): void {
   const warnOnFailure = (call: Promise<void>, failure: string) => {
     call.catch((error) => logger.warn(failure, error))
   }
-  warnOnFailure(editorInvoker.setDarkMode(isDarkMode), 'Failed to set the editor theme')
+  warnOnFailure(editorInvoker.setTheme(theme), 'Failed to set the editor theme')
   if (getUserSettings) {
     warnOnFailure(
       getUserSettings().then((settings) => editorInvoker.loadUserSettings(settings)),
@@ -76,17 +68,17 @@ export function sendEditorBasics(
 export function useEditorBasicsInSync(
   editorInvoker: BasicsEditor | undefined,
   {
-    isDarkMode,
+    theme,
     userName,
     suggestionsEnabled,
     wordCountEnabled,
-  }: Pick<EditorBasics, 'isDarkMode' | 'userName' | 'suggestionsEnabled'> & { wordCountEnabled: boolean },
+  }: Pick<EditorBasics, 'theme' | 'userName' | 'suggestionsEnabled'> & { wordCountEnabled: boolean },
 ) {
   const { logger } = useApplication()
 
   useEffect(() => {
-    editorInvoker?.setDarkMode(isDarkMode).catch((error) => logger.warn('Failed to set the editor theme', error))
-  }, [editorInvoker, isDarkMode, logger])
+    editorInvoker?.setTheme(theme).catch((error) => logger.warn('Failed to set the editor theme', error))
+  }, [editorInvoker, theme, logger])
 
   useEffect(() => {
     editorInvoker

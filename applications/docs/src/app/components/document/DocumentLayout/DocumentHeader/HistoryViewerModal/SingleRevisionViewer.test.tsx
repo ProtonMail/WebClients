@@ -25,7 +25,7 @@ vi.mock('@proton/docs-core/Bridge/ClientToEditorBridge', () => ({
     const call = () => Promise.resolve()
     return {
       logger: { setEnabled: vi.fn() },
-      editorInvoker: { initializeEditor: call, receiveMessage: call, showEditor: call, setDarkMode: call },
+      editorInvoker: { initializeEditor: call, receiveMessage: call, showEditor: call, setTheme: call },
     }
   }),
 }))

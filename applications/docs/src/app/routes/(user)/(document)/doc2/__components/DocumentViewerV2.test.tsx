@@ -259,7 +259,7 @@ const mockRevisionInvoker = {
   showEditor: vi.fn(async () => {
     mockRevisionCalls.push('showEditor')
   }),
-  setDarkMode: vi.fn(async () => {}),
+  setTheme: vi.fn(async () => {}),
   getCurrentEditorState: vi.fn(async () => REVISION_EDITOR_STATE),
   getDocumentState: vi.fn(async () => REVISION_YJS_STATE),
 }
@@ -279,7 +279,7 @@ vi.mock('../__utils/ClientEditorBridge', () => ({
           mockEditorCalls.push('showEditor')
         }),
         changeLockedState: mockChangeLockedState,
-        setDarkMode: vi.fn(async () => {}),
+        setTheme: vi.fn(async () => {}),
         loadUserSettings: mockLoadUserSettings,
         syncProperty: vi.fn(async (property: string) => {
           mockEditorCalls.push(`syncProperty:${property}`)

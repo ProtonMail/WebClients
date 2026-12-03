@@ -41,5 +41,6 @@ export function createClientInvokerFixture(): EditorRequiresClientMethods {
     replaceDocumentUrl: vi.fn(async () => {}),
     reportSheetsYjsDriftDetected: vi.fn(),
     showYjsDriftDetectedErrorModal: vi.fn(),
+    setSheetsThemeChoice: vi.fn(),
   }
 }

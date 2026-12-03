@@ -16,6 +16,7 @@ import { GenerateUUID } from '@proton/docs-shared/GenerateUuid'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { SerializedEditorState } from 'lexical'
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
+import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
 /** Allows the client to invoke methods on the editor */
 export class EditorInvoker implements ClientRequiresEditorMethods {
@@ -179,8 +180,8 @@ export class EditorInvoker implements ClientRequiresEditorMethods {
     return this.invokeEditorMethod('setTableOfContentsVisible', [visible])
   }
 
-  async setDarkMode(isDarkMode: boolean): Promise<void> {
-    return this.invokeEditorMethod('setDarkMode', [isDarkMode])
+  async setTheme(theme: ThemeChoice): Promise<void> {
+    return this.invokeEditorMethod('setTheme', [theme])
   }
 
   async initializeEditor(
