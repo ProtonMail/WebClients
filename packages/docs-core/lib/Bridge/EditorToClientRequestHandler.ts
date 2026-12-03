@@ -21,6 +21,7 @@ import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { SheetsPatchesType } from '@proton/docs-shared/SheetsPatchesType'
 import type { SheetsActionType } from '@proton/docs-shared/SheetsActionType'
 import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
 declare const window: CustomWindow
 
@@ -240,5 +241,9 @@ export class EditorToClientRequestHandler implements EditorRequiresClientMethods
 
   showYjsDriftDetectedErrorModal(driftLogDetails: Record<string, unknown>): void {
     this.docOrchestrator.showYjsDriftDetectedErrorModal(driftLogDetails)
+  }
+
+  setSheetsThemeChoice(choice: ThemeChoice): void {
+    this.docOrchestrator.setSheetsThemeChoice(choice)
   }
 }

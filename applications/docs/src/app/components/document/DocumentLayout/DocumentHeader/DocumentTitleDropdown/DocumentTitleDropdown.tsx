@@ -68,7 +68,8 @@ import { useDriveSharing } from './useDriveSharing'
 import { useSyncToEditor } from './useSyncToEditor'
 import { downloadLogsAsJSON } from '~/utils/downloadLogs'
 import { useEvent } from '~/utils/misc'
-import { useIsSheetsEnabled, useIsDownloadLogsAllowed, useIsODTEnabled } from '~/utils/flags'
+import { useIsSheetsEnabled, useIsDownloadLogsAllowed, useIsODTEnabled, useIsDarkThemeEnabled } from '~/utils/flags'
+import { ThemeMenuRow } from './ThemeMenuRow'
 import { useDebugMode } from '~/utils/debug-mode-context'
 import { validateDocumentName } from '~/utils/validateDocumentName'
 import * as Ariakit from '@ariakit/react'
@@ -117,6 +118,7 @@ export function DocumentTitleDropdown({
   const { createNotification } = useNotifications()
   const isSheetsEnabled = useIsSheetsEnabled()
   const isODTEnabled = useIsODTEnabled()
+  const isDarkThemeEnabled = useIsDarkThemeEnabled()
 
   const [pdfModal, openPdfModal] = useExportToPDFModal()
   const [historyModal, showHistoryModal] = useHistoryViewerModal()
@@ -970,6 +972,8 @@ export function DocumentTitleDropdown({
           )}
 
           <hr className="my-1 min-h-px" />
+
+          {isDarkThemeEnabled && <ThemeMenuRow />}
 
           <DropdownMenuButton className="flex items-center text-left" onClick={openHelp} data-testid="dropdown-help">
             <IcInfoCircle className="color-weak mr-2" />

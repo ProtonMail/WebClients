@@ -23,6 +23,14 @@ describe('useSheetsFeatureFlags on dev and black', () => {
     expect(checkIfFeatureFlagIsEnabled).not.toHaveBeenCalledWith('SheetsTablesEnabled')
   })
 
+  it("turns Sheets' Theme item on with the dark theme of Docs and Sheets", () => {
+    const { clientInvoker, checkIfFeatureFlagIsEnabled } = createClientInvoker([])
+    const { result } = renderHook(() => useSheetsFeatureFlags(clientInvoker))
+
+    expect(result.current.SheetsDarkThemeEnabled).toBe(true)
+    expect(checkIfFeatureFlagIsEnabled).not.toHaveBeenCalledWith('DocsDarkTheme')
+  })
+
   it('keeps SheetsODSExportEnabled off when Unleash has it off', async () => {
     const { clientInvoker, checkIfFeatureFlagIsEnabled } = createClientInvoker([])
     const { result } = renderHook(() => useSheetsFeatureFlags(clientInvoker))

@@ -15,7 +15,7 @@ import { useApplication } from '~/utils/application-context'
 import { ClientEditorBridge } from '../__utils/ClientEditorBridge'
 import type { EditorInvoker } from '../__utils/EditorInvoker'
 import type { ClientHandler } from '../__utils/createClientHandler'
-import { useIsEditorDarkMode } from '../__utils/useEditorBasics'
+import { useEditorThemeFor } from '~/utils/editorTheme'
 
 export type SingleRevisionViewerProps = {
   /** The Revision's state: its History Log entries and every earlier one, merged */
@@ -59,7 +59,7 @@ export function createRevisionClientHandler({
 export function SingleRevisionViewer({ state, onEditorInvokerRef }: SingleRevisionViewerProps) {
   const { logger } = useApplication()
   const { APP_VERSION } = useConfig()
-  const isDarkMode = useIsEditorDarkMode()
+  const theme = useEditorThemeFor('docs')
   const [editorInvoker, setEditorInvoker] = useState<EditorInvoker | null>(null)
   /** Set when the editor reports it cannot show this version, such as when its code fails to load. */
   const [hasIrrecoverableError, setHasIrrecoverableError] = useState(false)
@@ -70,9 +70,9 @@ export function SingleRevisionViewer({ state, onEditorInvokerRef }: SingleRevisi
 
   useEffect(() => {
     if (editorInvoker) {
-      void editorInvoker.setDarkMode(isDarkMode)
+      void editorInvoker.setTheme(theme)
     }
-  }, [editorInvoker, isDarkMode])
+  }, [editorInvoker, theme])
   const onFrameReady = useCallback(
     async (frame: HTMLIFrameElement) => {
       const clientHandler = createRevisionClientHandler({
@@ -126,11 +126,6 @@ export function SingleRevisionViewer({ state, onEditorInvokerRef }: SingleRevisi
   }
 
   return (
-    <EditorFrame
-      systemMode={EditorSystemMode.Revision}
-      onFrameReady={onFrameReady}
-      logger={logger}
-      isDarkMode={isDarkMode}
-    />
+    <EditorFrame systemMode={EditorSystemMode.Revision} onFrameReady={onFrameReady} logger={logger} theme={theme} />
   )
 }

@@ -12,6 +12,7 @@ import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { SheetsPatchesType } from '../SheetsPatchesType'
 import type { SheetsActionType } from '../SheetsActionType'
 import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { ThemeChoice } from '../ThemeChoice'
 
 export type FileMenuAction =
   | {
@@ -131,4 +132,7 @@ export interface EditorRequiresClientMethods {
 
   reportSheetsYjsDriftDetected(reason: 'local-differs-from-yjs' | 'local-change-not-observed-by-yjs' | 'both'): void
   showYjsDriftDetectedErrorModal(driftLogDetails: Record<string, unknown>): void
+
+  /** A theme picked in the Sheets File menu's Theme item, for the client to remember and apply. */
+  setSheetsThemeChoice(choice: ThemeChoice): void
 }

@@ -10,8 +10,8 @@ import { EditorFrame } from '../../../EditorFrame'
 import { useCallback, useEffect, useState } from 'react'
 import { ClientToEditorBridge } from '@proton/docs-core/Bridge/ClientToEditorBridge'
 import { useApplication } from '~/utils/application-context'
-import { useTheme } from '@proton/theme/ThemeProvider'
-import { useIsDarkThemeEnabled } from '~/utils/flags'
+import { useEditorThemeFor } from '~/utils/editorTheme'
+import { tmpConvertNewDocTypeToOld } from '@proton/docs-shared/Doc/convert-doc-type'
 import { EventTypeEnum } from '@proton/docs-proto/Event/EventTypeEnum'
 import type { FeatureFlag } from '@proton/unleash/Flags'
 import { useFlag } from '@proton/unleash/useFlag'
@@ -26,19 +26,17 @@ export type SingleRevisionViewerProps = {
 export function SingleRevisionViewer({ state, onEditorInvokerRef, documentType }: SingleRevisionViewerProps) {
   const { logger } = useApplication()
   const { APP_VERSION } = useConfig()
-  const isDarkThemeEnabled = useIsDarkThemeEnabled()
-  const { information } = useTheme()
   const [editorInvoker, setEditorInvoker] = useState<EditorInvoker | null>(null)
   /** Set when the editor reports it cannot show this version, such as when its code fails to load. */
   const [hasIrrecoverableError, setHasIrrecoverableError] = useState(false)
-  const isDarkMode = isDarkThemeEnabled && information.dark
+  const theme = useEditorThemeFor(tmpConvertNewDocTypeToOld(documentType) === 'sheet' ? 'sheets' : 'docs')
   const isSheetsMountAfterInitialLoadDisabled = useFlag('SheetsMountAfterInitialLoadDisabled')
 
   useEffect(() => {
     if (editorInvoker) {
-      void editorInvoker.setDarkMode(isDarkMode)
+      void editorInvoker.setTheme(theme)
     }
-  }, [editorInvoker, isDarkMode])
+  }, [editorInvoker, theme])
   const onFrameReady = useCallback(
     async (frame: HTMLIFrameElement) => {
       const orchestrator = {
@@ -105,7 +103,7 @@ export function SingleRevisionViewer({ state, onEditorInvokerRef, documentType }
       onFrameReady={onFrameReady}
       logger={logger}
       documentType={documentType}
-      isDarkMode={isDarkMode}
+      theme={theme}
     />
   )
 }

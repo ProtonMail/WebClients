@@ -8,7 +8,7 @@ const defaultThemeStyles = getThemeStyle()
 const darkThemeStyles = getThemeStyle(ThemeTypes.Carbon)
 
 export const ThemeStyles = () => {
-  const { theme } = useEditorTheme()
+  const { resolvedTheme } = useEditorTheme()
 
-  return <style id={THEME_ID}>{theme === 'dark' ? darkThemeStyles : defaultThemeStyles}</style>
+  return <style id={THEME_ID}>{resolvedTheme === 'dark' ? darkThemeStyles : defaultThemeStyles}</style>
 }

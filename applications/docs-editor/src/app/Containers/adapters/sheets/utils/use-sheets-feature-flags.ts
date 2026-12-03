@@ -50,6 +50,8 @@ export function useSheetsFeatureFlags(clientInvoker: EditorRequiresClientMethods
   const SheetsActionsStorageEnabled = useFeatureFlag(clientInvoker, 'SheetsActionsStorageEnabled')
   const SheetsCustomDateTimeFormatEnabled = useFeatureFlag(clientInvoker, 'SheetsCustomDateTimeFormatEnabled')
   const SheetsCustomNumberFormatEnabled = useFeatureFlag(clientInvoker, 'SheetsCustomNumberFormatEnabled')
+  // Sheets' Theme item shows with the dark theme of Docs and Sheets.
+  const SheetsDarkThemeEnabled = useFeatureFlag(clientInvoker, 'DocsDarkTheme')
   const SheetsDriftDetectionEnabled = useFeatureFlag(clientInvoker, 'SheetsDriftDetectionEnabled')
   const SheetsODSExportEnabled = useFeatureFlag(clientInvoker, 'SheetsODSExportEnabled')
   const SheetsPatchesStorageEnabled = useFeatureFlag(clientInvoker, 'SheetsPatchesStorageEnabled')
@@ -62,6 +64,7 @@ export function useSheetsFeatureFlags(clientInvoker: EditorRequiresClientMethods
       SheetsActionsStorageEnabled,
       SheetsCustomDateTimeFormatEnabled,
       SheetsCustomNumberFormatEnabled,
+      SheetsDarkThemeEnabled,
       SheetsDriftDetectionEnabled,
       SheetsODSExportEnabled,
       SheetsPatchesStorageEnabled,
@@ -73,6 +76,7 @@ export function useSheetsFeatureFlags(clientInvoker: EditorRequiresClientMethods
       SheetsActionsStorageEnabled,
       SheetsCustomDateTimeFormatEnabled,
       SheetsCustomNumberFormatEnabled,
+      SheetsDarkThemeEnabled,
       SheetsDriftDetectionEnabled,
       SheetsODSExportEnabled,
       SheetsPatchesStorageEnabled,

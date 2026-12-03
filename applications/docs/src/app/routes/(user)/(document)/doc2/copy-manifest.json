@@ -865,12 +865,12 @@
   },
   {
     "doc2": "__utils/useEditorBasics.ts",
-    "doc2Symbol": "useIsEditorDarkMode, sendEditorBasics",
+    "doc2Symbol": "sendEditorBasics",
     "kind": "adaptation",
     "source": "applications/docs/src/app/components/document/DocumentViewer/DocumentViewer.tsx",
     "sourceCommit": "e485f5ff7a350db5dbdd68c1ebbffbef08ffe5ff",
     "copiedIn": "e9d9094265f2b5eed14614224bcdca1e068553b3",
-    "notes": "The dark mode and user settings effects, re-expressed as hooks over the EditorInvoker."
+    "notes": "The theme and user settings effects, re-expressed as hooks over the EditorInvoker."
   },
   {
     "doc2": "__utils/useEditorBasics.ts",

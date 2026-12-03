@@ -7,6 +7,7 @@ import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
 import type { YjsState } from '../YjsState'
 import type { SyncedEditorEvent, SyncedEditorStateValues } from '../State/SyncedEditorState'
 import type { SheetImportData } from '../SheetImportData'
+import type { ThemeChoice } from '../ThemeChoice'
 
 export interface ClientRequiresEditorMethods {
   receiveMessage(message: RtsMessagePayload): Promise<void>
@@ -92,5 +93,6 @@ export interface ClientRequiresEditorMethods {
   markImportUpdateAsSuccessful(uuid: string): Promise<void>
 
   setTableOfContentsVisible(visible: boolean): Promise<void>
-  setDarkMode(isDarkMode: boolean): Promise<void>
+  /** The editor's theme. On a spreadsheet, the Sheets theme choice, which its File menu's Theme item shows. */
+  setTheme(theme: ThemeChoice): Promise<void>
 }

@@ -23,6 +23,7 @@ vi.mock('~/utils/flags', () => ({
   useIsDownloadLogsAllowed: () => false,
   useIsSheetsEnabled: () => false,
   useIsODTEnabled: () => true,
+  useIsDarkThemeEnabled: () => false,
 }))
 vi.mock('~/utils/debug-mode-context', () => ({
   useDebugMode: () => ({ isDebugMode: false, toggleDebugMode: vi.fn() }),

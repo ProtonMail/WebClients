@@ -80,7 +80,7 @@ describe('SingleRevisionViewer', () => {
         ],
       },
       { functionName: 'showEditor', args: [] },
-      { functionName: 'setDarkMode', args: [false] },
+      { functionName: 'setTheme', args: ['light'] },
     ])
     expect(onEditorInvokerRef).toHaveBeenCalledTimes(1)
   })

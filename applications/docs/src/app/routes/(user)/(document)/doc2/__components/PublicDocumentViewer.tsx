@@ -26,6 +26,7 @@ import { useGetFlag } from '@proton/unleash/useGetFlag'
 import { EditorFrame } from '~/components/document/EditorFrame'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
+import { useDocumentTheme } from '~/utils/editorTheme'
 import { useEvent } from '~/utils/misc'
 import { usePrintShortcut } from '~/utils/printShortcut'
 
@@ -48,7 +49,7 @@ import {
 } from '../__utils/publicLink'
 import { usePublicDocumentCopying } from '../__utils/publicDocumentCopying'
 import { canRenamePublicDocument, renamePublicDocument } from '../__utils/publicRename'
-import { sendEditorBasics, getUserName, useEditorBasicsInSync, useIsEditorDarkMode } from '../__utils/useEditorBasics'
+import { sendEditorBasics, getUserName, useEditorBasicsInSync } from '../__utils/useEditorBasics'
 import { useDocumentLoader } from '../__utils/useDocumentLoader'
 import { useLeaveWarning } from '../__utils/useLeaveWarning'
 import { usePauseWhileAway } from '../__utils/usePauseWhileAway'
@@ -120,18 +121,14 @@ export function PublicDocumentViewer({
   const documentName = useRef<string>(undefined)
   const addresses = useVisitorAddresses(handoff.user)
   const { toggleDebugMode } = useDebugMode()
-  const isDarkMode = useIsEditorDarkMode()
+  const theme = useDocumentTheme('docs')
   const userName = handoff.user ? getUserName(handoff.user) : AnonymousUserDisplayName
   const { createNotification, removeNotification } = useNotifications()
   const suggestionsAllowed = useSuggestionsAllowed()
   // Stable, as the Loader builds the bridge with them once: each runs the latest render's code
   const sendBasics = useEvent<LoaderDeps['sendEditorBasics']>((editorInvoker, { hasComments }) =>
     // Suggesting needs the session's comments, which keep a suggestion's thread: only a public editor's has them
-    sendEditorBasics(
-      editorInvoker,
-      { isDarkMode, userName, suggestionsEnabled: suggestionsAllowed && hasComments },
-      logger,
-    ),
+    sendEditorBasics(editorInvoker, { theme, userName, suggestionsEnabled: suggestionsAllowed && hasComments }, logger),
   )
   const onCommentChangeFailed = useEvent((failure: CommentChangeFailure) =>
     notifyCommentChangeFailure(createNotification, failure),
@@ -313,7 +310,7 @@ export function PublicDocumentViewer({
   const fallingBack = useEngineFallback({ status, visibility: 'public', appVersion: APP_VERSION, showAlert: showModal })
   useLeaveWarning(liveSession)
   useEditorBasicsInSync(exportInvoker, {
-    isDarkMode,
+    theme,
     userName,
     suggestionsEnabled,
     wordCountEnabled: wordCount.isShown,
@@ -414,7 +411,7 @@ export function PublicDocumentViewer({
             onFrameReady={onFrameReady}
             systemMode={linkRole === 'Viewer' ? EditorSystemMode.PublicView : EditorSystemMode.Edit}
             logger={logger}
-            isDarkMode={isDarkMode}
+            theme={theme}
           />
           {waitingForActivity && <IdleActivityCatcher />}
         </div>

@@ -89,7 +89,7 @@ vi.mock('./__utils/ClientEditorBridge', () => ({
       receiveMessage: vi.fn(async () => {}),
       showEditor: mockShowEditor,
       changeLockedState: vi.fn(async () => {}),
-      setDarkMode: vi.fn(async () => {}),
+      setTheme: vi.fn(async () => {}),
       loadUserSettings: vi.fn(async () => {}),
       syncProperty: vi.fn(async () => {}),
       setTableOfContentsVisible: vi.fn(async () => {}),

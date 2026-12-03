@@ -139,6 +139,11 @@ export function createMenusMessages(): Pick<
       'Download logs': c('sheets_2025:Spreadsheet editor menubar file menu').t`Download logs`,
       'Toggle debug mode': c('sheets_2025:Spreadsheet editor menubar file menu').t`Toggle debug mode`,
       Settings: c('sheets_2025:Spreadsheet editor menubar file menu').t`Settings`,
+      Theme: c('sheets_2025:Spreadsheet editor menubar file menu (theme)').t`Theme`,
+      Light: c('sheets_2025:Spreadsheet editor menubar file menu (theme)').t`Light`,
+      Dark: c('sheets_2025:Spreadsheet editor menubar file menu (theme)').t`Dark`,
+      System: c('sheets_2025:Spreadsheet editor menubar file menu (theme)').t`System`,
+      'Sync with system': c('sheets_2025:Spreadsheet editor menubar file menu (theme)').t`Sync with system`,
     },
     formatMenu: {
       Theme: c('sheets_2025:Spreadsheet editor menubar format menu').t`Theme`,

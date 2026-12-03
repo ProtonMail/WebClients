@@ -7,6 +7,8 @@ export enum ApplicationEvent {
   GenericInfo = 'GenericInfo',
   SheetsImportErrorOccurred = 'SheetsImportErrorOccurred',
   SheetsYjsDriftDetected = 'SheetsYjsDriftDetected',
+  /** A theme picked in the Sheets File menu's Theme item. Its payload is the ThemeChoice. */
+  SheetsThemeChoicePicked = 'SheetsThemeChoicePicked',
 }
 
 export type GenericInfoEventPayload = {

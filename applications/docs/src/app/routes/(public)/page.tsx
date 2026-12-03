@@ -19,6 +19,7 @@ import type { ResumedSessionResult } from '@proton/shared/lib/authentication/per
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error'
 import noop from '@proton/utils/noop'
 
+import { PublicThemeProvider } from '~/components/PublicThemeProvider'
 import config from '~/config'
 import type { DocsStore } from '~/redux-store/store'
 import { extraThunkArguments } from '~/redux-store/thunk'
@@ -55,7 +56,7 @@ export default function PublicApp() {
   })
 
   return (
-    <ProtonApp config={config}>
+    <ProtonApp config={config} ThemeProvider={PublicThemeProvider}>
       {(() => {
         if (state.error) {
           return <StandardLoadErrorPage errorMessage={state.error.message} />

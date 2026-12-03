@@ -319,7 +319,7 @@ describe('ClientEditorBridge', () => {
       call: (invoker) => invoker.loadUserSettings(USER_SETTINGS),
       args: [USER_SETTINGS],
     },
-    { functionName: 'setDarkMode', call: (invoker) => invoker.setDarkMode(true), args: [true] },
+    { functionName: 'setTheme', call: (invoker) => invoker.setTheme('dark'), args: ['dark'] },
     {
       functionName: 'syncProperty',
       call: (invoker) => invoker.syncProperty('suggestionsEnabled', false),

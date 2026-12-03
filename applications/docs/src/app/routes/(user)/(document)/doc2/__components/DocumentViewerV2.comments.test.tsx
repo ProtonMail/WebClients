@@ -109,7 +109,7 @@ function resetEditor() {
     'receiveMessage',
     'showEditor',
     'changeLockedState',
-    'setDarkMode',
+    'setTheme',
     'loadUserSettings',
     'syncProperty',
     'setTableOfContentsVisible',

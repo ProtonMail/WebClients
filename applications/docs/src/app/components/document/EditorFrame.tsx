@@ -14,6 +14,7 @@ import { versionCookieAtLoad } from '@proton/account/earlyAccess/versionCookie'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { getCookie } from '@proton/shared/lib/helpers/cookies'
+import type { ThemeChoice } from '~/utils/editorTheme'
 import {
   EDITOR_MODAL_BACKDROP_EVENT,
   EditorModalBackdrop,
@@ -24,12 +25,12 @@ import {
 const earlyAccessTag =
   versionCookieAtLoad === 'alpha' || versionCookieAtLoad === 'beta' ? versionCookieAtLoad : undefined
 
-function getEditorUrl(systemMode: EditorSystemMode, documentType: DocumentType, isDarkMode: boolean) {
+function getEditorUrl(systemMode: EditorSystemMode, documentType: DocumentType, theme: ThemeChoice) {
   const url = new URL(BridgeOriginProvider.GetEditorOrigin())
 
   url.searchParams.set('type', documentType)
   url.searchParams.set('mode', systemMode)
-  url.searchParams.set('theme', isDarkMode ? 'dark' : 'light')
+  url.searchParams.set('theme', theme)
   if (earlyAccessTag) {
     url.searchParams.set('tag', earlyAccessTag)
   }
@@ -51,16 +52,17 @@ export type EditorFrameProps = {
   documentType?: DocumentType
   systemMode: EditorSystemMode
   logger: LoggerInterface
-  isDarkMode: boolean
+  /** The editor's theme until the client sets another */
+  theme: ThemeChoice
 }
 
-export function EditorFrame({ onFrameReady, documentType = 'doc', systemMode, logger, isDarkMode }: EditorFrameProps) {
+export function EditorFrame({ onFrameReady, documentType = 'doc', systemMode, logger, theme }: EditorFrameProps) {
   const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null)
   /**
    * The URL cannot change once initially set, since reloading just the editor iframe is disallowed,
    * as it would require many other classes (like DocController) to re-send the document state
    */
-  const [url] = useState(() => getEditorUrl(systemMode, documentType, isDarkMode))
+  const [url] = useState(() => getEditorUrl(systemMode, documentType, theme))
   const initialUrlRef = useRef(url)
   const didAlreadyLoad = useRef(false)
   const [editorModalOpen, setEditorModalOpen] = useState(false)

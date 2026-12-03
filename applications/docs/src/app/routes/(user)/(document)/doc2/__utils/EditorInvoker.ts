@@ -13,6 +13,7 @@ import type { SyncedEditorEvent, SyncedEditorStateValues } from '@proton/docs-sh
 import type { YjsState } from '@proton/docs-shared/YjsState'
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
 import type { SerializedEditorState } from 'lexical'
+import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
 export const EDITOR_CALL_TIMEOUT_MS = 10_000
 /** An export, of the document or the selection, fetches its external images through the image proxy: far longer. */
@@ -26,7 +27,7 @@ type EditorMethodsCalledByDoc2 = Pick<
   | 'changeLockedState'
   | 'setTableOfContentsVisible'
   | 'loadUserSettings'
-  | 'setDarkMode'
+  | 'setTheme'
   | 'syncProperty'
   | 'getClientId'
   | 'broadcastPresenceState'
@@ -76,8 +77,8 @@ export class EditorInvoker implements EditorMethodsCalledByDoc2 {
     return this.invokeEditorMethod('loadUserSettings', [settings])
   }
 
-  async setDarkMode(isDarkMode: boolean): Promise<void> {
-    return this.invokeEditorMethod('setDarkMode', [isDarkMode])
+  async setTheme(theme: ThemeChoice): Promise<void> {
+    return this.invokeEditorMethod('setTheme', [theme])
   }
 
   async syncProperty(

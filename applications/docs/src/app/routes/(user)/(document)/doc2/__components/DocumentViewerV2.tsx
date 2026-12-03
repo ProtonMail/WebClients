@@ -17,6 +17,7 @@ import type { PrivateNodeMeta } from '@proton-docs/realtime-sdk'
 import { EditorFrame } from '~/components/document/EditorFrame'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
+import { useDocumentTheme } from '~/utils/editorTheme'
 import { useEvent } from '~/utils/misc'
 import { usePrintShortcut } from '~/utils/printShortcut'
 
@@ -34,7 +35,7 @@ import { getLoadingScreenStatus, isLocked } from '../__utils/loadingScreen'
 import { createVersionHistory } from '../__utils/NativeVersionHistory'
 import { useDocumentFileActions } from '../__utils/useDocumentFileActions'
 import { useDocumentLoader } from '../__utils/useDocumentLoader'
-import { sendEditorBasics, useEditorBasicsInSync, useIsEditorDarkMode, useUserName } from '../__utils/useEditorBasics'
+import { sendEditorBasics, useEditorBasicsInSync, useUserName } from '../__utils/useEditorBasics'
 import { useLiveDocumentNode } from '../__utils/useLiveDocumentNode'
 import { useLeaveWarning } from '../__utils/useLeaveWarning'
 import { usePauseWhileAway } from '../__utils/usePauseWhileAway'
@@ -99,7 +100,7 @@ export function DocumentViewerV2({
   const [wordCount, setWordCountInfo] = useWordCountState()
   const [modal, showModal] = useGenericAlertModal()
   const { isDebugMode, toggleDebugMode } = useDebugMode()
-  const isDarkMode = useIsEditorDarkMode()
+  const theme = useDocumentTheme('docs')
   const userName = useUserName()
   const { createNotification } = useNotifications()
   const suggestionsAllowed = useSuggestionsAllowed()
@@ -108,7 +109,7 @@ export function DocumentViewerV2({
     sendEditorBasics(
       editorInvoker,
       {
-        isDarkMode,
+        theme,
         userName,
         suggestionsEnabled: suggestionsAllowed && hasComments,
         getUserSettings: isPublicMode ? undefined : getUserSettings,
@@ -246,7 +247,7 @@ export function DocumentViewerV2({
   })
   useLeaveWarning(session)
   useEditorBasicsInSync(exportInvoker, {
-    isDarkMode,
+    theme,
     userName,
     suggestionsEnabled,
     wordCountEnabled: wordCount.isShown,
@@ -323,12 +324,7 @@ export function DocumentViewerV2({
     >
       <div className="flex-column flex h-full w-full flex-nowrap">
         <div className="relative w-full flex-1">
-          <EditorFrame
-            onFrameReady={onFrameReady}
-            systemMode={EditorSystemMode.Edit}
-            logger={logger}
-            isDarkMode={isDarkMode}
-          />
+          <EditorFrame onFrameReady={onFrameReady} systemMode={EditorSystemMode.Edit} logger={logger} theme={theme} />
           {waitingForActivity && <IdleActivityCatcher />}
         </div>
         {isDebugMode && session && 'squash' in session && snapshot && exportInvoker && (
