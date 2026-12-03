@@ -15,11 +15,13 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import { ProtonStoreProvider } from '@proton/redux-shared-store/sharedProvider';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 import { captureMessage } from '@proton/shared/lib/helpers/sentry';
+import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { UnauthenticatedApi } from '@proton/shared/lib/unauthApi/unAuthenticatedApi';
 import noop from '@proton/utils/noop';
 
 import { bootstrapGuestApp } from '../bootstrap';
 import config from '../config';
+import { GuestDriveApiContext } from '../contexts/GuestDriveApiContext';
 import { MeetCoreClientContext } from '../contexts/MeetCoreClientContext';
 import { TrackedLoaderPage } from '../telemetry/TrackedLoaderPage';
 import { markBootstrapLoaderUnmount } from '../telemetry/loadPerformance';
@@ -28,6 +30,7 @@ import { loadEntryRouteContainer, preloadRouteContainersWhenIdle } from './lazyR
 
 type ExtraThunkArguments = Omit<ProtonThunkArguments, 'config' | 'api' | 'eventManager'> & {
     unauthenticatedApi: UnauthenticatedApi;
+    driveApi: Api;
 };
 
 interface GuestContainerProps {
@@ -48,11 +51,12 @@ export const GuestContainer = ({ children }: GuestContainerProps) => {
     useEffect(() => {
         const initialiseServicesAndStore = async (signal: AbortSignal) => {
             try {
-                const [{ store, authentication, unleashClient, unauthenticatedApi, history, meetCoreClient }] =
-                    await Promise.all([
-                        bootstrapGuestApp(config, notificationsManager, signal),
-                        loadEntryRouteContainer().catch(noop),
-                    ]);
+                const [
+                    { store, authentication, unleashClient, unauthenticatedApi, driveApi, history, meetCoreClient },
+                ] = await Promise.all([
+                    bootstrapGuestApp(config, notificationsManager, signal),
+                    loadEntryRouteContainer().catch(noop),
+                ]);
 
                 if (signal.aborted) {
                     return;
@@ -64,6 +68,7 @@ export const GuestContainer = ({ children }: GuestContainerProps) => {
                     authentication,
                     unleashClient,
                     unauthenticatedApi,
+                    driveApi,
                     history,
                 };
 
@@ -95,7 +100,7 @@ export const GuestContainer = ({ children }: GuestContainerProps) => {
         return <TrackedLoaderPage onUnmount={markBootstrapLoaderUnmount} />;
     }
 
-    const { unauthenticatedApi, authentication, unleashClient, history } =
+    const { unauthenticatedApi, driveApi, authentication, unleashClient, history } =
         extraThunkArgumentsRef.current as ExtraThunkArguments;
 
     return (
@@ -105,10 +110,12 @@ export const GuestContainer = ({ children }: GuestContainerProps) => {
                     <FlagProvider unleashClient={unleashClient} startClient={false}>
                         <UnauthenticatedApiProvider unauthenticatedApi={unauthenticatedApi}>
                             <MeetCoreClientContext.Provider value={meetCoreClientRef.current}>
-                                <ErrorBoundary big component={<StandardErrorPage big />}>
-                                    <NotificationsChildren />
-                                    {children}
-                                </ErrorBoundary>
+                                <GuestDriveApiContext.Provider value={driveApi}>
+                                    <ErrorBoundary big component={<StandardErrorPage big />}>
+                                        <NotificationsChildren />
+                                        {children}
+                                    </ErrorBoundary>
+                                </GuestDriveApiContext.Provider>
                             </MeetCoreClientContext.Provider>
                         </UnauthenticatedApiProvider>
                     </FlagProvider>

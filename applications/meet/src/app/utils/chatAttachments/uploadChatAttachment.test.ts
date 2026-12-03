@@ -1,0 +1,232 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { MemberRole, NodeType, NodeWithSameNameExistsValidationError, ValidationError } from '@proton/drive/sdk';
+import { DAY } from '@proton/shared/lib/constants';
+
+import { getChatFilesFolderUidStorageKey } from './chatFilesFolderStorageKey';
+import { trashChatAttachment, uploadChatAttachment } from './uploadChatAttachment';
+
+const mocks = vi.hoisted(() => ({
+    resolveDriveFolderUid: vi.fn(),
+    generateThumbnail: vi.fn(),
+    getFileUploader: vi.fn(),
+    getAvailableName: vi.fn(),
+    shareNode: vi.fn(),
+    unshareNode: vi.fn(),
+    trashNodes: vi.fn(),
+}));
+
+vi.mock('../drive/driveFolder', () => ({ resolveDriveFolderUid: mocks.resolveDriveFolderUid }));
+
+vi.mock('@proton/drive/public/thumbnails', () => ({ generateThumbnail: mocks.generateThumbnail }));
+
+vi.mock('@proton/drive/sdk', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    getDrive: () => ({
+        getFileUploader: mocks.getFileUploader,
+        getAvailableName: mocks.getAvailableName,
+        shareNode: mocks.shareNode,
+        unshareNode: mocks.unshareNode,
+        trashNodes: mocks.trashNodes,
+    }),
+}));
+
+const NOW = new Date('2026-12-01T12:00:00Z');
+const SHARE_URL = 'https://drive.proton.black/urls/TOKEN1234#abcdefghijkl';
+
+const mockUploader = (nodeUid = 'node-1') => ({
+    uploadFromStream: vi.fn(async () => ({ completion: async () => ({ nodeUid }) })),
+});
+
+const report = vi.fn();
+
+const upload = (file: File, signal = new AbortController().signal) =>
+    uploadChatAttachment({ file, userId: 'user-1', onProgress: vi.fn(), signal, report });
+
+const trashResults = (...results: object[]) =>
+    mocks.trashNodes.mockImplementation(async function* () {
+        yield* results;
+    });
+
+describe('uploadChatAttachment', () => {
+    beforeEach(() => {
+        vi.stubGlobal('window', { location: { host: 'meet.proton.black' } });
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(NOW);
+        mocks.resolveDriveFolderUid.mockResolvedValue('folder-1');
+        mocks.getFileUploader.mockResolvedValue(mockUploader());
+        mocks.shareNode.mockResolvedValue({ urlAccess: { url: SHARE_URL } });
+        trashResults({ uid: 'node-1', ok: true });
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.clearAllMocks();
+        vi.unstubAllGlobals();
+    });
+
+    it('uploads to Proton Meet/Chat files and shares a Viewer link that expires after 7 days', async () => {
+        const file = new File(['hello'], 'notes.txt', { type: 'text/plain' });
+        const controller = new AbortController();
+
+        const uploaded = await upload(file, controller.signal);
+
+        expect(mocks.resolveDriveFolderUid).toHaveBeenCalledWith(
+            expect.objectContaining({
+                path: ['Proton Meet', 'Chat files'],
+                storageKey: getChatFilesFolderUidStorageKey('user-1'),
+                create: true,
+                signal: controller.signal,
+            })
+        );
+        expect(mocks.getFileUploader).toHaveBeenCalledWith(
+            'folder-1',
+            'notes.txt',
+            { mediaType: 'text/plain', expectedSize: file.size },
+            controller.signal
+        );
+        expect(mocks.shareNode).toHaveBeenCalledWith('node-1', {
+            urlAccess: { role: MemberRole.Viewer, expiration: new Date(NOW.getTime() + 7 * DAY) },
+        });
+        expect(uploaded).toEqual({
+            attachment: {
+                url: 'https://drive.proton.me/urls/TOKEN1234#abcdefghijkl',
+                expires: Math.floor((NOW.getTime() + 7 * DAY) / 1000),
+            },
+            nodeUid: 'node-1',
+        });
+        expect(mocks.generateThumbnail).not.toHaveBeenCalled();
+        expect(mocks.trashNodes).not.toHaveBeenCalled();
+    });
+
+    it('sends the link as Drive built it in production', async () => {
+        vi.stubGlobal('window', { location: { host: 'meet.proton.me' } });
+
+        const uploaded = await upload(new File(['hello'], 'notes.txt'));
+
+        expect(uploaded.attachment.url).toBe(SHARE_URL);
+    });
+
+    it('uploads under an available name when the folder already holds a file with the same name', async () => {
+        mocks.getFileUploader
+            .mockRejectedValueOnce(new NodeWithSameNameExistsValidationError('exists', 2500))
+            .mockResolvedValueOnce(mockUploader('node-2'));
+        mocks.getAvailableName.mockResolvedValue('notes (1).txt');
+
+        await upload(new File(['hello'], 'notes.txt', { type: 'text/plain' }));
+
+        expect(mocks.getAvailableName).toHaveBeenCalledWith('folder-1', 'notes.txt', NodeType.File);
+        expect(mocks.getFileUploader).toHaveBeenLastCalledWith(
+            'folder-1',
+            'notes (1).txt',
+            expect.anything(),
+            expect.any(AbortSignal)
+        );
+        expect(mocks.shareNode).toHaveBeenCalledWith('node-2', expect.anything());
+    });
+
+    it('rethrows other upload errors without retrying', async () => {
+        const error = new Error('quota');
+        mocks.getFileUploader.mockRejectedValue(error);
+
+        await expect(upload(new File(['hello'], 'notes.txt'))).rejects.toBe(error);
+        expect(mocks.getAvailableName).not.toHaveBeenCalled();
+        expect(mocks.shareNode).not.toHaveBeenCalled();
+    });
+
+    it('fails when Drive returns no usable public link', async () => {
+        mocks.shareNode.mockResolvedValue({ urlAccess: { url: 'https://drive.proton.me/urls/TOKEN1234' } });
+
+        await expect(upload(new File(['hello'], 'notes.txt'))).rejects.toThrow('no public link');
+        expect(mocks.unshareNode).toHaveBeenCalledWith('node-1', { urlAccess: 'remove' });
+        expect(mocks.trashNodes).toHaveBeenCalledWith(['node-1']);
+    });
+
+    it('trashes the uploaded file when sharing it fails', async () => {
+        const error = new Error('share failed');
+        mocks.shareNode.mockRejectedValue(error);
+
+        await expect(upload(new File(['hello'], 'notes.txt'))).rejects.toBe(error);
+        expect(mocks.trashNodes).toHaveBeenCalledWith(['node-1']);
+        expect(report).not.toHaveBeenCalled();
+    });
+
+    it('trashes the shared file when the upload was cancelled before it finished', async () => {
+        const controller = new AbortController();
+        mocks.shareNode.mockImplementation(async () => {
+            controller.abort();
+            return { urlAccess: { url: SHARE_URL } };
+        });
+
+        await expect(upload(new File(['hello'], 'notes.txt'), controller.signal)).rejects.toThrow();
+        expect(mocks.unshareNode).toHaveBeenCalledWith('node-1', { urlAccess: 'remove' });
+        expect(mocks.trashNodes).toHaveBeenCalledWith(['node-1']);
+    });
+
+    it.each([
+        ['returns an error', () => Promise.resolve({ ok: false, error: new Error('decode') })],
+        ['rejects', () => Promise.reject(new Error('no processor'))],
+    ])('uploads an image without thumbnails when generating them %s', async (_, thumbnailsPromise) => {
+        mocks.generateThumbnail.mockReturnValue({ thumbnailsPromise: thumbnailsPromise() });
+        const uploader = mockUploader();
+        mocks.getFileUploader.mockResolvedValue(uploader);
+
+        await upload(new File(['png'], 'photo.png', { type: 'image/png' }));
+
+        expect(mocks.generateThumbnail).toHaveBeenCalled();
+        expect(uploader.uploadFromStream).toHaveBeenCalledWith(expect.anything(), [], expect.any(Function));
+    });
+});
+
+describe('trashChatAttachment', () => {
+    afterEach(() => {
+        vi.clearAllMocks();
+    });
+
+    it('removes the public link before trashing the file, so a restore does not bring the link back', async () => {
+        const calls: string[] = [];
+        mocks.unshareNode.mockImplementationOnce(async () => {
+            calls.push('unshare');
+        });
+        mocks.trashNodes.mockImplementation(async function* () {
+            calls.push('trash');
+            yield { uid: 'node-1', ok: true };
+        });
+
+        await trashChatAttachment('node-1', report);
+
+        expect(mocks.unshareNode).toHaveBeenCalledWith('node-1', { urlAccess: 'remove' });
+        expect(calls).toEqual(['unshare', 'trash']);
+        expect(report).not.toHaveBeenCalled();
+    });
+
+    it('still trashes the file and reports a fixed message when removing the link fails', async () => {
+        mocks.unshareNode.mockRejectedValueOnce(new TypeError('boom notes.txt'));
+        trashResults({ uid: 'node-1', ok: true });
+
+        await trashChatAttachment('node-1', report);
+
+        expect(mocks.trashNodes).toHaveBeenCalledWith(['node-1']);
+        expect(report).toHaveBeenCalledWith('Failed to remove the link of a chat attachment', {
+            context: { errorName: 'TypeError', errorCode: undefined },
+        });
+    });
+
+    it('reports an unexpected failure with a fixed message', async () => {
+        trashResults({ uid: 'node-1', ok: false, error: new TypeError('boom notes.txt') });
+
+        await trashChatAttachment('node-1', report);
+
+        expect(report).toHaveBeenCalledWith('Failed to trash a chat attachment', {
+            context: { errorName: 'TypeError', errorCode: undefined },
+        });
+    });
+
+    it('does not report a file that is already gone', async () => {
+        trashResults({ uid: 'node-1', ok: false, error: new ValidationError('Node not found', 2501) });
+
+        await trashChatAttachment('node-1', report);
+
+        expect(report).not.toHaveBeenCalled();
+    });
+});

@@ -1,5 +1,7 @@
 import { withTimeout } from '@proton/meet/utils/withTimeout';
 
+import { sanitizeFileName } from '../media/sanitizeFileName';
+import { sniffMediaType } from '../media/sniffMediaType';
 import {
     BACKGROUND_IMAGE_DECODE_TIMEOUT_MS,
     BACKGROUND_SIGNATURE_BYTES,
@@ -28,28 +30,13 @@ export class InvalidBackgroundError extends Error {
     }
 }
 
-const matchesAt = (bytes: Uint8Array<ArrayBuffer>, offset: number, signature: number[]): boolean =>
-    bytes.length >= offset + signature.length && signature.every((byte, index) => bytes[offset + index] === byte);
+const BACKGROUND_MEDIA_TYPES: string[] = ['image/jpeg', 'image/png', 'image/webp'];
 
-const ascii = (text: string) => [...text].map((character) => character.charCodeAt(0));
+export const sniffBackgroundMediaType = (bytes: Uint8Array<ArrayBuffer>): string | undefined => {
+    const mediaType = sniffMediaType(bytes);
 
-const BACKGROUND_SIGNATURES: { mediaType: string; matches: (bytes: Uint8Array<ArrayBuffer>) => boolean }[] = [
-    {
-        mediaType: 'image/jpeg',
-        matches: (bytes) => matchesAt(bytes, 0, [0xff, 0xd8, 0xff]),
-    },
-    {
-        mediaType: 'image/png',
-        matches: (bytes) => matchesAt(bytes, 0, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-    },
-    {
-        mediaType: 'image/webp',
-        matches: (bytes) => matchesAt(bytes, 0, ascii('RIFF')) && matchesAt(bytes, 8, ascii('WEBP')),
-    },
-];
-
-export const sniffBackgroundMediaType = (bytes: Uint8Array<ArrayBuffer>): string | undefined =>
-    BACKGROUND_SIGNATURES.find(({ matches }) => matches(bytes))?.mediaType;
+    return mediaType && BACKGROUND_MEDIA_TYPES.includes(mediaType) ? mediaType : undefined;
+};
 
 interface ImageSize {
     width: number;
@@ -86,15 +73,8 @@ const BACKGROUND_EXTENSIONS: Record<string, string> = {
 };
 
 /** Browsers strip the directory from `File.name`, but the name is still a Drive filename. */
-export const sanitizeBackgroundName = (name: string, mediaType: string): string => {
-    const sanitized = name.replace(/[\u0000-\u001f\u007f/\\]/g, '').trim();
-
-    if (!sanitized || /^\.+$/.test(sanitized)) {
-        return `background.${BACKGROUND_EXTENSIONS[mediaType] ?? 'img'}`;
-    }
-
-    return sanitized;
-};
+export const sanitizeBackgroundName = (name: string, mediaType: string): string =>
+    sanitizeFileName(name, `background.${BACKGROUND_EXTENSIONS[mediaType] ?? 'img'}`);
 
 /** Resolves with the media type sniffed from the content, which is safe to store and to mint a blob URL with. */
 export const validateBackgroundFile = async (file: File): Promise<string> => {

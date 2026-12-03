@@ -1,9 +1,7 @@
 import type { ProtonDriveClient } from '@proton/drive/sdk';
-import { NodeType, getDrive } from '@proton/drive/sdk';
+import { NodeType, NodeWithSameNameExistsValidationError, getDrive } from '@proton/drive/sdk';
 import { getItem, removeItem, setItem } from '@proton/shared/lib/helpers/storage';
 
-import { BACKGROUNDS_FOLDER_PATH } from '../constants';
-import { getFolderUidStorageKey } from './backgroundsFolderUidStorage';
 import { isTransientDriveError } from './driveErrors';
 
 const findChildFolderUid = async (
@@ -31,24 +29,50 @@ const findChildFolderUid = async (
     return undefined;
 };
 
+/** Another upload or tab can create the same folder between the lookup and this call. */
+const createChildFolder = async (
+    drive: ProtonDriveClient,
+    parentUid: string,
+    name: string,
+    signal?: AbortSignal
+): Promise<string> => {
+    try {
+        return (await drive.createFolder(parentUid, name)).uid;
+    } catch (error) {
+        if (!(error instanceof NodeWithSameNameExistsValidationError)) {
+            throw error;
+        }
+
+        const existing = await findChildFolderUid(drive, parentUid, name, signal);
+
+        if (!existing) {
+            throw error;
+        }
+
+        return existing;
+    }
+};
+
 interface ResolveParams {
-    namespace: string;
+    path: string[];
+    storageKey: string;
     /** Only an upload passes true; a listing must not bring the folder into existence. */
     create: boolean;
     signal?: AbortSignal;
 }
 
 /**
- * Resolves `Proton Meet/Backgrounds`. The remembered UID is tried first because it survives
- * rename and move, which the name walk does not.
+ * The remembered UID is tried first because it survives rename and move, which the name walk does not.
  */
-export const resolveBackgroundsFolderUid = async ({
-    namespace,
+export async function resolveDriveFolderUid(params: ResolveParams & { create: true }): Promise<string>;
+export async function resolveDriveFolderUid(params: ResolveParams): Promise<string | undefined>;
+export async function resolveDriveFolderUid({
+    path,
+    storageKey,
     create,
     signal,
-}: ResolveParams): Promise<string | undefined> => {
+}: ResolveParams): Promise<string | undefined> {
     const drive = getDrive();
-    const storageKey = getFolderUidStorageKey(namespace);
     const remembered = getItem(storageKey);
 
     if (remembered) {
@@ -72,17 +96,17 @@ export const resolveBackgroundsFolderUid = async ({
     const root = await drive.getMyFilesRootFolder();
     let currentUid = root.uid;
 
-    for (const name of BACKGROUNDS_FOLDER_PATH) {
+    for (const name of path) {
         const existing = await findChildFolderUid(drive, currentUid, name, signal);
 
         if (!existing && !create) {
             return undefined;
         }
 
-        currentUid = existing ?? (await drive.createFolder(currentUid, name)).uid;
+        currentUid = existing ?? (await createChildFolder(drive, currentUid, name, signal));
     }
 
     setItem(storageKey, currentUid);
 
     return currentUid;
-};
+}

@@ -10,7 +10,7 @@ import {
     removeChatMessage,
     updateChatMessageStatus,
 } from '@proton/meet/store/slices/chatAndReactionsSlice';
-import type { MeetChatMessage } from '@proton/meet/types/types';
+import type { MeetChatAttachment, MeetChatMessage } from '@proton/meet/types/types';
 import { escape, unescape } from '@proton/sanitize/escape';
 import { sanitizeMessage } from '@proton/sanitize/purify';
 import { uint8ArrayToBinaryString } from '@proton/shared/lib/helpers/encoding';
@@ -41,6 +41,8 @@ export const useChatMessage = () => {
     const meetCoreClient = useMeetCoreClient();
 
     const isNewChatHandling = useFlag('MeetNewChatHandling');
+
+    const canSendAttachment = (attachment?: MeetChatAttachment) => !attachment || isNewChatHandling;
 
     const getErrorDetails = (error: unknown): Record<string, unknown> => {
         if (error instanceof Error) {
@@ -73,7 +75,11 @@ export const useChatMessage = () => {
         });
     };
 
-    const sendMessageNew = async (sanitizedContent: string, replyOptions?: ReplyOptions) => {
+    const sendMessageNew = async (
+        sanitizedContent: string,
+        replyOptions?: ReplyOptions,
+        attachment?: MeetChatAttachment
+    ) => {
         // Tracks the optimistic entry so it can be moved to a terminal state if anything throws
         // after it was added, preventing a message from being orphaned in the "pending" state.
         let pendingMessageId: string | undefined;
@@ -82,7 +88,8 @@ export const useChatMessage = () => {
             const { payload, local_echo: localEcho } = await meetCoreClient.composeChatMessage(
                 sanitizedContent,
                 replyOptions?.replyToId,
-                replyOptions?.topicId
+                replyOptions?.topicId,
+                attachment
             );
 
             // The compose step is a local (non-network) operation and determines the id that
@@ -94,6 +101,7 @@ export const useChatMessage = () => {
                     {
                         id: localEcho.id,
                         message: escape(localEcho.text ?? ''),
+                        attachment,
                         timestamp: Number(localEcho.received_at_ms),
                         identity: room.localParticipant.identity,
                         seen: true,
@@ -184,7 +192,7 @@ export const useChatMessage = () => {
         }
     };
 
-    const sendMessage = async (content: string, replyOptions?: ReplyOptions) => {
+    const sendMessage = async (content: string, replyOptions?: ReplyOptions, attachment?: MeetChatAttachment) => {
         const trimmedContent = trimMessage(content);
         // Escape HTML entities before sanitization to preserve plain text like "<test"
         // This prevents DOMPurify from treating incomplete tags as HTML and removing them.
@@ -197,7 +205,11 @@ export const useChatMessage = () => {
         const sanitizedEscapedContent = sanitizeMessage(escapedContent);
         const sanitizedContent = unescape(sanitizedEscapedContent);
 
-        if (!room || !sanitizedContent) {
+        if (!room || (!sanitizedContent && !attachment)) {
+            return false;
+        }
+
+        if (!canSendAttachment(attachment)) {
             return false;
         }
 
@@ -212,16 +224,26 @@ export const useChatMessage = () => {
         }
 
         // Replies are only supported by the new chat handling path; the legacy path ignores them.
-        return isNewChatHandling ? sendMessageNew(sanitizedContent, replyOptions) : sendMessageLegacy(sanitizedContent);
+        return isNewChatHandling
+            ? sendMessageNew(sanitizedContent, replyOptions, attachment)
+            : sendMessageLegacy(sanitizedContent);
     };
 
     const retryMessage = async (message: MeetChatMessage) => {
+        if (!canSendAttachment(message.attachment)) {
+            return false;
+        }
+
         dispatch(removeChatMessage({ messageId: message.id }));
 
-        return sendMessage(message.message, {
-            replyToId: message.inReplyToId,
-            topicId: message.topicId,
-        });
+        return sendMessage(
+            message.message,
+            {
+                replyToId: message.inReplyToId,
+                topicId: message.topicId,
+            },
+            message.attachment
+        );
     };
 
     const discardMessage = (messageId: string) => {

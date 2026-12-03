@@ -2,13 +2,17 @@ import { clearPersistedCustomBackgroundId } from '@proton/meet/utils/customBackg
 import { getBackgroundNamespace } from '@proton/meet/utils/customBackgrounds';
 import { getPersistedGuestBackgroundId } from '@proton/meet/utils/guestBackgroundIdentity';
 import { getPersistedSessions } from '@proton/shared/lib/authentication/persistedSessionStorage';
+import { removeItem } from '@proton/shared/lib/helpers/storage';
 import isTruthy from '@proton/utils/isTruthy';
 
+import { getChatFilesFolderUidStorageKey } from '../chatAttachments/chatFilesFolderStorageKey';
 import { pruneOrphanBackgroundNamespaces, purgeBackgroundNamespace } from './cache/backgroundCache';
-import { forgetBackgroundsFolderUid } from './drive/backgroundsFolderUidStorage';
+import { getBackgroundsFolderUidStorageKey } from './constants';
 
 /** Drops one user's records on logout, mirroring Redux persist's `deleteStore(persistedSession.UserID)`. */
 export const purgeUserBackgrounds = async (userId: string): Promise<void> => {
+    removeItem(getChatFilesFolderUidStorageKey(userId));
+
     const namespace = getBackgroundNamespace({ isGuest: false, userId });
 
     if (!namespace) {
@@ -16,7 +20,7 @@ export const purgeUserBackgrounds = async (userId: string): Promise<void> => {
     }
 
     clearPersistedCustomBackgroundId(namespace);
-    forgetBackgroundsFolderUid(namespace);
+    removeItem(getBackgroundsFolderUidStorageKey(namespace));
     await purgeBackgroundNamespace(namespace);
 };
 

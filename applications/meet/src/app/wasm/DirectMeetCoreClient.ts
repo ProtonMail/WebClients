@@ -1,4 +1,5 @@
 import type { App, ConnectionStateInfo } from '@proton-meet/proton-meet-core';
+import { ChatAttachmentInfo } from '@proton-meet/proton-meet-core';
 
 import type {
     ChatComposeResultData,
@@ -19,8 +20,15 @@ export class DirectMeetCoreClient implements MeetCoreClient {
         return Promise.resolve();
     }
 
-    public async composeChatMessage(...args: Parameters<App['composeChatMessage']>): Promise<ChatComposeResultData> {
-        const result = await this.app.composeChatMessage(...args);
+    public async composeChatMessage(
+        ...[text, replyToId, topicId, attachment]: Parameters<MeetCoreClient['composeChatMessage']>
+    ): Promise<ChatComposeResultData> {
+        const result = await this.app.composeChatMessage(
+            text,
+            replyToId,
+            topicId,
+            attachment && new ChatAttachmentInfo(attachment.url, attachment.expires)
+        );
         return toChatComposeResultData(result);
     }
 
