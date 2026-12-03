@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 
-import { Area, Bar, CartesianGrid, ComposedChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { c } from 'ttag';
 
-import { useScaledChartFontSize } from '../../../../../../hooks/useScaledChartFontSize';
+import { VerticalBarChart } from '@proton/charts/VerticalBarChart';
+import type { ColumnSeries, LineSeries, TooltipHover } from '@proton/charts/VerticalBarChart.types';
+
 import {
     type FinanceData,
     formatCurrency,
@@ -16,38 +17,29 @@ import {
 
 import './FinanceToolResult.scss';
 
-interface CustomTooltipProps {
-    active?: boolean;
-    payload?: { value: number; name: string; dataKey: string }[];
-    label?: string;
+interface PriceTooltipProps {
+    label: string;
+    price: number;
+    volume: number;
 }
 
-const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
-    if (!active || !payload || payload.length === 0) return null;
+const PriceTooltip = ({ label, price, volume }: PriceTooltipProps) => (
+    <div className="finance-chart-tooltip lumo-label-small py-2 px-3 border radius-8 lumo-bg-panel-elevated lumo-elevation-1">
+        <p className="finance-chart-tooltip__date mx-0 lumo-label-small lumo-color-glyph-mid">{label}</p>
+        <p className="finance-chart-tooltip__price mt-0 mb-0.5 mx-0 lumo-title-small lumo-color-glyph">
+            {formatPrice(price)}
+        </p>
+        <p className="finance-chart-tooltip__volume m-0 lumo-label-small lumo-color-glyph-mid">
+            {
+                // translator: Chart-tooltip label. Vol means trading volume: the number of shares traded.
+                c('collider_2025:Label').t`Vol: `
+            }
+            {formatVolume(volume)}
+        </p>
+    </div>
+);
 
-    const priceEntry = payload.find((p) => p.dataKey === 'price');
-    const volumeEntry = payload.find((p) => p.dataKey === 'volume');
-
-    return (
-        <div className="finance-chart-tooltip lumo-label-small py-2 px-3 border radius-8 lumo-bg-panel-elevated lumo-elevation-1">
-            <p className="finance-chart-tooltip__date mx-0 lumo-label-small lumo-color-glyph-mid">{label}</p>
-            {priceEntry && (
-                <p className="finance-chart-tooltip__price mt-0 mb-0.5 mx-0 lumo-title-small lumo-color-glyph">
-                    {formatPrice(priceEntry.value)}
-                </p>
-            )}
-            {volumeEntry && (
-                <p className="finance-chart-tooltip__volume m-0 lumo-label-small lumo-color-glyph-mid">
-                    {
-                        // translator: Chart-tooltip label. Vol means trading volume: the number of shares traded.
-                        c('collider_2025:Label').t`Vol: `
-                    }
-                    {formatVolume(volumeEntry.value)}
-                </p>
-            )}
-        </div>
-    );
-};
+const formatDollars = (value: number) => `$${value.toFixed(0)}`;
 
 interface StatCardProps {
     label: string;
@@ -67,8 +59,6 @@ interface FinanceToolResultProps {
 }
 
 export const FinanceToolResult = ({ data, onReady }: FinanceToolResultProps) => {
-    const axisTick = useScaledChartFontSize(10);
-
     useEffect(() => {
         if (!onReady) return;
 
@@ -103,11 +93,31 @@ export const FinanceToolResult = ({ data, onReady }: FinanceToolResultProps) => 
     const oldestPrice = chartData[0]?.price ?? data.current_price;
     const isTrendUp = data.current_price >= oldestPrice;
 
-    const priceMin = Math.min(...chartData.map((d) => d.price));
-    const priceMax = Math.max(...chartData.map((d) => d.price));
-    const pricePadding = (priceMax - priceMin) * 0.1;
+    const chart = useMemo(() => {
+        const prices = chartData.map((d) => d.price);
+        const volumes = chartData.map((d) => d.volume);
+        const priceMin = Math.min(...prices);
+        const priceMax = Math.max(...prices);
+        const pricePadding = (priceMax - priceMin) * 0.1 || Math.abs(priceMax) * 0.01 || 1;
+        const series: ColumnSeries[] = [{ name: '', values: volumes, fill: 'neutral' }];
+        const line: LineSeries = { values: prices, fill: isTrendUp ? 'success' : 'danger', area: true, smooth: true };
 
-    const maxVolume = Math.max(...chartData.map((d) => d.volume));
+        return {
+            labels: chartData.map((d) => d.dateLabel),
+            series,
+            line,
+            columnsScale: { max: Math.max(...volumes) * 5 },
+            valueRange: { min: priceMin - pricePadding, max: priceMax + pricePadding },
+        };
+    }, [chartData, isTrendUp]);
+
+    const renderTooltip = useCallback(
+        ({ index, label }: TooltipHover) => {
+            const point = chartData[index];
+            return point ? <PriceTooltip label={label} price={point.price} volume={point.volume} /> : null;
+        },
+        [chartData]
+    );
 
     const lastDate = data.monthly_trend[0]?.date;
     const info = data.company_info;
@@ -131,9 +141,6 @@ export const FinanceToolResult = ({ data, onReady }: FinanceToolResultProps) => 
     if (info?.exchange) {
         stats.push({ label: c('collider_2025:Finance').t`Exchange`, value: info.exchange });
     }
-
-    const priceYDomain: [number, number] = [priceMin - pricePadding, priceMax + pricePadding];
-    const volumeYDomain: [number, number] = [0, maxVolume * 5];
 
     return (
         <div className="finance-card mb-2 border radius-12 lumo-bg-panel">
@@ -173,65 +180,17 @@ export const FinanceToolResult = ({ data, onReady }: FinanceToolResultProps) => 
             </div>
 
             <div className="finance-card__chart px-1 pb-2">
-                <ResponsiveContainer width="100%" height="100%">
-                    <ComposedChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
-                        <defs>
-                            <linearGradient id="priceGradient" x1="0" y1="0" x2="0" y2="1">
-                                <stop
-                                    offset="5%"
-                                    stopColor={isTrendUp ? 'var(--signal-success)' : 'var(--signal-danger)'}
-                                    stopOpacity={0.2}
-                                />
-                                <stop
-                                    offset="95%"
-                                    stopColor={isTrendUp ? 'var(--signal-success)' : 'var(--signal-danger)'}
-                                    stopOpacity={0}
-                                />
-                            </linearGradient>
-                        </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="var(--border-weak)" vertical={false} />
-                        <XAxis
-                            dataKey="dateLabel"
-                            tick={axisTick}
-                            tickLine={false}
-                            axisLine={false}
-                            interval="preserveStartEnd"
-                        />
-                        <YAxis
-                            yAxisId="price"
-                            domain={priceYDomain}
-                            tick={axisTick}
-                            tickLine={false}
-                            axisLine={false}
-                            tickFormatter={(v: number) => `$${v.toFixed(0)}`}
-                            width={45}
-                        />
-                        <YAxis yAxisId="volume" domain={volumeYDomain} hide />
-                        <Tooltip
-                            content={<CustomTooltip />}
-                            cursor={{ stroke: 'var(--border-norm)', strokeWidth: 1 }}
-                        />
-                        <Bar
-                            yAxisId="volume"
-                            dataKey="volume"
-                            fill="var(--text-weak)"
-                            opacity={0.2}
-                            radius={[2, 2, 0, 0]}
-                            isAnimationActive={false}
-                        />
-                        <Area
-                            yAxisId="price"
-                            type="monotone"
-                            dataKey="price"
-                            stroke={isTrendUp ? 'var(--signal-success)' : 'var(--signal-danger)'}
-                            strokeWidth={2}
-                            fill="url(#priceGradient)"
-                            dot={false}
-                            activeDot={{ r: 4, strokeWidth: 0 }}
-                            isAnimationActive={false}
-                        />
-                    </ComposedChart>
-                </ResponsiveContainer>
+                <VerticalBarChart
+                    labels={chart.labels}
+                    series={chart.series}
+                    line={chart.line}
+                    columnsScale={chart.columnsScale}
+                    valueRange={chart.valueRange}
+                    highlightOnHover
+                    wideColumns
+                    transformYAxisValue={formatDollars}
+                    renderTooltip={renderTooltip}
+                />
             </div>
 
             {stats.length > 0 && (

@@ -225,8 +225,9 @@ im.$media-expressions: $media-expressions;
 	z-index: 1;
 	overflow: visible;
 
+	// The placeholder is the brand line, faded to the pale tint it is drawn in.
 	&--ghost {
-		opacity: 0.35;
+		opacity: 0.15;
 	}
 
 	&--spark {
@@ -238,7 +239,12 @@ im.$media-expressions: $media-expressions;
 	}
 }
 
-// ── Chart tooltip (Recharts; keep above bar so it does not overlap stats below) ─
+.api-keys-usage-chart-plot {
+	block-size: rem(34);
+	padding-block-start: rem(4);
+}
+
+// ── Chart tooltip (keep above bar so it does not overlap stats below) ─
 
 .api-keys-chart-tooltip {
 	border-radius: rem(6);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
@@ -93,6 +93,40 @@ const LoadingToggle = (args: VerticalBarChartProps) => {
             </div>
             <div className="flex-auto min-h-0">
                 <VerticalBarChart {...args} mode={hasArrived ? 'view' : 'load'} />
+            </div>
+        </div>
+    );
+};
+
+const TEXT_SIZES = ['16px', '20px', '12px'];
+
+/** Changes the root font size, as the user’s text size setting does, and puts it back on leaving the story. */
+const TextSizeToggle = (args: VerticalBarChartProps) => {
+    const [sizeIndex, setSizeIndex] = useState(0);
+    const size = TEXT_SIZES[sizeIndex];
+
+    useEffect(() => {
+        if (sizeIndex === 0) {
+            return;
+        }
+        const root = document.documentElement;
+        const previous = root.style.fontSize;
+        root.style.fontSize = size;
+
+        return () => {
+            root.style.fontSize = previous;
+        };
+    }, [sizeIndex, size]);
+
+    return (
+        <div className="flex flex-column flex-nowrap gap-3 h-full">
+            <div className="shrink-0">
+                <Button size="small" onClick={() => setSizeIndex((sizeIndex + 1) % TEXT_SIZES.length)}>
+                    Root font size: {size}
+                </Button>
+            </div>
+            <div className="flex-auto min-h-0">
+                <VerticalBarChart {...args} />
             </div>
         </div>
     );
@@ -256,6 +290,17 @@ export const HtmlTooltip: Story = {
             },
         },
     },
+};
+
+export const FollowsTextSize: Story = {
+    parameters: {
+        docs: {
+            description: {
+                story: 'Every chart writes its axes and tooltip at chart.js’s 12px scaled with the root font size, so the text grows and shrinks with the user’s text size setting like the page around it. Press the button to change the root font size.',
+            },
+        },
+    },
+    render: (args) => <TextSizeToggle {...args} />,
 };
 
 export const Empty: Story = {

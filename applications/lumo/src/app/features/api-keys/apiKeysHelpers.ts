@@ -107,6 +107,4 @@ export const shortDayLabel = (isoDate: string) =>
     new Date(isoDate).toLocaleDateString(dateLocale.code, { month: 'short', day: 'numeric' });
 
 /** Placeholder sparkline shown when a key has no usage yet */
-export const GHOST_DATA = [
-    3, 5, 7, 4, 8, 6, 3, 5, 9, 4, 7, 6, 3, 8, 5, 4, 7, 3, 6, 9, 4, 5, 8, 3, 7, 6, 4, 8, 5, 7,
-].map((v, i) => ({ Date: String(i), TokenCount: v }));
+export const GHOST_DATA = [3, 5, 7, 4, 8, 6, 3, 5, 9, 4, 7, 6, 3, 8, 5, 4, 7, 3, 6, 9, 4, 5, 8, 3, 7, 6, 4, 8, 5, 7];

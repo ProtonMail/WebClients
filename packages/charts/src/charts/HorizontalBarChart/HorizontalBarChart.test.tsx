@@ -465,3 +465,13 @@ describe('HorizontalBarChart in a container', () => {
         expect(screen.getByTestId('horizontal-bar-chart')).toHaveClass('my-4');
     });
 });
+
+describe('HorizontalBarChart text', () => {
+    it('writes its names, readings and tooltip in the chart font', () => {
+        render(<HorizontalBarChart data={data} />);
+
+        expect(categoryAxis().ticks.font).toEqual({ size: 12 });
+        expect(valueLabels().font).toEqual({ size: 12 });
+        expect(tooltip()).toMatchObject({ titleFont: { size: 12 }, bodyFont: { size: 12 } });
+    });
+});

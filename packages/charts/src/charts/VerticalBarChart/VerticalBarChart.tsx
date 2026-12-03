@@ -6,6 +6,7 @@ import { color as parseColor } from 'chart.js/helpers';
 import { useReducedMotion } from '@proton/hooks/useReducedMotion';
 import clsx from '@proton/utils/clsx';
 
+import { useChartFont } from '../../font';
 import { TREND_CHART_PLACEHOLDER_TICKS_PLUGIN_ID } from '../../plugins/trendChartPlaceholderTicks/trendChartPlaceholderTicks';
 import type { MixedChartData, MixedChartOptions } from '../../primitives/MixedChart';
 import { MixedChart } from '../../primitives/MixedChart';
@@ -58,6 +59,7 @@ export const VerticalBarChart = ({
     className,
 }: VerticalBarChartProps) => {
     const colors = useChartColors();
+    const font = useChartFont();
     const reducedMotion = useReducedMotion();
     const isLoading = mode === 'load';
     const columnLabels = isLoading ? SKELETON_LABELS : (labels ?? NO_LABELS);
@@ -175,6 +177,8 @@ export const VerticalBarChart = ({
                     color: colors.primary,
                 },
                 tooltip: {
+                    titleFont: font,
+                    bodyFont: font,
                     enabled: !isLoading,
                     filter: ({ parsed: { y } }) => y !== null,
                     callbacks: {
@@ -196,8 +200,9 @@ export const VerticalBarChart = ({
                     stacked: true,
                     grid: { display: false },
                     ticks: {
+                        font,
                         maxRotation: 0,
-                        autoSkip: false,
+                        autoSkip: transformXAxisValue === undefined,
                         color: colors.textWeak,
                         callback(value, index) {
                             if (isLoading) {
@@ -228,6 +233,7 @@ export const VerticalBarChart = ({
                                       .map((value) => ({ value }));
                               },
                     ticks: {
+                        font,
                         ...(tickValues === undefined ? { maxTicksLimit: VALUE_TICKS + 1 } : { autoSkip: false }),
                         color: colors.textWeak,
                         ...(wholeValues ? { precision: 0 } : {}),
@@ -256,6 +262,7 @@ export const VerticalBarChart = ({
         }),
         [
             colors,
+            font,
             pinnedMin,
             pinnedMax,
             tickValues,

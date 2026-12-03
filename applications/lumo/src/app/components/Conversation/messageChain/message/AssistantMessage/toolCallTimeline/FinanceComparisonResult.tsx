@@ -1,9 +1,11 @@
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 
-import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { c } from 'ttag';
 
-import { useScaledChartFontSize } from '../../../../../../hooks/useScaledChartFontSize';
+import { ComparisonChart } from '@proton/charts/ComparisonChart';
+import type { ComparisonSeries, TooltipHover } from '@proton/charts/ComparisonChart.types';
+import { fillColorVariable, seriesFill } from '@proton/charts/palette';
+
 import {
     type FinanceComparisonItem,
     type FinanceData,
@@ -15,7 +17,10 @@ import {
 
 import './FinanceComparisonResult.scss';
 
-const LINE_COLORS = ['#6d4aff', '#1ea885', '#239ece', '#ff9900', '#dc3251', '#4c34b3'];
+/** The colour the chart draws a stock's line in, for the legend, cards and table that sit beside it. */
+const lineColor = (index: number) => fillColorVariable(seriesFill(index));
+
+const formatChange = (value: number) => `${value > 0 ? '+' : ''}${value.toFixed(1)}%`;
 
 const getStatRows = (): { label: string; getValue: (d: FinanceData) => string }[] => [
     {
@@ -51,35 +56,33 @@ const getStatRows = (): { label: string; getValue: (d: FinanceData) => string }[
 ];
 
 interface TooltipProps {
-    active?: boolean;
-    payload?: { value: number; dataKey: string; color: string }[];
-    label?: string;
-    items: FinanceComparisonItem[];
+    label: string;
+    index: number;
+    series: ComparisonSeries[];
 }
 
-const ComparisonTooltip = ({ active, payload, label, items }: TooltipProps) => {
-    if (!active || !payload || payload.length === 0) return null;
-    return (
-        <div className="finance-comparison__tooltip px-3 py-2 border radius-8 lumo-bg-panel-elevated lumo-elevation-1">
-            <p className="finance-comparison__tooltip-date m-0 mb-1 lumo-label-small lumo-color-glyph-mid">{label}</p>
-            {payload.map((entry, i) => {
-                const idx = Number(entry.dataKey.replace('pct_', ''));
-                const symbol = items[idx]?.symbol ?? `#${idx + 1}`;
-                const sign = entry.value >= 0 ? '+' : '';
-                return (
-                    <p
-                        key={i}
-                        className="finance-comparison__tooltip-row m-0 lumo-title-small"
-                        style={{ color: entry.color }}
-                    >
-                        {symbol}: {sign}
-                        {entry.value.toFixed(2)}%
-                    </p>
-                );
-            })}
-        </div>
-    );
-};
+const ComparisonTooltip = ({ label, index, series }: TooltipProps) => (
+    <div className="finance-comparison__tooltip px-3 py-2 border radius-8 lumo-bg-panel-elevated lumo-elevation-1">
+        <p className="finance-comparison__tooltip-date m-0 mb-1 lumo-label-small lumo-color-glyph-mid">{label}</p>
+        {series.map(({ name, values }, i) => {
+            const value = values[index];
+            if (value === null || value === undefined) {
+                return null;
+            }
+            const sign = value >= 0 ? '+' : '';
+            return (
+                <p
+                    key={i}
+                    className="finance-comparison__tooltip-row m-0 lumo-title-small"
+                    style={{ color: lineColor(i) }}
+                >
+                    {name}: {sign}
+                    {value.toFixed(2)}%
+                </p>
+            );
+        })}
+    </div>
+);
 
 interface FinanceComparisonResultProps {
     items: FinanceComparisonItem[];
@@ -87,8 +90,6 @@ interface FinanceComparisonResultProps {
 }
 
 export const FinanceComparisonResult = ({ items, onReady }: FinanceComparisonResultProps) => {
-    const axisTick = useScaledChartFontSize(10);
-
     useEffect(() => {
         if (!onReady) return;
 
@@ -103,25 +104,29 @@ export const FinanceComparisonResult = ({ items, onReady }: FinanceComparisonRes
         };
     }, [onReady]);
 
-    const chartData = useMemo(() => {
-        const series = items.map((item) => {
-            const sorted = [...item.data.monthly_trend].reverse();
-            const firstPrice = sorted[0]?.price ?? 1;
-            return sorted.map((point) => ({
-                dateLabel: formatShortDate(point.date),
-                pct: ((point.price - firstPrice) / firstPrice) * 100,
-            }));
-        });
+    const { labels, series } = useMemo(() => {
+        const trends = items.map((item) => [...item.data.monthly_trend].reverse());
+        const length = trends.length === 0 ? 0 : Math.min(...trends.map((trend) => trend.length));
 
-        const length = Math.min(...series.map((s) => s.length));
-        return Array.from({ length }, (_, i) => {
-            const entry: Record<string, string | number> = { dateLabel: series[0][i].dateLabel };
-            series.forEach((s, si) => {
-                entry[`pct_${si}`] = parseFloat(s[i].pct.toFixed(3));
-            });
-            return entry;
-        });
+        return {
+            labels: (trends[0] ?? []).slice(0, length).map((point) => formatShortDate(point.date)),
+            series: items.map((item, i): ComparisonSeries => {
+                const trend = trends[i].slice(0, length);
+                const firstPrice = trend[0]?.price ?? 1;
+                return {
+                    name: item.symbol,
+                    values: trend.map((point) =>
+                        parseFloat((((point.price - firstPrice) / firstPrice) * 100).toFixed(3))
+                    ),
+                };
+            }),
+        };
     }, [items]);
+
+    const renderTooltip = useCallback(
+        ({ index, label }: TooltipHover) => <ComparisonTooltip label={label} index={index} series={series} />,
+        [series]
+    );
 
     return (
         <div className="finance-comparison mb-2 border radius-12 lumo-bg-panel">
@@ -137,7 +142,7 @@ export const FinanceComparisonResult = ({ items, onReady }: FinanceComparisonRes
                         >
                             <span
                                 className="finance-comparison__legend-dot shrink-0"
-                                style={{ background: LINE_COLORS[i % LINE_COLORS.length] }}
+                                style={{ background: lineColor(i) }}
                             />
                             {item.symbol}
                         </span>
@@ -146,44 +151,14 @@ export const FinanceComparisonResult = ({ items, onReady }: FinanceComparisonRes
             </div>
 
             <div className="finance-comparison__chart border-bottom lumo-border px-1 pb-2">
-                <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="var(--border-weak)" vertical={false} />
-                        <ReferenceLine yAxisId="pct" y={0} stroke="var(--border-norm)" strokeWidth={1} />
-                        <XAxis
-                            dataKey="dateLabel"
-                            tick={axisTick}
-                            tickLine={false}
-                            axisLine={false}
-                            interval="preserveStartEnd"
-                        />
-                        <YAxis
-                            yAxisId="pct"
-                            tick={axisTick}
-                            tickLine={false}
-                            axisLine={false}
-                            tickFormatter={(v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`}
-                            width={48}
-                        />
-                        <Tooltip
-                            content={<ComparisonTooltip items={items} />}
-                            cursor={{ stroke: 'var(--border-norm)', strokeWidth: 1 }}
-                        />
-                        {items.map((_, i) => (
-                            <Line
-                                key={i}
-                                yAxisId="pct"
-                                type="monotone"
-                                dataKey={`pct_${i}`}
-                                stroke={LINE_COLORS[i % LINE_COLORS.length]}
-                                strokeWidth={2}
-                                dot={false}
-                                activeDot={{ r: 4, strokeWidth: 0 }}
-                                isAnimationActive={false}
-                            />
-                        ))}
-                    </LineChart>
-                </ResponsiveContainer>
+                <ComparisonChart
+                    labels={labels}
+                    series={series}
+                    baseline={0}
+                    smooth
+                    transformYAxisValue={formatChange}
+                    renderTooltip={renderTooltip}
+                />
             </div>
 
             <div className="finance-comparison__prices border-bottom lumo-border">
@@ -196,7 +171,7 @@ export const FinanceComparisonResult = ({ items, onReady }: FinanceComparisonRes
                         <div
                             key={i}
                             className="finance-comparison__price-card py-3 px-4"
-                            style={{ borderTopColor: LINE_COLORS[i % LINE_COLORS.length] }}
+                            style={{ borderTopColor: lineColor(i) }}
                         >
                             <p className="finance-comparison__price-symbol m-0 lumo-label-medium lumo-color-glyph">
                                 {item.symbol}
@@ -230,7 +205,7 @@ export const FinanceComparisonResult = ({ items, onReady }: FinanceComparisonRes
                                 scope="col"
                                 key={i}
                                 className="finance-comparison__table-header-symbol border-bottom lumo-border py-2 px-4 text-right lumo-label-small"
-                                style={{ color: LINE_COLORS[i % LINE_COLORS.length] }}
+                                style={{ color: lineColor(i) }}
                             >
                                 {item.symbol}
                             </th>

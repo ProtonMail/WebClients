@@ -446,3 +446,23 @@ describe('VerticalBarChart HTML tooltip', () => {
         expect(screen.queryByTestId('chart-html-tooltip')).not.toBeInTheDocument();
     });
 });
+
+describe('VerticalBarChart text', () => {
+    it('lets chart.js drop colliding column labels, unless a caller writes them', () => {
+        const { rerender } = render(<VerticalBarChart labels={labels} series={series} />);
+
+        expect(columnAxis().ticks).toMatchObject({ autoSkip: true });
+
+        rerender(<VerticalBarChart labels={labels} series={series} transformXAxisValue={(label) => label} />);
+
+        expect(columnAxis().ticks).toMatchObject({ autoSkip: false });
+    });
+
+    it('writes its axes and tooltip in the chart font', () => {
+        render(<VerticalBarChart labels={labels} series={series} />);
+
+        expect(columnAxis().ticks.font).toEqual({ size: 12 });
+        expect(valueAxis().ticks.font).toEqual({ size: 12 });
+        expect(tooltip()).toMatchObject({ titleFont: { size: 12 }, bodyFont: { size: 12 } });
+    });
+});
