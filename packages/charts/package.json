@@ -10,6 +10,7 @@
     "type": "module",
     "exports": {
         "./ChartCard": "./src/presentation/ChartCard.tsx",
+        "./CountdownRing": "./src/charts/CountdownRing/CountdownRing.tsx",
         "./Donut": "./src/charts/Donut/Donut.tsx",
         "./HorizontalBarChart": "./src/charts/HorizontalBarChart/HorizontalBarChart.tsx",
         "./HorizontalBarChart.types": "./src/charts/HorizontalBarChart/HorizontalBarChart.types.ts",

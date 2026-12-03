@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { createContext, useEffect, useRef } from 'react';
 
-import type { IOtpRenderer } from '@proton/pass/components/Otp/types';
+import type { CountdownRingHandle } from '@proton/charts/CountdownRing';
 import { createUseContext } from '@proton/pass/hooks/useContextFactory';
 import type { Maybe, MaybeNull } from '@proton/pass/types/utils';
 import type { PubSub } from '@proton/pass/utils/pubsub/factory';
@@ -13,7 +13,7 @@ interface IOtpOrchestrator {
      * All subsequent canvases with the same period share the canvas buffer
      * from the first canvas, reducing computation for large number of OTPs. */
     registerRenderer: (options: {
-        renderer: IOtpRenderer;
+        renderer: CountdownRingHandle;
         period: number;
         onEvent?: (evt: OtpEvent) => void;
     }) => () => void;
@@ -25,7 +25,7 @@ type OtpEvent = { period: number; remaining: number };
 
 type OtpOrchestratorRef = {
     /** OTP renderers indexed by period */
-    renderers: Map<number, Set<IOtpRenderer>>;
+    renderers: Map<number, Set<CountdownRingHandle>>;
     /** Current animation frame request ID */
     request: MaybeNull<number>;
     /** Timestamp of last rendered frame */

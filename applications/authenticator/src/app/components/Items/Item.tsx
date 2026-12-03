@@ -4,9 +4,8 @@ import { Menu, type MenuItemOptions } from '@tauri-apps/api/menu';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { CountdownRing, type CountdownRingHandle, DEFAULT_COUNTDOWN_RING_COLORS } from '@proton/charts/CountdownRing';
 import Marks from '@proton/components/components/text/Marks';
-import { DEFAULT_OTP_COLORS, OTPDonut } from '@proton/pass/components/Otp/OTPDonut';
-import type { IOtpRenderer } from '@proton/pass/components/Otp/types';
 import { matchChunks } from '@proton/pass/lib/search/match-chunks';
 import type { Maybe, MaybeNull } from '@proton/pass/types/utils';
 import { safeCall } from '@proton/pass/utils/fp/safe-call';
@@ -118,7 +117,7 @@ const ItemRender: FC<ItemProps> = ({
 }) => {
     const { name, period, issuer } = item;
     const orchestrator = useOTPOrchestrator();
-    const otpRenderer = useRef<MaybeNull<IOtpRenderer>>(null);
+    const otpRenderer = useRef<MaybeNull<CountdownRingHandle>>(null);
     const didMount = useRef(false);
     const [state, setState] = useState<Maybe<ItemCode>>(() => generateCodes(item));
 
@@ -202,9 +201,9 @@ const ItemRender: FC<ItemProps> = ({
                     </div>
                 </div>
                 <div className="counter shrink-0">
-                    <OTPDonut
+                    <CountdownRing
                         ref={otpRenderer}
-                        colors={{ ...DEFAULT_OTP_COLORS, filled: '--primary', empty: '--interaction-weak' }}
+                        colors={{ ...DEFAULT_COUNTDOWN_RING_COLORS, filled: '--primary', empty: '--interaction-weak' }}
                         enabled
                     />
                 </div>

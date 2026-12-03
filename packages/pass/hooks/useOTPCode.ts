@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import type { CreateNotificationOptions } from '@proton/app-context/notifications/interfaces';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import type { CountdownRingHandle } from '@proton/charts/CountdownRing';
 
 import { usePassCore } from '../components/Core/PassCoreProvider';
-import type { IOtpRenderer } from '../components/Otp/types';
 import type { Maybe, MaybeNull, MaybePromise } from '../types/utils';
 import type { OtpCode, OtpRequest } from '../types/worker/otp';
 import { useEnsureMounted } from './useEnsureMounted';
@@ -29,7 +29,10 @@ export const otpGenerationErrorNotifcation = (): CreateNotificationOptions => ({
     type: 'error',
 });
 
-export const useOTPCode = (payload: OtpRequest, ref: MutableRefObject<MaybeNull<IOtpRenderer>>): Maybe<string> => {
+export const useOTPCode = (
+    payload: OtpRequest,
+    ref: MutableRefObject<MaybeNull<CountdownRingHandle>>
+): Maybe<string> => {
     const core = usePassCore();
     const otpKey = payload.type === 'item' ? `${payload.item.shareId}-${payload.item.itemId}` : payload.totpUri;
 

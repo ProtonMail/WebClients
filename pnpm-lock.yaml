@@ -1589,6 +1589,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../../packages/atoms
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../../packages/charts
       '@proton/colors':
         specifier: workspace:^
         version: link:../../packages/colors
@@ -4573,6 +4576,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../../packages/atoms
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../../packages/charts
       '@proton/components':
         specifier: workspace:^
         version: link:../../packages/components
@@ -10404,6 +10410,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../atoms
+      '@proton/charts':
+        specifier: workspace:^
+        version: link:../charts
       '@proton/colors':
         specifier: workspace:^
         version: link:../colors
