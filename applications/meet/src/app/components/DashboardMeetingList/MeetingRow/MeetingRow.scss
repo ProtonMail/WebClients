@@ -69,6 +69,14 @@ im.$breakpoints: $breakpoints;
 			linear-gradient(91deg, color-mix(in srgb, var(--interaction-norm) 18%, transparent) 0.12%, transparent 89.23%),
 			var(--background-weak);
 	}
+
+	@supports not (color: color-mix(in srgb, red 50%, blue)) {
+		background: var(--background-card);
+
+		&:hover {
+			background: var(--background-weak);
+		}
+	}
 }
 
 .meeting-row-tooltip::before {
