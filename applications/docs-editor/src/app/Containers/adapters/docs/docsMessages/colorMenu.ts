@@ -10,6 +10,7 @@ export function createColorMenuMessages(): Pick<DocsMessages, 'colorMenu'> {
       textColorAndHighlight: (name: string) => c('Label').t`${name} text color and highlight`,
       backgroundColorAndWhiteTextColor: (name: string) => c('Label').t`${name} background color and white text color`,
       colorNames: {
+        default: c('color').t`default`,
         black: c('color').t`black`,
         gray: c('color').t`gray`,
         purple: c('color').t`purple`,

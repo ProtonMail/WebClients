@@ -7,6 +7,7 @@ import { createChartsMessages } from './charts'
 import { createValidationMessages } from './validation'
 import { createTablesMessages } from './tables'
 import { createToolbarMessages } from './toolbar'
+import { createWhatsNewMessages } from './whatsNew'
 
 /** Recreate after the host activates a locale. All feature groups are mandatory. */
 export function createSheetsMessages(): SheetsMessages {
@@ -19,5 +20,6 @@ export function createSheetsMessages(): SheetsMessages {
     ...createValidationMessages(),
     ...createTablesMessages(),
     ...createToolbarMessages(),
+    ...createWhatsNewMessages(),
   }
 }

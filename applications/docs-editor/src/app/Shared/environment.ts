@@ -2,7 +2,8 @@ import { CAN_USE_DOM } from './canUseDOM'
 
 declare global {
   interface Document {
-    documentMode?: string
+    // Lexical 0.45.0 declares it as `unknown`; declarations must match.
+    documentMode?: unknown
   }
 
   interface Window {
