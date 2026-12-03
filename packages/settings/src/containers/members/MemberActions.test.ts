@@ -85,6 +85,13 @@ describe('getMemberPermissions', () => {
         expect(getPermissions({ addresses: [], allowAdditionalAddresses: false }).canAddAddress).toBeTruthy();
     });
 
+    it('adds no address to an invited member, whom the API refuses until they accept', () => {
+        const invited = { State: MEMBER_STATE.STATUS_INVITED };
+
+        expect(getPermissions({ member: invited }).canAddAddress).toBeFalsy();
+        expect(getPermissions({ member: invited, addresses: [] }).canAddAddress).toBeFalsy();
+    });
+
     it.each([
         OrganizationKeyState.NoKey,
         OrganizationKeyState.Setup,
