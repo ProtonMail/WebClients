@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 
 import useItemsSelection from '@proton/components/containers/items/useItemsSelection';
@@ -64,12 +64,15 @@ export const useElementActions = ({ navigation, elementsData }: Params) => {
     const onMessageLoad = useCallback(() => setIsMessageOpening(true), []);
     const onMessageReady = useCallback(() => setIsMessageOpening(false), [setIsMessageOpening]);
 
-    const onCheck = (checked: boolean) => {
-        // Reset select all state when interacting with checkboxes in the list
-        if (selectAll && !checked) {
-            setSelectAll(false);
-        }
-    };
+    const onCheck = useCallback(
+        (checked: boolean) => {
+            // Reset select all state when interacting with checkboxes in the list
+            if (selectAll && !checked) {
+                setSelectAll(false);
+            }
+        },
+        [selectAll, setSelectAll]
+    );
 
     const selectionConfig = {
         conversationMode,
@@ -192,7 +195,27 @@ export const useElementActions = ({ navigation, elementsData }: Params) => {
         [selectedIDs, permanentDelete, selectAll]
     );
 
-    return {
+    const modals = { deleteSelectionModal, deleteAllModal, selectAllMarkModal, selectAllMoveModal };
+
+    const actions = useMemo(() => {
+        return {
+            handleElement,
+            handleMarkAs,
+            handleMove,
+            handleDelete,
+            isMessageOpening,
+            onCheck,
+            checkedIDs,
+            selectedIDs,
+            handleCheck,
+            handleCheckAll,
+            handleCheckOne,
+            handleCheckOnlyOne,
+            handleCheckRange,
+            onMessageLoad,
+            onMessageReady,
+        };
+    }, [
         handleElement,
         handleMarkAs,
         handleMove,
@@ -208,9 +231,7 @@ export const useElementActions = ({ navigation, elementsData }: Params) => {
         handleCheckRange,
         onMessageLoad,
         onMessageReady,
-        deleteSelectionModal,
-        deleteAllModal,
-        selectAllMarkModal,
-        selectAllMoveModal,
-    };
+    ]);
+
+    return { actions, modals };
 };

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Redirect, Route, Switch } from 'react-router-dom';
 
 import { useRetentionPolicies } from '@proton/account/retentionPolicies/hooks';
@@ -49,7 +49,7 @@ export const RouterMailboxContainer = () => {
     const navigation = useRouterNavigation({ labelID: labelID });
     const elementsParams = useGetElementParams({ navigation });
     const elementsData = useElements(elementsParams);
-    const actions = useElementActions({ navigation, elementsData });
+    const { actions, modals } = useElementActions({ navigation, elementsData });
 
     const [user] = useUser();
     const [retentionRules] = useRetentionPolicies();
@@ -91,6 +91,14 @@ export const RouterMailboxContainer = () => {
     const redirectURL = getInboxRedirectUrl({ isCategoryViewEnabled, isCategoryViewEnabledSettled });
     const inboxRedirect = redirectURL ? <Redirect to={redirectURL} /> : null;
 
+    const settingsButton = useMemo(() => {
+        return (
+            <CategoriesOnboardingSpotlight step={OnboardingStep.CUSTOMIZE}>
+                <InboxQuickSettingsAppButton />
+            </CategoriesOnboardingSpotlight>
+        );
+    }, []);
+
     if (!labelID) {
         return inboxRedirect;
     }
@@ -112,11 +120,7 @@ export const RouterMailboxContainer = () => {
                     elementsData={elementsData}
                     actions={actions}
                     labelID={labelID}
-                    settingsButton={
-                        <CategoriesOnboardingSpotlight step={OnboardingStep.CUSTOMIZE}>
-                            <InboxQuickSettingsAppButton />
-                        </CategoriesOnboardingSpotlight>
-                    }
+                    settingsButton={settingsButton}
                 />
                 <PrivateMainArea
                     className={clsx([
@@ -153,6 +157,10 @@ export const RouterMailboxContainer = () => {
                         />
                     </Switch>
                 </PrivateMainArea>
+                {modals.deleteAllModal}
+                {modals.selectAllMoveModal}
+                {modals.selectAllMarkModal}
+                {modals.deleteSelectionModal}
                 {hasLumo && (
                     <LumoFloatingPanel
                         mainAreaRef={mainAreaRef}

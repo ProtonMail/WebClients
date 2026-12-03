@@ -10,19 +10,23 @@ interface Props {
 export const useRouterNavigation = ({ labelID }: Props) => {
     const location = useLocation();
     const history = useHistory();
+    const { hash } = location;
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-7B666F
-    const page = useMemo(() => pageFromUrl(location), [location.hash]);
+    const page = useMemo(() => pageFromUrl({ hash }), [hash]);
 
-    const handlePage = useCallback((pageNumber: number) => {
-        history.push(setPageInUrl(history.location, pageNumber));
-        // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-D3EAE8
-    }, []);
+    const handlePage = useCallback(
+        (pageNumber: number) => {
+            if (!Number.isInteger(pageNumber) || pageNumber < 0) {
+                return;
+            }
+            history.push(setPageInUrl(history.location, pageNumber));
+        },
+        [history]
+    );
 
     const handleBack = useCallback(() => {
         history.push(setParamsInLocation(history.location, { labelID }));
-        // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-461938
-    }, [labelID]);
+    }, [history, labelID]);
 
-    return { page, handlePage, handleBack };
+    return useMemo(() => ({ page, handlePage, handleBack }), [page, handlePage, handleBack]);
 };
