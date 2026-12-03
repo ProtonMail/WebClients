@@ -557,6 +557,11 @@ im.$media-expressions: $media-expressions;
 	}
 }
 
+// Keeps the maximized composer below the macOS traffic lights, aligned with the native header height
+.is-electron-mac .composer--is-maximized {
+	max-block-size: calc(100% - #{rem(56)});
+}
+
 .addresses-contacts-table {
 	th:first-child {
 		inline-size: rem(35);
