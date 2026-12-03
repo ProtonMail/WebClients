@@ -4,7 +4,6 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Pill } from '@proton/atoms/Pill/Pill';
 import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import { ModalHeaderCloseButton } from '@proton/components/components/modalTwo/ModalHeader';
-import clsx from '@proton/utils/clsx';
 
 import { progressOf } from '../../../helpers/progressOf';
 import { EasySwitchModalTitle } from './EasySwitchModalTitle';
@@ -87,8 +86,13 @@ export const EasySwitchStepModal = (props: EasySwitchStepModalProps) => {
                 <div className="flex flex-column flex-nowrap min-w-0 min-h-0 sm:w-1/2 px-6 pt-6 pb-6 sm:px-8 sm:pt-10 sm:pb-8">
                     {step && (
                         <div className="mb-4 sm:mb-6 shrink-0">
-                            <Pill rounded="rounded-sm" className="text-xs">
-                                {step && progressOf(step.current, step.total)}
+                            <Pill
+                                rounded="rounded-sm"
+                                className="text-xs"
+                                color="var(--text-weak)"
+                                backgroundColor="var(--background-weak)"
+                            >
+                                {progressOf(step.current, step.total)}
                             </Pill>
                         </div>
                     )}
@@ -101,7 +105,8 @@ export const EasySwitchStepModal = (props: EasySwitchStepModalProps) => {
                         {secondaryAction && (
                             <Button
                                 className="flex-1"
-                                shape="ghost"
+                                shape="solid"
+                                color="weak"
                                 disabled={secondaryAction.disabled}
                                 onClick={secondaryAction.onClick}
                             >
@@ -109,7 +114,7 @@ export const EasySwitchStepModal = (props: EasySwitchStepModalProps) => {
                             </Button>
                         )}
                         <Button
-                            className={clsx(secondaryAction && 'flex-1')}
+                            className="flex-1"
                             color="norm"
                             disabled={primaryAction.disabled}
                             onClick={primaryAction.onClick}

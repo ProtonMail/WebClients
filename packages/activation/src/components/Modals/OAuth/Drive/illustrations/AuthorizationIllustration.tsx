@@ -200,7 +200,6 @@ export const AuthorizationIllustration = () => {
             style={{
                 aspectRatio: `${WELL_W} / ${WELL_H}`,
                 containerType: 'inline-size',
-                backgroundColor: 'var(--background-strong)',
                 isolation: 'isolate',
             }}
             aria-hidden="true"
