@@ -74,6 +74,7 @@ export function DocsAdapter({
   const emojiPickerEnabled = useFeatureFlag(clientInvoker, 'DocsEmojiPicker')
   const pageBreaksEnabled = useFeatureFlag(clientInvoker, 'DocsPageBreaksEnabled')
   const subscriptSuperscriptEnabled = useFeatureFlag(clientInvoker, 'DocsSubscriptSuperscriptEnabled')
+  const darkThemeEnabled = useFeatureFlag(clientInvoker, 'DocsDarkTheme')
   const [languageCode, setLanguageCode] = useState(application.languageCode)
   useEffect(() => application.subscribeToLocale(setLanguageCode), [application])
   const messages = useDocsLocalization()
@@ -160,6 +161,7 @@ export function DocsAdapter({
       emojiPickerEnabled,
       pageBreaksEnabled,
       subscriptSuperscriptEnabled,
+      darkThemeEnabled,
       messages,
       isAlpha,
       canEdit,
@@ -195,6 +197,7 @@ export function DocsAdapter({
       emojiPickerEnabled,
       pageBreaksEnabled,
       subscriptSuperscriptEnabled,
+      darkThemeEnabled,
       messages,
       isAlpha,
       canEdit,
