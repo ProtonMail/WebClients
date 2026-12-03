@@ -687,9 +687,6 @@
       "Go to label": [
         "Etikete git"
       ],
-      "Go to my inbox": [
-        "Gelen kutuma git"
-      ],
       "Go to next page": [
         "Sonraki sayfaya git"
       ],
@@ -1084,6 +1081,9 @@
       "No, I won't attend": [
         "Hayır, katılmayacağım"
       ],
+      "No, it wasn't me": [
+        "Hayır, ben değildim"
+      ],
       "Not now": [
         "Şimdi değil"
       ],
@@ -1104,6 +1104,9 @@
       ],
       "Open debug menu": [
         "Hata ayıklama menüsünü aç"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME } uygulamasında aç"
       ],
       "Open Mailing lists": [
         "E-posta listelerini aç"
@@ -1296,6 +1299,9 @@
       ],
       "Revert to original display": [
         "Özgün görünüme geri dön"
+      ],
+      "review your active sessions": [
+        "aktif oturumlarınızı gözden geçirin"
       ],
       "Run on ${ BRAND_NAME } servers": [
         "${ BRAND_NAME } sunucularında çalışsın"
@@ -1796,6 +1802,9 @@
       "Yes, I'll attend": [
         "Evet, katılacağım"
       ],
+      "Yes, it was me": [
+        "Evet, bendim"
+      ],
       "Yes, organize it": [
         "Evet, düzenle"
       ],
@@ -1825,6 +1834,12 @@
     "action": {
       "Search messages": [
         "İleti arama"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Anahtara güven",
+        "Anahtarlara güven"
       ]
     },
     "Action: rename folder": {
@@ -4873,6 +4888,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Tutar en az miktarın altında (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "Bir sorun çıktı"
+      ],
       "An error occurred while loading alias options": [
         "Takma ad seçenekleri yüklenirken bir sorun çıktı"
       ],
@@ -5280,9 +5298,6 @@
       "No contacts found to import": [
         "İçe aktarılabilecek bir kişi kaydı bulunamadı"
       ],
-      "No drive found to import": [
-        "İçe aktarılacak bir sürücü bulunamadı"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "İçe aktarılabilecek bir e-posta bulunamadı. Bu hesabın bir Gelen kutusu yok"
       ],
@@ -5320,9 +5335,6 @@
       ],
       "Operation failed, try again later": [
         "İşlem tamamlanamadı. Bir süre sonra yeniden deneyin"
-      ],
-      "Organization key is not decrypted": [
-        "Kuruluş anahtarının şifresi çözülmedi"
       ],
       "Part of the file appears to be corrupted": [
         "Dosyanın bir bölümü bozulmuş gibi görünüyor"
@@ -5532,9 +5544,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "Kullanılabilecek etki alanları alınırken bir sorun çıktı"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "Bir sorun çıktı. Lütfen pencereyi kapatıp yeniden deneyin."
       ],
       "Something went wrong. Please try again.": [
         "Bir sorun çıktı. Lütfen yeniden deneyin."
@@ -6580,6 +6589,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Uygulama"
+      ],
       "Before ${ MAIL_APP_NAME }, which email did you use most?": [
         "${ MAIL_APP_NAME } öncesinde en çok hangi e-posta uygulamasını kullanıyordunuz?"
       ],
@@ -6622,6 +6634,9 @@
       "Tell us more": [
         "Bize daha fazla bilgi verin"
       ],
+      "Time": [
+        "Zaman"
+      ],
       "Username": [
         "Kullanıcı adı"
       ],
@@ -6639,6 +6654,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
+      ],
       "CAPTCHA": [
         "Güvenlik kodu"
       ],
@@ -7137,10 +7155,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } markası"
       ],
-      "${ issues.length } issue during import:": [
-        "İçe aktarma sırasında ${ issues.length } sorun çıktı:",
-        "İçe aktarma sırasında ${ issues.length } sorun çıktı:"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } içinde ${ BRAND_NAME } Scribe yazma yardımcısı bulunur"
       ],
@@ -7236,8 +7250,9 @@
         "Geçen ay ${ receivedMessagesCount } e-posta alındı",
         "Geçen ay ${ receivedMessagesCount } e-posta alındı"
       ],
-      "${ remainingMinutes } minutes remaining…": [
-        "${ remainingMinutes } dakika kaldı…"
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor.",
+        "${ BRAND_NAME } hesabınıza yapılan ${ requestCount } yeni oturum açma işlemi için onayınız gerekiyor."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } / ${ providerCalendars.length } takvim",
@@ -7349,6 +7364,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30 gün içinde iptal edin ve geri ödeme almak için ${ customerSupportLink } ile görüşün."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } hesabınıza yapılacak yeni bir oturum açma işlemi için onayınız gerekiyor."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Bir telefon numarası yalnızca bir ${ BRAND_NAME } hesabını doğrulamak için kullanılabilir"
       ],
@@ -7360,6 +7378,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Uzaktan çalışırken güvenli bir bağlantı kullanmak şarttır. VPN, şirket verilerini siber tehditlerden korur ve işinizin güvende kalmasını sağlar."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } hesabınıza parolanız kullanılarak bir oturum açma denemesi yapıldı. Devam etmek için bu işlemin sizin tarafınızdan yapıldığını onaylayın."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Bir kullanıcı, tek bir kullanıcı adı, e-posta kutusu ya da kişi ile ilişkili olan bir hesaptır"
@@ -7743,6 +7764,9 @@
       "Copy your referral link": [
         "Öneri bağlantınızı kopyalayın"
       ],
+      "Couldn't save": [
+        "Kaydedilemedi"
+      ],
       "Country code": [
         "Ülke kodu"
       ],
@@ -8017,6 +8041,16 @@
       "Encrypt message": [
         "İletiyi şifrele"
       ],
+      "Encrypted": [
+        "Şifrelenmiş"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "${ count } dosya şifrelenip ${ DRIVE_SHORT_APP_NAME } konumuna kaydediliyor. Bu e-postadan ayrılsanız bile işlemler devam edecek.",
+        "${ count } dosya şifrelenip ${ DRIVE_SHORT_APP_NAME } konumuna kaydediliyor. Bu e-postadan ayrılsanız bile işlemler devam edecek."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Şifreleme işlemi devam ediyor ve dosya ${ DRIVE_SHORT_APP_NAME } konumuna kaydediliyor. Bu e-postadan çıksanız bile işlem devam edecek."
+      ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Bilgisayar uygulamasıyla daha hızlı, odaklanmış bir e-posta deneyiminin tadını çıkarın."
       ],
@@ -8126,10 +8160,6 @@
       "Found ${ count } contact": [
         "${ count } kişi bulundu",
         "${ count } kişi bulundu"
-      ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "${ oldIndexSize } ileti içeren güncel bir şifrelenmiş arama dizini bulundu.",
-        "${ oldIndexSize } ileti içeren güncel bir şifrelenmiş arama dizini bulundu."
       ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "${ ASSISTANT_TRIAL_TIME_DAYS } gün süreyle ücretsiz deneyin",
@@ -8245,9 +8275,6 @@
       "Import in progress": [
         "İçe aktarılıyor"
       ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "İçe aktarma işlemi sürüyor. Bu iletişim kutusunu kapatıp daha sonra yeniden açabilirsiniz. Ancak sekmeyi kapatmayın."
-      ],
       "Import mailbox": [
         "E-posta kutusunu içe aktar"
       ],
@@ -8256,6 +8283,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "${ fromEmail } verileriniz ${ toEmail } içine aktarılıyor."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail } üzerindeki verileriniz içe aktarılıyor."
       ],
       "In restrictive countries": [
         "Kısıtlama uygulayan ülkelerde"
@@ -8542,6 +8572,9 @@
       "No conversation to read": [
         "Okunabilecek bir yazışma yok"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Bu oturum açma işlemi için herhangi bir aygıt veya konum bilgisi mevcut değil. Yalnızca şu anda oturum açıyorsanız bunu onaylayın."
+      ],
       "No draft open": [
         "Açık bir taslak yok"
       ],
@@ -8607,9 +8640,6 @@
       ],
       "Not connected": [
         "Bağlı değil"
-      ],
-      "Not found in the encrypted search index.": [
-        "Şifrelenmiş arama dizininde bulunamadı."
       ],
       "Not found in the foundation-search index.": [
         "Temel arama dizininde bulunamadı."
@@ -8970,6 +9000,9 @@
       "Saved at ${ dateString }": [
         "${ dateString } saatinde kaydedildi"
       ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME } konumuna kaydedildi"
+      ],
       "Saved yesterday": [
         "Dün kaydedilmiş"
       ],
@@ -9103,6 +9136,12 @@
       "Show original message": [
         "Özgün iletiyi görüntüle"
       ],
+      "Sign-in approved": [
+        "Oturum açma onaylandı"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Parolanızı başka biri biliyor olabilir. Bu yüzden parolanızı hemen değiştirin ve ${ reviewSessions } bölümünü kontrol ederek başka kimsenin erişimi olmadığından emin olun."
+      ],
       "Snooze emails": [
         "E-postaları ertele"
       ],
@@ -9129,9 +9168,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Ne yazık ki, bu ileti bulunamadı ya da geçerlilik süresi dolmuş."
-      ],
-      "Source document in encrypted search index": [
-        "Şifrelenmiş arama dizinindeki kaynak belge"
       ],
       "Star ${ emails }": [
         " ${ emails } e-postaya yıldız koy"
@@ -9420,6 +9456,9 @@
       "This sender's public key has not been trusted yet.": [
         "Henüz bu göndericinin herkese açık anahtarına güvenilmemiş."
       ],
+      "This sign-in request is no longer pending": [
+        "Bu oturum açma isteği artık beklemede değil"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Bu benzersiz kod, siteler ve internet hizmeti sağlayıcıları tarafından konumunuzu ve tarama geçmişinizi aygıtınızla ilişkilendirmek için kullanılabilir."
       ],
@@ -9537,6 +9576,9 @@
       "UnionPay logo": [
         "UnionPay logosu"
       ],
+      "Unknown app": [
+        "Bilinmeyen uygulama"
+      ],
       "Unlock message": [
         "İletinin kilidini aç"
       ],
@@ -9627,6 +9669,9 @@
       "Upload picture": [
         "Görsel yükle"
       ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ announced.name } dosyası ${ DRIVE_SHORT_APP_NAME } uygulamasına yükleniyor"
+      ],
       "Uppercase and lowercase letters": [
         "Büyük ve küçük harfler"
       ],
@@ -9656,6 +9701,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Sürüm numarası kopyalandı"
+      ],
+      "View request": [
+        "İsteği görüntüle"
       ],
       "Visa Secure logo": [
         "Visa Secure logosu"
@@ -9828,9 +9876,6 @@
       ],
       "You can either update your search query or clear it": [
         "Arama sorgunuzu güncelleyebilir ya da temizleyebilirsiniz"
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "Geliştirme amaçlı olarak bunu yeni bir temel arama dizini olarak içe aktarabilirsiniz."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "${ MAX_CALENDARS_FREE } tane takvim tutabilirsiniz. ${ MAIL_SHORT_APP_NAME } aboneliğinizi iptal etmeden önce lütfen paylaşılan takvim bağlantılarını ve takvimlerinizi paylaştığınız tüm ${ BRAND_NAME } kullanıcılarını kaldırın.",
@@ -10611,6 +10656,9 @@
       "BTC amount": [
         "BTC tutarı"
       ],
+      "Built-in 2FA authenticator": [
+        "Hazır iki adımlı kimlik doğrulayıcı"
+      ],
       "Burst write": [
         "Seri yazma"
       ],
@@ -11021,6 +11069,9 @@
       ],
       "Layout": [
         "Yerleşim"
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
       ],
       "Location": [
         "Konum"
@@ -11963,11 +12014,13 @@
       "5x Plus usage": [
         "5 kat Plus kullanım"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month": [
+        "Ayda ${ credits } kredi ile API erişimi",
+        "Ayda ${ credits } kredi ile API erişimi"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Kullanıcı başına aylık ${ credit } krediyle API erişimi"
+      "API access, with ${ credits } credit a month per user": [
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi",
+        "Kullanıcı başına ayda ${ credits } krediyle API erişimi"
       ],
       "Everything in Basic, and:": [
         "Basic tarifesindeki her şey ve:"
@@ -12240,6 +12293,10 @@
       ],
       "How to import emails from Yahoo": [
         "Yahoo e-postaları nasıl içe aktarılır"
+      ],
+      "Re-sign contact": [
+        "Kişiyi yeniden imzala",
+        "Kişileri yeniden imzala"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12822,6 +12879,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Sınırsız sayıda klasör, etiket ve süzgeç"
+      ],
+      "Unlimited items": [
+        "Sınırsız öğe"
       ],
       "Unlimited labels": [
         "Sınırsız sayıda etiket"
@@ -14272,6 +14332,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Bir hata oluştu. ${ IDEAL_WERO_BRAND_NAME } doğrulaması başarısız oldu."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Bir sorun çıktı. Google Pay doğrulaması tamamlanamadı."
       ]
@@ -15762,6 +15825,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store için: Apple App Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğini seçin."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play için: Play Store hesabınızda oturum açın ardından ${ subscriptions } seçeneğine basın."
+      ],
       "Got it": [
         "Anladım"
       ],
@@ -15774,6 +15843,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Aboneliğinizi ${ subscriptionManager } üzerinden yönetin"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Google Play ve Apple App Store üzerindeki aboneliklerinizi yönetin"
+      ],
       "Subscriptions": [
         "Abonelikler"
       ],
@@ -15782,6 +15854,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Tarifeniz bir iOS uygulaması kullanılarak satın alınmış. Bu nedenle, tarifenizde değişiklik yapmak ya da ödeme bilgilerinizi güncellemek için Apple App Store uygulamasını kullanmalısınız."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Tarifelerinizi Android ve iOS uygulamaları üzerinden satın almışsınız. Dolayısıyla tarifelerinizde değişiklik yapmak veya ödeme bilgilerinizi güncellemek için her bir tarife için kullandığınız mağazaya gitmeniz gerekecek."
       ]
     },
     "subscription downgrading info": {
@@ -16115,9 +16190,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Sistemimiz artık bu ödeme yöntemini kullanarak sizden otomatik olarak ücret almayacak. Ancak aboneliğiniz fatura döneminin sonunda yine de yenilenecek. Abonelik tarifenizi düşürmek ya da değiştirmek istiyorsanız, fatura dönemi sona ermeden önce bunu sizin yapmanız gerekir. Ayrıca, el ile ödeme yapmayı unutursanız ve tüm ödeme yöntemleri için otomatik ödeme kapatılmışsa, hesabınızın tarifesini otomatik olarak düşürebiliriz ve bu da birçok özelliği kaybetmenize neden olur."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Sistemimiz artık bu ödeme yöntemini kullanarak sizden otomatik olarak ücret almayacak. Ancak aboneliğiniz fatura döneminin sonunda yine de yenilenecek. Abonelik tarifenizi düşürmek ya da değiştirmek istiyorsanız, fatura dönemi sona ermeden önce bunu sizin yapmanız gerekir. Free tarifesinin depolama kotasını aşarsanız ya da diğer ücretli özellikleri kullanıyorsanız dosyaları, e-postaları veya diğer verileri sizin için otomatik olarak silemeyeceğimizden otomatik olarak tarifenizi düşüremeyiz. Otomatik ödemeyi kapatırsanız, hesabın askıya alınmasını önlemek için bir sonraki faturanızı son ödeme tarihinden önce el ile ödemeyi unutmayın."
       ]
     },
     "Subscription saving": {
@@ -16766,6 +16838,9 @@
       "Are you sure?": [
         "Emin misiniz?"
       ],
+      "Are you trying to sign in?": [
+        "Oturum açmaya mı çalışıyorsunuz?"
+      ],
       "Attachments": [
         "Ek dosyalar"
       ],
@@ -17164,6 +17239,10 @@
       ],
       "Insert contacts": [
         "Kişileri ekle"
+      ],
+      "Insert image": [
+        "Resim ekle",
+        "Resim ekle"
       ],
       "Invalid verification code": [
         "Doğrulama kodu geçersiz"
@@ -17585,6 +17664,9 @@
       ],
       "Sign out": [
         "Oturumu kapat"
+      ],
+      "Sign-in blocked": [
+        "Oturum açma engellendi"
       ],
       "Simplify email distribution": [
         "E-posta dağıtımını kolaylaştırın"

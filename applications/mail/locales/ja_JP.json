@@ -108,6 +108,9 @@
       "Add participant": [
         "参加者を追加"
       ],
+      "Add payment method": [
+        "お支払い方法を追加"
+      ],
       "Add phone number": [
         "電話番号を追加"
       ],
@@ -200,6 +203,9 @@
       ],
       "Cancel subscription": [
         "サブスクリプションをキャンセル"
+      ],
+      "Cancel trial": [
+        "試用をキャンセル"
       ],
       "Cancel trial and pay": [
         "トライアルをキャンセルして支払う"
@@ -1062,6 +1068,9 @@
       "No, I won't attend": [
         "いいえ、参加しません"
       ],
+      "No, it wasn't me": [
+        "いいえ、自分ではありません"
+      ],
       "Not now": [
         "後で"
       ],
@@ -1082,6 +1091,9 @@
       ],
       "Open debug menu": [
         "デバッグメニューを開く"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME } で開く"
       ],
       "Open Mailing lists": [
         "メーリングリストを開く"
@@ -1271,6 +1283,9 @@
       ],
       "Revert to original display": [
         "元の表示に戻す"
+      ],
+      "review your active sessions": [
+        "アクティブなセッションを確認"
       ],
       "Run on ${ BRAND_NAME } servers": [
         "${ BRAND_NAME } サーバー上で実行"
@@ -1585,7 +1600,7 @@
         "信頼する"
       ],
       "Trust key": [
-        "信頼された鍵"
+        "鍵を信頼"
       ],
       "Trust public key": [
         "公開鍵を信頼"
@@ -1769,6 +1784,9 @@
       ],
       "Yes, I'll attend": [
         "はい、参加します"
+      ],
+      "Yes, it was me": [
+        "はい、自分です"
       ],
       "Yes, organize it": [
         "はい、整理する"
@@ -4358,6 +4376,12 @@
       "To start, give your organization a name.": [
         "まず、組織に名前を付けてください。"
       ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
+        "${ MAIL_APP_NAME }内で${ LUMO_SHORT_APP_NAME }を使うには、サブスクリプションに追加しましょう。"
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
+        "${ MAIL_APP_NAME }内で${ LUMO_SHORT_APP_NAME }を使うには、管理者にアクセスを頼んでください。"
+      ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "メール トラッカー保護をオンにして、広告主などがお客様の位置情報やオンライン アクティビティを追跡しないようにします。"
       ],
@@ -4799,6 +4823,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "最低金額 (${ minimumAmount }) を下回っています。"
       ],
+      "An error occurred": [
+        "エラーが発生しました"
+      ],
       "An error occurred while loading alias options": [
         "エイリアス設定の読み込み中にエラーが発生しました"
       ],
@@ -4960,6 +4987,9 @@
       ],
       "Email is not valid": [
         "メールアドレスが無効です"
+      ],
+      "Embedded images could not be removed. The message was not switched to plain text.": [
+        "埋め込み画像を取り除けませんでした。メッセージはプレーンテキストに変更されていません。"
       ],
       "Empty condition": [
         "条件が空です"
@@ -5195,9 +5225,6 @@
       "No contacts found to import": [
         "インポートする連絡先が見つかりません"
       ],
-      "No drive found to import": [
-        "インポートするドライブが見つかりません"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "インポートするメールがありません - アカウントに受信箱がありません"
       ],
@@ -5233,9 +5260,6 @@
       ],
       "Operation failed, try again later": [
         "操作に失敗しました。しばらくしてからもう一度お試しください"
-      ],
-      "Organization key is not decrypted": [
-        "組織の鍵が復号されていません"
       ],
       "Part of the file appears to be corrupted": [
         "ファイルの一部が破損しているようです"
@@ -5443,9 +5467,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "利用可能なドメインのフェッチ中にエラーが発生しました"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "問題が発生しました。この画面を閉じて、もう一度お試しください。"
       ],
       "Something went wrong. Please try again.": [
         "何か問題が発生しました。もう一度お試しください。"
@@ -6477,6 +6498,12 @@
       ]
     },
     "Header": {
+      "App": [
+        "アプリ"
+      ],
+      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
+        "${ MAIL_APP_NAME }を使い始める前、最もよく使用していたメールサービスは何ですか。"
+      ],
       "Contacts": [
         "連絡先"
       ],
@@ -6516,8 +6543,14 @@
       "Tell us more": [
         "より詳しく教えてください"
       ],
+      "Time": [
+        "時刻"
+      ],
       "Username": [
         "ユーザー名"
+      ],
+      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
+        "${ MAIL_APP_NAME }を利用する主な理由は？"
       ]
     },
     "Hint": {
@@ -6529,6 +6562,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }アプリ"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -6936,6 +6972,9 @@
       "${ currentProgress } out of ${ totalProgress }": [
         "${ totalProgress } のうち ${ currentProgress }"
       ],
+      "${ currentStep } of ${ steps }": [
+        "${ currentStep } / ${ steps }"
+      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } の ${ formattedTime }"
       ],
@@ -6986,9 +7025,6 @@
       ],
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } のロゴ"
-      ],
-      "${ issues.length } issue during import:": [
-        "インポート中の${ issues.length }件の問題:"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } には ${ BRAND_NAME } Scribe 執筆アシスタントが搭載されています"
@@ -7071,8 +7107,8 @@
       "${ receivedMessagesCount } email last month": [
         "先月受信した${ receivedMessagesCount }件のメール"
       ],
-      "${ remainingMinutes } minutes remaining…": [
-        "残り ${ remainingMinutes } 分…"
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } 件の新しいサインインについて、${ BRAND_NAME }アカウントへのアクセスの承認が必要です。"
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ providerCalendars.length } のうち ${ selectedCalendarsTotal } のカレンダー"
@@ -7170,6 +7206,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30日間の返金保証：ご購入から30日以内にキャンセルし、${ customerSupportLink } までご連絡いただければ、返金いたします。"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } アカウントへの新しいサインインについて承認が必要です。"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "電話番号は、1つの ${ BRAND_NAME } アカウントの認証にのみ使用できます。"
       ],
@@ -7181,6 +7220,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "リモートワークには、安全な接続が欠かせません。VPNは、企業のデータをサイバーの脅威から保護し、業務内容を秘匿いたします。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "${ BRAND_NAME } アカウントへのサインインが、パスワードを使用して試行されました。続行するには、ご本人による操作であることを確認してください。"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "ユーザーとは、1つのユーザー名、メールボックス、人物に関連するアカウントのことです"
@@ -7199,6 +7241,9 @@
       ],
       "Account successfully updated": [
         "アカウントが正常に更新されました。"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "${ domainName }でメールを受信できるよう、${ MAIL_APP_NAME }を有効化しましょう。${ activateLink }"
       ],
       "Activation in progress": [
         "アクティベーションが進行中です"
@@ -7280,6 +7325,9 @@
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "${ maxContact } の制限まで、すべての連絡先がインポートされます"
+      ],
+      "Almost done": [
+        "あと少しです"
       ],
       "American Express SafeKey logo": [
         "American Express SafeKey ロゴ"
@@ -7395,6 +7443,9 @@
       "Awaiting transaction": [
         "取引待ち"
       ],
+      "Back": [
+        "戻る"
+      ],
       "Background color": [
         "背景色"
       ],
@@ -7476,6 +7527,12 @@
       "Choose a plan that works best for you.": [
         "お客様に最適なプランをお選びください。"
       ],
+      "Choose all that apply.": [
+        "複数選択可"
+      ],
+      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
+        "一つ選びましょう。${ MAIL_APP_NAME }をよりよくするために役立ちます。"
+      ],
       "Choose your service to connect with": [
         "接続するサービスを選択してください"
       ],
@@ -7527,11 +7584,17 @@
       "Copied to clipboard": [
         "クリップボードにコピーされました"
       ],
+      "Copy one-time codes from recent emails in one click": [
+        "ワンクリックで最近のメールから使い捨てコードをコピー"
+      ],
       "Copy the link to clipboard": [
         "リンクをクリップボードにコピー"
       ],
       "Copy your referral link": [
         "招待リンクをコピー"
+      ],
+      "Couldn't save": [
+        "保存できませんでした"
       ],
       "Country code": [
         "国コード"
@@ -7640,6 +7703,9 @@
       ],
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy ロゴ"
+      ],
+      "Dismiss": [
+        "閉じる"
       ],
       "Do you remember your password?": [
         "パスワードを覚えていますか？"
@@ -7800,6 +7866,9 @@
       "Encrypt message": [
         "メッセージを暗号化"
       ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "${ DRIVE_SHORT_APP_NAME }へ暗号化・保存中です。このメール画面を閉じても続行されます。"
+      ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "デスクトップアプリで、より速く、集中できるメール送信をお楽しみください。"
       ],
@@ -7904,9 +7973,6 @@
       ],
       "Found ${ count } contact": [
         "${ count } 件の連絡先を削除"
-      ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "現在の暗号化された検索インデックスが見つかりました。メッセージ数: ${ oldIndexSize }。"
       ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "無料で${ ASSISTANT_TRIAL_TIME_DAYS }日間お試しいただけます"
@@ -8019,9 +8085,6 @@
       "Import in progress": [
         "インポートは進行しています"
       ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "インポート中です。処理の実行中はこのダイアログを閉じて後から戻ることができますが、タブは閉じないでください。"
-      ],
       "Import mailbox": [
         "メールボックスのインポート"
       ],
@@ -8030,6 +8093,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "データを ${ fromEmail } から ${ toEmail } にインポートしています。"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "${ fromEmail }からデータをインポートしています。"
       ],
       "In restrictive countries": [
         "規制が厳しい国"
@@ -8277,6 +8343,9 @@
       "Move here": [
         "ここに移動"
       ],
+      "Move one-time code emails to Trash on copy": [
+        "使い捨てコードのメールはコードをコピーし次第ゴミ箱へ移動"
+      ],
       "Move their past emails to Archive. You can still search them.": [
         "過去のメールをアーカイブに移動します。検索は引き続き可能です。"
       ],
@@ -8288,6 +8357,9 @@
       ],
       "newsletter": [
         "ニュースレター"
+      ],
+      "Next": [
+        "次へ"
       ],
       "Next time you sign in to your other account": [
         "次回、別のアカウントにサインインするとき"
@@ -8309,6 +8381,9 @@
       ],
       "No conversation to read": [
         "読み込む会話がありません"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "このサインインのデバイスや場所の詳細が確認できません。現在サインインしている場合にのみ承認してください。"
       ],
       "No draft open": [
         "開いている下書きはありません"
@@ -8376,9 +8451,6 @@
       "Not connected": [
         "接続されていません"
       ],
-      "Not found in the encrypted search index.": [
-        "暗号化検索インデックス内に見つかりません。"
-      ],
       "Not found in the foundation-search index.": [
         "対象のデータが見つかりませんでした。"
       ],
@@ -8402,6 +8474,9 @@
       ],
       "On public WiFi networks": [
         "公共のWiFiネットワーク上にて"
+      ],
+      "One last step": [
+        "最後のステップ"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "相手から「漏洩」と判断された鍵があります。対象の鍵の信頼を解除することを推奨します。"
@@ -8727,6 +8802,9 @@
       "Saved at ${ dateString }": [
         "${ dateString } に保存しました"
       ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME }に保存しました"
+      ],
       "Saved yesterday": [
         "昨日保存済み"
       ],
@@ -8859,6 +8937,12 @@
       "Show original message": [
         "元のメッセージを表示"
       ],
+      "Sign-in approved": [
+        "サインインを承認しました"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "他の人があなたのパスワードを知っている可能性があるため、今すぐパスワードを変更し、${ reviewSessions }して、他の誰にもアクセスできないようにしてください。"
+      ],
       "Snooze emails": [
         "メールをスヌーズ"
       ],
@@ -8885,9 +8969,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "申し訳ありません、このメッセージは存在しないか有効期限切れです。"
-      ],
-      "Source document in encrypted search index": [
-        "暗号化検索インデックス内のソースドキュメント"
       ],
       "Star ${ emails }": [
         "${ emails } にスターを付ける"
@@ -8939,6 +9020,9 @@
       ],
       "Surveillance": [
         "監視について"
+      ],
+      "Survey answers are not end-to-end encrypted, please do not share any sensitive information.": [
+        "アンケートの回答はエンドツーエンド暗号化されませんので、機密情報や個人情報の送信はお控えください。"
       ],
       "Symbols (#$&)": [
         "記号 (#$&)"
@@ -9162,6 +9246,9 @@
       "This sender's public key has not been trusted yet.": [
         "この差出人の公開鍵はまだ信頼されていません。"
       ],
+      "This sign-in request is no longer pending": [
+        "このサインインのリクエストは保留中ではなくなりました"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "この固有のコードは、ウェブサイトやプロバイダ(ISP)が、位置情報や閲覧履歴をお客様のデバイスと紐づけるのに利用します。"
       ],
@@ -9228,6 +9315,9 @@
       "To use Address Verification, you must trust one or more available public keys, including the one you want to use for sending. This prevents the encryption keys from being faked.": [
         "アドレスの検証を利用するには、送信で使う鍵を含む 1 つ以上の公開鍵を信頼する必要があります。これにより、暗号鍵の偽装を防ぐことができます。"
       ],
+      "Today": [
+        "今日"
+      ],
       "Tomorrow, ${ formattedTime }": [
         "明日、${ formattedTime }"
       ],
@@ -9275,6 +9365,9 @@
       ],
       "UnionPay logo": [
         "UnionPayのロゴ"
+      ],
+      "Unknown app": [
+        "不明なアプリ"
       ],
       "Unlock message": [
         "メッセージのロックを解除"
@@ -9366,6 +9459,9 @@
       "Upload picture": [
         "写真をアップロード"
       ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ announced.name }を${ DRIVE_SHORT_APP_NAME }へアップロード中"
+      ],
       "Uppercase and lowercase letters": [
         "大文字と小文字"
       ],
@@ -9395,6 +9491,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "バージョン番号がクリップボードにコピーされました"
+      ],
+      "View request": [
+        "リクエストを表示"
       ],
       "Visa Secure logo": [
         "Visa Secure ロゴ"
@@ -9564,9 +9663,6 @@
       "You can either update your search query or clear it": [
         "検索内容を変更、または消去できます"
       ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "開発目的で、新しい foundation-search インデックスとしてインポートできます。"
-      ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "カレンダーを最大 ${ MAX_CALENDARS_FREE } 個まで保持することができます。あなたの ${ MAIL_SHORT_APP_NAME } サブスクリプションをキャンセルする前に、共有カレンダーリンクと共有したカレンダーの ${ BRAND_NAME } ユーザーを削除してください。"
       ],
@@ -9678,6 +9774,9 @@
       "You won't be charged if you cancel before ${ trialEndsOnFormatted }.": [
         "${ trialEndsOnFormatted }より前にキャンセルした場合、請求はされません。"
       ],
+      "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "${ MAIL_APP_NAME }を有効化するまで、${ domainName }にメールは届きません。設定→ドメイン名からいつでも有効化できます。"
+      ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "「${ attachmentsFoundKeyword }」 と書かれてありますが、添付ファイルは追加されていません。そのままメッセージを送信してもいいですか?"
       ],
@@ -9704,6 +9803,12 @@
       ],
       "You've reached the maximum number of booking pages available in your plan.": [
         "このプランで利用できる予約ページの最大数に達しました。"
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "${ name }の購読を解除しました。過去のメールはそのまま残ります。"
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "${ name }の購読を解除しました。"
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "あなたの ${ BRAND_NAME } アカウントは、現在停止されています。28 日が経過すると、メールが受信トレイに届かなくなり、Drive の共有リンクがブロックされ、新しいファイルをアップロードできなくなります。通常のサービスを再開するには、未払いの請求をお支払いください。"
@@ -10295,6 +10400,9 @@
       "BTC amount": [
         "Bitcoin 金額"
       ],
+      "Built-in 2FA authenticator": [
+        "2要素認証システム内蔵"
+      ],
       "Burst write": [
         "一括作成"
       ],
@@ -10706,6 +10814,9 @@
       "Layout": [
         "レイアウト"
       ],
+      "Let our AI help with this request": [
+        "AIにこのリクエストを手伝ってもらう"
+      ],
       "Location": [
         "場所"
       ],
@@ -10762,6 +10873,9 @@
       ],
       "Move to Inbox": [
         "受信トレイに移動"
+      ],
+      "Move to Trash": [
+        "ゴミ箱へ移動"
       ],
       "Moved to ${ labelName }": [
         "${ labelName }に移動しました"
@@ -10822,6 +10936,9 @@
       ],
       "Notifications are disabled, to enable them change the browser settings.": [
         "通知が無効になっています。有効にするには、ブラウザの設定を変更してください。"
+      ],
+      "One-time codes": [
+        "使い捨てコード"
       ],
       "Operating system": [
         "OS"
@@ -11310,6 +11427,9 @@
       ]
     },
     "Link": {
+      "Activate": [
+        "有効化"
+      ],
       "Add a gift code": [
         "ギフトコードを追加"
       ],
@@ -11525,6 +11645,9 @@
       ],
       "Types of recovery methods": [
         "回復手段の種類"
+      ],
+      "Unsubscribed": [
+        "登録解除済み"
       ],
       "Views": [
         "表示"
@@ -12394,6 +12517,9 @@
       "Unlimited folders, labels, and filters": [
         "制限なしのフォルダー、ラベル、フィルター"
       ],
+      "Unlimited items": [
+        "無限のアイテム"
+      ],
       "Unlimited labels": [
         "ラベル制限なし"
       ],
@@ -13125,6 +13251,9 @@
       "browser": [
         "ブラウザ"
       ],
+      "Choose your inbox layout": [
+        "メールボックス画面の表示"
+      ],
       "Clear out deleted and spam emails after 30 days.": [
         "30 日放っておいた迷惑メールや削除されたメールを、自動的に完全に削除しましょう。"
       ],
@@ -13224,6 +13353,9 @@
       "You are all set!": [
         "準備完了です！"
       ],
+      "You can change this anytime in settings.": [
+        "これは設定のページでいつでも変更できます。"
+      ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "あなたのドメイン ${ domain } と ${ subscriptionName } サブスクリプションを使用する準備ができました。"
       ],
@@ -13269,6 +13401,9 @@
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**それまではいつでもキャンセルできます。** トライアルが終了するまで、無料で ${ planTitle } をご利用いただけます。"
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**試用後に気が変わりましたか？**初回のお支払いから30日以内にキャンセルしていただくと、使用しなかった期間分の料金が返金されます。"
       ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**正式なサブスクリプションの開始後も…** 30日以内であればキャンセルして日割り計算による返金を受けることができます。"
@@ -13806,6 +13941,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "${ IDEAL_WERO_BRAND_NAME }の確認中に問題が発生しました。"
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "何か問題が発生しました。Google Payの認証に失敗しました。"
       ]
@@ -15607,9 +15745,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションのダウングレードまたは変更をご希望の場合は、請求期間の終了前にご自身で行っていただく必要があります。さらに、手動によるお支払いをお忘れになり、自動支払いがすべての支払方法で無効になっている場合、当社はお客様のアカウントを自動ダウングレードすることがあり、これにより多くの機能が失われます。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "この支払い方法による自動課金はなくなりますが、課金サイクルの終了時に購読は更新されます。サブスクリプションをダウングレードまたは変更したい場合は、請求期間の終了前にご自身で行う必要があります。無料プランのストレージ容量を超過している場合、またはその他の有料機能を使用している場合、ファイル、メール、その他のデータを自動削除できないため、自動ダウングレードはできません。自動支払いを無効にした場合は、アカウントの停止を防ぐために、期日までに次回の請求書を支払うことを忘れないでください。"
       ]
     },
     "Subscription saving": {
@@ -15860,6 +15995,12 @@
       ],
       "Moved to ${ label }. Similar messages will be categorized there in the future.": [
         "${ label } へ移動しました。今後は類似のメッセージがそちらに振り分けられます。"
+      ],
+      "One-time codes disabled": [
+        "使い捨てコードを無効にしました"
+      ],
+      "One-time codes enabled": [
+        "使い捨てコードを有効にしました"
       ],
       "Password copied to clipboard": [
         "クリップボードにコピーされたパスワード"
@@ -16210,6 +16351,9 @@
       "Are you sure?": [
         "本当によろしいですか？"
       ],
+      "Are you trying to sign in?": [
+        "サインインしようとしていますか？"
+      ],
       "Attachments": [
         "添付ファイル"
       ],
@@ -16492,6 +16636,9 @@
       "Filter name cannot contain only spaces": [
         "スペースのみのフィルター名は使用できません"
       ],
+      "Filter on": [
+        "フィルター条件"
+      ],
       "Filter on...": [
         "絞り込み"
       ],
@@ -16533,6 +16680,9 @@
       ],
       "Help center": [
         "ヘルプ センター"
+      ],
+      "Hide this reminder?": [
+        "このリマインダーを閉じますか？"
       ],
       "Hide your email with ${ PASS_APP_NAME }": [
         "${ PASS_APP_NAME }でメールを非表示に"
@@ -17014,6 +17164,9 @@
       "Sign out": [
         "サインアウト"
       ],
+      "Sign-in blocked": [
+        "サインインをブロックしました"
+      ],
       "Simplify email distribution": [
         "メール配信を簡単に"
       ],
@@ -17212,6 +17365,9 @@
       "Your Gmail newsletters, now easier to manage": [
         "Gmailのニュースレターをもっと簡単に管理"
       ],
+      "Your inbox just got lighter": [
+        "受信トレイがきれいになりました"
+      ],
       "Your inbox, automatically organized": [
         "受信トレイを自動的に整理"
       ],
@@ -17251,11 +17407,20 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、データ回復オプションを追加しましょう。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "パスワードを忘れたときリセットできるよう、回復用メールアドレスまたは回復用電話番号を設定しましょう。"
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "「自動」はこのユーザーに送信する際の書式が、自動選択される事を示しています。「プレーンテキスト」は、常にプレーンテキストに変換されてメッセージが送信されることを示します。"
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "システムの昼夜モードに同期して、昼と夜の好みのテーマを自動的に切り替えます"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、回復フレーズを生成しておきましょう。"
       ],
       "Customize import to reduce the number of folders": [
         "フォルダー数を減らすためにインポートをカスタマイズします"
@@ -17284,6 +17449,9 @@
       "Encrypted data with verified digital signature": [
         "検証済みデジタル署名付きの暗号化データ"
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "アカウントをデータの喪失から守るため、回復フレーズを生成しましょう。"
+      ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmailは「ソーシャル」や「プロモーション」など、自動的にメールを種類分けしているものがあります。各種類のメールをどこにインポートするかを選択できます。"
       ],
@@ -17307,6 +17475,9 @@
       ],
       "Show side panel": [
         "サイドパネルを表示"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "データの一部にアクセスできません。回復オプションを使用して復元しましょう。"
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "システムのサブフォルダーは ${ MAIL_APP_NAME } のそれぞれのフォルダーとして表示されます"
@@ -17343,6 +17514,12 @@
       ],
       "Version 6 OpenPGP key": [
         "OpenPGPキー バージョン6"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "回復ファイルの期限が切れました。万が一の場合データを回復できるよう、新しいファイルをダウンロードしましょう。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "回復フレーズの期限が切れました。万が一の場合データを回復できるよう、新しいフレーズを設定しましょう。"
       ]
     },
     "tooltip": {

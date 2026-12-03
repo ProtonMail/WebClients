@@ -381,6 +381,9 @@
       "Create alias": [
         "创建别名"
       ],
+      "Create an alias": [
+        "创建别名"
+      ],
       "Create and copy alias": [
         "创建并复制别名"
       ],
@@ -485,6 +488,9 @@
       ],
       "Done": [
         "完成"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "降级至 ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
       "Download": [
         "下载"
@@ -1065,6 +1071,9 @@
       "No, I won't attend": [
         "不，我不会参加"
       ],
+      "No, it wasn't me": [
+        "不是我本人"
+      ],
       "Not now": [
         "以后再说"
       ],
@@ -1085,6 +1094,9 @@
       ],
       "Open debug menu": [
         "打开调试菜单"
+      ],
+      "Open Mailing lists": [
+        "打开邮件列表"
       ],
       "Open navigation": [
         "打开导航栏"
@@ -1275,6 +1287,9 @@
       "Revert to original display": [
         "恢复原始显示"
       ],
+      "review your active sessions": [
+        "查看您的活跃会话"
+      ],
       "Run on ${ BRAND_NAME } servers": [
         "在 ${ BRAND_NAME } 服务器上运行"
       ],
@@ -1283,6 +1298,12 @@
       ],
       "Save": [
         "保存"
+      ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "将 ${ name } 保存至 ${ DRIVE_APP_NAME }"
+      ],
+      "Save to ${ DRIVE_APP_NAME }": [
+        "保存至 ${ DRIVE_APP_NAME }"
       ],
       "Saving${ ellipsis }": [
         "正在保存 ${ ellipsis }"
@@ -1626,6 +1647,9 @@
       "Unsubscribe": [
         "取消订阅"
       ],
+      "Unsubscribe from ${ selectedCount }": [
+        "退订 ${ selectedCount } 项"
+      ],
       "Unsubscribed": [
         "已退订"
       ],
@@ -1761,6 +1785,9 @@
       "Yes, I'll attend": [
         "是，我将参加"
       ],
+      "Yes, it was me": [
+        "是我本人"
+      ],
       "Yes, organize it": [
         "好的，帮我分类"
       ],
@@ -1881,6 +1908,9 @@
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
         "${ LUMO_SHORT_APP_NAME } 写作助手（适用于 ${ quantity } 位用户）"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "${ LUMO_SHORT_APP_NAME } 写作助手席位"
+      ],
       "${ price } per dedicated server": [
         "${ price } 每个专用服务器"
       ],
@@ -1901,6 +1931,9 @@
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME } 席位"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } 个 ${ LUMO_SHORT_APP_NAME } 写作助手席位"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } 个 ${ MEET_APP_NAME } 许可证"
@@ -4799,6 +4832,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "金额 (${ minimumAmount }) 过小。"
       ],
+      "An error occurred": [
+        "发生错误"
+      ],
       "An error occurred while loading alias options": [
         "加载别名选项时发生错误"
       ],
@@ -4918,6 +4954,9 @@
       ],
       "Could not unlock this item": [
         "无法解锁此项目"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "无法将附件保存至 ${ DRIVE_APP_NAME }，请重试。"
       ],
       "Creating documents in non-folders is not allowed": [
         "不允许在非文件夹中创建文档"
@@ -5186,9 +5225,6 @@
       "No contacts found to import": [
         "未找到可导入的联系人"
       ],
-      "No drive found to import": [
-        "未找到要导入的云端硬盘"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "未找到可导入的邮件——账户无收件箱"
       ],
@@ -5204,6 +5240,12 @@
       "Not a valid number": [
         "无效号码"
       ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "${ DRIVE_SHORT_APP_NAME } 存储空间不足，无法保存此附件。请清理 ${ DRIVE_SHORT_APP_NAME } 中的空间后重试。"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "${ DRIVE_SHORT_APP_NAME } 存储空间不足，无法保存此附件。请清理 ${ DRIVE_SHORT_APP_NAME } 中的空间，或联系管理员获取更多存储空间。"
+      ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "部分联系人没有邮箱地址：${ noEmailsContactNamesList } "
       ],
@@ -5218,9 +5260,6 @@
       ],
       "Operation failed, try again later": [
         "操作失败，请稍后重试"
-      ],
-      "Organization key is not decrypted": [
-        "机构密钥尚未解密"
       ],
       "Part of the file appears to be corrupted": [
         "文件部分内容似乎已损坏"
@@ -5396,6 +5435,9 @@
       "Some items could not be loaded": [
         "部分项目无法加载"
       ],
+      "Some mailing lists couldn't be unsubscribed. Try again to finish unsubscribing.": [
+        "部分邮件列表未能退订。请重试以完成退订。"
+      ],
       "Some of your folder names are unavailable. Please customize the import to edit these names.": [
         "部分文件夹名称不可用，请自定导入内容并予以更改。"
       ],
@@ -5422,9 +5464,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "获取可用域名时出错"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "出错了，请关闭模态框并重试。"
       ],
       "Something went wrong. Please try again.": [
         "出错了，请再试一次。"
@@ -6450,6 +6489,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "应用"
+      ],
       "Before ${ MAIL_APP_NAME }, which email did you use most?": [
         "在使用 ${ MAIL_APP_NAME } 之前，您最常使用哪个邮箱？"
       ],
@@ -6492,6 +6534,9 @@
       "Tell us more": [
         "告诉我们更多详情"
       ],
+      "Time": [
+        "时间"
+      ],
       "Username": [
         "用户名"
       ],
@@ -6508,6 +6553,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 应用"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -6924,6 +6972,9 @@
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } ${ formattedTime }"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } 天"
+      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } 项会话将添加下列标签："
       ],
@@ -6969,9 +7020,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } 标记"
       ],
-      "${ issues.length } issue during import:": [
-        "导入过程中出现 ${ issues.length } 个问题："
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } 内置 ${ BRAND_NAME } Scribe 写作助手"
       ],
@@ -7001,6 +7049,9 @@
       ],
       "${ n } unread conversation": [
         "${ n } 项未读会话"
+      ],
+      "${ n } unread message": [
+        "${ n } 封未读邮件"
       ],
       "${ name } in ${ parentName }": [
         "${ name }（位于 ${ parentName } 中）"
@@ -7053,8 +7104,8 @@
       "${ receivedMessagesCount } email last month": [
         "上月收到 ${ receivedMessagesCount } 封邮件"
       ],
-      "${ remainingMinutes } minutes remaining…": [
-        "剩余 ${ remainingMinutes } 分钟…"
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有 ${ requestCount } 次新的登录需要您批准。"
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "已选择 ${ selectedCalendarsTotal }/${ providerCalendars.length } 份日历"
@@ -7152,6 +7203,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30 天退款保证：在购买后 30 天内取消，并联系我们的 ${ customerSupportLink } 以获得退款。"
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "您的 ${ BRAND_NAME } 账户有新的登录需要您批准。"
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "每个手机号只能用于验证一个 ${ BRAND_NAME } 账户"
       ],
@@ -7163,6 +7217,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "远程办公时，安全连接是必不可少的第一道防线。VPN 不仅能帮助企业数据抵御网络威胁，更能为您的日常工作构筑隐私屏障，让敏感信息始终处于加密保护之中。"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "有人使用您的密码尝试登录您的 ${ BRAND_NAME } 账户。请确认是您本人以继续。"
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "一个用户即一个关联了单一用户名、邮箱和自然人的账户"
@@ -7181,6 +7238,12 @@
       ],
       "Account successfully updated": [
         "账户已成功更新"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "激活 ${ MAIL_APP_NAME }，即可开始在您的 ${ count } 个域名上接收邮件。"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "激活 ${ MAIL_APP_NAME }，即可开始在 ${ domainName } 接收邮件。${ activateLink }"
       ],
       "Activation in progress": [
         "正在激活"
@@ -7389,6 +7452,9 @@
       "Balance from your previous subscription": [
         "您之前订阅的余额"
       ],
+      "Based only on which emails you've opened.": [
+        "仅基于您打开过的邮件。"
+      ],
       "Basic navigation and actions remain available regardless of keyboard shortcuts being active or not in the settings.": [
         "以下的基本导航和操作快捷键始终可以使用，不受开关控制。"
       ],
@@ -7448,6 +7514,9 @@
       ],
       "Change your theme": [
         "更改您的主题"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "改变主意了？可在 ${ unsubscribedLink } 中找到。"
       ],
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "与 ${ LUMO_SHORT_APP_NAME } 对话，搜索、阅读、整理和起草您的邮件。"
@@ -7649,6 +7718,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "确定要重新对联系人详细信息签名吗？"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "仍要保存此附件吗？"
       ],
       "Document in foundation-search index": [
         "基础搜索索引中的文档"
@@ -7899,9 +7971,6 @@
       "Found ${ count } contact": [
         "找到 ${ count } 联系人"
       ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "找到包含 ${ oldIndexSize } 封邮件的当前加密搜索索引。"
-      ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "免费试用 ${ ASSISTANT_TRIAL_TIME_DAYS } 天"
       ],
@@ -8013,9 +8082,6 @@
       "Import in progress": [
         "导入中"
       ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "导入正在进行，您可以在运行期间关闭此对话框，稍后再回来查看。但请不要关闭标签页。"
-      ],
       "Import mailbox": [
         "导入收件箱"
       ],
@@ -8024,6 +8090,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "将您的数据从 ${ fromEmail } 导入至 ${ toEmail }。"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "正在从 ${ fromEmail } 导入您的数据。"
       ],
       "In restrictive countries": [
         "在网络受限的国家"
@@ -8238,6 +8307,9 @@
       "Message will be sent tomorrow at ${ formattedTime }": [
         "邮件将于明天 ${ formattedTime } 发送"
       ],
+      "Messages in Spam/Trash will automatically be deleted after 30 days.": [
+        "垃圾邮件/回收站中的邮件将在 30 天后自动删除。"
+      ],
       "Messages that have been in trash and spam more than 30 days will be automatically deleted.": [
         "自动删除已在回收站和垃圾邮件中存放超过 30 天的邮件。"
       ],
@@ -8271,6 +8343,9 @@
       "Move one-time code emails to Trash on copy": [
         "复制后请将一次性验证码邮件移至回收站"
       ],
+      "Move their past emails to Archive. You can still search them.": [
+        "将其过往邮件移至归档，您仍然可以搜索这些邮件。"
+      ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
         "设置新文件夹的名称和位置，若不选取上层文件夹，则将创建顶层文件夹。"
       ],
@@ -8303,6 +8378,9 @@
       ],
       "No conversation to read": [
         "没有已读会话"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "此登录没有可用的设备或位置详情。仅当您此刻正在登录时才确认。"
       ],
       "No draft open": [
         "没有打开的草稿"
@@ -8369,9 +8447,6 @@
       ],
       "Not connected": [
         "未连接"
-      ],
-      "Not found in the encrypted search index.": [
-        "在加密搜索索引中未找到！"
       ],
       "Not found in the foundation-search index.": [
         "在基础搜索索引中未找到！"
@@ -8543,6 +8618,9 @@
       ],
       "Preferences updated": [
         "偏好已更新"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "按下 ${ shortcut }，即可一键打开 ${ MAIL_APP_NAME }。"
       ],
       "Preview failed to be loaded": [
         "预览加载失败"
@@ -8853,6 +8931,12 @@
       "Show original message": [
         "显示原始邮件"
       ],
+      "Sign-in approved": [
+        "登录已批准"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "由于其他人可能知道您的密码，请立即更改密码，并 ${ reviewSessions }，以确保他人无法访问。"
+      ],
       "Snooze emails": [
         "稍后提醒"
       ],
@@ -8879,9 +8963,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "对不起，邮件不存在或已过期。"
-      ],
-      "Source document in encrypted search index": [
-        "加密搜索索引中的源文档"
       ],
       "Star ${ emails }": [
         "为 ${ emails } 加星标"
@@ -8969,6 +9050,9 @@
       ],
       "Thank you for subscribing. Secure browsing starts now.": [
         "感谢您成为订阅用户，安全浏览即刻开启。"
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "这样每月大约会少收到 ${ emailCount } 封邮件，而过往邮件仍会保留在这里。"
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "如果您离开此页面，草稿中输入的数据可能不会保存。"
@@ -9162,6 +9246,9 @@
       "This sender's public key has not been trusted yet.": [
         "尚未信任此发件人的公钥"
       ],
+      "This sign-in request is no longer pending": [
+        "此登录请求已不再等待处理"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "这段独特的识别码可能会被网站和互联网服务提供商（ISP）利用，将您的地理位置和浏览历史记录与您的设备相关联，从而导致您的隐私信息被追踪。"
       ],
@@ -9200,6 +9287,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "为了防止垃圾邮件和滥用行为，请进行人机验证。"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "为帮助保障账户安全，请先确认确实是您本人再继续。"
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "为了帮助您记住密码，我们会要求您定期输入密码，后续提醒频率会逐渐降低。"
@@ -9275,6 +9365,9 @@
       ],
       "UnionPay logo": [
         "UnionPay 标志"
+      ],
+      "Unknown app": [
+        "未知应用"
       ],
       "Unlock message": [
         "解锁邮件"
@@ -9396,6 +9489,9 @@
       "Version number successfully copied to clipboard": [
         "版本号已成功复制"
       ],
+      "View request": [
+        "查看请求"
+      ],
       "Visa Secure logo": [
         "Visa Secure 图标"
       ],
@@ -9410,6 +9506,9 @@
       ],
       "We blocked the following advertisers and organizations from seeing when you open this email, what device you’re using, and where you’re located.": [
         "我们阻止了下列广告商和组织机构监控您打开邮件的时间、使用的设备和所在位置。"
+      ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "我们导入了 ${ count } 份通讯，并按发件人进行了分组。查看每份通讯的发送频率，然后一键保留、移动或退订。"
       ],
       "We cannot enable message content search in this browser.": [
         "我们无法在该浏览器中启用邮件内容搜索。"
@@ -9455,6 +9554,9 @@
       ],
       "We'll send a new verification code to ${ strong }": [
         "我们将向 ${ strong } 发送新的验证码"
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "我们已将您从 Gmail 导入的通讯添加到邮件列表，并按发件人分组。您可以在一处阅读、保留或停止接收它们。"
       ],
       "Web URL": [
         "网址"
@@ -9513,6 +9615,9 @@
       "writing assistant iframe": [
         "写作助手框架"
       ],
+      "Writing assistant seats are no longer sold.": [
+        "写作助手席位已停止售卖。"
+      ],
       "Yearly": [
         "每年"
       ],
@@ -9557,9 +9662,6 @@
       ],
       "You can either update your search query or clear it": [
         "您可以修改或清除搜索内容"
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "您可以将其作为新的 foundation-search 索引导入以供开发使用。"
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "您最多可保留 ${ MAX_CALENDARS_FREE } 份日历。退订 ${ MAIL_SHORT_APP_NAME } 前请删除所有共享日历链接，并移除所有使用您共享的日历的 ${ BRAND_NAME } 用户。"
@@ -9672,6 +9774,12 @@
       "You won't be charged if you cancel before ${ trialEndsOnFormatted }.": [
         "如果您在 ${ trialEndsOnFormatted } 之前取消，将不会被收取费用。"
       ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "在激活 ${ MAIL_APP_NAME } 之前，您的 ${ count } 个域名将无法接收邮件。您可以随时在设置 > 域名中完成激活。"
+      ],
+      "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "在激活 ${ MAIL_APP_NAME } 之前，您将无法在 ${ domainName } 接收邮件。您可以随时在设置 > 域名中完成激活。"
+      ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "您提到了“${ attachmentsFoundKeyword }”，但并未添加任何附件。是否仍要发送邮件？"
       ],
@@ -9699,11 +9807,26 @@
       "You've reached the maximum number of booking pages available in your plan.": [
         "您已达到您计划中允许的预约页面最大数量"
       ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "您已退订 ${ name }，过往邮件仍会保留在这里。"
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "您已退订 ${ name }。"
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "您已退订 ${ unsubscribedCount } 个邮件列表，过往邮件仍会保留在这里。"
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "您已退订 ${ unsubscribedCount } 个邮件列表。"
+      ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "您的 ${ BRAND_NAME } 账户已被停用，28 天后将无法收取新邮件，并且网盘分享链接将失效，新文件将无法上传。如需恢复账户正常功能，请付清逾期账单。"
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "您的 ${ plan } 订阅将被替换为 ${ PASS_SHORT_APP_NAME } Lifetime。订阅的差价将计入您的账户。${ PASS_SHORT_APP_NAME } 终身优惠没有续订价格，只需一次性付款即可终身访问 ${ PASS_SHORT_APP_NAME }。"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "您的访问权限即将受到限制。${ subscribeLink } 以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益，或 ${ downgradeLink }。"
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "您的账户有逾期未支付的账单，很快将被限制使用。${ payInvoiceLink }"
@@ -9738,8 +9861,14 @@
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "您的免费试用已成功转换为月度订阅。您的续订日期是 ${ nextBillingDate }。"
       ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "您的免费试用将在 ${ daysRemainingText } 后结束。请在 ${ trialEndsOnFormatted } 前 ${ subscribeLink }，以继续享有 ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } 权益。"
+      ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "您的 Gmail 关联到此 ${ MAIL_APP_NAME } 地址"
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "您的 Gmail 通讯现已按发件人分组，与个人邮件分开。您可以在一处阅读、保留或停止接收它们。"
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "您的硬件不支持本地运行写作助手，请尝试在服务器上运行。"
@@ -10121,6 +10250,9 @@
       "${ boldActive } Move all messages to ${ boldFolderName }": [
         "${ boldActive } 将所有邮件移至 ${ boldFolderName }"
       ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 账户密码"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } 用户名"
       ],
@@ -10276,6 +10408,9 @@
       ],
       "BTC amount": [
         "比特币金额"
+      ],
+      "Built-in 2FA authenticator": [
+        "内置 2FA 验证器"
       ],
       "Burst write": [
         "批量写入"
@@ -10687,6 +10822,9 @@
       ],
       "Layout": [
         "界面布局"
+      ],
+      "Let our AI help with this request": [
+        "让我们的 AI 协助处理此请求"
       ],
       "Location": [
         "位置"
@@ -11298,6 +11436,9 @@
       ]
     },
     "Link": {
+      "Activate": [
+        "激活"
+      ],
       "Add a gift code": [
         "使用礼品码"
       ],
@@ -11514,6 +11655,9 @@
       "Types of recovery methods": [
         "恢复方法类型"
       ],
+      "Unsubscribed": [
+        "已退订"
+      ],
       "Views": [
         "视图"
       ],
@@ -11610,6 +11754,67 @@
     "Log preference": {
       "Enable ${ reason }": [
         "启用 ${ reason }"
+      ]
+    },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2 倍基础版用量"
+      ],
+      "5x Plus usage": [
+        "5 倍 Plus 用量"
+      ],
+      "Everything in Basic, and:": [
+        "包含基础版的所有功能，以及："
+      ],
+      "Everything in Free, and:": [
+        "包含免费版的所有功能，以及："
+      ],
+      "Everything in Plus, and:": [
+        "包含 Plus 的所有功能，以及："
+      ],
+      "Extended image generation": [
+        "扩展图像生成"
+      ],
+      "Includes:": [
+        "包含："
+      ],
+      "Limited image generation": [
+        "有限的图像生成"
+      ],
+      "Limited messages and chat history": [
+        "有限的消息和聊天记录"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "有限的技能、项目和计划任务"
+      ],
+      "Maximum image generation": [
+        "图像生成数量上限最高"
+      ],
+      "Maximum Skills and Projects": [
+        "技能与项目数量上限最高"
+      ],
+      "More image generation": [
+        "更多图像生成"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "更多的技能、项目和计划任务"
+      ],
+      "More usage": [
+        "更多用量"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "适合编程与开发"
+      ],
+      "For everyday chats": [
+        "适合日常聊天"
+      ],
+      "For getting more done": [
+        "助您高效完成更多工作"
       ]
     },
     "Mail import summary": {
@@ -12015,6 +12220,9 @@
       ],
       "${ n } custom email domain": [
         "${ n } 个自有域名"
+      ],
+      "${ n } device": [
+        "${ n } 台设备"
       ],
       "${ n } email address": [
         "${ n } 个邮箱地址"
@@ -12501,6 +12709,9 @@
       "For next-level password management and identity protection.": [
         "体验更高等级的密码管理与身份保护。"
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "小团队永久免费，可安全共享账户并管理用户。"
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "仅需一次支付，即可永久保护您的密码和身份。"
       ],
@@ -12560,11 +12771,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }：通过端到端加密确保日程安全。包括支持自定义日历、日历共享等功能。"
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }：创建、编辑端到端加密文档并实时协作。"
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }：使用加密云存储保护您的文件。包括自动同步、加密文件共享等功能。"
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }：采用端到端加密技术守护您的邮件安全。支持自有域名、15 个邮箱地址、无限量的 Hide-my-email 别名等高级功能。"
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }：创建、编辑端到端加密表格并实时协作。"
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }：访问被屏蔽的内容，私密浏览。包括 ${ serversAndCountries }、最快 VPN 速度、访问全球流媒体服务、恶意软件和广告拦截器、快速 BitTorrent 下载等。"
@@ -12804,6 +13021,20 @@
       ],
       "Support for ${ n } custom email domain": [
         "支持 ${ n } 个自定义域"
+      ]
+    },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "过去 30 天内有 ${ count } 封邮件。从未打开。"
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "过去 30 天内有 ${ count } 封邮件。经常打开。"
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "过去 30 天内有 ${ count } 封邮件。偶尔打开。"
+      ],
+      "No emails in the last 30 days.": [
+        "过去 30 天内没有邮件。"
       ]
     },
     "ngc_access_banner: action": {
@@ -13075,6 +13306,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "其他隐私邮箱服务（例如 Tuta）"
+      ],
       "Anytime, anywhere access": [
         "随时随地访问"
       ],
@@ -13083,6 +13317,9 @@
       ],
       "browser": [
         "浏览器"
+      ],
+      "Choose your inbox layout": [
+        "选择收件箱布局"
       ],
       "Clear out deleted and spam emails after 30 days.": [
         "在 30 天后清除已删除邮件和垃圾邮件"
@@ -13111,6 +13348,21 @@
       "Get notified if your password is compromised.": [
         "密码泄露时获知通知"
       ],
+      "I don't want to use Big Tech anymore": [
+        "我不想再使用大型科技公司的服务"
+      ],
+      "I need a new email address": [
+        "我需要一个新的邮箱地址"
+      ],
+      "I use other Proton apps, or want them all in one place": [
+        "我使用其他 Proton 应用，或希望将它们集中在一处"
+      ],
+      "I want an inbox without ads or spam": [
+        "我想要一个没有广告和垃圾邮件的收件箱"
+      ],
+      "I want my emails private and secure": [
+        "我希望我的邮件私密且安全"
+      ],
       "Industry-leading spam protection": [
         "行业领先的垃圾邮件防护"
       ],
@@ -13129,6 +13381,15 @@
       "Next": [
         "下一步"
       ],
+      "None, this is my first email": [
+        "没有，这是我的第一个邮箱"
+      ],
+      "Others (tell us)": [
+        "其他（请告诉我们）"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook 或 Hotmail"
+      ],
       "Protection from trackers": [
         "跟踪器防护"
       ],
@@ -13144,6 +13405,9 @@
       "Start using the shorter, catchier version of your email address.": [
         "开始使用更简短、更易记的邮箱地址"
       ],
+      "Tell us in a few words": [
+        "用几句话告诉我们"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "要开始使用，请选择一个显示名称。当您发送电子邮件、邀请他人参加活动或共享文件时，人们看到的就是这个名称。"
       ],
@@ -13155,6 +13419,9 @@
       ],
       "You are all set!": [
         "一切就绪！"
+      ],
+      "You can change this anytime in settings.": [
+        "您可以随时在设置中更改此项。"
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "您的域名 ${ domain } 和 ${ subscriptionName } 订阅已准备就绪！"
@@ -13425,9 +13692,29 @@
         "${ upsellPlanTitle } 套餐"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "确认降级"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "继续使用 ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } 个用户账户"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "每位用户 ${ PASS_BASIC_DEVICES } 台设备"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "最多 ${ PASS_BASIC_MAX_USERS } 个席位"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "每位用户 ${ PASS_BASIC_VAULTS } 个保险库"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } 免费。您的账户保持活跃。您的密码、通行密钥和笔记都安全保存在保险库中，随时可自动填充。"
       ],
       "Activity log": [
         "活动日志"
@@ -13441,8 +13728,34 @@
       "File attachments (up to 10GB)": [
         "文件附件 (最大 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "无 ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "无策略管理"
+      ],
+      "No reporting": [
+        "没有报告"
+      ],
       "Team policies": [
         "团队政策"
+      ],
+      "Unlimited devices": [
+        "无限设备"
+      ],
+      "Unlimited seats": [
+        "无限席位"
+      ],
+      "Unlimited vaults": [
+        "无限保险库"
+      ],
+      "You'll lose access to:": [
+        "您将失去以下内容的访问权限："
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "降级至 ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -14955,8 +15268,14 @@
       "Email tracking protection": [
         "邮件跟踪保护"
       ],
+      "Keep your inbox this tidy": [
+        "让收件箱保持如此整洁"
+      ],
       "Schedule send": [
         "定时发送"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "使用别名而非真实地址订阅通讯。如果邮件越积越多，可以关闭该别名。"
       ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "这是您现在的默认地址，打开下拉菜单可从其他地址发送。"
@@ -15495,9 +15814,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "我们的系统将不再使用此付款方式自动扣款，但您的订阅仍会在计费周期结束时自动续订。如果您希望降级或更改订阅，您仍需在当前计费周期结束前手动操作。此外，如果您忘记手动付款且所有付款方式的自动支付均已禁用，我们可能会自动将您的账户降级，这将导致多项功能失效。"
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "我们的系统将不再使用此支付方式自动扣费，但您的订阅仍会在当前结算周期结束时续订。如果您想降级或更改订阅，仍需在结算周期结束前自行操作。我们无法为您自动降级，因为如果您超出免费套餐的存储配额或正在使用其他付费功能，我们无法自动删除您的文件、邮件或其他数据。如果您关闭自动支付，请记得在到期日前支付下一期的订阅账单，以免账户被暂停使用。"
       ]
     },
     "Subscription saving": {
@@ -15506,6 +15822,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "“${ name }”已保存至 ${ DRIVE_APP_NAME }"
+      ],
       "${ count } conversation deleted": [
         "${ count } 项会话已删除"
       ],
@@ -16101,6 +16420,9 @@
       "Are you sure?": [
         "是否确定？"
       ],
+      "Are you trying to sign in?": [
+        "您正在尝试登录吗？"
+      ],
       "Attachments": [
         "附件"
       ],
@@ -16128,6 +16450,9 @@
       "Block sender": [
         "屏蔽发件人"
       ],
+      "Bookmark your shortcut to privacy": [
+        "收藏您的隐私快捷入口"
+      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "将您的 Gmail 导入 ${ MAIL_APP_NAME }"
       ],
@@ -16142,6 +16467,9 @@
       ],
       "Cannot create more Booking pages": [
         "无法创建更多预约页面"
+      ],
+      "Captcha": [
+        "CAPTCHA"
       ],
       "Carbon Copy": [
         "抄送"
@@ -16425,6 +16753,9 @@
       "Help center": [
         "帮助中心"
       ],
+      "Hide this reminder?": [
+        "隐藏此提醒？"
+      ],
       "Hide your email with ${ PASS_APP_NAME }": [
         "使用 ${ PASS_APP_NAME } 隐藏您的邮箱"
       ],
@@ -16547,6 +16878,9 @@
       ],
       "Mark messages as unread": [
         "将邮件标为未读"
+      ],
+      "Meet Mailing lists": [
+        "了解邮件列表"
       ],
       "Merge contacts": [
         "合并联系人"
@@ -16676,6 +17010,9 @@
       ],
       "No-reply address detected": [
         "未找到回复地址"
+      ],
+      "Not opened in a while": [
+        "已有一段时间未打开"
       ],
       "Notes": [
         "便签"
@@ -16899,6 +17236,9 @@
       "Sign out": [
         "登出"
       ],
+      "Sign-in blocked": [
+        "登录已被阻止"
+      ],
       "Simplify email distribution": [
         "简化电子邮件分发"
       ],
@@ -16913,6 +17253,9 @@
       ],
       "Snooze:": [
         "延迟通知："
+      ],
+      "Special offer": [
+        "特别优惠"
       ],
       "Start a new import": [
         "开始导入"
@@ -17061,6 +17404,12 @@
       "You can now create unlimited folders and labels": [
         "您现在可以创建无限的文件夹和标签"
       ],
+      "You open these sometimes": [
+        "您偶尔打开这些邮件"
+      ],
+      "You read these often": [
+        "您经常阅读这些邮件"
+      ],
       "You're in control": [
         "一切尽在掌控"
       ],
@@ -17081,6 +17430,15 @@
       ],
       "Your free trial has ended": [
         "免费试用已经结束"
+      ],
+      "Your Gmail newsletters are here": [
+        "您的 Gmail 通讯在这里"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "您的 Gmail 通讯，现在更易管理"
+      ],
+      "Your inbox just got lighter": [
+        "您的收件箱更清爽了"
       ],
       "Your inbox, automatically organized": [
         "您的邮箱，自动分类"
@@ -17121,11 +17479,20 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "添加数据恢复方式，以便在忘记密码时解锁您的数据。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "添加密保邮箱或手机号，以便在忘记密码时重置密码。"
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "“自动”表示使用编辑区中指定的格式，“纯文本”则表示向此人发送的邮件一律使用纯文本。"
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "根据系统设置自动调整日间或夜间模式。"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "创建恢复短语，以便在忘记密码时恢复您的数据。"
       ],
       "Customize import to reduce the number of folders": [
         "自定义导入，减少文件夹数量。"
@@ -17154,6 +17521,9 @@
       "Encrypted data with verified digital signature": [
         "已加密并验证数字签名"
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "生成恢复短语，保护您的账户免遭数据丢失。"
+      ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail会自动对某些电子邮件（如社交或促销）进行分类。 您可以选择这些电子邮件导入的位置。"
       ],
@@ -17177,6 +17547,9 @@
       ],
       "Show side panel": [
         "显示侧边栏"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "您的部分数据已锁定，请使用恢复方式解锁。"
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "系统子文件夹在 ${ MAIL_APP_NAME } 中将作为独立的文件夹显示"
@@ -17213,6 +17586,12 @@
       ],
       "Version 6 OpenPGP key": [
         "第 6 版 OpenPGP 密钥"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "您的恢复文件已过期。请下载新的恢复文件，以便仍能恢复您的数据。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "您的恢复短语已过期。请获取新的恢复短语，以便仍能恢复您的数据。"
       ]
     },
     "tooltip": {
@@ -17322,6 +17701,71 @@
       ],
       "Replay video": [
         "回放视频"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "每位用户 ${ devicesPerUser } 台设备"
+      ],
+      "${ storage } shared": [
+        "共享 ${ storage }"
+      ],
+      "10 years": [
+        "10 年"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "更高容量层级的 ${ VPN_APP_NAME } 服务器：每台服务器的共享人数大幅减少，且使用 ${ BRAND_NAME } 自有的 IP 地址。在可用的情况下，快速连接会自动选择它们。"
+      ],
+      "Calendars": [
+        "日历"
+      ],
+      "Custom email domains": [
+        "自定义邮箱域名"
+      ],
+      "Email addresses": [
+        "邮箱地址"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email 别名"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "新增 ${ BRAND_NAME } 服务，无需额外付费"
+      ],
+      "Password vaults": [
+        "密码保险库"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "高级版 Mail、Calendar、Drive 和 Pass"
+      ],
+      "Previous versions": [
+        "先前版本"
+      ],
+      "Storage": [
+        "存储空间"
+      ],
+      "Subscribers only": [
+        "仅限订阅者"
+      ],
+      "Ultra servers": [
+        "Ultra 服务器"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra 服务器，专为您保留"
+      ],
+      "Unlimited": [
+        "无限制"
+      ],
+      "Up to ${ limit }": [
+        "最多 ${ limit }"
+      ],
+      "Users": [
+        "用户"
+      ],
+      "VPN devices at once": [
+        "同时连接的 VPN 设备数"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -17446,6 +17890,9 @@
       ],
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
         "附件签名验证失败。\n您仍可下载这些附件，但它们可能已被篡改。"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "附件签名验证失败。您仍可将其保存至 ${ DRIVE_APP_NAME }，但它可能已被篡改。"
       ],
       "The contact data is corrupted and cannot be displayed.": [
         "联系人数据损坏，无法显示。"

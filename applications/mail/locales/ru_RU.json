@@ -949,7 +949,7 @@
         "Переместить"
       ],
       "Move all to archive": [
-        "Переместить всё в Архив"
+        "Переместить все в архив"
       ],
       "Move all to trash": [
         "Переместить все в корзину"
@@ -1691,6 +1691,9 @@
       ],
       "Yes, I'll attend": [
         "Да, я участвую"
+      ],
+      "Yes, it was me": [
+        "Да, это я"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Вы не можете отправлять файлы vCard, содержащие больше ${ maxAttachments } контактов",
@@ -2715,6 +2718,12 @@
       ],
       "Total": [
         "Итого"
+      ],
+      "Total for ${ cycle } month": [
+        "Итого за ${ cycle } месяц",
+        "Итого за ${ cycle } месяца",
+        "Итого за ${ cycle } месяцев",
+        "Итого за ${ cycle } месяца"
       ]
     },
     "Collapsible tooltip": {
@@ -4740,6 +4749,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Сумма ниже допустимого минимума (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "Произошла ошибка"
+      ],
       "An error occurred while loading alias options": [
         "При загрузке опций псевдонима произошла ошибка"
       ],
@@ -5001,9 +5013,6 @@
       "No contacts found to import": [
         "Не найдено контактов для импорта"
       ],
-      "No drive found to import": [
-        "Не найдено хранилище для импорта"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Не найдено писем для импорта, у аккаунта нет папки Входящие"
       ],
@@ -5027,9 +5036,6 @@
         "В ${ noContactGroupList } группах нет контактов ",
         "В ${ noContactGroupList } группах нет контактов ",
         "В ${ noContactGroupList } группы нет контактов "
-      ],
-      "Organization key is not decrypted": [
-        "Ключ организации не расшифрован"
       ],
       "Password is required": [
         "Нужно ввести пароль"
@@ -6238,6 +6244,9 @@
       "Tell us more": [
         "Расскажи подробнее"
       ],
+      "Time": [
+        "Время"
+      ],
       "Username": [
         "Имя пользователя"
       ]
@@ -6787,12 +6796,6 @@
         "Найдено ${ groupCounts } групп",
         "Найдено ${ groupCounts } группы"
       ],
-      "${ issues.length } issue during import:": [
-        "${ issues.length } проблема при импорте:",
-        "${ issues.length } проблемы при импорте:",
-        "${ issues.length } проблем при импорте:",
-        "${ issues.length } проблем при импорте:"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } включает ассистента по письму ${ BRAND_NAME } Scribe"
       ],
@@ -7178,10 +7181,10 @@
         "Вы уверены, что хотите сбросить импорт?"
       ],
       "Are you sure you want to move all messages in this location to archive?": [
-        "Вы уверены, что хотите переместить все сообщения отсюда в Архив?"
+        "Вы уверены, что хотите переместить все сообщения отсюда в архив?"
       ],
       "Are you sure you want to move all messages in this location to trash?": [
-        "Вы уверены, что хотите переместить все сообщения отсюда в Корзину?"
+        "Вы уверены, что хотите переместить все сообщения отсюда в корзину?"
       ],
       "Are you sure you want to permanently delete ${ count } conversation?": [
         "Вы уверены, что хотите безвозвратно удалить ${ count } цепочку писем?",
@@ -7348,6 +7351,9 @@
       "Copy your referral link": [
         "Скопировать свою реферальную ссылку"
       ],
+      "Couldn't save": [
+        "Не удалось сохранить"
+      ],
       "Country code": [
         "Код страны"
       ],
@@ -7374,6 +7380,9 @@
         "Создать безопасное облако для ${ memberCount } участников",
         "Создайте безопасное облако для ${ memberCount } участников",
         "Создайте безопасное облако для ${ memberCount } участников"
+      ],
+      "Create folder": [
+        "Создать папку"
       ],
       "Create in": [
         "Создать в"
@@ -7440,6 +7449,12 @@
       ],
       "Discover ProtectBuy logo": [
         "Логотип Discover ProtectBuy"
+      ],
+      "Dismiss": [
+        "Отклонить"
+      ],
+      "Do you remember your password?": [
+        "Вы помните свой пароль?"
       ],
       "Do you want to download this attachment anyway?": [
         "Скачать это вложение в любом случае?",
@@ -7515,6 +7530,12 @@
       ],
       "Easily manage and unsubscribe from newsletters and mailing lists.": [
         "Удобное управление и отказ от подписки на новостные рассылки и списки рассылок."
+      ],
+      "Edit a contact": [
+        "Изменить контакт"
+      ],
+      "Edit contact": [
+        "Изменить контакт"
       ],
       "Edit email address": [
         "Изменить адрес электронной почты"
@@ -7675,12 +7696,6 @@
       "Forgot password?": [
         "Забыли пароль?"
       ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "Нашелся актуальный поисковый указатель с ${ oldIndexSize } сообщением.",
-        "Нашелся актуальный поисковый указатель с ${ oldIndexSize } сообщениями.",
-        "Нашелся актуальный поисковый указатель с ${ oldIndexSize } сообщениями.",
-        "Нашелся актуальный поисковый указатель с ${ oldIndexSize } сообщениями."
-      ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "Попробуйте бесплатно в течение ${ ASSISTANT_TRIAL_TIME_DAYS } дня",
         "Попробуйте бесплатно в течение ${ ASSISTANT_TRIAL_TIME_DAYS } дней",
@@ -7719,6 +7734,9 @@
       ],
       "here": [
         "здесь"
+      ],
+      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Привет, Lumo, я уезжаю и хочу настроить автоответчик. Спроси у меня даты и текст сообщения, а затем покажи мне его, прежде чем включить функцию."
       ],
       "Hide original message": [
         "Скрыть исходное сообщение"
@@ -7980,6 +7998,9 @@
       ],
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "Большинство публичных сетей WiFi безопасны, но в некоторых из них отсутствует защита, что подвергает вас киберугрозам. VPN шифрует ваш трафик, обеспечивая вам защиту."
+      ],
+      "Move emails": [
+        "Переместить письма"
       ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
         "Назовите новую папку и выберите родительскую папку, в которую вы хотите её поместить. Если вы не выберете родительскую папку, то эта новая папка будет создана как папка верхнего уровня."
@@ -8266,6 +8287,12 @@
       "Removes all data associated with this app (including downloaded messages, …)": [
         "Удаляет все данные, связанные с этим приложением (включая скачанные сообщения, …)"
       ],
+      "Rename folder": [
+        "Переименовать папку"
+      ],
+      "Rename this folder": [
+        "Переименовать папку"
+      ],
       "Reporting a message as a phishing attempt will send the message to us, so we can analyze it and improve our filters. This means that we will be able to see the contents of the message in full.": [
         "Сообщение о попытке фишинга отправит сообщение нам, чтобы мы смогли проанализировать его и улучшить наши фильтры. Это означает, что мы будем способны увидеть содержимое сообщения полностью."
       ],
@@ -8394,6 +8421,9 @@
       ],
       "Show original message": [
         "Показать исходное сообщение"
+      ],
+      "Sign-in approved": [
+        "Вход подтверждён"
       ],
       "Snooze messages for later so they are top of your inbox when you want": [
         "Откладывайте сообщения на потом, чтобы они находились в верхней части вашего почтового ящика, когда вам это нужно."
@@ -9798,6 +9828,9 @@
       "BTC amount": [
         "Сумма BTC"
       ],
+      "Built-in 2FA authenticator": [
+        "Встроенная двухфакторная аутентификация"
+      ],
       "Calendar": [
         "Календарь"
       ],
@@ -10149,6 +10182,9 @@
       "Location": [
         "Место"
       ],
+      "Long tasks (≥ 50 ms)": [
+        "Длительные задачи (≥ 50 мс)"
+      ],
       "Mail debugging information": [
         "Информация об отладке почты"
       ],
@@ -10214,6 +10250,9 @@
       ],
       "Never fill on this exact URL": [
         "Никогда не заполнять на этом точном URL"
+      ],
+      "New name": [
+        "Новое название"
       ],
       "New password": [
         "Новый пароль"
@@ -11834,6 +11873,9 @@
       "Unlimited folders, labels, and filters": [
         "Неограниченное количество папок, ярлыков и фильтров"
       ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
+      ],
       "Unlimited labels": [
         "Неограниченное количество ярлыков"
       ],
@@ -12595,6 +12637,9 @@
       "Next": [
         "Следующий этап"
       ],
+      "Outlook or Hotmail": [
+        "Outlook или Hotmail"
+      ],
       "Protection from trackers": [
         "Защита от трекеров"
       ],
@@ -12621,6 +12666,9 @@
       ],
       "You are all set!": [
         "Всё готово!"
+      ],
+      "You can change this anytime in settings.": [
+        "Вы можете изменить это в любой момент в настройках."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Ваш домен ${ domain } и ${ subscriptionName } подписка готовы к использованию."
@@ -13180,6 +13228,11 @@
       ],
       "Renewal price is dependent on the billing region and VAT number.": [
         "Цена продления зависит от региона выставления счета и номера НДС."
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay — карта, заканчивающаяся на ${ Last4 }"
       ]
     },
     "Payments.Sepa": {
@@ -14994,9 +15047,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Кроме того, если вы забудете произвести платёж вручную, и автоматический платёж будет отключен для всех способов оплаты, мы можем перевести ваш аккаунт на более дешёвую подписку, что приведёт к потере многих функций."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Наша система больше не будет автоматически списывать платежи, используя этот способ оплаты, но ваша подписка по-прежнему будет обновляться в конце платёжного цикла. Если вы хотите изменить подписку или понизить её уровень, вам по-прежнему необходимо сделать это самостоятельно до окончания платёжного периода. Мы не можем автоматически понизить ваш уровень подписки, так как если вы превшаете лимит бесплатного хранилища или используете платные функции, мы не можем автоматически удалить файлы, электронные письма или другие данные. Если вы отключите автоматический платёж, не забудьте оплатить следующий счёт по подписке до даты окончания, чтобы избежать блокировки аккаунта."
       ]
     },
     "Subscription saving": {
@@ -16008,6 +16058,9 @@
       "Filter name cannot contain only spaces": [
         "В имени фильтра не могут быть только пробелы"
       ],
+      "Filter on": [
+        "Фильтр по"
+      ],
       "Filter on...": [
         "Фильтр включен..."
       ],
@@ -16207,7 +16260,7 @@
         "Переместить все сообщения"
       ],
       "Move all messages to archive": [
-        "Переместить все сообщения в Архив"
+        "Переместить все сообщения в архив"
       ],
       "Move all messages to trash": [
         "Переместить все сообщения в корзину"
@@ -16512,6 +16565,9 @@
       "Sign out": [
         "Выйти"
       ],
+      "Sign-in blocked": [
+        "Вход заблокирован"
+      ],
       "Simplify email distribution": [
         "Упрощение рассылки электронной почты"
       ],
@@ -16737,6 +16793,9 @@
       ]
     },
     "Tooltip": {
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Добавьте резервный адрес электронной почты или номер телефона, чтобы иметь возможность сбросить пароль, если забудете его."
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "Значение \"Автоматический\" обозначает формат содержимого редактора, применяемый при отправке этому пользователю. \"Простой текст\" означает, что при отправке сообщение всегда будет преобразовываться в простой текст."
       ],

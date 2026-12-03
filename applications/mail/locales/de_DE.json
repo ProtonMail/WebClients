@@ -687,9 +687,6 @@
       "Go to label": [
         "Zu Kategorie wechseln"
       ],
-      "Go to my inbox": [
-        "Zum Posteingang wechseln"
-      ],
       "Go to next page": [
         "Zur nächste Seite"
       ],
@@ -1060,6 +1057,9 @@
       "Next": [
         "Weiter"
       ],
+      "Next contact": [
+        "Nächster Kontakt"
+      ],
       "Next conversation": [
         "Nächste Unterhaltung"
       ],
@@ -1102,6 +1102,9 @@
       "Open debug menu": [
         "Fehlerbehebung-Menü öffnen"
       ],
+      "Open Mailing lists": [
+        "Verteilerlisten öffnen"
+      ],
       "Open navigation": [
         "Navigation öffnen"
       ],
@@ -1140,6 +1143,9 @@
       ],
       "Previous": [
         "Zurück"
+      ],
+      "Previous contact": [
+        "Vorheriger Kontakt"
       ],
       "Previous conversation": [
         "Vorherige Unterhaltung"
@@ -1600,9 +1606,6 @@
       "Trust": [
         "Vertrauen"
       ],
-      "Trust key": [
-        "Vertrauensschlüssel"
-      ],
       "Trust public key": [
         "Öffentlichem Schlüssel vertrauen"
       ],
@@ -1787,6 +1790,9 @@
       "Yes, I'll attend": [
         "Ja, ich nehme teil"
       ],
+      "Yes, it was me": [
+        "Ja, das war ich"
+      ],
       "Yes, organize it": [
         "Ja, sortieren"
       ],
@@ -1816,6 +1822,12 @@
     "action": {
       "Search messages": [
         "Nachrichten durchsuchen"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Schlüssel vertrauen",
+        "Schlüssel vertrauen"
       ]
     },
     "Action: rename folder": {
@@ -4864,6 +4876,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Mindestbetrag unterschritten (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "Ein Fehler ist aufgetreten"
+      ],
       "An error occurred while loading alias options": [
         "Beim Laden der Alias-Optionen ist ein Fehler aufgetreten"
       ],
@@ -5268,9 +5283,6 @@
       "No contacts found to import": [
         "Keine Kontakte zum Importieren vorhanden"
       ],
-      "No drive found to import": [
-        "Es wurde kein Drive zum Importieren gefunden"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Keine E-Mails zum Importieren vorhanden — das Konto verfügt über keinen Posteingang"
       ],
@@ -5302,9 +5314,6 @@
       ],
       "Operation failed, try again later": [
         "Vorgang fehlgeschlagen, versuche es später erneut"
-      ],
-      "Organization key is not decrypted": [
-        "Organisationsschlüssel ist nicht entschlüsselt"
       ],
       "Part of the file appears to be corrupted": [
         "Ein Teil der Datei scheint beschädigt zu sein"
@@ -5514,9 +5523,6 @@
       ],
       "Something went wrong while fetching available domains": [
         "Etwas ist schiefgegangen beim Abrufen der verfügbaren Domains"
-      ],
-      "Something went wrong, close the modal and try again.": [
-        "Es ist ein Fehler aufgetreten. Schließe das Modalfenster und versuche es erneut."
       ],
       "Something went wrong. Please try again.": [
         "Etwas ist schief gelaufen. Bitte versuche es später erneut."
@@ -6562,6 +6568,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Before ${ MAIL_APP_NAME }, which email did you use most?": [
         "Welche E-Mail-Adresse haben Sie vor ${ MAIL_APP_NAME } am häufigsten genutzt?"
       ],
@@ -6603,6 +6612,9 @@
       ],
       "Tell us more": [
         "Erzähl uns mehr"
+      ],
+      "Time": [
+        "Zeit"
       ],
       "Username": [
         "Benutzername"
@@ -7119,10 +7131,6 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "${ IDEAL_WERO_BRAND_NAME } markieren"
       ],
-      "${ issues.length } issue during import:": [
-        "${ issues.length } Problem beim Import:",
-        "${ issues.length } Probleme beim Import:"
-      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } beinhaltet ${ BRAND_NAME } Scribe Schreibassistent"
       ],
@@ -7217,9 +7225,6 @@
       "${ receivedMessagesCount } email last month": [
         "${ receivedMessagesCount } E-Mail im letzten Monat",
         "${ receivedMessagesCount } E-Mails im letzten Monat"
-      ],
-      "${ remainingMinutes } minutes remaining…": [
-        "Noch ${ remainingMinutes } Minuten…"
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal }/${ providerCalendars.length } Kalender",
@@ -8102,10 +8107,6 @@
         "${ count } Kontakt gefunden",
         "${ count } Kontakte gefunden"
       ],
-      "Found a current encrypted search index with ${ oldIndexSize } message.": [
-        "Es wurde ein aktueller verschlüsselter Suchindex mit ${ oldIndexSize } Nachricht gefunden.",
-        "Es wurde ein aktueller verschlüsselter Suchindex mit ${ oldIndexSize } Nachrichten gefunden."
-      ],
       "Free to try for ${ ASSISTANT_TRIAL_TIME_DAYS } day": [
         "Kostenlos für ${ ASSISTANT_TRIAL_TIME_DAYS } Tag ausprobieren",
         "Kostenlos für ${ ASSISTANT_TRIAL_TIME_DAYS } Tage ausprobieren"
@@ -8220,9 +8221,6 @@
       "Import in progress": [
         "Datenimport läuft gerade"
       ],
-      "Import in progress, you can close this dialog while it's running and come back to it later. Don't close the tab though.": [
-        "Der Import läuft gerade. Du kannst diesen Dialog während des Vorgangs schließen und später darauf zurückkommen. Schließe jedoch nicht die Registerkarte."
-      ],
       "Import mailbox": [
         "Postfach importieren"
       ],
@@ -8231,6 +8229,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Deine Daten werden von ${ fromEmail } nach ${ toEmail } importiert."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Daten von ${ fromEmail } werden importiert."
       ],
       "In restrictive countries": [
         "In restriktiven Ländern"
@@ -8582,9 +8583,6 @@
       ],
       "Not connected": [
         "Nicht verbunden"
-      ],
-      "Not found in the encrypted search index.": [
-        "Im verschlüsselten Suchindex nicht gefunden."
       ],
       "Not found in the foundation-search index.": [
         "Nicht im Foundation-Suchindex gefunden"
@@ -9078,6 +9076,9 @@
       "Show original message": [
         "Originalnachricht anzeigen"
       ],
+      "Sign-in approved": [
+        "Anmeldung genehmigt"
+      ],
       "Snooze emails": [
         "E-Mails zurückstellen"
       ],
@@ -9104,9 +9105,6 @@
       ],
       "Sorry, this message does not exist or has already expired.": [
         "Entschuldigung, diese Nachricht existiert nicht oder ist bereits abgelaufen."
-      ],
-      "Source document in encrypted search index": [
-        "Quelldokument im verschlüsselten Suchindex"
       ],
       "Star ${ emails }": [
         "${ emails } markieren"
@@ -9632,6 +9630,9 @@
       "Version number successfully copied to clipboard": [
         "Versionsnummer erfolgreich in die Zwischenablage kopiert"
       ],
+      "View request": [
+        "Anfrage ansehen"
+      ],
       "Visa Secure logo": [
         "Visa Secure Logo"
       ],
@@ -9800,9 +9801,6 @@
       ],
       "You can either update your search query or clear it": [
         "Du kannst deine Suchanfrage entweder aktualisieren oder löschen."
-      ],
-      "You can import it as a new foundation-search index for development purposes.": [
-        "Du kannst ihn zu Entwicklungszwecken als neuen Foundation-Search-Index importieren."
       ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Du kannst bis zu ${ MAX_CALENDARS_FREE } Kalender behalten. Bitte entferne geteilte Kalenderverknüpfungen und alle ${ BRAND_NAME } Nutzer, mit denen du deine Kalender geteilt hast, bevor du dein ${ MAIL_SHORT_APP_NAME } Abonnement kündigst.",
@@ -10573,6 +10571,9 @@
       "BTC amount": [
         "Betrag in Bitcoin"
       ],
+      "Built-in 2FA authenticator": [
+        "Integrierter 2FA-Authenticator"
+      ],
       "Burst write": [
         "Burst-Schreiben"
       ],
@@ -10983,6 +10984,9 @@
       ],
       "Layout": [
         "Anordnung"
+      ],
+      "Let our AI help with this request": [
+        "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
       ],
       "Location": [
         "Ort"
@@ -11915,6 +11919,57 @@
         "${ reason } aktivieren"
       ]
     },
+    "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2-fache Nutzung von Basic"
+      ],
+      "5x Plus usage": [
+        "5-fache Nutzung von Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-Zugriff mit ${ credits } Credit pro Monat",
+        "API-Zugriff mit ${ credits } Credits pro Monat"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
+        "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
+      ],
+      "Extended image generation": [
+        "Erweiterte Bildgenerierung"
+      ],
+      "Includes:": [
+        "Enthält:"
+      ],
+      "Limited image generation": [
+        "Begrenzte Bildgenerierung"
+      ],
+      "Limited messages and chat history": [
+        "Begrenzte Nachrichten und Chatverlauf"
+      ],
+      "Maximum image generation": [
+        "Maximale Bildgenerierung"
+      ],
+      "More image generation": [
+        "Mehr Bildgenerierung"
+      ],
+      "More usage": [
+        "Mehr Nutzung"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Zum Programmieren und Entwickeln"
+      ],
+      "For everyday chats": [
+        "Für alltägliche Chats"
+      ],
+      "For getting more done": [
+        "Um mehr zu erledigen"
+      ]
+    },
     "Mail import summary": {
       "Import all messages from ${ itemsToImportCount } folder and label them as": [
         "Alle Nachrichten aus ${ itemsToImportCount } Ordner importieren und hinzufügen zur Kategorie",
@@ -12718,6 +12773,9 @@
       "Unlimited folders, labels, and filters": [
         "Unbegrenzte Anzahl an Ordnern, Kategorien und Filtern."
       ],
+      "Unlimited items": [
+        "Unbegrenzte Anzahl von Einträgen"
+      ],
       "Unlimited labels": [
         "Unbegrenzte Anzahl von Kategorien"
       ],
@@ -12846,6 +12904,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Für die nächste Stufe der Passwortverwaltung und des Identitätsschutzes."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Für immer kostenlos für kleine Teams, um Konten sicher zu teilen und Benutzer zu verwalten."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Einmal bezahlen, Passwörter und Identität für immer sichern."
@@ -13486,6 +13547,9 @@
       "Get notified if your password is compromised.": [
         "Lass dich benachrichtigen, wenn dein Passwort kompromittiert wurde."
       ],
+      "I want an inbox without ads or spam": [
+        "Ich möchte einen Posteingang ohne Werbung oder Spam"
+      ],
       "Industry-leading spam protection": [
         "Branchenführender Spam-Schutz"
       ],
@@ -13503,6 +13567,12 @@
       ],
       "Next": [
         "Weiter"
+      ],
+      "Others (tell us)": [
+        "Sonstige (bitte angeben)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook oder Hotmail"
       ],
       "Protection from trackers": [
         "Schutz vor Trackern"
@@ -15624,6 +15694,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Für den Apple App Store: Melde dich bei deinem Apple App Store-Konto an und wähle dann „${ subscriptions }“."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Für Google Play: Melde dich bei deinem Play Store-Konto an und tippe dann auf ${ subscriptions }."
+      ],
       "Got it": [
         "Verstanden"
       ],
@@ -15636,6 +15712,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Verwalte dein Abonnement mittels ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Verwalte deine Abonnements bei Google Play und im Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnements"
       ],
@@ -15644,6 +15723,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Dein Abonnement wurde über eine iOS App gekauft. Um Änderungen an deinem Abonnement oder deinen Zahlungsdetails durchführen zu können, musst du zum Apple App Store gehen."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Deine Abonnements wurden über die Android- und iOS-Apps erworben. Um Änderungen an deinen Abonnements vorzunehmen oder deine Zahlungsdaten zu aktualisieren, musst du daher den jeweiligen Store aufrufen, über den du das betreffende Abonnement erworben hast."
       ]
     },
     "subscription downgrading info": {
@@ -15977,9 +16059,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Unser System wird dich mit dieser Zahlungsmethode nicht mehr automatisch belasten, aber dein Abonnement wird am Ende des Abrechnungszeitraums immer noch verlängert. Wenn du dein Abonnement downgraden oder ändern möchtest, musst du dies immer noch selbst vor dem Ende des Abrechnungszeitraums tun. Wenn du außerdem vergisst, eine manuelle Zahlung vorzunehmen und die automatische Zahlung für alle Zahlungsmethoden deaktiviert ist, können wir dein Konto automatisch downgraden, was zum Verlust vieler Funktionen führt."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Unser System wird dich mit dieser Zahlungsmethode nicht mehr automatisch belasten, aber dein Abonnement wird am Ende des Abrechnungszeitraums immer noch verlängert. Wenn du dein Abonnement downgraden oder ändern möchtest, musst du dies immer noch selbst vor dem Ende des Abrechnungszeitraums tun. Wir können dich nicht automatisch downgraden, denn wenn du das Speicherkontingent des kostenlosen Plans überschreitest oder andere kostenpflichtige Funktionen nutzt, können wir Dateien, E-Mails oder andere Daten nicht automatisch für dich löschen. Wenn du die automatische Zahlung deaktivierst, denke daran, deine nächste Abonnementrechnung vor dem Fälligkeitsdatum zu bezahlen, um eine Kontosperrung zu vermeiden."
       ]
     },
     "Subscription saving": {
@@ -16625,6 +16704,9 @@
       "Are you sure?": [
         "Bist du sicher?"
       ],
+      "Are you trying to sign in?": [
+        "Versuchen Sie, sich anzumelden?"
+      ],
       "Attachments": [
         "Anhänge"
       ],
@@ -16666,6 +16748,9 @@
       ],
       "Cannot create more Booking pages": [
         "Du kannst keine weiteren Buchungsseiten erstellen."
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Carbon Copy": [
         "Kopie"
@@ -17432,6 +17517,9 @@
       ],
       "Sign out": [
         "Abmelden"
+      ],
+      "Sign-in blocked": [
+        "Anmeldung blockiert"
       ],
       "Simplify email distribution": [
         "E-Mail-Verteilung vereinfachen"

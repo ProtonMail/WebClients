@@ -2692,6 +2692,11 @@
       ],
       "Total": [
         "Ukupno"
+      ],
+      "Total for ${ cycle } month": [
+        "Ukupno za ${ cycle } mjesec",
+        "Ukupno za ${ cycle } mjeseca",
+        "Ukupno za ${ cycle } mjeseci"
       ]
     },
     "Collapsible tooltip": {
@@ -4694,6 +4699,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Iznos ispod minimuma (${ minimumAmount })."
       ],
+      "An error occurred": [
+        "Došlo je do pogreške"
+      ],
       "An error occurred while loading alias options": [
         "Dogodila se pogreška prilikom učitavanja opcija pseudonima"
       ],
@@ -4951,9 +4959,6 @@
       "No contacts found to import": [
         "Nisu pronađeni kontakti za uvoz"
       ],
-      "No drive found to import": [
-        "Nije pronađen disk za uvoz"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nije pronađena e-pošta za uvoz - korisnički račun nema pristiglu poštu"
       ],
@@ -4975,9 +4980,6 @@
         "Jedna od grupa nema kontakata: ${ noContactGroupList }",
         "Neke od grupa nemaju kontakata: ${ noContactGroupList } ",
         "Neke od grupa nemaju kontakata: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "Organizacijski ključ nije dešifriran"
       ],
       "Password is required": [
         "Lozinka je obavezna"
@@ -9592,6 +9594,9 @@
       ],
       "BTC amount": [
         "Iznos u BTC-u"
+      ],
+      "Built-in 2FA authenticator": [
+        "Ugrađeni 2FA autentifikator"
       ],
       "Calendar": [
         "Kalendar"
@@ -14701,9 +14706,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite unazaditi ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Štoviše, ako zaboravite izvršiti ručno plaćanje, a automatsko plaćanje je onemogućeno za sve načine plaćanja, možemo automatski unazaditi Vaš korisnički račun što će dovesti do gubitka mnogih značajki."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Naš sustav Vas više neće automatski teretiti koristeći ovaj način plaćanja, ali Vaša pretplata će se i dalje obnavljati na kraju ciklusa naplate. Ako želite unazaditi ili promijeniti svoju pretplatu, to i dalje morate učiniti sami prije kraja obračunskog razdoblja. Ne možemo Vas automatski unazaditi jer ako prekoračite kvotu prostora za pohranu na besplatnom planu ili koristite druge plaćene značajke, ne možemo automatski izbrisati datoteke, e-poštu ili druge podatke za Vas. Ako onemogućite automatsko plaćanje, sjetite se platiti sljedeću fakturu pretplate prije roka kako biste spriječili suspenziju korisničkog računa."
       ]
     },
     "Subscription saving": {
