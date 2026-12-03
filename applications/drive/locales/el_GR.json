@@ -773,6 +773,9 @@
       "No sensitive data": [
         "Χωρίς ευαίσθητα δεδομένα"
       ],
+      "No, it wasn't me": [
+        "Όχι, δεν ήμουν εγώ"
+      ],
       "Not now": [
         "Όχι τώρα"
       ],
@@ -935,11 +938,20 @@
       "Restore version": [
         "Επαναφορά έκδοσης"
       ],
+      "Resume import": [
+        "Συνέχιση εισαγωγής"
+      ],
+      "Resume in settings": [
+        "Συνέχιση στις ρυθμίσεις"
+      ],
       "Retry": [
         "Δοκιμάστε ξανά"
       ],
       "Retry failed items": [
         "Επανάληψη αποτυχημένων στοιχείων"
+      ],
+      "review your active sessions": [
+        "ελέγξτε τις ενεργές συνεδρίες σας"
       ],
       "Run diagnostics": [
         "Εκτέλεση διαγνωστικών"
@@ -1291,6 +1303,9 @@
       ],
       "Windows 11/10 (x64)": [
         "Windows 11/10 (x64)"
+      ],
+      "Yes, it was me": [
+        "Ναι, ήμουν εγώ"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Δεν μπορείτε να στείλετε αρχεία vCard για περισσότερες από ${ maxAttachments } επαφή",
@@ -3817,9 +3832,6 @@
       "No contacts found to import": [
         "Δεν βρέθηκαν επαφές προς εισαγωγή"
       ],
-      "No drive found to import": [
-        "Δε βρέθηκε drive για εισαγωγή"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Δεν βρέθηκαν μηνύματα προς εισαγωγή - ο λογαριασμός δεν διαθέτει εισερχόμενα"
       ],
@@ -3854,9 +3866,6 @@
       ],
       "Operation failed, try again later": [
         "Η λειτουργία απέτυχε, δοκιμάστε ξανά αργότερα"
-      ],
-      "Organization key is not decrypted": [
-        "Το κλειδί οργανισμού δεν είναι αποκρυπτογραφημένο"
       ],
       "Part of the file appears to be corrupted": [
         "Μέρος του αρχείου φαίνεται να είναι κατεστραμμένο"
@@ -4723,6 +4732,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Εφαρμογή"
+      ],
       "Contacts": [
         "Επαφές"
       ],
@@ -4746,6 +4758,9 @@
       ],
       "Security Center": [
         "Κέντρο Ασφαλείας"
+      ],
+      "Time": [
+        "Ώρα"
       ],
       "Username": [
         "Όνομα Χρήστη"
@@ -4780,6 +4795,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5272,6 +5290,10 @@
         "${ providerFoldersNumLocalized } ετικέτα βρέθηκε στο Gmail",
         "${ providerFoldersNumLocalized } ετικέτες βρέθηκαν στο Gmail"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας.",
+        "${ requestCount } νέες συνδέσεις στον ${ BRAND_NAME } λογαριασμό σας χρειάζονται την έγκρισή σας."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } από ${ providerCalendars.length } ημερολόγιο",
         "${ selectedCalendarsTotal } από ${ providerCalendars.length } ημερολόγια"
@@ -5348,6 +5370,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Εγγύηση επιστροφής χρημάτων 30 ημερών: ακυρώστε εντός 30 ημερών από την αγορά σας και επικοινωνήστε με το ${ customerSupportLink } για να λάβετε επιστροφή χρημάτων."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Μία νέα σύνδεση στον ${ BRAND_NAME } λογαριασμό σας χρειάζεται την έγκρισή σας."
+      ],
       "A new version of ${ DRIVE_APP_NAME } is available. Please reload to continue using search.": [
         "Μια νέα έκδοση του ${ DRIVE_APP_NAME } είναι διαθέσιμη. Παρακαλούμε επαναφορτώστε για να συνεχίσετε να χρησιμοποιείτε την αναζήτηση."
       ],
@@ -5362,6 +5387,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Μια ασφαλής σύνδεση είναι απαραίτητη όταν εργάζεστε εξ αποστάσεως. Ένα VPN προστατεύει εταιρικά δεδομένα από απειλές στον κυβερνοχώρο και διατηρεί την εργασία σας ιδιωτική."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Έγινε μια προσπάθεια σύνδεσης στον λογαριασμό σας ${ BRAND_NAME } χρησιμοποιώντας τον κωδικό πρόσβασής σας. Επιβεβαιώστε ότι ήσασταν εσείς για να συνεχίσετε."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Χρήστης νοείται ένας λογαριασμός συσχετισμένος με μοναδικό όνομα χρήστη, θυρίδα και πρόσωπο"
@@ -5500,6 +5528,9 @@
       ],
       "Balance from your previous subscription": [
         "Υπόλοιπο από την προηγούμενη συνδρομή σας"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Με βάση το ερώτημά σας, ένας βοηθός Τεχνητής Νοημοσύνης μπορεί να σας ζητήσει περισσότερες πληροφορίες ή να σας παράσχει μια λύση πριν σας μεταφέρει σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
       ],
       "Because ${ DRIVE_APP_NAME } is end-to-end encrypted, we cannot access or decrypt your files for you. To unlock your drive after a password reset, you must have one of the following:": [
         "Επειδή το ${ DRIVE_APP_NAME } είναι διατερματικά κρυπτογραφημένο, δεν μπορούμε να αποκρυπτογραφήσουμε και να προσπελάσουμε τα αρχεία σας για λογαριασμό σας. Για να ξεκλειδώσετε τον δίσκο σας μετά από επαναφορά κωδικού πρόσβασης, πρέπει να έχετε ένα από τα εξής:"
@@ -5929,6 +5960,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Γίνεται εισαγωγή δεδομένων από ${ fromEmail } προς ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Γίνεται εισαγωγή δεδομένων από ${ fromEmail }."
+      ],
       "In progress": [
         "Σε εξέλιξη"
       ],
@@ -6163,6 +6197,9 @@
       ],
       "No contacts added yet": [
         "Δεν έχουν προστεθεί επαφές ακόμα"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Δεν υπάρχουν διαθέσιμες λεπτομέρειες σύσκεψης ή τοποθεσίας για αυτήν τη σύνδεση. Επιβεβαιώστε μόνο εάν συνδέεστε αυτήν τη στιγμή."
       ],
       "No email address": [
         "Δεν υπάρχει διεύθυνση E-mail"
@@ -6457,6 +6494,9 @@
       "Restoring Photos... Please keep the tab open": [
         "Επαναφορά Φωτογραφιών... Κρατήστε την καρτέλα ανοιχτή"
       ],
+      "Resume or cancel your import": [
+        "Συνεχίστε ή ακυρώστε την εισαγωγή σας"
+      ],
       "Running diagnostics...": [
         "Εκτέλεση διαγνωστικών..."
       ],
@@ -6571,8 +6611,14 @@
       "Shared with you": [
         "Κοινοποιημένο σε εσάς"
       ],
+      "Sign-in approved": [
+        "Η σύνδεση εγκρίθηκε"
+      ],
       "Signature check will be ignored": [
         "Ο έλεγχος υπογραφής θα αγνοηθεί"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Επειδή κάποιος άλλος μπορεί να γνωρίζει τον κωδικό πρόσβασής σας, αλλάξτε τον τώρα και ${ reviewSessions } για να βεβαιωθείτε ότι κανένας άλλος δεν έχει πρόσβαση."
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Ορισμένες κυβερνήσεις αποκλείουν ή περιορίζουν την πρόσβαση σε ορισμένους ιστότοπους. Ένα VPN βοηθά στην παράκαμψη της λογοκρισίας, διατηρώντας παράλληλα τη δραστηριότητα και την ταυτότητά σας ιδιωτικές."
@@ -6592,11 +6638,17 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Ορισμένοι ιστότοποι και υπηρεσίες ροής αποκλείουν περιεχόμενο ανά περιοχή. Ένα VPN σάς επιτρέπει να παρακάμψετε αυτούς τους περιορισμούς και να έχετε ελεύθερη πρόσβαση στο διαδίκτυο."
       ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Κάτι πήγε στραβά και η εισαγωγή σας σταμάτησε. Μπορείτε να δοκιμάσετε να τη συνεχίσετε."
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Ξεκινήστε να το μοιράζεστε με επαφές και χρησιμοποιήστε το για ηλεκτρονικές υπηρεσίες."
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Μείνετε συνδεδεμένοι χωρίς κόπο ενεργοποιώντας τις ακόλουθες ρυθμίσεις VPN:"
+      ],
+      "Storage almost full": [
+        "Χώρος αποθήκευσης σχεδόν πλήρης"
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Υποβάλετε μια κατάθεση χρησιμοποιώντας την ακόλουθη διεύθυνση ή σαρώστε τον κωδικό QR. Η κατάθεσή σας θα εμφανιστεί στον λογαριασμό σας μετά την επιβεβαίωση."
@@ -6715,6 +6767,9 @@
       "This month": [
         "Αυτό το μήνα"
       ],
+      "This sign-in request is no longer pending": [
+        "Αυτό το αίτημα σύνδεσης δε βρίσκεται πλέον σε εκκρεμότητα"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Αυτός ο μοναδικός κωδικός μπορεί να χρησιμοποιηθεί από ιστότοπους και ISP (internet service providers) για τη σύνδεση της τοποθεσίας και του ιστορικού περιήγησής σας με τη συσκευή σας."
       ],
@@ -6826,6 +6881,9 @@
       "UnionPay logo": [
         "Λογότυπο UnionPay"
       ],
+      "Unknown app": [
+        "Άγνωστη εφαρμογή"
+      ],
       "Unknown date": [
         "Άγνωστη ημερομηνία"
       ],
@@ -6897,6 +6955,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Ο αριθμός έκδοσης αντιγράφηκε με επιτυχία στο πρόχειρο"
+      ],
+      "View request": [
+        "Προβολή αίτησης"
       ],
       "Visa Secure logo": [
         "λογότυπο Visa Secure"
@@ -7276,6 +7337,9 @@
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Το προγραμματισμένο πλάνο σας ξεκινά από ${ renewalTime } και θα ανανεώνεται αυτόματα κάθε μήνα."
       ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Ο αποθηκευτικός σας χώρος είναι σχεδόν γεμάτος, γι' αυτό διακόψαμε την εισαγωγή δεδομένων ώστε να υπάρχει χώρος για νέα μηνύματα ηλεκτρονικού ταχυδρομείου. Μπορείτε, ωστόσο, να τη συνεχίσετε μέσω των ρυθμίσεων ή να αναβαθμίσετε το πλάνο σας για να αποκτήσετε περισσότερο αποθηκευτικό χώρο."
+      ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Η συνδρομή σας θα ανανεωθεί αυτόματα στις ${ renewalTime }."
       ],
@@ -7492,6 +7556,9 @@
       ],
       "BTC amount": [
         "Ποσό BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Ενσωματωμένη εφαρμογή ταυτοποίησης 2FA"
       ],
       "Calendar": [
         "Ημερολόγιο"
@@ -7784,6 +7851,9 @@
       ],
       "Last name": [
         "Επώνυμο"
+      ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
       ],
       "Location": [
         "Τοποθεσία"
@@ -8363,11 +8433,13 @@
       "5x Plus usage": [
         "5 φορές περισσότερη χρήση"
       ],
-      "API access, with ${ credit } a month credit": [
-        "Πρόσβαση σε API, με πίστωση ${ credit } ανά μήνα"
+      "API access, with ${ credits } credit a month": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις τον μήνα"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "Πρόσβαση σε API, με πίστωση ${ credit } ανά μήνα για κάθε χρήστη"
+      "API access, with ${ credits } credit a month per user": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση ανά χρήστη τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις ανά χρήστη τον μήνα"
       ],
       "Everything in Basic, and:": [
         "Τα πάντα στο Basic, και:"
@@ -9219,6 +9291,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Απεριόριστοι φάκελοι, ετικέτες και φίλτρα"
+      ],
+      "Unlimited items": [
+        "Απεριόριστα στοιχεία"
       ],
       "Unlimited labels": [
         "Απεριόριστες ετικέτες"
@@ -10675,6 +10750,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Κάτι πήγε στραβά. Η επαλήθευση του ${ IDEAL_WERO_BRAND_NAME } απέτυχε."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Κάτι πήγε στραβά. Η επαλήθευση του Google Pay απέτυχε."
       ]
@@ -11765,6 +11843,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Για το Apple App Store: συνδεθείτε στον λογαριασμό σας στο Apple App Store και, στη συνέχεια, επιλέξτε ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Για το Google Play: συνδεθείτε στον λογαριασμό σας στο Play Store και, στη συνέχεια, πατήστε ${ subscriptions }."
+      ],
       "Got it": [
         "Το κατάλαβα"
       ],
@@ -11777,6 +11861,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Διαχείριση της συνδρομής σας στο ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Διαχειριστείτε τις συνδρομές σας στο Google Play και στο Apple App Store"
+      ],
       "Subscriptions": [
         "Συνδρομές"
       ],
@@ -11785,6 +11872,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Το πλάνο σας αγοράστηκε χρησιμοποιώντας μια εφαρμογή iOS. Επομένως, για να κάνετε αλλαγές στο πλάνο σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Τα πλάνα σας αγοράστηκαν μέσω των εφαρμογών για Android και iOS. Επομένως, για να κάνετε αλλαγές στα πλάνα σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο κατάστημα που χρησιμοποιήσατε για το κάθε πλάνο."
       ]
     },
     "subscription downgrading info": {
@@ -12118,9 +12208,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Το σύστημά μας δεν θα σας χρεώνει πλέον αυτόματα χρησιμοποιώντας αυτόν τον τρόπο πληρωμής, αλλά η συνδρομή σας θα εξακολουθεί να ανανεώνεται στο τέλος του κύκλου χρέωσης. Εάν θέλετε να υποβαθμίσετε ή να αλλάξετε τη συνδρομή σας, πρέπει να το κάνετε μόνοι σας πριν από το τέλος της περιόδου χρέωσης. Επιπλέον, εάν ξεχάσετε να πραγματοποιήσετε μια μη αυτόματη πληρωμή και η αυτόματη πληρωμή είναι απενεργοποιημένη για όλους τους τρόπους πληρωμής, ενδέχεται να υποβαθμίσουμε αυτόματα τον λογαριασμό σας, γεγονός που θα οδηγήσει στην απώλεια πολλών δυνατοτήτων."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Το σύστημά μας δεν θα σας χρεώνει πλέον αυτόματα χρησιμοποιώντας αυτόν τον τρόπο πληρωμής, αλλά η συνδρομή σας θα εξακολουθεί να ανανεώνεται στο τέλος του κύκλου χρέωσης. Εάν θέλετε να υποβαθμίσετε ή να αλλάξετε τη συνδρομή σας, πρέπει να το κάνετε μόνοι σας πριν από το τέλος της περιόδου χρέωσης. Δεν μπορούμε να σας υποβαθμίσουμε αυτόματα, επειδή εάν υπερβαίνετε το όριο χώρου αποθήκευσης δωρεάν πλάνου ή χρησιμοποιείτε άλλες δυνατότητες επί πληρωμή, δεν μπορούμε να διαγράψουμε αυτόματα αρχεία, email ή άλλα δεδομένα για εσάς. Εάν απενεργοποιήσετε την αυτόματη πληρωμή, θυμηθείτε να πληρώσετε το επόμενο τιμολόγιο συνδρομής πριν από την ημερομηνία λήξης, για να αποτρέψετε την αναστολή λογαριασμού."
       ]
     },
     "Subscription saving": {
@@ -12492,6 +12579,9 @@
       ],
       "Are you sure?": [
         "Είστε σίγουρος/η;"
+      ],
+      "Are you trying to sign in?": [
+        "Προσπαθείτε να συνδεθείτε;"
       ],
       "Auto-deletion is active": [
         "Η αυτόματη διαγραφή είναι ενεργή"
@@ -13201,6 +13291,9 @@
       "Sign out": [
         "Αποσύνδεση"
       ],
+      "Sign-in blocked": [
+        "Η σύνδεση αποκλείστηκε"
+      ],
       "Simplify email distribution": [
         "Απλοποιήστε τη διανομή μηνυμάτων ηλεκτρονικού ταχυδρομείου"
       ],
@@ -13437,6 +13530,12 @@
       ],
       "Your import is in progress": [
         "Η εισαγωγή σας βρίσκεται σε εξέλιξη."
+      ],
+      "Your import is paused": [
+        "Η εισαγωγή σας έχει τεθεί σε παύση"
+      ],
+      "Your import is paused to save space": [
+        "Η εισαγωγή σας έχει τεθεί σε παύση για εξοικονόμηση χώρου"
       ],
       "Your import was interrupted": [
         "Η εισαγωγή σας διακόπηκε"

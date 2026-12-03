@@ -1077,8 +1077,16 @@
         "${ users } n useqdac",
         "${ users } n yiseqdacen"
       ],
+      "Subtotal for ${ cycle } month": [
+        "Asemday amẓerreg i ${ cycle } wayyur",
+        "Asemday amẓerreg i ${ cycle } wayyuren"
+      ],
       "Total": [
         "Asemday"
+      ],
+      "Total for ${ cycle } month": [
+        "Asemday i ${ cycle } wayyur",
+        "Asemday i ${ cycle } wayyuren"
       ]
     },
     "Collapsible tooltip": {
@@ -2262,9 +2270,6 @@
       "One of the groups has no contacts: ${ noContactGroupList }": [
         "Yiwen seg yigrawen ulac ɣur-s inermisen: ${ noContactGroupList }",
         "Kra n yigrawen ulac ɣur-s inermisen: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "Tasarut n tuddsa ur s-yekkis ara uwgelhen"
       ],
       "Password is required": [
         "Awal uffir yettwasra"

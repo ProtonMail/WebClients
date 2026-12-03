@@ -3371,9 +3371,6 @@
       "No contacts found to import": [
         "Nebyly nalezeny žádné kontakty k importu"
       ],
-      "No drive found to import": [
-        "Nebyl nalezen žádný disk k importu"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Nebyly nalezeny žádné e-maily k importu - účet nemá složku Doručená pošta"
       ],
@@ -3397,9 +3394,6 @@
         "Některé skupiny neobsahují žádné kontakty: ${ noContactGroupList } ",
         "Některé skupiny neobsahují žádné kontakty: ${ noContactGroupList } ",
         "Některé skupiny neobsahují žádné kontakty: ${ noContactGroupList } "
-      ],
-      "Organization key is not decrypted": [
-        "Klíč organizace není dešifrován"
       ],
       "Password is required": [
         "Heslo je povinná položka"
@@ -6188,6 +6182,9 @@
       ],
       "BTC amount": [
         "Částka BTC"
+      ],
+      "Built-in 2FA authenticator": [
+        "Vestavěné 2FA ověřování"
       ],
       "Calendar": [
         "Kalendář"
@@ -10347,9 +10344,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Náš systém vám již nebude automaticky strhávat peníze pomocí této platební metody, ale i tak bude vaše přeplatné na konci zúčtovacího období obnovováno. Pokud chcete předplatné snížit nebo změnit, musíte tak učinit sami před koncem zúčtovacího období. Pokud navíc zapomenete provést platbu ručně a automatická platba je pro všechny platební metody zakázána, můžeme váš účet automaticky snížit, což povede ke ztrátě mnoha funkcí."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Náš systém vám již nebude automaticky strhávat peníze pomocí této platební metody, ale i tak bude vaše přeplatné na konci zúčtovacího období obnovováno. Pokud chcete předplatné snížit nebo změnit, musíte tak učinit sami před koncem zúčtovacího období. Nemůžeme vám tarif automaticky snížit, protože pokud překročíte kvótu úložiště bezplatného tarifu nebo používáte jiné placené funkce, nemůžeme za vás automaticky mazat soubory, e-maily nebo jiná data. Pokud zakážete automatickou platbu, nezapomeňte zaplatit příští fakturu za předplatné před datem splatnosti, abyste zabránili pozastavení účtu."
       ]
     },
     "Subscription saving": {

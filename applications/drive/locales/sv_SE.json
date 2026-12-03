@@ -773,6 +773,9 @@
       "No sensitive data": [
         "Ingen känslig data"
       ],
+      "No, it wasn't me": [
+        "Nej, det var inte jag"
+      ],
       "Not now": [
         "Inte nu"
       ],
@@ -935,11 +938,20 @@
       "Restore version": [
         "Återställ version"
       ],
+      "Resume import": [
+        "Återuppta import"
+      ],
+      "Resume in settings": [
+        "Återuppta i inställningar"
+      ],
       "Retry": [
         "Försök igen"
       ],
       "Retry failed items": [
         "Försök med misslyckade objekt igen"
+      ],
+      "review your active sessions": [
+        "granska dina aktiva sessioner"
       ],
       "Run diagnostics": [
         "Kör diagnostik"
@@ -1291,6 +1303,9 @@
       ],
       "Windows 11/10 (x64)": [
         "Windows 11/10 (x64)"
+      ],
+      "Yes, it was me": [
+        "Ja, det var jag"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Du kan inte skicka vCard-filer med fler än ${ maxAttachments } kontakter",
@@ -3817,9 +3832,6 @@
       "No contacts found to import": [
         "Inga kontakter hittades att importera"
       ],
-      "No drive found to import": [
-        "Ingen drive hittades att importera"
-      ],
       "No emails found to import - the account does not have an inbox": [
         "Inga e-postmeddelanden hittades att importera - kontot har ingen inkorg"
       ],
@@ -3854,9 +3866,6 @@
       ],
       "Operation failed, try again later": [
         "Åtgärd misslyckades, försök igen senare"
-      ],
-      "Organization key is not decrypted": [
-        "Organisationsnyckel är inte dekrypterad"
       ],
       "Part of the file appears to be corrupted": [
         "Del av filen verkar vara skadad"
@@ -4625,6 +4634,9 @@
       ],
       "Still waiting?": [
         "Väntar du fortfarande?"
+      ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -4720,6 +4732,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Contacts": [
         "Kontakter"
       ],
@@ -4743,6 +4758,9 @@
       ],
       "Security Center": [
         "Säkerhetscenter"
+      ],
+      "Time": [
+        "Tid"
       ],
       "Username": [
         "Användarnamn"
@@ -4777,6 +4795,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5269,6 +5290,10 @@
         "${ providerFoldersNumLocalized } etikett hittades i Gmail",
         "${ providerFoldersNumLocalized } etiketter hittades i Gmail"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande.",
+        "${ requestCount } nya inloggningar till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } av ${ providerCalendars.length } kalender",
         "${ selectedCalendarsTotal } av ${ providerCalendars.length } kalendrar"
@@ -5345,6 +5370,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30 dagars pengarna-tillbaka-garanti: avbryt inom 30 dagar efter ditt köp och kontakta vår ${ customerSupportLink }för att få en återbetalning."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "En ny inloggning till ditt ${ BRAND_NAME }-konto kräver ditt godkännande."
+      ],
       "A new version of ${ DRIVE_APP_NAME } is available. Please reload to continue using search.": [
         "En ny version av ${ DRIVE_APP_NAME } är tillgänglig. Ladda om för att fortsätta använda sök."
       ],
@@ -5359,6 +5387,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "En säker anslutning är avgörande när du arbetar på distans. Ett VPN skyddar företagsdata från cyberhot och håller ditt arbete privat."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Ett inloggningsförsök till ditt ${ BRAND_NAME }-konto gjordes med ditt lösenord. Bekräfta att det var du för att fortsätta."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En användare är ett konto som är associerat till ett enda användarnamn, brevlåda och person"
@@ -5926,6 +5957,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importerar din data från ${ fromEmail } till ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importerar din data från ${ fromEmail }."
+      ],
       "In progress": [
         "Pågår"
       ],
@@ -6160,6 +6194,9 @@
       ],
       "No contacts added yet": [
         "Inga kontakter tillagda ännu"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Det finns inga uppgifter om enhet eller plats för denna inloggning. Bekräfta endast om det är du som loggar in just nu."
       ],
       "No email address": [
         "Ingen e-postadress"
@@ -6454,6 +6491,9 @@
       "Restoring Photos... Please keep the tab open": [
         "Återställer foton ... Håll fliken öppen"
       ],
+      "Resume or cancel your import": [
+        "Återuppta eller avbryt din import"
+      ],
       "Running diagnostics...": [
         "Kör diagnostik …"
       ],
@@ -6568,8 +6608,14 @@
       "Shared with you": [
         "Delat med dig"
       ],
+      "Sign-in approved": [
+        "Inloggning godkänd"
+      ],
       "Signature check will be ignored": [
         "Signaturkontroll kommer att ignoreras"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Eftersom någon annan kan känna till ditt lösenord bör du byta det nu och ${ reviewSessions } för att säkerställa att ingen annan har åtkomst."
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Vissa regeringar blockerar eller begränsar åtkomsten till vissa webbplatser. Ett VPN hjälper dig att kringgå censur samtidigt som din aktivitet och identitet förblir privat."
@@ -6589,11 +6635,17 @@
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Vissa webbplatser och streamingtjänster blockerar innehåll efter region. Med ett VPN kan du kringgå dessa begränsningar och få fri tillgång till internet."
       ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Något gick fel och din import avbröts. Du kan försöka återuppta den."
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Börja dela den med kontakter och använd den för onlinetjänster."
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Håll dig ansluten utan ansträngning genom att aktivera följande VPN-inställningar:"
+      ],
+      "Storage almost full": [
+        "Lagringsutrymme nästan fullt"
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Skicka in en insättning med följande adress eller skanna QR-koden. Din insättning kommer att återspeglas på ditt konto efter bekräftelse."
@@ -6712,6 +6764,9 @@
       "This month": [
         "Denna månad"
       ],
+      "This sign-in request is no longer pending": [
+        "Denna inloggningsförfrågan är inte längre väntande"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Denna unika kod kan användas av webbplatser och ISP:er (internetleverantörer) för att koppla din plats och surfhistorik till din enhet"
       ],
@@ -6823,6 +6878,9 @@
       "UnionPay logo": [
         "UnionPay-logga"
       ],
+      "Unknown app": [
+        "Okänd app"
+      ],
       "Unknown date": [
         "Okänt datum"
       ],
@@ -6894,6 +6952,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Versionsnummer kopierat till urklipp"
+      ],
+      "View request": [
+        "Visa förfrågan"
       ],
       "Visa Secure logo": [
         "Logga för Visa Secure"
@@ -7273,6 +7334,9 @@
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Ditt schemalagda paket startar den ${ renewalTime } och kommer förnyas automatiskt varje månad."
       ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Ditt lagringsutrymme är nästan fullt, så vi har pausat din import för att ge plats åt nya e-postmeddelanden. Du kan ändå återuppta den via inställningarna, eller uppgradera för att få mer lagringsutrymme."
+      ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Din prenumeration kommer förnyas automatiskt den ${ renewalTime }."
       ],
@@ -7489,6 +7553,9 @@
       ],
       "BTC amount": [
         "BTC-belopp"
+      ],
+      "Built-in 2FA authenticator": [
+        "Inbyggd 2FA-autentiserare"
       ],
       "Calendar": [
         "Kalender"
@@ -7781,6 +7848,9 @@
       ],
       "Last name": [
         "Efternamn"
+      ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
       ],
       "Location": [
         "Plats"
@@ -8360,11 +8430,13 @@
       "5x Plus usage": [
         "5x Plus användning"
       ],
-      "API access, with ${ credit } a month credit": [
-        "API tillgång, med ${ credit } en månads kredit"
+      "API access, with ${ credits } credit a month": [
+        "API-åtkomst, med ${ credits } kredit i månaden",
+        "API-åtkomst, med ${ credits } krediter i månaden"
       ],
-      "API access, with ${ credit } a month credit per user": [
-        "API tillgång, med ${ credit } en månads kredit per användare"
+      "API access, with ${ credits } credit a month per user": [
+        "API-åtkomst, med ${ credits } krediter per månad och användare",
+        "API-åtkomst, med ${ credits } krediter per månad och användare"
       ],
       "Everything in Basic, and:": [
         "Allt i Gratis, och:"
@@ -9273,6 +9345,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Obegränsade mappar, etiketter och filter"
+      ],
+      "Unlimited items": [
+        "Obegränsade objekt"
       ],
       "Unlimited labels": [
         "Obegränsade etiketter"
@@ -10735,6 +10810,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Något gick fel. Verifiering av ${ IDEAL_WERO_BRAND_NAME } misslyckandes."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Något gick fel. Google Pay-verifiering misslyckades."
       ]
@@ -11825,6 +11903,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "För Apple App Store: logga in på ditt Apple App Store-konto och välj sedan ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "För Google Play: logga in på ditt Play Store-konto och tryck sedan på ${ subscriptions }."
+      ],
       "Got it": [
         "Förstått"
       ],
@@ -11837,6 +11921,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Hantera din prenumeration på ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Hantera dina prenumerationer på Google Play och Apple App Store"
+      ],
       "Subscriptions": [
         "Prenumeration"
       ],
@@ -11845,6 +11932,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Ditt paket köptes med en iOS-app. Så för att göra ändringar i ditt paket eller uppdatera dina betalningsuppgifter måste du gå till Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Dina paket köptes via apparna för Android och iOS. För att göra ändringar i dina paket eller uppdatera dina betalningsuppgifter behöver du därför gå till den butik som användes för respektive paket."
       ]
     },
     "subscription downgrading info": {
@@ -12178,9 +12268,6 @@
       ],
       "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. Furthermore, if you forget to make a manual payment and auto-pay is disabled for all payment methods, we may auto-downgrade your account which will lead to the loss of many features.": [
         "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande förnyas i slutet av faktureringsperioden. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Dessutom, om du glömmer att göra en manuell betalning och automatisk betalning är inaktiverad för alla betalningsmetoder, kan vi automatiskt nedgradera ditt konto vilket kommer att leda till förlust av många funktioner."
-      ],
-      "Our system will no longer auto-charge you using this payment method, but your subscription will still renew at the end of the billing cycle. If you want to downgrade or change your subscription, you still need to do that yourself before the end of the billing period. We cannot auto-downgrade you because if you are over free plan storage quota or using other paid features, we cannot auto delete files, emails, or other data for you. If you disable automatic payment, remember to pay your next subscription invoice before the due date to prevent account suspension.": [
-        "Vårt system kommer inte längre att debitera dig automatiskt med denna betalningsmetod, men din prenumeration kommer fortfarande förnyas i slutet av faktureringsperioden. Om du vill nedgradera eller ändra din prenumeration måste du fortfarande göra det själv innan faktureringsperiodens slut. Vi kan inte automatiskt nedgradera dig eftersom om du överskrider den kostnadsfria lagringskvoten eller använder andra betalda funktioner. Vi kan inte automatiskt ta bort filer, e-postmeddelanden eller annan data åt dig. Om du inaktiverar automatisk betalning, kom ihåg att betala din nästa prenumerationsfaktura före förfallodagen för att förhindra kontoavstängning."
       ]
     },
     "Subscription saving": {
@@ -12552,6 +12639,9 @@
       ],
       "Are you sure?": [
         "Är du säker?"
+      ],
+      "Are you trying to sign in?": [
+        "Försöker du logga in?"
       ],
       "Auto-deletion is active": [
         "Automatisk borttagning är aktivt"
@@ -13261,6 +13351,9 @@
       "Sign out": [
         "Logga ut"
       ],
+      "Sign-in blocked": [
+        "Inloggning blockerad"
+      ],
       "Simplify email distribution": [
         "Förenkla distribution av e-post"
       ],
@@ -13497,6 +13590,12 @@
       ],
       "Your import is in progress": [
         "Din import pågår"
+      ],
+      "Your import is paused": [
+        "Din import är pausad"
+      ],
+      "Your import is paused to save space": [
+        "Din import har pausats för att spara utrymme"
       ],
       "Your import was interrupted": [
         "Din import avbröts"
