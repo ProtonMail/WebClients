@@ -56,6 +56,12 @@
       "Center align": [
         "Allinea al centro"
       ],
+      "characters": [
+        "caratteri"
+      ],
+      "characters out of": [
+        "caratteri senza"
+      ],
       "Check List": [
         "Elenco di controllo"
       ],
@@ -124,6 +130,9 @@
       ],
       "Fit table to page width": [
         "Adatta la tabella alla larghezza della pagina"
+      ],
+      "Got it": [
+        "Ho capito"
       ],
       "Header column": [
         "Colonna di intestazione"
@@ -247,6 +256,12 @@
       ],
       "Undo": [
         "Annulla"
+      ],
+      "words": [
+        "parole"
+      ],
+      "words out of": [
+        "parole senza"
       ]
     },
     "color": {
@@ -447,6 +462,9 @@
       "New": [
         "Nuovo"
       ],
+      "New in Docs": [
+        "Cosa c'è di nuovo in Docs"
+      ],
       "No comments": [
         "Nessun commento"
       ],
@@ -482,6 +500,9 @@
       ],
       "Viewing": [
         "Visualizzazione"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Scrivi x² e H₂O, oppure inizia una nuova pagina in qualsiasi punto. Li trovi sotto ⋮ nella barra degli strumenti."
       ],
       "You cannot undo this action.": [
         "Non puoi annullare questa azione."
@@ -1720,6 +1741,9 @@
       "Conditional formatting": [
         "Formattazione condizionale"
       ],
+      "Convert to table": [
+        "Converti in tabella"
+      ],
       "Font size": [
         "Dimensione del carattere"
       ],
@@ -1731,9 +1755,6 @@
       ],
       "Strikethrough": [
         "Barrato"
-      ],
-      "Table formatting": [
-        "Formattazione tabella"
       ],
       "Text": [
         "Testo"
@@ -2636,14 +2657,14 @@
       ]
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
-      "Add another named range": [
-        "Aggiungi un altro intervallo denominato"
-      ],
       "Add another range": [
         "Aggiungi un altro intervallo"
       ],
-      "Add named range": [
-        "Aggiungi intervallo denominato"
+      "Add another rule": [
+        "Aggiungi un'altra regola"
+      ],
+      "Add rule": [
+        "Aggiungi regola"
       ],
       "Allow blanks": [
         "Consenti vuoti"
@@ -2760,6 +2781,28 @@
         "Titolo tabella"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Stile tabella"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Blu"
+      ],
+      "Green": [
+        "Verde"
+      ],
+      "Grey": [
+        "Grigio"
+      ],
+      "Orange": [
+        "Arancione"
+      ],
+      "Plain": [
+        "Semplice"
+      ]
+    },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
         "1 Colonna"
@@ -2792,6 +2835,9 @@
       ],
       "Outline": [
         "Struttura"
+      ],
+      "Superscript, subscript and page breaks": [
+        "Apice, pedice e interruzioni di pagina"
       ]
     },
     "Warning": {

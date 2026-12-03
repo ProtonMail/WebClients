@@ -56,6 +56,12 @@
       "Center align": [
         "Centralizar"
       ],
+      "characters": [
+        "caracteres"
+      ],
+      "characters out of": [
+        "caracteres de"
+      ],
       "Check List": [
         "Lista de verificação"
       ],
@@ -124,6 +130,9 @@
       ],
       "Fit table to page width": [
         "Ajustar a tabela na largura da página"
+      ],
+      "Got it": [
+        "Entendi"
       ],
       "Header column": [
         "Coluna de cabeçalho"
@@ -247,6 +256,12 @@
       ],
       "Undo": [
         "Desfazer"
+      ],
+      "words": [
+        "palavras"
+      ],
+      "words out of": [
+        "palavras de"
       ]
     },
     "color": {
@@ -447,6 +462,9 @@
       "New": [
         "Novo"
       ],
+      "New in Docs": [
+        "Novidades no Docs"
+      ],
       "No comments": [
         "Nenhum comentário"
       ],
@@ -482,6 +500,9 @@
       ],
       "Viewing": [
         "Visualizar"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Escreva x² e H₂O ou inicie uma nova página em qualquer lugar. Encontre essas opções em ⋮ na barra de ferramentas."
       ],
       "You cannot undo this action.": [
         "Você não pode desfazer está ação."
@@ -1720,6 +1741,9 @@
       "Conditional formatting": [
         "Formatação condicional"
       ],
+      "Convert to table": [
+        "Converter para tabela"
+      ],
       "Font size": [
         "Tamanho da fonte"
       ],
@@ -1731,9 +1755,6 @@
       ],
       "Strikethrough": [
         "Tachado"
-      ],
-      "Table formatting": [
-        "Formatação da tabela"
       ],
       "Text": [
         "Texto"
@@ -2207,6 +2228,11 @@
         "mais linhas na parte inferior"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Algumas imagens não puderam ser coladas. Copie a própria imagem ou baixe-a e cole o arquivo."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Aplicar"
@@ -2283,11 +2309,20 @@
       "Count": [
         "Contagem"
       ],
+      "Count numbers": [
+        "Contar números"
+      ],
+      "Detach from selection": [
+        "Desvincular da seleção"
+      ],
       "Max": [
         "Max"
       ],
       "Min": [
         "Min"
+      ],
+      "Pin by the selection": [
+        "Fixado por seleção"
       ],
       "Selection summary": [
         "Resumo da seleção"
@@ -2445,6 +2480,9 @@
       ],
       "Name": [
         "Nome"
+      ],
+      "Parent labels": [
+        "Etiquetas principais"
       ],
       "Range": [
         "Intervalo"
@@ -2619,14 +2657,14 @@
       ]
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
-      "Add another named range": [
-        "Adicionar outro intervalo nomeado"
-      ],
       "Add another range": [
         "Adicionar outro intervalo"
       ],
-      "Add named range": [
-        "Adicionar intervalo nomeado"
+      "Add another rule": [
+        "Adicionar outra regra"
+      ],
+      "Add rule": [
+        "Adicionar regras"
       ],
       "Allow blanks": [
         "Permitir em branco"
@@ -2743,6 +2781,28 @@
         "Título da tabela"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Estilo da tabela"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Azul"
+      ],
+      "Green": [
+        "Verde"
+      ],
+      "Grey": [
+        "Cinza"
+      ],
+      "Orange": [
+        "Laranja"
+      ],
+      "Plain": [
+        "Plano"
+      ]
+    },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
         "1 coluna"
@@ -2775,6 +2835,9 @@
       ],
       "Outline": [
         "Esquema"
+      ],
+      "Superscript, subscript and page breaks": [
+        "Sobrescrito, subscrito e quebras de página"
       ]
     },
     "Warning": {

@@ -56,6 +56,12 @@
       "Center align": [
         "Ortaya hizala"
       ],
+      "characters": [
+        "karakter"
+      ],
+      "characters out of": [
+        "karakter toplam"
+      ],
       "Check List": [
         "Kontrol listesi"
       ],
@@ -124,6 +130,9 @@
       ],
       "Fit table to page width": [
         "Tabloyu sayfa genişliğine sığdır"
+      ],
+      "Got it": [
+        "Anladım"
       ],
       "Header column": [
         "Başlık sütunu"
@@ -247,6 +256,12 @@
       ],
       "Undo": [
         "Geri al"
+      ],
+      "words": [
+        "sözcük"
+      ],
+      "words out of": [
+        "sözcük toplam"
       ]
     },
     "color": {
@@ -447,6 +462,9 @@
       "New": [
         "Yeni"
       ],
+      "New in Docs": [
+        "Docs'taki Yenilikler"
+      ],
       "No comments": [
         "Herhangi bir yorum yok"
       ],
@@ -482,6 +500,9 @@
       ],
       "Viewing": [
         "Görüntüleme"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "x² ve H₂O yazın ya da istediğiniz bir yerde yeni sayfa açın. Bunları araç çubuğundaki ⋮ simgesinin altında bulabilirsiniz."
       ],
       "You cannot undo this action.": [
         "Bu işlemi geri alamazsınız."
@@ -1720,6 +1741,9 @@
       "Conditional formatting": [
         "Koşullu biçimlendirme"
       ],
+      "Convert to table": [
+        "Tabloya dönüştür"
+      ],
       "Font size": [
         "Yazı boyutu"
       ],
@@ -1731,9 +1755,6 @@
       ],
       "Strikethrough": [
         "Üzeri çizili"
-      ],
-      "Table formatting": [
-        "Tablo biçimlendirmesi"
       ],
       "Text": [
         "Yazı"
@@ -2636,14 +2657,14 @@
       ]
     },
     "sheets_2025:Spreadsheet sidebar data validation dialog": {
-      "Add another named range": [
-        "Başka bir adlandırılmış aralık ekle"
-      ],
       "Add another range": [
         "Başka bir aralık ekle"
       ],
-      "Add named range": [
-        "Adlandırılmış aralık ekle"
+      "Add another rule": [
+        "Başka bir kural ekle"
+      ],
+      "Add rule": [
+        "Kural ekle"
       ],
       "Allow blanks": [
         "Boşluklara izin ver"
@@ -2760,6 +2781,28 @@
         "Tablo başlığı"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Tablo stili"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Mavi"
+      ],
+      "Green": [
+        "Yeşil"
+      ],
+      "Grey": [
+        "Gri"
+      ],
+      "Orange": [
+        "Turuncu"
+      ],
+      "Plain": [
+        "Düz"
+      ]
+    },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
         "1 sütun"
@@ -2792,6 +2835,9 @@
       ],
       "Outline": [
         "Özet"
+      ],
+      "Superscript, subscript and page breaks": [
+        "Üsttakı, alt simge ve sayfa sonları"
       ]
     },
     "Warning": {
