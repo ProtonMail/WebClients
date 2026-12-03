@@ -5,6 +5,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { PLANS } from '@proton/payments/core/constants';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
+import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
@@ -28,13 +29,17 @@ vi.mock('../../../../components/link/SettingsLink', () => ({
     default: ({ path, children }: { path: string; children: string }) => <a href={path}>{children}</a>,
 }));
 
-const renderCheckoutParams = (plans: (PLANS | Subscription)[]) => {
-    vi.mocked(useUser).mockReturnValue([buildUser(), false]);
-    vi.mocked(useAllSubscriptions).mockReturnValue([
+const renderButton = (subscriptions: Subscription[], user: UserModel = buildUser()) => {
+    vi.mocked(useUser).mockReturnValue([user, false]);
+    vi.mocked(useAllSubscriptions).mockReturnValue([subscriptions, false]);
+    return render(<LumoUpdateSubscriptionButton />);
+};
+
+const renderCheckoutParams = (plans: (PLANS | Subscription)[], user?: UserModel) => {
+    renderButton(
         plans.map((plan) => (typeof plan === 'string' ? buildSubscription(plan) : plan)),
-        false,
-    ]);
-    render(<LumoUpdateSubscriptionButton />);
+        user
+    );
 
     const href = screen.getByRole('link', { name: 'Add to your subscription' }).getAttribute('href') ?? '';
     const [pathname, search] = href.split('?');
@@ -69,19 +74,25 @@ describe('LumoUpdateSubscriptionButton', () => {
         });
     });
 
-    it('falls back to the first subscription when none supports the addon', () => {
-        expect(renderCheckoutParams([PLANS.VISIONARY])).toEqual({
-            pathname: '/dashboard',
-            plan: 'visionary2022',
-            target: 'checkout',
+    it('opens the plan selection for a free organization', () => {
+        expect(renderCheckoutParams([], buildUser({ isFree: true, Subscribed: 0 }))).toEqual({
+            pathname: '/upgrade',
+            plan: null,
+            target: null,
         });
     });
 
-    it('falls back to Unlimited without readable subscriptions', () => {
-        expect(renderCheckoutParams([])).toEqual({
-            pathname: '/dashboard',
-            plan: PLANS.BUNDLE,
-            target: 'checkout',
-        });
+    it.each([
+        ['Visionary, which has no Lumo add-on', [buildSubscription(PLANS.VISIONARY)]],
+        ['Workspace Premium, which has no Lumo add-on', [buildSubscription(PLANS.BUNDLE_BIZ_2025)]],
+        [
+            'Mail Professional bought in the App Store',
+            [buildSubscription(PLANS.MAIL_PRO, { External: SubscriptionPlatform.iOS })],
+        ],
+        ['no readable subscription', []],
+    ])('renders nothing for a paid organization with %s', (_, subscriptions) => {
+        const { container } = renderButton(subscriptions);
+
+        expect(container).toBeEmptyDOMElement();
     });
 });
