@@ -28,6 +28,55 @@ const mailVolume: ColumnSeries[] = [
 
 const SPIKE = sent.indexOf(Math.max(...sent));
 
+const SEATS = [8, 8, 9, 9, 9, 11, 11, 12, 12, 12, 12, 14, 14, 13, 13, 15, 15, 15, 16, 16, 18, 18, 17, 17, 19];
+
+/** A month of allocated seats, the readings stopping five days before its end, with their running average. */
+const seats = days.map((_label, index) => SEATS[index] ?? 0);
+const averageSeats = days.map((_label, index) =>
+    index < SEATS.length ? SEATS.slice(0, index + 1).reduce((sum, value) => sum + value, 0) / (index + 1) : null
+);
+
+const apiTokens = [
+    4200, 3900, 5100, 4800, 1200, 900, 5600, 6100, 5900, 6400, 6000, 1500, 1100, 6800, 7200, 6900, 7500, 7100, 1800,
+    1300, 7800, 8100, 7700, 8400, 8000, 2000, 1600, 8600, 9100, 8800,
+];
+
+/** Input and output tokens per source: each source in its own colour, its output in the lighter shade. */
+const tokenUsage: ColumnSeries[] = [
+    { name: 'API input', values: apiTokens, fill: 'primary' },
+    { name: 'API output', values: apiTokens.map((value) => Math.round(value * 0.4)), fill: 'primary', light: true },
+    { name: 'Chat input', values: apiTokens.map((value) => Math.round(value * 0.3)), fill: 'warning' },
+    {
+        name: 'Chat output',
+        values: apiTokens.map((value) => Math.round(value * 0.15)),
+        fill: 'warning',
+        light: true,
+    },
+];
+
+const price = [
+    182.1, 183.4, 182.9, 184.2, 185.6, 185.1, 186.8, 186.2, 187.9, 189.3, 188.7, 190.2, 191.8, 191.1, 192.6, 194.1,
+    193.4, 195.2, 196.8, 196.1, 197.5, 199.2, 198.4, 200.1, 201.7, 201.2, 202.9, 204.4, 203.8, 205.6,
+];
+
+const volume = [
+    52, 48, 61, 45, 70, 39, 58, 44, 66, 73, 41, 55, 80, 47, 62, 68, 43, 71, 76, 49, 57, 83, 46, 64, 79, 51, 60, 85, 53,
+    72,
+].map((millions) => millions * 1_000_000);
+
+const formatDollars = (value: number) => `${value.toFixed(0)}`;
+
+const TooltipCard = ({ title, rows }: { title: string; rows: { name: string; value: string }[] }) => (
+    <div className="bg-norm border border-weak rounded-lg shadow-norm px-3 py-2 text-sm">
+        <p className="m-0 mb-1 text-semibold">{title}</p>
+        {rows.map(({ name, value }) => (
+            <p key={name} className="m-0 color-weak">
+                {name}: <span className="color-norm">{value}</span>
+            </p>
+        ))}
+    </div>
+);
+
 const everySeventhDay = (label: string, index: number) => (index % 7 === 0 ? label : '');
 
 const formatEmails = (value: number) => `${value.toLocaleString('en-US')} emails`;
@@ -60,7 +109,7 @@ const meta: Meta<typeof VerticalBarChart> = {
         transformTooltipValue: formatEmails,
     },
     argTypes: {
-        highlightFill: { control: 'select', options: ['primary', 'danger', 'warning', 'success', 'info'] },
+        highlightFill: { control: 'select', options: ['primary', 'danger', 'warning', 'success', 'info', 'neutral'] },
     },
     component: VerticalBarChart,
     decorators: [
@@ -125,6 +174,85 @@ export const SingleSeries: Story = {
         docs: {
             description: {
                 story: 'With one series the columns stand alone: nothing is stacked.',
+            },
+        },
+    },
+};
+
+export const WithLine: Story = {
+    args: {
+        series: [{ name: 'Allocated licenses', values: seats, fill: 'info' }],
+        line: { name: 'Billed average', values: averageSeats, fill: 'primary', showLatestPoint: true },
+        highlightOnHover: true,
+        wideColumns: true,
+        valueRange: { min: 0, max: 25 },
+        valueTicks: [0, 5, 10, 15, 20, 25],
+        wholeValues: true,
+        transformXAxisValue: (label: string, index: number) => (index % 5 === 0 ? label : ''),
+        transformTooltipValue: (value, kind) => (kind === 'line' ? value.toFixed(1) : String(value)),
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: 'A `line` drawn over the columns against the value axis, broken where its readings stop and marked at the latest one with `showLatestPoint`. `highlightOnHover` rests the columns in a tint and paints them whole while hovered, `wideColumns` lets them fill their slots, and `valueRange`, `valueTicks` and `wholeValues` pin the axis. The tooltip is told which kind of series a reading is, so the average is written to one decimal.',
+            },
+        },
+    },
+};
+
+export const LightShades: Story = {
+    args: {
+        series: tokenUsage,
+        transformTooltipValue: (value) => value.toLocaleString('en-US'),
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: '`light` draws a series in a lighter shade of its fill, pairing it with the one in the full colour: here input and output tokens of each source.',
+            },
+        },
+    },
+};
+
+export const ColumnsOnTheirOwnScale: Story = {
+    args: {
+        series: [{ name: 'Volume', values: volume, fill: 'neutral' }],
+        line: { name: 'Price', values: price, fill: 'success', area: true, smooth: true },
+        columnsScale: { max: Math.max(...volume) * 5 },
+        highlightOnHover: true,
+        wideColumns: true,
+        valueRange: { min: 170, max: 210 },
+        valueTicks: [170, 180, 190, 200, 210],
+        transformYAxisValue: formatDollars,
+        transformTooltipValue: (value, kind) =>
+            kind === 'line' ? `${value.toFixed(2)}` : `${(value / 1_000_000).toFixed(0)}M`,
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: '`columnsScale` moves the columns onto a hidden scale of their own, so a reading in another unit, here trading volume, sits low behind a price line rather than on its axis. The line shades its `area` and curves with `smooth`; `neutral` is the fill for columns that are context rather than signal.',
+            },
+        },
+    },
+};
+
+export const HtmlTooltip: Story = {
+    args: {
+        series: tokenUsage,
+        renderTooltip: ({ index, label }) => (
+            <TooltipCard
+                title={label}
+                rows={tokenUsage.map(({ name, values }) => ({
+                    name,
+                    value: (values[index] ?? 0).toLocaleString('en-US'),
+                }))}
+            />
+        ),
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: '`renderTooltip` replaces chart.js’s canvas tooltip with markup the caller writes: the chart hands over the hovered label and places what comes back beside it, flipped left past the middle. Hover a column to see it.',
             },
         },
     },

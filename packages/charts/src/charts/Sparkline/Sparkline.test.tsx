@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 
 import { getChartColors } from '../../theme';
@@ -27,12 +27,19 @@ type CapturedDataset = {
     fill: boolean;
     tension: number;
     pointRadius: number;
+    pointHoverRadius: number;
 };
+
+type ExternalTooltip = (context: {
+    chart: { width: number };
+    tooltip: { opacity: number; caretX: number; caretY: number; dataPoints: { dataIndex: number; label: string }[] };
+}) => void;
 
 type CapturedOptions = {
     animation?: false;
-    events: string[];
-    plugins: { tooltip: { enabled: boolean } };
+    events?: string[];
+    interaction?: { mode: string; intersect: boolean };
+    plugins: { tooltip: { enabled: boolean; external?: ExternalTooltip } };
     scales: { x: { display: boolean }; y: { display: boolean } };
 };
 
@@ -60,6 +67,7 @@ describe('<Sparkline />', () => {
             fill: false,
             tension: 0,
             pointRadius: 0,
+            pointHoverRadius: 0,
         });
     });
 
@@ -96,5 +104,24 @@ describe('<Sparkline />', () => {
 
         rerender(<Sparkline data={[1, 2]} ariaLabel="Bitcoin price, last 24 hours" />);
         expect(screen.getByRole('img', { name: 'Bitcoin price, last 24 hours' })).toBeInTheDocument();
+    });
+
+    it('hands the reading under the pointer to the caller and marks it, once given a tooltip', () => {
+        render(<Sparkline data={[3, 4, 5]} renderTooltip={({ index }) => `Reading ${index}`} />);
+
+        const options = lastOptions();
+        expect(options.events).toBeUndefined();
+        expect(options.interaction).toEqual({ mode: 'index', intersect: false });
+        expect(options.plugins.tooltip.enabled).toBe(false);
+        expect(lastData().datasets[0].pointHoverRadius).toBeGreaterThan(0);
+
+        act(() => {
+            options.plugins.tooltip.external?.({
+                chart: { width: 200 },
+                tooltip: { opacity: 1, caretX: 50, caretY: 10, dataPoints: [{ dataIndex: 1, label: '1' }] },
+            });
+        });
+
+        expect(screen.getByTestId('chart-html-tooltip')).toHaveTextContent('Reading 1');
     });
 });

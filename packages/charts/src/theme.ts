@@ -13,12 +13,13 @@ export interface ChartColors {
     warning: string;
     success: string;
     info: string;
+    neutral: string;
     interactionHover: string;
 }
 
-export type FillColor = Extract<keyof ChartColors, 'primary' | 'danger' | 'warning' | 'success' | 'info'>;
+export type FillColor = Extract<keyof ChartColors, 'primary' | 'danger' | 'warning' | 'success' | 'info' | 'neutral'>;
 
-const CSS_VARIABLES = {
+export const CSS_VARIABLES = {
     text: '--text-norm',
     textWeak: '--text-weak',
     border: '--border-norm',
@@ -29,6 +30,7 @@ const CSS_VARIABLES = {
     warning: '--signal-warning',
     success: '--signal-success',
     info: '--signal-info',
+    neutral: '--text-weak',
     interactionHover: '--interaction-default-hover',
 } as const satisfies Record<keyof ChartColors, string>;
 
@@ -43,6 +45,7 @@ const FALLBACK_COLORS: ChartColors = {
     warning: '#ff9900',
     success: '#1ea885',
     info: '#239ece',
+    neutral: '#5c5958',
     interactionHover: 'rgb(194 193 192 / 0.2)',
 };
 
@@ -66,6 +69,7 @@ export const getChartColors = (): ChartColors => {
         warning: read('warning'),
         success: read('success'),
         info: read('info'),
+        neutral: read('neutral'),
         interactionHover: read('interactionHover'),
     };
 };

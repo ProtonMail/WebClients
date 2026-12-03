@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { c } from 'ttag';
 
-import { ColumnChart } from '@proton/charts/ColumnChart';
+import { VerticalBarChart } from '@proton/charts/VerticalBarChart';
 
 import type { SeatDay } from '../../types';
 import { computeChartData } from './chartData';
@@ -14,7 +14,14 @@ const LABEL_EVERY = 5;
 const labelEveryFifthDay = (label: string, index: number) => (index % LABEL_EVERY === 0 ? label : '');
 
 const LicensesUsageChart = ({ data }: { data: SeatDay[] }) => {
-    const { points, valueRange, valueTicks } = useMemo(() => computeChartData(data), [data]);
+    const { labels, series, line, valueRange, valueTicks } = useMemo(() => {
+        const { seats, average, ...chart } = computeChartData(data);
+        return {
+            ...chart,
+            series: [{ name: c('Label').t`Allocated licenses`, values: seats, fill: 'info' as const }],
+            line: { name: c('Label').t`Billed average`, values: average, showLatestPoint: true },
+        };
+    }, [data]);
 
     return (
         <div className="flex flex-column gap-10">
@@ -33,13 +40,12 @@ const LicensesUsageChart = ({ data }: { data: SeatDay[] }) => {
             </div>
 
             <div className="msp-chart">
-                <ColumnChart
-                    data={points}
-                    fill="info"
-                    lineFill="primary"
-                    columnsName={c('Label').t`Allocated licenses`}
-                    lineName={c('Label').t`Billed average`}
-                    showLatestPoint
+                <VerticalBarChart
+                    labels={labels}
+                    series={series}
+                    line={line}
+                    highlightOnHover
+                    wideColumns
                     valueRange={valueRange}
                     valueTicks={valueTicks}
                     wholeValues

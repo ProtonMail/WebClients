@@ -1,4 +1,3 @@
-import type { ColumnDataPoint } from '@proton/charts/ColumnChart';
 import { getFormattedMonths } from '@proton/shared/lib/date/date';
 
 import type { SeatDay } from '../../types';
@@ -6,8 +5,11 @@ import type { SeatDay } from '../../types';
 const MONTH_SHORT = getFormattedMonths('MMM');
 
 export interface ChartData {
-    /** Allocated seats per day as the columns, and the running billed average as the line. */
-    points: ColumnDataPoint[];
+    labels: string[];
+    /** Allocated seats per day, drawn as the columns. */
+    seats: number[];
+    /** The running billed average, drawn as the line. `null` after the last day with seats. */
+    average: (number | null)[];
     valueRange: { min: number; max: number };
     valueTicks: number[];
 }
@@ -58,16 +60,18 @@ export function computeChartData(data: SeatDay[]): ChartData {
     const { max, ticks } = computeYAxis(maxVal);
 
     let sum = 0;
-    const points = sorted.map((day, i): ColumnDataPoint => {
+    const average = sorted.map((day, i) => {
         if (i <= lastDataIdx) {
             sum += day.seats;
-            return { label: formatLabel(day.date), value: day.seats, line: sum / (i + 1) };
+            return sum / (i + 1);
         }
-        return { label: formatLabel(day.date), value: day.seats, line: null };
+        return null;
     });
 
     return {
-        points,
+        labels: sorted.map((day) => formatLabel(day.date)),
+        seats: sorted.map((day) => day.seats),
+        average,
         valueRange: { min: 0, max },
         valueTicks: ticks,
     };

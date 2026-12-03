@@ -12,6 +12,26 @@ export const COLUMN = {
     barPercentage: 0.7,
 } as const;
 
+export const LINE = {
+    borderWidth: 2,
+    latestPointRadius: 4,
+    hoverPointRadius: 5,
+} as const;
+
+/** How opaque a colour is painted where the chart dims it. */
+export const ALPHA = {
+    /** A column at rest, when it takes its full colour only while hovered. */
+    rest: 0.3,
+    /** A series drawn in the lighter shade of its fill. */
+    light: 0.45,
+    /** The area beneath the line. */
+    area: 0.16,
+} as const;
+
+export const COLUMNS_SCALE_ID = 'columns';
+
+export const NO_LATEST_POINT = -1;
+
 /** Room for the value axis, left of the plot, so the plot stays put between load and view. */
 export const VALUE_AXIS_WIDTH = 46;
 
