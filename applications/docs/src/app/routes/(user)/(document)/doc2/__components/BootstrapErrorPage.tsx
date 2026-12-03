@@ -53,6 +53,7 @@ export function BootstrapErrorPage({ failure: classified, onRetry, isPublic }: B
     },
     unreachable: { title: c('Title').t`Offline`, message: '', userUnderstandableMessage: false },
     bootstrapFailed: { message: '', userUnderstandableMessage: false },
+    clientFailed: { message: '', userUnderstandableMessage: false },
   }
 
   return (

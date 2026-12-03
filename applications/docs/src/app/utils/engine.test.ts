@@ -2,10 +2,13 @@ import { renderHook } from '@testing-library/react'
 
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { isDevOrBlack } from '@proton/shared/lib/env'
-import { setSentryTags } from '@proton/shared/lib/helpers/sentry'
+import { captureInitiativeMessage, setSentryTags } from '@proton/shared/lib/helpers/sentry'
 import { useFlag } from '@proton/unleash/useFlag'
 
+import config from '~/config'
+
 import { type EngineInputs, chooseEngine, getPickedEngine, resetPickedEngineForTests, useEngine } from './engine'
+import { FALLBACK_STORAGE_KEY, type FallbackPin } from './engineFallback'
 
 let mockFlagsStatus = { flagsReady: true, flagsError: null as unknown }
 vi.mock('@unleash/proxy-client-react', async () => ({
@@ -23,7 +26,11 @@ vi.mock('@proton/account/earlyAccess/versionCookie', () => ({
     return mockVersionCookie
   },
 }))
-vi.mock('@proton/shared/lib/helpers/sentry', () => ({ setSentryTags: vi.fn() }))
+vi.mock('@proton/shared/lib/helpers/sentry', () => ({
+  setSentryTags: vi.fn(),
+  captureInitiativeMessage: vi.fn(),
+  SentryRealtimeInitiatives: { SDK_SWITCH: 'realtime-sdk-switch' },
+}))
 vi.mock('@proton/docs-shared/Tracer/Module', () => ({ default: { trace: vi.fn() } }))
 
 const USER: EngineInputs = {
@@ -32,6 +39,7 @@ const USER: EngineInputs = {
   isRealtimeSdkEnabled: false,
   isDevOrBlack: false,
   isAlphaChannel: false,
+  isFallbackPinned: false,
 }
 
 describe('chooseEngine', () => {
@@ -103,6 +111,22 @@ describe('chooseEngine', () => {
     })
   })
 
+  describe('the fallback pin', () => {
+    test('v1 crashed in this browser: v0, whatever the flag', () => {
+      expect(chooseEngine({ ...USER, isRealtimeSdkEnabled: true, isFallbackPinned: true })).toEqual({
+        engine: 'v0',
+        reason: 'fallback',
+      })
+    })
+
+    test('the override wins over it, so QA still reaches v1', () => {
+      expect(chooseEngine({ ...USER, isDevOrBlack: true, isFallbackPinned: true, search: '?engine=v1' })).toEqual({
+        engine: 'v1',
+        reason: 'override',
+      })
+    })
+  })
+
   test.each(['?type=spreadsheet', '?type=sheet&engine=v1', '?mode=open&volumeId=V&linkId=L&type=sheet'])(
     '%s: a spreadsheet, always v0, whatever the flag or the override',
     (search) => {
@@ -131,6 +155,8 @@ describe('useEngine', () => {
     vi.mocked(isDevOrBlack).mockReturnValue(false)
     vi.mocked(setSentryTags).mockClear()
     vi.mocked(OpenTracer.trace).mockClear()
+    vi.mocked(captureInitiativeMessage).mockClear()
+    localStorage.removeItem(FALLBACK_STORAGE_KEY)
   })
 
   function render() {
@@ -203,5 +229,53 @@ describe('useEngine', () => {
     expect(setSentryTags).toHaveBeenCalledWith({ engine: 'v1' })
     expect(OpenTracer.trace).toHaveBeenCalledTimes(1)
     expect(OpenTracer.trace).toHaveBeenCalledWith('boot_engine_picked', { engine: 'v1', reason: 'flag' })
+  })
+
+  describe('after a fallback', () => {
+    const PIN: FallbackPin = {
+      cause: 'editorFailed',
+      phase: 'boot',
+      visibility: 'private',
+      at: Date.now() - 1000,
+      appVersion: config.APP_VERSION,
+      reported: false,
+    }
+
+    function storePin(pin: Partial<FallbackPin> = {}) {
+      localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify({ ...PIN, ...pin }))
+    }
+
+    test('picks v0, and reports the fallback to Sentry once, as v1, from this load', () => {
+      storePin()
+      const { result, rerender } = render()
+      rerender()
+      resetPickedEngineForTests()
+      render()
+
+      expect(result.current).toEqual({ engine: 'v0', reason: 'fallback' })
+      expect(captureInitiativeMessage).toHaveBeenCalledTimes(1)
+      expect(captureInitiativeMessage).toHaveBeenCalledWith('realtime-sdk-switch', 'Document fell back to v0', {
+        level: 'error',
+        tags: { feature: 'Doc2Fallback', engine: 'v1', cause: 'editorFailed', phase: 'boot', visibility: 'private' },
+        fingerprint: ['doc2-fallback', 'editorFailed'],
+      })
+      expect(JSON.parse(localStorage.getItem(FALLBACK_STORAGE_KEY)!)).toMatchObject({ reported: true })
+    })
+
+    test.each([
+      ['another app version', { appVersion: '4.9.9+0000000' }],
+      ['more than 7 days ago', { at: Date.now() - 8 * 24 * 60 * 60 * 1000 }],
+    ])('a pin from %s: the flag again', (_, pin) => {
+      storePin(pin)
+
+      expect(render().result.current).toEqual({ engine: 'v1', reason: 'flag' })
+      expect(captureInitiativeMessage).not.toHaveBeenCalled()
+    })
+
+    test('a pin that reads as none: the flag', () => {
+      localStorage.setItem(FALLBACK_STORAGE_KEY, '{"at":"soon"}')
+
+      expect(render().result.current).toEqual({ engine: 'v1', reason: 'flag' })
+    })
   })
 })

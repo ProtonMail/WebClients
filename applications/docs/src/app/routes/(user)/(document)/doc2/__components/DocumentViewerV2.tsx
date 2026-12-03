@@ -44,6 +44,8 @@ import { useRetryOnActivity } from '../__utils/useRetryOnActivity'
 import { useSessionNotices } from '../__utils/useSessionNotices'
 import { useSessionTelemetry } from '../__utils/useSessionTelemetry'
 import { useStopFollowUps } from '../__utils/useStopFollowUps'
+import { useEngineFallback } from '../__utils/useEngineFallback'
+import { BootScreen } from './BootScreen'
 import { BootstrapErrorPage } from './BootstrapErrorPage'
 import { DocumentDebugMenu } from './DocumentDebugMenu'
 import { DocumentHeaderV2 } from './DocumentHeaderV2'
@@ -236,6 +238,12 @@ export function DocumentViewerV2({
   const waitingForActivity = useRetryOnActivity(session)
   useStopFollowUps(session, showModal)
   useSessionTelemetry(session, 'private')
+  const fallingBack = useEngineFallback({
+    status,
+    visibility: 'private',
+    appVersion: APP_VERSION,
+    showAlert: showModal,
+  })
   useLeaveWarning(session)
   useEditorBasicsInSync(exportInvoker, {
     isDarkMode,
@@ -262,6 +270,11 @@ export function DocumentViewerV2({
       onFileMenuAction({ type: 'see-version-history' })
     }
   }, [historyOnOpen, exportInvoker, node, session, onHistoryOpenedOnOpen, onFileMenuAction])
+
+  // v1 crashed, and the page reloads on v0
+  if (fallingBack) {
+    return <BootScreen />
+  }
 
   if (status.name === 'failed') {
     const { reason } = status

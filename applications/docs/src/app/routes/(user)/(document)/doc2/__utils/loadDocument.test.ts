@@ -910,7 +910,7 @@ describe('loadDocument', () => {
 
       await load.done
 
-      expect(load.latest()).toMatchObject({ name: 'failed', reason: 'bootstrapFailed' })
+      expect(load.latest()).toMatchObject({ name: 'failed', reason: 'clientFailed' })
       expect(load.client.createSession).not.toHaveBeenCalled()
     })
 
@@ -921,7 +921,7 @@ describe('loadDocument', () => {
       ['not found', new DocsApiError('getDocumentMeta', 404), 'notFound'],
       ['an unreachable Docs API', new DocsApiError('getCommitData'), 'unreachable'],
       ['any other Docs API failure', new DocsApiError('getCommitData', 500), 'bootstrapFailed'],
-      ['any other failure', new Error('Boom'), 'bootstrapFailed'],
+      ["an exception of the app's own", new Error('Boom'), 'clientFailed'],
     ])('%s fails the load by its cause', async (_, cause, reason) => {
       const fromDrive = cause instanceof ValidationError
       const load = startLoad(fromDrive ? { readHierarchy: () => Promise.reject(cause) } : {})

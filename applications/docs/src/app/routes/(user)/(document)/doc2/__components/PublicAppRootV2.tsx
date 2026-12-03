@@ -24,6 +24,7 @@ import type { ProviderType } from '../../../../../provider-type'
 import { useOpenDocumentHeartbeat } from '../__utils/useOpenDocumentHeartbeat'
 import { LOADER_DOCUMENT_TYPE } from '../__utils/loaderDocumentType'
 import { BootScreen } from './BootScreen'
+import { EngineFallbackBoundary } from './EngineFallbackBoundary'
 import { LoadingScreen } from './LoadingScreen'
 import { type PublicLinkV2State, type SignedInLink, traceErrorSDK, usePublicLinkV2 } from '../__utils/usePublicLinkV2'
 
@@ -44,7 +45,13 @@ export function PublicAppRootV2(props: SessionProps) {
   if (!choice) {
     return <BootScreen />
   }
-  return choice.engine === 'v1' ? <PublicDoc2Root {...props} /> : <PublicAppRootContainer {...props} />
+  return choice.engine === 'v1' ? (
+    <EngineFallbackBoundary visibility="public">
+      <PublicDoc2Root {...props} />
+    </EngineFallbackBoundary>
+  ) : (
+    <PublicAppRootContainer {...props} />
+  )
 }
 
 /**
