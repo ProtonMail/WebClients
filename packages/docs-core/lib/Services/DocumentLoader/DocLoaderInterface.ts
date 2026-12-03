@@ -4,7 +4,8 @@ import type { DocumentState, PublicDocumentState } from '../../State/DocumentSta
 import type { PrimaryAddressKeys } from '../../DriveSDK/getDocumentKeys'
 
 export interface DocLoaderInitializeOptions {
-  primaryAddressKeys?: PrimaryAddressKeys
+  /** The private loader starts loading before they're ready; the public one waits for them. */
+  primaryAddressKeys?: PrimaryAddressKeys | Promise<PrimaryAddressKeys>
   localID?: number
 }
 

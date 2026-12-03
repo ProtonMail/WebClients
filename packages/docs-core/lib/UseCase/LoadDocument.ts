@@ -48,9 +48,12 @@ export class LoadDocument {
     private logger: LoggerInterface,
   ) {}
 
+  /**
+   * Only the document keys wait for `primaryAddressKeys`, not the node or the meta.
+   */
   async executePrivate(
     nodeMeta: NodeMeta,
-    primaryAddressKeys?: PrimaryAddressKeys,
+    primaryAddressKeys?: PrimaryAddressKeys | Promise<PrimaryAddressKeys>,
   ): Promise<DynamicResult<LoadDocumentResult<DocumentState>, ErrorResult>> {
     LoadLogger.logEventRelativeToLoadTime('[LoadDocument] Beginning to load document')
     void OpenTracer.trace('boot_load_document_execute_private_start')

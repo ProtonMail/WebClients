@@ -38,7 +38,7 @@ import { LiveCommentsEvent } from '@proton/docs-shared/LiveCommentsEvent'
 import { isPrivateNodeMeta, isPublicNodeMeta } from '@proton/docs-shared/NodeMetaHelpers'
 import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAlert'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
-import { generateNodeUid, getDrive, ValidationError, type DriveEvent, type NodeEntity } from '@proton/drive/sdk'
+import { generateNodeUid, getDrive, type DriveEvent, type NodeEntity } from '@proton/drive/sdk'
 import { useDocumentWindowAction } from '@proton/docs-shared/Hooks/useOpenDocument'
 import { tmpConvertNewDocTypeToOld } from '@proton/docs-shared/Doc/convert-doc-type'
 import { IcLockFilled } from '@proton/icons/icons/IcLockFilled'
@@ -76,6 +76,7 @@ import { useDriftDetectionErrorModal } from './DriftDetectionErrorModal'
 import type { InviteAutoAcceptResult } from './InviteAutoAccepter'
 import { InviteAutoAccepter } from './InviteAutoAccepter'
 import { PrivateDocumentInviteGate } from './PrivateDocumentInviteGate'
+import { getPrivateLoadErrorCode } from './privateLoadErrorCode'
 import { getReportMeta } from './reportMeta'
 import { useSignatureCheckFailedModal } from './SignatureCheckFailedModal'
 import { useSheetsDebugArtifacts } from './useSheetsDebugArtifacts'
@@ -627,7 +628,8 @@ export function DocumentViewer({
       return
     }
 
-    const handleInitError = (errorMessage: string, code?: DocsApiErrorCode) => {
+    const handleInitError = (errorMessage: string, loaderCode?: DocsApiErrorCode) => {
+      const code = isPrivateNode ? getPrivateLoadErrorCode(loaderCode) : loaderCode
       void OpenTracer.trace('boot_doc_viewer_on_error', { code })
       setError({ message: errorMessage, userUnderstandableMessage: false, code })
       application.metrics.reportFullyBlockingErrorModal()
@@ -664,21 +666,16 @@ export function DocumentViewer({
       setInitializing(true)
       void OpenTracer.trace('boot_doc_viewer_loader_initialize_start', { documentType })
 
-      // Address keys are loaded before the document
       if (isPrivateNode) {
-        getMemberAddressKeys(nodeMeta)
-          .then((keys) => {
-            void application.getDocLoader().initialize(nodeMeta, tmpConvertNewDocTypeToOld(documentType), {
-              primaryAddressKeys: keys,
-            })
-          })
-          .catch((error) => {
-            const errorMessage = 'Failed to fetch member address keys'
-            application.logger.error(errorMessage, error)
-            // SDK throws ValidationError (e.g. "Item not found") when the user lost access to the node
-            const code = error instanceof ValidationError ? DocsApiErrorCode.InsufficientPermissions : undefined
-            handleInitError(errorMessage, code)
-          })
+        // When the address keys fail, the loader reports it; when the user has no access, the document meta fails
+        // too, with the code for it.
+        const memberAddressKeys = getMemberAddressKeys(nodeMeta)
+        memberAddressKeys.catch((error) => {
+          application.logger.error('Failed to fetch member address keys', error)
+        })
+        void application.getDocLoader().initialize(nodeMeta, tmpConvertNewDocTypeToOld(documentType), {
+          primaryAddressKeys: memberAddressKeys,
+        })
       } else {
         // Anonymous viewers get no address keys, signed-in viewers get their default share keys
         const addressKeysPromise =

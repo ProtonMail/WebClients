@@ -4,7 +4,7 @@ import { DynamicResult } from '@proton/docs-shared/DynamicResult'
 import { Result } from '@proton/docs-shared/Result'
 import type { DecryptCommit } from './DecryptCommit'
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
-import type { GetDocumentKeys } from './GetDocumentKeys'
+import { GetDocumentKeys } from './GetDocumentKeys'
 import type { GetNode } from './GetNode'
 import type { GetNodePermissions } from './GetNodePermissions'
 import type { FetchMetaAndRawCommit } from './FetchMetaAndRawCommit'
@@ -19,7 +19,7 @@ import type { RealtimeTokenPayload } from './FetchRealtimeToken'
 import { rawPermissionToRole } from '../Types/DocumentEntitlements'
 import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import { setPublicLinkInfo, type PublicLinkInfo } from '../DriveSDK/getPublicDrive'
-import { getPublicDocumentKeys } from '../DriveSDK/getDocumentKeys'
+import { getDocumentKeys, getPublicDocumentKeys, type PrimaryAddressKeys } from '../DriveSDK/getDocumentKeys'
 import { hasDirectAccessToPublicNode } from '../DriveSDK/hasDirectAccessToPublicNode'
 
 vi.mock('jwt-decode', () => ({
@@ -27,6 +27,7 @@ vi.mock('jwt-decode', () => ({
 }))
 
 vi.mock('../DriveSDK/getDocumentKeys', () => ({
+  getDocumentKeys: vi.fn(),
   getPublicDocumentKeys: vi.fn(),
 }))
 
@@ -191,6 +192,69 @@ describe('LoadDocument', () => {
       expect(result.isFailed()).toBe(false)
       expect(mockGetNodePermissions.execute).toHaveBeenCalledWith(nodeMeta, { useCache: true })
       expect(result.getValue().documentState.getProperty('userRole').canEdit()).toBe(true)
+    })
+  })
+
+  describe('executePrivate with the address keys still loading', () => {
+    const addressKeys = {
+      keys: [{ privateKey: 'private-key' }],
+      address: 'member@proton.me',
+    } as unknown as PrimaryAddressKeys
+
+    beforeEach(() => {
+      loadDocument = new LoadDocument(
+        mockGetNode,
+        mockDecryptCommit,
+        mockLoadMetaAndCommit,
+        new GetDocumentKeys(undefined, mockLogger),
+        mockGetNodePermissions,
+        mockLogger,
+      )
+      vi.mocked(getDocumentKeys).mockResolvedValue({ data: new Uint8Array([1]), algorithm: 'aes256' } as any)
+      mockGetNode.execute.mockResolvedValue(
+        Result.ok({ node: { name: 'test-doc', trashed: false }, fromCache: false } as any),
+      )
+      mockLoadMetaAndCommit.execute.mockResolvedValue(
+        DynamicResult.ok({
+          serverBasedMeta: { latestCommitId: () => undefined },
+          latestCommit: undefined,
+          realtimeTokenResult: ApiResult.ok({ token, preferences: {} }),
+        } as any),
+      )
+    })
+
+    it('loads the node, the meta and the content key before the address keys are ready', async () => {
+      let resolveAddressKeys: (keys: PrimaryAddressKeys) => void = () => {}
+      const pendingAddressKeys = new Promise<PrimaryAddressKeys>((resolve) => (resolveAddressKeys = resolve))
+
+      const result = loadDocument.executePrivate(nodeMeta, pendingAddressKeys)
+      await vi.waitFor(() => {
+        expect(mockGetNode.execute).toHaveBeenCalledWith(nodeMeta, { useCache: true })
+        expect(mockLoadMetaAndCommit.execute).toHaveBeenCalledWith(nodeMeta)
+        expect(getDocumentKeys).toHaveBeenCalledWith(nodeMeta)
+      })
+      resolveAddressKeys(addressKeys)
+
+      const entitlements = (await result).getValue().documentState.getProperty('entitlements')
+      expect(entitlements.keys.userOwnAddress).toBe('member@proton.me')
+    })
+
+    it('fails with the address keys error when only they fail', async () => {
+      const result = await loadDocument.executePrivate(nodeMeta, Promise.reject(new Error('Root node has no share')))
+
+      expect(result.isFailed()).toBe(true)
+      expect(result.getErrorObject().message).toContain('Root node has no share')
+    })
+
+    // The page shows "You don't have access" and tries a pending invite on this code
+    it('reports no access with its code when the user has no access, though the address keys fail too', async () => {
+      mockLoadMetaAndCommit.execute.mockResolvedValue(
+        DynamicResult.fail({ message: 'No access', code: DocsApiErrorCode.InsufficientPermissions }),
+      )
+
+      const result = await loadDocument.executePrivate(nodeMeta, Promise.reject(new Error('Item not found')))
+
+      expect(result.getErrorObject().code).toBe(DocsApiErrorCode.InsufficientPermissions)
     })
   })
 

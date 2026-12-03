@@ -23,56 +23,55 @@ export class GetDocumentKeys implements UseCaseInterface<GetDocumentKeysResult> 
     private logger: LoggerInterface,
   ) {}
 
+  /**
+   * The content key is read from the cache or fetched while `primaryAddressKeys` load.
+   */
   async execute(
     nodeMeta: NodeMeta,
     options: { useCache: boolean },
-    primaryAddressKeys?: PrimaryAddressKeys,
+    primaryAddressKeys?: PrimaryAddressKeys | Promise<PrimaryAddressKeys>,
   ): Promise<Result<GetDocumentKeysResult>> {
+    let cachedContentKey: SessionKey | undefined
     try {
       if (options.useCache && this.cacheService) {
-        const cachedResult = await this.loadFromCache(this.cacheService, nodeMeta, primaryAddressKeys)
-        if (!cachedResult.isFailed()) {
-          const value = cachedResult.getValue()
-          if (value) {
-            return Result.ok(value)
-          }
-        }
+        const cachedResult = await this.loadFromCache(this.cacheService, nodeMeta)
+        cachedContentKey = cachedResult.isFailed() ? undefined : cachedResult.getValue()
       }
     } catch (error) {
       this.logger.error('Failed to load document keys from cache', getErrorString(error))
     }
 
-    if (!primaryAddressKeys) {
-      return Result.fail('No primary address keys found')
-    }
-
     try {
-      const documentContentKey = await getDocumentKeys(nodeMeta)
+      const [documentContentKey, addressKeys] = await Promise.all([
+        cachedContentKey ?? getDocumentKeys(nodeMeta),
+        primaryAddressKeys,
+      ])
 
-      const { keys: addressKeys, address } = primaryAddressKeys
-      const keys: DocumentKeys = {
-        documentContentKey,
-        userAddressPrivateKey: addressKeys[0].privateKey,
-        userOwnAddress: address,
+      if (!addressKeys) {
+        return Result.fail('No primary address keys found')
       }
 
-      void this.cacheService?.cacheValue({
-        document: nodeMeta,
-        key: CONTENT_KEY_CACHE_KEY,
-        value: JSON.stringify(serializeSessionKey(keys.documentContentKey)),
-      })
+      const keys: DocumentKeys = {
+        documentContentKey,
+        userAddressPrivateKey: addressKeys.keys[0].privateKey,
+        userOwnAddress: addressKeys.address,
+      }
 
-      return Result.ok({ keys, fromCache: false })
+      if (!cachedContentKey) {
+        void this.cacheService?.cacheValue({
+          document: nodeMeta,
+          key: CONTENT_KEY_CACHE_KEY,
+          value: JSON.stringify(serializeSessionKey(documentContentKey)),
+        })
+      }
+
+      return Result.ok({ keys, fromCache: !!cachedContentKey })
     } catch (error) {
       return Result.fail(getErrorString(error) ?? 'Failed to get document keys')
     }
   }
 
-  private async loadFromCache(
-    cacheService: CacheService,
-    nodeMeta: NodeMeta,
-    primaryAddressKeys?: PrimaryAddressKeys,
-  ): Promise<Result<GetDocumentKeysResult | undefined>> {
+  private async loadFromCache(cacheService: CacheService, nodeMeta: NodeMeta): Promise<Result<SessionKey | undefined>> {
     const cachedDocumentKey = await cacheService.getCachedValue({
       document: nodeMeta,
       key: CONTENT_KEY_CACHE_KEY,
@@ -83,22 +82,7 @@ export class GetDocumentKeys implements UseCaseInterface<GetDocumentKeysResult> 
     }
 
     const value = cachedDocumentKey.getValue()
-    if (!value) {
-      return Result.ok(undefined)
-    }
-
-    if (!primaryAddressKeys) {
-      return Result.fail('No primary address keys found')
-    }
-
-    const { keys, address } = primaryAddressKeys
-    const restoredKeys: DocumentKeys = {
-      userAddressPrivateKey: keys[0].privateKey,
-      userOwnAddress: address,
-      documentContentKey: deserializeSessionKey(JSON.parse(value)),
-    }
-
-    return Result.ok({ keys: restoredKeys, fromCache: true })
+    return Result.ok(value ? deserializeSessionKey(JSON.parse(value)) : undefined)
   }
 }
 
