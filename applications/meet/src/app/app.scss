@@ -92,15 +92,16 @@ $meet-background-colors-list:
 
 $meet-room-background-colors: (
 	'purple': linear-gradient(141.78deg, var(--interaction-norm) 8.4%, var(--interaction-norm-minor-2) 93.76%),
-	'green': linear-gradient(141.78deg, var(--ui-green-interaction-norm) 8.4%, #1b3228 93.76%),
-	'norm': linear-gradient(141.78deg, var(--ui-purple-interaction-norm) 8.4%, #413968 93.76%),
+	'green': linear-gradient(141.78deg, var(--ui-green-interaction-norm) 8.4%, var(--ui-green-interaction-minor-3) 93.76%),
+	'norm':
+		linear-gradient(141.78deg, var(--ui-purple-interaction-norm) 8.4%, var(--ui-purple-interaction-minor-3) 93.76%),
 	'blue': linear-gradient(141.78deg, var(--ui-blue-interaction-norm) 8.4%, var(--ui-blue-interaction-minor-3) 93.76%),
 	'red': linear-gradient(141.78deg, var(--ui-red-interaction-norm) 8.4%, var(--signal-danger-minor-2) 93.76%),
 	'orange': linear-gradient(141.78deg, var(--signal-warning) 8.4%, var(--ui-orange-interaction-minor-3) 93.76%),
 );
 
 [class^='meet-room-background-'] {
-	box-shadow: 0 8px 40px 0 rgb(0 0 0 / 0.16);
+	box-shadow: var(--shadow-md);
 }
 @each $name, $value in $meet-room-background-colors {
 	.meet-room-background-#{$name} {
@@ -135,7 +136,11 @@ $profile-colors:
 }
 
 .gradient-overlay {
-	background-image: linear-gradient(180deg, rgb(0 0 0 / 0) 52.27%, rgb(0 0 0 / 0.6) 100%);
+	background-image: linear-gradient(
+		180deg,
+		transparent 52.27%,
+		color-mix(in srgb, var(--backdrop-norm) 60%, transparent) 100%
+	);
 }
 
 .meet-radius {
@@ -166,13 +171,13 @@ $profile-colors:
 // Paired with `.scrollbar-always-visible`, which opts out of the global rule hiding the thumb
 // until hover. The default thumb color is too dim over the dark meet surfaces.
 .meet-scrollbar {
-	--scrollbar-thumb-color: rgb(255 255 255 / 0.2);
+	--scrollbar-thumb-color: var(--background-alpha-strong);
 }
 
 .meet-dropdown {
 	backdrop-filter: blur(24px);
-	background-color: rgb(0 0 0 / 0.6);
-	box-shadow: 0 4px 28px 0 rgb(0 0 0 / 0.25);
+	background-color: var(--transparent-background);
+	box-shadow: var(--shadow-sm);
 
 	.dropdown-content {
 		&,
@@ -444,7 +449,7 @@ $notification-max-inline-size: min(30rem, calc(100vw - 2rem));
 }
 
 .color-white {
-	color: white;
+	color: var(--text-norm);
 }
 
 .agent-color {
@@ -509,11 +514,11 @@ $notification-max-inline-size: min(30rem, calc(100vw - 2rem));
 
 // Global override for checkbox tick color
 .checkbox-input:checked + .checkbox-fakecheck {
-	color: black;
+	color: var(--text-invert);
 }
 
 .checkbox-input:checked:hover + .checkbox-fakecheck {
-	color: black;
+	color: var(--text-invert);
 }
 
 // Meet button styles. primary | secondary | tertiary | ghost | danger | danger-secondary
@@ -630,7 +635,12 @@ button {
 }
 
 .upgrade-now {
-	background: var(--Linear, linear-gradient(72deg, #ffb477 6.88%, #ff8cfc 50.55%, #afafff 105.07%));
+	background: linear-gradient(
+		72deg,
+		var(--gradient-upgrade-start) 6.88%,
+		var(--gradient-upgrade-middle) 50.55%,
+		var(--gradient-upgrade-end) 105.07%
+	);
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
 	text-decoration: none;
