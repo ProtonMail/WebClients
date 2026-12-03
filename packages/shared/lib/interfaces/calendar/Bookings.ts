@@ -88,6 +88,8 @@ export interface BookingSlotConfirmationPayload {
         Location?: string;
         Description?: string;
         Ics: string;
+        /** IANA timezone selected by the booker on the booking page (browser timezone by default), used by the API to format the email times */
+        Timezone: string;
         Type: 'external'; // TODO always use external for now, but we might want to do E2EE confirmation mail for logged-in users later
     };
     MeetingLinkName: string | null;
