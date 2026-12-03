@@ -40,12 +40,3 @@
 		}
 	}
 }
-
-.create-meeting-dropdown::before,
-.create-meeting-dropdown::after {
-	background: color-mix(in srgb, var(--background-norm) 80%, transparent) !important;
-
-	@supports not (color: color-mix(in srgb, red 50%, blue)) {
-		background: var(--background-norm) !important;
-	}
-}

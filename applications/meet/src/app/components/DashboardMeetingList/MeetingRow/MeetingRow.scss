@@ -59,22 +59,16 @@ im.$breakpoints: $breakpoints;
 	}
 }
 
-.personal-meeting-row {
-	background:
-		linear-gradient(91deg, color-mix(in srgb, var(--interaction-norm) 18%, transparent) 0.12%, transparent 89.23%),
-		var(--background-card);
-
-	&:hover {
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.personal-meeting-row {
 		background:
 			linear-gradient(91deg, color-mix(in srgb, var(--interaction-norm) 18%, transparent) 0.12%, transparent 89.23%),
-			var(--background-weak);
-	}
-
-	@supports not (color: color-mix(in srgb, red 50%, blue)) {
-		background: var(--background-card);
+			var(--background-card);
 
 		&:hover {
-			background: var(--background-weak);
+			background:
+				linear-gradient(91deg, color-mix(in srgb, var(--interaction-norm) 18%, transparent) 0.12%, transparent 89.23%),
+				var(--background-weak);
 		}
 	}
 }
