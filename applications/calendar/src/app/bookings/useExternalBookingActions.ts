@@ -29,6 +29,7 @@ export const useExternalBookingActions = () => {
     const api = useApi();
     const bookingDetails = useBookingStore((state) => state.bookingDetails);
     const setSelectedBookingSlot = useBookingStore((state) => state.setSelectedBookingSlot);
+    const selectedTimezone = useBookingStore((state) => state.selectedTimezone);
     const saveMeeting = useSaveMeeting();
     const getVTimezonesMap = useGetVtimezonesMap();
     const getCanonicalEmailsMap = useGetCanonicalEmailsMap();
@@ -107,6 +108,7 @@ export const useExternalBookingActions = () => {
                         Location: submissionData.emailData.location,
                         Description: submissionData.emailData.description,
                         Ics: submissionData.ics,
+                        Timezone: selectedTimezone,
                         Type: 'external',
                     },
                     MeetingLinkName: submissionData.meetingLinkName,
