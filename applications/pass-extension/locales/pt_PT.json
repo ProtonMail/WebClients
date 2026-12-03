@@ -902,6 +902,12 @@
         "${ appName } Aplicação de PC"
       ]
     },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Mover um item para outro cofre irá limpar as suas hiperligações seguras.",
+        "Mover os itens para outro cofre irá limpar as as suas hiperligações seguras."
+      ]
+    },
     "Button": {
       "More info": [
         "Mais informação"
@@ -2214,7 +2220,7 @@
         "Escolha os cofres para \"${ token.Name }\" e defina \"Visualizador\" ou \"Editor\" para cada um. O acesso do \"Gestor\" (se existir) é apresentado apenas para leitura."
       ],
       "Close this window in order to use a security key or another passkey.": [
-        "Feche esta janela para utilizar uma chave de segurança ou outra chave de acesso."
+        "Feche esta janela para utilizar um código de segurança ou outra chave de acesso."
       ],
       "Close this window in order to use another passkey manager.": [
         "Feche esta janela para utilizar outro gestor de chaves de acesso."
@@ -2361,7 +2367,7 @@
         "A ativar o modo offline..."
       ],
       "Enabling password auto-lock": [
-        "Ativando o bloqueio automático de senha"
+        "A ativar o bloqueio automático por palavra-passe"
       ],
       "Enabling password lock failed": [
         "Ativar o bloqueio por palavra-passe falhou"
@@ -4901,7 +4907,7 @@
         "Envie ficheiros a partir do seu dispositivo."
       ],
       "You can attach files to items for a better organization": [
-        "Pode anexar ficheiros aos itens para uma melhor organização."
+        "Pode anexar ficheiros aos itens para uma melhor organização"
       ]
     },
     "pass_upsell_2026: Action": {

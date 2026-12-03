@@ -685,6 +685,9 @@
       "Save": [
         "Αποθήκευση"
       ],
+      "Save as new": [
+        "Αποθήκευση ως νέο"
+      ],
       "Save passkey": [
         "Αποθήκευση κλειδιού πρόσβασης"
       ],
@@ -909,6 +912,12 @@
     "Browser": {
       "${ appName } Desktop application": [
         "${ appName } Εφαρμογή Επιφάνειας Εργασίας"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Η μετακίνηση ενός στοιχείου σε άλλη κρύπτη θα διαγράψει τους ασφαλείς συνδέσμους του.",
+        "Η μετακίνηση στοιχείων σε άλλη κρύπτη θα διαγράψει τους ασφαλείς συνδέσμους των."
       ]
     },
     "Button": {
@@ -2083,6 +2092,9 @@
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Αποκτήστε πρόσβαση στους κωδικούς πρόσβασής σας εν κινήσει με τις εφαρμογές μας για κινητά."
+      ],
+      "Add ${ domain }?": [
+        "Προσθήκη ${ domain };"
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Προσθέστε έναν τρόπο πληρωμής, ώστε η συνδρομή σας να συνεχιστεί μετά τη λήξη της δοκιμαστικής περιόδου."

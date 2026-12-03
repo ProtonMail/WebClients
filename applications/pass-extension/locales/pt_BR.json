@@ -685,6 +685,9 @@
       "Save": [
         "Salvar"
       ],
+      "Save as new": [
+        "Salvar como novo"
+      ],
       "Save passkey": [
         "Salvar chave de acesso"
       ],
@@ -911,6 +914,12 @@
         "Aplicativo para computador do ${ appName }"
       ]
     },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Mover um item para outro cofre apagará os links seguros dele.",
+        "Mover itens para outro cofre apagará os links seguros deles."
+      ]
+    },
     "Button": {
       "More info": [
         "Mais informações"
@@ -1038,7 +1047,7 @@
         "A senha deste login foi encontrada em um vazamento de dados. Acesse o serviço e altere a senha."
       ],
       "This login uses the same password as another item.": [
-        "Este login usa a mesma senha que outro item."
+        "Este início de sessão usa a mesma senha que outro item."
       ],
       "This service offers 2FA. Enable it for added account security.": [
         "Este serviço oferece autenticação de dois fatores (2FA). Ative-a para maior segurança da sua conta."
@@ -1936,6 +1945,9 @@
         "${ forwardedEmailsCount } encaminhado",
         "${ forwardedEmailsCount } encaminhados"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } selecionado"
+      ],
       "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
         "${ importantBold } Isso não impede que os visualizadores obtenham as senhas por outros meios."
       ],
@@ -1958,6 +1970,9 @@
       "${ n } item": [
         "${ n } item",
         "${ n } itens"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } deseja desbloquear a extensão do navegador"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } sempre será acessível."
@@ -2077,6 +2092,9 @@
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Acesse suas senhas em qualquer lugar com nossos aplicativos móveis."
+      ],
+      "Add ${ domain }?": [
+        "Adicionar ${ domain }?"
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Adicione um método de pagamento para que sua assinatura continue quando sua avaliação terminar."
@@ -2233,6 +2251,9 @@
       ],
       "Choose a saved passkey to sign-in to ${ domain }": [
         "Escolha uma chave de acesso salva para iniciar sessão em ${ domain }"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Escolha os cofres para \"${ token.Name }\" e defina Visualizador ou Editor para cada um. O acesso de gerente (se houver) é exibido como somente leitura."
       ],
       "Close this window in order to use a security key or another passkey.": [
         "Feche esta janela para usar uma chave de segurança ou outra chave de acesso."
@@ -2638,7 +2659,7 @@
         "Movendo todos os itens de \"${ payload.content.name }\""
       ],
       "Moving an item to another vault will erase its secure links.": [
-        "Movendo um item para outra pasta apagará seus links seguros."
+        "Mover um item para outro cofre apagará os links seguros dele."
       ],
       "Moving items": [
         "Movendo itens"
@@ -2737,6 +2758,9 @@
       ],
       "Open the Safari settings, find ${ PASS_APP_NAME }, go to \"Permissions\" and enable site permissions.": [
         "Abra as configurações do Safari, encontre ${ PASS_APP_NAME }, vá para \"Permissões\" e ative as permissões do site."
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Opcional. Escolha os cofres e defina uma função para cada um: Visualizador é somente leitura; Editor pode criar, editar e excluir itens, mas não pode compartilhar cofres nem gerenciar membros. Você pode alterar isso depois."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Nossos alertas priorizam a segurança. Se você não reconhecer nenhuma das informações violadas, você pode ignorar este relatório com segurança."
@@ -5295,6 +5319,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access tokens are not included in your plan": [
+        "Tokens de acesso não estão incluídos no seu plano"
+      ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Os tokens de acesso exigem o ${ PASS_APP_NAME } Plus"
       ],
@@ -5958,7 +5985,7 @@
         "Qual é a diferença entre a nota ${ PASS_SHORT_APP_NAME } e a nota do SimpleLogin?"
       ],
       "Which service do you want to create the login for?": [
-        "Para qual serviço você quer criar o login?"
+        "Para qual serviço você quer criar o início de sessão?"
       ],
       "You are ready to get the most out of ${ PASS_APP_NAME }.": [
         "Você já pode aproveitar ao máximo o ${ PASS_APP_NAME }."
@@ -6051,6 +6078,9 @@
       ]
     },
     "Warning": {
+      "${ BRAND_NAME } does not recommend saving your ${ BRAND_NAME } password only in ${ PASS_APP_NAME }. If you forget it, you won't be able to sign in to ${ PASS_APP_NAME }.": [
+        "A ${ BRAND_NAME } não recomenda salvar a senha da sua conta ${ BRAND_NAME } somente no ${ PASS_APP_NAME }. Se você esquecê-la, não conseguirá fazer login no ${ PASS_APP_NAME }."
+      ],
       "${ BRAND_NAME } password is required": [
         "A senha da ${ BRAND_NAME } é obrigatória"
       ],
@@ -6081,6 +6111,9 @@
       ],
       "A description of the problem is required": [
         "Uma descrição do problema é necessária"
+      ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Token de acesso criado, mas não foi possível aplicar algumas permissões de cofre. Use Gerenciar acesso ao cofre para tentar novamente."
       ],
       "Addresses already invited.": [
         "Os endereços já foram convidados."

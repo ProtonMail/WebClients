@@ -685,6 +685,9 @@
       "Save": [
         "Guardar"
       ],
+      "Save as new": [
+        "Guardar como nuevo"
+      ],
       "Save passkey": [
         "Guardar la clave de acceso"
       ],
@@ -909,6 +912,12 @@
     "Browser": {
       "${ appName } Desktop application": [
         "Aplicación de escritorio de ${ appName }"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Mover un elemento a otra bóveda borrará sus enlaces seguros.",
+        "Mover un elemento a otra bóveda borrará sus enlaces seguros."
       ]
     },
     "Button": {
@@ -2084,6 +2093,9 @@
       "Access your passwords on the go with our mobile apps.": [
         "Accede a tus contraseñas sobre la marcha con nuestras aplicaciones móviles."
       ],
+      "Add ${ domain }?": [
+        "¿Adicionar ${ domain }?"
+      ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Añade un método de pago para que tu suscripción continúe cuando termine la prueba."
       ],
@@ -2645,9 +2657,6 @@
       ],
       "Moving all items from \"${ payload.content.name }\"": [
         "Moviendo todos los elementos desde \"${ payload.content.name }\""
-      ],
-      "Moving an item to another vault will erase its secure links.": [
-        "Mover un elemento a otra bóveda borrará sus enlaces seguros."
       ],
       "Moving items": [
         "Moviendo elementos"
