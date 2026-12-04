@@ -1,7 +1,7 @@
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 
-import { deleteDraft } from '@proton/mail-message/store/messages/draft/messagesDraftActions';
+import { cancelSendMessage, deleteDraft, sent } from '@proton/mail-message/store/messages/draft/messagesDraftActions';
 import { expireMessages } from '@proton/mail-message/store/messages/expire/messagesExpireActions';
 
 import { globalReset } from '../actions';
@@ -91,6 +91,7 @@ import {
     showSerializedElements as showSerializedElementsReducer,
     unlabelConversationsPending,
     unlabelMessagesPending,
+    updateListedMessage,
     updatePage as updatePageReducer,
 } from './elementsReducers';
 import { pollTaskRunning } from './elementsTaskRunning';
@@ -145,6 +146,8 @@ const elementsSlice = createSlice({
         builder.addCase(pollTaskRunning.fulfilled, pollTaskRunningFulfilled);
 
         builder.addCase(deleteDraft, deleteDraftReducer);
+        builder.addCase(sent, updateListedMessage);
+        builder.addCase(cancelSendMessage.fulfilled, updateListedMessage);
 
         builder.addCase(expireMessages.pending, expireElementsPending);
         builder.addCase(expireMessages.fulfilled, expireElementsFulfilled);

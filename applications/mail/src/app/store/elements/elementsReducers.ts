@@ -422,6 +422,30 @@ export const deleteDraft = (state: Draft<ElementsState>, { payload: ID }: Payloa
     delete state.elements[ID];
 };
 
+/**
+ * A message listed in a search stays listed when it's sent, or when its send is undone: show its new state right away
+ * instead of at the next event loop. Only an element already listed is updated, and only with the metadata the list
+ * uses, not the body the server returns.
+ */
+export const updateListedMessage = (state: Draft<ElementsState>, { payload: message }: PayloadAction<Message>) => {
+    const listedElement = state.elements[message.ID];
+    if (!listedElement) {
+        return;
+    }
+
+    const countsBeforeAction = computeContextTotals(state);
+
+    state.elements[message.ID] = {
+        ...listedElement,
+        LabelIDs: message.LabelIDs,
+        Flags: message.Flags,
+        Time: message.Time,
+    };
+
+    const countsAfterAction = computeContextTotals(state);
+    updateContextTotals({ state, countsBeforeAction, countsAfterAction });
+};
+
 const previousExpiration: Record<string, number | undefined> = {};
 
 export const expireElementsPending = (
