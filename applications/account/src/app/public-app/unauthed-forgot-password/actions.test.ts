@@ -1,6 +1,7 @@
 import type { ValidateResetTokenResponse } from '@proton/shared/lib/api/reset';
 import { getUser } from '@proton/shared/lib/authentication/getUser';
 import type { AuthResponse } from '@proton/shared/lib/authentication/interface';
+import { AUTH_ACCOUNT_FAILED_GENERIC } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES, HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
@@ -10,6 +11,7 @@ import { authMnemonicAndGetKeys, performPasswordChangeViaMnemonic, performPasswo
 import {
     NoKeysDecryptedUsingPhraseError,
     ResetKeysRejectedError,
+    ResetNotAllowedError,
     ResetTokenRejectedError,
     SignInAfterResetError,
 } from './state-machine/forgotPasswordErrors';
@@ -106,7 +108,6 @@ describe('performPasswordReset', () => {
         { refusal: 'a duplicate key', code: API_CUSTOM_ERROR_CODES.INVALID_VALUE, status: 409 },
         { refusal: 'a key that already exists', code: API_CUSTOM_ERROR_CODES.ALREADY_EXISTS, status: 409 },
         { refusal: 'a reset it doesn’t allow', code: API_CUSTOM_ERROR_CODES.NOT_ALLOWED, status: 400 },
-        { refusal: 'a key it can’t take', code: API_CUSTOM_ERROR_CODES.NOT_ALLOWED, status: 422 },
     ])(
         'fails with a `ResetKeysRejectedError` when the reset refuses $refusal ($status), without signing in',
         async ({ code, status }) => {
@@ -118,6 +119,23 @@ describe('performPasswordReset', () => {
 
             await expect(resetting).rejects.toThrow(ResetKeysRejectedError);
             await expect(resetting).rejects.toHaveProperty('cause', error);
+            expect(srpAuth).not.toHaveBeenCalled();
+        }
+    );
+
+    it.each([
+        { refusal: 'a member its organization manages', code: API_CUSTOM_ERROR_CODES.NOT_ALLOWED, status: 422 },
+        { refusal: 'a disabled or deleted account', code: AUTH_ACCOUNT_FAILED_GENERIC, status: 422 },
+    ])(
+        'fails with a `ResetNotAllowedError`, not traced, when the reset refuses $refusal, without signing in',
+        async ({ code, status }) => {
+            const error = apiError(code, status);
+            vi.mocked(srpVerify).mockRejectedValue(error);
+
+            const resetting = resetPassword();
+
+            await expect(resetting).rejects.toThrow(ResetNotAllowedError);
+            await expect(resetting).rejects.toMatchObject({ cause: error, trace: false, message: `error ${code}` });
             expect(srpAuth).not.toHaveBeenCalled();
         }
     );
