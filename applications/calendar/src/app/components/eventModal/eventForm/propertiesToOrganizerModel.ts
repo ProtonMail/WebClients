@@ -1,4 +1,4 @@
-import { extractEmailAddress } from '@proton/shared/lib/calendar/vcalConverter';
+import { extractEmailAddress } from '@proton/calendar/vcalConverter';
 import type { VcalOrganizerProperty } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 
 export const propertiesToOrganizerModel = (organizer?: VcalOrganizerProperty) => {

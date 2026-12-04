@@ -1,5 +1,5 @@
-import { getHasUpdatedInviteData } from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { withDtstamp } from '@proton/shared/lib/calendar/veventHelper';
+import { getHasUpdatedInviteData } from '@proton/calendar/mailIntegration/invite';
+import { withDtstamp } from '@proton/calendar/veventHelper';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 

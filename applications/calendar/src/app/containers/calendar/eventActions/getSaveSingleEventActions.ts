@@ -1,13 +1,13 @@
 import type { PublicKeyReference } from '@protontech/crypto';
 
-import { getIsAutoAddedInvite } from '@proton/shared/lib/calendar/apiModels';
-import { getAttendeeEmail } from '@proton/shared/lib/calendar/attendees';
+import { getIsAutoAddedInvite } from '@proton/calendar/apiModels';
+import { getAttendeeEmail } from '@proton/calendar/attendees';
+import type { GetCalendarKeys } from '@proton/calendar/interfaces/GetCalendarKeys';
+import { getInviteVeventWithUpdatedParstats } from '@proton/calendar/mailIntegration/invite';
+import { getHasStartChanged } from '@proton/calendar/vcalConverter';
 import { ICAL_METHOD, SAVE_CONFIRMATION_TYPES } from '@proton/shared/lib/calendar/constants';
-import { getInviteVeventWithUpdatedParstats } from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getHasStartChanged } from '@proton/shared/lib/calendar/vcalConverter';
 import type { SyncMultipleApiResponse } from '@proton/shared/lib/interfaces/calendar/Api';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
-import type { GetCalendarKeys } from '@proton/shared/lib/interfaces/hooks/GetCalendarKeys';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import unary from '@proton/utils/unary';
 

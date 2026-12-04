@@ -12,11 +12,11 @@ import { createNewBookingPage, editBookingPage } from '@proton/calendar/bookings
 import type { InternalBookingPage } from '@proton/calendar/bookings/store/interface';
 import { BookingCreateAction, useBookingUpsell } from '@proton/calendar/bookings/store/useBookingUpsell';
 import type { BookingPageEditData } from '@proton/calendar/bookings/types';
+import { getPreferredActiveWritableCalendar } from '@proton/calendar/calendar';
 import { useReadCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { useWriteableCalendars } from '@proton/calendar/calendars/hooks';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import { getPreferredActiveWritableCalendar } from '@proton/shared/lib/calendar/calendar';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { splitTimeGridEventsPerDay } from '../../../components/calendar/splitTimeGridEventsPerDay';

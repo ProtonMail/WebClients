@@ -5,10 +5,10 @@ import { useHistory } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { getDateOrDateTimeProperty, propertyToUTCDate } from '@proton/calendar/vcalConverter';
 import LoaderPage from '@proton/components/containers/app/LoaderPage';
 import type { VIEWS } from '@proton/shared/lib/calendar/constants';
 import { ACTION_VIEWS } from '@proton/shared/lib/calendar/constants';
-import { getDateOrDateTimeProperty, propertyToUTCDate } from '@proton/shared/lib/calendar/vcalConverter';
 import { fromUTCDateToTimezone } from '@proton/shared/lib/date/timezone';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';

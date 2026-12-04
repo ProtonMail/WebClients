@@ -1,5 +1,5 @@
-import type { RecurringResult } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { getOccurrences, getOccurrencesBetween } from '@proton/shared/lib/calendar/recurrence/recurring';
+import type { RecurringResult } from '@proton/calendar/recurrence/recurring';
+import { getOccurrences, getOccurrencesBetween } from '@proton/calendar/recurrence/recurring';
 
 import type { EventsCache, RecurringEventsCache } from '../interface';
 

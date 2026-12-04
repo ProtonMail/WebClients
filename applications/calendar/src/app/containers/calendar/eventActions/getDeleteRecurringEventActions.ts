@@ -1,12 +1,12 @@
-import { getHasDefaultNotifications, getIsPersonalSingleEdit } from '@proton/shared/lib/calendar/apiModels';
+import { getHasDefaultNotifications, getIsPersonalSingleEdit } from '@proton/calendar/apiModels';
+import type { GetCalendarEventRaw } from '@proton/calendar/interfaces/GetCalendarEventRaw';
+import { getResetPartstatActions } from '@proton/calendar/mailIntegration/invite';
+import { getHasRecurrenceId } from '@proton/calendar/vcalHelper';
+import { getIsEventCancelled, withDtstamp } from '@proton/calendar/veventHelper';
 import { ICAL_ATTENDEE_STATUS, RECURRING_TYPES } from '@proton/shared/lib/calendar/constants';
-import { getResetPartstatActions } from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getHasRecurrenceId } from '@proton/shared/lib/calendar/vcalHelper';
-import { getIsEventCancelled, withDtstamp } from '@proton/shared/lib/calendar/veventHelper';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
-import type { GetCalendarEventRaw } from '@proton/shared/lib/interfaces/hooks/GetCalendarEventRaw';
 import unary from '@proton/utils/unary';
 
 import type { CalendarEventRecurring } from '../../../interfaces/CalendarEvents';

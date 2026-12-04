@@ -1,14 +1,14 @@
 import { useMemo } from 'react';
 
 import { createHooks } from '@proton/redux-utilities/hooks';
+
 import {
     getIsCalendarDisabled,
     getIsCalendarWritable,
     getIsSharedCalendar,
     getVisualCalendars,
     sortCalendars,
-} from '@proton/shared/lib/calendar/calendar';
-
+} from '../calendar';
 import { calendarsThunk, selectCalendars } from './index';
 
 const hooks = createHooks(calendarsThunk, selectCalendars);

@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { useCallback } from 'react';
 
-import { getDateOrDateTimeProperty, propertyToUTCDate } from '@proton/shared/lib/calendar/vcalConverter';
+import { getDateOrDateTimeProperty, propertyToUTCDate } from '@proton/calendar/vcalConverter';
 import startOfDay from '@proton/shared/lib/date-fns-utc/startOfDay';
 import { fromUTCDateToLocalFakeUTCDate, fromUTCDateToTimezone } from '@proton/shared/lib/date/timezone';
 import type { CalendarEventSharedData } from '@proton/shared/lib/interfaces/calendar/Event';

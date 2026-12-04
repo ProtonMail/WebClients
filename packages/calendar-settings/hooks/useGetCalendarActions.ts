@@ -6,16 +6,16 @@ import { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import { useGetCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
-import useEventManager from '@proton/components/hooks/useEventManager';
-import { createCalendar, updateCalendarSettings, updateCalendarUserSettings } from '@proton/shared/lib/api/calendars';
 import {
     getOwnedPersonalCalendars,
     getProbablyActiveCalendars,
     getVisualCalendar,
     updateCalendar,
-} from '@proton/shared/lib/calendar/calendar';
-import { setupCalendarKey } from '@proton/shared/lib/calendar/crypto/keys/setupCalendarKeys';
+} from '@proton/calendar/calendar';
+import { useGetCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
+import { setupCalendarKey } from '@proton/calendar/crypto/keys/setupCalendarKeys';
+import useEventManager from '@proton/components/hooks/useEventManager';
+import { createCalendar, updateCalendarSettings, updateCalendarUserSettings } from '@proton/shared/lib/api/calendars';
 import type { CalendarCreateData } from '@proton/shared/lib/interfaces/calendar/Api';
 import type {
     CalendarSettings,

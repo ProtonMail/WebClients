@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
+import { getDisplayTitle } from '@proton/calendar/helper';
+import { getDtendProperty, propertyToLocalDate } from '@proton/calendar/vcalConverter';
+import { getIsPropertyAllDay } from '@proton/calendar/vcalHelper';
 import CalendarEventDateHeader from '@proton/components/components/calendarEventDateHeader/CalendarEventDateHeader';
 import { ICAL_ATTENDEE_ROLE, ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
-import { getDisplayTitle } from '@proton/shared/lib/calendar/helper';
-import { getDtendProperty, propertyToLocalDate } from '@proton/shared/lib/calendar/vcalConverter';
-import { getIsPropertyAllDay } from '@proton/shared/lib/calendar/vcalHelper';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
 
 import type { InvitationModel } from '../../../../../helpers/calendar/invite';

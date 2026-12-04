@@ -1,11 +1,8 @@
+import { getHasUserReachedCalendarsLimit } from '@proton/calendar/calendarLimits';
+import { filterOutExpiredInvitations, getPendingInvitations } from '@proton/calendar/sharing/shareProton/shareProton';
 import PrivateMainAreaLoading from '@proton/components/containers/layout/PrivateMainAreaLoading';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import type { SectionConfig } from '@proton/components/containers/layout/interface';
-import { getHasUserReachedCalendarsLimit } from '@proton/shared/lib/calendar/calendarLimits';
-import {
-    filterOutExpiredInvitations,
-    getPendingInvitations,
-} from '@proton/shared/lib/calendar/sharing/shareProton/shareProton';
 import { getActiveAddresses } from '@proton/shared/lib/helpers/address';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';

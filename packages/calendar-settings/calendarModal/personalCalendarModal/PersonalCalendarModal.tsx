@@ -5,6 +5,10 @@ import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proton/calendar/alarms';
+import { getIsCalendarWritable, getIsSubscribedCalendar, getShowDuration } from '@proton/calendar/calendar';
+import { getCalendarEventDefaultDuration } from '@proton/calendar/eventDefaults';
+import { getSharedCalendarSubHeaderText } from '@proton/calendar/sharing/shareProton/shareProton';
 import Form from '@proton/components/components/form/Form';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
 import TextArea from '@proton/components/components/input/TextArea';
@@ -19,11 +23,7 @@ import { InputField as InputFieldTwo } from '@proton/components/components/v2/fi
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import GenericError from '@proton/components/containers/error/GenericError';
 import useLoading from '@proton/hooks/useLoading';
-import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proton/shared/lib/calendar/alarms';
-import { getIsCalendarWritable, getIsSubscribedCalendar, getShowDuration } from '@proton/shared/lib/calendar/calendar';
 import { MAX_CHARS_API, MAX_DEFAULT_NOTIFICATIONS } from '@proton/shared/lib/calendar/constants';
-import { getCalendarEventDefaultDuration } from '@proton/shared/lib/calendar/eventDefaults';
-import { getSharedCalendarSubHeaderText } from '@proton/shared/lib/calendar/sharing/shareProton/shareProton';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { NotificationModel } from '@proton/shared/lib/interfaces/calendar/Notification';
 import type { SubscribedCalendar } from '@proton/shared/lib/interfaces/calendar/Subscription';

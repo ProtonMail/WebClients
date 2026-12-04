@@ -13,8 +13,6 @@ import type { ModelState } from '@proton/redux-utilities/initialModelState/inter
 import { CacheType } from '@proton/redux-utilities/interface';
 import { cacheHelper, createPromiseMapStore } from '@proton/redux-utilities/promiseStore';
 import { getSubscriptionParameters } from '@proton/shared/lib/api/calendars';
-import { getIsSubscribedCalendar } from '@proton/shared/lib/calendar/calendar';
-import { getIsCalendarSubscriptionEventManagerUpdate } from '@proton/shared/lib/calendar/subscribe/helpers';
 import type { CalendarWithOwnMembers } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type {
     CalendarSubscription,
@@ -22,8 +20,10 @@ import type {
 } from '@proton/shared/lib/interfaces/calendar/Subscription';
 import noop from '@proton/utils/noop';
 
+import { getIsSubscribedCalendar } from '../calendar';
 import { calendarServerEvent } from '../calendarServerEvent';
 import { type CalendarsState, calendarsThunk, selectCalendars } from '../calendars';
+import { getIsCalendarSubscriptionEventManagerUpdate } from '../subscribe/helpers';
 
 const name = 'calendarSubscriptions' as const;
 

@@ -2,11 +2,11 @@ import { useCallback } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useCache } from '@proton/app-context/useCache';
+import type { GetVTimezonesMap, VTimezoneObject } from '@proton/calendar/interfaces/GetVTimezonesMap';
+import { parse } from '@proton/calendar/vcal';
 import { getVtimezones } from '@proton/shared/lib/api/calendars';
-import { parse } from '@proton/shared/lib/calendar/vcal';
 import { GET_VTIMEZONES_API_LIMIT } from '@proton/shared/lib/constants';
 import type { VcalVtimezoneComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
-import type { GetVTimezonesMap, VTimezoneObject } from '@proton/shared/lib/interfaces/hooks/GetVTimezonesMap';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import { getIsRecordInvalid, getPromiseValue } from '@proton/shared/lib/models/cache';
 import chunk from '@proton/utils/chunk';

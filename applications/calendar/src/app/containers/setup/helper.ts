@@ -1,5 +1,5 @@
+import { getPersonalCalendars } from '@proton/calendar/calendar';
 import type { selectCalendarsBootstrap } from '@proton/calendar/calendarBootstrap';
-import { getPersonalCalendars } from '@proton/shared/lib/calendar/calendar';
 import { CALENDAR_FLAGS } from '@proton/shared/lib/calendar/constants';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';

@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 
+import { getHasRecurrenceId } from '@proton/calendar/vcalHelper';
 import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
-import { getHasRecurrenceId } from '@proton/shared/lib/calendar/vcalHelper';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
 
 import type { InvitationModel } from '../../../../../helpers/calendar/invite';

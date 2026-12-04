@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
+import { EventInvitationError } from '@proton/calendar/icsSurgery/EventInvitationError';
+import { INVITATION_ERROR_TYPE } from '@proton/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
+import type { GetCalendarEventRaw } from '@proton/calendar/interfaces/GetCalendarEventRaw';
+import type { GetCalendarInfo } from '@proton/calendar/interfaces/GetCalendarInfo';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import useLoading from '@proton/hooks/useLoading';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
-import { EventInvitationError } from '@proton/shared/lib/calendar/icsSurgery/EventInvitationError';
-import { INVITATION_ERROR_TYPE } from '@proton/shared/lib/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
 import { APPS } from '@proton/shared/lib/constants';
 import { postMessageToIframe } from '@proton/shared/lib/drawer/helpers';
 import { DRAWER_EVENTS } from '@proton/shared/lib/drawer/interfaces';
@@ -15,8 +17,6 @@ import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
 import type { GetAddressKeys } from '@proton/shared/lib/interfaces/hooks/GetAddressKeys';
-import type { GetCalendarEventRaw } from '@proton/shared/lib/interfaces/hooks/GetCalendarEventRaw';
-import type { GetCalendarInfo } from '@proton/shared/lib/interfaces/hooks/GetCalendarInfo';
 import type { GetCanonicalEmailsMap } from '@proton/shared/lib/interfaces/hooks/GetCanonicalEmailsMap';
 import { getWeekStartsOn } from '@proton/shared/lib/settings/helper';
 

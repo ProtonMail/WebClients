@@ -1,7 +1,7 @@
 import type { SessionKey } from '@protontech/crypto';
 import { CryptoProxy } from '@protontech/crypto';
 
-import { getPrimaryCalendarKey } from '@proton/shared/lib/calendar/crypto/keys/helpers';
+import { getPrimaryCalendarKey } from '@proton/calendar/crypto/keys/helpers';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { CalendarUserSettings } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { DecryptedCalendarKey } from '@proton/shared/lib/interfaces/calendar/CalendarKey';

@@ -1,4 +1,4 @@
-import { toApiNotifications } from '@proton/shared/lib/calendar/veventHelper';
+import { toApiNotifications } from '@proton/calendar/veventHelper';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { Nullable } from '@proton/shared/lib/interfaces/utils';
 

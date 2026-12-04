@@ -1,18 +1,19 @@
 import type { PublicKeyReference } from '@protontech/crypto';
 
 import type { SendIcsParams } from '@proton/calendar-settings/hooks/useSendIcs';
-import { getAttendeeEmail, getEquivalentAttendees, withPartstat } from '@proton/shared/lib/calendar/attendees';
-import type { ICAL_ATTENDEE_ROLE } from '@proton/shared/lib/calendar/constants';
-import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
+import { getAttendeeEmail, getEquivalentAttendees, withPartstat } from '@proton/calendar/attendees';
+import type { GetVTimezonesMap } from '@proton/calendar/interfaces/GetVTimezonesMap';
 import {
     createInviteIcs,
     generateEmailBody,
     generateEmailSubject,
     generateVtimezonesComponents,
     getHasUpdatedInviteData,
-} from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getIsEquivalentOrganizer } from '@proton/shared/lib/calendar/vcalConverter';
-import { getAttendeePartstat, getAttendeeRole, getHasAttendees } from '@proton/shared/lib/calendar/vcalHelper';
+} from '@proton/calendar/mailIntegration/invite';
+import { getIsEquivalentOrganizer } from '@proton/calendar/vcalConverter';
+import { getAttendeePartstat, getAttendeeRole, getHasAttendees } from '@proton/calendar/vcalHelper';
+import type { ICAL_ATTENDEE_ROLE } from '@proton/shared/lib/calendar/constants';
+import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getIsAddressActive } from '@proton/shared/lib/helpers/address';
 import { canonicalizeEmailByGuess } from '@proton/shared/lib/helpers/email';
@@ -20,7 +21,6 @@ import type { Recipient } from '@proton/shared/lib/interfaces/Address';
 import type { VcalAttendeeProperty, VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
 import type { GetEncryptionPreferences } from '@proton/shared/lib/interfaces/hooks/GetEncryptionPreferences';
-import type { GetVTimezonesMap } from '@proton/shared/lib/interfaces/hooks/GetVTimezonesMap';
 import type { SendPreferences } from '@proton/shared/lib/interfaces/mail/crypto';
 import type { RequireSome, SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import { getSupportedPlusAlias } from '@proton/shared/lib/mail/addresses';

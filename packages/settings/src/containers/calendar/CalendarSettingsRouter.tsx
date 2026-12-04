@@ -13,6 +13,15 @@ import CalendarSubpage from '@proton/calendar-settings/settings/CalendarSubpage'
 import CalendarTimeSection from '@proton/calendar-settings/settings/CalendarTimeSection';
 import CalendarsSettingsSection from '@proton/calendar-settings/settings/CalendarsSettingsSection';
 import { VideoConferenceToggle } from '@proton/calendar-video-conferencing/zoomIntegration/VideoConferenceToggle';
+import {
+    DEFAULT_CALENDAR_USER_SETTINGS,
+    getDefaultCalendar,
+    getPersonalCalendars,
+    getPreferredActiveWritableCalendar,
+    getVisualCalendars,
+    groupCalendarsByTaxonomy,
+    sortCalendars,
+} from '@proton/calendar/calendar';
 import { useSubscribedCalendars } from '@proton/calendar/calendarSubscriptions/hooks';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
@@ -24,15 +33,6 @@ import { getSectionPath } from '@proton/components/containers/layout/helper';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import MobileAppSettingsSection from '@proton/components/containers/mobile/MobileAppSettingsSection';
 import useIsInboxElectronApp from '@proton/components/hooks/useIsInboxElectronApp';
-import {
-    DEFAULT_CALENDAR_USER_SETTINGS,
-    getDefaultCalendar,
-    getPersonalCalendars,
-    getPreferredActiveWritableCalendar,
-    getVisualCalendars,
-    groupCalendarsByTaxonomy,
-    sortCalendars,
-} from '@proton/shared/lib/calendar/calendar';
 import { locales } from '@proton/shared/lib/i18n/locales';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import noop from '@proton/utils/noop';

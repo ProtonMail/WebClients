@@ -2,15 +2,12 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 
 import { useUser } from '@proton/account/user/hooks';
+import { getIsHolidaysCalendar, getVisualCalendars } from '@proton/calendar/calendar';
+import { getCalendarsLimitReachedText, getHasUserReachedCalendarsLimit } from '@proton/calendar/calendarLimits';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
 import { useGetHolidaysDirectory } from '@proton/calendar/holidaysDirectory/hooks';
 import GenericError from '@proton/components/containers/error/GenericError';
-import { getIsHolidaysCalendar, getVisualCalendars } from '@proton/shared/lib/calendar/calendar';
-import {
-    getCalendarsLimitReachedText,
-    getHasUserReachedCalendarsLimit,
-} from '@proton/shared/lib/calendar/calendarLimits';
 import type { HolidaysDirectoryCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 
 import broadcast, { MessageType } from '../../broadcast';

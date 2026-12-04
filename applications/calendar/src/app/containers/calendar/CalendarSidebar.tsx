@@ -6,6 +6,7 @@ import { c } from 'ttag';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import { groupCalendarsByTaxonomy, sortCalendars } from '@proton/calendar/calendar';
 import { useSubscribedCalendars } from '@proton/calendar/calendarSubscriptions/hooks';
 import SidebarDrawerItems from '@proton/components/components/drawer/SidebarDrawerItems';
 import Sidebar from '@proton/components/components/sidebar/Sidebar';
@@ -18,7 +19,6 @@ import useDisplayContactsWidget from '@proton/components/hooks/useDisplayContact
 import useLocalState from '@proton/components/hooks/useLocalState';
 import { IcChevronsLeft } from '@proton/icons/icons/IcChevronsLeft';
 import { IcChevronsRight } from '@proton/icons/icons/IcChevronsRight';
-import { groupCalendarsByTaxonomy, sortCalendars } from '@proton/shared/lib/calendar/calendar';
 import { APPS } from '@proton/shared/lib/constants';
 import {
     COLLAPSE_EVENTS,

@@ -1,15 +1,15 @@
 import isDeepEqual from 'lodash/isEqual';
 
+import { getBase64SharedSessionKey } from '@proton/calendar/crypto/keys/helpers';
+import { getSupportedStringValue } from '@proton/calendar/icsSurgery/vcal';
+import type { GetCalendarKeys } from '@proton/calendar/interfaces/GetCalendarKeys';
+import { getInviteVeventWithUpdatedParstats } from '@proton/calendar/mailIntegration/invite';
+import { getPropertyTzid } from '@proton/calendar/vcalHelper';
+import { getIsAllDay } from '@proton/calendar/veventHelper';
 import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
-import { getBase64SharedSessionKey } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import { getSupportedStringValue } from '@proton/shared/lib/calendar/icsSurgery/vcal';
-import { getInviteVeventWithUpdatedParstats } from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getPropertyTzid } from '@proton/shared/lib/calendar/vcalHelper';
-import { getIsAllDay } from '@proton/shared/lib/calendar/veventHelper';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { SyncMultipleApiResponse } from '@proton/shared/lib/interfaces/calendar/Api';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
-import type { GetCalendarKeys } from '@proton/shared/lib/interfaces/hooks/GetCalendarKeys';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
 
 import type { EventOldData } from '../../../interfaces/EventData';

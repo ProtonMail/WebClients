@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
+import { getVisualCalendars, groupCalendarsByTaxonomy, sortCalendars } from '@proton/calendar/calendar';
 import { selectCalendarsBootstrap } from '@proton/calendar/calendarBootstrap';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
 import useDrawerParent from '@proton/components/hooks/drawer/useDrawerParent';
@@ -14,7 +15,6 @@ import { FeatureCode } from '@proton/features/interface';
 import useFeatures from '@proton/features/useFeatures';
 import useInstance from '@proton/hooks/useInstance';
 import SubscriptionModalProvider from '@proton/payments-ui/containers/payments/subscription/SubscriptionModalProvider';
-import { getVisualCalendars, groupCalendarsByTaxonomy, sortCalendars } from '@proton/shared/lib/calendar/calendar';
 import { APPS } from '@proton/shared/lib/constants';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 

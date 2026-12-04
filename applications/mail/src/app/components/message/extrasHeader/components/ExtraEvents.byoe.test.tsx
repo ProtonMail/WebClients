@@ -2,10 +2,10 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { getModelState } from '@proton/account/testing/getModelState';
+import { generateAttendeeToken } from '@proton/calendar/attendees';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
 import { CALENDAR_V1 } from '@proton/shared/lib/api/calendars';
 import { getAppName } from '@proton/shared/lib/apps/helper';
-import { generateAttendeeToken } from '@proton/shared/lib/calendar/attendees';
 import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
 import { ADDRESS_FLAGS, ADDRESS_STATUS, ADDRESS_TYPE, APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';

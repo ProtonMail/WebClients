@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { getOccurrences } from '@proton/calendar/recurrence/recurring';
 import { RECURRING_TYPES } from '@proton/shared/lib/calendar/constants';
-import { getOccurrences } from '@proton/shared/lib/calendar/recurrence/recurring';
 
 import type { EventNewData, EventOldData } from '../../../interfaces/EventData';
 import type { InviteActions } from '../../../interfaces/Invite';

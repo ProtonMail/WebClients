@@ -1,62 +1,52 @@
 import { getUnixTime } from 'date-fns';
 
-import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
-import { syncMultipleEvents, updateAttendeePartstat, updatePersonalEventPart } from '@proton/shared/lib/api/calendars';
-import { processApiRequestsSafe } from '@proton/shared/lib/api/helpers/safeApiRequests';
-import { getPaginatedEventsByUID } from '@proton/shared/lib/calendar/api';
+import { getPaginatedEventsByUID } from '@proton/calendar/api';
 import {
     getHasDefaultNotifications,
     getHasSharedEventContent,
     getHasSharedKeyPacket,
-} from '@proton/shared/lib/calendar/apiModels';
-import {
-    getAttendeeEmail,
-    modifyAttendeesPartstat,
-    toApiPartstat,
-    withPmAttendees,
-} from '@proton/shared/lib/calendar/attendees';
+} from '@proton/calendar/apiModels';
+import { getAttendeeEmail, modifyAttendeesPartstat, toApiPartstat, withPmAttendees } from '@proton/calendar/attendees';
 import {
     getCalendarWithReactivatedKeys,
     getDoesCalendarNeedUserAction,
     getIsCalendarDisabled,
-} from '@proton/shared/lib/calendar/calendar';
-import {
-    CALENDAR_TYPE,
-    ICAL_ATTENDEE_STATUS,
-    ICAL_EVENT_STATUS,
-    ICAL_METHOD,
-} from '@proton/shared/lib/calendar/constants';
-import { getCreationKeys } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import { getIsProtonUID, naiveGetIsDecryptionError } from '@proton/shared/lib/calendar/helper';
-import { EventInvitationError } from '@proton/shared/lib/calendar/icsSurgery/EventInvitationError';
-import { INVITATION_ERROR_TYPE } from '@proton/shared/lib/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
-import { getLinkedDateTimeProperty } from '@proton/shared/lib/calendar/icsSurgery/vevent';
+} from '@proton/calendar/calendar';
+import { getCreationKeys } from '@proton/calendar/crypto/keys/helpers';
+import { getIsProtonUID, naiveGetIsDecryptionError } from '@proton/calendar/helper';
+import { EventInvitationError } from '@proton/calendar/icsSurgery/EventInvitationError';
+import { INVITATION_ERROR_TYPE } from '@proton/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
+import { getLinkedDateTimeProperty } from '@proton/calendar/icsSurgery/vevent';
+import type { CalendarEventEncryptionData } from '@proton/calendar/interfaces/Decrypt';
+import type { GetCalendarEventRaw } from '@proton/calendar/interfaces/GetCalendarEventRaw';
+import type { GetCalendarInfo } from '@proton/calendar/interfaces/GetCalendarInfo';
+import type { CalendarWidgetData, Participant, PmInviteData } from '@proton/calendar/interfaces/Invite';
 import {
     findAttendee,
     getHasModifiedAttendees,
     getInvitedVeventWithAlarms,
     getResetPartstatActions,
-} from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getIsRruleEqual } from '@proton/shared/lib/calendar/recurrence/rruleEqual';
-import { createCalendarEvent } from '@proton/shared/lib/calendar/serialize';
-import {
-    getHasModifiedDateTimes,
-    getHasModifiedDtstamp,
-    propertyToUTCDate,
-} from '@proton/shared/lib/calendar/vcalConverter';
+} from '@proton/calendar/mailIntegration/invite';
+import { getIsRruleEqual } from '@proton/calendar/recurrence/rruleEqual';
+import { createCalendarEvent } from '@proton/calendar/serialize';
+import { getHasModifiedDateTimes, getHasModifiedDtstamp, propertyToUTCDate } from '@proton/calendar/vcalConverter';
 import {
     getHasAttendee,
     getHasRecurrenceId,
     getIsAlarmComponent,
     getIsVeventCancelled,
     getPmSharedEventID,
-} from '@proton/shared/lib/calendar/vcalHelper';
+} from '@proton/calendar/vcalHelper';
+import { getIsEventCancelled, getSequence, toApiNotifications, withDtstamp } from '@proton/calendar/veventHelper';
+import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
+import { syncMultipleEvents, updateAttendeePartstat, updatePersonalEventPart } from '@proton/shared/lib/api/calendars';
+import { processApiRequestsSafe } from '@proton/shared/lib/api/helpers/safeApiRequests';
 import {
-    getIsEventCancelled,
-    getSequence,
-    toApiNotifications,
-    withDtstamp,
-} from '@proton/shared/lib/calendar/veventHelper';
+    CALENDAR_TYPE,
+    ICAL_ATTENDEE_STATUS,
+    ICAL_EVENT_STATUS,
+    ICAL_METHOD,
+} from '@proton/shared/lib/calendar/constants';
 import { API_CODES } from '@proton/shared/lib/constants';
 import { omit, pick } from '@proton/shared/lib/helpers/object';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
@@ -71,9 +61,7 @@ import type {
     UpdateEventPartApiResponse,
 } from '@proton/shared/lib/interfaces/calendar/Api';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
-import type { CalendarEventEncryptionData } from '@proton/shared/lib/interfaces/calendar/Decrypt';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
-import type { CalendarWidgetData, Participant, PmInviteData } from '@proton/shared/lib/interfaces/calendar/Invite';
 import type {
     VcalAttendeeProperty,
     VcalDateOrDateTimeProperty,
@@ -81,8 +69,6 @@ import type {
 } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
 import type { GetAddressKeys } from '@proton/shared/lib/interfaces/hooks/GetAddressKeys';
-import type { GetCalendarEventRaw } from '@proton/shared/lib/interfaces/hooks/GetCalendarEventRaw';
-import type { GetCalendarInfo } from '@proton/shared/lib/interfaces/hooks/GetCalendarInfo';
 import type { GetCanonicalEmailsMap } from '@proton/shared/lib/interfaces/hooks/GetCanonicalEmailsMap';
 import type { RequireSome, Unwrap } from '@proton/shared/lib/interfaces/utils';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';

@@ -5,8 +5,17 @@ import { c } from 'ttag';
 import { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import {
+    getIsCalendarDisabled,
+    getIsCalendarWritable,
+    getIsOwnedCalendar,
+    getIsSubscribedCalendar,
+    getIsUnknownCalendar,
+} from '@proton/calendar/calendar';
 import { useCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import { useGetCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
+import { naiveGetIsDecryptionError } from '@proton/calendar/helper';
+import { getTimezonedFrequencyString } from '@proton/calendar/recurrence/getFrequencyString';
 import { Badge } from '@proton/components/components/badge/Badge';
 import CalendarEventDateHeader from '@proton/components/components/calendarEventDateHeader/CalendarEventDateHeader';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
@@ -14,16 +23,7 @@ import { useLinkHandler } from '@proton/components/hooks/useLinkHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { TelemetryCalendarEvents } from '@proton/shared/lib/api/telemetry';
-import {
-    getIsCalendarDisabled,
-    getIsCalendarWritable,
-    getIsOwnedCalendar,
-    getIsSubscribedCalendar,
-    getIsUnknownCalendar,
-} from '@proton/shared/lib/calendar/calendar';
 import { ICAL_ATTENDEE_STATUS, VIEWS } from '@proton/shared/lib/calendar/constants';
-import { naiveGetIsDecryptionError } from '@proton/shared/lib/calendar/helper';
-import { getTimezonedFrequencyString } from '@proton/shared/lib/calendar/recurrence/getFrequencyString';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import type { CalendarEventSharedData, PartstatData } from '@proton/shared/lib/interfaces/calendar/Event';

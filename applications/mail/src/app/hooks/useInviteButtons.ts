@@ -6,35 +6,35 @@ import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useGetVtimezonesMap } from '@proton/calendar-settings/hooks/useGetVtimezonesMap';
 import useSendIcs from '@proton/calendar-settings/hooks/useSendIcs';
+import { fetchPaginatedAttendeesInfo } from '@proton/calendar/attendeeInfos';
+import { withPartstat } from '@proton/calendar/attendees';
 import { useGetCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
-import { useGetCanonicalEmailsMap } from '@proton/components/hooks/useGetCanonicalEmailsMap';
-import useRelocalizeText from '@proton/components/hooks/useRelocalizeText';
-import { useContactsMap } from '@proton/mail-message/hooks/contact/useContacts';
-import { fetchPaginatedAttendeesInfo } from '@proton/shared/lib/calendar/attendeeInfos';
-import { withPartstat } from '@proton/shared/lib/calendar/attendees';
-import { ATTENDEE_MORE_ATTENDEES, ICAL_ATTENDEE_STATUS, ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
-import { getInviteLocale } from '@proton/shared/lib/calendar/getSettings';
-import {
-    createInviteIcs,
-    generateEmailBody,
-    generateVtimezonesComponents,
-    getParticipantHasAddressID,
-} from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { reencryptCalendarSharedEvent } from '@proton/shared/lib/calendar/sync/reencrypt';
-import { prodId } from '@proton/shared/lib/calendar/vcalConfig';
-import { withDtstamp } from '@proton/shared/lib/calendar/veventHelper';
-import { SECOND } from '@proton/shared/lib/constants';
-import { omit } from '@proton/shared/lib/helpers/object';
-import { wait } from '@proton/shared/lib/helpers/promise';
-import type { CalendarEventEncryptionData } from '@proton/shared/lib/interfaces/calendar/Decrypt';
-import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
+import { getInviteLocale } from '@proton/calendar/getSettings';
+import type { CalendarEventEncryptionData } from '@proton/calendar/interfaces/Decrypt';
 import type {
     CalendarWidgetData,
     Participant,
     PartstatActions,
     PmInviteData,
     SavedInviteData,
-} from '@proton/shared/lib/interfaces/calendar/Invite';
+} from '@proton/calendar/interfaces/Invite';
+import {
+    createInviteIcs,
+    generateEmailBody,
+    generateVtimezonesComponents,
+    getParticipantHasAddressID,
+} from '@proton/calendar/mailIntegration/invite';
+import { reencryptCalendarSharedEvent } from '@proton/calendar/sync/reencrypt';
+import { withDtstamp } from '@proton/calendar/veventHelper';
+import { useGetCanonicalEmailsMap } from '@proton/components/hooks/useGetCanonicalEmailsMap';
+import useRelocalizeText from '@proton/components/hooks/useRelocalizeText';
+import { useContactsMap } from '@proton/mail-message/hooks/contact/useContacts';
+import { ATTENDEE_MORE_ATTENDEES, ICAL_ATTENDEE_STATUS, ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
+import { prodId } from '@proton/shared/lib/calendar/vcalConfig';
+import { SECOND } from '@proton/shared/lib/constants';
+import { omit } from '@proton/shared/lib/helpers/object';
+import { wait } from '@proton/shared/lib/helpers/promise';
+import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 
 import { getHasFullCalendarData } from '../helpers/calendar/invite';

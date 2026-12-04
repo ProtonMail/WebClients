@@ -1,6 +1,6 @@
-import { getUntilProperty, propertyToUTCDate } from '@proton/shared/lib/calendar/vcalConverter';
-import { getPropertyTzid } from '@proton/shared/lib/calendar/vcalHelper';
-import { getIsAllDay } from '@proton/shared/lib/calendar/veventHelper';
+import { getUntilProperty, propertyToUTCDate } from '@proton/calendar/vcalConverter';
+import { getPropertyTzid } from '@proton/calendar/vcalHelper';
+import { getIsAllDay } from '@proton/calendar/veventHelper';
 import { toUTCDate } from '@proton/shared/lib/date/timezone';
 import type { VcalRruleProperty, VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 

@@ -7,11 +7,11 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import { createAsyncModelThunk, handleAsyncModel, previousSelector } from '@proton/redux-utilities/creator';
 import { getInitialModelState } from '@proton/redux-utilities/initialModelState';
 import { CacheType } from '@proton/redux-utilities/interface';
-import { deleteBookingPage, getUserBookingPage } from '@proton/shared/lib/api/calendarBookings';
 import { SentryCalendarInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
-import type { InternalBookingPagePayload } from '@proton/shared/lib/interfaces/calendar/Bookings';
 
+import { deleteBookingPage, getUserBookingPage } from '../../api/calendarBookings';
 import { calendarsThunk } from '../../calendars';
+import type { InternalBookingPagePayload } from '../../interfaces/Bookings';
 import { decryptAndVerifyBookingPageSecret, decryptBookingContent } from '../crypto/bookingDecryption';
 import { createBookingLink } from '../crypto/bookingEncryptionHelpers';
 import { BookingLocation } from '../types';

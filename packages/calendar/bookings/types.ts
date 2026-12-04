@@ -1,4 +1,4 @@
-import type { MinimumNoticeMode } from '@proton/shared/lib/interfaces/calendar/Bookings';
+import type { MinimumNoticeMode } from '../interfaces/Bookings';
 
 export enum BookingLocation {
     MEET = 'Meet',

@@ -8,19 +8,19 @@ import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { getVerificationPreferencesThunk } from '@proton/account/publicKeys/verificationPreferences';
 import { baseUseDispatch } from '@proton/react-redux-store/ProtonStoreContext';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
-import { getIsAutoAddedInvite } from '@proton/shared/lib/calendar/apiModels';
-import { getAuthorPublicKeysMap, withNormalizedAuthors } from '@proton/shared/lib/calendar/author';
-import { getCalendarEventDecryptionKeys } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import { readCalendarEvent, readSessionKeys } from '@proton/shared/lib/calendar/deserialize';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
-import type { GetCalendarEventRaw } from '@proton/shared/lib/interfaces/hooks/GetCalendarEventRaw';
 import type { GetVerificationPreferences } from '@proton/shared/lib/interfaces/hooks/GetVerificationPreferences';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import { tracker } from '@proton/telemetry-tracker/lib/tracker';
 
+import { getIsAutoAddedInvite } from '../apiModels';
+import { getAuthorPublicKeysMap, withNormalizedAuthors } from '../author';
 import { useGetCalendarBootstrap } from '../calendarBootstrap/hooks';
 import { useGetCalendarKeys } from '../calendarBootstrap/keys';
+import { getCalendarEventDecryptionKeys } from '../crypto/keys/helpers';
+import { readCalendarEvent, readSessionKeys } from '../deserialize';
+import type { GetCalendarEventRaw } from '../interfaces/GetCalendarEventRaw';
 import { legacySignatureFallback } from '../telemetry/events';
 
 type VerificationPreferencesThunk = ReturnType<typeof getVerificationPreferencesThunk>;

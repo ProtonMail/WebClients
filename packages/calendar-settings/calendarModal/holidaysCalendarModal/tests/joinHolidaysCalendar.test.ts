@@ -1,12 +1,12 @@
+import setupHolidaysCalendarHelper from '@proton/calendar/crypto/keys/setupHolidaysCalendarHelper';
 import { updateCalendarSettings } from '@proton/shared/lib/api/calendars';
-import setupHolidaysCalendarHelper from '@proton/shared/lib/calendar/crypto/keys/setupHolidaysCalendarHelper';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { JoinHolidayCalendarResponse } from '@proton/shared/lib/interfaces/calendar/Api';
 import type { HolidaysDirectoryCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 
 import joinHolidaysCalendar from '../joinHolidaysCalendar';
 
-vi.mock('@proton/shared/lib/calendar/crypto/keys/setupHolidaysCalendarHelper', () => ({
+vi.mock('@proton/calendar/crypto/keys/setupHolidaysCalendarHelper', () => ({
     __esModule: true,
     default: vi.fn(),
 }));

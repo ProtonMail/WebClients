@@ -4,6 +4,8 @@ import { useHasMeetProductAccess } from '@proton/account/organization/useHasMeet
 import { Button } from '@proton/atoms/Button/Button';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { BookingLocation } from '@proton/calendar/bookings/types';
+import { getBookingEventDurationOptions } from '@proton/calendar/eventDefaults';
+import { MinimumNoticeMode } from '@proton/calendar/interfaces/Bookings';
 import Checkbox from '@proton/components/components/input/Checkbox';
 import RadioGroup from '@proton/components/components/input/RadioGroup';
 import Option from '@proton/components/components/option/Option';
@@ -18,9 +20,7 @@ import { IcFileLines } from '@proton/icons/icons/IcFileLines';
 import { IcMapPin } from '@proton/icons/icons/IcMapPin';
 import { IcTextTitle } from '@proton/icons/icons/IcTextTitle';
 import { MAX_CHARS_API } from '@proton/shared/lib/calendar/constants';
-import { getBookingEventDurationOptions } from '@proton/shared/lib/calendar/eventDefaults';
 import { MEET_APP_NAME } from '@proton/shared/lib/constants';
-import { MinimumNoticeMode } from '@proton/shared/lib/interfaces/calendar/Bookings';
 import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 

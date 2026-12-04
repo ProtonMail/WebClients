@@ -1,4 +1,4 @@
-import { getPropertyTzid } from '@proton/shared/lib/calendar/vcalHelper';
+import { getPropertyTzid } from '@proton/calendar/vcalHelper';
 import { addDays } from '@proton/shared/lib/date-fns-utc';
 import { toUTCDate } from '@proton/shared/lib/date/timezone';
 import type { VcalDateOrDateTimeProperty } from '@proton/shared/lib/interfaces/calendar/VcalModel';

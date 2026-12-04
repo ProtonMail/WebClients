@@ -2,13 +2,13 @@ import { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { getOwnedPersonalCalendars, getVisualCalendars } from '@proton/calendar/calendar';
+import { getHasUserReachedCalendarsLimit } from '@proton/calendar/calendarLimits';
 import { useGetCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { useGetCalendars } from '@proton/calendar/calendars/hooks';
+import setupCalendarHelper from '@proton/calendar/crypto/keys/setupCalendarHelper';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
-import { getOwnedPersonalCalendars, getVisualCalendars } from '@proton/shared/lib/calendar/calendar';
-import { getHasUserReachedCalendarsLimit } from '@proton/shared/lib/calendar/calendarLimits';
-import setupCalendarHelper from '@proton/shared/lib/calendar/crypto/keys/setupCalendarHelper';
 import noop from '@proton/utils/noop';
 
 const useGetOrCreateCalendarAndSettings = () => {

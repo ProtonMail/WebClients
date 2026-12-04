@@ -1,11 +1,11 @@
 import { c, msgid } from 'ttag';
 
+import { extractTotals } from '@proton/calendar/import/import';
+import type { ImportCalendarModel } from '@proton/calendar/interfaces/Import';
 import AttachedFile from '@proton/components/components/attachedFile/AttachedFile';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 import { ICAL_METHODS_ATTENDEE } from '@proton/shared/lib/calendar/constants';
-import { extractTotals } from '@proton/shared/lib/calendar/import/import';
 import { BRAND_NAME, CALENDAR_APP_NAME } from '@proton/shared/lib/constants';
-import type { ImportCalendarModel } from '@proton/shared/lib/interfaces/calendar/Import';
 
 interface Props {
     model: ImportCalendarModel;

@@ -1,15 +1,15 @@
 import { c } from 'ttag';
 
+import { getIsOwnedCalendar } from '@proton/calendar/calendar';
+import { reactivateCalendarsKeys } from '@proton/calendar/crypto/keys/reactivateCalendarKeys';
+import type { GetCalendarBootstrap } from '@proton/calendar/interfaces/GetCalendarBootstrap';
+import getHasSharedCalendars from '@proton/calendar/sharing/getHasSharedCalendars';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
-import { getIsOwnedCalendar } from '@proton/shared/lib/calendar/calendar';
-import { reactivateCalendarsKeys } from '@proton/shared/lib/calendar/crypto/keys/reactivateCalendarKeys';
-import getHasSharedCalendars from '@proton/shared/lib/calendar/sharing/getHasSharedCalendars';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { GetAddressKeys } from '@proton/shared/lib/interfaces/hooks/GetAddressKeys';
 import type { GetAddresses } from '@proton/shared/lib/interfaces/hooks/GetAddresses';
-import type { GetCalendarBootstrap } from '@proton/shared/lib/interfaces/hooks/GetCalendarBootstrap';
 
 import type { GetCalendars } from '../../interfaces/GetCalendars';
 import { resetCalendarKeys } from './resetCalendarKeys';

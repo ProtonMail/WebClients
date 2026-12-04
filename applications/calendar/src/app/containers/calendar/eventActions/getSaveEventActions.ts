@@ -1,12 +1,13 @@
+import { withPmAttendees } from '@proton/calendar/attendees';
 import type { useGetCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
-import { withPmAttendees } from '@proton/shared/lib/calendar/attendees';
-import { getBase64SharedSessionKey } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import { getSelfAttendeeToken } from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getMemberAndAddress } from '@proton/shared/lib/calendar/members';
-import { getIsRruleEqual } from '@proton/shared/lib/calendar/recurrence/rruleEqual';
-import withVeventRruleWkst from '@proton/shared/lib/calendar/recurrence/rruleWkst';
-import { buildVcalOrganizer, dayToNumericDay } from '@proton/shared/lib/calendar/vcalConverter';
-import { getHasAttendees } from '@proton/shared/lib/calendar/vcalHelper';
+import { getBase64SharedSessionKey } from '@proton/calendar/crypto/keys/helpers';
+import type { GetCalendarEventRaw } from '@proton/calendar/interfaces/GetCalendarEventRaw';
+import { getSelfAttendeeToken } from '@proton/calendar/mailIntegration/invite';
+import { getMemberAndAddress } from '@proton/calendar/members';
+import { getIsRruleEqual } from '@proton/calendar/recurrence/rruleEqual';
+import withVeventRruleWkst from '@proton/calendar/recurrence/rruleWkst';
+import { buildVcalOrganizer, dayToNumericDay } from '@proton/calendar/vcalConverter';
+import { getHasAttendees } from '@proton/calendar/vcalHelper';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
@@ -15,7 +16,6 @@ import type { SyncMultipleApiResponse } from '@proton/shared/lib/interfaces/cale
 import type { CalendarBootstrap } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { GetAddressKeys } from '@proton/shared/lib/interfaces/hooks/GetAddressKeys';
-import type { GetCalendarEventRaw } from '@proton/shared/lib/interfaces/hooks/GetCalendarEventRaw';
 import type { GetCanonicalEmailsMap } from '@proton/shared/lib/interfaces/hooks/GetCanonicalEmailsMap';
 import noop from '@proton/utils/noop';
 

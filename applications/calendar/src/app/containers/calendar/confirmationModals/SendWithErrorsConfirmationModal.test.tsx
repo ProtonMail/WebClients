@@ -1,13 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 
+import { veventBuilder } from '@proton/calendar/testing/calendarBuilders';
 import { MIME_TYPES } from '@proton/shared/lib/constants';
 import {
     ENCRYPTION_PREFERENCES_ERROR_TYPES,
     EncryptionPreferencesError,
 } from '@proton/shared/lib/mail/encryptionPreferences';
 import { PACKAGE_TYPE } from '@proton/shared/lib/mail/mailSettings';
-import { veventBuilder } from '@proton/shared/testing/calendarBuilders';
 import noop from '@proton/utils/noop';
 
 import { INVITE_ACTION_TYPES } from '../../../interfaces/Invite';

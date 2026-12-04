@@ -8,16 +8,12 @@ import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
+import { getProbablyActiveCalendars, getWritableCalendars } from '@proton/calendar/calendar';
 import { useGetCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
-import BasicModal from '@proton/components/components/modalTwo/BasicModal';
-import useEventManager from '@proton/components/hooks/useEventManager';
-import { updateMember } from '@proton/shared/lib/api/calendars';
-import { getProbablyActiveCalendars, getWritableCalendars } from '@proton/shared/lib/calendar/calendar';
-import { ICAL_METHOD, IMPORT_ERROR_TYPE, MAX_IMPORT_FILE_SIZE } from '@proton/shared/lib/calendar/constants';
-import { ImportEventError } from '@proton/shared/lib/calendar/icsSurgery/ImportEventError';
-import { IMPORT_EVENT_ERROR_TYPE } from '@proton/shared/lib/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
-import { ImportFatalError } from '@proton/shared/lib/calendar/import/ImportFatalError';
-import { ImportFileError } from '@proton/shared/lib/calendar/import/ImportFileError';
+import { ImportEventError } from '@proton/calendar/icsSurgery/ImportEventError';
+import { IMPORT_EVENT_ERROR_TYPE } from '@proton/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
+import { ImportFatalError } from '@proton/calendar/import/ImportFatalError';
+import { ImportFileError } from '@proton/calendar/import/ImportFileError';
 import {
     extractTotals,
     getSupportedEventsOrErrors,
@@ -26,13 +22,17 @@ import {
     sendTelemetryEventParsingError,
     splitErrors,
     splitHiddenErrors,
-} from '@proton/shared/lib/calendar/import/import';
-import { getMemberAndAddress } from '@proton/shared/lib/calendar/members';
+} from '@proton/calendar/import/import';
+import type { ImportCalendarModel, ImportedEvent } from '@proton/calendar/interfaces/Import';
+import { IMPORT_STEPS } from '@proton/calendar/interfaces/Import';
+import { getMemberAndAddress } from '@proton/calendar/members';
+import BasicModal from '@proton/components/components/modalTwo/BasicModal';
+import useEventManager from '@proton/components/hooks/useEventManager';
+import { updateMember } from '@proton/shared/lib/api/calendars';
+import { ICAL_METHOD, IMPORT_ERROR_TYPE, MAX_IMPORT_FILE_SIZE } from '@proton/shared/lib/calendar/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import { splitExtension } from '@proton/shared/lib/helpers/file';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
-import type { ImportCalendarModel, ImportedEvent } from '@proton/shared/lib/interfaces/calendar/Import';
-import { IMPORT_STEPS } from '@proton/shared/lib/interfaces/calendar/Import';
 import noop from '@proton/utils/noop';
 
 import { useCalendarModelEventManager } from '../eventManager/CalendarModelEventManagerProvider';

@@ -1,4 +1,4 @@
-import { getVeventColorValue } from '@proton/shared/lib/calendar/veventHelper';
+import { getVeventColorValue } from '@proton/calendar/veventHelper';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 

@@ -7,7 +7,13 @@ import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proton/calendar/alarms';
+import { modelToNotifications } from '@proton/calendar/alarms/modelToNotifications';
+import { notificationsToModel } from '@proton/calendar/alarms/notificationsToModel';
+import type { EditableCalendarSettings } from '@proton/calendar/calendar';
+import { updateCalendar } from '@proton/calendar/calendar';
 import { useGetCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
+import setupHolidaysCalendarHelper from '@proton/calendar/crypto/keys/setupHolidaysCalendarHelper';
 import CountrySelect from '@proton/components/components/country/CountrySelect';
 import Form from '@proton/components/components/form/Form';
 import ColorPicker from '@proton/components/components/input/ColorPicker';
@@ -23,17 +29,11 @@ import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { removeHolidaysCalendar, updateCalendarSettings } from '@proton/shared/lib/api/calendars';
-import { dedupeNotifications, sortNotificationsByAscendingTrigger } from '@proton/shared/lib/calendar/alarms';
-import { modelToNotifications } from '@proton/shared/lib/calendar/alarms/modelToNotifications';
-import { notificationsToModel } from '@proton/shared/lib/calendar/alarms/notificationsToModel';
-import type { EditableCalendarSettings } from '@proton/shared/lib/calendar/calendar';
-import { updateCalendar } from '@proton/shared/lib/calendar/calendar';
 import {
     CALENDAR_TYPE,
     DEFAULT_EVENT_DURATION,
     MAX_DEFAULT_NOTIFICATIONS,
 } from '@proton/shared/lib/calendar/constants';
-import setupHolidaysCalendarHelper from '@proton/shared/lib/calendar/crypto/keys/setupHolidaysCalendarHelper';
 import { getRandomAccentColor } from '@proton/shared/lib/colors';
 import type { CalendarCreateData } from '@proton/shared/lib/interfaces/calendar/Api';
 import type {

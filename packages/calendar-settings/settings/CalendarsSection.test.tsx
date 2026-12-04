@@ -3,11 +3,11 @@ import { Router } from 'react-router-dom';
 import { render, screen } from '@testing-library/react';
 import { createMemoryHistory } from 'history';
 
+import { generateSimpleCalendar } from '@proton/calendar/testing/calendarBuilders';
 import { CacheProvider } from '@proton/components/containers/cache/Provider';
 import ModalsProvider from '@proton/components/containers/modals/Provider';
 import { mockUseAuthentication } from '@proton/components/testing/mockUseAuthentication';
 import createCache from '@proton/shared/lib/helpers/cache';
-import { generateSimpleCalendar } from '@proton/shared/testing/calendarBuilders';
 
 import type { CalendarsSectionProps } from './CalendarsSection';
 import CalendarsSection from './CalendarsSection';

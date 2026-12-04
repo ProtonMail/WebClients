@@ -1,12 +1,8 @@
 import { HttpResponse, http } from 'msw';
 
 import { DEFAULT_MAIL_SETTINGS } from '@proton/shared/lib/mail/mailSettings';
-import {
-    addressBuilder,
-    calendarBuilder,
-    calendarEventBuilder,
-    userBuilder,
-} from '@proton/shared/testing/calendarBuilders';
+
+import { addressBuilder, calendarBuilder, calendarEventBuilder, userBuilder } from './calendarBuilders';
 
 /**
  * Default MSW handlers for tests.

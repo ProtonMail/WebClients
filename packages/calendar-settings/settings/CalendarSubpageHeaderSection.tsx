@@ -3,18 +3,18 @@ import { c } from 'ttag';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import { CALENDAR_STATUS_TYPE, getCalendarStatusBadges } from '@proton/calendar/badges';
+import { getIsHolidaysCalendar } from '@proton/calendar/calendar';
+import {
+    getCalendarNameSubline,
+    getSharedCalendarSubHeaderText,
+} from '@proton/calendar/sharing/shareProton/shareProton';
+import { getCalendarHasSubscriptionParameters } from '@proton/calendar/subscribe/helpers';
 import Alert from '@proton/components/components/alert/Alert';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import { IcPen } from '@proton/icons/icons/IcPen';
-import { CALENDAR_STATUS_TYPE, getCalendarStatusBadges } from '@proton/shared/lib/calendar/badges';
-import { getIsHolidaysCalendar } from '@proton/shared/lib/calendar/calendar';
-import {
-    getCalendarNameSubline,
-    getSharedCalendarSubHeaderText,
-} from '@proton/shared/lib/calendar/sharing/shareProton/shareProton';
-import { getCalendarHasSubscriptionParameters } from '@proton/shared/lib/calendar/subscribe/helpers';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { SubscribedCalendar } from '@proton/shared/lib/interfaces/calendar/Subscription';

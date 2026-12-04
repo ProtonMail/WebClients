@@ -1,5 +1,5 @@
+import { fetchPaginatedAttendeesInfo } from '@proton/calendar/attendeeInfos';
 import { queryEvents } from '@proton/shared/lib/api/calendars';
-import { fetchPaginatedAttendeesInfo } from '@proton/shared/lib/calendar/attendeeInfos';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 

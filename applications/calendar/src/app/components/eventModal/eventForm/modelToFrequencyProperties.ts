@@ -1,6 +1,6 @@
+import { getNegativeSetpos, getPositiveSetpos } from '@proton/calendar/recurrence/rrule';
+import { getUntilProperty, numericDayToDay } from '@proton/calendar/vcalConverter';
 import { END_TYPE, FREQUENCY, MONTHLY_TYPE } from '@proton/shared/lib/calendar/constants';
-import { getNegativeSetpos, getPositiveSetpos } from '@proton/shared/lib/calendar/recurrence/rrule';
-import { getUntilProperty, numericDayToDay } from '@proton/shared/lib/calendar/vcalConverter';
 import { fromLocalDate } from '@proton/shared/lib/date/timezone';
 import type { EventModel } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalRruleProperty } from '@proton/shared/lib/interfaces/calendar/VcalModel';

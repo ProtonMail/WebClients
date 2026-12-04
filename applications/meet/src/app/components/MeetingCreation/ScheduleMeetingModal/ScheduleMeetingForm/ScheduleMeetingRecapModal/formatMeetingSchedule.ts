@@ -1,6 +1,6 @@
 import { c, msgid } from 'ttag';
 
-import { fromRruleString } from '@proton/shared/lib/calendar/vcal';
+import { fromRruleString } from '@proton/calendar/vcal';
 import { getShortenDayFormat } from '@proton/shared/lib/date/date';
 import { convertUTCDateTimeToZone, fromUTCDate, fromUTCDateToTimezone } from '@proton/shared/lib/date/timezone';
 import { dateLocale } from '@proton/shared/lib/i18n';

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { apiNotificationsToModel } from '@proton/shared/lib/calendar/alarms/notificationsToModel';
+import { apiNotificationsToModel } from '@proton/calendar/alarms/notificationsToModel';
 import { ICAL_ATTENDEE_STATUS } from '@proton/shared/lib/calendar/constants';
 import {
     canonicalizeEmail,

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { naiveGetIsDecryptionError } from '@proton/shared/lib/calendar/helper';
+import { naiveGetIsDecryptionError } from '@proton/calendar/helper';
 
 export const getEventErrorMessage = (error: Error) => {
     if (!error) {

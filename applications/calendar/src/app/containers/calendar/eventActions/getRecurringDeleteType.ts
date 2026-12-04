@@ -1,12 +1,9 @@
+import { getHasNonCancelledSingleEdits, getMustResetPartstat } from '@proton/calendar/mailIntegration/invite';
 import {
     DELETE_CONFIRMATION_TYPES,
     ICAL_ATTENDEE_STATUS,
     RECURRING_TYPES,
 } from '@proton/shared/lib/calendar/constants';
-import {
-    getHasNonCancelledSingleEdits,
-    getMustResetPartstat,
-} from '@proton/shared/lib/calendar/mailIntegration/invite';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 

@@ -6,12 +6,12 @@ import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useGetVtimezonesMap } from '@proton/calendar-settings/hooks/useGetVtimezonesMap';
+import { confirmBookingSlot } from '@proton/calendar/api/calendarBookings';
 import { extractBookingUidFromSecret } from '@proton/calendar/bookings/crypto/bookingEncryption';
 import { useGetCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
 import { useGetCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { useGetCanonicalEmailsMap } from '@proton/components/hooks/useGetCanonicalEmailsMap';
 import { useSaveMeeting } from '@proton/meet/hooks/useSaveMeeting';
-import { confirmBookingSlot } from '@proton/shared/lib/api/calendarBookings';
 import { traceError } from '@proton/shared/lib/helpers/sentry';
 
 import { useBookingStore } from './booking.store';

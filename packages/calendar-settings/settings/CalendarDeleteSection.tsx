@@ -5,6 +5,14 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import {
+    getIsHolidaysCalendar,
+    getIsOwnedCalendar,
+    getIsPersonalCalendar,
+    getIsSubscribedCalendar,
+    getOwnedPersonalCalendars,
+    getProbablyActiveCalendars,
+} from '@proton/calendar/calendar';
 import Alert from '@proton/components/components/alert/Alert';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
@@ -18,14 +26,6 @@ import {
     removeMember,
     updateCalendarUserSettings,
 } from '@proton/shared/lib/api/calendars';
-import {
-    getIsHolidaysCalendar,
-    getIsOwnedCalendar,
-    getIsPersonalCalendar,
-    getIsSubscribedCalendar,
-    getOwnedPersonalCalendars,
-    getProbablyActiveCalendars,
-} from '@proton/shared/lib/calendar/calendar';
 import { getCalendarsSettingsPath } from '@proton/shared/lib/calendar/settingsRoutes';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import noop from '@proton/utils/noop';

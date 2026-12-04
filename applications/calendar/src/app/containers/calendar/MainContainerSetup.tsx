@@ -3,15 +3,15 @@ import { Redirect, Route, Switch } from 'react-router';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useCalendarsInfoListener } from '@proton/calendar-settings/eventManager/useCalendarsInfoListener';
-import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
-import ContactEmailsProvider from '@proton/components/containers/contacts/ContactEmailsProvider';
 import {
     DEFAULT_CALENDAR_USER_SETTINGS,
     getPreferredActiveWritableCalendar,
     getProbablyActiveCalendars,
-} from '@proton/shared/lib/calendar/calendar';
+} from '@proton/calendar/calendar';
+import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
+import { getDefaultTzid } from '@proton/calendar/getSettings';
+import ContactEmailsProvider from '@proton/components/containers/contacts/ContactEmailsProvider';
 import type { VIEWS } from '@proton/shared/lib/calendar/constants';
-import { getDefaultTzid } from '@proton/shared/lib/calendar/getSettings';
 import { getTimezone } from '@proton/shared/lib/date/timezone';
 import { getActiveAddresses } from '@proton/shared/lib/helpers/address';
 import type { Address } from '@proton/shared/lib/interfaces/Address';

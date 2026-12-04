@@ -1,6 +1,6 @@
-import { getOccurrencesBetween } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { fromRruleString } from '@proton/shared/lib/calendar/vcal';
-import { getDateTimeProperty } from '@proton/shared/lib/calendar/vcalConverter';
+import { getOccurrencesBetween } from '@proton/calendar/recurrence/recurring';
+import { fromRruleString } from '@proton/calendar/vcal';
+import { getDateTimeProperty } from '@proton/calendar/vcalConverter';
 import { convertTimestampToTimezone, fromUTCDate } from '@proton/shared/lib/date/timezone';
 import { type Meeting, MeetingType } from '@proton/shared/lib/interfaces/Meet';
 

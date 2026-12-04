@@ -3,9 +3,10 @@ import userEvent from '@testing-library/user-event';
 
 import { getModelState } from '@proton/account/testing/getModelState';
 import { useGetVtimezonesMap } from '@proton/calendar-settings/hooks/useGetVtimezonesMap';
+import { generateAttendeeToken } from '@proton/calendar/attendees';
+import { MEMBER_PERMISSIONS } from '@proton/calendar/permissions';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
 import { getAppName } from '@proton/shared/lib/apps/helper';
-import { generateAttendeeToken } from '@proton/shared/lib/calendar/attendees';
 import {
     CALENDAR_DISPLAY,
     CALENDAR_FLAGS,
@@ -15,7 +16,6 @@ import {
     ICAL_METHOD,
     SETTINGS_VIEW,
 } from '@proton/shared/lib/calendar/constants';
-import { MEMBER_PERMISSIONS } from '@proton/shared/lib/calendar/permissions';
 import { ACCENT_COLORS } from '@proton/shared/lib/colors';
 import { ADDRESS_STATUS, API_CODES, APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';

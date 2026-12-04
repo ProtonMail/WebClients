@@ -6,14 +6,8 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { getIsCalendarWritable } from '@proton/calendar/calendar';
 import { useCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
-import useObserveDrawerIframeAppLocation from '@proton/components/hooks/drawer/useObserveDrawerIframeAppLocation';
-import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
-import useAppTitle from '@proton/components/hooks/useAppTitle';
-import { getInvitation } from '@proton/shared/lib/api/calendars';
-import { getIsCalendarWritable } from '@proton/shared/lib/calendar/calendar';
-import { MAXIMUM_DATE_UTC, MINIMUM_DATE_UTC, VIEWS } from '@proton/shared/lib/calendar/constants';
 import {
     getAutoDetectPrimaryTimezone,
     getDefaultTzid,
@@ -22,7 +16,13 @@ import {
     getDisplayWeekNumbers,
     getInviteLocale,
     getSecondaryTimezone,
-} from '@proton/shared/lib/calendar/getSettings';
+} from '@proton/calendar/getSettings';
+import useModalState from '@proton/components/components/modalTwo/useModalState';
+import useObserveDrawerIframeAppLocation from '@proton/components/hooks/drawer/useObserveDrawerIframeAppLocation';
+import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
+import useAppTitle from '@proton/components/hooks/useAppTitle';
+import { getInvitation } from '@proton/shared/lib/api/calendars';
+import { MAXIMUM_DATE_UTC, MINIMUM_DATE_UTC, VIEWS } from '@proton/shared/lib/calendar/constants';
 import { HOUR, MINUTE, SECOND } from '@proton/shared/lib/constants';
 import { isSameDay } from '@proton/shared/lib/date-fns-utc';
 import {

@@ -1,4 +1,4 @@
-import { getRecurrenceIdDate } from '@proton/shared/lib/calendar/veventHelper';
+import { getRecurrenceIdDate } from '@proton/calendar/veventHelper';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { CalendarMember } from '@proton/shared/lib/interfaces/calendar/CalendarMember';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';

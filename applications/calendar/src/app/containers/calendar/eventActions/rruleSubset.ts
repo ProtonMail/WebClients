@@ -1,9 +1,9 @@
-import type { RecurringResult } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { getOccurrences, getOccurrencesBetween } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { getIsRruleEqual } from '@proton/shared/lib/calendar/recurrence/rruleEqual';
-import { propertyToUTCDate } from '@proton/shared/lib/calendar/vcalConverter';
-import { getPropertyTzid } from '@proton/shared/lib/calendar/vcalHelper';
-import { getIsAllDay } from '@proton/shared/lib/calendar/veventHelper';
+import type { RecurringResult } from '@proton/calendar/recurrence/recurring';
+import { getOccurrences, getOccurrencesBetween } from '@proton/calendar/recurrence/recurring';
+import { getIsRruleEqual } from '@proton/calendar/recurrence/rruleEqual';
+import { propertyToUTCDate } from '@proton/calendar/vcalConverter';
+import { getPropertyTzid } from '@proton/calendar/vcalHelper';
+import { getIsAllDay } from '@proton/calendar/veventHelper';
 import { convertZonedDateTimeToUTC, fromUTCDate, toUTCDate } from '@proton/shared/lib/date/timezone';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 

@@ -2,17 +2,14 @@ import type { SessionKey } from '@protontech/crypto';
 import { CryptoProxy } from '@protontech/crypto';
 import { deriveKey, exportKey, generateKey } from '@protontech/crypto/subtle/aesGcm.ts';
 
-import { getPrimaryCalendarKey } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import type {
-    BookingPageCreationPayload,
-    BookingPageSlotsPayload,
-} from '@proton/shared/lib/interfaces/calendar/Bookings';
 import type { DecryptedCalendarKey } from '@proton/shared/lib/interfaces/calendar/CalendarKey';
 import type {
     PrimaryAddressKeyForEncryption,
     PrimaryAddressKeysForSigning,
 } from '@proton/shared/lib/keys/getPrimaryKey';
 
+import { getPrimaryCalendarKey } from '../../crypto/keys/helpers';
+import type { BookingPageCreationPayload, BookingPageSlotsPayload } from '../../interfaces/Bookings';
 import type { BookingPageEditData, SerializedFormData } from '../types';
 import { BookingLocation } from '../types';
 import { JSONFormatData, JSONFormatTextData, createBookingLink } from './bookingEncryptionHelpers';

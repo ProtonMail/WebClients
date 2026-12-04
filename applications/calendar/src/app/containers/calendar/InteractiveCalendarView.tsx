@@ -24,11 +24,28 @@ import {
     VideoConferenceZoomIntegration,
     useVideoConfTelemetry,
 } from '@proton/calendar-video-conferencing/videoConferencing/telemetry';
+import { fetchPaginatedAttendeesInfo } from '@proton/calendar/attendeeInfos';
+import { NO_CANONICAL_EMAIL_ERROR, toApiPartstat } from '@proton/calendar/attendees';
+import { getAuthorPublicKeysMap } from '@proton/calendar/author';
+import {
+    getIsCalendarDisabled,
+    getIsCalendarProbablyActive,
+    getIsCalendarWritable,
+    getIsOwnedCalendar,
+    getVisualCalendar,
+} from '@proton/calendar/calendar';
 import { useGetCalendarBootstrap, useReadCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import { useGetCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
 import { useGetCalendarEventRaw } from '@proton/calendar/calendarEvent/useGetCalendarEventRaw';
 import { changeCalendarVisiblity } from '@proton/calendar/calendars/actions';
+import { getCalendarEventDecryptionKeys, getSharedSessionKey } from '@proton/calendar/crypto/keys/helpers';
+import { readSessionKeys } from '@proton/calendar/deserialize';
+import { getIcsMessageWithPreferences } from '@proton/calendar/mailIntegration/invite';
+import { getMemberAndAddress } from '@proton/calendar/members';
+import { reencryptCalendarSharedEvent } from '@proton/calendar/sync/reencrypt';
 import { validateDeepLinkParams } from '@proton/calendar/utils';
+import { buildVcalOrganizer, propertyToUTCDate } from '@proton/calendar/vcalConverter';
+import { withDtstamp } from '@proton/calendar/veventHelper';
 import Dropzone from '@proton/components/components/dropzone/Dropzone';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
@@ -46,16 +63,6 @@ import {
     updatePersonalEventPart,
 } from '@proton/shared/lib/api/calendars';
 import { processApiRequestsSafe } from '@proton/shared/lib/api/helpers/safeApiRequests';
-import { fetchPaginatedAttendeesInfo } from '@proton/shared/lib/calendar/attendeeInfos';
-import { NO_CANONICAL_EMAIL_ERROR, toApiPartstat } from '@proton/shared/lib/calendar/attendees';
-import { getAuthorPublicKeysMap } from '@proton/shared/lib/calendar/author';
-import {
-    getIsCalendarDisabled,
-    getIsCalendarProbablyActive,
-    getIsCalendarWritable,
-    getIsOwnedCalendar,
-    getVisualCalendar,
-} from '@proton/shared/lib/calendar/calendar';
 import {
     ATTENDEE_COMMENT_ENCRYPTION_TYPE,
     ATTENDEE_MORE_ATTENDEES,
@@ -73,14 +80,7 @@ import {
     getDecryptedRSVPComment,
     getEncryptedRSVPCommentWithSignature,
 } from '@proton/shared/lib/calendar/crypto/helpers';
-import { getCalendarEventDecryptionKeys, getSharedSessionKey } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import { readSessionKeys } from '@proton/shared/lib/calendar/deserialize';
-import { getIcsMessageWithPreferences } from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getMemberAndAddress } from '@proton/shared/lib/calendar/members';
-import { reencryptCalendarSharedEvent } from '@proton/shared/lib/calendar/sync/reencrypt';
 import { getProdId } from '@proton/shared/lib/calendar/vcalConfig';
-import { buildVcalOrganizer, propertyToUTCDate } from '@proton/shared/lib/calendar/vcalConverter';
-import { withDtstamp } from '@proton/shared/lib/calendar/veventHelper';
 import { API_CODES, SECOND } from '@proton/shared/lib/constants';
 import { isSameDay } from '@proton/shared/lib/date-fns-utc';
 import format from '@proton/shared/lib/date-fns-utc/format';

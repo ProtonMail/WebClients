@@ -5,7 +5,7 @@ import { isSameDay } from 'date-fns';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
-import { getDisplayTitle } from '@proton/shared/lib/calendar/helper';
+import { getDisplayTitle } from '@proton/calendar/helper';
 import formatUTC from '@proton/shared/lib/date-fns-utc/format';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
@@ -101,6 +101,8 @@ const CalendarSearchViewDayEvents = ({ dailyEvents = [], onClickSearchItem, clos
                         });
 
                         return (
+                            // The label is the time and title in the child spans, which the rule cannot see.
+                            // eslint-disable-next-line jsx-a11y/control-has-associated-label
                             <button
                                 type="button"
                                 key={`${CalendarID}-${ID}-${fakeUTCStartDate}`}

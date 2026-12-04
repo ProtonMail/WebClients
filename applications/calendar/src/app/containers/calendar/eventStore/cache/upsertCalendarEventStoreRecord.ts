@@ -1,4 +1,4 @@
-import { getIsRecurring, getRecurrenceIdDate, getUidValue } from '@proton/shared/lib/calendar/veventHelper';
+import { getIsRecurring, getRecurrenceIdDate, getUidValue } from '@proton/calendar/veventHelper';
 import type { Attendee, CalendarEvent, CalendarEventSharedData } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { RequireSome, SimpleMap } from '@proton/shared/lib/interfaces/utils';
 

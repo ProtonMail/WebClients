@@ -1,4 +1,4 @@
-import { getAttendeeEmail } from '@proton/shared/lib/calendar/attendees';
+import { getAttendeeEmail } from '@proton/calendar/attendees';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 
 import type { InviteActions } from '../interfaces/Invite';

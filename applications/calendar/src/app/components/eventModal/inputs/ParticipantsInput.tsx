@@ -4,6 +4,7 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import useBusySlotsAvailable from '@proton/calendar-settings/hooks/useBusySlotsAvailable';
+import { emailToAttendee } from '@proton/calendar/attendees';
 import Alert from '@proton/components/components/alert/Alert';
 import Details from '@proton/components/components/container/Details';
 import Summary from '@proton/components/components/container/Summary';
@@ -11,7 +12,6 @@ import AddressesAutocompleteTwo from '@proton/components/components/v2/addresses
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import { IcCircleHalfFilled } from '@proton/icons/icons/IcCircleHalfFilled';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
-import { emailToAttendee } from '@proton/shared/lib/calendar/attendees';
 import type { VIEWS } from '@proton/shared/lib/calendar/constants';
 import { ICAL_ATTENDEE_ROLE } from '@proton/shared/lib/calendar/constants';
 import { getSelfSendAddresses } from '@proton/shared/lib/helpers/address';

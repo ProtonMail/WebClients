@@ -1,11 +1,11 @@
 import type { PrivateKeyReference, PublicKeyReference } from '@protontech/crypto';
 import { getUnixTime } from 'date-fns';
 
+import { createCalendarEvent } from '@proton/calendar/serialize';
+import { getDtendProperty, propertyToUTCDate } from '@proton/calendar/vcalConverter';
+import { getPropertyTzid } from '@proton/calendar/vcalHelper';
+import { getIsAllDay } from '@proton/calendar/veventHelper';
 import { ATTENDEE_MORE_ATTENDEES } from '@proton/shared/lib/calendar/constants';
-import { createCalendarEvent } from '@proton/shared/lib/calendar/serialize';
-import { getDtendProperty, propertyToUTCDate } from '@proton/shared/lib/calendar/vcalConverter';
-import { getPropertyTzid } from '@proton/shared/lib/calendar/vcalHelper';
-import { getIsAllDay } from '@proton/shared/lib/calendar/veventHelper';
 import { booleanToNumber } from '@proton/shared/lib/helpers/boolean';
 import type { Attendee, CalendarEvent, CalendarEventData } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';

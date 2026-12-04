@@ -1,9 +1,9 @@
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import CalendarSelect from '@proton/calendar-settings/calendarSelect/CalendarSelect';
+import { notificationsToModel } from '@proton/calendar/alarms/notificationsToModel';
 import { useGetCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import type { SelectTwoProps } from '@proton/components/components/selectTwo/SelectTwo';
 import useLoading from '@proton/hooks/useLoading';
-import { notificationsToModel } from '@proton/shared/lib/calendar/alarms/notificationsToModel';
 import type { CalendarMember } from '@proton/shared/lib/interfaces/calendar/CalendarMember';
 import type { EventModel } from '@proton/shared/lib/interfaces/calendar/Event';
 

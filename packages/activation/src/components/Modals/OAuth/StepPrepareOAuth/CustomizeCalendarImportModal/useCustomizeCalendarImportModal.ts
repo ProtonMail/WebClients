@@ -1,13 +1,9 @@
 import { useState } from 'react';
 
 import { useUser } from '@proton/account/user/hooks';
+import { getProbablyActiveCalendars, getVisualCalendars, getWritableCalendars } from '@proton/calendar/calendar';
+import { willUserReachCalendarsLimit } from '@proton/calendar/calendarLimits';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
-import {
-    getProbablyActiveCalendars,
-    getVisualCalendars,
-    getWritableCalendars,
-} from '@proton/shared/lib/calendar/calendar';
-import { willUserReachCalendarsLimit } from '@proton/shared/lib/calendar/calendarLimits';
 import { MAX_CALENDARS_FREE, MAX_CALENDARS_PAID } from '@proton/shared/lib/calendar/constants';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 
