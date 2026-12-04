@@ -1,6 +1,6 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
-import { act, fireEvent, render } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { WhiteboardEditor } from './WhiteboardEditor';
 import { createWhiteboardSync } from './WhiteboardSync';
@@ -111,7 +111,7 @@ const openBoard = async () => {
         sync.attachEditor(api);
     };
     const { container, unmount } = render(
-        <WhiteboardEditor sync={{ ...sync, attachEditor }} theme="light" langCode="en_US" />
+        <WhiteboardEditor sync={{ ...sync, attachEditor }} theme="light" langCode="en_US" canResetCanvas />
     );
     await settle();
     const canvas = container.querySelector<HTMLCanvasElement>('canvas.interactive')!;
@@ -147,6 +147,7 @@ const openBoard = async () => {
             fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Enter' });
         },
         liveIds: () => sync.getElements().flatMap(({ id, isDeleted }) => (isDeleted ? [] : [id])),
+        pressShortcut: (key: string) => fireEvent.keyDown(canvas, { key, ctrlKey: true, metaKey: true }),
         dispose: () => {
             unmount();
             sync.dispose();
@@ -332,5 +333,54 @@ describe.each(interactionStates)('a whiteboard $name when the connection is lost
         draw(board);
         await settle();
         expect(board.liveIds().filter((id) => !liveBefore.includes(id))).toHaveLength(1);
+    });
+});
+
+describe('a reset of the canvas undone', () => {
+    let board: Board;
+
+    beforeEach(async () => {
+        board = await openBoard();
+    });
+
+    afterEach(() => {
+        board.dispose();
+    });
+
+    it('brings back a stroke bob drew live with every point', async () => {
+        const points = Array.from({ length: 32 }, (_, index): Point => [index * 5, (index % 4) * 10]);
+        const stroke = {
+            id: 'bobs-stroke',
+            type: 'freedraw',
+            x: 400,
+            y: 400,
+            pressures: [],
+            simulatePressure: true,
+        };
+        board.receiveFromBob({
+            kind: 'update',
+            elements: [{ ...stroke, points: points.slice(0, 2), version: 2, versionNonce: 20 }],
+        });
+        board.receiveFromBob({ kind: 'stroke', id: stroke.id, version: 9, fromIndex: 2, points: points.slice(2, 16) });
+        board.receiveFromBob({ kind: 'stroke', id: stroke.id, version: 17, fromIndex: 16, points: points.slice(16) });
+        board.receiveFromBob({ kind: 'update', elements: [{ ...stroke, points, version: 18, versionNonce: 180 }] });
+        await settle();
+
+        board.pressShortcut('Delete');
+        await settle();
+        fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+        await settle();
+        expect(board.liveIds()).toEqual([]);
+
+        board.pressShortcut('z');
+        await settle();
+
+        const restoredInEditor = board
+            .getEditor()
+            .getSceneElements()
+            .find(({ id }) => id === stroke.id);
+        const restoredInScene = board.sync.getElements().find(({ id }) => id === stroke.id);
+        expect(restoredInEditor).toMatchObject({ isDeleted: false, points });
+        expect(restoredInScene).toMatchObject({ isDeleted: false, points });
     });
 });

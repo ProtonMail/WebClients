@@ -5,6 +5,7 @@ import type { AppState, Collaborator, ExcalidrawImperativeAPI, SocketId } from '
 
 import { SECOND } from '@proton/shared/lib/constants';
 import { wait } from '@proton/shared/lib/helpers/promise';
+import randomIntFromInterval from '@proton/utils/randomIntFromInterval';
 
 import { isBlockedElement, isReceivableElement, parseWhiteboardEvent } from './parseWhiteboardEvent';
 import {
@@ -194,6 +195,8 @@ const appendStrokePoints = (
         width: getExtent(points, 0),
         height: getExtent(points, 1),
         version: Math.max(element.version, version),
+        // Excalidraw's undo history sees a changed element only through a new versionNonce.
+        versionNonce: randomIntFromInterval(0, 2 ** 31 - 1),
     };
 };
 
@@ -314,7 +317,9 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
     const applyRemoteElements = (receivedElements: readonly ExcalidrawElement[]) => {
         const newerElements = receivedElements.filter((remote) => {
             const local = scene.get(remote.id);
-            return !local || previewIds.has(remote.id) || isRemoteNewer(remote, local);
+            return (
+                !local || (previewIds.has(remote.id) && remote.version >= local.version) || isRemoteNewer(remote, local)
+            );
         });
         const idsPastCap = findIdsPastCapByIndex(scene, newerElements);
         for (const id of idsPastCap) {

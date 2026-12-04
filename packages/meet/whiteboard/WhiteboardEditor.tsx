@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useSyncExternalStore } from 'react';
 
 import { CaptureUpdateAction, Excalidraw, MainMenu, languages } from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
@@ -16,7 +16,7 @@ const EDITOR_STORAGE_KEYS = ['mermaid-to-excalidraw', 'publish-library-data'];
 
 const removeEditorDrafts = () => EDITOR_STORAGE_KEYS.forEach((key) => removeItem(key));
 
-const uiOptions: ExcalidrawProps['UIOptions'] = {
+const uiOptionsWithReset: ExcalidrawProps['UIOptions'] = {
     tools: { image: false },
     canvasActions: {
         loadScene: false,
@@ -27,6 +27,19 @@ const uiOptions: ExcalidrawProps['UIOptions'] = {
         clearCanvas: true,
         changeViewBackgroundColor: true,
     },
+};
+
+const uiOptionsWithoutReset: ExcalidrawProps['UIOptions'] = {
+    ...uiOptionsWithReset,
+    canvasActions: { ...uiOptionsWithReset.canvasActions, clearCanvas: false },
+};
+
+// Excalidraw opens its reset dialog on Ctrl or Cmd with Delete or Backspace whatever `canvasActions.clearCanvas` says.
+const stopResetShortcut = (event: ReactKeyboardEvent) => {
+    const isResetKey = event.key === 'Delete' || event.key === 'Backspace';
+    if ((event.ctrlKey || event.metaKey) && isResetKey) {
+        event.stopPropagation();
+    }
 };
 
 // With its links hidden, the Help dialog's only Tab stop is its body, or its Close button, which Excalidraw
@@ -74,9 +87,10 @@ interface WhiteboardEditorProps {
     sync: WhiteboardSync;
     theme: 'light' | 'dark';
     langCode: string;
+    canResetCanvas: boolean;
 }
 
-export const WhiteboardEditor = ({ sync, theme, langCode }: WhiteboardEditorProps) => {
+export const WhiteboardEditor = ({ sync, theme, langCode, canResetCanvas }: WhiteboardEditorProps) => {
     const editorRef = useRef<ExcalidrawImperativeAPI | null>(null);
     const isHelpOpenRef = useRef(false);
     const isReadOnly = useSyncExternalStore(sync.subscribeReadOnly, sync.isReadOnly);
@@ -124,7 +138,10 @@ export const WhiteboardEditor = ({ sync, theme, langCode }: WhiteboardEditorProp
     };
 
     return (
-        <div className="meet-whiteboard h-full w-full">
+        <div
+            className="meet-whiteboard h-full w-full"
+            onKeyDownCapture={canResetCanvas ? undefined : stopResetShortcut}
+        >
             <Excalidraw
                 excalidrawAPI={handleEditorAPI}
                 initialData={{ elements: sync.getElements() }}
@@ -134,7 +151,7 @@ export const WhiteboardEditor = ({ sync, theme, langCode }: WhiteboardEditorProp
                 viewModeEnabled={isReadOnly}
                 theme={theme}
                 langCode={toExcalidrawLanguage(langCode)}
-                UIOptions={uiOptions}
+                UIOptions={canResetCanvas ? uiOptionsWithReset : uiOptionsWithoutReset}
                 validateEmbeddable={false}
                 aiEnabled={false}
             >
