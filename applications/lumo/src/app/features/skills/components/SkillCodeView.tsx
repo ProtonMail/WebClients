@@ -1,5 +1,3 @@
-import { useRef } from 'react';
-
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -38,7 +36,6 @@ export const SkillCodeView = ({
     filePaths,
     onOpenFile,
 }: SkillCodeViewProps) => {
-    const gutterRef = useRef<HTMLDivElement>(null);
     const { createNotification } = useNotifications();
 
     if (file.text === undefined) {
@@ -105,32 +102,39 @@ export const SkillCodeView = ({
     const lineCount = Math.max(1, file.text.split('\n').length);
 
     return (
-        <div className="skill-code-view flex flex-nowrap overflow-hidden lumo-body-small lumo-font-mono">
-            <div
-                ref={gutterRef}
-                aria-hidden
-                className="skill-code-view__gutter py-3 pl-4 pr-3 shrink-0 text-right lumo-color-glyph-mid"
-            >
-                {Array.from({ length: lineCount }, (_, i) => (
-                    <div key={i}>{i + 1}</div>
-                ))}
+        <div className="skill-code-view overflow-auto lumo-body-small lumo-font-mono">
+            <div className="skill-code-view__layout relative">
+                <span aria-hidden className="skill-code-view__spacer pl-4 pr-3">
+                    {lineCount}
+                </span>
+                <div
+                    aria-hidden
+                    className="skill-code-view__gutter absolute py-3 pl-4 pr-3 text-right lumo-color-glyph-mid"
+                >
+                    {Array.from({ length: lineCount }, (_, i) => (
+                        <div key={i}>{i + 1}</div>
+                    ))}
+                </div>
+                <div className="skill-code-view__content">
+                    <div className="skill-code-view__field relative">
+                        {/* The hidden copy sizes the textarea, including an empty final line. */}
+                        <div aria-hidden className="skill-code-view__sizer py-3 pr-4">
+                            {file.text + '\u200b'}
+                        </div>
+                        <textarea
+                            className="skill-code-view__textarea absolute w-full h-full py-3 pl-0 pr-4 border-none bg-transparent lumo-color-glyph"
+                            value={file.text}
+                            readOnly={!onChange}
+                            onChange={(event) => onChange?.(event.target.value)}
+                            placeholder={placeholder}
+                            spellCheck={false}
+                            aria-label={file.path}
+                            // eslint-disable-next-line jsx-a11y/no-autofocus
+                            autoFocus={autoFocus}
+                        />
+                    </div>
+                </div>
             </div>
-            <textarea
-                className="skill-code-view__textarea py-3 pl-0 pr-4 flex-1 border-none bg-transparent lumo-color-glyph"
-                value={file.text}
-                readOnly={!onChange}
-                onChange={(event) => onChange?.(event.target.value)}
-                onScroll={(event) => {
-                    if (gutterRef.current) {
-                        gutterRef.current.scrollTop = event.currentTarget.scrollTop;
-                    }
-                }}
-                placeholder={placeholder}
-                spellCheck={false}
-                aria-label={file.path}
-                // eslint-disable-next-line jsx-a11y/no-autofocus
-                autoFocus={autoFocus}
-            />
         </div>
     );
 };
