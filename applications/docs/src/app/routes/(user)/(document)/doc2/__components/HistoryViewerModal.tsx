@@ -35,6 +35,9 @@ import { exportAndDownload } from '../__utils/downloadExport'
 import { reportOdtDownloaded } from '../__utils/reportOdtDownloaded'
 import type { EditorInvoker } from '../__utils/EditorInvoker'
 import type { NativeVersionHistory } from '../__utils/NativeVersionHistory'
+import type { CollapseBaseCommit } from '../__utils/useCollapseBaseCommit'
+import { notifyCollapseFailed } from '../__utils/collapseTexts'
+import { DeleteOlderRevisionsPrompt } from './DeleteOlderRevisionsPrompt'
 import { HistoryTimeline } from './HistoryTimeline'
 import { SingleRevisionViewer } from './SingleRevisionViewer'
 
@@ -46,7 +49,8 @@ type HistoryViewerModalContentProps = {
   /** The page's latest live props, read as a restore or its Undo runs: the Undo outlives the history */
   readLive: () => HistoryViewerLiveProps
 } & HistoryViewerLiveProps &
-  HistoryViewerCopyProps
+  HistoryViewerCopyProps &
+  HistoryViewerCollapseProps
 
 function HistoryViewerModalContent({
   versionHistory,
@@ -57,6 +61,7 @@ function HistoryViewerModalContent({
   readLive,
   makeACopyOfRevision,
   isMakingACopy,
+  removeOlderRevisions,
 }: HistoryViewerModalContentProps) {
   const { logger } = useApplication()
   const api = useApi()
@@ -200,6 +205,25 @@ function HistoryViewerModalContent({
   }
 
   /**
+   * Delete older revisions, after its confirmation: the page reloads, or `"unchanged"` and a failure give the editor
+   * back and say so in a toast, the failure's being `/doc`'s
+   */
+  const [isDeletePromptOpen, setDeletePromptOpen] = useState(false)
+  const removeOlderRevisionsConfirmed = () => {
+    void removeOlderRevisions?.collapse('history').then((outcome) => {
+      if (!outcome) {
+        return
+      }
+      setDeletePromptOpen(false)
+      if (outcome.name === 'unchanged') {
+        createNotification({ type: 'info', text: c('Info').t`This document has no older revisions to remove.` })
+      } else {
+        notifyCollapseFailed(createNotification)
+      }
+    })
+  }
+
+  /**
    * Make a copy, on the revision's merged state as the timeline holds it, with no round trip through the view's editor:
    * the page's Make a copy seeds and opens it, and shows its error modal on a failure. Disabled until the view's editor
    * exists, as `/doc`'s does nothing before it, and busy while any Make a copy runs, as the page runs one at a time.
@@ -229,6 +253,14 @@ function HistoryViewerModalContent({
   return (
     <div className="grid h-full grid-cols-[2fr,_minmax(18.75rem,_auto)]">
       {confirmModal}
+      {removeOlderRevisions && (
+        <DeleteOlderRevisionsPrompt
+          open={isDeletePromptOpen}
+          collapsing={removeOlderRevisions.collapsing}
+          onConfirm={removeOlderRevisionsConfirmed}
+          onCancel={() => setDeletePromptOpen(false)}
+        />
+      )}
       {/* Left column */}
       <div className="flex flex-col">
         <div className="flex items-center gap-3 px-3 py-2.5">
@@ -400,6 +432,20 @@ function HistoryViewerModalContent({
               )}
             </>
           )}
+          {/*
+           * For a signed-in user who can edit, on a document with a base commit, whatever the revision and the lock
+           * (the realtime SDK's escape-size-locked spec, E2)
+           */}
+          {removeOlderRevisions && (
+            <Button
+              className="mt-2 w-full"
+              data-testid="delete-older-revisions"
+              loading={removeOlderRevisions.collapsing}
+              onClick={() => setDeletePromptOpen(true)}
+            >
+              {c('Action').t`Delete older revisions`}
+            </Button>
+          )}
         </div>
       </div>
     </div>
@@ -425,6 +471,12 @@ export type HistoryViewerCopyProps = {
   isMakingACopy: boolean
 }
 
+/** The page's Delete older revisions, from every render */
+export type HistoryViewerCollapseProps = {
+  /** None unless the user is signed in and can edit, on a document with a base commit */
+  removeOlderRevisions: CollapseBaseCommit | undefined
+}
+
 /** A page gone, or not yet with an editor: nothing to restore into */
 const NOTHING_LIVE: HistoryViewerLiveProps = { liveEditorInvoker: undefined, locked: true }
 
@@ -439,6 +491,7 @@ export type HistoryViewerModalProps = ModalStateProps &
   HistoryViewerOpenProps &
   HistoryViewerLiveProps &
   HistoryViewerCopyProps &
+  HistoryViewerCollapseProps &
   Pick<HistoryViewerModalContentProps, 'readLive'>
 
 /**
@@ -457,6 +510,7 @@ function HistoryViewerModal({
   readLive,
   makeACopyOfRevision,
   isMakingACopy,
+  removeOlderRevisions,
   ...rest
 }: HistoryViewerModalProps) {
   const isVersionHistoryAvailable = !!versionHistory
@@ -479,6 +533,7 @@ function HistoryViewerModal({
           readLive={readLive}
           makeACopyOfRevision={makeACopyOfRevision}
           isMakingACopy={isMakingACopy}
+          removeOlderRevisions={removeOlderRevisions}
         />
       ) : (
         <>
@@ -496,7 +551,9 @@ function HistoryViewerModal({
  * every render: a lock that changes while the history is open hides or shows Restore this version at once. The hook
  * keeps the latest committed ones past the history's close, for the restore's Undo, and none once the page is gone.
  */
-export function useHistoryViewerModal(liveProps: HistoryViewerLiveProps & HistoryViewerCopyProps) {
+export function useHistoryViewerModal(
+  liveProps: HistoryViewerLiveProps & HistoryViewerCopyProps & HistoryViewerCollapseProps,
+) {
   const [modalStateProps, setOpen, render] = useModalState()
   const [openProps, setOpenProps] = useState<HistoryViewerOpenProps>()
   const liveRef = useRef<HistoryViewerLiveProps>(NOTHING_LIVE)

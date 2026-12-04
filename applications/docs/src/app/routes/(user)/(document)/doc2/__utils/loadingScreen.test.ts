@@ -172,3 +172,13 @@ describe('isRevealPoint', () => {
     expect(ready('Editor', { status: sessionStatus })).toEqual({ locked: false, revealed: true })
   })
 })
+
+describe('isLocked', () => {
+  test('Delete older revisions locks an editor that nothing else locks, and only while it holds the lock', () => {
+    const state = { snapshot: snapshot(), role: 'Editor' as const, editRefused: false }
+
+    expect(isLocked(state)).toBe(false)
+    expect(isLocked({ ...state, collapsing: true })).toBe(true)
+    expect(isLocked({ ...state, collapsing: false })).toBe(false)
+  })
+})

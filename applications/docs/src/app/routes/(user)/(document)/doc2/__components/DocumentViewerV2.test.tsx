@@ -13,7 +13,13 @@ import { getNewWindow } from '@proton/shared/lib/helpers/window'
 import { TelemetryDocsEditorEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
-import { DocsApiError, SeedError, decodeAwarenessUpdate, encodeAwarenessUpdate } from '@proton-docs/realtime-sdk'
+import {
+  DocsApiError,
+  SeedError,
+  SquashError,
+  decodeAwarenessUpdate,
+  encodeAwarenessUpdate,
+} from '@proton-docs/realtime-sdk'
 import type { HistoryEntry, Participant, RecoveryCondition, SessionStatus } from '@proton-docs/realtime-sdk'
 import { type ReactNode, StrictMode } from 'react'
 import { MemoryRouter } from 'react-router-dom'
@@ -28,6 +34,7 @@ import type { ClientHandler } from '../__utils/createClientHandler'
 import { createFakeSession } from '../__utils/createFakeSession'
 import type { DocumentRole } from '../__utils/getDocumentRole'
 import { DocsLoadMark } from '../__utils/loadMarks'
+import { reloadPage } from '../__utils/reloadPage'
 import { docsLoadMarks, withNodePerformance } from '../__utils/loadMarksTesting'
 import type { DocumentDebugMenuProps } from './DocumentDebugMenu'
 import { DocumentViewerV2 } from './DocumentViewerV2'
@@ -38,6 +45,7 @@ const mockRealtimeClient = {
   prefetchBootstrap: () => ({ confirm: () => {}, end: () => {} }),
 }
 vi.mock('../__utils/useRealtimeClient', () => ({ useRealtimeClient: () => mockRealtimeClient }))
+vi.mock('../__utils/reloadPage', () => ({ reloadPage: vi.fn() }))
 vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: vi.fn(),
@@ -1524,6 +1532,66 @@ describe('DocumentViewerV2', () => {
     expect(await screen.findByText('Document Size Limit Exceeded')).toBeInTheDocument()
   })
 
+  describe('the size-limit modal', () => {
+    const SIZE_LOCKED = { editing: { allowed: false, reason: 'sizeLocked' } } as const
+
+    test('opens Reached once a document size-locked as it opens shows, and Delete older revisions collapses and reloads, the editor locked', async () => {
+      const fake = createFakeSession(SIZE_LOCKED)
+      fake.mocks.getBaseState.mockReturnValue({ commitId: 'commit-1', updates: [update(BASE_UPDATE)] })
+      await renderRevealed(fake, { role: 'Editor' })
+      expect(await screen.findByText('Document Size Limit Reached')).toBeInTheDocument()
+      expect(screen.getByText('Everyone’s earlier edits will be saved as yours.')).toBeInTheDocument()
+
+      await userEvent.click(screen.getByRole('button', { name: 'Delete older revisions', hidden: true }))
+
+      expect(fake.mocks.collapseBaseCommit).toHaveBeenCalledTimes(1)
+      await waitFor(() => expect(reloadPage).toHaveBeenCalledTimes(1))
+      expect(mockChangeLockedState).toHaveBeenLastCalledWith(true)
+      expect(screen.getByTestId('delete-older-revisions')).toHaveAttribute('aria-busy', 'true')
+      expect(screen.getByRole('button', { name: 'View only', hidden: true })).toBeDisabled()
+    })
+
+    test('opens when the session size-locks while open', async () => {
+      const fake = createSession()
+      await renderRevealed(fake, { role: 'Admin' })
+
+      act(() => fake.setSnapshot(SIZE_LOCKED))
+
+      expect(await screen.findByText('Document Size Limit Reached')).toBeInTheDocument()
+    })
+
+    test('a collapse that would leave the document too large says so, and the editor stays locked', async () => {
+      const fake = createFakeSession(SIZE_LOCKED)
+      vi.mocked(fake.session.collapseBaseCommit).mockRejectedValue(new SquashError('wouldStayOverLimit'))
+      await renderRevealed(fake, { role: 'Editor' })
+
+      await userEvent.click(await screen.findByRole('button', { name: 'Delete older revisions', hidden: true }))
+
+      expect(
+        await screen.findByText(
+          'Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.',
+        ),
+      ).toBeInTheDocument()
+      expect(mockChangeLockedState).toHaveBeenLastCalledWith(true)
+      expect(reloadPage).not.toHaveBeenCalled()
+    })
+
+    test('a Viewer gets none', async () => {
+      const fake = createFakeSession(SIZE_LOCKED)
+      await renderRevealed(fake, { role: 'Viewer' })
+
+      expect(screen.queryByText('Document Size Limit Reached')).not.toBeInTheDocument()
+    })
+
+    test('without a base commit, offers no Delete older revisions', async () => {
+      const fake = createFakeSession({ ...SIZE_LOCKED, baseCommitId: undefined })
+      await renderRevealed(fake, { role: 'Editor' })
+
+      expect(await screen.findByText('Document Size Limit Reached')).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Delete older revisions', hidden: true })).not.toBeInTheDocument()
+    })
+  })
+
   describe("a squash's failed signature check", () => {
     const CHECK = {
       failed: [{ uuid: 'update-1', authorAddress: 'peer@example.com', timestamp: 1_763_900_000_000 }],
@@ -2468,6 +2536,151 @@ describe('DocumentViewerV2', () => {
         await waitFor(() => expect(logger.error).toHaveBeenCalledWith('Failed to restore the version', error))
         expect(mockNotifications).toEqual([])
         expect(modal().closest('.modal-two--out')).toBeNull()
+      })
+    })
+
+    describe('Delete older revisions', () => {
+      afterEach(() => {
+        mockNotifications.length = 0
+      })
+
+      function deleteButton() {
+        return within(modal()).queryByTestId('delete-older-revisions')
+      }
+
+      /** The confirmation, which opens over the history */
+      function confirmation() {
+        return screen.getByRole('dialog', { name: 'Delete older revisions?' })
+      }
+
+      async function openWith(role: DocumentRole = 'Editor', snapshot: Parameters<typeof createFakeSession>[0] = {}) {
+        const fake = createFakeSession(snapshot)
+        fake.mocks.getBaseState.mockReturnValue({ commitId: 'commit-1', updates: [update(BASE_UPDATE)] })
+        fake.mocks.getHistory.mockReturnValue(historyLog(15))
+        const rendered = await renderRevealed(fake, { role })
+        await userEvent.click(screen.getByRole('button', { name: 'See version history' }))
+        return { fake, ...rendered }
+      }
+
+      async function confirm() {
+        await userEvent.click(deleteButton()!)
+        expect(within(confirmation()).getByTestId('delete-older-revisions-prompt-content')).toHaveTextContent(
+          /^Every earlier version of this document will be removed, and can’t be restored\. Everyone’s earlier edits will be saved as yours\.$/,
+        )
+        await userEvent.click(within(confirmation()).getByRole('button', { name: 'Delete older revisions' }))
+      }
+
+      test.each<DocumentRole>(['Editor', 'Admin'])(
+        'shows for an %s on the current version, as on an older one',
+        async (role) => {
+          await openWith(role)
+
+          expect(deleteButton()).toHaveTextContent('Delete older revisions')
+          await userEvent.click(timeline()[1])
+          expect(deleteButton()).toBeInTheDocument()
+        },
+      )
+
+      test('shows while the session is size-locked', async () => {
+        await openWith('Editor', { editing: { allowed: false, reason: 'sizeLocked' } })
+
+        expect(deleteButton()).toBeInTheDocument()
+      })
+
+      test('is hidden for a Viewer', async () => {
+        await openWith('Viewer')
+        expect(deleteButton()).not.toBeInTheDocument()
+      })
+
+      test('is hidden on a document with no base commit', async () => {
+        await openWith('Editor', { baseCommitId: undefined })
+        expect(deleteButton()).not.toBeInTheDocument()
+      })
+
+      test('Cancel changes nothing', async () => {
+        const { fake } = await openWith()
+        const lockCalls = mockChangeLockedState.mock.calls.length
+
+        await userEvent.click(deleteButton()!)
+        await userEvent.click(within(confirmation()).getByRole('button', { name: 'Cancel' }))
+
+        expect(fake.mocks.collapseBaseCommit).not.toHaveBeenCalled()
+        expect(mockChangeLockedState).toHaveBeenCalledTimes(lockCalls)
+        expect(modal().closest('.modal-two--out')).toBeNull()
+      })
+
+      test('confirmed, locks the editor, collapses, and reloads once delivered, the prompt spinning until then', async () => {
+        const { fake } = await openWith('Editor', { delivery: 'pending' })
+        mockChangeLockedState.mockClear()
+
+        await confirm()
+
+        expect(mockChangeLockedState).toHaveBeenLastCalledWith(true)
+        expect(fake.mocks.collapseBaseCommit).toHaveBeenCalledTimes(1)
+        expect(within(confirmation()).getByRole('button', { name: 'Cancel' })).toBeDisabled()
+        // It stays up until the reload: no close button, and Escape leaves it
+        expect(within(confirmation()).queryByRole('button', { name: 'Close' })).not.toBeInTheDocument()
+        await userEvent.keyboard('{Escape}')
+        expect(confirmation().closest('.modal-two--out')).toBeNull()
+        expect(reloadPage).not.toHaveBeenCalled()
+
+        await act(async () => fake.setSnapshot({ delivery: 'synced' }))
+
+        expect(reloadPage).toHaveBeenCalledTimes(1)
+        expect(mockChangeLockedState).toHaveBeenLastCalledWith(true)
+        expect(within(confirmation()).getByRole('button', { name: 'Cancel' })).toBeDisabled()
+        expect(deleteButton()).toHaveAttribute('aria-busy', 'true')
+      })
+
+      test('"unchanged" says there was nothing to remove, and gives the editor back', async () => {
+        const { fake } = await openWith()
+        vi.mocked(fake.session.collapseBaseCommit).mockResolvedValue('unchanged')
+
+        await confirm()
+
+        await waitFor(() =>
+          expect(mockNotifications).toEqual([
+            { type: 'info', text: 'This document has no older revisions to remove.' },
+          ]),
+        )
+        expect(mockChangeLockedState).toHaveBeenLastCalledWith(false)
+        expect(reloadPage).not.toHaveBeenCalled()
+      })
+
+      test.each([
+        new SquashError('lockUnavailable'),
+        new SquashError('wouldStayOverLimit'),
+        new Error('no signMessage'),
+      ])('a rejection (%s) gives /doc’s toast and the editor back', async (error) => {
+        const { fake } = await openWith()
+        vi.mocked(fake.session.collapseBaseCommit).mockRejectedValue(error)
+
+        await confirm()
+
+        await waitFor(() =>
+          expect(mockNotifications).toEqual([{ type: 'error', text: 'Failed to remove older revisions' }]),
+        )
+        expect(mockChangeLockedState).toHaveBeenLastCalledWith(false)
+        expect(reloadPage).not.toHaveBeenCalled()
+      })
+
+      test('the signature check’s modal opens while the prompt is open, and answers the collapse', async () => {
+        const { fake } = await openWith()
+        vi.mocked(fake.session.collapseBaseCommit).mockImplementation(() => new Promise(() => {}))
+        await confirm()
+
+        act(() =>
+          fake.setSnapshot({
+            squashSignatureCheck: {
+              failed: [{ uuid: 'update-1', authorAddress: 'peer@example.com', timestamp: 1_763_900_000_000 }],
+              expiresAt: 1_763_900_240_000,
+            },
+          }),
+        )
+
+        expect(await screen.findByText('Document verification failed')).toBeInTheDocument()
+        await userEvent.click(screen.getByRole('button', { name: 'Continue', hidden: true }))
+        expect(fake.mocks.answerSquashSignatureCheck).toHaveBeenCalledWith('continue')
       })
     })
   })
