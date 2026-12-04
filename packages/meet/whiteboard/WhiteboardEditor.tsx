@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 import { Excalidraw, MainMenu, languages } from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
@@ -78,6 +78,7 @@ interface WhiteboardEditorProps {
 export const WhiteboardEditor = ({ sync, theme, langCode }: WhiteboardEditorProps) => {
     const editorRef = useRef<ExcalidrawImperativeAPI | null>(null);
     const isHelpOpenRef = useRef(false);
+    const isReadOnly = useSyncExternalStore(sync.subscribeReadOnly, sync.isReadOnly);
 
     useEffect(() => {
         // A crash or reload skips the unmount cleanup and leaves the drafts behind.
@@ -118,6 +119,7 @@ export const WhiteboardEditor = ({ sync, theme, langCode }: WhiteboardEditorProp
                 onChange={handleChange}
                 onPointerUpdate={sync.handlePointerUpdate}
                 isCollaborating
+                viewModeEnabled={isReadOnly}
                 theme={theme}
                 langCode={toExcalidrawLanguage(langCode)}
                 UIOptions={uiOptions}

@@ -91,19 +91,24 @@ const createSync = (transport: WhiteboardTransport, getRemoteHolders: () => stri
         }),
         onBoardFull: vi.fn(),
         onContentTooLarge: vi.fn(),
+        onEditingPaused: vi.fn(),
     });
 
 const createFakeEditor = () => {
     let elements: readonly ExcalidrawElement[] = [];
     let collaborators = new Map<string, Collaborator>();
+    let appState = idleAppState;
     const captureUpdates: SceneData['captureUpdate'][] = [];
     const api = {
         getSceneElementsIncludingDeleted: () => elements,
-        getAppState: () => idleAppState,
+        getAppState: () => appState,
         updateScene: (sceneData: SceneData) => {
             if (sceneData.elements) {
                 elements = sceneData.elements as readonly ExcalidrawElement[];
                 captureUpdates.push(sceneData.captureUpdate);
+            }
+            if (sceneData.appState) {
+                appState = { ...appState, ...sceneData.appState } as AppState;
             }
             if (sceneData.collaborators) {
                 collaborators = sceneData.collaborators;
@@ -124,6 +129,7 @@ const createNetwork = () => {
         transport: ReturnType<typeof createFakeTransport>;
         onBoardFull: () => void;
         onContentTooLarge: () => void;
+        onEditingPaused: () => void;
         sync: WhiteboardSync;
     }[] = [];
     const delivered: { event: WhiteboardEvent; sender: string }[] = [];
@@ -136,11 +142,13 @@ const createNetwork = () => {
         const transport = createFakeTransport();
         const onBoardFull = vi.fn();
         const onContentTooLarge = vi.fn();
+        const onEditingPaused = vi.fn();
         const peer = {
             identity,
             transport,
             onBoardFull,
             onContentTooLarge,
+            onEditingPaused,
             sync: createWhiteboardSync({
                 transport: transport.transport,
                 getRemoteHolders: () => peers.map((other) => other.identity).filter((other) => other !== identity),
@@ -150,6 +158,7 @@ const createNetwork = () => {
                 }),
                 onBoardFull,
                 onContentTooLarge,
+                onEditingPaused,
             }),
         };
         peers.push(peer);
@@ -1528,6 +1537,116 @@ describe('createWhiteboardSync', () => {
             expect(liveIds(bob.sync)).toEqual(firstByIndexThenId);
             network.dispose();
         }, 30_000);
+    });
+
+    describe('while the connection is lost', () => {
+        const remoteSnapshot = { kind: 'snapshot', elements: [makeElement({ id: 'remote' })], wanted: [] };
+
+        it('stays read-only after the reconnect until a holder answers the sync request, then tells its listeners', () => {
+            const listener = vi.fn();
+            sync.subscribeReadOnly(listener);
+
+            sync.setConnectionLost(true);
+            expect(sync.isReadOnly()).toBe(true);
+            sync.setConnectionLost(false);
+            vi.advanceTimersByTime(1_000);
+            expect(sync.isReadOnly()).toBe(true);
+            expect(fake.sentOfKind('syncRequest').map(({ destinations }) => destinations)).toEqual([['bob']]);
+
+            fake.receive(remoteSnapshot, 'bob');
+
+            expect(sync.isReadOnly()).toBe(false);
+            expect(listener).toHaveBeenCalledTimes(2);
+        });
+
+        it('becomes editable right after the reconnect when nobody else holds the board', () => {
+            remoteHolders = [];
+            sync.setConnectionLost(true);
+
+            sync.setConnectionLost(false);
+
+            expect(sync.isReadOnly()).toBe(false);
+        });
+
+        it('stays read-only when the connection is lost again before the holders answer', () => {
+            sync.setConnectionLost(true);
+            sync.setConnectionLost(false);
+            sync.setConnectionLost(true);
+
+            fake.receive(remoteSnapshot, 'bob');
+            vi.advanceTimersByTime(20_000);
+
+            expect(sync.isReadOnly()).toBe(true);
+        });
+
+        it('warns only when the loss makes an open editor read-only', async () => {
+            const network = createNetwork();
+            const [alice] = ['alice', 'bob'].map(network.join);
+            alice.sync.setConnectionLost(true);
+            alice.sync.setConnectionLost(false);
+            await network.runFor(1_000);
+            expect(alice.sync.isReadOnly()).toBe(false);
+            expect(alice.onEditingPaused).not.toHaveBeenCalled();
+
+            attachEditor(alice.sync);
+            alice.sync.setConnectionLost(true);
+            alice.sync.setConnectionLost(false);
+            alice.sync.setConnectionLost(true);
+
+            expect(alice.onEditingPaused).toHaveBeenCalledTimes(1);
+            network.dispose();
+        });
+
+        it('deletes the drawing in progress with a newer version that reaches a peer holding part of the stroke', async () => {
+            const network = createNetwork();
+            const [alice, bob] = ['alice', 'bob'].map(network.join);
+            const { editor } = attachEditor(alice.sync);
+            const drawStroke = (stroke: ExcalidrawElement) => {
+                editor.api.updateScene({ elements: [stroke], appState: drawingAppState(stroke) });
+                alice.sync.handleEditorChange(editor.getElements(), editor.api.getAppState());
+            };
+            drawStroke(
+                makeStroke(
+                    [
+                        [0, 0],
+                        [1, 1],
+                    ],
+                    2
+                )
+            );
+            await network.runFor(1_000);
+            drawStroke(
+                makeStroke(
+                    [
+                        [0, 0],
+                        [1, 1],
+                        [2, 2],
+                    ],
+                    3
+                )
+            );
+            await network.runFor(1_000);
+            expect(bob.sync.getDebugState().elements).toEqual([
+                { id: 'stroke', type: 'freedraw', version: 3, isDeleted: false, pointCount: 3 },
+            ]);
+
+            network.setDropDelivery(() => true);
+            alice.sync.setConnectionLost(true);
+            alice.sync.handleEditorChange(editor.getElements(), editor.api.getAppState());
+            await network.runFor(1_000);
+            network.setDropDelivery(() => false);
+
+            expect(editor.api.getAppState().newElement).toBeNull();
+            expect(editor.getElements()).toMatchObject([{ id: 'stroke', isDeleted: true, version: 4 }]);
+            expect(editor.captureUpdates.at(-1)).toBe('NEVER');
+
+            alice.sync.setConnectionLost(false);
+            await network.runFor(2_000);
+
+            expect(bob.sync.getElements()).toMatchObject([{ id: 'stroke', isDeleted: true, version: 4 }]);
+            expect(alice.sync.isReadOnly()).toBe(false);
+            network.dispose();
+        });
     });
 
     describe('with the editor attached', () => {

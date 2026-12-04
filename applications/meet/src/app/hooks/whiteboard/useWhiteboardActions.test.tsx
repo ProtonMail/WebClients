@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
     createNotification: vi.fn(),
     createWhiteboardSync: vi.fn(),
     isWhiteboardEnabled: true,
+    isConnectionLost: false,
 }));
 
 vi.mock('@livekit/components-react', () => ({
@@ -40,6 +41,10 @@ vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
     useMeetErrorReporting: () => ({ reportMeetError: vi.fn() }),
 }));
 
+vi.mock('../../contexts/MeetContext', () => ({
+    useMeetContext: () => ({ isConnectionLost: mocks.isConnectionLost }),
+}));
+
 vi.mock('@proton/meet/whiteboard/whiteboardModule', () => ({
     createWhiteboardSync: mocks.createWhiteboardSync,
     WhiteboardEditor: () => null,
@@ -52,6 +57,7 @@ vi.mock('./createWhiteboardTransport', () => ({
 interface FakeSync {
     options: WhiteboardSyncOptions;
     requestSync: ReturnType<typeof vi.fn>;
+    setConnectionLost: ReturnType<typeof vi.fn>;
     dispose: ReturnType<typeof vi.fn>;
 }
 
@@ -81,11 +87,18 @@ const createRoom = () => {
 const setup = () => {
     vi.clearAllMocks();
     mocks.isWhiteboardEnabled = true;
+    mocks.isConnectionLost = false;
     const room = createRoom();
     mocks.room = room;
     const syncs: FakeSync[] = [];
     mocks.createWhiteboardSync.mockImplementation((options: WhiteboardSyncOptions) => {
-        const sync = { options, getElements: () => [], requestSync: vi.fn(), dispose: vi.fn() };
+        const sync = {
+            options,
+            getElements: () => [],
+            requestSync: vi.fn(),
+            setConnectionLost: vi.fn(),
+            dispose: vi.fn(),
+        };
         syncs.push(sync);
         return sync;
     });
@@ -307,5 +320,33 @@ describe('content too large for the whiteboard', () => {
         onContentTooLarge();
 
         expect(mocks.createNotification).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe('a lost connection', () => {
+    it('locks a board opened while the connection is lost and unlocks it once the connection is back', async () => {
+        const { syncs, rerender, openWhiteboard } = setup();
+        mocks.isConnectionLost = true;
+        rerender();
+        await act(() => openWhiteboard());
+
+        expect(syncs[0].setConnectionLost).toHaveBeenLastCalledWith(true);
+
+        mocks.isConnectionLost = false;
+        rerender();
+
+        expect(syncs[0].setConnectionLost).toHaveBeenLastCalledWith(false);
+    });
+
+    it('warns that the board is read-only until the reconnect', async () => {
+        const { syncs, openWhiteboard } = setup();
+        await act(() => openWhiteboard());
+
+        syncs[0].options.onEditingPaused();
+
+        expect(mocks.createNotification).toHaveBeenCalledWith({
+            type: 'warning',
+            text: 'Connection lost. The whiteboard is read-only until you reconnect.',
+        });
     });
 });

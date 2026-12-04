@@ -6,15 +6,18 @@ import { RoomEvent } from 'livekit-client';
 import { useMeetDispatch } from '@proton/meet/store/hooks';
 import { setIsRemoteWhiteboardOpen } from '@proton/meet/store/slices/whiteboardSlice';
 
+import { useMeetContext } from '../../contexts/MeetContext';
 import { useStableCallback } from '../useStableCallback';
 import { useWhiteboardActions } from './useWhiteboardActions';
 import { getRemoteWhiteboardHolders } from './whiteboardHolders';
-import { endWhiteboardSession } from './whiteboardSession';
+import { endWhiteboardSession, useWhiteboardSession } from './whiteboardSession';
 
 export const useWhiteboardPresence = () => {
     const room = useRoomContext();
     const dispatch = useMeetDispatch();
     const { republishWhiteboardPresence } = useWhiteboardActions();
+    const session = useWhiteboardSession();
+    const { isConnectionLost } = useMeetContext();
 
     const handleRemoteWhiteboardsChange = useStableCallback(() => {
         dispatch(setIsRemoteWhiteboardOpen(getRemoteWhiteboardHolders(room).length > 0));
@@ -41,4 +44,8 @@ export const useWhiteboardPresence = () => {
             endWhiteboardSession();
         };
     }, [room, handleRemoteWhiteboardsChange, handleConnected]);
+
+    useEffect(() => {
+        session?.sync.setConnectionLost(isConnectionLost);
+    }, [session, isConnectionLost]);
 };
