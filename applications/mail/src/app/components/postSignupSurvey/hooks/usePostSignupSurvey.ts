@@ -4,16 +4,18 @@ import { useApi } from '@proton/app-context/useApi';
 import { useVariant } from '@proton/unleash/useVariant';
 import noop from '@proton/utils/noop';
 
-import { dismissOnboardingSurvey, submitOnboardingSurvey } from '../../../api/onboardingSurvey';
-import { getSurveyVariant } from '../survey/getSurveyVariant';
 import {
     type OnboardingSurveyAnswers as OnboardingSurveyForm,
-    validateSurveyAnswers,
-} from '../survey/validateSurveyAnswers';
+    dismissOnboardingSurvey,
+    submitOnboardingSurvey,
+} from '../../../api/onboardingSurvey';
+import { getSurveyVariant } from '../survey/getSurveyVariant';
+import { validateSurveyAnswers } from '../survey/validateSurveyAnswers';
 
 export const usePostSignupSurvey = () => {
     const api = useApi();
     const rawVariant = useVariant('PostSignupSurveyExperiment');
+    const variant = getSurveyVariant(rawVariant.name);
     const [form, setForm] = useState<OnboardingSurveyForm>();
 
     // Mirrors `form` so a `submit` right after a `saveAnswers`, in the same handler, sees the latest answers
@@ -26,7 +28,6 @@ export const usePostSignupSurvey = () => {
     };
 
     const report = (outcome: 'submitted' | 'dismissed') => {
-        const variant = getSurveyVariant(rawVariant.name);
         // Without an arm the user is not in the experiment, there is nothing to report
         if (outcomeRef.current || !variant) {
             return;
@@ -44,6 +45,8 @@ export const usePostSignupSurvey = () => {
     };
 
     return {
+        /** Arm of the user, undefined when the user is not in the experiment */
+        variant,
         form,
         saveAnswers,
         submit: () => report('submitted'),

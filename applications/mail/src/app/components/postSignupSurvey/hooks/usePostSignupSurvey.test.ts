@@ -13,7 +13,9 @@ const setVariant = (name: string) => vi.mocked(useVariant).mockReturnValue({ nam
 
 const mockApi = vi.fn();
 
-const baseAnswers: Pick<OnboardingSurveyPayload, 'JoinReasons' | 'PreviousProviders'> = {
+const baseAnswers: Pick<OnboardingSurveyPayload, 'HeardFrom' | 'PlannedUse' | 'JoinReasons' | 'PreviousProviders'> = {
+    HeardFrom: 'friend_family_colleague',
+    PlannedUse: 'main_email',
     JoinReasons: ['private_secure'],
     PreviousProviders: ['gmail'],
 };
@@ -44,7 +46,7 @@ describe('usePostSignupSurvey', () => {
         );
 
         expect(result.current.form).toEqual({
-            HeardFrom: 'friend_family_colleague',
+            ...baseAnswers,
             JoinReasons: ['other'],
             JoinReasonDetail: 'details',
             PreviousProviders: ['gmail', 'outlook'],
@@ -95,9 +97,8 @@ describe('usePostSignupSurvey', () => {
             url: 'mail/v4/onboarding-survey/submit',
             data: {
                 Variant: 'T1',
-                HeardFrom: 'friend_family_colleague',
+                ...baseAnswers,
                 JoinReasons: ['new_address'],
-                PreviousProviders: ['gmail'],
             },
             silence: true,
         });
@@ -169,17 +170,31 @@ describe('usePostSignupSurvey', () => {
         setVariant('Treatment3');
         const { result } = renderHook(() => usePostSignupSurvey());
 
-        act(() => result.current.saveAnswers({ ...baseAnswers, HeardFrom: 'ai_tools' }));
+        act(() =>
+            result.current.saveAnswers({
+                ...baseAnswers,
+                HeardFrom: 'ai_tools',
+            })
+        );
         act(() => result.current.submit());
 
-        expect(mockApi.mock.calls[0][0].data).toEqual({ Variant: 'T3', ...baseAnswers, HeardFrom: 'ai_tools' });
+        expect(mockApi.mock.calls[0][0].data).toEqual({
+            Variant: 'T3',
+            HeardFrom: 'ai_tools',
+            JoinReasons: baseAnswers.JoinReasons,
+        });
     });
 
     it.each(['Control', 'disabled'])('reports nothing for the %s variant', (name) => {
         setVariant(name);
         const { result } = renderHook(() => usePostSignupSurvey());
 
-        act(() => result.current.saveAnswers({ ...baseAnswers, HeardFrom: 'ai_tools' }));
+        act(() =>
+            result.current.saveAnswers({
+                ...baseAnswers,
+                HeardFrom: 'ai_tools',
+            })
+        );
         act(() => result.current.submit());
         act(() => result.current.dismiss());
 

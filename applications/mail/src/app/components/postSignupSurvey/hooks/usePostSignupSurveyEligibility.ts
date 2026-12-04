@@ -7,7 +7,7 @@ import { useVariant } from '@proton/unleash/useVariant';
 import { getSurveyVariant } from '../survey/getSurveyVariant';
 
 /**
- * Whether the onboarding ends with the post signup survey instead of closing.
+ * Whether the onboarding ends with the post signup survey teaser instead of closing.
  * Every condition to be part of the rollout lives here, so the onboarding only asks this one question.
  */
 export const usePostSignupSurveyEligibility = () => {
@@ -33,6 +33,7 @@ export const usePostSignupSurveyEligibility = () => {
         return false;
     }
 
-    // Only the Treatment groups see the survey, Control (and a disabled experiment) finish the onboarding as before
-    return getSurveyVariant(variant.name) !== undefined;
+    // Only the first treatment ends with the survey. The other ones ask their questions inside the onboarding,
+    // Control (and a disabled experiment) finish the onboarding as before
+    return getSurveyVariant(variant.name) === 'T1';
 };
