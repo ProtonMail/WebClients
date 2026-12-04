@@ -30,7 +30,7 @@ export const updateMnemonicPhrase = (data: SetMnemonicPhrasePayload & { PersistP
     data,
 });
 
-export const reactivateMnemonicPhrase = (data: SetMnemonicPhrasePayload) => ({
+export const reactivateMnemonicPhrase = (data: SetMnemonicPhrasePayload & { PersistPasswordScope?: boolean }) => ({
     url: 'core/v4/settings/mnemonic/reactivate',
     method: 'put',
     data,
